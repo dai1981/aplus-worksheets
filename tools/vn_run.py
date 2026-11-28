@@ -12,6 +12,8 @@ GRADES = {n: "vn_l%d" % n for n in range(1, 13)}
 
 
 def build(spec, grade):
+    import de_common as D
+    D.num = C.num            # 絵（数直線・棒グラフ）の数もベトナム式に（他国の部品が書きかえるため）
     seen = set()
     sets = []
     for t, parts in spec["sets"]:

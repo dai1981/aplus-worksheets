@@ -65,8 +65,17 @@ def two_names():
 
 # ------------------------------------------------------------ numbers
 def num(n):
-    """4536、10 000、125 600（5 けた以上はノーブレークスペース）"""
-    return D.num(n)
+    """4536、10 000、125 600（5 けた以上はノーブレークスペース）。
+    ほかの国の部品（tr_common など）が de_common.num を書きかえても影響を受けない"""
+    n = int(n)
+    s = str(abs(n))
+    if len(s) >= 5:
+        g = []
+        while s:
+            g.insert(0, s[-3:])
+            s = s[:-3]
+        s = "\u00a0".join(g)
+    return ("−" if n < 0 else "") + s
 
 
 def dec(v, places=None):

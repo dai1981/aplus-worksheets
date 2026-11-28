@@ -40,7 +40,8 @@ const MQ_TOPIC_FIELD = array(
     // numbers
     'place-value' => 'numbers', 'rounding-and-estimation' => 'numbers', 'whole-numbers' => 'numbers', 'estimation' => 'numbers', 'numbers' => 'numbers',
     'number-bases' => 'numbers', 'zahlen-und-stellenwerte' => 'numbers', 'nombres' => 'numbers', 'numeri' => 'numbers', 'numeros' => 'numbers',
-    'bilangan-cacah' => 'numbers', 'sayilar' => 'numbers', 'tal' => 'numbers', 'so-va-cau-tao-so' => 'numbers',
+    'bilangan-cacah' => 'numbers', 'sayilar' => 'numbers', 'tal' => 'numbers', 'so-va-cau-tao-so' => 'numbers', 'so-nguyen-so-thuc-luy-thua' => 'integers', 'ti-le-va-ti-le-thuc' => 'ratios',
+    'bieu-thuc-dai-so-va-phuong-trinh' => 'algebra', 'ham-so-va-do-thi' => 'functions', 'luong-giac' => 'trigonometry', 'day-so-cap-so' => 'patterns', 'giai-tich' => 'calculus',
     // addition and subtraction
     'addition-and-subtraction' => 'add-sub', 'plus-und-minus' => 'add-sub', 'addition-et-soustraction' => 'add-sub', 'addizione-e-sottrazione' => 'add-sub',
     'adicao-e-subtracao' => 'add-sub', 'suma-y-resta' => 'add-sub', 'penjumlahan-dan-pengurangan' => 'add-sub', 'toplama-ve-cikarma' => 'add-sub',
