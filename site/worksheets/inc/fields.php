@@ -40,21 +40,21 @@ const MQ_TOPIC_FIELD = array(
     // numbers
     'place-value' => 'numbers', 'rounding-and-estimation' => 'numbers', 'whole-numbers' => 'numbers', 'estimation' => 'numbers', 'numbers' => 'numbers',
     'number-bases' => 'numbers', 'zahlen-und-stellenwerte' => 'numbers', 'nombres' => 'numbers', 'numeri' => 'numbers', 'numeros' => 'numbers',
-    'bilangan-cacah' => 'numbers', 'sayilar' => 'numbers', 'tal' => 'numbers',
+    'bilangan-cacah' => 'numbers', 'sayilar' => 'numbers', 'tal' => 'numbers', 'so-va-cau-tao-so' => 'numbers',
     // addition and subtraction
     'addition-and-subtraction' => 'add-sub', 'plus-und-minus' => 'add-sub', 'addition-et-soustraction' => 'add-sub', 'addizione-e-sottrazione' => 'add-sub',
     'adicao-e-subtracao' => 'add-sub', 'suma-y-resta' => 'add-sub', 'penjumlahan-dan-pengurangan' => 'add-sub', 'toplama-ve-cikarma' => 'add-sub',
-    'addition-och-subtraktion' => 'add-sub',
+    'addition-och-subtraktion' => 'add-sub', 'cong-va-tru' => 'add-sub',
     // multiplication and division
     'multiplication' => 'mul-div', 'division' => 'mul-div', 'order-of-operations' => 'mul-div', 'factors-and-multiples' => 'mul-div',
     'multiplication-and-division' => 'mul-div', 'mal-und-geteilt' => 'mul-div', 'multiplication-et-division' => 'mul-div',
     'moltiplicazione-e-divisione' => 'mul-div', 'multiplicacao-e-divisao' => 'mul-div', 'multiplicacion-y-division' => 'mul-div',
-    'perkalian-dan-pembagian' => 'mul-div', 'carpma-ve-bolme' => 'mul-div', 'carpanlar-ve-bolunebilme' => 'mul-div', 'multiplikation-och-division' => 'mul-div',
+    'perkalian-dan-pembagian' => 'mul-div', 'carpma-ve-bolme' => 'mul-div', 'carpanlar-ve-bolunebilme' => 'mul-div', 'multiplikation-och-division' => 'mul-div', 'nhan-va-chia' => 'mul-div',
     // fractions, decimals and percentages
     'fractions' => 'fractions', 'decimals' => 'fractions', 'percents' => 'fractions', 'fractions-and-decimals' => 'fractions',
     'ratios-and-percentages' => 'fractions ratios', 'brueche-und-dezimalzahlen' => 'fractions', 'nombres-decimaux' => 'fractions',
     'frazioni-e-decimali' => 'fractions', 'fracoes-e-decimais' => 'fractions', 'fracciones-y-decimales' => 'fractions',
-    'pecahan-desimal-dan-persen' => 'fractions', 'kesirler' => 'fractions', 'brak-decimaltal-och-procent' => 'fractions',
+    'pecahan-desimal-dan-persen' => 'fractions', 'kesirler' => 'fractions', 'brak-decimaltal-och-procent' => 'fractions', 'phan-so-so-thap-phan' => 'fractions',
     // ratio and proportion
     'ratios-and-rates' => 'ratios', 'ratios-and-proportions' => 'ratios', 'oran-ve-oranti' => 'ratios', 'matematica-financeira' => 'ratios',
     'algebre-et-proportionnalite' => 'ratios algebra', 'proporzioni-e-funzioni' => 'ratios functions', 'algebra-y-proporcionalidad' => 'ratios algebra',
@@ -68,7 +68,7 @@ const MQ_TOPIC_FIELD = array(
     'calcul-litteral-et-equations' => 'algebra', 'second-degre' => 'algebra functions', 'calcolo-letterale-ed-equazioni' => 'algebra',
     'algebra-e-funcoes' => 'algebra functions', 'aljabar-dan-pola' => 'algebra patterns', 'denklemler-ve-esitsizlikler' => 'algebra', 'sets-and-logic' => 'algebra',
     'lineare-funktionen-und-gleichungssysteme' => 'algebra functions', 'quadratische-funktionen-und-gleichungen' => 'algebra functions',
-    'persamaan-dan-fungsi' => 'algebra functions', 'diskret-matematik' => 'algebra',
+    'persamaan-dan-fungsi' => 'algebra functions', 'diskret-matematik' => 'algebra', 'bieu-thuc-va-tinh-chat' => 'algebra',
     // functions and graphs
     'functions-and-graphs' => 'functions', 'functions' => 'functions', 'fonctions' => 'functions', 'funciones' => 'functions',
     'dogrusal-fonksiyonlar' => 'functions', 'fonksiyonlar' => 'functions', 'exponential-potenz-und-winkelfunktionen' => 'functions trigonometry',
@@ -80,24 +80,24 @@ const MQ_TOPIC_FIELD = array(
     // shapes, angles and geometry
     'angles' => 'geometry', 'shapes' => 'geometry', 'circles' => 'geometry', 'congruence-and-similarity' => 'geometry',
     'symmetry-and-transformations' => 'geometry', 'coordinates-and-position' => 'geometry', 'solids' => 'geometry', 'geometry' => 'geometry',
-    'transformations' => 'geometry', 'position-and-movement' => 'geometry', 'geometrie' => 'geometry', 'geometria' => 'geometry', 'geometri' => 'geometry',
+    'transformations' => 'geometry', 'position-and-movement' => 'geometry', 'geometrie' => 'geometry', 'geometria' => 'geometry', 'geometri' => 'geometry', 'hinh-hoc' => 'geometry',
     'vektorgeometrie' => 'geometry', 'vectors-and-matrices' => 'geometry', 'vectors-and-complex-numbers' => 'geometry',
     // measurement
     'money' => 'measurement', 'time' => 'measurement', 'measurement' => 'measurement', 'area-and-perimeter' => 'measurement', 'volume' => 'measurement',
     'groessen' => 'measurement', 'grandeurs-et-mesures' => 'measurement', 'misure' => 'measurement', 'grandezas-e-medidas' => 'measurement',
-    'magnitudes-y-medida' => 'measurement', 'pengukuran' => 'measurement', 'olcme' => 'measurement', 'matning' => 'measurement',
+    'magnitudes-y-medida' => 'measurement', 'pengukuran' => 'measurement', 'olcme' => 'measurement', 'matning' => 'measurement', 'do-luong' => 'measurement',
     // data, statistics and probability
     'data-and-graphs' => 'data', 'probability' => 'data', 'statistics' => 'data', 'data' => 'data', 'counting' => 'data',
     'probability-and-statistics' => 'data', 'counting-and-probability' => 'data', 'daten-und-zufall' => 'data', 'donnees' => 'data',
     'dati-e-probabilita' => 'data', 'probabilidade-e-estatistica' => 'data', 'estadistica-y-probabilidad' => 'data', 'data-dan-peluang' => 'data',
-    'veri' => 'data', 'olasilik' => 'data', 'statistik-och-sannolikhet' => 'data',
+    'veri' => 'data', 'olasilik' => 'data', 'statistik-och-sannolikhet' => 'data', 'thong-ke-va-xac-suat' => 'data',
     // trigonometry
     'trigonometry' => 'trigonometry', 'goniometria-e-trigonometria' => 'trigonometry', 'trigonometria' => 'trigonometry', 'trigonometri' => 'trigonometry',
     // calculus
     'calculus' => 'calculus', 'derivation' => 'calculus', 'analisi' => 'calculus', 'analisis' => 'calculus', 'kalkulus' => 'calculus',
     'limit-ve-turev' => 'calculus', 'derivata-och-integraler' => 'calculus', 'differenzial-und-integralrechnung' => 'calculus',
     // word problems
-    'word-problems' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
+    'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',
 );
 /* science topic slugs (topic_defs_science) are the same in every country */

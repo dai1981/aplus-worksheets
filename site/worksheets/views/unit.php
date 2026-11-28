@@ -154,6 +154,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'se' && preg_match('/^(biologi|fysik|kemi)-(1|1b|2)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = $gm[2] === '2' ? '17-19' : '16-18';   // Sverige, gymnasieskolan: nivå 1 usually in year 1–2, nivå 2 in year 2–3
     $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');
+} elseif (preg_match('/^lop-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'vn') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Việt Nam: lớp 1 = age 6-7
+    $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 5 ? 'Tiểu học' : ((int)$gm[1] <= 9 ? 'Trung học cơ sở' : 'Trung học phổ thông'));
 } elseif (preg_match('/^kelas-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'id') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Indonesia: SD kelas 4 = age 9-10
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 6 ? 'Sekolah Dasar' : ((int)$gm[1] <= 9 ? 'Sekolah Menengah Pertama' : 'Sekolah Menengah Atas'));

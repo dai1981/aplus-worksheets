@@ -881,6 +881,38 @@ function topic_defs_science_se() {
             'blurb' => 'Undersökningar.'),
     );
 }
+function topic_defs_vn() {
+    return array(
+        'so-va-cau-tao-so' => array('name' => 'Số và cấu tạo số',
+            'in' => '/^(cac-so-tu-0-den-10|nhieu-hon-it-hon-bang-nhau|so-sanh-so|may-va-may|cac-so-co-hai-chu-so|so-sanh-so-co-hai-chu-so|cac-so-trong-pham-vi-1000|cac-so-den-10-000|cac-so-den-100-000|so-co-nhieu-chu-so-hang-va-lop|so-sanh-va-lam-tron-so-co-nhieu-chu-so)$/', 'out' => '/^$/',
+            'blurb' => 'Đọc, viết, đếm, so sánh và xếp thứ tự các số, hàng và lớp, làm tròn số, từ các số đến 10 ở lớp 1 đến các số có nhiều chữ số ở lớp 4.'),
+        'cong-va-tru' => array('name' => 'Phép cộng và phép trừ',
+            'in' => '/^(phep-cong-trong-pham-vi-10|phep-tru-trong-pham-vi-10|luyen-tap-cong-tru-trong-pham-vi-10|phep-cong-phep-tru-khong-nho-trong-pham-vi-100|so-hang-tong-so-bi-tru-so-tru-hieu|phep-cong-qua-10-trong-pham-vi-20|phep-tru-qua-10-trong-pham-vi-20|phep-cong-co-nho-trong-pham-vi-100|phep-tru-co-nho-trong-pham-vi-100|phep-cong-phep-tru-trong-pham-vi-1000|tim-thanh-phan-trong-phep-cong-phep-tru|cong-tru-nhan-chia-trong-pham-vi-10-000|cong-tru-trong-pham-vi-100-000)$/', 'out' => '/^$/',
+            'blurb' => 'Cộng, trừ trong phạm vi 10, 20, 100, 1000 và 100 000, cộng trừ có nhớ, đặt tính rồi tính và tìm thành phần chưa biết.'),
+        'nhan-va-chia' => array('name' => 'Phép nhân và phép chia',
+            'in' => '/^(phep-nhan-bang-nhan-2-bang-nhan-5|phep-chia-bang-chia-2-bang-chia-5|bang-nhan-3-4-bang-chia-3-4|bang-nhan-6-7-8-9-bang-chia-6-7-8-9|tim-thanh-phan-trong-phep-nhan-phep-chia|nhan-so-co-hai-chu-so-voi-so-co-mot-chu-so|gap-len-giam-di-mot-so-lan|phep-chia-het-phep-chia-co-du|nhan-chia-so-co-ba-chu-so-voi-so-co-mot-chu-so|cong-tru-nhan-chia-trong-pham-vi-10-000|nhan-chia-trong-pham-vi-100-000|nhan-voi-so-co-mot-chu-so-va-nhan-voi-10-100-1000|nhan-voi-so-co-hai-chu-so|chia-cho-so-co-mot-chu-so-va-hai-chu-so)$/', 'out' => '/^$/',
+            'blurb' => 'Bảng nhân, bảng chia từ 2 đến 9, nhân chia với số có một và hai chữ số, phép chia có dư, gấp lên và giảm đi một số lần.'),
+        'phan-so-so-thap-phan' => array('name' => 'Phân số, số thập phân và tỉ số phần trăm',
+            'in' => '/^(mot-phan-may|phan-so-tinh-chat-co-ban-rut-gon|quy-dong-mau-so-so-sanh-phan-so|phep-cong-phep-tru-phan-so|phep-nhan-phep-chia-phan-so|phan-so-thap-phan-hon-so|so-thap-phan|so-sanh-lam-tron-so-thap-phan|cong-tru-so-thap-phan|nhan-so-thap-phan|chia-so-thap-phan|ti-so-phan-tram)$/', 'out' => '/^$/',
+            'blurb' => 'Một phần mấy, phân số, rút gọn và quy đồng, bốn phép tính với phân số, hỗn số, số thập phân và các phép tính, tỉ số phần trăm.'),
+        'bai-toan-co-loi-van' => array('name' => 'Giải bài toán có lời văn',
+            'in' => '/^(bai-toan-ve-nhieu-hon-it-hon|bai-toan-giai-bang-hai-buoc-tinh|so-sanh-so-lon-gap-may-lan-so-be|gap-len-giam-di-mot-so-lan|tim-hai-so-khi-biet-tong-va-hieu|tim-hai-so-biet-tong-hieu-va-ti-so|ti-so-ti-le-ban-do)$/', 'out' => '/^$/',
+            'blurb' => 'Bài toán nhiều hơn, ít hơn, bài toán hai bước tính, gấp và giảm một số lần, tìm hai số khi biết tổng và hiệu, tổng (hiệu) và tỉ số, tỉ lệ bản đồ.'),
+        'bieu-thuc-va-tinh-chat' => array('name' => 'Biểu thức và tính chất phép tính',
+            'in' => '/^(bieu-thuc-so|tinh-chat-phep-cong-phep-nhan-tinh-thuan-tien|tim-thanh-phan-trong-phep-cong-phep-tru|tim-thanh-phan-trong-phep-nhan-phep-chia)$/', 'out' => '/^$/',
+            'blurb' => 'Tính giá trị biểu thức, thứ tự thực hiện phép tính, tìm thành phần chưa biết, tính chất giao hoán, kết hợp và tính thuận tiện.'),
+        'do-luong' => array('name' => 'Đo lường',
+            'in' => '/^(do-do-dai-xang-ti-met|xem-gio-dung-va-cac-ngay-trong-tuan|ki-lo-gam-va-lit|ngay-gio-gio-phut-ngay-thang|met-ki-lo-met|tien-viet-nam|mi-li-met-gam-mi-li-lit-nhiet-do|chu-vi-va-dien-tich|xem-dong-ho-thang-nam|tien-viet-nam-den-100-000-dong|yen-ta-tan|de-xi-met-vuong-met-vuong-mi-li-met-vuong|giay-the-ki|viet-so-do-duoi-dang-so-thap-phan-hec-ta|the-tich-don-vi-do-the-tich|so-do-thoi-gian-cong-tru-nhan-chia|van-toc-quang-duong-thoi-gian|dien-tich-the-tich-hinh-hop-chu-nhat-hinh-lap-phuong|hinh-tam-giac-dien-tich-hinh-tam-giac|hinh-thang-dien-tich-hinh-thang|duong-tron-chu-vi-dien-tich-hinh-tron)$/', 'out' => '/^$/',
+            'blurb' => 'Độ dài, khối lượng, dung tích, nhiệt độ, thời gian, tiền Việt Nam, chu vi, diện tích, thể tích và vận tốc.'),
+        'hinh-hoc' => array('name' => 'Hình học',
+            'in' => '/^(hinh-phang|khoi-lap-phuong-khoi-hop-chu-nhat-va-vi-tri|diem-doan-thang-duong-gap-khuc-hinh-tu-giac|khoi-tru-khoi-cau|trung-diem-hinh-tron-goc-vuong|goc-nhon-goc-tu-goc-bet-do-goc|duong-thang-vuong-goc-song-song-hinh-binh-hanh-hinh-thoi|hinh-tam-giac-dien-tich-hinh-tam-giac|hinh-thang-dien-tich-hinh-thang|duong-tron-chu-vi-dien-tich-hinh-tron|dien-tich-the-tich-hinh-hop-chu-nhat-hinh-lap-phuong)$/', 'out' => '/^$/',
+            'blurb' => 'Hình phẳng và khối, điểm, đoạn thẳng, góc vuông, góc nhọn, góc tù, đo góc, đường thẳng song song và vuông góc, hình bình hành, hình thoi, hình tam giác, hình thang, hình tròn.'),
+        'thong-ke-va-xac-suat' => array('name' => 'Thống kê và xác suất',
+            'in' => '/^(bieu-do-tranh-va-kha-nang-xay-ra|bang-so-lieu-kha-nang-xay-ra|day-so-lieu-bieu-do-cot|so-trung-binh-cong|bieu-do-hinh-quat-tron-ti-so-xuat-hien)$/', 'out' => '/^$/',
+            'blurb' => 'Biểu đồ tranh, bảng số liệu, dãy số liệu, biểu đồ cột, biểu đồ hình quạt tròn, số trung bình cộng và khả năng xảy ra của một sự kiện.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
     if ($subject === 'science' && $country === 'fr') return topic_defs_science_fr();
@@ -905,6 +937,7 @@ function topic_defs($country = null, $subject = null) {
     if ($country === 'id') return topic_defs_id();
     if ($country === 'tr') return topic_defs_tr();
     if ($country === 'se') return topic_defs_se();
+    if ($country === 'vn') return topic_defs_vn();
     $d = array(
         'fractions' => array('name' => 'Fractions',
             'in' => '/fraction|halves|thirds|fourths|quarters|mixed-num|improper|fair-shares|partition-shapes|operations-with-rational/',
@@ -1192,6 +1225,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'id') return $first . ' sampai ' . $last;
     if ($units[0]['country'] === 'tr') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'se') return $first . '–' . $last;
+    if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);
     return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch') ? $first . ' bis ' . $last : $first . ' to ' . $last;
 }
