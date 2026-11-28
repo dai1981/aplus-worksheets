@@ -2569,6 +2569,31 @@ BR / Ciências / 2ª série（Física・Química・Biologia）: termologia optic
 BR / Ciências / 3ª série（Física・Química・Biologia）: eletrostatica eletrodinamica magnetismo-e-inducao fisica-moderna eletroquimica quimica-organica reacoes-organicas-e-polimeros radioatividade genetica biotecnologia evolucao-biologica ✓
 BR / Ciências は 1º ano〜3ª série まで完了
 
+SE / NO（Lgr22：årskurs 1–3 は NO（biologi・fysik・kemi の共通の centralt innehåll）、årskurs 4–9 は kursplanerna i biologi, fysik och kemi。gymnasiet は Gy25 の ämnesplaner：Biologi (BIOG) nivå 1・2、Fysik (FYSK) nivå 1b・2、Kemi (KEMI) nivå 1・2）— country `se`、subject `science`（name「NO」）、A4。
+grade は arskurs-1〜arskurs-9（sort 1〜9）と科目ごとの biologi-1（10）・fysik-1b（11）・kemi-1（12）・biologi-2（13）・fysik-2（14）・kemi-2（15）。förskoleklass には NO の教科がないので作らない。
+生成は `python3 tools/se_sci.py 学年 [slug|番号…]`（seed は 77000 + 100 × n + 番号、n は arskurs-N が N、gymnasiet は 10〜15）、単元は `tools/se_sn1.py`（åk 1–3）・`se_sn4.py`（4–6）・`se_sn7.py`〜`se_sn9.py`・`se_sgb.py`（biologi）・`se_sgf.py`（fysik、g = 9,82）・`se_sgk.py`（kemi）の UNITS(grade)。問題はすべて自前のスウェーデン語。
+se_sci.H(dom, area, slug, title, short, std, what, kb, ks, think, ex, mist, faq, T, TFt, TFf, topic, tp, calc=, bank=, s4=)：dom は B・F・K、area は centralt innehåll の見出し（AREA：AR Året runt i naturen／KH Kropp och hälsa／KR Kraft och rörelse／MA Material och ämnen／SU Systematiska undersökningar、NM Natur och miljö／BK Kropp och hälsa／FN Fysiken i naturen och samhället／KN Kemin i naturen, i samhället och i människokroppen、gymnasiet の biologi EE・CG・FA、kemi ME・RJ・KA・LK、fysik はグループ分けの見出し RK・EL・ST・VA・UN）。
+表・グループ・正誤は it_sci.H と同じ形（「Vilket par stämmer?」「Vilket av dessa hör till {g}?」「Vilket påstående om … är sant?」、逆向きで値が句なら D =「Vad passar in på beskrivningen: {v}?」）。表の行の 3 番目に tag を書くと誤答は同じ tag の行からだけ（意味の違う値が紛れないように）。
+dot() は説明の先頭を大文字にするが、式（s = …）・遺伝子型（aa）・pH などは変えない。数はスウェーデン式（num：3 有効数字、4 けたから 1 000（ノーブレークスペース）、小数はコンマ、6,02 · 10²³）。esc() が「20 000」の空白をノーブレークスペースに。比は「3:2」（「 : 」は ok_text が止める）。title ≤ 60・kb ≤ 60・ks ≤ 150（åk 1–2 は 40・40・100）、kb・ks・title に < を書かない。
+standard_code は「Lgr22 NO åk 1–3 · Kraft och rörelse」「Lgr22 Biologi åk 7–9 · Natur och miljö」「Gy25 Kemi nivå 2 · Reaktioner och jämvikt」（fysik は「Gy25 Fysik nivå 1b」）、domain は åk 1–3 が centralt innehåll の見出し、åk 4–9 が科目名、gymnasiet が見出し。standard_url は Skolverket の kursplan（biologi・fysik・kemi）と syllabuswebb の BIOG・FYSK・KEMI。core.php の subject_standard()・grade_standard()、gs()（「Biologi nivå 1」はそのまま）、unit.php で gymnasiet の年齢（nivå 1 は 16〜18、nivå 2 は 17〜19）。
+トピックは topics.php の topic_defs_science_se()（単元 slug を ^(…)$ で列挙、スウェーデン語の name）
+SE / NO / Årskurs 1: arstiderna kroppen-och-sinnena material-och-egenskaper vatten-is-och-anga ✓
+SE / NO / Årskurs 2: vaxter-och-svampar naringskedjor tyngdkraft-friktion-och-balans blandningar-och-losningar ✓
+SE / NO / Årskurs 3: halsa-och-levnadsvanor dag-natt-och-solsystemet sortera-och-atervinna undersokningar-och-experiment ✓
+SE / NO / Årskurs 4: ekosystem-i-narmiljon arter-och-djurgrupper vader-och-vind ljus-och-ljud partikelmodellen-och-vatten luft-och-forbranning ✓
+SE / NO / Årskurs 5: fotosyntes-och-cellandning kroppens-organsystem elektriska-kretsar krafter-och-rorelse losningar-syror-och-baser kost-och-halsa ✓
+SE / NO / Årskurs 6: pubertet-och-fortplantning livets-utveckling energi-och-energikallor solsystemet-och-arstiderna vardagskemikalier ravaror-och-atervinning ✓
+SE / NO / Årskurs 7: cellen-och-mikroskopet ekosystem-och-kretslopp virus-bakterier-och-antibiotika densitet-och-tryck rorelse-och-hastighet ljusets-brytning-och-ljud amnen-och-separationsmetoder atomer-och-periodiska-systemet vatten-och-luft ✓
+SE / NO / Årskurs 8: matsmaltning-blod-och-andning nervsystem-hormoner-och-stress sexualitet-och-reproduktion krafter-och-newtons-lagar elektricitet-och-ohms-lag magnetism-och-elektromagnetism kemiska-reaktioner-och-formler syror-baser-och-ph metaller-och-korrosion ✓
+SE / NO / Årskurs 9: genetik-dna-och-genteknik evolution-och-naturligt-urval biologisk-mangfald-och-ekosystemtjanster energi-och-energiomvandlingar stralning-och-karnenergi universum vaxthuseffekten-och-klimatet kolforeningar-och-organisk-kemi branslen-och-energi plaster-och-material ✓
+SE / NO / Biologi nivå 1: ekosystemens-struktur-och-barkraft mangfald-och-hallbarhet evolution-och-livets-uppkomst celler-och-virus genetik-och-proteinsyntes organsystem-och-halsa ✓
+SE / NO / Biologi nivå 2: manniskans-paverkan-pa-ekosystem systematik-och-organismgrupper djurs-beteende fotosyntes-cellandning-och-membrantransport bioteknik-och-gentekniska-metoder nerv-och-hormonsystemet immunsystemet-och-infektioner ✓
+SE / NO / Fysik nivå 1b: rorelse-och-acceleration krafter-och-impuls tryck-och-gaser energi-och-arbete elektricitet-och-elektriska-falt karnfysik-och-stralning ✓
+SE / NO / Fysik nivå 2: svangningar-och-cirkular-rorelse kastrorelse-och-partiklar-i-falt vagor-interferens-och-diffraktion elektromagnetisk-induktion relativitet-och-kvantfysik universum-och-spektra ✓
+SE / NO / Kemi nivå 1: atombyggnad-och-kemisk-bindning substansmangd-och-stokiometri losningar-och-koncentration syror-baser-och-titrering redox-och-elektrokemi organisk-kemi-och-energi ✓
+SE / NO / Kemi nivå 2: reaktionshastighet-och-mekanismer kemisk-jamvikt syra-basjamvikt-och-buffert termokemi-entalpi-och-gibbs livets-kemi instrumentell-analys ✓
+SE / NO は årskurs 1〜9 と gymnasiet（Biologi 1・2、Fysik 1b・2、Kemi 1・2）まで完了（95 単元）。naturkunskap・Fysik 1a などは必要なら後で
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ

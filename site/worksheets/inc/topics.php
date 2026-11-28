@@ -861,12 +861,33 @@ function topic_defs_science_br() {
     );
 }
 
+function topic_defs_science_se() {
+    return array(
+        'matter' => array('name' => 'Materia, ämnen och kemiska reaktioner', 'in' => '/^(amnen-och-separationsmetoder|atombyggnad-och-kemisk-bindning|atomer-och-periodiska-systemet|blandningar-och-losningar|densitet-och-tryck|instrumentell-analys|kemisk-jamvikt|kemiska-reaktioner-och-formler|kolforeningar-och-organisk-kemi|losningar-och-koncentration|losningar-syror-och-baser|luft-och-forbranning|material-och-egenskaper|metaller-och-korrosion|organisk-kemi-och-energi|partikelmodellen-och-vatten|plaster-och-material|reaktionshastighet-och-mekanismer|redox-och-elektrokemi|substansmangd-och-stokiometri|syra-basjamvikt-och-buffert|syror-baser-och-ph|syror-baser-och-titrering|tryck-och-gaser|vardagskemikalier|vatten-is-och-anga)$/', 'out' => '/^$/',
+            'blurb' => 'Material, Vatten och is, Blandningar, Partikelmodellen, Luft och eld, Syror och baser, Vardagskemikalier, Densitet och tryck, Separation, Atomer, Reaktioner, Metaller, Organisk kemi, Plaster.'),
+        'forces-and-motion' => array('name' => 'Krafter och rörelse', 'in' => '/^(kastrorelse-och-partiklar-i-falt|krafter-och-impuls|krafter-och-newtons-lagar|krafter-och-rorelse|rorelse-och-acceleration|rorelse-och-hastighet|svangningar-och-cirkular-rorelse|tyngdkraft-friktion-och-balans)$/', 'out' => '/^$/',
+            'blurb' => 'Kraft och balans, Krafter, Rörelse, Newtons lagar, Kinematik, Krafter och impuls, Svängningar, Kaströrelse.'),
+        'energy' => array('name' => 'Energi, elektricitet och strålning', 'in' => '/^(branslen-och-energi|elektricitet-och-elektriska-falt|elektricitet-och-ohms-lag|elektriska-kretsar|elektromagnetisk-induktion|energi-och-arbete|energi-och-energikallor|energi-och-energiomvandlingar|karnfysik-och-stralning|magnetism-och-elektromagnetism|relativitet-och-kvantfysik|stralning-och-karnenergi|termokemi-entalpi-och-gibbs)$/', 'out' => '/^$/',
+            'blurb' => 'Elkretsar, Energi, Ohms lag, Magnetism, Strålning, Bränslen, Elektricitet, Kärnfysik, Induktion, Modern fysik, Termokemi.'),
+        'waves-and-light' => array('name' => 'Ljus, ljud och vågor', 'in' => '/^(ljus-och-ljud|ljusets-brytning-och-ljud|vagor-interferens-och-diffraktion)$/', 'out' => '/^$/',
+            'blurb' => 'Ljus och ljud, Vågor.'),
+        'living-things-and-ecosystems' => array('name' => 'Människokroppen, organismer och ekosystem', 'in' => '/^(arstiderna|arter-och-djurgrupper|biologisk-mangfald-och-ekosystemtjanster|bioteknik-och-gentekniska-metoder|cellen-och-mikroskopet|celler-och-virus|djurs-beteende|ekosystem-i-narmiljon|ekosystem-och-kretslopp|ekosystemens-struktur-och-barkraft|evolution-och-livets-uppkomst|evolution-och-naturligt-urval|fotosyntes-cellandning-och-membrantransport|fotosyntes-och-cellandning|genetik-dna-och-genteknik|genetik-och-proteinsyntes|halsa-och-levnadsvanor|immunsystemet-och-infektioner|kost-och-halsa|kroppen-och-sinnena|kroppens-organsystem|livets-kemi|livets-utveckling|mangfald-och-hallbarhet|matsmaltning-blod-och-andning|naringskedjor|nerv-och-hormonsystemet|nervsystem-hormoner-och-stress|organsystem-och-halsa|pubertet-och-fortplantning|sexualitet-och-reproduktion|systematik-och-organismgrupper|vaxter-och-svampar|virus-bakterier-och-antibiotika)$/', 'out' => '/^$/',
+            'blurb' => 'Årstiderna, Kroppen och sinnena, Växter och svampar, Näringskedjor, Hälsa, Ekosystem, Djurgrupper, Fotosyntes, Organsystem, Kost och hälsa, Pubertet, Evolution, Cellen, Smittor.'),
+        'earth-and-space' => array('name' => 'Jorden, solsystemet och universum', 'in' => '/^(dag-natt-och-solsystemet|solsystemet-och-arstiderna|universum|universum-och-spektra)$/', 'out' => '/^$/',
+            'blurb' => 'Solsystemet, Universum, Astrofysik.'),
+        'earths-systems' => array('name' => 'Väder, klimat och jordens resurser', 'in' => '/^(manniskans-paverkan-pa-ekosystem|ravaror-och-atervinning|sortera-och-atervinna|vader-och-vind|vatten-och-luft|vaxthuseffekten-och-klimatet)$/', 'out' => '/^$/',
+            'blurb' => 'Återvinning, Väder, Råvaror, Vatten och luft, Klimatet, Människans påverkan.'),
+        'working-scientifically' => array('name' => 'Naturvetenskapliga undersökningar', 'in' => '/^(undersokningar-och-experiment)$/', 'out' => '/^$/',
+            'blurb' => 'Undersökningar.'),
+    );
+}
 function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
     if ($subject === 'science' && $country === 'fr') return topic_defs_science_fr();
     if ($subject === 'science' && ($country === 'es' || $country === 'mx')) return topic_defs_science_es();
     if ($subject === 'science' && $country === 'it') return topic_defs_science_it();
     if ($subject === 'science' && $country === 'br') return topic_defs_science_br();
+    if ($subject === 'science' && $country === 'se') return topic_defs_science_se();
     if ($subject === 'science' && $country === 'id') return topic_defs_science_id();
     if ($subject === 'science' && $country === 'kr') return topic_defs_science_kr();
     if ($subject === 'science' && $country === 'cn') return topic_defs_science_cn();
