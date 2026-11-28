@@ -1,6 +1,6 @@
 <?php
 /* Quiz together rankings: class accuracy by country and by state / province (/worksheets/ranking/)
-   ?lang=de|fr|it|es|es-MX|pt-BR|zh-TW|zh-CN|ko|id|tr|sv shows the page in that language (the quiz links here in the page language).
+   ?lang=de|fr|it|es|es-MX|pt-BR|zh-TW|zh-CN|ko|id|tr|sv|vi shows the page in that language (the quiz links here in the page language).
    The page is drawn by one shared file on eigo-duke.com: /common/js/mq-rank.js (data: api/mq.php?a=rank)
    Subjects (?sub=math|science), fields (?fd=fractions, inc/fields.php) and grades (?g=uk/science/year-10) come from the catalog in the DB (ws_subject / ws_grade).
    Areas with few players show an "estimate" (inc/mq-est.json, read by api/mq.php) until real numbers are in. */
@@ -41,6 +41,9 @@ $RK = array(
     'sv' => array('Quizranking: andel rätt per land och län',
         'Se hur spelarna i ditt län och ditt land klarar sig i våra quiz. Spela själv eller med klassen och hjälp ditt område att klättra i rankingen.',
         'Med Quiz tillsammans svarar hela klassen på samma quiz i mobilen. Tryck på den lilla QR-koden på ett quiz och välj land och län på väntskärmen, så räknas klassens andel rätt med i ert områdes ranking. Bara varje spelares första omgång räknas, och namn sparas aldrig. Ett områdes andel rätt visas när tillräckligt många spelare har varit med.'),
+    'vi' => array('Bảng xếp hạng: tỉ lệ đúng theo nước và tỉnh, thành phố',
+        'Xem người chơi ở tỉnh, thành phố và đất nước của bạn làm bài đúng đến đâu. Tự làm một mình hoặc cùng cả lớp, và giúp nơi bạn sống lên hạng.',
+        'Với «Cùng làm bài», cả lớp làm cùng một bài trên điện thoại. Bấm vào mã QR nhỏ trên bài, chọn nước và tỉnh, thành phố ở màn hình chờ: tỉ lệ đúng của lớp sẽ được tính vào bảng xếp hạng của nơi đó. Chỉ lần chơi đầu tiên của mỗi người được tính, và tên không bao giờ được lưu lại. Tỉ lệ đúng của một nơi sẽ hiện ra khi có đủ người chơi.'),
 );
 $lang = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
 if ($lang === 'es-MX') $tx = $RK['es'];
@@ -79,8 +82,8 @@ $rk_js = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_H
   subjects: <?= json_encode($rk_subs, $rk_js) ?>, grades: <?= json_encode($RK_GR, $rk_js) ?>,
   fields: <?= json_encode(field_menu($lang), $rk_js) ?>, fieldL: <?= json_encode($rk_fu[0], $rk_js) ?>,
   allFields: <?= json_encode($rk_fu[1], $rk_js) ?>, fieldN: <?= json_encode($rk_fu[2], $rk_js) ?> };</script>
-<script src="https://www.eigo-duke.com/common/js/mq-geo.js?v=20261127a"></script>
-<script src="https://www.eigo-duke.com/common/js/mq-rank.js?v=20261127zb"></script>
+<script src="https://www.eigo-duke.com/common/js/mq-geo.js?v=20261129a"></script>
+<script src="https://www.eigo-duke.com/common/js/mq-rank.js?v=20261129a"></script>
 <?php site_footer($lang === 'es-MX' ? 'es' : $lang, false); ?>
 </body>
 </html>

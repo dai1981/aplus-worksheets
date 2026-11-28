@@ -719,7 +719,7 @@
   // the area chosen on this device (shared with Quiz together's waiting screen)
   function myRg(cc) { var a = rd("mq:area", null); return a && a.cc === cc && a.rg ? a.rg : ""; }
   // names of countries and areas: one shared list on eigo-duke.com (loaded only when a set is finished)
-  var GEO_SRC = "https://www.eigo-duke.com/common/js/mq-geo.js?v=20261127b", geoWait = null;
+  var GEO_SRC = "https://www.eigo-duke.com/common/js/mq-geo.js?v=20261129a", geoWait = null;
   function geo(cb) {
     if (window.MQ_GEO) return cb(window.MQ_GEO);
     if (geoWait) return geoWait.push(cb);
@@ -731,7 +731,7 @@
   }
   function geoLi() {
     var l = (document.documentElement.lang || "en").toLowerCase();
-    return /^zh-(cn|hans)/.test(l) ? 9 : /^zh/.test(l) ? 2 : /^ko/.test(l) ? 8 : /^id/.test(l) ? 10 : /^tr/.test(l) ? 11 : /^sv/.test(l) ? 12
+    return /^zh-(cn|hans)/.test(l) ? 9 : /^zh/.test(l) ? 2 : /^ko/.test(l) ? 8 : /^id/.test(l) ? 10 : /^tr/.test(l) ? 11 : /^sv/.test(l) ? 12 : /^vi/.test(l) ? 13
          : /^de/.test(l) ? 3 : /^fr/.test(l) ? 4 : /^it/.test(l) ? 5 : /^es/.test(l) ? 6 : /^pt/.test(l) ? 7 : /^ja/.test(l) ? 0 : 1;
   }
   function esc(x) { return String(x).replace(/[&<>"']/g, function (m) { return "&#" + m.charCodeAt(0) + ";"; }); }
