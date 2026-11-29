@@ -779,6 +779,12 @@ function topic_defs_science_vn() {
     );
 }
 
+/* Schweiz: dieselben Einheiten wie Deutschland (ss statt ß) */
+function topic_defs_science_ch() {
+    $d = topic_defs_science_de();
+    foreach ($d as $k => $v) { foreach (array('name', 'blurb') as $f) if (isset($v[$f])) $d[$k][$f] = str_replace(array('ß', 'Klasse 1–4', 'Klasse 5'), array('ss', '1.–6. Klasse', '7. Klasse'), $v[$f]); }
+    return $d;
+}
 function topic_defs_science_de() {
     return array(
         'matter' => array('name' => 'Stoffe und ihre Eigenschaften', 'in' => '/^(alkohole-und-carbonsaeuren|aromaten-und-farbstoffe|atombau-und-periodensystem|batterien-akkus-und-elektrolyse|chemische-reaktionen|chemisches-gleichgewicht|dichte-und-masse|feuer-und-brandschutz|funktionelle-gruppen-und-isomerie|gemische-und-trennverfahren|kohlenwasserstoffe|kunststoffe|kunststoffe-und-polymerisation|metalle-und-redoxreaktionen|molekuele-und-elektronenpaarbindung|molekuelstruktur-und-zwischenmolekulare-kraefte|naturstoffe-kohlenhydrate-fette-und-proteine|neutralisation-und-stoffmenge|organische-reaktionsmechanismen|reaktionsgeschwindigkeit|redoxreaktionen-und-elektrochemie|saeure-base-gleichgewichte-und-ph-wert|saeuren-und-laugen|salze-und-ionenbindung|stoffe-und-ihre-eigenschaften|teilchenmodell-und-aggregatzustaende|titration-und-puffer|verbrennung-und-sauerstoff|wasser-eis-und-dampf)$/', 'out' => '/^$/',
@@ -958,6 +964,7 @@ function topic_defs_vn() {
 
 function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
+    if ($subject === 'science' && $country === 'ch') return topic_defs_science_ch();
     if ($subject === 'science' && $country === 'fr') return topic_defs_science_fr();
     if ($subject === 'science' && ($country === 'es' || $country === 'mx')) return topic_defs_science_es();
     if ($subject === 'science' && $country === 'it') return topic_defs_science_it();

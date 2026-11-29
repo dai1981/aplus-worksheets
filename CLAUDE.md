@@ -2645,6 +2645,14 @@ standard_code は TEKS のコード（「4.12B」「B.5A, B.12A」「ESS.8A」�
 Kindergarten 7・Grade 1 8・Grade 2 14・Grade 3 14・Grade 4 16・Grade 5 13・Grade 6 14・Grade 7 16・Grade 8 12・Biology 18・Chemistry 12・Physics 15・Earth Systems Science 13（172 単元）✓
 US-TX / Science は Kindergarten〜高校 4 科目まで完了。TEKS にあって US の単元がない内容（6.6C 金属・非金属、6.9B 潮汐、7.7 速さと距離–時間グラフ、7.14 分類、8.9 星と銀河、化学の気体・溶液・酸と塩基など）は自前の単元で足すとよい。IPC・Astronomy は必要なら後で
 
+CH / Naturwissenschaften（Lehrplan 21：1.–6. Klasse は NMG Natur, Mensch, Gesellschaft（NMG.1〜NMG.5）、7.–9. Klasse は NT Natur und Technik（NT.2〜NT.9）。Gymnasium 1.–4. Klasse は Biologie・Chemie・Physik（Rahmenlehrplan Gymnasiale Maturitätsschulen, EDK 2024）。1 つの学年ページに科目が並ぶ）— country `ch`、subject `science`（name「Naturwissenschaften」）、grade は数学と同じ（klasse-1〜9・gymnasium-1〜4。Kindergarten はなし）、A4。
+生成は `python3 tools/ch_sci.py [学年 [番号…]]`（seed は 140000 + 1000 × n + 番号、n は klasse-N が N、gymnasium-N が 9 + N）。各単元は DE の理科（de_sci の単元：1.–6. Klasse ← DE Klasse 1–6、7.–9. ← 7–9、Gymnasium 1.–4. ← DE 10–13）を新しい seed で作り、ch_common.ch_text でスイス式（ss、小数点、1’000、×（Gymnasium は ·）、スイスの名前、Velo など）にする。
+SUB で Deutschland → Schweiz・DWD → MeteoSchweiz・Abitur → Matura など、PATCH で単元の表・正誤の文・FAQ を直す（クロージャの T・TFt・TFf を書き換える）：Abfalltrennung（Altpapier-・PET-・Kehricht-・Grüngutsammlung、Glassammelstelle）、Notruf（Feuerwehr 118・Polizei 117）、Energiestrategie 2050・Kernkraftwerke（Beznau・Gösgen・Leibstadt、Mühleberg 2019 abgeschaltet）。LEAKS（Deutschland・deutsch・Bundesland・Nordsee・Pfand・€・ß・KMK など）が残ると止まる。
+standard_code は「NMG.1, NMG.4」「NT.5」（Kompetenzbereich）、Gymnasium は「RLP Physik (Gymnasiale Maturitätsschulen)」、standard_text は DE の要約＋「(Zusammenfassung; Lehrplan 21, Fachbereich Natur und Technik, NT.5 Mechanische und elektrische Phänomene untersuchen)」、domain は Kompetenzbereich の短い名前（Körper und Gesundheit／Tiere, Pflanzen und Lebensräume／Stoffe, Energie und Bewegungen／Phänomene der Natur／Technik、NT は Stoffe／Chemische Reaktionen／Energie／Mechanik und Elektrizität／Sinne und Signale／Körperfunktionen／Fortpflanzung und Entwicklung／Ökosysteme）、Gymnasium は科目名。
+standard_url は NMG が ag.lehrplan.ch の Fachbereich NMG の PDF、NT が lehrplan21.ch、Gymnasium が ch_common.STD_URL_GYM。seo_title は「Druck und Auftrieb – Natur und Technik 8. Klasse: Arbeitsblätter mit Lösungen」。core.php の subject_standard()・grade_standard() に ch/science、トピックは topics.php の topic_defs_science_ch()（topic_defs_science_de の ß → ss）
+1.–6. Klasse 41・7.–9. Klasse 34・Gymnasium 1.–4. Klasse 47（122 単元）✓
+CH / Naturwissenschaften は 1. Klasse〜Gymnasium 4. Klasse まで完了。Kindergarten（NMG）・フランス語圏（PER）・イタリア語圏は必要なら後で
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ
