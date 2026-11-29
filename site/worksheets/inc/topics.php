@@ -956,7 +956,7 @@ function topic_defs_th() {
             'in' => '/chart|graph|table|statistic|probabil|data/', 'out' => '/linear|quadratic|function/',
             'blurb' => 'การอ่านและเขียนแผนภูมิรูปภาพ แผนภูมิแท่ง ตาราง แผนภูมิรูปวงกลม กราฟเส้น การนำเสนอข้อมูล และความน่าจะเป็น'),
         'algebra' => array('name' => 'พีชคณิต สมการ และอสมการ',
-            'in' => '/algebra|equation|inequalit|polynom|expression|factor(ing|is)|pattern/', 'out' => '/^$/',
+            'in' => '/algebra|equation|inequalit|polynom|expression|factor(ing|is)|pattern|linear-relation|function/', 'out' => '/^$/',
             'blurb' => 'แบบรูป นิพจน์ สมการเชิงเส้นตัวแปรเดียว อสมการ พหุนาม การแยกตัวประกอบ และสมการกำลังสอง'),
         'integers' => array('name' => 'จำนวนเต็ม เลขยกกำลัง และจำนวนจริง',
             'in' => '/integer|exponent|power|real-number|square-root|rational-number/', 'out' => '/^$/',
