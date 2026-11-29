@@ -192,6 +192,16 @@ def lesson(think, examples, mist, extra=""):
 
 plain_text = D.plain_text
 GRADE_NAME = {"groep-%d" % g: "Groep %d" % g for g in range(1, 9)}
+GRADE_NAME.update({"groep-1-2": "Groep 1–2", "klas-1": "Klas 1", "klas-2": "Klas 2", "klas-3": "Klas 3"})
+STD_URL_VO = "https://slo.nl/publish/pages/22237/definitieve-conceptkerndoelen-rekenen-wiskunde-toelichtingsdocument_1.pdf"
+DOMAIN_VO = {
+    "G": "Getallen en grootheden",
+    "A": "Algebra en vergelijkingen",
+    "V": "Verhoudingen",
+    "M": "Vorm en ruimte",
+    "B": "Patronen en verbanden",
+    "D": "Data en kans",
+}
 
 
 def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, key_sub,
@@ -207,14 +217,21 @@ def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, 
             allq.add(k)
     balance(sets, rnd)
     gname = GRADE_NAME[grade]
-    seo_title = "%s %s: rekenwerkbladen met antwoorden" % (short_title, gname.lower())
-    code = "Kerndoelen rekenen-wiskunde · %s" % DOMAIN[dom]
-    tail = " (samenvatting van de kerndoelen rekenen-wiskunde voor het primair onderwijs, SLO, %s)" % gname.lower()
+    vo = grade.startswith("klas-")
+    dmap = DOMAIN_VO if vo else DOMAIN
+    if vo:
+        seo_title = "%s %s: wiskundewerkbladen met antwoorden" % (short_title, gname.lower())
+        code = "Kerndoelen rekenen-wiskunde onderbouw vo · %s" % dmap[dom]
+        tail = " (samenvatting van de conceptkerndoelen rekenen-wiskunde voor de onderbouw van het voortgezet onderwijs, SLO, %s)" % gname.lower()
+    else:
+        seo_title = "%s %s: rekenwerkbladen met antwoorden" % (short_title, gname.lower())
+        code = "Kerndoelen rekenen-wiskunde · %s" % dmap[dom]
+        tail = " (samenvatting van de kerndoelen rekenen-wiskunde voor het primair onderwijs, SLO, %s)" % gname.lower()
     title, seo_title, short_title, meta_desc, key_big, key_sub = map(plain_text, (title, seo_title, short_title, meta_desc, key_big, key_sub))
     assert len(title) <= 70 and len(key_big) <= 40 and len(key_sub) <= 70, (slug, title, key_big, key_sub)
     write_unit("nl", "rekenen", grade, {
         "slug": slug, "title": title, "seo_title": seo_title, "short_title": short_title,
-        "domain": DOMAIN[dom], "standard_code": code, "standard_url": STD_URL,
+        "domain": dmap[dom], "standard_code": code, "standard_url": STD_URL_VO if vo else STD_URL,
         "standard_text": std_text + tail,
         "meta_desc": meta_desc, "key_big": key_big, "key_sub": key_sub,
         "body_html": body_html, "faq": faq, "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,

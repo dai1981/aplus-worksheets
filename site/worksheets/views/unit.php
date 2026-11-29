@@ -154,6 +154,12 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'se' && preg_match('/^(biologi|fysik|kemi)-(1|1b|2)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = $gm[2] === '2' ? '17-19' : '16-18';   // Sverige, gymnasieskolan: nivå 1 usually in year 1–2, nivå 2 in year 2–3
     $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');
+} elseif ($country['code'] === 'nl' && $grade['slug'] === 'groep-1-2') {
+    $lr['typicalAgeRange'] = '4-6';   // Nederland: kleuters
+    $lr['educationalLevel'] = array($grade['name'], 'Kleuters (groep 1–2)', 'Basisschool (primair onderwijs)');
+} elseif (preg_match('/^klas-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nl') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 11) . '-' . ((int)$gm[1] + 12);   // Nederland: klas 1 (brugklas) = age 12-13
+    $lr['educationalLevel'] = array($grade['name'], 'Voortgezet onderwijs, onderbouw');
 } elseif (preg_match('/^groep-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nl') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 3) . '-' . ((int)$gm[1] + 4);   // Nederland: groep 3 = age 6-7
     $lr['educationalLevel'] = array($grade['name'], 'Basisschool (primair onderwijs)');

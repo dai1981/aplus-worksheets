@@ -10,6 +10,11 @@ import nl_rek as A
 import nl_rek2 as B
 import nl_rek3 as C
 import nl_common as N
+import nl_k as KL
+import nl_voc as VC
+import nl_vo1 as V1
+import nl_vo2 as V2
+import nl_vo3 as V3
 
 GRADES = {
     3: [A.getallen, A.optellen, C.geld, C.tijd, C.meten, C.vormen],
@@ -21,9 +26,29 @@ GRADES = {
 }
 
 
+GRADES[0] = [KL.tellen, KL.tot20, KL.vergelijken, KL.rang, KL.splitsen, KL.erbij, KL.verdelen, KL.vormen, KL.posities,
+             KL.meten, KL.patronen, KL.sorteren, KL.dag]
+GKEY = {0: "groep-1-2", 9: "klas-1", 10: "klas-2", 11: "klas-3"}
+GRADES[9] = V1.UNITS
+GRADES[10] = V2.UNITS
+GRADES[11] = V3.UNITS
+MODS = [A, B, C, KL, VC]
+
+
+def gkey(g):
+    return GKEY.get(g, "groep-%d" % g)
+
+
+def gnum(a):
+    for k, v in GKEY.items():
+        if a == v:
+            return k
+    return int(a.replace("groep-", ""))
+
+
 def build(g, i):
     rnd = random.Random(30000 + 100 * g + i)
-    for m in (A, B, C):
+    for m in MODS:
         m.setup(rnd)
     d = GRADES[g][i - 1](g)
     seen = set()
@@ -35,12 +60,12 @@ def build(g, i):
             raise AssertionError("%s / %s / %s: %s" % (d["slug"], t, [getattr(m, "__name__", "?") for m, _ in parts], e))
     body = N.lesson(d["think"], [N.example(q, s, a) for q, s, a in d["ex"]], d["mist"])
     faq = [{"q": q, "a": a} for q, a in d["faq"]]
-    N.make_unit(rnd, d["slug"], d["dom"], d["std"], d["title"], d["short"], d["meta"], d["kb"], d["ks"], body, faq, sets, i, "groep-%d" % g)
+    N.make_unit(rnd, d["slug"], d["dom"], d["std"], d["title"], d["short"], d["meta"], d["kb"], d["ks"], body, faq, sets, i, gkey(g))
     return d["slug"]
 
 
 if __name__ == "__main__":
-    g = int(sys.argv[1])
+    g = gnum(sys.argv[1])
     want = sys.argv[2:]
     for i in range(1, len(GRADES[g]) + 1):
         if want and str(i) not in want:

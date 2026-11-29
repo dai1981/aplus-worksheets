@@ -86,7 +86,7 @@ const MQ_TOPIC_FIELD = array(
     // measurement
     'money' => 'measurement', 'time' => 'measurement', 'measurement' => 'measurement', 'area-and-perimeter' => 'measurement', 'volume' => 'measurement',
     'groessen' => 'measurement', 'grandeurs-et-mesures' => 'measurement', 'misure' => 'measurement', 'grandezas-e-medidas' => 'measurement',
-    'magnitudes-y-medida' => 'measurement', 'pengukuran' => 'measurement', 'olcme' => 'measurement', 'matning' => 'measurement', 'do-luong' => 'measurement', 'meten-tijd-en-geld' => 'measurement',
+    'magnitudes-y-medida' => 'measurement', 'pengukuran' => 'measurement', 'olcme' => 'measurement', 'matning' => 'measurement', 'do-luong' => 'measurement', 'meten-tijd-en-geld' => 'measurement', 'verbanden-en-grafieken' => 'functions',
     // data, statistics and probability
     'data-and-graphs' => 'data', 'probability' => 'data', 'statistics' => 'data', 'data' => 'data', 'counting' => 'data',
     'probability-and-statistics' => 'data', 'counting-and-probability' => 'data', 'daten-und-zufall' => 'data', 'donnees' => 'data',

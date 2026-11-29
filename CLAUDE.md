@@ -2056,7 +2056,14 @@ Groep 5: getallen-tot-10000 cijferend-optellen-en-aftrekken tafels vermenigvuldi
 Groep 6: getallen-tot-100000 optellen-en-aftrekken-tot-100000 vermenigvuldigen delen breuken kommagetallen verhoudingen geld tijd maten-omrekenen omtrek-en-oppervlakte hoeken-en-figuren tabellen-en-grafieken schatten-en-afronden ✓
 Groep 7: getallen-tot-een-miljoen vermenigvuldigen staartdelen breuken kommagetallen procenten verhoudingen maten-omrekenen oppervlakte-en-inhoud tabellen-en-grafieken schatten-en-afronden ✓
 Groep 8: grote-getallen vermenigvuldigen breuken kommagetallen procenten verhoudingen maten-omrekenen oppervlakte-en-inhoud hoeken-en-figuren tabellen-en-grafieken negatieve-getallen ✓
-NL の次: groep 1–2（kleuters）、voortgezet onderwijs（brugklas〜vwo）。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
+NL / Rekenen / Groep 1–2（kleuters、4〜6 歳）— grade `groep-1-2`（name「Groep 1–2」、sort 1、unit.php で 4-6 歳）。`python3 tools/nl_run.py groep-1-2`（seed は 30000 + 番号）、単元は `tools/nl_k.py`（k_pics・f_common の絵に pic() でオランダ語の aria-label、DING で物の名前と het/de）
+tellen-tot-10 getallen-tot-20 meer-minder-evenveel eerste-tweede-derde splitsen-tot-10 erbij-en-eraf eerlijk-verdelen vormen-herkennen waar-is-het meten-en-vergelijken patronen sorteren-en-tellen de-dag-en-de-week ✓
+NL / Wiskunde / Klas 1–3（onderbouw vo、conceptkerndoelen rekenen-wiskunde、nl_common.STD_URL_VO・DOMAIN_VO（G・A・V・M・B・D）。subject は rekenen のまま、seo「… klas 2: wiskundewerkbladen met antwoorden」）— `python3 tools/nl_run.py klas-1`（seed は 30000 + 100 × (8 + klas) + 番号）、単元は `tools/nl_vo1.py`〜`nl_vo3.py` の UNITS、共通部品は `tools/nl_voc.py`（sn・sf・par・dd・wr・mq（足りない誤答を近い数で補う）・expr・lin・eq・kosy（de_k8）・rdriehoek（de_k9））
+Klas 1: rekenvolgorde rekenen-met-negatieve-getallen rekenen-met-breuken procenten verhoudingen-en-schaal assenstelsel formules-en-grafieken hoeken omtrek-en-oppervlakte inhoud-en-ruimtefiguren gemiddelde-mediaan-en-modus ✓
+Klas 2: machten-en-wortels letterrekenen lineaire-vergelijkingen lineaire-verbanden stelling-van-pythagoras cirkels kansen procentuele-verandering inhoud-van-prisma-en-cilinder evenredigheid ✓
+Klas 3: wetenschappelijke-notatie merkwaardige-producten ontbinden-in-factoren kwadratische-vergelijkingen parabolen stelsels-van-vergelijkingen ongelijkheden sinus-cosinus-en-tangens gelijkvormigheid exponentiele-groei kwartielen-en-boxplots ✓
+トピック（topic_defs_nl）に algebra・verbanden-en-grafieken（fields.php で functions）を足し、tabellen-en-grafieken の名前を「Data, statistiek en kans」に
+NL の次: bovenbouw havo/vwo（wiskunde A/B、biologie・natuurkunde・scheikunde）。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
@@ -2709,6 +2716,12 @@ domain は L Planten en dieren／M Mens en gezondheid／S Materialen en verschij
 Groep 3: planten dieren-en-hun-jongen seizoenen-en-weer ✓／Groep 4: lichaam-en-zintuigen materialen magneten ✓／Groep 5: water-ijs-en-waterdamp licht-en-schaduw dieren-in-nederland eenvoudige-machines ✓
 Groep 6: voedselketens geluid elektriciteit-en-stroomkringen aarde-zon-en-maan ✓／Groep 7: het-menselijk-lichaam krachten-en-beweging energie-en-duurzaamheid het-zonnestelsel water-in-nederland ✓
 Groep 8: voortplanting-en-erfelijkheid stoffen-en-mengsels klimaat-en-milieu techniek-en-uitvindingen fossielen-en-evolutie ✓
+Groep 1–2（nl_s0.py）: dieren-om-ons-heen mijn-lichaam het-weer-en-wat-je-aantrekt drijven-zinken-en-magneten ✓
+Klas 1–3（onderbouw vo、conceptkerndoelen mens en natuur、nl_sci.STD_URL_VO、domain は Biologie／Natuurkunde／Scheikunde（DOM の BI・NK・SK）、単元は `tools/nl_s9.py` の K1〜K3、calc は c_dichtheid・c_snelheid・c_kracht・c_elektro・c_energie・c_temp・c_atoom・c_massa・c_erf）。core.php の grade_standard() で klas の基準名
+Klas 1: cellen-en-de-microscoop ordenen-van-organismen ecosystemen-en-voedselwebben faseovergangen-en-temperatuur massa-volume-en-dichtheid licht-en-spiegels ✓
+Klas 2: voeding-en-vertering bloedsomloop-en-ademhaling zintuigen-en-zenuwstelsel krachten-en-beweging elektrische-schakelingen geluid-en-trillingen ✓
+Klas 3: erfelijkheid-en-dna evolutie atomen-en-moleculen chemische-reacties energie-en-vermogen snelheid-en-beweging ✓
+理科のトピックに waves-and-light（Licht en geluid）を足した（geluid・licht-en-schaduw は energy から移した）
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 

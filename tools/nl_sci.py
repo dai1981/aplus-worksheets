@@ -17,7 +17,12 @@ UPDATED = "2026-11-29"
 STD_URL = nl_common.STD_URL
 GRADES = {"groep-%d" % n: n for n in range(3, 9)}
 MODULE = {"groep-%d" % n: ("nl_s3" if n <= 5 else "nl_s6") for n in range(3, 9)}
-DOM = {"L": "Planten en dieren", "M": "Mens en gezondheid", "S": "Materialen en verschijnselen", "A": "Aarde en heelal", "T": "Techniek"}
+GRADES.update({"groep-1-2": 0, "klas-1": 9, "klas-2": 10, "klas-3": 11})
+MODULE.update({"groep-1-2": "nl_s0", "klas-1": "nl_s9", "klas-2": "nl_s9", "klas-3": "nl_s9"})
+GNAME = {0: "groep 1–2", 9: "klas 1", 10: "klas 2", 11: "klas 3"}
+STD_URL_VO = "https://www.slo.nl/publish/pages/22311/toelichtingsdocument-conceptkerndoelen-mens-natuur.pdf"
+DOM = {"L": "Planten en dieren", "M": "Mens en gezondheid", "S": "Materialen en verschijnselen", "A": "Aarde en heelal", "T": "Techniek",
+       "BI": "Biologie", "NK": "Natuurkunde", "SK": "Scheikunde"}
 TOPICS = {"matter", "forces-and-motion", "energy", "waves-and-light", "living-things-and-ecosystems", "earth-and-space", "earths-systems", "working-scientifically", "engineering-design"}
 BAD = re.compile(r"[぀-ヿ㐀-鿿豈-﫿가-힯]|\b(the|and)\b")
 
@@ -271,12 +276,24 @@ def build(grade, u, sort):
     lim = (50, 45, 110) if n <= 4 else (60, 60, 150)
     assert len(u["title"]) <= lim[0] and len(u["kb"]) <= lim[1] and len(u["ks"]) <= lim[2], (u["slug"], len(u["title"]), len(u["kb"]), len(u["ks"]))
     dom = DOM[u["dom"]]
+    gn = GNAME.get(n, "groep %d" % n)
+    vo = n >= 9
+    if vo:
+        seo = "%s – %s %s: werkbladen met antwoorden" % (u["short"], dom.lower(), gn)
+        code = "Kerndoelen mens en natuur onderbouw vo · %s" % dom
+        stext = u["std"] + " (samenvatting van de conceptkerndoelen mens en natuur voor de onderbouw van het voortgezet onderwijs, SLO, %s)" % gn
+        meta = "Gratis werkbladen %s %s: %s – %s. 100 oefenvragen met uitleg en een A4-werkblad met antwoorden." % (dom.lower(), gn, u["short"], u["what"])
+    else:
+        seo = "%s – natuur en techniek %s: werkbladen met antwoorden" % (u["short"], gn)
+        code = "Kerndoelen natuur en techniek · %s" % dom
+        stext = u["std"] + " (samenvatting van de kerndoelen natuur en techniek voor het primair onderwijs, SLO, %s)" % gn
+        meta = "Gratis werkbladen natuur en techniek %s: %s – %s. 100 oefenvragen met uitleg en een A4-werkblad met antwoorden." % (gn, u["short"], u["what"])
     write_unit("nl", "science", grade, {
-        "slug": u["slug"], "title": u["title"], "seo_title": "%s – natuur en techniek groep %d: werkbladen met antwoorden" % (u["short"], n),
-        "short_title": u["short"], "domain": dom, "standard_code": "Kerndoelen natuur en techniek · %s" % dom,
-        "standard_url": STD_URL,
-        "standard_text": u["std"] + " (samenvatting van de kerndoelen natuur en techniek voor het primair onderwijs, SLO, groep %d)" % n,
-        "meta_desc": "Gratis werkbladen natuur en techniek groep %d: %s – %s. 100 oefenvragen met uitleg en een A4-werkblad met antwoorden." % (n, u["short"], u["what"]),
+        "slug": u["slug"], "title": u["title"], "seo_title": seo,
+        "short_title": u["short"], "domain": dom, "standard_code": code,
+        "standard_url": STD_URL_VO if vo else STD_URL,
+        "standard_text": stext,
+        "meta_desc": meta,
         "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
         "faq": [{"q": q, "a": a} for q, a in u["faq"]], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,
     })
