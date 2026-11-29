@@ -2122,6 +2122,7 @@ TH / คณิตศาสตร์（หลักสูตรแกนกลา
 プレビュー画像は Noto Sans Thai + Noto Sans を合わせた NotoSansThaiUI（`python3 tools/build_thai_font.py`。タイ文字すべてを入れるので単元を足しても作り直さない）。GD は GSUB・GPOS を使わないので、preview.php の pv_thai() が声調記号を私用領域の形（.small・.narrow）に置き換える（pv_tt・pv_width が通す）。
 UI 文言は core.php の 'th'（T と J）、トピックは topics.php の `topic_defs_th()`（英語の slug の正規表現）、topic.php・topics.php に $th の文言、unit.php に年齢
 TH / คณิตศาสตร์ / ป.4: numbers-greater-than-100000 comparing-and-rounding addition-and-subtraction lines-rays-and-segments angles multiplication division mixed-operations bar-charts-and-tables fractions adding-and-subtracting-fractions time decimals adding-and-subtracting-decimals rectangles perimeter-and-area ✓
+TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fractions multiplying-and-dividing-fractions decimals multiplying-decimals dividing-decimals percentages parallel-lines quadrilaterals perimeter-and-area-of-quadrilaterals volume-and-capacity line-graphs length-and-weight ✓
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
