@@ -779,6 +779,26 @@ function topic_defs_science_vn() {
     );
 }
 
+/* Thailand science (หลักสูตรแกนกลางฯ 2560 วิทยาศาสตร์): topics list the unit slugs of th/science (tools/th_s*.py の tp) */
+function topic_defs_science_th() {
+    return array(
+        'matter' => array('name' => 'สารและสมบัติของสาร', 'in' => '/^(acids-bases-and-electrochemistry|atoms-and-periodic-table|changes-of-matter|chemical-bonding|chemical-reactions|gases-and-reaction-rates|materials-and-states-of-matter|materials-around-us|moles-and-stoichiometry|organic-chemistry-and-polymers|properties-of-materials|pure-substances-and-solutions|separating-mixtures|separation-techniques)$/', 'out' => '/^$/',
+            'blurb' => 'วัสดุรอบตัว สถานะของสาร สารบริสุทธิ์และสารละลาย การแยกสาร การเปลี่ยนแปลงของสาร อะตอมและตารางธาตุ พันธะเคมี โมล แก๊ส กรด-เบส และเคมีอินทรีย์'),
+        'forces-and-motion' => array('name' => 'แรงและการเคลื่อนที่', 'in' => '/^(forces-and-magnets|forces-friction-and-sound|forces-work-and-energy|motion-and-newtons-laws|work-energy-momentum-and-waves)$/', 'out' => '/^$/',
+            'blurb' => 'แรงและแม่เหล็ก แรงเสียดทาน งานและพลังงาน กฎการเคลื่อนที่ของนิวตัน โมเมนตัม และคลื่น'),
+        'energy' => array('name' => 'พลังงาน ความร้อน และไฟฟ้า', 'in' => '/^(electrical-energy|electricity|electricity-and-circuits|electricity-magnetism-and-modern-physics|heat-energy)$/', 'out' => '/^$/',
+            'blurb' => 'พลังงานไฟฟ้า วงจรไฟฟ้า ความร้อน ไฟฟ้าและแม่เหล็ก และฟิสิกส์อะตอม'),
+        'waves-and-light' => array('name' => 'แสง เสียง และคลื่น', 'in' => '/^(light-and-materials|light-and-seeing|waves-and-light)$/', 'out' => '/^$/',
+            'blurb' => 'แสงและการมองเห็น แสงกับวัตถุ คลื่นกล เสียง และคลื่นแม่เหล็กไฟฟ้า'),
+        'living-things-and-ecosystems' => array('name' => 'สิ่งมีชีวิตและระบบนิเวศ', 'in' => '/^(adaptations-and-food-chains|animal-life-cycles|cells|chemistry-of-life-and-cells|ecosystems|flowering-plants-and-classifying-living-things|genetics|genetics-and-evolution|human-body-systems|human-systems-and-immunity|needs-of-animals-and-humans|nutrients-and-digestion|parts-of-our-bodies|plant-biology|plant-life-processes|plant-needs-and-life-cycle|plants-and-animals-around-us|vertebrates)$/', 'out' => '/^$/',
+            'blurb' => 'พืชและสัตว์ ร่างกายมนุษย์ เซลล์ ระบบในร่างกาย พันธุกรรม วิวัฒนาการ และระบบนิเวศ'),
+        'earth-and-space' => array('name' => 'โลกและอวกาศ', 'in' => '/^(earth-sun-moon-and-space|eclipses-rocks-and-weather|moon-and-solar-system|stars-galaxies-and-the-universe|sun-day-night-and-air|the-sky-and-rocks)$/', 'out' => '/^$/',
+            'blurb' => 'ท้องฟ้า ดวงอาทิตย์ ดวงจันทร์ ระบบสุริยะ ปรากฏการณ์ทางดาราศาสตร์ ดาวฤกษ์ และเอกภพ'),
+        'earths-systems' => array('name' => 'โลกและการเปลี่ยนแปลง', 'in' => '/^(atmosphere-and-oceans|atmosphere-and-weather|earth-resources|earth-structure-and-plate-tectonics|soil|stars-and-the-water-cycle)$/', 'out' => '/^$/',
+            'blurb' => 'ดิน หิน ทรัพยากรธรณี วัฏจักรน้ำ ลมฟ้าอากาศ โครงสร้างโลก แผ่นธรณี บรรยากาศ และมหาสมุทร'),
+    );
+}
+
 /* Türkiye science (Maarif Modeli: Fen Bilimleri, Fizik, Kimya, Biyoloji): topics list the unit slugs of tr/science (tools/tr_f*.py, tr_l*.py の tp) */
 function topic_defs_science_tr() {
     return array(
@@ -1135,6 +1155,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'id') return topic_defs_science_id();
     if ($subject === 'science' && $country === 'vn') return topic_defs_science_vn();
     if ($subject === 'science' && $country === 'tr') return topic_defs_science_tr();
+    if ($subject === 'science' && $country === 'th') return topic_defs_science_th();
     if ($subject === 'science' && $country === 'kr') return topic_defs_science_kr();
     if ($subject === 'science' && $country === 'cn') return topic_defs_science_cn();
     if ($subject === 'science' && $country === 'tw') return topic_defs_science_tw();

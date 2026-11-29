@@ -2131,7 +2131,7 @@ TH / คณิตศาสตร์ / ม.4（พื้นฐาน＋เพิ�
 TH / คณิตศาสตร์ / ม.5（`tools/th_m5.py`）: exponents-and-radicals logarithms trigonometric-functions trigonometric-identities law-of-sines-and-cosines vectors complex-numbers sequences-and-series interest-and-time-value-of-money ✓
 TH / คณิตศาสตร์ / ม.6（`tools/th_m6.py`。การแจกแจงปกติは問題に z の表）: counting-principles permutations-and-combinations probability statistics-measures normal-distribution limits-and-continuity derivatives integrals ✓
 ม.2〜ม.6 の maker は `k = kk(n)` で種類を選ぶ。セットの題に合わせて `K(maker, 0, 2)` で種類を絞る（th_m.K）。文字列の set を回して選択肢を作らない（sorted() する）
-トピック（topic_defs_th）に functions（ฟังก์ชันและกราฟ）・trigonometry（ตรีโกณมิติ）・calculus（แคลคูลัสเบื้องต้น）を足した。TH / คณิตศาสตร์ は ป.1〜ม.6 まで完了。次はタイの理科（วิทยาศาสตร์）
+トピック（topic_defs_th）に functions（ฟังก์ชันและกราฟ）・trigonometry（ตรีโกณมิติ）・calculus（แคลคูลัสเบื้องต้น）を足した。TH / คณิตศาสตร์ は ป.1〜ม.6 まで完了
 TH / คณิตศาสตร์ / ป.4: numbers-greater-than-100000 comparing-and-rounding addition-and-subtraction lines-rays-and-segments angles multiplication division mixed-operations bar-charts-and-tables fractions adding-and-subtracting-fractions time decimals adding-and-subtracting-decimals rectangles perimeter-and-area ✓
 TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fractions multiplying-and-dividing-fractions decimals multiplying-decimals dividing-decimals percentages parallel-lines quadrilaterals perimeter-and-area-of-quadrilaterals volume-and-capacity line-graphs length-and-weight ✓
 TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
@@ -2815,6 +2815,17 @@ Liceum 2: metabolizm-enzymy-i-oddychanie dna-kod-genetyczny-i-podzialy-komorki m
 Liceum 3: genetyka-klasyczna-i-dziedziczenie ekologia-ewolucja-i-ochrona-przyrody weglowodory pochodne-weglowodorow-i-zwiazki-w-zywnosci prad-elektryczny-i-magnetyzm fale-swiatlo-i-fizyka-jadrowa rolnictwo-przemysl-i-uslugi srodowisko-i-gospodarka-polski ✓
 表の値が重なる組（同じ答えが 2 つの行に当てはまる）は match=False にするか表をグループに替える。逆向きの問題は「Do czego odnosi się opis: {v}?」「Która nazwa pasuje do opisu: {v}?」のように性・数で崩れない形にする
 PL / Przyroda は klasy 1–8 と liceum 1–3 まで完了（70 単元）。liceum klasa 4 は zakres rozszerzony だけなので作っていない。mq-geo.js と MQ_GEO（このリポジトリの外）に pl（16 województw）がない
+
+TH / วิทยาศาสตร์（หลักสูตรแกนกลางฯ 2551 ฉบับปรับปรุง 2560 กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี。ป.1–ม.3 は วิทยาศาสตร์、ม.4–6 は ชีววิทยา・เคมี・ฟิสิกส์・โลก ดาราศาสตร์ และอวกาศ（1 つの学年ページに 4 科目、domain が科目名）。単元は สสวท. の教科書の順）— country `th`、subject `science`（name「วิทยาศาสตร์」）、grade は数学と同じ prathom-N・matthayom-N、A4。
+生成は `python3 tools/th_sci.py 学年 [slug|番号…]`（seed は 94000 + 100 × n + sort、n は ป.N が N、ม.N が 6 + N）、単元は `tools/th_s1.py`（ป.1–3）・`th_s4.py`（ป.4–6）・`th_s7.py`（ม.1–3）・`th_s10.py`（ม.4–6）の UNITS(grade)。問題はすべて自前のタイ語。
+th_sci.H は vn_sci.H と同じ形（「ข้อใดจับคู่ถูกต้อง」「ข้อใดเป็น{g}」「ข้อความใดถูกต้องเกี่ยวกับ…」）。正誤の文は「.」で終えない、二重の空白を書かない（タイ語の区切りは 1 つの空白かカンマ）。大文字小文字だけ違う選択肢（TT と tt）は作らない（言葉で書く）。グループは 2 つ以上 × 5〜7 項目、表の値は互いに排他的に（同じ値が 2 行にあると問題が減る）。
+数は 1,000 区切り（th_common.commas）。物理は g = 10 m/s²、気体は STP 22.4 dm³。domain は ป.–ม.3 が L สิ่งมีชีวิต／P สารและพลังงาน（แรง）／E โลกและอวกาศ、ม.4–6 が B ชีววิทยา／C เคมี／F ฟิสิกส์／O โลก ดาราศาสตร์ และอวกาศ。standard_code は「ป.4 · วิทยาศาสตร์ · …」「ม.5 · เคมี」、seo は「… วิทยาศาสตร์ ป.4 – แบบฝึกหัดพร้อมเฉลย」。容量の確認は scratchpad の ths/cap.py
+トピックは topics.php の topic_defs_science_th()（単元 slug を ^(…)$ で列挙、タイ語の name）。core.php の subject_standard() に th/science
+ป.1: materials-around-us parts-of-our-bodies plants-and-animals-around-us the-sky-and-rocks ✓／ป.2: animal-life-cycles light-and-seeing plant-needs-and-life-cycle properties-of-materials soil ✓／ป.3: electrical-energy forces-and-magnets needs-of-animals-and-humans sun-day-night-and-air ✓
+ป.4: flowering-plants-and-classifying-living-things light-and-materials materials-and-states-of-matter moon-and-solar-system vertebrates ✓／ป.5: adaptations-and-food-chains changes-of-matter forces-friction-and-sound stars-and-the-water-cycle ✓／ป.6: eclipses-rocks-and-weather electricity-and-circuits nutrients-and-digestion separating-mixtures ✓
+ม.1: cells plant-life-processes pure-substances-and-solutions heat-energy atmosphere-and-weather ✓／ม.2: human-body-systems separation-techniques forces-work-and-energy earth-resources ✓／ม.3: genetics ecosystems chemical-reactions electricity waves-and-light earth-sun-moon-and-space ✓
+ม.4: chemistry-of-life-and-cells atoms-and-periodic-table chemical-bonding motion-and-newtons-laws earth-structure-and-plate-tectonics ✓／ม.5: genetics-and-evolution plant-biology moles-and-stoichiometry gases-and-reaction-rates work-energy-momentum-and-waves atmosphere-and-oceans ✓／ม.6: human-systems-and-immunity acids-bases-and-electrochemistry organic-chemistry-and-polymers electricity-magnetism-and-modern-physics stars-galaxies-and-the-universe ✓
+TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）。mq-geo.js と MQ_GEO（このリポジトリの外）に th（77 จังหวัด）がない
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
