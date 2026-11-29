@@ -2637,6 +2637,14 @@ VN / Khoa học / Lớp 11: dao-dong song truong-dien-va-tu-dien dong-dien-va-ma
 VN / Khoa học / Lớp 12: vat-li-nhiet khi-li-tuong tu-truong-va-cam-ung-dien-tu vat-li-hat-nhan-va-phong-xa ester-lipid-va-xa-phong carbohydrate hop-chat-chua-nitrogen polymer-va-vat-lieu pin-dien-va-dien-phan kim-loai-va-nguyen-to-chuyen-tiep di-truyen-phan-tu quy-luat-di-truyen di-truyen-quan-the-va-ung-dung co-che-tien-hoa-va-phat-sinh-su-song sinh-thai-hoc-quan-the quan-xa-he-sinh-thai-va-sinh-quyen ✓
 VN / Khoa học は lớp 1〜12 まで完了（139 単元）
 
+US-TX / Science（Texas Essential Knowledge and Skills for Science, 19 TAC Chapter 112。K–5 は §112.2〜112.7、6–8 は §112.26〜112.28（adopted 2021）、高校は Biology §112.42・Chemistry §112.43・Physics §112.45・Earth Systems Science §112.49）— country `us-tx`、subject `science`、grade は kindergarten・grade-1〜grade-8・biology・chemistry・physics・earth-systems-science（sort 9〜12、unit.php に年齢）、Letter。
+生成は `python3 tools/tx_sci.py [学年 [番号…]]`（seed は 89000 + 100 × n + sort、問題が足りないときは +7 ずつ 6 回まで）。単元は tx_sci.G（学年 → [(US の生成スクリプト, TEKS コード, domain)]、並び順が sort）。
+各単元は US NGSS の gen_us_science_* を別のプロセスで新しい seed と Texas の名前（tx_common.GIRLS・BOYS を ws_common に）で動かし、make を横取りして us-tx に書く（slug・title・本文・FAQ・問題は US と同じ形、meta は「Free Texas Grade 4 science worksheets … (TEKS 4.12B)」、seo_title の末尾に (TEKS)）。本文・問題に NGSS・Grade N・middle/high school が残ると止まる。
+standard_code は TEKS のコード（「4.12B」「B.5A, B.12A」「ESS.8A」）、standard_text は tx_sci.T の要約＋「(summary of the Texas Essential Knowledge and Skills for Science, Grade 4, 19 TAC §112.6)」、domain は K–8 が strand（Matter and Energy／Force, Motion, and Energy／Earth and Space／Organisms and Environments／Scientific and Engineering Practices）、高校は科目の分野。standard_url は TEA の ch112a・ch112b・ch112c の PDF。
+トピックは US と同じ slug なので topic_defs_science() のまま。core.php の subject_standard()・grade_standard() に us-tx/science。STAAR science は Grade 5・Grade 8・Biology
+Kindergarten 7・Grade 1 8・Grade 2 14・Grade 3 14・Grade 4 16・Grade 5 13・Grade 6 14・Grade 7 16・Grade 8 12・Biology 18・Chemistry 12・Physics 15・Earth Systems Science 13（172 単元）✓
+US-TX / Science は Kindergarten〜高校 4 科目まで完了。TEKS にあって US の単元がない内容（6.6C 金属・非金属、6.9B 潮汐、7.7 速さと距離–時間グラフ、7.14 分類、8.9 星と銀河、化学の気体・溶液・酸と塩基など）は自前の単元で足すとよい。IPC・Astronomy は必要なら後で
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ
