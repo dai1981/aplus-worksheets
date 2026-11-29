@@ -984,7 +984,48 @@ function topic_defs_vn() {
     );
 }
 
+function topic_defs_nl() {
+    return array(
+        'getallen' => array('name' => 'Getallen', 'in' => '/getallen|schatten-en-afronden/', 'out' => '/^$/',
+            'blurb' => 'Getallen lezen, schrijven, splitsen en ordenen, plaatswaarde, de getallenlijn, grote getallen, afronden en schatten en negatieve getallen.'),
+        'optellen-en-aftrekken' => array('name' => 'Optellen en aftrekken', 'in' => '/optellen/', 'out' => '/^$/',
+            'blurb' => 'Sommen over het tiental, rijgen en splitsen, handig rekenen met 9 en 99, cijferend optellen en aftrekken en verhaaltjessommen.'),
+        'vermenigvuldigen-en-delen' => array('name' => 'Vermenigvuldigen en delen', 'in' => '/^(tafels|vermenigvuldigen|delen|staartdelen)$/', 'out' => '/^$/',
+            'blurb' => 'De tafels, keersommen en deelsommen, delen met rest, keer 10 en 100, splitsen, cijferend vermenigvuldigen en staartdelen.'),
+        'breuken-kommagetallen-en-procenten' => array('name' => 'Breuken, kommagetallen en procenten', 'in' => '/^(breuken|kommagetallen|procenten)$/', 'out' => '/^$/',
+            'blurb' => 'Breuken als deel van een geheel, gelijkwaardige breuken, rekenen met breuken, kommagetallen tot duizendsten en procenten en korting.'),
+        'verhoudingen' => array('name' => 'Verhoudingen', 'in' => '/^verhoudingen$/', 'out' => '/^$/',
+            'blurb' => 'De verhoudingstabel, recepten, prijs per stuk, snelheid, aanbiedingen vergelijken en schaal op een kaart.'),
+        'meten-tijd-en-geld' => array('name' => 'Meten, tijd en geld', 'in' => '/^(geld|klokkijken|tijd|meten|maten-omrekenen|omtrek-en-oppervlakte|oppervlakte-en-inhoud)$/', 'out' => '/^$/',
+            'blurb' => 'Geld tellen en terug krijgen, klokkijken en tijdsduur, lengte, gewicht en inhoud, het metriek stelsel, omtrek, oppervlakte en inhoud.'),
+        'meetkunde' => array('name' => 'Meetkunde', 'in' => '/^(vormen-en-figuren|hoeken-en-figuren)$/', 'out' => '/^$/',
+            'blurb' => 'Vlakke en ruimtelijke figuren, hoeken van scherp tot gestrekt, de hoekensom van een driehoek en ruimtefiguren.'),
+        'tabellen-en-grafieken' => array('name' => 'Tabellen en grafieken', 'in' => '/^tabellen-en-grafieken$/', 'out' => '/^$/',
+            'blurb' => 'Staafdiagrammen en tabellen aflezen, vergelijken, verschil en totaal berekenen en het gemiddelde.'),
+    );
+}
+function topic_defs_science_nl() {
+    return array(
+        'living-things-and-ecosystems' => array('name' => 'Planten, dieren en het menselijk lichaam', 'in' => '/^(dieren-en-hun-jongen|dieren-in-nederland|fossielen-en-evolutie|het-menselijk-lichaam|lichaam-en-zintuigen|planten|voedselketens|voortplanting-en-erfelijkheid)$/', 'out' => '/^$/',
+            'blurb' => 'Planten, dieren en hun jongen, je lichaam en zintuigen, dieren in Nederland, voedselketens, organen, voortplanting en erfelijkheid, fossielen en evolutie.'),
+        'matter' => array('name' => 'Materialen en stoffen', 'in' => '/^(materialen|stoffen-en-mengsels|water-ijs-en-waterdamp)$/', 'out' => '/^$/',
+            'blurb' => 'Materialen en hun eigenschappen, drijven en zinken, water, ijs en waterdamp, mengsels scheiden en oplossen.'),
+        'forces-and-motion' => array('name' => 'Krachten, magneten en machines', 'in' => '/^(eenvoudige-machines|krachten-en-beweging|magneten)$/', 'out' => '/^$/',
+            'blurb' => 'Magneten, hefbomen, katrollen en tandwielen, zwaartekracht, wrijving en luchtweerstand.'),
+        'energy' => array('name' => 'Energie, licht en geluid', 'in' => '/^(elektriciteit-en-stroomkringen|energie-en-duurzaamheid|geluid|licht-en-schaduw)$/', 'out' => '/^$/',
+            'blurb' => 'Licht en schaduw, geluid en trillingen, stroomkringen, geleiders en isolatoren, energievormen en duurzame energie.'),
+        'earth-and-space' => array('name' => 'Aarde, weer en heelal', 'in' => '/^(aarde-zon-en-maan|het-zonnestelsel|seizoenen-en-weer)$/', 'out' => '/^$/',
+            'blurb' => 'Seizoenen en weer, dag en nacht, de schijngestalten van de maan en het zonnestelsel.'),
+        'earths-systems' => array('name' => 'Water, klimaat en milieu', 'in' => '/^(klimaat-en-milieu|seizoenen-en-weer|water-in-nederland)$/', 'out' => '/^$/',
+            'blurb' => 'De waterkringloop, dijken, polders en de Deltawerken, weer en klimaat, het broeikaseffect en afval scheiden.'),
+        'engineering-design' => array('name' => 'Techniek', 'in' => '/^(eenvoudige-machines|techniek-en-uitvindingen)$/', 'out' => '/^$/',
+            'blurb' => 'Eenvoudige machines, het ontwerpproces, sterke constructies en uitvindingen.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'science' && $country === 'nl') return topic_defs_science_nl();
+    if ($country === 'nl' && $subject !== 'science') return topic_defs_nl();
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
     if ($subject === 'science' && $country === 'ch') return topic_defs_science_ch();
     if ($subject === 'science' && $country === 'fr') return topic_defs_science_fr();
@@ -1299,6 +1340,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'id') return $first . ' sampai ' . $last;
     if ($units[0]['country'] === 'tr') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'se') return $first . '–' . $last;
+    if ($units[0]['country'] === 'nl') return mb_strtolower($first) . ' t/m ' . mb_strtolower($last);
     if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);
     return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch') ? $first . ' bis ' . $last : $first . ' to ' . $last;

@@ -34,12 +34,27 @@ $idn = $country['lang'] === 'id';
 $trk = $country['lang'] === 'tr';
 $sv = $country['lang'] === 'sv';
 $vi = $country['lang'] === 'vi';
+$nl = $country['lang'] === 'nl';
 $de = $country['lang'] === 'de';
 $fr = $country['lang'] === 'fr';
 $it = $country['lang'] === 'it';
 $pt = $country['lang'] === 'pt-BR';
 $es = strpos($country['lang'], 'es') === 0;
-if ($vi) {
+if ($nl) {
+    $faq = array(
+        array('q' => 'Welke werkbladen over ' . mb_strtolower($name) . ' staan op deze pagina?',
+              'a' => 'Er zijn ' . count($units) . ' onderwerpen voor ' . mb_strtolower($range) . ': '
+                   . implode(', ', array_slice($titles, 0, 6)) . (count($titles) > 6 ? ' en meer' : '') . '.'),
+        array('q' => 'In welke groep komt dit aan bod volgens de ' . $country['standard'] . '?',
+              'a' => 'Het thema begint in ' . mb_strtolower($first['grade_name']) . ' met ' . mb_strtolower($first['short_title'])
+                   . ($first['grade'] === $last['grade'] ? '.' : ' en loopt door tot ' . mb_strtolower($last['grade_name']) . ' met ' . mb_strtolower($last['short_title']) . '.')),
+        array('q' => 'Hoe gebruikt mijn kind de werkbladen?',
+              'a' => 'Kies een onderwerp voor de juiste groep, lees de korte uitleg en maak de 5 rondes van 20 vragen. '
+                   . 'Elk antwoord wordt meteen nagekeken. Wil je meer oefenen, print dan het werkblad op ' . $paper . '. De antwoorden staan op de laatste pagina.'),
+        array('q' => 'Zijn de werkbladen gratis?',
+              'a' => 'Ja. De uitleg, de online oefeningen en de werkbladen met antwoorden zijn gratis te gebruiken, thuis en op school. Inloggen is niet nodig.'),
+    );
+} elseif ($vi) {
     $faq = array(
         array('q' => 'Trang này có những phiếu bài tập ' . mb_strtolower($name) . ' nào?',
               'a' => 'Có ' . count($units) . ' bài ' . $range . ': '
@@ -211,10 +226,10 @@ if ($vi) {
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
-    'title' => $vi ? 'Phiếu bài tập ' . mb_strtolower($name) . ' ' . $range . ' có đáp án | ' . SITE_NAME : ($sv ? $name . ' – arbetsblad för ' . mb_strtolower($range) . ' med facit | ' . SITE_NAME : ($trk ? $name . ' Çalışma Kâğıtları ' . $range . ': Ücretsiz ve Cevap Anahtarlı | ' . SITE_NAME : ($idn ? 'Lembar Kerja ' . $name . ' ' . $range . ': Latihan Gratis dengan Kunci Jawaban | ' . SITE_NAME : ($ko ? $name . ' 학습지 | ' . $range . ' 무료 연습 (정답 포함) | ' . SITE_NAME : ($es ? $name . ': fichas ' . $range . ' gratis con soluciones | ' . SITE_NAME : ($pt ? $name . ': atividades ' . $range . ' grátis com gabarito | ' . SITE_NAME : ($it ? $name . ': schede ' . $range . ' gratis con soluzioni | ' . SITE_NAME : ($fr ? $name . ' : fiches ' . $range . ' gratuites avec corrigé | ' . SITE_NAME : ($de ? $name . ' Arbeitsblätter ' . $range . ': kostenlos üben mit Lösungen | ' . SITE_NAME
+    'title' => $nl ? $name . ' – werkbladen voor ' . mb_strtolower($range) . ' met antwoorden | ' . SITE_NAME : ($vi ? 'Phiếu bài tập ' . mb_strtolower($name) . ' ' . $range . ' có đáp án | ' . SITE_NAME : ($sv ? $name . ' – arbetsblad för ' . mb_strtolower($range) . ' med facit | ' . SITE_NAME : ($trk ? $name . ' Çalışma Kâğıtları ' . $range . ': Ücretsiz ve Cevap Anahtarlı | ' . SITE_NAME : ($idn ? 'Lembar Kerja ' . $name . ' ' . $range . ': Latihan Gratis dengan Kunci Jawaban | ' . SITE_NAME : ($ko ? $name . ' 학습지 | ' . $range . ' 무료 연습 (정답 포함) | ' . SITE_NAME : ($es ? $name . ': fichas ' . $range . ' gratis con soluciones | ' . SITE_NAME : ($pt ? $name . ': atividades ' . $range . ' grátis com gabarito | ' . SITE_NAME : ($it ? $name . ': schede ' . $range . ' gratis con soluzioni | ' . SITE_NAME : ($fr ? $name . ' : fiches ' . $range . ' gratuites avec corrigé | ' . SITE_NAME : ($de ? $name . ' Arbeitsblätter ' . $range . ': kostenlos üben mit Lösungen | ' . SITE_NAME
              : ($zh ? $name . zt('學習單｜') . $range . zt('免費練習（附解答）| ') . SITE_NAME
-                   : $name . ' Worksheets: Free ' . $range . ' ' . $subject['name'] . ' Practice with Answers | ' . SITE_NAME)))))))))),
-    'desc' => $vi ? 'Phiếu bài tập ' . mb_strtolower($name) . ' miễn phí ' . $range . ' theo ' . $country['standard'] . ': ' . count($units) . ' bài, mỗi bài có bài học, 100 câu luyện tập và đáp án để in.' : ($sv ? 'Gratis arbetsblad om ' . mb_strtolower($name) . ' för ' . mb_strtolower($range) . ' enligt ' . $country['standard'] . ': ' . count($units) . ' områden, alla med genomgång, 100 övningsuppgifter och facit att skriva ut.' : ($trk ? $country['standard'] . ' ile uyumlu ücretsiz ' . $name . ' çalışma kâğıtları, ' . $range . ': ' . count($units) . ' konu; her birinde konu anlatımı, 100 alıştırma sorusu ve yazdırılabilir cevap anahtarı.' : ($idn ? 'Lembar kerja ' . $name . ' gratis untuk ' . $range . ' sesuai ' . $country['standard'] . ': ' . count($units) . ' materi, masing-masing dengan penjelasan, 100 soal latihan, dan kunci jawaban siap cetak.' : ($ko ? $country['standard'] . '에 맞춘 무료 ' . $name . ' 학습지. ' . $range . ' ' . count($units) . '개 단원, 단원마다 개념 정리, 100문제, 인쇄용 정답이 있습니다.' : ($es ? 'Fichas gratis sobre «' . $name . '», ' . $range . ', según la ' . $country['standard'] . ': '
+                   : $name . ' Worksheets: Free ' . $range . ' ' . $subject['name'] . ' Practice with Answers | ' . SITE_NAME))))))))))),
+    'desc' => $nl ? 'Gratis werkbladen over ' . mb_strtolower($name) . ' voor ' . mb_strtolower($range) . ' volgens de ' . $country['standard'] . ': ' . count($units) . ' onderwerpen, elk met uitleg, 100 oefenvragen en antwoorden om te printen.' : ($vi ? 'Phiếu bài tập ' . mb_strtolower($name) . ' miễn phí ' . $range . ' theo ' . $country['standard'] . ': ' . count($units) . ' bài, mỗi bài có bài học, 100 câu luyện tập và đáp án để in.' : ($sv ? 'Gratis arbetsblad om ' . mb_strtolower($name) . ' för ' . mb_strtolower($range) . ' enligt ' . $country['standard'] . ': ' . count($units) . ' områden, alla med genomgång, 100 övningsuppgifter och facit att skriva ut.' : ($trk ? $country['standard'] . ' ile uyumlu ücretsiz ' . $name . ' çalışma kâğıtları, ' . $range . ': ' . count($units) . ' konu; her birinde konu anlatımı, 100 alıştırma sorusu ve yazdırılabilir cevap anahtarı.' : ($idn ? 'Lembar kerja ' . $name . ' gratis untuk ' . $range . ' sesuai ' . $country['standard'] . ': ' . count($units) . ' materi, masing-masing dengan penjelasan, 100 soal latihan, dan kunci jawaban siap cetak.' : ($ko ? $country['standard'] . '에 맞춘 무료 ' . $name . ' 학습지. ' . $range . ' ' . count($units) . '개 단원, 단원마다 개념 정리, 100문제, 인쇄용 정답이 있습니다.' : ($es ? 'Fichas gratis sobre «' . $name . '», ' . $range . ', según la ' . $country['standard'] . ': '
                     . count($units) . ' temas, cada uno con una lección, 100 ejercicios y soluciones para imprimir.' : ($pt ? 'Atividades grátis sobre « ' . $name . ' », ' . $range . ', de acordo com a ' . $country['standard'] . ': '
                     . count($units) . ' conteúdos, cada um com aula, 100 exercícios e gabarito para imprimir.' : ($it ? 'Schede gratis sull’argomento « ' . $name . ' », ' . $range . ', secondo le ' . $country['standard'] . ': '
                     . count($units) . ' argomenti, ognuno con una lezione, 100 esercizi e le soluzioni da stampare.' : ($fr ? 'Fiches gratuites sur le thème « ' . $name . ' », ' . $range . ', conformes aux ' . $country['standard'] . ' : '
@@ -223,7 +238,7 @@ page_head(array(
             : ($zh ? zt('免費') . $name . zt('學習單，依照') . $country['standard'] . zt('，從') . $range . zt('共 ') . count($units)
                     . zt(' 個單元，每個單元都有說明、100 題練習和可列印的解答。')
                   : 'Free ' . $lc . ' worksheets for ' . $range . ', aligned to the ' . $country['standard'] . ': '
-                    . count($units) . ' skills, each with a lesson, 100 practice questions and a printable answer key.')))))))))),
+                    . count($units) . ' skills, each with a lesson, 100 practice questions and a printable answer key.'))))))))))),
     'canonical' => $path, 'image' => preview_path($path),
 ));
 site_header($crumbs);
@@ -231,8 +246,8 @@ site_header($crumbs);
 <main class="sn-wrap">
 <span class="sn-grade"><?= h($range . ' · ' . $country['standard']) ?></span>
 <h1><?= h(sprintf(T('topic_h1'), $name)) ?></h1>
-<div class="sx-hero"><p><?= h(topic_blurb($defs[$tk], $seg[0])) ?><?= $vi ? h(' Mỗi bài có phần bài học ngắn, 100 câu được chấm ngay và phiếu bài tập khổ ' . $paper . ' có đáp án. Miễn phí, không cần đăng ký.') : ($sv ? h(' Varje område har en kort genomgång, 100 uppgifter som rättas direkt och ett arbetsblad i ' . $paper . ' med facit. Gratis, ingen inloggning.') : ($trk ? h(' Her konuda kısa bir anlatım, hemen kontrol edilen 100 soru ve cevap anahtarlı ' . $paper . ' çalışma kâğıdı var. Ücretsiz, üyelik yok.') : ($idn ? h(' Setiap materi berisi penjelasan singkat, 100 soal yang langsung dinilai, dan lembar kerja ' . $paper . ' siap cetak dengan kunci jawaban. Gratis, tanpa daftar.') : ($ko ? h(' 단원마다 짧은 개념 정리, 바로 채점되는 100문제, 정답이 있는 ' . $paper . ' 인쇄용 학습지가 있습니다. 무료, 회원 가입 없음.') : ($es ? h(' Cada tema tiene una lección breve, 100 ejercicios corregidos al momento y una ficha (' . $paper . ') para imprimir con soluciones. Gratis, sin registro.') : ($pt ? h(' Cada conteúdo tem uma aula curta, 100 exercícios corrigidos na hora e uma atividade (' . $paper . ') para imprimir com gabarito. Grátis, sem cadastro.') : ($it ? h(' Ogni argomento ha una lezione breve, 100 esercizi corretti subito e una scheda (' . $paper . ') da stampare con le soluzioni. Gratis, senza registrazione.') : ($fr ? h(' Chaque notion a une leçon courte, 100 exercices corrigés tout de suite et une fiche (' . $paper . ') à imprimer avec corrigé. Gratuit, sans inscription.') : ($de ? h(' Zu jedem Thema gibt es eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt (' . $paper . ') mit Lösungen zum Ausdrucken. Kostenlos, ohne Anmeldung.') : ($zh ? h(zt('每個單元都有簡短的說明、100 題立即對答的練習，以及附解答的 ') . $paper . zt(' 列印學習單。免費，不需要註冊。'))
-  : ' Every skill below has a short lesson, 100 practice questions with instant feedback and a printable ' . h($paper) . ' worksheet with an answer key. Free, no sign-up.')))))))))) ?></p></div>
+<div class="sx-hero"><p><?= h(topic_blurb($defs[$tk], $seg[0])) ?><?= $nl ? h(' Bij elk onderwerp staan een korte uitleg, 100 vragen die meteen worden nagekeken en een werkblad op ' . $paper . ' met antwoorden. Gratis, zonder inloggen.') : ($vi ? h(' Mỗi bài có phần bài học ngắn, 100 câu được chấm ngay và phiếu bài tập khổ ' . $paper . ' có đáp án. Miễn phí, không cần đăng ký.') : ($sv ? h(' Varje område har en kort genomgång, 100 uppgifter som rättas direkt och ett arbetsblad i ' . $paper . ' med facit. Gratis, ingen inloggning.') : ($trk ? h(' Her konuda kısa bir anlatım, hemen kontrol edilen 100 soru ve cevap anahtarlı ' . $paper . ' çalışma kâğıdı var. Ücretsiz, üyelik yok.') : ($idn ? h(' Setiap materi berisi penjelasan singkat, 100 soal yang langsung dinilai, dan lembar kerja ' . $paper . ' siap cetak dengan kunci jawaban. Gratis, tanpa daftar.') : ($ko ? h(' 단원마다 짧은 개념 정리, 바로 채점되는 100문제, 정답이 있는 ' . $paper . ' 인쇄용 학습지가 있습니다. 무료, 회원 가입 없음.') : ($es ? h(' Cada tema tiene una lección breve, 100 ejercicios corregidos al momento y una ficha (' . $paper . ') para imprimir con soluciones. Gratis, sin registro.') : ($pt ? h(' Cada conteúdo tem uma aula curta, 100 exercícios corrigidos na hora e uma atividade (' . $paper . ') para imprimir com gabarito. Grátis, sem cadastro.') : ($it ? h(' Ogni argomento ha una lezione breve, 100 esercizi corretti subito e una scheda (' . $paper . ') da stampare con le soluzioni. Gratis, senza registrazione.') : ($fr ? h(' Chaque notion a une leçon courte, 100 exercices corrigés tout de suite et une fiche (' . $paper . ') à imprimer avec corrigé. Gratuit, sans inscription.') : ($de ? h(' Zu jedem Thema gibt es eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt (' . $paper . ') mit Lösungen zum Ausdrucken. Kostenlos, ohne Anmeldung.') : ($zh ? h(zt('每個單元都有簡短的說明、100 題立即對答的練習，以及附解答的 ') . $paper . zt(' 列印學習單。免費，不需要註冊。'))
+  : ' Every skill below has a short lesson, 100 practice questions with instant feedback and a printable ' . h($paper) . ' worksheet with an answer key. Free, no sign-up.'))))))))))) ?></p></div>
 
 <?php if (count($groups) > 1): ?>
 <ul class="tp-grades" aria-label="<?= h(T('grades')) ?>">
@@ -243,7 +258,7 @@ site_header($crumbs);
 <?php endif; ?>
 
 <?php foreach ($groups as $g => $list): $gbase = $sbase . $g . '/'; ?>
-<h2 id="<?= h($g) ?>"><?= h($vi ? $name . ' – ' . mb_strtolower($gnames[$g]) : ($sv ? $name . ' i ' . mb_strtolower($gnames[$g]) : ($trk ? $gnames[$g] . ': ' . $name : ($idn ? $name . ' di ' . $gnames[$g] : ($ko ? $gnames[$g] . ' ' . $name : ($es ? $name . ' en ' . $gnames[$g] : ($pt ? $name . ' – ' . $gnames[$g] : ($it ? $name . ' in ' . strtolower($gnames[$g]) : ($fr ? $name . ' en ' . $gnames[$g] : $gnames[$g] . ($zh ? '' : ($de ? ': ' : ' ')) . $name))))))))) ?></h2>
+<h2 id="<?= h($g) ?>"><?= h($nl ? $name . ' in ' . mb_strtolower($gnames[$g]) : ($vi ? $name . ' – ' . mb_strtolower($gnames[$g]) : ($sv ? $name . ' i ' . mb_strtolower($gnames[$g]) : ($trk ? $gnames[$g] . ': ' . $name : ($idn ? $name . ' di ' . $gnames[$g] : ($ko ? $gnames[$g] . ' ' . $name : ($es ? $name . ' en ' . $gnames[$g] : ($pt ? $name . ' – ' . $gnames[$g] : ($it ? $name . ' in ' . strtolower($gnames[$g]) : ($fr ? $name . ' en ' . $gnames[$g] : $gnames[$g] . ($zh ? '' : ($de ? ': ' : ' ')) . $name)))))))))) ?></h2>
 <ul class="sx-list">
 <?php foreach ($list as $u): $up = $gbase . $u['slug'] . '/'; ?>
 <li><div class="m"><span class="t"><?= h($u['title']) ?></span>
@@ -262,7 +277,7 @@ site_header($crumbs);
 <?php endforeach; ?>
 </section>
 
-<h2><?= h($vi ? 'Các chủ đề ' . mb_strtolower($subject['name']) . ' khác' : ($sv ? 'Fler teman i ' . mb_strtolower($subject['name']) : ($trk ? 'Diğer ' . $subject['name'] . ' konuları' : ($idn ? 'Topik ' . $subject['name'] . ' lainnya' : ($ko ? '다른 ' . $subject['name'] . ' 주제' : ($es ? 'Otros temas de ' . mb_strtolower($subject['name']) : ($pt ? 'Outros temas de ' . mb_strtolower($subject['name']) : ($it ? 'Altri argomenti di ' . strtolower($subject['name']) : ($fr ? 'Autres thèmes de ' . strtolower($subject['name']) : ($de ? 'Weitere Themen in ' . $subject['name'] : ($zh ? zt('其他') . $subject['name'] . zt('主題') : 'More ' . strtolower($subject['name']) . ' topics'))))))))))) ?></h2>
+<h2><?= h($nl ? 'Meer thema’s in ' . mb_strtolower($subject['name']) : ($vi ? 'Các chủ đề ' . mb_strtolower($subject['name']) . ' khác' : ($sv ? 'Fler teman i ' . mb_strtolower($subject['name']) : ($trk ? 'Diğer ' . $subject['name'] . ' konuları' : ($idn ? 'Topik ' . $subject['name'] . ' lainnya' : ($ko ? '다른 ' . $subject['name'] . ' 주제' : ($es ? 'Otros temas de ' . mb_strtolower($subject['name']) : ($pt ? 'Outros temas de ' . mb_strtolower($subject['name']) : ($it ? 'Altri argomenti di ' . strtolower($subject['name']) : ($fr ? 'Autres thèmes de ' . strtolower($subject['name']) : ($de ? 'Weitere Themen in ' . $subject['name'] : ($zh ? zt('其他') . $subject['name'] . zt('主題') : 'More ' . strtolower($subject['name']) . ' topics')))))))))))) ?></h2>
 <ul class="tp-chips">
 <?php foreach ($all as $ok => $ou): if ($ok === $tk) continue; ?>
   <li><a href="<?= url($sbase . 'topics/' . $ok . '/') ?>"><?= h(topic_name($defs[$ok], $seg[0])) ?><span class="n"><?= count($ou) ?></span></a></li>

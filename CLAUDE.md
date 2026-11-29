@@ -2043,6 +2043,21 @@ VN / Toán / Lớp 11: goc-luong-giac-va-gia-tri-luong-giac cong-thuc-luong-giac
 VN / Toán / Lớp 12: tinh-don-dieu-va-cuc-tri-cua-ham-so gia-tri-lon-nhat-gia-tri-nho-nhat-cua-ham-so duong-tiem-can-cua-do-thi-ham-so khao-sat-su-bien-thien-va-ve-do-thi-ham-so vecto-va-cac-phep-toan-trong-khong-gian he-truc-toa-do-trong-khong-gian khoang-bien-thien-khoang-tu-phan-vi-do-lech-chuan nguyen-ham tich-phan ung-dung-hinh-hoc-cua-tich-phan phuong-trinh-mat-phang phuong-trinh-duong-thang-va-mat-cau xac-suat-co-dieu-kien cong-thuc-xac-suat-toan-phan-va-bayes ✓
 VN / Toán は Lớp 1〜12 まで完了。みんなでクイズは vn（34 省・市）とベトナム語（vi、fields.php の MQ_FIELD_LANGS にも）に対応。apu2 のトップ（tools/apu2_top の MATH・CC）に vn はまだない
 
+NL / Rekenen-wiskunde（kerndoelen primair onderwijs, SLO 2026）— country `nl`（name「Nederland」、lang `nl`、hreflang nl-nl、standard「Kerndoelen (SLO)」）、subject `rekenen`（name「Rekenen-wiskunde」）、grade `groep-N`（name「Groep N」、unit.php で N+3〜N+4 歳と educationalLevel「Basisschool (primair onderwijs)」）、A4。
+生成は `python3 tools/nl_run.py groep [nummer…]`（seed は 30000 + 100 × groep + 番号、並びは nl_run.GRADES）。単元は topic ごとの関数で groep（lv 3〜8）を引数に取り、同じ slug でも範囲と問題が学年で変わる：
+`tools/nl_rek.py`（getallen・optellen・tafels・vermenigvuldigen・delen）、`nl_rek2.py`（breuken・kommagetallen・procenten・verhoudingen）、`nl_rek3.py`（geld・tijd・meten・oppervlakte・vormen・grafieken・schatten・negatief）。
+共通部品は `tools/nl_common.py`（num（4 けたはそのまま 4536、5 けた以上は点 12.000）・dec（コンマ）・eur（€ 3,50）・woord（数詞：tweeëntwintig）・klok_woord（kwart over drie、half vier = 3.30、tien over half vier = 3.40）・hm（8.15 uur）・Kids（zij/hij）・mcq・lesson（Zo pak je het aan → Voorbeeld → Veelgemaakte fouten）・make_unit・getallenlijn・mab・staaf・onder_elkaar・klok）。
+記号は × と :（17 : 5 = 3 rest 2）。domain は G Getallen en bewerkingen／V Verhoudingen／M Meten en meetkunde／B Verbanden、standard_url は SLO の kerndoelen primair onderwijs（juli 2026）の PDF。
+問題文の重複判定は単元全体なので、同じ問題関数を複数のセットで使うときはプールの数を確かめる（scratchpad の nldbg.py：`python3 nldbg.py groep`）。
+UI 文言は core.php の 'nl'、トピックは topics.php の `topic_defs_nl()`（getallen・optellen-en-aftrekken・vermenigvuldigen-en-delen・breuken-kommagetallen-en-procenten・verhoudingen・meten-tijd-en-geld・meetkunde・tabellen-en-grafieken）、topic.php・topics.php・ranking.php・fields.php（MQ_FIELD_LANGS の 14 番目）に nl の文言
+Groep 3: getallen-tot-100 optellen-en-aftrekken-tot-100 geld klokkijken meten vormen-en-figuren ✓
+Groep 4: getallen-tot-1000 optellen-en-aftrekken-tot-1000 tafels delen geld klokkijken meten tabellen-en-grafieken ✓
+Groep 5: getallen-tot-10000 cijferend-optellen-en-aftrekken tafels vermenigvuldigen delen breuken geld tijd maten-omrekenen omtrek-en-oppervlakte tabellen-en-grafieken schatten-en-afronden ✓
+Groep 6: getallen-tot-100000 optellen-en-aftrekken-tot-100000 vermenigvuldigen delen breuken kommagetallen verhoudingen geld tijd maten-omrekenen omtrek-en-oppervlakte hoeken-en-figuren tabellen-en-grafieken schatten-en-afronden ✓
+Groep 7: getallen-tot-een-miljoen vermenigvuldigen staartdelen breuken kommagetallen procenten verhoudingen maten-omrekenen oppervlakte-en-inhoud tabellen-en-grafieken schatten-en-afronden ✓
+Groep 8: grote-getallen vermenigvuldigen breuken kommagetallen procenten verhoudingen maten-omrekenen oppervlakte-en-inhoud hoeken-en-figuren tabellen-en-grafieken negatieve-getallen ✓
+NL の次: groep 1–2（kleuters）、voortgezet onderwijs（brugklas〜vwo）。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）
@@ -2685,6 +2700,15 @@ TR / Fen Bilimleri / 10. Sınıf: sabit-hizli-ve-sabit-ivmeli-hareket is-enerji-
 TR / Fen Bilimleri / 11. Sınıf: serbest-dusme-ve-iki-boyutta-hareket newtonun-hareket-yasalari-ve-surtunme duzgun-cembersel-hareket elektriksel-kuvvet-ve-alan manyetizma-ve-induksiyon aydinlanma-ve-aynalar kirilma-ve-mercekler tepkimelerde-enerji tepkime-hizi kimyasal-denge asit-baz-dengesi-ve-ph cozunurluk-dengesi nanoteknoloji-ve-yesil-hidrojen bitkilerde-tepki sinir-sistemi-ve-duyu-organlari destek-hareket-ve-bagisiklik homeostazi ✓
 TR / Fen Bilimleri / 12. Sınıf: tork-ve-denge itme-ve-momentum yay-ve-enerjinin-korunumu kirinim-girisim-ve-elektromanyetik-dalgalar modern-fizik atom-ve-nukleer-fizik redoks-ve-metalik-aktiflik elektrokimyasal-hucreler hibritlesme-ve-molekul-geometrisi hidrokarbonlar fonksiyonel-gruplar nanobilim-ve-surdurulebilir-kimya hucre-bolunmeleri ureme-ve-gelisme nukleik-asitler-ve-gen-ifadesi kalitim biyoteknoloji ✓
 TR / Fen Bilimleri は 3. sınıf〜12. sınıf まで完了（111 単元）。1.–2. sınıf は Hayat Bilgisi の中なので作らない
+
+NL / Natuur en techniek（kerndoelen primair onderwijs, SLO）— country `nl`、subject `science`（name「Natuur en techniek」）、grade `groep-3`〜`groep-8`、A4。
+生成は `python3 tools/nl_sci.py groep-N [slug|番号…]`（seed は 89600 + 100 × groep + 番号）、単元は `tools/nl_s3.py`（groep 3–5）・`nl_s6.py`（6–8）の UNITS(grade)。問題はすべて自前のオランダ語。
+nl_sci.H は vn_sci.H と同じ形（表の 6 番目の要素 False で「Welk paar hoort (NIET) bij elkaar?」を作らない）。グループ名が否定（geen …、minder …、wat … niet）のときは「Welke hoort niet bij de andere drie?」。
+**組み合わせの表で、誤答の組が実は正しくなるもの（因果の連鎖、二通りに読める性質、複数のものを食べる動物）を使わない**（tag で誤答を同じ種類の行に絞るか、値を言い換える）。
+domain は L Planten en dieren／M Mens en gezondheid／S Materialen en verschijnselen／A Aarde en heelal／T Techniek、standard_code は「Kerndoelen natuur en techniek · Materialen en verschijnselen」。トピックは topics.php の `topic_defs_science_nl()`（単元 slug を ^(…)$ で列挙）。core.php の subject_standard() に nl/science
+Groep 3: planten dieren-en-hun-jongen seizoenen-en-weer ✓／Groep 4: lichaam-en-zintuigen materialen magneten ✓／Groep 5: water-ijs-en-waterdamp licht-en-schaduw dieren-in-nederland eenvoudige-machines ✓
+Groep 6: voedselketens geluid elektriciteit-en-stroomkringen aarde-zon-en-maan ✓／Groep 7: het-menselijk-lichaam krachten-en-beweging energie-en-duurzaamheid het-zonnestelsel water-in-nederland ✓
+Groep 8: voortplanting-en-erfelijkheid stoffen-en-mengsels klimaat-en-milieu techniek-en-uitvindingen fossielen-en-evolutie ✓
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
