@@ -8,7 +8,7 @@ import math
 from fractions import Fraction as F
 from th_common import (ri, ch, name, two_names, num, mcq, bank, named, frac, fq, dec, baht, pic, svg_wrap, text, line,
                        INK, GREEN, RED, FILL, BLUE)
-from th_m import sn, fs, expr, lin, M, MN
+from th_m import sn, fs, expr, lin, M, MN, kk, K
 from th_run import U
 import th_p5 as P5
 import th_m1 as M1
@@ -33,7 +33,7 @@ def rt_svg(a, b, labs):
 # ------------------------------------------------------------ 1. ทฤษฎีบทพีทาโกรัส
 def m_pyth():
     a, b, c = ch(TRIPLES)
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         f = rt_svg(a, b, ["%d ซม." % a, "%d ซม." % b, "x"])
         return MN("หาความยาว x%s" % f, c, [a + b, c + 1, b + 1], "x² = %d² + %d² = %d + %d = %d  x = %d" % (a, b, a * a, b * b, c * c, c), "ซม.")
@@ -61,7 +61,7 @@ def m_pyth_check():
 
 def m_pyth_word():
     a, b, c = ch([t for t in TRIPLES if t[2] <= 40])
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         return MN("บันไดยาว %d เมตร พาดผนัง เชิงบันไดห่างผนัง %d เมตร ปลายบันไดสูงจากพื้นกี่เมตร" % (c, a), b, [c - a, c + a, b + 1], "√(%d² − %d²) = %d" % (c, a, b), "เมตร")
     if k == 1:
@@ -82,8 +82,8 @@ def u1():
              [("บวกด้านตรงข้ามมุมฉากด้วย", "ด้านตรงข้ามมุมฉากอยู่คนละข้างของเครื่องหมาย ="), ("ลืมถอดรากที่สอง", "c² = 100 แล้ว c = 10 ไม่ใช่ 100")],
              [("ใช้กับรูปสามเหลี่ยมที่ไม่ใช่มุมฉากได้ไหม", "ไม่ได้ ใช้ได้กับรูปสามเหลี่ยมมุมฉากเท่านั้น"),
               ("3, 4, 5 คืออะไร", "สามสิ่งพีทาโกรัส ด้านทั้งสามเป็นจำนวนนับที่สอดคล้องกับทฤษฎีบท")],
-             [("หาด้านตรงข้ามมุมฉาก", [(named(m_pyth, "pyth"), 20)]),
-              ("หาด้านประกอบมุมฉาก", [(named(m_pyth, "pyth"), 20)]),
+             [("หาด้านตรงข้ามมุมฉาก", [(K(m_pyth, 0), 20)]),
+              ("หาด้านประกอบมุมฉาก", [(K(m_pyth, 1, 2), 20)]),
               ("บทกลับ", [(named(m_pyth_check, "pyth_check"), 20)]),
               ("โจทย์ปัญหา", [(named(m_pyth_word, "pyth_word"), 20)]),
               ("ฝึกรวม", [(named(m_pyth, "pyth"), 10), (named(m_pyth_word, "pyth_word"), 10)])])
@@ -91,7 +91,7 @@ def u1():
 
 # ------------------------------------------------------------ 2. จำนวนจริง
 def m_root():
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         n = ri(2, 25)
         return M("√%s มีค่าเท่าใด" % num(n * n), num(n), [num(n * n // 2) if n > 2 else "8", num(n + 1), num(2 * n)], "%d × %d = %s" % (n, n, num(n * n)))
@@ -160,7 +160,7 @@ def u2():
 
 # ------------------------------------------------------------ 3. ปริซึมและทรงกระบอก
 def m_prism():
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         a, b, c = ri(2, 15), ri(2, 12), ri(2, 12)
         S = 2 * (a * b + b * c + a * c)
@@ -177,7 +177,7 @@ def m_prism():
 
 def m_cyl():
     r, h = 7 * ri(1, 3), ri(2, 20)
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         V = 22 * r * r * h // 7
         return MN("ทรงกระบอกรัศมี %d ซม. สูง %d ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร (π ≈ 22/7)" % (r, h), V, [2 * 22 * r * h // 7, V // 2, 22 * r * h // 7], "πr²h = 22/7 × %d × %d × %d = %s" % (r, r, h, num(V)), "ลูกบาศก์เซนติเมตร")
@@ -226,7 +226,7 @@ def m_transform():
     x, y = ri(-8, 8), ri(-8, 8)
     if x == 0 or y == 0 or abs(x) == abs(y):
         return None
-    k = ri(0, 5)
+    k = kk(5)
     if k == 0:
         a, b = ri(-6, 6), ri(-6, 6)
         if a == 0 or b == 0:
@@ -266,9 +266,9 @@ def u4():
              [("สลับแกน X กับแกน Y", "สะท้อนข้ามแกน X แล้ว x ไม่เปลี่ยน"), ("หมุน 90° แล้วลืมเปลี่ยนเครื่องหมาย", "(x, y) → (−y, x)")],
              [("การแปลงใดเปลี่ยนขนาดรูป", "การย่อขยาย การเลื่อนขนาน สะท้อน หมุน ไม่เปลี่ยนขนาด"),
               ("ลายไทยใช้การแปลงไหม", "ใช้ ลายหลายแบบเกิดจากการสะท้อนและการเลื่อนขนาน")],
-             [("การเลื่อนขนาน", [(named(m_transform, "transform"), 20)]),
-              ("การสะท้อน", [(named(m_transform, "transform"), 20)]),
-              ("การหมุน", [(named(m_transform, "transform"), 20)]),
+             [("การเลื่อนขนาน", [(K(m_transform, 0), 20)]),
+              ("การสะท้อน", [(K(m_transform, 1, 2, 5), 20)]),
+              ("การหมุน", [(K(m_transform, 3, 4), 20)]),
               ("สมบัติของการแปลง", [(bank(TR_LT, "tr_lt"), 6), (named(m_transform, "transform"), 14)]),
               ("ฝึกรวม", [(named(m_transform, "transform"), 20)])])
 
@@ -281,7 +281,7 @@ def sup(b, e):
 def m_law():
     a = ch("abxymn")
     m, n = ri(2, 9), ri(2, 9)
-    k = ri(0, 4)
+    k = kk(4)
     if k == 0:
         return M("%s × %s = ?" % (sup(a, m), sup(a, n)), sup(a, m + n), [sup(a, m * n), sup(a, abs(m - n) or 1) if m != n else sup(a, m * 2 + 1), sup(a, m + n + 1)], "ฐานเท่ากัน คูณกันให้นำเลขชี้กำลังมาบวกกัน")
     if k == 1:
@@ -298,7 +298,7 @@ def m_law():
 def m_law_num():
     b = ri(2, 5)
     m, n = ri(1, 4), ri(1, 4)
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         r = b ** (m + n)
         return M("%s × %s มีค่าเท่าใด" % (sup(b, m), sup(b, n)), num(r), [num(b ** (m * n)), num((b * b) ** (m + n)) if (b * b) ** (m + n) < 10 ** 6 else num(r + b), num(r * b)], "%s = %s" % (sup(b, m + n), num(r)))
@@ -328,10 +328,10 @@ def u5():
              [("คูณเลขชี้กำลังแทนการบวก", "a² × a³ = a⁵ ไม่ใช่ a⁶"), ("คิดว่า a⁰ = 0", "a⁰ = 1")],
              [("เลขชี้กำลังลบใช้ที่ไหน", "เขียนจำนวนที่เล็กมาก เช่น ขนาดของไวรัส"),
               ("0⁰ มีค่าเท่าไร", "ไม่นิยาม จึงกำหนดว่า a ≠ 0")],
-             [("การคูณและการหาร", [(named(m_law, "law"), 20)]),
-              ("ยกกำลังของเลขยกกำลัง", [(named(m_law, "law"), 20)]),
-              ("ค่าของเลขยกกำลัง", [(named(m_law_num, "law_num"), 20)]),
-              ("สัญกรณ์วิทยาศาสตร์", [(named(m_law_num, "law_num"), 12), (named(M1.m_sci, "sci"), 8)]),
+             [("การคูณและการหาร", [(K(m_law, 0, 1), 20)]),
+              ("ยกกำลังของเลขยกกำลัง", [(K(m_law, 2, 3, 4), 20)]),
+              ("ค่าของเลขยกกำลัง", [(K(m_law_num, 0, 1), 20)]),
+              ("สัญกรณ์วิทยาศาสตร์", [(K(m_law_num, 2), 12), (named(M1.m_sci, "sci"), 8)]),
               ("ฝึกรวม", [(named(m_law, "law"), 10), (named(m_law_num, "law_num"), 10)])])
 
 
@@ -377,7 +377,7 @@ def m_padd():
 
 
 def m_pmul():
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         a, p = ri(-6, 6), rp(1)
         if a == 0:
@@ -479,7 +479,7 @@ def m_cong_val():
     if c < 20:
         return None
     s = ri(4, 15)
-    k = ri(0, 1)
+    k = kk(1)
     if k == 0:
         return M(
             "△ABC ≅ △DEF ถ้ามุม A = %d° และมุม B = %d° มุม F มีขนาดกี่องศา" % (a, b), "%d°" % c, ["%d°" % x for x in (a, b, 180 - a, 360 - a - b)], "มุม F = มุม C = 180° − %d° − %d° = %d°" % (a, b, c))
@@ -602,7 +602,7 @@ def m_stem():
     xs = [ri(20, 79) for _ in range(n)]
     sx = sorted(xs)
     t = stem_leaf(xs)
-    k = ri(0, 3)
+    k = kk(3)
     if k == 0:
         return M("จากแผนภาพต้น-ใบ ข้อมูลที่มีค่ามากที่สุดคือเท่าใด%s" % t, num(sx[-1]), [num(x) for x in (sx[-2], sx[0], sx[-1] + 10)], "ต้นมากสุดและใบมากสุด: %d" % sx[-1])
     if k == 1:
@@ -620,7 +620,7 @@ def m_freq():
     fs_ = [ri(1, 12) for _ in range(5)]
     rows = "".join("<tr><td>%d–%d</td><td>%d</td></tr>" % (lo + i * w, lo + (i + 1) * w - 1, f) for i, f in enumerate(fs_))
     t = "<table class='sn-table' style='width:auto'><thead><tr><th>คะแนน</th><th>ความถี่</th></tr></thead><tbody>%s</tbody></table>" % rows
-    k = ri(0, 2)
+    k = kk(2)
     if k == 0:
         s = sum(fs_)
         return M("จากตารางแจกแจงความถี่ มีนักเรียนทั้งหมดกี่คน%s" % t, num(s), [num(x) for x in (s - fs_[0], max(fs_), s + 5)], " + ".join(map(str, fs_)) + " = %d" % s)

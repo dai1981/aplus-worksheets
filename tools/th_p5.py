@@ -337,7 +337,7 @@ def m_frac_to_dec():
     v = F(a, d)
     s = dec(float(v))
     p = len(s.split(".")[1])
-    return mcq("%s เขียนเป็นทศนิยมได้อย่างไร" % frac(a, d), s, [x for x in {dec(a / 10, 1) if a < 10 else None, "%d.%d" % (a, d) if a < 100 else None, dec(float(v) * 10), dec(float(v) / 10)} if x and x != s],
+    return mcq("%s เขียนเป็นทศนิยมได้อย่างไร" % frac(a, d), s, [x for x in sorted({dec(a / 10, 1) if a < 10 else None, "%d.%d" % (a, d) if a < 100 else None, dec(float(v) * 10), dec(float(v) / 10)} - {None}) if x and x != s],
                "ทำตัวส่วนเป็น %s: %s = %s" % (num(10 ** p), frac(a, d), s))
 
 

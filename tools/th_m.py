@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """ประเทศไทย / คณิตศาสตร์ มัธยมศึกษา：式の部品"""
 from fractions import Fraction as F
-from th_common import num, frac, mcq, fq, NB
+from th_common import num, frac, mcq, fq, NB, ch, ri
 
 
 def sn(n):
@@ -63,3 +63,23 @@ def MN(q, v, cands, e, unit=""):
     """数の答え（Fraction・int）"""
     f = lambda x: fs(x) + (" " + unit if unit else "")
     return M(q, f(v), [f(x) for x in cands if x is not None and F(x) != F(v)], e)
+
+
+KS = [None]
+
+
+def kk(n):
+    """種類 0..n を選ぶ。K() で包むと決めた種類だけ"""
+    return ch(KS[0]) if KS[0] else ri(0, n)
+
+
+def K(f, *ks):
+    """maker f の種類を ks に限る"""
+    def mk():
+        KS[0] = list(ks)
+        try:
+            return f()
+        finally:
+            KS[0] = None
+    mk.__name__ = "%s_%s" % (f.__name__, "".join(map(str, ks)))
+    return mk

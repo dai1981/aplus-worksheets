@@ -262,7 +262,7 @@ def m_frac_pic():
     kind = ch(["circle", "rect"]) if n != 5 else "rect"
     f = P.frac(kind, n, k)
     r = frac(k, n)
-    return mcq("ส่วนที่ระบายสีเป็นเศษส่วนเท่าใด%s" % f, r, [x for x in {frac(n - k, n) if n - k else frac(k, n + 1), frac(n, k), frac(k, n + 2), frac(k + 1, n + 1)} if x != r],
+    return mcq("ส่วนที่ระบายสีเป็นเศษส่วนเท่าใด%s" % f, r, [x for x in sorted({frac(n - k, n) if n - k else frac(k, n + 1), frac(n, k), frac(k, n + 2), frac(k + 1, n + 1)}) if x != r],
                "แบ่ง %d ส่วนเท่ากัน ระบาย %d ส่วน" % (n, k))
 
 
