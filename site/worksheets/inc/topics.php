@@ -1014,7 +1014,7 @@ function topic_defs_nl() {
 }
 function topic_defs_science_nl() {
     return array(
-        'living-things-and-ecosystems' => array('name' => 'Planten, dieren en het menselijk lichaam', 'in' => '/^(dieren-en-hun-jongen|dieren-in-nederland|fossielen-en-evolutie|het-menselijk-lichaam|lichaam-en-zintuigen|planten|voedselketens|voortplanting-en-erfelijkheid|dieren-om-ons-heen|mijn-lichaam|cellen-en-de-microscoop|ordenen-van-organismen|ecosystemen-en-voedselwebben|voeding-en-vertering|bloedsomloop-en-ademhaling|zintuigen-en-zenuwstelsel|erfelijkheid-en-dna|evolutie|dna-en-eiwitsynthese|genetica-en-kruisingen|stofwisseling-en-enzymen|ecologie-en-populaties|homeostase-en-hormonen|zenuwstelsel-en-zintuigen|afweer-en-immuunsysteem)$/', 'out' => '/^$/',
+        'living-things-and-ecosystems' => array('name' => 'Planten, dieren en het menselijk lichaam', 'in' => '/^(dieren-en-hun-jongen|dieren-in-nederland|dieren-in-belgie|fossielen-en-evolutie|het-menselijk-lichaam|lichaam-en-zintuigen|planten|voedselketens|voortplanting-en-erfelijkheid|dieren-om-ons-heen|mijn-lichaam|cellen-en-de-microscoop|ordenen-van-organismen|ecosystemen-en-voedselwebben|voeding-en-vertering|bloedsomloop-en-ademhaling|zintuigen-en-zenuwstelsel|erfelijkheid-en-dna|evolutie|dna-en-eiwitsynthese|genetica-en-kruisingen|stofwisseling-en-enzymen|ecologie-en-populaties|homeostase-en-hormonen|zenuwstelsel-en-zintuigen|afweer-en-immuunsysteem)$/', 'out' => '/^$/',
             'blurb' => 'Planten, dieren en hun jongen, je lichaam en zintuigen, cellen, ordenen van organismen, ecosystemen en voedselketens, organen, erfelijkheid en evolutie.'),
         'matter' => array('name' => 'Materialen en stoffen', 'in' => '/^(materialen|stoffen-en-mengsels|water-ijs-en-waterdamp|drijven-zinken-en-magneten|faseovergangen-en-temperatuur|massa-volume-en-dichtheid|atomen-en-moleculen|chemische-reacties|atoombouw-en-periodiek-systeem|bindingen-en-stofeigenschappen|rekenen-met-de-mol|zuren-en-basen|redoxreacties|reactiesnelheid-en-evenwicht|koolstofchemie-en-polymeren|gassen-en-warmte)$/', 'out' => '/^$/',
             'blurb' => 'Materialen en hun eigenschappen, drijven en zinken, faseovergangen, dichtheid, mengsels, atomen en moleculen en chemische reacties.'),
@@ -1081,11 +1081,11 @@ function topic_defs_science_pl() {
 function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
-    if ($subject === 'science' && $country === 'nl') return topic_defs_science_nl();
-    if ($country === 'nl' && $subject !== 'science') return topic_defs_nl();
+    if ($subject === 'science' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_science_nl();
+    if (($country === 'nl' || $country === 'be-vl') && $subject !== 'science') return topic_defs_nl();
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
     if ($subject === 'science' && $country === 'ch') return topic_defs_science_ch();
-    if ($subject === 'science' && $country === 'fr') return topic_defs_science_fr();
+    if ($subject === 'science' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_science_fr();
     if ($subject === 'science' && ($country === 'es' || $country === 'mx')) return topic_defs_science_es();
     if ($subject === 'science' && $country === 'it') return topic_defs_science_it();
     if ($subject === 'science' && $country === 'br') return topic_defs_science_br();
@@ -1104,7 +1104,7 @@ function topic_defs($country = null, $subject = null) {
     if ($country === 'kr') return topic_defs_kr_all();
     if ($country === 'de') return topic_defs_de();
     if ($country === 'ch') return topic_defs_ch();
-    if ($country === 'fr') return topic_defs_fr();
+    if ($country === 'fr' || $country === 'be-fr') return topic_defs_fr();
     if ($country === 'it') return topic_defs_it();
     if ($country === 'id') return topic_defs_id();
     if ($country === 'tr') return topic_defs_tr();
@@ -1392,6 +1392,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'tw' || $units[0]['country'] === 'cn') return $first . '到' . $last;
     if ($units[0]['country'] === 'kr') return $first . '~' . $last;
     if ($units[0]['country'] === 'fr') return 'du ' . $first . ' au ' . $last;
+    if ($units[0]['country'] === 'be-fr') return 'de la ' . $first . ' à la ' . $last;
     if ($units[0]['country'] === 'br') return (strpos($first, 'série') !== false ? 'da ' : 'do ') . $first . (strpos($last, 'série') !== false ? ' à ' : ' ao ') . $last;
     if ($units[0]['country'] === 'es' || $units[0]['country'] === 'mx') return 'de ' . $first . ' a ' . $last;
     if ($units[0]['country'] === 'id') return $first . ' sampai ' . $last;
@@ -1406,7 +1407,7 @@ function topic_range($units) {
         if ($lb) return 'od klasy ' . $na . ' szkoły podstawowej do klasy ' . $nb . ' liceum';
         return 'klasy ' . $na . '–' . $nb;
     }
-    if ($units[0]['country'] === 'nl') return mb_strtolower($first) . ' t/m ' . mb_strtolower($last);
+    if ($units[0]['country'] === 'nl' || $units[0]['country'] === 'be-vl') return mb_strtolower($first) . ' t/m ' . mb_strtolower($last);
     if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);
     return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch') ? $first . ' bis ' . $last : $first . ' to ' . $last;

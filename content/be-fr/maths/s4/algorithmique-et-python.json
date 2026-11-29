@@ -1,0 +1,1157 @@
+{
+ "slug": "algorithmique-et-python",
+ "title": "Algorithmique et programmation en Python",
+ "seo_title": "Algorithmique et Python – mathématiques 4e secondaire : fiches et exercices corrigés",
+ "short_title": "Algorithmique et Python",
+ "domain": "Algorithmique et programmation",
+ "standard_code": "Compétences terminales · Mathématiques",
+ "standard_url": "https://gallilex.cfwb.be/sites/default/files/imports/41032_001.pdf",
+ "standard_text": "Utiliser des variables et des affectations ; écrire des instructions conditionnelles ; écrire des boucles bornées (for) et non bornées (while) ; écrire, lire et compléter des fonctions en Python ; simuler des expériences aléatoires (résumé ; compétences terminales et savoirs requis, humanités générales et technologiques, Fédération Wallonie-Bruxelles, 4e secondaire).",
+ "meta_desc": "Fiches de mathématiques seconde sur l’algorithmique en Python : variables, affectations, conditions, boucles for et while, fonctions et simulation. 100 exercices corrigés.",
+ "key_big": "for : nombre de tours connu ; while : jusqu’à une condition",
+ "key_sub": "range(a, b) : de a à b − 1",
+ "body_html": "<h2>Comment faire</h2><p>Une <b>variable</b> a un type (int, float, str, bool). L’affectation x = x + 1 remplace l’ancienne valeur de x. Le test d’égalité s’écrit ==.</p><p><b>if / elif / else</b> exécute un bloc selon une condition. <b>for i in range(a, b)</b> répète pour i = a, …, b − 1. <b>while condition</b> répète tant que la condition est vraie.</p><p>Une <b>fonction</b> (def) prend des arguments et renvoie un résultat avec return. random() et randint() servent à simuler des expériences aléatoires.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>s = 0 ; for i in range(1, 5): s = s + i</p><p class='sn-ex-s'>i = 1, 2, 3, 4</p><p class='sn-ex-s'>s = 1 + 2 + 3 + 4</p><p class='sn-ex-a'>Réponse : s = 10</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td>range(1, 5) va jusqu’à 5</td><td>Il s’arrête à 4.</td></tr><tr><td>Écrire if x = 3:</td><td>Le test d’égalité est ==.</td></tr><tr><td>Oublier l’indentation</td><td>Le bloc d’une boucle ou d’une condition est décalé de 4 espaces.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Quand utiliser for ou while ?",
+   "a": "for quand on connaît le nombre de répétitions ; while quand on répète jusqu’à ce qu’une condition change (un seuil à dépasser)."
+  },
+  {
+   "q": "Que signifient // et % ?",
+   "a": "a // b est le quotient de la division euclidienne, a % b son reste."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Variables et affectations",
+   "items": [
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 8<br>b = 7<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 7 et b = 8",
+      "a = 8 et b = 7",
+      "a = 8 et b = 8",
+      "a = 7 et b = 7"
+     ],
+     "a": 3,
+     "e": "Après a = b, a vaut 7 ; puis b = a donne aussi 7 : <b>a = 7 et b = 7</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 5<br>b = 6<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 5 et b = 6",
+      "a = 6 et b = 6",
+      "a = 5 et b = 5",
+      "a = 6 et b = 5"
+     ],
+     "a": 1,
+     "e": "Après a = b, a vaut 6 ; puis b = a donne aussi 6 : <b>a = 6 et b = 6</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que contient la variable x après ce programme ?<span class='code'>x = 6<br>y = 3<br>x = x + y<br>x = x * 2<br>x = x - 6</span>",
+     "c": [
+      "18",
+      "12",
+      "13",
+      "6"
+     ],
+     "a": 1,
+     "e": "x vaut 6, puis 9, puis 18, puis <b>12</b> (chaque affectation remplace l’ancienne valeur)."
+    },
+    {
+     "q": "Quelle instruction affecte la valeur 5 à la variable n ?",
+     "c": [
+      "let n = 5",
+      "5 = n",
+      "n = 5",
+      "n == 5"
+     ],
+     "a": 2,
+     "e": "Réponse : <b>n = 5</b>."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 2<br>b = 7<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 7 et b = 7",
+      "a = 7 et b = 2",
+      "a = 2 et b = 7",
+      "a = 2 et b = 2"
+     ],
+     "a": 0,
+     "e": "Après a = b, a vaut 7 ; puis b = a donne aussi 7 : <b>a = 7 et b = 7</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 9<br>b = 4<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 4 et b = 9",
+      "a = 9 et b = 4",
+      "a = 9 et b = 9",
+      "a = 4 et b = 4"
+     ],
+     "a": 3,
+     "e": "Après a = b, a vaut 4 ; puis b = a donne aussi 4 : <b>a = 4 et b = 4</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 5<br>b = 5<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 5 et b = 6",
+      "a = 0 et b = 0",
+      "a = 5 et b = 5",
+      "a = 6 et b = 5"
+     ],
+     "a": 2,
+     "e": "Après a = b, a vaut 5 ; puis b = a donne aussi 5 : <b>a = 5 et b = 5</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que contient la variable x après ce programme ?<span class='code'>x = 8<br>y = 9<br>x = x + y<br>x = x * 3<br>x = x - 8</span>",
+     "c": [
+      "8",
+      "43",
+      "27",
+      "51"
+     ],
+     "a": 1,
+     "e": "x vaut 8, puis 17, puis 51, puis <b>43</b> (chaque affectation remplace l’ancienne valeur)."
+    },
+    {
+     "q": "Quel est le type de la valeur 12 en Python ?",
+     "c": [
+      "bool (booléen)",
+      "int (entier)",
+      "str (chaîne)",
+      "float (décimal)"
+     ],
+     "a": 1,
+     "e": "Réponse : <b>int (entier)</b>."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 2<br>b = 8<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 8 et b = 2",
+      "a = 2 et b = 8",
+      "a = 2 et b = 2",
+      "a = 8 et b = 8"
+     ],
+     "a": 3,
+     "e": "Après a = b, a vaut 8 ; puis b = a donne aussi 8 : <b>a = 8 et b = 8</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 7<br>b = 3<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 3 et b = 7",
+      "a = 7 et b = 7",
+      "a = 3 et b = 3",
+      "a = 7 et b = 3"
+     ],
+     "a": 2,
+     "e": "Après a = b, a vaut 3 ; puis b = a donne aussi 3 : <b>a = 3 et b = 3</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 8<br>b = 9<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 9 et b = 9",
+      "a = 9 et b = 8",
+      "a = 8 et b = 9",
+      "a = 8 et b = 8"
+     ],
+     "a": 0,
+     "e": "Après a = b, a vaut 9 ; puis b = a donne aussi 9 : <b>a = 9 et b = 9</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que contient la variable x après ce programme ?<span class='code'>x = 4<br>y = 9<br>x = x + y<br>x = x * 5<br>x = x - 4</span>",
+     "c": [
+      "61",
+      "65",
+      "45",
+      "4"
+     ],
+     "a": 0,
+     "e": "x vaut 4, puis 13, puis 65, puis <b>61</b> (chaque affectation remplace l’ancienne valeur)."
+    },
+    {
+     "q": "Que valent a et b à la fin ?<span class='code'>a = 3<br>b = 4<br>a = b<br>b = a</span>",
+     "c": [
+      "a = 3 et b = 3",
+      "a = 4 et b = 4",
+      "a = 4 et b = 3",
+      "a = 3 et b = 4"
+     ],
+     "a": 1,
+     "e": "Après a = b, a vaut 4 ; puis b = a donne aussi 4 : <b>a = 4 et b = 4</b> (l’ancienne valeur de a est perdue)."
+    },
+    {
+     "q": "Que vaut 17 // 5 en Python ?",
+     "c": [
+      "3.4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Réponse : <b>3</b>."
+    },
+    {
+     "q": "Quel est le type de la valeur 3.5 en Python ?",
+     "c": [
+      "int (entier)",
+      "bool (booléen)",
+      "float (nombre décimal)",
+      "str (chaîne)"
+     ],
+     "a": 2,
+     "e": "Réponse : <b>float (nombre décimal)</b>."
+    },
+    {
+     "q": "Que contient la variable x après ce programme ?<span class='code'>x = 8<br>y = 6<br>x = x + y<br>x = x * 2<br>x = x - 8</span>",
+     "c": [
+      "20",
+      "12",
+      "28",
+      "8"
+     ],
+     "a": 0,
+     "e": "x vaut 8, puis 14, puis 28, puis <b>20</b> (chaque affectation remplace l’ancienne valeur)."
+    },
+    {
+     "q": "Que contient la variable x après ce programme ?<span class='code'>x = 6<br>y = 8<br>x = x + y<br>x = x * 5<br>x = x - 6</span>",
+     "c": [
+      "40",
+      "6",
+      "70",
+      "64"
+     ],
+     "a": 3,
+     "e": "x vaut 6, puis 14, puis 70, puis <b>64</b> (chaque affectation remplace l’ancienne valeur)."
+    },
+    {
+     "q": "Que vaut 2 ** 5 en Python ?",
+     "c": [
+      "32",
+      "10",
+      "7",
+      "25"
+     ],
+     "a": 0,
+     "e": "Réponse : <b>32</b>."
+    },
+    {
+     "q": "Quel est le type de la valeur 'bonjour' en Python ?",
+     "c": [
+      "bool (booléen)",
+      "int (entier)",
+      "str (chaîne de caractères)",
+      "float (décimal)"
+     ],
+     "a": 2,
+     "e": "Réponse : <b>str (chaîne de caractères)</b>."
+    }
+   ]
+  },
+  {
+   "title": "Conditions",
+   "items": [
+    {
+     "q": "Que renvoie mention(13) ?<span class='code'>def mention(n):<br>    if n &gt;= 16:<br>        return 'TB'<br>    elif n &gt;= 14:<br>        return 'B'<br>    elif n &gt;= 12:<br>        return 'AB'<br>    else:<br>        return 'rien'</span>",
+     "c": [
+      "'rien'",
+      "'AB'",
+      "'B'",
+      "'TB'"
+     ],
+     "a": 1,
+     "e": "On teste les conditions dans l’ordre ; la première vraie donne <b>'AB'</b>."
+    },
+    {
+     "q": "Que renvoie f(-9) ?<span class='code'>def f(x):<br>    if x &gt; 15:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "−18",
+      "1",
+      "−9",
+      "2"
+     ],
+     "a": 1,
+     "e": "−9 ⩽ 15, donc on calcule −9 + 10 = <b>1</b>."
+    },
+    {
+     "q": "Que vaut l’expression 16 &gt; 12 or 12 == 12 en Python ?",
+     "c": [
+      "True",
+      "une erreur",
+      "False",
+      "16"
+     ],
+     "a": 0,
+     "e": "<b>True</b>."
+    },
+    {
+     "q": "Que renvoie f(-9) ?<span class='code'>def f(x):<br>    if x &gt; 13:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "−9",
+      "1",
+      "−18",
+      "2"
+     ],
+     "a": 1,
+     "e": "−9 ⩽ 13, donc on calcule −9 + 10 = <b>1</b>."
+    },
+    {
+     "q": "Que vaut l’expression 8 == 9 en Python ?",
+     "c": [
+      "False",
+      "une erreur",
+      "8",
+      "True"
+     ],
+     "a": 0,
+     "e": "<b>False</b>."
+    },
+    {
+     "q": "Que renvoie f(-10) ?<span class='code'>def f(x):<br>    if x &gt; 7:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "−20",
+      "1",
+      "0",
+      "−10"
+     ],
+     "a": 2,
+     "e": "−10 ⩽ 7, donc on calcule −10 + 10 = <b>0</b>."
+    },
+    {
+     "q": "Que vaut l’expression 30 == 30 en Python ?",
+     "c": [
+      "True",
+      "une erreur",
+      "30",
+      "False"
+     ],
+     "a": 0,
+     "e": "<b>True</b>."
+    },
+    {
+     "q": "Que renvoie f(17) ?<span class='code'>def f(x):<br>    if x &gt; 11:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "35",
+      "34",
+      "27",
+      "17"
+     ],
+     "a": 1,
+     "e": "17 &gt; 11, donc on calcule 2 × 17 = <b>34</b>."
+    },
+    {
+     "q": "Que renvoie f(11) ?<span class='code'>def f(x):<br>    if x &gt; 7:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "11",
+      "21",
+      "22",
+      "23"
+     ],
+     "a": 2,
+     "e": "11 &gt; 7, donc on calcule 2 × 11 = <b>22</b>."
+    },
+    {
+     "q": "Que vaut l’expression not (10 &gt; 17) en Python ?",
+     "c": [
+      "une erreur",
+      "False",
+      "10",
+      "True"
+     ],
+     "a": 3,
+     "e": "<b>True</b>."
+    },
+    {
+     "q": "Que renvoie f(-3) ?<span class='code'>def f(x):<br>    if x &gt; 12:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "8",
+      "−3",
+      "−6",
+      "7"
+     ],
+     "a": 3,
+     "e": "−3 ⩽ 12, donc on calcule −3 + 10 = <b>7</b>."
+    },
+    {
+     "q": "Que vaut l’expression 7 &lt; 17 and 7 &gt; 0 en Python ?",
+     "c": [
+      "7",
+      "True",
+      "False",
+      "une erreur"
+     ],
+     "a": 1,
+     "e": "<b>True</b>."
+    },
+    {
+     "q": "Que renvoie mention(2) ?<span class='code'>def mention(n):<br>    if n &gt;= 16:<br>        return 'TB'<br>    elif n &gt;= 14:<br>        return 'B'<br>    elif n &gt;= 12:<br>        return 'AB'<br>    else:<br>        return 'rien'</span>",
+     "c": [
+      "'B'",
+      "'TB'",
+      "'rien'",
+      "'AB'"
+     ],
+     "a": 2,
+     "e": "On teste les conditions dans l’ordre ; la première vraie donne <b>'rien'</b>."
+    },
+    {
+     "q": "Que vaut l’expression 21 &lt; 10 and 21 &gt; 0 en Python ?",
+     "c": [
+      "True",
+      "une erreur",
+      "21",
+      "False"
+     ],
+     "a": 3,
+     "e": "<b>False</b>."
+    },
+    {
+     "q": "Que renvoie f(5) ?<span class='code'>def f(x):<br>    if x &gt; 14:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "10",
+      "16",
+      "15",
+      "5"
+     ],
+     "a": 2,
+     "e": "5 ⩽ 14, donc on calcule 5 + 10 = <b>15</b>."
+    },
+    {
+     "q": "Que renvoie f(2) ?<span class='code'>def f(x):<br>    if x &gt; 0:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "4",
+      "12",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "2 &gt; 0, donc on calcule 2 × 2 = <b>4</b>."
+    },
+    {
+     "q": "Que renvoie f(7) ?<span class='code'>def f(x):<br>    if x &gt; 0:<br>        return 2 * x<br>    else:<br>        return x + 10</span>",
+     "c": [
+      "15",
+      "17",
+      "14",
+      "7"
+     ],
+     "a": 2,
+     "e": "7 &gt; 0, donc on calcule 2 × 7 = <b>14</b>."
+    },
+    {
+     "q": "Que renvoie mention(8) ?<span class='code'>def mention(n):<br>    if n &gt;= 16:<br>        return 'TB'<br>    elif n &gt;= 14:<br>        return 'B'<br>    elif n &gt;= 12:<br>        return 'AB'<br>    else:<br>        return 'rien'</span>",
+     "c": [
+      "'rien'",
+      "'TB'",
+      "'B'",
+      "'AB'"
+     ],
+     "a": 0,
+     "e": "On teste les conditions dans l’ordre ; la première vraie donne <b>'rien'</b>."
+    },
+    {
+     "q": "Que renvoie mention(4) ?<span class='code'>def mention(n):<br>    if n &gt;= 16:<br>        return 'TB'<br>    elif n &gt;= 14:<br>        return 'B'<br>    elif n &gt;= 12:<br>        return 'AB'<br>    else:<br>        return 'rien'</span>",
+     "c": [
+      "'B'",
+      "'AB'",
+      "'TB'",
+      "'rien'"
+     ],
+     "a": 3,
+     "e": "On teste les conditions dans l’ordre ; la première vraie donne <b>'rien'</b>."
+    },
+    {
+     "q": "Que vaut l’expression 10 == 11 en Python ?",
+     "c": [
+      "une erreur",
+      "True",
+      "10",
+      "False"
+     ],
+     "a": 3,
+     "e": "<b>False</b>."
+    }
+   ]
+  },
+  {
+   "title": "Boucles bornées (for)",
+   "items": [
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(0, 7):<br>    s = s + i</span>",
+     "c": [
+      "15",
+      "6",
+      "21",
+      "28"
+     ],
+     "a": 2,
+     "e": "range(0, 7) donne 0, 1, 2, 3, 4, 5, 6 : la somme vaut <b>21</b>."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(27):<br>    if i % 3 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "8",
+      "10",
+      "9",
+      "27"
+     ],
+     "a": 2,
+     "e": "On compte les multiples de 3 de 0 à 26 : <b>9</b>."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(0, 8):<br>    s = s + i</span>",
+     "c": [
+      "7",
+      "21",
+      "28",
+      "36"
+     ],
+     "a": 2,
+     "e": "range(0, 8) donne 0, 1, 2, 3, 4, 5, 6, 7 : la somme vaut <b>28</b>."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(1, 11):<br>    s = s + i</span>",
+     "c": [
+      "10",
+      "66",
+      "45",
+      "55"
+     ],
+     "a": 3,
+     "e": "range(1, 11) donne 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 : la somme vaut <b>55</b>."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(1, 4):<br>    s = s + i</span>",
+     "c": [
+      "10",
+      "6",
+      "7",
+      "3"
+     ],
+     "a": 1,
+     "e": "range(1, 4) donne 1, 2, 3 : la somme vaut <b>6</b>."
+    },
+    {
+     "q": "Que contient p à la fin ?<span class='code'>p = 1<br>for i in range(1, 6):<br>    p = p * i</span>",
+     "c": [
+      "15",
+      "24",
+      "720",
+      "120"
+     ],
+     "a": 3,
+     "e": "p = 1 × 2 × … × 5 = <b>120</b>."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(24):<br>    if i % 2 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "12",
+      "24",
+      "11",
+      "13"
+     ],
+     "a": 0,
+     "e": "On compte les multiples de 2 de 0 à 23 : <b>12</b>."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(1, 7):<br>    s = s + i</span>",
+     "c": [
+      "21",
+      "6",
+      "15",
+      "28"
+     ],
+     "a": 0,
+     "e": "range(1, 7) donne 1, 2, 3, 4, 5, 6 : la somme vaut <b>21</b>."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(24):<br>    if i % 4 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "24",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "On compte les multiples de 4 de 0 à 23 : <b>6</b>."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(15):<br>    if i % 4 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "4",
+      "3",
+      "6",
+      "5"
+     ],
+     "a": 0,
+     "e": "On compte les multiples de 4 de 0 à 14 : <b>4</b>."
+    },
+    {
+     "q": "Combien de fois la boucle « for i in range(4, 7): » s’exécute-t-elle ?",
+     "c": [
+      "3",
+      "7",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "i prend les valeurs 4 à 6 : <b>3</b> tours."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(0, 6):<br>    s = s + i</span>",
+     "c": [
+      "5",
+      "21",
+      "15",
+      "10"
+     ],
+     "a": 2,
+     "e": "range(0, 6) donne 0, 1, 2, 3, 4, 5 : la somme vaut <b>15</b>."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(27):<br>    if i % 2 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "16",
+      "15",
+      "14",
+      "13"
+     ],
+     "a": 2,
+     "e": "On compte les multiples de 2 de 0 à 26 : <b>14</b>."
+    },
+    {
+     "q": "Que contient p à la fin ?<span class='code'>p = 1<br>for i in range(1, 7):<br>    p = p * i</span>",
+     "c": [
+      "120",
+      "720",
+      "5040",
+      "21"
+     ],
+     "a": 1,
+     "e": "p = 1 × 2 × … × 6 = <b>720</b>."
+    },
+    {
+     "q": "Que contient p à la fin ?<span class='code'>p = 1<br>for i in range(1, 4):<br>    p = p * i</span>",
+     "c": [
+      "6",
+      "24",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "p = 1 × 2 × … × 3 = <b>6</b>."
+    },
+    {
+     "q": "Combien de fois la boucle « for i in range(4, 12): » s’exécute-t-elle ?",
+     "c": [
+      "7",
+      "8",
+      "9",
+      "12"
+     ],
+     "a": 1,
+     "e": "i prend les valeurs 4 à 11 : <b>8</b> tours."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(0, 4):<br>    s = s + i</span>",
+     "c": [
+      "3",
+      "7",
+      "10",
+      "6"
+     ],
+     "a": 3,
+     "e": "range(0, 4) donne 0, 1, 2, 3 : la somme vaut <b>6</b>."
+    },
+    {
+     "q": "Combien de fois la boucle « for i in range(3, 6): » s’exécute-t-elle ?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "i prend les valeurs 3 à 5 : <b>3</b> tours."
+    },
+    {
+     "q": "Que contient c à la fin ?<span class='code'>c = 0<br>for i in range(18):<br>    if i % 2 == 0:<br>        c = c + 1</span>",
+     "c": [
+      "10",
+      "9",
+      "18",
+      "8"
+     ],
+     "a": 1,
+     "e": "On compte les multiples de 2 de 0 à 17 : <b>9</b>."
+    },
+    {
+     "q": "Que contient s à la fin ?<span class='code'>s = 0<br>for i in range(0, 9):<br>    s = s + i</span>",
+     "c": [
+      "45",
+      "28",
+      "8",
+      "36"
+     ],
+     "a": 3,
+     "e": "range(0, 9) donne 0, 1, 2, 3, 4, 5, 6, 7, 8 : la somme vaut <b>36</b>."
+    }
+   ]
+  },
+  {
+   "title": "Boucles non bornées (while)",
+   "items": [
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 3<br>n = 0<br>while x &lt; 1000:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "10",
+      "8",
+      "1536",
+      "9"
+     ],
+     "a": 3,
+     "e": "x prend les valeurs 3, 6, 12, 24, 48, 96, 192, 384, 768, 1536 ; la boucle s’arrête quand x ⩾ 1000 : <b>n = 9</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 5<br>n = 0<br>while x &lt; 50:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "80",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "x prend les valeurs 5, 10, 20, 40, 80 ; la boucle s’arrête quand x ⩾ 50 : <b>n = 4</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 1<br>n = 0<br>while x &lt; 50:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "5",
+      "7",
+      "64",
+      "6"
+     ],
+     "a": 3,
+     "e": "x prend les valeurs 1, 2, 4, 8, 16, 32, 64 ; la boucle s’arrête quand x ⩾ 50 : <b>n = 6</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 1<br>n = 0<br>while x &lt; 100:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "7",
+      "128",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "x prend les valeurs 1, 2, 4, 8, 16, 32, 64, 128 ; la boucle s’arrête quand x ⩾ 100 : <b>n = 7</b>."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 2<br>for k in range(4):<br>    u = 2 * u + 5</span>",
+     "c": [
+      "30",
+      "9",
+      "51",
+      "107"
+     ],
+     "a": 3,
+     "e": "On applique 4 fois u ← 2u + 5 à partir de 2 : <b>107</b>."
+    },
+    {
+     "q": "Un capital de 1 000 € augmente de 20 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 1000<br>n = 0<br>while v &lt; 2000:<br>    v = v * 1.2<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "On multiplie par 1,2 jusqu’à dépasser 2 000 : <b>4</b> années."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 3<br>for k in range(2):<br>    u = 2 * u + 5</span>",
+     "c": [
+      "11",
+      "28",
+      "27",
+      "17"
+     ],
+     "a": 2,
+     "e": "On applique 2 fois u ← 2u + 5 à partir de 3 : <b>27</b>."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 1<br>for k in range(3):<br>    u = 2 * u + 4</span>",
+     "c": [
+      "6",
+      "16",
+      "19",
+      "36"
+     ],
+     "a": 3,
+     "e": "On applique 3 fois u ← 2u + 4 à partir de 1 : <b>36</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 2<br>n = 0<br>while x &lt; 1000:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "8",
+      "10",
+      "1024",
+      "9"
+     ],
+     "a": 3,
+     "e": "x prend les valeurs 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024 ; la boucle s’arrête quand x ⩾ 1000 : <b>n = 9</b>."
+    },
+    {
+     "q": "Un capital de 100 € augmente de 20 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 100<br>n = 0<br>while v &lt; 200:<br>    v = v * 1.2<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "On multiplie par 1,2 jusqu’à dépasser 200 : <b>4</b> années."
+    },
+    {
+     "q": "Un capital de 1 000 € augmente de 10 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 1000<br>n = 0<br>while v &lt; 2000:<br>    v = v * 1.1<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "9",
+      "7",
+      "8",
+      "10"
+     ],
+     "a": 2,
+     "e": "On multiplie par 1,1 jusqu’à dépasser 2 000 : <b>8</b> années."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 2<br>for k in range(4):<br>    u = 3 * u + 3</span>",
+     "c": [
+      "282",
+      "93",
+      "26",
+      "9"
+     ],
+     "a": 0,
+     "e": "On applique 4 fois u ← 3u + 3 à partir de 2 : <b>282</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 2<br>n = 0<br>while x &lt; 50:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "5",
+      "64",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "x prend les valeurs 2, 4, 8, 16, 32, 64 ; la boucle s’arrête quand x ⩾ 50 : <b>n = 5</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 1<br>n = 0<br>while x &lt; 200:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "256",
+      "9",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "e": "x prend les valeurs 1, 2, 4, 8, 16, 32, 64, 128, 256 ; la boucle s’arrête quand x ⩾ 200 : <b>n = 8</b>."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 3<br>for k in range(3):<br>    u = 3 * u + 4</span>",
+     "c": [
+      "13",
+      "133",
+      "24",
+      "43"
+     ],
+     "a": 1,
+     "e": "On applique 3 fois u ← 3u + 4 à partir de 3 : <b>133</b>."
+    },
+    {
+     "q": "Que contient n à la fin ?<span class='code'>x = 2<br>n = 0<br>while x &lt; 200:<br>    x = 2 * x<br>    n = n + 1</span>",
+     "c": [
+      "7",
+      "6",
+      "256",
+      "8"
+     ],
+     "a": 0,
+     "e": "x prend les valeurs 2, 4, 8, 16, 32, 64, 128, 256 ; la boucle s’arrête quand x ⩾ 200 : <b>n = 7</b>."
+    },
+    {
+     "q": "Un capital de 1 000 € augmente de 50 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 1000<br>n = 0<br>while v &lt; 2000:<br>    v = v * 1.5<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "On multiplie par 1,5 jusqu’à dépasser 2 000 : <b>2</b> années."
+    },
+    {
+     "q": "Un capital de 100 € augmente de 10 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 100<br>n = 0<br>while v &lt; 200:<br>    v = v * 1.1<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "7",
+      "10",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "On multiplie par 1,1 jusqu’à dépasser 200 : <b>8</b> années."
+    },
+    {
+     "q": "Un capital de 100 € augmente de 50 % par an. Ce programme cherche le nombre d’années pour le doubler. Que renvoie-t-il ?<span class='code'>v = 100<br>n = 0<br>while v &lt; 200:<br>    v = v * 1.5<br>    n = n + 1<br>print(n)</span>",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "On multiplie par 1,5 jusqu’à dépasser 200 : <b>2</b> années."
+    },
+    {
+     "q": "Que contient u à la fin ?<span class='code'>u = 1<br>for k in range(2):<br>    u = 4 * u + 2</span>",
+     "c": [
+      "27",
+      "26",
+      "13",
+      "6"
+     ],
+     "a": 1,
+     "e": "On applique 2 fois u ← 4u + 2 à partir de 1 : <b>26</b>."
+    }
+   ]
+  },
+  {
+   "title": "Fonctions et simulation",
+   "items": [
+    {
+     "q": "Que renvoie f(4) ?<span class='code'>def f(x):<br>    y = 5 * x ** 2 - 8<br>    return y</span>",
+     "c": [
+      "72",
+      "32",
+      "392",
+      "88"
+     ],
+     "a": 0,
+     "e": "5 × 4² − 8 = <b>72</b> (** est la puissance)."
+    },
+    {
+     "q": "On veut que la boucle affiche 1, 2, …, 10. Que mettre à la place de … ?<span class='code'>for i in …:<br>    print(i)</span>",
+     "c": [
+      "range(0, 11)",
+      "range(10)",
+      "range(1, 10)",
+      "range(1, 11)"
+     ],
+     "a": 3,
+     "e": "Réponse : <b>range(1, 11)</b>."
+    },
+    {
+     "q": "On veut une fonction qui renvoie True si n est pair. Que mettre à la place de … ?<span class='code'>def pair(n):<br>    return …</span>",
+     "c": [
+      "n // 2",
+      "n % 2 = 0",
+      "n % 2 == 0",
+      "n / 2 == 0"
+     ],
+     "a": 2,
+     "e": "Réponse : <b>n % 2 == 0</b>."
+    },
+    {
+     "q": "Que fait cette fonction ?<span class='code'>from random import random<br>def essai():<br>    if random() &lt; 0.3:<br>        return 1<br>    return 0</span>",
+     "c": [
+      "elle simule un dé à 6 faces",
+      "elle simule une épreuve de succès de probabilité 0,3",
+      "elle renvoie 0,3",
+      "elle renvoie toujours 1"
+     ],
+     "a": 1,
+     "e": "Réponse : <b>elle simule une épreuve de succès de probabilité 0,3</b>."
+    },
+    {
+     "q": "Que renvoie f(-4) ?<span class='code'>def f(x):<br>    y = 4 * x ** 2 - 8<br>    return y</span>",
+     "c": [
+      "72",
+      "56",
+      "248",
+      "−40"
+     ],
+     "a": 1,
+     "e": "4 × (−4)² − 8 = <b>56</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(-5) ?<span class='code'>def f(x):<br>    y = 5 * x ** 2 + 8<br>    return y</span>",
+     "c": [
+      "133",
+      "−42",
+      "633",
+      "117"
+     ],
+     "a": 0,
+     "e": "5 × (−5)² + 8 = <b>133</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(-4) ?<span class='code'>def f(x):<br>    y = 3 * x ** 2 + 1<br>    return y</span>",
+     "c": [
+      "49",
+      "47",
+      "145",
+      "−23"
+     ],
+     "a": 0,
+     "e": "3 × (−4)² + 1 = <b>49</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(-4) ?<span class='code'>def f(x):<br>    y = 3 * x ** 2 - 3<br>    return y</span>",
+     "c": [
+      "51",
+      "141",
+      "45",
+      "−27"
+     ],
+     "a": 2,
+     "e": "3 × (−4)² − 3 = <b>45</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(2) ?<span class='code'>def f(x):<br>    y = 2 * x ** 2 + 2<br>    return y</span>",
+     "c": [
+      "6",
+      "18",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "2 × 2² + 2 = <b>10</b> (** est la puissance)."
+    },
+    {
+     "q": "On veut répéter tant que x est inférieur à 100. Quelle ligne convient ?",
+     "c": [
+      "if x &lt; 100:",
+      "while x &gt; 100:",
+      "for x &lt; 100:",
+      "while x &lt; 100:"
+     ],
+     "a": 3,
+     "e": "Réponse : <b>while x &lt; 100:</b>."
+    },
+    {
+     "q": "Que renvoie f(1) ?<span class='code'>def f(x):<br>    y = 4 * x ** 2 - 4<br>    return y</span>",
+     "c": [
+      "12",
+      "8",
+      "4",
+      "0"
+     ],
+     "a": 3,
+     "e": "4 × 1² − 4 = <b>0</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(4) ?<span class='code'>def f(x):<br>    y = 2 * x ** 2 + 1<br>    return y</span>",
+     "c": [
+      "33",
+      "17",
+      "31",
+      "65"
+     ],
+     "a": 0,
+     "e": "2 × 4² + 1 = <b>33</b> (** est la puissance)."
+    },
+    {
+     "q": "On veut calculer la moyenne de a, b, c. Quelle instruction convient ?",
+     "c": [
+      "m = (a + b + c) / 3",
+      "m = (a + b + c) // 3",
+      "m = a + b + c, 3",
+      "m = a + b + c / 3"
+     ],
+     "a": 0,
+     "e": "Réponse : <b>m = (a + b + c) / 3</b>."
+    },
+    {
+     "q": "Après « from random import randint », que peut renvoyer randint(1, 6) ?",
+     "c": [
+      "un décimal entre 1 et 6",
+      "toujours 6",
+      "un entier de 1 à 5",
+      "un entier de 1 à 6"
+     ],
+     "a": 3,
+     "e": "Réponse : <b>un entier de 1 à 6</b>."
+    },
+    {
+     "q": "Que renvoie f(4) ?<span class='code'>def f(x):<br>    y = 2 * x ** 2 + 6<br>    return y</span>",
+     "c": [
+      "70",
+      "38",
+      "22",
+      "26"
+     ],
+     "a": 1,
+     "e": "2 × 4² + 6 = <b>38</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(4) ?<span class='code'>def f(x):<br>    y = 3 * x ** 2 + 6<br>    return y</span>",
+     "c": [
+      "42",
+      "150",
+      "54",
+      "30"
+     ],
+     "a": 2,
+     "e": "3 × 4² + 6 = <b>54</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(0) ?<span class='code'>def f(x):<br>    y = 3 * x ** 2 + 1<br>    return y</span>",
+     "c": [
+      "2",
+      "3",
+      "−1",
+      "1"
+     ],
+     "a": 3,
+     "e": "3 × 0² + 1 = <b>1</b> (** est la puissance)."
+    },
+    {
+     "q": "Que renvoie f(-2) ?<span class='code'>def f(x):<br>    y = 3 * x ** 2 - 8<br>    return y</span>",
+     "c": [
+      "20",
+      "28",
+      "4",
+      "−20"
+     ],
+     "a": 2,
+     "e": "3 × (−2)² − 8 = <b>4</b> (** est la puissance)."
+    },
+    {
+     "q": "Que calcule cette fonction ?<span class='code'>def compte(n):<br>    c = 0<br>    for i in range(n):<br>        c = c + essai()<br>    return c</span>",
+     "c": [
+      "la moyenne de n nombres",
+      "le nombre de succès sur n épreuves",
+      "n fois la même valeur",
+      "la probabilité exacte de succès"
+     ],
+     "a": 1,
+     "e": "Réponse : <b>le nombre de succès sur n épreuves</b>."
+    },
+    {
+     "q": "Que renvoie f(5) ?<span class='code'>def f(x):<br>    y = 6 * x ** 2 - 5<br>    return y</span>",
+     "c": [
+      "895",
+      "145",
+      "155",
+      "55"
+     ],
+     "a": 1,
+     "e": "6 × 5² − 5 = <b>145</b> (** est la puissance)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 21,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "maths",
+ "grade": "s4"
+}

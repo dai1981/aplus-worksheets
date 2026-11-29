@@ -2092,6 +2092,21 @@ Liceum 4（matura）: stereometria statystyka-opisowa kombinatoryka rachunek-pra
 トピック（topic_defs_pl）に funkcje・ciagi を足した（fields.php で functions・patterns）。topic_range は liceum だけなら「liceum, klasy 1–4」、両方なら「od klasy 1 szkoły podstawowej do klasy 4 liceum」
 PL の次: liceum の zakres rozszerzony（pochodne など）か、klasy 4–6 の単元を増やす
 
+BE / België・Belgique（2 つの言語共同体を別の country に。ca-on・ca-bc と同じ形）— 算数・理科とも、NL・FR の単元をベルギー式に直して作る。
+`python3 tools/be_run.py vl|fr [be-graad …]`：1 単元ずつ別のプロセスで、random.Random の seed に OFF（7000、問題が足りないときは +1000 ずつ）を足して元の生成スクリプト（nl_run・nl_sci・gen_fr_maths_*・fr_sci）を動かし、write_unit を横取りして content/be-vl・be-fr に書く。
+問題は mcq・it の時点で直し（be_common._vl_node・_fr_node）、他国の語（VL_LEAKS・FR_LEAKS、語の境界で判定）が残る問題・VL_DROP／FR_DROP の文を含む問題は作り直させる。本文・FAQ に残ると止まる（VL_PRE・FR_PRE で事実の文を書き換える）。
+都市名は事実の文を壊すので VL は置き換えない。FR は文章題の都市だけ FR_VILLES で置き換え、habitants の問題は Ville A, B …（実在の都市に架空の人口を付けない）。
+- be-vl: name「Vlaanderen (België)」、lang nl、hreflang nl-be。subject `wiskunde`（Wiskunde）と `science`（Wetenschappen）。grade は kleuter（3de kleuterklas）・leerjaar-1〜6・secundair-1〜3・biologie・fysica・chemie（derde graad）。
+  NL の groep 1–2 → kleuter、groep 3–8 → leerjaar 1–6、klas 1–3 → secundair 1–3、biologie・natuurkunde・scheikunde → biologie・fysica・chemie（wiskunde A/B は使わない、water-in-nederland は除く、dieren-in-nederland → dieren-in-belgie）。
+  Vlaamse woorden: kwart na drie・tien na half vier、getallen vanaf 10 000 met spatie、lagere school、boekentas、voetpad、gsm、kasticket、KMI、btw 21 % / 6 %、fysica・chemie、wetenschap en techniek。
+  standard_code は「Minimumdoelen wiskunde · Verhoudingen」「Eindtermen eerste graad · Wiskunde」「Eindtermen derde graad · Biologie」、standard_url は vlaanderen.be の nieuwe minimumdoelen（basis）と onderwijsdoelen.be（secundair）。
+- be-fr: name「Fédération Wallonie-Bruxelles (Belgique)」、lang fr、hreflang fr-be。subject `maths`（Mathématiques）と `science`（Sciences）。grade は p1〜p6（1re primaire …）・s1〜s6（1re secondaire …）。
+  FR の CP〜6e → P1〜P6、5e〜3e → S1〜S3、seconde・première・terminale → S4〜S6（maths の terminale はまだないので s6 は science だけ）。
+  Belgicismes: septante・nonante（数詞）、déjeuner（朝）・dîner（昼）・souper（夜）、CE1D・CESS、SNCB・STIB・IRM、grade の語（CP → P1、(4e) → (S2)、en terminale → en S6）。
+  standard_code は「Référentiel de mathématiques (tronc commun) · …」（P1〜S3、refMATH.pdf・refSCIENCES.pdf）、S4〜S6 は「Compétences terminales · Mathématiques」（gallilex 41032_001.pdf）。
+topics.php は be-vl → topic_defs_nl・science_nl、be-fr → topic_defs_fr・science_fr（slug は元と同じ）。core.php の grade_standard()・subject_standard()、unit.php の年齢に be-vl・be-fr。
+NL・FR の生成スクリプトを直したら `python3 tools/be_run.py vl|fr 学年` も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に be-vl・be-fr（provincies／provinces）がない
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）
