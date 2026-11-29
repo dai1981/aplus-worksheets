@@ -184,6 +184,10 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif (preg_match('/^groep-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nl') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 3) . '-' . ((int)$gm[1] + 4);   // Nederland: groep 3 = age 6-7
     $lr['educationalLevel'] = array($grade['name'], 'Basisschool (primair onderwijs)');
+} elseif (preg_match('/^(prathom|matthayom)-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'th') {
+    $tn = (int)$gm[2] + ($gm[1] === 'matthayom' ? 6 : 0);
+    $lr['typicalAgeRange'] = ($tn + 5) . '-' . ($tn + 6);   // Thailand: ป.1 = age 6-7, ม.1 = age 12-13
+    $lr['educationalLevel'] = array($grade['name'], $gm[1] === 'prathom' ? 'ระดับประถมศึกษา' : ((int)$gm[2] <= 3 ? 'มัธยมศึกษาตอนต้น' : 'มัธยมศึกษาตอนปลาย'));
 } elseif (preg_match('/^lop-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'vn') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Việt Nam: lớp 1 = age 6-7
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 5 ? 'Tiểu học' : ((int)$gm[1] <= 9 ? 'Trung học cơ sở' : 'Trung học phổ thông'));

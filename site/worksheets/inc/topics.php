@@ -931,6 +931,39 @@ function topic_defs_science_se() {
             'blurb' => 'Undersökningar.'),
     );
 }
+function topic_defs_th() {
+    $nb = 'fraction|decimal|percent|integer|polynom|rational|real-number|algebra';
+    return array(
+        'whole-numbers' => array('name' => 'จำนวนนับและค่าประจำหลัก',
+            'in' => '/^(numbers|counting|comparing|place-value|odd-and-even|rounding|estimat)/', 'out' => '/' . $nb . '/',
+            'blurb' => 'การอ่าน เขียน เปรียบเทียบ และเรียงลำดับจำนวน หลักและค่าประจำหลัก จำนวนคู่ จำนวนคี่ และการปัดเศษ ตั้งแต่จำนวนไม่เกิน 100 จนถึงจำนวนที่มากกว่า 100,000'),
+        'addition-and-subtraction' => array('name' => 'การบวกและการลบ',
+            'in' => '/addition|subtraction/', 'out' => '/' . $nb . '/',
+            'blurb' => 'การบวกและการลบจำนวนนับ การตั้งหลักบวกและลบ การทดและการกระจาย โจทย์ปัญหาการบวกและการลบ และการหาตัวไม่ทราบค่า'),
+        'multiplication-and-division' => array('name' => 'การคูณและการหาร',
+            'in' => '/multiplication|division|mixed-operations|factors|multiples|order-of-operations|times-tables/', 'out' => '/' . $nb . '/',
+            'blurb' => 'สูตรคูณ การคูณและการหารจำนวนนับ การหารยาว การหารที่มีเศษ การบวก ลบ คูณ หารระคน ตัวประกอบ ห.ร.ม. และ ค.ร.น.'),
+        'fractions-and-decimals' => array('name' => 'เศษส่วน ทศนิยม และร้อยละ',
+            'in' => '/fraction|decimal|percent/', 'out' => '/algebraic-fraction/',
+            'blurb' => 'เศษส่วน เศษส่วนที่เท่ากัน การบวก ลบ คูณ หารเศษส่วน ทศนิยม การดำเนินการของทศนิยม อัตราส่วนและร้อยละ'),
+        'geometry' => array('name' => 'เรขาคณิต',
+            'in' => '/lines|rays|angles|shapes|rectangles|triangles|quadrilateral|circles|solids|prisms|symmetry|transformation|congruen|similar|pythagor|parallel|construct/', 'out' => '/area|perimeter|volume/',
+            'blurb' => 'รูปเรขาคณิตสองมิติและสามมิติ เส้นตรง รังสี ส่วนของเส้นตรง มุม รูปสี่เหลี่ยมมุมฉาก รูปสามเหลี่ยม วงกลม เส้นขนาน และการแปลงทางเรขาคณิต'),
+        'measurement' => array('name' => 'การวัด เวลา และเงิน',
+            'in' => '/time|length|mass|weight|capacity|money|perimeter|area|volume|calendar|measur/', 'out' => '/^$/',
+            'blurb' => 'ความยาว น้ำหนัก ปริมาตรและความจุ เวลา เงิน ความยาวรอบรูป พื้นที่ และปริมาตร'),
+        'data' => array('name' => 'สถิติและความน่าจะเป็น',
+            'in' => '/chart|graph|table|statistic|probabil|data/', 'out' => '/linear|quadratic|function/',
+            'blurb' => 'การอ่านและเขียนแผนภูมิรูปภาพ แผนภูมิแท่ง ตาราง แผนภูมิรูปวงกลม กราฟเส้น การนำเสนอข้อมูล และความน่าจะเป็น'),
+        'algebra' => array('name' => 'พีชคณิต สมการ และอสมการ',
+            'in' => '/algebra|equation|inequalit|polynom|expression|factor(ing|is)|pattern/', 'out' => '/^$/',
+            'blurb' => 'แบบรูป นิพจน์ สมการเชิงเส้นตัวแปรเดียว อสมการ พหุนาม การแยกตัวประกอบ และสมการกำลังสอง'),
+        'integers' => array('name' => 'จำนวนเต็ม เลขยกกำลัง และจำนวนจริง',
+            'in' => '/integer|exponent|power|real-number|square-root|rational-number/', 'out' => '/^$/',
+            'blurb' => 'จำนวนเต็มบวก จำนวนเต็มลบ และศูนย์ เลขยกกำลัง สัญกรณ์วิทยาศาสตร์ จำนวนตรรกยะ จำนวนอตรรกยะ และรากที่สอง'),
+    );
+}
+
 function topic_defs_vn() {
     return array(
         'so-va-cau-tao-so' => array('name' => 'Số và cấu tạo số',
@@ -1110,6 +1143,7 @@ function topic_defs($country = null, $subject = null) {
     if ($country === 'tr') return topic_defs_tr();
     if ($country === 'se') return topic_defs_se();
     if ($country === 'vn') return topic_defs_vn();
+    if ($country === 'th') return topic_defs_th();
     $d = array(
         'fractions' => array('name' => 'Fractions',
             'in' => '/fraction|halves|thirds|fourths|quarters|mixed-num|improper|fair-shares|partition-shapes|operations-with-rational/',
@@ -1409,6 +1443,7 @@ function topic_range($units) {
         return 'klasy ' . $na . '–' . $nb;
     }
     if ($units[0]['country'] === 'nl' || $units[0]['country'] === 'be-vl') return mb_strtolower($first) . ' t/m ' . mb_strtolower($last);
+    if ($units[0]['country'] === 'th') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);
     return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch') ? $first . ' bis ' . $last : $first . ' to ' . $last;

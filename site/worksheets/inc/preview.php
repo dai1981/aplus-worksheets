@@ -46,8 +46,21 @@ function pv_cjk_safe($s) {
                            'ŷ' => 'y', 'ȳ' => 'y', "\u{0302}" => '', '⁄' => '/', '⅓' => '1/3', '∛' => '3√', '☐' => '□'));
 }
 
+/* Thai: GD does not use GSUB/GPOS, so put tone marks above upper vowels and shift marks over ป ฝ ฟ ฬ with the
+   private-use glyphs of NotoSansThaiUI (tools/build_thai_font.py) */
+function pv_thai($s) {
+    $up = '\x{0E31}\x{0E34}-\x{0E37}\x{0E47}\x{0E4D}';
+    $v = array(0x0E31 => 0xF715, 0x0E34 => 0xF716, 0x0E35 => 0xF717, 0x0E36 => 0xF718, 0x0E37 => 0xF719, 0x0E47 => 0xF71A, 0x0E4D => 0xF71B);
+    $s = preg_replace_callback('/([\x{0E1B}\x{0E1D}\x{0E1F}\x{0E2C}])([' . $up . '])([\x{0E48}-\x{0E4C}]?)/u', function ($m) use ($v) {
+        return $m[1] . mb_chr($v[mb_ord($m[2])]) . ($m[3] !== '' ? mb_chr(0xF700 + mb_ord($m[3]) - 0x0E48) : '');
+    }, $s);
+    $s = preg_replace_callback('/([' . $up . '\x{F715}-\x{F71B}])([\x{0E48}-\x{0E4C}])/u', function ($m) { return $m[1] . mb_chr(0xF700 + mb_ord($m[2]) - 0x0E48); }, $s);
+    return preg_replace_callback('/([\x{0E1B}\x{0E1D}\x{0E1F}\x{0E2C}])([\x{0E48}-\x{0E4C}])/u', function ($m) { return $m[1] . mb_chr(0xF710 + mb_ord($m[2]) - 0x0E48); }, $s);
+}
+
 function pv_font($w) {
     $d = __DIR__ . '/../assets/fonts/';
+    if (!empty($GLOBALS['PV_TH'])) return $d . ($w === 'b' ? 'NotoSansThaiUI-Bold.ttf' : 'NotoSansThaiUI-Regular.ttf');
     if (!empty($GLOBALS['PV_CJK'])) {           // Chinese / Korean pages: Noto Sans TC / KR (subsets made by tools/build_cjk_font.py)
         $f = $GLOBALS['PV_CJK'] === 'kr' ? 'NotoSansKR' : ($GLOBALS['PV_CJK'] === 'sc' ? 'NotoSansSC' : 'NotoSansTC');
         return $d . $f . ($w === 'b' ? '-Bold.otf' : '-Regular.otf');
@@ -60,10 +73,14 @@ function pv_is_cjk($s) {   // Korean has spaces between words: wrap at spaces
 }
 /* Inter has no glyph for a few maths signs: use DejaVu for those lines */
 function pv_face($s, $w) {
-    if (!empty($GLOBALS['PV_CJK'])) return pv_font($w);
+    if (!empty($GLOBALS['PV_CJK']) || !empty($GLOBALS['PV_TH'])) return pv_font($w);
     return preg_match('/[∛∠∡⊥∥]/u', $s) ? pv_font('m') : pv_font($w);
 }
+function pv_tt($im, $size, $angle, $x, $y, $col, $font, $s) {
+    return imagettftext($im, $size, $angle, $x, $y, $col, $font, !empty($GLOBALS['PV_TH']) ? pv_thai($s) : $s);
+}
 function pv_width($size, $font, $s) {
+    if (!empty($GLOBALS['PV_TH'])) $s = pv_thai($s);
     $b = imagettfbbox($size, 0, $font, $s);
     return $b[2] - $b[0];
 }
@@ -72,6 +89,20 @@ function pv_wrap($s, $size, $font, $max, $lines) {
     $cjk = pv_is_cjk($s);
     $sep = $cjk ? '' : ' ';
     $words = $cjk ? preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY) : preg_split('/ /u', $s);
+    if (!$cjk && !empty($GLOBALS['PV_TH'])) {      // Thai has no spaces inside phrases: split a phrase that is too wide into clusters
+        $ws = array();
+        foreach ($words as $w) {
+            if (pv_width($size, $font, $w) <= $max) { $ws[] = $w; continue; }
+            preg_match_all('/\X/u', $w, $cl);
+            $cur = '';
+            foreach ($cl[0] as $c) {
+                if ($cur !== '' && pv_width($size, $font, $cur . $c) > $max) { $ws[] = $cur; $cur = ''; }
+                $cur .= $c;
+            }
+            if ($cur !== '') $ws[] = $cur;
+        }
+        $words = $ws;
+    }
     $out = array(); $cur = '';
     foreach ($words as $w) {
         $try = $cur === '' ? $w : $cur . $sep . $w;
@@ -136,12 +167,12 @@ function preview_render($c) {
     for ($i = 8; $i >= 1; $i--) pv_rrect($im, $px1 + $i, $py1 + 2 + $i, $px2 + $i, $py2 + $i, 12, $sh);
     pv_rrect($im, $px1, $py1, $px2, $py2, 10, $white);
     $x = $px1 + 30; $y = $py1 + 44;
-    imagettftext($im, 13, 0, $x, $y, $muted, pv_font('r'), T('pv_name1'));
+    pv_tt($im, 13, 0, $x, $y, $muted, pv_font('r'), T('pv_name1'));
     $y += 40;
     foreach (pv_wrap($c['paper_title'], 22, pv_font('b'), $px2 - $px1 - 60, 2) as $l) {
-        imagettftext($im, 22, 0, $x, $y, $ink, pv_face($l, 'b'), $l); $y += 32;
+        pv_tt($im, 22, 0, $x, $y, $ink, pv_face($l, 'b'), $l); $y += 32;
     }
-    imagettftext($im, 13, 0, $x, $y, $green, pv_font('b'), pv_up($c['paper_sub']));
+    pv_tt($im, 13, 0, $x, $y, $green, pv_font('b'), pv_up($c['paper_sub']));
     $y += 16;
     imagesetthickness($im, 2); imageline($im, $x, $y, $px2 - 30, $y, $line); imagesetthickness($im, 1);
     $y += 34;
@@ -151,20 +182,20 @@ function preview_render($c) {
         $n++;
         $txt = $ln[0];
         if ($c['mode'] === 'quiz') {
-            imagettftext($im, 15, 0, $x, $y, $green, pv_font('b'), $n . '.');
+            pv_tt($im, 15, 0, $x, $y, $green, pv_font('b'), $n . '.');
             $rows = pv_wrap($txt, 15, pv_face($txt, 'r'), $px2 - $x - 60, 2);
-            foreach ($rows as $r) { imagettftext($im, 15, 0, $x + 30, $y, $ink, pv_face($r, 'r'), $r); $y += 23; }
+            foreach ($rows as $r) { pv_tt($im, 15, 0, $x + 30, $y, $ink, pv_face($r, 'r'), $r); $y += 23; }
             if (!empty($ln[1])) {
                 $ch = pv_wrap($ln[1], 13, pv_face($ln[1], 'r'), $px2 - $x - 60, 1);
-                imagettftext($im, 13, 0, $x + 30, $y, $muted, pv_face($ch[0], 'r'), $ch[0]); $y += 22;
+                pv_tt($im, 13, 0, $x + 30, $y, $muted, pv_face($ch[0], 'r'), $ch[0]); $y += 22;
             }
             $y += 18;
         } else {
             imagerectangle($im, $x, $y - 15, $x + 16, $y + 1, $green);
             $rows = pv_wrap($txt, 16, pv_face($txt, 'b'), $px2 - $x - 70, 1);
-            imagettftext($im, 16, 0, $x + 30, $y, $ink, pv_face($rows[0], 'b'), $rows[0]);
+            pv_tt($im, 16, 0, $x + 30, $y, $ink, pv_face($rows[0], 'b'), $rows[0]);
             if (!empty($ln[1])) {
-                imagettftext($im, 12, 0, $x + 30, $y + 20, $muted, pv_font('r'), $ln[1]); $y += 20;
+                pv_tt($im, 12, 0, $x + 30, $y + 20, $muted, pv_font('r'), $ln[1]); $y += 20;
             }
             $y += 34;
         }
@@ -173,27 +204,27 @@ function preview_render($c) {
     // ---- left: what this is
     $lx = 64;
     pv_logo($im, $lx + 18, 74, 18, $green);
-    imagettftext($im, 22, 0, $lx + 48, 83, $green, pv_font('b'), sprintf(T('pv_brand'), SITE_NAME));
+    pv_tt($im, 22, 0, $lx + 48, 83, $green, pv_font('b'), sprintf(T('pv_brand'), SITE_NAME));
     $y = 150;
     foreach (pv_wrap(pv_up($c['label']), 15, pv_font('b'), 580, 2) as $l) {
-        imagettftext($im, 15, 0, $lx, $y, $muted, pv_face($l, 'b'), $l); $y += 24;
+        pv_tt($im, 15, 0, $lx, $y, $muted, pv_face($l, 'b'), $l); $y += 24;
     }
     $y += 34;
     $size = 60; $tl = pv_wrap($c['title'], $size, pv_font('b'), 590, 3);
     while ($size > 40 && (count($tl) > 2 || substr(end($tl), -3) === '…')) {
         $size -= 4; $tl = pv_wrap($c['title'], $size, pv_font('b'), 590, 3);
     }
-    foreach ($tl as $l) { imagettftext($im, $size, 0, $lx, $y + $size, $ink, pv_face($l, 'b'), $l); $y += (int)($size * 1.22); }
+    foreach ($tl as $l) { pv_tt($im, $size, 0, $lx, $y + $size, $ink, pv_face($l, 'b'), $l); $y += (int)($size * 1.22); }
     $y += 36;
     $cx = $lx;
     foreach ($c['chips'] as $chip) {
         $w = pv_width(16, pv_font('b'), $chip) + 34;
         if ($cx + $w > 640) { $cx = $lx; $y += 54; }
         pv_rrect($im, $cx, $y, $cx + $w, $y + 40, 20, $soft);
-        imagettftext($im, 16, 0, $cx + 17, $y + 27, $green, pv_font('b'), $chip);
+        pv_tt($im, 16, 0, $cx + 17, $y + 27, $green, pv_font('b'), $chip);
         $cx += $w + 12;
     }
-    imagettftext($im, 16, 0, $lx, $H - 48, $muted, pv_font('r'), $c['foot']);
+    pv_tt($im, 16, 0, $lx, $H - 48, $muted, pv_font('r'), $c['foot']);
     imagefilledrectangle($im, $lx, $H - 80, $lx + 56, $H - 76, $red);
 
     header('Content-Type: image/png');
@@ -215,24 +246,24 @@ function pin_render($c) {
 
     $lx = 70;
     pv_logo($im, $lx + 20, 86, 20, $green);
-    imagettftext($im, 26, 0, $lx + 54, 96, $green, pv_font('b'), sprintf(T('pv_brand'), SITE_NAME));
+    pv_tt($im, 26, 0, $lx + 54, 96, $green, pv_font('b'), sprintf(T('pv_brand'), SITE_NAME));
     $y = 178;
     foreach (pv_wrap(pv_up($c['label']), 20, pv_font('b'), $W - 2 * $lx, 2) as $l) {
-        imagettftext($im, 20, 0, $lx, $y, $muted, pv_face($l, 'b'), $l); $y += 30;
+        pv_tt($im, 20, 0, $lx, $y, $muted, pv_face($l, 'b'), $l); $y += 30;
     }
     $y += 20;
     $size = 88; $tl = pv_wrap($c['title'], $size, pv_font('b'), $W - 2 * $lx, 3);
     while ($size > 52 && (count($tl) > 2 || substr(end($tl), -3) === '…')) {
         $size -= 6; $tl = pv_wrap($c['title'], $size, pv_font('b'), $W - 2 * $lx, 3);
     }
-    foreach ($tl as $l) { imagettftext($im, $size, 0, $lx, $y + $size, $ink, pv_face($l, 'b'), $l); $y += (int)($size * 1.2); }
+    foreach ($tl as $l) { pv_tt($im, $size, 0, $lx, $y + $size, $ink, pv_face($l, 'b'), $l); $y += (int)($size * 1.2); }
     $y += 34;
     $cx = $lx;
     foreach ($c['chips'] as $chip) {
         $w = pv_width(22, pv_font('b'), $chip) + 44;
         if ($cx + $w > $W - $lx) { $cx = $lx; $y += 66; }
         pv_rrect($im, $cx, $y, $cx + $w, $y + 52, 26, $soft);
-        imagettftext($im, 22, 0, $cx + 22, $y + 35, $green, pv_font('b'), $chip);
+        pv_tt($im, 22, 0, $cx + 22, $y + 35, $green, pv_font('b'), $chip);
         $cx += $w + 14;
     }
     $y += 92;
@@ -243,7 +274,7 @@ function pin_render($c) {
     for ($i = 10; $i >= 1; $i--) pv_rrect($im, $px1 + $i, $py1 + 2 + $i, $px2 + $i, $py2 + $i, 14, $sh);
     pv_rrect($im, $px1, $py1, $px2, $py2, 12, $white);
     $x = $px1 + 40; $yy = $py1 + 52;
-    imagettftext($im, 17, 0, $x, $yy, $muted, pv_font('r'), T('pv_name2'));
+    pv_tt($im, 17, 0, $x, $yy, $muted, pv_font('r'), T('pv_name2'));
     $yy += 30;
     imagesetthickness($im, 2); imageline($im, $x, $yy, $px2 - 40, $yy, $line); imagesetthickness($im, 1);
     $yy += 52;
@@ -255,18 +286,18 @@ function pin_render($c) {
             $need = count($rows) * 32 + (!empty($ln[1]) ? 34 : 0) + 30;
             if ($yy + $need > $py2 - 20) break;
             $n++;
-            imagettftext($im, 22, 0, $x, $yy, $green, pv_font('b'), $n . '.');
-            foreach ($rows as $r) { imagettftext($im, 22, 0, $x + 42, $yy, $ink, pv_face($r, 'r'), $r); $yy += 32; }
+            pv_tt($im, 22, 0, $x, $yy, $green, pv_font('b'), $n . '.');
+            foreach ($rows as $r) { pv_tt($im, 22, 0, $x + 42, $yy, $ink, pv_face($r, 'r'), $r); $yy += 32; }
             if (!empty($ln[1])) {
                 $ch = pv_wrap($ln[1], 18, pv_face($ln[1], 'r'), $px2 - $x - 80, 1);
-                imagettftext($im, 18, 0, $x + 42, $yy, $muted, pv_face($ch[0], 'r'), $ch[0]); $yy += 34;
+                pv_tt($im, 18, 0, $x + 42, $yy, $muted, pv_face($ch[0], 'r'), $ch[0]); $yy += 34;
             }
             $yy += 30;
         } else {
             if ($yy > $py2 - 50) break;
             imagerectangle($im, $x, $yy - 20, $x + 22, $yy + 2, $green);
             $rows = pv_wrap($txt, 24, pv_face($txt, 'b'), $px2 - $x - 90, 1);
-            imagettftext($im, 24, 0, $x + 40, $yy, $ink, pv_face($rows[0], 'b'), $rows[0]);
+            pv_tt($im, 24, 0, $x + 40, $yy, $ink, pv_face($rows[0], 'b'), $rows[0]);
             $yy += 54;
         }
     }
@@ -276,9 +307,9 @@ function pin_render($c) {
     $cta = $c['cta'];
     $fs = 30;
     while ($fs > 20 && pv_width($fs, pv_font('b'), $cta) > $W - 2 * $lx - 60) $fs -= 2;
-    imagettftext($im, $fs, 0, (int)(($W - pv_width($fs, pv_font('b'), $cta)) / 2), $H - 93, $white, pv_font('b'), $cta);
+    pv_tt($im, $fs, 0, (int)(($W - pv_width($fs, pv_font('b'), $cta)) / 2), $H - 93, $white, pv_font('b'), $cta);
     $ft = 'apu2.com/worksheets';
-    imagettftext($im, 18, 0, (int)(($W - pv_width(18, pv_font('r'), $ft)) / 2), $H - 22, $muted, pv_font('r'), $ft);
+    pv_tt($im, 18, 0, (int)(($W - pv_width(18, pv_font('r'), $ft)) / 2), $H - 22, $muted, pv_font('r'), $ft);
 
     header('Content-Type: image/png');
     header('Cache-Control: public, max-age=604800');
@@ -323,6 +354,7 @@ function preview_route($seg, $kind = 'preview') {
     T(array($country['lang']));
     $country['standard'] = subject_standard($country, $seg[1]);
     $GLOBALS['PV_TR'] = $country['lang'] === 'tr';
+    $GLOBALS['PV_TH'] = $country['lang'] === 'th';
     $GLOBALS['PV_CJK'] = $country['lang'] === 'zh-CN' ? 'sc' : (strpos($country['lang'], 'zh') === 0 ? 'tc' : ($country['lang'] === 'ko' ? 'kr' : ''));
     $paper = strtoupper($country['paper']);
     $foot = T('pv_foot');

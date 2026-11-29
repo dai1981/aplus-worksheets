@@ -457,6 +457,52 @@ function T($key = null) {
             'pv_foot' => 'Miễn phí · apu2.com/worksheets',
             'gs' => '%2$s %1$s', 'lc' => 'mb', 'range' => '%1$s – %2$s',
         ),
+        // Thailand: Thai (หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 ฉบับปรับปรุง พ.ศ. 2560)
+        'th' => array(
+            'home' => 'แบบฝึกหัด', 'grades' => 'ระดับชั้น', 'units' => 'เรื่อง',
+            'questions' => 'ข้อ', 'points' => 'สรุปสั้น ๆ', 'quiz100' => 'แบบฝึกหัด 100 ข้อ',
+            'quiz_lead' => '5 ชุด ชุดละ 20 ข้อ ตอบแล้วเห็นเฉลยและคำอธิบายทันที',
+            'learn_quiz' => 'บทเรียน + 100 ข้อ', 'print' => 'พิมพ์', 'pdf' => 'PDF',
+            'your_score' => 'คะแนนของฉัน', 'clear_grade' => 'ลบคะแนนของชั้นนี้',
+            'hook_title' => 'แบบฝึกหัด 100 ข้อ', 'hook_sub' => '5 ชุด × 20 ข้อ · ตรวจทันที',
+            'hook_go' => 'เริ่มทำแบบฝึกหัด', 'faq' => 'คำถามที่พบบ่อย',
+            'related' => 'เรียนต่อ', 'prev' => 'เรื่องก่อนหน้า', 'next_u' => 'เรื่องถัดไป',
+            'all_units' => 'ทุกเรื่อง:', 'printable_of' => 'ใบงานพร้อมเฉลย',
+            'standard' => 'หลักสูตร', 'updated' => 'ปรับปรุงเมื่อ', 'by' => 'จัดทำโดย',
+            'pick_grade' => 'เลือกระดับชั้น', 'pick_subject' => 'เลือกวิชา',
+            'print_sheets' => 'ใบงานสำหรับพิมพ์',
+            'print_note' => '4 หน้า: อุ่นเครื่อง แบบฝึกหัด 1 แบบฝึกหัด 2 เฉลย',
+            'print_btn' => 'พิมพ์ / บันทึกเป็น PDF', 'pdf_btn' => 'ดาวน์โหลด PDF',
+            'lesson_link' => 'บทเรียนและแบบฝึกหัดออนไลน์',
+            'p_warmup' => 'อุ่นเครื่อง', 'p_prac1' => 'แบบฝึกหัด 1', 'p_prac2' => 'แบบฝึกหัด 2',
+            'p_key' => 'เฉลย', 'name' => 'ชื่อ', 'date' => 'วันที่', 'score' => 'คะแนน',
+            'circle' => 'วงกลมหมายเลขหน้าคำตอบที่ถูกต้อง', 'total_q' => '%d ข้อ',
+            'for_check' => 'สำหรับตรวจคำตอบ',
+            'license' => 'พิมพ์และถ่ายเอกสารได้ฟรี ทั้งที่บ้านและที่โรงเรียน',
+            'worksheets' => 'แบบฝึกหัด', 'grade_ws' => 'แบบฝึกหัด%2$s %1$s',
+            'notfound' => 'ไม่พบหน้านี้', 'back_home' => 'กลับไปยังแบบฝึกหัดทั้งหมด',
+            'skills_count' => '%d เรื่อง', 'free' => 'ฟรี · ไม่ต้องสมัครสมาชิก',
+            'by_grade' => 'ตามระดับชั้น', 'pin_save' => 'บันทึกใน Pinterest',
+            'grade_title_sfx' => ': แบบฝึกหัดฟรีพร้อมเฉลย',
+            'grade_desc' => 'แบบฝึกหัด%2$s %1$s ฟรี ตาม%3$s: %4$s ทุกเรื่องมี 100 ข้อและใบงานพร้อมเฉลยสำหรับพิมพ์',
+            'list_sep' => ' ', 'paren' => ' (%s)', 'topics_all' => 'หัวข้อทั้งหมด %s', 'pages4' => '4 หน้า',
+            'subj_title' => 'แบบฝึกหัด%1$sฟรี %2$s (%3$s)', 'subj_h1' => 'แบบฝึกหัด%s', 'browse_topic' => 'เลือกตามหัวข้อ',
+            'country_title' => 'แบบฝึกหัดฟรีสำหรับ%1$s (%2$s)', 'country_h1' => 'แบบฝึกหัด%s',
+            'topic_ws' => 'แบบฝึกหัด%1$s: %2$s', 'topic_h1' => 'แบบฝึกหัด%s',
+            'pin_unit' => 'แบบฝึกหัด%2$s %1$s ฟรี: %3$s บทเรียนสั้น 100 ข้อ และเฉลย',
+            'date_fmt' => 'd/m/Y',
+            'pr_title' => 'ใบงาน%2$s %1$s พร้อมเฉลย (สำหรับพิมพ์ %3$s)',
+            'pr_desc' => 'ใบงานฟรีสำหรับพิมพ์: %2$s %1$s%3$s %4$d ข้อ 3 หน้า และเฉลย 1 หน้า พิมพ์ได้ทันทีหรือบันทึกเป็น PDF',
+            'pr_h' => 'ใบงาน: %1$s (%2$s)', 'pr_pin' => 'ใบงานฟรีสำหรับพิมพ์: %2$s %1$s พร้อมเฉลย',
+            'pv_brand' => 'แบบฝึกหัด · %s', 'pv_cta_unit' => 'ฟรี · บทเรียน + 100 ข้อ + เฉลย',
+            'pv_cta_grade' => 'ฟรี · ใบงาน %d เรื่อง', 'pv_cta_topic' => 'ฟรี · %d เรื่องพร้อมเฉลย',
+            'pv_skills' => '%d เรื่อง', 'pv_100each' => 'เรื่องละ 100 ข้อ', 'pv_keys' => 'เฉลย',
+            'pv_lesson' => 'บทเรียน', 'pv_lessons' => 'บทเรียน', 'pv_100' => '100 ข้อ', 'pv_print' => 'ใบงาน %s',
+            'pv_key' => 'เฉลย', 'pv_practice' => 'แบบฝึกหัด · %s',
+            'pv_name1' => 'ชื่อ ______________   วันที่ ________', 'pv_name2' => 'ชื่อ ____________________    วันที่ __________',
+            'pv_foot' => 'ฟรี · apu2.com/worksheets',
+            'gs' => '%2$s %1$s', 'lc' => 'mb', 'range' => '%1$s – %2$s',
+        ),
         // Indonesia: Bahasa Indonesia (Kurikulum Merdeka, CP 2025)
         'id' => array(
             'home' => 'Lembar Kerja', 'grades' => 'Kelas', 'units' => 'materi',
@@ -1024,6 +1070,42 @@ function js_text($lang) {
             'goFor' => 'Tiến lên', 'later' => 'Để sau', 'notStarted' => 'Chưa bắt đầu',
             'sep' => '.',
     );
+    $J['th'] = array(
+            'ok' => 'ถูกต้อง!', 'ng' => 'ยังไม่ถูก', 'ans' => 'คำตอบ:', 'next' => 'ข้อต่อไป',
+            'result' => 'ดูผลคะแนน', 'done' => 'เสร็จแล้ว', 'practice' => 'ฝึกทำ',
+            'score' => 'ถูก <b>{o}</b> จาก {n} ข้อ', 'best' => 'คะแนนสูงสุด: {o} / {t}',
+            'm100' => 'ถูกทุกข้อ! พร้อมสำหรับชุดต่อไปแล้ว',
+            'm80' => 'เกือบแล้ว! ลองทำเฉพาะข้อที่ผิดอีกครั้ง',
+            'mlow' => 'อ่านตัวอย่างด้านบนอีกครั้ง แล้วลองทำชุดนี้ใหม่',
+            'redoMiss' => 'ทำ {n} ข้อที่ผิดอีกครั้ง', 'redoAll' => 'เริ่มใหม่ทั้งหมด',
+            'soloTop' => 'คุณอยู่ในกลุ่ม <b>{p}%</b> แรกจากนักเรียน {n} คนที่ทำชุดนี้', 'soloFew' => 'มีนักเรียนทำชุดนี้แล้ว {n} คน', 'soloOne' => 'คุณเป็นคนแรกที่ทำชุดนี้!',
+            'soloRR' => '{a}: อันดับ <b>{k}</b> จาก {n}', 'soloRRUp' => 'อีก <b>{d}</b> คะแนนจะแซง {b} (อันดับ {k2}) ช่วย {a} ขึ้นอันดับกันเถอะ!', 'soloRRTop' => '{a} อยู่อันดับ 1 ช่วยกันรักษาอันดับไว้!', 'soloC' => '{c}: กลุ่ม <b>{p}%</b> แรกจาก {n} คน', 'soloR' => '{c}: <b>อันดับ {r}</b> จาก {n}', 'soloW' => 'ทั้งโลก: กลุ่ม {p}% แรกจาก {n} คน', 'soloWR' => 'ทั้งโลก: อันดับ {r} จาก {n}', 'soloFast' => 'ตอบเร็วเกินไป ชุดนี้จึงไม่นับในการจัดอันดับ ลองอ่านโจทย์ทีละข้อให้ดีนะ', 'rankBtn' => 'อันดับ', 'soloE' => '{c}: ประมาณกลุ่ม <b>{p}%</b> แรก (ค่าประมาณ)', 'soloWE' => 'ทั้งโลก: ประมาณกลุ่ม {p}% แรก (ค่าประมาณ)', 'soloPick' => 'เลือก', 'soloRgN' => 'เลือกจังหวัดของคุณเพื่อดูอันดับในจังหวัด',
+            'loadErr' => 'โหลดโจทย์ไม่สำเร็จ', 'notYet' => 'ยังไม่ได้ทำ',
+            'total' => 'ถูก <b>{o}</b> / {t}', 'mastered' => '(ทำครบ {c} / {u} เรื่อง)',
+            'confirm' => 'ลบคะแนนที่บันทึกไว้ทั้งหมดของชั้นนี้หรือไม่',
+            'hook0' => 'ยังไม่ได้เริ่ม เริ่มจากชุดที่ 1 (20 ข้อ) กันเลย',
+            'hookAll' => 'ทำครบทั้ง 5 ชุดแล้ว! กลับมาทบทวนได้ทุกเมื่อ',
+            'hookSome' => 'ทำแล้ว {d} จาก {n} ชุด อีก {r} ชุด!',
+            'okWords' => array('ถูกต้อง!', 'เก่งมาก!', 'เยี่ยม!', 'ใช่แล้ว!', 'ยอดเยี่ยม!'),
+            'ngWords' => array('เกือบแล้ว!', 'ลองข้อต่อไปนะ!', 'สู้ ๆ!'),
+            'streak' => array('3' => 'ถูกติดกัน 3 ข้อ!', '5' => 'ถูกติดกัน 5 ข้อ!', '10' => 'ถูกติดกัน 10 ข้อ!',
+                              '15' => 'ถูกติดกัน 15 ข้อ!', '20' => 'ถูกทั้งชุด!'),
+            'perfect' => 'ถูกทุกข้อ!', 'good' => 'ทำได้ดีมาก!',
+            'tier' => array('above' => 'สูงกว่าค่าเฉลี่ย', 'sight' => 'ใกล้ถึงยอดแล้ว', 'class' => 'ที่หนึ่งของห้อง',
+                            'grade' => 'ที่หนึ่งของชั้น', 'state' => 'ที่หนึ่งของจังหวัด',
+                            'nation' => 'ที่หนึ่งของประเทศไทย', 'world' => 'ที่หนึ่งของโลก'),
+            'start' => 'เริ่มต้น', 'yourRank' => 'ระดับของฉัน: {name}', 'rankOf' => 'ระดับ: {name}',
+            'correct' => 'ข้อที่ถูก', 'todayPlus' => 'วันนี้ +{n}',
+            'more' => 'อีก <b>{n}</b> ข้อจะถึง {t}',
+            'toGo' => 'อีก {n} จะถึง {t}', 'reachedBtn' => 'สำเร็จแล้ว! ดูเป้าหมายต่อไป',
+            'allDone' => 'ผ่านทุกระดับแล้ว!', 'lap' => '{n} รอบ', 'laps' => '{n} รอบ',
+            'ranks' => 'ระดับ', 'moreAfter' => 'หลัง {t} ยังมีอีกหลายระดับ', 'unlocksAfter' => 'เปิดหลัง {t}', 'reached' => 'สำเร็จ', 'toGoShort' => 'อีก {n}', 'you' => 'ฉัน',
+            'how' => '1 รอบ = ตอบถูกทุกข้อของ {name} ข้อละ 1 ครั้ง ({n} ข้อ) แต่ละเรื่องนับถึงรอบที่ทำได้ จึงควรฝึกทุกเรื่อง',
+            'levelUp' => 'เลื่อนระดับ!', 'keepGoing' => 'ไปต่อจนถึง {t}', 'yay' => 'เยี่ยมเลย',
+            'achieved' => 'ทำได้ตามเป้าหมาย!', 'ask' => 'ไปต่อที่ <b>{t}</b> ({l}) กันไหม',
+            'goFor' => 'ไปกันเลย', 'later' => 'ไว้ทีหลัง', 'notStarted' => 'ยังไม่เริ่ม',
+            'sep' => ',',
+    );
     $J['nl'] = array(
             'ok' => 'Goed!', 'ng' => 'Niet helemaal', 'ans' => 'Antwoord:', 'next' => 'Volgende',
             'result' => 'Bekijk je score', 'done' => 'Klaar', 'practice' => 'Oefenen',
@@ -1582,6 +1664,7 @@ function share_tools($cc, $page_path, $title) {
         'pt-BR' => array('Compartilhar com a turma', 'Copiar link', 'Link copiado'),
         'it' => array('Condividi con la classe', 'Copia il link', 'Link copiato'),
         'es' => array('Compartir con la clase', 'Copiar enlace', 'Enlace copiado'),
+        'th' => array('แชร์ให้เพื่อนในห้อง', 'คัดลอกลิงก์', 'คัดลอกแล้ว'),
         'ko' => array('우리 반과 공유하기', '링크 복사', '복사했어요'),
     );
     $w = isset($W[$L]) ? $W[$L] : (isset($W[substr($L, 0, 2)]) ? $W[substr($L, 0, 2)] : $W['en']);
@@ -1601,7 +1684,7 @@ function share_tools($cc, $page_path, $title) {
     }
     if ($cc === 'us' || $cc === 'us-tx') $t[] = array('bell', 'Remind', 'https://www.remind.com/v1/share?url=' . $eu . '&referrer=' . rawurlencode(SITE_HOME));
     if (in_array($cc, $wa, true)) $t[] = array('chat', 'WhatsApp', 'https://wa.me/?text=' . rawurlencode($title . ' ' . $u));
-    if ($cc === 'tw') $t[] = array('chat', 'LINE', 'https://social-plugins.line.me/lineit/share?url=' . $eu);
+    if ($cc === 'tw' || $cc === 'th') $t[] = array('chat', 'LINE', 'https://social-plugins.line.me/lineit/share?url=' . $eu);
     if ($cc === 'kr') $t[] = array('chat', 'BAND', 'https://band.us/plugin/share?body=' . rawurlencode($title . "\n" . $u) . '&route=' . rawurlencode(SITE_HOME));
     if ($cc === 'ph') $t[] = array('chat', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $eu);
     $svg = function ($k) use ($I) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' . $I[$k] . '</svg>'; };

@@ -2116,6 +2116,13 @@ España の地名・制度（LEAKS）が残る問題は落とし、本文・FAQ�
 standard_code は「NAP Matemática, segundo ciclo · Número y operaciones」（domain は Número y operaciones／Geometría y medida／Álgebra y funciones／Probabilidad y estadística、理科の primaria は Los seres vivos／Los materiales y el mundo físico／La indagación científica／Tecnología、secundaria は España の科目名）、standard_url は educ.ar の NAP（primer ciclo・segundo ciclo・ciclo básico・ciclo orientado）。
 core.php に T・J の 'es-AR'（voseo の UI）、grade_standard()・subject_standard() に ar。topics.php は topic_defs_es()・topic_defs_science_es() を共用。España の生成スクリプトを直したら ar_run.py も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に ar（24 provincias）がない
 
+TH / คณิตศาสตร์（หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 ฉบับปรับปรุง พ.ศ. 2560。単元は สสวท.（IPST）の教科書の順）— country `th`（name「ประเทศไทย」、lang `th`、hreflang th-th）、subject `math`（คณิตศาสตร์）、grade `prathom-N`（ป.N）・`matthayom-N`（ม.N）、A4。
+生成は `python3 tools/th_run.py p4 [sort…]`（ม.1 は m1。seed は 60000 + 100 × 学年（ม.N は 6 + N）+ sort）、単元は `tools/th_pN.py`・`th_mN.py` の UNITS（U(...) を返す関数のリスト）、汎用の問題関数は `tools/th_p.py`、共通部品は `tools/th_common.py`（num（1,000）・dec・baht・hm（9.30 น.）・say（数詞）・mcq（足りないと None）・lesson（วิธีคิด → ตัวอย่าง → ข้อผิดพลาดที่พบบ่อย）・make_unit・図）。
+タイ語、短い文。数え方は「名詞 + 数 + 類別詞」（ส้ม 5 ผล）、余りは「17 ÷ 5 = 3 เศษ 2」、単位は ซม.・ม.・กก.。domain は N จำนวนและพีชคณิต／M การวัดและเรขาคณิต／S สถิติและความน่าจะเป็น、standard_url は https://www.ipst.ac.th/curriculum 。
+プレビュー画像は Noto Sans Thai + Noto Sans を合わせた NotoSansThaiUI（`python3 tools/build_thai_font.py`。タイ文字すべてを入れるので単元を足しても作り直さない）。GD は GSUB・GPOS を使わないので、preview.php の pv_thai() が声調記号を私用領域の形（.small・.narrow）に置き換える（pv_tt・pv_width が通す）。
+UI 文言は core.php の 'th'（T と J）、トピックは topics.php の `topic_defs_th()`（英語の slug の正規表現）、topic.php・topics.php に $th の文言、unit.php に年齢
+TH / คณิตศาสตร์ / ป.4: numbers-greater-than-100000 comparing-and-rounding addition-and-subtraction lines-rays-and-segments angles multiplication division mixed-operations bar-charts-and-tables fractions adding-and-subtracting-fractions time decimals adding-and-subtracting-decimals rectangles perimeter-and-area ✓
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）
