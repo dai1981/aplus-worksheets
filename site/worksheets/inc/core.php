@@ -319,6 +319,52 @@ function T($key = null) {
             'pv_foot' => 'Gratis · apu2.com/worksheets',
             'gs' => '%2$s %1$s', 'lc' => 'mb', 'range' => '%1$s–%2$s',
         ),
+        // Polska: Polish (podstawa programowa)
+        'pl' => array(
+            'home' => 'Karty pracy', 'grades' => 'Klasy', 'units' => 'tematy',
+            'questions' => 'pytań', 'points' => 'Najważniejsze', 'quiz100' => '100 pytań do ćwiczeń',
+            'quiz_lead' => '5 serii po 20 pytań. Odpowiedź i wyjaśnienie widzisz od razu.',
+            'learn_quiz' => 'Wyjaśnienie + 100 pytań', 'print' => 'Drukuj', 'pdf' => 'PDF',
+            'your_score' => 'Twój wynik', 'clear_grade' => 'Usuń wyniki tej klasy',
+            'hook_title' => '100 pytań do ćwiczeń', 'hook_sub' => '5 serii × 20 pytań · sprawdzane od razu',
+            'hook_go' => 'Zacznij ćwiczyć', 'faq' => 'Często zadawane pytania',
+            'related' => 'Ćwicz dalej', 'prev' => 'Poprzedni', 'next_u' => 'Następny',
+            'all_units' => 'Wszystkie tematy:', 'printable_of' => 'Karty pracy z odpowiedziami',
+            'standard' => 'Podstawa programowa', 'updated' => 'Aktualizacja', 'by' => 'Autor',
+            'pick_grade' => 'Wybierz klasę', 'pick_subject' => 'Wybierz przedmiot',
+            'print_sheets' => 'Karty pracy do druku',
+            'print_note' => '4 strony: Rozgrzewka, Ćwiczenia 1, Ćwiczenia 2, Odpowiedzi',
+            'print_btn' => 'Drukuj / zapisz jako PDF', 'pdf_btn' => 'Pobierz PDF',
+            'lesson_link' => 'Wyjaśnienie i ćwiczenia online',
+            'p_warmup' => 'Rozgrzewka', 'p_prac1' => 'Ćwiczenia 1', 'p_prac2' => 'Ćwiczenia 2',
+            'p_key' => 'Odpowiedzi', 'name' => 'Imię i nazwisko', 'date' => 'Data', 'score' => 'Wynik',
+            'circle' => 'Zakreśl dobrą odpowiedź.', 'total_q' => '%d pytań',
+            'for_check' => 'Do sprawdzenia',
+            'license' => 'Bezpłatnie do drukowania i kopiowania w domu i w szkole.',
+            'worksheets' => 'Karty pracy', 'grade_ws' => '%2$s. %1$s – karty pracy',
+            'notfound' => 'Nie znaleziono strony', 'back_home' => 'Wróć do wszystkich kart pracy',
+            'skills_count' => 'Tematów: %d', 'free' => 'Bezpłatnie · bez logowania',
+            'by_grade' => 'według klas', 'pin_save' => 'Zapisz na Pintereście',
+            'grade_title_sfx' => ' z odpowiedziami i ćwiczeniami online',
+            'grade_desc' => '%1$s – bezpłatne karty pracy: %2$s zgodnie z dokumentem %3$s: %4$s. Przy każdym temacie 100 pytań i odpowiedzi do druku.',
+            'list_sep' => ', ', 'paren' => ' (%s)', 'topics_all' => 'Tematy we wszystkich klasach', 'pages4' => '4 strony',
+            'subj_title' => '%1$s: bezpłatne karty pracy, %2$s (%3$s)', 'subj_h1' => '%s – karty pracy', 'browse_topic' => 'Szukaj według tematu',
+            'country_title' => '%1$s: bezpłatne karty pracy (%2$s)', 'country_h1' => 'Karty pracy – %s',
+            'topic_ws' => '%1$s – karty pracy (%2$s)', 'topic_h1' => '%s – karty pracy',
+            'pin_unit' => 'Bezpłatne karty pracy: %2$s (%1$s): %3$s. Krótkie wyjaśnienie, 100 pytań i odpowiedzi.',
+            'date_fmt' => 'd.m.Y',
+            'pr_title' => 'Karta pracy: %2$s, %1$s, z odpowiedziami (do druku, %3$s)',
+            'pr_desc' => 'Bezpłatna karta pracy do druku: %2$s, %1$s%3$s. %4$d pytań na 3 stronach i 1 strona z odpowiedziami. Wydrukuj od razu lub zapisz jako PDF.',
+            'pr_h' => 'Karta pracy: %1$s (%2$s)', 'pr_pin' => 'Bezpłatna karta pracy do druku: %2$s, %1$s, z odpowiedziami.',
+            'pv_brand' => 'Karty pracy · %s', 'pv_cta_unit' => 'BEZPŁATNIE · Wyjaśnienie + 100 pytań + odpowiedzi',
+            'pv_cta_grade' => 'BEZPŁATNIE · %d kart pracy do druku', 'pv_cta_topic' => 'BEZPŁATNIE · %d tematów z odpowiedziami',
+            'pv_skills' => 'Tematów: %d', 'pv_100each' => '100 pytań w każdym temacie', 'pv_keys' => 'Odpowiedzi',
+            'pv_lesson' => 'Wyjaśnienie', 'pv_lessons' => 'Wyjaśnienia', 'pv_100' => '100 pytań', 'pv_print' => 'Druk %s',
+            'pv_key' => 'Odpowiedzi', 'pv_practice' => 'Ćwiczenia · %s',
+            'pv_name1' => 'Imię ______________   Data ________', 'pv_name2' => 'Imię i nazwisko ____________________    Data __________',
+            'pv_foot' => 'Bezpłatnie · apu2.com/worksheets',
+            'gs' => '%2$s, %1$s', 'lc' => 'mb', 'range' => '%1$s–%2$s',
+        ),
         // Sverige: Swedish (Lgr22)
         'sv' => array(
             'home' => 'Arbetsblad', 'grades' => 'Årskurser', 'units' => 'områden',
@@ -743,6 +789,7 @@ function gs($grade, $subject) {
     if ($subject === '과학' && in_array($grade, array('통합과학1', '통합과학2', '물리학', '화학', '생명과학', '지구과학'), true)) return $grade;
     if ($subject === 'NO' && strpos($grade, ' nivå ') !== false) return $grade;
     $f = T('gs');
+    if ($f === '%2$s, %1$s') return $subject . ', ' . mb_strtolower($grade);   // Polish: "Matematyka, klasa 4"
     return sprintf($f === 'gs' ? '%1$s %2$s' : $f, $grade, $subject);
 }
 /* lower case inside an English sentence ("grade 3 math worksheets"); German nouns keep their capital */
@@ -1001,6 +1048,42 @@ function js_text($lang) {
             'achieved' => 'Doel gehaald!', 'ask' => 'Zullen we nu gaan voor <b>{t}</b> ({l})?',
             'goFor' => 'Doen', 'later' => 'Later', 'notStarted' => 'Nog niet begonnen',
             'sep' => '.',
+    );
+    $J['pl'] = array(
+            'ok' => 'Dobrze!', 'ng' => 'Nie całkiem', 'ans' => 'Odpowiedź:', 'next' => 'Dalej',
+            'result' => 'Zobacz wynik', 'done' => 'Gotowe', 'practice' => 'Ćwiczenia',
+            'score' => 'Dobrze: <b>{o}</b> z {n}', 'best' => 'Twój najlepszy wynik: {o} / {t}',
+            'm100' => 'Wszystko dobrze! Możesz przejść do następnej serii.',
+            'm80' => 'Prawie! Powtórz tylko pytania z błędami.',
+            'mlow' => 'Przeczytaj jeszcze raz przykłady powyżej i spróbuj ponownie.',
+            'redoMiss' => 'Powtórz błędne pytania ({n})', 'redoAll' => 'Zacznij od nowa',
+            'soloTop' => 'Jesteś wśród najlepszych <b>{p}%</b> z {n} osób, które rozwiązały tę serię.', 'soloFew' => 'Tę serię rozwiązało dotąd osób: {n}.', 'soloOne' => 'Jesteś pierwszą osobą, która rozwiązała tę serię!',
+            'soloRR' => '{a}: miejsce <b>{k}</b> z {n}', 'soloRRUp' => 'Brakuje <b>{d}</b> pkt do: {b} (miejsce {k2}). Pomóż awansować: {a}!', 'soloRRTop' => '{a} jest teraz na 1. miejscu. Pomóż utrzymać prowadzenie!', 'soloC' => '{c}: wśród najlepszych <b>{p}%</b> z {n}', 'soloR' => '{c}: <b>miejsce {r}</b> z {n}', 'soloW' => 'Świat: wśród najlepszych {p}% z {n}', 'soloWR' => 'Świat: miejsce {r} z {n}', 'soloFast' => 'Odpowiadasz za szybko, dlatego ta seria nie liczy się do rankingu. Spokojnie przeczytaj każde pytanie.', 'rankBtn' => 'Ranking', 'soloE' => '{c}: mniej więcej wśród najlepszych <b>{p}%</b> (szacunek)', 'soloWE' => 'Świat: mniej więcej wśród najlepszych {p}% (szacunek)', 'soloPick' => 'Wybierz', 'soloRgN' => 'Wybierz województwo, aby zobaczyć swoje miejsce.',
+            'loadErr' => 'Nie udało się wczytać pytań.', 'notYet' => 'Jeszcze nie zaczęto',
+            'total' => 'Dobrze: <b>{o}</b> / {t}', 'mastered' => '(opanowane tematy: {c} / {u})',
+            'confirm' => 'Usunąć wszystkie zapisane wyniki tej klasy?',
+            'hook0' => 'Jeszcze nie zaczęto. Zacznij od serii 1 (20 pytań).',
+            'hookAll' => 'Wszystkie pięć serii gotowe! Wróć, kiedy zechcesz powtórzyć.',
+            'hookSome' => 'Gotowe serie: {d} z {n}. Zostało jeszcze {r}!',
+            'okWords' => array('Dobrze!', 'Świetnie!', 'Brawo!', 'Super!', 'Ekstra!'),
+            'ngWords' => array('Prawie!', 'Spróbuj następne!', 'Nie poddawaj się!'),
+            'streak' => array('3' => '3 dobre z rzędu!', '5' => '5 dobrych z rzędu!', '10' => '10 dobrych z rzędu!',
+                              '15' => '15 dobrych z rzędu!', '20' => 'Cała seria bez błędu!'),
+            'perfect' => 'Wszystko dobrze!', 'good' => 'Dobra robota!',
+            'tier' => array('above' => 'Powyżej średniej', 'sight' => 'Czołówka w zasięgu', 'class' => 'Najlepszy w klasie',
+                            'grade' => 'Najlepszy w roczniku', 'state' => 'Najlepszy w województwie',
+                            'nation' => 'Najlepszy w Polsce', 'world' => 'Najlepszy na świecie'),
+            'start' => 'Start', 'yourRank' => 'Twój poziom: {name}', 'rankOf' => 'Poziom: {name}',
+            'correct' => 'dobrych odpowiedzi', 'todayPlus' => 'dziś +{n}',
+            'more' => 'Brakuje <b>{n}</b> dobrych odpowiedzi do: {t}',
+            'toGo' => 'Brakuje {n} do: {t}', 'reachedBtn' => 'Udało się! Zobacz następny cel',
+            'allDone' => 'Zdobyto wszystkie poziomy!', 'lap' => 'okrążenie {n}', 'laps' => 'okrążenia: {n}',
+            'ranks' => 'Poziomy', 'moreAfter' => 'Po poziomie {t} są kolejne', 'unlocksAfter' => 'Odblokuje się po: {t}', 'reached' => 'Zdobyty', 'toGoShort' => 'jeszcze {n}', 'you' => 'Ty',
+            'how' => '1 okrążenie = każde pytanie z tematu {name} rozwiązane dobrze jeden raz ({n} odpowiedzi). Każdy temat liczy się do okrążenia, na którym jesteś, więc ćwicz wszystkie tematy.',
+            'levelUp' => 'Nowy poziom!', 'keepGoing' => 'Ćwicz dalej do: {t}', 'yay' => 'Hura',
+            'achieved' => 'Cel osiągnięty!', 'ask' => 'Czy teraz celujemy w <b>{t}</b> ({l})?',
+            'goFor' => 'Tak', 'later' => 'Później', 'notStarted' => 'Jeszcze nie zaczęto',
+            'sep' => ' ',
     );
     $J['sv'] = array(
             'ok' => 'Rätt!', 'ng' => 'Inte riktigt', 'ans' => 'Svar:', 'next' => 'Nästa',
@@ -1396,7 +1479,7 @@ function get_subject($c, $s) { return q1('SELECT * FROM ws_subject WHERE country
 /* The curriculum a grade follows: usually the country's, but Korean kindergarten follows the 누리과정 */
 /* the standard a subject follows when it is not the country's math standard (catalog: ws_country.standard) */
 function subject_standard($country, $subject) {
-    $map = array('us/science' => 'Next Generation Science Standards', 'us-tx/science' => 'Texas Essential Knowledge and Skills (TEKS) for Science', 'ch/science' => 'Lehrplan 21 (NMG, Natur und Technik) und Rahmenlehrplan Gymnasiale Maturitätsschulen (EDK 2024)', 'in/science' => 'CBSE Science syllabus (NCERT)', 'au/science' => 'Australian Curriculum v9.0: Science and Senior Secondary Science', 'ca-on/science' => 'Ontario Science and Technology Curriculum (2022)', 'ca-bc/science' => "BC's Curriculum: Science (K–10) and Grade 11–12 science courses", 'sg/science' => 'MOE Primary Science (2023), Lower Secondary Science (2021) and O-Level Physics, Chemistry and Biology (2023) syllabuses', 'za/science' => 'CAPS Natural Sciences and Technology, Natural Sciences, Physical Sciences and Life Sciences', 'ph/science' => 'DepEd MATATAG Science Curriculum (Grades 3–10) and Strengthened Senior High School Curriculum', 'ng/science' => 'NERDC Basic Education Curriculum (Basic Science, Basic Science and Technology, Intermediate Science) and Senior Secondary Biology, Chemistry and Physics', 'tw/science' => '十二年國教課綱 自然科學領域', 'kr/science' => '2022 개정 과학과 교육과정', 'id/science' => 'Capaian Pembelajaran IPAS, IPA, Fisika, Kimia, dan Biologi Kurikulum Merdeka', 'de/science' => 'Perspektivrahmen Sachunterricht (GDSU) und Bildungsstandards Biologie, Chemie und Physik (KMK, Mittlerer Schulabschluss und Allgemeine Hochschulreife)', 'fr/science' => 'Programmes de sciences et technologie (cycles 2 et 3, 2026), de physique-chimie et de SVT (cycle 4 et lycée)', 'es/science' => 'Saberes básicos de la LOMLOE: Conocimiento del Medio (RD 157/2022), Biología y Geología y Física y Química (RD 217/2022) y materias de ciencias de Bachillerato (RD 243/2022)', 'mx/science' => 'Nueva Escuela Mexicana: Saberes y Pensamiento Científico (Programas sintéticos 2024) y MCCEMS: Ciencias Naturales, Experimentales y Tecnología', 'it/science' => 'Indicazioni nazionali per il curricolo (scienze, 2012) e Indicazioni nazionali per i licei (fisica e scienze naturali, DM 211/2010)', 'br/science' => 'BNCC: Ciências (Ensino Fundamental) e Ciências da Natureza e suas Tecnologias (Ensino Médio)', 'se/science' => 'Lgr22: kursplanerna i biologi, fysik och kemi, och Gy25: ämnesplanerna i biologi, fysik och kemi', 'cn/science' => '义务教育科学、物理、化学、生物学、地理课程标准（2022年版）和普通高中课程标准（2017年版2020年修订）', 'vn/science' => 'Chương trình GDPT 2018: Tự nhiên và Xã hội, Khoa học, Khoa học tự nhiên, Vật lí, Hóa học, Sinh học', 'tr/science' => 'Türkiye Yüzyılı Maarif Modeli: Fen Bilimleri, Fizik, Kimya ve Biyoloji Dersi Öğretim Programları', 'nl/science' => 'Kerndoelen natuur en techniek voor het primair onderwijs en conceptkerndoelen mens en natuur voor de onderbouw vo (SLO)');
+    $map = array('us/science' => 'Next Generation Science Standards', 'us-tx/science' => 'Texas Essential Knowledge and Skills (TEKS) for Science', 'ch/science' => 'Lehrplan 21 (NMG, Natur und Technik) und Rahmenlehrplan Gymnasiale Maturitätsschulen (EDK 2024)', 'in/science' => 'CBSE Science syllabus (NCERT)', 'au/science' => 'Australian Curriculum v9.0: Science and Senior Secondary Science', 'ca-on/science' => 'Ontario Science and Technology Curriculum (2022)', 'ca-bc/science' => "BC's Curriculum: Science (K–10) and Grade 11–12 science courses", 'sg/science' => 'MOE Primary Science (2023), Lower Secondary Science (2021) and O-Level Physics, Chemistry and Biology (2023) syllabuses', 'za/science' => 'CAPS Natural Sciences and Technology, Natural Sciences, Physical Sciences and Life Sciences', 'ph/science' => 'DepEd MATATAG Science Curriculum (Grades 3–10) and Strengthened Senior High School Curriculum', 'ng/science' => 'NERDC Basic Education Curriculum (Basic Science, Basic Science and Technology, Intermediate Science) and Senior Secondary Biology, Chemistry and Physics', 'tw/science' => '十二年國教課綱 自然科學領域', 'kr/science' => '2022 개정 과학과 교육과정', 'id/science' => 'Capaian Pembelajaran IPAS, IPA, Fisika, Kimia, dan Biologi Kurikulum Merdeka', 'de/science' => 'Perspektivrahmen Sachunterricht (GDSU) und Bildungsstandards Biologie, Chemie und Physik (KMK, Mittlerer Schulabschluss und Allgemeine Hochschulreife)', 'fr/science' => 'Programmes de sciences et technologie (cycles 2 et 3, 2026), de physique-chimie et de SVT (cycle 4 et lycée)', 'es/science' => 'Saberes básicos de la LOMLOE: Conocimiento del Medio (RD 157/2022), Biología y Geología y Física y Química (RD 217/2022) y materias de ciencias de Bachillerato (RD 243/2022)', 'mx/science' => 'Nueva Escuela Mexicana: Saberes y Pensamiento Científico (Programas sintéticos 2024) y MCCEMS: Ciencias Naturales, Experimentales y Tecnología', 'it/science' => 'Indicazioni nazionali per il curricolo (scienze, 2012) e Indicazioni nazionali per i licei (fisica e scienze naturali, DM 211/2010)', 'br/science' => 'BNCC: Ciências (Ensino Fundamental) e Ciências da Natureza e suas Tecnologias (Ensino Médio)', 'se/science' => 'Lgr22: kursplanerna i biologi, fysik och kemi, och Gy25: ämnesplanerna i biologi, fysik och kemi', 'cn/science' => '义务教育科学、物理、化学、生物学、地理课程标准（2022年版）和普通高中课程标准（2017年版2020年修订）', 'vn/science' => 'Chương trình GDPT 2018: Tự nhiên và Xã hội, Khoa học, Khoa học tự nhiên, Vật lí, Hóa học, Sinh học', 'tr/science' => 'Türkiye Yüzyılı Maarif Modeli: Fen Bilimleri, Fizik, Kimya ve Biyoloji Dersi Öğretim Programları', 'nl/science' => 'Kerndoelen natuur en techniek voor het primair onderwijs en conceptkerndoelen mens en natuur voor de onderbouw vo (SLO)', 'pl/science' => 'Podstawa programowa');
     $k = $country['code'] . '/' . (is_array($subject) ? $subject['slug'] : $subject);
     return isset($map[$k]) ? $map[$k] : $country['standard'];
 }
@@ -1464,6 +1547,7 @@ function share_tools($cc, $page_path, $title) {
         'de' => array('Mit der Klasse teilen', 'Link kopieren', 'Link kopiert'),
         'tr' => array('Sınıfınla paylaş', 'Bağlantıyı kopyala', 'Kopyalandı'),
         'nl' => array('Delen met de klas', 'Link kopiëren', 'Link gekopieerd'),
+        'pl' => array('Udostępnij klasie', 'Kopiuj link', 'Link skopiowany'),
         'sv' => array('Dela med klassen', 'Kopiera länk', 'Länken är kopierad'),
         'vi' => array('Chia sẻ với lớp', 'Sao chép liên kết', 'Đã sao chép'),
         'id' => array('Bagikan ke kelas', 'Salin tautan', 'Tautan disalin'),

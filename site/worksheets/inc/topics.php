@@ -1033,7 +1033,50 @@ function topic_defs_science_nl() {
     );
 }
 
+function topic_defs_pl() {
+    return array(
+        'liczby' => array('name' => 'Liczby i system dziesiątkowy', 'in' => '/^(liczby-do-20|liczby-do-100|liczby-do-1000|liczby-naturalne|system-rzymski)$/', 'out' => '/^$/',
+            'blurb' => 'Liczenie, zapis i porównywanie liczb, dziesiątki i jedności, oś liczbowa, liczby wielocyfrowe, zaokrąglanie i system rzymski.'),
+        'dodawanie-i-odejmowanie' => array('name' => 'Dodawanie i odejmowanie', 'in' => '/^(dodawanie-i-odejmowanie-do-(10|20|100|1000)|dzialania-pisemne|zadania-tekstowe)$/', 'out' => '/^$/',
+            'blurb' => 'Dodawanie i odejmowanie w zakresie 10, 20, 100 i 1000, przekraczanie progu dziesiątkowego, działania pisemne i zadania z treścią.'),
+        'mnozenie-i-dzielenie' => array('name' => 'Mnożenie i dzielenie', 'in' => '/^(mnozenie-i-dzielenie|tabliczka-mnozenia|dzielenie|kolejnosc-wykonywania-dzialan|dzielniki-i-wielokrotnosci)$/', 'out' => '/^$/',
+            'blurb' => 'Tabliczka mnożenia, dzielenie z resztą, kolejność wykonywania działań, dzielniki, wielokrotności i liczby pierwsze.'),
+        'ulamki-i-procenty' => array('name' => 'Ułamki i procenty', 'in' => '/^(ulamki-zwykle|ulamki-dziesietne|dzialania-na-ulamkach-zwyklych|dzielenie-ulamkow|ulamki-zwykle-i-dziesietne|procenty|procenty-w-praktyce)$/', 'out' => '/^$/',
+            'blurb' => 'Ułamki zwykłe i dziesiętne, skracanie i rozszerzanie, działania na ułamkach, zamiana ułamków, procenty, obniżki, podwyżki i lokaty.'),
+        'liczby-calkowite-potegi-i-pierwiastki' => array('name' => 'Liczby całkowite, potęgi i pierwiastki', 'in' => '/^(liczby-calkowite|dzialania-na-liczbach-calkowitych|potegi|pierwiastki|notacja-wykladnicza)$/', 'out' => '/^$/',
+            'blurb' => 'Liczby ujemne na osi, działania na liczbach całkowitych, potęgi i ich własności, pierwiastki kwadratowe i sześcienne oraz notacja wykładnicza.'),
+        'wyrazenia-i-rownania' => array('name' => 'Wyrażenia algebraiczne i równania', 'in' => '/^(wyrazenia-algebraiczne|rownania|proporcjonalnosc|uklad-wspolrzednych)$/', 'out' => '/^$/',
+            'blurb' => 'Zapisywanie i upraszczanie wyrażeń, sumy algebraiczne, równania pierwszego stopnia, proporcjonalność prosta i odwrotna oraz układ współrzędnych.'),
+        'miary' => array('name' => 'Miary, czas i pieniądze', 'in' => '/^(pieniadze|zegar-i-kalendarz|mierzenie|kalendarz-i-czas|jednostki-dlugosci-i-masy|obwod-i-pole-prostokata|pole-wielokatow|skala-i-plan|predkosc-droga-i-czas)$/', 'out' => '/^$/',
+            'blurb' => 'Złote i grosze, zegar i kalendarz, długość, masa i pojemność, obwód i pole, skala i plan oraz prędkość, droga i czas.'),
+        'geometria' => array('name' => 'Geometria', 'in' => '/^(figury-geometryczne|figury-i-obwod|katy-i-figury|katy|trojkaty-i-czworokaty|prostopadloscian-i-szescian|graniastoslupy|ostroslupy|twierdzenie-pitagorasa|kolo-i-okrag|symetrie)$/', 'out' => '/^$/',
+            'blurb' => 'Figury płaskie, kąty, trójkąty i czworokąty, bryły, graniastosłupy i ostrosłupy, koło i okrąg, symetrie i twierdzenie Pitagorasa.'),
+        'dane-i-prawdopodobienstwo' => array('name' => 'Dane, statystyka i prawdopodobieństwo', 'in' => '/^(diagramy-i-srednia|statystyka|prawdopodobienstwo)$/', 'out' => '/^$/',
+            'blurb' => 'Odczytywanie tabel i diagramów, średnia arytmetyczna, mediana i prawdopodobieństwo zdarzeń.'),
+    );
+}
+function topic_defs_science_pl() {
+    return array(
+        'living-things-and-ecosystems' => array('name' => 'Rośliny, zwierzęta i organizm człowieka', 'in' => '/^(rosliny-i-zwierzeta-wokol-nas|moje-cialo-i-zdrowie|zwierzeta-domowe-i-hodowlane|las-i-jego-mieszkancy|rozwoj-roslin-i-zwierzat|rosliny-i-zwierzeta-w-srodowisku|czlowiek-i-zdrowie|ekosystemy-i-lancuchy-pokarmowe|komorka-i-swiat-organizmow|uklady-narzadow-czlowieka|uklad-pokarmowy-i-odzywianie|uklad-krazenia-i-oddechowy|uklad-nerwowy-i-zmysly|genetyka|ewolucja-i-ekologia)$/', 'out' => '/^$/',
+            'blurb' => 'Rośliny i zwierzęta wokół nas, las, łańcuchy pokarmowe, komórka, układy narządów człowieka, zdrowie, genetyka i ewolucja.'),
+        'matter' => array('name' => 'Substancje i chemia', 'in' => '/^(woda-i-jej-stany|substancje-i-ich-wlasciwosci|mieszaniny-i-przemiany-substancji|budowa-atomu-i-uklad-okresowy|tlen-wodor-i-powietrze|kwasy-i-wodorotlenki|sole-i-reakcje-chemiczne|zwiazki-wegla)$/', 'out' => '/^$/',
+            'blurb' => 'Stany skupienia wody, właściwości substancji, mieszaniny, budowa atomu, powietrze, kwasy, wodorotlenki, sole i związki węgla.'),
+        'forces-and-motion' => array('name' => 'Siły i ruch', 'in' => '/^(sily-i-ruch|ruch-i-predkosc|sily-i-zasady-dynamiki)$/', 'out' => '/^$/',
+            'blurb' => 'Rodzaje sił, tarcie, prędkość i przyspieszenie oraz zasady dynamiki Newtona.'),
+        'energy' => array('name' => 'Energia i elektryczność', 'in' => '/^(elektrycznosc-i-magnetyzm|praca-moc-i-energia|prad-elektryczny)$/', 'out' => '/^$/',
+            'blurb' => 'Obwody elektryczne, magnesy, praca, moc, energia, prawo Ohma i oszczędzanie energii.'),
+        'waves-and-light' => array('name' => 'Światło, dźwięk i fale', 'in' => '/^(swiatlo-i-dzwiek|drgania-i-fale|optyka)$/', 'out' => '/^$/',
+            'blurb' => 'Rozchodzenie się światła i dźwięku, drgania i fale, odbicie, załamanie, soczewki i wady wzroku.'),
+        'earth-and-space' => array('name' => 'Ziemia, mapa i kosmos', 'in' => '/^(ziemia-w-ukladzie-slonecznym|kierunki-i-orientacja-w-terenie|kontynenty-i-regiony-swiata)$/', 'out' => '/^$/',
+            'blurb' => 'Kierunki i kompas, Układ Słoneczny, ruchy Ziemi i kontynenty świata.'),
+        'earths-systems' => array('name' => 'Pogoda, krajobrazy i ochrona przyrody', 'in' => '/^(pory-roku-i-pogoda|pogoda-i-jej-skladniki|krajobrazy-polski|krajobrazy-i-mapa-polski|ochrona-srodowiska|klimat-i-ochrona-przyrody|ochrona-przyrody-i-roznorodnosc|srodowisko-przyrodnicze-polski|ludnosc-i-gospodarka-polski|klimat-i-strefy-swiata)$/', 'out' => '/^$/',
+            'blurb' => 'Pory roku i pogoda, krajobrazy i środowisko Polski, klimat i strefy klimatyczne świata oraz ochrona przyrody.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
+    if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
     if ($subject === 'science' && $country === 'nl') return topic_defs_science_nl();
     if ($country === 'nl' && $subject !== 'science') return topic_defs_nl();
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
@@ -1341,7 +1384,7 @@ function topics_for($c, $s) {
 function topic_range($units) {
     $first = $units[0]['grade_name'];
     $last = $units[count($units) - 1]['grade_name'];
-    if ($first === $last) return $first;
+    if ($first === $last) return $units[0]['country'] === 'pl' ? mb_strtolower($first) : $first;
     if ($units[0]['country'] === 'tw' || $units[0]['country'] === 'cn') return $first . '到' . $last;
     if ($units[0]['country'] === 'kr') return $first . '~' . $last;
     if ($units[0]['country'] === 'fr') return 'du ' . $first . ' au ' . $last;
@@ -1350,6 +1393,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'id') return $first . ' sampai ' . $last;
     if ($units[0]['country'] === 'tr') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'se') return $first . '–' . $last;
+    if ($units[0]['country'] === 'pl') return 'klasy ' . preg_replace('/\D+/', '', $first) . '–' . preg_replace('/\D+/', '', $last);
     if ($units[0]['country'] === 'nl') return mb_strtolower($first) . ' t/m ' . mb_strtolower($last);
     if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);

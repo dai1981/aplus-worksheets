@@ -2069,6 +2069,20 @@ Wiskunde A: formules-herleiden telproblemen lineaire-en-exponentiele-verbanden m
 Wiskunde B: functies-en-transformaties vergelijkingen-en-ongelijkheden exponentiele-functies-en-logaritmen differentieren raaklijnen-en-extremen integreren-en-oppervlakte goniometrische-functies goniometrische-vergelijkingen vectoren-en-hoeken lijnen-en-cirkels ✓
 NL / Rekenen-wiskunde は groep 1–2〜wiskunde A・B まで完了。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
 
+PL / Matematyka（Podstawa programowa kształcenia ogólnego, szkoła podstawowa。klasy 1–3 は edukacja wczesnoszkolna（edukacja matematyczna）、4–8 は matematyka。Dz.U. 2024 poz. 996 と 2026 poz. 378）— country `pl`（name「Polska」、lang `pl`、hreflang pl-pl、standard「Podstawa programowa」）、subject `matematyka`（Matematyka）、grade `klasa-N`（name「Klasa N」、unit.php で N+6〜N+7 歳と educationalLevel「Szkoła podstawowa」）、A4。
+生成は `python3 tools/pl_run.py N [番号…]`（seed は 33000 + 100 × klasa + 番号、単元は tools/pl_m1.py（klasy 1–3）・pl_m4.py（4–5）・pl_m6.py（6–8）の関数 units(lv)）。共通部品は `tools/pl_common.py`（num（4 桁はそのまま、5 桁以上はノーブレークスペース）・dec（コンマ）・zl（3,50 zł、45 gr）・hm（8:15）・pl(n, f1, f2, f5)・npl（数と名詞の格）・slownie（数詞）・Kids・mcq・lesson（Jak to zrobić → Przykład → Częste błędy）・make_unit（seo「Ułamki zwykłe – matematyka, klasa 4: karty pracy z odpowiedziami」、standard_code「Podstawa programowa, matematyka · Ułamki i procenty」）・os_liczbowa・klocki・slupki・pisemnie・zegar）。
+記号は ·（掛け算）と :（割り算）、余りは「17 : 5 = 3 r. 2」。動詞は現在形で性の一致を避ける。数と名詞の格（1 kredka / 2 kredki / 5 kredek）は pl()・npl()。domain は L Liczby i działania／U Ułamki i procenty／A Wyrażenia algebraiczne i równania／G Geometria／M Miary i obliczenia praktyczne／D Dane i prawdopodobieństwo。プールの確認は scratchpad の plpool.py
+UI 文言は core.php の 'pl'（T、js_text（sep はノーブレークスペース）、share_tools、gs は「Matematyka, klasa 4」、grade_ws は「Matematyka. Klasa 4 – karty pracy」）、トピックは topics.php の `topic_defs_pl()`・`topic_defs_science_pl()`、topic_range は「klasy 1–8」。topic.php・topics.php・ranking.php に pl の文言、fields.php の MQ_FIELD_LANGS の 15 番目
+PL / Matematyka / Klasa 1: liczby-do-20 dodawanie-i-odejmowanie-do-10 dodawanie-i-odejmowanie-do-20 pieniadze zegar-i-kalendarz mierzenie figury-geometryczne ✓
+PL / Matematyka / Klasa 2: liczby-do-100 dodawanie-i-odejmowanie-do-100 mnozenie-i-dzielenie zadania-tekstowe pieniadze zegar-i-kalendarz mierzenie figury-geometryczne ✓
+PL / Matematyka / Klasa 3: liczby-do-1000 dodawanie-i-odejmowanie-do-1000 tabliczka-mnozenia dzielenie zadania-tekstowe pieniadze zegar-i-kalendarz mierzenie figury-i-obwod ✓
+PL / Matematyka / Klasa 4: liczby-naturalne system-rzymski dzialania-pisemne kolejnosc-wykonywania-dzialan ulamki-zwykle ulamki-dziesietne katy-i-figury obwod-i-pole-prostokata jednostki-dlugosci-i-masy kalendarz-i-czas ✓
+PL / Matematyka / Klasa 5: dzielniki-i-wielokrotnosci dzialania-na-ulamkach-zwyklych ulamki-dziesietne liczby-calkowite katy trojkaty-i-czworokaty pole-wielokatow prostopadloscian-i-szescian skala-i-plan diagramy-i-srednia ✓
+PL / Matematyka / Klasa 6: dzielenie-ulamkow ulamki-zwykle-i-dziesietne dzialania-na-liczbach-calkowitych wyrazenia-algebraiczne rownania predkosc-droga-i-czas graniastoslupy procenty ✓
+PL / Matematyka / Klasa 7: potegi pierwiastki notacja-wykladnicza procenty wyrazenia-algebraiczne rownania proporcjonalnosc uklad-wspolrzednych ✓
+PL / Matematyka / Klasa 8（egzamin ósmoklasisty）: twierdzenie-pitagorasa kolo-i-okrag ostroslupy symetrie prawdopodobienstwo statystyka procenty-w-praktyce ✓
+PL の次: 単元を増やす（klasy 4–8 の残りの分野）か、liceum（4 klasy）
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）
@@ -2732,6 +2746,16 @@ Biologie: dna-en-eiwitsynthese genetica-en-kruisingen stofwisseling-en-enzymen e
 Natuurkunde: beweging-en-krachten arbeid-en-energie elektrische-schakelingen trillingen-en-golven ioniserende-straling cirkelbeweging-en-gravitatie gassen-en-warmte ✓
 Scheikunde: atoombouw-en-periodiek-systeem bindingen-en-stofeigenschappen rekenen-met-de-mol zuren-en-basen redoxreacties reactiesnelheid-en-evenwicht koolstofchemie-en-polymeren ✓
 NL / Natuur en techniek は groep 1–2〜bovenbouw havo/vwo まで完了
+
+PL / Przyroda（Podstawa programowa: klasy 1–3 edukacja przyrodnicza、4–6 przyroda、7–8 biologia・chemia・fizyka・geografia（1 つの学年ページに 4 科目、domain が科目名））— country `pl`、subject `science`（name「Przyroda」）、grade `klasa-N`、A4。
+生成は `python3 tools/pl_sci.py klasa-N [slug|番号…]`（seed は 90600 + 100 × klasa + 番号）、単元は `tools/pl_s1.py`（1–3）・`pl_s4.py`（4–6）・`pl_s7.py`（7–8）の UNITS(grade)。問題はすべて自前のポーランド語。
+pl_sci.H は nl_sci.H と同じ形（「Która para (NIE) pasuje do siebie?」「Co (NIE) należy do grupy „{g}”?」「Które zdanie o %s jest prawdziwe/fałszywe?」の topic は前置格（o substancjach）、計算は calc（g = 10 N/kg と問題文に書く））。表の値は互いに排他的に。kb・ks・title に < を書かない（ok_text が二重の空白で止める）。
+standard_code は「Podstawa programowa, przyroda · Substancje i zjawiska」「Podstawa programowa · Biologia」、standard_url は Dz.U. の PDF。トピックは generic の science キー（living-things-and-ecosystems など）に pl の名前（topic_defs_science_pl）。プールの確認は scratchpad の plsdbg.py
+Klasa 1: rosliny-i-zwierzeta-wokol-nas pory-roku-i-pogoda moje-cialo-i-zdrowie ✓／Klasa 2: zwierzeta-domowe-i-hodowlane las-i-jego-mieszkancy woda-i-jej-stany ✓／Klasa 3: rozwoj-roslin-i-zwierzat krajobrazy-polski ochrona-srodowiska ✓
+Klasa 4: kierunki-i-orientacja-w-terenie pogoda-i-jej-skladniki rosliny-i-zwierzeta-w-srodowisku substancje-i-ich-wlasciwosci czlowiek-i-zdrowie ✓／Klasa 5: ziemia-w-ukladzie-slonecznym krajobrazy-i-mapa-polski ekosystemy-i-lancuchy-pokarmowe sily-i-ruch komorka-i-swiat-organizmow ✓／Klasa 6: elektrycznosc-i-magnetyzm swiatlo-i-dzwiek uklady-narzadow-czlowieka mieszaniny-i-przemiany-substancji klimat-i-ochrona-przyrody ✓
+Klasa 7: uklad-pokarmowy-i-odzywianie uklad-krazenia-i-oddechowy uklad-nerwowy-i-zmysly substancje-i-ich-wlasciwosci budowa-atomu-i-uklad-okresowy tlen-wodor-i-powietrze ruch-i-predkosc sily-i-zasady-dynamiki praca-moc-i-energia srodowisko-przyrodnicze-polski ludnosc-i-gospodarka-polski ✓
+Klasa 8: genetyka ewolucja-i-ekologia ochrona-przyrody-i-roznorodnosc kwasy-i-wodorotlenki sole-i-reakcje-chemiczne zwiazki-wegla prad-elektryczny drgania-i-fale optyka kontynenty-i-regiony-swiata klimat-i-strefy-swiata ✓
+PL / Przyroda は klasy 1–8 まで完了（46 単元）。mq-geo.js と MQ_GEO（このリポジトリの外）に pl（16 województw）がない
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 

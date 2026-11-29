@@ -154,6 +154,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'se' && preg_match('/^(biologi|fysik|kemi)-(1|1b|2)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = $gm[2] === '2' ? '17-19' : '16-18';   // Sverige, gymnasieskolan: nivå 1 usually in year 1–2, nivå 2 in year 2–3
     $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');
+} elseif (preg_match('/^klasa-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'pl') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 6) . '-' . ((int)$gm[1] + 7);   // Polska: klasa 1 = age 7-8
+    $lr['educationalLevel'] = array($grade['name'], 'Szkoła podstawowa');
 } elseif ($country['code'] === 'nl' && $grade['slug'] === 'groep-1-2') {
     $lr['typicalAgeRange'] = '4-6';   // Nederland: kleuters
     $lr['educationalLevel'] = array($grade['name'], 'Kleuters (groep 1–2)', 'Basisschool (primair onderwijs)');
