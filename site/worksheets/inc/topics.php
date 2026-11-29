@@ -1086,7 +1086,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
     if ($subject === 'science' && $country === 'ch') return topic_defs_science_ch();
     if ($subject === 'science' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_science_fr();
-    if ($subject === 'science' && ($country === 'es' || $country === 'mx')) return topic_defs_science_es();
+    if ($subject === 'science' && ($country === 'es' || $country === 'mx' || $country === 'ar')) return topic_defs_science_es();
     if ($subject === 'science' && $country === 'it') return topic_defs_science_it();
     if ($subject === 'science' && $country === 'br') return topic_defs_science_br();
     if ($subject === 'science' && $country === 'se') return topic_defs_science_se();
@@ -1098,7 +1098,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'tw') return topic_defs_science_tw();
     if ($subject === 'science') return topic_defs_science($country);
     if ($country === 'br') return topic_defs_br();
-    if ($country === 'es' || $country === 'mx') return topic_defs_es();
+    if ($country === 'es' || $country === 'mx' || $country === 'ar') return topic_defs_es();
     if ($country === 'tw') return topic_defs_tw();
     if ($country === 'cn') return topic_defs_cn();
     if ($country === 'kr') return topic_defs_kr_all();
@@ -1395,6 +1395,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'be-fr') return 'de la ' . $first . ' à la ' . $last;
     if ($units[0]['country'] === 'br') return (strpos($first, 'série') !== false ? 'da ' : 'do ') . $first . (strpos($last, 'série') !== false ? ' à ' : ' ao ') . $last;
     if ($units[0]['country'] === 'es' || $units[0]['country'] === 'mx') return 'de ' . $first . ' a ' . $last;
+    if ($units[0]['country'] === 'ar') return 'de ' . $first . ' a ' . $last;
     if ($units[0]['country'] === 'id') return $first . ' sampai ' . $last;
     if ($units[0]['country'] === 'tr') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'se') return $first . '–' . $last;

@@ -2107,6 +2107,15 @@ BE / België・Belgique（2 つの言語共同体を別の country に。ca-on�
 topics.php は be-vl → topic_defs_nl・science_nl、be-fr → topic_defs_fr・science_fr（slug は元と同じ）。core.php の grade_standard()・subject_standard()、unit.php の年齢に be-vl・be-fr。
 NL・FR の生成スクリプトを直したら `python3 tools/be_run.py vl|fr 学年` も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に be-vl・be-fr（provincies／provinces）がない
 
+AR / Argentina（NAP: Núcleos de Aprendizajes Prioritarios, Consejo Federal de Educación）— country `ar`（name「Argentina」、lang `es-AR`、hreflang es-ar、standard「NAP」、A4）、subject `matematica`（Matemática）と `science`（Ciencias Naturales）、grade `1-grado`〜`6-grado`（「1.er grado」）・`1-ano`〜`6-ano`（「1.er año」、1.er año は 7 grados の州では 7.º grado）。
+算数・理科とも España の単元をアルゼンチン式に直して作る：`python3 tools/ar_run.py [mat|sci] [grado …]`（1 単元ずつ別のプロセスで、random.Random の seed に 3000（問題が足りないときは +1000 ずつ）を足して gen_es_matematicas_* と es_sci を動かし、fr_common.pick_unique・sci_common.Unit.take で問題を作った時点で直す）。
+España 1.º〜6.º de Primaria → 1.er〜6.º grado、1.º〜4.º de ESO → 1.er〜4.º año、1.º・2.º de Bachillerato → 5.º・6.º año。CCSS、お金の単元（el-dinero・monedas-y-billetes）、riesgos-geologicos は使わない。
+直し方は `tools/ar_common.py`：数は 1.000 区切り（4 けたはそのまま）・小数はコンマ。voseo（Calcula → Calculá、puedes → podés。名詞にもなる語（Suma・Cuenta・sumas）は前後を見て直す）。語（autobús → colectivo、zumo → jugo、gafas → anteojos、grifo → canilla、cromos → figuritas。性が変わる語は SWAP で冠詞・形容詞も）。
+お金は € を $ にして 1000 倍（2,50 € → $2.500）。解説の € の付かない数は、お金の値なら 1000 倍、割合・問題文の数ならそのまま、それ以外（式の係数など）は «15 mil pesos» にする（money_mil）か落とす。IVA は 21 % だけ。本文・FAQ は例題・段落ごとに同じ値を 1000 倍し、直らないところは MONEY_POST。
+España の地名・制度（LEAKS）が残る問題は落とし、本文・FAQ・standard_text に残ると止まる（PRE で事実の文をアルゼンチンの例に：yaguareté、Iberá、Iguazú、INCUCAI、placa de Nazca など）。
+standard_code は「NAP Matemática, segundo ciclo · Número y operaciones」（domain は Número y operaciones／Geometría y medida／Álgebra y funciones／Probabilidad y estadística、理科の primaria は Los seres vivos／Los materiales y el mundo físico／La indagación científica／Tecnología、secundaria は España の科目名）、standard_url は educ.ar の NAP（primer ciclo・segundo ciclo・ciclo básico・ciclo orientado）。
+core.php に T・J の 'es-AR'（voseo の UI）、grade_standard()・subject_standard() に ar。topics.php は topic_defs_es()・topic_defs_science_es() を共用。España の生成スクリプトを直したら ar_run.py も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に ar（24 provincias）がない
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）

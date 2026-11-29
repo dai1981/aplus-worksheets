@@ -126,7 +126,7 @@ function unit_fields($country, $subject, $slug) {
 
 /* field names for the ranking page: [group => [[key, name], …]] */
 function field_menu($lang) {
-    $i = array_search($lang === 'es-MX' ? 'es' : $lang, MQ_FIELD_LANGS, true);
+    $i = array_search(($lang === 'es-MX' || $lang === 'es-AR') ? 'es' : $lang, MQ_FIELD_LANGS, true);
     if ($i === false) $i = 0;
     $m = array();
     foreach (mq_fields() as $k => $v) $m[$v[0]][] = array($k, $v[1][$i]);
@@ -152,6 +152,6 @@ function field_ui($lang) {
         array('Domein', 'Alle domeinen', 'Elk land heeft eigen onderwerpen, dus de vragen zijn niet hetzelfde. Hier wordt het percentage goede antwoorden van alle onderwerpen in hetzelfde domein vergeleken.'),
         array('Dział', 'Wszystkie działy', 'Każdy kraj ma własne tematy, więc pytania nie są takie same. Tutaj porównujemy odsetek dobrych odpowiedzi ze wszystkich tematów z tego samego działu.'),
     );
-    $i = array_search($lang === 'es-MX' ? 'es' : $lang, MQ_FIELD_LANGS, true);
+    $i = array_search(($lang === 'es-MX' || $lang === 'es-AR') ? 'es' : $lang, MQ_FIELD_LANGS, true);
     return $u[$i === false ? 0 : $i];
 }

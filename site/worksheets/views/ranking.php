@@ -52,10 +52,10 @@ $RK = array(
         'Với «Cùng làm bài», cả lớp làm cùng một bài trên điện thoại. Bấm vào mã QR nhỏ trên bài, chọn nước và tỉnh, thành phố ở màn hình chờ: tỉ lệ đúng của lớp sẽ được tính vào bảng xếp hạng của nơi đó. Chỉ lần chơi đầu tiên của mỗi người được tính, và tên không bao giờ được lưu lại. Tỉ lệ đúng của một nơi sẽ hiện ra khi có đủ người chơi.'),
 );
 $lang = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
-if ($lang === 'es-MX') $tx = $RK['es'];
+if ($lang === 'es-MX' || $lang === 'es-AR') $tx = $RK['es'];
 elseif (isset($RK[$lang])) $tx = $RK[$lang];
 else { $lang = 'en'; $tx = $RK['en']; }
-T(array($lang === 'es-MX' ? 'es' : $lang));                 // header and footer words
+T(array(($lang === 'es-MX' || $lang === 'es-AR') ? 'es' : $lang));                 // header and footer words
 page_head(array(
     'lang' => $lang,
     'title' => $tx[0] . ' | ' . SITE_NAME,
@@ -90,6 +90,6 @@ $rk_js = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_H
   allFields: <?= json_encode($rk_fu[1], $rk_js) ?>, fieldN: <?= json_encode($rk_fu[2], $rk_js) ?> };</script>
 <script src="https://www.eigo-duke.com/common/js/mq-geo.js?v=20261129a"></script>
 <script src="https://www.eigo-duke.com/common/js/mq-rank.js?v=20261129a"></script>
-<?php site_footer($lang === 'es-MX' ? 'es' : $lang, false); ?>
+<?php site_footer(($lang === 'es-MX' || $lang === 'es-AR') ? 'es' : $lang, false); ?>
 </body>
 </html>
