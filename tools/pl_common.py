@@ -17,6 +17,7 @@ from de_common import pick_unique, mix  # noqa: F401
 
 UPDATED = "2026-11-29"
 STD_URL = "https://eli.gov.pl/eli/DU/2026/378/ogl/pol/pdf"
+STD_URL_LO = "https://eli.gov.pl/eli/DU/2024/1019/ogl/pol/pdf"   # podstawa programowa dla liceum (Dz.U. 2018 poz. 467, zmiana Dz.U. 2024 poz. 1019)
 DOMAIN = {
     "L": "Liczby i działania",
     "U": "Ułamki i procenty",
@@ -24,6 +25,9 @@ DOMAIN = {
     "G": "Geometria",
     "M": "Miary i obliczenia praktyczne",
     "D": "Dane i prawdopodobieństwo",
+    "F": "Funkcje",
+    "T": "Trygonometria",
+    "C": "Ciągi",
 }
 GIRLS = ["Zuzia", "Julia", "Zosia", "Hania", "Maja", "Lena", "Ala", "Ola", "Laura", "Amelia", "Nina", "Kasia", "Basia", "Ewa"]
 BOYS = ["Antek", "Janek", "Kuba", "Franek", "Olek", "Szymon", "Filip", "Mikołaj", "Wojtek", "Kacper", "Staś", "Tomek", "Igor", "Bartek"]
@@ -209,6 +213,7 @@ def lesson(think, examples, mist, extra=""):
 
 plain_text = D.plain_text
 GRADE_NAME = {"klasa-%d" % g: "Klasa %d" % g for g in range(1, 9)}
+GRADE_NAME.update({"liceum-%d" % g: "Liceum, klasa %d" % g for g in range(1, 5)})
 STAGE = {g: ("edukacja wczesnoszkolna, klasy I–III" if g <= 3 else "II etap edukacyjny, klasy IV–VIII") for g in range(1, 9)}
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII"}
 
@@ -226,17 +231,23 @@ def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, 
             allq.add(k)
     balance(sets, rnd)
     g = int(grade.split("-")[1])
-    gname = GRADE_NAME[grade]
-    seo_title = "%s – matematyka, klasa %d: karty pracy z odpowiedziami" % (short_title, g)
-    code = "Podstawa programowa, matematyka · %s" % DOMAIN[dom]
-    if g <= 3:
-        code = "Podstawa programowa, edukacja matematyczna · %s" % DOMAIN[dom]
-    tail = " (streszczenie wymagań podstawy programowej kształcenia ogólnego, %s, klasa %s)" % (STAGE[g], ROMAN[g])
+    if grade.startswith("liceum-"):
+        seo_title = "%s – matematyka, liceum klasa %d: karty pracy z odpowiedziami" % (short_title, g)
+        code = "Podstawa programowa, matematyka (liceum, zakres podstawowy) · %s" % DOMAIN[dom]
+        tail = " (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, matematyka, zakres podstawowy)"
+        url = STD_URL_LO
+    else:
+        seo_title = "%s – matematyka, klasa %d: karty pracy z odpowiedziami" % (short_title, g)
+        code = "Podstawa programowa, matematyka · %s" % DOMAIN[dom]
+        if g <= 3:
+            code = "Podstawa programowa, edukacja matematyczna · %s" % DOMAIN[dom]
+        tail = " (streszczenie wymagań podstawy programowej kształcenia ogólnego, %s, klasa %s)" % (STAGE[g], ROMAN[g])
+        url = STD_URL
     title, seo_title, short_title, meta_desc, key_big, key_sub = map(plain_text, (title, seo_title, short_title, meta_desc, key_big, key_sub))
     assert len(title) <= 70 and len(key_big) <= 40 and len(key_sub) <= 70, (slug, title, key_big, key_sub)
     write_unit("pl", "matematyka", grade, {
         "slug": slug, "title": title, "seo_title": seo_title, "short_title": short_title,
-        "domain": DOMAIN[dom], "standard_code": code, "standard_url": STD_URL,
+        "domain": DOMAIN[dom], "standard_code": code, "standard_url": url,
         "standard_text": std_text + tail,
         "meta_desc": meta_desc, "key_big": key_big, "key_sub": key_sub,
         "body_html": body_html, "faq": faq, "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,

@@ -93,7 +93,7 @@ const MQ_TOPIC_FIELD = array(
     'dati-e-probabilita' => 'data', 'probabilidade-e-estatistica' => 'data', 'estadistica-y-probabilidad' => 'data', 'data-dan-peluang' => 'data',
     'veri' => 'data', 'olasilik' => 'data', 'statistik-och-sannolikhet' => 'data', 'thong-ke-va-xac-suat' => 'data', 'tabellen-en-grafieken' => 'data',
     'liczby' => 'numbers', 'dodawanie-i-odejmowanie' => 'add-sub', 'mnozenie-i-dzielenie' => 'mul-div', 'ulamki-i-procenty' => 'fractions', 'liczby-calkowite-potegi-i-pierwiastki' => 'integers',
-    'wyrazenia-i-rownania' => 'algebra ratios', 'miary' => 'measurement', 'dane-i-prawdopodobienstwo' => 'data',
+    'wyrazenia-i-rownania' => 'algebra ratios', 'miary' => 'measurement', 'dane-i-prawdopodobienstwo' => 'data', 'funkcje' => 'functions', 'ciagi' => 'patterns',
     // trigonometry
     'trigonometry' => 'trigonometry', 'goniometria-e-trigonometria' => 'trigonometry', 'trigonometria' => 'trigonometry', 'trigonometri' => 'trigonometry',
     // calculus

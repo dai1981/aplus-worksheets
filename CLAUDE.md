@@ -2079,9 +2079,18 @@ PL / Matematyka / Klasa 3: liczby-do-1000 dodawanie-i-odejmowanie-do-1000 tablic
 PL / Matematyka / Klasa 4: liczby-naturalne system-rzymski dzialania-pisemne kolejnosc-wykonywania-dzialan ulamki-zwykle ulamki-dziesietne katy-i-figury obwod-i-pole-prostokata jednostki-dlugosci-i-masy kalendarz-i-czas ✓
 PL / Matematyka / Klasa 5: dzielniki-i-wielokrotnosci dzialania-na-ulamkach-zwyklych ulamki-dziesietne liczby-calkowite katy trojkaty-i-czworokaty pole-wielokatow prostopadloscian-i-szescian skala-i-plan diagramy-i-srednia ✓
 PL / Matematyka / Klasa 6: dzielenie-ulamkow ulamki-zwykle-i-dziesietne dzialania-na-liczbach-calkowitych wyrazenia-algebraiczne rownania predkosc-droga-i-czas graniastoslupy procenty ✓
-PL / Matematyka / Klasa 7: potegi pierwiastki notacja-wykladnicza procenty wyrazenia-algebraiczne rownania proporcjonalnosc uklad-wspolrzednych ✓
-PL / Matematyka / Klasa 8（egzamin ósmoklasisty）: twierdzenie-pitagorasa kolo-i-okrag ostroslupy symetrie prawdopodobienstwo statystyka procenty-w-praktyce ✓
-PL の次: 単元を増やす（klasy 4–8 の残りの分野）か、liceum（4 klasy）
+PL / Matematyka / Klasa 7: potegi pierwiastki notacja-wykladnicza procenty wyrazenia-algebraiczne rownania proporcjonalnosc uklad-wspolrzednych liczby-wymierne-i-rozwiniecia-dziesietne trojkaty-i-czworokaty rownania-w-zadaniach ✓
+PL / Matematyka / Klasa 8（egzamin ósmoklasisty）: twierdzenie-pitagorasa kolo-i-okrag ostroslupy symetrie prawdopodobienstwo statystyka procenty-w-praktyce przeksztalcanie-wzorow trojkaty-szczegolne odcinki-w-ukladzie-wspolrzednych graniastoslupy-objetosc-i-pole ✓
+（klasy 7–8 の追加 7 単元は `tools/pl_m78.py`、pl_m6.units の後ろに足した（既存の単元の sort と seed は変えない）。pl_ml.setup は Kids を作らない＝乱数を消費しないので、既存の単元は変わらない）
+PL / Matematyka / Liceum（liceum ogólnokształcące, zakres podstawowy。Podstawa programowa dla liceum, Dz.U. 2018 poz. 467 z późn. zm.、standard_url は Dz.U. 2024 poz. 1019（pl_common.STD_URL_LO））— grade `liceum-1`〜`liceum-4`（name「Liceum, klasa N」、sort 9〜12、unit.php で 14+N〜15+N 歳と educationalLevel「Liceum ogólnokształcące」、core.php の grade_standard() で基準名）。
+`python3 tools/pl_run.py liceum-N [numer…]`（lv = 10 + N、seed は 33000 + 100 × lv + numer）。単元は `tools/pl_ml1.py`（klasa 1）・`pl_ml2.py`（2）・`pl_ml3.py`（3・4）の units(lv)、共通部品は `tools/pl_ml.py`（n（Fraction → 数・分数の HTML）・sgn・FR・poly・lin・surd・sq（√ の簡約）・W（誤答が 3 つそろわないと None）・sysx（連立）・iv（区間 ⟨a; b)）・TRIP）。
+seo は「X – matematyka, liceum klasa N: karty pracy z odpowiedziami」、standard_code は「Podstawa programowa, matematyka (liceum, zakres podstawowy) · Funkcje」。DOMAIN に F Funkcje・T Trygonometria・C Ciągi を足した。数と名詞の格は plw（2–4 は「są 22 osoby」「grają 23 drużyny」）
+Liceum 1: liczby-rzeczywiste logarytmy przedzialy-i-wartosc-bezwzgledna wzory-skroconego-mnozenia rownania-i-nierownosci-liniowe uklady-rownan wlasnosci-funkcji funkcja-liniowa trygonometria-w-trojkacie-prostokatnym podobienstwo-i-twierdzenie-talesa ✓
+Liceum 2: przeksztalcenia-wykresow-funkcji funkcja-kwadratowa rownania-i-nierownosci-kwadratowe wielomiany wyrazenia-i-rownania-wymierne katy-w-okregu-i-wielokaty pola-figur-plaskich ✓
+Liceum 3: ciagi-liczbowe ciag-arytmetyczny ciag-geometryczny trygonometria-katy-do-180 geometria-analityczna funkcja-wykladnicza ✓
+Liceum 4（matura）: stereometria statystyka-opisowa kombinatoryka rachunek-prawdopodobienstwa ✓
+トピック（topic_defs_pl）に funkcje・ciagi を足した（fields.php で functions・patterns）。topic_range は liceum だけなら「liceum, klasy 1–4」、両方なら「od klasy 1 szkoły podstawowej do klasy 4 liceum」
+PL の次: liceum の zakres rozszerzony（pochodne など）か、klasy 4–6 の単元を増やす
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
@@ -2755,7 +2764,12 @@ Klasa 1: rosliny-i-zwierzeta-wokol-nas pory-roku-i-pogoda moje-cialo-i-zdrowie �
 Klasa 4: kierunki-i-orientacja-w-terenie pogoda-i-jej-skladniki rosliny-i-zwierzeta-w-srodowisku substancje-i-ich-wlasciwosci czlowiek-i-zdrowie ✓／Klasa 5: ziemia-w-ukladzie-slonecznym krajobrazy-i-mapa-polski ekosystemy-i-lancuchy-pokarmowe sily-i-ruch komorka-i-swiat-organizmow ✓／Klasa 6: elektrycznosc-i-magnetyzm swiatlo-i-dzwiek uklady-narzadow-czlowieka mieszaniny-i-przemiany-substancji klimat-i-ochrona-przyrody ✓
 Klasa 7: uklad-pokarmowy-i-odzywianie uklad-krazenia-i-oddechowy uklad-nerwowy-i-zmysly substancje-i-ich-wlasciwosci budowa-atomu-i-uklad-okresowy tlen-wodor-i-powietrze ruch-i-predkosc sily-i-zasady-dynamiki praca-moc-i-energia srodowisko-przyrodnicze-polski ludnosc-i-gospodarka-polski ✓
 Klasa 8: genetyka ewolucja-i-ekologia ochrona-przyrody-i-roznorodnosc kwasy-i-wodorotlenki sole-i-reakcje-chemiczne zwiazki-wegla prad-elektryczny drgania-i-fale optyka kontynenty-i-regiony-swiata klimat-i-strefy-swiata ✓
-PL / Przyroda は klasy 1–8 まで完了（46 単元）。mq-geo.js と MQ_GEO（このリポジトリの外）に pl（16 województw）がない
+PL / Przyroda / Liceum（zakres podstawowy、liceum-1〜3、sort 9〜11。1 つの学年ページに biologia・chemia・fizyka・geografia）— `python3 tools/pl_sci.py liceum-N`（n = 10 + N、seed は 90600 + 100 × n + 番号）、単元は `tools/pl_sl1.py`〜`pl_sl3.py` の UNITS。standard_code は「Podstawa programowa (liceum, zakres podstawowy) · Chemia」、standard_url は STD_URL_LO、seo「X – chemia, liceum klasa 2: karty pracy z odpowiedziami」
+Liceum 1: chemiczne-podstawy-zycia budowa-komorki budowa-atomu-i-uklad-okresowy wiazania-chemiczne kinematyka dynamika-i-zasady-newtona mapa-i-ziemia-we-wszechswiecie atmosfera-i-klimaty-swiata ✓
+Liceum 2: metabolizm-enzymy-i-oddychanie dna-kod-genetyczny-i-podzialy-komorki mol-i-stechiometria roztwory-kwasy-zasady-i-ph praca-moc-i-energia grawitacja-i-astronomia litosfera-i-hydrosfera ludnosc-i-urbanizacja ✓
+Liceum 3: genetyka-klasyczna-i-dziedziczenie ekologia-ewolucja-i-ochrona-przyrody weglowodory pochodne-weglowodorow-i-zwiazki-w-zywnosci prad-elektryczny-i-magnetyzm fale-swiatlo-i-fizyka-jadrowa rolnictwo-przemysl-i-uslugi srodowisko-i-gospodarka-polski ✓
+表の値が重なる組（同じ答えが 2 つの行に当てはまる）は match=False にするか表をグループに替える。逆向きの問題は「Do czego odnosi się opis: {v}?」「Która nazwa pasuje do opisu: {v}?」のように性・数で崩れない形にする
+PL / Przyroda は klasy 1–8 と liceum 1–3 まで完了（70 単元）。liceum klasa 4 は zakres rozszerzony だけなので作っていない。mq-geo.js と MQ_GEO（このリポジトリの外）に pl（16 województw）がない
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 

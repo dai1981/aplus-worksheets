@@ -1541,8 +1541,11 @@ def procenty_praktyka(lv=8):
 
 
 def units(lv):
+    import pl_m78 as X
     if lv == 6:
         return [dzielenie_ulamkow, zwykle_dziesietne, lambda: M4.liczby_calkowite(6), wyrazenia6, lambda: rownania(6), predkosc, graniastoslupy, lambda: procenty(6)]
     if lv == 7:
-        return [potegi, pierwiastki, notacja, lambda: procenty(7), sumy_algebraiczne, lambda: rownania(7), proporcjonalnosc, uklad]
-    return [pitagoras, kolo, ostroslupy, symetrie, prawdopodobienstwo, statystyka, procenty_praktyka]
+        return [potegi, pierwiastki, notacja, lambda: procenty(7), sumy_algebraiczne, lambda: rownania(7), proporcjonalnosc, uklad,
+                X.liczby_wymierne, X.trojkaty_czworokaty, X.rownania_zadania]
+    return [pitagoras, kolo, ostroslupy, symetrie, prawdopodobienstwo, statystyka, procenty_praktyka,
+            X.przeksztalcanie_wzorow, X.trojkaty_szczegolne, X.odcinki_uklad, X.graniastoslupy8]

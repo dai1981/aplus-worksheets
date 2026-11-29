@@ -4,7 +4,7 @@ Polska / Przyroda（podstawa programowa kształcenia ogólnego, Dz.U. 2026 poz. 
   grade: klasa-1〜klasa-8。klasy 1–3: edukacja przyrodnicza、4–6: przyroda、7–8: biologia, chemia, fizyka, geografia（1 つの学年ページに 4 科目）
   単元: pl_s1（klasy 1–3）・pl_s4（4–6）・pl_s7（7–8）の UNITS(g)
   H(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, T, TFt, TFf, topic, tp, calc=, bank=, s4=)（nl_sci と同じ形。topic は「o …」の後に置く前置格: o roślinach）
-  python3 pl_sci.py klasa-5 [slug|番号 …]   seed は 90600 + 100 × klasa + 番号
+  python3 pl_sci.py klasa-5|liceum-1 [slug|番号 …]   seed は 90600 + 100 × klasa + 番号（liceum-N は klasa = 10 + N）。liceum は pl_sl1〜pl_sl3
 """
 import re
 import sys
@@ -17,7 +17,9 @@ import pl_common as nl_common
 UPDATED = "2026-11-29"
 STD_URL = nl_common.STD_URL
 GRADES = {"klasa-%d" % n: n for n in range(1, 9)}
+GRADES.update({"liceum-%d" % k: 10 + k for k in range(1, 4)})
 MODULE = {"klasa-%d" % n: ("pl_s1" if n <= 3 else "pl_s4" if n <= 6 else "pl_s7") for n in range(1, 9)}
+MODULE.update({"liceum-%d" % k: "pl_sl%d" % k for k in range(1, 4)})
 DOM = {"L": "Rośliny i zwierzęta", "M": "Człowiek i zdrowie", "S": "Substancje i zjawiska", "A": "Ziemia i kosmos", "K": "Pogoda, krajobraz i ochrona przyrody",
        "BI": "Biologia", "CH": "Chemia", "FI": "Fizyka", "GE": "Geografia"}
 SUBJ = {"BI": "biologia", "CH": "chemia", "FI": "fizyka", "GE": "geografia"}
@@ -275,7 +277,14 @@ def build(grade, u, sort):
     lim = (50, 45, 110) if n <= 3 else (60, 60, 150)
     assert len(u["title"]) <= lim[0] and len(u["kb"]) <= lim[1] and len(u["ks"]) <= lim[2], (u["slug"], len(u["title"]), len(u["kb"]), len(u["ks"]))
     dom = DOM[u["dom"]]
-    if n >= 7:
+    if n >= 11:
+        vak = SUBJ[u["dom"]]
+        k = n - 10
+        seo = "%s – %s, liceum klasa %d: karty pracy z odpowiedziami" % (u["short"], vak, k)
+        code = "Podstawa programowa (liceum, zakres podstawowy) · %s" % dom
+        stext = u["std"] + " (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, przedmiot %s, zakres podstawowy)" % vak
+        meta = "Darmowe karty pracy z %s dla liceum, klasa %d: %s – %s. 100 zadań z wyjaśnieniami i karta pracy A4 z odpowiedziami." % (SUBJ_GEN[u["dom"]], k, u["short"], u["what"])
+    elif n >= 7:
         vak = SUBJ[u["dom"]]
         seo = "%s – %s, klasa %d: karty pracy z odpowiedziami" % (u["short"], vak, n)
         code = "Podstawa programowa · %s" % dom
@@ -294,7 +303,7 @@ def build(grade, u, sort):
     write_unit("pl", "science", grade, {
         "slug": u["slug"], "title": u["title"], "seo_title": seo,
         "short_title": u["short"], "domain": dom, "standard_code": code,
-        "standard_url": STD_URL,
+        "standard_url": nl_common.STD_URL_LO if n >= 11 else STD_URL,
         "standard_text": stext,
         "meta_desc": meta,
         "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
