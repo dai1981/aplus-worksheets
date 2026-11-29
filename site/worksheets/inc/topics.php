@@ -779,6 +779,28 @@ function topic_defs_science_vn() {
     );
 }
 
+/* Türkiye science (Maarif Modeli: Fen Bilimleri, Fizik, Kimya, Biyoloji): topics list the unit slugs of tr/science (tools/tr_f*.py, tr_l*.py の tp) */
+function topic_defs_science_tr() {
+    return array(
+        'matter' => array('name' => 'Madde ve Kimya', 'in' => '/^(asit-baz-dengesi-ve-ph|atomdan-periyodik-tabloya|atomun-yapisi-ve-saf-maddeler|cozeltiler|cozunurluk-dengesi|elektrokimyasal-hucreler|fonksiyonel-gruplar|gazlar|hibritlesme-ve-molekul-geometrisi|hidrokarbonlar|karisimlar-ve-ayrilmasi|kimyasal-baglar|kimyasal-denge|kimyasal-tepkimeler|kimyasal-tepkimeler-asitler-ve-bazlar|maddenin-ayirt-edici-ozellikleri|maddenin-degisimi|maddenin-dogasi|maddeyi-taniyalim-karistirip-ayiralim|mol-ve-stokiyometri|molekuller-arasi-etkilesimler-ve-sivilar|nanoparcaciklar-ve-surdurulebilirlik|periyodik-tablo|redoks-ve-metalik-aktiflik|tepkime-hizi)$/', 'out' => '/^$/',
+            'blurb' => 'Maddenin hâlleri ve tanecikli yapısı, karışımlar, atom ve periyodik tablo, kimyasal bağlar ve tepkimeler, mol ve gazlar, çözeltiler, asitler ve bazlar, denge, elektrokimya ve organik kimya.'),
+        'forces-and-motion' => array('name' => 'Kuvvet ve Hareket', 'in' => '/^(basinc-ve-kaldirma-kuvveti|basit-makineler|duzgun-cembersel-hareket|hareket-ve-hareket-turleri|hareketi-kesfediyorum|itme-ve-momentum|kuvveti-taniyalim|kuvvetin-etkisinde-hareket|miknatisi-kesfediyorum|newtonun-hareket-yasalari-ve-surtunme|nicelikler-ve-vektorler|sabit-hizli-ve-sabit-ivmeli-hareket|serbest-dusme-ve-iki-boyutta-hareket|tork-ve-denge)$/', 'out' => '/^$/',
+            'blurb' => 'İtme ve çekme, mıknatıslar, sürtünme, bileşke kuvvet, sürat ve ivme, basit makineler, basınç, Newton yasaları, atışlar, çembersel hareket, tork ve momentum.'),
+        'energy' => array('name' => 'Enerji ve Elektrik', 'in' => '/^(atom-ve-nukleer-fizik|elektrigin-iletimi-ve-direnc|elektrigin-yolculugu|elektrik-devreleri-ve-ohm-yasasi|elektriklenme|elektriksel-kuvvet-ve-alan|enerji-dedektifleri|is-enerji-ve-guc|isi-ve-sicaklik|kuvvet-ve-enerjiyi-kesfedelim|manyetizma-ve-induksiyon|modern-fizik|tepkimelerde-enerji|yasamimizdaki-elektrik|yasamimizi-kolaylastiran-elektrik|yay-ve-enerjinin-korunumu)$/', 'out' => '/^$/',
+            'blurb' => 'Elektrik devreleri ve güvenlik, ısı ve sıcaklık, iş ve enerji, elektriklenme, elektrik enerjisi, Ohm yasası, elektriksel alan, manyetizma, modern fizik ve nükleer enerji.'),
+        'waves-and-light' => array('name' => 'Işık, Ses ve Dalgalar', 'in' => '/^(aydinlanma-ve-aynalar|dalgalar|isigin-dunyasi|isigin-kirilmasi-ve-mercekler|isigin-pesinde|isigin-yansimasi-ve-renkler|kirilma-ve-mercekler|kirinim-girisim-ve-elektromanyetik-dalgalar|sesin-dunyasi)$/', 'out' => '/^$/',
+            'blurb' => 'Işığın yayılması ve gölge, yansıma ve renkler, kırılma ve mercekler, ses, dalgalar, aynalar, kırınım, girişim ve elektromanyetik dalgalar.'),
+        'living-things-and-ecosystems' => array('name' => 'Canlılar ve Ekosistemler', 'in' => '/^(bitkilerde-tepki|biyoteknoloji|canlilar-dunyasina-yolculuk|canlilarda-ureme-buyume-ve-gelisme|canlilarin-temel-bilesenleri|canlilarin-yapisina-yolculuk|canlilarin-yasam-alanlarina-yolculuk|denetleyici-ve-duzenleyici-sistemler|destek-hareket-ve-bagisiklik|dna-ve-genetik-kod|dolasim-solunum-ve-bosaltim-sistemleri|ekosistem-ekolojisi|fotosentez-ve-kemosentez|homeostazi|hucre-bolunmeleri|hucre-ve-madde-gecisleri|hucresel-solunum-ve-fermantasyon|kalitim|kalitim-mutasyon-ve-adaptasyon|nukleik-asitler-ve-gen-ifadesi|saglikli-besleniyorum|sindirim-sistemi|sindirim-ve-emilim|siniflandirma-ve-biyocesitlilik|sinir-sistemi-ve-duyu-organlari|surdurulebilir-yasam-ve-enerji|surdurulebilir-yasam-ve-etkilesim|ureme-ve-gelisme)$/', 'out' => '/^$/',
+            'blurb' => 'Canlılar ve yaşam alanları, besinler, hücre, vücut sistemleri, üreme ve gelişme, kalıtım ve DNA, biyoçeşitlilik, ekosistemler, fotosentez ve solunum, homeostazi ve biyoteknoloji.'),
+        'earth-and-space' => array('name' => 'Dünya ve Evren', 'in' => '/^(dunyamizi-kesfedelim|gokyuzundeki-komsularimiz-ve-biz|gunes-sistemi-ve-tutulmalar|mevsimler-ve-iklim|uzay-cagi)$/', 'out' => '/^$/',
+            'blurb' => 'Dünya’nın yapısı ve hareketleri, Güneş, Ay ve tutulmalar, Güneş sistemi, uzay araştırmaları, yıldızlar ve galaksiler, mevsimler ve iklim.'),
+        'earths-systems' => array('name' => 'Çevre ve Sürdürülebilirlik', 'in' => '/^(madde-donguleri-ve-surdurulebilirlik|nanobilim-ve-surdurulebilir-kimya|nanoteknoloji-ve-yesil-hidrojen|surdurulebilir-sehirler-ve-topluluklar|surdurulebilir-yasam-ve-geri-donusum|surdurulebilir-yasam-ve-madde-donguleri|topragi-taniyorum-tarimi-kesfediyorum|yer-bilimciler-is-basinda|yesil-kimya-ve-cevre)$/', 'out' => '/^$/',
+            'blurb' => 'Kayaçlar ve fosiller, toprak ve tarım, geri dönüşüm, sürdürülebilir şehirler, madde döngüleri, yeşil kimya ve küresel çevre sorunları.'),
+        'working-scientifically' => array('name' => 'Bilimsel Süreç', 'in' => '/^(bilime-yolculuk|bilimsel-kesif-yolculugu|biyoloji-ve-bilimsel-arastirma|fizik-bilimi-ve-kariyer-kesfi|kimya-hayattir)$/', 'out' => '/^$/',
+            'blurb' => 'Gözlem, tahmin, deney ve veri; bilimin özellikleri, güvenilir kaynak, fizik ve kimya biliminin alt dalları, laboratuvar güvenliği ve bilimsel araştırma.'),
+    );
+}
+
 /* Schweiz: dieselben Einheiten wie Deutschland (ss statt ß) */
 function topic_defs_science_ch() {
     $d = topic_defs_science_de();
@@ -972,6 +994,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'science' && $country === 'se') return topic_defs_science_se();
     if ($subject === 'science' && $country === 'id') return topic_defs_science_id();
     if ($subject === 'science' && $country === 'vn') return topic_defs_science_vn();
+    if ($subject === 'science' && $country === 'tr') return topic_defs_science_tr();
     if ($subject === 'science' && $country === 'kr') return topic_defs_science_kr();
     if ($subject === 'science' && $country === 'cn') return topic_defs_science_cn();
     if ($subject === 'science' && $country === 'tw') return topic_defs_science_tw();
