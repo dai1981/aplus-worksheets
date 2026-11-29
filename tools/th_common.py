@@ -181,9 +181,27 @@ def glong(grade):
     return ("ประถมศึกษาปีที่ " if k == "prathom" else "มัธยมศึกษาปีที่ ") + n
 
 
+_BIG = re.compile(r"(?<![\d.,/])(\d{4,})(?![\d,]|\.\d)")
+
+
+def commas(html):
+    """タグと SVG の外の 4 けた以上の整数にカンマを付ける（文中の書き忘れを直す）"""
+    out = []
+    for part in re.split(r"(<svg.*?</svg>|<[^>]+>)", html, flags=re.S):
+        if part.startswith("<"):
+            out.append(part)
+        else:
+            out.append(_BIG.sub(lambda m: num(int(m.group(1))), part))
+    return "".join(out)
+
+
 def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, key_sub,
               body_html, faq, sets, sort, grade):
     sets = [{"title": t, "items": items} for t, items in sets]
+    for st in sets:
+        for it in st["items"]:
+            it["q"], it["e"] = commas(it["q"]), commas(it["e"])
+            it["c"] = [commas(c) for c in it["c"]]
     assert len(sets) == 5, slug
     allq = set()
     for s in sets:

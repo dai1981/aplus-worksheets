@@ -2123,6 +2123,8 @@ TH / คณิตศาสตร์（หลักสูตรแกนกลา
 UI 文言は core.php の 'th'（T と J）、トピックは topics.php の `topic_defs_th()`（英語の slug の正規表現）、topic.php・topics.php に $th の文言、unit.php に年齢
 TH / คณิตศาสตร์ / ป.4: numbers-greater-than-100000 comparing-and-rounding addition-and-subtraction lines-rays-and-segments angles multiplication division mixed-operations bar-charts-and-tables fractions adding-and-subtracting-fractions time decimals adding-and-subtracting-decimals rectangles perimeter-and-area ✓
 TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fractions multiplying-and-dividing-fractions decimals multiplying-decimals dividing-decimals percentages parallel-lines quadrilaterals perimeter-and-area-of-quadrilaterals volume-and-capacity line-graphs length-and-weight ✓
+TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
+（th_common.make_unit は問題・選択肢・解説の 4 けた以上の整数に自動でカンマを付ける（commas）。π は 22/7（半径は 7 の倍数）か 3.14）
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
