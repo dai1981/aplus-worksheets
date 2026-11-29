@@ -68,7 +68,7 @@ def most_least(lo, hi):
                 xs.append(v)
         big = ri(0, 1)
         r = max(xs) if big else min(xs)
-        return mcq("จำนวนใด%sที่สุด: %s" % ("มาก" if big else "น้อย", ", ".join(map(str, xs))), num(r), [num(x) for x in xs if x != r],
+        return mcq("จำนวนใด%sที่สุด: %s" % ("มาก" if big else "น้อย", ", ".join(map(num, xs))), num(r), [num(x) for x in xs if x != r],
                    "%d %sที่สุด" % (r, "มาก" if big else "น้อย"))
     return named(mk, "most_least%d" % hi)
 
@@ -80,7 +80,7 @@ def order_nums(lo, hi):
             return None
         asc = ri(0, 1)
         right = xs if asc else xs[::-1]
-        f = lambda a: ", ".join(map(str, a))
+        f = lambda a: ", ".join(map(num, a))
         shown = [xs[i] for i in (2, 0, 3, 1)]
         return mcq("เรียงจาก%s: %s" % ("น้อยไปมาก" if asc else "มากไปน้อย", f(shown)), f(right),
                    [f(right[::-1]), f([right[1], right[0], right[2], right[3]]), f([right[0], right[2], right[1], right[3]])], "เรียงได้ %s" % f(right))
