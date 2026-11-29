@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""privacypolicy.html に de fr it es pt tr sv を 足す → out/privacypolicy.html"""
+"""privacypolicy.html に de fr it es pt tr sv nl pl th を 足す → out/privacypolicy.html"""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "en_privacy.html"), encoding="utf-8").read()
@@ -113,6 +113,52 @@ P = {
      ("8. Kontakt", ["Skriv till oss på {line}LINE{/a}."])]),
 }
 
+P["nl"] = dict(name="Nederlands", title="Privacybeleid", back="Terug", hl="nl", upd="Opgesteld: 30 november 2026",
+  lead="aplus (apu2.com) is een gratis leersite van Aplus Inc. (えいぷら Aplus). Hier leggen we uit welke informatie we gebruiken en waarvoor.",
+  s=[("1. Welke informatie we gebruiken", ["Je leergeschiedenis en je instellingen (antwoorden, voortgang, scores). Die worden in je browser en met een willekeurige ID op onze server bewaard. Voor het gebruik van de site vragen we geen naam, e-mailadres of adres.",
+       "Gegevens over je bezoek, zoals bekeken pagina’s, apparaat, browser en ongeveer je locatie, die Google Analytics met cookies verzamelt.",
+       "Cookies die Google AdSense gebruikt om advertenties te tonen.", "Berichten die je ons via LINE stuurt."]),
+     ("2. Waarvoor we die gebruiken", ["Om je voortgang te bewaren en je de juiste vragen te geven.", "Om te begrijpen hoe de site wordt gebruikt en hem te verbeteren.",
+       "Om advertenties te tonen, zodat de site gratis blijft.", "Om je vragen te beantwoorden."]),
+     ("3. Diensten die we gebruiken", ["Google Analytics (Google LLC): {ga}Hoe Google gegevens gebruikt{/a}.",
+       "Google AdSense (Google LLC): Google en zijn partners kunnen cookies gebruiken om advertenties te tonen op basis van je bezoeken aan deze en andere websites. Gepersonaliseerde advertenties kun je uitzetten in de {ads}advertentie-instellingen van Google{/a}.",
+       "LINE (LY Corporation): voor onze communitygroep en voor contact."]),
+     ("4. Delen", ["We verkopen je informatie niet. We geven die niet aan anderen, behalve aan de diensten hierboven of als de wet het eist."]),
+     ("5. Gegevens verwijderen", ["Gebruik de resetknop op elke pagina of wis je browsergegevens. Wil je gegevens op onze server laten verwijderen, stuur ons dan een bericht via LINE."]),
+     ("6. Kinderen", ["Ben je jonger dan 13 jaar, gebruik de site dan samen met een ouder of voogd."]),
+     ("7. Wijzigingen", ["We kunnen dit beleid aanpassen. De nieuwe versie geldt zodra ze op deze pagina staat."]),
+     ("8. Contact", ["Neem contact met ons op via {line}LINE{/a}."])])
+P["pl"] = dict(name="Polski", title="Polityka prywatności", back="Wstecz", hl="pl", upd="Data utworzenia: 30 listopada 2026 r.",
+  lead="aplus (apu2.com) to darmowa strona do nauki prowadzona przez Aplus Inc. (えいぷら Aplus). Wyjaśniamy tu, jakich informacji używamy i w jakim celu.",
+  s=[("1. Jakich informacji używamy", ["Twojej historii nauki i ustawień (odpowiedzi, postępy, wyniki). Są zapisywane w twojej przeglądarce oraz na naszym serwerze z losowym identyfikatorem. Do korzystania ze strony nie potrzebujemy imienia i nazwiska, adresu e-mail ani adresu zamieszkania.",
+       "Danych o odwiedzinach, takich jak oglądane strony, urządzenie, przeglądarka i przybliżona lokalizacja, które Google Analytics zbiera za pomocą plików cookie.",
+       "Plików cookie, których Google AdSense używa do wyświetlania reklam.", "Wiadomości, które wysyłasz nam przez LINE."]),
+     ("2. W jakim celu", ["Żeby zapisać twoje postępy i pokazywać odpowiednie zadania.", "Żeby zrozumieć, jak strona jest używana, i ją ulepszać.",
+       "Żeby wyświetlać reklamy, dzięki którym strona pozostaje darmowa.", "Żeby odpowiadać na twoje pytania."]),
+     ("3. Usługi, z których korzystamy", ["Google Analytics (Google LLC): {ga}Jak Google wykorzystuje dane{/a}.",
+       "Google AdSense (Google LLC): Google i jego partnerzy mogą używać plików cookie, aby wyświetlać reklamy na podstawie twoich wizyt na tej i innych stronach. Reklamy spersonalizowane możesz wyłączyć w {ads}ustawieniach reklam Google{/a}.",
+       "LINE (LY Corporation): do naszej grupy społeczności i kontaktu."]),
+     ("4. Udostępnianie", ["Nie sprzedajemy twoich informacji. Nie przekazujemy ich innym, z wyjątkiem usług wymienionych powyżej lub gdy wymaga tego prawo."]),
+     ("5. Usuwanie danych", ["Użyj przycisku resetowania na każdej stronie albo usuń dane przeglądarki. Aby usunąć dane zapisane na naszym serwerze, napisz do nas przez LINE."]),
+     ("6. Dzieci", ["Jeśli masz mniej niż 13 lat, korzystaj ze strony razem z rodzicem lub opiekunem."]),
+     ("7. Zmiany", ["Możemy zmieniać tę politykę. Nowa wersja obowiązuje od chwili opublikowania jej na tej stronie."]),
+     ("8. Kontakt", ["Napisz do nas przez {line}LINE{/a}."])])
+P["th"] = dict(name="ไทย", title="นโยบายความเป็นส่วนตัว", back="กลับ", hl="th", upd="จัดทำเมื่อ: 30 พฤศจิกายน 2569",
+  lead="aplus (apu2.com) เป็นเว็บไซต์เรียนฟรีที่ดำเนินการโดย Aplus Inc. (えいぷら Aplus) หน้านี้อธิบายว่าเราใช้ข้อมูลอะไรและใช้เพื่ออะไร",
+  s=[("1. ข้อมูลที่เราใช้", ["ประวัติการเรียนและการตั้งค่าของคุณ (คำตอบ ความก้าวหน้า คะแนน) ซึ่งบันทึกไว้ในเบราว์เซอร์ของคุณและบนเซิร์ฟเวอร์ของเราพร้อมรหัสแบบสุ่ม การใช้เว็บไซต์ไม่ต้องให้ชื่อ อีเมล หรือที่อยู่",
+       "ข้อมูลการเข้าชม เช่น หน้าที่ดู อุปกรณ์ เบราว์เซอร์ และตำแหน่งโดยประมาณ ซึ่ง Google Analytics เก็บด้วยคุกกี้",
+       "คุกกี้ที่ Google AdSense ใช้เพื่อแสดงโฆษณา", "ข้อความที่คุณส่งถึงเราทาง LINE"]),
+     ("2. วัตถุประสงค์", ["เพื่อบันทึกความก้าวหน้าและแสดงคำถามที่เหมาะกับคุณ", "เพื่อเข้าใจว่าเว็บไซต์ถูกใช้อย่างไรและปรับปรุงให้ดีขึ้น",
+       "เพื่อแสดงโฆษณาที่ช่วยให้เว็บไซต์ใช้ได้ฟรี", "เพื่อตอบคำถามของคุณ"]),
+     ("3. บริการที่เราใช้", ["Google Analytics (Google LLC): {ga}วิธีที่ Google ใช้ข้อมูล{/a}",
+       "Google AdSense (Google LLC): Google และพาร์ทเนอร์อาจใช้คุกกี้เพื่อแสดงโฆษณาตามการเข้าชมเว็บไซต์นี้และเว็บไซต์อื่นของคุณ คุณปิดโฆษณาที่ปรับตามความสนใจได้ใน {ads}การตั้งค่าโฆษณาของ Google{/a}",
+       "LINE (LY Corporation): ใช้สำหรับกลุ่มชุมชนและการติดต่อ"]),
+     ("4. การเปิดเผยข้อมูล", ["เราไม่ขายข้อมูลของคุณ และไม่ให้ข้อมูลแก่ผู้อื่น ยกเว้นบริการข้างต้นหรือเมื่อกฎหมายกำหนด"]),
+     ("5. การลบข้อมูล", ["ใช้ปุ่มรีเซ็ตในแต่ละหน้า หรือล้างข้อมูลเบราว์เซอร์ หากต้องการลบข้อมูลบนเซิร์ฟเวอร์ของเรา โปรดติดต่อเราทาง LINE"]),
+     ("6. เด็ก", ["หากคุณอายุต่ำกว่า 13 ปี โปรดใช้เว็บไซต์ร่วมกับผู้ปกครอง"]),
+     ("7. การเปลี่ยนแปลง", ["เราอาจปรับปรุงนโยบายนี้ ฉบับใหม่มีผลตั้งแต่เผยแพร่บนหน้านี้"]),
+     ("8. ติดต่อเรา", ["โปรดติดต่อเราทาง {line}LINE{/a}"])])
+
 
 def link(s, hl):
     s = s.replace("{ga}", '<a href="https://policies.google.com/technologies/partner-sites?hl=%s" target="_blank" rel="noopener">' % hl)
@@ -140,9 +186,9 @@ s = s.replace("</nav>\n<article id=\"pp-en\"", tabs + "</nav>\n<article id=\"pp-
 s = s.replace("</article>\n</main>", "</article>\n" + arts + "</main>", 1)
 a = "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko'];"
 assert a in s
-s = s.replace(a, "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko', 'de', 'fr', 'it', 'es', 'pt', 'tr', 'sv'];")
+s = s.replace(a, "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko', 'de', 'fr', 'it', 'es', 'pt', 'tr', 'sv', 'nl', 'pl', 'th'];")
 s = s.replace("(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]", "(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]")
-assert s.count("<article") == 14
+assert s.count("<article") == 17
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 open(os.path.join(HERE, "out", "privacypolicy.html"), "w", encoding="utf-8").write(s)
 print("ok")

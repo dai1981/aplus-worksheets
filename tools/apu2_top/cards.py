@@ -20,7 +20,15 @@ CSS_G = ("<style>.grades{display:grid;grid-template-columns:repeat(auto-fill,min
 
 TOPICS = {"en": "{n} topics", "ja": "{n}単元", "vi": "{n} chủ đề", "id": "{n} topik", "zh": "{n} 个单元", "tw": "{n} 個單元",
           "ko": "{n}개 단원", "de": "{n} Themen", "fr": "{n} thèmes", "it": "{n} argomenti", "es": "{n} temas",
-          "pt": "{n} temas", "tr": "{n} konu", "sv": "{n} områden"}
+          "pt": "{n} temas", "tr": "{n} konu", "sv": "{n} områden", "nl": "{n} onderwerpen", "pl": "{n} tematów", "th": "{n} หัวข้อ"}
+
+
+def tl(L, k, txt=None):
+    """「{n} topics」（ポーランド語は 1 temat・2–4 tematy・5+ tematów）"""
+    t = TOPICS[L]
+    if L == "pl":
+        t = "{n} temat" if k == 1 else "{n} tematy" if k % 10 in (2, 3, 4) and k % 100 not in (12, 13, 14) else t
+    return t.replace("{n}", txt or str(k))
 
 
 def subjects(cc):
@@ -51,7 +59,7 @@ def gcards(cc, subj, L, label=None, sep=", "):
     for slug, name, us in grades(cc, subj):
         sample = sep.join(html.escape(u) for u in us[:3]) + (" …" if len(us) > 3 else "")
         r += ('<a class="gcard" href="/worksheets/%s/%s/%s/"><h3>%s<span>%s</span></h3><p>%s</p></a>'
-              % (cc, subj, slug, html.escape(label(name) if label else name), TOPICS[L].replace("{n}", str(len(us))), sample))
+              % (cc, subj, slug, html.escape(label(name) if label else name), tl(L, len(us)), sample))
     return '<div class="grades">%s</div>' % r
 
 

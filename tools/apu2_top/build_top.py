@@ -37,7 +37,7 @@ def tx(L, d):
     for k, v in d.items():
         if isinstance(v, str):
             v = v.replace("{jw}", n(JW, L)).replace("{ew}", n(EW, L)).replace("{line}", LINE)
-            v = v.replace("{nk}", str(NK)).replace("{nc}", str(NC)).replace("{nk1}", str(NK - 1)).replace("{nk2}", str(NK - 2))
+            v = v.replace("{nk}", str(NK)).replace("{nc}", str(NC)).replace("{nk1}", str(NK - 1)).replace("{nk2}", str(NK - 2)).replace("{nk3}", str(NK - 3))
             out[k] = fr_fix(v) if L == "fr" else v
         else:
             out[k] = json.loads(json.dumps(v)) if not isinstance(v, (list, tuple)) else tx_list(L, v)
@@ -133,9 +133,9 @@ def others(L):
 FOR_YOU = """<script>
 /* その人の 国の 算数を 先に（ブラウザの ことばの 地域 en-US・de-CH など で えらぶ） */
 (function(){try{
-  var R={us:'us',gb:'uk',uk:'uk',au:'au',ca:'ca-on',sg:'sg','in':'in',za:'za',ph:'ph',de:'de',at:'de',ch:'ch',fr:'fr',be:'fr',it:'it',es:'es',mx:'mx',br:'br',kr:'kr',cn:'cn',tw:'tw',id:'id',tr:'tr',se:'se',ng:'ng'};
+  var R={us:'us',gb:'uk',uk:'uk',au:'au',ca:'ca-on',sg:'sg','in':'in',za:'za',ph:'ph',de:'de',at:'de',ch:'ch',fr:'fr',be:'fr',it:'it',es:'es',mx:'mx',br:'br',kr:'kr',cn:'cn',tw:'tw',id:'id',tr:'tr',se:'se',ng:'ng',vn:'vn',nl:'nl',pl:'pl',ar:'ar',th:'th'};
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
-  var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m&&R[m[1]])c=R[m[1]];}
+  var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m)c=m[1]==='be'?(L[i].slice(0,2)==='nl'?'be-vl':'be-fr'):R[m[1]];}
   if(!c)return;
   var a=document.querySelector('#maths .choice[data-c="'+c+'"]');if(!a)return;
   a.classList.add('is-mine');var t=document.createElement('span');t.className='tag mine';t.textContent=%(mine)s;a.appendChild(t);
@@ -150,7 +150,7 @@ FOR_YOU_EN = """
 FOR_YOU_L = """<script>
 /* 国が 2 つ以上あるときは、ブラウザの地域の国を 先に */
 (function(){try{
-  var R={de:'de',at:'de',ch:'ch',es:'es',mx:'mx'};
+  var R=%(r)s;
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
   var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m&&R[m[1]])c=R[m[1]];}
   var a=c&&document.querySelector('#maths .mc[data-c="'+c+'"]');if(a)a.parentNode.insertBefore(a,a.parentNode.querySelector('.mc'));
@@ -159,7 +159,7 @@ FOR_YOU_L = """<script>
 REDIRECT = """<script>
 /* 初めて来た人は、ブラウザの言語のトップへ。英語を選んだ人・サイト内から来た人はそのまま */
 (function(){try{
-  var P={sv:'/sv/',ja:'/ja/',vi:'/vi/',id:'/id/',zh:'/zh/',tw:'/tw/',ko:'/ko/',de:'/de/',fr:'/fr/',it:'/it/',es:'/es/',pt:'/pt/',tr:'/tr/',us:'/us/',uk:'/uk/',au:'/au/',ca:'/ca/',sg:'/sg/'},k=null,saved=null;
+  var P={sv:'/sv/',nl:'/nl/',pl:'/pl/',th:'/th/',ja:'/ja/',vi:'/vi/',id:'/id/',zh:'/zh/',tw:'/tw/',ko:'/ko/',de:'/de/',fr:'/fr/',it:'/it/',es:'/es/',pt:'/pt/',tr:'/tr/',us:'/us/',uk:'/uk/',au:'/au/',ca:'/ca/',sg:'/sg/'},k=null,saved=null;
   try{saved=localStorage.getItem('aplus_lang')}catch(e){}
   if(saved){if(P[saved])k=saved}
   else if(!document.referrer||document.referrer.indexOf(location.host)<0){
@@ -181,7 +181,7 @@ def org():
 def jdict(L):
     if L in ("vi", "zh", "tw", "ko", "id"):
         return "/japanese/%s/word/" % L
-    return "/japanese/%s/word/" % L if L in DICT_J else ("/japanese/en/word/" if L in ("it", "tr", "sv") else "/japanese/")
+    return "/japanese/%s/word/" % L if L in DICT_J else ("/japanese/en/word/" if L in ("it", "tr", "sv", "nl", "pl") else "/japanese/")
 
 
 def edict(L):
@@ -298,7 +298,7 @@ def build_index(L):
         for c in OWN[L]:
             _, _, cc, subj = MATH_D[c][1].rstrip("/").split("/")
             blocks += ('<div class="mc" data-c="%s"><h3 class="gsub">%s<small>%s · %s</small></h3>%s</div>'
-                       % (c, CC[L][c], cards.TOPICS[L].replace("{n}", n(cards.count(cc, subj), L)), MATH_D[c][3].split(" · ")[-1],
+                       % (c, CC[L][c], cards.tl(L, cards.count(cc, subj), n(cards.count(cc, subj), L)), MATH_D[c][3].split(" · ")[-1],
                           cards.gcards(cc, subj, L, sep="、" if L in ("zh", "tw") else ", ")))
         sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n  <p class="lead">%s</p>%s\n</div></section>\n'
               % (ICO["maths"], t["m_h"], t["m_sub"], t["m_lead"], blocks))
@@ -315,7 +315,8 @@ def build_index(L):
     if L == "en":
         h += FOR_YOU % {"mine": json.dumps(t["mine"], ensure_ascii=False), "en": FOR_YOU_EN} + "\n"
     elif len(OWN.get(L, [])) > 1:
-        h += FOR_YOU_L + "\n"
+        rg = {"de": "de", "at": "de", "ch": "ch", "es": "es", "mx": "mx", "ar": "ar", "fr": "fr", "nl": "nl", "be": "be-vl" if L == "nl" else "be-fr"}
+        h += FOR_YOU_L.replace("%(r)s", json.dumps({k: v for k, v in rg.items() if v in OWN[L]}, separators=(",", ":"))) + "\n"
     if L in DICT_J:
         h += TS_JS + "\n"
     return h + "</body>\n</html>\n"

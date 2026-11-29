@@ -20,7 +20,7 @@ def n(x, L):
     s = "{:,}".format(x)
     if L in ("fr", "es"):
         return s.replace(",", " ")
-    if L in ("de", "it", "pt", "tr", "vi", "id"):
+    if L in ("de", "it", "pt", "tr", "vi", "id", "nl"):
         return s.replace(",", ".")
     return s
 
@@ -950,4 +950,247 @@ T["ja"].update(
       ("1日にどれくらい学べばいいですか？", "10分ほどです。間違えた問題は、覚えるまでくり返し出ます。"),
       ("aplus はだれが作っていますか？", "日本の Aplus Inc. です。年間300万人以上が使う 英語漬け.com を作っているチームです。")],
  ld_list="aplus（英語漬け.com）で学べる教科",
+)
+
+
+# ------------------------------------------------------------------ 2026-11-30: オランダ語・ポーランド語・タイ語（nl pl th）と、
+# ベトナム・オランダ・ベルギー（2 つ）・ポーランド・アルゼンチン・タイの算数
+for _L, _n in (("nl", "Nederlands"), ("pl", "Polski"), ("th", "ไทย")):
+    LANGS.append(_L)
+    NEW.append(_L)
+    HREFLANG[_L] = _L
+    SEL.insert([k for k, _ in SEL].index("us"), (_L, _n))
+LOCALE.update({"nl": "nl_NL", "pl": "pl_PL", "th": "th_TH"})
+DICT_J.add("th")   # 日本語辞書（/japanese/th/word/）はタイ語がある
+
+
+def _ins(after, row):
+    MATH.insert([m[0] for m in MATH].index(after) + 1, row)
+
+
+_ins("fr", ("be-fr", "/worksheets/be-fr/maths/", "fr", "1re primaire – 5e secondaire · référentiels du tronc commun"))
+_ins("mx", ("ar", "/worksheets/ar/matematica/", "es", "1.er grado – 6.º año · NAP"))
+_ins("se", ("nl", "/worksheets/nl/rekenen/", "nl", "Groep 1–2 – wiskunde B · kerndoelen (SLO)"))
+_ins("nl", ("be-vl", "/worksheets/be-vl/wiskunde/", "nl", "3de kleuterklas – 3de jaar secundair · minimumdoelen"))
+_ins("be-vl", ("pl", "/worksheets/pl/matematyka/", "pl", "Klasa 1 – liceum, klasa 4 · podstawa programowa"))
+_ins("id", ("th", "/worksheets/th/math/", "th", "ป.1 – ม.6 · หลักสูตรแกนกลางฯ 2551"))
+_ins("th", ("vn", "/worksheets/vn/toan/", "vi", "Lớp 1 – Lớp 12 · Chương trình GDPT 2018"))
+OWN.update({"vi": ["vn"], "fr": ["fr", "be-fr"], "es": ["es", "mx", "ar"], "nl": ["nl", "be-vl"], "pl": ["pl"], "th": ["th"]})
+
+_NEWC = ["vn", "nl", "be-vl", "be-fr", "pl", "ar", "th"]
+for _L, _v in {
+ "en": "Vietnam|Netherlands|Belgium · Flanders|Belgium · Wallonia-Brussels|Poland|Argentina|Thailand",
+ "de": "Vietnam|Niederlande|Belgien · Flandern|Belgien · Wallonie-Brüssel|Polen|Argentinien|Thailand",
+ "fr": "Viêt Nam|Pays-Bas|Belgique · Flandre|Belgique · Fédération Wallonie-Bruxelles|Pologne|Argentine|Thaïlande",
+ "it": "Vietnam|Paesi Bassi|Belgio · Fiandre|Belgio · Vallonia-Bruxelles|Polonia|Argentina|Thailandia",
+ "es": "Vietnam|Países Bajos|Bélgica · Flandes|Bélgica · Valonia-Bruselas|Polonia|Argentina|Tailandia",
+ "pt": "Vietnã|Países Baixos|Bélgica · Flandres|Bélgica · Valônia-Bruxelas|Polônia|Argentina|Tailândia",
+ "tr": "Vietnam|Hollanda|Belçika · Flandre|Belçika · Valonya-Brüksel|Polonya|Arjantin|Tayland",
+ "ja": "ベトナム|オランダ|ベルギー・フランデレン|ベルギー・ワロン＝ブリュッセル|ポーランド|アルゼンチン|タイ",
+ "vi": "Việt Nam|Hà Lan|Bỉ · Flanders|Bỉ · Wallonie-Bruxelles|Ba Lan|Argentina|Thái Lan",
+ "id": "Vietnam|Belanda|Belgia · Flandria|Belgia · Wallonia-Brussel|Polandia|Argentina|Thailand",
+ "zh": "越南|荷兰|比利时·弗拉芒|比利时·瓦隆-布鲁塞尔|波兰|阿根廷|泰国",
+ "tw": "越南|荷蘭|比利時・法蘭德斯|比利時・瓦隆-布魯塞爾|波蘭|阿根廷|泰國",
+ "ko": "베트남|네덜란드|벨기에 · 플랑드르|벨기에 · 왈롱-브뤼셀|폴란드|아르헨티나|태국",
+ "sv": "Vietnam|Nederländerna|Belgien · Flandern|Belgien · Vallonien-Bryssel|Polen|Argentina|Thailand"}.items():
+    CC[_L].update(zip(_NEWC, _v.split("|")))
+_ALLC = ["us", "us-tx", "uk", "ca-on", "ca-bc", "au", "sg", "in", "za", "ph", "ng", "de", "ch", "fr", "it", "es", "mx", "br", "kr", "cn", "tw", "id", "tr", "se"] + _NEWC
+for _L, _v in {
+ "nl": "Verenigde Staten|Texas (VS)|Verenigd Koninkrijk|Canada · Ontario|Canada · Brits-Columbia|Australië|Singapore|India|Zuid-Afrika|Filipijnen|Nigeria|Duitsland|Zwitserland|Frankrijk|Italië|Spanje|Mexico|Brazilië|Zuid-Korea|China|Taiwan|Indonesië|Turkije|Zweden|Vietnam|Nederland|België · Vlaanderen|België · Federatie Wallonië-Brussel|Polen|Argentinië|Thailand",
+ "pl": "Stany Zjednoczone|Teksas (USA)|Wielka Brytania|Kanada · Ontario|Kanada · Kolumbia Brytyjska|Australia|Singapur|Indie|Republika Południowej Afryki|Filipiny|Nigeria|Niemcy|Szwajcaria|Francja|Włochy|Hiszpania|Meksyk|Brazylia|Korea Południowa|Chiny|Tajwan|Indonezja|Turcja|Szwecja|Wietnam|Holandia|Belgia · Flandria|Belgia · Walonia-Bruksela|Polska|Argentyna|Tajlandia",
+ "th": "สหรัฐอเมริกา|เท็กซัส (สหรัฐฯ)|สหราชอาณาจักร|แคนาดา · ออนแทรีโอ|แคนาดา · บริติชโคลัมเบีย|ออสเตรเลีย|สิงคโปร์|อินเดีย|แอฟริกาใต้|ฟิลิปปินส์|ไนจีเรีย|เยอรมนี|สวิตเซอร์แลนด์|ฝรั่งเศส|อิตาลี|สเปน|เม็กซิโก|บราซิล|เกาหลีใต้|จีน|ไต้หวัน|อินโดนีเซีย|ตุรกี|สวีเดน|เวียดนาม|เนเธอร์แลนด์|เบลเยียม · ฟลานเดอร์ส|เบลเยียม · วัลลูน-บรัสเซลส์|โปแลนด์|อาร์เจนตินา|ประเทศไทย"}.items():
+    _x = _v.split("|")
+    assert len(_x) == len(_ALLC), _L
+    CC[_L] = dict(zip(_ALLC, _x))
+assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
+NK = len(MATH)
+NC = len({m[0].split("-")[0] for m in MATH})
+
+# 既存の言語ページ：新しく足した国
+T["fr"]["faq"][2] = ("Les fiches suivent-elles le programme de mon école ?", "Oui. Chaque thème suit un programme officiel : en France les programmes de l’Éducation nationale, du CP à la première, et en Belgique les référentiels de la Fédération Wallonie-Bruxelles. Chaque thème a une courte leçon, 100 exercices et une fiche corrigée à imprimer.")
+T["es"]["faq"][2] = ("¿Las fichas siguen el currículo de mi escuela?", "Sí. Cada tema sigue un currículo oficial: la LOMLOE en España, la Nueva Escuela Mexicana en México y los NAP en Argentina. Cada tema tiene una lección breve, 100 ejercicios y una ficha con soluciones.")
+T["es"]["desc"] = "Fichas de matemáticas gratis según el currículo de tu país (LOMLOE, NEM, NAP y {nk3} más), y japonés (JLPT N5–N1) e inglés (IELTS, TOEFL) con diccionarios en español. Sin registro."
+T["vi"].update(
+ desc="Bài tập toán miễn phí theo Chương trình GDPT 2018 từ lớp 1 đến lớp 12, cùng tiếng Nhật (JLPT N5–N1) và tiếng Anh (IELTS, TOEFL) bằng tiếng Việt với từ điển và khóa học. Không cần đăng ký.",
+ p_my="Lớp 1–12",
+ m_h="Bài tập toán", m_sub="Theo Chương trình GDPT 2018",
+ m_lead="Mỗi bài theo Chương trình giáo dục phổ thông 2018: bài học ngắn, 100 câu luyện tập và phiếu bài tập để in có đáp án. Miễn phí ở nhà và trên lớp.",
+ order="mje",
+ faq=[T["vi"]["faq"][0],
+      ("Tôi có thể học gì?", "Toán theo Chương trình GDPT 2018 từ lớp 1 đến lớp 12, tiếng Nhật cho JLPT N5–N1 và tiếng Anh cho IELTS, TOEFL, giải thích bằng tiếng Việt. Từ điển tiếng Nhật có {jw} từ và từ điển tiếng Anh có {ew} từ."),
+      ("Bài tập toán có theo chương trình của trường không?", "Có. Mỗi chủ đề theo Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT) và thứ tự bài trong sách giáo khoa. Mỗi chủ đề có bài học ngắn, 100 câu luyện tập và phiếu bài tập có đáp án."),
+      T["vi"]["faq"][2], T["vi"]["faq"][3]])
+
+T["nl"] = dict(
+ title="aplus | Gratis leren: rekenen-wiskunde, Japans en Engels",
+ desc="Gratis werkbladen rekenen en wiskunde volgens de kerndoelen in Nederland en de minimumdoelen in Vlaanderen, en {nk2} andere leerplannen, plus Japans (JLPT N5–N1) en Engels (IELTS, TOEFL). Zonder account.",
+ h1="Gratis leren,<br><em>op jouw manier.</em>",
+ hp="Kies wat je nodig hebt: uitgelegd in jouw taal, passend bij jouw examen of jouw groep en klas.",
+ about="Over ons", lang="Taal",
+ p_learn="Leren", p_prac="Oefenen", p_j="Japans", p_e="Engels", p_m="Rekenen", p_my="Jouw groep",
+ j_h="Japans leren", j_lead="Woordenschat voor JLPT N5–N1 en een woordenboek met {jw} woorden: uitspraak, geluid en voorbeeldzinnen, uitgelegd in het Engels.",
+ j_dict="Japans woordenboek", j_dict_s="{jw} woorden · in het Engels", j_all="Alle 13 talen", j_all_s="Cursussen en woordenboeken",
+ e_h="Engels leren", e_lead="Woordenschat voor IELTS en TOEFL en een woordenboek met {ew} woorden en betekenissen in 12 talen.",
+ e_dict="", e_dict_s="", e_all="Alle 12 talen", e_all_s="Cursussen en woordenboeken",
+ m_h="Werkbladen rekenen-wiskunde", m_sub="Voor jouw land en jouw groep of klas",
+ m_lead="Elk onderwerp volgt het leerplan van jouw land: een korte uitleg, 100 oefenvragen en een werkblad om te printen. Gratis voor thuis en in de klas.",
+ m_own="In het Nederlands", m_oth="Andere landen", mine="Voor jou",
+ feats=[("Jouw taal", "Alles in jouw taal uitgelegd"), ("Jouw doel", "Jouw examen of jouw groep"),
+        ("Slim herhalen", "Foute antwoorden komen terug"), ("10 minuten per dag", "Gratis, zonder account")],
+ faq_h="Veelgestelde vragen",
+ faq=[("Is aplus gratis?", "Ja. Alle uitleg, oefeningen, geluiden en werkbladen zijn gratis. Je hebt geen account nodig."),
+      ("Wat kan ik hier leren?", "Rekenen en wiskunde volgens het leerplan van jouw land, Japans voor JLPT N5–N1 en Engels voor IELTS en TOEFL. Het Japanse woordenboek heeft {jw} woorden in 13 talen en het Engelse woordenboek {ew} woorden in 12 talen."),
+      ("Passen de werkbladen bij het leerplan van mijn school?", "Ja. Elk onderwerp volgt een officieel leerplan: in Nederland de kerndoelen van SLO (groep 1 tot en met 8 en klas 1 tot en met 3) en de examenprogramma’s wiskunde A en B, in Vlaanderen de minimumdoelen en eindtermen. Elk onderwerp heeft een korte uitleg, 100 oefenvragen en een werkblad met antwoorden."),
+      ("Hoe lang moet ik per dag oefenen?", "Ongeveer 10 minuten. Vragen die je fout hebt, komen terug tot je ze kent."),
+      ("Wie maakt aplus?", "Aplus Inc. in Japan, het team achter 英語漬け.com, dat elk jaar door meer dan 3 miljoen leerlingen wordt gebruikt.")],
+ dc_k="Gratis community", dc_h="Vragen over Japans op Discord", dc_p="Kom je niet verder met een woord, een grammaticaregel of een zin uit een anime? Vraag het aan leerlingen van over de hele wereld. Je mag in elke taal schrijven.", dc_b="Doe mee op Discord",
+ ln_k="Alleen bij aplus", ln_h="Japans praten met Japanners", ln_p="Onze LINE-groep is in het Japans. Schrijf in het Japans, dan antwoorden Japanners. Korte zinnen zijn prima.", ln_b="Doe mee op LINE",
+ more="Elke maand komen er nieuwe woorden en werkbladen bij.",
+ f_j="Japans", f_e="Engels", f_g="Spellen", f_m="Werkbladen rekenen-wiskunde", f_a="Over ons", f_p="Privacy", f_c="Contact",
+ ld_list="Wat je kunt leren bij aplus", ld_j="Japans woordenboek in 13 talen", ld_e="Engels woordenboek in 12 talen", ld_m="Werkbladen rekenen-wiskunde",
+)
+A["nl"] = dict(
+ title="Over aplus | Gratis leren, gemaakt voor elke leerling",
+ desc="aplus is een gratis leersite uit Japan: werkbladen rekenen-wiskunde voor {nk} leerplannen in {nc} landen en regio’s, Japanse en Engelse woordenboeken, cursussen voor JLPT, IELTS en TOEFL, en spellen. De internationale versie van 英語漬け.com.",
+ h1="Gratis leren, gemaakt voor elke leerling",
+ lead="aplus is een gratis leersite uit Japan. Jij kiest wat je nodig hebt: rekenen en wiskunde voor school, Japans of Engels. Je leert in jouw taal, op jouw niveau, voor jouw examen of jouw groep en klas. Geen account, geen kosten.",
+ stats=[("3 mln.+", "leerlingen per jaar op 英語漬け.com"), ("100 mln.+", "beantwoorde vragen"), ("2024", "Japan e-Learning Award, speciale prijs voor Engelsonderwijs")],
+ h_what="Wat je kunt leren",
+ jd=("Japans woordenboek", "{jw} woorden, uitgelegd in 13 talen. Alle woorden voor JLPT N5–N1 en woorden die veel worden opgezocht: woorden uit anime en manga, straattaal, klanknabootsingen, spreekwoorden, zakelijk Japans, plaatsnamen en Japanse namen. Elk woord heeft de uitspraak, romaji, geluid, voorbeeldzinnen met furigana en een korte quiz."),
+ ed=("Engels woordenboek", "{ew} woorden met betekenissen in 12 talen, uitspraak, voorbeeldzinnen en synoniemen."),
+ co=("Cursussen", "Woordenschat en lezen voor JLPT N5 tot N1 in het Vietnamees, Indonesisch, Chinees en Koreaans. Woordenschat, synoniemen en academisch lezen voor IELTS en TOEFL in het Vietnamees, Chinees en Koreaans."),
+ mw=("Werkbladen rekenen-wiskunde", "voor {nk} leerplannen in {nc} landen en regio’s, van de kleuterklas tot het laatste schooljaar, telkens in de taal van het land:", "Elk onderwerp heeft een korte uitleg, 100 oefenvragen en een werkblad met antwoorden om te printen."),
+ gm=("Spellen", "Tangoda, een typspel voor hiragana, katakana en eenvoudige Japanse woorden, met geluid en betekenissen in 9 talen."),
+ h_you="Gemaakt voor jou",
+ you=[("Jouw taal.", "De uitleg is geschreven in de taal die je het best leest."),
+      ("Jouw doel.", "Elke pagina hoort bij een echt examenniveau of een echte groep of klas, dus je oefent alleen wat je nodig hebt."),
+      ("Jouw tempo.", "Ongeveer 10 minuten per dag op je telefoon. Vragen die je fout hebt, komen terug tot je ze kent."),
+      ("Gratis.", "Geen account, geen kosten. Je voortgang wordt in je browser bewaard.")],
+ h_exp="Gebouwd op de ervaring van 英語漬け.com",
+ exp="英語漬け.com helpt leerlingen in Japan al vele jaren met woordenschatquizzen, grammatica, lezen, schrijf- en spreekoefeningen met AI en hulpmiddelen voor scholen. De aanpak is gebaseerd op meer dan 100 miljoen beantwoorde vragen. aplus brengt dezelfde aanpak naar jou.",
+ h_mis="Onze missie",
+ mis="Goed leren mag niet afhangen van waar je woont of wat je kunt betalen. We maken gratis, duidelijke lessen voor elk land en elke taal, zodat iedereen vandaag kan beginnen.",
+ h_start="Begin met leren", start="Begin ›",
+ h_op="Uitgever",
+ op=[("Naam", "Aplus Inc. (えいぷら Aplus)"), ("Land", "Japan"), ("Belangrijkste dienst", "英語漬け.com (eigo-duke.com)"), ("Website", "https://www.apu2.com/"),
+     ("Contact", "<a href=\"/mailform/\">Contactformulier</a> (in elke taal). We antwoorden meestal binnen een paar dagen."),
+     ("Community", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">Japanse LINE-groep</a>")],
+ pp="Privacybeleid", corp="Bedrijfswebsite",
+)
+
+T["pl"] = dict(
+ title="aplus | Ucz się za darmo: matematyka, japoński i angielski",
+ desc="Darmowe karty pracy z matematyki zgodne z podstawą programową (od klasy 1 szkoły podstawowej do klasy 4 liceum) i {nk1} innymi programami, a także japoński (JLPT N5–N1) i angielski (IELTS, TOEFL). Bez rejestracji.",
+ h1="Ucz się za darmo,<br><em>po swojemu.</em>",
+ hp="Wybierz to, czego potrzebujesz: wyjaśnione w twoim języku, dopasowane do twojego egzaminu albo twojej klasy.",
+ about="O nas", lang="Język",
+ p_learn="Ucz się", p_prac="Ćwicz", p_j="Japoński", p_e="Angielski", p_m="Matematyka", p_my="Twoja klasa",
+ j_h="Ucz się japońskiego", j_lead="Słownictwo do JLPT N5–N1 i słownik z {jw} słowami: wymowa, nagrania i przykładowe zdania, wyjaśnione po angielsku.",
+ j_dict="Słownik japoński", j_dict_s="{jw} słów · po angielsku", j_all="Wszystkie 13 języków", j_all_s="Kursy i słowniki",
+ e_h="Ucz się angielskiego", e_lead="Słownictwo do IELTS i TOEFL oraz słownik z {ew} słowami i znaczeniami w 12 językach.",
+ e_dict="", e_dict_s="", e_all="Wszystkie 12 języków", e_all_s="Kursy i słowniki",
+ m_h="Karty pracy z matematyki", m_sub="Dla twojego kraju i twojej klasy",
+ m_lead="Każdy temat jest zgodny z programem nauczania twojego kraju: krótkie wyjaśnienie, 100 zadań do ćwiczeń i karta pracy do wydrukowania. Za darmo w domu i w klasie.",
+ m_own="Po polsku", m_oth="Inne kraje", mine="Dla ciebie",
+ feats=[("Twój język", "Wszystko wyjaśnione w twoim języku"), ("Twój cel", "Twój egzamin albo twoja klasa"),
+        ("Mądre powtórki", "Błędne odpowiedzi wracają"), ("10 minut dziennie", "Za darmo, bez rejestracji")],
+ faq_h="Najczęstsze pytania",
+ faq=[("Czy aplus jest darmowy?", "Tak. Wszystkie lekcje, ćwiczenia, nagrania i karty pracy są darmowe. Nie trzeba się rejestrować."),
+      ("Czego mogę się tu nauczyć?", "Matematyki zgodnej z programem nauczania twojego kraju, japońskiego do JLPT N5–N1 i angielskiego do IELTS i TOEFL. Słownik japoński ma {jw} słów w 13 językach, a słownik angielski {ew} słów w 12 językach."),
+      ("Czy karty pracy są zgodne z podstawą programową?", "Tak. Każdy temat jest zgodny z oficjalnym programem: w Polsce z podstawą programową kształcenia ogólnego dla szkoły podstawowej (klasy 1–8) i dla liceum (zakres podstawowy). Każdy temat ma krótkie wyjaśnienie, 100 zadań i kartę pracy z odpowiedziami."),
+      ("Ile czasu dziennie się uczyć?", "Około 10 minut. Zadania, w których się pomylisz, wracają, dopóki ich nie opanujesz."),
+      ("Kto tworzy aplus?", "Aplus Inc. z Japonii, zespół, który stworzył 英語漬け.com. Co roku korzysta z niego ponad 3 miliony uczniów.")],
+ dc_k="Darmowa społeczność", dc_h="Pytaj o japoński na Discordzie", dc_p="Utknąłeś na słowie, regule gramatycznej albo zdaniu z anime? Zapytaj uczących się z całego świata. Możesz pisać w dowolnym języku.", dc_b="Dołącz na Discordzie",
+ ln_k="Tylko w aplus", ln_h="Rozmawiaj po japońsku z Japończykami", ln_p="Nasza grupa na LINE jest po japońsku. Napisz po japońsku, a Japończycy ci odpowiedzą. Krótkie zdania wystarczą.", ln_b="Dołącz na LINE",
+ more="Co miesiąc dodajemy nowe słowa i karty pracy.",
+ f_j="Japoński", f_e="Angielski", f_g="Gry", f_m="Karty pracy z matematyki", f_a="O nas", f_p="Prywatność", f_c="Kontakt",
+ ld_list="Czego możesz się nauczyć w aplus", ld_j="Słownik japoński w 13 językach", ld_e="Słownik angielski w 12 językach", ld_m="Karty pracy z matematyki",
+)
+A["pl"] = dict(
+ title="O aplus | Darmowa nauka dopasowana do każdego ucznia",
+ desc="aplus to darmowa strona do nauki z Japonii: karty pracy z matematyki dla {nk} programów nauczania w {nc} krajach i regionach, słowniki japońskiego i angielskiego, kursy do JLPT, IELTS i TOEFL oraz gry. Międzynarodowa wersja 英語漬け.com.",
+ h1="Darmowa nauka dopasowana do każdego ucznia",
+ lead="aplus to darmowa strona do nauki z Japonii. Wybierasz to, czego potrzebujesz: matematykę szkolną, japoński albo angielski. Uczysz się w swoim języku, na swoim poziomie, do swojego egzaminu albo do swojej klasy. Bez rejestracji i bez opłat.",
+ stats=[("3 mln+", "uczniów rocznie w 英語漬け.com"), ("100 mln+", "rozwiązanych zadań"), ("2024", "Japan e-Learning Award, nagroda specjalna za nauczanie angielskiego")],
+ h_what="Czego możesz się nauczyć",
+ jd=("Słownik japoński", "{jw} słów wyjaśnionych w 13 językach. Wszystkie słowa do JLPT N5–N1 i słowa, których często się szuka: słowa z anime i mangi, slang, wyrazy dźwiękonaśladowcze, przysłowia, japoński w biznesie, nazwy miejsc i japońskie imiona. Każde słowo ma czytanie, romaji, nagranie, przykładowe zdania z furiganą i krótki quiz."),
+ ed=("Słownik angielski", "{ew} słów ze znaczeniami w 12 językach, wymową, przykładowymi zdaniami i synonimami."),
+ co=("Kursy", "Słownictwo i czytanie do JLPT N5–N1 po wietnamsku, indonezyjsku, chińsku i koreańsku. Słownictwo, synonimy i czytanie akademickie do IELTS i TOEFL po wietnamsku, chińsku i koreańsku."),
+ mw=("Karty pracy z matematyki", "dla {nk} programów nauczania w {nc} krajach i regionach, od przedszkola do ostatniej klasy szkoły, zawsze w języku danego kraju:", "Każdy temat ma krótkie wyjaśnienie, 100 zadań i kartę pracy z odpowiedziami do wydrukowania."),
+ gm=("Gry", "Tangoda, gra w pisanie na klawiaturze do nauki hiragany, katakany i podstawowych słów japońskich, z nagraniami i znaczeniami w 9 językach."),
+ h_you="Stworzone dla ciebie",
+ you=[("Twój język.", "Wyjaśnienia są napisane w języku, który czytasz najlepiej."),
+      ("Twój cel.", "Każda strona odpowiada prawdziwemu poziomowi egzaminu albo prawdziwej klasie, więc ćwiczysz tylko to, czego potrzebujesz."),
+      ("Twoje tempo.", "Około 10 minut dziennie na telefonie. Zadania, w których się pomylisz, wracają, dopóki ich nie opanujesz."),
+      ("Za darmo.", "Bez rejestracji i bez opłat. Twoje postępy są zapisywane w przeglądarce.")],
+ h_exp="Na doświadczeniu 英語漬け.com",
+ exp="英語漬け.com od wielu lat pomaga uczniom w Japonii: quizy ze słownictwa, gramatyka, czytanie, ćwiczenia z pisania i mówienia z AI oraz narzędzia dla szkół. Metoda opiera się na ponad 100 milionach rozwiązanych zadań. aplus daje ci tę samą metodę.",
+ h_mis="Nasza misja",
+ mis="Dobra nauka nie powinna zależeć od tego, gdzie mieszkasz ani ile możesz zapłacić. Tworzymy darmowe, jasne lekcje dla każdego kraju i każdego języka, żeby każdy mógł zacząć już dziś.",
+ h_start="Zacznij naukę", start="Zacznij ›",
+ h_op="Wydawca",
+ op=[("Nazwa", "Aplus Inc. (えいぷら Aplus)"), ("Kraj", "Japonia"), ("Główny serwis", "英語漬け.com (eigo-duke.com)"), ("Strona", "https://www.apu2.com/"),
+     ("Kontakt", "<a href=\"/mailform/\">Formularz kontaktowy</a> (w dowolnym języku). Zwykle odpowiadamy w ciągu kilku dni."),
+     ("Społeczność", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">Japońska grupa na LINE</a>")],
+ pp="Polityka prywatności", corp="Strona firmy",
+)
+
+T["th"] = dict(
+ title="aplus | เรียนฟรี: คณิตศาสตร์ ภาษาญี่ปุ่น และภาษาอังกฤษ",
+ desc="ใบงานคณิตศาสตร์ฟรีตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน ตั้งแต่ ป.1 ถึง ม.6 และหลักสูตรอื่นอีก {nk1} หลักสูตร พร้อมภาษาญี่ปุ่น (JLPT N5–N1) และภาษาอังกฤษ (IELTS, TOEFL) ไม่ต้องสมัครสมาชิก",
+ h1="เรียนฟรี<br><em>ในแบบของคุณ</em>",
+ hp="เลือกสิ่งที่ต้องการ อธิบายเป็นภาษาของคุณ ตรงกับการสอบหรือชั้นเรียนของคุณ",
+ about="เกี่ยวกับเรา", lang="ภาษา",
+ s_empty="ยังไม่มีคำนี้ในพจนานุกรม", s_j="พจนานุกรมภาษาญี่ปุ่น", s_e="พจนานุกรมภาษาอังกฤษ",
+ s_words="{n} คำ", s_jph="ค้นหา (คันจิ คานะ โรมาจิ หรือความหมาย)", s_eph="ค้นหา (เช่น ability)",
+ s_all="ดูคำทั้งหมด ›", s_btn="ค้นหา",
+ p_learn="เรียน", p_prac="ฝึก", p_j="ภาษาญี่ปุ่น", p_e="ภาษาอังกฤษ", p_m="คณิตศาสตร์", p_my="ป.1 – ม.6",
+ j_h="เรียนภาษาญี่ปุ่น", j_lead="พจนานุกรมภาษาญี่ปุ่น {jw} คำ อธิบายเป็นภาษาไทย มีคำอ่าน เสียง และประโยคตัวอย่าง ครบทุกคำของ JLPT N5–N1",
+ j_dict="พจนานุกรมภาษาญี่ปุ่น", j_dict_s="{jw} คำ · ภาษาไทย", j_all="ทั้ง 13 ภาษา", j_all_s="คอร์สและพจนานุกรม",
+ e_h="เรียนภาษาอังกฤษ", e_lead="คำศัพท์ IELTS และ TOEFL พร้อมพจนานุกรม {ew} คำ ที่มีความหมาย 12 ภาษา",
+ e_dict="", e_dict_s="", e_all="ทั้ง 12 ภาษา", e_all_s="คอร์สและพจนานุกรม",
+ m_h="ใบงานคณิตศาสตร์", m_sub="ตามหลักสูตรของประเทศและชั้นเรียนของคุณ",
+ m_lead="ทุกหัวข้อเป็นไปตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน มีบทเรียนสั้น ๆ แบบฝึกหัด 100 ข้อ และใบงานสำหรับพิมพ์พร้อมเฉลย ใช้ได้ฟรีทั้งที่บ้านและในห้องเรียน",
+ m_own="ภาษาไทย", m_oth="ประเทศอื่น", mine="สำหรับคุณ",
+ feats=[("ภาษาของคุณ", "อธิบายเป็นภาษาของคุณ"), ("เป้าหมายของคุณ", "การสอบหรือชั้นเรียนของคุณ"),
+        ("ทบทวนอย่างฉลาด", "ข้อที่ตอบผิดจะกลับมาอีก"), ("วันละ 10 นาที", "ฟรี ไม่ต้องสมัคร")],
+ faq_h="คำถามที่พบบ่อย",
+ faq=[("aplus ใช้ฟรีไหม", "ใช่ บทเรียน แบบฝึกหัด เสียง และใบงานทั้งหมดใช้ได้ฟรี ไม่ต้องสมัครสมาชิก"),
+      ("เรียนอะไรได้บ้าง", "คณิตศาสตร์ตามหลักสูตรแกนกลางฯ ตั้งแต่ ป.1 ถึง ม.6 ภาษาญี่ปุ่นสำหรับ JLPT N5–N1 และภาษาอังกฤษสำหรับ IELTS และ TOEFL พจนานุกรมภาษาญี่ปุ่นมี {jw} คำ อธิบายเป็นภาษาไทย"),
+      ("ใบงานตรงกับหลักสูตรของโรงเรียนไหม", "ตรง ทุกหัวข้อเป็นไปตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง พ.ศ. 2560) และเรียงตามหนังสือเรียนของ สสวท. แต่ละหัวข้อมีบทเรียนสั้น ๆ แบบฝึกหัด 100 ข้อ และใบงานพร้อมเฉลย"),
+      ("ควรเรียนวันละเท่าไร", "ประมาณ 10 นาที ข้อที่ตอบผิดจะกลับมาให้ทำอีกจนกว่าจะจำได้"),
+      ("ใครเป็นผู้จัดทำ aplus", "Aplus Inc. จากประเทศญี่ปุ่น ทีมผู้สร้าง 英語漬け.com ที่มีผู้ใช้มากกว่า 3 ล้านคนต่อปี")],
+ dc_k="ชุมชนฟรี", dc_h="ถามเรื่องภาษาญี่ปุ่นใน Discord", dc_p="ติดคำศัพท์ ไวยากรณ์ หรือประโยคในอนิเมะใช่ไหม ถามผู้เรียนจากทั่วโลกได้เลย เขียนภาษาอะไรก็ได้", dc_b="เข้าร่วม Discord",
+ ln_k="มีเฉพาะที่ aplus", ln_h="คุยภาษาญี่ปุ่นกับคนญี่ปุ่น", ln_p="กลุ่ม LINE ของเราใช้ภาษาญี่ปุ่น เขียนเป็นภาษาญี่ปุ่นแล้วคนญี่ปุ่นจะตอบ ประโยคสั้น ๆ ก็ได้", ln_b="เข้าร่วม LINE",
+ more="มีคำศัพท์และใบงานใหม่เพิ่มทุกเดือน",
+ f_j="ภาษาญี่ปุ่น", f_e="ภาษาอังกฤษ", f_g="เกม", f_m="ใบงานคณิตศาสตร์", f_a="เกี่ยวกับเรา", f_p="ความเป็นส่วนตัว", f_c="ติดต่อเรา",
+ ld_list="สิ่งที่เรียนได้ใน aplus", ld_j="พจนานุกรมภาษาญี่ปุ่น (ภาษาไทย)", ld_e="พจนานุกรมภาษาอังกฤษ 12 ภาษา", ld_m="ใบงานคณิตศาสตร์",
+)
+A["th"] = dict(
+ title="เกี่ยวกับ aplus | เรียนฟรี เหมาะกับผู้เรียนแต่ละคน",
+ desc="aplus เป็นเว็บไซต์เรียนฟรีจากประเทศญี่ปุ่น มีใบงานคณิตศาสตร์ตามหลักสูตร {nk} หลักสูตรใน {nc} ประเทศและภูมิภาค พจนานุกรมภาษาญี่ปุ่นและภาษาอังกฤษ คอร์ส JLPT IELTS TOEFL และเกม เป็นฉบับนานาชาติของ 英語漬け.com",
+ h1="เรียนฟรี เหมาะกับผู้เรียนแต่ละคน",
+ lead="aplus เป็นเว็บไซต์เรียนฟรีจากประเทศญี่ปุ่น คุณเลือกสิ่งที่ต้องการได้ ทั้งคณิตศาสตร์ในโรงเรียน ภาษาญี่ปุ่น หรือภาษาอังกฤษ เรียนเป็นภาษาของคุณ ตามระดับของคุณ ตรงกับการสอบหรือชั้นเรียนของคุณ ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย",
+ stats=[("3 ล้าน+", "ผู้เรียนต่อปีใน 英語漬け.com"), ("100 ล้าน+", "ข้อที่ถูกตอบแล้ว"), ("2024", "Japan e-Learning Award รางวัลพิเศษด้านการสอนภาษาอังกฤษ")],
+ h_what="สิ่งที่คุณเรียนได้",
+ jd=("พจนานุกรมภาษาญี่ปุ่น", "{jw} คำ อธิบายเป็น 13 ภาษา รวมภาษาไทย มีทุกคำของ JLPT N5–N1 และคำที่คนค้นหาบ่อย เช่น คำในอนิเมะและมังงะ คำแสลง คำเลียนเสียง สุภาษิต ภาษาญี่ปุ่นธุรกิจ ชื่อสถานที่และชื่อคนญี่ปุ่น ทุกคำมีคำอ่าน โรมาจิ เสียง ประโยคตัวอย่างพร้อมฟุริงานะ และแบบทดสอบสั้น ๆ"),
+ ed=("พจนานุกรมภาษาอังกฤษ", "{ew} คำ มีความหมาย 12 ภาษา คำอ่าน ประโยคตัวอย่าง และคำพ้องความหมาย"),
+ co=("คอร์ส", "คำศัพท์และการอ่าน JLPT N5–N1 เป็นภาษาเวียดนาม อินโดนีเซีย จีน และเกาหลี คำศัพท์ คำพ้องความหมาย และการอ่านเชิงวิชาการสำหรับ IELTS และ TOEFL เป็นภาษาเวียดนาม จีน และเกาหลี"),
+ mw=("ใบงานคณิตศาสตร์", "ตาม {nk} หลักสูตรใน {nc} ประเทศและภูมิภาค ตั้งแต่อนุบาลจนถึงชั้นปีสุดท้าย เป็นภาษาของแต่ละประเทศ:", "ทุกหัวข้อมีบทเรียนสั้น ๆ แบบฝึกหัด 100 ข้อ และใบงานสำหรับพิมพ์พร้อมเฉลย"),
+ gm=("เกม", "Tangoda เกมพิมพ์ฝึกฮิรางานะ คาตากานะ และคำภาษาญี่ปุ่นพื้นฐาน มีเสียงและความหมาย 9 ภาษา"),
+ h_you="ทำมาเพื่อคุณ",
+ you=[("ภาษาของคุณ", "คำอธิบายเขียนเป็นภาษาที่คุณอ่านได้ดีที่สุด"),
+      ("เป้าหมายของคุณ", "ทุกหน้าตรงกับระดับการสอบหรือชั้นเรียนจริง คุณจึงฝึกเฉพาะสิ่งที่ต้องใช้"),
+      ("จังหวะของคุณ", "วันละประมาณ 10 นาทีบนมือถือ ข้อที่ตอบผิดจะกลับมาจนกว่าคุณจะทำได้"),
+      ("ฟรี", "ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย ความก้าวหน้าจะบันทึกไว้ในเบราว์เซอร์ของคุณ")],
+ h_exp="สร้างจากประสบการณ์ของ 英語漬け.com",
+ exp="英語漬け.com ช่วยผู้เรียนในญี่ปุ่นมาหลายปี ทั้งแบบทดสอบคำศัพท์ ไวยากรณ์ การอ่าน การฝึกเขียนและพูดด้วย AI และเครื่องมือสำหรับโรงเรียน วิธีเรียนของเรามาจากข้อมูลการตอบคำถามมากกว่า 100 ล้านข้อ aplus นำวิธีเดียวกันนี้มาให้คุณ",
+ h_mis="พันธกิจของเรา",
+ mis="การเรียนที่ดีไม่ควรขึ้นอยู่กับว่าคุณอยู่ที่ไหนหรือจ่ายได้เท่าไร เราทำบทเรียนฟรีที่เข้าใจง่ายสำหรับทุกประเทศและทุกภาษา เพื่อให้ทุกคนเริ่มเรียนได้ตั้งแต่วันนี้",
+ h_start="เริ่มเรียน", start="เริ่มเรียน ›",
+ h_op="ผู้ให้บริการ",
+ op=[("ชื่อ", "Aplus Inc. (えいぷら Aplus)"), ("ประเทศ", "ญี่ปุ่น"), ("บริการหลัก", "英語漬け.com (eigo-duke.com)"), ("เว็บไซต์", "https://www.apu2.com/"),
+     ("ติดต่อ", "<a href=\"/mailform/\">แบบฟอร์มติดต่อ</a> (ภาษาอะไรก็ได้) โดยปกติเราตอบภายในไม่กี่วัน"),
+     ("ชุมชน", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">กลุ่ม LINE ภาษาญี่ปุ่น</a>")],
+ pp="นโยบายความเป็นส่วนตัว", corp="เว็บไซต์บริษัท",
 )
