@@ -322,4 +322,4 @@ def money_svg(items):
             x += W + 10
             rowh = max(rowh, H)
     w = 560 if y > 6 else x
-    return pic(svg_wrap(max(w, 60), y + rowh + 6, "".join(s), "เงิน"), "เงิน: " + ", ".join(baht(v) for v in items))
+    return pic(svg_wrap(max(w, 60), y + rowh + 6, "".join(s), "เงิน"), "เงิน: " + ", ".join(baht(v) for v in items), lg=len(items) > 3)
