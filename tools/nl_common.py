@@ -192,7 +192,13 @@ def lesson(think, examples, mist, extra=""):
 
 plain_text = D.plain_text
 GRADE_NAME = {"groep-%d" % g: "Groep %d" % g for g in range(1, 9)}
-GRADE_NAME.update({"groep-1-2": "Groep 1–2", "klas-1": "Klas 1", "klas-2": "Klas 2", "klas-3": "Klas 3"})
+GRADE_NAME.update({"groep-1-2": "Groep 1–2", "klas-1": "Klas 1", "klas-2": "Klas 2", "klas-3": "Klas 3",
+                   "wiskunde-a": "Wiskunde A", "wiskunde-b": "Wiskunde B"})
+STD_URL_BV = {"wiskunde-a": "https://examenblad.nl/2026/havo/vakken/exacte-vakken/wiskunde-a-havo",
+              "wiskunde-b": "https://examenblad.nl/2026/vakken/exacte-vakken/wiskunde"}
+DOMAIN_BV = {"AT": "Algebra en tellen", "VB": "Verbanden", "VA": "Veranderingen", "ST": "Statistiek en kansrekening",
+             "FG": "Functies, grafieken en vergelijkingen", "DI": "Differentiaal- en integraalrekening",
+             "GF": "Goniometrische functies", "MC": "Meetkunde met coördinaten"}
 STD_URL_VO = "https://slo.nl/publish/pages/22237/definitieve-conceptkerndoelen-rekenen-wiskunde-toelichtingsdocument_1.pdf"
 DOMAIN_VO = {
     "G": "Getallen en grootheden",
@@ -218,8 +224,15 @@ def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, 
     balance(sets, rnd)
     gname = GRADE_NAME[grade]
     vo = grade.startswith("klas-")
-    dmap = DOMAIN_VO if vo else DOMAIN
-    if vo:
+    bv = grade.startswith("wiskunde-")
+    dmap = DOMAIN_BV if bv else DOMAIN_VO if vo else DOMAIN
+    url = STD_URL_BV[grade] if bv else STD_URL_VO if vo else STD_URL
+    if bv:
+        gl = gname[0].lower() + gname[1:]
+        seo_title = "%s – %s havo/vwo: werkbladen met antwoorden" % (short_title, gl)
+        code = "Examenprogramma %s havo/vwo · %s" % (gl, dmap[dom])
+        tail = " (samenvatting van de examenprogramma’s %s havo en vwo, examenblad.nl)" % gl
+    elif vo:
         seo_title = "%s %s: wiskundewerkbladen met antwoorden" % (short_title, gname.lower())
         code = "Kerndoelen rekenen-wiskunde onderbouw vo · %s" % dmap[dom]
         tail = " (samenvatting van de conceptkerndoelen rekenen-wiskunde voor de onderbouw van het voortgezet onderwijs, SLO, %s)" % gname.lower()
@@ -231,7 +244,7 @@ def make_unit(rnd, slug, dom, std_text, title, short_title, meta_desc, key_big, 
     assert len(title) <= 70 and len(key_big) <= 40 and len(key_sub) <= 70, (slug, title, key_big, key_sub)
     write_unit("nl", "rekenen", grade, {
         "slug": slug, "title": title, "seo_title": seo_title, "short_title": short_title,
-        "domain": dmap[dom], "standard_code": code, "standard_url": STD_URL_VO if vo else STD_URL,
+        "domain": dmap[dom], "standard_code": code, "standard_url": url,
         "standard_text": std_text + tail,
         "meta_desc": meta_desc, "key_big": key_big, "key_sub": key_sub,
         "body_html": body_html, "faq": faq, "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,

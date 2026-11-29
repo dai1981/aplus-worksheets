@@ -2063,7 +2063,11 @@ Klas 1: rekenvolgorde rekenen-met-negatieve-getallen rekenen-met-breuken procent
 Klas 2: machten-en-wortels letterrekenen lineaire-vergelijkingen lineaire-verbanden stelling-van-pythagoras cirkels kansen procentuele-verandering inhoud-van-prisma-en-cilinder evenredigheid ✓
 Klas 3: wetenschappelijke-notatie merkwaardige-producten ontbinden-in-factoren kwadratische-vergelijkingen parabolen stelsels-van-vergelijkingen ongelijkheden sinus-cosinus-en-tangens gelijkvormigheid exponentiele-groei kwartielen-en-boxplots ✓
 トピック（topic_defs_nl）に algebra・verbanden-en-grafieken（fields.php で functions）を足し、tabellen-en-grafieken の名前を「Data, statistiek en kans」に
-NL の次: bovenbouw havo/vwo（wiskunde A/B、biologie・natuurkunde・scheikunde）。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
+NL / Wiskunde A・B（bovenbouw havo/vwo、examenprogramma’s。grade `wiskunde-a`（sort 12）・`wiskunde-b`（sort 13）、unit.php で 15〜18 歳と educationalLevel「Voortgezet onderwijs, bovenbouw (havo/vwo)」）— `python3 tools/nl_run.py wiskunde-a`（seed は 30000 + 100 × 12 / 13 + 番号）、単元は `tools/nl_bva.py`・`nl_bvb.py` の UNITS（nl_voc の部品。nl_bva に poly・pval・deriv・sup・d1〜d3、nl_bvb に pis（π の倍数）・exact（特別角）・mono・frac_over・vec（.mx m1 の列ベクトル））。
+nl_common.make_unit は wiskunde-* で DOMAIN_BV（AT・VB・VA・ST・FG・DI・GF・MC）、STD_URL_BV（examenblad.nl）、standard_code「Examenprogramma wiskunde A havo/vwo · Statistiek en kansrekening」。ベクトルの後ろに「.」や文を続けない（印刷で改行される）。トピックに differentieren-en-integreren・goniometrie を足した
+Wiskunde A: formules-herleiden telproblemen lineaire-en-exponentiele-verbanden machtsverbanden-en-logaritmen veranderingen-en-afgeleide centrum-en-spreiding kansrekening binomiale-verdeling normale-verdeling ✓
+Wiskunde B: functies-en-transformaties vergelijkingen-en-ongelijkheden exponentiele-functies-en-logaritmen differentieren raaklijnen-en-extremen integreren-en-oppervlakte goniometrische-functies goniometrische-vergelijkingen vectoren-en-hoeken lijnen-en-cirkels ✓
+NL / Rekenen-wiskunde は groep 1–2〜wiskunde A・B まで完了。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
@@ -2722,6 +2726,12 @@ Klas 1: cellen-en-de-microscoop ordenen-van-organismen ecosystemen-en-voedselweb
 Klas 2: voeding-en-vertering bloedsomloop-en-ademhaling zintuigen-en-zenuwstelsel krachten-en-beweging elektrische-schakelingen geluid-en-trillingen ✓
 Klas 3: erfelijkheid-en-dna evolutie atomen-en-moleculen chemische-reacties energie-en-vermogen snelheid-en-beweging ✓
 理科のトピックに waves-and-light（Licht en geluid）を足した（geluid・licht-en-schaduw は energy から移した）
+NL / Biologie・Natuurkunde・Scheikunde（bovenbouw havo/vwo、examenprogramma’s。grade `biologie`（sort 12）・`natuurkunde`（13）・`scheikunde`（14）、seed は 89600 + 100 × 12〜14 + 番号）— `python3 tools/nl_sci.py biologie`、単元は `tools/nl_s12.py` の UNITS(grade)（calc は c_erf2・c_eco・c_beweging・c_energie・c_schakeling・c_golf・c_straling・c_cirkel・c_warmte・c_mol・c_ph・c_reactie）。
+nl_sci.build は n ≥ 12 で standard_code「Examenprogramma natuurkunde havo/vwo」、standard_url は examenblad.nl の vakpagina（STD_URL_BV）。esc() は「Ijzer」を「IJzer」に直す。表の値が重なるもの（単位の「joule」と「N m」など）は誤答の組が正しくなるので避ける
+Biologie: dna-en-eiwitsynthese genetica-en-kruisingen stofwisseling-en-enzymen ecologie-en-populaties homeostase-en-hormonen zenuwstelsel-en-zintuigen afweer-en-immuunsysteem ✓
+Natuurkunde: beweging-en-krachten arbeid-en-energie elektrische-schakelingen trillingen-en-golven ioniserende-straling cirkelbeweging-en-gravitatie gassen-en-warmte ✓
+Scheikunde: atoombouw-en-periodiek-systeem bindingen-en-stofeigenschappen rekenen-met-de-mol zuren-en-basen redoxreacties reactiesnelheid-en-evenwicht koolstofchemie-en-polymeren ✓
+NL / Natuur en techniek は groep 1–2〜bovenbouw havo/vwo まで完了
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 

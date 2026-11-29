@@ -15,6 +15,8 @@ import nl_voc as VC
 import nl_vo1 as V1
 import nl_vo2 as V2
 import nl_vo3 as V3
+import nl_bva as BA
+import nl_bvb as BB
 
 GRADES = {
     3: [A.getallen, A.optellen, C.geld, C.tijd, C.meten, C.vormen],
@@ -28,10 +30,12 @@ GRADES = {
 
 GRADES[0] = [KL.tellen, KL.tot20, KL.vergelijken, KL.rang, KL.splitsen, KL.erbij, KL.verdelen, KL.vormen, KL.posities,
              KL.meten, KL.patronen, KL.sorteren, KL.dag]
-GKEY = {0: "groep-1-2", 9: "klas-1", 10: "klas-2", 11: "klas-3"}
+GKEY = {0: "groep-1-2", 9: "klas-1", 10: "klas-2", 11: "klas-3", 12: "wiskunde-a", 13: "wiskunde-b"}
 GRADES[9] = V1.UNITS
 GRADES[10] = V2.UNITS
 GRADES[11] = V3.UNITS
+GRADES[12] = BA.UNITS
+GRADES[13] = BB.UNITS
 MODS = [A, B, C, KL, VC]
 
 

@@ -19,6 +19,10 @@ GRADES = {"groep-%d" % n: n for n in range(3, 9)}
 MODULE = {"groep-%d" % n: ("nl_s3" if n <= 5 else "nl_s6") for n in range(3, 9)}
 GRADES.update({"groep-1-2": 0, "klas-1": 9, "klas-2": 10, "klas-3": 11})
 MODULE.update({"groep-1-2": "nl_s0", "klas-1": "nl_s9", "klas-2": "nl_s9", "klas-3": "nl_s9"})
+GRADES.update({"biologie": 12, "natuurkunde": 13, "scheikunde": 14})
+MODULE.update({"biologie": "nl_s12", "natuurkunde": "nl_s12", "scheikunde": "nl_s12"})
+STD_URL_BV = {12: "https://www.examenblad.nl/2026/vakken/exacte-vakken/biologie", 13: "https://www.examenblad.nl/2026/vakken/exacte-vakken/natuurkunde",
+              14: "https://www.examenblad.nl/2026/vakken/exacte-vakken/scheikunde"}
 GNAME = {0: "groep 1–2", 9: "klas 1", 10: "klas 2", 11: "klas 3"}
 STD_URL_VO = "https://www.slo.nl/publish/pages/22311/toelichtingsdocument-conceptkerndoelen-mens-natuur.pdf"
 DOM = {"L": "Planten en dieren", "M": "Mens en gezondheid", "S": "Materialen en verschijnselen", "A": "Aarde en heelal", "T": "Techniek",
@@ -42,6 +46,7 @@ def ok_text(s, where):
 
 def esc(t):
     t = t.replace("< ", "&lt; ").replace(" >", " &gt;").replace("...", "…")
+    t = t.replace("Ijzer", "IJzer")
     return t
 
 
@@ -278,7 +283,13 @@ def build(grade, u, sort):
     dom = DOM[u["dom"]]
     gn = GNAME.get(n, "groep %d" % n)
     vo = n >= 9
-    if vo:
+    if n >= 12:
+        vak = dom.lower()
+        seo = "%s – %s havo/vwo: werkbladen met antwoorden" % (u["short"], vak)
+        code = "Examenprogramma %s havo/vwo" % vak
+        stext = u["std"] + " (samenvatting van de examenprogramma’s %s havo en vwo, examenblad.nl)" % vak
+        meta = "Gratis werkbladen %s havo/vwo: %s – %s. 100 oefenvragen met uitleg en een A4-werkblad met antwoorden." % (vak, u["short"], u["what"])
+    elif vo:
         seo = "%s – %s %s: werkbladen met antwoorden" % (u["short"], dom.lower(), gn)
         code = "Kerndoelen mens en natuur onderbouw vo · %s" % dom
         stext = u["std"] + " (samenvatting van de conceptkerndoelen mens en natuur voor de onderbouw van het voortgezet onderwijs, SLO, %s)" % gn
@@ -291,7 +302,7 @@ def build(grade, u, sort):
     write_unit("nl", "science", grade, {
         "slug": u["slug"], "title": u["title"], "seo_title": seo,
         "short_title": u["short"], "domain": dom, "standard_code": code,
-        "standard_url": STD_URL_VO if vo else STD_URL,
+        "standard_url": STD_URL_BV[n] if n >= 12 else STD_URL_VO if vo else STD_URL,
         "standard_text": stext,
         "meta_desc": meta,
         "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
