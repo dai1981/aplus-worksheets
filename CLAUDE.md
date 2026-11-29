@@ -2067,7 +2067,7 @@ NL / Wiskunde A・B（bovenbouw havo/vwo、examenprogramma’s。grade `wiskunde
 nl_common.make_unit は wiskunde-* で DOMAIN_BV（AT・VB・VA・ST・FG・DI・GF・MC）、STD_URL_BV（examenblad.nl）、standard_code「Examenprogramma wiskunde A havo/vwo · Statistiek en kansrekening」。ベクトルの後ろに「.」や文を続けない（印刷で改行される）。トピックに differentieren-en-integreren・goniometrie を足した
 Wiskunde A: formules-herleiden telproblemen lineaire-en-exponentiele-verbanden machtsverbanden-en-logaritmen veranderingen-en-afgeleide centrum-en-spreiding kansrekening binomiale-verdeling normale-verdeling ✓
 Wiskunde B: functies-en-transformaties vergelijkingen-en-ongelijkheden exponentiele-functies-en-logaritmen differentieren raaklijnen-en-extremen integreren-en-oppervlakte goniometrische-functies goniometrische-vergelijkingen vectoren-en-hoeken lijnen-en-cirkels ✓
-NL / Rekenen-wiskunde は groep 1–2〜wiskunde A・B まで完了。mq-geo.js と MQ_GEO（このリポジトリの外）に nl（12 provincies）がない。apu2 のトップ（tools/apu2_top）にもまだない
+NL / Rekenen-wiskunde は groep 1–2〜wiskunde A・B まで完了。apu2 のトップ（tools/apu2_top）にもまだない
 
 PL / Matematyka（Podstawa programowa kształcenia ogólnego, szkoła podstawowa。klasy 1–3 は edukacja wczesnoszkolna（edukacja matematyczna）、4–8 は matematyka。Dz.U. 2024 poz. 996 と 2026 poz. 378）— country `pl`（name「Polska」、lang `pl`、hreflang pl-pl、standard「Podstawa programowa」）、subject `matematyka`（Matematyka）、grade `klasa-N`（name「Klasa N」、unit.php で N+6〜N+7 歳と educationalLevel「Szkoła podstawowa」）、A4。
 生成は `python3 tools/pl_run.py N [番号…]`（seed は 33000 + 100 × klasa + 番号、単元は tools/pl_m1.py（klasy 1–3）・pl_m4.py（4–5）・pl_m6.py（6–8）の関数 units(lv)）。共通部品は `tools/pl_common.py`（num（4 桁はそのまま、5 桁以上はノーブレークスペース）・dec（コンマ）・zl（3,50 zł、45 gr）・hm（8:15）・pl(n, f1, f2, f5)・npl（数と名詞の格）・slownie（数詞）・Kids・mcq・lesson（Jak to zrobić → Przykład → Częste błędy）・make_unit（seo「Ułamki zwykłe – matematyka, klasa 4: karty pracy z odpowiedziami」、standard_code「Podstawa programowa, matematyka · Ułamki i procenty」）・os_liczbowa・klocki・slupki・pisemnie・zegar）。
@@ -2105,7 +2105,7 @@ BE / België・Belgique（2 つの言語共同体を別の country に。ca-on�
   Belgicismes: septante・nonante（数詞）、déjeuner（朝）・dîner（昼）・souper（夜）、CE1D・CESS、SNCB・STIB・IRM、grade の語（CP → P1、(4e) → (S2)、en terminale → en S6）。
   standard_code は「Référentiel de mathématiques (tronc commun) · …」（P1〜S3、refMATH.pdf・refSCIENCES.pdf）、S4〜S6 は「Compétences terminales · Mathématiques」（gallilex 41032_001.pdf）。
 topics.php は be-vl → topic_defs_nl・science_nl、be-fr → topic_defs_fr・science_fr（slug は元と同じ）。core.php の grade_standard()・subject_standard()、unit.php の年齢に be-vl・be-fr。
-NL・FR の生成スクリプトを直したら `python3 tools/be_run.py vl|fr 学年` も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に be-vl・be-fr（provincies／provinces）がない
+NL・FR の生成スクリプトを直したら `python3 tools/be_run.py vl|fr 学年` も実行する。
 
 AR / Argentina（NAP: Núcleos de Aprendizajes Prioritarios, Consejo Federal de Educación）— country `ar`（name「Argentina」、lang `es-AR`、hreflang es-ar、standard「NAP」、A4）、subject `matematica`（Matemática）と `science`（Ciencias Naturales）、grade `1-grado`〜`6-grado`（「1.er grado」）・`1-ano`〜`6-ano`（「1.er año」、1.er año は 7 grados の州では 7.º grado）。
 算数・理科とも España の単元をアルゼンチン式に直して作る：`python3 tools/ar_run.py [mat|sci] [grado …]`（1 単元ずつ別のプロセスで、random.Random の seed に 3000（問題が足りないときは +1000 ずつ）を足して gen_es_matematicas_* と es_sci を動かし、fr_common.pick_unique・sci_common.Unit.take で問題を作った時点で直す）。
@@ -2114,7 +2114,7 @@ España 1.º〜6.º de Primaria → 1.er〜6.º grado、1.º〜4.º de ESO → 1
 お金は € を $ にして 1000 倍（2,50 € → $2.500）。解説の € の付かない数は、お金の値なら 1000 倍、割合・問題文の数ならそのまま、それ以外（式の係数など）は «15 mil pesos» にする（money_mil）か落とす。IVA は 21 % だけ。本文・FAQ は例題・段落ごとに同じ値を 1000 倍し、直らないところは MONEY_POST。
 España の地名・制度（LEAKS）が残る問題は落とし、本文・FAQ・standard_text に残ると止まる（PRE で事実の文をアルゼンチンの例に：yaguareté、Iberá、Iguazú、INCUCAI、placa de Nazca など）。
 standard_code は「NAP Matemática, segundo ciclo · Número y operaciones」（domain は Número y operaciones／Geometría y medida／Álgebra y funciones／Probabilidad y estadística、理科の primaria は Los seres vivos／Los materiales y el mundo físico／La indagación científica／Tecnología、secundaria は España の科目名）、standard_url は educ.ar の NAP（primer ciclo・segundo ciclo・ciclo básico・ciclo orientado）。
-core.php に T・J の 'es-AR'（voseo の UI）、grade_standard()・subject_standard() に ar。topics.php は topic_defs_es()・topic_defs_science_es() を共用。España の生成スクリプトを直したら ar_run.py も実行する。mq-geo.js と MQ_GEO（このリポジトリの外）に ar（24 provincias）がない
+core.php に T・J の 'es-AR'（voseo の UI）、grade_standard()・subject_standard() に ar。topics.php は topic_defs_es()・topic_defs_science_es() を共用。España の生成スクリプトを直したら ar_run.py も実行する。
 
 TH / คณิตศาสตร์（หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 ฉบับปรับปรุง พ.ศ. 2560。単元は สสวท.（IPST）の教科書の順）— country `th`（name「ประเทศไทย」、lang `th`、hreflang th-th）、subject `math`（คณิตศาสตร์）、grade `prathom-N`（ป.N）・`matthayom-N`（ม.N）、A4。
 生成は `python3 tools/th_run.py p4 [sort…]`（ม.1 は m1。seed は 60000 + 100 × 学年（ม.N は 6 + N）+ sort）、単元は `tools/th_pN.py`・`th_mN.py` の UNITS（U(...) を返す関数のリスト）、汎用の問題関数は `tools/th_p.py`、共通部品は `tools/th_common.py`（num（1,000）・dec・baht・hm（9.30 น.）・say（数詞）・mcq（足りないと None）・lesson（วิธีคิด → ตัวอย่าง → ข้อผิดพลาดที่พบบ่อย）・make_unit・図）。
@@ -2814,7 +2814,7 @@ Liceum 1: chemiczne-podstawy-zycia budowa-komorki budowa-atomu-i-uklad-okresowy 
 Liceum 2: metabolizm-enzymy-i-oddychanie dna-kod-genetyczny-i-podzialy-komorki mol-i-stechiometria roztwory-kwasy-zasady-i-ph praca-moc-i-energia grawitacja-i-astronomia litosfera-i-hydrosfera ludnosc-i-urbanizacja ✓
 Liceum 3: genetyka-klasyczna-i-dziedziczenie ekologia-ewolucja-i-ochrona-przyrody weglowodory pochodne-weglowodorow-i-zwiazki-w-zywnosci prad-elektryczny-i-magnetyzm fale-swiatlo-i-fizyka-jadrowa rolnictwo-przemysl-i-uslugi srodowisko-i-gospodarka-polski ✓
 表の値が重なる組（同じ答えが 2 つの行に当てはまる）は match=False にするか表をグループに替える。逆向きの問題は「Do czego odnosi się opis: {v}?」「Która nazwa pasuje do opisu: {v}?」のように性・数で崩れない形にする
-PL / Przyroda は klasy 1–8 と liceum 1–3 まで完了（70 単元）。liceum klasa 4 は zakres rozszerzony だけなので作っていない。mq-geo.js と MQ_GEO（このリポジトリの外）に pl（16 województw）がない
+PL / Przyroda は klasy 1–8 と liceum 1–3 まで完了（70 単元）。liceum klasa 4 は zakres rozszerzony だけなので作っていない。
 
 TH / วิทยาศาสตร์（หลักสูตรแกนกลางฯ 2551 ฉบับปรับปรุง 2560 กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี。ป.1–ม.3 は วิทยาศาสตร์、ม.4–6 は ชีววิทยา・เคมี・ฟิสิกส์・โลก ดาราศาสตร์ และอวกาศ（1 つの学年ページに 4 科目、domain が科目名）。単元は สสวท. の教科書の順）— country `th`、subject `science`（name「วิทยาศาสตร์」）、grade は数学と同じ prathom-N・matthayom-N、A4。
 生成は `python3 tools/th_sci.py 学年 [slug|番号…]`（seed は 94000 + 100 × n + sort、n は ป.N が N、ม.N が 6 + N）、単元は `tools/th_s1.py`（ป.1–3）・`th_s4.py`（ป.4–6）・`th_s7.py`（ม.1–3）・`th_s10.py`（ม.4–6）の UNITS(grade)。問題はすべて自前のタイ語。
@@ -2825,7 +2825,7 @@ th_sci.H は vn_sci.H と同じ形（「ข้อใดจับคู่ถู�
 ป.4: flowering-plants-and-classifying-living-things light-and-materials materials-and-states-of-matter moon-and-solar-system vertebrates ✓／ป.5: adaptations-and-food-chains changes-of-matter forces-friction-and-sound stars-and-the-water-cycle ✓／ป.6: eclipses-rocks-and-weather electricity-and-circuits nutrients-and-digestion separating-mixtures ✓
 ม.1: cells plant-life-processes pure-substances-and-solutions heat-energy atmosphere-and-weather ✓／ม.2: human-body-systems separation-techniques forces-work-and-energy earth-resources ✓／ม.3: genetics ecosystems chemical-reactions electricity waves-and-light earth-sun-moon-and-space ✓
 ม.4: chemistry-of-life-and-cells atoms-and-periodic-table chemical-bonding motion-and-newtons-laws earth-structure-and-plate-tectonics ✓／ม.5: genetics-and-evolution plant-biology moles-and-stoichiometry gases-and-reaction-rates work-energy-momentum-and-waves atmosphere-and-oceans ✓／ม.6: human-systems-and-immunity acids-bases-and-electrochemistry organic-chemistry-and-polymers electricity-magnetism-and-modern-physics stars-galaxies-and-the-universe ✓
-TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）。mq-geo.js と MQ_GEO（このリポジトリの外）に th（77 จังหวัด）がない
+TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
@@ -2833,7 +2833,7 @@ TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単�
 - 集計テーブルは mq.php と同じ DB の qz_area・qz_done・qz_stat・qz_unit（mq.php が自動で作る。qz_stat・qz_unit は足すだけ）
 - クラス：先生の端末に名前なしのクラス番号（16けた）を残し（localStorage の mq:cls、クラス名は端末の中だけ）、結果を qz_cres（クラス番号×単元×日、足すだけ）に記録。クラスの継続比較・上位 ◯% の表示はまだ（データだけためている）
 - 文言は ja・en・zh（繁體）・zhs（简体、html lang zh-CN）・ko・id・tr・sv・vi・de・fr・it・es・pt（mq.js の W、mq-rank.js の T。soloTop・soloFew・soloOne も全言語）。apu2 のランキングは ?lang=de・?lang=ko・?lang=zh-CN・?lang=sv などで言語を切り替え（views/ranking.php の $RK）
-- mq-geo.js の n・lv は [ja, en, zh, de, fr, it, es, pt, ko, zhs, id, tr, sv, vi] の 14 個。地域名は「その国のことば|English」、その国のことばで出す言語の番号は nl（kr は [8]、cn は [9, 2, 0]、id は [10]、tr は [11]、ch は [3, 4, 5]、se は [12]、vn は [13]、ないときは [0]）。国は 23（id 38 州・tr 81 県・ch 26 州を 2026-11-25、se 21 län・ng 37 州を 2026-11-26、vn 34 省・市（2025 年の統合後）とベトナム語の文言を 2026-11-29 に追加。MQ_VER・VER は 20261129a）。生成は geo.py（eigo-duke 側の作業フォルダ）
+- mq-geo.js の n・lv は [ja, en, zh, de, fr, it, es, pt, ko, zhs, id, tr, sv, vi] の 14 個。地域名は「その国のことば|English」、その国のことばで出す言語の番号は nl（kr は [8]、cn は [9, 2, 0]、id は [10]、tr は [11]、ch は [3, 4, 5]、se は [12]、vn は [13]、ないときは [0]）。国は 23（id 38 州・tr 81 県・ch 26 州を 2026-11-25、se 21 län・ng 37 州を 2026-11-26、vn 34 省・市（2025 年の統合後）とベトナム語の文言を 2026-11-29、nl 12 provincies・pl 16 województw・be 11（10 州＋Bruxelles、nl [4] で仏語名）・ar 24 provincias（nl [6]）・th 77 จังหวัด を 2026-11-30 に追加（国は 28。nl・pl・th は nl [] で English）。mq.php の page_area に be-vl・be-fr → be。MQ_VER・VER は 20261129a のまま）。生成は geo.py（eigo-duke 側の作業フォルダ）
 - 共通ファイルを直すときは、ユーザーの手元の写しが古いことがある。前回納品した版（MQ_VER・VER の日付が新しいもの）をもとにする。MQ_VER（mq.php）と VER（mq.js）はそろえて上げる
 - 国・地域のコードは mq-geo.js と mq.php の MQ_GEO をそろえる（新しい国を足したら両方に）
 - 管理画面 /mq/admin.html（eigo-duke.com）は 2026-11-26 からパスワードなし（mq.php の adm_ は認証しない。読むだけ）
