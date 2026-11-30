@@ -1250,6 +1250,27 @@ function topic_defs_english_pl() {
     );
 }
 
+function topic_defs_english_se() {
+    return array(
+        'tenses' => array('name' => 'Tempus', 'in' => '/^(present|past|framtid|future|tempus|verbet-to-be|have-got$|personliga-pronomen)/', 'out' => '/^$/',
+            'blurb' => 'to be och have got, present simple och present continuous, past simple och past continuous, present perfect, past perfect och framtid med will och going to.'),
+        'nouns-and-pronouns' => array('name' => 'Substantiv, artiklar och pronomen', 'in' => '/^(plural|a-an|possessiva|objektsformer|reflexiva|some-any)/', 'out' => '/^$/',
+            'blurb' => 'Plural, a och an, this och that, my, his, her och genitiv, objektsformer, mine och yours, myself och ourselves, some, any, much och many.'),
+        'adjectives-and-adverbs' => array('name' => 'Adjektiv och adverb', 'in' => '/^(komparation|adverb|frekvensadverb)/', 'out' => '/^$/',
+            'blurb' => 'Komparativ och superlativ, than och as … as, adverb för sätt (quickly, well) och frekvensadverb som always och never.'),
+        'modals-and-conditionals' => array('name' => 'Modala verb och if-satser', 'in' => '/^(can-och|have-got-och-can|modala|if-satser|blandade|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can och can’t, must, have to och mustn’t, modala verb i dåtid, if-satser typ 1, 2 och 3 och blandade, I wish, if only och It’s time.'),
+        'sentence-structure' => array('name' => 'Frågor, prepositioner och meningsbyggnad', 'in' => '/^(fragord|prepositioner|relativsatser|passiv|indirekt|ing-form|question-tags|participkonstruktioner|sambandsord$|vanliga-fel|rapporterande|inversion|betoning|meningsbyggnad)/', 'out' => '/^$/',
+            'blurb' => 'Frågeord, prepositioner, relativsatser, passiv, indirekt tal, -ing eller to, question tags, particip, sambandsord, inversion, betoning och typiska fel för svensktalande.'),
+        'vocabulary' => array('name' => 'Ordförråd', 'in' => '/^(siffror|tal-|farger|djur|familj|skolsaker|mat-och|vader|vad-ar-klockan|klockan|hemmet|fritid|i-staden|handla|ordforrad|falska|phrasal|ordbildning|kollokationer)/', 'out' => '/^$/',
+            'blurb' => 'Tal, klockan och datum, färger, djur, familj, skolan, mat, hemmet, fritid, staden, resor, medier och miljö samt phrasal verbs, ordbildning, kollokationer och falska vänner.'),
+        'reading' => array('name' => 'Läsförståelse', 'in' => '/^(las|lasforstaelse)/', 'out' => '/^$/',
+            'blurb' => 'Korta texter (profiler, dagen, mejl, anslag) och sedan berättelser, faktatexter och debattinlägg upp till gymnasienivå – med frågor till texten.'),
+        'communication' => array('name' => 'Samtal, skrivande och att formulera om', 'in' => '/^(halsa|vardagssamtal|samtal|forklara|formella|formulera|sambandsord-i)/', 'out' => '/^$/',
+            'blurb' => 'Hälsa och presentera sig, artiga frågor, handla, beställa, fråga efter vägen, telefon, formella mejl och brev, argumenterande text och att formulera om på engelska.'),
+    );
+}
+
 function topic_defs_english_cn() {
     return array(
         'tenses' => array('name' => '时态', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1483,6 +1504,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'de') return topic_defs_english_de();
     if ($subject === 'english' && $country === 'nl') return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();
+    if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();

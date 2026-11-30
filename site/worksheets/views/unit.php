@@ -151,6 +151,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $ages = array('matematik-1c' => '16-17', 'matematik-2c' => '16-18', 'matematik-3c' => '17-18', 'matematik-4' => '17-19', 'matematik-5' => '18-19');
     $lr['typicalAgeRange'] = $ages[$grade['slug']];   // Sverige, gymnasieskolan: nivå 1c–2c in year 1, 3c–4 in year 2, 5 in year 3
     $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');
+} elseif ($country['code'] === 'se' && preg_match('/^engelska-([123])$/', $grade['slug'], $gm)) {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 15) . '-' . ((int)$gm[1] + 16);   // Sverige, gymnasieskolan: Engelska nivå 1 usually in year 1 (16-17)
+    $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');
 } elseif ($country['code'] === 'se' && preg_match('/^(biologi|fysik|kemi)-(1|1b|2)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = $gm[2] === '2' ? '17-19' : '16-18';   // Sverige, gymnasieskolan: nivå 1 usually in year 1–2, nivå 2 in year 2–3
     $lr['educationalLevel'] = array($grade['name'], 'Gymnasieskolan');

@@ -2986,6 +2986,13 @@ standard_code は「Podstawa programowa, język angielski (klasy 4–8) · Grama
 生成：`python3 tools/en_run.py pl klasa-6 [numer|slug …]`、学年を足したら `python3 tools/en_pl_catalog.py`。トピックは topics.php の `topic_defs_english_pl()`、core.php の subject_standard()・grade_standard() に pl/english（liceum の数学の行は english を除く）
 PL / Język angielski は klasa 1〜liceum klasa 4（109 単元）まで完了
 
+SE / Engelska（Lgr22：kursplanen i engelska, centralt innehåll i årskurs 1–3・4–6・7–9（nationella prov i åk 6 och 9）、Gy25：ämnesplanen i engelska, nivå 1–3）— country `se`、subject `english`（name「Engelska」、sort 3）、grade `arskurs-1`〜`arskurs-9`・`engelska-1`〜`engelska-3`（name「Engelska nivå N」、sort 10〜12、unit.php で 16〜19 歳と Gymnasieskolan）。
+言語パック `tools/en_sv.py`（T をスウェーデン語に、du で話しかける。”…”。SV（単語の訳）・THEME・FALSE_FRIENDS（eventuellt/eventually、aktuell/actual、gift、chef、semester、glass、kind、rock、novell、biljon、barn、brand、vrist、sky …。両方の意味がある語（mening、simpel、lokal、kontrollera）は入れない）・PHRASAL_L1・ERR（svensktalande の間違い：I am 15 years、since three years、Yesterday went I、She is nurse、informations、listen on、wait on、married with、for two years ago、he broke the arm）・SIT・DIA_FIX（Sweden））。clock は se_common.klocka。
+単元は `tools/en_se_<grade>.py`（スウェーデン語の slug・文）、ref で DE の単元のセット（arskurs-1 = Klasse 3、2 = 4、3・4 = 5 の前半・後半、5 = 6 … 8 = 9、arskurs-9 = 10、engelska-1〜3 = 11〜13）。`tools/en_se_units.py`（seed は 145000 + 100 × n + 番号、n は arskurs-N が N、engelska-N が 9 + N、足りないときは +7。lesson は se_common、SWAP で Germany → Sweden（She lives in ____ Germany は France）、Bonn → Uppsala、„…“ → ”…”）。
+standard_code は「Lgr22 Engelska åk 4–6 · Grammatik」「Gy25 Engelska nivå 2 · Ordförråd」（domain は Grammatik／Ordförråd／Läsförståelse／Tala, skriva och samtala）、standard_url は Skolverket の kursplan engelska と syllabuswebb の ENGE。seo_title は「Present perfect – engelska årskurs 6: arbetsblad med facit」。
+生成：`python3 tools/en_run.py se arskurs-6 [nummer|slug …]`、学年を足したら `python3 tools/en_se_catalog.py`。トピックは topics.php の `topic_defs_english_se()`、core.php の subject_standard()・grade_standard() に se/english
+SE / Engelska は årskurs 1〜Engelska nivå 3（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
