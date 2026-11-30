@@ -2979,6 +2979,13 @@ standard_code は「Kerndoelen Engels onderbouw vo (SLO) · Grammatica」「Exam
 生成：`python3 tools/en_run.py nl klas-2 [nummer|slug …]`、学年を足したら `python3 tools/en_nl_catalog.py`。トピックは topics.php の `topic_defs_english_nl()`（キーは de と同じ、slug の頭で判定）、core.php の subject_standard()・grade_standard() に nl/english
 NL / Engels は groep 5〜klas 6（109 単元）まで完了。en_nl.P は BE-VL（Vlaanderen）の Engels にも使える
 
+PL / Język angielski（Podstawa programowa: język obcy nowożytny。szkoła podstawowa Dz.U. 2024 poz. 996：klasy 1–3（I etap）・klasy 4–8（II.1、A2+、egzamin ósmoklasisty）、liceum Dz.U. 2024 poz. 1019：wariant III.1（matura））— country `pl`、subject `english`（name「Język angielski」、sort 3）、grade `klasa-1`〜`klasa-8`・`liceum-1`〜`liceum-4`。
+言語パック `tools/en_pl.py`（T をポーランド語に、ty で話しかける。„…”。PL（単語の訳）・THEME・FALSE_FRIENDS（aktualnie/actually、ewentualnie/eventually、sympatyczny、dres/dress、pensja/pension、recepta/receipt、data/data、konkurs …）・PHRASAL_L1・ERR（Polacy の間違い：I have 15 years、since three years、My mother is nurse（przedimek なし）、listen music、wait on、married with …）・SIT（Sto lat → A hundred years! など）・DIA_FIX（Poland））。
+単元は `tools/en_pl_<grade>.py`（ポーランド語の slug・文）、ref で DE の単元のセット（klasa-1 = Klasse 3、klasa-2 = 4、klasa-3・4 = 5 の前半・後半、klasa-5 = 6 … klasa-8 = 9、liceum-1 = 10 … liceum-4 = 13）。セットを自前で書くときは sets に lambda E, V, X（klasa-1 rodzina-i-cialo）。`tools/en_pl_units.py`（seed は 144000 + 100 × n + 番号、n は klasa-N が N、liceum-N が 8 + N、足りないときは +7。lesson は pl_common、SWAP で Germany → Poland（She lives in ____ Germany は France）、Bonn → Kraków、„…“ → „…”）。
+standard_code は「Podstawa programowa, język angielski (klasy 4–8) · Gramatyka」、standard_url は eli.gov.pl の Dz.U. 2024/996 と 2024/1019。seo_title は「Present perfect – język angielski, klasa 6: karty pracy z odpowiedziami」。
+生成：`python3 tools/en_run.py pl klasa-6 [numer|slug …]`、学年を足したら `python3 tools/en_pl_catalog.py`。トピックは topics.php の `topic_defs_english_pl()`、core.php の subject_standard()・grade_standard() に pl/english（liceum の数学の行は english を除く）
+PL / Język angielski は klasa 1〜liceum klasa 4（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

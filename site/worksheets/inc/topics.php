@@ -1228,6 +1228,28 @@ function topic_defs_english_nl() {
     );
 }
 
+/* Język angielski (Polska): slug は polski、キーは topic_defs_english_de と同じ */
+function topic_defs_english_pl() {
+    return array(
+        'tenses' => array('name' => 'Czasy', 'in' => '/^(present|past|przyszlosc|future|przeglad-czasow|czasy-i|czasownik-to-be|have-got|zaimki-osobowe)/', 'out' => '/^$/',
+            'blurb' => 'to be i have got, present simple i present continuous, past simple i past continuous, present perfect, past perfect i przyszłość z will i going to.'),
+        'nouns-and-pronouns' => array('name' => 'Rzeczowniki, przedimki i zaimki', 'in' => '/^(liczba-mnoga|a-an|zaimki-dzierzawcze|zaimki-w-dopelnieniu|zaimki-zwrotne|some-any)/', 'out' => '/^$/',
+            'blurb' => 'Liczba mnoga, a i an, this i that, my, his, her i ’s, zaimki w dopełnieniu, mine i yours, myself i ourselves, some, any, much i many.'),
+        'adjectives-and-adverbs' => array('name' => 'Przymiotniki i przysłówki', 'in' => '/^(stopniowanie|przyslowki)/', 'out' => '/^$/',
+            'blurb' => 'Stopień wyższy i najwyższy, than i as … as, przysłówki sposobu (quickly, well) i przysłówki częstotliwości, takie jak always i never.'),
+        'modals-and-conditionals' => array('name' => 'Czasowniki modalne i okresy warunkowe', 'in' => '/^(can-i|czasowniki-modalne|pierwszy-okres|drugi-okres|trzeci-okres|okresy-warunkowe|mieszane|i-wish|it-s-time)/', 'out' => '/^$/',
+            'blurb' => 'can i can’t, must, have to i mustn’t, czasowniki modalne w przeszłości, pierwszy, drugi, trzeci i mieszany okres warunkowy, I wish, if only i It’s time.'),
+        'sentence-structure' => array('name' => 'Pytania, przyimki i budowa zdania', 'in' => '/^(slowa-pytajace|przyimki|zdania-wzgledne|strona-bierna|mowa-zalezna|pytania-i-polecenia|gerund|question-tags|konstrukcje|spojniki|typowe|czasowniki-relacjonujace|inwersja|zdania-wyrozniajace|budowa-zdania)/', 'out' => '/^$/',
+            'blurb' => 'Słowa pytające, przyimki, zdania względne, strona bierna, mowa zależna, gerund czy bezokolicznik, question tags, imiesłowy, spójniki, inwersja, wyróżnianie i typowe błędy Polaków.'),
+        'vocabulary' => array('name' => 'Słownictwo', 'in' => '/^(liczby-|kolory|zwierzeta|rodzina|przybory|jedzenie|pogoda|ktora-godzina|godziny|dom-i|hobby|w-miescie|zakupy|slownictwo|falszywi|phrasal|slowotworstwo|kolokacje)/', 'out' => '/^$/',
+            'blurb' => 'Liczby, godziny i daty, kolory, zwierzęta, rodzina, szkoła, jedzenie, dom, czas wolny, miasto, podróże, media i środowisko, a także phrasal verbs, słowotwórstwo, kolokacje i fałszywi przyjaciele.'),
+        'reading' => array('name' => 'Czytanie', 'in' => '/^czytanie/', 'out' => '/^$/',
+            'blurb' => 'Krótkie teksty (opisy, plany dnia, e-maile, ogłoszenia), a potem opowiadania, teksty informacyjne i publicystyczne aż do poziomu maturalnego – z pytaniami do tekstu.'),
+        'communication' => array('name' => 'Rozmowy, pisanie i przetwarzanie tekstu', 'in' => '/^(powitania|dialogi|rozmowy|przetwarzanie|e-maile|wyrazenia-laczace)/', 'out' => '/^$/',
+            'blurb' => 'Powitania i przedstawianie się, uprzejme prośby, zakupy, zamawianie, pytanie o drogę, telefon, e-maile i listy formalne, rozprawka i przekazywanie sensu po angielsku.'),
+    );
+}
+
 function topic_defs_english_cn() {
     return array(
         'tenses' => array('name' => '时态', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1460,6 +1482,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'english' && $country === 'de') return topic_defs_english_de();
     if ($subject === 'english' && $country === 'nl') return topic_defs_english_nl();
+    if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
