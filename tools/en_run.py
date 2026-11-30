@@ -67,6 +67,9 @@ def main():
     elif cc == "be-fr":
         import en_befr_units
         en_befr_units.build(grade, only or None)
+    elif cc == "be-vl":
+        import en_bevl_units
+        en_bevl_units.build(grade, only or None)
     elif cc == "ch":
         import en_ch_units
         en_ch_units.build(grade, only or None)

@@ -2970,7 +2970,14 @@ BE-FR / Anglais（Fédération Wallonie-Bruxelles：référentiel de langues mod
 France の英語の単元（en_fr_<grade>.py、言語パック en_fr.P）を `tools/en_befr_units.py` がそのまま使う（p3 = ce2 … s3 = 3e、s4〜s6 = seconde〜terminale。CE1 は使わない）。文は be_common._fr_node（septante、dîner/souper、CE1D・CESS、ベルギーの都市）、英文は SWAP（France → Belgium）。FR_VILLES の Nice は外す（Nice to meet you）、英文の Bruxelles は Brussels に。S3 では CE1D を「les examens」に。
 seed は 141000 + 100 × n + 番号（n は p3 3 … s6 12、足りないときは +7）。standard_code は「Référentiel de langues modernes (tronc commun) · Grammaire」「Compétences terminales · Langues modernes (anglais) · Lexique」、standard_url は ifpc の refLM.pdf と gallilex 23977_001.pdf。
 生成：`python3 tools/en_run.py be-fr s2 [numéro|slug …]`、学年を足したら `python3 tools/en_befr_catalog.py`。トピックは topic_defs_english_fr を共用、core.php の subject_standard()・grade_standard() に be-fr/english
-BE-FR / Anglais は 3e primaire〜6e secondaire（97 単元）まで完了。BE-VL（Vlaanderen）の Engels は secundair から。オランダ語の言語パック en_nl.py がまだない（作れば NL の英語にも使える）
+BE-FR / Anglais は 3e primaire〜6e secondaire（97 単元）まで完了
+
+BE-VL / Engels（eindtermen Engels eerste, tweede en derde graad secundair onderwijs, Vlaanderen。Engels は secundair から）— country `be-vl`、subject `english`（name「Engels」、sort 3）、grade `secundair-1`〜`secundair-6`（4〜6 は英語だけの学年、unit.php で 15〜17 歳）。
+Nederland の英語の単元（en_nl_<grade>.py、言語パック en_nl を DIA_FIX だけ Belgium にした Pack）を `tools/en_bevl_units.py` がそのまま使う（secundair-1 = groep 7＋8、2 = klas 1、3 = klas 2、4 = klas 3、5 = klas 4＋klas 5 の前半 9、6 = klas 5 の後半 6＋klas 6）。
+文は be_common._vl_node（Vlaams：gsm, kasticket, frieten …。言語の「Nederlandse」は守る）、meta の「Engels klas 5 (havo/vwo):」は学年名に、eindexamen・centraal examen → examen、英文は SWAP（the Netherlands → Belgium、Utrecht → Ghent、tulip bulbs → chocolates）。LEAKS（VL_LEAKS＋Netherlands・Dutch・havo・vwo など）が残ると止まる。
+seed は 146000 + 100 × n + 番号（足りないときは +7）。standard_code は「Eindtermen Engels eerste graad · Grammatica」、standard_url は onderwijsdoelen.be、seo_title は「Present perfect – Engels 3de jaar secundair: werkbladen met oplossingen」。
+生成：`python3 tools/en_run.py be-vl secundair-3 [nummer|slug …]`、学年を足したら `python3 tools/en_bevl_catalog.py`。トピックは topic_defs_english_nl を共用、core.php の subject_standard()・grade_standard() に be-vl/english
+BE-VL / Engels は 1ste〜6de jaar secundair（92 単元）まで完了
 
 NL / Engels（kerndoelen moderne vreemde talen, SLO 2025：groep 5–8・klas 1–3、examenprogramma Engelse taal en cultuur havo/vwo：klas 4–6）— country `nl`、subject `english`（name「Engels」、sort 3）、grade `groep-5`〜`groep-8`・`klas-1`〜`klas-6`（klas-4・5 は「(havo/vwo)」、klas-6 は「(vwo)」。unit.php で klas 4 以上は bovenbouw）。
 言語パック `tools/en_nl.py`（T をオランダ語に、je で話しかける。“…”。NL（単語の訳）・THEME・FALSE_FRIENDS（eventueel/eventually、braaf/brave、slim、chef、map、de brand、ik wil/I will、raar/rare、de stage …）・PHRASAL_L1・SIT（Nederlandstaligen の間違い：I have it cold、Congratulations with your birthday、I live here for three years）・DIA_FIX）。ERR は en_core の既定（ドイツ語話者と同じ間違い）で、解説は T の err_ キー。

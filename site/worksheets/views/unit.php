@@ -168,7 +168,7 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $lr['typicalAgeRange'] = $a . '-' . ($a + 1);
     $lr['educationalLevel'] = array($grade['name'], $gm[2] === 'grado' ? 'Educación primaria' : 'Educación secundaria');
 } elseif ($country['code'] === 'be-vl') {
-    $bs = $grade['slug']; $by = array('kleuter' => 5, 'leerjaar-1' => 6, 'leerjaar-2' => 7, 'leerjaar-3' => 8, 'leerjaar-4' => 9, 'leerjaar-5' => 10, 'leerjaar-6' => 11, 'secundair-1' => 12, 'secundair-2' => 13, 'secundair-3' => 14);
+    $bs = $grade['slug']; $by = array('kleuter' => 5, 'leerjaar-1' => 6, 'leerjaar-2' => 7, 'leerjaar-3' => 8, 'leerjaar-4' => 9, 'leerjaar-5' => 10, 'leerjaar-6' => 11, 'secundair-1' => 12, 'secundair-2' => 13, 'secundair-3' => 14, 'secundair-4' => 15, 'secundair-5' => 16, 'secundair-6' => 17);
     $lr['typicalAgeRange'] = isset($by[$bs]) ? $by[$bs] . '-' . ($by[$bs] + 1) : '16-18';   // Vlaanderen: 1ste leerjaar = age 6-7; biologie/fysica/chemie = derde graad
     $lr['educationalLevel'] = array($grade['name'], $bs === 'kleuter' ? 'Kleuteronderwijs' : (strpos($bs, 'leerjaar-') === 0 ? 'Lager onderwijs' : 'Secundair onderwijs'));
 } elseif ($country['code'] === 'be-fr' && preg_match('/^([ps])(\d)$/', $grade['slug'], $gm)) {
