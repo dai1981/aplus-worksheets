@@ -1140,7 +1140,31 @@ function topic_defs_science_pl() {
     );
 }
 
+/* Englisch (Deutschland): slug は deutsch。tenses … communication は他の国の英語でも同じキー */
+function topic_defs_english_de() {
+    return array(
+        'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
+            'blurb' => 'to be, Simple Present mit Fragen und Verneinung, Present Progressive, Simple Past, Present Perfect, Past Progressive, Past Perfect und die Zukunft mit will und going to.'),
+        'nouns-and-pronouns' => array('name' => 'Nomen, Artikel und Pronomen', 'in' => '/(plural|a-an|artikel|possessiv|pronomen|some-und-any|much-many|mengen)/', 'out' => '/^$/',
+            'blurb' => 'Plural, a und an, this und that, Possessivbegleiter und s-Genitiv, Personal-, Objekt-, Possessiv- und Reflexivpronomen, some und any, much und many.'),
+        'adjectives-and-adverbs' => array('name' => 'Adjektive und Adverbien', 'in' => '/(adjektiv|adverb)/', 'out' => '/^$/',
+            'blurb' => 'Steigerung der Adjektive, than und as … as, Adverbien der Art und Weise und Häufigkeitsadverbien wie always und never.'),
+        'modals-and-conditionals' => array('name' => 'Modalverben und if-Sätze', 'in' => '/(^can-|modal|if-saetze|bedingungs|wish)/', 'out' => '/^$/',
+            'blurb' => 'can und can’t, must, have to, mustn’t und needn’t, die Ersatzformen und die if-Sätze Typ 1, 2 und 3 sowie I wish und if only.'),
+        'sentence-structure' => array('name' => 'Fragen, Präpositionen und Satzbau', 'in' => '/(fragewoerter|fragen-stellen|praepositionen|relativ|kontakt|passiv|indirekte|gerund|infinitiv|question-tags|verbindungs|wortstellung|partizip|typische-fehler)/', 'out' => '/(simple-present|simple-past)/',
+            'blurb' => 'Fragewörter, Präpositionen, Wortstellung, Relativsätze, Passiv, indirekte Rede, Gerundium und Infinitiv, Question Tags, Partizipien und Verbindungswörter.'),
+        'vocabulary' => array('name' => 'Wortschatz', 'in' => '/(wortschatz|zahlen|uhrzeit|farben|tiere|familie|koerper|essen|kleidung|wetter|schulsachen|wochentage|haus|hobbys|stadt|einkaufen|phrasal|wortbildung|kollokation|falsche-freunde|feste)/', 'out' => '/(lese|dialog|gespraech)/',
+            'blurb' => 'Zahlen, Uhrzeit und Datum, Farben, Tiere, Familie, Schule, Essen, Kleidung, Haus, Freizeit, Stadt, Reisen, Medien und Umwelt sowie Phrasal Verbs, Wortbildung und falsche Freunde.'),
+        'reading' => array('name' => 'Leseverstehen', 'in' => '/(lese|lesen)/', 'out' => '/^$/',
+            'blurb' => 'Kurze Texte wie Steckbriefe, Tagesabläufe, E-Mails und Aushänge sowie längere Sachtexte und Berichte lesen und Fragen dazu beantworten.'),
+        'communication' => array('name' => 'Kommunikation und Sprachmittlung', 'in' => '/(dialog|gespraech|sprachmittlung|wegbeschreibung|briefe|e-mails|begruessung)/', 'out' => '/^$/',
+            'blurb' => 'Begrüßen und vorstellen, höflich fragen, einkaufen, bestellen, nach dem Weg fragen, telefonieren und deutsche Sätze richtig auf Englisch sagen.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
+    if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
     if ($subject === 'science' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_science_nl();

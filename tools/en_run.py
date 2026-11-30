@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+"""
+English as a foreign language: build units.
+  python3 en_run.py de klasse-5 [Nummer|slug …]
+Länder: de（en_de_units + en_de_kN）
+"""
+import importlib
+import sys
+
+
+def main():
+    cc, grade = sys.argv[1], sys.argv[2]
+    only = set()
+    for a in sys.argv[3:]:
+        only.add(int(a) if a.isdigit() else a)
+    if cc == "de":
+        import en_de_units
+        n = int(grade.split("-")[1])
+        mod = importlib.import_module("en_de_k%d" % n)
+        en_de_units.build(grade, mod.UNITS, only or None)
+    else:
+        raise SystemExit("unknown country " + cc)
+
+
+if __name__ == "__main__":
+    main()

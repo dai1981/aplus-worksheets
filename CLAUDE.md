@@ -2827,6 +2827,30 @@ th_sci.H は vn_sci.H と同じ形（「ข้อใดจับคู่ถู�
 ม.4: chemistry-of-life-and-cells atoms-and-periodic-table chemical-bonding motion-and-newtons-laws earth-structure-and-plate-tectonics ✓／ม.5: genetics-and-evolution plant-biology moles-and-stoichiometry gases-and-reaction-rates work-energy-momentum-and-waves atmosphere-and-oceans ✓／ม.6: human-systems-and-immunity acids-bases-and-electrochemistry organic-chemistry-and-polymers electricity-magnetism-and-modern-physics stars-galaxies-and-the-universe ✓
 TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）
 
+## 英語（外国語としての英語、subject `english`）
+
+国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。
+エンジンは言語に依らない部品と、国ごとの言語パック・単元表に分けてある：
+- `tools/en_core.py`（class En(R, P)：文法の問題関数。不規則動詞 IRREG、be・have got・複数形・a/an・現在形・進行形・過去形・現在完了・未来・比較・代名詞・関係詞・if 1〜3・受動態・間接話法・動名詞と不定詞・付加疑問・連結語・句動詞 PHRASAL・語形成 WF・分詞構文 PART・コロケーション COLL・I wish・助動詞＋have・フォーマルな言い方 FORMAL・ドイツ語話者のよくある間違い ERR・数・時刻・日付・お金）
+- `tools/en_vocab.py`（THEMES の語彙と絵：de_en・en_de・spell（誤答は wordfreq で実在の語を除く。`pip install wordfreq --break-system-packages`）・odd・group・colour_pic・icon_pic）
+- `tools/en_read.py`（profile・routine・holiday・notice・passages(level)・dialogue・situation。本文は `<span class='pas'>`、ws.css・ws-print.css の .pas）と `tools/en_texts.py`（自作の読解文、level 7〜10）
+- 言語パック `tools/en_de.py`（T：指示と解説の文、THEME・DE：語の訳、FALSE_FRIENDS）。新しい国はこのパックと単元表を作る
+- 単元表 `tools/en_de_k3.py`〜`en_de_k10.py` の UNITS（`en_de_units.U(slug, dom, title, short, meta, kb, ks, think, ex, mist, faq, std, sets)`、sets は lambda E, V, X: [(セット名, [(maker, 数)]) × 5]、bank() は手書きの問題）
+- 生成：`python3 tools/en_run.py de klasse-N [番号|slug …]`（seed は 120000 + 100 × Klasse + 番号）。学年を足したら `python3 tools/en_de_catalog.py`（content に学年があるときだけ catalog に足す）
+問題関数ごとの問題数（重複なし）は scratchpad の t1.py のように数えてから配分を書く（足りないと「not enough questions」で止まる）。誤答が正解にもなる組（must と have to、so that と so、but と whereas など）を作らない
+
+DE / Englisch（Klasse 3–4 は Lehrplan Englisch Grundschule（NRW 2021 など、A1）、Klasse 5–10 は KMK-Bildungsstandards für die erste Fremdsprache 2023）— country `de`、subject `english`（name「Englisch」、sort 3）、grade `klasse-N`。
+domain は G Grammatik／W Wortschatz／L Leseverstehen／K Kommunikation und Sprachmittlung、standard_code は「Bildungsstandards erste Fremdsprache · Grammatik」「Lehrplan Englisch Grundschule · Wortschatz」。トピックは topics.php の topic_defs_english_de()（ドイツ語の slug の正規表現）。core.php の subject_standard()・grade_standard() に de/english
+Klasse 3: begruessung-und-vorstellen zahlen-und-wochentage farben-und-kleidung tiere familie-und-koerper schulsachen-und-schulfaecher essen-und-trinken wetter-und-jahreszeiten ✓
+Klasse 4: zahlen-bis-100 uhrzeit to-be-i-am-you-are have-got-und-can haus-und-wohnung hobbys-und-freizeit in-der-stadt einkaufen-und-geld lesen-steckbriefe-und-tagesablauf ✓
+Klasse 5: personalpronomen-und-to-be have-got plural a-an-this-that possessivbegleiter-und-s-genitiv simple-present simple-present-fragen-und-verneinung haeufigkeitsadverbien can-und-cant fragewoerter praepositionen-der-zeit-und-des-ortes uhrzeit-und-tagesablauf zahlen-und-datum wortschatz-schule-und-familie wortschatz-haus-und-freizeit leseverstehen alltagsdialoge ✓
+Klasse 6: present-progressive simple-present-oder-present-progressive simple-past-von-be simple-past-regelmaessige-verben simple-past-unregelmaessige-verben simple-past-fragen-und-verneinung some-any-much-many steigerung-der-adjektive zukunft-will-und-going-to objektpronomen-und-possessivpronomen wortschatz-essen-kleidung-und-einkaufen wortschatz-stadt-und-verkehr leseverstehen-ferien-und-freizeit dialoge-einkaufen-und-unterwegs ✓
+Klasse 7: present-perfect present-perfect-since-und-for present-perfect-oder-simple-past past-progressive if-saetze-typ-1 adverbien-der-art-und-weise relativsaetze modalverben-und-ersatzformen reflexivpronomen-und-pronomen wortschatz-reisen-und-gesundheit wortschatz-medien-und-berufe leseverstehen gespraeche-weg-telefon-einladungen ✓
+Klasse 8: present-perfect-progressive past-perfect passiv if-saetze-typ-2 indirekte-rede gerundium-und-infinitiv question-tags falsche-freunde wortschatz-umwelt-und-natur leseverstehen sprachmittlung ✓
+Klasse 9: if-saetze-typ-3 passiv-in-allen-zeitformen indirekte-fragen-und-aufforderungen partizipialkonstruktionen verbindungswoerter phrasal-verbs wortbildung wortschatz-arbeit-und-gesellschaft leseverstehen formelle-briefe-und-e-mails ✓
+Klasse 10: zeitformen-im-ueberblick modalverben-in-der-vergangenheit i-wish-und-if-only bedingungssaetze-im-ueberblick kollokationen-und-phrasal-verbs typische-fehler wortschatz-technik-und-gesellschaft leseverstehen sprachmittlung-und-formelle-sprache ✓
+次の国の英語は GDP 順（フランス・イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ
