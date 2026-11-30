@@ -86,7 +86,7 @@ def header(L, page, t):
     sel = ('<select id="langSel" aria-label="%s" onchange="try{localStorage.setItem(\'aplus_lang\',this.options[this.selectedIndex].getAttribute(\'data-l\'))}catch(e){}location.href=this.value">%s</select>'
            % (t["lang"], opts))
     return ('<body>\n<header class="top">\n  <div class="wrap">\n    %s\n    <span class="tr">%s<a class="small" href="%sabout.html">%s</a></span>\n  </div>\n</header>\n'
-            % (LOGO, sel, pre(L), t["about"]))
+            % (LOGO.replace('href="/"', 'href="%s"' % pre(L), 1), sel, pre(L), t["about"]))
 
 
 def footer(L, t, games):
