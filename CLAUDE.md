@@ -2945,6 +2945,13 @@ standard_code は「Maarif Modeli İngilizce · 8. Sınıf · Dil bilgisi」（d
 生成：`python3 tools/en_run.py tr 8-sinif [numara|slug …]`、学年を足したら `python3 tools/en_tr_catalog.py`。トピックは topics.php の `topic_defs_english_tr()`、core.php の subject_standard()・grade_standard() に tr/english
 TR / İngilizce は 2. Sınıf〜12. Sınıf（109 単元）まで完了
 
+ES / Inglés（LOMLOE：Lengua Extranjera、Primaria RD 157/2022・ESO RD 217/2022・Bachillerato RD 243/2022（Lengua Extranjera I・II））— country `es`、subject `english`（name「Inglés」、sort 3）、grade `3-primaria`〜`6-primaria`・`1-eso`〜`4-eso`・`1-bachillerato`・`2-bachillerato`。
+メキシコの英語（en_mx*）をスペインのスペイン語に直して作った：言語パック `tools/en_es.py`（ES：zumo・patata・camiseta・jersey・coche・autobús・móvil・billete・ordenador ではなく portátil・deberes・piscina・vaqueros、menos cuarto、vosotros、reloj de agujas、DIA_FIX は Spain）、
+単元は `tools/en_es_<grade>.py`（3〜6-primaria = mx 3〜6-primaria、1〜3-eso = mx 1〜3-secundaria、4-eso = mx 1-bachillerato、1-bachillerato = mx 2-bachillerato、2-bachillerato = mx 3-bachillerato。地名はスペインに）、`tools/en_es_units.py`（seed は 137000 + 100 × n + 番号、n は 3-primaria 3 … 2-bachillerato 12、SWAP で Germany → Spain、Bonn → Valencia）。
+standard_code は「LOMLOE ESO · Lengua Extranjera (Inglés) · Gramática」「LOMLOE Bachillerato · Lengua Extranjera II (Inglés) · Vocabulario」、standard_url は es_common.STD_URL・STD_URL_ESO・STD_URL_BACH、seo_title は「Present perfect – Inglés 3.º de ESO: fichas con soluciones」。2.º de Bachillerato は PAU。
+生成：`python3 tools/en_run.py es 1-eso [número|slug …]`、学年を足したら `python3 tools/en_es_catalog.py`。トピックは topics.php の `topic_defs_english_es()`、core.php の subject_standard()・grade_standard() に es/english
+ES / Inglés は 3.º de Primaria〜2.º de Bachillerato（109 単元）まで完了。アルゼンチン（ar/english）は ar_run.py と同じやり方で en_es から作れる
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

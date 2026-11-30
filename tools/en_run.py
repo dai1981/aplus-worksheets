@@ -60,6 +60,10 @@ def main():
         import en_br_units
         mod = importlib.import_module("en_br_" + grade.replace("-", "_"))
         en_br_units.build(grade, mod.UNITS, only or None)
+    elif cc == "es":
+        import en_es_units
+        mod = importlib.import_module("en_es_" + grade.replace("-", "_"))
+        en_es_units.build(grade, mod.UNITS, only or None)
     elif cc == "tr":
         import en_tr_units
         mod = importlib.import_module("en_tr_" + grade.replace("-", "_"))

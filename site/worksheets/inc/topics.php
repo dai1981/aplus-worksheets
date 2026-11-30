@@ -1311,6 +1311,27 @@ function topic_defs_english_mx() {
     );
 }
 
+function topic_defs_english_es() {
+    return array(
+        'tenses' => array('name' => 'Tiempos verbales', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be y have got, present simple y present continuous, simple past y past continuous, present perfect, past perfect y el futuro con will y going to'),
+        'nouns-and-pronouns' => array('name' => 'Sustantivos, artículos y pronombres', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => 'el plural, a y an, this y that, los posesivos y el ’s, pronombres personales, de objeto, posesivos y reflexivos, some, any, much y many'),
+        'adjectives-and-adverbs' => array('name' => 'Adjetivos y adverbios', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => 'comparativos y superlativos, than y as … as, adverbios de modo y adverbios de frecuencia como always y never'),
+        'modals-and-conditionals' => array('name' => 'Verbos modales y condicionales', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can y can’t, must, have to y mustn’t, modales en pasado, condicionales tipo 1, 2, 3 y mixtos, I wish, if only e It’s time'),
+        'sentence-structure' => array('name' => 'Estructura de la oración', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => 'palabras interrogativas, preposiciones, oraciones de relativo, voz pasiva, estilo indirecto, gerundio e infinitivo, question tags, participios, conectores, inversión, oraciones de énfasis y errores frecuentes'),
+        'vocabulary' => array('name' => 'Vocabulario', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => 'números, la hora y las fechas, colores, animales, familia, escuela, comida, casa, tiempo libre, ciudad, viajes, medios y medio ambiente, además de phrasal verbs, formación de palabras, colocaciones y falsos amigos'),
+        'reading' => array('name' => 'Comprensión lectora', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => 'desde perfiles, rutinas, correos y avisos hasta relatos, textos informativos, argumentativos y complejos: lee y contesta'),
+        'communication' => array('name' => 'Comunicación y escritura', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => 'saludar y presentarse, pedir con amabilidad, comprar y pedir en un restaurante, pedir indicaciones, hablar por teléfono e invitar, cartas y correos formales y escritura para la PAU'),
+    );
+}
+
 function topic_defs_english_br() {
     return array(
         'tenses' => array('name' => 'Tempos verbais', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1403,6 +1424,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'th') return topic_defs_english_th();
     if ($subject === 'english' && $country === 'id') return topic_defs_english_id();
     if ($subject === 'english' && $country === 'mx') return topic_defs_english_mx();
+    if ($subject === 'english' && $country === 'es') return topic_defs_english_es();
     if ($subject === 'english' && $country === 'br') return topic_defs_english_br();
     if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
