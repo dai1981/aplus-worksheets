@@ -4,6 +4,7 @@ English as a foreign language: build units.
   python3 en_run.py de klasse-5 [Nummer|slug …]
 Länder: de（en_de_units + en_de_kN）, fr（en_fr_units + en_fr_<grade>）
   python3 en_run.py fr 6e [numéro|slug …]
+  python3 en_run.py it classe-quinta [numero|slug …]（it: en_it_units + en_it_<grade>）
 """
 import importlib
 import sys
@@ -23,6 +24,10 @@ def main():
         import en_fr_units
         mod = importlib.import_module("en_fr_" + grade)
         en_fr_units.build(grade, mod.UNITS, only or None)
+    elif cc == "it":
+        import en_it_units
+        mod = importlib.import_module("en_it_" + grade.replace("-", "_"))
+        en_it_units.build(grade, mod.UNITS, only or None)
     else:
         raise SystemExit("unknown country " + cc)
 

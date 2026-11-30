@@ -2874,6 +2874,13 @@ premiere: les-temps-en-revision les-modaux-au-passe i-wish-et-if-only les-condit
 terminale: l-inversion la-mise-en-relief les-conditionnelles-mixtes it-s-time-i-d-rather-et-had-better le-futur-anterieur-et-le-futur-progressif les-verbes-introducteurs le-passif-des-verbes-de-rapport les-connecteurs-de-l-argumentation lexique-mondialisation-et-economie comprendre-des-textes-du-baccalaureat erreurs-a-eviter-au-baccalaureat ✓（多くは ref で DE Klasse 11–13 の単元のセット）
 FR / Anglais は CE1〜terminale まで完了。CP は必要なら後で
 
+IT / Inglese（Indicazioni nazionali per il curricolo 2012：primaria A1・secondaria di primo grado A2、Indicazioni nazionali per i licei DM 211/2010：B2）— country `it`、subject `english`（name「Inglese」、sort 3）、grade は classe-prima〜quinta-liceo（数学と同じ 13 学年）。
+言語パック `tools/en_it.py`（T をイタリア語に、tu で話しかける。« » は空白なし。IT（単語の訳）・THEME・FALSE_FRIENDS（actually, library, sensible, camera, factory, argument, magazine, educated, pretend …）・PHRASAL_L1・ERR（italiani のよくある間違い：I have 15 years, depends from, older of me, informations, I did a mistake …）・SIT・DIA_FIX（Italy））。
+単元は `tools/en_it_<grade>.py`（grade の - は _）の UNITS、`tools/en_it_units.py` の U(…, sets)。sets は ref で DE の単元のセット（classe-prima〜terza = DE Klasse 3–4、quarta・quinta = Klasse 5、prima-media = 6、seconda-media = 7、terza-media = 8、prima-liceo = 9、seconda-liceo = 10、terza〜quinta-liceo = 11〜13）。seed は 126000 + 100 × n + 番号（n は classe-prima 1 … quinta-liceo 13）。SWAP で Germany → Italy、Bonn → Bologna。
+standard_code は「Indicazioni nazionali · Inglese, scuola primaria · Grammatica」「Indicazioni nazionali per i licei · Lingua inglese · Lessico」、seo_title は「Il present simple – Inglese classe quinta: schede ed esercizi con soluzioni」。lesson は it_common.lesson（Come si fa → Esempio → Errori frequenti）。
+生成：`python3 tools/en_run.py it classe-quinta [numero|slug …]`、学年を足したら `python3 tools/en_it_catalog.py`。トピックは topics.php の `topic_defs_english_it()`（キーは de と同じ）
+IT / Inglese は classe prima〜quinta liceo（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

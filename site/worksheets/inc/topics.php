@@ -1184,7 +1184,30 @@ function topic_defs_english_fr() {
     );
 }
 
+/* Inglese (Italia): slug は italiano、キーは topic_defs_english_de と同じ */
+function topic_defs_english_it() {
+    return array(
+        'tenses' => array('name' => 'I tempi verbali', 'in' => '/(present|past|futur|to-be|have-got|tempi)/', 'out' => '/(passivo|discorso|pronomi|presentarsi)/',
+            'blurb' => 'to be e have got, il present simple e il present continuous, il past simple e il past continuous, il present perfect, il past perfect e il futuro con will e going to.'),
+        'nouns-and-pronouns' => array('name' => 'Nomi, articoli e pronomi', 'in' => '/(plurale|a-an|possessivi|pronomi|some-any)/', 'out' => '/lessico/',
+            'blurb' => 'Il plurale, a e an, this e that, i possessivi e il genitivo sassone, i pronomi personali, complemento, possessivi e riflessivi, some, any, much e many.'),
+        'adjectives-and-adverbs' => array('name' => 'Aggettivi e avverbi', 'in' => '/(comparativi|avverbi)/', 'out' => '/^$/',
+            'blurb' => 'Comparativi e superlativi, than e as … as, gli avverbi di modo e gli avverbi di frequenza come always e never.'),
+        'modals-and-conditionals' => array('name' => 'Verbi modali e periodo ipotetico', 'in' => '/(^can-|-can$|modali|periodo-ipotetico|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can e can’t, must, have to e mustn’t, i modali al passato, il periodo ipotetico di primo, secondo, terzo tipo e misto, I wish, if only e It’s time.'),
+        'sentence-structure' => array('name' => 'Domande, preposizioni e struttura della frase', 'in' => '/(interrogative|preposizioni|relative|participi|passivo|discorso|gerundio|question-tags|connettivi|errori|inversione|scisse|sintassi|verbi-introduttivi)/', 'out' => '/^$/',
+            'blurb' => 'Le parole interrogative, le preposizioni, le frasi relative, il passivo, il discorso indiretto, gerundio o infinito, le question tags, i participi, i connettivi, l’inversione, le frasi scisse e gli errori tipici.'),
+        'vocabulary' => array('name' => 'Lessico', 'in' => '/(lessico|numeri|(^|-)ore(-|$)|colori|animali|famiglia|cibo|tempo-e-le|materiale|la-casa|tempo-libero|citta|acquisti|phrasal|formazione|collocazioni|falsi-amici)/', 'out' => '/(capire|comprensione|leggere|dialoghi|mediazione)/',
+            'blurb' => 'I numeri, le ore e le date, i colori, gli animali, la famiglia, la scuola, il cibo, la casa, il tempo libero, la città, i viaggi, i media e l’ambiente, e poi phrasal verbs, formazione delle parole, collocazioni e falsi amici.'),
+        'reading' => array('name' => 'Comprensione scritta', 'in' => '/(capire|comprensione|leggere|testi-complessi)/', 'out' => '/^$/',
+            'blurb' => 'Leggere testi brevi (presentazioni, giornate, e-mail, annunci), poi racconti, articoli e testi argomentativi di livello B1 e B2, e rispondere alle domande.'),
+        'communication' => array('name' => 'Dialoghi e mediazione', 'in' => '/(dialoghi|mediazione|salutare|lettere)/', 'out' => '/^$/',
+            'blurb' => 'Salutare e presentarsi, chiedere con gentilezza, fare acquisti, ordinare, chiedere la strada, telefonare, scrivere un’e-mail formale e dire le cose in modo corretto in inglese.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
     if ($subject === 'english') return array();
