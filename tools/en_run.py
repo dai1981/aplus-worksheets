@@ -28,6 +28,10 @@ def main():
         import en_it_units
         mod = importlib.import_module("en_it_" + grade.replace("-", "_"))
         en_it_units.build(grade, mod.UNITS, only or None)
+    elif cc == "cn":
+        import en_cn_units
+        mod = importlib.import_module("en_cn_" + grade.replace("-", "_"))
+        en_cn_units.build(grade, mod.UNITS, only or None)
     else:
         raise SystemExit("unknown country " + cc)
 

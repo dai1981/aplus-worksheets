@@ -1206,7 +1206,29 @@ function topic_defs_english_it() {
     );
 }
 
+function topic_defs_english_cn() {
+    return array(
+        'tenses' => array('name' => '时态', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be 动词和 have got，一般现在时和现在进行时，一般过去时和过去进行时，现在完成时，过去完成时，将来时 will 和 be going to。'),
+        'nouns-and-pronouns' => array('name' => '名词、冠词和代词', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => '名词复数，a 和 an，this 和 that，物主代词和名词所有格，人称代词、宾格代词、名词性物主代词和反身代词，some、any、much 和 many。'),
+        'adjectives-and-adverbs' => array('name' => '形容词和副词', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => '形容词的比较级和最高级，than 和 as … as，方式副词和 always、never 等频度副词。'),
+        'modals-and-conditionals' => array('name' => '情态动词和条件句', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can 和 can’t，must、have to 和 mustn’t，情态动词完成式，第一、二、三类条件句和混合条件句，I wish、if only 和 It’s time。'),
+        'sentence-structure' => array('name' => '句子结构', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => '疑问词，介词，定语从句，被动语态，间接引语，动名词和不定式，反意疑问句，分词，连接词，倒装句，强调句和常见错误。'),
+        'vocabulary' => array('name' => '词汇', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => '数字、时间和日期，颜色、动物、家庭、学校、食物、家居、业余活动、城市、旅行、媒体和环境，还有短语动词、构词法、固定搭配和易混词。'),
+        'reading' => array('name' => '阅读理解', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => '从人物介绍、日常生活、邮件和通知，到故事、说明文、议论文和较难的语篇：读短文，回答问题。'),
+        'communication' => array('name' => '交际与书面表达', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => '打招呼和自我介绍，礼貌地请求，购物和点餐，问路，打电话和邀请，正式书信和电子邮件，以及高考书面表达。'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();

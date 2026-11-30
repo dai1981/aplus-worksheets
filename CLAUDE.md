@@ -2881,6 +2881,13 @@ standard_code は「Indicazioni nazionali · Inglese, scuola primaria · Grammat
 生成：`python3 tools/en_run.py it classe-quinta [numero|slug …]`、学年を足したら `python3 tools/en_it_catalog.py`。トピックは topics.php の `topic_defs_english_it()`（キーは de と同じ）
 IT / Inglese は classe prima〜quinta liceo（109 単元）まで完了
 
+CN / 英语（义务教育英语课程标准（2022年版）：三年级〜九年级、普通高中英语课程标准（2017年版2020年修订）：高一〜高三）— country `cn`、subject `english`（name「英语」、sort 3）、grade `grade-3`〜`grade-12`（三年级〜高三）。
+言語パック `tools/en_cn.py`（T を简体中文に、引号は“ ”。CN（単語の訳）・THEME・FALSE_FRIENDS は中国語には同源語がないので「易混词」（borrow/lend、watch/see、quiet/quite、advice/advise など。行どうしで語や訳が重ならないようにする）・PHRASAL_L1・ERR（中国の生徒のよくある間違い：although … but、because … so、open the light、I very like、there have、eat medicine、he/she の混同など。T に err_ キー）・SIT・DIA_FIX（China））。
+単元は `tools/en_cn_grade_N.py` の UNITS、`tools/en_cn_units.py`（seed は 127000 + 100 × 学年 + 番号、lesson は cn_common.lesson（怎么想 → 例题 → 常见错误）、SWAP で Germany → China、Bonn → Hangzhou、q・e の「： 」などの後の空白を消す）。ref の対応：三年级 = DE Klasse 3、四年级 = Klasse 3〜4、五年级 = Klasse 4、六年级 = Klasse 4〜5、七年级 = 5、八年级 = 6、九年级 = 7＋Klasse 8 の passiv、高一 = 8〜9（falsche-freunde は confusing-words（易混词））、高二 = 10〜11、高三 = 12〜13。slug は英語。
+standard_code は「义务教育英语课程标准 · 三级（7～9年级） · 语法知识」「普通高中英语课程标准 · 选择性必修课程 · 词汇知识」（domain は 语法知识／词汇知识／阅读理解／交际与表达）、seo_title は「现在完成时｜九年级英语练习题（附答案）」。
+生成：`python3 tools/en_run.py cn grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_cn_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_cn()`（キーは de と同じ）、core.php の subject_standard()・grade_standard() に cn/english
+CN / 英语 は三年级〜高三（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
