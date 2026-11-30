@@ -52,6 +52,10 @@ def main():
         import en_ko_units
         mod = importlib.import_module("en_ko_" + grade.replace("-", "_"))
         en_ko_units.build(grade, mod.UNITS, only or None)
+    elif cc == "mx":
+        import en_mx_units
+        mod = importlib.import_module("en_mx_" + grade.replace("-", "_"))
+        en_mx_units.build(grade, mod.UNITS, only or None)
     else:
         raise SystemExit("unknown country " + cc)
 

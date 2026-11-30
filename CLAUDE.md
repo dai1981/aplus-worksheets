@@ -2924,6 +2924,13 @@ kelas 12 は TKA（Bahasa Inggris は SMA の必須科目）と UTBK-SNBT（Lite
 生成：`python3 tools/en_run.py id kelas-9 [番号|slug …]`、学年を足したら `python3 tools/en_id_catalog.py`。トピックは topics.php の `topic_defs_english_id()`、core.php の subject_standard()・grade_standard() に id/english
 ID / Bahasa Inggris は Kelas 3〜Kelas 12（109 単元）まで完了
 
+MX / Inglés（Nueva Escuela Mexicana: Programa sintético 2024, campo formativo Lenguajes (inglés)：primaria 3.º–4.º = Fase 4、5.º–6.º = Fase 5、secundaria = Fase 6。bachillerato は MCCEMS（inglés））— country `mx`、subject `english`（name「Inglés」、sort 3）、grade `3-primaria`〜`6-primaria`・`1-secundaria`〜`3-secundaria`・`1-bachillerato`〜`3-bachillerato`（name「1.er año de bachillerato」、sort 10〜12、unit.php で 15〜18 歳）。
+言語パック `tools/en_mx.py`（T をメキシコのスペイン語に、tú で話しかける。引用符は “ ”。MX（単語の訳：playera・chamarra・recámara・alberca・camión・celular・jitomate）・THEME・FALSE_FRIENDS（actually/actualmente、library/librería、embarrassed/embarazada、carpet/carpeta、exit/éxito、realize/realizar、molest/molestar …）・PHRASAL_L1・ERR（en_it と同じキー：I have 15 years、I am agree、depends of、explain me、informations、married with …）・SIT・DIA_FIX（Mexico）、時計は「reloj de manecillas」）。
+単元は `tools/en_mx_<grade>.py`（grade の - は _。slug・ref は中国・インドネシアの英語と同じ：3-primaria = grade-3 … 3-bachillerato = grade-12）、`tools/en_mx_units.py`（seed は 134000 + 100 × n + 番号、n は 3-primaria 3 … 3-bachillerato 12、lesson は es_common.lesson（Cómo se hace → Ejemplo → Errores frecuentes）、SWAP で Germany → Mexico、Bonn → Guadalajara）。
+standard_code は「Programa sintético, Lenguajes (inglés) · Fase 6 · Gramática」「MCCEMS · Inglés, bachillerato · Vocabulario」（domain は Gramática／Vocabulario／Comprensión lectora／Comunicación y escritura）、standard_url は mx_common.STD_URL（Fase ごと）と MCCEMS の Progresiones PDF、seo_title は「Present perfect – Inglés 3.er grado de secundaria: ejercicios con respuestas」。
+生成：`python3 tools/en_run.py mx 1-secundaria [número|slug …]`、学年を足したら `python3 tools/en_mx_catalog.py`。トピックは topics.php の `topic_defs_english_mx()`、core.php の subject_standard()・grade_standard() に mx/english
+MX / Inglés は 3.er grado de primaria〜3.er año de bachillerato（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

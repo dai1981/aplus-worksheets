@@ -231,6 +231,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif (preg_match('/^(\d)-primaria$/', $grade['slug'], $gm) && $country['code'] === 'mx') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // México: 3.er grado de primaria = age 8-9
     $lr['educationalLevel'] = array($grade['name'], 'Educación primaria');
+} elseif (preg_match('/^(\d)-bachillerato$/', $grade['slug'], $gm) && $country['code'] === 'mx') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 14) . '-' . ((int)$gm[1] + 15);   // México: 1.er año de bachillerato = age 15-16
+    $lr['educationalLevel'] = array($grade['name'], 'Educación media superior (bachillerato)');
 } elseif (preg_match('/^(\d)-secundaria$/', $grade['slug'], $gm) && $country['code'] === 'mx') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 11) . '-' . ((int)$gm[1] + 12);   // México: 1.er grado de secundaria = age 12-13
     $lr['educationalLevel'] = array($grade['name'], 'Educación secundaria');
