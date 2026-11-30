@@ -1227,7 +1227,29 @@ function topic_defs_english_cn() {
     );
 }
 
+function topic_defs_english_kr() {
+    return array(
+        'tenses' => array('name' => '시제', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be동사와 have got, 현재시제와 현재진행형, 과거시제와 과거진행형, 현재완료, 과거완료, 미래 표현 will과 be going to.'),
+        'nouns-and-pronouns' => array('name' => '명사, 관사, 대명사', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => '명사의 복수형, a와 an, this와 that, 소유격과 명사의 소유격, 인칭대명사, 목적격, 소유대명사, 재귀대명사, some, any, much, many.'),
+        'adjectives-and-adverbs' => array('name' => '형용사와 부사', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => '형용사의 비교급과 최상급, than과 as … as, 방법의 부사, always와 never 같은 빈도부사.'),
+        'modals-and-conditionals' => array('name' => '조동사와 조건문', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can과 can’t, must, have to, mustn’t, 조동사 + have + 과거분사, 1형·2형·3형 조건문과 혼합 조건문, I wish, if only, It’s time.'),
+        'sentence-structure' => array('name' => '문장 구조', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => '의문사, 전치사, 관계사절, 수동태, 간접화법, 동명사와 to부정사, 부가의문문, 분사, 연결어, 도치, 강조 구문, 자주 하는 실수.'),
+        'vocabulary' => array('name' => '어휘', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => '수, 시각, 날짜, 색깔, 동물, 가족, 학교, 음식, 집, 여가, 도시, 여행, 미디어, 환경, 그리고 구동사, 단어 만들기, 연어, 콩글리시.'),
+        'reading' => array('name' => '읽기', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => '인물 소개, 하루 일과, 이메일, 안내문부터 이야기, 설명하는 글, 논설문, 어려운 글까지: 글을 읽고 물음에 답해요.'),
+        'communication' => array('name' => '의사소통과 글쓰기', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => '인사와 자기소개, 공손한 부탁, 쇼핑과 주문, 길 묻기, 전화와 초대, 격식 있는 편지와 이메일, 영어 글쓰기.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();

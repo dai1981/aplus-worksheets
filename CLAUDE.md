@@ -2888,6 +2888,12 @@ standard_code は「义务教育英语课程标准 · 三级（7～9年级） ·
 生成：`python3 tools/en_run.py cn grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_cn_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_cn()`（キーは de と同じ）、core.php の subject_standard()・grade_standard() に cn/english
 CN / 英语 は三年级〜高三（109 単元）まで完了
 
+KR / 영어（2022 개정 영어과 교육과정：초등학교 3~6학년, 중학교, 고등학교는 공통영어1·2（grade-10）・영어Ⅰ·Ⅱ（grade-11）・영어 독해와 작문（grade-12））— country `kr`、subject `english`（name「영어」、sort 3）、grade `grade-3`〜`grade-12`（고등학교 N학년）。
+言語パック `tools/en_ko.py`（T を韓国語に。**{w}・{form} などの直後に助詞を付けない**（“{w}”의、矢印、コロンで書く）。KO（単語の訳）・THEME・FALSE_FRIENDS はコングリッシュ（노트북 → laptop／notebook = 공책、커닝、콘센트、헬스장、파이팅、점퍼、미팅、borrow/lend など 34 行）・ERR（韓国の生徒の間違い：I’m boring／bored、contact to、enter into、go to home、go to shopping、resemble with、関詞の脱落、eat medicine。T に err_bored などのキー）・SIT（mobile の誤答に handphone）・DIA_FIX（Korea））。
+単元は `tools/en_ko_grade_N.py`（cn と同じ slug・ref、韓国語の文）、`tools/en_ko_units.py`（seed は 128000 + 100 × 学年 + 番号、lesson は kr_common.lesson、SWAP で Germany → Korea、Bonn → Busan、seo_title「현재완료 | 중학교 3학년 영어 학습지 (정답 포함)」、standard_code「2022 개정 영어과 교육과정 · 중학교 1~3학년군 · 언어 형식」、standard_url は NCIC）。grade-10 の confusing-words は「콩글리시와 헷갈리는 말」。
+生成：`python3 tools/en_run.py kr grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_ko_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_kr()`、core.php の subject_standard()・grade_standard() に kr/english
+KR / 영어 は초등 3학년〜고등학교 3학년（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
