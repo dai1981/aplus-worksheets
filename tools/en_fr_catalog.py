@@ -4,7 +4,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "content", "catalog.json")
 SUBJ = {"country": "fr", "slug": "english", "name": "Anglais",
-        "intro": "Fiches d’anglais corrigées du CE1 à la terminale : pour chaque notion, une leçon courte en français, 100 exercices de grammaire, de vocabulaire, de compréhension de l’écrit et de dialogues avec correction immédiate, et une fiche à imprimer (A4). Conformes aux programmes de langues vivantes de l’Éducation nationale.",
+        "intro": "Leçon courte, 100 exercices corrigés et fiche à imprimer, du CE1 à la terminale.\nFiches d’anglais corrigées du CE1 à la terminale : pour chaque notion, une leçon courte en français, 100 exercices de grammaire, de vocabulaire, de compréhension de l’écrit et de dialogues avec correction immédiate, et une fiche à imprimer (A4). Conformes aux programmes de langues vivantes de l’Éducation nationale.",
         "sort": 3}
 G = [("ce1", "CE1", 2, "Anglais CE1 : les premiers mots et les premières phrases – saluer, se présenter, compter jusqu’à 20, les couleurs, les vêtements, les animaux, la famille et le corps. Avec des images et des exercices très courts."),
      ("ce2", "CE2", 3, "Anglais CE2 : le matériel scolaire, la nourriture, la météo et les saisons, les nombres jusqu’à 100 et l’heure. Des exercices courts pour consolider le vocabulaire."),

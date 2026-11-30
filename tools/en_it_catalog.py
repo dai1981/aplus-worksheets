@@ -4,7 +4,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "content", "catalog.json")
 SUBJ = {"country": "it", "slug": "english", "name": "Inglese",
-        "intro": "Schede di inglese con le soluzioni, dalla classe prima della primaria alla quinta del liceo: per ogni argomento una lezione breve in italiano, 100 esercizi di grammatica, lessico, comprensione scritta e dialoghi corretti subito, e una scheda da stampare (A4). Secondo le Indicazioni nazionali per il curricolo e per i licei.",
+        "intro": "Lezione breve, 100 esercizi corretti subito e scheda da stampare, dalla primaria al liceo.\nSchede di inglese con le soluzioni, dalla classe prima della primaria alla quinta del liceo: per ogni argomento una lezione breve in italiano, 100 esercizi di grammatica, lessico, comprensione scritta e dialoghi corretti subito, e una scheda da stampare (A4). Secondo le Indicazioni nazionali per il curricolo e per i licei.",
         "sort": 3}
 G = [("classe-prima", "Classe prima", 1, "Inglese classe prima: le prime parole e le prime frasi – salutare, presentarsi, i numeri fino a 20, i colori, i vestiti, gli animali, la famiglia e il corpo. Con immagini ed esercizi brevissimi."),
      ("classe-seconda", "Classe seconda", 2, "Inglese classe seconda: il materiale scolastico e le materie, il cibo, il tempo e le stagioni, i numeri fino a 100 e le ore. Esercizi brevi per fissare il lessico."),

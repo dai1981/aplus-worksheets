@@ -11,20 +11,21 @@ $base = $seg[0] . '/' . $seg[1] . '/';
 require_once __DIR__ . '/../inc/topics.php';
 $topics = topics_for($seg[0], $seg[1]);
 $tdefs = topic_defs($seg[0], $seg[1]);
+$ip = explode("\n", $subject['intro'], 2);   // 1行目は上に短く、2行目以降（詳しい説明）はページの後半に
 $crumbs = array(array(T('worksheets'), ''), array($country['name'], $seg[0] . '/'),
                 array($subject['name'], $base));
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
     'title' => fr_elide(sprintf(T('subj_title'), $subject['name'], T('by_grade'), $country['standard'])) . ' | ' . SITE_NAME,
-    'desc' => $subject['intro'],
+    'desc' => str_replace("\n", ' ', $subject['intro']),
     'canonical' => $base,
 ));
 site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <h1><?= h(fr_elide(sprintf(T('subj_h1'), $subject['name']))) ?></h1>
-<div class="sx-hero"><p><?= h($subject['intro']) ?></p></div>
+<div class="sx-hero"><p><?= h($ip[0]) ?></p></div>
 <h2><?= h(T('pick_grade')) ?></h2>
 <ul class="sx-grades">
 <?php foreach ($grades as $g): ?>
@@ -38,6 +39,9 @@ site_header($crumbs);
   <li><a href="<?= url($base . 'topics/' . $tk . '/') ?>"><?= h(topic_name($tdefs[$tk], $seg[0])) ?><span class="n"><?= count($tu) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
+<?php endif; ?>
+<?php if (isset($ip[1]) && trim($ip[1]) !== ''): ?>
+<p class="sx-about"><?= h(trim($ip[1])) ?></p>
 <?php endif; ?>
 </main>
 <?php

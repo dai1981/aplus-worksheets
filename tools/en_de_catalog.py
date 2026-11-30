@@ -4,7 +4,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "content", "catalog.json")
 SUBJ = {"country": "de", "slug": "english", "name": "Englisch",
-        "intro": "Englisch-Arbeitsblätter für die Grundschule (Klasse 3–4) und die weiterführende Schule bis zum Abitur (Klasse 5–13) mit Lösungen: zu jedem Thema eine kurze Erklärung auf Deutsch, 100 Übungsaufgaben zu Grammatik, Wortschatz, Leseverstehen und Alltagsgesprächen mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den KMK-Bildungsstandards für den Mittleren Schulabschluss und die Allgemeine Hochschulreife.",
+        "intro": "Kurze Erklärung, 100 Aufgaben mit sofortiger Korrektur und Arbeitsblatt zum Drucken, Klasse 3 bis 13.\nEnglisch-Arbeitsblätter für die Grundschule (Klasse 3–4) und die weiterführende Schule bis zum Abitur (Klasse 5–13) mit Lösungen: zu jedem Thema eine kurze Erklärung auf Deutsch, 100 Übungsaufgaben zu Grammatik, Wortschatz, Leseverstehen und Alltagsgesprächen mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den KMK-Bildungsstandards für den Mittleren Schulabschluss und die Allgemeine Hochschulreife.",
         "sort": 3}
 INTRO = {
     3: "Englisch Klasse 3: die ersten Wörter und Sätze – sich vorstellen, Zahlen, Farben, Tiere, Familie, Essen und Kleidung. Mit Bildern und sehr kurzen Aufgaben.",
