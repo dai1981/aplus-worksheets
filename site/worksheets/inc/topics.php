@@ -1435,7 +1435,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'br') return topic_defs_english_br();
     if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
-    if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
+    if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'english' && $country === 'de') return topic_defs_english_de();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'english') return array();

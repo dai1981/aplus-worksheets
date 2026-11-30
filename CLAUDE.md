@@ -2966,6 +2966,12 @@ standard_code は「Lehrplan 21 Englisch · FS1E.5 Sprache(n) im Fokus: Grammati
 生成：`python3 tools/en_run.py ch klasse-7 [Nummer|slug …]`、学年を足したら `python3 tools/en_ch_catalog.py`。トピックは topic_defs_english_de を共用、core.php の subject_standard()・grade_standard() に ch/english
 CH / Englisch は 3. Klasse〜Gymnasium 4. Klasse（109 単元）まで完了
 
+BE-FR / Anglais（Fédération Wallonie-Bruxelles：référentiel de langues modernes du tronc commun（P3–S3、refLM）、compétences terminales en langues modernes（S4–S6））— country `be-fr`、subject `english`（name「Anglais」、sort 3）、grade `p3`〜`p6`・`s1`〜`s6`（LM1 は P3 から）。
+France の英語の単元（en_fr_<grade>.py、言語パック en_fr.P）を `tools/en_befr_units.py` がそのまま使う（p3 = ce2 … s3 = 3e、s4〜s6 = seconde〜terminale。CE1 は使わない）。文は be_common._fr_node（septante、dîner/souper、CE1D・CESS、ベルギーの都市）、英文は SWAP（France → Belgium）。FR_VILLES の Nice は外す（Nice to meet you）、英文の Bruxelles は Brussels に。S3 では CE1D を「les examens」に。
+seed は 141000 + 100 × n + 番号（n は p3 3 … s6 12、足りないときは +7）。standard_code は「Référentiel de langues modernes (tronc commun) · Grammaire」「Compétences terminales · Langues modernes (anglais) · Lexique」、standard_url は ifpc の refLM.pdf と gallilex 23977_001.pdf。
+生成：`python3 tools/en_run.py be-fr s2 [numéro|slug …]`、学年を足したら `python3 tools/en_befr_catalog.py`。トピックは topic_defs_english_fr を共用、core.php の subject_standard()・grade_standard() に be-fr/english
+BE-FR / Anglais は 3e primaire〜6e secondaire（97 単元）まで完了。BE-VL（Vlaanderen）の Engels は secundair から。オランダ語の言語パック en_nl.py がまだない（作れば NL の英語にも使える）
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
