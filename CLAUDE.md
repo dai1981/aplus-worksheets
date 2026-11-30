@@ -2908,6 +2908,14 @@ lớp 9 は thi vào lớp 10、lớp 12 は thi tốt nghiệp THPT（trắc ng
 生成：`python3 tools/en_run.py vn lop-9 [番号|slug …]`、学年を足したら `python3 tools/en_vi_catalog.py`。トピックは topics.php の `topic_defs_english_vn()`、core.php の subject_standard()・grade_standard() に vn/english
 VN / Tiếng Anh は lớp 3〜lớp 12（109 単元）まで完了
 
+TH / ภาษาอังกฤษ（หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 ฉบับปรับปรุง พ.ศ. 2560 กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ）— country `th`、subject `english`（name「ภาษาอังกฤษ」、sort 3）、grade `prathom-3`〜`prathom-6`・`matthayom-1`〜`matthayom-6`（ป.1–2 はなし）。
+言語パック `tools/en_th.py`（T をタイ語に。TH（単語の訳）・THEME・FALSE_FRIENDS（borrow/lend などの คำที่มักสับสน）・PHRASAL_L1。ERR・SIT の英語の文は en_cn と同じ（แม้ว่า…แต่、เพราะ…จึง、เปิดไฟ、ชอบมาก、กินยา は中国語話者と同じ間違い。Beijing → Bangkok））。
+単元は `tools/en_th_<grade>.py`（slug・ref は中国の英語と同じ：ป.3 = grade-3 … ม.6 = grade-12、文はタイ語）、`tools/en_th_units.py`（seed は 132000 + 100 × 学年（ป.N = N、ม.N = 6 + N）+ 番号、lesson は th_common.lesson（วิธีคิด → ตัวอย่าง → ข้อผิดพลาดที่พบบ่อย）、SWAP で Germany → Thailand、Bonn → Chiang Mai）。
+standard_code は「หลักสูตรแกนกลางฯ ภาษาต่างประเทศ (ภาษาอังกฤษ) · ช่วงชั้น ม.1–3 · ไวยากรณ์」（domain は ไวยากรณ์／คำศัพท์／การอ่าน／การสื่อสารและการเขียน）、standard_url は academic.obec.go.th、seo_title は「Present perfect ภาษาอังกฤษ ม.3 – แบบฝึกหัดพร้อมเฉลย」。
+ม.3 は O-NET・สอบเข้า ม.4、ม.6 は TCAS の TGAT・A-Level（選択式、作文なし）。タイ語の文に二重の空白を書かない（区切りは「; 」）。
+生成：`python3 tools/en_run.py th matthayom-3 [番号|slug …]`、学年を足したら `python3 tools/en_th_catalog.py`。トピックは topics.php の `topic_defs_english_th()`、core.php の subject_standard()・grade_standard() に th/english
+TH / ภาษาอังกฤษ は ป.3〜ม.6（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

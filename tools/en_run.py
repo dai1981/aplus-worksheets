@@ -32,6 +32,10 @@ def main():
         import en_cn_units
         mod = importlib.import_module("en_cn_" + grade.replace("-", "_"))
         en_cn_units.build(grade, mod.UNITS, only or None)
+    elif cc == "th":
+        import en_th_units
+        mod = importlib.import_module("en_th_" + grade.replace("-", "_"))
+        en_th_units.build(grade, mod.UNITS, only or None)
     elif cc == "vn":
         import en_vi_units
         mod = importlib.import_module("en_vi_" + grade.replace("-", "_"))

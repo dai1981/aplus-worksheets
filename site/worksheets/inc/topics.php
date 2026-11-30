@@ -1248,6 +1248,27 @@ function topic_defs_english_vn() {
     );
 }
 
+function topic_defs_english_th() {
+    return array(
+        'tenses' => array('name' => 'Tense', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be และ have got, present simple และ present continuous, past simple และ past continuous, present perfect, past perfect และอนาคตด้วย will และ be going to'),
+        'nouns-and-pronouns' => array('name' => 'คำนาม article และสรรพนาม', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => 'คำนามพหูพจน์, a และ an, this และ that, คำแสดงความเป็นเจ้าของและ ’s, สรรพนามบุรุษ สรรพนามกรรม สรรพนามแสดงความเป็นเจ้าของ และสรรพนามสะท้อน, some, any, much และ many'),
+        'adjectives-and-adverbs' => array('name' => 'คุณศัพท์และกริยาวิเศษณ์', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => 'ขั้นกว่าและขั้นสุด, than และ as … as, กริยาวิเศษณ์บอกลักษณะ และคำบอกความถี่ เช่น always, never'),
+        'modals-and-conditionals' => array('name' => 'Modal verb และ if-clause', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can และ can’t, must, have to และ mustn’t, modal + have V3, if-clause แบบที่ 1, 2, 3 และ mixed, I wish, if only และ It’s time'),
+        'sentence-structure' => array('name' => 'โครงสร้างประโยค', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => 'คำแสดงคำถาม คำบุพบท relative clause, passive voice, reported speech, V-ing และ to V, question tag, participle, คำเชื่อม, inversion, cleft sentence และข้อผิดพลาดที่พบบ่อย'),
+        'vocabulary' => array('name' => 'คำศัพท์', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => 'ตัวเลข เวลาและวันที่ สี สัตว์ ครอบครัว โรงเรียน อาหาร บ้าน ยามว่าง เมือง การเดินทาง สื่อ และสิ่งแวดล้อม รวมถึง phrasal verb การสร้างคำ collocation และคำที่มักสับสน'),
+        'reading' => array('name' => 'การอ่าน', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => 'ตั้งแต่บัตรข้อมูลบุคคล กิจวัตรประจำวัน อีเมล และประกาศ ไปจนถึงเรื่องเล่า ข้อความให้ข้อมูล บทแสดงความคิดเห็น และข้อความที่ยาก: อ่านแล้วตอบคำถาม'),
+        'communication' => array('name' => 'การสื่อสารและการเขียน', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => 'การทักทายและแนะนำตัว การขออย่างสุภาพ การซื้อของและสั่งอาหาร การถามทาง การโทรศัพท์และการเชิญ จดหมายและอีเมลทางการ และการเขียนเพื่อเตรียมสอบ TGAT และ A-Level'),
+    );
+}
+
 function topic_defs_english_tw() {
     return array(
         'tenses' => array('name' => '時態', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1295,6 +1316,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
     if ($subject === 'english' && $country === 'vn') return topic_defs_english_vn();
+    if ($subject === 'english' && $country === 'th') return topic_defs_english_th();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
