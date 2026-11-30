@@ -64,6 +64,9 @@ def main():
         import en_es_units
         mod = importlib.import_module("en_es_" + grade.replace("-", "_"))
         en_es_units.build(grade, mod.UNITS, only or None)
+    elif cc == "ch":
+        import en_ch_units
+        en_ch_units.build(grade, only or None)
     elif cc == "ar":
         import en_ar_units
         en_ar_units.build(grade, only or None)

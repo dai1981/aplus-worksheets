@@ -2959,6 +2959,13 @@ standard_code は「NAP Lenguas Extranjeras (inglés) · ciclo básico de la sec
 生成：`python3 tools/en_run.py ar 1-ano [número|slug …]`、学年を足したら `python3 tools/en_ar_catalog.py`。トピックは topics.php の `topic_defs_english_ar()`（es を voseo に）、core.php の subject_standard()・grade_standard() に ar/english
 AR / Inglés は 3.er grado〜6.º año（109 単元）まで完了
 
+CH / Englisch（Lehrplan 21, Englisch als erste Fremdsprache ab der 3. Klasse (FS1E)；Gymnasium は Rahmenlehrplan Gymnasiale Maturitätsschulen, EDK 2024）— country `ch`、subject `english`（name「Englisch」、sort 3）、grade `klasse-3`〜`klasse-9`・`gymnasium-1`〜`gymnasium-4`。
+Deutschland の英語の単元（en_de_kN の UNITS、言語パック en_de.P）を `tools/en_ch_units.py` がそのまま使う（klasse-3〜9 = DE Klasse 3〜9、gymnasium-1〜4 = DE Klasse 10〜13）。chx() でスイス式に（ss、«…»、Abitur → Matura、Oberstufe → Gymnasium、Grundschule → Primarschule、das Tram、Velo、Klasse N → N. Klasse）、英文は SWAP（Germany → Switzerland、Bonn → Bern、cars → watches）。
+seed は 139000 + 100 × n + 番号（n は klasse-N が N、gymnasium-N が 9 + N。問題が足りないときは +7 ずつ）。LEAKS（ß・Deutschland・Abitur・Oberstufe・Germany・„ など）が残ると止まる。
+standard_code は「Lehrplan 21 Englisch · FS1E.5 Sprache(n) im Fokus: Grammatik」「RLP Englisch (Gymnasiale Maturitätsschulen) · Wortschatz」、seo_title は「Present Perfect – Englisch 7. Klasse: Arbeitsblätter mit Lösungen」。
+生成：`python3 tools/en_run.py ch klasse-7 [Nummer|slug …]`、学年を足したら `python3 tools/en_ch_catalog.py`。トピックは topic_defs_english_de を共用、core.php の subject_standard()・grade_standard() に ch/english
+CH / Englisch は 3. Klasse〜Gymnasium 4. Klasse（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
