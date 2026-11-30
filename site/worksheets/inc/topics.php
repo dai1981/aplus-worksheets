@@ -1311,6 +1311,12 @@ function topic_defs_english_mx() {
     );
 }
 
+function topic_defs_english_ar() {
+    $d = topic_defs_english_es();
+    foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace(array('lee y contesta', 'escuela', 'redacción', 'redacciones'), array('leé y contestá', 'escuela', 'escritura', 'textos'), $v['blurb']);
+    return $d;
+}
+
 function topic_defs_english_es() {
     return array(
         'tenses' => array('name' => 'Tiempos verbales', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1425,6 +1431,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'id') return topic_defs_english_id();
     if ($subject === 'english' && $country === 'mx') return topic_defs_english_mx();
     if ($subject === 'english' && $country === 'es') return topic_defs_english_es();
+    if ($subject === 'english' && $country === 'ar') return topic_defs_english_ar();
     if ($subject === 'english' && $country === 'br') return topic_defs_english_br();
     if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();

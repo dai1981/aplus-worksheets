@@ -2952,6 +2952,13 @@ standard_code は「LOMLOE ESO · Lengua Extranjera (Inglés) · Gramática」�
 生成：`python3 tools/en_run.py es 1-eso [número|slug …]`、学年を足したら `python3 tools/en_es_catalog.py`。トピックは topics.php の `topic_defs_english_es()`、core.php の subject_standard()・grade_standard() に es/english
 ES / Inglés は 3.º de Primaria〜2.º de Bachillerato（109 単元）まで完了。アルゼンチン（ar/english）は ar_run.py と同じやり方で en_es から作れる
 
+AR / Inglés（NAP de Lenguas Extranjeras, Res. CFE 181/12：primaria 3.er〜6.º grado・secundaria 1.er〜6.º año）— country `ar`、subject `english`（name「Inglés」、sort 3）、grade `3-grado`〜`6-grado`・`1-ano`〜`6-ano`。
+España の英語の単元（en_es_<grade>.py）を `tools/en_ar_units.py` がそのまま使う（3〜6-grado = es 3〜6-primaria、1〜4-ano = es 1〜4-eso、5・6-ano = es 1・2-bachillerato）。文は ar_common.apply で voseo・語・学年名に、英文の地名は EN（Valencia → Córdoba、Mallorca → Bariloche、paella → empanadas など）、PAU → exámenes de ingreso。
+言語パック `tools/en_ar.py`（en_es の T・ES をアルゼンチン式に：birome, cartuchera, remera, campera, pileta, colectivo, subte, celular, heladera, placard…）。seed は 138000 + 100 × n + 番号（n は 3-grado 3 … 6-ano 12）。ar_common.leaks が残ると止まる（言語名の español・castellano は可）。
+standard_code は「NAP Lenguas Extranjeras (inglés) · ciclo básico de la secundaria · Gramática」、standard_url は educ.ar の NAP Lenguas Extranjeras、seo_title は「Present perfect – Inglés 3.er año: fichas con respuestas」。
+生成：`python3 tools/en_run.py ar 1-ano [número|slug …]`、学年を足したら `python3 tools/en_ar_catalog.py`。トピックは topics.php の `topic_defs_english_ar()`（es を voseo に）、core.php の subject_standard()・grade_standard() に ar/english
+AR / Inglés は 3.er grado〜6.º año（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
