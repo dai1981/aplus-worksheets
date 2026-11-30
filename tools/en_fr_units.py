@@ -21,8 +21,8 @@ import en_fr
 from en_de_units import bank  # noqa: F401
 
 UPDATED = "2026-11-30"
-N = {"ce1": 2, "ce2": 3, "cm1": 4, "cm2": 5, "6e": 6, "5e": 7, "4e": 8, "3e": 9, "seconde": 10, "premiere": 11}
-LAB = {"ce1": "CE1", "ce2": "CE2", "cm1": "CM1", "cm2": "CM2", "6e": "6e", "5e": "5e", "4e": "4e", "3e": "3e", "seconde": "seconde", "premiere": "première"}
+N = {"ce1": 2, "ce2": 3, "cm1": 4, "cm2": 5, "6e": 6, "5e": 7, "4e": 8, "3e": 9, "seconde": 10, "premiere": 11, "terminale": 12}
+LAB = {"ce1": "CE1", "ce2": "CE2", "cm1": "CM1", "cm2": "CM2", "6e": "6e", "5e": "5e", "4e": "4e", "3e": "3e", "seconde": "seconde", "premiere": "première", "terminale": "terminale"}
 DOM = {"G": "Grammaire", "W": "Lexique", "L": "Compréhension de l’écrit", "K": "Interaction et médiation"}
 STD_URL_EL = "https://www.education.gouv.fr/bo/2026/Hebdo12/MENE2602911A"
 STD_URL = "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A"

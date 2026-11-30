@@ -158,7 +158,7 @@ class Read:
 
     # ------------------------------------------------------------ 5. texts written by hand (Klasse 7–10)
     def passages(self, level):
-        """bank of passages; level 7, 8, 9, 10"""
+        """bank of passages; level 7–11"""
         import en_texts
         rows = [r for r in en_texts.PASSAGES if r[0] <= level <= r[1]]
         items = []

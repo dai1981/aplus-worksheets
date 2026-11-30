@@ -424,6 +424,62 @@ T.update({
     "err_when_as": "Für einen Zeitraum in der Vergangenheit („als“) steht when: {s}",
 })
 
+T.update({
+    "adv_choose": "Welcher Satz ist richtig?",
+    "rv_q": "Gib mit dem passenden Berichtsverb wieder: {d}",
+    "pr_q": "Forme ins Passiv mit Berichtsverb um: {d}",
+    "inv": "Steht ein verneinendes oder einschränkendes Wort (never, rarely, little, at no time, under no circumstances …) am Satzanfang, folgt die Wortstellung einer Frage (Hilfsverb vor dem Subjekt): {s}",
+    "inv_only": "Nach Only then / Only when / Only by / Not until am Satzanfang steht im Hauptsatz die Wortstellung einer Frage: {s}",
+    "inv_notonly": "Not only am Satzanfang: Hilfsverb vor das Subjekt, danach but … also: {s}",
+    "inv_nosooner": "No sooner … than / Hardly … when / Scarcely … when + Past Perfect mit Umstellung (kaum … als): {s}",
+    "inv_so": "So + Adjektiv am Satzanfang: Verb vor das Subjekt, danach that: {s}",
+    "inv_cond": "Gehobener Bedingungssatz ohne if: Had, Should oder Were steht am Satzanfang: {s}",
+    "cleft_it": "Hervorhebung mit It is/was … that/who (Cleft Sentence): Der betonte Satzteil steht nach It is/was: {s}",
+    "cleft_what": "Hervorhebung mit What/All …, danach is/was: Was ich brauche, ist … = What I need is …: {s}",
+    "mixed_pn": "Gemischter Bedingungssatz: Bedingung in der Vergangenheit (if + Past Perfect), Folge in der Gegenwart (would + Grundform): {s}",
+    "mixed_np": "Gemischter Bedingungssatz: dauerhafte Bedingung in der Gegenwart (if + Simple Past), Folge in der Vergangenheit (would have + 3. Form): {s}",
+    "unreal_time": "It’s (high/about) time + Subjekt + Simple Past = Es ist höchste Zeit, dass …: {s}",
+    "unreal_rather": "I’d rather + andere Person + Simple Past = Mir wäre lieber, du …: {s}",
+    "unreal_rather_self": "I’d rather + Grundform (ohne to), wenn es um einen selbst geht: {s}",
+    "unreal_better": "had better (’d better) + Grundform ohne to = sollte lieber: {s}",
+    "unreal_asif": "as if / as though + Simple Past (Gegenwart) oder Past Perfect (Vergangenheit) für etwas, das nicht stimmt: {s}",
+    "unreal_suppose": "Suppose / Imagine + Simple Past für eine gedachte Situation, danach would: {s}",
+    "fperf": "Future Perfect (will have + 3. Form): Bis zu einem Zeitpunkt in der Zukunft ist etwas abgeschlossen, oft mit by: {s}",
+    "fprog": "Future Progressive (will be + -ing): Zu einem Zeitpunkt in der Zukunft ist etwas gerade im Gange: {s}",
+    "rv_ing": "deny, admit, suggest + -ing-Form: {s}",
+    "rv_to": "offer, refuse, promise, agree, threaten + to + Grundform: {s}",
+    "rv_obj": "advise, ask, tell, warn, order, remind, beg, allow, encourage + Person + (not) to + Grundform: {s}",
+    "rv_prep": "Verb + Präposition (apologise for, accuse of, congratulate on, insist on, dream of) + -ing-Form: {s}",
+    "rv_that": "complain, claim + that + Zeitverschiebung (Simple Past → Past Perfect): {s}",
+    "pr_inf": "Persönliches Passiv mit Berichtsverb: Subjekt + is said/believed/expected + to + Grundform (gleichzeitig oder später): {s}",
+    "pr_perf": "Liegt das Ereignis vor dem Sagen oder Glauben, steht to have + 3. Form (Passiv: to have been + 3. Form): {s}",
+    "pr_prog": "Für etwas, das gerade passiert: to be + -ing: {s}",
+    "pr_it": "Unpersönliches Passiv: It is said/thought/known that …: {s}",
+    "dc_contrast": "Gegensatz: however, on the other hand, whereas: {s}",
+    "dc_add": "Ergänzung: furthermore, moreover, in addition, what is more: {s}",
+    "dc_result": "Folge: as a result, therefore, so: {s}",
+    "dc_cause": "Grund: because, since + Satz; because of, due to + Nomen: {s}",
+    "dc_concession": "Einräumung: although, even though + Satz; despite, in spite of + Nomen; nevertheless als Satzadverb: {s}",
+    "dc_example": "Beispiel: for example, for instance, such as: {s}",
+    "dc_conclusion": "Schluss: in conclusion, all things considered, to sum up: {s}",
+    "dc_purpose": "Zweck: so that + Satz, in order to + Grundform: {s}",
+    "dc_condition": "Bedingung: unless (= if not), provided that: {s}",
+})
+THEME.update({"global": "Globalisierung und Migration", "economy": "Wirtschaft und Finanzen"})
+DE.update({
+    "globalisation": "die Globalisierung", "migration": "die Migration", "refugee": "der Flüchtling", "immigrant": "die Einwanderin / der Einwanderer",
+    "asylum": "das Asyl", "border": "die Grenze", "citizenship": "die Staatsbürgerschaft", "human rights": "die Menschenrechte",
+    "developing country": "das Entwicklungsland", "inequality": "die Ungleichheit", "free trade": "der Freihandel", "multinational company": "der multinationale Konzern",
+    "cultural diversity": "die kulturelle Vielfalt", "identity": "die Identität", "integration": "die Integration", "prejudice": "das Vorurteil",
+    "minority": "die Minderheit", "emigrate": "auswandern", "native speaker": "die Muttersprachlerin / der Muttersprachler", "heritage": "das (kulturelle) Erbe",
+    "economy": "die Wirtschaft", "inflation": "die Inflation", "unemployment": "die Arbeitslosigkeit", "tax": "die Steuer", "income": "das Einkommen",
+    "profit": "der Gewinn", "debt": "die Schulden", "loan": "der Kredit", "interest rate": "der Zinssatz", "budget": "das Budget",
+    "consumer": "die Verbraucherin / der Verbraucher", "supply and demand": "Angebot und Nachfrage", "market": "der Markt", "investment": "die Investition",
+    "shareholder": "die Aktionärin / der Aktionär", "recession": "die Rezession", "wage": "der Lohn", "economic growth": "das Wirtschaftswachstum",
+    "industry": "die Industrie", "bankruptcy": "die Insolvenz",
+})
+
+
 class Pack:
     FALSE_FRIENDS = FALSE_FRIENDS
 

@@ -55,6 +55,11 @@ THEMES = {
                 "community", "protest", "opinion", "discrimination", "tolerance", "freedom of speech", "politician"],
     "technology": ["invention", "research", "scientist", "artificial intelligence", "robot", "data", "privacy", "device", "experiment",
                    "discovery", "software", "network", "cyberbullying", "fake news", "online banking", "screen time", "virtual reality", "update"],
+    "global": ["globalisation", "migration", "refugee", "immigrant", "asylum", "border", "citizenship", "human rights", "developing country",
+               "inequality", "free trade", "multinational company", "cultural diversity", "identity", "integration", "prejudice", "minority",
+               "emigrate", "native speaker", "heritage"],
+    "economy": ["economy", "inflation", "unemployment", "tax", "income", "profit", "debt", "loan", "interest rate", "budget", "consumer",
+                "supply and demand", "market", "investment", "shareholder", "recession", "wage", "economic growth", "industry", "bankruptcy"],
     "adjectives": ["big", "small", "old", "new", "young", "long", "short", "fast", "slow", "cheap", "expensive", "easy", "difficult",
                    "loud", "quiet", "clean", "dirty", "full", "empty", "heavy", "light", "strong", "weak", "friendly", "funny"],
 }

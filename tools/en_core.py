@@ -2609,3 +2609,7 @@ class En:
                   "%s %s %s" % (self.word_num(p + 1), "pounds", self.word_num(c)) if c else "%s euros" % self.word_num(p), "%s %s" % (self.word_num(p), "pound" if p != 1 else "pounds")]
             return self.mk(self.t("say_price", n=num), a, wr, self.t("price", s="%s = %s" % (num, a)))
         return f
+
+
+import en_adv as _adv
+_adv.install(En)

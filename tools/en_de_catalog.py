@@ -4,7 +4,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "content", "catalog.json")
 SUBJ = {"country": "de", "slug": "english", "name": "Englisch",
-        "intro": "Englisch-Arbeitsblätter für die Grundschule (Klasse 3–4) und die weiterführende Schule (Klasse 5–10) mit Lösungen: zu jedem Thema eine kurze Erklärung auf Deutsch, 100 Übungsaufgaben zu Grammatik, Wortschatz, Leseverstehen und Alltagsgesprächen mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den KMK-Bildungsstandards für die erste Fremdsprache.",
+        "intro": "Englisch-Arbeitsblätter für die Grundschule (Klasse 3–4) und die weiterführende Schule bis zum Abitur (Klasse 5–13) mit Lösungen: zu jedem Thema eine kurze Erklärung auf Deutsch, 100 Übungsaufgaben zu Grammatik, Wortschatz, Leseverstehen und Alltagsgesprächen mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den KMK-Bildungsstandards für den Mittleren Schulabschluss und die Allgemeine Hochschulreife.",
         "sort": 3}
 INTRO = {
     3: "Englisch Klasse 3: die ersten Wörter und Sätze – sich vorstellen, Zahlen, Farben, Tiere, Familie, Essen und Kleidung. Mit Bildern und sehr kurzen Aufgaben.",
@@ -15,13 +15,15 @@ INTRO = {
     8: "Englisch Klasse 8: Present Perfect Progressive, Past Perfect, Passiv, if-Sätze Typ 2, indirekte Rede, Gerundium, Question Tags, falsche Freunde und Leseverstehen.",
     9: "Englisch Klasse 9: if-Sätze Typ 3, Passiv in allen Zeiten, indirekte Rede mit Zeitverschiebung, indirekte Fragen und Aufforderungen, Verbindungswörter, Phrasal Verbs und längere Texte.",
     10: "Englisch Klasse 10: alle Zeitformen im Überblick, Wortbildung, Kollokationen, typische Fehler, formelle E-Mails, Umwelt und Gesellschaft sowie Leseverstehen – Vorbereitung auf den Mittleren Schulabschluss.",
+    11: "Englisch Klasse 11 (Einführungsphase): Future Perfect und Future Progressive, gemischte Bedingungssätze, It’s time und I’d rather, Berichtsverben, Globalisierung und Migration sowie Verbindungswörter für die Erörterung.",
+    12: "Englisch Klasse 12: Inversion, Cleft Sentences, Passiv mit Berichtsverben, Wirtschaft und Arbeitswelt, anspruchsvolle Texte auf Abiturniveau sowie Sprachmittlung und formelle Texte.",
+    13: "Englisch Klasse 13: Wiederholung fürs Abitur – Zeitformen und Bedingungssätze, Satzbau und Stil, indirekte Rede und Passiv, Abiturwortschatz, typische Fehler und Sprachmittlung.",
 }
 c = json.load(open(P, encoding="utf-8"))
-if not any(s["country"] == "de" and s["slug"] == "english" for s in c["subjects"]):
-    c["subjects"].append(SUBJ)
+c["subjects"] = [s for s in c["subjects"] if not (s["country"] == "de" and s["slug"] == "english")] + [SUBJ] if not any(s["country"] == "de" and s["slug"] == "english" for s in c["subjects"]) else [SUBJ if (s["country"] == "de" and s["slug"] == "english") else s for s in c["subjects"]]
 have = {g["slug"] for g in c["grades"] if g["country"] == "de" and g["subject"] == "english"}
 base = os.path.join(HERE, "..", "content", "de", "english")
-for n in range(3, 11):
+for n in range(3, 14):
     slug = "klasse-%d" % n
     if slug not in have and os.path.isdir(os.path.join(base, slug)):
         c["grades"].append({"country": "de", "subject": "english", "slug": slug, "name": "Klasse %d" % n, "intro": INTRO[n], "sort": n})

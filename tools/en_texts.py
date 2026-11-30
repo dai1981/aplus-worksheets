@@ -192,4 +192,97 @@ PASSAGES = [
       ("What can students do on Fridays, according to supporters?", "Sport, part-time jobs or get extra help.", ["Go on school trips.", "Sleep all day.", "Take exams."]),
       ("What problem do critics mention?", "Working parents need childcare on Fridays.", ["Teachers get bored.", "Buses are too expensive.", "Students learn too much."]),
       ("What do studies show so far?", "Test results stay about the same.", ["Results get much better.", "Results get much worse.", "Nobody has studied it."])]),
+    (11, 13, "The four-day week",
+     "When a software company in Leeds introduced a four-day week, many managers expected productivity to fall. A year later, the opposite had happened: "
+     "the staff produced slightly more work in four days than they had previously done in five, and the number of sick days had fallen by a third. "
+     "Researchers explain this partly by the fact that tired employees make more mistakes, and partly by the fact that meetings became shorter once "
+     "time was scarce. Critics, however, point out that the model does not suit every sector. A hospital or a bus company cannot simply close on Fridays, "
+     "and in such jobs a shorter week would mean hiring more staff. Supporters reply that the real question is not whether everyone can work four days, "
+     "but whether we measure work by the hours people spend at their desks or by what they actually achieve.",
+     [("What did many managers expect at first?", "That productivity would fall.", ["That sick days would rise.", "That the staff would leave.", "That meetings would get longer."]),
+      ("What happened to the number of sick days?", "It fell by a third.", ["It doubled.", "It stayed the same.", "It rose slightly."]),
+      ("Why did meetings become shorter?", "Because time was scarce.", ["Because the managers asked for it.", "Because fewer people came.", "Because they were held online."]),
+      ("What problem do critics point out?", "Some sectors, such as hospitals, cannot close on one day.", ["Employees work less.", "Software companies lose money.", "Staff get bored on Fridays."]),
+      ("What is the main point of the supporters’ reply?", "Work should be measured by results rather than hours.", ["Everyone should work four days.", "Hospitals should close on Fridays.", "More staff should be hired everywhere."])]),
+    (11, 13, "Dying languages",
+     "Of the roughly 7,000 languages spoken today, linguists estimate that almost half could disappear by the end of the century. A language rarely dies "
+     "because it is banned; far more often, parents simply stop passing it on, believing that their children will have better chances if they speak "
+     "the language of the majority. When the last fluent speaker dies, more than a set of words is lost: knowledge of local plants, stories and ways of "
+     "seeing the world often vanishes with it. Yet the picture is not entirely bleak. Welsh, once in steep decline, is now taught in every school in Wales, "
+     "and Hawaiian has been revived through ‘language nests’ in which small children are cared for entirely in the language. Such projects show that a "
+     "language can survive, but only if a community decides that it is worth the effort.",
+     [("How many of today’s languages could disappear by 2100?", "Almost half.", ["About a tenth.", "All but 7,000.", "Nearly all of them."]),
+      ("According to the text, why do languages usually die?", "Parents stop passing them on to their children.", ["Governments ban them.", "They have too few words.", "Linguists stop studying them."]),
+      ("What else is lost when a language dies?", "Knowledge about plants, stories and ways of seeing the world.", ["Only a set of words.", "The language of the majority.", "Schools and teachers."]),
+      ("What are ‘language nests’?", "Places where small children are cared for entirely in the language.", ["Schools for old speakers.", "Websites with dictionaries.", "Nature reserves in Hawaii."]),
+      ("What condition for survival does the writer mention?", "A community must decide the language is worth the effort.", ["The language must be banned.", "Every school must teach English.", "Linguists must write a dictionary."])]),
+    (11, 13, "Microplastics everywhere",
+     "Microplastics – pieces of plastic smaller than five millimetres – have now been found almost everywhere scientists have looked, from the deepest "
+     "ocean trenches to fresh snow in the Alps and even human blood. Some come from larger objects that slowly break apart; others are released every "
+     "time synthetic clothes are washed or car tyres wear down on the road. What these particles do to our health is still uncertain, and researchers "
+     "are careful not to exaggerate the risks. Nevertheless, many argue that waiting for complete proof would be unwise, since plastic that has entered "
+     "the environment can hardly be removed. Filters for washing machines, tyres that wear down more slowly and a sharp reduction in single-use packaging "
+     "are among the measures that have been proposed.",
+     [("How are microplastics defined in the text?", "Pieces of plastic smaller than five millimetres.", ["Plastic bags in the ocean.", "Plastic found only in the Alps.", "Chemicals in human blood."]),
+      ("Which of these is named as a source of microplastics?", "Washing synthetic clothes.", ["Burning wood.", "Melting snow.", "Drinking tap water."]),
+      ("What does the text say about the health effects?", "They are still uncertain.", ["They have been proved to be harmless.", "They are known to be deadly.", "They only affect fish."]),
+      ("Why do many argue against waiting for complete proof?", "Plastic in the environment can hardly be removed.", ["Proof will never be possible.", "Plastic is getting cheaper.", "Scientists exaggerate the risks."]),
+      ("Which measure is proposed?", "Filters for washing machines.", ["Banning cars completely.", "Cleaning the ocean trenches.", "Making clothes from more plastic."])]),
+    (11, 13, "A review: ‘The Glass City’",
+     "In her second novel, ‘The Glass City’, the author imagines a future in which every citizen’s mood is measured by tiny sensors and published on "
+     "giant screens. Those who appear unhappy for too long are quietly sent to ‘rest centres’. The heroine, a young engineer called Ines, helps to "
+     "maintain the system until she discovers that her own brother has disappeared into one of these centres. What makes the novel so unsettling is not "
+     "its technology, which is described only briefly, but how willingly the citizens accept being watched, as long as the streets are clean and the trains "
+     "run on time. The ending is perhaps a little rushed, yet the book raises an uncomfortable question that stays with the reader: how much freedom "
+     "would we give up in exchange for comfort?",
+     [("What kind of book is ‘The Glass City’?", "A novel set in the future.", ["A history of engineering.", "A travel guide.", "A biography of an engineer."]),
+      ("What happens to people who seem unhappy for too long?", "They are sent to ‘rest centres’.", ["They are given new jobs.", "They are shown on television.", "They are allowed to leave the city."]),
+      ("What makes Ines question the system?", "Her brother disappears into a rest centre.", ["She loses her job.", "The screens stop working.", "She becomes unhappy herself."]),
+      ("According to the reviewer, what is most unsettling about the novel?", "How willingly the citizens accept being watched.", ["The detailed technology.", "The violence in the streets.", "The long ending."]),
+      ("What criticism does the reviewer make?", "The ending is a little rushed.", ["The heroine is boring.", "The book is too long.", "The question is too easy."])]),
+    (11, 13, "The gig economy",
+     "Delivery riders, taxi drivers who work through apps and freelance designers who find clients online are all part of what is known as the gig "
+     "economy. For many, its main attraction is flexibility: they can decide when and how much to work, which suits students and parents in particular. "
+     "However, gig workers are usually classed as self-employed, which means that they often receive no sick pay, no paid holidays and no pension "
+     "contributions from the companies they work for. Courts in several countries have recently ruled that some platforms must treat their drivers "
+     "as employees. The companies warn that this could lead to higher prices and fewer jobs, while trade unions argue that a fair wage should not depend "
+     "on the type of contract.",
+     [("Which group is said to benefit most from the flexibility?", "Students and parents.", ["Older workers.", "Company managers.", "Trade unions."]),
+      ("Why do gig workers often get no sick pay?", "They are usually classed as self-employed.", ["They work too few hours.", "They are students.", "They live abroad."]),
+      ("What have courts in several countries decided?", "Some platforms must treat drivers as employees.", ["Gig work must be banned.", "Prices must fall.", "Drivers must join a union."]),
+      ("What do the companies warn about?", "Higher prices and fewer jobs.", ["More accidents.", "Lower wages for managers.", "Fewer apps."]),
+      ("What is the trade unions’ position?", "A fair wage should not depend on the type of contract.", ["Everyone should be self-employed.", "Platforms should close.", "Students should not do gig work."])]),
+    (11, 13, "Speech: Our votes, our future",
+     "Fellow students, every year we are told that we are the future. I would like to suggest that we are also the present. Decisions taken today about "
+     "climate, housing and education will shape our lives for decades, yet in many elections fewer than half of young people bother to vote. Some say that "
+     "politicians never listen to us anyway. But politicians listen above all to the people who vote: if we stay at home, our concerns will simply be ignored. "
+     "So I am not asking you to support any particular party. I am asking you to register, to inform yourselves and, on election day, to turn up. "
+     "Not only will your vote count – it will remind those in power that we are watching.",
+     [("What is the speaker’s main aim?", "To persuade young people to vote.", ["To support a particular party.", "To criticise teachers.", "To explain how elections are counted."]),
+      ("What does the speaker mean by ‘we are also the present’?", "Today’s decisions already affect young people.", ["Young people are older than they think.", "The future is not important.", "Students should become politicians now."]),
+      ("What counter-argument does the speaker mention?", "Politicians never listen to young people anyway.", ["Voting is too expensive.", "Elections are too frequent.", "Young people are too busy."]),
+      ("How does the speaker answer this argument?", "Politicians listen above all to people who vote.", ["Politicians always listen to students.", "Young people should stay at home.", "Parties will change their rules."]),
+      ("Which stylistic device is used in the last sentence?", "Inversion after ‘Not only’.", ["A rhetorical question.", "A list of numbers.", "A quotation from a politician."])]),
+    (11, 13, "Artificial intelligence in hospitals",
+     "In a study at a large London hospital, a computer program trained on thousands of X-ray images was able to detect early signs of lung cancer as "
+     "accurately as experienced doctors – and in some cases earlier. Supporters believe that such tools could reduce waiting times and allow doctors "
+     "to spend more time with patients. Others are more cautious. A program is only as good as the data it has learned from, and if those images come "
+     "mainly from one group of people, it may perform worse for others. There is also the question of responsibility: if the computer misses a tumour, "
+     "who is to blame? For now, most experts agree that artificial intelligence should support doctors rather than replace them.",
+     [("What could the computer program do?", "Detect early signs of lung cancer from X-rays.", ["Perform operations.", "Replace all doctors.", "Train new doctors."]),
+      ("What advantage do supporters mention?", "Shorter waiting times and more time for patients.", ["Cheaper hospital food.", "Fewer X-ray machines.", "Higher salaries for doctors."]),
+      ("Why might a program perform worse for some people?", "Its training data may come mainly from one group.", ["It is too slow.", "Doctors switch it off.", "It only works in London."]),
+      ("Which open question does the text raise?", "Who is responsible if the computer makes a mistake?", ["How much the program costs.", "Whether X-rays are dangerous.", "Why doctors are tired."]),
+      ("What do most experts agree on?", "AI should support doctors, not replace them.", ["AI should replace doctors.", "AI is useless in hospitals.", "Doctors should stop using X-rays."])]),
+    (11, 13, "Fast fashion",
+     "A T-shirt that costs less than a sandwich seems like a bargain, but its real price is often paid elsewhere. The fashion industry is responsible for "
+     "a significant share of global carbon emissions, and producing a single pair of jeans can require several thousand litres of water. Many garments "
+     "are made in countries where factory workers earn very low wages, and accidents such as the collapse of the Rana Plaza building in Bangladesh in 2013, "
+     "in which more than 1,100 people died, have drawn attention to unsafe conditions. In response, second-hand shopping and clothes-swapping events have "
+     "become popular among young people. Whether these trends can change an industry built on constant novelty, however, remains to be seen.",
+     [("What does the writer mean by ‘its real price is often paid elsewhere’?", "Others pay for the low price, such as workers and the environment.", ["The T-shirt costs more abroad.", "Sandwiches are too expensive.", "Shops add hidden fees."]),
+      ("What is said about producing jeans?", "It can require several thousand litres of water.", ["It produces no emissions.", "It is done only by machines.", "It takes several years."]),
+      ("Why is the Rana Plaza collapse mentioned?", "It drew attention to unsafe factory conditions.", ["It was the start of fast fashion.", "It made clothes cheaper.", "It closed all factories in Bangladesh."]),
+      ("How have many young people responded?", "By buying second-hand and swapping clothes.", ["By buying more new clothes.", "By working in factories.", "By refusing to wear jeans."]),
+      ("How does the writer end the text?", "With doubt about whether the trends can change the industry.", ["With a clear solution.", "With an advertisement.", "With praise for fast fashion."])]),
 ]

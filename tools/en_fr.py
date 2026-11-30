@@ -539,6 +539,62 @@ def fp(t):
     return t
 
 
+T.update({
+    "adv_choose": "Quelle phrase est correcte ?",
+    "rv_q": "Rapporte avec le verbe introducteur qui convient : {d}",
+    "pr_q": "Mets au passif avec un verbe de rapport : {d}",
+    "inv": "Après un mot négatif ou restrictif en tête de phrase (never, rarely, little, at no time, under no circumstances…), on fait l’inversion comme dans une question (auxiliaire avant le sujet) : {s}",
+    "inv_only": "Après Only then / Only when / Only by / Not until en tête de phrase, la proposition principale prend l’ordre de la question : {s}",
+    "inv_notonly": "Not only en tête de phrase : auxiliaire avant le sujet, puis but … also : {s}",
+    "inv_nosooner": "No sooner … than / Hardly … when / Scarcely … when + past perfect avec inversion (à peine … que) : {s}",
+    "inv_so": "So + adjectif en tête de phrase : verbe avant le sujet, puis that : {s}",
+    "inv_cond": "Condition soutenue sans if : Had, Should ou Were en tête de phrase : {s}",
+    "cleft_it": "Mise en relief avec It is/was … that/who : l’élément mis en valeur se place après It is/was (c’est … qui/que) : {s}",
+    "cleft_what": "Mise en relief avec What/All … suivi de is/was : ce dont j’ai besoin, c’est… = What I need is… : {s}",
+    "mixed_pn": "Conditionnelle mixte : condition dans le passé (if + past perfect), conséquence dans le présent (would + base verbale) : {s}",
+    "mixed_np": "Conditionnelle mixte : condition permanente au présent (if + prétérit), conséquence dans le passé (would have + participe passé) : {s}",
+    "unreal_time": "It’s (high/about) time + sujet + prétérit = il est grand temps que… : {s}",
+    "unreal_rather": "I’d rather + autre personne + prétérit = je préférerais que tu… : {s}",
+    "unreal_rather_self": "I’d rather + base verbale (sans to) quand il s’agit de soi-même : {s}",
+    "unreal_better": "had better (’d better) + base verbale sans to = tu ferais mieux de… : {s}",
+    "unreal_asif": "as if / as though + prétérit (présent) ou past perfect (passé) pour une chose qui n’est pas vraie : {s}",
+    "unreal_suppose": "Suppose / Imagine + prétérit pour une situation imaginaire, puis would : {s}",
+    "fperf": "Futur antérieur (will have + participe passé) : l’action sera terminée avant un moment du futur, souvent avec by : {s}",
+    "fprog": "Futur progressif (will be + -ing) : l’action sera en cours à un moment du futur : {s}",
+    "rv_ing": "deny, admit, suggest + forme en -ing : {s}",
+    "rv_to": "offer, refuse, promise, agree, threaten + to + base verbale : {s}",
+    "rv_obj": "advise, ask, tell, warn, order, remind, beg, allow, encourage + personne + (not) to + base verbale : {s}",
+    "rv_prep": "Verbe + préposition (apologise for, accuse of, congratulate on, insist on, dream of) + forme en -ing : {s}",
+    "rv_that": "complain, claim + that + concordance des temps (prétérit → past perfect) : {s}",
+    "pr_inf": "Passif avec un verbe de rapport : sujet + is said/believed/expected + to + base verbale (simultané ou futur) : {s}",
+    "pr_perf": "Si l’événement est antérieur, on utilise to have + participe passé (au passif : to have been + participe passé) : {s}",
+    "pr_prog": "Pour une action en cours : to be + -ing : {s}",
+    "pr_it": "Tournure impersonnelle : It is said/thought/known that… (on dit que…) : {s}",
+    "dc_contrast": "Opposition : however, on the other hand, whereas : {s}",
+    "dc_add": "Addition : furthermore, moreover, in addition, what is more : {s}",
+    "dc_result": "Conséquence : as a result, therefore, so : {s}",
+    "dc_cause": "Cause : because, since + proposition ; because of, due to + nom : {s}",
+    "dc_concession": "Concession : although, even though + proposition ; despite, in spite of + nom ; nevertheless en début de phrase : {s}",
+    "dc_example": "Exemple : for example, for instance, such as : {s}",
+    "dc_conclusion": "Conclusion : in conclusion, all things considered, to sum up : {s}",
+    "dc_purpose": "But : so that + proposition, in order to + base verbale : {s}",
+    "dc_condition": "Condition : unless (= if not), provided that : {s}",
+})
+THEME.update({"global": "la mondialisation et les migrations", "economy": "l’économie et la finance"})
+FR.update({
+    "globalisation": "la mondialisation", "migration": "la migration", "refugee": "le réfugié / la réfugiée", "immigrant": "l’immigré / l’immigrée",
+    "asylum": "l’asile", "border": "la frontière", "citizenship": "la citoyenneté", "human rights": "les droits de l’homme",
+    "developing country": "le pays en développement", "inequality": "l’inégalité", "free trade": "le libre-échange", "multinational company": "la multinationale",
+    "cultural diversity": "la diversité culturelle", "identity": "l’identité", "integration": "l’intégration", "prejudice": "le préjugé",
+    "minority": "la minorité", "emigrate": "émigrer", "native speaker": "le locuteur natif / la locutrice native", "heritage": "le patrimoine",
+    "economy": "l’économie", "inflation": "l’inflation", "unemployment": "le chômage", "tax": "l’impôt", "income": "le revenu",
+    "profit": "le bénéfice", "debt": "la dette", "loan": "le prêt", "interest rate": "le taux d’intérêt", "budget": "le budget",
+    "consumer": "le consommateur / la consommatrice", "supply and demand": "l’offre et la demande", "market": "le marché", "investment": "l’investissement",
+    "shareholder": "l’actionnaire", "recession": "la récession", "wage": "le salaire horaire", "economic growth": "la croissance économique",
+    "industry": "l’industrie", "bankruptcy": "la faillite",
+})
+
+
 class Pack:
     FALSE_FRIENDS = FALSE_FRIENDS
     PHRASAL_L1 = PHRASAL_L1
