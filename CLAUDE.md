@@ -2900,6 +2900,14 @@ standard_code は「十二年國教課綱 英語文 · 第四學習階段（國�
 生成：`python3 tools/en_run.py tw grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_tw_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_tw()`、core.php の subject_standard()・grade_standard() に tw/english
 TW / 英語 は國小三年級〜高中三年級（109 単元）まで完了
 
+VN / Tiếng Anh（Chương trình môn Tiếng Anh, Chương trình GDPT 2018：tiểu học lớp 3–5 は bậc 1、THCS は bậc 2、THPT は bậc 3）— country `vn`、subject `english`（name「Tiếng Anh」、sort 3）、grade `lop-3`〜`lop-12`。
+言語パック `tools/en_vi.py`（T をベトナム語に。VI（単語の訳）・THEME・FALSE_FRIENDS（borrow/lend などの từ dễ nhầm）・PHRASAL_L1。ERR・SIT の英語の文は en_cn と同じ（Mặc dù… nhưng、Vì… nên、mở đèn、rất thích、uống thuốc は中国語話者と同じ間違い。Beijing → Hanoi））。
+単元は `tools/en_vi_lop_N.py`（slug・ref は中国の英語と同じ、文はベトナム語）、`tools/en_vi_units.py`（seed は 131000 + 100 × 学年 + 番号、lesson は vn_common.lesson（Cách làm → Ví dụ → Lỗi thường gặp）、SWAP で Germany → Vietnam、Bonn → Da Nang）。
+standard_code は「Chương trình môn Tiếng Anh (GDPT 2018) · Trung học cơ sở (bậc 2) · Ngữ pháp」（domain は Ngữ pháp／Từ vựng／Đọc hiểu／Giao tiếp và viết）、standard_url は Thông tư 32（vn_common.STD_URL）、seo_title は「Thì hiện tại hoàn thành – Tiếng Anh lớp 9: phiếu bài tập có đáp án」。
+lớp 9 は thi vào lớp 10、lớp 12 は thi tốt nghiệp THPT（trắc nghiệm、viết luận なし。sắp xếp câu・câu đồng nghĩa）。
+生成：`python3 tools/en_run.py vn lop-9 [番号|slug …]`、学年を足したら `python3 tools/en_vi_catalog.py`。トピックは topics.php の `topic_defs_english_vn()`、core.php の subject_standard()・grade_standard() に vn/english
+VN / Tiếng Anh は lớp 3〜lớp 12（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

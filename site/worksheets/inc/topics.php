@@ -1227,6 +1227,27 @@ function topic_defs_english_cn() {
     );
 }
 
+function topic_defs_english_vn() {
+    return array(
+        'tenses' => array('name' => 'Các thì', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be và have got, hiện tại đơn và hiện tại tiếp diễn, quá khứ đơn và quá khứ tiếp diễn, hiện tại hoàn thành, quá khứ hoàn thành, tương lai với will và be going to.'),
+        'nouns-and-pronouns' => array('name' => 'Danh từ, mạo từ và đại từ', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => 'danh từ số nhiều, a và an, this và that, tính từ sở hữu và sở hữu cách, đại từ nhân xưng, đại từ tân ngữ, đại từ sở hữu và đại từ phản thân, some, any, much và many.'),
+        'adjectives-and-adverbs' => array('name' => 'Tính từ và trạng từ', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => 'so sánh hơn và so sánh nhất, than và as … as, trạng từ cách thức và trạng từ tần suất như always, never.'),
+        'modals-and-conditionals' => array('name' => 'Động từ khuyết thiếu và câu điều kiện', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can và can’t, must, have to và mustn’t, modal + have V3, câu điều kiện loại 1, 2, 3 và hỗn hợp, I wish, if only và It’s time.'),
+        'sentence-structure' => array('name' => 'Cấu trúc câu', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => 'từ để hỏi, giới từ, mệnh đề quan hệ, câu bị động, câu tường thuật, V-ing và to V, câu hỏi đuôi, phân từ, từ nối, đảo ngữ, câu chẻ và lỗi thường gặp.'),
+        'vocabulary' => array('name' => 'Từ vựng', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => 'số, giờ và ngày tháng, màu sắc, con vật, gia đình, trường học, đồ ăn, nhà cửa, giải trí, thành phố, du lịch, truyền thông và môi trường, cùng cụm động từ, cấu tạo từ, kết hợp từ và từ dễ nhầm.'),
+        'reading' => array('name' => 'Đọc hiểu', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => 'từ giới thiệu nhân vật, sinh hoạt hằng ngày, email và thông báo đến truyện, bài thông tin, bài nghị luận và văn bản khó: đọc đoạn văn, trả lời câu hỏi.'),
+        'communication' => array('name' => 'Giao tiếp và viết', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => 'chào hỏi và giới thiệu, nhờ vả lịch sự, mua sắm và gọi món, hỏi đường, gọi điện và mời, thư và email trang trọng, viết cho kỳ thi tốt nghiệp THPT.'),
+    );
+}
+
 function topic_defs_english_tw() {
     return array(
         'tenses' => array('name' => '時態', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1273,6 +1294,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
+    if ($subject === 'english' && $country === 'vn') return topic_defs_english_vn();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
