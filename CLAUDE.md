@@ -2916,6 +2916,14 @@ standard_code は「หลักสูตรแกนกลางฯ ภาษ�
 生成：`python3 tools/en_run.py th matthayom-3 [番号|slug …]`、学年を足したら `python3 tools/en_th_catalog.py`。トピックは topics.php の `topic_defs_english_th()`、core.php の subject_standard()・grade_standard() に th/english
 TH / ภาษาอังกฤษ は ป.3〜ม.6（109 単元）まで完了
 
+ID / Bahasa Inggris（Capaian Pembelajaran Bahasa Inggris, Kurikulum Merdeka, BSKAP No. 046/H/KR/2025：kelas 3–4 Fase B、5–6 Fase C、7–9 Fase D、10 Fase E、11–12 Fase F）— country `id`、subject `english`（name「Bahasa Inggris」、sort 3）、grade `kelas-3`〜`kelas-12`。
+言語パック `tools/en_id.py`（T をインドネシア語に、kamu で話しかける。ID（単語の訳）・THEME・FALSE_FRIENDS（borrow/lend などの kata yang sering tertukar）・PHRASAL_L1。ERR・SIT の英語の文は en_cn と同じ（meskipun… tetapi、karena… maka、menyalakan lampu、sangat suka、minum obat、dia → he/she は中国語話者と同じ間違い。Beijing → Jakarta））。
+単元は `tools/en_id_kelas_N.py`（slug・ref は中国の英語と同じ：kelas N = grade-N、文はインドネシア語）、`tools/en_id_units.py`（seed は 133000 + 100 × kelas + 番号、lesson は id_common.lesson（Cara berpikir → Contoh → Kesalahan yang sering terjadi）、SWAP で Germany → Indonesia、Bonn → Bandung）。
+standard_code は「Capaian Pembelajaran Bahasa Inggris · Fase D · Tata bahasa」（domain は Tata bahasa／Kosakata／Membaca／Komunikasi dan menulis）、standard_url は id_common.STD_URL、seo_title は「Present perfect – Bahasa Inggris Kelas 9 SMP: Latihan Soal dengan Kunci Jawaban」。
+kelas 12 は TKA（Bahasa Inggris は SMA の必須科目）と UTBK-SNBT（Literasi dalam Bahasa Inggris）。どちらも選択式で作文なし。
+生成：`python3 tools/en_run.py id kelas-9 [番号|slug …]`、学年を足したら `python3 tools/en_id_catalog.py`。トピックは topics.php の `topic_defs_english_id()`、core.php の subject_standard()・grade_standard() に id/english
+ID / Bahasa Inggris は Kelas 3〜Kelas 12（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

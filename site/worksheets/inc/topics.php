@@ -1269,6 +1269,27 @@ function topic_defs_english_th() {
     );
 }
 
+function topic_defs_english_id() {
+    return array(
+        'tenses' => array('name' => 'Tense', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be dan have got, present simple dan present continuous, past simple dan past continuous, present perfect, past perfect, serta masa depan dengan will dan be going to'),
+        'nouns-and-pronouns' => array('name' => 'Kata benda, article, dan kata ganti', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => 'kata benda jamak, a dan an, this dan that, kata kepemilikan dan ’s, kata ganti orang, objek, kepemilikan, dan refleksif, some, any, much, dan many'),
+        'adjectives-and-adverbs' => array('name' => 'Kata sifat dan kata keterangan', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => 'comparative dan superlative, than dan as … as, kata keterangan cara, dan kata keterangan frekuensi seperti always, never'),
+        'modals-and-conditionals' => array('name' => 'Modal verb dan conditional', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can dan can’t, must, have to, dan mustn’t, modal + have V3, conditional tipe 1, 2, 3, dan mixed, I wish, if only, dan It’s time'),
+        'sentence-structure' => array('name' => 'Struktur kalimat', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => 'kata tanya, kata depan, relative clause, kalimat pasif, reported speech, V-ing dan to V, question tag, participle, kata penghubung, inversion, cleft sentence, dan kesalahan yang sering terjadi'),
+        'vocabulary' => array('name' => 'Kosakata', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => 'angka, jam dan tanggal, warna, hewan, keluarga, sekolah, makanan, rumah, waktu luang, kota, perjalanan, media, dan lingkungan, serta phrasal verb, pembentukan kata, collocation, dan kata yang sering tertukar'),
+        'reading' => array('name' => 'Membaca', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => 'dari kartu profil, kegiatan sehari-hari, e-mail, dan pengumuman sampai cerita, teks informasi, teks argumentasi, dan teks yang sulit: baca lalu jawab pertanyaannya'),
+        'communication' => array('name' => 'Komunikasi dan menulis', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => 'menyapa dan berkenalan, meminta dengan sopan, berbelanja dan memesan, menanyakan jalan, bertelepon dan mengundang, surat dan e-mail resmi, serta menulis untuk persiapan TKA dan UTBK-SNBT'),
+    );
+}
+
 function topic_defs_english_tw() {
     return array(
         'tenses' => array('name' => '時態', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1317,6 +1338,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
     if ($subject === 'english' && $country === 'vn') return topic_defs_english_vn();
     if ($subject === 'english' && $country === 'th') return topic_defs_english_th();
+    if ($subject === 'english' && $country === 'id') return topic_defs_english_id();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
