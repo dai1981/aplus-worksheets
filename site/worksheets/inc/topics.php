@@ -1206,6 +1206,28 @@ function topic_defs_english_it() {
     );
 }
 
+/* Engels (Nederland): slug は Nederlands、キーは topic_defs_english_de と同じ */
+function topic_defs_english_nl() {
+    return array(
+        'tenses' => array('name' => 'Werkwoordstijden', 'in' => '/^(present|past|toekomst|future|alle-tijden|tijden-en|to-be|have-got|persoonlijke-voornaamwoorden)/', 'out' => '/^$/',
+            'blurb' => 'to be en have got, de present simple en present continuous, de past simple en past continuous, de present perfect, de past perfect en de toekomst met will en going to.'),
+        'nouns-and-pronouns' => array('name' => 'Zelfstandige naamwoorden, lidwoorden en voornaamwoorden', 'in' => '/^(meervoud|a-an|bezittelijke|objectvormen|wederkerende|some-any)/', 'out' => '/^$/',
+            'blurb' => 'Het meervoud, a en an, this en that, my, his, her en de ’s, objectvormen, mine en yours, myself en ourselves, some, any, much en many.'),
+        'adjectives-and-adverbs' => array('name' => 'Bijvoeglijke naamwoorden en bijwoorden', 'in' => '/^(trappen|bijwoorden)/', 'out' => '/^$/',
+            'blurb' => 'De vergrotende en overtreffende trap, than en as … as, bijwoorden van wijze (quickly, well) en bijwoorden van frequentie als always en never.'),
+        'modals-and-conditionals' => array('name' => 'Modale werkwoorden en if-zinnen', 'in' => '/^(can-en|modale|if-zinnen|i-wish|gemengde-if|it-s-time)/', 'out' => '/^$/',
+            'blurb' => 'can en can’t, must, have to en mustn’t, modale werkwoorden in het verleden, if-zinnen type 1, 2 en 3 en gemengd, I wish, if only en It’s time.'),
+        'sentence-structure' => array('name' => 'Vragen, voorzetsels en zinsbouw', 'in' => '/^(vraagwoorden|voorzetsels|betrekkelijke|passive|indirecte|reported|gerund|question-tags|deelwoord|verbindingswoorden|typische|reporting|inversie|nadruk|zinsbouw)/', 'out' => '/^$/',
+            'blurb' => 'Vraagwoorden, voorzetsels, betrekkelijke bijzinnen, de passive, reported speech, gerund of infinitief, question tags, deelwoorden, verbindingswoorden, inversie, nadruk en typische fouten van Nederlandstaligen.'),
+        'vocabulary' => array('name' => 'Woordenschat', 'in' => '/^(getallen|kleuren|dieren|familie|schoolspullen|eten|weer|klok|huis|hobby|in-de-stad|winkelen|woordenschat|valse|phrasal|woordvorming|collocaties)/', 'out' => '/^$/',
+            'blurb' => 'Getallen, tijd en datum, kleuren, dieren, familie, school, eten, het huis, vrije tijd, de stad, reizen, media en milieu, en daarnaast phrasal verbs, woordvorming, collocaties en valse vrienden.'),
+        'reading' => array('name' => 'Leesvaardigheid', 'in' => '/^(lezen|leesvaardigheid)/', 'out' => '/^$/',
+            'blurb' => 'Korte teksten lezen (profielen, dagindelingen, e-mails, mededelingen), daarna verhalen, zakelijke teksten en betogen tot eindexamenniveau, en vragen beantwoorden.'),
+        'communication' => array('name' => 'Gesprekken, schrijven en mediatie', 'in' => '/^(begroeten|gesprekken|mediatie|formele)/', 'out' => '/^$/',
+            'blurb' => 'Begroeten en jezelf voorstellen, beleefd iets vragen, winkelen, bestellen, de weg vragen, telefoneren, formele brieven en e-mails schrijven en in het Engels zeggen wat bedoeld wordt.'),
+    );
+}
+
 function topic_defs_english_cn() {
     return array(
         'tenses' => array('name' => '时态', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1437,6 +1459,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'english' && $country === 'de') return topic_defs_english_de();
+    if ($subject === 'english' && $country === 'nl') return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();

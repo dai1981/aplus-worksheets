@@ -180,7 +180,7 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $lr['educationalLevel'] = array($grade['name'], 'Voortgezet onderwijs, bovenbouw (havo/vwo)');
 } elseif (preg_match('/^klas-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nl') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 11) . '-' . ((int)$gm[1] + 12);   // Nederland: klas 1 (brugklas) = age 12-13
-    $lr['educationalLevel'] = array($grade['name'], 'Voortgezet onderwijs, onderbouw');
+    $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] >= 4 ? 'Voortgezet onderwijs, bovenbouw (havo/vwo)' : 'Voortgezet onderwijs, onderbouw');
 } elseif (preg_match('/^groep-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nl') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 3) . '-' . ((int)$gm[1] + 4);   // Nederland: groep 3 = age 6-7
     $lr['educationalLevel'] = array($grade['name'], 'Basisschool (primair onderwijs)');

@@ -2972,6 +2972,13 @@ seed は 141000 + 100 × n + 番号（n は p3 3 … s6 12、足りないとき�
 生成：`python3 tools/en_run.py be-fr s2 [numéro|slug …]`、学年を足したら `python3 tools/en_befr_catalog.py`。トピックは topic_defs_english_fr を共用、core.php の subject_standard()・grade_standard() に be-fr/english
 BE-FR / Anglais は 3e primaire〜6e secondaire（97 単元）まで完了。BE-VL（Vlaanderen）の Engels は secundair から。オランダ語の言語パック en_nl.py がまだない（作れば NL の英語にも使える）
 
+NL / Engels（kerndoelen moderne vreemde talen, SLO 2025：groep 5–8・klas 1–3、examenprogramma Engelse taal en cultuur havo/vwo：klas 4–6）— country `nl`、subject `english`（name「Engels」、sort 3）、grade `groep-5`〜`groep-8`・`klas-1`〜`klas-6`（klas-4・5 は「(havo/vwo)」、klas-6 は「(vwo)」。unit.php で klas 4 以上は bovenbouw）。
+言語パック `tools/en_nl.py`（T をオランダ語に、je で話しかける。“…”。NL（単語の訳）・THEME・FALSE_FRIENDS（eventueel/eventually、braaf/brave、slim、chef、map、de brand、ik wil/I will、raar/rare、de stage …）・PHRASAL_L1・SIT（Nederlandstaligen の間違い：I have it cold、Congratulations with your birthday、I live here for three years）・DIA_FIX）。ERR は en_core の既定（ドイツ語話者と同じ間違い）で、解説は T の err_ キー。
+単元は `tools/en_nl_<grade>.py`（オランダ語の slug・文）、すべて ref で DE の単元のセット（groep-5 = Klasse 3、groep-6 = 4、groep-7・8 = 5 の前半・後半、klas-1 = 6 … klas-4 = 9、klas-5 = 10＋11、klas-6 = 12＋13）。`tools/en_nl_units.py`（seed は 143000 + 100 × n + 番号、n は groep-N が N、klas-N が 8 + N、足りないときは +7。lesson は nl_common、SWAP で Germany → the Netherlands（She lives in ____ Germany は France に。the が要るため）、cars → tulip bulbs、Bonn → Utrecht、„…“ → “…”。LEAKS が残ると止まる）。
+standard_code は「Kerndoelen Engels onderbouw vo (SLO) · Grammatica」「Examenprogramma Engelse taal en cultuur havo/vwo · Leesvaardigheid」、standard_url は SLO の kerndoelen MVT PDF と examenblad.nl の Engels。seo_title は「Present perfect – Engels klas 2: werkbladen met antwoorden」。
+生成：`python3 tools/en_run.py nl klas-2 [nummer|slug …]`、学年を足したら `python3 tools/en_nl_catalog.py`。トピックは topics.php の `topic_defs_english_nl()`（キーは de と同じ、slug の頭で判定）、core.php の subject_standard()・grade_standard() に nl/english
+NL / Engels は groep 5〜klas 6（109 単元）まで完了。en_nl.P は BE-VL（Vlaanderen）の Engels にも使える
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

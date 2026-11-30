@@ -73,6 +73,10 @@ def main():
     elif cc == "ar":
         import en_ar_units
         en_ar_units.build(grade, only or None)
+    elif cc == "nl":
+        import en_nl_units
+        mod = importlib.import_module("en_nl_" + grade.replace("-", "_"))
+        en_nl_units.build(grade, mod.UNITS, only or None)
     elif cc == "tr":
         import en_tr_units
         mod = importlib.import_module("en_tr_" + grade.replace("-", "_"))
