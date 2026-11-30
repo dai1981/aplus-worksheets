@@ -72,8 +72,8 @@ function T($key = null) {
             'skills_count' => '%d skills', 'free' => 'Free · no sign-up',
             'by_grade' => 'by Grade', 'pin_save' => 'Save to Pinterest',
             // sentences built with sprintf (each language puts the words in its own order)
-            'grade_title_sfx' => ': Free Printable + Online Practice',
-            'grade_desc' => 'Free %1$s %2$s worksheets aligned to the %3$s: %4$s. 100 practice questions per skill and printable answer keys.',
+            'grade_title_sfx' => ': Free PDF with Answers',
+            'grade_desc' => 'Free %1$s %2$s worksheets aligned to the %3$s: %4$s. Every topic has 100 practice questions and a printable PDF worksheet with answers.',
             'list_sep' => ', ', 'paren' => ' (%s)', 'topics_all' => 'Topics across all %s', 'pages4' => '4 pages',
             'subj_title' => 'Free %1$s Worksheets %2$s (%3$s)', 'subj_h1' => '%s Worksheets', 'browse_topic' => 'Browse by topic',
             'country_title' => 'Free %1$s Worksheets (%2$s)', 'country_h1' => '%s Worksheets',
@@ -1590,6 +1590,17 @@ function subject_standard($country, $subject) {
     $k = $country['code'] . '/' . (is_array($subject) ? $subject['slug'] : $subject);
     return isset($map[$k]) ? $map[$k] : $country['standard'];
 }
+/* Short country or curriculum tag for page titles, only where several countries share one language
+   (e.g. Year 5 exists for both the UK and Australia). Returns '' when the title is already unique. */
+function country_tag($cc, $sub = '') {
+    if ($cc === 'us') return $sub === 'science' ? 'NGSS' : ($sub === 'english' ? 'US' : 'Common Core');
+    static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'au' => 'Australia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC',
+        'sg' => 'Singapore', 'in' => 'CBSE', 'ng' => 'Nigeria', 'ph' => 'Philippines', 'za' => 'South Africa',
+        'de' => 'Deutschland', 'ch' => 'Schweiz', 'es' => 'España', 'ar' => 'Argentina', 'mx' => 'México',
+        'fr' => 'France', 'be-fr' => 'Belgique', 'nl' => 'Nederland', 'be-vl' => 'Vlaanderen');
+    return isset($m[$cc]) ? $m[$cc] : '';
+}
+
 function grade_standard($country, $grade) {
     if ($grade && $country['code'] === 'pl' && strpos($grade['slug'], 'liceum-') === 0 && (!isset($grade['subject']) || $grade['subject'] !== 'english')) return 'Podstawa programowa kształcenia ogólnego dla liceum ogólnokształcącego (zakres podstawowy)';
     if ($grade && $country['code'] === 'sg' && isset($grade['subject']) && $grade['subject'] === 'science') return in_array($grade['slug'], array('secondary-3', 'secondary-4'), true) ? 'Singapore-Cambridge O-Level Physics (6091), Chemistry (6092) and Biology (6093) syllabuses (2023)' : (strpos($grade['slug'], 'secondary-') === 0 ? 'MOE Lower Secondary Science Syllabus (2021)' : 'MOE Primary Science Syllabus (2023)');

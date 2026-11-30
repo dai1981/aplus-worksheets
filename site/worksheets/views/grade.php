@@ -22,7 +22,8 @@ foreach ($units as $u) { $names[] = $u['short_title']; }
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
-    'title' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name'])) . T('grade_title_sfx') . ' | ' . SITE_NAME,
+    'title' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name']))
+             . (($ctag = country_tag($seg[0], $seg[1])) !== '' ? ' (' . $ctag . ')' : '') . T('grade_title_sfx') . ' | ' . SITE_NAME,
     'desc' => fr_elide(sprintf(T('grade_desc'), $grade['name'], lc($subject['name']), grade_standard($country, $grade),
                       implode(T('list_sep'), array_slice($names, 0, 6)))),
     'canonical' => $base, 'image' => preview_path($base),
@@ -39,7 +40,7 @@ site_header($crumbs);
 <h2><?= h($domain) ?></h2>
 <ul class="sx-list">
 <?php foreach ($list as $u): $up = $base . $u['slug'] . '/'; ?>
-<li><div class="m"><span class="t"><?= h($u['title']) ?></span>
+<li><div class="m"><a class="t" href="<?= url($up) ?>"><?= h($u['title']) ?></a>
   <span class="d"><?= h($u['standard_code']) ?> · 100 <?= h(T('questions')) ?></span>
   <span class="sp-bar" data-prog="<?= h(prog_key($seg[0], $seg[1], $seg[2], $u['slug'])) ?>" data-sets="5"></span></div>
   <p class="act"><a class="q" href="<?= url($up) ?>"><?= h(T('learn_quiz')) ?></a><a href="<?= url($up . 'print/') ?>"><?= h(T('print')) ?></a><?php if ($u['pdf_url']): ?><a class="f" href="<?= h($u['pdf_url']) ?>" download><?= h(T('pdf')) ?></a><?php endif; ?></p></li>
@@ -71,6 +72,18 @@ if ($gtopics): ?>
   <li><a href="<?= url($base . $u['slug'] . '/print/') ?>"><span class="pg-doc" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><?= h($u['short_title']) ?></span><span class="d"><?= h($u['standard_code']) ?></span><span class="f"><?= h(strtoupper($country['paper'])) ?> · <?= h(T('pages4')) ?></span></a></li>
 <?php endforeach; ?>
 </ul>
+<?php
+$ograd = qa('SELECT g.slug, g.name FROM ws_grade g WHERE g.country=? AND g.subject=?
+             AND EXISTS (SELECT 1 FROM ws_unit u WHERE u.country=g.country AND u.subject=g.subject AND u.grade=g.slug)
+             ORDER BY g.sort', array($seg[0], $seg[1]));
+if (count($ograd) > 1): ?>
+<h2 id="grades"><?= h(T('pick_grade')) ?></h2>
+<ul class="tp-chips">
+<?php foreach ($ograd as $og): ?>
+  <li><?php if ($og['slug'] === $seg[2]): ?><span aria-current="page"><?= h($og['name']) ?></span><?php else: ?><a href="<?= url($seg[0] . '/' . $seg[1] . '/' . $og['slug'] . '/') ?>"><?= h(fr_elide(sprintf(T('grade_ws'), $og['name'], $subject['name']))) ?></a><?php endif; ?></li>
+<?php endforeach; ?>
+</ul>
+<?php endif; ?>
 </main>
 <?php
 echo breadcrumb_ld($crumbs);
