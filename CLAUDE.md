@@ -2938,6 +2938,13 @@ standard_code は「BNCC Língua Inglesa · 9º ano · Conhecimentos linguístic
 生成：`python3 tools/en_run.py br 9-ano [número|slug …]`、学年を足したら `python3 tools/en_br_catalog.py`。トピックは topics.php の `topic_defs_english_br()`、core.php の subject_standard()・grade_standard() に br/english
 BR / Inglês は 6º ano〜3ª série（109 単元）まで完了
 
+TR / İngilizce（Türkiye Yüzyılı Maarif Modeli, İngilizce Dersi Öğretim Programı 2024：temel eğitim 2.〜8. sınıf、ortaöğretim 9.〜12. sınıf）— country `tr`、subject `english`（name「İngilizce」、sort 3）、grade `2-sinif`〜`12-sinif`。
+言語パック `tools/en_tr.py`（T をトルコ語に、sen で話しかける。**{w}・{form}・{n} の直後に接尾辞を付けない**（“{w}” kelimesinin… の形）。TR（単語の訳）・THEME・FALSE_FRIENDS（トルコ語に入った語：sempatik/sympathetic、aktüel/actual、pasta/cake、spiker/speaker、kolej/college、klima/climate、magazin、pansiyon、karton、ajanda、hostes…と borrow/lend などの混同語）・PHRASAL_L1。ERR は en_mx と en_ko の bored・contact・enter・go_home・go_shopping・resemble（I am agree、depends from、married with、listen music、go to home は トルコ語話者にも多い）、SIT は en_mx、DIA_FIX（Turkey））。
+単元は `tools/en_tr_N_sinif.py`（slug・ref はメキシコの英語と同じ：2-sinif = mx 3-primaria … 8-sinif = 3-secundaria、9・10 = 1・2-bachillerato、11-sinif = 3-bachillerato の前半 6、12-sinif = 後半 6）、`tools/en_tr_units.py`（seed は 136000 + 100 × sınıf + 番号、lesson は tr_common.lesson（Nasıl düşünürüz? → Örnek → Sık yapılan hatalar）、SWAP で Germany → Turkey、Bonn → İzmir）。9-sinif の confusing-words はトルコ語の yanıltıcı kelimeler。
+standard_code は「Maarif Modeli İngilizce · 8. Sınıf · Dil bilgisi」（domain は Dil bilgisi／Kelime bilgisi／Okuma／İletişim ve yazma）、standard_url は tymm.meb.gov.tr の İngilizce dersi temel eğitim・9-12 のページ、seo_title は「Present perfect – 8. Sınıf İngilizce: Çalışma Kâğıdı ve Cevaplı Test」。8. sınıf は LGS、12. sınıf は YKS-YDT（選択式）。
+生成：`python3 tools/en_run.py tr 8-sinif [numara|slug …]`、学年を足したら `python3 tools/en_tr_catalog.py`。トピックは topics.php の `topic_defs_english_tr()`、core.php の subject_standard()・grade_standard() に tr/english
+TR / İngilizce は 2. Sınıf〜12. Sınıf（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

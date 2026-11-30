@@ -1332,6 +1332,27 @@ function topic_defs_english_br() {
     );
 }
 
+function topic_defs_english_tr() {
+    return array(
+        'tenses' => array('name' => 'Zamanlar', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be ve have got, present simple ve present continuous, simple past ve past continuous, present perfect, past perfect ve will ile going to'),
+        'nouns-and-pronouns' => array('name' => 'İsimler, artikeller ve zamirler', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => 'çoğul, a ve an, this ve that, iyelik sıfatları ve ’s, şahıs, nesne, iyelik ve dönüşlülük zamirleri, some, any, much ve many'),
+        'adjectives-and-adverbs' => array('name' => 'Sıfatlar ve zarflar', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => 'comparative ve superlative, than ve as … as, durum zarfları ve always, never gibi sıklık zarfları'),
+        'modals-and-conditionals' => array('name' => 'Modal fiiller ve koşul cümleleri', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can ve can’t, must, have to ve mustn’t, geçmişte modal, type 1, 2, 3 ve karma koşul, I wish, if only ve It’s time'),
+        'sentence-structure' => array('name' => 'Cümle yapısı', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => 'soru kelimeleri, edatlar, relative clauses, passive, dolaylı anlatım, gerund ve infinitive, question tags, participles, bağlaçlar, devrik ve vurgulu cümleler, sık yapılan hatalar'),
+        'vocabulary' => array('name' => 'Kelime bilgisi', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => 'sayılar, saat ve tarihler, renkler, hayvanlar, aile, okul, yiyecekler, ev, boş zaman, şehir, yolculuk, medya ve çevre; ayrıca phrasal verbs, kelime türetme, collocations ve yanıltıcı kelimeler'),
+        'reading' => array('name' => 'Okuma', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => 'tanıtım kartları, rutinler, e-postalar ve duyurulardan hikâyelere, bilgilendirici, tartışmacı ve zor metinlere kadar: oku ve cevapla'),
+        'communication' => array('name' => 'İletişim ve yazma', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => 'selamlaşma ve tanışma, kibarca rica, alışveriş ve sipariş, yol sorma, telefonda konuşma ve davet, resmî mektup ve e-postalar, sınav için yazma'),
+    );
+}
+
 function topic_defs_english_tw() {
     return array(
         'tenses' => array('name' => '時態', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1383,6 +1404,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'id') return topic_defs_english_id();
     if ($subject === 'english' && $country === 'mx') return topic_defs_english_mx();
     if ($subject === 'english' && $country === 'br') return topic_defs_english_br();
+    if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
