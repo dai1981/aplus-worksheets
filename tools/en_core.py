@@ -2130,6 +2130,7 @@ class En:
 
         def f():
             pv, fr, a, de = R.choice(self.PHRASAL)
+            de = getattr(self.P, "PHRASAL_L1", {}).get(pv, de)
             verb, *parts = pv.split(" ")
             # wrong particles with the same verb form
             form = a.split(" ")[0]
@@ -2386,7 +2387,7 @@ class En:
 
     def errors(self, keys=None):
         R = self.R
-        rows = [r for r in self.ERR if keys is None or r[2] in keys]
+        rows = [r for r in getattr(self.P, "ERR", self.ERR) if keys is None or r[2] in keys]
 
         def f():
             good, wr, k = R.choice(rows)

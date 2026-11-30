@@ -1162,7 +1162,30 @@ function topic_defs_english_de() {
     );
 }
 
+/* Anglais (France) : slug は français、キーは topic_defs_english_de と同じ */
+function topic_defs_english_fr() {
+    return array(
+        'tenses' => array('name' => 'Les temps', 'in' => '/(present|preterit|past-perfect|futur|to-be|have-got|les-temps)/', 'out' => '/(passif|discours)/',
+            'blurb' => 'to be et have got, le présent simple et le présent en be + -ing, le prétérit, le present perfect, le past perfect et le futur avec will et going to.'),
+        'nouns-and-pronouns' => array('name' => 'Noms, articles et pronoms', 'in' => '/(pluriel|a-an|possessif|pronoms|some-any)/', 'out' => '/^$/',
+            'blurb' => 'Le pluriel, a et an, this et that, les possessifs et le cas possessif, les pronoms personnels, compléments, possessifs et réfléchis, some, any, much et many.'),
+        'adjectives-and-adverbs' => array('name' => 'Adjectifs et adverbes', 'in' => '/(comparatif|adverbe)/', 'out' => '/^$/',
+            'blurb' => 'Le comparatif et le superlatif, than et as … as, les adverbes de manière et les adverbes de fréquence comme always et never.'),
+        'modals-and-conditionals' => array('name' => 'Modaux et conditionnelles', 'in' => '/(^can-|-can$|modaux|conditionnelles|i-wish)/', 'out' => '/^$/',
+            'blurb' => 'can et can’t, must, have to, mustn’t, les modaux au passé, les conditionnelles de type 1, 2 et 3, I wish et if only.'),
+        'sentence-structure' => array('name' => 'Questions, prépositions et construction de la phrase', 'in' => '/(interrogatifs|prepositions|relatives|participes|passif|discours|gerondif|question-tags|mots-de-liaison|erreurs-frequentes)/', 'out' => '/^$/',
+            'blurb' => 'Les mots interrogatifs, les prépositions, les relatives, le passif, le discours indirect, -ing ou to, les question tags, les participes, les mots de liaison et les erreurs fréquentes.'),
+        'vocabulary' => array('name' => 'Vocabulaire', 'in' => '/(lexique|nombres|heure|couleurs|animaux|famille|nourriture|meteo|materiel|maison|loisirs|ville|achats|verbes-a-particule|formation-des-mots|collocations|faux-amis)/', 'out' => '/(lire|comprendre|comprehension|dialogue|mediation)/',
+            'blurb' => 'Les nombres, l’heure et la date, les couleurs, les animaux, la famille, l’école, la nourriture, la maison, les loisirs, la ville, les voyages, les médias et l’environnement, ainsi que les phrasal verbs, la formation des mots et les faux amis.'),
+        'reading' => array('name' => 'Compréhension de l’écrit', 'in' => '/(lire|comprendre|comprehension)/', 'out' => '/^$/',
+            'blurb' => 'Lire de petits textes (fiches d’identité, journées, e-mails, affiches), puis des récits, des articles et des textes argumentatifs, et répondre aux questions.'),
+        'communication' => array('name' => 'Dialogues et médiation', 'in' => '/(dialogue|mediation|saluer|lettres|e-mails)/', 'out' => '/^$/',
+            'blurb' => 'Saluer et se présenter, demander poliment, acheter, commander, demander son chemin, téléphoner, écrire un e-mail formel et dire les choses correctement en anglais.'),
+    );
+}
+
 function topic_defs($country = null, $subject = null) {
+    if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();

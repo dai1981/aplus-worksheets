@@ -22,15 +22,15 @@ foreach ($units as $u) { $names[] = $u['short_title']; }
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
-    'title' => sprintf(T('grade_ws'), $grade['name'], $subject['name']) . T('grade_title_sfx') . ' | ' . SITE_NAME,
-    'desc' => sprintf(T('grade_desc'), $grade['name'], lc($subject['name']), grade_standard($country, $grade),
-                      implode(T('list_sep'), array_slice($names, 0, 6))),
+    'title' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name'])) . T('grade_title_sfx') . ' | ' . SITE_NAME,
+    'desc' => fr_elide(sprintf(T('grade_desc'), $grade['name'], lc($subject['name']), grade_standard($country, $grade),
+                      implode(T('list_sep'), array_slice($names, 0, 6)))),
     'canonical' => $base, 'image' => preview_path($base),
 ));
 site_header($crumbs);
 ?>
 <main class="sn-wrap">
-<h1><?= h(sprintf(T('grade_ws'), $grade['name'], $subject['name'])) ?></h1>
+<h1><?= h(fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name']))) ?></h1>
 <div class="sx-hero"><p><?= h($grade['intro']) ?></p></div>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
@@ -80,7 +80,7 @@ foreach ($units as $i => $u) {
                      'url' => abs_url($base . $u['slug'] . '/'));
 }
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'CollectionPage',
-    'name' => sprintf(T('grade_ws'), $grade['name'], $subject['name']), 'url' => abs_url($base),
+    'name' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name'])), 'url' => abs_url($base),
     'inLanguage' => $country['hreflang'],
     'mainEntity' => array('@type' => 'ItemList', 'itemListElement' => $items)));
 site_footer($country['lang']);

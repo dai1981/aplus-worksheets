@@ -16,14 +16,14 @@ $crumbs = array(array(T('worksheets'), ''), array($country['name'], $seg[0] . '/
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
-    'title' => sprintf(T('subj_title'), $subject['name'], T('by_grade'), $country['standard']) . ' | ' . SITE_NAME,
+    'title' => fr_elide(sprintf(T('subj_title'), $subject['name'], T('by_grade'), $country['standard'])) . ' | ' . SITE_NAME,
     'desc' => $subject['intro'],
     'canonical' => $base,
 ));
 site_header($crumbs);
 ?>
 <main class="sn-wrap">
-<h1><?= h(sprintf(T('subj_h1'), $subject['name'])) ?></h1>
+<h1><?= h(fr_elide(sprintf(T('subj_h1'), $subject['name']))) ?></h1>
 <div class="sx-hero"><p><?= h($subject['intro']) ?></p></div>
 <h2><?= h(T('pick_grade')) ?></h2>
 <ul class="sx-grades">

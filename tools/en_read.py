@@ -202,7 +202,9 @@ class Read:
 
         def f():
             g, a, b = R.choice(rows)
-            other = [x[2] for x in self.DIA if x[0] != g]
+            fix = getattr(self.P, "DIA_FIX", {})
+            b = fix.get(b, b)
+            other = [fix.get(x[2], x[2]) for x in self.DIA if x[0] != g]
             q = "%s<span class='pas'>A: %s<br>B: %s</span>" % (self.P.t("dia"), a, BL)
             return self._mk(q, b, other, self.P.t("dia_e", a=a, b=b))
         return f
@@ -245,7 +247,7 @@ class Read:
 
     def situation(self, ids=None):
         R = self.R
-        rows = [r for r in self.SIT if ids is None or r[0] in ids]
+        rows = [r for r in getattr(self.P, "SIT", self.SIT) if ids is None or r[0] in ids]
 
         def f():
             k, good, wr = R.choice(rows)

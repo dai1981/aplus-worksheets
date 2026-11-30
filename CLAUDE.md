@@ -2849,7 +2849,25 @@ Klasse 7: present-perfect present-perfect-since-und-for present-perfect-oder-sim
 Klasse 8: present-perfect-progressive past-perfect passiv if-saetze-typ-2 indirekte-rede gerundium-und-infinitiv question-tags falsche-freunde wortschatz-umwelt-und-natur leseverstehen sprachmittlung ✓
 Klasse 9: if-saetze-typ-3 passiv-in-allen-zeitformen indirekte-fragen-und-aufforderungen partizipialkonstruktionen verbindungswoerter phrasal-verbs wortbildung wortschatz-arbeit-und-gesellschaft leseverstehen formelle-briefe-und-e-mails ✓
 Klasse 10: zeitformen-im-ueberblick modalverben-in-der-vergangenheit i-wish-und-if-only bedingungssaetze-im-ueberblick kollokationen-und-phrasal-verbs typische-fehler wortschatz-technik-und-gesellschaft leseverstehen sprachmittlung-und-formelle-sprache ✓
-次の国の英語は GDP 順（フランス・イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
+FR / Anglais（école élémentaire は Programmes de LVER, arrêté du 26 février 2026（BO n° 12 du 19 mars 2026、CE1・CE2 は pré-A1、6e 入学時に A1）、collège・lycée は arrêté du 5 mai 2025（BO n° 22 du 29 mai 2025、3e で A2〜B1、lycée で B2））— country `fr`、subject `english`（name「Anglais」、sort 3）、grade は ce1〜premiere（CP・terminale はなし）。
+言語パック `tools/en_fr.py`（T をフランス語に、tu で話しかける。t() が « » と : ; ? ! の前にノーブレークスペースを入れる。FR（単語の訳）・THEME・FALSE_FRIENDS（actually, library, eventually, sensible …）・PHRASAL_L1（phrasal verbs の訳）・ERR（francophones のよくある間違い：I have 15 years, I am agree, since three years, informations, explain me, the people is …）・SIT（en_read の SIT と同じキーで、フランス語話者の間違いを誤答に）・DIA_FIX（I’m from Germany → France））。
+en_core.phrasal・errors と en_read.situation・dialogue はパックに PHRASAL_L1・ERR・SIT・DIA_FIX があればそれを使う（de は従来どおり）。
+単元は `tools/en_fr_<grade>.py` の UNITS、`tools/en_fr_units.py` の U(…, sets) で、sets に `ref("klasse-6", "present-progressive", [フランス語のセット名 5 つ])` と書くと Deutschland の単元のセットの作り方をそのまま使い、問題はフランス語のパックで作る（seed は 125000 + 100 × n + 番号、n は ce1 2 … premiere 11）。英語の文の Germany は France に（SWAP）。
+domain は G Grammaire／W Lexique／L Compréhension de l’écrit／K Interaction et médiation、standard_code は「Programme de langues vivantes (collège) · Grammaire」、seo_title は「Le présent simple – Anglais 6e : fiches d’exercices corrigées」。title・kb ≤ 60、ks ≤ 150。
+生成：`python3 tools/en_run.py fr 6e [numéro|slug …]`、学年を足したら `python3 tools/en_fr_catalog.py`。トピックは topics.php の `topic_defs_english_fr()`（キーは de と同じ）。core.php の fr_elide() でフランス語の「de + 母音」を「d’」に（Fiches d’Anglais）
+CE1: saluer-et-se-presenter les-nombres-et-les-jours les-couleurs-et-les-vetements les-animaux la-famille-et-le-corps ✓
+CE2: le-materiel-scolaire-et-les-matieres la-nourriture-et-les-boissons la-meteo-et-les-saisons les-nombres-jusqu-a-100 l-heure ✓
+CM1: to-be-i-am-you-are have-got-et-can la-maison les-loisirs la-ville-et-les-transports les-achats-et-l-argent ✓
+CM2: to-be-pronoms-personnels have-got le-pluriel-des-noms a-an-this-that les-mots-interrogatifs lire-des-textes-courts dialogues-du-quotidien ✓
+6e: possessifs-et-cas-possessif le-present-simple present-simple-questions-et-negation les-adverbes-de-frequence can-et-cant prepositions-de-temps-et-de-lieu l-heure-et-la-journee nombres-ordinaux-et-dates lexique-ecole-et-famille lexique-maison-animaux-et-loisirs comprehension-ecrite ✓
+5e: le-present-en-be-ing present-simple-ou-be-ing le-preterit-de-be le-preterit-des-verbes-reguliers le-preterit-des-verbes-irreguliers le-preterit-questions-et-negation some-any-much-many comparatif-et-superlatif le-futur-will-et-going-to pronoms-complements-et-possessifs lexique-nourriture-vetements-et-achats lexique-ville-et-transports comprendre-un-texte dialogues-achats-cafe-et-voyages ✓
+4e: le-present-perfect present-perfect-since-et-for present-perfect-ou-preterit le-preterit-en-be-ing les-conditionnelles-de-type-1 les-adverbes-de-maniere les-relatives les-modaux-et-leurs-equivalents pronoms-reflechis-et-pronoms lexique-voyages-sante-et-emotions lexique-medias-et-metiers comprendre-des-recits dialogues-chemin-telephone-et-invitations ✓
+3e: present-perfect-en-be-ing le-past-perfect le-passif les-conditionnelles-de-type-2 le-discours-indirect gerondif-ou-infinitif les-question-tags les-faux-amis lexique-environnement-et-nature comprendre-des-articles-et-des-recits mediation-que-dire-en-anglais ✓
+seconde: les-conditionnelles-de-type-3 le-passif-a-tous-les-temps questions-et-ordres-au-discours-indirect les-participes-et-les-relatives les-mots-de-liaison les-verbes-a-particule la-formation-des-mots lexique-travail-et-societe comprendre-des-textes-informatifs lettres-et-e-mails-formels ✓
+premiere: les-temps-en-revision les-modaux-au-passe i-wish-et-if-only les-conditionnelles-en-revision collocations-et-verbes-a-particule erreurs-frequentes-des-francophones lexique-sciences-technologie-et-societe comprendre-des-textes-argumentatifs mediation-et-langue-formelle ✓
+FR / Anglais の次：terminale（cycle terminal の axes）と CP は必要なら後で
+
+次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
