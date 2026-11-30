@@ -2894,6 +2894,12 @@ KR / 영어（2022 개정 영어과 교육과정：초등학교 3~6학년, 중�
 生成：`python3 tools/en_run.py kr grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_ko_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_kr()`、core.php の subject_standard()・grade_standard() に kr/english
 KR / 영어 は초등 3학년〜고등학교 3학년（109 単元）まで完了
 
+TW / 英語（十二年國民基本教育課程綱要 語文領域—英語文（108課綱）：第二〜第五學習階段）— country `tw`、subject `english`（name「英語」、sort 3）、grade `grade-3`〜`grade-12`（國小三年級〜高中三年級）。
+中国の英語（en_cn*）を OpenCC s2twp と臺灣の語（現在簡單式・關係子句・間接引述・附加問句・不定詞・介系詞・助動詞・片語動詞・頻率副詞・受格・字彙・單字・介副詞・連接詞・捷運・公車・餐廳・會考・學測・NT$、引号は「」）に直して作った：言語パック `tools/en_tw.py`、単元 `tools/en_tw_grade_N.py`（slug・ref は cn と同じ）、`tools/en_tw_units.py`（seed は 129000 + 100 × 学年 + 番号、lesson は cn_common.lesson の見出しを繁體字に）。
+standard_code は「十二年國教課綱 英語文 · 第四學習階段（國中） · 語言知識（文法與句構）」、standard_url は naer の英語文課程綱要 PDF、seo_title は「現在完成式｜國中九年級英語練習題（附答案）」。學測の問題形式は綜合測驗・中譯英・英文作文（語法填空・單句改錯は使わない）。
+生成：`python3 tools/en_run.py tw grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_tw_catalog.py`、そのあと `python3 tools/build_cjk_font.py`。トピックは topics.php の `topic_defs_english_tw()`、core.php の subject_standard()・grade_standard() に tw/english
+TW / 英語 は國小三年級〜高中三年級（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

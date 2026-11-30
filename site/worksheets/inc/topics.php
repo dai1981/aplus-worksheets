@@ -1227,6 +1227,27 @@ function topic_defs_english_cn() {
     );
 }
 
+function topic_defs_english_tw() {
+    return array(
+        'tenses' => array('name' => '時態', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
+            'blurb' => 'be 動詞和 have got，現在簡單式和現在進行式，過去簡單式和過去進行式，現在完成式，過去完成式，未來式 will 和 be going to。'),
+        'nouns-and-pronouns' => array('name' => '名詞、冠詞和代名詞', 'in' => '/(plural|a-an|possessive|pronoun|some-any)/', 'out' => '/vocabulary/',
+            'blurb' => '名詞複數，a 和 an，this 和 that，所有格形容詞和名詞所有格，人稱代名詞、受格代名詞、所有格代名詞和反身代名詞，some、any、much 和 many。'),
+        'adjectives-and-adverbs' => array('name' => '形容詞和副詞', 'in' => '/(comparatives|adverbs)/', 'out' => '/^$/',
+            'blurb' => '形容詞的比較級和最高級，than 和 as … as，方式副詞和 always、never 等頻率副詞。'),
+        'modals-and-conditionals' => array('name' => '助動詞和條件句', 'in' => '/(can-and|-can$|modal|conditional|i-wish|its-time)/', 'out' => '/^$/',
+            'blurb' => 'can 和 can’t，must、have to 和 mustn’t，助動詞完成式，第一、二、三類條件句和混合條件句，I wish、if only 和 It’s time。'),
+        'sentence-structure' => array('name' => '句子結構', 'in' => '/(question-words|prepositions|relative|participles|passive|reported|gerund|question-tags|linking|mistakes|inversion|cleft|sentence-structure|reporting)/', 'out' => '/^$/',
+            'blurb' => '疑問詞，介系詞，關係子句，被動語態，間接引述，動名詞和不定詞，附加問句，分詞，連接詞，倒裝句，強調句和常見錯誤。'),
+        'vocabulary' => array('name' => '字彙', 'in' => '/(vocabulary|numbers|telling-the-time|time-and-daily|colours|animals|family|food|weather|school-things|home-and|hobbies|town|shopping|phrasal|word-formation|collocations|confusing|ordinal)/', 'out' => '/(reading|dialogues|mediation|formal|writing)/',
+            'blurb' => '數字、時間和日期，顏色、動物、家庭、學校、食物、家居、業餘活動、城市、旅行、媒體和環境，還有片語動詞、構詞法、慣用搭配和易混淆字。'),
+        'reading' => array('name' => '閱讀理解', 'in' => '/reading/', 'out' => '/^$/',
+            'blurb' => '從人物介紹、日常生活、郵件和通知，到故事、說明文、議論文和較難的語篇：讀短文，回答問題。'),
+        'communication' => array('name' => '溝通與寫作', 'in' => '/(dialogues|mediation|greetings|formal|writing)/', 'out' => '/^$/',
+            'blurb' => '打招呼和自我介紹，禮貌地請求，購物和點餐，問路，打電話和邀請，正式書信和電子郵件，以及學測英文作文。'),
+    );
+}
+
 function topic_defs_english_kr() {
     return array(
         'tenses' => array('name' => '시제', 'in' => '/(present|past-|future|to-be|tenses|have-got)/', 'out' => '/(pronoun|passive|reported|vocabulary|reading)/',
@@ -1251,6 +1272,7 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
+    if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && $country === 'fr') return topic_defs_english_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'ch')) return topic_defs_english_de();
