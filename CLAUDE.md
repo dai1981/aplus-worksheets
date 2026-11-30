@@ -2931,6 +2931,13 @@ standard_code は「Programa sintético, Lenguajes (inglés) · Fase 6 · Gramá
 生成：`python3 tools/en_run.py mx 1-secundaria [número|slug …]`、学年を足したら `python3 tools/en_mx_catalog.py`。トピックは topics.php の `topic_defs_english_mx()`、core.php の subject_standard()・grade_standard() に mx/english
 MX / Inglés は 3.er grado de primaria〜3.er año de bachillerato（109 単元）まで完了
 
+BR / Inglês（BNCC：Língua Inglesa は Ensino Fundamental – Anos Finais（6º〜9º ano）、Ensino Médio は Linguagens e suas Tecnologias）— country `br`、subject `english`（name「Inglês」、sort 3）、grade `6-ano`〜`9-ano`・`1-serie`〜`3-serie`。
+言語パック `tools/en_br.py`（T をブラジルのポルトガル語に、você で話しかける。BR（単語の訳）・THEME・FALSE_FRIENDS（actually/atualmente、library/livraria、pretend/pretender、push/puxar、college/colégio、parents/parentes、lunch/lanche、exquisite/esquisito、prejudice/prejuízo、data/data …。good と false の語が行どうしで重ならないようにする）・PHRASAL_L1。ERR・SIT は en_mx と同じ（Happy cumpleaños! → Happy aniversário!）、DIA_FIX（Brazil））。
+単元は `tools/en_br_<grade>.py`、`tools/en_br_units.py`（seed は 135000 + 100 × n + 番号、n は 6-ano 6 … 3-serie 12、lesson は br_common.lesson、SWAP で Germany → Brazil、Bonn → Curitiba）。slug・ref はメキシコの英語と同じ：6º ano = mx 3〜5-primaria（16）、7º ano = 6-primaria＋1-secundaria（18）、8º = 2-secundaria、9º = 3-secundaria、1ª〜3ª série = 1〜3-bachillerato。
+standard_code は「BNCC Língua Inglesa · 9º ano · Conhecimentos linguísticos」「BNCC Ensino Médio · Linguagens (Língua Inglesa) · Leitura」（domain は Conhecimentos linguísticos／Vocabulário／Leitura／Oralidade e escrita）、standard_url は br_common.STD_URL と br_sci.STD_URL_EM、seo_title は「Present perfect – Inglês 9º ano: atividades com gabarito」。3ª série は ENEM・vestibulares。
+生成：`python3 tools/en_run.py br 9-ano [número|slug …]`、学年を足したら `python3 tools/en_br_catalog.py`。トピックは topics.php の `topic_defs_english_br()`、core.php の subject_standard()・grade_standard() に br/english
+BR / Inglês は 6º ano〜3ª série（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
