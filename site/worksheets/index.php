@@ -20,6 +20,8 @@ $p = isset($_GET['p']) ? (string)$_GET['p'] : '';
 $p = trim($p, '/');
 
 if ($p === 'sitemap.xml') {
+    ob_start();
+    register_shutdown_function('etag_finish');
     try { require __DIR__ . '/views/sitemap.php'; }
     catch (PDOException $e) { http_response_code(503); }
     exit;
@@ -56,6 +58,11 @@ if ($p === 'ranking') {
     catch (PDOException $e) { http_response_code(503); }
     exit;
 }
+
+// ETag on every page: when the HTML has not changed since the last visit, answer 304 (no body).
+// Crawlers then spend their visits on pages they have not read yet.
+ob_start();
+register_shutdown_function('etag_finish');
 
 $seg = $p === '' ? array() : explode('/', $p);
 foreach ($seg as $s) {

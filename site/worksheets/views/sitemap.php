@@ -24,7 +24,8 @@ foreach (qa('SELECT country, slug FROM ws_subject ORDER BY sort') as $s) {
 foreach (qa('SELECT country, subject, grade, slug, updated FROM ws_unit ORDER BY country, subject, grade, sort') as $u) {
     $p = $u['country'] . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
     $urls[] = array($p, $u['updated'], preview_path($p));
-    $urls[] = array($p . 'print/', $u['updated']);
+    // print pages are not listed: they are reached from each lesson page, and listing them would
+    // double the number of pages Google has to read before it reaches the lessons
 }
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

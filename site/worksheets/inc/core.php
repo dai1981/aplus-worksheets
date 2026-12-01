@@ -1568,6 +1568,27 @@ function arrow_svg() {
     return '<svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
+/* Send the page with an ETag made from its HTML. If the browser or crawler already has this
+   exact page (If-None-Match), send 304 Not Modified instead of the body. Only for 200 GET/HEAD. */
+function etag_finish() {
+    if (!ob_get_level()) return;
+    $body = ob_get_clean();
+    $m = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+    if (http_response_code() === 200 && ($m === 'GET' || $m === 'HEAD') && !headers_sent()) {
+        $etag = '"ws-' . md5($body) . '"';
+        header('ETag: ' . $etag);
+        if (isset($_SERVER['HTTP_IF_NONE_MATCH'])) {
+            foreach (explode(',', $_SERVER['HTTP_IF_NONE_MATCH']) as $t) {
+                // servers may add W/ or -gzip / -br when they compress the page
+                $t = preg_replace('/^W\//', '', trim($t));
+                $t = preg_replace('/-(gzip|br|deflate)"$/', '"', $t);
+                if ($t === $etag || $t === '*') { http_response_code(304); return; }
+            }
+        }
+    }
+    echo $body;
+}
+
 function not_found() {
     http_response_code(404);
     page_head(array('title' => T('notfound') . ' | ' . SITE_NAME, 'desc' => T('notfound'),
