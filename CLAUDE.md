@@ -2137,6 +2137,12 @@ TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fr
 TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
 （th_common.make_unit は問題・選択肢・解説の 4 けた以上の整数に自動でカンマを付ける（commas）。π は 22/7（半径は 7 の倍数）か 3.14）
 
+JP / 算数・数学（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」。gs() が小学は「算数」、ほかは「数学」にする）、grade `grade-N`（「小学N年生」）、A4。
+英語漬け.com と同じ内容なので、apu2 では検索に出さない：core.php の NOINDEX_COUNTRIES（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
+移し方：`python3 tools/jp_import.py <英語漬け.com の sansu フォルダ> 3nen [4nen …]`（ページの中の JSON の問題、「これだけ おぼえよう」→ key_big・key_sub、その後ろから 100問の見出しの前まで → body_html（ruby はそのまま、属性はシングルクォート）、details → faq。並びは学年の単元一覧の順）。元の HTML はリポジトリに入れない（ユーザーが zip で送る）。
+UI 文言は core.php の 'ja'（T・js_text・share_tools）、プレビュー画像は Noto Sans JP（build_cjk_font.py の JP）、トピックはまだなし（topic_defs が jp で空）。app.php は rt・rp を外して漢字だけにする
+JP / 算数 / 小学3年生: ookina-kazu tashihiki kakezan kake-hissan warizan amari shosu bunsu shiki sankakukei en-kyu nagasa omosa jikoku graph ✓（試作）
+
 その後: …（新しい学年・国は `catalog.json` に追加）
 
 ## 理科（Science）

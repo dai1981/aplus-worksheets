@@ -28,6 +28,7 @@ foreach (qa('SELECT country, subject, grade, slug, updated FROM ws_unit ORDER BY
     // double the number of pages Google has to read before it reaches the lessons
 }
 
+$urls = array_values(array_filter($urls, function ($x) { return !is_noindex_path($x[0]); }));   // Japan: not in search
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
 foreach ($urls as $x) {

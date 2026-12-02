@@ -86,6 +86,7 @@ function app_walk($node, &$ctx) {
     $kids = function () use ($node, &$ctx) { $s = ''; foreach ($node->childNodes as $c) $s .= app_walk($c, $ctx); return $s; };
     if ($tag === 'br') return "\n";
     if ($tag === 'script' || $tag === 'style') return '';
+    if ($tag === 'rt' || $tag === 'rp') return '';            // ruby: keep the kanji, drop the reading (Japan)
     if ($tag === 'sup') return app_script($kids(), APP_SUP, '^');
     if ($tag === 'sub') return app_script($kids(), APP_SUB, '_');
     if ($tag === 'table') {
@@ -253,6 +254,7 @@ try {
             'kr' => '2022 개정 교육과정에 맞춰 공부해요',
             'cn' => '按照义务教育课程标准学习',
             'tw' => '依照十二年國教課綱（108課綱）學習',
+            'jp' => '学習指導要領にそって学べる',
         );
         // short name of the curriculum for the app's badge
         $cs = array(
@@ -287,6 +289,7 @@ try {
             'kr' => '2022 개정 교육과정',
             'cn' => '课程标准（2022年版）',
             'tw' => '108課綱',
+            'jp' => '学習指導要領',
         );
         $out = array();
         foreach (qa('SELECT code, name, lang, standard FROM ws_country ORDER BY sort') as $c) {
@@ -375,6 +378,7 @@ try {
             'vi' => array('Toán, Khoa học và Tiếng Anh', 'Đang tải…', 'Không tải được. Hãy kiểm tra kết nối và thử lại.', 'Thử lại', 'Quốc gia'),
             'th' => array('คณิตศาสตร์ วิทยาศาสตร์ และภาษาอังกฤษ', 'กำลังโหลด…', 'ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', 'ลองอีกครั้ง', 'ประเทศ'),
             'ko' => array('수학 · 과학 · 영어', '불러오는 중…', '내려받지 못했어요. 연결을 확인하고 다시 시도해 주세요.', '다시 시도', '나라'),
+            'ja' => array('算数・数学', '読みこみ中…', 'ダウンロードできませんでした。通信を確認して、もう一度ためしてください。', 'もう一度', '国'),
             'zh-TW' => array('數學、自然與英語', '載入中…', '無法下載。請檢查網路後再試一次。', '再試一次', '國家／地區'),
             'zh-CN' => array('数学、科学与英语', '加载中…', '无法下载。请检查网络后再试一次。', '再试一次', '国家／地区'),
         );

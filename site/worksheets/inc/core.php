@@ -734,6 +734,51 @@ function T($key = null) {
             'gs' => '%2$s de %1$s', 'range' => 'de %1$s a %2$s',
         ),
         // Korea: Korean (2022 개정 교육과정)
+        'ja' => array(
+            'home' => 'プリント', 'grades' => '学年', 'units' => '単元',
+            'questions' => '問', 'points' => 'ポイント', 'quiz100' => '100問で練習',
+            'quiz_lead' => '20問×5セット。答えると、すぐに正解と解説が出ます。',
+            'learn_quiz' => 'ポイント＋100問', 'print' => '印刷', 'pdf' => 'PDF',
+            'your_score' => 'あなたの成績', 'clear_grade' => 'この学年の成績を消す',
+            'hook_title' => '100問で練習', 'hook_sub' => '20問×5セット・すぐに答え合わせ',
+            'hook_go' => '練習をはじめる', 'faq' => 'よくある質問',
+            'related' => 'つづけて学ぶ', 'prev' => 'まえへ', 'next_u' => 'つぎへ',
+            'all_units' => 'すべての単元：', 'printable_of' => '印刷プリント（答えつき）',
+            'standard' => '学習指導要領', 'updated' => '更新', 'by' => '作成',
+            'pick_grade' => '学年をえらぶ', 'pick_subject' => '教科をえらぶ',
+            'print_sheets' => '印刷プリント',
+            'print_note' => '全4ページ：ウォームアップ、練習1、練習2、答え',
+            'print_btn' => '印刷／PDFに保存', 'pdf_btn' => 'PDFをダウンロード',
+            'lesson_link' => 'ポイントの説明とオンライン練習',
+            'p_warmup' => 'ウォームアップ', 'p_prac1' => '練習1', 'p_prac2' => '練習2',
+            'p_key' => '答え', 'name' => 'なまえ', 'date' => '日づけ', 'score' => '点数',
+            'circle' => '正しい答えの番号を○でかこみましょう。', 'total_q' => '全%d問',
+            'for_check' => '答え合わせ用',
+            'license' => '家庭や教室で、無料で印刷・コピーして使えます。',
+            'worksheets' => 'プリント', 'grade_ws' => '%s %sプリント',
+            'notfound' => 'ページが見つかりません', 'back_home' => 'プリントのトップへ',
+            'skills_count' => '%d単元', 'free' => '無料・登録なし',
+            'by_grade' => '学年別', 'pin_save' => 'Pinterestに保存',
+            'grade_title_sfx' => '｜無料の印刷プリント＋オンライン練習',
+            'grade_desc' => '%1$s%2$sの無料プリント。%3$sにそった単元：%4$s。単元ごとに100問と答えつきの印刷プリントがあります。',
+            'list_sep' => '、', 'paren' => '（%s）', 'topics_all' => '%sのテーマ', 'pages4' => '4ページ',
+            'subj_title' => '%1$sプリント｜%2$s 無料（%3$s）', 'subj_h1' => '%sプリント', 'browse_topic' => 'テーマから探す',
+            'country_title' => '%1$s 無料プリント（%2$s）', 'country_h1' => '%sプリント',
+            'topic_ws' => '%1$sプリント：%2$s', 'topic_h1' => '%sプリント',
+            'pin_unit' => '無料の%1$s%2$s「%3$s」プリント：ポイントの説明、100問、答えつき。',
+            'date_fmt' => 'Y年n月j日',
+            'pr_title' => '%1$s「%2$s」プリント（答えつき・%3$s印刷）',
+            'pr_desc' => '無料で印刷できる%1$s「%2$s」のプリント%3$s：3ページで%4$d問、最後のページが答えです。そのまま印刷するか、PDFに保存できます。',
+            'pr_h' => '%1$sプリント（%2$s）', 'pr_pin' => '無料で印刷できる%1$s「%2$s」プリント（答えつき）',
+            'pv_brand' => '%s プリント', 'pv_cta_unit' => '無料・ポイント＋100問＋答え',
+            'pv_cta_grade' => '無料・印刷プリント %d単元', 'pv_cta_topic' => '無料・%d単元（答えつき）',
+            'pv_skills' => '%d単元', 'pv_100each' => '単元ごとに100問', 'pv_keys' => '答えつき',
+            'pv_lesson' => 'ポイント', 'pv_lessons' => 'ポイント', 'pv_100' => '100問', 'pv_print' => '%s印刷',
+            'pv_key' => '答えつき', 'pv_practice' => '練習・%s',
+            'pv_name1' => 'なまえ ______________   日づけ ________', 'pv_name2' => 'なまえ ____________________    日づけ __________',
+            'pv_foot' => '無料・apu2.com/worksheets',
+            'gs' => '%1$sの%2$s', 'lc' => 'keep', 'range' => '%1$s〜%2$s',
+        ),
         'ko' => array(
             'home' => '학습지', 'grades' => '학년', 'units' => '단원',
             'questions' => '문제', 'points' => '핵심 정리', 'quiz100' => '100문제 연습',
@@ -845,6 +890,7 @@ function gs($grade, $subject) {
     if ($subject === 'Ciencias' && in_array($grade, array('La materia y sus interacciones', 'Conservación de la energía', 'Ecosistemas', 'Reacciones químicas', 'La energía en la vida diaria', 'Organismos, herencia y evolución'), true)) return $grade;
     if ($subject === '과학' && in_array($grade, array('통합과학1', '통합과학2', '물리학', '화학', '생명과학', '지구과학'), true)) return $grade;
     if ($subject === 'NO' && strpos($grade, ' nivå ') !== false) return $grade;
+    if ($subject === '算数・数学') $subject = strpos($grade, '小学') === 0 ? '算数' : '数学';
     $f = T('gs');
     if ($f === '%2$s, %1$s') return $subject . ', ' . mb_strtolower($grade);   // Polish: "Matematyka, klasa 4"
     return sprintf($f === 'gs' ? '%1$s %2$s' : $f, $grade, $subject);
@@ -1396,6 +1442,41 @@ function js_text($lang) {
             'goFor' => 'Andiamo', 'later' => 'Più tardi', 'notStarted' => 'Non ancora iniziato',
             'sep' => ' ',
     );
+    $J['ja'] = array(
+            'ok' => '正解！', 'ng' => 'もう一度考えよう', 'ans' => '答え：', 'next' => 'つぎの問題',
+            'result' => '結果を見る', 'done' => 'おわり', 'practice' => '練習',
+            'score' => '{n}問中 <b>{o}</b>問 正解', 'best' => '最高記録：{o} / {t}',
+            'm100' => 'ぜんぶ正解！つぎのセットにちょうせんしよう。',
+            'm80' => 'あと少し！まちがえた問題をもう一度やってみよう。',
+            'mlow' => '上の例をもう一度読んで、このセットにもう一度ちょうせんしよう。',
+            'redoMiss' => 'まちがえた{n}問だけやり直す', 'redoAll' => 'はじめからやり直す',
+            'soloTop' => 'このセットを終えた{n}人の中で、上位 <b>{p}%</b> です。', 'soloFew' => 'このセットを終えたのは、いまのところ{n}人です。', 'soloOne' => 'このセットを最初に終えたのは、あなたです！',
+            'soloRR' => '{a}：{n}地域中 <b>{k}</b>位', 'soloRRUp' => '{k2}位の{b}まで、あと <b>{d}</b>点。{a}の順位を上げよう！', 'soloRRTop' => '{a}はいま1位。1位を守ろう！', 'soloC' => '{c}：{n}人中 上位 <b>{p}%</b>', 'soloR' => '{c}：{n}人中 <b>{r}位</b>', 'soloW' => '世界：{n}人中 上位 {p}%', 'soloWR' => '世界：{n}人中 {r}位', 'soloFast' => '答えるのが速すぎたので、今回は順位に入りません。1問ずつ、よく考えて答えよう。', 'rankBtn' => 'ランキング', 'soloE' => '{c}：上位 約 <b>{p}%</b>（参考）', 'soloWE' => '世界：上位 約 {p}%（参考）', 'soloPick' => 'えらぶ', 'soloRgN' => '都道府県をえらぶと、その中での順位がわかります。',
+            'loadErr' => '問題を読みこめませんでした。', 'notYet' => 'まだはじめていません',
+            'total' => '<b>{o}</b> / {t}問 正解', 'mastered' => '（全問正解の単元 {c} / {u}）',
+            'confirm' => 'この学年の成績をすべて消しますか？',
+            'hook0' => 'まだはじめていません。まずはセット1（20問）から。',
+            'hookAll' => '5セットぜんぶ満点！いつでも復習できます。',
+            'hookSome' => '{n}セット中 {d}セット満点。あと{r}セットでクリア！',
+            'okWords' => array('正解！', 'よくできました！', 'すごい！', 'その調子！', 'ばっちり！'),
+            'ngWords' => array('おしい！', 'つぎはできるよ！', 'がんばろう！'),
+            'streak' => array('3' => '3問連続正解！', '5' => '5問連続正解！', '10' => '10問連続正解！',
+                              '15' => '15問連続正解！', '20' => 'セット全問正解！'),
+            'perfect' => '満点！', 'good' => 'よくできました！',
+            'tier' => array('above' => '平均より上', 'sight' => '上位が見えてきた', 'class' => 'クラスで1位',
+                            'grade' => '学年で1位', 'state' => '都道府県で1位',
+                            'nation' => '全国1位', 'world' => '世界1位'),
+            'start' => 'スタート', 'yourRank' => 'あなたの{name}レベル', 'rankOf' => '{name}レベル',
+            'correct' => '問正解', 'todayPlus' => '今日 +{n}',
+            'more' => 'あと <b>{n}</b>問 正解で「{t}」',
+            'toGo' => '「{t}」まで あと{n}問', 'reachedBtn' => '達成！つぎの目標を見る',
+            'allDone' => 'すべてのレベルを達成しました！', 'lap' => '{n}周目', 'laps' => '{n}周',
+            'ranks' => 'レベル', 'moreAfter' => '「{t}」のあとにも、まだレベルがあります', 'unlocksAfter' => '「{t}」のあとに開きます', 'reached' => '達成', 'toGoShort' => 'あと{n}問', 'you' => 'あなた',
+            'how' => '1周 = {name}の問題を、すべて1回ずつ正解すること（全{n}問）。単元ごとに、いまの周の数までしか数えないので、どの単元もまんべんなく練習しよう。',
+            'levelUp' => 'レベルアップ！', 'keepGoing' => 'つぎの目標「{t}」へ', 'yay' => 'やったね',
+            'achieved' => '目標達成！', 'ask' => 'つぎは「<b>{t}</b>」にちょうせんしますか？（{l}）',
+            'goFor' => 'ちょうせん', 'later' => 'あとで', 'notStarted' => 'まだはじめていません',
+    );
     $J['ko'] = array(
             'ok' => '정답!', 'ng' => '다시 생각해 봐요', 'ans' => '정답: ', 'next' => '다음 문제',
             'result' => '결과 보기', 'done' => '끝', 'practice' => '연습',
@@ -1478,9 +1559,16 @@ function js_text($lang) {
 }
 
 /* ---------------------------------------------------------------- layout */
+/* Japan: the same lessons are on eigo-duke.com, so the apu2 copies stay out of search (app and quizzes only) */
+const NOINDEX_COUNTRIES = array('jp');
+function is_noindex_path($p) {
+    $c = strtok(ltrim((string)$p, '/'), '/');
+    return in_array($c, NOINDEX_COUNTRIES, true);
+}
 function page_head($o) {
     // $o: lang, title, desc, canonical(path), og_type, hreflang, body_class, noindex, image(path)
     $lang = isset($o['lang']) ? $o['lang'] : 'en';
+    if (is_noindex_path($o['canonical'])) { $o['noindex'] = true; $o['hreflang'] = ''; }
     $can = abs_url($o['canonical']);
     if (PAGE_MAX_AGE > 0) header('Cache-Control: public, max-age=' . PAGE_MAX_AGE);
     header('Content-Type: text/html; charset=UTF-8');
@@ -1669,6 +1757,7 @@ function grade_standard($country, $grade) {
     if ($grade && $country['code'] === 'nl' && in_array($grade['slug'], array('wiskunde-a', 'wiskunde-b', 'biologie', 'natuurkunde', 'scheikunde'), true)) return 'Examenprogramma ' . lcfirst($grade['name']) . ' havo/vwo (examenblad.nl)';
     if ($grade && $country['code'] === 'nl' && strpos($grade['slug'], 'klas-') === 0) return isset($grade['subject']) && $grade['subject'] === 'science' ? 'Conceptkerndoelen mens en natuur onderbouw vo (SLO)' : 'Conceptkerndoelen rekenen-wiskunde onderbouw vo (SLO)';
     if ($grade && isset($grade['subject']) && $grade['subject'] !== 'math' && $grade['subject'] !== 'maths') return subject_standard($country, $grade['subject']);
+    if ($country['code'] === 'jp' && $grade && strpos($grade['slug'], 'grade-') === 0) return '小学校学習指導要領（平成29年告示）算数';
     if ($country['code'] === 'kr' && $grade && $grade['slug'] === 'kindergarten') return '2019 개정 누리과정';
     if ($country['code'] === 'cn' && $grade && $grade['slug'] === 'kindergarten') return '3-6岁儿童学习与发展指南';
     if ($country['code'] === 'tr' && $grade && $grade['slug'] === 'okul-oncesi') return 'Türkiye Yüzyılı Maarif Modeli Okul Öncesi Eğitim Programı';
@@ -1719,6 +1808,7 @@ function share_tools($cc, $page_path, $title) {
         'es' => array('Compartir con la clase', 'Copiar enlace', 'Enlace copiado'),
         'th' => array('แชร์ให้เพื่อนในห้อง', 'คัดลอกลิงก์', 'คัดลอกแล้ว'),
         'ko' => array('우리 반과 공유하기', '링크 복사', '복사했어요'),
+        'ja' => array('クラスで共有する', 'リンクをコピー', 'コピーしました'),
     );
     $w = isset($W[$L]) ? $W[$L] : (isset($W[substr($L, 0, 2)]) ? $W[substr($L, 0, 2)] : $W['en']);
     $u = abs_url($page_path); $eu = rawurlencode($u); $et = rawurlencode($title);

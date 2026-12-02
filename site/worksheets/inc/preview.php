@@ -62,7 +62,7 @@ function pv_font($w) {
     $d = __DIR__ . '/../assets/fonts/';
     if (!empty($GLOBALS['PV_TH'])) return $d . ($w === 'b' ? 'NotoSansThaiUI-Bold.ttf' : 'NotoSansThaiUI-Regular.ttf');
     if (!empty($GLOBALS['PV_CJK'])) {           // Chinese / Korean pages: Noto Sans TC / KR (subsets made by tools/build_cjk_font.py)
-        $f = $GLOBALS['PV_CJK'] === 'kr' ? 'NotoSansKR' : ($GLOBALS['PV_CJK'] === 'sc' ? 'NotoSansSC' : 'NotoSansTC');
+        $f = $GLOBALS['PV_CJK'] === 'kr' ? 'NotoSansKR' : ($GLOBALS['PV_CJK'] === 'sc' ? 'NotoSansSC' : ($GLOBALS['PV_CJK'] === 'jp' ? 'NotoSansJP' : 'NotoSansTC'));
         return $d . $f . ($w === 'b' ? '-Bold.otf' : '-Regular.otf');
     }
     return $d . ($w === 'b' ? 'Inter-Bold.otf' : ($w === 'm' ? 'DejaVuSans.ttf' : 'Inter-Regular.otf'));
@@ -355,7 +355,7 @@ function preview_route($seg, $kind = 'preview') {
     $country['standard'] = subject_standard($country, $seg[1]);
     $GLOBALS['PV_TR'] = $country['lang'] === 'tr';
     $GLOBALS['PV_TH'] = $country['lang'] === 'th';
-    $GLOBALS['PV_CJK'] = $country['lang'] === 'zh-CN' ? 'sc' : (strpos($country['lang'], 'zh') === 0 ? 'tc' : ($country['lang'] === 'ko' ? 'kr' : ''));
+    $GLOBALS['PV_CJK'] = $country['lang'] === 'zh-CN' ? 'sc' : (strpos($country['lang'], 'zh') === 0 ? 'tc' : ($country['lang'] === 'ko' ? 'kr' : ($country['lang'] === 'ja' ? 'jp' : '')));
     $paper = strtoupper($country['paper']);
     $foot = T('pv_foot');
 

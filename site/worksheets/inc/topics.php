@@ -1488,6 +1488,7 @@ function topic_defs_english_kr() {
 }
 
 function topic_defs($country = null, $subject = null) {
+    if ($country === 'jp') return array();   // Japan: no topic pages yet
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
