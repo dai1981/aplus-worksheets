@@ -254,11 +254,46 @@ try {
             'cn' => '按照义务教育课程标准学习',
             'tw' => '依照十二年國教課綱（108課綱）學習',
         );
+        // short name of the curriculum for the app's badge
+        $cs = array(
+            'us' => 'Common Core · NGSS',
+            'us-tx' => 'TEKS',
+            'uk' => 'National Curriculum',
+            'au' => 'Australian Curriculum',
+            'ca-on' => 'Ontario Curriculum',
+            'ca-bc' => 'BC’s Curriculum',
+            'sg' => 'MOE syllabus',
+            'in' => 'CBSE · NCERT',
+            'ng' => 'NERDC',
+            'ph' => 'DepEd MATATAG',
+            'za' => 'CAPS',
+            'de' => 'Bildungsstandards (KMK)',
+            'ch' => 'Lehrplan 21',
+            'fr' => 'Programmes officiels',
+            'be-fr' => 'Référentiels FWB',
+            'be-vl' => 'Vlaamse eindtermen',
+            'nl' => 'Kerndoelen (SLO)',
+            'it' => 'Indicazioni nazionali',
+            'es' => 'LOMLOE',
+            'ar' => 'NAP',
+            'mx' => 'Nueva Escuela Mexicana',
+            'br' => 'BNCC',
+            'pl' => 'Podstawa programowa',
+            'se' => 'Lgr22',
+            'tr' => 'Maarif Modeli',
+            'id' => 'Kurikulum Merdeka',
+            'vn' => 'GDPT 2018',
+            'th' => 'หลักสูตรแกนกลางฯ',
+            'kr' => '2022 개정 교육과정',
+            'cn' => '课程标准（2022年版）',
+            'tw' => '108課綱',
+        );
         $out = array();
         foreach (qa('SELECT code, name, lang, standard FROM ws_country ORDER BY sort') as $c) {
             if (empty($subs[$c['code']])) continue;
             $out[] = array('c' => $c['code'], 'name' => $c['name'], 'lang' => $c['lang'],
                            'cur' => isset($cur[$c['code']]) ? $cur[$c['code']] : (string)$c['standard'],
+                           'cs' => isset($cs[$c['code']]) ? $cs[$c['code']] : '',
                            'subjects' => $subs[$c['code']]);
         }
         app_out(array('countries' => $out), 3600);
