@@ -117,6 +117,13 @@ function app_walk($node, &$ctx) {
             }
             return "\x02" . app_frac($n, $d) . "\x04";       // \x02 / \x04: a space before or after it next to a digit, letter or root (2 1/2, 1/2 x)
         }
+        if (strpos($cls, ' jmt ') !== false || strpos($cls, ' jmt3 ') !== false) {      // Japan: 2×2 / 3×3 matrix
+            $cells = array();
+            foreach ($node->childNodes as $c) if ($c->nodeType === XML_ELEMENT_NODE) $cells[] = trim(app_walk($c, $ctx));
+            $txt = array(); foreach (array_chunk($cells, strpos($cls, ' jmt3 ') !== false ? 3 : 2) as $r) $txt[] = implode(' ', $r);
+            return '[' . implode('; ', $txt) . ']';
+        }
+        if (strpos($cls, ' jrn ') !== false) { $k = trim($kids()); return preg_match('/^[\d.\p{L}]+$/u', $k) ? $k : '(' . $k . ')'; }   // Japan: √2, √(a + b)
         if (strpos($cls, ' mx ') !== false) {
             $cells = array();
             foreach ($node->childNodes as $c) if ($c->nodeType === XML_ELEMENT_NODE) $cells[] = trim(app_walk($c, $ctx));

@@ -2137,11 +2137,15 @@ TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fr
 TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
 （th_common.make_unit は問題・選択肢・解説の 4 けた以上の整数に自動でカンマを付ける（commas）。π は 22/7（半径は 7 の倍数）か 3.14）
 
-JP / 算数・数学（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」。gs() が小学は「算数」、ほかは「数学」にする）、grade `grade-N`（「小学N年生」）、A4。
+JP / 算数・数学・理科（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
+grade は grade-1〜6（小学N年生）・grade-7〜9（中学1〜3年生）、高校は科目：math-1・math-a・math-2・math-b・math-3・math-c（数学I〜C、sort 10〜15）、physics-basic・chemistry-basic・biology-basic・earth-science-basic・physics・chemistry・biology・earth-science（物理基礎〜地学、sort 10〜17）。
+gs() は小学は「算数」、中学は「数学」、高校の科目名（年生がない）はそのまま。grade_standard() は小学校・中学校（平成29年告示）、高等学校（平成30年告示）。unit.php で高校は 15〜18 歳・高等学校。
 英語漬け.com と同じ内容なので、apu2 では検索に出さない：core.php の NOINDEX_COUNTRIES（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
-移し方：`python3 tools/jp_import.py <英語漬け.com の sansu フォルダ> 3nen [4nen …]`（ページの中の JSON の問題、「これだけ おぼえよう」→ key_big・key_sub、その後ろから 100問の見出しの前まで → body_html（ruby はそのまま、属性はシングルクォート）、details → faq。並びは学年の単元一覧の順）。元の HTML はリポジトリに入れない（ユーザーが zip で送る）。
+移し方：`python3 tools/jp_import.py <sansu.zip を広げたフォルダ（sansu・sugaku・rika）> [sansu/3nen …]`（省略するとぜんぶ。フォルダと学年の対応は jp_import.FOLDERS。ページの中の JSON の問題、「これだけ おぼえよう」→ key_big・key_sub、その後ろから 100問の見出しの前まで → body_html（ruby はそのまま、属性はシングルクォート、qz-hook は外す）、details → faq、sn-grade の全角空白の後ろ → domain。並びは学年の単元一覧の順）。元の HTML はリポジトリに入れない（ユーザーが zip で送る）。
+英語漬け.com のクラス名はほかの国とぶつかるので置き換える（CLS：mx→jmx（帯分数）、mi→jmi、mt・mt3→jmt・jmt3（行列）、rt・rn→jrt・jrn（ルート）、va→vec）。ws.css・ws-print.css に jmx・jrt・jmt・rk-tbl。app.php は jmt を [a b; c d]、jrn を √(…) にする。meta の sub・sup は ₙ・² の文字に。まとめのセットで同じ問題が出るときは選択肢の順を変える（check.py の repeated）
 UI 文言は core.php の 'ja'（T・js_text・share_tools）、プレビュー画像は Noto Sans JP（build_cjk_font.py の JP）、トピックはまだなし（topic_defs が jp で空）。app.php は rt・rp を外して漢字だけにする
-JP / 算数 / 小学3年生: ookina-kazu tashihiki kakezan kake-hissan warizan amari shosu bunsu shiki sankakukei en-kyu nagasa omosa jikoku graph ✓（試作）
+JP / 算数・数学: 小学1〜6年生（13・12・15・16・17・12 単元）、中学1〜3年生（14・17・19）、数学I・A・II・B・III・C（15・14・20・16・17・14）✓
+JP / 理科: 小学3〜6年生（10・11・10・10）、中学1〜3年生（18・20・16）、物理基礎・化学基礎・生物基礎・地学基礎（21・25・21・18）、物理・化学・生物・地学（27・41・24・21）✓
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
