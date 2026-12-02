@@ -188,7 +188,8 @@ function app_quiz_text($lang) {
     $j = js_text($lang);
     $keep = array('ok', 'ng', 'ans', 'next', 'result', 'done', 'score', 'best', 'm100', 'm80', 'mlow', 'redoMiss', 'redoAll',
                   'okWords', 'ngWords', 'streak', 'perfect', 'good', 'soloTop', 'soloFew', 'soloOne', 'soloFast', 'soloC', 'soloE', 'soloW', 'soloWE', 'total', 'notYet', 'start',
-                  'soloR', 'soloWR', 'soloRR', 'soloRRUp', 'soloRRTop', 'soloPick', 'soloRgN', 'rankBtn');
+                  'soloR', 'soloWR', 'soloRR', 'soloRRUp', 'soloRRTop', 'soloPick', 'soloRgN', 'rankBtn',
+                  'tier', 'rankOf', 'toGo', 'levelUp', 'keepGoing', 'yay', 'achieved', 'ask', 'goFor', 'later', 'allDone', 'lap', 'laps');   // levels (ranks)
     $o = array();
     foreach ($keep as $k) if (isset($j[$k])) $o[$k] = $j[$k];
     return $o;
