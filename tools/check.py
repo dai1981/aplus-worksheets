@@ -82,6 +82,16 @@ def main():
         dup = len(qs) - len(set(qs))
         if dup:
             warns.append("%s: %d repeated question(s)" % (rel, dup))
+    # the app (api/app.php) finds units by a fixed number; a unit without one is not in the app
+    app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_ids.json")
+    pub = os.path.join(os.path.dirname(CONTENT), "site", "worksheets", "inc", "app-ids.json")
+    if os.path.exists(app):
+        ids = json.load(open(app, encoding="utf-8"))
+        miss = [k[:-5] for k in seen if k[:-5] not in ids]
+        if miss:
+            errs.append("%d unit(s) without an app number (e.g. %s): run python3 tools/build_app_ids.py" % (len(miss), miss[0]))
+        elif not os.path.exists(pub) or json.load(open(pub, encoding="utf-8")) != ids:
+            errs.append("site/worksheets/inc/app-ids.json is out of date: run python3 tools/build_app_ids.py")
     for w in warns:
         print("WARN ", w)
     for e in errs:

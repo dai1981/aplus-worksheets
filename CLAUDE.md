@@ -3019,6 +3019,14 @@ SE / Engelska は årskurs 1〜Engelska nivå 3（109 単元）まで完了
 - 地域の順位（2026-11-27）：mq.php の rg_rank が国の中の地域の順位 [順位, 数, 仮か, ‰, 1つ上の地域, ‰] を pos_calc の rr に入れる（人数が足りない地域は仮データ＝せかい・国の正答率＋area_off）。表示は mq.js の .mq-rr（rrA・rrUp・rrTop）と ws.js の .sn-rr（core.php の soloRR・soloRRUp・soloRRTop）
 - apu2 のひとりで解いた結果：送信と「国で上位 ◯%／◯位」（2〜9 人は順位、速すぎて数えないときは soloFast）は ws.js（mq.php の a=solo が返す c・w を使う）。見出しの Ranking ボタン（.sn-rk、スマホではタイトルの右）は ranking/?cc=…&k=ページ&src=b。mq.js の watchSolo・見出しの .sn-rkb・a=pos の「あなたの位置」は eigo-duke だけ（if (!APU)）
 
+## アプリ（Expo の science アプリ。文法と同じ bunpo 画面で解く）
+
+- 単元の番号：`tools/app_ids.json`（正本、500001 から。足すだけで変えない・使い回さない。アプリは bunpoCategory{番号} に問題と成績を保存する）。
+  **単元を足したら `python3 tools/build_app_ids.py`** を実行して、tools/app_ids.json と site/worksheets/inc/app-ids.json をコミットする（check.py が番号のない単元をエラーにする）
+- 問題の API：`site/worksheets/api/app.php`（読むだけ、gzip＋ETag）。a=countries（国と教科）・a=list&c=&s=（学年と単元）・a=unit&p=国/教科/学年/単元（100問。answer[0] が正解、図は blocks の fig（SVG、ダブルクォート・px）、表は tbl）・a=ui&lang=（アプリの文言）。
+  HTML は文字に直す（分数 3/4、帯分数 2 3/4、上付き ², 循環小数・ベクトルは結合文字、行列は [a b; c d]）。変換後に同じになる選択肢がある問題は送らない
+- 成績：`site/worksheets/api/mq-app.php`（POST の a=solo だけを通して api/mq.php へ。page は /worksheets/…/ でアプリの番号がある単元、set は s1〜s5 か app、qs・ans は受け付けない）。ウェブと同じ qz_ の表に入る
+
 ## 日本語辞書（/japanese/{言語}/word/{単語}.html）— PHP + DB
 
 - 単語ページは `site/japanese/_dict/word.php` が DB の **jd_word**（1語1行、13言語の訳を JSON）から作る。ルーティングは `site/japanese/.htaccess`
