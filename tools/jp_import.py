@@ -47,6 +47,12 @@ for k, (g, name, school, bun, s) in {"sho": ("elementary", "小学生の保健",
                                      "chu": ("chu-health", "中学保健", "中学校", "保健分野", 7),
                                      "kou": ("high-school", "高校保健", "高等学校", "科目保健", 10)}.items():
     FOLDERS["hoken/" + k] = ("health", g, name, school, bun, s)
+# 国語（subject japanese）
+for n in range(1, 7):
+    FOLDERS["kokugo/%dnen" % n] = ("japanese", "grade-%d" % n, "小学%d年生" % n, "小学校", n, n)
+for n in range(1, 4):
+    FOLDERS["kokugo/chu%d" % n] = ("japanese", "grade-%d" % (n + 6), "中学%d年生" % n, "中学校", n, n + 6)
+FOLDERS["kokugo/kou"] = ("japanese", "high-school", "高校国語", "高等学校", "現代の国語・言語文化", 10)
 
 
 def plain(s):
@@ -69,7 +75,9 @@ def text(s):
 
 
 # 英語漬け.com のクラス名 → apu2 で ほかの国と ぶつからない名前（.mx は apu2 では行列、.va は .vec と同じ矢印）
-CLS = {"mx": "jmx", "mi": "jmi", "mt": "jmt", "mt3": "jmt3", "rt": "jrt", "rn": "jrn", "va": "vec"}
+CLS = {"mx": "jmx", "mi": "jmi", "mt": "jmt", "mt3": "jmt3", "rt": "jrt", "rn": "jrn", "va": "vec",
+       # 国語の漢字表（.kj-tbl の中の短いクラス名）
+       "c": "kj-c", "k": "kj-k", "on": "kj-on", "kun": "kj-kun", "w": "kj-w", "ex": "kj-ex"}
 
 
 def sq(s):
@@ -199,6 +207,8 @@ def subj_name(sub, school):
         return "理科"
     if sub == "social":
         return "社会"
+    if sub == "japanese":
+        return "国語"
     if sub == "health":
         return "体育" if school == "小学校" else "保健体育"
     return "算数" if school == "小学校" else "数学"
@@ -214,13 +224,20 @@ def unit(path, folder, sort, slug):
     dom = re.sub(r"^(理科|社会)・", "", dom) or subj_name(sub, school)
     desc = text(html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1)))
     upd = re.search(r'article:modified_time" content="([^"]+)"', s)
-    key = re.search(r'<div class="sn-key-b">(.*?)</div>\s*</div>', s, re.S).group(1)
-    big = plain(re.search(r'<span class="big">(.*?)</span>', key, re.S).group(1))
-    sb = re.search(r'<p class="sub">(.*?)</p>', key, re.S)
-    sb = plain(sb.group(1)) if sb else ""
-    # 本文: 「これだけ おぼえよう」の後ろから、100問の見出しの前まで
-    i = s.find("</div>", s.find('<div class="sn-key-b">'))
-    i = s.find("</div>", i + 6) + 6
+    if '<div class="sn-key-b">' in s:
+        key = re.search(r'<div class="sn-key-b">(.*?)</div>\s*</div>', s, re.S).group(1)
+        big = plain(re.search(r'<span class="big">(.*?)</span>', key, re.S).group(1))
+        sb = re.search(r'<p class="sub">(.*?)</p>', key, re.S)
+        sb = plain(sb.group(1)) if sb else ""
+        # 本文: 「これだけ おぼえよう」の後ろから、100問の見出しの前まで
+        i = s.find("</div>", s.find('<div class="sn-key-b">'))
+        i = s.find("</div>", i + 6) + 6
+    else:                                                   # 国語: <div class="sn-key"><p class="k1">…<p class="k2">…</div>
+        m = re.search(r'<div class="sn-key">(.*?)</div>', s, re.S)
+        big = plain(re.search(r'<p class="k1">(.*?)</p>', m.group(1), re.S).group(1))
+        sb = re.search(r'<p class="k2">(.*?)</p>', m.group(1), re.S)
+        sb = plain(sb.group(1)) if sb else ""
+        i = m.end()
     j = s.find('<h2 id="quiz">')
     body = re.sub(r"<!--.*?-->", "", s[i:j].strip(), flags=re.S)
     body = re.sub(r'<div class="qz-hook".*?<!--/qz-hook-->', "", body, flags=re.S)
@@ -233,8 +250,9 @@ def unit(path, folder, sort, slug):
         d = json.loads(m.group(2))
         t = plain(d.get("title") or m.group(1))
         t = re.sub(r"^セット\s*\d+\s*", "", t).strip() or t
-        items = [{"q": sq(expand(it["q"], sp)), "c": [sq(expand(c, sp)) for c in it["c"]], "a": it["a"],
-                  "e": sq(expand(it.get("e", ""), sp))} for it in d["items"]]
+        br = lambda x: x.replace("\r", "").replace("\n", "<br>")      # 国語の読解: 本文と問いの間の改行
+        items = [{"q": sq(expand(br(it["q"]), sp)), "c": [sq(expand(br(c), sp)) for c in it["c"]], "a": it["a"],
+                  "e": sq(expand(br(it.get("e", "")), sp))} for it in d["items"]]
         sets.append({"title": t, "items": items})
     # 同じ問題（選択肢の順も同じ）がまとめのセットに出るときは、選択肢の順を変える（check.py の repeated）
     seen = set()
@@ -248,7 +266,7 @@ def unit(path, folder, sort, slug):
             seen.add(k)
     title = plain(h1)
     sn = subj_name(sub, school)
-    if school == "高等学校" and sub != "health":
+    if school == "高等学校" and sub not in ("health", "japanese"):
         seo_g = "高校" + gname
         hs = {"science": "理科", "math": "数学"}.get(sub) or ("地理歴史" if gname in ("地理総合", "歴史総合", "地理探究") else "公民")
         std = "高等学校学習指導要領 %s · %s · %s" % (hs, gname, dom)

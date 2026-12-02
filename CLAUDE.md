@@ -2137,7 +2137,7 @@ TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fr
 TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
 （th_common.make_unit は問題・選択肢・解説の 4 けた以上の整数に自動でカンマを付ける（commas）。π は 22/7（半径は 7 の倍数）か 3.14）
 
-JP / 算数・数学・理科・社会・保健（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/・/shakai/・/hoken/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
+JP / 国語・算数・数学・理科・社会・保健（学習指導要領。英語漬け.com の /kokugo/・/sansu/・/sugaku/・/rika/・/shakai/・/hoken/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
 grade は grade-1〜6（小学N年生）・grade-7〜9（中学1〜3年生）、高校は科目：math-1・math-a・math-2・math-b・math-3・math-c（数学I〜C、sort 10〜15）、physics-basic・chemistry-basic・biology-basic・earth-science-basic・physics・chemistry・biology・earth-science（物理基礎〜地学、sort 10〜17）。
 gs() は小学は「算数」、中学は「数学」、高校の科目名（年生がない）はそのまま。grade_standard() は小学校・中学校（平成29年告示）、高等学校（平成30年告示）。unit.php で高校は 15〜18 歳・高等学校。
 英語漬け.com と同じ内容なので、apu2 では検索に出さない：core.php の NOINDEX_COUNTRIES（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
@@ -2152,6 +2152,8 @@ grade は grade-3〜6（小学N年生）、chu-geography・chu-history・chu-civ
 地図の多い単元は 1 つで 1MB になるので、sync_db.py は 1 回の取り込みを CHUNK_BYTES（3MB）までにする
 JP / 保健（subject `health`、name「保健」、sort 4。英語漬け.com の /hoken/）: grade は elementary（小学生の保健、3〜6年がひとつ、domain は「6年 病気の予防」、sort 1、unit.php で 8〜12 歳）・chu-health（中学保健、sort 7）・high-school（高校保健、sort 10）。12・20・20 単元 ✓
 日本の学年ページの見出しは core.php の gws()（「小学3年生の算数プリント」「中学地理プリント」）
+JP / 国語（subject `japanese`、name「国語」、sort 0。英語漬け.com の /kokugo/）: grade は grade-1〜9（小学1年生〜中学3年生）と high-school（高校国語、sort 10）。6・8・14・13・16・15・23・20・21・11 単元 ✓
+ページの要点は <div class="sn-key"><p class="k1">（key_big）<p class="k2">（key_sub）。漢字表の短いクラス名（c・k・on・kun・w・ex）は CLS で kj- を付ける（ws.css の .kj-tbl）。読解の問題文の改行は <br> にする
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
