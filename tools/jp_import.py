@@ -42,6 +42,11 @@ for k, (g, name, s) in {"chirisougou": ("geography-general", "地理総合", 10)
                         "koukyou": ("public", "公共", 12), "chiritankyu": ("geography-inquiry", "地理探究", 13),
                         "rinri": ("ethics", "倫理", 14), "seikei": ("politics-economics", "政治・経済", 15)}.items():
     FOLDERS["shakai/" + k] = ("social", g, name, "高等学校", name, s)
+# 保健（小学校は体育の保健領域。3〜6年がひとつのフォルダ）
+for k, (g, name, school, bun, s) in {"sho": ("elementary", "小学生の保健", "小学校", "保健領域", 1),
+                                     "chu": ("chu-health", "中学保健", "中学校", "保健分野", 7),
+                                     "kou": ("high-school", "高校保健", "高等学校", "科目保健", 10)}.items():
+    FOLDERS["hoken/" + k] = ("health", g, name, school, bun, s)
 
 
 def plain(s):
@@ -194,6 +199,8 @@ def subj_name(sub, school):
         return "理科"
     if sub == "social":
         return "社会"
+    if sub == "health":
+        return "体育" if school == "小学校" else "保健体育"
     return "算数" if school == "小学校" else "数学"
 
 
@@ -241,7 +248,7 @@ def unit(path, folder, sort, slug):
             seen.add(k)
     title = plain(h1)
     sn = subj_name(sub, school)
-    if school == "高等学校":
+    if school == "高等学校" and sub != "health":
         seo_g = "高校" + gname
         hs = {"science": "理科", "math": "数学"}.get(sub) or ("地理歴史" if gname in ("地理総合", "歴史総合", "地理探究") else "公民")
         std = "高等学校学習指導要領 %s · %s · %s" % (hs, gname, dom)

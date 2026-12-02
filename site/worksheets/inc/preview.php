@@ -392,7 +392,7 @@ function preview_route($seg, $kind = 'preview') {
         pv_out($kind, array(
             'cta' => sprintf(T('pv_cta_grade'), count($units)),
             'label' => $country['standard'] . ' · ' . $country['name'],
-            'title' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name'])),
+            'title' => gws($grade['name'], $subject['name']),
             'chips' => array(sprintf(T('pv_skills'), count($units)), T('pv_100each'), T('pv_keys')),
             'paper_title' => gs($grade['name'], $subject['name']), 'paper_sub' => sprintf(T('pv_skills'), count($units)),
             'lines' => $lines, 'mode' => 'list', 'foot' => $foot));

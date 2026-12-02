@@ -22,7 +22,7 @@ foreach ($units as $u) { $names[] = $u['short_title']; }
 
 page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
-    'title' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name']))
+    'title' => gws($grade['name'], $subject['name'])
              . (($ctag = country_tag($seg[0], $seg[1])) !== '' ? ' (' . $ctag . ')' : '') . T('grade_title_sfx') . ' | ' . SITE_NAME,
     'desc' => fr_elide(sprintf(T('grade_desc'), $grade['name'], lc($subject['name']), grade_standard($country, $grade),
                       implode(T('list_sep'), array_slice($names, 0, 6)))),
@@ -31,7 +31,7 @@ page_head(array(
 site_header($crumbs);
 ?>
 <main class="sn-wrap">
-<h1><?= h(fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name']))) ?></h1>
+<h1><?= h(gws($grade['name'], $subject['name'])) ?></h1>
 <div class="sx-hero"><p><?= h($grade['intro']) ?></p></div>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
@@ -80,7 +80,7 @@ if (count($ograd) > 1): ?>
 <h2 id="grades"><?= h(T('pick_grade')) ?></h2>
 <ul class="tp-chips">
 <?php foreach ($ograd as $og): ?>
-  <li><?php if ($og['slug'] === $seg[2]): ?><span aria-current="page"><?= h($og['name']) ?></span><?php else: ?><a href="<?= url($seg[0] . '/' . $seg[1] . '/' . $og['slug'] . '/') ?>"><?= h(fr_elide(sprintf(T('grade_ws'), $og['name'], $subject['name']))) ?></a><?php endif; ?></li>
+  <li><?php if ($og['slug'] === $seg[2]): ?><span aria-current="page"><?= h($og['name']) ?></span><?php else: ?><a href="<?= url($seg[0] . '/' . $seg[1] . '/' . $og['slug'] . '/') ?>"><?= h(gws($og['name'], $subject['name'])) ?></a><?php endif; ?></li>
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>
@@ -93,7 +93,7 @@ foreach ($units as $i => $u) {
                      'url' => abs_url($base . $u['slug'] . '/'));
 }
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'CollectionPage',
-    'name' => fr_elide(sprintf(T('grade_ws'), $grade['name'], $subject['name'])), 'url' => abs_url($base),
+    'name' => gws($grade['name'], $subject['name']), 'url' => abs_url($base),
     'inLanguage' => $country['hreflang'],
     'mainEntity' => array('@type' => 'ItemList', 'itemListElement' => $items)));
 site_footer($country['lang']);

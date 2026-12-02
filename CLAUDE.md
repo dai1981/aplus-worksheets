@@ -2137,7 +2137,7 @@ TH / คณิตศาสตร์ / ป.5: fractions adding-and-subtracting-fr
 TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations decimal-operations ratios percentages-profit-and-discount triangles polygons circles solids-and-volume pie-charts patterns ✓
 （th_common.make_unit は問題・選択肢・解説の 4 けた以上の整数に自動でカンマを付ける（commas）。π は 22/7（半径は 7 の倍数）か 3.14）
 
-JP / 算数・数学・理科・社会（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/・/shakai/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
+JP / 算数・数学・理科・社会・保健（学習指導要領。英語漬け.com の /sansu/・/sugaku/・/rika/・/shakai/・/hoken/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
 grade は grade-1〜6（小学N年生）・grade-7〜9（中学1〜3年生）、高校は科目：math-1・math-a・math-2・math-b・math-3・math-c（数学I〜C、sort 10〜15）、physics-basic・chemistry-basic・biology-basic・earth-science-basic・physics・chemistry・biology・earth-science（物理基礎〜地学、sort 10〜17）。
 gs() は小学は「算数」、中学は「数学」、高校の科目名（年生がない）はそのまま。grade_standard() は小学校・中学校（平成29年告示）、高等学校（平成30年告示）。unit.php で高校は 15〜18 歳・高等学校。
 英語漬け.com と同じ内容なので、apu2 では検索に出さない：core.php の NOINDEX_COUNTRIES（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
@@ -2150,6 +2150,8 @@ JP / 社会（subject `social`、name「社会」、sort 3。英語漬け.com �
 grade は grade-3〜6（小学N年生）、chu-geography・chu-history・chu-civics（中学地理・中学歴史・中学公民、sort 7〜9、unit.php で 12〜15 歳）、geography-general・history-general・public・geography-inquiry・ethics・politics-economics（地理総合・歴史総合・公共・地理探究・倫理・政治・経済、sort 10〜15）。小学3〜6年生（9・12・17・17）、中学地理 35・中学歴史 30・中学公民 25、地理総合 17・歴史総合 35・公共 35・地理探究 40・倫理 35・政治・経済 35 ✓
 地図はページの見えない SVG（symbol・path・clipPath）を <use href> で使っているので、jp_import.expand が中身に置き換える（アプリの SvgXml は別の SVG を見られない）。地図の path は slim_d で相対座標にして短くする。80 文字を超えるファイル名は slug を 80 文字までに切る（DB の slug は VARCHAR(80)）。
 地図の多い単元は 1 つで 1MB になるので、sync_db.py は 1 回の取り込みを CHUNK_BYTES（3MB）までにする
+JP / 保健（subject `health`、name「保健」、sort 4。英語漬け.com の /hoken/）: grade は elementary（小学生の保健、3〜6年がひとつ、domain は「6年 病気の予防」、sort 1、unit.php で 8〜12 歳）・chu-health（中学保健、sort 7）・high-school（高校保健、sort 10）。12・20・20 単元 ✓
+日本の学年ページの見出しは core.php の gws()（「小学3年生の算数プリント」「中学地理プリント」）
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
