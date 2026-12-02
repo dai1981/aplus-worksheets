@@ -335,7 +335,12 @@ try {
             if (!empty($units[$g['slug']])) $grades[] = array('g' => $g['slug'], 'name' => $g['name'], 'units' => $units[$g['slug']]);
         }
         if (!$grades) app_fail('not found', 404);
-        app_out(array('c' => $c, 's' => $s, 'grades' => $grades), 3600);
+        $out = array('c' => $c, 's' => $s, 'grades' => $grades);
+        // Japan: 日本史探究・世界史探究 stay on 英語漬け.com (the app opens these pages as before)
+        if ($c === 'jp' && $s === 'social') $out['links'] = array(
+            array('name' => '日本史探究', 'url' => 'https://www.eigo-duke.com/shakai/nihonshi/'),
+            array('name' => '世界史探究', 'url' => 'https://www.eigo-duke.com/shakai/sekaishi/'));
+        app_out($out, 3600);
     }
 
     if ($a === 'unit') {

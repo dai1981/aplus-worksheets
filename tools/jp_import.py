@@ -3,7 +3,7 @@
 英語漬け.com の算数・数学・理科のページ（問題がページの中にあるHTML）を、apu2 の単元JSONに移す。
 日本のページは英語漬け.com と同じ内容なので、apu2 では検索に出さない（noindex。core.php の NOINDEX_COUNTRIES）。
 
-  python3 tools/jp_import.py <sansu.zip を広げたフォルダ（sansu・sugaku・rika が入っている）> [フォルダ …]
+  python3 tools/jp_import.py <zip を広げたフォルダ（sansu・sugaku・rika・shakai が入っている）> [フォルダ …]
   フォルダは sansu/3nen・sugaku/su1・rika/sho3 などの形（省略するとぜんぶ）
 
 出力: content/jp/{math|science}/{grade}/{ファイル名}.json（ファイル名がそのまま slug）
@@ -32,6 +32,16 @@ for k, (g, name, s) in {"butsuri-kiso": ("physics-basic", "物理基礎", 10), "
                         "butsuri": ("physics", "物理", 14), "kagaku": ("chemistry", "化学", 15),
                         "seibutsu": ("biology", "生物", 16), "chigaku": ("earth-science", "地学", 17)}.items():
     FOLDERS["rika/" + k] = ("science", g, name, "高等学校", name, s)
+# 社会（日本史探究・世界史探究は英語漬け.com のまま。入れない）
+for n in range(3, 7):
+    FOLDERS["shakai/sho%d" % n] = ("social", "grade-%d" % n, "小学%d年生" % n, "小学校", n, n)
+for k, (g, name, bun, s) in {"chiri": ("chu-geography", "中学地理", "地理的分野", 7), "rekishi": ("chu-history", "中学歴史", "歴史的分野", 8),
+                             "koumin": ("chu-civics", "中学公民", "公民的分野", 9)}.items():
+    FOLDERS["shakai/" + k] = ("social", g, name, "中学校", bun, s)
+for k, (g, name, s) in {"chirisougou": ("geography-general", "地理総合", 10), "rekishisougou": ("history-general", "歴史総合", 11),
+                        "koukyou": ("public", "公共", 12), "chiritankyu": ("geography-inquiry", "地理探究", 13),
+                        "rinri": ("ethics", "倫理", 14), "seikei": ("politics-economics", "政治・経済", 15)}.items():
+    FOLDERS["shakai/" + k] = ("social", g, name, "高等学校", name, s)
 
 
 def plain(s):
@@ -70,6 +80,107 @@ def sq(s):
     return s.replace("\\", "")
 
 
+SPRITE_RE = re.compile(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true">(.*?)</svg>', re.S)
+
+
+def sprite(s):
+    """ページの見えない SVG（地図などの symbol・path・clipPath）を id → (タグ, 属性, 中身) に"""
+    out = {}
+    for m in SPRITE_RE.finditer(s):
+        for e in re.finditer(r'<(symbol|clipPath|g|linearGradient|radialGradient|pattern|marker)\b([^>]*)\bid="([^"]+)"([^>]*)>(.*?)</\1>'
+                             r'|<(path|rect|circle|polygon|polyline|ellipse|line)\b([^>]*)\bid="([^"]+)"([^>]*?)/>', m.group(1), re.S):
+            if e.group(1):
+                out[e.group(3)] = (e.group(1), (e.group(2) + " " + e.group(4)).strip(), e.group(5))
+            else:
+                out[e.group(8)] = (e.group(6), (e.group(7) + " " + e.group(9)).strip().rstrip("/").strip(), None)
+    return out
+
+
+def _attrs(t):
+    return dict(re.findall(r'([a-zA-Z:-]+)="([^"]*)"', t))
+
+
+def expand(h, sp):
+    """<use href="#id"> を中身に置き換える（アプリの SvgXml は ページの別の SVG を見られないため）。
+    clip-path などで参照する sprite の要素は、その SVG の <defs> に入れる"""
+    if not sp or "<svg" not in (h or ""):
+        return h
+
+    def use(m, depth=0):
+        a = _attrs(m.group(1))
+        ref = (a.pop("href", "") or a.pop("xlink:href", "")).lstrip("#")
+        if ref not in sp or depth > 5:
+            return m.group(0)
+        tag, at, inner = sp[ref]
+        x, y = float(a.pop("x", 0) or 0), float(a.pop("y", 0) or 0)
+        w, hh = a.pop("width", None), a.pop("height", None)
+        rest = " ".join('%s="%s"' % kv for kv in a.items())
+        if tag == "symbol":
+            vb = [float(v) for v in re.split(r"[\s,]+", _attrs(at).get("viewBox", "").strip()) if v] or None
+            tr = "translate(%g %g)" % (x, y)
+            if vb and w and hh:
+                tr += " scale(%g %g) translate(%g %g)" % (float(w) / vb[2], float(hh) / vb[3], -vb[0], -vb[1])
+            body = re.sub(r"<use\b([^>]*?)/>", lambda k: use(k, depth + 1), inner)
+            return '<g transform="%s"%s>%s</g>' % (tr, " " + rest if rest else "", body)
+        at2 = re.sub(r'\s*\bid="[^"]*"', "", " " + at).strip()
+        el = "<%s %s/>" % (tag, at2) if inner is None else "<%s %s>%s</%s>" % (tag, at2, inner, tag)
+        if x or y:
+            rest = ('transform="translate(%g %g)" ' % (x, y) + rest).strip()
+        return "<g%s>%s</g>" % (" " + rest if rest else "", el)
+
+    def one(m):
+        t = m.group(0)
+        if 'width="0" height="0"' in t[:80]:
+            return t
+        t = re.sub(r"<use\b([^>]*?)/>", use, t)
+        need, add = set(re.findall(r"url\(#([^)]+)\)", t)), []
+        for i in sorted(need):
+            if i in sp and not re.search(r'id="%s"' % re.escape(i), t):
+                tag, at, inner = sp[i]
+                add.append('<%s id="%s" %s>%s</%s>' % (tag, i, at, inner or "", tag))
+        if add:
+            t = re.sub(r"(<svg\b[^>]*>)", lambda k: k.group(1) + "<defs>" + "".join(add) + "</defs>", t, count=1)
+        return t
+    h = re.sub(r"<svg\b.*?</svg>", one, h, flags=re.S)
+    return re.sub(r'\bd="([^"]*)"', lambda k: 'd="%s"' % slim_d(k.group(1)), h)
+
+
+def _n(v):
+    """10倍した整数 → 短い数（-0.5 → -.5）"""
+    t = ("%d" % (v // 10)) if v % 10 == 0 else ("%.1f" % (v / 10.0))
+    return t.replace("0.", ".", 1) if t.startswith("0.") else t.replace("-0.", "-.", 1)
+
+
+def slim_d(d):
+    """地図の path（M・L・Z と小数第1位までの数だけ）を、相対座標にして短くする。
+    同じ点の繰り返しと 一直線の途中の点も外す（見た目は同じ）"""
+    if not re.fullmatch(r"[MLZ0-9.,\-\s]+", d) or re.search(r"\.\d\d", d):
+        return d
+    out = []
+    cur = (0, 0)
+    for sub in re.findall(r"M[^M]*", d):
+        pts = [(int(round(float(a) * 10)), int(round(float(b) * 10))) for a, b in re.findall(r"(-?[\d.]+),(-?[\d.]+)", sub)]
+        z = "Z" in sub
+        q = []
+        for pt in pts:
+            if q and q[-1] == pt:
+                continue
+            if len(q) >= 2:
+                (ax, ay), (bx, by) = q[-2], q[-1]
+                if (bx - ax) * (pt[1] - by) == (by - ay) * (pt[0] - bx) and (bx - ax) * (pt[0] - bx) >= 0 and (by - ay) * (pt[1] - by) >= 0:
+                    q[-1] = pt
+                    continue
+            q.append(pt)
+        if not q or (len(q) < 2 and z):
+            continue
+        seg = "m%s,%s" % (_n(q[0][0] - cur[0]), _n(q[0][1] - cur[1]))
+        if len(q) > 1:
+            seg += "l" + " ".join("%s,%s" % (_n(b[0] - a[0]), _n(b[1] - a[1])) for a, b in zip(q, q[1:]))
+        out.append(seg + ("z" if z else ""))
+        cur = q[0] if z else q[-1]
+    return ("M" + out[0][1:] if out else "")  + "".join(out[1:])
+
+
 def between(s, a, b):
     i = s.find(a)
     if i < 0:
@@ -81,16 +192,19 @@ def between(s, a, b):
 def subj_name(sub, school):
     if sub == "science":
         return "理科"
+    if sub == "social":
+        return "社会"
     return "算数" if school == "小学校" else "数学"
 
 
 def unit(path, folder, sort, slug):
     sub, grade, gname, school, num, _ = FOLDERS[folder]
     s = open(path, encoding="utf-8").read()
+    sp = sprite(s)
     h1 = re.search(r"<h1>(.*?)</h1>", s, re.S).group(1)
     g = re.search(r'<span class="sn-grade">(.*?)</span>', s, re.S).group(1)
     dom = plain(g.split("　", 1)[1]) if "　" in g else ""      # 「小学3年生　数と計算」の後ろ
-    dom = re.sub(r"^理科・", "", dom) or subj_name(sub, school)
+    dom = re.sub(r"^(理科|社会)・", "", dom) or subj_name(sub, school)
     desc = text(html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1)))
     upd = re.search(r'article:modified_time" content="([^"]+)"', s)
     key = re.search(r'<div class="sn-key-b">(.*?)</div>\s*</div>', s, re.S).group(1)
@@ -103,6 +217,7 @@ def unit(path, folder, sort, slug):
     j = s.find('<h2 id="quiz">')
     body = re.sub(r"<!--.*?-->", "", s[i:j].strip(), flags=re.S)
     body = re.sub(r'<div class="qz-hook".*?<!--/qz-hook-->', "", body, flags=re.S)
+    body = expand(SPRITE_RE.sub("", body), sp)
     faq = []
     for q, a in re.findall(r"<details><summary>(.*?)</summary>\s*<div class=\"sn-a\">(.*?)</div></details>", s, re.S):
         faq.append({"q": plain(q), "a": plain(a)})
@@ -111,7 +226,8 @@ def unit(path, folder, sort, slug):
         d = json.loads(m.group(2))
         t = plain(d.get("title") or m.group(1))
         t = re.sub(r"^セット\s*\d+\s*", "", t).strip() or t
-        items = [{"q": sq(it["q"]), "c": [sq(c) for c in it["c"]], "a": it["a"], "e": sq(it.get("e", ""))} for it in d["items"]]
+        items = [{"q": sq(expand(it["q"], sp)), "c": [sq(expand(c, sp)) for c in it["c"]], "a": it["a"],
+                  "e": sq(expand(it.get("e", ""), sp))} for it in d["items"]]
         sets.append({"title": t, "items": items})
     # 同じ問題（選択肢の順も同じ）がまとめのセットに出るときは、選択肢の順を変える（check.py の repeated）
     seen = set()
@@ -127,7 +243,11 @@ def unit(path, folder, sort, slug):
     sn = subj_name(sub, school)
     if school == "高等学校":
         seo_g = "高校" + gname
-        std = "高等学校学習指導要領 %s · %s · %s" % ("理科" if sub == "science" else "数学", gname, dom)
+        hs = {"science": "理科", "math": "数学"}.get(sub) or ("地理歴史" if gname in ("地理総合", "歴史総合", "地理探究") else "公民")
+        std = "高等学校学習指導要領 %s · %s · %s" % (hs, gname, dom)
+    elif not isinstance(num, int):                      # 中学社会の分野（地理的分野など）
+        seo_g = gname
+        std = "%s学習指導要領 %s · %s · %s" % (school, sn, num, dom)
     else:
         seo_g = gname + "の" + sn
         std = "%s学習指導要領 %s · 第%d学年 · %s" % (school, sn, num, dom)
@@ -166,8 +286,9 @@ def main():
         sub, grade = FOLDERS[folder][:2]
         out = os.path.join(CONTENT, "jp", sub, grade)
         os.makedirs(out, exist_ok=True)
-        for k, slug in enumerate(order(src, folder), 1):
-            u = unit(os.path.join(src, folder, slug + ".html"), folder, k, slug)
+        for k, fn in enumerate(order(src, folder), 1):
+            slug = fn if len(fn) <= 80 else fn[:81].rsplit("-", 1)[0]     # DB の slug は 80 文字まで
+            u = unit(os.path.join(src, folder, fn + ".html"), folder, k, slug)
             n = sum(len(x["items"]) for x in u["sets"])
             if len(u["sets"]) != 5 or n != 100:
                 print("  !", folder, slug, len(u["sets"]), n)

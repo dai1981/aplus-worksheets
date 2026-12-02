@@ -21,6 +21,7 @@ URL = os.environ.get("WS_SYNC_URL", "https://www.apu2.com/worksheets/api/sync.ph
 QUEUE_DIR = os.environ.get("WS_QUEUE_DIR", "/aplus/worksheets/inc/queue")
 FTP_OPTS = os.environ.get("WS_FTP_OPTS", "set ftp:ssl-allow true; set ssl:verify-certificate no; set net:max-retries 2; set net:timeout 30;")
 CHUNK = 10                              # 1回に取り込む単元数（サーバーのメモリを使いすぎない）
+CHUNK_BYTES = 3000000                   # 1回の合計の大きさもこれまで（地図の多い単元は1つで1MBある）
 
 
 def load(path):
@@ -106,7 +107,15 @@ def main():
     files = [p for p in files if os.path.exists(p)]
 
     cat = load(os.path.join(CONTENT, "catalog.json"))
-    chunks = [files[i:i + CHUNK] for i in range(0, len(files), CHUNK)] or [[]]
+    chunks, cur, size = [], [], 0
+    for p in files:
+        n = os.path.getsize(p)
+        if cur and (len(cur) >= CHUNK or size + n > CHUNK_BYTES):
+            chunks.append(cur)
+            cur, size = [], 0
+        cur.append(p)
+        size += n
+    chunks = chunks + [cur] if cur else (chunks or [[]])
     for i, ch in enumerate(chunks):
         payload = {"units": [load(p) for p in ch]}
         if i == 0:

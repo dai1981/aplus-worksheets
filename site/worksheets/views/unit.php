@@ -197,6 +197,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif (preg_match('/^kelas-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'id') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Indonesia: SD kelas 4 = age 9-10
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 6 ? 'Sekolah Dasar' : ((int)$gm[1] <= 9 ? 'Sekolah Menengah Pertama' : 'Sekolah Menengah Atas'));
+} elseif ($country['code'] === 'jp' && strpos($grade['slug'], 'chu-') === 0) {
+    $lr['typicalAgeRange'] = '12-15';   // 中学社会の分野（地理・歴史・公民）
+    $lr['educationalLevel'] = array($grade['name'], '中学校');
 } elseif ($country['code'] === 'jp' && strpos($grade['slug'], 'grade-') !== 0) {
     $lr['typicalAgeRange'] = '15-18';   // 日本の高校の科目（数学I・物理基礎 など）
     $lr['educationalLevel'] = array($grade['name'], '高等学校');
