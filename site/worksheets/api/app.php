@@ -176,6 +176,16 @@ function app_svg($svg, &$w, &$h) {
     if (preg_match('/viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/', $svg, $m)) { $w = (float)$m[1]; $h = (float)$m[2]; }
     return $svg;
 }
+/* texts of the web quiz (ws.js), for the app's quiz screen. <b> is kept: the app shows it bold */
+function app_quiz_text($lang) {
+    $j = js_text($lang);
+    $keep = array('ok', 'ng', 'ans', 'next', 'result', 'done', 'score', 'best', 'm100', 'm80', 'mlow', 'redoMiss', 'redoAll',
+                  'okWords', 'ngWords', 'streak', 'perfect', 'good', 'soloTop', 'soloFew', 'soloOne', 'soloFast', 'soloC', 'soloE', 'soloW', 'soloWE', 'total', 'notYet', 'start');
+    $o = array();
+    foreach ($keep as $k) if (isset($j[$k])) $o[$k] = $j[$k];
+    return $o;
+}
+
 /* question: plain text + blocks (only when there are pictures or tables) */
 function app_question($html, &$blocks) {
     $figs = array();
@@ -386,7 +396,8 @@ try {
         $own = $x[$k];
         app_out(array('lang' => $lang, 'title' => $own[0], 'loading' => $own[1], 'fail' => $own[2], 'retry' => $own[3],
                       'country' => $own[4], 'subject' => T('pick_subject'), 'grade' => T('pick_grade'),
-                      'questions' => T('questions'), 'key' => T('points')), 86400);
+                      'questions' => T('questions'), 'key' => T('points'), 'quiz100' => T('quiz100'), 'quiz_lead' => T('quiz_lead'),
+                      'your_score' => T('your_score'), 'q' => app_quiz_text($lang)), 86400);
     }
 } catch (PDOException $e) {
     app_fail('db', 503);
