@@ -3024,6 +3024,7 @@ SE / Engelska は årskurs 1〜Engelska nivå 3（109 単元）まで完了
 - 単元の番号：`tools/app_ids.json`（正本、500001 から。足すだけで変えない・使い回さない。アプリは bunpoCategory{番号} に問題と成績を保存する）。
   **単元を足したら `python3 tools/build_app_ids.py`** を実行して、tools/app_ids.json と site/worksheets/inc/app-ids.json をコミットする（check.py が番号のない単元をエラーにする）
 - 問題の API：`site/worksheets/api/app.php`（読むだけ、gzip＋ETag）。a=countries（国と教科）・a=list&c=&s=（学年と単元）・a=unit&p=国/教科/学年/単元（100問。answer[0] が正解、図は blocks の fig（SVG、ダブルクォート・px）、表は tbl）・a=ui&lang=（アプリの文言）。
+  a=countries の cur は国の教育課程の正式名称を入れた一文（アプリのトップの説明。新しい国は app.php の $cur に足す。なければ ws_country.standard）。
   HTML は文字に直す（分数 3/4、帯分数 2 3/4、上付き ², 循環小数・ベクトルは結合文字、行列は [a b; c d]）。変換後に同じになる選択肢がある問題は送らない
 - アプリが呼ぶのは eigo-duke.com の `/common/php/ws_app.php`・`ws_mq_app.php`（写しは `tools/eigo_common/`。手で置く。同じサーバーの api/app.php・api/mq-app.php を require するだけ。HTTP_HOST を www.apu2.com にして、成績を apu2.com の行として記録する）
 - 成績：`site/worksheets/api/mq-app.php`（POST の a=solo だけを通して api/mq.php へ。page は /worksheets/…/ でアプリの番号がある単元、set は s1〜s5 か app、qs・ans は受け付けない）。ウェブと同じ qz_ の表に入る

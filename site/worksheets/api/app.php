@@ -220,10 +220,46 @@ try {
                      FROM ws_subject s ORDER BY s.sort') as $s) {
             if ((int)$s['n'] > 0) $subs[$s['country']][] = array('s' => $s['slug'], 'name' => $s['name'], 'n' => (int)$s['n']);
         }
+        // one line for the app's top screen: the official name of the country's curriculum, in its language
+        $cur = array(
+            'us' => 'Aligned with the Common Core State Standards and NGSS',
+            'us-tx' => 'Aligned with the Texas Essential Knowledge and Skills (TEKS)',
+            'uk' => 'Follows the National Curriculum in England',
+            'au' => 'Follows the Australian Curriculum',
+            'ca-on' => 'Follows the Ontario Curriculum',
+            'ca-bc' => 'Follows BC’s Curriculum',
+            'sg' => 'Follows the MOE syllabuses',
+            'in' => 'Follows the CBSE syllabus and NCERT textbooks',
+            'ng' => 'Follows the NERDC curriculum',
+            'ph' => 'Follows the DepEd MATATAG Curriculum',
+            'za' => 'Follows CAPS (Curriculum and Assessment Policy Statement)',
+            'de' => 'Nach den Bildungsstandards der KMK',
+            'ch' => 'Nach dem Lehrplan 21',
+            'fr' => 'Conforme aux programmes de l’Éducation nationale',
+            'be-fr' => 'Conforme aux référentiels de la Fédération Wallonie-Bruxelles',
+            'be-vl' => 'Volgens de Vlaamse eindtermen en minimumdoelen',
+            'nl' => 'Volgens de kerndoelen (SLO)',
+            'it' => 'Secondo le Indicazioni nazionali',
+            'es' => 'Según la LOMLOE',
+            'ar' => 'Según los NAP (Núcleos de Aprendizajes Prioritarios)',
+            'mx' => 'Según la Nueva Escuela Mexicana (SEP)',
+            'br' => 'De acordo com a BNCC',
+            'pl' => 'Zgodnie z podstawą programową',
+            'se' => 'Enligt Lgr22',
+            'tr' => 'Türkiye Yüzyılı Maarif Modeli’ne uygun',
+            'id' => 'Sesuai Kurikulum Merdeka',
+            'vn' => 'Theo Chương trình GDPT 2018',
+            'th' => 'ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน',
+            'kr' => '2022 개정 교육과정에 맞춰 공부해요',
+            'cn' => '按照义务教育课程标准学习',
+            'tw' => '依照十二年國教課綱（108課綱）學習',
+        );
         $out = array();
-        foreach (qa('SELECT code, name, lang FROM ws_country ORDER BY sort') as $c) {
+        foreach (qa('SELECT code, name, lang, standard FROM ws_country ORDER BY sort') as $c) {
             if (empty($subs[$c['code']])) continue;
-            $out[] = array('c' => $c['code'], 'name' => $c['name'], 'lang' => $c['lang'], 'subjects' => $subs[$c['code']]);
+            $out[] = array('c' => $c['code'], 'name' => $c['name'], 'lang' => $c['lang'],
+                           'cur' => isset($cur[$c['code']]) ? $cur[$c['code']] : (string)$c['standard'],
+                           'subjects' => $subs[$c['code']]);
         }
         app_out(array('countries' => $out), 3600);
     }
