@@ -3052,7 +3052,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
   a=countries の cur は国の教育課程の正式名称を入れた一文（アプリのトップの説明。新しい国は app.php の $cur に足す。なければ ws_country.standard）。
   HTML は文字に直す（分数 3/4、帯分数 2 3/4、上付き ², 循環小数・ベクトルは結合文字、行列は [a b; c d]）。変換後に同じになる選択肢がある問題は送らない
 - アプリが呼ぶのは eigo-duke.com の `/common/php/ws_app.php`・`ws_mq_app.php`（写しは `tools/eigo_common/`。手で置く。同じサーバーの api/app.php・api/mq-app.php を require するだけ。HTTP_HOST を www.apu2.com にして、成績を apu2.com の行として記録する）
-- 成績：`site/worksheets/api/mq-app.php`（POST の a=solo だけを通して api/mq.php へ。page は /worksheets/…/ でアプリの番号がある単元、set は s1〜s5 か app、qs・ans は受け付けない）。ウェブと同じ qz_ の表に入る
+- 成績とランキング：`site/worksheets/api/mq-app.php`（POST の a=solo（page は /worksheets/…/ でアプリの番号がある単元、set は s1〜s5 か app、qs・ans は受け付けない。rg は地域）、GET の a=rank（src=b、k はアプリの単元）・a=pos（地域を選んだあと）は api/mq.php へ。GET の a=geo は /common/js/mq-geo.js の国と地域の名前を1つの言語で返す。どれも読むだけ）。ウェブと同じ qz_ の表に入る
+- アプリの文言（a=ui）：q はクイズ（core.php の js_text から。solo・soloRR など）、rk はランキングと戻るボタン（app.php の app_rank_text、18 言語）
 
 ## 日本語辞書（/japanese/{言語}/word/{単語}.html）— PHP + DB
 

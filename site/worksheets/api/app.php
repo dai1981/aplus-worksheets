@@ -187,10 +187,39 @@ function app_svg($svg, &$w, &$h) {
 function app_quiz_text($lang) {
     $j = js_text($lang);
     $keep = array('ok', 'ng', 'ans', 'next', 'result', 'done', 'score', 'best', 'm100', 'm80', 'mlow', 'redoMiss', 'redoAll',
-                  'okWords', 'ngWords', 'streak', 'perfect', 'good', 'soloTop', 'soloFew', 'soloOne', 'soloFast', 'soloC', 'soloE', 'soloW', 'soloWE', 'total', 'notYet', 'start');
+                  'okWords', 'ngWords', 'streak', 'perfect', 'good', 'soloTop', 'soloFew', 'soloOne', 'soloFast', 'soloC', 'soloE', 'soloW', 'soloWE', 'total', 'notYet', 'start',
+                  'soloR', 'soloWR', 'soloRR', 'soloRRUp', 'soloRRTop', 'soloPick', 'soloRgN', 'rankBtn');
     $o = array();
     foreach ($keep as $k) if (isset($j[$k])) $o[$k] = $j[$k];
     return $o;
+}
+
+/* ranking texts of the app (the unit's ranking on the set screen, "around you" after a set) and the back button */
+function app_rank_text($lang) {
+    $R = array(
+        //        back,        rkT,                         est,          mine,             plays,      none,                                                         ladT,               ladYou,  ladNx,                                   ladTop,                            rank,      estN,                                                                   pick
+        'en' => array('Back', 'Ranking for this unit', 'estimate', 'Your area', '{n} players', 'No results yet. Be the first to finish a set!', 'Around you', 'You', 'One more right answer: <b>#{k}</b>!', 'You are #1! Keep it up.', '#{k}', '“Estimate” is a guess until enough players have finished this unit.', 'Choose your area'),
+        'de' => array('Zurück', 'Rangliste dieser Einheit', 'Richtwert', 'Deine Region', '{n} Spieler', 'Noch keine Ergebnisse. Sei die oder der Erste!', 'Um dich herum', 'Du', 'Noch eine richtige Antwort: <b>Platz {k}</b>!', 'Du bist auf Platz 1! Weiter so.', 'Platz {k}', '„Richtwert“ ist eine Schätzung, bis genug Spieler die Einheit gelöst haben.', 'Region wählen'),
+        'fr' => array('Retour', 'Classement de cette leçon', 'estimation', 'Ta région', '{n} joueurs', 'Pas encore de résultats. Sois le premier !', 'Autour de toi', 'Toi', 'Encore une bonne réponse : <b>{k}e</b> !', 'Tu es 1er ! Continue.', '{k}e', '« Estimation » : une prévision en attendant assez de joueurs.', 'Choisir ta région'),
+        'it' => array('Indietro', 'Classifica di questa unità', 'stima', 'La tua regione', '{n} giocatori', 'Ancora nessun risultato. Sii il primo!', 'Intorno a te', 'Tu', 'Ancora una risposta giusta: <b>{k}°</b>!', 'Sei 1°! Continua così.', '{k}°', '«Stima»: una previsione finché non hanno giocato abbastanza persone.', 'Scegli la regione'),
+        'es' => array('Atrás', 'Clasificación de esta unidad', 'estimación', 'Tu región', '{n} jugadores', 'Aún no hay resultados. ¡Sé el primero!', 'A tu alrededor', 'Tú', 'Una respuesta correcta más: ¡<b>{k}.º</b>!', '¡Eres el 1.º! Sigue así.', '{k}.º', '«Estimación»: una previsión hasta que jueguen suficientes personas.', 'Elige tu región'),
+        'es-AR' => array('Atrás', 'Ranking de esta unidad', 'estimación', 'Tu provincia', '{n} jugadores', 'Todavía no hay resultados. ¡Sé el primero!', 'A tu alrededor', 'Vos', 'Una respuesta correcta más: ¡<b>{k}.º</b>!', '¡Sos el 1.º! Seguí así.', '{k}.º', '«Estimación»: una previsión hasta que jueguen suficientes personas.', 'Elegí tu provincia'),
+        'pt-BR' => array('Voltar', 'Ranking desta unidade', 'estimativa', 'Seu estado', '{n} jogadores', 'Ainda não há resultados. Seja o primeiro!', 'Perto de você', 'Você', 'Mais uma resposta certa: <b>{k}º</b>!', 'Você é o 1º! Continue assim.', '{k}º', '“Estimativa”: uma previsão até que joguem pessoas suficientes.', 'Escolha seu estado'),
+        'nl' => array('Terug', 'Ranglijst van dit onderwerp', 'schatting', 'Jouw provincie', '{n} spelers', 'Nog geen resultaten. Wees de eerste!', 'Om je heen', 'Jij', 'Nog één goed antwoord: <b>plaats {k}</b>!', 'Je staat op 1! Ga zo door.', 'plaats {k}', '“Schatting”: een verwachting tot genoeg spelers meedoen.', 'Kies je provincie'),
+        'pl' => array('Wstecz', 'Ranking tego tematu', 'szacunek', 'Twoje województwo', 'graczy: {n}', 'Jeszcze brak wyników. Bądź pierwszy!', 'Wokół ciebie', 'Ty', 'Jeszcze jedna dobra odpowiedź: <b>{k}. miejsce</b>!', 'Jesteś na 1. miejscu! Tak trzymaj.', '{k}. miejsce', '„Szacunek” to prognoza, dopóki nie zagra dość osób.', 'Wybierz województwo'),
+        'sv' => array('Tillbaka', 'Topplista för området', 'uppskattning', 'Ditt län', '{n} spelare', 'Inga resultat än. Bli först!', 'Runt dig', 'Du', 'Ett rätt svar till: <b>plats {k}</b>!', 'Du är etta! Fortsätt så.', 'plats {k}', '”Uppskattning” är en prognos tills tillräckligt många har spelat.', 'Välj ditt län'),
+        'tr' => array('Geri', 'Bu ünitenin sıralaması', 'tahmini', 'Senin ilin', '{n} kişi', 'Henüz sonuç yok. İlk sen ol!', 'Çevrendekiler', 'Sen', 'Bir doğru daha: <b>{k}. sıra</b>!', '1. sıradasın! Böyle devam.', '{k}. sıra', '“Tahmini”, yeterli kişi katılana kadar bir öngörüdür.', 'İlini seç'),
+        'id' => array('Kembali', 'Peringkat bab ini', 'perkiraan', 'Provinsimu', '{n} pemain', 'Belum ada hasil. Jadilah yang pertama!', 'Di sekitarmu', 'Kamu', 'Satu jawaban benar lagi: <b>peringkat {k}</b>!', 'Kamu peringkat 1! Pertahankan.', 'peringkat {k}', '“Perkiraan” adalah dugaan sampai cukup banyak pemain.', 'Pilih provinsimu'),
+        'vi' => array('Quay lại', 'Bảng xếp hạng của bài này', 'ước tính', 'Tỉnh của bạn', '{n} người chơi', 'Chưa có kết quả. Hãy là người đầu tiên!', 'Quanh bạn', 'Bạn', 'Thêm một câu đúng: <b>hạng {k}</b>!', 'Bạn đang hạng 1! Cố giữ nhé.', 'hạng {k}', '“Ước tính” là dự đoán cho đến khi có đủ người chơi.', 'Chọn tỉnh của bạn'),
+        'th' => array('ย้อนกลับ', 'อันดับของบทนี้', 'ประมาณการ', 'จังหวัดของคุณ', '{n} คน', 'ยังไม่มีผล มาเป็นคนแรกกัน!', 'รอบตัวคุณ', 'คุณ', 'ตอบถูกอีก 1 ข้อ: <b>อันดับ {k}</b>!', 'คุณอันดับ 1! รักษาไว้นะ', 'อันดับ {k}', '“ประมาณการ” คือค่าคาดการณ์จนกว่าจะมีผู้เล่นมากพอ', 'เลือกจังหวัด'),
+        'ko' => array('뒤로', '이 단원의 랭킹', '추정', '우리 지역', '{n}명', '아직 결과가 없어요. 첫 번째가 되어 보세요!', '내 주변', '나', '한 문제만 더 맞히면 <b>{k}위</b>!', '지금 1위! 계속 지켜요.', '{k}위', '‘추정’은 참여 인원이 모일 때까지의 예상치예요.', '지역 선택'),
+        'ja' => array('戻る', 'この単元のランキング', '目安', 'あなたの地域', '{n}人', 'まだ結果がありません。最初の1人になろう！', 'あなたのまわり', 'あなた', 'あと1問正解で <b>{k}位</b>！', 'いま1位！ このまま守ろう', '{k}位', '「目安」は、人数がそろうまでの見こみです。', '地域を選ぶ'),
+        'zh-TW' => array('返回', '本單元排行榜', '參考值', '你的地區', '{n} 人', '還沒有結果，來當第一個吧！', '你的周圍', '你', '再答對 1 題就是 <b>第 {k} 名</b>！', '目前第 1 名！繼續保持。', '第 {k} 名', '「參考值」是人數足夠前的預估。', '選擇地區'),
+        'zh-CN' => array('返回', '本单元排行榜', '参考值', '你的地区', '{n} 人', '还没有结果，来当第一个吧！', '你的周围', '你', '再答对 1 题就是 <b>第 {k} 名</b>！', '目前第 1 名！继续保持。', '第 {k} 名', '“参考值”是人数足够前的预估。', '选择地区'),
+    );
+    $k = isset($R[$lang]) ? $lang : (isset($R[substr($lang, 0, 2)]) ? substr($lang, 0, 2) : 'en');
+    $keys = array('back', 'rkT', 'est', 'mine', 'plays', 'none', 'ladT', 'ladYou', 'ladNx', 'ladTop', 'rank', 'estN', 'pick');
+    return array_combine($keys, $R[$k]);
 }
 
 /* question: plain text + blocks (only when there are pictures or tables) */
@@ -409,7 +438,7 @@ try {
         app_out(array('lang' => $lang, 'title' => $own[0], 'loading' => $own[1], 'fail' => $own[2], 'retry' => $own[3],
                       'country' => $own[4], 'subject' => T('pick_subject'), 'grade' => T('pick_grade'),
                       'questions' => T('questions'), 'key' => T('points'), 'quiz100' => T('quiz100'), 'quiz_lead' => T('quiz_lead'),
-                      'your_score' => T('your_score'), 'q' => app_quiz_text($lang)), 86400);
+                      'your_score' => T('your_score'), 'q' => app_quiz_text($lang), 'rk' => app_rank_text($lang)), 86400);
     }
 } catch (PDOException $e) {
     app_fail('db', 503);
