@@ -47,6 +47,11 @@ for k, (g, name, school, bun, s) in {"sho": ("elementary", "小学生の保健",
                                      "chu": ("chu-health", "中学保健", "中学校", "保健分野", 7),
                                      "kou": ("high-school", "高校保健", "高等学校", "科目保健", 10)}.items():
     FOLDERS["hoken/" + k] = ("health", g, name, school, bun, s)
+# 家庭（小学校は5・6年。中学校は技術・家庭の家庭分野、高校は家庭基礎）
+for k, (g, name, school, bun, s) in {"sho": ("elementary", "小学生の家庭科", "小学校", "第5学年及び第6学年", 5),
+                                     "chu": ("chu-home", "中学家庭科", "中学校", "家庭分野", 7),
+                                     "kou": ("high-school", "高校家庭科", "高等学校", "家庭基礎", 10)}.items():
+    FOLDERS["katei/" + k] = ("home", g, name, school, bun, s)
 # 国語（subject japanese）
 for n in range(1, 7):
     FOLDERS["kokugo/%dnen" % n] = ("japanese", "grade-%d" % n, "小学%d年生" % n, "小学校", n, n)
@@ -209,6 +214,8 @@ def subj_name(sub, school):
         return "社会"
     if sub == "japanese":
         return "国語"
+    if sub == "home":
+        return {"小学校": "家庭", "中学校": "技術・家庭"}.get(school, "家庭")
     if sub == "health":
         return "体育" if school == "小学校" else "保健体育"
     return "算数" if school == "小学校" else "数学"
@@ -266,7 +273,7 @@ def unit(path, folder, sort, slug):
             seen.add(k)
     title = plain(h1)
     sn = subj_name(sub, school)
-    if school == "高等学校" and sub not in ("health", "japanese"):
+    if school == "高等学校" and sub not in ("health", "japanese", "home"):
         seo_g = "高校" + gname
         hs = {"science": "理科", "math": "数学"}.get(sub) or ("地理歴史" if gname in ("地理総合", "歴史総合", "地理探究") else "公民")
         std = "高等学校学習指導要領 %s · %s · %s" % (hs, gname, dom)
