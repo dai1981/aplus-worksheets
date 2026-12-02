@@ -92,6 +92,10 @@ def main():
         import en_tr_units
         mod = importlib.import_module("en_tr_" + grade.replace("-", "_"))
         en_tr_units.build(grade, mod.UNITS, only or None)
+    elif cc == "jp":
+        import en_ja_units
+        mod = importlib.import_module("en_ja_" + grade.replace("-", "_"))
+        en_ja_units.build(grade, mod.UNITS, only or None)
     else:
         raise SystemExit("unknown country " + cc)
 

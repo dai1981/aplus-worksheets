@@ -3019,6 +3019,12 @@ standard_code は「Lgr22 Engelska åk 4–6 · Grammatik」「Gy25 Engelska niv
 生成：`python3 tools/en_run.py se arskurs-6 [nummer|slug …]`、学年を足したら `python3 tools/en_se_catalog.py`。トピックは topics.php の `topic_defs_english_se()`、core.php の subject_standard()・grade_standard() に se/english
 SE / Engelska は årskurs 1〜Engelska nivå 3（109 単元）まで完了
 
+JP / 英語（アプリ用。jp は検索に出さない）— country `jp`、subject `english`（name「英語」、sort 6）、grade `grade-3`〜`grade-9`（小学3年生〜中学3年生）・`high-school-1`〜`high-school-3`（高校1〜3年生）。
+言語パック `tools/en_ja.py`（T を日本語に、です・ます。JA（単語の訳）・THEME・FALSE_FRIENDS（和製英語：ノートパソコン/notebook、カンニング/cunning、コンセント/consent、マンション/mansion、トレーナー/trainer、クレーム/claim、ストーブ/stove、バイク/bike …）・PHRASAL_L1。ERR・SIT の英語の文は en_ko と同じ（I’m boring、contact to、go to home、take medicine など）、DIA_FIX（Japan））。
+単元は `tools/en_ja_<grade>.py`（中学は日本の教科書の順に組みかえた：中1 に現在進行形と過去形、中2 に比較・不定詞と動名詞・受け身、中3 に現在完了進行形・分詞・間接疑問・仮定法と I wish）、ref で DE の単元のセット。`tools/en_ja_units.py`（seed は 147000 + 100 × n + 番号、n は grade-N が N、high-school-K が 9 + K。lesson は自前（考え方 → 例題 → よくあるまちがい）、SWAP で Germany → Japan、Bonn → Osaka）。
+standard_code は「中学校学習指導要領 外国語（英語） · 文法」、seo_title は「現在完了｜中学3年生の英語プリント（答えつき）」。core.php の subject_standard()・grade_standard() に jp/english。アプリの MenuScienceComponent は jp でも英語のタイルを出す。
+生成：`python3 tools/en_run.py jp grade-9 [番号|slug …]`、学年を足したら `python3 tools/en_ja_catalog.py`。JP / 英語 は小学3年生〜高校3年生（109 単元）まで完了
+
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
