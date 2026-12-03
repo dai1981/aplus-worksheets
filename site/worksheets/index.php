@@ -13,6 +13,7 @@
    /worksheets/sitemap.xml                    -> sitemap
    /worksheets/join/                          -> Quiz together: enter a room code
    /worksheets/ranking/                       -> Quiz together: class accuracy by country and state
+   /worksheets/class/                         -> Quiz together: class results for teachers (noindex)
 */
 require __DIR__ . '/inc/core.php';
 
@@ -55,6 +56,13 @@ if ($p === 'join') {
 // Quiz together: rankings by country and state (drawn by eigo-duke.com /common/js/mq-rank.js)
 if ($p === 'ranking') {
     try { require __DIR__ . '/views/ranking.php'; }
+    catch (PDOException $e) { http_response_code(503); }
+    exit;
+}
+
+// Quiz together: class results for teachers (drawn by eigo-duke.com /common/js/mq-class.js)
+if ($p === 'class') {
+    try { require __DIR__ . '/views/class.php'; }
     catch (PDOException $e) { http_response_code(503); }
     exit;
 }
