@@ -18,7 +18,7 @@ site_header(array());
 <main class="cr-wrap"><div id="mq-class-app"></div></main>
 <style>.cr-wrap{padding:24px 14px}</style>
 <script>window.MQC_CONF = { api: "<?= url('api/mq.php') ?>", lang: "<?= h($lang) ?>", site: "https://www.eigo-duke.com" };</script>
-<script src="https://www.eigo-duke.com/common/js/mq-class.js?v=20261203a"></script>
+<script src="https://www.eigo-duke.com/common/js/mq-class.js?v=20261204b"></script>
 <?php site_footer('en', false); ?>
 </body>
 </html>
