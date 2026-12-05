@@ -295,7 +295,7 @@ site_header($crumbs);
 <li><div class="m"><span class="t"><?= h($u['title']) ?></span>
   <span class="d"><?= h($u['standard_code']) ?> · 100 <?= h(T('questions')) ?></span>
   <?php if ($u['key_big']): ?><span class="k"><?= h($u['key_big']) ?></span><?php endif; ?>
-  <span class="sp-bar" data-prog="<?= h(prog_key($seg[0], $seg[1], $g, $u['slug'])) ?>" data-sets="5"></span></div>
+  <span class="sp-bar" data-prog="<?= h(prog_key($seg[0], $seg[1], $g, $u['slug'])) ?>"<?php $sh = set_shape($seg[0], $seg[1], $g); ?> data-sets="<?= $sh[0] ?>" data-per="<?= $sh[1] ?>"></span></div>
   <p class="act"><a class="q" href="<?= url($up) ?>"><?= h(T('learn_quiz')) ?></a><a href="<?= url($up . 'print/') ?>"><?= h(T('print')) ?></a><a href="<?= url($gbase) ?>"><?= h($gnames[$g]) ?></a></p></li>
 <?php endforeach; ?>
 </ul>

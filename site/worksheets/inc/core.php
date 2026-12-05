@@ -54,7 +54,7 @@ function T($key = null) {
             'your_score' => 'Your score', 'clear_grade' => 'Clear scores for this grade',
             'hook_title' => '100-question practice', 'hook_sub' => '5 sets of 20 · instant feedback',
             'hook_go' => 'Start practicing', 'faq' => 'Frequently asked questions',
-            'mix_title' => '10-question round', 'mix_set' => 'Set %d', 'mix_lesson' => 'Lesson', 'mix_next' => 'Next skill', 'mix_go' => 'Practice 10 questions',
+            'mix_title' => '10-question round', 'mix_sets' => 'Sets of 10', 'quiz_lead10' => '10 sets of 10 questions. You get the answer and a hint right away.', 'mix_set' => 'Set %d', 'mix_lesson' => 'Lesson', 'mix_next' => 'Next skill', 'mix_go' => 'Practice 10 questions',
             'related' => 'Keep learning', 'prev' => 'Previous', 'next_u' => 'Next',
             'all_units' => 'All skills in', 'printable_of' => 'Printable worksheet with answer key',
             'standard' => 'Standard', 'updated' => 'Updated', 'by' => 'By',
@@ -1890,9 +1890,13 @@ function preview_path($page_path) {
 }
 
 /* rank block: <div data-lv=...>. mode = card | mini | tile */
+/* 10-question round first and sets of 10 (trial: US Grade 3 math). Returns [sets, questions per set] */
+function ten_mode($c, $s, $g) { return $c === 'us' && $s === 'math' && $g === 'grade-3'; }
+function set_shape($c, $s, $g) { return ten_mode($c, $s, $g) ? array(10, 10) : array(5, 20); }
 function rank_attrs($c, $s, $g, $units, $name, $mode) {
+    list($sets, $per) = set_shape($c, $s, $g);
     $list = array();
-    foreach ($units as $u) $list[] = array(prog_key($c, $s, $g, $u['slug']), 5);
+    foreach ($units as $u) $list[] = $per === 20 ? array(prog_key($c, $s, $g, $u['slug']), $sets) : array(prog_key($c, $s, $g, $u['slug']), $sets, $per);
     return ' data-lv="' . h(prog_key($c, $s, $g)) . '" data-lv-mode="' . h($mode) . '" data-lv-name="' . h($name)
          . '" data-lv-units="' . h(json_encode($list)) . '"';
 }

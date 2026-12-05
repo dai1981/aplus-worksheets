@@ -134,18 +134,18 @@
       if (!cur || ok > cur.o) localStorage.setItem(ST + k, JSON.stringify({ o: ok, t: total }));
     } catch (e) {}
   }
-  function sum(prefix, sets) {
+  function sum(prefix, sets, per) {
     var ok = 0, total = 0, done = 0, bars = [];
     for (var i = 1; i <= sets; i++) {
       var d = get(prefix + "-" + i);
-      total += d ? d.t : 20;
+      total += d ? d.t : per || 20;
       if (d) { ok += d.o; if (d.o === d.t) done++; bars.push(Math.round(d.o / d.t * 100)); }
       else bars.push(-1);
     }
     return { ok: ok, total: total, done: done, bars: bars };
   }
   function drawBar(e) {
-    var n = parseInt(e.getAttribute("data-sets"), 10) || 5, s = sum(e.getAttribute("data-prog"), n);
+    var n = parseInt(e.getAttribute("data-sets"), 10) || 5, s = sum(e.getAttribute("data-prog"), n, parseInt(e.getAttribute("data-per"), 10) || 20);
     var h = '<span class="sp-segs">';
     for (var i = 0; i < s.bars.length; i++) {
       var v = s.bars[i];
@@ -157,7 +157,7 @@
   function drawTotal(e) {
     var g = e.getAttribute("data-prog-total"), ok = 0, total = 0, units = 0, clear = 0;
     Array.prototype.forEach.call(document.querySelectorAll('.sp-bar[data-prog^="' + g + '-"]'), function (r) {
-      var n = parseInt(r.getAttribute("data-sets"), 10) || 5, s = sum(r.getAttribute("data-prog"), n);
+      var n = parseInt(r.getAttribute("data-sets"), 10) || 5, s = sum(r.getAttribute("data-prog"), n, parseInt(r.getAttribute("data-per"), 10) || 20);
       ok += s.ok; total += s.total; units++;
       if (s.done === n) clear++;
     });
@@ -175,6 +175,10 @@
     Array.prototype.forEach.call(document.querySelectorAll(".qz-hook[data-k]"), drawHook);
     Array.prototype.forEach.call(document.querySelectorAll("[data-mx]"), drawMx);
     Array.prototype.forEach.call(document.querySelectorAll("[data-mx-sum]"), drawMxSum);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-k]"), function (a) {   // set chips on the unit page
+      var d = get(a.getAttribute("data-set-k"));
+      a.className = d ? (d.o === d.t ? "full" : "part") : "";
+    });
     Rank.refresh();
   }
   function bindClear() {
@@ -242,7 +246,7 @@
     function measure(units, goal) {
       var sum = rd("ws:sum", {}), N = 0, xs = [];
       units.forEach(function (u) {
-        var q = u.sets * PER_SET, x = Math.max(sum[u.k] ? sum[u.k].x : 0, best(u));
+        var q = u.sets * (u.per || PER_SET), x = Math.max(sum[u.k] ? sum[u.k].x : 0, best(u));
         N += q; xs.push([x, q]);
       });
       function capped(L) { var c = 0; xs.forEach(function (a) { c += Math.min(a[0], L * a[1]); }); return c; }
@@ -383,7 +387,7 @@
       try { units = JSON.parse(el.getAttribute("data-lv-units")) || []; } catch (e) {}
       return { el: el, g: el.getAttribute("data-lv"), name: el.getAttribute("data-lv-name") || "",
                mode: el.getAttribute("data-lv-mode") || "card",
-               units: units.map(function (a) { return { k: a[0], sets: a[1] || 5 }; }) };
+               units: units.map(function (a) { return { k: a[0], sets: a[1] || 5, per: a[2] || PER_SET }; }) };
     }
     var popped = false;
     function draw(ctx) {
@@ -488,7 +492,8 @@
     this.key = data.key || location.pathname + root.getAttribute("data-quiz");
     this.grade = data.grade || "";
     this.all = data.items || [];
-    this.mix = data.mix || null;                              // 10-question round (picked from every set)
+    this.mix = data.mix || null;
+    this.cum = data.cum || (this.mix ? this.mix.key : "");     // unit key: every round adds to the correct answers on this skill                              // 10-question round (picked from every set)
     this.lockAll = data.lockAll || null;                      // measure these for the card height
     this.minH = 0;
     this.timer = null;
@@ -682,19 +687,25 @@
     if (n === this.all.length) put(this.key, this.ok, n);   // retrying only the misses is not recorded
     this.mark();
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
+    var cst = null;
+    if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
+      cst = mixGet(this.cum); this.prevC = cst.c;
+      if (this.ms >= SOLO_FAST_MS * n) { cst.c += this.ok; mixPut(this.cum, cst); }
+    }
     this.eN.textContent = t("done");
     this.eBar.style.width = "100%";
     this.eFb.hidden = true;
     this.eFb.innerHTML = "";
     this.eStage.innerHTML = '<div class="sn-result"><p class="sn-score">' + t("score", { o: this.ok, n: n }) + "</p>"
-      + '<div class="sn-pos" hidden></div>'
-      + (prev ? '<p class="sn-best">' + t("best", { o: prev.o, t: prev.t }) + "</p>" : "")
+      + '<div class="sn-pos' + (cst ? " mx-pos" : "") + '" hidden></div>'
+      + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
+                       + (cst ? t("mixCum", { n: fmt(cst.c) }) : "") + "</p>" : "")
       + '<p class="sn-msg">' + t(rate === 100 ? "m100" : rate >= 80 ? "m80" : "mlow") + "</p>"
       + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again" data-m="0">' + t("redoAll") + "</button></div>";
     FX.finish(this.root, this.ok, n);
     redraw();
-    if (n === this.all.length) this.stand(n);
+    if (n === this.all.length) { if (cst) this.mixStand(n); else this.stand(n); }
     Array.prototype.forEach.call(this.eStage.querySelectorAll(".sn-again"), function (btn) {
       btn.addEventListener("click", function () {
         self.eStage.innerHTML = '<div class="sn-q"></div><div class="sn-choices"></div>';
@@ -915,7 +926,7 @@
   };
   // one line: where you stand (your area if chosen, else the country), the wider place in brackets
   Quiz.prototype.mixStand = function (n) {
-    var self = this, key = this.mix.key, sent = rd("ws:sent", {}), sk = key + "-mix", ok = this.ok, from = this.prevC || 0;
+    var self = this, key = this.cum, sent = rd("ws:sent", {}), sk = this.mix ? key + "-mix" : this.key, ok = this.ok, from = this.prevC || 0;
     if (!window.fetch || !window.JSON) return;
     var cc = pageCC(), rg = myRg(cc) || pageRg(), st0 = mixGet(key), fast = this.ms < SOLO_FAST_MS * n;
     function post(b) {
@@ -923,7 +934,15 @@
         .then(function (r) { return r.json(); });
     }
     // the first round on this device also counts in the accuracy of the area / country (like the 20-question sets)
-    if (!sent[sk]) post({ a: "solo", page: location.pathname, set: "mix", title: this.title, n: n, ok: ok, ms: this.ms, rec: 1, rg: rg })
+    var sb = { a: "solo", page: location.pathname, set: this.mix ? "mix" : this.root.getAttribute("data-quiz"), title: this.title, n: n, ok: ok, ms: this.ms, rec: 1, rg: rg };
+    if (!this.mix && this.ans.length === n) {                // a set: the answer to each question too (which questions are hard)
+      sb.ans = this.ans.join("");
+      sb.qs = this.all.slice(0, 100).map(function (it) {
+        return [plain(it.q).slice(0, 400), (it.c || []).slice(0, 8).map(function (c) { return plain(c).slice(0, 120); }),
+                it.a, /<(svg|img)\b/i.test(it.q) ? 1 : 0];
+      });
+    }
+    if (!sent[sk]) post(sb)
       .then(function (j) { if (j && j.w) { sent = rd("ws:sent", {}); sent[sk] = 1; wr("ws:sent", sent); } }).catch(function () {});
     // where you stand: correct answers on this skill in all rounds (more rounds, higher place)
     var h1 = document.querySelector("h1"), label = h1 ? plain(h1.innerHTML) : this.title;
@@ -995,7 +1014,22 @@
   }
 
   // ------------------------------------------------------------ boot
+  // sets of 10 (US Grade 3): scores kept from the old sets of 20 no longer match the sets, so they are dropped once
+  function migrate() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-prog][data-per]"), function (e) {
+      var per = parseInt(e.getAttribute("data-per"), 10), n = parseInt(e.getAttribute("data-sets"), 10) || 5, k = e.getAttribute("data-prog");
+      if (per === 20) return;
+      var sent = rd("ws:sent", {}), ch = false;
+      for (var i = 1; i <= n; i++) {
+        var d = get(k + "-" + i);
+        if (d && d.t !== per) { try { localStorage.removeItem(ST + k + "-" + i); } catch (x) {} delete sent[k + "-" + i]; ch = true; }
+      }
+      if (ch) wr("ws:sent", sent);
+    });
+  }
   function boot() {
+    migrate();
+    var mixEl = document.querySelector(".sn-quiz[data-mix]");
     Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-mix]"), bootMix);
     Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-quiz]"), function (root) {
       var src = document.querySelector('script[data-quiz-for="' + root.getAttribute("data-quiz") + '"]');
@@ -1003,6 +1037,7 @@
       var data;
       try { data = JSON.parse(src.textContent); }
       catch (e) { root.innerHTML = '<div class="sn-quiz-b">' + t("loadErr") + "</div>"; return; }
+      if (mixEl) data.cum = mixEl.getAttribute("data-key");   // sets of 10: count toward the correct answers on this skill
       if (data.items && data.items.length) new Quiz(root, data);
     });
     bindClear();

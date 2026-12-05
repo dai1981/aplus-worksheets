@@ -31,7 +31,16 @@ $tdefs = topic_defs($seg[0], $seg[1]);
 foreach (unit_topic_slugs($u['slug'], $seg[0], $seg[1]) as $tk) {
     if (isset($tall[$tk])) $utopics[$tk] = sprintf(T('topic_ws'), topic_name($tdefs[$tk], $seg[0]), topic_range($tall[$tk]));
 }
-$MIX = ($seg[0] === 'us' && $seg[1] === 'math' && $seg[2] === 'grade-3');   // 10-question round first (trial: US Grade 3)
+$MIX = ten_mode($seg[0], $seg[1], $seg[2]);   // 10-question round first (trial: US Grade 3)
+$PER = 20;
+if ($MIX) {                                      // sets of 10 (each set of 20 in two halves, easy half first)
+    $PER = 10; $s10 = array();
+    foreach ($sets as $s) {
+        $ch = array_chunk($s['items'], 10);
+        foreach ($ch as $j => $part) $s10[] = array('title' => $s['title'] . (count($ch) > 1 ? ' (' . ($j + 1) . ')' : ''), 'items' => $part);
+    }
+    $sets = $s10;
+}
 $JF = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 
 page_head(array(
@@ -50,9 +59,7 @@ site_header($crumbs);
 <?php if ($MIX): ?>
   <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"></div>
   <nav class="mx-tabs" aria-label="<?= h(T('quiz100')) ?>">
-<?php foreach ($sets as $i => $s): ?>
-    <a href="#set<?= $i + 1 ?>"><?= h(sprintf(T('mix_set'), $i + 1)) ?><small><?= h($s['title']) ?></small></a>
-<?php endforeach; ?>
+    <p class="mx-sets"><span><?= h(T('mix_sets')) ?></span><?php foreach ($sets as $i => $s): ?><a href="#set<?= $i + 1 ?>" data-set-k="<?= h($pkey . '-' . ($i + 1)) ?>" title="<?= h($s['title']) ?>"><?= $i + 1 ?></a><?php endforeach; ?></p>
     <a href="#lesson"><?= h(T('mix_lesson')) ?></a>
     <a href="<?= url($path . 'print/') ?>"><?= h(T('print')) ?></a>
 <?php if ($next): ?>    <a class="nx" href="<?= url($gbase . $next['slug'] . '/') ?>"><?= h(T('mix_next')) ?><small><?= h($next['short_title']) ?></small></a>
@@ -83,9 +90,9 @@ site_header($crumbs);
   <?= $u['body_html'] /* trusted: written by us in content/*.json */ ?>
 
   <h2 id="quiz"><?= h(T('quiz100')) ?></h2>
-  <p><?= h(T('quiz_lead')) ?></p>
+  <p><?= h(T($MIX ? 'quiz_lead10' : 'quiz_lead')) ?></p>
   <div class="sp-wrap"><div class="h"><span><?= h(T('your_score')) ?></span></div>
-    <div class="sp-bar" data-prog="<?= h($pkey) ?>" data-sets="<?= count($sets) ?>"></div></div>
+    <div class="sp-bar" data-prog="<?= h($pkey) ?>" data-sets="<?= count($sets) ?>" data-per="<?= $PER ?>"></div></div>
 <?php foreach ($sets as $i => $s): $n = $i + 1; ?>
   <h3<?= $MIX ? ' id="set' . $n . '"' : '' ?>><?= $n ?>. <?= h($s['title']) ?></h3>
   <div class="sn-quiz" data-quiz="s<?= $n ?>"></div>
