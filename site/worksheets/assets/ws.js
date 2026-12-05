@@ -586,12 +586,21 @@
   Quiz.prototype.mark = function () {
     var d = get(this.key), e = this.eDone;
     if (!e) return;
-    if (this.mix) { var m = mixGet(this.mix.key); d = m.r ? { o: m.b, t: 10 } : null; }
+    if (this.mix) { var m = mixGet(this.mix.key); d = m.r ? { o: m.b, t: 10 } : null; this.rankPill(m); }
     if (!d) { e.hidden = true; return; }
     e.innerHTML = CHECK + d.o + " / " + d.t;
     e.className = "sn-done" + (d.o === d.t ? " full" : "");
     e.title = t("best", { o: d.o, t: d.t });
     e.hidden = false;
+  };
+
+  // the 10-question round: the Ranking button shows "Top 15%" once the position is known
+  Quiz.prototype.rankPill = function (m) {
+    var a = this.root.querySelector(".sn-quiz-h .sn-rk");
+    if (!a) return;
+    a.querySelector("span").textContent = m && m.p ? t("mixCardP", { p: m.p }) : t("rankBtn");
+    a.title = t("mixRank");
+    a.className = "sn-rk" + (m && m.p ? " on" : "");
   };
 
   Quiz.prototype.begin = function (items) {
@@ -1010,7 +1019,7 @@
             var x = main[0];
             h = t(x[2] ? "mixPosE" : "mixPos", { c: esc(main[1]), p: x[1] });
             if (wide && wide[0] && wide[0][1] > 0 && !wide[0][2]) h += " <small>(" + t("mixWide", { c: esc(wide[1]), p: wide[0][1] }) + ")</small>";   // estimates only once
-            var st = mixGet(key); st.p = x[1]; mixPut(key, st); redraw();
+            var st = mixGet(key); st.p = x[1]; mixPut(key, st); redraw(); self.mark();
           }
           if (fast) h += "<small class=\"f\">" + t("soloFast") + "</small>";
           if (c && c.r && c.r.length > 1) {
