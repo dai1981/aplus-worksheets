@@ -980,7 +980,7 @@
       if (e0 && fast) { e0.innerHTML = "<small class=\"f\">" + t("soloFast") + "</small>"; e0.hidden = false; }
       return;
     }
-    post({ a: "mix", page: location.pathname, from: st0.sk, to: skOf(st0), n: n, ms: this.ms, frg: st0.cr, rg: rg })
+    post({ a: "mix", v: 2, page: location.pathname, from: st0.sk, to: skOf(st0), n: n, ms: this.ms, frg: st0.cr, rg: rg })
       .then(function (j) {
         if (!j || !j.w) return;
         save(j);
@@ -1012,7 +1012,7 @@
             var v = sel.value, st = mixGet(key);
             wr("mq:area", { cc: j.cc, rg: v });
             if (st.sk < 0) return;
-            post({ a: "mix", page: location.pathname, from: st.sk, to: st.sk, n: 0, ms: 0, frg: st.cr, rg: v })   // move your score to this area
+            post({ a: "mix", v: 2, page: location.pathname, from: st.sk, to: st.sk, n: 0, ms: 0, frg: st.cr, rg: v })   // move your score to this area
               .then(function (q) { if (q && q.w) { save(q); draw(q, q.rg || "", G); } })
               .catch(function () {});
           });
