@@ -895,6 +895,19 @@
     }
     if (!sets.length) return;
     var mix = { key: key, sets: sets };
+    // Quiz together: all questions as one quiz "all". When the host picks 10, mq.js gives the whole
+    // room the same 10 questions, one from each set (easy to hard), a new pick for each room.
+    root.setAttribute("data-quiz", "all");
+    var all = document.createElement("script");
+    all.type = "application/json"; all.setAttribute("data-quiz-for", "all");
+    all.textContent = JSON.stringify({ title: root.getAttribute("data-title") || t("practice"), key: key + "-all",
+      grade: root.getAttribute("data-grade") || "",
+      items: [].concat.apply([], sets).map(function (it) { return { q: it.q, c: it.c, a: it.a, e: it.e }; }) });
+    if (root.parentNode) root.parentNode.insertBefore(all, root.nextSibling);
+    try {                                                   // rooms start with 10 questions (the host can change it)
+      var hk = "mq:h:" + location.pathname + ":all";
+      if (!sessionStorage.getItem(hk)) sessionStorage.setItem(hk, JSON.stringify({ cnt: 10 }));
+    } catch (e) { /* storage blocked */ }
     new Quiz(root, { title: root.getAttribute("data-title") || t("practice"), key: key + "-mix",
                      grade: root.getAttribute("data-grade") || "", items: mixPick(mix),
                      lockAll: [].concat.apply([], sets), mix: mix });
@@ -1059,6 +1072,7 @@
     var mixEl = document.querySelector(".sn-quiz[data-mix]");
     Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-mix]"), bootMix);
     Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-quiz]"), function (root) {
+      if (root.getAttribute("data-mix")) return;               // the 10-question round is made above
       var src = document.querySelector('script[data-quiz-for="' + root.getAttribute("data-quiz") + '"]');
       if (!src) return;
       var data;
