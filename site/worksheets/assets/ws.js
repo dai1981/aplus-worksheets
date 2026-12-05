@@ -173,6 +173,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-prog]"), drawBar);
     Array.prototype.forEach.call(document.querySelectorAll("[data-prog-total]"), drawTotal);
     Array.prototype.forEach.call(document.querySelectorAll(".qz-hook[data-k]"), drawHook);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mx]"), drawMx);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mx-sum]"), drawMxSum);
     Rank.refresh();
   }
   function bindClear() {
@@ -486,6 +488,8 @@
     this.key = data.key || location.pathname + root.getAttribute("data-quiz");
     this.grade = data.grade || "";
     this.all = data.items || [];
+    this.mix = data.mix || null;                              // 10-question round (picked from every set)
+    this.lockAll = data.lockAll || null;                      // measure these for the card height
     this.minH = 0;
     this.timer = null;
     this.shell();
@@ -543,7 +547,8 @@
 
   // measure every question once so the card height never jumps
   Quiz.prototype.lock = function (reset) {
-    if (!this.all.length) return;
+    var L = this.lockAll || this.all;
+    if (!L.length) return;
     var w = this.root.offsetWidth;
     if (!w) return;
     if (reset) { this.minH = 0; this.eStage.style.minHeight = ""; }
@@ -554,8 +559,8 @@
     probe.style.cssText = "position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:" + w + "px;";
     document.body.appendChild(probe);
     var max = 0;
-    for (var i = 0; i < this.all.length; i++) {
-      var it = this.all[i], html = "";
+    for (var i = 0; i < L.length; i++) {
+      var it = L[i], html = "";
       for (var k = 0; k < it.c.length; k++) html += '<button type="button">' + it.c[k] + "</button>";
       probe.innerHTML = '<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage"><div class="sn-q">'
         + it.q + '</div><div class="sn-choices' + cols(it.c) + '">' + html + "</div></div></div>";
@@ -576,6 +581,7 @@
   Quiz.prototype.mark = function () {
     var d = get(this.key), e = this.eDone;
     if (!e) return;
+    if (this.mix) { var m = mixGet(this.mix.key); d = m.r ? { o: m.b, t: 10 } : null; }
     if (!d) { e.hidden = true; return; }
     e.innerHTML = CHECK + d.o + " / " + d.t;
     e.className = "sn-done" + (d.o === d.t ? " full" : "");
@@ -585,6 +591,7 @@
 
   Quiz.prototype.begin = function (items) {
     this.items = items.slice();
+    this.full = items === this.all;                         // a whole round (not only the misses again)
     this.i = 0; this.ok = 0; this.streak = 0; this.miss = []; this.ended = false;
     this.ans = []; this.ms = 0;                                 // for the anonymous "where do I stand" count
     this.draw();
@@ -668,6 +675,7 @@
   };
 
   Quiz.prototype.done = function () {
+    if (this.mix) return this.mixDone();
     var self = this, n = this.items.length, rate = n ? Math.round(this.ok / n * 100) : 0, prev = get(this.key);
     this.ended = true;
     clearTimeout(this.timer);
@@ -814,8 +822,170 @@
       .catch(function () {});
   };
 
+
+  // ------------------------------------------------------------ 10-question round
+  //  Two questions from each set, easy to hard. Missed questions come back first, then ones not seen yet.
+  //  wsm:<unit key> = { b: best of 10, r: rounds, s: ids seen, m: ids missed, l: ids of the last round, p: top % last time }
+  function mixGet(k) {
+    var d = rd("wsm:" + k, null) || {};
+    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0 };
+  }
+  function mixPut(k, d) { wr("wsm:" + k, d); }
+  function mixPick(mix) {
+    var st = mixGet(mix.key), S = {}, M = {}, L = {}, out = [], n = mix.sets.length, per = Math.floor(10 / n), extra = 10 - per * n;
+    st.s.forEach(function (x) { S[x] = 1; }); st.m.forEach(function (x) { M[x] = 1; }); st.l.forEach(function (x) { L[x] = 1; });
+    mix.sets.forEach(function (items, k) {
+      var need = per + (k >= n - extra ? 1 : 0);
+      var list = shuffle(items.slice()).map(function (it) {
+        var id = it.id, w = L[id] ? 3 : M[id] ? 0 : !S[id] ? 1 : 2;
+        return [w, it];
+      });
+      list.sort(function (a, b) { return a[0] - b[0]; });
+      list.slice(0, need).map(function (a) { return a[1]; })
+        .sort(function (a, b) { return a.ii - b.ii; })
+        .forEach(function (it) { out.push(it); });
+    });
+    return out;
+  }
+  function bootMix(root) {
+    var key = root.getAttribute("data-key"), sets = [];
+    for (var k = 1; k < 20; k++) {
+      var src = document.querySelector('script[data-quiz-for="s' + k + '"]');
+      if (!src) break;
+      try {
+        var d = JSON.parse(src.textContent);
+        sets.push((d.items || []).map(function (it, i) {
+          return { q: it.q, c: it.c, a: it.a, e: it.e, id: k + "-" + i, ii: i };
+        }));
+      } catch (e) {}
+    }
+    if (!sets.length) return;
+    var mix = { key: key, sets: sets };
+    new Quiz(root, { title: root.getAttribute("data-title") || t("practice"), key: key + "-mix",
+                     grade: root.getAttribute("data-grade") || "", items: mixPick(mix),
+                     lockAll: [].concat.apply([], sets), mix: mix });
+  }
+  Quiz.prototype.mixDone = function () {
+    var self = this, mix = this.mix, n = this.items.length, ok = this.ok, full = this.full, st = mixGet(mix.key), bad = {};
+    this.ended = true;
+    clearTimeout(this.timer);
+    this.miss.forEach(function (it) { bad[it.id] = 1; });
+    var M = st.m.filter(function (x) { return !self.items.some(function (it) { return it.id === x; }) || bad[x]; });
+    this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
+    st.m = M;
+    if (full) {
+      st.r++;
+      if (ok > st.b) st.b = ok;
+      this.items.forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
+      st.l = this.items.map(function (it) { return it.id; });
+    }
+    mixPut(mix.key, st);
+    record(mix.key + "-0", this.grade, ok, n);               // every correct answer counts toward the rank
+    this.mark();
+    this.eN.textContent = t("done");
+    this.eBar.style.width = "100%";
+    this.eFb.hidden = true;
+    this.eFb.innerHTML = "";
+    var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
+    this.eStage.innerHTML = '<div class="sn-result mx-res"><p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
+      + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "</p>" : "")
+      + '<div class="mx-btns">'
+      + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
+      + '<button type="button" class="sn-again mx-go" data-m="2">' + t("mixNext") + "</button></div>"
+      + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "") + "</div>";
+    FX.finish(this.root, ok, n);
+    redraw();
+    if (full) this.mixStand(n);
+    Array.prototype.forEach.call(this.eStage.querySelectorAll(".sn-again"), function (btn) {
+      btn.addEventListener("click", function () {
+        self.eStage.innerHTML = '<div class="sn-q"></div><div class="sn-choices"></div>';
+        self.eQ = self.eStage.querySelector(".sn-q");
+        self.eC = self.eStage.querySelector(".sn-choices");
+        if (self.minH) self.eStage.style.minHeight = self.minH + "px";
+        if (btn.getAttribute("data-m") === "1") self.begin(self.miss.slice());
+        else { self.all = mixPick(mix); self.begin(self.all); }
+        var r = self.root.getBoundingClientRect();
+        if (r.top < 0) try { self.root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); } catch (e) {}
+      });
+    });
+  };
+  // one line: where you stand (your area if chosen, else the country), the wider place in brackets
+  Quiz.prototype.mixStand = function (n) {
+    var self = this, key = this.mix.key, sent = rd("ws:sent", {}), sk = key + "-mix", rec = !sent[sk], ok = this.ok;
+    if (!window.fetch || !window.JSON) return;
+    var cc = pageCC(), rg = myRg(cc) || pageRg();
+    var body = { a: "solo", page: location.pathname, set: "mix", title: this.title, n: n, ok: ok, ms: this.ms, rec: rec ? 1 : 0, rg: rg };
+    var fast = rec && this.ms < SOLO_FAST_MS * n;
+    fetch(SOLO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.w) return;
+        if (rec) { sent = rd("ws:sent", {}); sent[sk] = 1; wr("ws:sent", sent); }
+        var el = self.eStage.querySelector(".mx-pos");
+        if (!el) return;
+        geo(function (G) { draw(j.p, j.rg || "", G); });
+        function draw(p, rgNow, G) {
+          var c = G && j.cc && G.c[j.cc], cn = window.WS_CC || (c ? c.n[geoLi()] : ""), rn = "", main = null, wide = null, h = "";
+          if (c && rgNow) c.r.forEach(function (r) { if (r[0] === rgNow) rn = rgName(c, r[1]); });
+          if (p) {
+            if (rn && p.r && p.r[1] > 0) { main = [p.r, rn]; wide = [p.c, cn]; }
+            else if (p.c && p.c[1] > 0 && cn) { main = [p.c, cn]; wide = [p.w, t("mixWorld")]; }
+            else if (p.w && p.w[1] > 0) main = [p.w, t("mixWorld")];
+          }
+          if (main) {
+            var x = main[0];
+            if (x[2]) h = t("mixPosE", { c: esc(main[1]), p: x[1] });
+            else if (x[0] < SOLO_MIN) h = t("mixFew", { c: esc(main[1]), r: Math.max(1, Math.round(x[1] * x[0] / 100)), n: fmt(x[0]) });
+            else h = t("mixPos", { c: esc(main[1]), p: x[1] });
+            if (wide && wide[0] && wide[0][1] > 0) h += " <small>(" + t("mixWide", { c: esc(wide[1]), p: wide[0][1] }) + ")</small>";
+            var st = mixGet(key); st.p = x[1]; mixPut(key, st); redraw();
+          }
+          else if (!fast) h = t("soloOne");
+          if (fast) h += "<small class=\"f\">" + t("soloFast") + "</small>";
+          if (c && c.r && c.r.length > 1) {
+            h += '<span class="sn-rg"><label>' + esc(c.lv[geoLi()]) + ' <select><option value="">' + esc(t("soloPick")) + "</option>"
+              + c.r.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === rgNow ? " selected" : "") + ">" + esc(rgName(c, r[1])) + "</option>"; }).join("")
+              + "</select></label>" + (rgNow ? "" : "<small>" + esc(t("soloRgN")) + "</small>") + "</span>";
+          }
+          el.innerHTML = h;
+          el.hidden = false;
+          var sel = el.querySelector(".sn-rg select");
+          if (sel) sel.addEventListener("change", function () {
+            var v = sel.value;
+            wr("mq:area", { cc: j.cc, rg: v });
+            fetch(SOLO_API + "?a=pos&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname) + "&ok=" + ok + "&qs=" + n
+                  + "&cc=" + encodeURIComponent(j.cc) + "&rg=" + encodeURIComponent(v))
+              .then(function (r) { return r.json(); })
+              .then(function (q) { if (q && q.w) draw(q, v, G); })
+              .catch(function () {});
+          });
+        }
+      })
+      .catch(function () {});
+  };
+  // grade page: best of 10 and top % on each skill card, how many skills tried, which one is next
+  function drawMx(e) {
+    var st = mixGet(e.getAttribute("data-mx"));
+    e.hidden = !st.r;                                         // not tried yet: the score bar below already says so
+    e.innerHTML = st.r ? t("mixCard", { b: st.b }) + (st.p ? " · " + t("mixCardP", { p: st.p }) : "") : "";
+    e.className = "mx-st" + (st.r ? " on" : "") + (st.b === 10 ? " full" : "");
+  }
+  function drawMxSum(e) {
+    var list = [];
+    try { list = JSON.parse(e.getAttribute("data-mx-sum")) || []; } catch (x) {}
+    var d = 0, nx = null, low = 11;
+    list.forEach(function (u) {
+      var st = mixGet(u[0]);
+      if (st.r) { d++; if (!nx && st.b < low) low = st.b; } else if (!nx) nx = u;
+    });
+    if (!nx) list.forEach(function (u) { if (!nx && mixGet(u[0]).b === low) nx = u; });
+    e.innerHTML = '<span class="c">' + t("mixTried", { d: d, n: list.length }) + "</span>"
+      + (nx ? '<span class="u">' + t("mixUp") + ' <a href="' + esc(nx[1]) + '">' + esc(nx[2]) + "</a></span>" : "");
+  }
+
   // ------------------------------------------------------------ boot
   function boot() {
+    Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-mix]"), bootMix);
     Array.prototype.forEach.call(document.querySelectorAll(".sn-quiz[data-quiz]"), function (root) {
       var src = document.querySelector('script[data-quiz-for="' + root.getAttribute("data-quiz") + '"]');
       if (!src) return;

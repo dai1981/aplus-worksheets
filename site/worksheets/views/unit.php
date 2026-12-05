@@ -31,6 +31,7 @@ $tdefs = topic_defs($seg[0], $seg[1]);
 foreach (unit_topic_slugs($u['slug'], $seg[0], $seg[1]) as $tk) {
     if (isset($tall[$tk])) $utopics[$tk] = sprintf(T('topic_ws'), topic_name($tdefs[$tk], $seg[0]), topic_range($tall[$tk]));
 }
+$MIX = ($seg[0] === 'us' && $seg[1] === 'math' && $seg[2] === 'grade-3');   // 10-question round first (trial: US Grade 3)
 $JF = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 
 page_head(array(
@@ -46,6 +47,20 @@ site_header($crumbs);
   <span class="sn-grade"><?= h(gs($grade['name'], $subject['name']) . ' · ' . $u['domain']) ?></span>
   <h1><?= h($u['title']) ?></h1>
 
+<?php if ($MIX): ?>
+  <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"></div>
+  <nav class="mx-tabs" aria-label="<?= h(T('quiz100')) ?>">
+<?php foreach ($sets as $i => $s): ?>
+    <a href="#set<?= $i + 1 ?>"><?= h(sprintf(T('mix_set'), $i + 1)) ?><small><?= h($s['title']) ?></small></a>
+<?php endforeach; ?>
+    <a href="#lesson"><?= h(T('mix_lesson')) ?></a>
+    <a href="<?= url($path . 'print/') ?>"><?= h(T('print')) ?></a>
+<?php if ($next): ?>    <a class="nx" href="<?= url($gbase . $next['slug'] . '/') ?>"><?= h(T('mix_next')) ?><small><?= h($next['short_title']) ?></small></a>
+<?php endif; ?>
+  </nav>
+  <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
+
+<?php else: ?>
   <div class="qz-hook" data-k="<?= h($pkey) ?>" data-n="<?= count($sets) ?>">
     <div class="qz-hook-h"><?= h(T('hook_title')) ?> <small><?= h(T('hook_sub')) ?></small></div>
     <div class="sp-bar" data-prog="<?= h($pkey) ?>" data-sets="<?= count($sets) ?>"></div>
@@ -55,7 +70,8 @@ site_header($crumbs);
 
   <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
 
-  <div class="sn-key">
+<?php endif; ?>
+  <div class="sn-key"<?= $MIX ? ' id="lesson"' : '' ?>>
     <div class="sn-key-h"><?= h(T('points')) ?></div>
     <div class="sn-key-b"><span class="big"><?= h($u['key_big']) ?></span>
     <p class="sub"><?= h($u['key_sub']) ?></p></div>
@@ -71,7 +87,7 @@ site_header($crumbs);
   <div class="sp-wrap"><div class="h"><span><?= h(T('your_score')) ?></span></div>
     <div class="sp-bar" data-prog="<?= h($pkey) ?>" data-sets="<?= count($sets) ?>"></div></div>
 <?php foreach ($sets as $i => $s): $n = $i + 1; ?>
-  <h3><?= $n ?>. <?= h($s['title']) ?></h3>
+  <h3<?= $MIX ? ' id="set' . $n . '"' : '' ?>><?= $n ?>. <?= h($s['title']) ?></h3>
   <div class="sn-quiz" data-quiz="s<?= $n ?>"></div>
   <script type="application/json" data-quiz-for="s<?= $n ?>"><?= json_encode(array('title' => $s['title'], 'key' => $pkey . '-' . $n, 'grade' => prog_key($seg[0], $seg[1], $seg[2]), 'items' => $s['items']), $JF) ?></script>
 <?php endforeach; ?>

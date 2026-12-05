@@ -17,6 +17,9 @@ $groups = array();
 foreach ($units as $u) { $groups[$u['domain']][] = $u; }
 $keys = array();
 foreach ($units as $u) { $keys[] = prog_key($seg[0], $seg[1], $seg[2], $u['slug']); }
+$MIX = ($seg[0] === 'us' && $seg[1] === 'math' && $seg[2] === 'grade-3');   // 10-question rounds (trial: US Grade 3)
+$mxu = array();
+foreach ($units as $u) { $mxu[] = array(prog_key($seg[0], $seg[1], $seg[2], $u['slug']), url($base . $u['slug'] . '/'), $u['short_title']); }
 $names = array();
 foreach ($units as $u) { $names[] = $u['short_title']; }
 
@@ -35,6 +38,7 @@ site_header($crumbs);
 <div class="sx-hero"><p><?= h($grade['intro']) ?></p></div>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
+<?php if ($MIX): ?><p class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></p><?php endif; ?>
 
 <?php foreach ($groups as $domain => $list): ?>
 <h2><?= h($domain) ?></h2>
@@ -42,8 +46,9 @@ site_header($crumbs);
 <?php foreach ($list as $u): $up = $base . $u['slug'] . '/'; ?>
 <li><div class="m"><a class="t" href="<?= url($up) ?>"><?= h($u['title']) ?></a>
   <span class="d"><?= h($u['standard_code']) ?> · 100 <?= h(T('questions')) ?></span>
+  <?php if ($MIX): ?><span class="mx-st" data-mx="<?= h(prog_key($seg[0], $seg[1], $seg[2], $u['slug'])) ?>"></span><?php endif; ?>
   <span class="sp-bar" data-prog="<?= h(prog_key($seg[0], $seg[1], $seg[2], $u['slug'])) ?>" data-sets="5"></span></div>
-  <p class="act"><a class="q" href="<?= url($up) ?>"><?= h(T('learn_quiz')) ?></a><a href="<?= url($up . 'print/') ?>"><?= h(T('print')) ?></a><?php if ($u['pdf_url']): ?><a class="f" href="<?= h($u['pdf_url']) ?>" download><?= h(T('pdf')) ?></a><?php endif; ?></p></li>
+  <p class="act"><a class="q" href="<?= url($up) ?>"><?= h(T($MIX ? 'mix_go' : 'learn_quiz')) ?></a><a href="<?= url($up . 'print/') ?>"><?= h(T('print')) ?></a><?php if ($u['pdf_url']): ?><a class="f" href="<?= h($u['pdf_url']) ?>" download><?= h(T('pdf')) ?></a><?php endif; ?></p></li>
 <?php endforeach; ?>
 </ul>
 <?php endforeach; ?>
