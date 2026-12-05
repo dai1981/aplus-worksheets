@@ -918,7 +918,7 @@ function js_text($lang) {
             'm80' => 'Almost there. Redo just the ones you missed.',
             'mlow' => 'Read the examples above, then try this set again.',
             'redoMiss' => 'Redo the {n} you missed', 'redoAll' => 'Start over',
-            'mixScore' => '<b>{o}</b> of {n} correct', 'mixNext' => 'Next 10 questions', 'mixBest' => 'Your best: {b} / 10 · Round {r}', 'mixFirst' => 'Round 1 done!', 'mixCum' => 'Correct answers on this skill: <b>{n}</b>. Every round moves you up.',
+            'mixScore' => '<b>{o}</b> of {n} correct', 'mixNext' => 'Next 10 questions', 'mixBest' => 'Your best: {b} / 10 · Round {r}', 'mixFirst' => 'Round 1 done!', 'mixSk' => 'Skill score: <b>{s}</b> (your last {n} answers). Keep getting them right to move up.',
             'mixPos' => 'Top <b>{p}%</b> in {c}', 'mixPosE' => 'About top <b>{p}%</b> in {c}', 'mixFew' => '<b>#{r}</b> of {n} students in {c}', 'mixWide' => '{c}: top {p}%', 'mixWorld' => 'World',
             'mixRank' => 'See the ranking', 'mixCard' => 'Best {b}/10', 'mixCardP' => 'Top {p}%', 'mixTried' => 'Tried <b>{d}</b> of {n} skills', 'mixUp' => 'Next up:', 'mixRedo' => 'Not finished', 'mixHead' => 'Round {r} · 10 questions',
             'soloTop' => 'Top <b>{p}%</b> of {n} students who finished this set', 'soloFew' => '{n} students have finished this set so far.', 'soloOne' => 'You are the first to finish this set!',

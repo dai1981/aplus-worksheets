@@ -689,8 +689,8 @@
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
     var cst = null;
     if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
-      cst = mixGet(this.cum); this.prevC = cst.c;
-      if (this.ms >= SOLO_FAST_MS * n) { cst.c += this.ok; mixPut(this.cum, cst); }
+      cst = mixGet(this.cum);
+      if (this.ms >= SOLO_FAST_MS * n) { addRound(cst, this.ok, n); mixPut(this.cum, cst); }
     }
     this.eN.textContent = t("done");
     this.eBar.style.width = "100%";
@@ -699,7 +699,7 @@
     this.eStage.innerHTML = '<div class="sn-result"><p class="sn-score">' + t("score", { o: this.ok, n: n }) + "</p>"
       + '<div class="sn-pos' + (cst ? " mx-pos" : "") + '" hidden></div>'
       + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
-                       + (cst ? t("mixCum", { n: fmt(cst.c) }) : "") + "</p>" : "")
+                       + (cst ? skLine(cst) : "") + "</p>" : "")
       + '<p class="sn-msg">' + t(rate === 100 ? "m100" : rate >= 80 ? "m80" : "mlow") + "</p>"
       + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again" data-m="0">' + t("redoAll") + "</button></div>";
@@ -837,10 +837,32 @@
   // ------------------------------------------------------------ 10-question round
   //  Two questions from each set, easy to hard. Missed questions come back first, then ones not seen yet.
   //  wsm:<unit key> = { b: best of 10, r: rounds, s: ids seen, m: ids missed, l: ids of the last round, p: top % last time,
-  //                     c: correct answers in all rounds (the ranking compares this, so every round moves you up), cr: area counted with c }
+  //                     h: [[correct, questions], …] newest first (rounds and sets, the last 50 answers or a little more),
+  //                     sk: skill score the server counts (‰, -1 = not yet), cr: area it is counted in }
+  //  Skill score = (correct in the last 50 answers + 12) / (answers + 20): a guess of 60% for 20 answers is mixed in,
+  //  so one perfect round gives 730‰ (not the top). Five perfect rounds in a row give 886‰, and a mistake brings it down.
   function mixGet(k) {
     var d = rd("wsm:" + k, null) || {};
-    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, c: d.c || 0, cr: d.cr || "" };
+    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, h: d.h || [], sk: d.sk == null ? -1 : d.sk, cr: d.cr || "" };
+  }
+  var SK_LAST = 50, SK_PRIOR = 20, SK_P0 = 0.6;
+  function addRound(st, ok, n) {
+    st.h.unshift([ok, n]);
+    var a = 0;
+    for (var i = 0; i < st.h.length; i++) { a += st.h[i][1]; if (a >= SK_LAST) { st.h = st.h.slice(0, i + 1); break; } }
+  }
+  function skOf(st) {
+    var ok = 0, a = 0;
+    for (var i = 0; i < st.h.length && a < SK_LAST; i++) {
+      var take = Math.min(st.h[i][1], SK_LAST - a);
+      ok += st.h[i][0] * take / st.h[i][1]; a += take;
+    }
+    return a ? Math.round(1000 * (ok + SK_PRIOR * SK_P0) / (a + SK_PRIOR)) : -1;
+  }
+  function skLine(st) {
+    var a = 0; st.h.forEach(function (x) { a += x[1]; });
+    var v = skOf(st);
+    return v < 0 ? "" : t("mixSk", { s: Math.round(v / 10), n: Math.min(a, SK_LAST) });
   }
   function mixPut(k, d) { wr("wsm:" + k, d); }
   function mixPick(mix) {
@@ -885,10 +907,9 @@
     var M = st.m.filter(function (x) { return !self.items.some(function (it) { return it.id === x; }) || bad[x]; });
     this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
     st.m = M;
-    this.prevC = st.c;
     if (full) {
       st.r++;
-      if (this.ms >= SOLO_FAST_MS * n) st.c += ok;            // too fast (guessing): not counted, as on the server
+      if (this.ms >= SOLO_FAST_MS * n) addRound(st, ok, n);   // too fast (guessing): not counted, as on the server
       if (ok > st.b) st.b = ok;
       this.items.forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
       st.l = this.items.map(function (it) { return it.id; });
@@ -903,7 +924,7 @@
     var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
     this.eStage.innerHTML = '<div class="sn-result mx-res"><p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
       + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r }))
-                + "<br>" + t("mixCum", { n: fmt(st.c) }) + "</p>" : "")
+                + "<br>" + skLine(st) + "</p>" : "")
       + '<div class="mx-btns">'
       + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again mx-go" data-m="2">' + t("mixNext") + "</button></div>"
@@ -926,7 +947,7 @@
   };
   // one line: where you stand (your area if chosen, else the country), the wider place in brackets
   Quiz.prototype.mixStand = function (n) {
-    var self = this, key = this.cum, sent = rd("ws:sent", {}), sk = this.mix ? key + "-mix" : this.key, ok = this.ok, from = this.prevC || 0;
+    var self = this, key = this.cum, sent = rd("ws:sent", {}), sk = this.mix ? key + "-mix" : this.key, ok = this.ok;
     if (!window.fetch || !window.JSON) return;
     var cc = pageCC(), rg = myRg(cc) || pageRg(), st0 = mixGet(key), fast = this.ms < SOLO_FAST_MS * n;
     function post(b) {
@@ -944,17 +965,22 @@
     }
     if (!sent[sk]) post(sb)
       .then(function (j) { if (j && j.w) { sent = rd("ws:sent", {}); sent[sk] = 1; wr("ws:sent", sent); } }).catch(function () {});
-    // where you stand: correct answers on this skill in all rounds (more rounds, higher place)
+    // where you stand: skill score from the last 50 answers on this skill (rounds and sets)
     var h1 = document.querySelector("h1"), label = h1 ? plain(h1.innerHTML) : this.title;
     function save(j) {
       var st = mixGet(key);
-      st.cr = j.rg || ""; mixPut(key, st);
+      if (j.moved >= 0) { st.sk = j.moved; st.cr = j.rg || ""; mixPut(key, st); }
       var L = rd("mq:last", []) || [], k = "https://www.apu2.com" + location.pathname;   // the ranking page shows this first
       L = L.filter(function (e) { return e && e.k !== k; });
-      L.unshift({ k: k, t: label, ok: st.b, qs: 10, cum: st.c, cc: j.cc || "", rg: j.rg || "", at: Date.now() });
+      L.unshift({ k: k, t: label, ok: st.b, qs: 10, sk: j.moved >= 0 ? j.moved : st.sk, cc: j.cc || "", rg: j.rg || "", at: Date.now() });
       wr("mq:last", L.slice(0, 20));
     }
-    post({ a: "mix", page: location.pathname, from: from, to: st0.c, n: n, ms: this.ms, frg: st0.cr, rg: rg })
+    if (skOf(st0) < 0) {                                       // nothing counted yet (answered too fast)
+      var e0 = this.eStage.querySelector(".mx-pos");
+      if (e0 && fast) { e0.innerHTML = "<small class=\"f\">" + t("soloFast") + "</small>"; e0.hidden = false; }
+      return;
+    }
+    post({ a: "mix", page: location.pathname, from: st0.sk, to: skOf(st0), n: n, ms: this.ms, frg: st0.cr, rg: rg })
       .then(function (j) {
         if (!j || !j.w) return;
         save(j);
@@ -985,7 +1011,8 @@
           if (sel) sel.addEventListener("change", function () {
             var v = sel.value, st = mixGet(key);
             wr("mq:area", { cc: j.cc, rg: v });
-            post({ a: "mix", page: location.pathname, from: st.c, to: st.c, n: 0, ms: 0, frg: st.cr, rg: v })   // move your count to this area
+            if (st.sk < 0) return;
+            post({ a: "mix", page: location.pathname, from: st.sk, to: st.sk, n: 0, ms: 0, frg: st.cr, rg: v })   // move your score to this area
               .then(function (q) { if (q && q.w) { save(q); draw(q, q.rg || "", G); } })
               .catch(function () {});
           });
