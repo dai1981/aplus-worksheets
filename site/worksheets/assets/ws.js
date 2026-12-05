@@ -825,10 +825,11 @@
 
   // ------------------------------------------------------------ 10-question round
   //  Two questions from each set, easy to hard. Missed questions come back first, then ones not seen yet.
-  //  wsm:<unit key> = { b: best of 10, r: rounds, s: ids seen, m: ids missed, l: ids of the last round, p: top % last time }
+  //  wsm:<unit key> = { b: best of 10, r: rounds, s: ids seen, m: ids missed, l: ids of the last round, p: top % last time,
+  //                     c: correct answers in all rounds (the ranking compares this, so every round moves you up), cr: area counted with c }
   function mixGet(k) {
     var d = rd("wsm:" + k, null) || {};
-    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0 };
+    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, c: d.c || 0, cr: d.cr || "" };
   }
   function mixPut(k, d) { wr("wsm:" + k, d); }
   function mixPick(mix) {
@@ -873,8 +874,10 @@
     var M = st.m.filter(function (x) { return !self.items.some(function (it) { return it.id === x; }) || bad[x]; });
     this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
     st.m = M;
+    this.prevC = st.c;
     if (full) {
       st.r++;
+      if (this.ms >= SOLO_FAST_MS * n) st.c += ok;            // too fast (guessing): not counted, as on the server
       if (ok > st.b) st.b = ok;
       this.items.forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
       st.l = this.items.map(function (it) { return it.id; });
@@ -888,7 +891,8 @@
     this.eFb.innerHTML = "";
     var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
     this.eStage.innerHTML = '<div class="sn-result mx-res"><p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
-      + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "</p>" : "")
+      + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r }))
+                + "<br>" + t("mixCum", { n: fmt(st.c) }) + "</p>" : "")
       + '<div class="mx-btns">'
       + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again mx-go" data-m="2">' + t("mixNext") + "</button></div>"
@@ -911,36 +915,45 @@
   };
   // one line: where you stand (your area if chosen, else the country), the wider place in brackets
   Quiz.prototype.mixStand = function (n) {
-    var self = this, key = this.mix.key, sent = rd("ws:sent", {}), sk = key + "-mix", rec = !sent[sk], ok = this.ok;
+    var self = this, key = this.mix.key, sent = rd("ws:sent", {}), sk = key + "-mix", ok = this.ok, from = this.prevC || 0;
     if (!window.fetch || !window.JSON) return;
-    var cc = pageCC(), rg = myRg(cc) || pageRg();
-    var body = { a: "solo", page: location.pathname, set: "mix", title: this.title, n: n, ok: ok, ms: this.ms, rec: rec ? 1 : 0, rg: rg };
-    var fast = rec && this.ms < SOLO_FAST_MS * n;
-    fetch(SOLO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
+    var cc = pageCC(), rg = myRg(cc) || pageRg(), st0 = mixGet(key), fast = this.ms < SOLO_FAST_MS * n;
+    function post(b) {
+      return fetch(SOLO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
+        .then(function (r) { return r.json(); });
+    }
+    // the first round on this device also counts in the accuracy of the area / country (like the 20-question sets)
+    if (!sent[sk]) post({ a: "solo", page: location.pathname, set: "mix", title: this.title, n: n, ok: ok, ms: this.ms, rec: 1, rg: rg })
+      .then(function (j) { if (j && j.w) { sent = rd("ws:sent", {}); sent[sk] = 1; wr("ws:sent", sent); } }).catch(function () {});
+    // where you stand: correct answers on this skill in all rounds (more rounds, higher place)
+    var h1 = document.querySelector("h1"), label = h1 ? plain(h1.innerHTML) : this.title;
+    function save(j) {
+      var st = mixGet(key);
+      st.cr = j.rg || ""; mixPut(key, st);
+      var L = rd("mq:last", []) || [], k = "https://www.apu2.com" + location.pathname;   // the ranking page shows this first
+      L = L.filter(function (e) { return e && e.k !== k; });
+      L.unshift({ k: k, t: label, ok: st.b, qs: 10, cum: st.c, cc: j.cc || "", rg: j.rg || "", at: Date.now() });
+      wr("mq:last", L.slice(0, 20));
+    }
+    post({ a: "mix", page: location.pathname, from: from, to: st0.c, n: n, ms: this.ms, frg: st0.cr, rg: rg })
       .then(function (j) {
         if (!j || !j.w) return;
-        if (rec) { sent = rd("ws:sent", {}); sent[sk] = 1; wr("ws:sent", sent); }
+        save(j);
         var el = self.eStage.querySelector(".mx-pos");
         if (!el) return;
-        geo(function (G) { draw(j.p, j.rg || "", G); });
+        geo(function (G) { draw(j, j.rg || "", G); });
         function draw(p, rgNow, G) {
           var c = G && j.cc && G.c[j.cc], cn = window.WS_CC || (c ? c.n[geoLi()] : ""), rn = "", main = null, wide = null, h = "";
           if (c && rgNow) c.r.forEach(function (r) { if (r[0] === rgNow) rn = rgName(c, r[1]); });
-          if (p) {
-            if (rn && p.r && p.r[1] > 0) { main = [p.r, rn]; wide = [p.c, cn]; }
-            else if (p.c && p.c[1] > 0 && cn) { main = [p.c, cn]; wide = [p.w, t("mixWorld")]; }
-            else if (p.w && p.w[1] > 0) main = [p.w, t("mixWorld")];
-          }
+          if (rn && p.r && p.r[1] > 0) { main = [p.r, rn]; wide = [p.c, cn]; }
+          else if (p.c && p.c[1] > 0 && cn) { main = [p.c, cn]; wide = [p.w, t("mixWorld")]; }
+          else if (p.w && p.w[1] > 0) main = [p.w, t("mixWorld")];
           if (main) {
             var x = main[0];
-            if (x[2]) h = t("mixPosE", { c: esc(main[1]), p: x[1] });
-            else if (x[0] < SOLO_MIN) h = t("mixFew", { c: esc(main[1]), r: Math.max(1, Math.round(x[1] * x[0] / 100)), n: fmt(x[0]) });
-            else h = t("mixPos", { c: esc(main[1]), p: x[1] });
-            if (wide && wide[0] && wide[0][1] > 0) h += " <small>(" + t("mixWide", { c: esc(wide[1]), p: wide[0][1] }) + ")</small>";
+            h = t(x[2] ? "mixPosE" : "mixPos", { c: esc(main[1]), p: x[1] });
+            if (wide && wide[0] && wide[0][1] > 0 && !wide[0][2]) h += " <small>(" + t("mixWide", { c: esc(wide[1]), p: wide[0][1] }) + ")</small>";   // estimates only once
             var st = mixGet(key); st.p = x[1]; mixPut(key, st); redraw();
           }
-          else if (!fast) h = t("soloOne");
           if (fast) h += "<small class=\"f\">" + t("soloFast") + "</small>";
           if (c && c.r && c.r.length > 1) {
             h += '<span class="sn-rg"><label>' + esc(c.lv[geoLi()]) + ' <select><option value="">' + esc(t("soloPick")) + "</option>"
@@ -948,15 +961,13 @@
               + "</select></label>" + (rgNow ? "" : "<small>" + esc(t("soloRgN")) + "</small>") + "</span>";
           }
           el.innerHTML = h;
-          el.hidden = false;
+          el.hidden = !h;
           var sel = el.querySelector(".sn-rg select");
           if (sel) sel.addEventListener("change", function () {
-            var v = sel.value;
+            var v = sel.value, st = mixGet(key);
             wr("mq:area", { cc: j.cc, rg: v });
-            fetch(SOLO_API + "?a=pos&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname) + "&ok=" + ok + "&qs=" + n
-                  + "&cc=" + encodeURIComponent(j.cc) + "&rg=" + encodeURIComponent(v))
-              .then(function (r) { return r.json(); })
-              .then(function (q) { if (q && q.w) draw(q, v, G); })
+            post({ a: "mix", page: location.pathname, from: st.c, to: st.c, n: 0, ms: 0, frg: st.cr, rg: v })   // move your count to this area
+              .then(function (q) { if (q && q.w) { save(q); draw(q, q.rg || "", G); } })
               .catch(function () {});
           });
         }
