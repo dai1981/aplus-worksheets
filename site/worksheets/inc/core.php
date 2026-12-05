@@ -2,6 +2,7 @@
 /* Aplus worksheets: shared helpers (DB, URLs, text, layout) */
 
 require __DIR__ . '/config.php';
+require __DIR__ . '/mix_text.php';
 
 /* ---------------------------------------------------------------- DB */
 function db() {
@@ -54,7 +55,6 @@ function T($key = null) {
             'your_score' => 'Your score', 'clear_grade' => 'Clear scores for this grade',
             'hook_title' => '100-question practice', 'hook_sub' => '5 sets of 20 · instant feedback',
             'hook_go' => 'Start practicing', 'faq' => 'Frequently asked questions',
-            'mix_title' => '10-question round', 'mix_sets' => 'Sets of 10', 'quiz_lead10' => '10 sets of 10 questions. You get the answer and a hint right away.', 'mix_set' => 'Set %d', 'mix_lesson' => 'Lesson', 'mix_next' => 'Next skill', 'mix_go' => 'Practice 10 questions',
             'related' => 'Keep learning', 'prev' => 'Previous', 'next_u' => 'Next',
             'all_units' => 'All skills in', 'printable_of' => 'Printable worksheet with answer key',
             'standard' => 'Standard', 'updated' => 'Updated', 'by' => 'By',
@@ -826,6 +826,9 @@ function T($key = null) {
             'lc' => 'keep', 'range' => '%1$s ~ %2$s',
         ),
     );
+    if (!isset($T['en']['mix_title'])) {               // words of the 10-question round (inc/mix_text.php)
+        foreach (mix_texts_php() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
+    }
     // British English (UK pages): same as 'en' except these words
     if (!isset($T['en-GB'])) {
         $T['en-GB'] = array_merge($T['en'], array(
@@ -862,6 +865,7 @@ function T($key = null) {
         'date_fmt' => 'd/m/Y',
     ));
     if (!isset($T['en-CA'])) $T['en-CA'] = array_merge($T['en'], array('hook_go' => 'Start practising'));   // Canada: grades like the US, British -ise verbs
+    if ($T['en-CA']['mix_go'] === $T['en']['mix_go']) foreach (mix_texts_php_extra() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
     static $lang = 'en';
     if (is_array($key)) { $lang = isset($T[$key[0]]) ? $key[0] : 'en'; $GLOBALS['ZH_CN'] = ($lang === 'zh-CN'); $GLOBALS['UI_LANG'] = $lang; return null; } // set language
     if ($key === null) return $T[$lang];
@@ -918,9 +922,6 @@ function js_text($lang) {
             'm80' => 'Almost there. Redo just the ones you missed.',
             'mlow' => 'Read the examples above, then try this set again.',
             'redoMiss' => 'Redo the {n} you missed', 'redoAll' => 'Start over',
-            'mixScore' => '<b>{o}</b> of {n} correct', 'mixNext' => 'Next 10 questions', 'mixBest' => 'Your best: {b} / 10 · Round {r}', 'mixFirst' => 'Round 1 done!', 'mixSk' => 'Skill score: <b>{s}</b> (your last {n} answers). Keep getting them right to move up.',
-            'mixPos' => 'Top <b>{p}%</b> in {c}', 'mixPosE' => 'About top <b>{p}%</b> in {c}', 'mixFew' => '<b>#{r}</b> of {n} students in {c}', 'mixWide' => '{c}: top {p}%', 'mixWorld' => 'World',
-            'mixRank' => 'See the ranking', 'mixCard' => 'Best {b}/10', 'mixCardP' => 'Top {p}%', 'mixTried' => 'Tried <b>{d}</b> of {n} skills', 'mixUp' => 'Next up:', 'mixRedo' => 'Not finished', 'mixHead' => 'Round {r} · 10 questions',
             'soloTop' => 'Top <b>{p}%</b> of {n} students who finished this set', 'soloFew' => '{n} students have finished this set so far.', 'soloOne' => 'You are the first to finish this set!',
             'soloRR' => '{a}: rank <b>{k}</b> of {n}', 'soloRRUp' => '<b>{d}</b> points behind {b} (rank {k2}). Help {a} move up!', 'soloRRTop' => '{a} is ranked 1st right now. Help keep it on top!', 'soloC' => '{c}: top <b>{p}%</b> of {n} students', 'soloR' => '{c}: <b>#{r}</b> of {n} students', 'soloW' => 'World: top {p}% of {n}', 'soloWR' => 'World: #{r} of {n}', 'soloFast' => 'You answered too fast, so this set does not count for the ranking. Take your time on each question.', 'rankBtn' => 'Ranking', 'soloE' => '{c}: about top <b>{p}%</b> (estimate)', 'soloWE' => 'World: about top {p}% (estimate)', 'soloPick' => 'Choose', 'soloRgN' => 'Choose your area to see where you stand there.',
             'loadErr' => 'Could not load the questions.', 'notYet' => 'Not yet',
@@ -1522,6 +1523,7 @@ function js_text($lang) {
             'achieved' => '목표 달성!', 'ask' => '다음 목표 「<b>{t}</b>」에 도전할까요? ({l})',
             'goFor' => '도전', 'later' => '나중에', 'notStarted' => '아직 시작 전',
     );
+    foreach (mix_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // 10-question round (inc/mix_text.php)
     $J['en-GB'] = array_merge($J['en'], array(
         'confirm' => 'Clear all saved scores for this year?',
         'tier' => array('above' => 'Above Average', 'sight' => 'Top in Sight', 'class' => 'Top of the Class',
@@ -1565,6 +1567,7 @@ function js_text($lang) {
                         'grade' => 'Top of the Grade', 'state' => 'Top in the Province',
                         'nation' => 'Top in the Country', 'world' => 'Top in the World'),
     ));
+    foreach (mix_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     return isset($J[$lang]) ? $J[$lang] : $J['en'];
 }
 
@@ -1891,7 +1894,7 @@ function preview_path($page_path) {
 
 /* rank block: <div data-lv=...>. mode = card | mini | tile */
 /* 10-question round first and sets of 10 (trial: US Grade 3 math). Returns [sets, questions per set] */
-function ten_mode($c, $s, $g) { return $c === 'us' && $s === 'math' && $g === 'grade-3'; }
+function ten_mode($c, $s, $g) { return true; }   // every page (US Grade 3 math first, 2026-12-06)
 function set_shape($c, $s, $g) { return ten_mode($c, $s, $g) ? array(10, 10) : array(5, 20); }
 function rank_attrs($c, $s, $g, $units, $name, $mode) {
     list($sets, $per) = set_shape($c, $s, $g);

@@ -3027,6 +3027,13 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 次の国の英語は GDP 順（イタリア・スペイン・日本以外のアジアなど）。言語パック en_xx.py と単元表 en_xx_kN.py を作り、en_run.py に国を足す。CH（Deutschschweiz）は topic_defs_english_de を共用できる
 
+## 単元ページの形（2026-12-06 から全ページ）
+
+- h1 のすぐ下で「10問ラウンド」（各セットから1問ずつ、やさしい順。まちがえた・まだ出ていない問題を先に）。その下にセット1〜10のボタン・レッスン・印刷・次の単元
+- 単元JSONは今までどおり5セット×20問。ページ（unit.php）が各セットを前半・後半に分けて 10問×10セットにする（core.php の ten_mode・set_shape）
+- 順位は「実力スコア」：最近の50問（ラウンドとセット）の正解 ＋ 仮の20問（60%）で計算（ws.js の skOf、端末の wsm:<単元>）。mq.php の a=mix（v=2）が qz_mskill の分布で上位◯%を返す。20人そろうまでは目安
+- 文言は inc/mix_text.php（全言語。T と js_text に足す）
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ
