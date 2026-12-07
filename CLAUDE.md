@@ -2896,8 +2896,13 @@ BR / Computação（BNCC Computação：complemento à BNCC, Parecer CNE/CEB nº
 standard_code は「BNCC Computação · EF08CO01」、standard_url は gov.br の BNCC Computação 付属文書 PDF。br_sci.ok_text を code・table の外にかけるので、文に「 !」「 :」や二重の空白を書かない（コードの字下げはノーブレークスペース）。トピックは topics.php の `topic_defs_computacao_br()`、MQ_TOPIC_FIELD にも入れた
 BR / Computação は 6º ano〜3ª série（43 単元）まで完了。1º〜5º ano（EF01CO〜EF05CO）は必要なら後で
 
+AU / Digital Technologies（Australian Curriculum v9.0, Technologies: Digital Technologies F–10）— country `au`、subject `digital-technologies`（name「Digital Technologies」、sort 3）、grade `foundation`・`year-1`〜`year-10`。
+生成：`python3 tools/au_cs.py year-5 [slug|番号]`（seed は 230000 + 1000 × 学年（foundation 0）+ sort）。AU Year N = UK Year N + 1 の UK の単元を au_cs.ROWS の表で v9 のコード（AC9TDI6K04 など）・sub-strand（Digital systems／Data representation／Acquiring, managing and analysing data／Investigating and defining／Generating and designing／Producing and implementing／Evaluating／Collaborating and managing／Privacy and security）付きで使う。
+Year 5–6 は visual programs なので Python の単元は Year 7 から。Year 9–10 は GCSE の単元（Python、us_cs_hs.OVR）と A level の OOP（ca_cs.OVR_A・erl_py）。法律は自前の law_unit（Criminal Code Act 1995・Privacy Act 1988 と Australian Privacy Principles・Copyright Act 1968 と fair dealing・Spam Act 2003・Online Safety Act 2021 と eSafety Commissioner）。au_cs.fix でオーストラリア式（-ise、students、decimal、$・c、postcode は 4 桁）
+AU / Digital Technologies は Foundation〜Year 10（81 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
-新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
+新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
 ## 英語（外国語としての英語、subject `english`）
 

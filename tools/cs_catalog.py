@@ -24,6 +24,21 @@ SUBJ = {
                                     "intro": "Ontario computer studies worksheets with answers for Grades 10 to 12 (ICD2O, ICS3U and ICS4U): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, Python programming, data representation, computer hardware and software, networks, algorithms and data structures, and the law and ethics of digital technology."},
     ("br", "computacao"): {"name": "Computação", "sort": 4,
                            "intro": "Atividades de computação com gabarito do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio, de acordo com a BNCC Computação: para cada conteúdo, uma aula curta, 100 exercícios corrigidos na hora e uma atividade para imprimir (A4). Pensamento computacional e programação em Python, dados e algoritmos, redes e internet, segurança e criptografia, inteligência artificial e cultura digital."},
+    ("au", "digital-technologies"): {"name": "Digital Technologies", "sort": 3,
+                                     "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
+}
+AU = {
+    "foundation": ("Foundation", 0, "Foundation Digital Technologies: the parts of a computer, technology around us, sorting data into groups and keeping personal information safe."),
+    "year-1": ("Year 1", 1, "Year 1 Digital Technologies: following instructions in order, moving a floor robot, finding bugs, using a computer and being safe and kind online."),
+    "year-2": ("Year 2", 2, "Year 2 Digital Technologies: sequences of robot instructions, repeat loops, debugging, inputs, outputs and storage, yes/no branching data and passwords."),
+    "year-3": ("Year 3", 3, "Year 3 Digital Technologies: loops and if … then … else in visual programs, the internet and the web, searching the web, data in tables and being responsible online."),
+    "year-4": ("Year 4", 4, "Year 4 Digital Technologies: variables, conditions, flowcharts, spreadsheet formulas, how search engines work, networks and packets, and your digital footprint."),
+    "year-5": ("Year 5", 5, "Year 5 Digital Technologies: variables and loops, selection, binary numbers, how the internet works, HTML web pages, databases, inside a computer and passphrases."),
+    "year-6": ("Year 6", 6, "Year 6 Digital Technologies: computational thinking and user stories, algorithms and flowcharts, binary, hardware and software, spreadsheet models, networks and digital citizenship."),
+    "year-7": ("Year 7", 7, "Year 7 Digital Technologies: Python variables, selection, loops and lists, searching and sorting, binary addition and hexadecimal, images and sound, logic gates, HTML and CSS and cyber security."),
+    "year-8": ("Year 8", 8, "Year 8 Digital Technologies: Python functions and strings, text and compression, the CPU and memory, networks and protocols, databases and SQL, and encryption."),
+    "year-9": ("Year 9", 9, "Year 9 Digital Technologies: computational thinking, Python programming, data types and strings, trace tables, Boolean logic, systems architecture, memory and storage, compression, networks and network security."),
+    "year-10": ("Year 10", 10, "Year 10 Digital Technologies: functions, lists and files, searching and sorting, testing and validation, object-oriented programming, SQL, languages and IDEs, protocols, system software, and privacy, law and ethics."),
 }
 BR = {
     "6-ano": ("6º ano", 6, "Computação no 6º ano: tipos de dados, entradas e saídas, algoritmos com sequência, seleção e repetição, decomposição e generalização, armazenamento e compressão de dados, transmissão em pacotes, ética e sustentabilidade digital."),
@@ -124,6 +139,10 @@ def main():
         if os.path.isdir(os.path.join(base, "it", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("it", "informatica", slug)]
             c["grades"].append({"country": "it", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in AU.items():
+        if os.path.isdir(os.path.join(base, "au", "digital-technologies", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("au", "digital-technologies", slug)]
+            c["grades"].append({"country": "au", "subject": "digital-technologies", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in BR.items():
         if os.path.isdir(os.path.join(base, "br", "computacao", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("br", "computacao", slug)]
@@ -140,7 +159,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies")), "computing grades")
 
 
 if __name__ == "__main__":
