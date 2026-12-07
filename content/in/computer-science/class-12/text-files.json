@@ -1,0 +1,1157 @@
+{
+ "slug": "text-files",
+ "title": "Text file handling",
+ "seo_title": "Class 12 Computer Science: Text file handling Worksheet with Answers (CBSE)",
+ "short_title": "Text files",
+ "domain": "Computational Thinking and Programming – 2",
+ "standard_code": "Class 12, Unit I: Computational Thinking and Programming – 2",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "File handling: text files, opening modes, reading and writing, seek() and tell(), and manipulating data in a text file (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on text files: opening and closing files, file modes, read(), readline(), readlines(), write(), writelines(), seek() and tell(). 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "'w' erases, 'a' appends, 'r' reads",
+ "key_sub": "readlines() gives a list of lines; tell() gives the position of the file pointer.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>text file</b> stores characters in lines. open('data.txt', mode) opens it: <b>'r'</b> read, <b>'w'</b> write (erases old data), <b>'a'</b> append, and '+' adds reading or writing. <b>read()</b> reads everything, <b>readline()</b> one line and <b>readlines()</b> a list of lines. <b>write()</b> and <b>writelines()</b> write data. <b>seek()</b> moves and <b>tell()</b> reports the file pointer. with open(…) as f closes the file automatically.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>A file has 4 lines. What is len(f.readlines())?</p><p class='sn-ex-s'>readlines() gives one item per line.</p><p class='sn-ex-a'>Answer: 4</p></div><h2>Common mistakes</h2><ul><li>Opening an existing file with 'w' and losing its data.</li><li>Forgetting to close the file.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use with open()?",
+   "a": "It closes the file automatically, even if an error happens."
+  },
+  {
+   "q": "What is the difference between a text file and a binary file?",
+   "a": "A text file stores readable characters; a binary file stores data in the computer's internal format."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Reading files",
+   "items": [
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Monday<br>Tuesday<br>Wednesday<br>Thursday<br>Friday</span><span class='code'>f = open('data.txt')<br>f.readline()<br>print(f.tell())<br>f.close()</span>What is printed? (Each line ends with one newline character.)",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "0"
+     ],
+     "a": 0,
+     "e": "After reading the first line (6 characters plus the newline) the file pointer is at position 7."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Save water<br>Save trees<br>Save energy</span><span class='code'>f = open('data.txt')<br>print(len(f.readlines()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "readlines() returns a list with one item per line: 3 lines."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Python is easy<br>Python is powerful<br>Learn Python</span><span class='code'>f = open('data.txt')<br>print(len(f.read().split()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "7",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "read() gives the whole text and split() cuts it at spaces and newlines: 8 words."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Ravi scored 90<br>Asha scored 85<br>Ravi won the prize</span><span class='code'>f = open('data.txt')<br>f.readline()<br>print(f.tell())<br>f.close()</span>What is printed? (Each line ends with one newline character.)",
+     "c": [
+      "3",
+      "14",
+      "0",
+      "15"
+     ],
+     "a": 3,
+     "e": "After reading the first line (14 characters plus the newline) the file pointer is at position 15."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>The sun rises in the east<br>The earth goes round the sun</span><span class='code'>f = open('data.txt')<br>print(len(f.read().split()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "11",
+      "2",
+      "12",
+      "13"
+     ],
+     "a": 2,
+     "e": "read() gives the whole text and split() cuts it at spaces and newlines: 12 words."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Taj Mahal is in Agra<br>Qutub Minar is in Delhi<br>Charminar is in Hyderabad</span><span class='code'>f = open('data.txt')<br>f.readline()<br>print(f.tell())<br>f.close()</span>What is printed? (Each line ends with one newline character.)",
+     "c": [
+      "21",
+      "3",
+      "0",
+      "20"
+     ],
+     "a": 0,
+     "e": "After reading the first line (20 characters plus the newline) the file pointer is at position 21."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Taj Mahal is in Agra<br>Qutub Minar is in Delhi<br>Charminar is in Hyderabad</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'T':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop counts the lines that start with T: 1."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Rahul 45<br>Meera 38<br>Arjun 50<br>Kavya 41</span><span class='code'>f = open('data.txt')<br>print(len(f.read().split()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "7",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "read() gives the whole text and split() cuts it at spaces and newlines: 8 words."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>We study Computer Science<br>We use Python<br>We write programs<br>We test programs</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "Hello followed by the old lines",
+      "the old lines followed by Hello",
+      "nothing",
+      "only Hello"
+     ],
+     "a": 3,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>The sun rises in the east<br>The earth goes round the sun</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'T':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "0",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "The loop counts the lines that start with T: 2."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Monday<br>Tuesday<br>Wednesday<br>Thursday<br>Friday</span><span class='code'>f = open('data.txt')<br>print(len(f.read().split()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "10",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "read() gives the whole text and split() cuts it at spaces and newlines: 5 words."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Rahul 45<br>Meera 38<br>Arjun 50<br>Kavya 41</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'R':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "The loop counts the lines that start with R: 1."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Monday<br>Tuesday<br>Wednesday<br>Thursday<br>Friday</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "Hello followed by the old lines",
+      "only Hello",
+      "the old lines followed by Hello",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>India is my country<br>I love my country<br>Jai Hind</span><span class='code'>f = open('data.txt')<br>print(len(f.readlines()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "3",
+      "10",
+      "2"
+     ],
+     "a": 1,
+     "e": "readlines() returns a list with one item per line: 3 lines."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Cricket is popular<br>Hockey is the national game<br>Chess was invented in India</span><span class='code'>f = open('data.txt')<br>print(len(f.read().split()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "14",
+      "13",
+      "12"
+     ],
+     "a": 2,
+     "e": "read() gives the whole text and split() cuts it at spaces and newlines: 13 words."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Python is easy<br>Python is powerful<br>Learn Python</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'P':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 3,
+     "e": "The loop counts the lines that start with P: 2."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Cricket is popular<br>Hockey is the national game<br>Chess was invented in India</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "nothing",
+      "only Hello",
+      "Hello followed by the old lines",
+      "the old lines followed by Hello"
+     ],
+     "a": 1,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Monday<br>Tuesday<br>Wednesday<br>Thursday<br>Friday</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'M':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "5",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "The loop counts the lines that start with M: 1."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Cricket is popular<br>Hockey is the national game<br>Chess was invented in India</span><span class='code'>f = open('data.txt')<br>f.readline()<br>print(f.tell())<br>f.close()</span>What is printed? (Each line ends with one newline character.)",
+     "c": [
+      "0",
+      "18",
+      "19",
+      "3"
+     ],
+     "a": 2,
+     "e": "After reading the first line (18 characters plus the newline) the file pointer is at position 19."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>We study Computer Science<br>We use Python<br>We write programs<br>We test programs</span><span class='code'>f = open('data.txt')<br>print(len(f.readlines()))<br>f.close()</span>What is the output of this Python code?",
+     "c": [
+      "13",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "readlines() returns a list with one item per line: 4 lines."
+    }
+   ]
+  },
+  {
+   "title": "File modes",
+   "items": [
+    {
+     "q": "Which mode opens a file to add data at the end?",
+     "c": [
+      "'w+'",
+      "'a'",
+      "'rb'",
+      "'r+'"
+     ],
+     "a": 1,
+     "e": "'a': opens a file to add data at the end."
+    },
+    {
+     "q": "What does mode 'w' do?",
+     "c": [
+      "opens a file to add data at the end",
+      "opens a binary file for reading",
+      "opens a binary file for writing",
+      "opens a file for writing and deletes what was in it"
+     ],
+     "a": 3,
+     "e": "'w': opens a file for writing and deletes what was in it."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "'rb' – opens a binary file for writing",
+      "'w' – opens a binary file for writing",
+      "'r+' – opens a file for writing and reading, deleting the old contents",
+      "'wb' – opens a binary file for writing"
+     ],
+     "a": 3,
+     "e": "'wb': opens a binary file for writing."
+    },
+    {
+     "q": "What does mode 'w+' do?",
+     "c": [
+      "opens a file to add data at the end",
+      "opens a file for writing and deletes what was in it",
+      "opens a file for writing and reading, deleting the old contents",
+      "opens a text file for reading; error if it does not exist"
+     ],
+     "a": 2,
+     "e": "'w+': opens a file for writing and reading, deleting the old contents."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "'r' – opens a text file for reading; error if it does not exist",
+      "'a' – opens a file to add data at the end",
+      "'w' – opens a file for writing and deletes what was in it",
+      "'rb' – opens a binary file to add data at the end"
+     ],
+     "a": 3,
+     "e": "'rb': opens a binary file for reading."
+    },
+    {
+     "q": "Which mode opens a text file for reading; error if it does not exist?",
+     "c": [
+      "'r'",
+      "'a'",
+      "'w'",
+      "'rb'"
+     ],
+     "a": 0,
+     "e": "'r': opens a text file for reading; error if it does not exist."
+    },
+    {
+     "q": "Which mode opens a file for writing and reading, deleting the old contents?",
+     "c": [
+      "'a'",
+      "'wb'",
+      "'w+'",
+      "'r+'"
+     ],
+     "a": 2,
+     "e": "'w+': opens a file for writing and reading, deleting the old contents."
+    },
+    {
+     "q": "What does mode 'a' do?",
+     "c": [
+      "opens an existing file for reading and writing",
+      "opens a file for writing and reading, deleting the old contents",
+      "opens a file to add data at the end",
+      "opens a binary file for writing"
+     ],
+     "a": 2,
+     "e": "'a': opens a file to add data at the end."
+    },
+    {
+     "q": "Which mode opens a binary file for writing?",
+     "c": [
+      "'wb'",
+      "'r'",
+      "'a'",
+      "'r+'"
+     ],
+     "a": 0,
+     "e": "'wb': opens a binary file for writing."
+    },
+    {
+     "q": "Which mode opens a binary file to add data at the end?",
+     "c": [
+      "'w+'",
+      "'w'",
+      "'ab'",
+      "'rb'"
+     ],
+     "a": 2,
+     "e": "'ab': opens a binary file to add data at the end."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "'ab' – opens an existing file for reading and writing",
+      "'a' – opens a file to add data at the end",
+      "'wb' – opens a binary file for writing",
+      "'r' – opens a text file for reading; error if it does not exist"
+     ],
+     "a": 0,
+     "e": "'ab': opens a binary file to add data at the end."
+    },
+    {
+     "q": "Which mode opens a binary file for reading?",
+     "c": [
+      "'w+'",
+      "'rb'",
+      "'r+'",
+      "'w'"
+     ],
+     "a": 1,
+     "e": "'rb': opens a binary file for reading."
+    },
+    {
+     "q": "Which mode opens a file for writing and deletes what was in it?",
+     "c": [
+      "'a'",
+      "'r'",
+      "'r+'",
+      "'w'"
+     ],
+     "a": 3,
+     "e": "'w': opens a file for writing and deletes what was in it."
+    },
+    {
+     "q": "What does mode 'ab' do?",
+     "c": [
+      "opens a binary file to add data at the end",
+      "opens a binary file for reading",
+      "opens a file for writing and reading, deleting the old contents",
+      "opens a file to add data at the end"
+     ],
+     "a": 0,
+     "e": "'ab': opens a binary file to add data at the end."
+    },
+    {
+     "q": "What does mode 'r+' do?",
+     "c": [
+      "opens a binary file to add data at the end",
+      "opens a text file for reading; error if it does not exist",
+      "opens a binary file for reading",
+      "opens an existing file for reading and writing"
+     ],
+     "a": 3,
+     "e": "'r+': opens an existing file for reading and writing."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "'rb' – opens a binary file for reading",
+      "'a' – opens a file to add data at the end",
+      "'r' – opens a binary file for writing",
+      "'r+' – opens an existing file for reading and writing"
+     ],
+     "a": 2,
+     "e": "'r': opens a text file for reading; error if it does not exist."
+    },
+    {
+     "q": "Which mode opens an existing file for reading and writing?",
+     "c": [
+      "'r'",
+      "'r+'",
+      "'w+'",
+      "'a'"
+     ],
+     "a": 1,
+     "e": "'r+': opens an existing file for reading and writing."
+    },
+    {
+     "q": "What does mode 'r' do?",
+     "c": [
+      "opens a binary file to add data at the end",
+      "opens a text file for reading; error if it does not exist",
+      "opens a file for writing and deletes what was in it",
+      "opens a binary file for writing"
+     ],
+     "a": 1,
+     "e": "'r': opens a text file for reading; error if it does not exist."
+    },
+    {
+     "q": "What does mode 'wb' do?",
+     "c": [
+      "opens a binary file for writing",
+      "opens a binary file to add data at the end",
+      "opens a file to add data at the end",
+      "opens a file for writing and reading, deleting the old contents"
+     ],
+     "a": 0,
+     "e": "'wb': opens a binary file for writing."
+    },
+    {
+     "q": "What does mode 'rb' do?",
+     "c": [
+      "opens a file for writing and deletes what was in it",
+      "opens a binary file for reading",
+      "opens a binary file to add data at the end",
+      "opens a binary file for writing"
+     ],
+     "a": 1,
+     "e": "'rb': opens a binary file for reading."
+    }
+   ]
+  },
+  {
+   "title": "File functions",
+   "items": [
+    {
+     "q": "Which function writes one string to a file?",
+     "c": [
+      "pickle.load()",
+      "read()",
+      "csv.writer()",
+      "write()"
+     ],
+     "a": 3,
+     "e": "Write(): writes one string to a file."
+    },
+    {
+     "q": "What does close() do?",
+     "c": [
+      "returns the position of the file pointer",
+      "closes the file and saves the data",
+      "opens a file and closes it automatically",
+      "reads a CSV file row by row as lists"
+     ],
+     "a": 1,
+     "e": "Close(): closes the file and saves the data."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "readline() – reads one line",
+      "csv.writer() – creates an object for writing rows to a CSV file",
+      "writelines() – writes a list of strings to a file",
+      "with open(…) as f: – reads a Python object from a binary file"
+     ],
+     "a": 3,
+     "e": "With open(…) as f:: opens a file and closes it automatically."
+    },
+    {
+     "q": "What does csv.reader() do?",
+     "c": [
+      "creates an object for writing rows to a CSV file",
+      "reads the whole file as one string",
+      "reads a CSV file row by row as lists",
+      "writes a list of strings to a file"
+     ],
+     "a": 2,
+     "e": "Csv.reader(): reads a CSV file row by row as lists."
+    },
+    {
+     "q": "Which function writes a list of strings to a file?",
+     "c": [
+      "with open(…) as f:",
+      "readlines()",
+      "writelines()",
+      "pickle.load()"
+     ],
+     "a": 2,
+     "e": "Writelines(): writes a list of strings to a file."
+    },
+    {
+     "q": "Which function reads one line?",
+     "c": [
+      "seek(0)",
+      "write()",
+      "close()",
+      "readline()"
+     ],
+     "a": 3,
+     "e": "Readline(): reads one line."
+    },
+    {
+     "q": "What does read() do?",
+     "c": [
+      "reads a CSV file row by row as lists",
+      "reads all lines into a list",
+      "opens a file and closes it automatically",
+      "reads the whole file as one string"
+     ],
+     "a": 3,
+     "e": "Read(): reads the whole file as one string."
+    },
+    {
+     "q": "Which function reads the whole file as one string?",
+     "c": [
+      "read()",
+      "pickle.load()",
+      "write()",
+      "writelines()"
+     ],
+     "a": 0,
+     "e": "Read(): reads the whole file as one string."
+    },
+    {
+     "q": "Which function closes the file and saves the data?",
+     "c": [
+      "close()",
+      "writerow()",
+      "read()",
+      "tell()"
+     ],
+     "a": 0,
+     "e": "Close(): closes the file and saves the data."
+    },
+    {
+     "q": "What does csv.writer() do?",
+     "c": [
+      "reads all lines into a list",
+      "creates an object for writing rows to a CSV file",
+      "writes a Python object to a binary file",
+      "closes the file and saves the data"
+     ],
+     "a": 1,
+     "e": "Csv.writer(): creates an object for writing rows to a CSV file."
+    },
+    {
+     "q": "What does writerow() do?",
+     "c": [
+      "reads all lines into a list",
+      "reads the whole file as one string",
+      "writes one row to a CSV file",
+      "reads one line"
+     ],
+     "a": 2,
+     "e": "Writerow(): writes one row to a CSV file."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "read() – writes a Python object to a binary file",
+      "close() – closes the file and saves the data",
+      "csv.writer() – writes a Python object to a binary file",
+      "readlines() – writes a Python object to a binary file"
+     ],
+     "a": 1,
+     "e": "Close(): closes the file and saves the data."
+    },
+    {
+     "q": "Which function opens a file and closes it automatically?",
+     "c": [
+      "with open(…) as f:",
+      "close()",
+      "csv.reader()",
+      "read()"
+     ],
+     "a": 0,
+     "e": "With open(…) as f:: opens a file and closes it automatically."
+    },
+    {
+     "q": "Which function returns the position of the file pointer?",
+     "c": [
+      "tell()",
+      "readlines()",
+      "write()",
+      "read()"
+     ],
+     "a": 0,
+     "e": "Tell(): returns the position of the file pointer."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "close() – reads one line",
+      "csv.reader() – reads one line",
+      "writelines() – reads a Python object from a binary file",
+      "readlines() – reads all lines into a list"
+     ],
+     "a": 3,
+     "e": "Readlines(): reads all lines into a list."
+    },
+    {
+     "q": "What does write() do?",
+     "c": [
+      "writes one row to a CSV file",
+      "writes one string to a file",
+      "writes a list of strings to a file",
+      "returns the position of the file pointer"
+     ],
+     "a": 1,
+     "e": "Write(): writes one string to a file."
+    },
+    {
+     "q": "What does readline() do?",
+     "c": [
+      "returns the position of the file pointer",
+      "opens a file and closes it automatically",
+      "reads one line",
+      "reads the whole file as one string"
+     ],
+     "a": 2,
+     "e": "Readline(): reads one line."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "pickle.dump() – writes a Python object to a binary file",
+      "writelines() – creates an object for writing rows to a CSV file",
+      "readline() – reads one line",
+      "read() – reads the whole file as one string"
+     ],
+     "a": 1,
+     "e": "Writelines(): writes a list of strings to a file."
+    },
+    {
+     "q": "What does seek(0) do?",
+     "c": [
+      "moves the file pointer to the start",
+      "reads a CSV file row by row as lists",
+      "creates an object for writing rows to a CSV file",
+      "writes one string to a file"
+     ],
+     "a": 0,
+     "e": "Seek(0): moves the file pointer to the start."
+    },
+    {
+     "q": "What does tell() do?",
+     "c": [
+      "writes a Python object to a binary file",
+      "reads a Python object from a binary file",
+      "returns the position of the file pointer",
+      "reads all lines into a list"
+     ],
+     "a": 2,
+     "e": "Tell(): returns the position of the file pointer."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle stores Python objects in binary files.",
+      "Mode 'a' deletes the old contents.",
+      "readline() reads the whole file."
+     ],
+     "a": 1,
+     "e": "pickle stores Python objects in binary files."
+    },
+    {
+     "q": "Which sentence about text files is NOT correct?",
+     "c": [
+      "Binary files are not meant to be read in a text editor.",
+      "pickle stores Python objects in binary files.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "CSV stands for comma-separated values."
+     ],
+     "a": 2,
+     "e": "That statement is false. Spreadsheets open CSV files easily."
+    },
+    {
+     "q": "Which statement about text files is false?",
+     "c": [
+      "pickle stores Python objects in binary files.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Text files store data as readable characters.",
+      "seek(0) moves the file pointer to the start."
+     ],
+     "a": 1,
+     "e": "That statement is false. Spreadsheets open CSV files easily."
+    },
+    {
+     "q": "Which sentence about text files is NOT correct?",
+     "c": [
+      "Mode 'a' deletes the old contents.",
+      "seek(0) moves the file pointer to the start.",
+      "Text files store data as readable characters.",
+      "Mode 'w' deletes the old contents of a file."
+     ],
+     "a": 0,
+     "e": "That statement is false. 'a' adds to the end; 'w' deletes."
+    },
+    {
+     "q": "Which statement about text files is true?",
+     "c": [
+      "Mode 'a' deletes the old contents.",
+      "pickle stores Python objects in binary files.",
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle.dump() reads data from a file."
+     ],
+     "a": 1,
+     "e": "pickle stores Python objects in binary files."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "CSV stands for comma-separated values.",
+      "Mode 'a' deletes the old contents.",
+      "readline() reads the whole file.",
+      "CSV files cannot be opened in a spreadsheet."
+     ],
+     "a": 0,
+     "e": "CSV stands for comma-separated values."
+    },
+    {
+     "q": "Which statement about text files is false?",
+     "c": [
+      "Mode 'r' creates a new file if it is missing.",
+      "CSV stands for comma-separated values.",
+      "Binary files are not meant to be read in a text editor.",
+      "seek(0) moves the file pointer to the start."
+     ],
+     "a": 0,
+     "e": "That statement is false. 'r' raises FileNotFoundError if the file is missing."
+    },
+    {
+     "q": "Which statement about text files is true?",
+     "c": [
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle.dump() reads data from a file.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Text files store data as readable characters."
+     ],
+     "a": 3,
+     "e": "Text files store data as readable characters."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "pickle.dump() reads data from a file.",
+      "readline() reads the whole file.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "readlines() returns a list."
+     ],
+     "a": 3,
+     "e": "readlines() returns a list."
+    },
+    {
+     "q": "Which sentence about text files is NOT correct?",
+     "c": [
+      "pickle.dump() reads data from a file.",
+      "seek(0) moves the file pointer to the start.",
+      "pickle stores Python objects in binary files.",
+      "Mode 'w' deletes the old contents of a file."
+     ],
+     "a": 0,
+     "e": "That statement is false. dump() writes; load() reads."
+    },
+    {
+     "q": "Which statement about text files is false?",
+     "c": [
+      "seek(0) moves the file pointer to the start.",
+      "Mode 'w' deletes the old contents of a file.",
+      "readline() reads the whole file.",
+      "pickle stores Python objects in binary files."
+     ],
+     "a": 2,
+     "e": "That statement is false. readline() reads one line; read() reads the whole file."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "pickle.dump() reads data from a file.",
+      "Mode 'r' creates a new file if it is missing.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Mode 'w' deletes the old contents of a file."
+     ],
+     "a": 3,
+     "e": "Mode 'w' deletes the old contents of a file."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "Mode 'a' deletes the old contents.",
+      "readline() reads the whole file.",
+      "Mode 'r' creates a new file if it is missing.",
+      "Binary files are not meant to be read in a text editor."
+     ],
+     "a": 3,
+     "e": "Binary files are not meant to be read in a text editor."
+    },
+    {
+     "q": "Which sentence about text files is NOT correct?",
+     "c": [
+      "pickle stores Python objects in binary files.",
+      "Mode 'r' creates a new file if it is missing.",
+      "CSV stands for comma-separated values.",
+      "readlines() returns a list."
+     ],
+     "a": 1,
+     "e": "That statement is false. 'r' raises FileNotFoundError if the file is missing."
+    },
+    {
+     "q": "Which statement about text files is true?",
+     "c": [
+      "pickle.dump() reads data from a file.",
+      "Mode 'a' deletes the old contents.",
+      "Mode 'w' deletes the old contents of a file.",
+      "CSV files cannot be opened in a spreadsheet."
+     ],
+     "a": 2,
+     "e": "Mode 'w' deletes the old contents of a file."
+    },
+    {
+     "q": "Which statement about text files is false?",
+     "c": [
+      "Binary files are not meant to be read in a text editor.",
+      "CSV stands for comma-separated values.",
+      "pickle.dump() reads data from a file.",
+      "with open() closes the file automatically."
+     ],
+     "a": 2,
+     "e": "That statement is false. dump() writes; load() reads."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "Mode 'a' deletes the old contents.",
+      "Mode 'r' creates a new file if it is missing.",
+      "Text files store data as readable characters.",
+      "CSV files cannot be opened in a spreadsheet."
+     ],
+     "a": 2,
+     "e": "Text files store data as readable characters."
+    },
+    {
+     "q": "Which sentence about text files is NOT correct?",
+     "c": [
+      "readline() reads the whole file.",
+      "seek(0) moves the file pointer to the start.",
+      "Text files store data as readable characters.",
+      "readlines() returns a list."
+     ],
+     "a": 0,
+     "e": "That statement is false. readline() reads one line; read() reads the whole file."
+    },
+    {
+     "q": "Which sentence about text files is correct?",
+     "c": [
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle.dump() reads data from a file.",
+      "Mode 'a' deletes the old contents.",
+      "seek(0) moves the file pointer to the start."
+     ],
+     "a": 3,
+     "e": "seek(0) moves the file pointer to the start."
+    },
+    {
+     "q": "Which statement about text files is true?",
+     "c": [
+      "Mode 'r' creates a new file if it is missing.",
+      "CSV stands for comma-separated values.",
+      "readline() reads the whole file.",
+      "CSV files cannot be opened in a spreadsheet."
+     ],
+     "a": 1,
+     "e": "CSV stands for comma-separated values."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>India is my country<br>I love my country<br>Jai Hind</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'I':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "a": 0,
+     "e": "The loop counts the lines that start with I: 2."
+    },
+    {
+     "q": "Which statement about file handling is false?",
+     "c": [
+      "with open() closes the file automatically.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "readlines() returns a list.",
+      "CSV stands for comma-separated values."
+     ],
+     "a": 1,
+     "e": "That statement is false. Spreadsheets open CSV files easily."
+    },
+    {
+     "q": "Which statement describes mode 'rb'?",
+     "c": [
+      "opens a binary file to add data at the end",
+      "opens a text file for reading; error if it does not exist",
+      "opens a binary file for writing",
+      "opens a binary file for reading"
+     ],
+     "a": 3,
+     "e": "'rb': opens a binary file for reading."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "'r' – opens a file to add data at the end",
+      "'a' – opens a file to add data at the end",
+      "'r+' – opens an existing file for reading and writing",
+      "'ab' – opens a binary file to add data at the end"
+     ],
+     "a": 0,
+     "e": "'r': opens a text file for reading; error if it does not exist."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Save water<br>Save trees<br>Save energy</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'S':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "3",
+      "0",
+      "4"
+     ],
+     "a": 1,
+     "e": "The loop counts the lines that start with S: 3."
+    },
+    {
+     "q": "Which statement describes mode 'r+'?",
+     "c": [
+      "opens an existing file for reading and writing",
+      "opens a text file for reading; error if it does not exist",
+      "opens a binary file for writing",
+      "opens a binary file to add data at the end"
+     ],
+     "a": 0,
+     "e": "'r+': opens an existing file for reading and writing."
+    },
+    {
+     "q": "Which statement describes mode 'w+'?",
+     "c": [
+      "opens a binary file to add data at the end",
+      "opens an existing file for reading and writing",
+      "opens a file for writing and deletes what was in it",
+      "opens a file for writing and reading, deleting the old contents"
+     ],
+     "a": 3,
+     "e": "'w+': opens a file for writing and reading, deleting the old contents."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Mango Apple Banana<br>Guava<br>Papaya Mango</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "the old lines followed by Hello",
+      "only Hello",
+      "Hello followed by the old lines",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "Which sentence about file handling is correct?",
+     "c": [
+      "CSV stands for comma-separated values.",
+      "readline() reads the whole file.",
+      "pickle.dump() reads data from a file.",
+      "CSV files cannot be opened in a spreadsheet."
+     ],
+     "a": 0,
+     "e": "CSV stands for comma-separated values."
+    },
+    {
+     "q": "Which statement about file handling is true?",
+     "c": [
+      "pickle.dump() reads data from a file.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Text files store data as readable characters.",
+      "Mode 'r' creates a new file if it is missing."
+     ],
+     "a": 2,
+     "e": "Text files store data as readable characters."
+    },
+    {
+     "q": "Which statement describes mode 'r'?",
+     "c": [
+      "opens a binary file for reading",
+      "opens an existing file for reading and writing",
+      "opens a text file for reading; error if it does not exist",
+      "opens a file to add data at the end"
+     ],
+     "a": 2,
+     "e": "'r': opens a text file for reading; error if it does not exist."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>The sun rises in the east<br>The earth goes round the sun</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "the old lines followed by Hello",
+      "only Hello",
+      "Hello followed by the old lines",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "Which sentence about file handling is NOT correct?",
+     "c": [
+      "Text files store data as readable characters.",
+      "Mode 'r' creates a new file if it is missing.",
+      "readlines() returns a list.",
+      "CSV stands for comma-separated values."
+     ],
+     "a": 1,
+     "e": "That statement is false. 'r' raises FileNotFoundError if the file is missing."
+    },
+    {
+     "q": "Which statement about file handling is true?",
+     "c": [
+      "Mode 'w' deletes the old contents of a file.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle.dump() reads data from a file."
+     ],
+     "a": 0,
+     "e": "Mode 'w' deletes the old contents of a file."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>We study Computer Science<br>We use Python<br>We write programs<br>We test programs</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'W':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "0",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The loop counts the lines that start with W: 4."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>Taj Mahal is in Agra<br>Qutub Minar is in Delhi<br>Charminar is in Hyderabad</span><span class='code'>f = open('data.txt', 'w')<br>f.write('Hello')<br>f.close()</span>What does data.txt contain after this code runs?",
+     "c": [
+      "Hello followed by the old lines",
+      "nothing",
+      "only Hello",
+      "the old lines followed by Hello"
+     ],
+     "a": 2,
+     "e": "Mode 'w' deletes the old contents before writing."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains these lines:<span class='code'>One<br>Two Three<br>Four Five Six</span><span class='code'>f = open('data.txt')<br>c = 0<br>for line in f:<br>  if line[0] == 'O':<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop counts the lines that start with O: 1."
+    },
+    {
+     "q": "Which sentence about file handling is correct?",
+     "c": [
+      "Mode 'a' deletes the old contents.",
+      "CSV files cannot be opened in a spreadsheet.",
+      "Mode 'r' creates a new file if it is missing.",
+      "Binary files are not meant to be read in a text editor."
+     ],
+     "a": 3,
+     "e": "Binary files are not meant to be read in a text editor."
+    },
+    {
+     "q": "Which sentence about file handling is correct?",
+     "c": [
+      "CSV files cannot be opened in a spreadsheet.",
+      "Mode 'a' deletes the old contents.",
+      "Mode 'r' creates a new file if it is missing.",
+      "pickle stores Python objects in binary files."
+     ],
+     "a": 3,
+     "e": "pickle stores Python objects in binary files."
+    },
+    {
+     "q": "Which statement describes mode 'w'?",
+     "c": [
+      "opens an existing file for reading and writing",
+      "opens a binary file to add data at the end",
+      "opens a file for writing and deletes what was in it",
+      "opens a file to add data at the end"
+     ],
+     "a": 2,
+     "e": "'w': opens a file for writing and deletes what was in it."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

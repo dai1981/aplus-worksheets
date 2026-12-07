@@ -249,7 +249,7 @@ def build(cfg, grade, u, sort, code, std, seed, L):
     us = cfg["us"]
     fix = cfg.get("fix") or (lambda s: s)
     conv = (lambda s: fix(us_text(s))) if us else fix
-    bad = UK_BAD if not us else US_BAD
+    bad = cfg.get("bad") or (UK_BAD if not us else US_BAD)
     bad = re.compile(bad.pattern + "|" + cfg["leak"]) if cfg.get("leak") else bad
     U_ = Unit(seed)
     sets = U_.sets(u["sets"](K(U_.R), L))

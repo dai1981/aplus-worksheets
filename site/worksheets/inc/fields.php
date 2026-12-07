@@ -6,6 +6,14 @@
    tools/build_mq_fields.php writes inc/mq-fields.json (field -> unit pages) from content/; api/mq.php gives it to
    the shared eigo-duke.com /common/php/mq.php ($MQ_FIELD_FILE). */
 
+/* subject group of a subject slug: math, science or computing ('' = not in the ranking) */
+function subject_group($s) {
+    if ($s === 'science') return 'science';
+    if (preg_match('/^(mat|toan$|rekenen$|wiskunde$)/', $s)) return 'math';
+    if (preg_match('/^(computing|computer-science|informati[a-z]*|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
+    return '';
+}
+
 const MQ_FIELD_LANGS = array('en', 'zh-TW', 'zh-CN', 'ko', 'id', 'tr', 'sv', 'de', 'fr', 'it', 'es', 'pt-BR', 'vi', 'nl', 'pl');
 
 /* field => [subject group, names in MQ_FIELD_LANGS order] */
@@ -26,6 +34,12 @@ function mq_fields() {
         'trigonometry' => array('math', array('Trigonometry', '三角函數', '三角函数', '삼각함수', 'Trigonometri', 'Trigonometri', 'Trigonometri', 'Trigonometrie', 'Trigonométrie', 'Trigonometria', 'Trigonometría', 'Trigonometria', 'Lượng giác', 'Goniometrie', 'Trygonometria')),
         'calculus' => array('math', array('Calculus', '微積分', '微积分', '미적분', 'Kalkulus', 'Limit, türev ve integral', 'Derivata och integraler', 'Differenzial- und Integralrechnung', 'Analyse : dérivées et intégrales', 'Analisi: derivate e integrali', 'Análisis: derivadas e integrales', 'Cálculo: derivadas e integrais', 'Giải tích', 'Differentiëren en integreren', 'Rachunek różniczkowy i całkowy')),
         'word-problems' => array('math', array('Word problems', '應用題', '应用题', '문장제', 'Soal cerita', 'Problemler', 'Problemlösning', 'Sachaufgaben', 'Problèmes', 'Problemi', 'Problemas', 'Problemas', 'Bài toán có lời văn', 'Verhaaltjessommen', 'Zadania z treścią')),
+        'cs-algorithms' => array('computing', array('Algorithms and programming', '演算法與程式設計', '算法与编程', '알고리즘과 프로그래밍', 'Algoritma dan pemrograman', 'Algoritmalar ve programlama', 'Algoritmer och programmering', 'Algorithmen und Programmieren', 'Algorithmique et programmation', 'Algoritmi e programmazione', 'Algoritmos y programación', 'Algoritmos e programação', 'Thuật toán và lập trình', 'Algoritmen en programmeren', 'Algorytmy i programowanie')),
+        'cs-data' => array('computing', array('Binary and data representation', '二進位與資料表示', '二进制与数据表示', '이진수와 자료 표현', 'Biner dan representasi data', 'İkili sayılar ve veri gösterimi', 'Binära tal och datarepresentation', 'Binärzahlen und Codierung', 'Binaire et représentation des données', 'Binario e rappresentazione dei dati', 'Binario y representación de datos', 'Binário e representação de dados', 'Nhị phân và biểu diễn dữ liệu', 'Binair en gegevensrepresentatie', 'System binarny i reprezentacja danych')),
+        'cs-systems' => array('computing', array('Computer systems and logic', '電腦系統與邏輯', '计算机系统与逻辑', '컴퓨터 시스템과 논리', 'Sistem komputer dan logika', 'Bilgisayar sistemleri ve mantık', 'Datorsystem och logik', 'Informatiksysteme und Logik', 'Systèmes informatiques et logique', 'Sistemi informatici e logica', 'Sistemas informáticos y lógica', 'Sistemas computacionais e lógica', 'Hệ thống máy tính và logic', 'Computersystemen en logica', 'Systemy komputerowe i logika')),
+        'cs-networks' => array('computing', array('Networks and the internet', '網路與網際網路', '网络与互联网', '네트워크와 인터넷', 'Jaringan dan internet', 'Ağlar ve internet', 'Nätverk och internet', 'Netze und Internet', 'Réseaux et Internet', 'Reti e Internet', 'Redes e internet', 'Redes e internet', 'Mạng và Internet', 'Netwerken en internet', 'Sieci i internet')),
+        'cs-databases' => array('computing', array('Spreadsheets and databases', '試算表與資料庫', '电子表格与数据库', '스프레드시트와 데이터베이스', 'Lembar kerja dan basis data', 'Hesap tabloları ve veri tabanları', 'Kalkylark och databaser', 'Tabellen und Datenbanken', 'Tableurs et bases de données', 'Fogli di calcolo e basi di dati', 'Hojas de cálculo y bases de datos', 'Planilhas e bancos de dados', 'Bảng tính và cơ sở dữ liệu', 'Spreadsheets en databases', 'Arkusze kalkulacyjne i bazy danych')),
+        'cs-society' => array('computing', array('Online safety, law and society', '網路安全、法律與社會', '网络安全、法律与社会', '정보 보호·법·사회', 'Keamanan digital, hukum, dan masyarakat', 'Güvenlik, hukuk ve toplum', 'Säkerhet, lagar och samhälle', 'Sicherheit, Recht und Gesellschaft', 'Sécurité, droit et société', 'Sicurezza, diritto e società', 'Seguridad, ley y sociedad', 'Segurança, leis e sociedade', 'An toàn, pháp luật và xã hội', 'Veiligheid, recht en samenleving', 'Bezpieczeństwo, prawo i społeczeństwo')),
         'matter' => array('science', array('Matter and chemistry', '物質與化學', '物质与化学', '물질과 화학', 'Materi dan kimia', 'Madde ve kimya', 'Materia och kemi', 'Stoffe und Chemie', 'Matière et chimie', 'Materia e chimica', 'Materia y química', 'Matéria e química', 'Chất và hóa học', 'Materialen en scheikunde', 'Substancje i chemia')),
         'forces-and-motion' => array('science', array('Forces and motion', '力與運動', '力与运动', '힘과 운동', 'Gaya dan gerak', 'Kuvvet ve hareket', 'Krafter och rörelse', 'Kräfte und Bewegung', 'Forces et mouvement', 'Forze e moto', 'Fuerzas y movimiento', 'Forças e movimento', 'Lực và chuyển động', 'Krachten en beweging', 'Siły i ruch')),
         'energy' => array('science', array('Energy and electricity', '能量與電', '能量与电', '에너지와 전기', 'Energi dan listrik', 'Enerji ve elektrik', 'Energi och elektricitet', 'Energie und Elektrizität', 'Énergie et électricité', 'Energia ed elettricità', 'Energía y electricidad', 'Energia e eletricidade', 'Năng lượng và điện', 'Energie en elektriciteit', 'Energia i elektryczność')),
@@ -99,6 +113,13 @@ const MQ_TOPIC_FIELD = array(
     // calculus
     'calculus' => 'calculus', 'derivation' => 'calculus', 'analisi' => 'calculus', 'analisis' => 'calculus', 'kalkulus' => 'calculus',
     'limit-ve-turev' => 'calculus', 'derivata-och-integraler' => 'calculus', 'differenzial-und-integralrechnung' => 'calculus',
+    // computing (topic_defs_computing, topic_defs_informatik_de)
+    'algorithms-and-programming' => 'cs-algorithms', 'algorithmen-und-programmieren' => 'cs-algorithms',
+    'data-representation' => 'cs-data', 'daten-und-codierung' => 'cs-data',
+    'computer-systems' => 'cs-systems', 'informatiksysteme' => 'cs-systems',
+    'networks-and-the-internet' => 'cs-networks', 'netze-und-internet' => 'cs-networks',
+    'data-and-databases' => 'cs-databases', 'tabellen-und-datenbanken' => 'cs-databases',
+    'safety-and-impacts' => 'cs-society', 'informatik-und-gesellschaft' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',
@@ -115,7 +136,7 @@ function unit_fields($country, $subject, $slug) {
         if (!isset($map[$t])) continue;
         foreach (explode(' ', $map[$t]) as $f) if (!in_array($f, $out, true)) $out[] = $f;
     }
-    if (!$out && $subject !== 'science') {      /* units that are in no topic */
+    if (!$out && subject_group($subject) === 'math') {      /* units that are in no topic */
         foreach (array('/multiples-of-10|properties-of-operations/' => 'mul-div', '/money/' => 'measurement',
                        '/patterns/' => 'patterns', '/segment|analitik|uzaklik/' => 'geometry',
                        '/matri/' => 'algebra', '/kompleks/' => 'algebra') as $re => $f)

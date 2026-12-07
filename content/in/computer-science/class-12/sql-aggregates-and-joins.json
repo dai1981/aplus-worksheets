@@ -1,0 +1,1157 @@
+{
+ "slug": "sql-aggregates-and-joins",
+ "title": "SQL aggregate functions, GROUP BY and joins",
+ "seo_title": "Class 12 Computer Science: Aggregates and joins Worksheet (CBSE)",
+ "short_title": "Aggregates and joins",
+ "domain": "Database Management",
+ "standard_code": "Class 12, Unit III: Database Management",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Aggregate functions (MAX, MIN, AVG, SUM, COUNT), GROUP BY, HAVING, Cartesian product, equi-join and natural join (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on aggregates and joins: COUNT, SUM, AVG, MAX and MIN, GROUP BY and HAVING, the Cartesian product, equi-join and natural join. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "HAVING filters groups, WHERE filters rows",
+ "key_sub": "GROUP BY makes one result row per group. A Cartesian product has rows × rows tuples.",
+ "body_html": "<h2>How to think about it</h2><p><b>Aggregate functions</b> COUNT(), SUM(), AVG(), MAX() and MIN() return one value for many rows. <b>GROUP BY</b> makes groups of rows with the same value, and <b>HAVING</b> filters the groups. The <b>Cartesian product</b> joins every row of one table with every row of another; an <b>equi-join</b> keeps only rows with equal values in a common column, and a <b>natural join</b> shows that column once.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Table A has 4 rows and B has 3 rows. How many rows are in A × B?</p><p class='sn-ex-s'>Every row of A pairs with every row of B.</p><p class='sn-ex-a'>Answer: 12</p></div><h2>Common mistakes</h2><ul><li>Using WHERE COUNT(*) &gt; 2 instead of HAVING.</li><li>Adding the rows of a Cartesian product instead of multiplying.</li></ul>",
+ "faq": [
+  {
+   "q": "Does COUNT(column) count NULL values?",
+   "a": "No. COUNT(*) counts all rows, but COUNT(column) skips NULL values."
+  },
+  {
+   "q": "Why join tables?",
+   "a": "Data is split into tables to avoid repetition; a join brings related rows back together."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Aggregate functions",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "7",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 3;</span>",
+     "c": [
+      "6",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 3 students: Delhi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Pune';</span>",
+     "c": [
+      "228",
+      "84",
+      "637",
+      "238"
+     ],
+     "a": 0,
+     "e": "The marks of students from Pune add up to 228."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "4",
+      "3",
+      "1",
+      "8"
+     ],
+     "a": 1,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "3",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING keeps only the groups with at least 2 students: Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XI';</span>",
+     "c": [
+      "88",
+      "70",
+      "235",
+      "95"
+     ],
+     "a": 0,
+     "e": "The highest mark in class XI is 88."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "8",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Ananya",
+      "Kabir",
+      "Diya",
+      "Saanvi"
+     ],
+     "a": 2,
+     "e": "DESC sorts from the highest mark down, so the first row is Diya with 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Ananya",
+      "Saanvi",
+      "Kabir",
+      "Diya"
+     ],
+     "a": 3,
+     "e": "DESC sorts from the highest mark down, so the first row is Diya with 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "2",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 3;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "HAVING keeps only the groups with at least 3 students: Delhi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "91",
+      "92",
+      "308",
+      "59"
+     ],
+     "a": 0,
+     "e": "The highest mark in class XII is 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Delhi';</span>",
+     "c": [
+      "95",
+      "249",
+      "239",
+      "466"
+     ],
+     "a": 2,
+     "e": "The marks of students from Delhi add up to 239."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 80;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "3 rows have Marks greater than 80."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 3;</span>",
+     "c": [
+      "2",
+      "1",
+      "7",
+      "3"
+     ],
+     "a": 1,
+     "e": "HAVING keeps only the groups with at least 3 students: Delhi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "1",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "GROUP BY City makes one row for each different city: Delhi, Pune."
+    }
+   ]
+  },
+  {
+   "title": "Joins and products",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "6",
+      "4",
+      "20",
+      "5"
+     ],
+     "a": 3,
+     "e": "The cardinality is the number of tuples (rows): 5."
+    },
+    {
+     "q": "Table A has 8 rows and 2 columns. Table B has 6 rows and 2 columns. What is the <b>degree</b> of the Cartesian product A × B?",
+     "c": [
+      "14",
+      "4",
+      "48",
+      "5"
+     ],
+     "a": 1,
+     "e": "The columns of both tables are put side by side: 2 + 2 = 4 columns."
+    },
+    {
+     "q": "Which term matches: gives the largest value?",
+     "c": [
+      "GROUP BY",
+      "SUM()",
+      "MAX()",
+      "Cartesian product"
+     ],
+     "a": 2,
+     "e": "MAX(): gives the largest value."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Which term matches: puts rows with the same value into groups?",
+     "c": [
+      "GROUP BY",
+      "SUM()",
+      "HAVING",
+      "MAX()"
+     ],
+     "a": 0,
+     "e": "GROUP BY: puts rows with the same value into groups."
+    },
+    {
+     "q": "Which term matches: gives the average of a column?",
+     "c": [
+      "MAX()",
+      "AVG()",
+      "SUM()",
+      "GROUP BY"
+     ],
+     "a": 1,
+     "e": "AVG(): gives the average of a column."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "What does COUNT(*) do?",
+     "c": [
+      "puts rows with the same value into groups",
+      "gives the largest value",
+      "joins every row of one table with every row of another",
+      "counts all rows"
+     ],
+     "a": 3,
+     "e": "COUNT(*): counts all rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "9",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "MAX() – gives the largest value",
+      "GROUP BY – adds the values of a column",
+      "AVG() – gives the average of a column",
+      "MIN() – gives the smallest value"
+     ],
+     "a": 1,
+     "e": "GROUP BY: puts rows with the same value into groups."
+    },
+    {
+     "q": "Which term matches: gives the smallest value?",
+     "c": [
+      "natural join",
+      "AVG()",
+      "COUNT(*)",
+      "MIN()"
+     ],
+     "a": 3,
+     "e": "MIN(): gives the smallest value."
+    },
+    {
+     "q": "What does equi-join do?",
+     "c": [
+      "joins tables where values in a common column are equal",
+      "filters groups after GROUP BY",
+      "gives the average of a column",
+      "an equi-join that shows the common column only once"
+     ],
+     "a": 0,
+     "e": "Equi-join: joins tables where values in a common column are equal."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Which term matches: adds the values of a column?",
+     "c": [
+      "MIN()",
+      "MAX()",
+      "GROUP BY",
+      "SUM()"
+     ],
+     "a": 3,
+     "e": "SUM(): adds the values of a column."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "9",
+      "7",
+      "8",
+      "4"
+     ],
+     "a": 2,
+     "e": "The cardinality is the number of tuples (rows): 8."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Table A has 8 rows and 2 columns. Table B has 2 rows and 5 columns. What is the <b>degree</b> of the Cartesian product A × B?",
+     "c": [
+      "8",
+      "16",
+      "10",
+      "7"
+     ],
+     "a": 3,
+     "e": "The columns of both tables are put side by side: 2 + 5 = 7 columns."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "9"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Table A has 4 rows and 5 columns. Table B has 6 rows and 2 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "24",
+      "10",
+      "7",
+      "25"
+     ],
+     "a": 0,
+     "e": "The Cartesian product pairs every row of A with every row of B: 4 × 6 = 24 rows."
+    }
+   ]
+  },
+  {
+   "title": "GROUP BY and HAVING",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Diya",
+      "Rohan",
+      "Ananya",
+      "Meera"
+     ],
+     "a": 1,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "92",
+      "91",
+      "74",
+      "249"
+     ],
+     "a": 1,
+     "e": "The highest mark in class XII is 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XI';</span>",
+     "c": [
+      "88",
+      "67",
+      "225",
+      "95"
+     ],
+     "a": 0,
+     "e": "The highest mark in class XI is 88."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Chennai';</span>",
+     "c": [
+      "88",
+      "147",
+      "489",
+      "157"
+     ],
+     "a": 1,
+     "e": "The marks of students from Chennai add up to 147."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 3;</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 3 students: Delhi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "3",
+      "8",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "1",
+      "8",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "8",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Delhi';</span>",
+     "c": [
+      "95",
+      "321",
+      "331",
+      "489"
+     ],
+     "a": 1,
+     "e": "The marks of students from Delhi add up to 321."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 60;</span>",
+     "c": [
+      "4",
+      "1",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "5 rows have Marks greater than 60."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XI';</span>",
+     "c": [
+      "314",
+      "95",
+      "67",
+      "88"
+     ],
+     "a": 3,
+     "e": "The highest mark in class XI is 88."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "7",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 80;</span>",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "4 rows have Marks greater than 80."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Pune';</span>",
+     "c": [
+      "252",
+      "638",
+      "91",
+      "262"
+     ],
+     "a": 0,
+     "e": "The marks of students from Pune add up to 252."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Rohan",
+      "Diya",
+      "Ishaan",
+      "Aarav"
+     ],
+     "a": 0,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 70;</span>",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "2"
+     ],
+     "a": 1,
+     "e": "5 rows have Marks greater than 70."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 75;</span>",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "3 rows have Marks greater than 75."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Pune';</span>",
+     "c": [
+      "91",
+      "185",
+      "175",
+      "474"
+     ],
+     "a": 2,
+     "e": "The marks of students from Pune add up to 175."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "7",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 2 students: Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "1",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about joins is correct?",
+     "c": [
+      "AVG() counts the rows.",
+      "An equi-join uses the = operator on a common column.",
+      "GROUP BY sorts rows in descending order.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 1,
+     "e": "An equi-join uses the = operator on a common column."
+    },
+    {
+     "q": "Which sentence about joins is NOT correct?",
+     "c": [
+      "An equi-join uses the = operator on a common column.",
+      "COUNT(column) ignores NULL values.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows.",
+      "SUM() works on text columns."
+     ],
+     "a": 3,
+     "e": "That statement is false. SUM() needs numbers."
+    },
+    {
+     "q": "Which sentence about aggregate functions is correct?",
+     "c": [
+      "GROUP BY sorts rows in descending order.",
+      "WHERE can use aggregate functions such as COUNT().",
+      "An equi-join uses the = operator on a common column.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 2,
+     "e": "An equi-join uses the = operator on a common column."
+    },
+    {
+     "q": "Which statement about aggregate functions is true?",
+     "c": [
+      "HAVING filters groups, WHERE filters rows.",
+      "WHERE can use aggregate functions such as COUNT().",
+      "AVG() counts the rows.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 0,
+     "e": "HAVING filters groups, WHERE filters rows."
+    },
+    {
+     "q": "Which sentence about joins is NOT correct?",
+     "c": [
+      "GROUP BY sorts rows in descending order.",
+      "HAVING filters groups, WHERE filters rows.",
+      "COUNT(column) ignores NULL values.",
+      "An equi-join uses the = operator on a common column."
+     ],
+     "a": 0,
+     "e": "That statement is false. GROUP BY groups rows; ORDER BY sorts."
+    },
+    {
+     "q": "Which sentence about joins is correct?",
+     "c": [
+      "Aggregate functions return one value for a set of rows.",
+      "GROUP BY sorts rows in descending order.",
+      "SUM() works on text columns.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 0,
+     "e": "Aggregate functions return one value for a set of rows."
+    },
+    {
+     "q": "Which sentence about aggregate functions is NOT correct?",
+     "c": [
+      "An equi-join uses the = operator on a common column.",
+      "Aggregate functions return one value for a set of rows.",
+      "HAVING filters groups, WHERE filters rows.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 3,
+     "e": "That statement is false. It shows it once."
+    },
+    {
+     "q": "Which statement about joins is false?",
+     "c": [
+      "An equi-join uses the = operator on a common column.",
+      "COUNT(column) ignores NULL values.",
+      "A natural join shows the common column twice.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows."
+     ],
+     "a": 2,
+     "e": "That statement is false. It shows it once."
+    },
+    {
+     "q": "Which statement about aggregate functions is true?",
+     "c": [
+      "AVG() counts the rows.",
+      "An equi-join uses the = operator on a common column.",
+      "A natural join shows the common column twice.",
+      "SUM() works on text columns."
+     ],
+     "a": 1,
+     "e": "An equi-join uses the = operator on a common column."
+    },
+    {
+     "q": "Which sentence about joins is correct?",
+     "c": [
+      "A natural join shows the common column twice.",
+      "COUNT(column) ignores NULL values.",
+      "WHERE can use aggregate functions such as COUNT().",
+      "SUM() works on text columns."
+     ],
+     "a": 1,
+     "e": "COUNT(column) ignores NULL values."
+    },
+    {
+     "q": "Which sentence about aggregate functions is NOT correct?",
+     "c": [
+      "Aggregate functions return one value for a set of rows.",
+      "An equi-join uses the = operator on a common column.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows.",
+      "AVG() counts the rows."
+     ],
+     "a": 3,
+     "e": "That statement is false. AVG() gives the mean; COUNT() counts."
+    },
+    {
+     "q": "Which sentence about joins is NOT correct?",
+     "c": [
+      "A natural join shows the common column twice.",
+      "COUNT(column) ignores NULL values.",
+      "Aggregate functions return one value for a set of rows.",
+      "An equi-join uses the = operator on a common column."
+     ],
+     "a": 0,
+     "e": "That statement is false. It shows it once."
+    },
+    {
+     "q": "Which statement about joins is false?",
+     "c": [
+      "COUNT(column) ignores NULL values.",
+      "AVG() counts the rows.",
+      "HAVING filters groups, WHERE filters rows.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows."
+     ],
+     "a": 1,
+     "e": "That statement is false. AVG() gives the mean; COUNT() counts."
+    },
+    {
+     "q": "Which statement about aggregate functions is false?",
+     "c": [
+      "Aggregate functions return one value for a set of rows.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows.",
+      "A natural join shows the common column twice.",
+      "COUNT(column) ignores NULL values."
+     ],
+     "a": 2,
+     "e": "That statement is false. It shows it once."
+    },
+    {
+     "q": "Which statement about aggregate functions is false?",
+     "c": [
+      "Aggregate functions return one value for a set of rows.",
+      "COUNT(column) ignores NULL values.",
+      "HAVING filters groups, WHERE filters rows.",
+      "GROUP BY sorts rows in descending order."
+     ],
+     "a": 3,
+     "e": "That statement is false. GROUP BY groups rows; ORDER BY sorts."
+    },
+    {
+     "q": "Which statement about joins is true?",
+     "c": [
+      "SUM() works on text columns.",
+      "Aggregate functions return one value for a set of rows.",
+      "AVG() counts the rows.",
+      "A natural join shows the common column twice."
+     ],
+     "a": 1,
+     "e": "Aggregate functions return one value for a set of rows."
+    },
+    {
+     "q": "Which statement about joins is false?",
+     "c": [
+      "The Cartesian product of 3 rows and 4 rows has 12 rows.",
+      "Aggregate functions return one value for a set of rows.",
+      "SUM() works on text columns.",
+      "COUNT(column) ignores NULL values."
+     ],
+     "a": 2,
+     "e": "That statement is false. SUM() needs numbers."
+    },
+    {
+     "q": "Which statement about joins is true?",
+     "c": [
+      "An equi-join uses the = operator on a common column.",
+      "A natural join shows the common column twice.",
+      "SUM() works on text columns.",
+      "AVG() counts the rows."
+     ],
+     "a": 0,
+     "e": "An equi-join uses the = operator on a common column."
+    },
+    {
+     "q": "Which sentence about aggregate functions is correct?",
+     "c": [
+      "GROUP BY sorts rows in descending order.",
+      "SUM() works on text columns.",
+      "AVG() counts the rows.",
+      "Aggregate functions return one value for a set of rows."
+     ],
+     "a": 3,
+     "e": "Aggregate functions return one value for a set of rows."
+    },
+    {
+     "q": "Which statement about joins is true?",
+     "c": [
+      "A natural join shows the common column twice.",
+      "GROUP BY sorts rows in descending order.",
+      "The Cartesian product of 3 rows and 4 rows has 12 rows.",
+      "AVG() counts the rows."
+     ],
+     "a": 2,
+     "e": "The Cartesian product of 3 rows and 4 rows has 12 rows."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which statement describes natural join?",
+     "c": [
+      "gives the smallest value",
+      "an equi-join that shows the common column only once",
+      "gives the average of a column",
+      "joins tables where values in a common column are equal"
+     ],
+     "a": 1,
+     "e": "Natural join: an equi-join that shows the common column only once."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "74",
+      "249",
+      "91",
+      "92"
+     ],
+     "a": 2,
+     "e": "The highest mark in class XII is 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'S%';</span>",
+     "c": [
+      "0",
+      "7",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "'S%' matches names that start with S; % stands for any number of characters. Matching: Saanvi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "7",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "Which statement describes COUNT(*)?",
+     "c": [
+      "counts all rows",
+      "an equi-join that shows the common column only once",
+      "gives the smallest value",
+      "joins tables where values in a common column are equal"
+     ],
+     "a": 0,
+     "e": "COUNT(*): counts all rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Vihaan",
+      "Ishaan",
+      "Rohan",
+      "Diya"
+     ],
+     "a": 2,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "MAX() – gives the largest value",
+      "MIN() – gives the smallest value",
+      "AVG() – gives the average of a column",
+      "HAVING – gives the smallest value"
+     ],
+     "a": 3,
+     "e": "HAVING: filters groups after GROUP BY."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "COUNT(*) – puts rows with the same value into groups",
+      "Cartesian product – counts all rows",
+      "HAVING – filters groups after GROUP BY",
+      "AVG() – joins every row of one table with every row of another"
+     ],
+     "a": 2,
+     "e": "HAVING: filters groups after GROUP BY."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 70;</span>",
+     "c": [
+      "4",
+      "8",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Kabir, Vihaan, Saanvi, Aarav."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "3",
+      "1",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "Which statement describes AVG()?",
+     "c": [
+      "gives the average of a column",
+      "filters groups after GROUP BY",
+      "an equi-join that shows the common column only once",
+      "gives the largest value"
+     ],
+     "a": 0,
+     "e": "AVG(): gives the average of a column."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 60 AND 75;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "BETWEEN includes both ends, 60 and 75. Matching: Meera, Ishaan, Saanvi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>What does this query return?<span class='code'>SELECT SUM(Marks) FROM STUDENT WHERE City = 'Pune';</span>",
+     "c": [
+      "91",
+      "235",
+      "644",
+      "245"
+     ],
+     "a": 1,
+     "e": "The marks of students from Pune add up to 235."
+    },
+    {
+     "q": "Which statement describes Cartesian product?",
+     "c": [
+      "an equi-join that shows the common column only once",
+      "adds the values of a column",
+      "gives the largest value",
+      "joins every row of one table with every row of another"
+     ],
+     "a": 3,
+     "e": "Cartesian product: joins every row of one table with every row of another."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "96",
+      "59",
+      "95",
+      "403"
+     ],
+     "a": 2,
+     "e": "The highest mark in class XII is 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 80;</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "BETWEEN includes both ends, 70 and 80. Matching: Meera, Vihaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 80;</span>",
+     "c": [
+      "2",
+      "0",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Both conditions must be true. Matching: Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Pune');</span>",
+     "c": [
+      "5",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 3,
+     "e": "IN matches any value in the list. Matching: Ishaan, Diya, Vihaan, Ananya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Ananya",
+      "Rohan",
+      "Meera",
+      "Diya"
+     ],
+     "a": 1,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 12,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "flow-of-control",
+ "title": "Flow of control: if, for and while",
+ "seo_title": "Class 11 Computer Science: Flow of control: if, for and while Worksheet with Answers (CBSE)",
+ "short_title": "Flow of control",
+ "domain": "Computational Thinking and Programming – 1",
+ "standard_code": "Class 11, Unit II: Computational Thinking and Programming – 1",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Flow of control: if, if-else, if-elif-else, for and while loops, range(), break, continue and nested loops (summary of the CBSE Computer Science (083) syllabus for Class 11, 2025-26)",
+ "meta_desc": "Free CBSE Class 11 Computer Science worksheets on flow of control: if, if-else and if-elif-else, for loops with range(), while loops, break, continue and nested loops. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "range(a, b) stops before b",
+ "key_sub": "Indentation marks a block. break leaves a loop; continue skips to the next turn.",
+ "body_html": "<h2>How to think about it</h2><p>Python runs statements in <b>sequence</b> unless <b>selection</b> or <b>iteration</b> changes the flow. <b>if</b>, <b>if-else</b> and <b>if-elif-else</b> choose a block. A <b>for</b> loop goes through a sequence such as range(1, 6), which gives 1 to 5; range(10, 0, -2) counts down. A <b>while</b> loop repeats while its condition is true. <b>break</b> leaves the loop and <b>continue</b> skips to the next turn.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>How many times does for i in range(2, 11, 3) run?</p><p class='sn-ex-s'>i is 2, 5, 8.</p><p class='sn-ex-s'>11 would be the next, but it stops before 11.</p><p class='sn-ex-a'>Answer: 3 times</p></div><h2>Common mistakes</h2><ul><li>Including the stop value of range().</li><li>Forgetting to change the variable in a while loop, so it never ends.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the else of a loop?",
+   "a": "It runs when the loop finishes normally, but not when it ends with break."
+  },
+  {
+   "q": "When should I use while instead of for?",
+   "a": "Use while when you do not know in advance how many times the loop will run."
+  }
+ ],
+ "sets": [
+  {
+   "title": "if and elif",
+   "items": [
+    {
+     "q": "<span class='code'>mark = 55<br>if mark &gt; 80:<br>    print(\"fast\")<br>elif mark &gt; 55:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "OK",
+      "55",
+      "fast",
+      "slow"
+     ],
+     "a": 3,
+     "e": "mark is 55. Check the conditions from the top: 55 &gt; 80 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>age = 64<br>if age &gt;= 70:<br>    print(\"hot\")<br>elif age &gt;= 65:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "cold",
+      "warm",
+      "64",
+      "hot"
+     ],
+     "a": 0,
+     "e": "age is 64. Check the conditions from the top: 64 &gt;= 70 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>age = 45<br>if age &gt; 55:<br>    print(\"hot\")<br>elif age &gt; 45:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "45",
+      "hot",
+      "cold",
+      "warm"
+     ],
+     "a": 2,
+     "e": "age is 45. Check the conditions from the top: 45 &gt; 55 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>temp = 85<br>if temp &gt; 85:<br>    print(\"high\")<br>elif temp &gt; 65:<br>    print(\"medium\")<br>else:<br>    print(\"low\")</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "medium",
+      "high",
+      "85"
+     ],
+     "a": 1,
+     "e": "temp is 85. Check the conditions from the top: 85 &gt; 85 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>score = 32<br>if score &gt;= 75:<br>    print(\"fast\")<br>elif score &gt;= 35:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "slow",
+      "fast",
+      "OK"
+     ],
+     "a": 1,
+     "e": "score is 32. Check the conditions from the top: 32 &gt;= 75 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>temp = 54<br>if temp &gt;= 70:<br>    print(\"fast\")<br>elif temp &gt;= 50:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "54",
+      "OK",
+      "slow"
+     ],
+     "a": 2,
+     "e": "temp is 54. Check the conditions from the top: 54 &gt;= 70 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>mark = 47<br>if mark &gt; 45:<br>    print(\"fast\")<br>elif mark &gt; 30:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "47",
+      "slow",
+      "OK"
+     ],
+     "a": 0,
+     "e": "mark is 47. Check the conditions from the top: 47 &gt; 45 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>age = 65<br>if age &gt;= 65:<br>    print(\"hot\")<br>elif age &gt;= 35:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "hot",
+      "cold",
+      "65",
+      "warm"
+     ],
+     "a": 0,
+     "e": "age is 65. Check the conditions from the top: 65 &gt;= 65 is true, so the first true branch prints “hot”."
+    },
+    {
+     "q": "<span class='code'>age = 78<br>if age &gt;= 75:<br>    print(\"hot\")<br>elif age &gt;= 55:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "78",
+      "hot",
+      "warm",
+      "cold"
+     ],
+     "a": 1,
+     "e": "age is 78. Check the conditions from the top: 78 &gt;= 75 is true, so the first true branch prints “hot”."
+    },
+    {
+     "q": "<span class='code'>mark = 75<br>if mark &gt; 75:<br>    print(\"fast\")<br>elif mark &gt; 55:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "75",
+      "fast",
+      "OK"
+     ],
+     "a": 3,
+     "e": "mark is 75. Check the conditions from the top: 75 &gt; 75 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>mark = 50<br>if mark &gt; 65:<br>    print(\"fast\")<br>elif mark &gt; 50:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "50",
+      "OK",
+      "fast",
+      "slow"
+     ],
+     "a": 3,
+     "e": "mark is 50. Check the conditions from the top: 50 &gt; 65 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>score = 47<br>if score &gt; 45:<br>    print(\"gold\")<br>elif score &gt; 10:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "bronze",
+      "47",
+      "silver",
+      "gold"
+     ],
+     "a": 3,
+     "e": "score is 47. Check the conditions from the top: 47 &gt; 45 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>mark = 35<br>if mark &gt;= 40:<br>    print(\"gold\")<br>elif mark &gt;= 35:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "bronze",
+      "gold",
+      "silver",
+      "35"
+     ],
+     "a": 2,
+     "e": "mark is 35. Check the conditions from the top: 35 &gt;= 40 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>speed = 41<br>if speed &gt;= 50:<br>    print(\"gold\")<br>elif speed &gt;= 45:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "silver",
+      "bronze",
+      "41",
+      "gold"
+     ],
+     "a": 1,
+     "e": "speed is 41. Check the conditions from the top: 41 &gt;= 50 is false, so the first true branch prints “bronze”."
+    },
+    {
+     "q": "<span class='code'>temp = 47<br>if temp &gt; 60:<br>    print(\"high\")<br>elif temp &gt; 25:<br>    print(\"medium\")<br>else:<br>    print(\"low\")</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "47",
+      "medium",
+      "high"
+     ],
+     "a": 2,
+     "e": "temp is 47. Check the conditions from the top: 47 &gt; 60 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>speed = 33<br>if speed &gt; 45:<br>    print(\"high\")<br>elif speed &gt; 35:<br>    print(\"medium\")<br>else:<br>    print(\"low\")</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "medium",
+      "high",
+      "33"
+     ],
+     "a": 0,
+     "e": "speed is 33. Check the conditions from the top: 33 &gt; 45 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>age = 63<br>if age &gt; 60:<br>    print(\"gold\")<br>elif age &gt; 35:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "gold",
+      "63",
+      "silver",
+      "bronze"
+     ],
+     "a": 0,
+     "e": "age is 63. Check the conditions from the top: 63 &gt; 60 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>score = 38<br>if score &gt;= 35:<br>    print(\"gold\")<br>elif score &gt;= 15:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "bronze",
+      "gold",
+      "38",
+      "silver"
+     ],
+     "a": 1,
+     "e": "score is 38. Check the conditions from the top: 38 &gt;= 35 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>mark = 29<br>if mark &gt; 35:<br>    print(\"high\")<br>elif mark &gt; 25:<br>    print(\"medium\")<br>else:<br>    print(\"low\")</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "high",
+      "29",
+      "medium"
+     ],
+     "a": 3,
+     "e": "mark is 29. Check the conditions from the top: 29 &gt; 35 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>speed = 40<br>if speed &gt;= 50:<br>    print(\"gold\")<br>elif speed &gt;= 40:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "gold",
+      "bronze",
+      "silver",
+      "40"
+     ],
+     "a": 2,
+     "e": "speed is 40. Check the conditions from the top: 40 &gt;= 50 is false, so the first true branch prints “silver”."
+    }
+   ]
+  },
+  {
+   "title": "for loops and range()",
+   "items": [
+    {
+     "q": "<span class='code'>n = 96534<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "28",
+      "43,569",
+      "27",
+      "5"
+     ],
+     "a": 2,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 27."
+    },
+    {
+     "q": "<span class='code'>for i in range(20, 5, -5):<br>  print(i, end=' ')</span>How many numbers are printed?",
+     "c": [
+      "4",
+      "15",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "range(20, 5, -5) gives 20, 15, 10: 3 numbers. The stop value is never included."
+    },
+    {
+     "q": "<span class='code'>n = 69141<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "21",
+      "22",
+      "5",
+      "14,196"
+     ],
+     "a": 0,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 21."
+    },
+    {
+     "q": "<span class='code'>n = 85714<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "26",
+      "5",
+      "41,758",
+      "25"
+     ],
+     "a": 3,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 25."
+    },
+    {
+     "q": "<span class='code'>n = 3845<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "20",
+      "5,483",
+      "21",
+      "4"
+     ],
+     "a": 0,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 20."
+    },
+    {
+     "q": "<span class='code'>n = 53346<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "64,335",
+      "21",
+      "22",
+      "5"
+     ],
+     "a": 1,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 21."
+    },
+    {
+     "q": "<span class='code'>n = 52512<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "16",
+      "15",
+      "5",
+      "21,525"
+     ],
+     "a": 1,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 15."
+    },
+    {
+     "q": "<span class='code'>for i in range(5, 30, 5):<br>  print(i, end=' ')</span>How many numbers are printed?",
+     "c": [
+      "25",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "range(5, 30, 5) gives 5, 10, 15, 20, 25: 5 numbers. The stop value is never included."
+    },
+    {
+     "q": "<span class='code'>n = 40<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "9",
+      "20",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "e": "The loop counts the factors of 40: 1, 2, 4, 5, 8, 10, 20, 40."
+    },
+    {
+     "q": "<span class='code'>n = 38<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "5",
+      "19",
+      "4"
+     ],
+     "a": 3,
+     "e": "The loop counts the factors of 38: 1, 2, 19, 38."
+    },
+    {
+     "q": "<span class='code'>n = 50564<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "21",
+      "20",
+      "46,505",
+      "5"
+     ],
+     "a": 1,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 20."
+    },
+    {
+     "q": "<span class='code'>f = 1<br>for i in range(1, 9):<br>  f = f * i<br>print(f)</span>What is the output of this Python code?",
+     "c": [
+      "36",
+      "40,320",
+      "362,880",
+      "5,040"
+     ],
+     "a": 1,
+     "e": "The loop multiplies 1 × 2 × … × 8 = 40320 (the factorial of 8)."
+    },
+    {
+     "q": "<span class='code'>n = 43<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "21"
+     ],
+     "a": 2,
+     "e": "The loop counts the factors of 43: 1, 43."
+    },
+    {
+     "q": "<span class='code'>n = 22<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "11"
+     ],
+     "a": 0,
+     "e": "The loop counts the factors of 22: 1, 2, 11, 22."
+    },
+    {
+     "q": "<span class='code'>for i in range(10, 0, -2):<br>  print(i, end=' ')</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "range(10, 0, -2) gives 10, 8, 6, 4, 2: 5 numbers. The stop value is never included."
+    },
+    {
+     "q": "<span class='code'>n = 18<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "9",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "The loop counts the factors of 18: 1, 2, 3, 6, 9, 18."
+    },
+    {
+     "q": "<span class='code'>n = 61104<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "40,116",
+      "12",
+      "5",
+      "13"
+     ],
+     "a": 1,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 12."
+    },
+    {
+     "q": "<span class='code'>n = 25<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "4",
+      "12",
+      "2"
+     ],
+     "a": 0,
+     "e": "The loop counts the factors of 25: 1, 5, 25."
+    },
+    {
+     "q": "<span class='code'>n = 89660<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "29",
+      "6,698",
+      "30",
+      "5"
+     ],
+     "a": 0,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 29."
+    },
+    {
+     "q": "<span class='code'>f = 1<br>for i in range(1, 10):<br>  f = f * i<br>print(f)</span>What is the output of this Python code?",
+     "c": [
+      "40,320",
+      "3,628,800",
+      "45",
+      "362,880"
+     ],
+     "a": 3,
+     "e": "The loop multiplies 1 × 2 × … × 9 = 362880 (the factorial of 9)."
+    }
+   ]
+  },
+  {
+   "title": "while loops",
+   "items": [
+    {
+     "q": "<span class='code'>n = 71<br>while n &gt; 0:<br>    n = n - 3<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "-1",
+      "0",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>steps = 0<br>while x &lt; 51:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>n = 44<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>steps = 0<br>while x &lt; 92:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 7."
+    },
+    {
+     "q": "<span class='code'>x = 5<br>steps = 0<br>while x &lt; 79:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 4."
+    },
+    {
+     "q": "<span class='code'>n = 48<br>while n &gt; 0:<br>    n = n - 6<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 0."
+    },
+    {
+     "q": "<span class='code'>n = 65<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>steps = 0<br>while x &lt; 106:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "7",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>steps = 0<br>while x &lt; 53:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>steps = 0<br>while x &lt; 80:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>steps = 0<br>while x &lt; 65:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 6."
+    },
+    {
+     "q": "<span class='code'>n = 69<br>while n &gt; 0:<br>    n = n - 7<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "-1",
+      "1",
+      "4",
+      "0"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>steps = 0<br>while x &lt; 62:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 6."
+    },
+    {
+     "q": "<span class='code'>n = 88<br>while n &gt; 0:<br>    n = n - 4<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 0."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 30<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 80<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 94<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 59<br>while n &gt; 0:<br>    n = n - 4<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "-1",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>n = 22<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    }
+   ]
+  },
+  {
+   "title": "Rules",
+   "items": [
+    {
+     "q": "<span class='code'>for i in range(1, 3):<br>    for j in range(1, 5):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "6",
+      "8",
+      "4"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 4 times for each of the 2 outer loops: 2 × 4 = 8."
+    },
+    {
+     "q": "Which sentence about loops is correct?",
+     "c": [
+      "elif can be used without if.",
+      "Indentation does not matter in Python.",
+      "The else of a for loop runs when the loop ends without break.",
+      "range(1, 5) includes 5."
+     ],
+     "a": 2,
+     "e": "The else of a for loop runs when the loop ends without break."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>while x &lt; 30:<br>    print(x)<br>    x = x * 3</span>How many numbers are printed?",
+     "c": [
+      "2",
+      "10",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "x takes the values 3, 9, 27; the next value is 81, which is not less than 30, so the loop stops after 3 prints."
+    },
+    {
+     "q": "Which statement about loops is true?",
+     "c": [
+      "continue ends the loop.",
+      "Indentation does not matter in Python.",
+      "The else of a for loop runs when the loop ends without break.",
+      "elif can be used without if."
+     ],
+     "a": 2,
+     "e": "The else of a for loop runs when the loop ends without break."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 5):<br>    for j in range(1, 4):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "12",
+      "7",
+      "4",
+      "16"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 3 times for each of the 4 outer loops: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>for i in range(2, 11):<br>    print(i)</span>How many numbers are printed?",
+     "c": [
+      "11",
+      "9",
+      "8",
+      "10"
+     ],
+     "a": 1,
+     "e": "From 2 to 10 inclusive is 10 − 2 + 1 = 9 values."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>while x &lt; 50:<br>    print(x)<br>    x = x * 2</span>How many numbers are printed?",
+     "c": [
+      "25",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "x takes the values 1, 2, 4, 8, 16, 32; the next value is 64, which is not less than 50, so the loop stops after 6 prints."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 4):<br>    for j in range(1, 3):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "6",
+      "9",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 2 times for each of the 3 outer loops: 3 × 2 = 6."
+    },
+    {
+     "q": "Which statement about loops is false?",
+     "c": [
+      "break leaves a loop at once.",
+      "continue skips to the next turn of the loop.",
+      "Indentation shows which statements are inside a block.",
+      "Indentation does not matter in Python."
+     ],
+     "a": 3,
+     "e": "That statement is false. Indentation defines blocks in Python."
+    },
+    {
+     "q": "Which sentence about loops is correct?",
+     "c": [
+      "range(5) gives 0, 1, 2, 3 and 4.",
+      "Indentation does not matter in Python.",
+      "continue ends the loop.",
+      "A for loop cannot be nested inside another loop."
+     ],
+     "a": 0,
+     "e": "range(5) gives 0, 1, 2, 3 and 4."
+    },
+    {
+     "q": "<span class='code'>for i in range(3, 7):<br>    print(i)</span>How many numbers are printed?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "From 3 to 6 inclusive is 6 − 3 + 1 = 4 values."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>while x &lt; 20:<br>    print(x)<br>    x = x * 3</span>How many numbers are printed?",
+     "c": [
+      "1",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "x takes the values 3, 9; the next value is 27, which is not less than 20, so the loop stops after 2 prints."
+    },
+    {
+     "q": "Which sentence about loops is NOT correct?",
+     "c": [
+      "A for loop cannot be nested inside another loop.",
+      "The else of a for loop runs when the loop ends without break.",
+      "break leaves a loop at once.",
+      "range(5) gives 0, 1, 2, 3 and 4."
+     ],
+     "a": 0,
+     "e": "That statement is false. Loops can be nested."
+    },
+    {
+     "q": "Which statement about loops is false?",
+     "c": [
+      "break leaves a loop at once.",
+      "elif can be used without if.",
+      "Indentation shows which statements are inside a block.",
+      "A while loop may not run at all."
+     ],
+     "a": 1,
+     "e": "That statement is false. elif must follow an if."
+    },
+    {
+     "q": "Which sentence about loops is NOT correct?",
+     "c": [
+      "Indentation shows which statements are inside a block.",
+      "elif can be used without if.",
+      "break leaves a loop at once.",
+      "continue skips to the next turn of the loop."
+     ],
+     "a": 1,
+     "e": "That statement is false. elif must follow an if."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 5):<br>    for j in range(1, 6):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "24",
+      "5",
+      "9",
+      "20"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 5 times for each of the 4 outer loops: 4 × 5 = 20."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 6):<br>    for j in range(1, 6):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "5",
+      "30",
+      "25"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 5 times for each of the 5 outer loops: 5 × 5 = 25."
+    },
+    {
+     "q": "<span class='code'>for i in range(3, 9):<br>    print(i)</span>How many numbers are printed?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 1,
+     "e": "From 3 to 8 inclusive is 8 − 3 + 1 = 6 values."
+    },
+    {
+     "q": "Which sentence about loops is correct?",
+     "c": [
+      "range(1, 5) includes 5.",
+      "elif can be used without if.",
+      "continue skips to the next turn of the loop.",
+      "A for loop cannot be nested inside another loop."
+     ],
+     "a": 2,
+     "e": "continue skips to the next turn of the loop."
+    },
+    {
+     "q": "Which sentence about loops is correct?",
+     "c": [
+      "A for loop cannot be nested inside another loop.",
+      "break leaves a loop at once.",
+      "Indentation does not matter in Python.",
+      "range(1, 5) includes 5."
+     ],
+     "a": 1,
+     "e": "break leaves a loop at once."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>x = 2<br>steps = 0<br>while x &lt; 43:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>steps = 0<br>while x &lt; 116:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 6."
+    },
+    {
+     "q": "<span class='code'>mark = 40<br>if mark &gt;= 45:<br>    print(\"hot\")<br>elif mark &gt;= 40:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "40",
+      "hot",
+      "cold",
+      "warm"
+     ],
+     "a": 3,
+     "e": "mark is 40. Check the conditions from the top: 40 &gt;= 45 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 10, 2):<br>  print(i, end=' ')</span>How many numbers are printed?",
+     "c": [
+      "4",
+      "6",
+      "9",
+      "5"
+     ],
+     "a": 3,
+     "e": "range(1, 10, 2) gives 1, 3, 5, 7, 9: 5 numbers. The stop value is never included."
+    },
+    {
+     "q": "<span class='code'>age = 57<br>if age &gt; 65:<br>    print(\"fast\")<br>elif age &gt; 60:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "slow",
+      "57",
+      "OK"
+     ],
+     "a": 1,
+     "e": "age is 57. Check the conditions from the top: 57 &gt; 65 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "The loop counts the factors of 15: 1, 3, 5, 15."
+    },
+    {
+     "q": "<span class='code'>n = 20<br>c = 0<br>for i in range(1, n + 1):<br>  if n % i == 0:<br>    c = c + 1<br>print(c)</span>What is the output of this Python code?",
+     "c": [
+      "10",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "The loop counts the factors of 20: 1, 2, 4, 5, 10, 20."
+    },
+    {
+     "q": "<span class='code'>speed = 80<br>if speed &gt;= 80:<br>    print(\"high\")<br>elif speed &gt;= 65:<br>    print(\"medium\")<br>else:<br>    print(\"low\")</span>What is printed when this code runs?",
+     "c": [
+      "80",
+      "high",
+      "medium",
+      "low"
+     ],
+     "a": 1,
+     "e": "speed is 80. Check the conditions from the top: 80 &gt;= 80 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>temp = 10<br>if temp &gt; 55:<br>    print(\"gold\")<br>elif temp &gt; 10:<br>    print(\"silver\")<br>else:<br>    print(\"bronze\")</span>What is printed when this code runs?",
+     "c": [
+      "bronze",
+      "10",
+      "silver",
+      "gold"
+     ],
+     "a": 0,
+     "e": "temp is 10. Check the conditions from the top: 10 &gt; 55 is false, so the first true branch prints “bronze”."
+    },
+    {
+     "q": "<span class='code'>n = 10<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 50<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>n = 75<br>while n &gt; 0:<br>    n = n - 3<br>print(n)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 0."
+    },
+    {
+     "q": "<span class='code'>n = 68396<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "33",
+      "32",
+      "69,386"
+     ],
+     "a": 2,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 32."
+    },
+    {
+     "q": "<span class='code'>temp = 25<br>if temp &gt;= 30:<br>    print(\"fast\")<br>elif temp &gt;= 10:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "25",
+      "fast",
+      "OK"
+     ],
+     "a": 3,
+     "e": "temp is 25. Check the conditions from the top: 25 &gt;= 30 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>n = 81152<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "25,118",
+      "18",
+      "17",
+      "5"
+     ],
+     "a": 2,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 17."
+    },
+    {
+     "q": "<span class='code'>f = 1<br>for i in range(1, 8):<br>  f = f * i<br>print(f)</span>What is the output of this Python code?",
+     "c": [
+      "40,320",
+      "28",
+      "720",
+      "5,040"
+     ],
+     "a": 3,
+     "e": "The loop multiplies 1 × 2 × … × 7 = 5040 (the factorial of 7)."
+    },
+    {
+     "q": "<span class='code'>n = 23745<br>s = 0<br>while n &gt; 0:<br>  s = s + n % 10<br>  n = n // 10<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "21",
+      "54,732",
+      "22",
+      "5"
+     ],
+     "a": 0,
+     "e": "n % 10 takes the last digit and n // 10 removes it, so the loop adds the digits: 21."
+    },
+    {
+     "q": "<span class='code'>age = 48<br>if age &gt; 80:<br>    print(\"fast\")<br>elif age &gt; 15:<br>    print(\"OK\")<br>else:<br>    print(\"slow\")</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "48",
+      "OK",
+      "fast"
+     ],
+     "a": 2,
+     "e": "age is 48. Check the conditions from the top: 48 &gt; 80 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>n = 53<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>score = 40<br>if score &gt;= 40:<br>    print(\"hot\")<br>elif score &gt;= 25:<br>    print(\"warm\")<br>else:<br>    print(\"cold\")</span>What is printed when this code runs?",
+     "c": [
+      "cold",
+      "40",
+      "warm",
+      "hot"
+     ],
+     "a": 3,
+     "e": "score is 40. Check the conditions from the top: 40 &gt;= 40 is true, so the first true branch prints “hot”."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-11"
+}

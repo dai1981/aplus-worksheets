@@ -1,0 +1,1157 @@
+{
+ "slug": "relational-databases",
+ "title": "Relational databases and keys",
+ "seo_title": "Class 12 Computer Science: Relational databases and keys Worksheet with Answers (CBSE)",
+ "short_title": "Relational databases",
+ "domain": "Database Management",
+ "standard_code": "Class 12, Unit III: Database Management",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Database concepts and the relational data model: relation, attribute, tuple, domain, degree, cardinality and keys (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on relational databases: relations, attributes, tuples and domains, degree and cardinality, and candidate, primary, alternate and foreign keys. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Degree = columns, cardinality = rows",
+ "key_sub": "A primary key is unique and not NULL; a foreign key refers to the primary key of another table.",
+ "body_html": "<h2>How to think about it</h2><p>In the <b>relational model</b> data is kept in <b>relations</b> (tables). A column is an <b>attribute</b> and a row a <b>tuple</b>; the allowed values of an attribute form its <b>domain</b>. <b>Degree</b> is the number of attributes and <b>cardinality</b> the number of tuples. <b>Candidate keys</b> could identify each tuple; the chosen one is the <b>primary key</b>, the rest are <b>alternate keys</b>. A <b>foreign key</b> links to the primary key of another table.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>A table has 5 columns and 12 rows. What are its degree and cardinality?</p><p class='sn-ex-s'>Degree counts columns.</p><p class='sn-ex-s'>Cardinality counts rows.</p><p class='sn-ex-a'>Answer: Degree 5, cardinality 12</p></div><h2>Common mistakes</h2><ul><li>Swapping degree and cardinality.</li><li>Choosing a column with repeated values as the primary key.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use a DBMS instead of files?",
+   "a": "A DBMS reduces repeated data, keeps data consistent, controls who can see it and makes searching easy."
+  },
+  {
+   "q": "Can a primary key have more than one column?",
+   "a": "Yes. A key made of two or more columns is a composite key."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Degree and cardinality",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "8",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Table A has 8 rows and 3 columns. Table B has 5 rows and 2 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "5",
+      "40",
+      "13",
+      "6"
+     ],
+     "a": 1,
+     "e": "The Cartesian product pairs every row of A with every row of B: 8 × 5 = 40 rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "7",
+      "8",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "The cardinality is the number of tuples (rows): 7."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "3",
+      "5",
+      "9",
+      "4"
+     ],
+     "a": 3,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Table A has 5 rows and 3 columns. Table B has 6 rows and 5 columns. What is the <b>degree</b> of the Cartesian product A × B?",
+     "c": [
+      "8",
+      "11",
+      "30",
+      "15"
+     ],
+     "a": 0,
+     "e": "The columns of both tables are put side by side: 3 + 5 = 8 columns."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "3",
+      "5",
+      "8",
+      "4"
+     ],
+     "a": 3,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "6",
+      "4",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "The cardinality is the number of tuples (rows): 7."
+    },
+    {
+     "q": "Table A has 8 rows and 5 columns. Table B has 5 rows and 4 columns. What is the <b>degree</b> of the Cartesian product A × B?",
+     "c": [
+      "40",
+      "9",
+      "20",
+      "13"
+     ],
+     "a": 1,
+     "e": "The columns of both tables are put side by side: 5 + 4 = 9 columns."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "The cardinality is the number of tuples (rows): 7."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "8",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "Table A has 3 rows and 2 columns. Table B has 3 rows and 3 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "10",
+      "6",
+      "9",
+      "5"
+     ],
+     "a": 2,
+     "e": "The Cartesian product pairs every row of A with every row of B: 3 × 3 = 9 rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "4",
+      "8",
+      "3"
+     ],
+     "a": 1,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "8",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "The degree is the number of attributes (columns): 4."
+    }
+   ]
+  },
+  {
+   "title": "Key terms",
+   "items": [
+    {
+     "q": "Which term matches: software that creates and manages databases, such as MySQL?",
+     "c": [
+      "relation",
+      "DBMS",
+      "cardinality",
+      "primary key"
+     ],
+     "a": 1,
+     "e": "DBMS: software that creates and manages databases, such as MySQL."
+    },
+    {
+     "q": "Which term matches: the number of tuples in a relation?",
+     "c": [
+      "alternate key",
+      "foreign key",
+      "attribute",
+      "cardinality"
+     ],
+     "a": 3,
+     "e": "Cardinality: the number of tuples in a relation."
+    },
+    {
+     "q": "What does candidate key mean?",
+     "c": [
+      "any attribute that could be the primary key",
+      "the number of tuples in a relation",
+      "software that creates and manages databases, such as MySQL",
+      "the number of attributes in a relation"
+     ],
+     "a": 0,
+     "e": "Candidate key: any attribute that could be the primary key."
+    },
+    {
+     "q": "What does foreign key mean?",
+     "c": [
+      "the number of attributes in a relation",
+      "a candidate key that was not chosen as the primary key",
+      "an attribute that refers to the primary key of another relation",
+      "a row of a relation"
+     ],
+     "a": 2,
+     "e": "Foreign key: an attribute that refers to the primary key of another relation."
+    },
+    {
+     "q": "Which term matches: a row of a relation?",
+     "c": [
+      "tuple",
+      "cardinality",
+      "attribute",
+      "domain"
+     ],
+     "a": 0,
+     "e": "Tuple: a row of a relation."
+    },
+    {
+     "q": "What does primary key mean?",
+     "c": [
+      "a table in a relational database",
+      "a column of a relation",
+      "the number of attributes in a relation",
+      "an attribute that uniquely identifies each tuple"
+     ],
+     "a": 3,
+     "e": "Primary key: an attribute that uniquely identifies each tuple."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "cardinality – the number of tuples in a relation",
+      "primary key – an attribute that uniquely identifies each tuple",
+      "domain – the set of allowed values for an attribute",
+      "tuple – an attribute that uniquely identifies each tuple"
+     ],
+     "a": 3,
+     "e": "Tuple: a row of a relation."
+    },
+    {
+     "q": "What does attribute mean?",
+     "c": [
+      "an attribute that refers to the primary key of another relation",
+      "a column of a relation",
+      "software that creates and manages databases, such as MySQL",
+      "an attribute that uniquely identifies each tuple"
+     ],
+     "a": 1,
+     "e": "Attribute: a column of a relation."
+    },
+    {
+     "q": "What does alternate key mean?",
+     "c": [
+      "an attribute that refers to the primary key of another relation",
+      "a candidate key that was not chosen as the primary key",
+      "the number of attributes in a relation",
+      "the number of tuples in a relation"
+     ],
+     "a": 1,
+     "e": "Alternate key: a candidate key that was not chosen as the primary key."
+    },
+    {
+     "q": "Which term matches: a table in a relational database?",
+     "c": [
+      "alternate key",
+      "primary key",
+      "foreign key",
+      "relation"
+     ],
+     "a": 3,
+     "e": "Relation: a table in a relational database."
+    },
+    {
+     "q": "Which term matches: the number of attributes in a relation?",
+     "c": [
+      "cardinality",
+      "degree",
+      "DBMS",
+      "relation"
+     ],
+     "a": 1,
+     "e": "Degree: the number of attributes in a relation."
+    },
+    {
+     "q": "What does DBMS mean?",
+     "c": [
+      "the set of allowed values for an attribute",
+      "a row of a relation",
+      "software that creates and manages databases, such as MySQL",
+      "any attribute that could be the primary key"
+     ],
+     "a": 2,
+     "e": "DBMS: software that creates and manages databases, such as MySQL."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "primary key – an attribute that uniquely identifies each tuple",
+      "alternate key – the set of allowed values for an attribute",
+      "degree – software that creates and manages databases, such as MySQL",
+      "foreign key – a table in a relational database"
+     ],
+     "a": 0,
+     "e": "Primary key: an attribute that uniquely identifies each tuple."
+    },
+    {
+     "q": "Which term matches: any attribute that could be the primary key?",
+     "c": [
+      "alternate key",
+      "domain",
+      "candidate key",
+      "cardinality"
+     ],
+     "a": 2,
+     "e": "Candidate key: any attribute that could be the primary key."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "attribute – a column of a relation",
+      "candidate key – any attribute that could be the primary key",
+      "primary key – an attribute that uniquely identifies each tuple",
+      "cardinality – a row of a relation"
+     ],
+     "a": 3,
+     "e": "Cardinality: the number of tuples in a relation."
+    },
+    {
+     "q": "Which term matches: a candidate key that was not chosen as the primary key?",
+     "c": [
+      "relation",
+      "DBMS",
+      "alternate key",
+      "foreign key"
+     ],
+     "a": 2,
+     "e": "Alternate key: a candidate key that was not chosen as the primary key."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "alternate key – the number of attributes in a relation",
+      "primary key – an attribute that uniquely identifies each tuple",
+      "tuple – a row of a relation",
+      "relation – a table in a relational database"
+     ],
+     "a": 0,
+     "e": "Alternate key: a candidate key that was not chosen as the primary key."
+    },
+    {
+     "q": "What does degree mean?",
+     "c": [
+      "the number of attributes in a relation",
+      "software that creates and manages databases, such as MySQL",
+      "an attribute that uniquely identifies each tuple",
+      "any attribute that could be the primary key"
+     ],
+     "a": 0,
+     "e": "Degree: the number of attributes in a relation."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "foreign key – an attribute that refers to the primary key of another relation",
+      "domain – the set of allowed values for an attribute",
+      "primary key – the number of tuples in a relation",
+      "degree – the number of attributes in a relation"
+     ],
+     "a": 2,
+     "e": "Primary key: an attribute that uniquely identifies each tuple."
+    },
+    {
+     "q": "What does tuple mean?",
+     "c": [
+      "a column of a relation",
+      "a row of a relation",
+      "software that creates and manages databases, such as MySQL",
+      "the number of attributes in a relation"
+     ],
+     "a": 1,
+     "e": "Tuple: a row of a relation."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about relational databases is NOT correct?",
+     "c": [
+      "MySQL is a relational DBMS.",
+      "A table can have only one primary key.",
+      "Degree is the number of columns.",
+      "A primary key may be NULL."
+     ],
+     "a": 3,
+     "e": "That statement is false. It must always have a value."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "A table can have several primary keys.",
+      "A table can have only one primary key.",
+      "Cardinality is the number of columns.",
+      "A foreign key must be unique."
+     ],
+     "a": 1,
+     "e": "A table can have only one primary key."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "An alternate key is the same as a foreign key.",
+      "A primary key cannot be NULL.",
+      "A primary key may be NULL.",
+      "A foreign key must be unique."
+     ],
+     "a": 1,
+     "e": "A primary key cannot be NULL."
+    },
+    {
+     "q": "Which sentence about relational databases is correct?",
+     "c": [
+      "A primary key may be NULL.",
+      "An alternate key is the same as a foreign key.",
+      "Cardinality is the number of columns.",
+      "MySQL is a relational DBMS."
+     ],
+     "a": 3,
+     "e": "MySQL is a relational DBMS."
+    },
+    {
+     "q": "Which statement about relational databases is false?",
+     "c": [
+      "A foreign key links two tables.",
+      "A primary key cannot have duplicate values.",
+      "A table can have several primary keys.",
+      "A table can have only one primary key."
+     ],
+     "a": 2,
+     "e": "That statement is false. It has one primary key, which may be made of several columns."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "Degree is the number of columns.",
+      "A foreign key must be unique.",
+      "Cardinality is the number of columns.",
+      "A primary key may be NULL."
+     ],
+     "a": 0,
+     "e": "Degree is the number of columns."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "Cardinality is the number of columns.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key cannot have duplicate values.",
+      "A primary key may be NULL."
+     ],
+     "a": 2,
+     "e": "A primary key cannot have duplicate values."
+    },
+    {
+     "q": "Which statement about relational databases is false?",
+     "c": [
+      "Degree is the number of columns.",
+      "A primary key cannot be NULL.",
+      "Cardinality is the number of columns.",
+      "A table can have only one primary key."
+     ],
+     "a": 2,
+     "e": "That statement is false. Cardinality is the number of rows; degree is columns."
+    },
+    {
+     "q": "Which statement about relational databases is false?",
+     "c": [
+      "A primary key may be NULL.",
+      "MySQL is a relational DBMS.",
+      "A primary key cannot have duplicate values.",
+      "A foreign key links two tables."
+     ],
+     "a": 0,
+     "e": "That statement is false. It must always have a value."
+    },
+    {
+     "q": "Which statement about relational databases is false?",
+     "c": [
+      "A foreign key links two tables.",
+      "MySQL is a relational DBMS.",
+      "A primary key cannot have duplicate values.",
+      "A foreign key must be unique."
+     ],
+     "a": 3,
+     "e": "That statement is false. A foreign key can repeat."
+    },
+    {
+     "q": "Which sentence about relational databases is NOT correct?",
+     "c": [
+      "A primary key cannot have duplicate values.",
+      "MySQL is a relational DBMS.",
+      "A table can have only one primary key.",
+      "A table can have several primary keys."
+     ],
+     "a": 3,
+     "e": "That statement is false. It has one primary key, which may be made of several columns."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "A foreign key links two tables.",
+      "A primary key may be NULL.",
+      "An alternate key is the same as a foreign key.",
+      "Cardinality is the number of columns."
+     ],
+     "a": 0,
+     "e": "A foreign key links two tables."
+    },
+    {
+     "q": "Which sentence about relational databases is correct?",
+     "c": [
+      "Cardinality is the number of columns.",
+      "A foreign key links two tables.",
+      "A primary key may be NULL.",
+      "An alternate key is the same as a foreign key."
+     ],
+     "a": 1,
+     "e": "A foreign key links two tables."
+    },
+    {
+     "q": "Which sentence about relational databases is correct?",
+     "c": [
+      "A primary key cannot have duplicate values.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key may be NULL.",
+      "A table can have several primary keys."
+     ],
+     "a": 0,
+     "e": "A primary key cannot have duplicate values."
+    },
+    {
+     "q": "Which sentence about relational databases is NOT correct?",
+     "c": [
+      "A primary key cannot have duplicate values.",
+      "A primary key cannot be NULL.",
+      "Cardinality is the number of columns.",
+      "Degree is the number of columns."
+     ],
+     "a": 2,
+     "e": "That statement is false. Cardinality is the number of rows; degree is columns."
+    },
+    {
+     "q": "Which sentence about relational databases is correct?",
+     "c": [
+      "A table can have several primary keys.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key may be NULL.",
+      "A primary key cannot be NULL."
+     ],
+     "a": 3,
+     "e": "A primary key cannot be NULL."
+    },
+    {
+     "q": "Which sentence about relational databases is NOT correct?",
+     "c": [
+      "MySQL is a relational DBMS.",
+      "An alternate key is the same as a foreign key.",
+      "A foreign key links two tables.",
+      "A primary key cannot have duplicate values."
+     ],
+     "a": 1,
+     "e": "That statement is false. An alternate key is an unchosen candidate key."
+    },
+    {
+     "q": "Which statement about relational databases is false?",
+     "c": [
+      "MySQL is a relational DBMS.",
+      "An alternate key is the same as a foreign key.",
+      "A table can have only one primary key.",
+      "Degree is the number of columns."
+     ],
+     "a": 1,
+     "e": "That statement is false. An alternate key is an unchosen candidate key."
+    },
+    {
+     "q": "Which sentence about relational databases is correct?",
+     "c": [
+      "Degree is the number of columns.",
+      "An alternate key is the same as a foreign key.",
+      "A foreign key must be unique.",
+      "A primary key may be NULL."
+     ],
+     "a": 0,
+     "e": "Degree is the number of columns."
+    },
+    {
+     "q": "Which statement about relational databases is true?",
+     "c": [
+      "An alternate key is the same as a foreign key.",
+      "A foreign key must be unique.",
+      "MySQL is a relational DBMS.",
+      "A primary key may be NULL."
+     ],
+     "a": 2,
+     "e": "MySQL is a relational DBMS."
+    }
+   ]
+  },
+  {
+   "title": "Keys",
+   "items": [
+    {
+     "q": "Which statement about keys is true?",
+     "c": [
+      "A primary key may be NULL.",
+      "A table can have several primary keys.",
+      "A foreign key links two tables.",
+      "Cardinality is the number of columns."
+     ],
+     "a": 2,
+     "e": "A foreign key links two tables."
+    },
+    {
+     "q": "Which statement describes cardinality?",
+     "c": [
+      "the number of tuples in a relation",
+      "a column of a relation",
+      "an attribute that refers to the primary key of another relation",
+      "a row of a relation"
+     ],
+     "a": 0,
+     "e": "Cardinality: the number of tuples in a relation."
+    },
+    {
+     "q": "Which sentence about keys is NOT correct?",
+     "c": [
+      "A primary key cannot have duplicate values.",
+      "Cardinality is the number of columns.",
+      "A foreign key links two tables.",
+      "MySQL is a relational DBMS."
+     ],
+     "a": 1,
+     "e": "That statement is false. Cardinality is the number of rows; degree is columns."
+    },
+    {
+     "q": "Which sentence about keys is correct?",
+     "c": [
+      "A primary key cannot have duplicate values.",
+      "A foreign key must be unique.",
+      "A table can have several primary keys.",
+      "A primary key may be NULL."
+     ],
+     "a": 0,
+     "e": "A primary key cannot have duplicate values."
+    },
+    {
+     "q": "Which statement about keys is false?",
+     "c": [
+      "A primary key cannot be NULL.",
+      "Degree is the number of columns.",
+      "MySQL is a relational DBMS.",
+      "A table can have several primary keys."
+     ],
+     "a": 3,
+     "e": "That statement is false. It has one primary key, which may be made of several columns."
+    },
+    {
+     "q": "Which sentence about keys is correct?",
+     "c": [
+      "A foreign key must be unique.",
+      "A table can have several primary keys.",
+      "Degree is the number of columns.",
+      "A primary key may be NULL."
+     ],
+     "a": 2,
+     "e": "Degree is the number of columns."
+    },
+    {
+     "q": "Which statement describes degree?",
+     "c": [
+      "the number of attributes in a relation",
+      "the number of tuples in a relation",
+      "an attribute that uniquely identifies each tuple",
+      "any attribute that could be the primary key"
+     ],
+     "a": 0,
+     "e": "Degree: the number of attributes in a relation."
+    },
+    {
+     "q": "Which statement describes alternate key?",
+     "c": [
+      "the set of allowed values for an attribute",
+      "a table in a relational database",
+      "the number of tuples in a relation",
+      "a candidate key that was not chosen as the primary key"
+     ],
+     "a": 3,
+     "e": "Alternate key: a candidate key that was not chosen as the primary key."
+    },
+    {
+     "q": "Which statement describes attribute?",
+     "c": [
+      "any attribute that could be the primary key",
+      "a column of a relation",
+      "an attribute that refers to the primary key of another relation",
+      "a row of a relation"
+     ],
+     "a": 1,
+     "e": "Attribute: a column of a relation."
+    },
+    {
+     "q": "Which statement about keys is true?",
+     "c": [
+      "A primary key may be NULL.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key cannot be NULL.",
+      "A table can have several primary keys."
+     ],
+     "a": 2,
+     "e": "A primary key cannot be NULL."
+    },
+    {
+     "q": "Which sentence about keys is NOT correct?",
+     "c": [
+      "A table can have only one primary key.",
+      "A primary key cannot have duplicate values.",
+      "MySQL is a relational DBMS.",
+      "A primary key may be NULL."
+     ],
+     "a": 3,
+     "e": "That statement is false. It must always have a value."
+    },
+    {
+     "q": "Which statement about keys is false?",
+     "c": [
+      "A table can have only one primary key.",
+      "Degree is the number of columns.",
+      "Cardinality is the number of columns.",
+      "A foreign key links two tables."
+     ],
+     "a": 2,
+     "e": "That statement is false. Cardinality is the number of rows; degree is columns."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "degree – the number of attributes in a relation",
+      "cardinality – the number of tuples in a relation",
+      "alternate key – a candidate key that was not chosen as the primary key",
+      "attribute – an attribute that uniquely identifies each tuple"
+     ],
+     "a": 3,
+     "e": "Attribute: a column of a relation."
+    },
+    {
+     "q": "Which sentence about keys is correct?",
+     "c": [
+      "A table can have several primary keys.",
+      "A primary key cannot be NULL.",
+      "A foreign key must be unique.",
+      "Cardinality is the number of columns."
+     ],
+     "a": 1,
+     "e": "A primary key cannot be NULL."
+    },
+    {
+     "q": "Which statement describes DBMS?",
+     "c": [
+      "software that creates and manages databases, such as MySQL",
+      "an attribute that uniquely identifies each tuple",
+      "a candidate key that was not chosen as the primary key",
+      "the set of allowed values for an attribute"
+     ],
+     "a": 0,
+     "e": "DBMS: software that creates and manages databases, such as MySQL."
+    },
+    {
+     "q": "Which statement about keys is false?",
+     "c": [
+      "MySQL is a relational DBMS.",
+      "A primary key cannot have duplicate values.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key cannot be NULL."
+     ],
+     "a": 2,
+     "e": "That statement is false. An alternate key is an unchosen candidate key."
+    },
+    {
+     "q": "Which statement describes primary key?",
+     "c": [
+      "any attribute that could be the primary key",
+      "an attribute that uniquely identifies each tuple",
+      "software that creates and manages databases, such as MySQL",
+      "a column of a relation"
+     ],
+     "a": 1,
+     "e": "Primary key: an attribute that uniquely identifies each tuple."
+    },
+    {
+     "q": "Which statement describes relation?",
+     "c": [
+      "an attribute that refers to the primary key of another relation",
+      "a table in a relational database",
+      "a column of a relation",
+      "any attribute that could be the primary key"
+     ],
+     "a": 1,
+     "e": "Relation: a table in a relational database."
+    },
+    {
+     "q": "Which statement describes domain?",
+     "c": [
+      "the set of allowed values for an attribute",
+      "a column of a relation",
+      "a candidate key that was not chosen as the primary key",
+      "software that creates and manages databases, such as MySQL"
+     ],
+     "a": 0,
+     "e": "Domain: the set of allowed values for an attribute."
+    },
+    {
+     "q": "Which statement about keys is false?",
+     "c": [
+      "A table can have only one primary key.",
+      "Degree is the number of columns.",
+      "A foreign key links two tables.",
+      "A foreign key must be unique."
+     ],
+     "a": 3,
+     "e": "That statement is false. A foreign key can repeat."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What is the <b>degree</b> of the relation STUDENT?",
+     "c": [
+      "8",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The degree is the number of attributes (columns): 4."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "4",
+      "16",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "The cardinality is the number of tuples (rows): 4."
+    },
+    {
+     "q": "Which sentence about tables is correct?",
+     "c": [
+      "A table can have several primary keys.",
+      "An alternate key is the same as a foreign key.",
+      "A table can have only one primary key.",
+      "Cardinality is the number of columns."
+     ],
+     "a": 2,
+     "e": "A table can have only one primary key."
+    },
+    {
+     "q": "What best describes tuple?",
+     "c": [
+      "the set of allowed values for an attribute",
+      "the number of attributes in a relation",
+      "a row of a relation",
+      "the number of tuples in a relation"
+     ],
+     "a": 2,
+     "e": "Tuple: a row of a relation."
+    },
+    {
+     "q": "Which statement about tables is true?",
+     "c": [
+      "Cardinality is the number of columns.",
+      "A primary key may be NULL.",
+      "Degree is the number of columns.",
+      "A foreign key must be unique."
+     ],
+     "a": 2,
+     "e": "Degree is the number of columns."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "tuple – a row of a relation",
+      "degree – the number of attributes in a relation",
+      "domain – the set of allowed values for an attribute",
+      "attribute – a candidate key that was not chosen as the primary key"
+     ],
+     "a": 3,
+     "e": "Attribute: a column of a relation."
+    },
+    {
+     "q": "What best describes domain?",
+     "c": [
+      "the set of allowed values for an attribute",
+      "a table in a relational database",
+      "an attribute that uniquely identifies each tuple",
+      "a row of a relation"
+     ],
+     "a": 0,
+     "e": "Domain: the set of allowed values for an attribute."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "4"
+     ],
+     "a": 1,
+     "e": "The cardinality is the number of tuples (rows): 8."
+    },
+    {
+     "q": "Which statement about tables is false?",
+     "c": [
+      "MySQL is a relational DBMS.",
+      "A table can have only one primary key.",
+      "A primary key cannot have duplicate values.",
+      "Cardinality is the number of columns."
+     ],
+     "a": 3,
+     "e": "That statement is false. Cardinality is the number of rows; degree is columns."
+    },
+    {
+     "q": "What best describes candidate key?",
+     "c": [
+      "the number of attributes in a relation",
+      "any attribute that could be the primary key",
+      "the number of tuples in a relation",
+      "a column of a relation"
+     ],
+     "a": 1,
+     "e": "Candidate key: any attribute that could be the primary key."
+    },
+    {
+     "q": "Table A has 3 rows and 3 columns. Table B has 3 rows and 5 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "8",
+      "15",
+      "6",
+      "9"
+     ],
+     "a": 3,
+     "e": "The Cartesian product pairs every row of A with every row of B: 3 × 3 = 9 rows."
+    },
+    {
+     "q": "Which sentence about tables is correct?",
+     "c": [
+      "Cardinality is the number of columns.",
+      "An alternate key is the same as a foreign key.",
+      "A primary key cannot be NULL.",
+      "A foreign key must be unique."
+     ],
+     "a": 2,
+     "e": "A primary key cannot be NULL."
+    },
+    {
+     "q": "Which sentence about tables is NOT correct?",
+     "c": [
+      "A foreign key must be unique.",
+      "Degree is the number of columns.",
+      "A primary key cannot be NULL.",
+      "A foreign key links two tables."
+     ],
+     "a": 0,
+     "e": "That statement is false. A foreign key can repeat."
+    },
+    {
+     "q": "What best describes attribute?",
+     "c": [
+      "any attribute that could be the primary key",
+      "an attribute that refers to the primary key of another relation",
+      "the number of attributes in a relation",
+      "a column of a relation"
+     ],
+     "a": 3,
+     "e": "Attribute: a column of a relation."
+    },
+    {
+     "q": "Which statement about tables is true?",
+     "c": [
+      "Cardinality is the number of columns.",
+      "A table can have only one primary key.",
+      "A foreign key must be unique.",
+      "An alternate key is the same as a foreign key."
+     ],
+     "a": 1,
+     "e": "A table can have only one primary key."
+    },
+    {
+     "q": "Table A has 6 rows and 5 columns. Table B has 4 rows and 2 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "25",
+      "24",
+      "10",
+      "7"
+     ],
+     "a": 1,
+     "e": "The Cartesian product pairs every row of A with every row of B: 6 × 4 = 24 rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What is the <b>cardinality</b> of the relation STUDENT?",
+     "c": [
+      "5",
+      "20",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "The cardinality is the number of tuples (rows): 5."
+    },
+    {
+     "q": "Table A has 7 rows and 2 columns. Table B has 5 rows and 5 columns. What is the <b>cardinality</b> of the Cartesian product A × B?",
+     "c": [
+      "7",
+      "12",
+      "10",
+      "35"
+     ],
+     "a": 3,
+     "e": "The Cartesian product pairs every row of A with every row of B: 7 × 5 = 35 rows."
+    },
+    {
+     "q": "Table A has 8 rows and 3 columns. Table B has 3 rows and 3 columns. What is the <b>degree</b> of the Cartesian product A × B?",
+     "c": [
+      "11",
+      "6",
+      "9",
+      "24"
+     ],
+     "a": 1,
+     "e": "The columns of both tables are put side by side: 3 + 3 = 6 columns."
+    },
+    {
+     "q": "What best describes degree?",
+     "c": [
+      "the number of attributes in a relation",
+      "a row of a relation",
+      "an attribute that uniquely identifies each tuple",
+      "a column of a relation"
+     ],
+     "a": 0,
+     "e": "Degree: the number of attributes in a relation."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

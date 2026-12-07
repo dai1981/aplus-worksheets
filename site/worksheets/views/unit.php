@@ -370,9 +370,9 @@ $__cn = isset($__cc[$country['code']]) ? ($__cc[$country['code']] === 'ca' ? 'Ca
 $__rcc = isset($__cc[$country['code']]) ? $__cc[$country['code']] : ($country['code'] === 'uk' ? 'gb' : $country['code']);
 // ranking button: countries compared in this unit's field (fractions, ratios, …; inc/fields.php), or this unit when it is in no field
 require_once __DIR__ . '/../inc/fields.php';
-$__fd = unit_fields($country['code'], $subject['slug'], $seg[3]);
+$__fd = subject_group($subject['slug']) !== '' ? unit_fields($country['code'], $subject['slug'], $seg[3]) : array();
 $__rk = url('ranking/') . '?cc=' . rawurlencode($__rcc)
-      . ($__fd ? '&scope=cc&sub=' . ($subject['slug'] === 'science' ? 'science' : 'math') . '&fd=' . $__fd[0] : '')
+      . ($__fd ? '&scope=cc&sub=' . subject_group($subject['slug']) . '&fd=' . $__fd[0] : '')
       . ($country['lang'] === 'en' || $country['lang'] === 'en-CA' ? '' : '&lang=' . rawurlencode($country['lang']));
 echo '<script>window.WS_CC=' . json_encode($__cn, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';window.WS_RK=' . json_encode($__rk, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . ";</script>\n";
 site_footer($country['lang']);

@@ -1,0 +1,1157 @@
+{
+ "slug": "sql-queries",
+ "title": "SQL: DDL, DML and SELECT queries",
+ "seo_title": "Class 12 Computer Science: SQL: DDL, DML and SELECT queries Worksheet with Answers (CBSE)",
+ "short_title": "SQL queries",
+ "domain": "Database Management",
+ "standard_code": "Class 12, Unit III: Database Management",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Structured Query Language: data definition and data manipulation commands, SELECT with operators, ORDER BY and handling NULL values (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on SQL queries: CREATE, ALTER, DROP, INSERT, UPDATE and DELETE, and SELECT with WHERE, IN, BETWEEN, LIKE, IS NULL, DISTINCT and ORDER BY. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "BETWEEN includes both ends",
+ "key_sub": "LIKE 'A%' finds values starting with A; _ stands for exactly one character.",
+ "body_html": "<h2>How to think about it</h2><p><b>SQL</b> has <b>DDL</b> commands (CREATE, ALTER, DROP) that change the structure and <b>DML</b> commands (INSERT, UPDATE, DELETE, SELECT) that work with the data. <b>SELECT</b> picks columns, <b>WHERE</b> filters rows using =, &lt;, &gt;, AND, OR, NOT, <b>IN</b>, <b>BETWEEN</b>, <b>LIKE</b> and <b>IS NULL</b>. <b>DISTINCT</b> removes duplicates and <b>ORDER BY</b> sorts (ASC by default, DESC for descending).</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Which rows does WHERE Marks BETWEEN 70 AND 80 keep?</p><p class='sn-ex-s'>Both ends are included.</p><p class='sn-ex-a'>Answer: Marks from 70 to 80</p></div><h2>Common mistakes</h2><ul><li>Writing = NULL instead of IS NULL.</li><li>Using DROP when only some rows should be removed.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between DELETE and DROP?",
+   "a": "DELETE removes rows but keeps the table; DROP TABLE removes the table and all its data."
+  },
+  {
+   "q": "What do % and _ mean in LIKE?",
+   "a": "% stands for any number of characters, _ for exactly one."
+  }
+ ],
+ "sets": [
+  {
+   "title": "WHERE, IN, BETWEEN, LIKE",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'D%';</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "'D%' matches names that start with D; % stands for any number of characters. Matching: Diya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 70;</span>",
+     "c": [
+      "8",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Both conditions must be true. Matching: Aarav, Kabir, Saanvi, Vihaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XII' AND Marks &gt;= 80;</span>",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Rohan, Diya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'M%';</span>",
+     "c": [
+      "0",
+      "1",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "'M%' matches names that start with M; % stands for any number of characters. Matching: Meera."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Pune', 'Delhi');</span>",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "IN matches any value in the list. Matching: Aarav, Diya, Vihaan, Saanvi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Delhi');</span>",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "IN matches any value in the list. Matching: Saanvi, Rohan, Ananya, Meera, Aarav, Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Pune');</span>",
+     "c": [
+      "2",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "IN matches any value in the list. Matching: Ishaan, Kabir, Tara, Diya, Ananya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Pune', 'Chennai');</span>",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "IN matches any value in the list. Matching: Kabir, Vihaan, Tara, Diya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Pune');</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "IN matches any value in the list. Matching: Ishaan, Tara, Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'R%';</span>",
+     "c": [
+      "0",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "'R%' matches names that start with R; % stands for any number of characters. Matching: Rohan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 60 AND 70;</span>",
+     "c": [
+      "1",
+      "7",
+      "2",
+      "0"
+     ],
+     "a": 0,
+     "e": "BETWEEN includes both ends, 60 and 70. Matching: Ishaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XII' AND Marks &gt;= 70;</span>",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "Both conditions must be true. Matching: Rohan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 60 AND 80;</span>",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "BETWEEN includes both ends, 60 and 80. Matching: Vihaan, Ishaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'S%';</span>",
+     "c": [
+      "2",
+      "5",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "'S%' matches names that start with S; % stands for any number of characters. Matching: Saanvi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'V%';</span>",
+     "c": [
+      "7",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "'V%' matches names that start with V; % stands for any number of characters. Matching: Vihaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'K%';</span>",
+     "c": [
+      "0",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "'K%' matches names that start with K; % stands for any number of characters. Matching: Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'K%';</span>",
+     "c": [
+      "5",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "'K%' matches names that start with K; % stands for any number of characters. Matching: Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Pune');</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "IN matches any value in the list. Matching: Ananya, Diya, Ishaan, Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%v';</span>",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "'%v' matches names that end with v. Matching: Aarav."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 70;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "5"
+     ],
+     "a": 1,
+     "e": "Both conditions must be true. Matching: Aarav, Kabir."
+    }
+   ]
+  },
+  {
+   "title": "Commands",
+   "items": [
+    {
+     "q": "Which command finds rows where a value is missing?",
+     "c": [
+      "UPDATE",
+      "IS NULL",
+      "DELETE",
+      "INSERT INTO"
+     ],
+     "a": 1,
+     "e": "IS NULL: finds rows where a value is missing."
+    },
+    {
+     "q": "What does SELECT do?",
+     "c": [
+      "changes values in existing rows",
+      "removes rows",
+      "changes the structure of a table, such as adding a column",
+      "fetches data from a table"
+     ],
+     "a": 3,
+     "e": "SELECT: fetches data from a table."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "DISTINCT – removes duplicate values from the result",
+      "DROP TABLE – removes a whole table and its data",
+      "DELETE – removes rows",
+      "INSERT INTO – removes a whole table and its data"
+     ],
+     "a": 3,
+     "e": "INSERT INTO: adds a new row."
+    },
+    {
+     "q": "What does ALTER TABLE do?",
+     "c": [
+      "makes a new table",
+      "changes the structure of a table, such as adding a column",
+      "shows the structure of a table",
+      "adds a new row"
+     ],
+     "a": 1,
+     "e": "ALTER TABLE: changes the structure of a table, such as adding a column."
+    },
+    {
+     "q": "Which command shows the structure of a table?",
+     "c": [
+      "SELECT",
+      "IS NULL",
+      "DESCRIBE",
+      "CREATE TABLE"
+     ],
+     "a": 2,
+     "e": "DESCRIBE: shows the structure of a table."
+    },
+    {
+     "q": "Which command makes a new table?",
+     "c": [
+      "DISTINCT",
+      "ORDER BY",
+      "CREATE TABLE",
+      "DELETE"
+     ],
+     "a": 2,
+     "e": "CREATE TABLE: makes a new table."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "DELETE – fetches data from a table",
+      "CREATE TABLE – makes a new table",
+      "DISTINCT – removes duplicate values from the result",
+      "INSERT INTO – adds a new row"
+     ],
+     "a": 0,
+     "e": "DELETE: removes rows."
+    },
+    {
+     "q": "Which command changes values in existing rows?",
+     "c": [
+      "UPDATE",
+      "DROP TABLE",
+      "DISTINCT",
+      "DESCRIBE"
+     ],
+     "a": 0,
+     "e": "UPDATE: changes values in existing rows."
+    },
+    {
+     "q": "What does IS NULL do?",
+     "c": [
+      "finds rows where a value is missing",
+      "sorts the result",
+      "changes values in existing rows",
+      "removes a whole table and its data"
+     ],
+     "a": 0,
+     "e": "IS NULL: finds rows where a value is missing."
+    },
+    {
+     "q": "Which command removes a whole table and its data?",
+     "c": [
+      "CREATE TABLE",
+      "DELETE",
+      "DROP TABLE",
+      "INSERT INTO"
+     ],
+     "a": 2,
+     "e": "DROP TABLE: removes a whole table and its data."
+    },
+    {
+     "q": "Which command changes the structure of a table, such as adding a column?",
+     "c": [
+      "ALTER TABLE",
+      "DESCRIBE",
+      "IS NULL",
+      "DELETE"
+     ],
+     "a": 0,
+     "e": "ALTER TABLE: changes the structure of a table, such as adding a column."
+    },
+    {
+     "q": "Which command sorts the result?",
+     "c": [
+      "UPDATE",
+      "ORDER BY",
+      "ALTER TABLE",
+      "DELETE"
+     ],
+     "a": 1,
+     "e": "ORDER BY: sorts the result."
+    },
+    {
+     "q": "What does DROP TABLE do?",
+     "c": [
+      "removes duplicate values from the result",
+      "shows the structure of a table",
+      "adds a new row",
+      "removes a whole table and its data"
+     ],
+     "a": 3,
+     "e": "DROP TABLE: removes a whole table and its data."
+    },
+    {
+     "q": "Which command fetches data from a table?",
+     "c": [
+      "CREATE TABLE",
+      "ALTER TABLE",
+      "SELECT",
+      "DESCRIBE"
+     ],
+     "a": 2,
+     "e": "SELECT: fetches data from a table."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "SELECT – fetches data from a table",
+      "UPDATE – removes rows",
+      "ALTER TABLE – changes the structure of a table, such as adding a column",
+      "CREATE TABLE – makes a new table"
+     ],
+     "a": 1,
+     "e": "UPDATE: changes values in existing rows."
+    },
+    {
+     "q": "Which command removes rows?",
+     "c": [
+      "DELETE",
+      "IS NULL",
+      "DESCRIBE",
+      "SELECT"
+     ],
+     "a": 0,
+     "e": "DELETE: removes rows."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "IS NULL – shows the structure of a table",
+      "DESCRIBE – removes duplicate values from the result",
+      "SELECT – changes the structure of a table, such as adding a column",
+      "ALTER TABLE – changes the structure of a table, such as adding a column"
+     ],
+     "a": 3,
+     "e": "ALTER TABLE: changes the structure of a table, such as adding a column."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "CREATE TABLE – makes a new table",
+      "INSERT INTO – makes a new table",
+      "DROP TABLE – removes a whole table and its data",
+      "ALTER TABLE – changes the structure of a table, such as adding a column"
+     ],
+     "a": 1,
+     "e": "INSERT INTO: adds a new row."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "DROP TABLE – removes a whole table and its data",
+      "DESCRIBE – shows the structure of a table",
+      "UPDATE – changes values in existing rows",
+      "SELECT – removes duplicate values from the result"
+     ],
+     "a": 3,
+     "e": "SELECT: fetches data from a table."
+    },
+    {
+     "q": "What does ORDER BY do?",
+     "c": [
+      "fetches data from a table",
+      "finds rows where a value is missing",
+      "sorts the result",
+      "changes values in existing rows"
+     ],
+     "a": 2,
+     "e": "ORDER BY: sorts the result."
+    }
+   ]
+  },
+  {
+   "title": "DDL or DML?",
+   "items": [
+    {
+     "q": "Which statement about SQL is true?",
+     "c": [
+      "= NULL finds missing values.",
+      "% in LIKE stands for any number of characters.",
+      "UPDATE adds a new row.",
+      "ORDER BY sorts in descending order by default."
+     ],
+     "a": 1,
+     "e": "% in LIKE stands for any number of characters."
+    },
+    {
+     "q": "Which of these is an example of DDL commands?",
+     "c": [
+      "DELETE",
+      "INSERT",
+      "CREATE DATABASE",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "CREATE DATABASE: DDL commands."
+    },
+    {
+     "q": "Which of these is an example of DML commands?",
+     "c": [
+      "DROP TABLE",
+      "ALTER TABLE",
+      "CREATE TABLE",
+      "INSERT"
+     ],
+     "a": 3,
+     "e": "INSERT: DML commands."
+    },
+    {
+     "q": "Which sentence about SQL is NOT correct?",
+     "c": [
+      "ORDER BY sorts in ascending order by default.",
+      "DELETE without WHERE removes every row.",
+      "BETWEEN includes both end values.",
+      "= NULL finds missing values."
+     ],
+     "a": 3,
+     "e": "That statement is false. Use IS NULL."
+    },
+    {
+     "q": "Which of these is NOT an example of DDL commands?",
+     "c": [
+      "CREATE TABLE",
+      "ALTER TABLE",
+      "DELETE",
+      "CREATE DATABASE"
+     ],
+     "a": 2,
+     "e": "DELETE: DML commands."
+    },
+    {
+     "q": "Which sentence about SQL is correct?",
+     "c": [
+      "ORDER BY sorts in ascending order by default.",
+      "DROP TABLE removes only the rows.",
+      "ORDER BY sorts in descending order by default.",
+      "UPDATE adds a new row."
+     ],
+     "a": 0,
+     "e": "ORDER BY sorts in ascending order by default."
+    },
+    {
+     "q": "Which sentence about SQL is NOT correct?",
+     "c": [
+      "ORDER BY sorts in ascending order by default.",
+      "_ in LIKE stands for exactly one character.",
+      "ORDER BY sorts in descending order by default.",
+      "% in LIKE stands for any number of characters."
+     ],
+     "a": 2,
+     "e": "That statement is false. The default is ascending (ASC)."
+    },
+    {
+     "q": "Which of these is NOT an example of DDL commands?",
+     "c": [
+      "SELECT",
+      "ALTER TABLE",
+      "CREATE TABLE",
+      "DROP TABLE"
+     ],
+     "a": 0,
+     "e": "SELECT: DML commands."
+    },
+    {
+     "q": "Which of these is an example of DML commands?",
+     "c": [
+      "ALTER TABLE",
+      "DROP TABLE",
+      "SELECT",
+      "CREATE DATABASE"
+     ],
+     "a": 2,
+     "e": "SELECT: DML commands."
+    },
+    {
+     "q": "Which statement about SQL is false?",
+     "c": [
+      "BETWEEN 10 AND 20 excludes 20.",
+      "_ in LIKE stands for exactly one character.",
+      "BETWEEN includes both end values.",
+      "% in LIKE stands for any number of characters."
+     ],
+     "a": 0,
+     "e": "That statement is false. Both ends are included."
+    },
+    {
+     "q": "Which of these is NOT an example of DML commands?",
+     "c": [
+      "DROP TABLE",
+      "UPDATE",
+      "SELECT",
+      "DELETE"
+     ],
+     "a": 0,
+     "e": "DROP TABLE: DDL commands."
+    },
+    {
+     "q": "Which sentence about SQL is correct?",
+     "c": [
+      "DROP TABLE removes only the rows.",
+      "% in LIKE stands for any number of characters.",
+      "= NULL finds missing values.",
+      "UPDATE adds a new row."
+     ],
+     "a": 1,
+     "e": "% in LIKE stands for any number of characters."
+    },
+    {
+     "q": "Which statement about SQL is true?",
+     "c": [
+      "DELETE without WHERE removes every row.",
+      "DROP TABLE removes only the rows.",
+      "= NULL finds missing values.",
+      "BETWEEN 10 AND 20 excludes 20."
+     ],
+     "a": 0,
+     "e": "DELETE without WHERE removes every row."
+    },
+    {
+     "q": "Which of these is NOT an example of DDL commands?",
+     "c": [
+      "CREATE DATABASE",
+      "CREATE TABLE",
+      "ALTER TABLE",
+      "INSERT"
+     ],
+     "a": 3,
+     "e": "INSERT: DML commands."
+    },
+    {
+     "q": "Which statement about SQL is false?",
+     "c": [
+      "% in LIKE stands for any number of characters.",
+      "_ in LIKE stands for exactly one character.",
+      "ORDER BY sorts in descending order by default.",
+      "BETWEEN includes both end values."
+     ],
+     "a": 2,
+     "e": "That statement is false. The default is ascending (ASC)."
+    },
+    {
+     "q": "Which sentence about SQL is correct?",
+     "c": [
+      "UPDATE adds a new row.",
+      "BETWEEN includes both end values.",
+      "BETWEEN 10 AND 20 excludes 20.",
+      "ORDER BY sorts in descending order by default."
+     ],
+     "a": 1,
+     "e": "BETWEEN includes both end values."
+    },
+    {
+     "q": "Which of these is an example of DML commands?",
+     "c": [
+      "CREATE DATABASE",
+      "DROP TABLE",
+      "CREATE TABLE",
+      "DELETE"
+     ],
+     "a": 3,
+     "e": "DELETE: DML commands."
+    },
+    {
+     "q": "Which statement about SQL is true?",
+     "c": [
+      "DROP TABLE removes only the rows.",
+      "BETWEEN includes both end values.",
+      "ORDER BY sorts in descending order by default.",
+      "= NULL finds missing values."
+     ],
+     "a": 1,
+     "e": "BETWEEN includes both end values."
+    },
+    {
+     "q": "Which statement about SQL is false?",
+     "c": [
+      "DELETE without WHERE removes every row.",
+      "NULL is checked with IS NULL, not = NULL.",
+      "_ in LIKE stands for exactly one character.",
+      "= NULL finds missing values."
+     ],
+     "a": 3,
+     "e": "That statement is false. Use IS NULL."
+    },
+    {
+     "q": "Which of these is NOT an example of DML commands?",
+     "c": [
+      "SELECT",
+      "CREATE TABLE",
+      "INSERT",
+      "UPDATE"
+     ],
+     "a": 1,
+     "e": "CREATE TABLE: DDL commands."
+    }
+   ]
+  },
+  {
+   "title": "Queries",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rosie, Rex."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 75;</span>",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Both conditions must be true. Matching: Aarav, Vihaan."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "The matching records are: Pip, Rex, Luna."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 75;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Kabir, Vihaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 80;</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "Both conditions must be true. Matching: Aarav."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "7"
+     ],
+     "a": 0,
+     "e": "The matching records are: Pip."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%v';</span>",
+     "c": [
+      "2",
+      "0",
+      "7",
+      "1"
+     ],
+     "a": 3,
+     "e": "'%v' matches names that end with v. Matching: Aarav."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "The matching records are: Tom."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Delhi', 'Pune');</span>",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "IN matches any value in the list. Matching: Ishaan, Tara, Saanvi, Vihaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'M%';</span>",
+     "c": [
+      "6",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "'M%' matches names that start with M; % stands for any number of characters. Matching: Meera."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%n';</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 1,
+     "e": "'%n' matches names that end with n. Matching: Vihaan, Rohan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%r';</span>",
+     "c": [
+      "0",
+      "7",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "'%r' matches names that end with r. Matching: Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 80;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "BETWEEN includes both ends, 70 and 80. Matching: Meera, Saanvi."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "4",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Bella, Daisy, Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "4",
+      "7",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Ollie, Leo, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "The matching records are: Daisy, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "The matching records are: Coco."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 90;</span>",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "7"
+     ],
+     "a": 0,
+     "e": "BETWEEN includes both ends, 70 and 90. Matching: Aarav, Vihaan, Saanvi, Meera."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "7",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Pip."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Luna, Pip."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about SQL commands is correct?",
+     "c": [
+      "% in LIKE stands for any number of characters.",
+      "UPDATE adds a new row.",
+      "ORDER BY sorts in descending order by default.",
+      "BETWEEN 10 AND 20 excludes 20."
+     ],
+     "a": 0,
+     "e": "% in LIKE stands for any number of characters."
+    },
+    {
+     "q": "Which statement about SQL commands is true?",
+     "c": [
+      "= NULL finds missing values.",
+      "ORDER BY sorts in descending order by default.",
+      "BETWEEN includes both end values.",
+      "UPDATE adds a new row."
+     ],
+     "a": 2,
+     "e": "BETWEEN includes both end values."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 80;</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "0"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Aarav."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%v';</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "'%v' matches names that end with v. Matching: Aarav."
+    },
+    {
+     "q": "Which sentence about SQL commands is NOT correct?",
+     "c": [
+      "DELETE without WHERE removes every row.",
+      "NULL is checked with IS NULL, not = NULL.",
+      "ORDER BY sorts in ascending order by default.",
+      "BETWEEN 10 AND 20 excludes 20."
+     ],
+     "a": 3,
+     "e": "That statement is false. Both ends are included."
+    },
+    {
+     "q": "Which statement describes INSERT INTO?",
+     "c": [
+      "makes a new table",
+      "changes the structure of a table, such as adding a column",
+      "removes a whole table and its data",
+      "adds a new row"
+     ],
+     "a": 3,
+     "e": "INSERT INTO: adds a new row."
+    },
+    {
+     "q": "Which statement describes IS NULL?",
+     "c": [
+      "makes a new table",
+      "fetches data from a table",
+      "sorts the result",
+      "finds rows where a value is missing"
+     ],
+     "a": 3,
+     "e": "IS NULL: finds rows where a value is missing."
+    },
+    {
+     "q": "Which statement about SQL commands is false?",
+     "c": [
+      "_ in LIKE stands for exactly one character.",
+      "ORDER BY sorts in descending order by default.",
+      "NULL is checked with IS NULL, not = NULL.",
+      "ORDER BY sorts in ascending order by default."
+     ],
+     "a": 1,
+     "e": "That statement is false. The default is ascending (ASC)."
+    },
+    {
+     "q": "Which statement describes UPDATE?",
+     "c": [
+      "changes the structure of a table, such as adding a column",
+      "changes values in existing rows",
+      "removes rows",
+      "makes a new table"
+     ],
+     "a": 1,
+     "e": "UPDATE: changes values in existing rows."
+    },
+    {
+     "q": "Which statement describes SELECT?",
+     "c": [
+      "finds rows where a value is missing",
+      "removes rows",
+      "fetches data from a table",
+      "changes the structure of a table, such as adding a column"
+     ],
+     "a": 2,
+     "e": "SELECT: fetches data from a table."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 60 AND 80;</span>",
+     "c": [
+      "2",
+      "4",
+      "7",
+      "3"
+     ],
+     "a": 3,
+     "e": "BETWEEN includes both ends, 60 and 80. Matching: Saanvi, Meera, Ishaan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XII' AND Marks &gt;= 75;</span>",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Diya, Tara, Rohan."
+    },
+    {
+     "q": "Which statement describes DELETE?",
+     "c": [
+      "removes rows",
+      "changes the structure of a table, such as adding a column",
+      "adds a new row",
+      "shows the structure of a table"
+     ],
+     "a": 0,
+     "e": "DELETE: removes rows."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%v';</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "0"
+     ],
+     "a": 0,
+     "e": "'%v' matches names that end with v. Matching: Aarav."
+    },
+    {
+     "q": "Which sentence about SQL commands is correct?",
+     "c": [
+      "BETWEEN 10 AND 20 excludes 20.",
+      "UPDATE adds a new row.",
+      "NULL is checked with IS NULL, not = NULL.",
+      "= NULL finds missing values."
+     ],
+     "a": 2,
+     "e": "NULL is checked with IS NULL, not = NULL."
+    },
+    {
+     "q": "Which sentence about SQL commands is NOT correct?",
+     "c": [
+      "NULL is checked with IS NULL, not = NULL.",
+      "UPDATE adds a new row.",
+      "_ in LIKE stands for exactly one character.",
+      "% in LIKE stands for any number of characters."
+     ],
+     "a": 1,
+     "e": "That statement is false. INSERT adds rows; UPDATE changes them."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XII' AND Marks &gt;= 75;</span>",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Both conditions must be true. Matching: Diya, Rohan."
+    },
+    {
+     "q": "Which statement describes CREATE TABLE?",
+     "c": [
+      "shows the structure of a table",
+      "changes the structure of a table, such as adding a column",
+      "removes a whole table and its data",
+      "makes a new table"
+     ],
+     "a": 3,
+     "e": "CREATE TABLE: makes a new table."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'R%';</span>",
+     "c": [
+      "6",
+      "1",
+      "2",
+      "0"
+     ],
+     "a": 1,
+     "e": "'R%' matches names that start with R; % stands for any number of characters. Matching: Rohan."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%n';</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "'%n' matches names that end with n. Matching: Rohan, Ishaan."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 11,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "lists",
+ "title": "Lists in Python",
+ "seo_title": "Class 11 Computer Science: Lists in Python Worksheet with Answers (CBSE)",
+ "short_title": "Lists",
+ "domain": "Computational Thinking and Programming – 1",
+ "standard_code": "Class 11, Unit II: Computational Thinking and Programming – 1",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Lists: indexing, slicing, operations, traversal, built-in functions and methods, and nested lists (summary of the CBSE Computer Science (083) syllabus for Class 11, 2025-26)",
+ "meta_desc": "Free CBSE Class 11 Computer Science worksheets on lists: creating, indexing and slicing lists, and list methods such as append(), insert(), extend(), pop(), remove() and sort(). 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Lists are mutable",
+ "key_sub": "append() adds one item at the end; insert(i, x) puts x at index i; pop() removes and returns the last item.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>list</b> stores items in order: nums = [4, 7, 1]. It is <b>mutable</b>, so items can be changed, added and removed. Useful methods: <b>append()</b>, <b>insert()</b>, <b>extend()</b>, <b>pop()</b>, <b>remove()</b>, <b>sort()</b>, <b>count()</b> and <b>index()</b>; functions len(), max(), min(), sum() and sorted() also work on lists. Slicing works as with strings.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>nums = [5, 2, 8]. After nums.insert(1, 9), what is nums?</p><p class='sn-ex-s'>9 goes to index 1.</p><p class='sn-ex-s'>The others move right.</p><p class='sn-ex-a'>Answer: [5, 9, 2, 8]</p></div><h2>Common mistakes</h2><ul><li>Thinking remove(3) deletes the item at index 3.</li><li>Writing nums = nums.sort(), which sets nums to None.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between append() and extend()?",
+   "a": "append() adds its argument as one item; extend() adds each item of another list."
+  },
+  {
+   "q": "How do I copy a list?",
+   "a": "Use nums.copy() or list(nums); b = nums only makes a second name for the same list."
+  }
+ ],
+ "sets": [
+  {
+   "title": "List methods",
+   "items": [
+    {
+     "q": "<span class='code'>nums = [22, 14, 3, 18, 15]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[3, 14, 15, 18, 22]",
+      "[22, 14, 3, 18, 15]",
+      "[15, 18, 3, 14, 22]",
+      "[22, 18, 15, 14, 3]"
+     ],
+     "a": 0,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [5, 7, 2, 24, 1, 12]<br>print(nums[1:])</span>What is the output of this Python code?",
+     "c": [
+      "[7, 2, 24, 1, 12]",
+      "[5]",
+      "[2, 24, 1, 12]",
+      "[5, 7]"
+     ],
+     "a": 0,
+     "e": "nums[1:] gives the items from index 1 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [23, 25, 35, 33]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "35",
+      "116",
+      "81",
+      "93"
+     ],
+     "a": 2,
+     "e": "sum = 116 and max = 35, so 116 − 35 = 81."
+    },
+    {
+     "q": "<span class='code'>nums = [7, 14, 36, 12, 17, 34]<br>nums.append(42)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[7, 14, 36, 12, 17, 34, 42]",
+      "[7, 14, 36, 12, 17, 34, [42]]",
+      "[42, 7, 14, 36, 12, 17, 34]",
+      "[7, 14, 36, 12, 17, 34]"
+     ],
+     "a": 0,
+     "e": "append() adds one item to the end of the list."
+    },
+    {
+     "q": "<span class='code'>nums = [18, 19, 7, 11]<br>nums.remove(7)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[18, 19, 7, 11]",
+      "[19, 7, 11]",
+      "[18, 19, 11]",
+      "[18, 19, 7]"
+     ],
+     "a": 2,
+     "e": "remove(7) deletes the first item with the value 7 (not the item at index 7)."
+    },
+    {
+     "q": "<span class='code'>nums = [24, 33, 39, 16, 8]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "8 5",
+      "24 4",
+      "8 4",
+      "24 5"
+     ],
+     "a": 2,
+     "e": "pop() with no index removes and returns the last item, 8; 4 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [38, 7, 5, 32, 39]<br>print(nums[1:])</span>What is the output of this Python code?",
+     "c": [
+      "[38, 7]",
+      "[38]",
+      "[7, 5, 32, 39]",
+      "[5, 32, 39]"
+     ],
+     "a": 2,
+     "e": "nums[1:] gives the items from index 1 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [10, 29, 6, 15, 11, 27]<br>nums.insert(4, 49)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[10, 29, 6, 15, 11, 49, 27]",
+      "[10, 29, 6, 15, 49, 11, 27]",
+      "[10, 29, 6, 15, 49, 27]",
+      "[10, 29, 6, 15, 11, 27, 49]"
+     ],
+     "a": 1,
+     "e": "insert(4, 49) puts 49 at index 4 and moves the later items one place to the right."
+    },
+    {
+     "q": "<span class='code'>nums = [35, 2, 27, 19]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[35, 2, 27, 19]",
+      "[35, 27, 19, 2]",
+      "[19, 27, 2, 35]",
+      "[2, 19, 27, 35]"
+     ],
+     "a": 3,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [20, 12, 16, 26, 29, 24]<br>nums.remove(26)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[12, 16, 26, 29, 24]",
+      "[20, 12, 16, 26, 29, 24]",
+      "[20, 12, 16, 26, 29]",
+      "[20, 12, 16, 29, 24]"
+     ],
+     "a": 3,
+     "e": "remove(26) deletes the first item with the value 26 (not the item at index 26)."
+    },
+    {
+     "q": "<span class='code'>nums = [13, 35, 25, 24]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "13 4",
+      "24 3",
+      "13 3",
+      "24 4"
+     ],
+     "a": 1,
+     "e": "pop() with no index removes and returns the last item, 24; 3 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [18, 20, 21, 14]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[14, 21, 20, 18]",
+      "[21, 20, 18, 14]",
+      "[18, 20, 21, 14]",
+      "[14, 18, 20, 21]"
+     ],
+     "a": 3,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [37, 29, 3, 17, 27, 28]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "104",
+      "141",
+      "138",
+      "37"
+     ],
+     "a": 0,
+     "e": "sum = 141 and max = 37, so 141 − 37 = 104."
+    },
+    {
+     "q": "<span class='code'>nums = [29, 22, 18, 36, 8, 34]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "34 5",
+      "34 6",
+      "29 5",
+      "29 6"
+     ],
+     "a": 0,
+     "e": "pop() with no index removes and returns the last item, 34; 5 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [16, 9, 22, 28]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "66",
+      "75",
+      "47",
+      "28"
+     ],
+     "a": 2,
+     "e": "sum = 75 and max = 28, so 75 − 28 = 47."
+    },
+    {
+     "q": "<span class='code'>nums = [17, 8, 18, 16, 13]<br>nums.insert(2, 58)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[17, 8, 58, 16, 13]",
+      "[17, 8, 58, 18, 16, 13]",
+      "[17, 8, 18, 16, 13, 58]",
+      "[17, 8, 18, 58, 16, 13]"
+     ],
+     "a": 1,
+     "e": "insert(2, 58) puts 58 at index 2 and moves the later items one place to the right."
+    },
+    {
+     "q": "<span class='code'>nums = [34, 9, 7, 12, 11, 19]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "85",
+      "58",
+      "34",
+      "92"
+     ],
+     "a": 1,
+     "e": "sum = 92 and max = 34, so 92 − 34 = 58."
+    },
+    {
+     "q": "<span class='code'>nums = [28, 17, 9, 38]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[38, 9, 17, 28]",
+      "[9, 17, 28, 38]",
+      "[38, 28, 17, 9]",
+      "[28, 17, 9, 38]"
+     ],
+     "a": 1,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [11, 15, 26, 28, 31]<br>nums.insert(0, 43)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[43, 15, 26, 28, 31]",
+      "[11, 15, 26, 28, 31, 43]",
+      "[11, 43, 15, 26, 28, 31]",
+      "[43, 11, 15, 26, 28, 31]"
+     ],
+     "a": 3,
+     "e": "insert(0, 43) puts 43 at index 0 and moves the later items one place to the right."
+    },
+    {
+     "q": "<span class='code'>nums = [14, 5, 4, 38, 2]<br>nums.append(58)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[14, 5, 4, 38, 2, [58]]",
+      "[58, 14, 5, 4, 38, 2]",
+      "[14, 5, 4, 38, 2]",
+      "[14, 5, 4, 38, 2, 58]"
+     ],
+     "a": 3,
+     "e": "append() adds one item to the end of the list."
+    }
+   ]
+  },
+  {
+   "title": "Tracing list code",
+   "items": [
+    {
+     "q": "<span class='code'>data = [18, 38, 22, 10, 37]<br>c = 0<br>for v in data:<br>    if v &gt; 37:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 37: 38."
+    },
+    {
+     "q": "<span class='code'>data = [24, 2, 34, 4, 16]<br>print(data[3])</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "16",
+      "34",
+      "4"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[3] is the 4th item: 4."
+    },
+    {
+     "q": "<span class='code'>nums = [26, 37, 16, 27, 19]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "37",
+      "19",
+      "26"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>data = [30, 39, 15, 36]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "39",
+      "15",
+      "2"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 15."
+    },
+    {
+     "q": "<span class='code'>nums = [35, 33, 28, 8]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "96",
+      "104",
+      "69"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 35 + 33 + 28 + 8 = 104."
+    },
+    {
+     "q": "<span class='code'>scores = [33, 6, 24, 38, 27, 14]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "24",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 24."
+    },
+    {
+     "q": "<span class='code'>data = [23, 2, 4, 31, 38, 9]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "31"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 4."
+    },
+    {
+     "q": "<span class='code'>scores = [11, 29, 37, 9]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "29",
+      "2",
+      "9"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 37."
+    },
+    {
+     "q": "<span class='code'>marks = [34, 14, 15, 3, 7, 28]<br>m = marks[0]<br>for v in marks:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "101",
+      "34",
+      "28",
+      "3"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 34."
+    },
+    {
+     "q": "<span class='code'>nums = [24, 34, 13, 35]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "106",
+      "35",
+      "24"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>scores = [18, 24, 21, 5, 6]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "6",
+      "24",
+      "5"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 24."
+    },
+    {
+     "q": "<span class='code'>scores = [31, 16, 17, 15, 39]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "118",
+      "87",
+      "79",
+      "39"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 31 + 16 + 17 + 15 + 39 = 118."
+    },
+    {
+     "q": "<span class='code'>marks = [27, 11, 2, 5, 17]<br>m = marks[0]<br>for v in marks:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "17",
+      "62",
+      "2"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 27."
+    },
+    {
+     "q": "<span class='code'>marks = [32, 26, 35, 19, 17, 23]<br>t = 0<br>for v in marks:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "129",
+      "152",
+      "35",
+      "120"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 32 + 26 + 35 + 19 + 17 + 23 = 152."
+    },
+    {
+     "q": "<span class='code'>nums = [3, 15, 28, 18]<br>print(nums[2])</span>What is printed when this code runs?",
+     "c": [
+      "28",
+      "15",
+      "2",
+      "18"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so nums[2] is the 3rd item: 28."
+    },
+    {
+     "q": "<span class='code'>data = [17, 6, 23, 27, 35]<br>print(data[1])</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "1",
+      "23",
+      "6"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 6."
+    },
+    {
+     "q": "<span class='code'>marks = [2, 16, 6, 33, 38, 30]<br>m = marks[0]<br>for v in marks:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "30",
+      "125",
+      "38"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>scores = [14, 6, 10, 30, 34]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "34",
+      "6",
+      "14",
+      "94"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 34."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 25, 24, 6]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "55",
+      "36",
+      "91",
+      "85"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 36 + 25 + 24 + 6 = 91."
+    },
+    {
+     "q": "<span class='code'>scores = [2, 34, 32, 36, 8]<br>print(scores[3])</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "32",
+      "8",
+      "36"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[3] is the 4th item: 36."
+    }
+   ]
+  },
+  {
+   "title": "Slicing and functions",
+   "items": [
+    {
+     "q": "<span class='code'>nums = [29, 4, 30, 16]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "29 4",
+      "16 4",
+      "16 3",
+      "29 3"
+     ],
+     "a": 2,
+     "e": "pop() with no index removes and returns the last item, 16; 3 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [17, 15, 20, 26, 12]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[12, 26, 20, 15, 17]",
+      "[17, 15, 20, 26, 12]",
+      "[12, 15, 17, 20, 26]",
+      "[26, 20, 17, 15, 12]"
+     ],
+     "a": 2,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [30, 33, 10, 5, 31, 32]<br>print(nums[3:])</span>What is the output of this Python code?",
+     "c": [
+      "[31, 32]",
+      "[5, 31, 32]",
+      "[30, 33, 10, 5]",
+      "[30, 33, 10]"
+     ],
+     "a": 1,
+     "e": "nums[3:] gives the items from index 3 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [26, 14, 38, 13, 28]<br>print(nums[2:])</span>What is the output of this Python code?",
+     "c": [
+      "[13, 28]",
+      "[26, 14]",
+      "[38, 13, 28]",
+      "[26, 14, 38]"
+     ],
+     "a": 2,
+     "e": "nums[2:] gives the items from index 2 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [1, 29, 8, 4]<br>nums.append(59)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[59, 1, 29, 8, 4]",
+      "[1, 29, 8, 4, [59]]",
+      "[1, 29, 8, 4]",
+      "[1, 29, 8, 4, 59]"
+     ],
+     "a": 3,
+     "e": "append() adds one item to the end of the list."
+    },
+    {
+     "q": "<span class='code'>nums = [26, 20, 16, 37]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "26 4",
+      "37 4",
+      "26 3",
+      "37 3"
+     ],
+     "a": 3,
+     "e": "pop() with no index removes and returns the last item, 37; 3 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [34, 32, 39, 38]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[32, 34, 38, 39]",
+      "[38, 39, 32, 34]",
+      "[39, 38, 34, 32]",
+      "[34, 32, 39, 38]"
+     ],
+     "a": 0,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [16, 26, 22, 32, 12]<br>nums.insert(3, 45)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[16, 26, 22, 45, 12]",
+      "[16, 26, 22, 45, 32, 12]",
+      "[16, 26, 22, 32, 12, 45]",
+      "[16, 26, 22, 32, 45, 12]"
+     ],
+     "a": 1,
+     "e": "insert(3, 45) puts 45 at index 3 and moves the later items one place to the right."
+    },
+    {
+     "q": "<span class='code'>nums = [29, 19, 31, 17, 11]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "11 5",
+      "29 4",
+      "29 5",
+      "11 4"
+     ],
+     "a": 3,
+     "e": "pop() with no index removes and returns the last item, 11; 4 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [15, 3, 31, 35, 21, 34]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "34 6",
+      "15 5",
+      "15 6",
+      "34 5"
+     ],
+     "a": 3,
+     "e": "pop() with no index removes and returns the last item, 34; 5 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [2, 16, 34, 11]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "11 4",
+      "2 3",
+      "11 3",
+      "2 4"
+     ],
+     "a": 2,
+     "e": "pop() with no index removes and returns the last item, 11; 3 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [5, 38, 6, 11]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "11 3",
+      "5 3",
+      "5 4",
+      "11 4"
+     ],
+     "a": 0,
+     "e": "pop() with no index removes and returns the last item, 11; 3 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [2, 29, 16, 9, 23, 27]<br>nums.remove(29)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[2, 29, 16, 9, 23]",
+      "[2, 29, 16, 9, 23, 27]",
+      "[29, 16, 9, 23, 27]",
+      "[2, 16, 9, 23, 27]"
+     ],
+     "a": 3,
+     "e": "remove(29) deletes the first item with the value 29 (not the item at index 29)."
+    },
+    {
+     "q": "<span class='code'>nums = [32, 31, 7, 27]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[7, 27, 31, 32]",
+      "[27, 7, 31, 32]",
+      "[32, 31, 7, 27]",
+      "[32, 31, 27, 7]"
+     ],
+     "a": 0,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    },
+    {
+     "q": "<span class='code'>nums = [2, 7, 22, 28, 18, 10]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "28",
+      "59",
+      "85",
+      "87"
+     ],
+     "a": 1,
+     "e": "sum = 87 and max = 28, so 87 − 28 = 59."
+    },
+    {
+     "q": "<span class='code'>nums = [13, 1, 14, 28, 38]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "38 5",
+      "13 4",
+      "38 4",
+      "13 5"
+     ],
+     "a": 2,
+     "e": "pop() with no index removes and returns the last item, 38; 4 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [19, 21, 18, 32, 1]<br>x = nums.pop()<br>print(x, len(nums))</span>What is the output of this Python code?",
+     "c": [
+      "1 4",
+      "19 5",
+      "1 5",
+      "19 4"
+     ],
+     "a": 0,
+     "e": "pop() with no index removes and returns the last item, 1; 4 items are left."
+    },
+    {
+     "q": "<span class='code'>nums = [32, 36, 28, 3, 21]<br>print(nums[2:])</span>What is the output of this Python code?",
+     "c": [
+      "[28, 3, 21]",
+      "[32, 36]",
+      "[3, 21]",
+      "[32, 36, 28]"
+     ],
+     "a": 0,
+     "e": "nums[2:] gives the items from index 2 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [15, 30, 36, 39, 19, 1]<br>nums.remove(36)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[15, 30, 36, 39, 19, 1]",
+      "[15, 30, 39, 19, 1]",
+      "[15, 30, 36, 39, 19]",
+      "[30, 36, 39, 19, 1]"
+     ],
+     "a": 1,
+     "e": "remove(36) deletes the first item with the value 36 (not the item at index 36)."
+    },
+    {
+     "q": "<span class='code'>nums = [35, 32, 3, 23, 6, 36]<br>nums.sort()<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[35, 32, 3, 23, 6, 36]",
+      "[3, 6, 23, 32, 35, 36]",
+      "[36, 6, 23, 3, 32, 35]",
+      "[36, 35, 32, 23, 6, 3]"
+     ],
+     "a": 1,
+     "e": "sort() arranges the list in ascending order and changes the list itself."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which statement about lists is true?",
+     "c": [
+      "Lists cannot be sliced.",
+      "extend() adds every item of another list.",
+      "insert(0, x) puts x at the end.",
+      "remove(3) removes the item at index 3."
+     ],
+     "a": 1,
+     "e": "extend() adds every item of another list."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "Lists cannot be sliced.",
+      "append([1, 2]) adds two items.",
+      "sort() changes the list itself.",
+      "sort() returns the sorted list."
+     ],
+     "a": 2,
+     "e": "sort() changes the list itself."
+    },
+    {
+     "q": "Which statement about lists is false?",
+     "c": [
+      "remove(3) removes the item at index 3.",
+      "append() adds one item at the end.",
+      "sort() changes the list itself.",
+      "nums[::-1] gives the list in reverse order."
+     ],
+     "a": 0,
+     "e": "That statement is false. It removes the first item equal to 3."
+    },
+    {
+     "q": "Which sentence about lists is NOT correct?",
+     "c": [
+      "nums[::-1] gives the list in reverse order.",
+      "remove(3) removes the item at index 3.",
+      "append() adds one item at the end.",
+      "pop() returns the item it removes."
+     ],
+     "a": 1,
+     "e": "That statement is false. It removes the first item equal to 3."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "sort() returns the sorted list.",
+      "remove(3) removes the item at index 3.",
+      "A list can hold items of different types.",
+      "Lists cannot be sliced."
+     ],
+     "a": 2,
+     "e": "A list can hold items of different types."
+    },
+    {
+     "q": "Which statement about lists is true?",
+     "c": [
+      "append([1, 2]) adds two items.",
+      "sort() returns the sorted list.",
+      "sort() changes the list itself.",
+      "Lists cannot be sliced."
+     ],
+     "a": 2,
+     "e": "sort() changes the list itself."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "append([1, 2]) adds two items.",
+      "Lists cannot be sliced.",
+      "extend() adds every item of another list.",
+      "insert(0, x) puts x at the end."
+     ],
+     "a": 2,
+     "e": "extend() adds every item of another list."
+    },
+    {
+     "q": "Which statement about lists is false?",
+     "c": [
+      "sort() changes the list itself.",
+      "extend() adds every item of another list.",
+      "pop() returns the item it removes.",
+      "append([1, 2]) adds two items."
+     ],
+     "a": 3,
+     "e": "That statement is false. It adds one item, the list [1, 2]; extend() would add two."
+    },
+    {
+     "q": "Which sentence about lists is NOT correct?",
+     "c": [
+      "sort() changes the list itself.",
+      "append([1, 2]) adds two items.",
+      "sorted() returns a new list.",
+      "A list can hold items of different types."
+     ],
+     "a": 1,
+     "e": "That statement is false. It adds one item, the list [1, 2]; extend() would add two."
+    },
+    {
+     "q": "Which statement about lists is true?",
+     "c": [
+      "append([1, 2]) adds two items.",
+      "A list can hold items of different types.",
+      "insert(0, x) puts x at the end.",
+      "Lists cannot be sliced."
+     ],
+     "a": 1,
+     "e": "A list can hold items of different types."
+    },
+    {
+     "q": "Which statement about lists is true?",
+     "c": [
+      "insert(0, x) puts x at the end.",
+      "append([1, 2]) adds two items.",
+      "remove(3) removes the item at index 3.",
+      "append() adds one item at the end."
+     ],
+     "a": 3,
+     "e": "append() adds one item at the end."
+    },
+    {
+     "q": "Which statement about lists is false?",
+     "c": [
+      "extend() adds every item of another list.",
+      "nums[::-1] gives the list in reverse order.",
+      "A list can hold items of different types.",
+      "Lists cannot be sliced."
+     ],
+     "a": 3,
+     "e": "That statement is false. Lists can be sliced like strings."
+    },
+    {
+     "q": "Which sentence about lists is NOT correct?",
+     "c": [
+      "sort() returns the sorted list.",
+      "sort() changes the list itself.",
+      "sorted() returns a new list.",
+      "append() adds one item at the end."
+     ],
+     "a": 0,
+     "e": "That statement is false. sort() returns None and changes the list itself."
+    },
+    {
+     "q": "Which statement about lists is false?",
+     "c": [
+      "pop() returns the item it removes.",
+      "A list can hold items of different types.",
+      "sorted() returns a new list.",
+      "sort() returns the sorted list."
+     ],
+     "a": 3,
+     "e": "That statement is false. sort() returns None and changes the list itself."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "Lists cannot be sliced.",
+      "sort() returns the sorted list.",
+      "append([1, 2]) adds two items.",
+      "pop() returns the item it removes."
+     ],
+     "a": 3,
+     "e": "pop() returns the item it removes."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "remove(3) removes the item at index 3.",
+      "Lists are mutable.",
+      "append([1, 2]) adds two items.",
+      "Lists cannot be sliced."
+     ],
+     "a": 1,
+     "e": "Lists are mutable."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "Lists cannot be sliced.",
+      "remove(3) removes the item at index 3.",
+      "append() adds one item at the end.",
+      "sort() returns the sorted list."
+     ],
+     "a": 2,
+     "e": "append() adds one item at the end."
+    },
+    {
+     "q": "Which sentence about lists is correct?",
+     "c": [
+      "sorted() returns a new list.",
+      "Lists cannot be sliced.",
+      "sort() returns the sorted list.",
+      "insert(0, x) puts x at the end."
+     ],
+     "a": 0,
+     "e": "sorted() returns a new list."
+    },
+    {
+     "q": "Which statement about lists is false?",
+     "c": [
+      "insert(0, x) puts x at the end.",
+      "nums[::-1] gives the list in reverse order.",
+      "sorted() returns a new list.",
+      "append() adds one item at the end."
+     ],
+     "a": 0,
+     "e": "That statement is false. It puts x at the start."
+    },
+    {
+     "q": "Which sentence about lists is NOT correct?",
+     "c": [
+      "Lists cannot be sliced.",
+      "nums[::-1] gives the list in reverse order.",
+      "A list can hold items of different types.",
+      "pop() returns the item it removes."
+     ],
+     "a": 0,
+     "e": "That statement is false. Lists can be sliced like strings."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>scores = [21, 16, 7, 13, 38]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "2",
+      "13",
+      "16"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 7."
+    },
+    {
+     "q": "<span class='code'>nums = [9, 22, 32, 26]<br>print(nums[0:])</span>What is the output of this Python code?",
+     "c": [
+      "[]",
+      "[9]",
+      "[9, 22, 32, 26]",
+      "[22, 32, 26]"
+     ],
+     "a": 2,
+     "e": "nums[0:] gives the items from index 0 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [24, 18, 14, 38, 26]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "120",
+      "82",
+      "106",
+      "38"
+     ],
+     "a": 1,
+     "e": "sum = 120 and max = 38, so 120 − 38 = 82."
+    },
+    {
+     "q": "<span class='code'>nums = [15, 33, 17, 29, 9, 37]<br>nums.append(58)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[15, 33, 17, 29, 9, 37, [58]]",
+      "[15, 33, 17, 29, 9, 37, 58]",
+      "[58, 15, 33, 17, 29, 9, 37]",
+      "[15, 33, 17, 29, 9, 37]"
+     ],
+     "a": 1,
+     "e": "append() adds one item to the end of the list."
+    },
+    {
+     "q": "Which statement about list methods is false?",
+     "c": [
+      "Lists are mutable.",
+      "insert(0, x) puts x at the end.",
+      "sort() changes the list itself.",
+      "pop() returns the item it removes."
+     ],
+     "a": 1,
+     "e": "That statement is false. It puts x at the start."
+    },
+    {
+     "q": "Which statement about list methods is false?",
+     "c": [
+      "append() adds one item at the end.",
+      "append([1, 2]) adds two items.",
+      "nums[::-1] gives the list in reverse order.",
+      "A list can hold items of different types."
+     ],
+     "a": 1,
+     "e": "That statement is false. It adds one item, the list [1, 2]; extend() would add two."
+    },
+    {
+     "q": "Which sentence about list methods is NOT correct?",
+     "c": [
+      "remove(3) removes the item at index 3.",
+      "Lists are mutable.",
+      "sort() changes the list itself.",
+      "nums[::-1] gives the list in reverse order."
+     ],
+     "a": 0,
+     "e": "That statement is false. It removes the first item equal to 3."
+    },
+    {
+     "q": "<span class='code'>nums = [3, 18, 8, 30, 7, 14]<br>c = 0<br>for v in nums:<br>    if v &gt; 18:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 18: 30."
+    },
+    {
+     "q": "<span class='code'>scores = [24, 36, 7, 29, 13]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "7",
+      "36",
+      "13"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "Which sentence about list methods is NOT correct?",
+     "c": [
+      "pop() returns the item it removes.",
+      "sort() changes the list itself.",
+      "insert(0, x) puts x at the end.",
+      "extend() adds every item of another list."
+     ],
+     "a": 2,
+     "e": "That statement is false. It puts x at the start."
+    },
+    {
+     "q": "<span class='code'>nums = [24, 32, 11, 25]<br>nums.remove(24)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[24, 11, 25]",
+      "[24, 32, 11]",
+      "[32, 11, 25]",
+      "[24, 32, 11, 25]"
+     ],
+     "a": 2,
+     "e": "remove(24) deletes the first item with the value 24 (not the item at index 24)."
+    },
+    {
+     "q": "<span class='code'>nums = [37, 36, 7, 1]<br>nums.append(55)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[37, 36, 7, 1, 55]",
+      "[37, 36, 7, 1]",
+      "[37, 36, 7, 1, [55]]",
+      "[55, 37, 36, 7, 1]"
+     ],
+     "a": 0,
+     "e": "append() adds one item to the end of the list."
+    },
+    {
+     "q": "<span class='code'>nums = [25, 19, 30, 31, 24]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "129",
+      "98",
+      "110",
+      "31"
+     ],
+     "a": 1,
+     "e": "sum = 129 and max = 31, so 129 − 31 = 98."
+    },
+    {
+     "q": "<span class='code'>nums = [24, 38, 4, 17, 2, 7]<br>print(sum(nums) - max(nums))</span>What is the output of this Python code?",
+     "c": [
+      "38",
+      "92",
+      "90",
+      "54"
+     ],
+     "a": 3,
+     "e": "sum = 92 and max = 38, so 92 − 38 = 54."
+    },
+    {
+     "q": "<span class='code'>nums = [10, 1, 20, 12, 27]<br>print(nums[2:])</span>What is the output of this Python code?",
+     "c": [
+      "[20, 12, 27]",
+      "[10, 1]",
+      "[12, 27]",
+      "[10, 1, 20]"
+     ],
+     "a": 0,
+     "e": "nums[2:] gives the items from index 2 to the end."
+    },
+    {
+     "q": "<span class='code'>nums = [38, 12, 39, 30, 35]<br>nums.remove(38)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[38, 12, 39, 30, 35]",
+      "[38, 12, 39, 30]",
+      "[38, 39, 30, 35]",
+      "[12, 39, 30, 35]"
+     ],
+     "a": 3,
+     "e": "remove(38) deletes the first item with the value 38 (not the item at index 38)."
+    },
+    {
+     "q": "<span class='code'>nums = [32, 25, 4, 36, 12, 27]<br>nums.remove(12)<br>print(nums)</span>What is the output of this Python code?",
+     "c": [
+      "[32, 25, 4, 36, 12]",
+      "[32, 25, 4, 36, 12, 27]",
+      "[32, 25, 4, 36, 27]",
+      "[25, 4, 36, 12, 27]"
+     ],
+     "a": 2,
+     "e": "remove(12) deletes the first item with the value 12 (not the item at index 12)."
+    },
+    {
+     "q": "<span class='code'>nums = [34, 10, 18, 17, 9]<br>c = 0<br>for v in nums:<br>    if v &gt; 10:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 10: 34, 18, 17."
+    },
+    {
+     "q": "Which statement about list methods is true?",
+     "c": [
+      "Lists cannot be sliced.",
+      "append([1, 2]) adds two items.",
+      "remove(3) removes the item at index 3.",
+      "A list can hold items of different types."
+     ],
+     "a": 3,
+     "e": "A list can hold items of different types."
+    },
+    {
+     "q": "<span class='code'>marks = [24, 25, 36, 29]<br>print(marks[2])</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "25",
+      "29",
+      "2"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so marks[2] is the 3rd item: 36."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-11"
+}

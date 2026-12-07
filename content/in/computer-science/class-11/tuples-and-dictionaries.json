@@ -1,0 +1,1157 @@
+{
+ "slug": "tuples-and-dictionaries",
+ "title": "Tuples and dictionaries",
+ "seo_title": "Class 11 Computer Science: Tuples and dictionaries Worksheet with Answers (CBSE)",
+ "short_title": "Tuples and dictionaries",
+ "domain": "Computational Thinking and Programming – 1",
+ "standard_code": "Class 11, Unit II: Computational Thinking and Programming – 1",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Tuples and dictionaries: creation, accessing, operations, traversal and built-in functions and methods (summary of the CBSE Computer Science (083) syllabus for Class 11, 2025-26)",
+ "meta_desc": "Free CBSE Class 11 Computer Science worksheets on tuples and dictionaries: creating and using tuples, tuple unpacking, and dictionaries with keys, values, get(), keys(), items() and update(). 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Tuples cannot change; dictionaries map keys to values",
+ "key_sub": "A one-item tuple needs a comma. Dictionary keys are unique and immutable.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>tuple</b> is like a list but <b>immutable</b>: t = (3, 5, 9). A one-item tuple is written (5,). Tuples allow <b>packing and unpacking</b>: a, b = b, a swaps two values. A <b>dictionary</b> stores <b>key: value</b> pairs: marks = {'Asha': 90}. Look up with marks['Asha'] (KeyError if missing) or marks.get('Asha') (None if missing). Keys must be unique and immutable.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>d = {'a': 1, 'b': 2}. After d['c'] = 3, what is len(d)?</p><p class='sn-ex-s'>A new key is added.</p><p class='sn-ex-a'>Answer: 3</p></div><h2>Common mistakes</h2><ul><li>Writing (5) and expecting a tuple.</li><li>Using a list as a dictionary key.</li></ul>",
+ "faq": [
+  {
+   "q": "When should I use a tuple instead of a list?",
+   "a": "Use a tuple for data that should not change, such as the days of the week or a pair of coordinates."
+  },
+  {
+   "q": "How do I go through a dictionary?",
+   "a": "for k, v in d.items(): gives each key and value."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Tuples",
+   "items": [
+    {
+     "q": "<span class='code'>a, b = 4, 12<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "4 12",
+      "12 12",
+      "4 4",
+      "12 4"
+     ],
+     "a": 3,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>a, b = 11, 4<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "11 4",
+      "4 11",
+      "4 4",
+      "11 11"
+     ],
+     "a": 1,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (2, 14, 17, 26, 25)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "IndexError: index out of range",
+      "TypeError: a tuple cannot be changed",
+      "(100, 14, 17, 26, 25)",
+      "(2, 14, 17, 26, 25)"
+     ],
+     "a": 1,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>a, b = 15, 11<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "11 15",
+      "11 11",
+      "15 15",
+      "15 11"
+     ],
+     "a": 0,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>a, b = 19, 18<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "19 18",
+      "18 19",
+      "19 19",
+      "18 18"
+     ],
+     "a": 1,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (17, 27, 22, 2, 15, 26)<br>print(t[5])</span>What is the output of this Python code?",
+     "c": [
+      "15",
+      "17",
+      "27",
+      "26"
+     ],
+     "a": 3,
+     "e": "Tuples are indexed from 0 like lists, so t[5] is 26."
+    },
+    {
+     "q": "<span class='code'>t = (16, 22, 23, 17)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "t[:2] has 2 items, so the joined tuple has 4 + 2 = 6 items."
+    },
+    {
+     "q": "<span class='code'>a, b = 9, 14<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "9 9",
+      "9 14",
+      "14 14",
+      "14 9"
+     ],
+     "a": 3,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (2, 26, 3, 10)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "TypeError: a tuple cannot be changed",
+      "(100, 26, 3, 10)",
+      "(2, 26, 3, 10)",
+      "IndexError: index out of range"
+     ],
+     "a": 0,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>t = (18, 9, 2, 23, 12, 19)<br>print(t[2])</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "12",
+      "23",
+      "9"
+     ],
+     "a": 0,
+     "e": "Tuples are indexed from 0 like lists, so t[2] is 2."
+    },
+    {
+     "q": "<span class='code'>t = (7, 16, 29, 5)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 3,
+     "e": "t[:2] has 2 items, so the joined tuple has 4 + 2 = 6 items."
+    },
+    {
+     "q": "<span class='code'>t = (6, 26, 4, 22, 19, 7)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "t[:2] has 2 items, so the joined tuple has 6 + 2 = 8 items."
+    },
+    {
+     "q": "<span class='code'>t = (16, 15, 18, 25, 6)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "t[:2] has 2 items, so the joined tuple has 5 + 2 = 7 items."
+    },
+    {
+     "q": "<span class='code'>t = (26, 17, 7, 2, 28)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 2,
+     "e": "t[:2] has 2 items, so the joined tuple has 5 + 2 = 7 items."
+    },
+    {
+     "q": "<span class='code'>a, b = 9, 2<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "9 2",
+      "2 2",
+      "2 9",
+      "9 9"
+     ],
+     "a": 2,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (12, 5, 17, 24)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 2,
+     "e": "t[:2] has 2 items, so the joined tuple has 4 + 2 = 6 items."
+    },
+    {
+     "q": "<span class='code'>a, b = 13, 18<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "13 18",
+      "18 18",
+      "13 13",
+      "18 13"
+     ],
+     "a": 3,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (25, 8, 18, 1, 22)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "7",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "t[:2] has 2 items, so the joined tuple has 5 + 2 = 7 items."
+    },
+    {
+     "q": "<span class='code'>a, b = 6, 3<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "6 3",
+      "3 6",
+      "6 6",
+      "3 3"
+     ],
+     "a": 1,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (15, 20, 28, 21, 9)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "t[:2] has 2 items, so the joined tuple has 5 + 2 = 7 items."
+    }
+   ]
+  },
+  {
+   "title": "Dictionaries",
+   "items": [
+    {
+     "q": "<span class='code'>d = {'Delhi': 59, 'Pune': 96, 'Agra': 37}<br>d['Indore'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    },
+    {
+     "q": "<span class='code'>d = {'Kochi': 25, 'Surat': 88, 'Indore': 60}<br>d['Surat'] = d['Surat'] + 3<br>print(d['Surat'])</span>What is the output of this Python code?",
+     "c": [
+      "88",
+      "92",
+      "91",
+      "3"
+     ],
+     "a": 2,
+     "e": "The value for 'Surat' becomes 88 + 3."
+    },
+    {
+     "q": "<span class='code'>d = {'Pune': 41, 'Delhi': 32, 'Surat': 18, 'Goa': 39}<br>d['Kochi'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "A new key is added, so the dictionary has 5 pairs."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 79, 'Agra': 36, 'Goa': 57, 'Surat': 32}<br>print(d['Delhi'])</span>What happens when this code runs?",
+     "c": [
+      "IndexError",
+      "0",
+      "KeyError",
+      "None"
+     ],
+     "a": 2,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Delhi': 76, 'Goa': 79, 'Indore': 33}<br>print(d.get('Surat', 0))</span>What is the output of this Python code?",
+     "c": [
+      "0",
+      "KeyError",
+      "None",
+      "76"
+     ],
+     "a": 0,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Patna': 94, 'Pune': 44, 'Goa': 76}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "['Patna', 'Pune', 'Goa']",
+      "['Goa', 'Pune', 'Patna']",
+      "[('Patna', 94), ('Pune', 44)]",
+      "[94, 44, 76]"
+     ],
+     "a": 0,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 61, 'Patna': 65, 'Agra': 10}<br>d['Patna'] = d['Patna'] + 1<br>print(d['Patna'])</span>What is the output of this Python code?",
+     "c": [
+      "66",
+      "67",
+      "1",
+      "65"
+     ],
+     "a": 0,
+     "e": "The value for 'Patna' becomes 65 + 1."
+    },
+    {
+     "q": "<span class='code'>d = {'Pune': 46, 'Goa': 76, 'Indore': 25, 'Agra': 70}<br>print(d.get('Kochi', 0))</span>What is the output of this Python code?",
+     "c": [
+      "KeyError",
+      "46",
+      "None",
+      "0"
+     ],
+     "a": 3,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 43, 'Delhi': 33, 'Surat': 27}<br>d['Surat'] = d['Surat'] + 2<br>print(d['Surat'])</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "30",
+      "27",
+      "29"
+     ],
+     "a": 3,
+     "e": "The value for 'Surat' becomes 27 + 2."
+    },
+    {
+     "q": "<span class='code'>d = {'Surat': 21, 'Delhi': 79, 'Kochi': 46}<br>d['Pune'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 81, 'Pune': 42, 'Agra': 92}<br>print(d.get('Indore', 0))</span>What is the output of this Python code?",
+     "c": [
+      "None",
+      "KeyError",
+      "81",
+      "0"
+     ],
+     "a": 3,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Surat': 87, 'Agra': 44, 'Kochi': 58, 'Pune': 93}<br>print(d['Pune'])</span>What is the output of this Python code?",
+     "c": [
+      "58",
+      "93",
+      "87",
+      "44"
+     ],
+     "a": 1,
+     "e": "A dictionary is looked up by key: d['Pune'] is 93."
+    },
+    {
+     "q": "<span class='code'>d = {'Surat': 54, 'Patna': 46, 'Goa': 68}<br>print(d['Surat'])</span>What is the output of this Python code?",
+     "c": [
+      "46",
+      "Surat",
+      "54",
+      "68"
+     ],
+     "a": 2,
+     "e": "A dictionary is looked up by key: d['Surat'] is 54."
+    },
+    {
+     "q": "<span class='code'>d = {'Pune': 42, 'Patna': 16, 'Goa': 51}<br>print(d['Indore'])</span>What happens when this code runs?",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "None",
+      "0"
+     ],
+     "a": 1,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Patna': 91, 'Pune': 80, 'Goa': 60}<br>print(d['Indore'])</span>What happens when this code runs?",
+     "c": [
+      "0",
+      "None",
+      "IndexError",
+      "KeyError"
+     ],
+     "a": 3,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 86, 'Patna': 16, 'Surat': 18}<br>print(d['Indore'])</span>What is the output of this Python code?",
+     "c": [
+      "16",
+      "Indore",
+      "86",
+      "18"
+     ],
+     "a": 2,
+     "e": "A dictionary is looked up by key: d['Indore'] is 86."
+    },
+    {
+     "q": "<span class='code'>d = {'Surat': 25, 'Pune': 78, 'Patna': 98, 'Goa': 92}<br>print(d['Delhi'])</span>What happens when this code runs?",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "None",
+      "0"
+     ],
+     "a": 1,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 21, 'Agra': 26, 'Surat': 93, 'Pune': 81}<br>d['Pune'] = d['Pune'] + 3<br>print(d['Pune'])</span>What is the output of this Python code?",
+     "c": [
+      "84",
+      "81",
+      "3",
+      "85"
+     ],
+     "a": 0,
+     "e": "The value for 'Pune' becomes 81 + 3."
+    },
+    {
+     "q": "<span class='code'>d = {'Kochi': 45, 'Agra': 64, 'Delhi': 96}<br>d['Goa'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    },
+    {
+     "q": "<span class='code'>d = {'Kochi': 42, 'Agra': 41, 'Delhi': 47}<br>d['Goa'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "d['x'] returns None when 'x' is missing.",
+      "A list can be a dictionary key.",
+      "A dictionary maps keys to values.",
+      "Items of a tuple can be changed with t[0] = 1."
+     ],
+     "a": 2,
+     "e": "A dictionary maps keys to values."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is false?",
+     "c": [
+      "A tuple with one item needs a comma, such as (5,).",
+      "Dictionary keys must be immutable.",
+      "d.get(k) returns None if the key is missing.",
+      "d['x'] returns None when 'x' is missing."
+     ],
+     "a": 3,
+     "e": "That statement is false. It raises a KeyError; d.get('x') returns None."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "A tuple with one item needs a comma, such as (5,).",
+      "Dictionary values must be unique.",
+      "(5) is a tuple with one item.",
+      "Items of a tuple can be changed with t[0] = 1."
+     ],
+     "a": 0,
+     "e": "A tuple with one item needs a comma, such as (5,)."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "A list can be a dictionary key.",
+      "(5) is a tuple with one item.",
+      "d['x'] returns None when 'x' is missing.",
+      "A dictionary maps keys to values."
+     ],
+     "a": 3,
+     "e": "A dictionary maps keys to values."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is false?",
+     "c": [
+      "Tuples are immutable.",
+      "A tuple with one item needs a comma, such as (5,).",
+      "A list can be a dictionary key.",
+      "Dictionary keys must be unique."
+     ],
+     "a": 2,
+     "e": "That statement is false. Keys must be immutable; a list is mutable."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "Dictionary keys must be immutable.",
+      "Dictionary values must be unique.",
+      "A list can be a dictionary key.",
+      "(5) is a tuple with one item."
+     ],
+     "a": 0,
+     "e": "Dictionary keys must be immutable."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "Tuples can be used as dictionary keys.",
+      "Dictionary values must be unique.",
+      "Items of a tuple can be changed with t[0] = 1.",
+      "A list can be a dictionary key."
+     ],
+     "a": 0,
+     "e": "Tuples can be used as dictionary keys."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is NOT correct?",
+     "c": [
+      "Items of a tuple can be changed with t[0] = 1.",
+      "A tuple with one item needs a comma, such as (5,).",
+      "d.get(k) returns None if the key is missing.",
+      "Tuples can be used as dictionary keys."
+     ],
+     "a": 0,
+     "e": "That statement is false. Tuples are immutable."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "Dictionary values must be unique.",
+      "Items of a tuple can be changed with t[0] = 1.",
+      "Tuples are immutable.",
+      "d['x'] returns None when 'x' is missing."
+     ],
+     "a": 2,
+     "e": "Tuples are immutable."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "d['x'] returns None when 'x' is missing.",
+      "d.get(k) returns None if the key is missing.",
+      "(5) is a tuple with one item.",
+      "Dictionary values must be unique."
+     ],
+     "a": 1,
+     "e": "d.get(k) returns None if the key is missing."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is false?",
+     "c": [
+      "A dictionary maps keys to values.",
+      "Dictionary values must be unique.",
+      "len(d) is the number of key-value pairs.",
+      "Tuples are immutable."
+     ],
+     "a": 1,
+     "e": "That statement is false. Values may repeat; keys may not."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is NOT correct?",
+     "c": [
+      "Dictionary values must be unique.",
+      "Tuples are immutable.",
+      "Dictionary keys must be unique.",
+      "A dictionary maps keys to values."
+     ],
+     "a": 0,
+     "e": "That statement is false. Values may repeat; keys may not."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "Dictionary values must be unique.",
+      "len(d) is the number of key-value pairs.",
+      "d['x'] returns None when 'x' is missing.",
+      "Items of a tuple can be changed with t[0] = 1."
+     ],
+     "a": 1,
+     "e": "len(d) is the number of key-value pairs."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is NOT correct?",
+     "c": [
+      "Dictionary keys must be immutable.",
+      "d['x'] returns None when 'x' is missing.",
+      "Tuples are immutable.",
+      "A tuple with one item needs a comma, such as (5,)."
+     ],
+     "a": 1,
+     "e": "That statement is false. It raises a KeyError; d.get('x') returns None."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "Items of a tuple can be changed with t[0] = 1.",
+      "Dictionary keys must be unique.",
+      "d['x'] returns None when 'x' is missing.",
+      "A list can be a dictionary key."
+     ],
+     "a": 1,
+     "e": "Dictionary keys must be unique."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "(5) is a tuple with one item.",
+      "d['x'] returns None when 'x' is missing.",
+      "A list can be a dictionary key.",
+      "d.get(k) returns None if the key is missing."
+     ],
+     "a": 3,
+     "e": "d.get(k) returns None if the key is missing."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is false?",
+     "c": [
+      "Tuples can be used as dictionary keys.",
+      "d.get(k) returns None if the key is missing.",
+      "Tuples are immutable.",
+      "Items of a tuple can be changed with t[0] = 1."
+     ],
+     "a": 3,
+     "e": "That statement is false. Tuples are immutable."
+    },
+    {
+     "q": "Which statement about tuples and dictionaries is true?",
+     "c": [
+      "A list can be a dictionary key.",
+      "(5) is a tuple with one item.",
+      "Tuples can be used as dictionary keys.",
+      "Items of a tuple can be changed with t[0] = 1."
+     ],
+     "a": 2,
+     "e": "Tuples can be used as dictionary keys."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "Dictionary values must be unique.",
+      "(5) is a tuple with one item.",
+      "A list can be a dictionary key.",
+      "Tuples are immutable."
+     ],
+     "a": 3,
+     "e": "Tuples are immutable."
+    },
+    {
+     "q": "Which sentence about tuples and dictionaries is correct?",
+     "c": [
+      "(5) is a tuple with one item.",
+      "A list can be a dictionary key.",
+      "Dictionary keys must be immutable.",
+      "d['x'] returns None when 'x' is missing."
+     ],
+     "a": 2,
+     "e": "Dictionary keys must be immutable."
+    }
+   ]
+  },
+  {
+   "title": "Tracing code",
+   "items": [
+    {
+     "q": "<span class='code'>d = {'Agra': 42, 'Patna': 79, 'Pune': 33}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Agra', 42), ('Patna', 79)]",
+      "[42, 79, 33]",
+      "['Agra', 'Patna', 'Pune']",
+      "['Pune', 'Patna', 'Agra']"
+     ],
+     "a": 2,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 14, 'Surat': 51, 'Patna': 67}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Goa', 14), ('Surat', 51)]",
+      "['Patna', 'Surat', 'Goa']",
+      "['Goa', 'Surat', 'Patna']",
+      "[14, 51, 67]"
+     ],
+     "a": 2,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Delhi': 31, 'Indore': 77, 'Surat': 66, 'Goa': 96}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Delhi', 31), ('Indore', 77)]",
+      "['Goa', 'Surat', 'Indore', 'Delhi']",
+      "[31, 77, 66, 96]",
+      "['Delhi', 'Indore', 'Surat', 'Goa']"
+     ],
+     "a": 3,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Patna': 77, 'Surat': 22, 'Delhi': 27, 'Kochi': 82}<br>print(d['Delhi'])</span>What is the output of this Python code?",
+     "c": [
+      "82",
+      "77",
+      "22",
+      "27"
+     ],
+     "a": 3,
+     "e": "A dictionary is looked up by key: d['Delhi'] is 27."
+    },
+    {
+     "q": "<span class='code'>a, b = 9, 11<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "9 11",
+      "9 9",
+      "11 9",
+      "11 11"
+     ],
+     "a": 2,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (7, 10, 29, 24, 28)<br>print(t[1])</span>What is the output of this Python code?",
+     "c": [
+      "10",
+      "29",
+      "7",
+      "28"
+     ],
+     "a": 0,
+     "e": "Tuples are indexed from 0 like lists, so t[1] is 10."
+    },
+    {
+     "q": "<span class='code'>t = (22, 27, 18, 21, 11, 9)<br>print(t.index(27))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "6",
+      "27",
+      "1"
+     ],
+     "a": 3,
+     "e": "index(27) gives the position of 27, counting from 0."
+    },
+    {
+     "q": "<span class='code'>t = (27, 4, 6, 3, 11)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "(27, 4, 6, 3, 11)",
+      "TypeError: a tuple cannot be changed",
+      "(100, 4, 6, 3, 11)",
+      "IndexError: index out of range"
+     ],
+     "a": 1,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>t = (4, 14, 16, 17, 22, 6)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "TypeError: a tuple cannot be changed",
+      "IndexError: index out of range",
+      "(100, 14, 16, 17, 22, 6)",
+      "(4, 14, 16, 17, 22, 6)"
+     ],
+     "a": 0,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 26, 'Kochi': 52, 'Delhi': 19}<br>d['Agra'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    },
+    {
+     "q": "<span class='code'>d = {'Surat': 67, 'Indore': 75, 'Patna': 22}<br>d['Delhi'] = 5<br>print(len(d))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "A new key is added, so the dictionary has 4 pairs."
+    },
+    {
+     "q": "<span class='code'>t = (16, 23, 19, 15)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "IndexError: index out of range",
+      "TypeError: a tuple cannot be changed",
+      "(100, 23, 19, 15)",
+      "(16, 23, 19, 15)"
+     ],
+     "a": 1,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>d = {'Delhi': 61, 'Patna': 56, 'Pune': 45}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Delhi', 61), ('Patna', 56)]",
+      "[61, 56, 45]",
+      "['Delhi', 'Patna', 'Pune']",
+      "['Pune', 'Patna', 'Delhi']"
+     ],
+     "a": 2,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Patna': 32, 'Kochi': 86, 'Agra': 78}<br>print(d['Kochi'])</span>What is the output of this Python code?",
+     "c": [
+      "86",
+      "32",
+      "78",
+      "Kochi"
+     ],
+     "a": 0,
+     "e": "A dictionary is looked up by key: d['Kochi'] is 86."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 20, 'Surat': 70, 'Patna': 53}<br>print(d.get('Goa', 0))</span>What is the output of this Python code?",
+     "c": [
+      "KeyError",
+      "20",
+      "None",
+      "0"
+     ],
+     "a": 3,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Kochi': 92, 'Pune': 17, 'Agra': 47}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Kochi', 92), ('Pune', 17)]",
+      "['Kochi', 'Pune', 'Agra']",
+      "[92, 17, 47]",
+      "['Agra', 'Pune', 'Kochi']"
+     ],
+     "a": 1,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>t = (6, 18, 8, 25)<br>print(t[1])</span>What is the output of this Python code?",
+     "c": [
+      "25",
+      "18",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Tuples are indexed from 0 like lists, so t[1] is 18."
+    },
+    {
+     "q": "<span class='code'>a, b = 14, 10<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "10 10",
+      "14 14",
+      "10 14",
+      "14 10"
+     ],
+     "a": 2,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "<span class='code'>t = (14, 24, 20, 18)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "t[:2] has 2 items, so the joined tuple has 4 + 2 = 6 items."
+    },
+    {
+     "q": "<span class='code'>d = {'Pune': 80, 'Indore': 74, 'Delhi': 78, 'Kochi': 71}<br>print(d['Indore'])</span>What is the output of this Python code?",
+     "c": [
+      "80",
+      "71",
+      "78",
+      "74"
+     ],
+     "a": 3,
+     "e": "A dictionary is looked up by key: d['Indore'] is 74."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>d = {'Surat': 17, 'Patna': 55, 'Indore': 11, 'Delhi': 45}<br>print(d.get('Kochi', 0))</span>What is the output of this Python code?",
+     "c": [
+      "KeyError",
+      "0",
+      "None",
+      "17"
+     ],
+     "a": 1,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 23, 'Delhi': 56, 'Kochi': 51}<br>d['Goa'] = d['Goa'] + 5<br>print(d['Goa'])</span>What is the output of this Python code?",
+     "c": [
+      "29",
+      "5",
+      "23",
+      "28"
+     ],
+     "a": 3,
+     "e": "The value for 'Goa' becomes 23 + 5."
+    },
+    {
+     "q": "Which statement about dictionaries is true?",
+     "c": [
+      "(5) is a tuple with one item.",
+      "A list can be a dictionary key.",
+      "A tuple with one item needs a comma, such as (5,).",
+      "d['x'] returns None when 'x' is missing."
+     ],
+     "a": 2,
+     "e": "A tuple with one item needs a comma, such as (5,)."
+    },
+    {
+     "q": "Which statement about dictionaries is false?",
+     "c": [
+      "Items of a tuple can be changed with t[0] = 1.",
+      "Tuples are immutable.",
+      "A dictionary maps keys to values.",
+      "Dictionary keys must be immutable."
+     ],
+     "a": 0,
+     "e": "That statement is false. Tuples are immutable."
+    },
+    {
+     "q": "<span class='code'>d = {'Kochi': 29, 'Indore': 51, 'Surat': 30}<br>print(d.get('Patna', 0))</span>What is the output of this Python code?",
+     "c": [
+      "KeyError",
+      "0",
+      "None",
+      "29"
+     ],
+     "a": 1,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>d = {'Agra': 84, 'Kochi': 51, 'Delhi': 34, 'Indore': 52}<br>print(d['Pune'])</span>What happens when this code runs?",
+     "c": [
+      "KeyError",
+      "None",
+      "0",
+      "IndexError"
+     ],
+     "a": 0,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "Which statement about dictionaries is false?",
+     "c": [
+      "d['x'] returns None when 'x' is missing.",
+      "d.get(k) returns None if the key is missing.",
+      "A dictionary maps keys to values.",
+      "A tuple with one item needs a comma, such as (5,)."
+     ],
+     "a": 0,
+     "e": "That statement is false. It raises a KeyError; d.get('x') returns None."
+    },
+    {
+     "q": "<span class='code'>t = (5, 23, 15, 17, 18, 28)<br>u = t + t[:2]<br>print(len(u))</span>What is the output of this Python code?",
+     "c": [
+      "7",
+      "6",
+      "2",
+      "8"
+     ],
+     "a": 3,
+     "e": "t[:2] has 2 items, so the joined tuple has 6 + 2 = 8 items."
+    },
+    {
+     "q": "Which sentence about dictionaries is correct?",
+     "c": [
+      "(5) is a tuple with one item.",
+      "Items of a tuple can be changed with t[0] = 1.",
+      "len(d) is the number of key-value pairs.",
+      "Dictionary values must be unique."
+     ],
+     "a": 2,
+     "e": "len(d) is the number of key-value pairs."
+    },
+    {
+     "q": "<span class='code'>t = (1, 26, 25, 23)<br>print(t[1])</span>What is the output of this Python code?",
+     "c": [
+      "25",
+      "26",
+      "23",
+      "1"
+     ],
+     "a": 1,
+     "e": "Tuples are indexed from 0 like lists, so t[1] is 26."
+    },
+    {
+     "q": "<span class='code'>t = (2, 28, 6, 20, 24)<br>t[0] = 100<br>print(t)</span>What happens when this code runs?",
+     "c": [
+      "IndexError: index out of range",
+      "(100, 28, 6, 20, 24)",
+      "TypeError: a tuple cannot be changed",
+      "(2, 28, 6, 20, 24)"
+     ],
+     "a": 2,
+     "e": "Tuples are immutable: their items cannot be changed, so Python raises a TypeError."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 85, 'Kochi': 89, 'Delhi': 42}<br>print(d.get('Patna', 0))</span>What is the output of this Python code?",
+     "c": [
+      "KeyError",
+      "85",
+      "None",
+      "0"
+     ],
+     "a": 3,
+     "e": "get() returns the default value 0 when the key is missing, instead of raising a KeyError."
+    },
+    {
+     "q": "<span class='code'>a, b = 3, 7<br>a, b = b, a<br>print(a, b)</span>What is the output of this Python code?",
+     "c": [
+      "3 3",
+      "3 7",
+      "7 3",
+      "7 7"
+     ],
+     "a": 2,
+     "e": "Tuple packing and unpacking swaps the two values in one line."
+    },
+    {
+     "q": "Which statement about dictionaries is true?",
+     "c": [
+      "Dictionary values must be unique.",
+      "(5) is a tuple with one item.",
+      "Dictionary keys must be immutable.",
+      "A list can be a dictionary key."
+     ],
+     "a": 2,
+     "e": "Dictionary keys must be immutable."
+    },
+    {
+     "q": "<span class='code'>d = {'Goa': 79, 'Agra': 98, 'Kochi': 85}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "['Goa', 'Agra', 'Kochi']",
+      "[79, 98, 85]",
+      "['Kochi', 'Agra', 'Goa']",
+      "[('Goa', 79), ('Agra', 98)]"
+     ],
+     "a": 0,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>t = (3, 14, 1, 16)<br>print(t.index(14))</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "14",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "index(14) gives the position of 14, counting from 0."
+    },
+    {
+     "q": "Which sentence about dictionaries is correct?",
+     "c": [
+      "d['x'] returns None when 'x' is missing.",
+      "Items of a tuple can be changed with t[0] = 1.",
+      "Dictionary values must be unique.",
+      "Tuples are immutable."
+     ],
+     "a": 3,
+     "e": "Tuples are immutable."
+    },
+    {
+     "q": "<span class='code'>d = {'Agra': 72, 'Surat': 76, 'Pune': 60}<br>print(list(d.keys()))</span>What is the output of this Python code?",
+     "c": [
+      "[('Agra', 72), ('Surat', 76)]",
+      "['Pune', 'Surat', 'Agra']",
+      "[72, 76, 60]",
+      "['Agra', 'Surat', 'Pune']"
+     ],
+     "a": 3,
+     "e": "keys() gives the keys in the order they were added."
+    },
+    {
+     "q": "<span class='code'>d = {'Indore': 19, 'Delhi': 72, 'Pune': 98, 'Kochi': 28}<br>print(d['Goa'])</span>What happens when this code runs?",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "None",
+      "0"
+     ],
+     "a": 1,
+     "e": "Looking up a key that is not in the dictionary with [ ] raises a KeyError."
+    },
+    {
+     "q": "<span class='code'>t = (14, 9, 25, 26)<br>print(t.index(25))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "25"
+     ],
+     "a": 1,
+     "e": "index(25) gives the position of 25, counting from 0."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-11"
+}

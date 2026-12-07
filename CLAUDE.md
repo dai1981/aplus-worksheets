@@ -2868,6 +2868,14 @@ domain は I Information und Daten／A Algorithmen／S Sprachen und Automaten／
 プールが小さい問題関数（wahrheitstabelle 8・laufzeit 11・sql_wahl 11・bildgroesse 13・rekursion 22）は単元の合計で数を超えない。学年を足したら `python3 tools/cs_catalog.py`。トピックは topics.php の `topic_defs_informatik_de()`
 DE / Informatik は Klasse 5〜10（36 単元）まで完了。Oberstufe（EPA Informatik）は必要なら後で
 
+IN / Computer Science（CBSE Computer Science (083), Senior Secondary 2025-26）— country `in`、subject `computer-science`（name「Computer Science」、sort 3）、grade `class-11`・`class-12`。Python。イギリス式の綴り（in_cs.BAD は math を許す：Python のモジュール名）。
+生成：`python3 tools/in_cs.py class-11 [slug|番号]`（seed は 180000 + 1000 × Class + sort）。単元は `tools/in_cs_units.py` の UNITS(grade) → [(U, CBSE の Unit キー, 要約)]、自前の問題関数は `tools/in_cs_gen.py`（octal・py_string・py_list・py_tuple・py_dict・py_loop・py_func・py_module・py_except・py_file・py_stack・sql_agg・sql_where・rel_terms・net_calc・ident）、ほかは cs_gen2・cs_gen3（"py"）・cs_gen5。
+standard_code は「Class 11, Unit II: Computational Thinking and Programming – 1」、1 KB = 1024 bytes（CBSE）。cs_common.build は cfg の bad で禁止語の正規表現を替えられる
+IN / Computer Science は Class 11・12（26 単元）まで完了。Class 9–10（IT 402・AI 417）は必要なら後で
+
+情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
+新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。

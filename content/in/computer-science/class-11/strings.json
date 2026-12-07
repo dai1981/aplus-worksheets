@@ -1,0 +1,1157 @@
+{
+ "slug": "strings",
+ "title": "Strings in Python",
+ "seo_title": "Class 11 Computer Science: Strings in Python Worksheet with Answers (CBSE)",
+ "short_title": "Strings",
+ "domain": "Computational Thinking and Programming – 1",
+ "standard_code": "Class 11, Unit II: Computational Thinking and Programming – 1",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Strings: indexing, slicing, operators, traversal and built-in string methods (summary of the CBSE Computer Science (083) syllabus for Class 11, 2025-26)",
+ "meta_desc": "Free CBSE Class 11 Computer Science worksheets on strings: indexing, slicing, string operators and methods such as len(), upper(), find(), count(), split() and title(). 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "s[a:b] stops before index b",
+ "key_sub": "Strings are immutable. Index 0 is the first character and -1 the last.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>string</b> is a sequence of characters. Indexes start at 0, and negative indexes count from the end (-1 is the last). A <b>slice</b> s[a:b] gives the characters from an up to but not including b. + joins strings and * repeats them. Methods include len(), upper(), lower(), title(), find(), count(), replace(), split(), strip() and isdigit(). Strings are <b>immutable</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>s = \"PYTHON\". What is s[1:4]?</p><p class='sn-ex-s'>Index 1 is Y.</p><p class='sn-ex-s'>Stop before index 4.</p><p class='sn-ex-a'>Answer: YTH</p></div><h2>Common mistakes</h2><ul><li>Including the end index in a slice.</li><li>Trying to change a character with s[0] = 'X'.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between find() and index()?",
+   "a": "Both give the position of a substring, but find() returns -1 if it is missing while index() raises a ValueError."
+  },
+  {
+   "q": "How can I reverse a string?",
+   "a": "Use the slice s[::-1]."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Indexing and slicing",
+   "items": [
+    {
+     "q": "<span class='code'>s = \"KOLKATA\"<br>print(s[3:6])</span>What is the output of this Python code?",
+     "c": [
+      "KAT",
+      "ATA",
+      "KATA",
+      "LKAT"
+     ],
+     "a": 0,
+     "e": "Slicing starts at index 3 and stops before index 6, so it gives KAT."
+    },
+    {
+     "q": "<span class='code'>s = \"Delhi,Pune,Agra,Goa\"<br>print(len(s.split(\",\")))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "19",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "split(\",\") cuts the string at every comma and gives a list of 4 items."
+    },
+    {
+     "q": "<span class='code'>s = \"CHENNAI\"<br>print(s.count(\"C\"))</span>What is the output of this Python code?",
+     "c": [
+      "7",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "count() returns how many times C appears in CHENNAI: 1."
+    },
+    {
+     "q": "<span class='code'>print(\"ab\" * 2)</span>What is the output of this Python code?",
+     "c": [
+      "ababab",
+      "abab",
+      "ab2",
+      "ab ab"
+     ],
+     "a": 1,
+     "e": "* repeats a string: \"ab\" * 2 = abab."
+    },
+    {
+     "q": "<span class='code'>s = \"PROGRAM\"<br>print(s[3:6])</span>What is the output of this Python code?",
+     "c": [
+      "OGRA",
+      "RAM",
+      "GRAM",
+      "GRA"
+     ],
+     "a": 3,
+     "e": "Slicing starts at index 3 and stops before index 6, so it gives GRA."
+    },
+    {
+     "q": "<span class='code'>s = \"INTERNET\"<br>print(s.find(\"E\"))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "find() returns the index of the first E, counting from 0: 3."
+    },
+    {
+     "q": "<span class='code'>print(\"xy\" * 3)</span>What is the output of this Python code?",
+     "c": [
+      "xy3",
+      "xyxyxyxy",
+      "xyxyxy",
+      "xy xy xy"
+     ],
+     "a": 2,
+     "e": "* repeats a string: \"xy\" * 3 = xyxyxy."
+    },
+    {
+     "q": "<span class='code'>print(\"ab\" * 3)</span>What is the output of this Python code?",
+     "c": [
+      "abababab",
+      "ab3",
+      "ab ab ab",
+      "ababab"
+     ],
+     "a": 3,
+     "e": "* repeats a string: \"ab\" * 3 = ababab."
+    },
+    {
+     "q": "<span class='code'>print(\"xy\" * 2)</span>What is the output of this Python code?",
+     "c": [
+      "xyxyxy",
+      "xy xy",
+      "xyxy",
+      "xy2"
+     ],
+     "a": 2,
+     "e": "* repeats a string: \"xy\" * 2 = xyxy."
+    },
+    {
+     "q": "<span class='code'>s = \"NETWORK\"<br>print(s.find(\"O\"))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "find() returns the index of the first O, counting from 0: 4."
+    },
+    {
+     "q": "<span class='code'>s = \"KOLKATA\"<br>print(s[-3])</span>What is the output of this Python code?",
+     "c": [
+      "L",
+      "A",
+      "T",
+      "K"
+     ],
+     "a": 1,
+     "e": "Negative indexes count from the end: -1 is the last character, so -3 is A."
+    },
+    {
+     "q": "<span class='code'>s = \"KOLKATA\"<br>print(s[1:6])</span>What is the output of this Python code?",
+     "c": [
+      "OLKAT",
+      "OLKATA",
+      "KOLKAT",
+      "LKATA"
+     ],
+     "a": 0,
+     "e": "Slicing starts at index 1 and stops before index 6, so it gives OLKAT."
+    },
+    {
+     "q": "<span class='code'>s = \"KEYBOARD\"<br>print(s[2:5])</span>What is the output of this Python code?",
+     "c": [
+      "YBO",
+      "EYBO",
+      "YBOA",
+      "BOA"
+     ],
+     "a": 0,
+     "e": "Slicing starts at index 2 and stops before index 5, so it gives YBO."
+    },
+    {
+     "q": "<span class='code'>s = \"KOLKATA\"<br>print(s[-5])</span>What is the output of this Python code?",
+     "c": [
+      "T",
+      "L",
+      "K",
+      "O"
+     ],
+     "a": 1,
+     "e": "Negative indexes count from the end: -1 is the last character, so -5 is L."
+    },
+    {
+     "q": "<span class='code'>s = \"BANGALORE\"<br>print(s.count(\"A\"))</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "9"
+     ],
+     "a": 1,
+     "e": "count() returns how many times An appears in BANGALORE: 2."
+    },
+    {
+     "q": "<span class='code'>s = \"10,20,30,40\"<br>print(len(s.split(\",\")))</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "4",
+      "11",
+      "5"
+     ],
+     "a": 1,
+     "e": "split(\",\") cuts the string at every comma and gives a list of 4 items."
+    },
+    {
+     "q": "<span class='code'>s = \"INTERNET\"<br>print(s[-7])</span>What is the output of this Python code?",
+     "c": [
+      "N",
+      "I",
+      "E",
+      "T"
+     ],
+     "a": 0,
+     "e": "Negative indexes count from the end: -1 is the last character, so -7 is N."
+    },
+    {
+     "q": "<span class='code'>s = \"MUMBAI\"<br>print(s[-1])</span>What is the output of this Python code?",
+     "c": [
+      "U",
+      "M",
+      "I",
+      "A"
+     ],
+     "a": 2,
+     "e": "Negative indexes count from the end: -1 is the last character, so -1 is I."
+    },
+    {
+     "q": "<span class='code'>print(\"Hi\" * 2)</span>What is the output of this Python code?",
+     "c": [
+      "HiHiHi",
+      "Hi2",
+      "HiHi",
+      "Hi Hi"
+     ],
+     "a": 2,
+     "e": "* repeats a string: \"Hi\" * 2 = HiHi."
+    },
+    {
+     "q": "<span class='code'>s = \"MUMBAI\"<br>print(s.find(\"A\"))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "6",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "find() returns the index of the first A, counting from 0: 4."
+    }
+   ]
+  },
+  {
+   "title": "String methods",
+   "items": [
+    {
+     "q": "<span class='code'>code = \"ROUTER\"<br>print(code[3])</span>What is printed?",
+     "c": [
+      "E",
+      "T",
+      "U",
+      "3"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so code[3] is “T”."
+    },
+    {
+     "q": "<span class='code'>s = \"PROGRAM\"<br>print(s.count(\"M\"))</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "6",
+      "7",
+      "2"
+     ],
+     "a": 0,
+     "e": "count() returns how many times M appears in PROGRAM: 1."
+    },
+    {
+     "q": "<span class='code'>word = \"MONITOR\"<br>print(len(word))</span>What is printed?",
+     "c": [
+      "R",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "len gives the number of characters: 7."
+    },
+    {
+     "q": "<span class='code'>s = \"DATABASE\"<br>print(s[-2])</span>What is the output of this Python code?",
+     "c": [
+      "S",
+      "T",
+      "A",
+      "E"
+     ],
+     "a": 0,
+     "e": "Negative indexes count from the end: -1 is the last character, so -2 is S."
+    },
+    {
+     "q": "<span class='code'>word = \"BINARY\"<br>print(word[2])</span>What is printed?",
+     "c": [
+      "I",
+      "A",
+      "2",
+      "N"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so word[2] is “N”."
+    },
+    {
+     "q": "<span class='code'>s = \"a,b,c\"<br>print(len(s.split(\",\")))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "split(\",\") cuts the string at every comma and gives a list of 3 items."
+    },
+    {
+     "q": "<span class='code'>s = \"KEYBOARD\"<br>print(s[-7])</span>What is the output of this Python code?",
+     "c": [
+      "E",
+      "Y",
+      "K",
+      "D"
+     ],
+     "a": 0,
+     "e": "Negative indexes count from the end: -1 is the last character, so -7 is E."
+    },
+    {
+     "q": "<span class='code'>s = \"MONITOR\"<br>print(s[0:6])</span>What is printed?",
+     "c": [
+      "MONITO",
+      "MONITOR",
+      "ONITOR",
+      "MONIT"
+     ],
+     "a": 0,
+     "e": "A slice [0:6] starts at index 0 and stops before index 6: “MONITO”."
+    },
+    {
+     "q": "<span class='code'>word = \"PYTHON\"<br>print(len(word))</span>What is printed?",
+     "c": [
+      "N",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "len gives the number of characters: 6."
+    },
+    {
+     "q": "<span class='code'>code = \"COMPUTER\"<br>print(len(code))</span>What is printed?",
+     "c": [
+      "7",
+      "9",
+      "R",
+      "8"
+     ],
+     "a": 3,
+     "e": "len gives the number of characters: 8."
+    },
+    {
+     "q": "<span class='code'>s = \"BINARY\"<br>print(s[1])</span>What is printed?",
+     "c": [
+      "B",
+      "N",
+      "1",
+      "I"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so s[1] is “I”."
+    },
+    {
+     "q": "<span class='code'>s = \"NETWORK\"<br>print(s[4:6])</span>What is the output of this Python code?",
+     "c": [
+      "WOR",
+      "OR",
+      "ORK",
+      "RK"
+     ],
+     "a": 1,
+     "e": "Slicing starts at index 4 and stops before index 6, so it gives OR."
+    },
+    {
+     "q": "<span class='code'>s = \"FUNCTION\"<br>print(s[3:7])</span>What is the output of this Python code?",
+     "c": [
+      "CTION",
+      "TION",
+      "CTIO",
+      "NCTIO"
+     ],
+     "a": 2,
+     "e": "Slicing starts at index 3 and stops before index 7, so it gives CTIO."
+    },
+    {
+     "q": "<span class='code'>word = \"ROUTER\"<br>print(word[1])</span>What is printed?",
+     "c": [
+      "O",
+      "R",
+      "1",
+      "U"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so word[1] is “O”."
+    },
+    {
+     "q": "<span class='code'>s = \"CHENNAI\"<br>print(s.count(\"I\"))</span>What is the output of this Python code?",
+     "c": [
+      "7",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "count() returns how many times I appears in CHENNAI: 1."
+    },
+    {
+     "q": "<span class='code'>s = \"ROUTER\"<br>print(s[1])</span>What is printed?",
+     "c": [
+      "R",
+      "U",
+      "O",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so s[1] is “O”."
+    },
+    {
+     "q": "<span class='code'>s = \"MUMBAI\"<br>print(s.count(\"U\"))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "0"
+     ],
+     "a": 1,
+     "e": "count() returns how many times U appears in MUMBAI: 1."
+    },
+    {
+     "q": "<span class='code'>s = \"KEYBOARD\"<br>print(s[1])</span>What is printed?",
+     "c": [
+      "K",
+      "Y",
+      "E",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so s[1] is “E”."
+    },
+    {
+     "q": "<span class='code'>code = \"PROGRAM\"<br>print(code[4])</span>What is printed?",
+     "c": [
+      "4",
+      "R",
+      "A",
+      "G"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so code[4] is “R”."
+    },
+    {
+     "q": "<span class='code'>s = \"INTERNET\"<br>print(s.count(\"I\"))</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "count() returns how many times I appears in INTERNET: 1."
+    }
+   ]
+  },
+  {
+   "title": "Tracing code",
+   "items": [
+    {
+     "q": "<span class='code'>name = \"ALGORITHM\"<br>print(name[3])</span>What is printed?",
+     "c": [
+      "O",
+      "R",
+      "3",
+      "G"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so name[3] is “O”."
+    },
+    {
+     "q": "<span class='code'>s = \"MONITOR\"<br>print(s[5])</span>What is printed?",
+     "c": [
+      "5",
+      "R",
+      "O",
+      "T"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so s[5] is “O”."
+    },
+    {
+     "q": "<span class='code'>name = \"COMPUTER\"<br>print(name[1])</span>What is printed?",
+     "c": [
+      "1",
+      "O",
+      "M",
+      "C"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so name[1] is “O”."
+    },
+    {
+     "q": "<span class='code'>s = \"ROUTER\"<br>print(s[2])</span>What is printed?",
+     "c": [
+      "T",
+      "U",
+      "O",
+      "2"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so s[2] is “U”."
+    },
+    {
+     "q": "<span class='code'>s = \"PYTHON\"<br>print(s[2])</span>What is printed?",
+     "c": [
+      "Y",
+      "T",
+      "H",
+      "2"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so s[2] is “T”."
+    },
+    {
+     "q": "<span class='code'>name = \"PROGRAM\"<br>print(name[2:6])</span>What is printed?",
+     "c": [
+      "GRAM",
+      "OGRAM",
+      "ROGRA",
+      "OGRA"
+     ],
+     "a": 3,
+     "e": "A slice [2:6] starts at index 2 and stops before index 6: “OGRA”."
+    },
+    {
+     "q": "<span class='code'>code = \"ROUTER\"<br>print(code[2])</span>What is printed?",
+     "c": [
+      "2",
+      "T",
+      "O",
+      "U"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so code[2] is “U”."
+    },
+    {
+     "q": "<span class='code'>code = \"BINARY\"<br>print(code[4])</span>What is printed?",
+     "c": [
+      "A",
+      "Y",
+      "R",
+      "4"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so code[4] is “R”."
+    },
+    {
+     "q": "<span class='code'>word = \"COMPUTER\"<br>print(len(word))</span>What is printed?",
+     "c": [
+      "R",
+      "7",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "len gives the number of characters: 8."
+    },
+    {
+     "q": "<span class='code'>s = \"COMPUTER\"<br>print(len(s))</span>What is printed?",
+     "c": [
+      "8",
+      "R",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "len gives the number of characters: 8."
+    },
+    {
+     "q": "<span class='code'>code = \"ALGORITHM\"<br>print(code[4:7])</span>What is printed?",
+     "c": [
+      "RIT",
+      "ITH",
+      "ORIT",
+      "RITH"
+     ],
+     "a": 0,
+     "e": "A slice [4:7] starts at index 4 and stops before index 7: “RIT”."
+    },
+    {
+     "q": "<span class='code'>s = \"ALGORITHM\"<br>print(s[3:8])</span>What is printed?",
+     "c": [
+      "ORITH",
+      "ORITHM",
+      "RITHM",
+      "GORITH"
+     ],
+     "a": 0,
+     "e": "A slice [3:8] starts at index 3 and stops before index 8: “ORITH”."
+    },
+    {
+     "q": "<span class='code'>s = \"ROUTER\"<br>print(s[4])</span>What is printed?",
+     "c": [
+      "T",
+      "4",
+      "R",
+      "E"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so s[4] is “E”."
+    },
+    {
+     "q": "<span class='code'>code = \"BINARY\"<br>print(code[2])</span>What is printed?",
+     "c": [
+      "2",
+      "N",
+      "A",
+      "I"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so code[2] is “N”."
+    },
+    {
+     "q": "<span class='code'>word = \"PYTHON\"<br>print(word[0:4])</span>What is printed?",
+     "c": [
+      "PYTHO",
+      "PYTH",
+      "PYT",
+      "YTHO"
+     ],
+     "a": 1,
+     "e": "A slice [0:4] starts at index 0 and stops before index 4: “PYTH”."
+    },
+    {
+     "q": "<span class='code'>name = \"ALGORITHM\"<br>print(len(name))</span>What is printed?",
+     "c": [
+      "9",
+      "8",
+      "M",
+      "10"
+     ],
+     "a": 0,
+     "e": "len gives the number of characters: 9."
+    },
+    {
+     "q": "<span class='code'>s = \"PROGRAM\"<br>print(s[2:4])</span>What is printed?",
+     "c": [
+      "OGR",
+      "ROG",
+      "GR",
+      "OG"
+     ],
+     "a": 3,
+     "e": "A slice [2:4] starts at index 2 and stops before index 4: “OG”."
+    },
+    {
+     "q": "<span class='code'>name = \"ROUTER\"<br>print(name[2:4])</span>What is printed?",
+     "c": [
+      "OUT",
+      "TE",
+      "UT",
+      "UTE"
+     ],
+     "a": 2,
+     "e": "A slice [2:4] starts at index 2 and stops before index 4: “UT”."
+    },
+    {
+     "q": "<span class='code'>word = \"PIXEL\"<br>print(word[3])</span>What is printed?",
+     "c": [
+      "3",
+      "X",
+      "E",
+      "L"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so word[3] is “E”."
+    },
+    {
+     "q": "<span class='code'>word = \"NETWORK\"<br>print(len(word))</span>What is printed?",
+     "c": [
+      "6",
+      "K",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "len gives the number of characters: 7."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "s[0] = 'X' changes the first character.",
+      "s[1:4] includes the character at index 4.",
+      "len('Hello') is 5.",
+      "len() counts only letters."
+     ],
+     "a": 2,
+     "e": "len('Hello') is 5."
+    },
+    {
+     "q": "Which sentence about strings is NOT correct?",
+     "c": [
+      "'Py' in 'Python' is True.",
+      "s[-1] is the last character of s.",
+      "len('Hello') is 5.",
+      "s[0] = 'X' changes the first character."
+     ],
+     "a": 3,
+     "e": "That statement is false. Strings are immutable, so this raises a TypeError."
+    },
+    {
+     "q": "Which statement about strings is false?",
+     "c": [
+      "Strings are immutable.",
+      "s.upper() returns a new string in capital letters.",
+      "s.find() raises an error when the text is not found.",
+      "'Py' in 'Python' is True."
+     ],
+     "a": 2,
+     "e": "That statement is false. find() returns -1; index() raises an error."
+    },
+    {
+     "q": "Which sentence about strings is NOT correct?",
+     "c": [
+      "'Py' in 'Python' is True.",
+      "s.find() raises an error when the text is not found.",
+      "s.split() returns a list.",
+      "len('Hello') is 5."
+     ],
+     "a": 1,
+     "e": "That statement is false. find() returns -1; index() raises an error."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "len() counts only letters.",
+      "s[0] = 'X' changes the first character.",
+      "'abc' * 2 is 'abc2'.",
+      "Strings are immutable."
+     ],
+     "a": 3,
+     "e": "Strings are immutable."
+    },
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "Strings are immutable.",
+      "len() counts only letters.",
+      "s.find() raises an error when the text is not found.",
+      "s[1:4] includes the character at index 4."
+     ],
+     "a": 0,
+     "e": "Strings are immutable."
+    },
+    {
+     "q": "Which statement about strings is false?",
+     "c": [
+      "s.upper() returns a new string in capital letters.",
+      "'abc' * 2 is 'abc2'.",
+      "s[-1] is the last character of s.",
+      "'Py' in 'Python' is True."
+     ],
+     "a": 1,
+     "e": "That statement is false. It is 'abcabc'."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "s[1:4] includes the character at index 4.",
+      "'abc' * 2 is 'abc2'.",
+      "s[0] = 'X' changes the first character.",
+      "s.upper() returns a new string in capital letters."
+     ],
+     "a": 3,
+     "e": "s.upper() returns a new string in capital letters."
+    },
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "s.find() raises an error when the text is not found.",
+      "'abc' * 2 is 'abc2'.",
+      "s[1:4] includes the character at index 4.",
+      "'Py' in 'Python' is True."
+     ],
+     "a": 3,
+     "e": "'Py' in 'Python' is True."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "s.find() raises an error when the text is not found.",
+      "len('Hello') is 5.",
+      "s[1:4] includes the character at index 4.",
+      "s[0] = 'X' changes the first character."
+     ],
+     "a": 1,
+     "e": "len('Hello') is 5."
+    },
+    {
+     "q": "Which statement about strings is false?",
+     "c": [
+      "len() counts only letters.",
+      "Strings are immutable.",
+      "s.split() returns a list.",
+      "s[-1] is the last character of s."
+     ],
+     "a": 0,
+     "e": "That statement is false. len() counts every character, including spaces."
+    },
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "s[-1] is the last character of s.",
+      "'abc' * 2 is 'abc2'.",
+      "s.find() raises an error when the text is not found.",
+      "len() counts only letters."
+     ],
+     "a": 0,
+     "e": "s[-1] is the last character of s."
+    },
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "'abc' * 2 is 'abc2'.",
+      "s.upper() returns a new string in capital letters.",
+      "s[1:4] includes the character at index 4.",
+      "s.find() raises an error when the text is not found."
+     ],
+     "a": 1,
+     "e": "s.upper() returns a new string in capital letters."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "s[1:4] includes the character at index 4.",
+      "s.find() raises an error when the text is not found.",
+      "s[-1] is the last character of s.",
+      "s[0] = 'X' changes the first character."
+     ],
+     "a": 2,
+     "e": "s[-1] is the last character of s."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "len() counts only letters.",
+      "s[1:4] includes the character at index 4.",
+      "s.find() raises an error when the text is not found.",
+      "s.split() returns a list."
+     ],
+     "a": 3,
+     "e": "s.split() returns a list."
+    },
+    {
+     "q": "Which sentence about strings is NOT correct?",
+     "c": [
+      "s.upper() returns a new string in capital letters.",
+      "Strings are immutable.",
+      "s[1:4] includes the character at index 4.",
+      "s.split() returns a list."
+     ],
+     "a": 2,
+     "e": "That statement is false. The slice stops before index 4."
+    },
+    {
+     "q": "Which statement about strings is true?",
+     "c": [
+      "s[1:4] includes the character at index 4.",
+      "'Py' in 'Python' is True.",
+      "'abc' * 2 is 'abc2'.",
+      "len() counts only letters."
+     ],
+     "a": 1,
+     "e": "'Py' in 'Python' is True."
+    },
+    {
+     "q": "Which statement about strings is false?",
+     "c": [
+      "len('Hello') is 5.",
+      "s[-1] is the last character of s.",
+      "s[0] = 'X' changes the first character.",
+      "s.split() returns a list."
+     ],
+     "a": 2,
+     "e": "That statement is false. Strings are immutable, so this raises a TypeError."
+    },
+    {
+     "q": "Which statement about strings is false?",
+     "c": [
+      "s[1:4] includes the character at index 4.",
+      "s.upper() returns a new string in capital letters.",
+      "s.split() returns a list.",
+      "Strings are immutable."
+     ],
+     "a": 0,
+     "e": "That statement is false. The slice stops before index 4."
+    },
+    {
+     "q": "Which sentence about strings is correct?",
+     "c": [
+      "s.split() returns a list.",
+      "s.find() raises an error when the text is not found.",
+      "'abc' * 2 is 'abc2'.",
+      "s[1:4] includes the character at index 4."
+     ],
+     "a": 0,
+     "e": "s.split() returns a list."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>print(\"Hi\" * 3)</span>What is the output of this Python code?",
+     "c": [
+      "Hi Hi Hi",
+      "HiHiHiHi",
+      "HiHiHi",
+      "Hi3"
+     ],
+     "a": 2,
+     "e": "* repeats a string: \"Hi\" * 3 = HiHiHi."
+    },
+    {
+     "q": "Which sentence about string methods is NOT correct?",
+     "c": [
+      "s.upper() returns a new string in capital letters.",
+      "s.split() returns a list.",
+      "len() counts only letters.",
+      "Strings are immutable."
+     ],
+     "a": 2,
+     "e": "That statement is false. len() counts every character, including spaces."
+    },
+    {
+     "q": "Which sentence about string methods is NOT correct?",
+     "c": [
+      "'abc' * 2 is 'abc2'.",
+      "'Py' in 'Python' is True.",
+      "s.upper() returns a new string in capital letters.",
+      "len('Hello') is 5."
+     ],
+     "a": 0,
+     "e": "That statement is false. It is 'abcabc'."
+    },
+    {
+     "q": "<span class='code'>name = \"ALGORITHM\"<br>print(name[3:8])</span>What is printed?",
+     "c": [
+      "ORITH",
+      "GORITH",
+      "ORITHM",
+      "RITHM"
+     ],
+     "a": 0,
+     "e": "A slice [3:8] starts at index 3 and stops before index 8: “ORITH”."
+    },
+    {
+     "q": "Which statement about string methods is true?",
+     "c": [
+      "s.find() raises an error when the text is not found.",
+      "s[-1] is the last character of s.",
+      "s[0] = 'X' changes the first character.",
+      "s[1:4] includes the character at index 4."
+     ],
+     "a": 1,
+     "e": "s[-1] is the last character of s."
+    },
+    {
+     "q": "Which sentence about string methods is NOT correct?",
+     "c": [
+      "s.split() returns a list.",
+      "s[1:4] includes the character at index 4.",
+      "len('Hello') is 5.",
+      "'Py' in 'Python' is True."
+     ],
+     "a": 1,
+     "e": "That statement is false. The slice stops before index 4."
+    },
+    {
+     "q": "Which statement about string methods is false?",
+     "c": [
+      "s[0] = 'X' changes the first character.",
+      "s.split() returns a list.",
+      "len('Hello') is 5.",
+      "s[-1] is the last character of s."
+     ],
+     "a": 0,
+     "e": "That statement is false. Strings are immutable, so this raises a TypeError."
+    },
+    {
+     "q": "Which sentence about string methods is correct?",
+     "c": [
+      "s[0] = 'X' changes the first character.",
+      "s.split() returns a list.",
+      "'abc' * 2 is 'abc2'.",
+      "len() counts only letters."
+     ],
+     "a": 1,
+     "e": "s.split() returns a list."
+    },
+    {
+     "q": "<span class='code'>code = \"MONITOR\"<br>print(code[5])</span>What is printed?",
+     "c": [
+      "T",
+      "O",
+      "5",
+      "R"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so code[5] is “O”."
+    },
+    {
+     "q": "<span class='code'>name = \"PROGRAM\"<br>print(len(name))</span>What is printed?",
+     "c": [
+      "8",
+      "M",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "len gives the number of characters: 7."
+    },
+    {
+     "q": "<span class='code'>s = \"COMPUTER\"<br>print(s.find(\"P\"))</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "find() returns the index of the first P, counting from 0: 3."
+    },
+    {
+     "q": "<span class='code'>s = \"MONITOR\"<br>print(s.find(\"N\"))</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "find() returns the index of the first N, counting from 0: 2."
+    },
+    {
+     "q": "<span class='code'>s = \"PYTHON\"<br>print(s[-4])</span>What is the output of this Python code?",
+     "c": [
+      "O",
+      "H",
+      "T",
+      "Y"
+     ],
+     "a": 2,
+     "e": "Negative indexes count from the end: -1 is the last character, so -4 is T."
+    },
+    {
+     "q": "Which statement about string methods is true?",
+     "c": [
+      "'abc' * 2 is 'abc2'.",
+      "len('Hello') is 5.",
+      "s.find() raises an error when the text is not found.",
+      "s[0] = 'X' changes the first character."
+     ],
+     "a": 1,
+     "e": "len('Hello') is 5."
+    },
+    {
+     "q": "<span class='code'>s = \"KEYBOARD\"<br>print(s.count(\"D\"))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "7",
+      "1",
+      "8"
+     ],
+     "a": 2,
+     "e": "count() returns how many times D appears in KEYBOARD: 1."
+    },
+    {
+     "q": "<span class='code'>s = \"PROGRAM\"<br>print(len(s))</span>What is printed?",
+     "c": [
+      "6",
+      "M",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "len gives the number of characters: 7."
+    },
+    {
+     "q": "<span class='code'>s = \"MONITOR\"<br>print(s.count(\"M\"))</span>What is the output of this Python code?",
+     "c": [
+      "0",
+      "7",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "count() returns how many times M appears in MONITOR: 1."
+    },
+    {
+     "q": "<span class='code'>s = \"COMPUTER\"<br>print(s[-3])</span>What is the output of this Python code?",
+     "c": [
+      "U",
+      "P",
+      "E",
+      "T"
+     ],
+     "a": 3,
+     "e": "Negative indexes count from the end: -1 is the last character, so -3 is T."
+    },
+    {
+     "q": "<span class='code'>word = \"PIXEL\"<br>print(len(word))</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "L",
+      "4"
+     ],
+     "a": 0,
+     "e": "len gives the number of characters: 5."
+    },
+    {
+     "q": "<span class='code'>word = \"COMPUTER\"<br>print(word[1])</span>What is printed?",
+     "c": [
+      "1",
+      "C",
+      "M",
+      "O"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so word[1] is “O”."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 8,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-11"
+}

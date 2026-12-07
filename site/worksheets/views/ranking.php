@@ -64,18 +64,22 @@ page_head(array(
 ));
 site_header(array());
 // subjects for the ranking: math (every math slug) and science, with the grade names for the grade menu
-$RK_SUB = array('math' => array(), 'science' => array());
+require_once __DIR__ . '/../inc/fields.php';
+$RK_SUB = array('math' => array(), 'science' => array(), 'computing' => array());
 $RK_GR = array();
 foreach (qa('SELECT g.country, g.subject, g.slug, g.name, c.name AS cname FROM ws_grade g '
           . 'JOIN ws_country c ON c.code = g.country ORDER BY c.sort, g.subject, g.sort') as $x) {
-    $grp = $x['subject'] === 'science' ? 'science' : (preg_match('/^mat/', $x['subject']) ? 'math' : '');
+    $grp = subject_group($x['subject']);
     if ($grp === '') continue;
     $RK_SUB[$grp][$x['subject']] = 1;
     $RK_GR[$x['country'] . '/' . $x['subject'] . '/' . $x['slug']] = $x['cname'] . ' · ' . $x['name'];
 }
 $rk_subs = array();
-foreach ($RK_SUB as $k => $v) if ($v) $rk_subs[] = array('k' => $k, 's' => array_keys($v));
-require_once __DIR__ . '/../inc/fields.php';          // fields (fractions, ratios, …) to compare countries
+$RK_CS = array('en' => 'Computing', 'zh-TW' => '資訊', 'zh-CN' => '信息技术', 'ko' => '정보', 'id' => 'Informatika', 'tr' => 'Bilişim', 'sv' => 'Programmering och datavetenskap',
+               'de' => 'Informatik', 'fr' => 'Informatique', 'it' => 'Informatica', 'es' => 'Informática', 'es-MX' => 'Informática', 'es-AR' => 'Informática', 'pt-BR' => 'Computação',
+               'vi' => 'Tin học', 'nl' => 'Informatica', 'pl' => 'Informatyka', 'ja' => '情報');
+foreach ($RK_SUB as $k => $v) if ($v) $rk_subs[] = $k === 'computing' ? array('k' => $k, 's' => array_keys($v), 'n' => isset($RK_CS[$lang]) ? $RK_CS[$lang] : $RK_CS['en']) : array('k' => $k, 's' => array_keys($v));
+// fields (fractions, ratios, …) to compare countries: inc/fields.php
 $rk_fu = field_ui($lang);
 $rk_js = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 ?>

@@ -1,0 +1,1157 @@
+{
+ "slug": "stack-data-structure",
+ "title": "Stack data structure",
+ "seo_title": "Class 12 Computer Science: Stack data structure Worksheet with Answers (CBSE)",
+ "short_title": "Stack",
+ "domain": "Computational Thinking and Programming – 2",
+ "standard_code": "Class 12, Unit I: Computational Thinking and Programming – 2",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Data structure: stack, push and pop operations, and implementation of a stack using a list (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on stack: stacks, LIFO, push and pop, overflow and underflow, and implementing a stack with a Python list. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Last in, first out",
+ "key_sub": "append() pushes onto the end of the list and pop() removes from the end: the end is the top.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>stack</b> is a linear data structure in which items are added (<b>push</b>) and removed (<b>pop</b>) at the same end, the <b>top</b>. It works <b>LIFO</b>: last in, first out. Popping an empty stack is <b>underflow</b>; pushing onto a full one is <b>overflow</b>. In Python a list makes a stack: s.append(x) pushes, s.pop() pops and s[-1] peeks.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>s = []; s.append(4); s.append(7); s.pop(); s.append(9). What is s?</p><p class='sn-ex-s'>After the pop only 4 is left.</p><p class='sn-ex-s'>Then 9 is pushed.</p><p class='sn-ex-a'>Answer: [4, 9]</p></div><h2>Common mistakes</h2><ul><li>Popping from the start of the list (pop(0)).</li><li>Calling pop() on an empty list without checking.</li></ul>",
+ "faq": [
+  {
+   "q": "Where are stacks used?",
+   "a": "Undo in editors, the back button in browsers, checking balanced brackets and keeping track of function calls."
+  },
+  {
+   "q": "How do I avoid underflow in Python?",
+   "a": "Check if s: (or len(s) &gt; 0) before calling s.pop()."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Stack in Python",
+   "items": [
+    {
+     "q": "<span class='code'>s = []<br>s.append(83)<br>s.append(60)<br>s.pop()<br>s.pop()<br>s.append(26)<br>s.append(84)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each push adds one item and each pop removes one: 2 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(80)<br>s.pop()<br>s.append(23)<br>s.pop()<br>s.append(96)<br>s.pop()<br>s.append(50)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "96",
+      "1",
+      "50",
+      "23"
+     ],
+     "a": 2,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 50."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(69)<br>s.pop()<br>s.append(95)<br>s.append(56)<br>s.append(49)<br>s.append(81)<br>s.append(68)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[56, 49, 81, 68]",
+      "[95, 56, 49, 81, 68]",
+      "[68, 81, 49, 56, 95]",
+      "[95, 56, 49, 81, 68, 69]"
+     ],
+     "a": 1,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(90)<br>s.append(23)<br>s.append(10)<br>s.pop()<br>s.append(23)<br>s.pop()<br>s.pop()<br>s.append(62)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[90, 62]",
+      "[90, 62, 23]",
+      "[62, 90]",
+      "[62]"
+     ],
+     "a": 0,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(23)<br>s.append(68)<br>s.append(3)<br>s.append(17)<br>s.pop()<br>s.pop()<br>s.append(47)<br>s.append(56)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[23, 68, 47, 56, 3]",
+      "[56, 47, 68, 23]",
+      "[23, 68, 47, 56]",
+      "[68, 47, 56]"
+     ],
+     "a": 2,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(68)<br>s.pop()<br>s.append(94)<br>s.pop()<br>s.append(13)<br>s.append(55)<br>s.append(91)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "3",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "Each push adds one item and each pop removes one: 3 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(78)<br>s.pop()<br>s.append(34)<br>s.pop()<br>s.append(23)<br>s.pop()<br>s.append(55)<br>s.append(41)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Each push adds one item and each pop removes one: 2 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(54)<br>s.pop()<br>s.append(47)<br>s.pop()<br>s.append(91)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "54",
+      "47",
+      "1",
+      "91"
+     ],
+     "a": 3,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 91."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(46)<br>s.append(23)<br>s.append(13)<br>s.append(93)<br>s.append(76)<br>s.pop()<br>s.append(79)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "79",
+      "76",
+      "46",
+      "5"
+     ],
+     "a": 0,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 79."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(42)<br>s.append(19)<br>s.append(68)<br>s.pop()<br>s.append(78)<br>s.append(16)<br>s.pop()<br>s.append(53)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "42",
+      "16",
+      "68",
+      "53"
+     ],
+     "a": 3,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 53."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(64)<br>s.append(72)<br>s.append(85)<br>s.append(36)<br>s.append(14)<br>s.append(52)<br>s.pop()<br>s.append(48)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[64, 72, 85, 36, 14, 48, 52]",
+      "[64, 72, 85, 36, 14, 48]",
+      "[72, 85, 36, 14, 48]",
+      "[48, 14, 36, 85, 72, 64]"
+     ],
+     "a": 1,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(88)<br>s.pop()<br>s.append(55)<br>s.append(94)<br>s.append(2)<br>s.append(41)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[55, 94, 2, 41]",
+      "[94, 2, 41]",
+      "[55, 94, 2, 41, 88]",
+      "[41, 2, 94, 55]"
+     ],
+     "a": 0,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(20)<br>s.append(14)<br>s.pop()<br>s.append(34)<br>s.append(99)<br>s.append(4)<br>s.append(38)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "14",
+      "5",
+      "20",
+      "38"
+     ],
+     "a": 3,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 38."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(19)<br>s.append(62)<br>s.append(41)<br>s.pop()<br>s.append(89)<br>s.append(20)<br>s.pop()<br>s.append(34)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "34",
+      "41",
+      "20",
+      "19"
+     ],
+     "a": 0,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 34."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(80)<br>s.append(78)<br>s.append(82)<br>s.pop()<br>s.append(63)<br>s.append(80)<br>s.pop()<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "3",
+      "82",
+      "63",
+      "80"
+     ],
+     "a": 2,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 63."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(54)<br>s.pop()<br>s.append(9)<br>s.pop()<br>s.append(77)<br>s.append(23)<br>s.append(32)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Each push adds one item and each pop removes one: 3 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(34)<br>s.append(47)<br>s.pop()<br>s.append(7)<br>s.append(30)<br>s.append(72)<br>s.append(39)<br>s.append(76)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[34, 7, 30, 72, 39, 76, 47]",
+      "[76, 39, 72, 30, 7, 34]",
+      "[7, 30, 72, 39, 76]",
+      "[34, 7, 30, 72, 39, 76]"
+     ],
+     "a": 3,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(94)<br>s.append(54)<br>s.pop()<br>s.append(96)<br>s.append(99)<br>s.pop()<br>s.append(20)<br>s.append(41)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "8",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Each push adds one item and each pop removes one: 4 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(46)<br>s.append(31)<br>s.append(51)<br>s.pop()<br>s.pop()<br>s.append(42)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "Each push adds one item and each pop removes one: 2 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(35)<br>s.append(79)<br>s.pop()<br>s.append(28)<br>s.append(67)<br>s.pop()<br>s.pop()<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "7"
+     ],
+     "a": 1,
+     "e": "Each push adds one item and each pop removes one: 1 items remain."
+    }
+   ]
+  },
+  {
+   "title": "Push and pop",
+   "items": [
+    {
+     "q": "An empty stack has these operations in order: push(M), pop(), push(E), push(A), push(C), push(G), push(H), pop(), push(T). Which item is at the top of the stack?",
+     "c": [
+      "E",
+      "H",
+      "T",
+      "G"
+     ],
+     "a": 2,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [E, A, C, G, T] from bottom to top, so T is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), pop(), push(A), push(M), push(B), push(C). Which item is at the top of the stack?",
+     "c": [
+      "C",
+      "Q",
+      "B",
+      "A"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [A, M, B, C] from bottom to top, so C is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), push(G), push(B), pop(), push(A), pop(), push(A), push(T). How many items are now on the stack?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 6 − 2 = 4."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), push(D), push(S), push(B), pop(), push(C), push(M). How many items are now on the stack?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 6 − 1 = 5."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(C), pop(), push(B), push(D), push(R). Which item is at the top of the stack?",
+     "c": [
+      "C",
+      "Q",
+      "D",
+      "R"
+     ],
+     "a": 3,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [Q, B, D, R] from bottom to top, so R is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(S), push(E), pop(), push(X), push(M), pop(), push(Q), pop(), push(M). Which item did the last pop() return?",
+     "c": [
+      "S",
+      "M",
+      "Q",
+      "E"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned Q."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(T), push(F), push(X), pop(), push(C), push(H), push(E). How many items are now on the stack?",
+     "c": [
+      "7",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Count pushes minus pops: 6 − 1 = 5."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(E), pop(), push(P), push(Q), push(T), pop(). Which item is at the top of the stack?",
+     "c": [
+      "P",
+      "Q",
+      "T",
+      "the stack is empty"
+     ],
+     "a": 1,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [P, Q] from bottom to top, so Q is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(C), push(S), pop(), push(H), pop(), pop(), push(S), push(C). Which item did the last pop() return?",
+     "c": [
+      "S",
+      "nothing",
+      "Q",
+      "C"
+     ],
+     "a": 3,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned C."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), push(F), pop(), push(X), push(E), pop(). Which item is at the top of the stack?",
+     "c": [
+      "E",
+      "X",
+      "M",
+      "the stack is empty"
+     ],
+     "a": 1,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [M, X] from bottom to top, so X is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(D), push(C), push(X), pop(), pop(), push(G), pop(), push(Q). Which item did the last pop() return?",
+     "c": [
+      "G",
+      "X",
+      "Q",
+      "D"
+     ],
+     "a": 0,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned G."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(X), pop(), push(C), push(D), pop(), push(A), push(X), push(D), pop(). How many items are now on the stack?",
+     "c": [
+      "4",
+      "3",
+      "9",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 6 − 3 = 3."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(D), pop(), push(T), push(H), pop(), pop(), push(A), push(C). Which item is at the top of the stack?",
+     "c": [
+      "T",
+      "the stack is empty",
+      "A",
+      "C"
+     ],
+     "a": 3,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [A, C] from bottom to top, so C is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(A), pop(), push(H), push(X), pop(), pop(), push(M). Which item did the last pop() return?",
+     "c": [
+      "M",
+      "H",
+      "A",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned H."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), pop(), push(E), push(B), pop(), pop(), push(M), push(H), push(E). How many items are now on the stack?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "9"
+     ],
+     "a": 0,
+     "e": "Count pushes minus pops: 6 − 3 = 3."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), push(E), push(M), push(B), push(C), pop(), push(X). Which item did the last pop() return?",
+     "c": [
+      "R",
+      "X",
+      "C",
+      "nothing"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned C."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), pop(), push(B), pop(), push(P), push(F), push(X), pop(). Which item is at the top of the stack?",
+     "c": [
+      "F",
+      "X",
+      "P",
+      "the stack is empty"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [P, F] from bottom to top, so F is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(X), push(P), pop(), pop(), push(Q), push(H). Which item is at the top of the stack?",
+     "c": [
+      "the stack is empty",
+      "H",
+      "X",
+      "Q"
+     ],
+     "a": 1,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [Q, H] from bottom to top, so H is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(F), push(Q), push(K), push(B), push(A), push(T), push(M), push(P). Which item is at the top of the stack?",
+     "c": [
+      "P",
+      "F",
+      "the stack is empty",
+      "M"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [F, Q, K, B, A, T, M, P] from bottom to top, so P is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), push(A), push(C), pop(), push(X), push(Q), pop(). Which item did the last pop() return?",
+     "c": [
+      "X",
+      "C",
+      "Q",
+      "M"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned Q."
+    }
+   ]
+  },
+  {
+   "title": "Key terms",
+   "items": [
+    {
+     "q": "Which sentence about stacks is correct?",
+     "c": [
+      "A stack can check whether brackets are balanced.",
+      "A stack is FIFO.",
+      "pop() removes the first item added.",
+      "A stack allows items to be removed from both ends."
+     ],
+     "a": 0,
+     "e": "A stack can check whether brackets are balanced."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "push – adds an item on top of the stack",
+      "pop – removes and returns the top item",
+      "overflow – last in, first out",
+      "underflow – trying to pop from an empty stack"
+     ],
+     "a": 2,
+     "e": "Overflow: trying to push onto a full stack."
+    },
+    {
+     "q": "What does stack mean?",
+     "c": [
+      "the position of the last item added",
+      "trying to pop from an empty stack",
+      "a linear data structure where items are added and removed at one end",
+      "trying to push onto a full stack"
+     ],
+     "a": 2,
+     "e": "Stack: a linear data structure where items are added and removed at one end."
+    },
+    {
+     "q": "Which statement about stacks is true?",
+     "c": [
+      "A stack is FIFO.",
+      "A stack is LIFO.",
+      "pop() removes the first item added.",
+      "A stack allows items to be removed from both ends."
+     ],
+     "a": 1,
+     "e": "A stack is LIFO."
+    },
+    {
+     "q": "What does top mean?",
+     "c": [
+      "the position of the last item added",
+      "a linear data structure where items are added and removed at one end",
+      "removes and returns the top item",
+      "trying to pop from an empty stack"
+     ],
+     "a": 0,
+     "e": "Top: the position of the last item added."
+    },
+    {
+     "q": "Which statement about stacks is false?",
+     "c": [
+      "In Python, append() and pop() can make a list work as a stack.",
+      "A stack is LIFO.",
+      "A stack is FIFO.",
+      "Popping an empty stack is underflow."
+     ],
+     "a": 2,
+     "e": "That statement is false. A queue is FIFO; a stack is LIFO."
+    },
+    {
+     "q": "Which sentence about stacks is correct?",
+     "c": [
+      "A stack allows items to be removed from both ends.",
+      "A stack is LIFO.",
+      "pop() removes the first item added.",
+      "Pushing onto an empty stack is underflow."
+     ],
+     "a": 1,
+     "e": "A stack is LIFO."
+    },
+    {
+     "q": "What does underflow mean?",
+     "c": [
+      "adds an item on top of the stack",
+      "trying to pop from an empty stack",
+      "returns the top item without removing it",
+      "last in, first out"
+     ],
+     "a": 1,
+     "e": "Underflow: trying to pop from an empty stack."
+    },
+    {
+     "q": "Which sentence about stacks is NOT correct?",
+     "c": [
+      "Popping an empty stack is underflow.",
+      "The back button of a web browser uses a stack.",
+      "A stack allows items to be removed from both ends.",
+      "The undo feature of an editor uses a stack."
+     ],
+     "a": 2,
+     "e": "That statement is false. Only the top is used."
+    },
+    {
+     "q": "Which term matches: returns the top item without removing it?",
+     "c": [
+      "push",
+      "peek",
+      "top",
+      "LIFO"
+     ],
+     "a": 1,
+     "e": "Peek: returns the top item without removing it."
+    },
+    {
+     "q": "Which term matches: removes and returns the top item?",
+     "c": [
+      "push",
+      "peek",
+      "overflow",
+      "pop"
+     ],
+     "a": 3,
+     "e": "Pop: removes and returns the top item."
+    },
+    {
+     "q": "Which sentence about stacks is NOT correct?",
+     "c": [
+      "The back button of a web browser uses a stack.",
+      "A stack can check whether brackets are balanced.",
+      "A stack is LIFO.",
+      "pop() removes the first item added."
+     ],
+     "a": 3,
+     "e": "That statement is false. pop() removes the last item added."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "pop – returns the top item without removing it",
+      "push – returns the top item without removing it",
+      "peek – trying to push onto a full stack",
+      "stack – a linear data structure where items are added and removed at one end"
+     ],
+     "a": 3,
+     "e": "Stack: a linear data structure where items are added and removed at one end."
+    },
+    {
+     "q": "What does overflow mean?",
+     "c": [
+      "trying to push onto a full stack",
+      "the position of the last item added",
+      "returns the top item without removing it",
+      "trying to pop from an empty stack"
+     ],
+     "a": 0,
+     "e": "Overflow: trying to push onto a full stack."
+    },
+    {
+     "q": "Which sentence about stacks is correct?",
+     "c": [
+      "pop() removes the first item added.",
+      "In Python, append() and pop() can make a list work as a stack.",
+      "A stack allows items to be removed from both ends.",
+      "peek removes the top item."
+     ],
+     "a": 1,
+     "e": "In Python, append() and pop() can make a list work as a stack."
+    },
+    {
+     "q": "Which statement about stacks is false?",
+     "c": [
+      "The undo feature of an editor uses a stack.",
+      "In Python, append() and pop() can make a list work as a stack.",
+      "peek removes the top item.",
+      "A stack can check whether brackets are balanced."
+     ],
+     "a": 2,
+     "e": "That statement is false. peek only looks at it."
+    },
+    {
+     "q": "Which term matches: adds an item on top of the stack?",
+     "c": [
+      "push",
+      "peek",
+      "top",
+      "stack"
+     ],
+     "a": 0,
+     "e": "Push: adds an item on top of the stack."
+    },
+    {
+     "q": "Which statement about stacks is true?",
+     "c": [
+      "A stack is FIFO.",
+      "Pushing onto an empty stack is underflow.",
+      "peek removes the top item.",
+      "Popping an empty stack is underflow."
+     ],
+     "a": 3,
+     "e": "Popping an empty stack is underflow."
+    },
+    {
+     "q": "Which term matches: the position of the last item added?",
+     "c": [
+      "peek",
+      "stack",
+      "LIFO",
+      "top"
+     ],
+     "a": 3,
+     "e": "Top: the position of the last item added."
+    },
+    {
+     "q": "Which statement about stacks is true?",
+     "c": [
+      "The undo feature of an editor uses a stack.",
+      "Pushing onto an empty stack is underflow.",
+      "A stack allows items to be removed from both ends.",
+      "peek removes the top item."
+     ],
+     "a": 0,
+     "e": "The undo feature of an editor uses a stack."
+    }
+   ]
+  },
+  {
+   "title": "Tracing stacks",
+   "items": [
+    {
+     "q": "An empty stack has these operations in order: push(S), push(Q), pop(), push(A), pop(), push(H), pop(), push(D). Which item did the last pop() return?",
+     "c": [
+      "S",
+      "Q",
+      "H",
+      "D"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned H."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), push(A), push(E), push(Q), pop(), push(X), push(F), pop(). Which item is at the top of the stack?",
+     "c": [
+      "X",
+      "P",
+      "E",
+      "F"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [P, A, E, X] from bottom to top, so X is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(K), push(A), push(R), push(F), push(T), push(M), push(G), push(Q). Which item is at the top of the stack?",
+     "c": [
+      "Q",
+      "the stack is empty",
+      "G",
+      "K"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [K, A, R, F, T, M, G, Q] from bottom to top, so Q is on top."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(75)<br>s.pop()<br>s.append(79)<br>s.append(61)<br>s.pop()<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each push adds one item and each pop removes one: 1 items remain."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(E), pop(), push(R), push(M), push(P). Which item is at the top of the stack?",
+     "c": [
+      "Q",
+      "P",
+      "E",
+      "M"
+     ],
+     "a": 1,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [Q, R, M, P] from bottom to top, so P is on top."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(96)<br>s.append(8)<br>s.append(97)<br>s.append(74)<br>s.append(51)<br>s.append(86)<br>s.pop()<br>s.pop()<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "51",
+      "96",
+      "74",
+      "86"
+     ],
+     "a": 2,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 74."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(32)<br>s.append(18)<br>s.append(84)<br>s.pop()<br>s.pop()<br>s.append(90)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[90]",
+      "[32, 90]",
+      "[90, 32]",
+      "[32, 90, 18]"
+     ],
+     "a": 1,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(16)<br>s.pop()<br>s.append(32)<br>s.append(32)<br>s.append(90)<br>s.append(95)<br>s.append(43)<br>s.append(95)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "32",
+      "95",
+      "16",
+      "6"
+     ],
+     "a": 1,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 95."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(37)<br>s.pop()<br>s.append(45)<br>s.pop()<br>s.append(72)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each push adds one item and each pop removes one: 1 items remain."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), pop(), push(K), pop(), push(D), pop(), push(K). How many items are now on the stack?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "Count pushes minus pops: 4 − 3 = 1."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(T), pop(), push(B), pop(), pop(), push(C). How many items are now on the stack?",
+     "c": [
+      "7",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 4 − 3 = 1."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), push(D), push(X), push(C), pop(), pop(), pop(), push(B). How many items are now on the stack?",
+     "c": [
+      "3",
+      "2",
+      "8",
+      "5"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 5 − 3 = 2."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(26)<br>s.append(78)<br>s.pop()<br>s.pop()<br>s.append(64)<br>s.append(67)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[67]",
+      "[67, 64]",
+      "[64, 67]",
+      "[64, 67, 26]"
+     ],
+     "a": 2,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), push(K), pop(), push(T), push(X), push(F), push(M), pop(). Which item is at the top of the stack?",
+     "c": [
+      "X",
+      "R",
+      "F",
+      "M"
+     ],
+     "a": 2,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [R, T, X, F] from bottom to top, so F is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(B), pop(), push(G), push(B), pop(), push(P), pop(). How many items are now on the stack?",
+     "c": [
+      "7",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 4 − 3 = 1."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(D), pop(), push(B), pop(), push(C), push(B). Which item did the last pop() return?",
+     "c": [
+      "C",
+      "nothing",
+      "D",
+      "B"
+     ],
+     "a": 3,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned B."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(47)<br>s.pop()<br>s.append(10)<br>s.pop()<br>s.append(37)<br>s.append(11)<br>s.append(44)<br>s.append(11)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each push adds one item and each pop removes one: 4 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(65)<br>s.append(28)<br>s.append(4)<br>s.pop()<br>s.pop()<br>s.pop()<br>s.append(28)<br>s.append(82)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "3",
+      "8",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Each push adds one item and each pop removes one: 2 items remain."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(51)<br>s.append(33)<br>s.append(61)<br>s.append(26)<br>s.append(53)<br>s.pop()<br>s.append(46)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "5",
+      "51",
+      "53",
+      "46"
+     ],
+     "a": 3,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 46."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(57)<br>s.append(62)<br>s.append(27)<br>s.append(44)<br>s.pop()<br>s.append(32)<br>s.append(64)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "44",
+      "5",
+      "57",
+      "64"
+     ],
+     "a": 3,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 64."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about the stack is NOT correct?",
+     "c": [
+      "In Python, append() and pop() can make a list work as a stack.",
+      "A stack is LIFO.",
+      "pop() removes the first item added.",
+      "Popping an empty stack is underflow."
+     ],
+     "a": 2,
+     "e": "That statement is false. pop() removes the last item added."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(B), push(H), push(P), push(M), push(C), push(D), push(F), pop(). Which item did the last pop() return?",
+     "c": [
+      "F",
+      "D",
+      "nothing",
+      "B"
+     ],
+     "a": 0,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned F."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(30)<br>s.append(45)<br>s.pop()<br>s.append(83)<br>s.append(19)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "19",
+      "30",
+      "45",
+      "3"
+     ],
+     "a": 0,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 19."
+    },
+    {
+     "q": "Which statement about the stack is false?",
+     "c": [
+      "The undo feature of an editor uses a stack.",
+      "In Python, append() and pop() can make a list work as a stack.",
+      "Pushing onto an empty stack is underflow.",
+      "A stack can check whether brackets are balanced."
+     ],
+     "a": 2,
+     "e": "That statement is false. Underflow is popping from an empty stack."
+    },
+    {
+     "q": "Which statement about the stack is false?",
+     "c": [
+      "A stack is LIFO.",
+      "A stack is FIFO.",
+      "A stack can check whether brackets are balanced.",
+      "The back button of a web browser uses a stack."
+     ],
+     "a": 1,
+     "e": "That statement is false. A queue is FIFO; a stack is LIFO."
+    },
+    {
+     "q": "Which sentence about the stack is NOT correct?",
+     "c": [
+      "A stack is LIFO.",
+      "Popping an empty stack is underflow.",
+      "A stack can check whether brackets are balanced.",
+      "Pushing onto an empty stack is underflow."
+     ],
+     "a": 3,
+     "e": "That statement is false. Underflow is popping from an empty stack."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(76)<br>s.pop()<br>s.append(85)<br>s.pop()<br>s.append(4)<br>s.pop()<br>s.append(45)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "Each push adds one item and each pop removes one: 1 items remain."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(A), push(B), push(F), push(C), pop(), push(H). Which item did the last pop() return?",
+     "c": [
+      "H",
+      "nothing",
+      "A",
+      "C"
+     ],
+     "a": 3,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned C."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), push(Q), push(C), push(H), pop(), pop(), pop(). How many items are now on the stack?",
+     "c": [
+      "7",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 4 − 3 = 1."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(T), push(E), push(P), pop(), push(S), push(G), push(H), pop(), push(K). How many items are now on the stack?",
+     "c": [
+      "5",
+      "6",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "Count pushes minus pops: 7 − 2 = 5."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(94)<br>s.pop()<br>s.append(50)<br>s.pop()<br>s.append(26)<br>s.append(27)<br>s.append(29)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[26, 27, 29, 50]",
+      "[27, 29]",
+      "[26, 27, 29]",
+      "[29, 27, 26]"
+     ],
+     "a": 2,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(20)<br>s.append(17)<br>s.pop()<br>s.append(97)<br>s.append(40)<br>s.append(66)<br>print(s[-1])</span>Which value is at the top of the stack?",
+     "c": [
+      "4",
+      "20",
+      "66",
+      "17"
+     ],
+     "a": 2,
+     "e": "The top of a stack kept in a list is its last item, s[-1] = 66."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(52)<br>s.append(81)<br>s.pop()<br>s.pop()<br>s.append(33)<br>s.append(16)<br>s.append(21)<br>s.append(34)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[33, 16, 21, 34]",
+      "[34, 21, 16, 33]",
+      "[33, 16, 21, 34, 52]",
+      "[16, 21, 34]"
+     ],
+     "a": 0,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "Which statement about the stack is true?",
+     "c": [
+      "A stack is FIFO.",
+      "Popping an empty stack is underflow.",
+      "A stack allows items to be removed from both ends.",
+      "pop() removes the first item added."
+     ],
+     "a": 1,
+     "e": "Popping an empty stack is underflow."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(38)<br>s.pop()<br>s.append(74)<br>s.append(46)<br>s.append(16)<br>s.append(21)<br>print(len(s))</span>What is the output of this Python code?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Each push adds one item and each pop removes one: 4 items remain."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), pop(), push(A), pop(), push(A), pop(), push(X), push(P). Which item did the last pop() return?",
+     "c": [
+      "A",
+      "P",
+      "X",
+      "M"
+     ],
+     "a": 0,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned A."
+    },
+    {
+     "q": "<span class='code'>s = []<br>s.append(10)<br>s.append(59)<br>s.pop()<br>s.append(34)<br>s.append(20)<br>print(s)</span>What is the output of this Python code?",
+     "c": [
+      "[34, 20]",
+      "[20, 34, 10]",
+      "[10, 34, 20, 59]",
+      "[10, 34, 20]"
+     ],
+     "a": 3,
+     "e": "append() pushes on top (the end of the list) and pop() removes the last item: LIFO."
+    },
+    {
+     "q": "Which statement about the stack is true?",
+     "c": [
+      "A stack allows items to be removed from both ends.",
+      "pop() removes the first item added.",
+      "peek removes the top item.",
+      "A stack can check whether brackets are balanced."
+     ],
+     "a": 3,
+     "e": "A stack can check whether brackets are balanced."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(E), push(X), pop(), pop(), pop(), push(S), push(Q). How many items are now on the stack?",
+     "c": [
+      "8",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 5 − 3 = 2."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(B), push(F), push(X), push(Q), pop(), push(R), pop(). Which item did the last pop() return?",
+     "c": [
+      "X",
+      "Q",
+      "R",
+      "B"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned R."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

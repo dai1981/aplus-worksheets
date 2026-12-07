@@ -1,0 +1,1157 @@
+{
+ "slug": "python-mysql-connectivity",
+ "title": "Interface of Python with MySQL",
+ "seo_title": "Class 12 Computer Science: Interface of Python with MySQL Worksheet with Answers (CBSE)",
+ "short_title": "Python and MySQL",
+ "domain": "Database Management",
+ "standard_code": "Class 12, Unit III: Database Management",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Interface of Python with an SQL database: connecting, creating a cursor, executing queries, fetchone(), fetchall(), rowcount, commit() and %s format specifiers (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on python and MySQL: connecting Python to MySQL with mysql.connector, cursors, execute(), fetchone(), fetchall(), rowcount, commit() and parameterised queries. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "commit() saves INSERT, UPDATE and DELETE",
+ "key_sub": "connect() opens the link, cursor() runs queries and fetchall() returns rows as tuples.",
+ "body_html": "<h2>How to think about it</h2><p>Python talks to MySQL through <b>mysql.connector</b>. <b>connect()</b> opens a connection, <b>cursor()</b> creates a cursor and <b>execute()</b> runs an SQL statement. <b>fetchone()</b>, <b>fetchmany(n)</b> and <b>fetchall()</b> return rows as tuples; <b>rowcount</b> tells how many rows were affected. After INSERT, UPDATE or DELETE call <b>commit()</b>. Use placeholders such as %s for values.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>After cur.execute('SELECT * FROM STUDENT'), what does cur.fetchone() return?</p><p class='sn-ex-s'>It returns the next row.</p><p class='sn-ex-a'>Answer: The first row as a tuple</p></div><h2>Common mistakes</h2><ul><li>Forgetting commit() after an INSERT.</li><li>Building queries by joining strings, which allows SQL injection.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use placeholders?",
+   "a": "They pass values safely and prevent SQL injection."
+  },
+  {
+   "q": "Does SELECT need commit()?",
+   "a": "No. Only statements that change data need commit()."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Functions",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "fetchone() – returns the next row as a tuple",
+      "rowcount – the number of rows affected or fetched",
+      "commit() – saves changes made by INSERT, UPDATE or DELETE",
+      "fetchmany(n) – saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 3,
+     "e": "Fetchmany(n): returns the next n rows."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "fetchall() – returns all remaining rows as a list of tuples",
+      "fetchone() – returns the next row as a tuple",
+      "cursor() – marks where a value goes in a parameterised query",
+      "is_connected() – checks whether the connection is open"
+     ],
+     "a": 2,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "What does mysql.connector.connect() do?",
+     "c": [
+      "opens a connection to the MySQL server",
+      "returns the next n rows",
+      "returns all remaining rows as a list of tuples",
+      "checks whether the connection is open"
+     ],
+     "a": 0,
+     "e": "Mysql.connector.connect(): opens a connection to the MySQL server."
+    },
+    {
+     "q": "What does execute() do?",
+     "c": [
+      "marks where a value goes in a parameterised query",
+      "runs one SQL statement",
+      "returns the next row as a tuple",
+      "creates a cursor object to run queries"
+     ],
+     "a": 1,
+     "e": "Execute(): runs one SQL statement."
+    },
+    {
+     "q": "Which function or attribute matches: closes the cursor or connection?",
+     "c": [
+      "close()",
+      "commit()",
+      "fetchall()",
+      "mysql.connector.connect()"
+     ],
+     "a": 0,
+     "e": "Close(): closes the cursor or connection."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "execute() – returns all remaining rows as a list of tuples",
+      "rowcount – the number of rows affected or fetched",
+      "fetchall() – returns all remaining rows as a list of tuples",
+      "close() – closes the cursor or connection"
+     ],
+     "a": 0,
+     "e": "Execute(): runs one SQL statement."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "close() – closes the cursor or connection",
+      "fetchall() – returns the next n rows",
+      "is_connected() – checks whether the connection is open",
+      "fetchmany(n) – returns the next n rows"
+     ],
+     "a": 1,
+     "e": "Fetchall(): returns all remaining rows as a list of tuples."
+    },
+    {
+     "q": "Which function or attribute matches: runs one SQL statement?",
+     "c": [
+      "is_connected()",
+      "mysql.connector.connect()",
+      "execute()",
+      "close()"
+     ],
+     "a": 2,
+     "e": "Execute(): runs one SQL statement."
+    },
+    {
+     "q": "What does commit() do?",
+     "c": [
+      "closes the cursor or connection",
+      "creates a cursor object to run queries",
+      "returns the next n rows",
+      "saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 3,
+     "e": "Commit(): saves changes made by INSERT, UPDATE or DELETE."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "is_connected() – checks whether the connection is open",
+      "%s placeholder – marks where a value goes in a parameterised query",
+      "execute() – closes the cursor or connection",
+      "cursor() – creates a cursor object to run queries"
+     ],
+     "a": 2,
+     "e": "Execute(): runs one SQL statement."
+    },
+    {
+     "q": "Which function or attribute matches: returns the next n rows?",
+     "c": [
+      "rowcount",
+      "fetchmany(n)",
+      "commit()",
+      "%s placeholder"
+     ],
+     "a": 1,
+     "e": "Fetchmany(n): returns the next n rows."
+    },
+    {
+     "q": "What does cursor() do?",
+     "c": [
+      "creates a cursor object to run queries",
+      "saves changes made by INSERT, UPDATE or DELETE",
+      "checks whether the connection is open",
+      "marks where a value goes in a parameterised query"
+     ],
+     "a": 0,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "Which function or attribute matches: the number of rows affected or fetched?",
+     "c": [
+      "is_connected()",
+      "fetchmany(n)",
+      "execute()",
+      "rowcount"
+     ],
+     "a": 3,
+     "e": "Rowcount: the number of rows affected or fetched."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "mysql.connector.connect() – returns the next n rows",
+      "close() – closes the cursor or connection",
+      "%s placeholder – marks where a value goes in a parameterised query",
+      "commit() – saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 0,
+     "e": "Mysql.connector.connect(): opens a connection to the MySQL server."
+    },
+    {
+     "q": "Which function or attribute matches: saves changes made by INSERT, UPDATE or DELETE?",
+     "c": [
+      "mysql.connector.connect()",
+      "fetchall()",
+      "rowcount",
+      "commit()"
+     ],
+     "a": 3,
+     "e": "Commit(): saves changes made by INSERT, UPDATE or DELETE."
+    },
+    {
+     "q": "Which function or attribute matches: creates a cursor object to run queries?",
+     "c": [
+      "execute()",
+      "cursor()",
+      "is_connected()",
+      "mysql.connector.connect()"
+     ],
+     "a": 1,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "What does fetchmany(n) do?",
+     "c": [
+      "checks whether the connection is open",
+      "returns the next n rows",
+      "returns all remaining rows as a list of tuples",
+      "opens a connection to the MySQL server"
+     ],
+     "a": 1,
+     "e": "Fetchmany(n): returns the next n rows."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "rowcount – the number of rows affected or fetched",
+      "fetchone() – returns the next row as a tuple",
+      "is_connected() – marks where a value goes in a parameterised query",
+      "cursor() – creates a cursor object to run queries"
+     ],
+     "a": 2,
+     "e": "Is_connected(): checks whether the connection is open."
+    },
+    {
+     "q": "What does %s placeholder do?",
+     "c": [
+      "closes the cursor or connection",
+      "opens a connection to the MySQL server",
+      "marks where a value goes in a parameterised query",
+      "creates a cursor object to run queries"
+     ],
+     "a": 2,
+     "e": "%s placeholder: marks where a value goes in a parameterised query."
+    },
+    {
+     "q": "What does fetchall() do?",
+     "c": [
+      "checks whether the connection is open",
+      "closes the cursor or connection",
+      "opens a connection to the MySQL server",
+      "returns all remaining rows as a list of tuples"
+     ],
+     "a": 3,
+     "e": "Fetchall(): returns all remaining rows as a list of tuples."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "execute() is called on a cursor object.",
+      "fetchone() returns all rows.",
+      "fetchall() returns a single string."
+     ],
+     "a": 1,
+     "e": "execute() is called on a cursor object."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is false?",
+     "c": [
+      "fetchall() returns a list of tuples.",
+      "fetchone() returns None when no rows are left.",
+      "fetchone() returns all rows.",
+      "Placeholders help prevent SQL injection."
+     ],
+     "a": 2,
+     "e": "That statement is false. It returns one row."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is false?",
+     "c": [
+      "fetchall() returns a list of tuples.",
+      "fetchone() returns None when no rows are left.",
+      "A SELECT query does not need commit().",
+      "rowcount gives the number of columns."
+     ],
+     "a": 3,
+     "e": "That statement is false. It gives the number of rows."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is NOT correct?",
+     "c": [
+      "fetchone() returns all rows.",
+      "commit() is needed to save an INSERT.",
+      "fetchone() returns None when no rows are left.",
+      "execute() is called on a cursor object."
+     ],
+     "a": 0,
+     "e": "That statement is false. It returns one row."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "Changes are saved without commit().",
+      "fetchone() returns None when no rows are left.",
+      "execute() is called on the module itself.",
+      "fetchall() returns a single string."
+     ],
+     "a": 1,
+     "e": "fetchone() returns None when no rows are left."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is NOT correct?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "execute() is called on a cursor object.",
+      "commit() is needed to save an INSERT.",
+      "A SELECT query does not need commit()."
+     ],
+     "a": 0,
+     "e": "That statement is false. It gives the number of rows."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is false?",
+     "c": [
+      "fetchall() returns a list of tuples.",
+      "Placeholders help prevent SQL injection.",
+      "fetchall() returns a single string.",
+      "commit() is needed to save an INSERT."
+     ],
+     "a": 2,
+     "e": "That statement is false. It returns a list of tuples."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "fetchall() returns a single string.",
+      "rowcount gives the number of columns.",
+      "Placeholders help prevent SQL injection.",
+      "execute() is called on the module itself."
+     ],
+     "a": 2,
+     "e": "Placeholders help prevent SQL injection."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is false?",
+     "c": [
+      "commit() is needed to save an INSERT.",
+      "A SELECT query does not need commit().",
+      "fetchall() returns a list of tuples.",
+      "execute() is called on the module itself."
+     ],
+     "a": 3,
+     "e": "That statement is false. It is called on a cursor."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "fetchone() returns all rows.",
+      "execute() is called on the module itself.",
+      "execute() is called on a cursor object."
+     ],
+     "a": 3,
+     "e": "execute() is called on a cursor object."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is NOT correct?",
+     "c": [
+      "commit() is needed to save an INSERT.",
+      "fetchall() returns a list of tuples.",
+      "execute() is called on a cursor object.",
+      "execute() is called on the module itself."
+     ],
+     "a": 3,
+     "e": "That statement is false. It is called on a cursor."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "fetchall() returns a single string.",
+      "fetchone() returns all rows.",
+      "Changes are saved without commit().",
+      "A SELECT query does not need commit()."
+     ],
+     "a": 3,
+     "e": "A SELECT query does not need commit()."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "Changes are saved without commit().",
+      "commit() is needed to save an INSERT.",
+      "execute() is called on the module itself."
+     ],
+     "a": 2,
+     "e": "commit() is needed to save an INSERT."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "fetchall() returns a list of tuples.",
+      "fetchone() returns all rows.",
+      "execute() is called on the module itself."
+     ],
+     "a": 1,
+     "e": "fetchall() returns a list of tuples."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "Placeholders help prevent SQL injection.",
+      "execute() is called on the module itself.",
+      "rowcount gives the number of columns.",
+      "Changes are saved without commit()."
+     ],
+     "a": 0,
+     "e": "Placeholders help prevent SQL injection."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "fetchone() returns None when no rows are left.",
+      "rowcount gives the number of columns.",
+      "fetchall() returns a single string.",
+      "Changes are saved without commit()."
+     ],
+     "a": 0,
+     "e": "fetchone() returns None when no rows are left."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "fetchall() returns a single string.",
+      "commit() is needed to save an INSERT.",
+      "Changes are saved without commit().",
+      "rowcount gives the number of columns."
+     ],
+     "a": 1,
+     "e": "commit() is needed to save an INSERT."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is NOT correct?",
+     "c": [
+      "Changes are saved without commit().",
+      "A SELECT query does not need commit().",
+      "commit() is needed to save an INSERT.",
+      "fetchall() returns a list of tuples."
+     ],
+     "a": 0,
+     "e": "That statement is false. Without commit() an INSERT is not saved."
+    },
+    {
+     "q": "Which sentence about Python–MySQL connectivity is correct?",
+     "c": [
+      "execute() is called on the module itself.",
+      "fetchall() returns a single string.",
+      "A SELECT query does not need commit().",
+      "rowcount gives the number of columns."
+     ],
+     "a": 2,
+     "e": "A SELECT query does not need commit()."
+    },
+    {
+     "q": "Which statement about Python–MySQL connectivity is true?",
+     "c": [
+      "fetchall() returns a single string.",
+      "fetchall() returns a list of tuples.",
+      "execute() is called on the module itself.",
+      "rowcount gives the number of columns."
+     ],
+     "a": 1,
+     "e": "fetchall() returns a list of tuples."
+    }
+   ]
+  },
+  {
+   "title": "Queries from Python",
+   "items": [
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 85;</span>",
+     "c": [
+      "2",
+      "7",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "BETWEEN includes both ends, 70 and 85. Matching: Meera, Vihaan, Tara."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Tara",
+      "Ananya",
+      "Diya",
+      "Rohan"
+     ],
+     "a": 3,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "1",
+      "7",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 2 students: Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "2",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Ananya",
+      "Rohan",
+      "Kabir",
+      "Aarav"
+     ],
+     "a": 1,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "3",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING keeps only the groups with at least 2 students: Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 60;</span>",
+     "c": [
+      "1",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "5 rows have Marks greater than 60."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XI' AND Marks &gt;= 70;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Both conditions must be true. Matching: Vihaan, Saanvi, Aarav."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 60 AND 80;</span>",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "BETWEEN includes both ends, 60 and 80. Matching: Vihaan, Meera."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>What does this query return?<span class='code'>SELECT COUNT(*) FROM STUDENT WHERE Marks &gt; 60;</span>",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "1"
+     ],
+     "a": 2,
+     "e": "5 rows have Marks greater than 60."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 70 AND 80;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "BETWEEN includes both ends, 70 and 80. Matching: Vihaan, Saanvi, Meera."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Class = 'XII' AND Marks &gt;= 75;</span>",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Both conditions must be true. Matching: Diya, Tara."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%a';</span>",
+     "c": [
+      "7",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "'%a' matches names that end with a. Matching: Ananya, Diya, Tara."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Marks BETWEEN 65 AND 85;</span>",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "BETWEEN includes both ends, 65 and 85. Matching: Ishaan, Aarav, Meera, Saanvi."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "88",
+      "59",
+      "133",
+      "74"
+     ],
+     "a": 3,
+     "e": "The highest mark in class XII is 74."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE City IN ('Chennai', 'Delhi');</span>",
+     "c": [
+      "6",
+      "4",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "IN matches any value in the list. Matching: Saanvi, Rohan, Aarav, Ananya, Kabir."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE 'D%';</span>",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "0"
+     ],
+     "a": 0,
+     "e": "'D%' matches names that start with D; % stands for any number of characters. Matching: Diya."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XI';</span>",
+     "c": [
+      "82",
+      "296",
+      "95",
+      "67"
+     ],
+     "a": 0,
+     "e": "The highest mark in class XI is 82."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr></table>How many rows does this query return?<span class='code'>SELECT Name FROM STUDENT WHERE Name LIKE '%n';</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "'%n' matches names that end with n. Matching: Vihaan, Rohan, Ishaan."
+    }
+   ]
+  },
+  {
+   "title": "Cursors and commits",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "execute() – runs one SQL statement",
+      "cursor() – creates a cursor object to run queries",
+      "%s placeholder – marks where a value goes in a parameterised query",
+      "fetchone() – marks where a value goes in a parameterised query"
+     ],
+     "a": 3,
+     "e": "Fetchone(): returns the next row as a tuple."
+    },
+    {
+     "q": "Which statement describes fetchall()?",
+     "c": [
+      "opens a connection to the MySQL server",
+      "returns all remaining rows as a list of tuples",
+      "the number of rows affected or fetched",
+      "checks whether the connection is open"
+     ],
+     "a": 1,
+     "e": "Fetchall(): returns all remaining rows as a list of tuples."
+    },
+    {
+     "q": "Which sentence about cursors is correct?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "Changes are saved without commit().",
+      "fetchall() returns a single string.",
+      "execute() is called on a cursor object."
+     ],
+     "a": 3,
+     "e": "execute() is called on a cursor object."
+    },
+    {
+     "q": "Which statement about cursors is false?",
+     "c": [
+      "rowcount gives the number of columns.",
+      "fetchall() returns a list of tuples.",
+      "fetchone() returns None when no rows are left.",
+      "commit() is needed to save an INSERT."
+     ],
+     "a": 0,
+     "e": "That statement is false. It gives the number of rows."
+    },
+    {
+     "q": "Which statement about cursors is true?",
+     "c": [
+      "Changes are saved without commit().",
+      "fetchone() returns all rows.",
+      "fetchone() returns None when no rows are left.",
+      "rowcount gives the number of columns."
+     ],
+     "a": 2,
+     "e": "fetchone() returns None when no rows are left."
+    },
+    {
+     "q": "Which statement describes is_connected()?",
+     "c": [
+      "marks where a value goes in a parameterised query",
+      "closes the cursor or connection",
+      "checks whether the connection is open",
+      "creates a cursor object to run queries"
+     ],
+     "a": 2,
+     "e": "Is_connected(): checks whether the connection is open."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "commit() – saves changes made by INSERT, UPDATE or DELETE",
+      "fetchall() – closes the cursor or connection",
+      "is_connected() – marks where a value goes in a parameterised query",
+      "mysql.connector.connect() – saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 0,
+     "e": "Commit(): saves changes made by INSERT, UPDATE or DELETE."
+    },
+    {
+     "q": "Which statement describes commit()?",
+     "c": [
+      "returns all remaining rows as a list of tuples",
+      "checks whether the connection is open",
+      "returns the next row as a tuple",
+      "saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 3,
+     "e": "Commit(): saves changes made by INSERT, UPDATE or DELETE."
+    },
+    {
+     "q": "Which statement about cursors is true?",
+     "c": [
+      "fetchone() returns all rows.",
+      "A SELECT query does not need commit().",
+      "Changes are saved without commit().",
+      "rowcount gives the number of columns."
+     ],
+     "a": 1,
+     "e": "A SELECT query does not need commit()."
+    },
+    {
+     "q": "Which sentence about cursors is correct?",
+     "c": [
+      "Changes are saved without commit().",
+      "rowcount gives the number of columns.",
+      "Placeholders help prevent SQL injection.",
+      "execute() is called on the module itself."
+     ],
+     "a": 2,
+     "e": "Placeholders help prevent SQL injection."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "mysql.connector.connect() – opens a connection to the MySQL server",
+      "cursor() – closes the cursor or connection",
+      "commit() – saves changes made by INSERT, UPDATE or DELETE",
+      "is_connected() – checks whether the connection is open"
+     ],
+     "a": 1,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "Which statement describes %s placeholder?",
+     "c": [
+      "marks where a value goes in a parameterised query",
+      "runs one SQL statement",
+      "creates a cursor object to run queries",
+      "checks whether the connection is open"
+     ],
+     "a": 0,
+     "e": "%s placeholder: marks where a value goes in a parameterised query."
+    },
+    {
+     "q": "Which sentence about cursors is correct?",
+     "c": [
+      "fetchone() returns all rows.",
+      "rowcount gives the number of columns.",
+      "fetchone() returns None when no rows are left.",
+      "Changes are saved without commit()."
+     ],
+     "a": 2,
+     "e": "fetchone() returns None when no rows are left."
+    },
+    {
+     "q": "Which statement describes fetchone()?",
+     "c": [
+      "creates a cursor object to run queries",
+      "returns the next row as a tuple",
+      "opens a connection to the MySQL server",
+      "returns the next n rows"
+     ],
+     "a": 1,
+     "e": "Fetchone(): returns the next row as a tuple."
+    },
+    {
+     "q": "Which statement about cursors is false?",
+     "c": [
+      "Placeholders help prevent SQL injection.",
+      "commit() is needed to save an INSERT.",
+      "execute() is called on the module itself.",
+      "fetchone() returns None when no rows are left."
+     ],
+     "a": 2,
+     "e": "That statement is false. It is called on a cursor."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "fetchall() – returns all remaining rows as a list of tuples",
+      "close() – closes the cursor or connection",
+      "commit() – saves changes made by INSERT, UPDATE or DELETE",
+      "cursor() – the number of rows affected or fetched"
+     ],
+     "a": 3,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "Which statement describes mysql.connector.connect()?",
+     "c": [
+      "saves changes made by INSERT, UPDATE or DELETE",
+      "returns all remaining rows as a list of tuples",
+      "marks where a value goes in a parameterised query",
+      "opens a connection to the MySQL server"
+     ],
+     "a": 3,
+     "e": "Mysql.connector.connect(): opens a connection to the MySQL server."
+    },
+    {
+     "q": "Which statement about cursors is false?",
+     "c": [
+      "Changes are saved without commit().",
+      "fetchone() returns None when no rows are left.",
+      "A SELECT query does not need commit().",
+      "execute() is called on a cursor object."
+     ],
+     "a": 0,
+     "e": "That statement is false. Without commit() an INSERT is not saved."
+    },
+    {
+     "q": "Which sentence about cursors is NOT correct?",
+     "c": [
+      "fetchall() returns a single string.",
+      "fetchone() returns None when no rows are left.",
+      "execute() is called on a cursor object.",
+      "Placeholders help prevent SQL injection."
+     ],
+     "a": 0,
+     "e": "That statement is false. It returns a list of tuples."
+    },
+    {
+     "q": "Which sentence about cursors is NOT correct?",
+     "c": [
+      "commit() is needed to save an INSERT.",
+      "rowcount gives the number of columns.",
+      "fetchall() returns a list of tuples.",
+      "execute() is called on a cursor object."
+     ],
+     "a": 1,
+     "e": "That statement is false. It gives the number of rows."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "What best describes fetchone()?",
+     "c": [
+      "returns all remaining rows as a list of tuples",
+      "saves changes made by INSERT, UPDATE or DELETE",
+      "returns the next row as a tuple",
+      "marks where a value goes in a parameterised query"
+     ],
+     "a": 2,
+     "e": "Fetchone(): returns the next row as a tuple."
+    },
+    {
+     "q": "Which sentence about database connectivity is NOT correct?",
+     "c": [
+      "fetchone() returns None when no rows are left.",
+      "commit() is needed to save an INSERT.",
+      "Changes are saved without commit().",
+      "Placeholders help prevent SQL injection."
+     ],
+     "a": 2,
+     "e": "That statement is false. Without commit() an INSERT is not saved."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XII';</span>",
+     "c": [
+      "308",
+      "92",
+      "91",
+      "59"
+     ],
+     "a": 2,
+     "e": "The highest mark in class XII is 91."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Pune."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "cursor() – returns the next n rows",
+      "execute() – runs one SQL statement",
+      "fetchone() – returns the next row as a tuple",
+      "%s placeholder – marks where a value goes in a parameterised query"
+     ],
+     "a": 0,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "close() – opens a connection to the MySQL server",
+      "fetchmany(n) – returns the next n rows",
+      "fetchall() – returns all remaining rows as a list of tuples",
+      "rowcount – the number of rows affected or fetched"
+     ],
+     "a": 0,
+     "e": "Close(): closes the cursor or connection."
+    },
+    {
+     "q": "What best describes close()?",
+     "c": [
+      "the number of rows affected or fetched",
+      "returns the next n rows",
+      "saves changes made by INSERT, UPDATE or DELETE",
+      "closes the cursor or connection"
+     ],
+     "a": 3,
+     "e": "Close(): closes the cursor or connection."
+    },
+    {
+     "q": "What best describes commit()?",
+     "c": [
+      "the number of rows affected or fetched",
+      "marks where a value goes in a parameterised query",
+      "creates a cursor object to run queries",
+      "saves changes made by INSERT, UPDATE or DELETE"
+     ],
+     "a": 3,
+     "e": "Commit(): saves changes made by INSERT, UPDATE or DELETE."
+    },
+    {
+     "q": "Which sentence about database connectivity is NOT correct?",
+     "c": [
+      "fetchone() returns all rows.",
+      "fetchall() returns a list of tuples.",
+      "A SELECT query does not need commit().",
+      "execute() is called on a cursor object."
+     ],
+     "a": 0,
+     "e": "That statement is false. It returns one row."
+    },
+    {
+     "q": "Which sentence about database connectivity is correct?",
+     "c": [
+      "fetchall() returns a list of tuples.",
+      "fetchone() returns all rows.",
+      "rowcount gives the number of columns.",
+      "Changes are saved without commit()."
+     ],
+     "a": 0,
+     "e": "fetchall() returns a list of tuples."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "1"
+     ],
+     "a": 1,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "Which statement about database connectivity is true?",
+     "c": [
+      "execute() is called on the module itself.",
+      "fetchall() returns a single string.",
+      "Changes are saved without commit().",
+      "Placeholders help prevent SQL injection."
+     ],
+     "a": 3,
+     "e": "Placeholders help prevent SQL injection."
+    },
+    {
+     "q": "Which statement about database connectivity is true?",
+     "c": [
+      "Changes are saved without commit().",
+      "fetchone() returns None when no rows are left.",
+      "fetchone() returns all rows.",
+      "rowcount gives the number of columns."
+     ],
+     "a": 1,
+     "e": "fetchone() returns None when no rows are left."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>What does this query return?<span class='code'>SELECT MAX(Marks) FROM STUDENT WHERE Class = 'XI';</span>",
+     "c": [
+      "307",
+      "67",
+      "88",
+      "95"
+     ],
+     "a": 2,
+     "e": "The highest mark in class XI is 88."
+    },
+    {
+     "q": "What best describes cursor()?",
+     "c": [
+      "returns all remaining rows as a list of tuples",
+      "creates a cursor object to run queries",
+      "checks whether the connection is open",
+      "marks where a value goes in a parameterised query"
+     ],
+     "a": 1,
+     "e": "Cursor(): creates a cursor object to run queries."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr><tr><td>Ananya</td><td>XII</td><td>Chennai</td><td>59</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr></table>How many rows does this query return?<span class='code'>SELECT City FROM STUDENT GROUP BY City HAVING COUNT(*) &gt;= 2;</span>",
+     "c": [
+      "8",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "HAVING keeps only the groups with at least 2 students: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Diya</td><td>XII</td><td>Pune</td><td>91</td></tr><tr><td>Kabir</td><td>XI</td><td>Chennai</td><td>88</td></tr></table>How many rows does this query return?<span class='code'>SELECT City, COUNT(*) FROM STUDENT GROUP BY City;</span>",
+     "c": [
+      "3",
+      "7",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "GROUP BY City makes one row for each different city: Chennai, Delhi, Pune."
+    },
+    {
+     "q": "What best describes fetchall()?",
+     "c": [
+      "returns the next row as a tuple",
+      "opens a connection to the MySQL server",
+      "saves changes made by INSERT, UPDATE or DELETE",
+      "returns all remaining rows as a list of tuples"
+     ],
+     "a": 3,
+     "e": "Fetchall(): returns all remaining rows as a list of tuples."
+    },
+    {
+     "q": "Which statement about database connectivity is true?",
+     "c": [
+      "fetchall() returns a single string.",
+      "fetchall() returns a list of tuples.",
+      "execute() is called on the module itself.",
+      "fetchone() returns all rows."
+     ],
+     "a": 1,
+     "e": "fetchall() returns a list of tuples."
+    },
+    {
+     "q": "<b>STUDENT</b><table class='sn-table'><tr><th>Name</th><th>Class</th><th>City</th><th>Marks</th></tr><tr><td>Vihaan</td><td>XI</td><td>Pune</td><td>77</td></tr><tr><td>Tara</td><td>XII</td><td>Pune</td><td>84</td></tr><tr><td>Ishaan</td><td>XI</td><td>Pune</td><td>67</td></tr><tr><td>Saanvi</td><td>XI</td><td>Delhi</td><td>70</td></tr><tr><td>Rohan</td><td>XII</td><td>Delhi</td><td>95</td></tr><tr><td>Aarav</td><td>XI</td><td>Delhi</td><td>82</td></tr><tr><td>Meera</td><td>XII</td><td>Delhi</td><td>74</td></tr></table>Whose name is in the first row of the result?<span class='code'>SELECT Name FROM STUDENT ORDER BY Marks DESC;</span>",
+     "c": [
+      "Vihaan",
+      "Rohan",
+      "Ishaan",
+      "Tara"
+     ],
+     "a": 1,
+     "e": "DESC sorts from the highest mark down, so the first row is Rohan with 95."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 13,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

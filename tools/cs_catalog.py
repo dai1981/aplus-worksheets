@@ -14,6 +14,12 @@ SUBJ = {
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
     ("de", "informatik"): {"name": "Informatik", "sort": 4,
                            "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
+    ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
+                                 "intro": "CBSE Computer Science (083) worksheets for Class 11 and Class 12 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Python programming, Boolean logic, number systems, files, stacks, computer networks, SQL and Python–MySQL connectivity."},
+}
+IN = {
+    11: "CBSE Class 11 Computer Science: computer organisation, Boolean logic, number systems, encoding schemes, software, Python fundamentals, flow of control, strings, lists, tuples and dictionaries, Python modules, cyber safety, intellectual property and the IT Act.",
+    12: "CBSE Class 12 Computer Science: Python revision, functions, exception handling, text, binary and CSV files, the stack, computer networks, network devices and protocols, relational databases, SQL queries, aggregate functions and joins, and Python–MySQL connectivity.",
 }
 DE = {
     5: "Informatik Klasse 5: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet.",
@@ -72,6 +78,11 @@ def main():
         if os.path.isdir(os.path.join(base, "us", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("us", "computer-science", slug)]
             c["grades"].append({"country": "us", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for n, intro in IN.items():
+        slug = "class-%d" % n
+        if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("in", "computer-science", slug)]
+            c["grades"].append({"country": "in", "subject": "computer-science", "slug": slug, "name": "Class %d" % n, "intro": intro, "sort": n})
     for n, intro in DE.items():
         slug = "klasse-%d" % n
         if os.path.isdir(os.path.join(base, "de", "informatik", slug)):

@@ -1,0 +1,1157 @@
+{
+ "slug": "exception-handling",
+ "title": "Exception handling",
+ "seo_title": "Class 12 Computer Science: Exception handling Worksheet with Answers (CBSE)",
+ "short_title": "Exception handling",
+ "domain": "Computational Thinking and Programming – 2",
+ "standard_code": "Class 12, Unit I: Computational Thinking and Programming – 2",
+ "standard_url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Computer_Science_SrSec_2025-26.pdf",
+ "standard_text": "Exception handling: syntax errors, exceptions, built-in exceptions, try, except, else and finally (summary of the CBSE Computer Science (083) syllabus for Class 12, 2025-26)",
+ "meta_desc": "Free CBSE Class 12 Computer Science worksheets on exception handling: syntax errors and exceptions, built-in exceptions, and handling them with try, except, else and finally. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "finally always runs",
+ "key_sub": "try holds risky code; except handles the error; else runs if there was none.",
+ "body_html": "<h2>How to think about it</h2><p>An <b>exception</b> is an error raised while a program runs, such as <b>ZeroDivisionError</b>, <b>ValueError</b>, <b>IndexError</b>, <b>KeyError</b>, <b>TypeError</b> or <b>NameError</b>. Put risky code in a <b>try</b> block and handle errors in <b>except</b> blocks. <b>else</b> runs when no exception happened and <b>finally</b> always runs. <b>raise</b> creates an exception on purpose.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Which exception does int('12a') raise?</p><p class='sn-ex-s'>The text is not a whole number.</p><p class='sn-ex-a'>Answer: ValueError</p></div><h2>Common mistakes</h2><ul><li>Thinking finally runs only after an error.</li><li>Mixing up IndexError and KeyError.</li></ul>",
+ "faq": [
+  {
+   "q": "Why handle exceptions?",
+   "a": "So the program can show a helpful message or try again instead of crashing."
+  },
+  {
+   "q": "What is the difference between a syntax error and an exception?",
+   "a": "A syntax error stops the program before it runs; an exception happens while it is running and can be handled."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Which exception?",
+   "items": [
+    {
+     "q": "Which exception does this code raise?<span class='code'>open('missing.txt')</span>",
+     "c": [
+      "FileNotFoundError",
+      "IndexError",
+      "ModuleNotFoundError",
+      "KeyError"
+     ],
+     "a": 0,
+     "e": "FileNotFoundError: the file does not exist."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 12 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "A B C",
+      "A",
+      "B"
+     ],
+     "a": 0,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>import mathss</span>",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "FileNotFoundError",
+      "ModuleNotFoundError"
+     ],
+     "a": 3,
+     "e": "ModuleNotFoundError: there is no module with that name."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 43 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "A",
+      "A B C",
+      "B"
+     ],
+     "a": 0,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>len(5)</span>",
+     "c": [
+      "IndexError",
+      "TypeError",
+      "FileNotFoundError",
+      "KeyError"
+     ],
+     "a": 1,
+     "e": "TypeError: an integer has no length."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 19 / 8<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "B C",
+      "A C",
+      "A"
+     ],
+     "a": 2,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 23 / 4<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A C",
+      "A B C",
+      "A",
+      "B C"
+     ],
+     "a": 0,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>print(10 / 0)</span>",
+     "c": [
+      "ZeroDivisionError",
+      "IndexError",
+      "KeyError",
+      "FileNotFoundError"
+     ],
+     "a": 0,
+     "e": "ZeroDivisionError: dividing by zero."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>{'a': 1}['b']</span>",
+     "c": [
+      "FileNotFoundError",
+      "KeyError",
+      "ModuleNotFoundError",
+      "IndexError"
+     ],
+     "a": 1,
+     "e": "KeyError: the key 'b' does not exist."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>'5' + 5</span>",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "FileNotFoundError",
+      "TypeError"
+     ],
+     "a": 3,
+     "e": "TypeError: a string and an integer cannot be added."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>float('3.5kg')</span>",
+     "c": [
+      "KeyError",
+      "ValueError",
+      "FileNotFoundError",
+      "IndexError"
+     ],
+     "a": 1,
+     "e": "ValueError: the text is not a number."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>[1, 2, 3][5]</span>",
+     "c": [
+      "KeyError",
+      "ModuleNotFoundError",
+      "FileNotFoundError",
+      "IndexError"
+     ],
+     "a": 3,
+     "e": "IndexError: there is no index 5."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 15 / 6<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "A C",
+      "A B C",
+      "A"
+     ],
+     "a": 1,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 22 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "B",
+      "B C",
+      "A"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 7 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "A B C",
+      "B C",
+      "B"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>int('ten')</span>",
+     "c": [
+      "KeyError",
+      "IndexError",
+      "ValueError",
+      "FileNotFoundError"
+     ],
+     "a": 2,
+     "e": "ValueError: the text cannot be turned into an integer."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 11 / 6<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "A",
+      "B C",
+      "A C"
+     ],
+     "a": 3,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 34 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "A B C",
+      "A",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>(1, 2)[2]</span>",
+     "c": [
+      "KeyError",
+      "IndexError",
+      "ModuleNotFoundError",
+      "FileNotFoundError"
+     ],
+     "a": 1,
+     "e": "IndexError: a tuple of two items has indexes 0 and 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 31 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "A",
+      "B C",
+      "A B C"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    }
+   ]
+  },
+  {
+   "title": "try, except, else, finally",
+   "items": [
+    {
+     "q": "Which keyword or exception matches: always runs, whether or not an exception happened?",
+     "c": [
+      "IndexError",
+      "finally",
+      "raise",
+      "else"
+     ],
+     "a": 1,
+     "e": "Finally: always runs, whether or not an exception happened."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "finally – always runs, whether or not an exception happened",
+      "except – handles an exception raised in the try block",
+      "raise – raises an exception on purpose",
+      "else – handles an exception raised in the try block"
+     ],
+     "a": 3,
+     "e": "Else: runs when the try block raises no exception."
+    },
+    {
+     "q": "Which keyword or exception matches: raises an exception on purpose?",
+     "c": [
+      "assert",
+      "except",
+      "finally",
+      "raise"
+     ],
+     "a": 3,
+     "e": "Raise: raises an exception on purpose."
+    },
+    {
+     "q": "Which keyword or exception matches: raised when a value has the right type but a wrong value?",
+     "c": [
+      "IndexError",
+      "finally",
+      "else",
+      "ValueError"
+     ],
+     "a": 3,
+     "e": "ValueError: raised when a value has the right type but a wrong value."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "ValueError – raised when a value has the right type but a wrong value",
+      "finally – always runs, whether or not an exception happened",
+      "IndexError – raises an exception on purpose",
+      "assert – raises AssertionError if a condition is false"
+     ],
+     "a": 2,
+     "e": "IndexError: raised when an index is out of range."
+    },
+    {
+     "q": "Which keyword or exception matches: raised when an index is out of range?",
+     "c": [
+      "try",
+      "exception",
+      "raise",
+      "IndexError"
+     ],
+     "a": 3,
+     "e": "IndexError: raised when an index is out of range."
+    },
+    {
+     "q": "Which keyword or exception matches: runs when the try block raises no exception?",
+     "c": [
+      "else",
+      "ZeroDivisionError",
+      "exception",
+      "finally"
+     ],
+     "a": 0,
+     "e": "Else: runs when the try block raises no exception."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "try – raised when a value has the right type but a wrong value",
+      "finally – always runs, whether or not an exception happened",
+      "ZeroDivisionError – raised when dividing by zero",
+      "raise – raises an exception on purpose"
+     ],
+     "a": 0,
+     "e": "Try: contains code that might raise an exception."
+    },
+    {
+     "q": "What is assert?",
+     "c": [
+      "raises AssertionError if a condition is false",
+      "raised when dividing by zero",
+      "always runs, whether or not an exception happened",
+      "contains code that might raise an exception"
+     ],
+     "a": 0,
+     "e": "Assert: raises AssertionError if a condition is false."
+    },
+    {
+     "q": "What is try?",
+     "c": [
+      "raises an exception on purpose",
+      "raises AssertionError if a condition is false",
+      "contains code that might raise an exception",
+      "raised when an index is out of range"
+     ],
+     "a": 2,
+     "e": "Try: contains code that might raise an exception."
+    },
+    {
+     "q": "What is IndexError?",
+     "c": [
+      "handles an exception raised in the try block",
+      "raises an exception on purpose",
+      "raised when a value has the right type but a wrong value",
+      "raised when an index is out of range"
+     ],
+     "a": 3,
+     "e": "IndexError: raised when an index is out of range."
+    },
+    {
+     "q": "What is ValueError?",
+     "c": [
+      "raised when an index is out of range",
+      "raised when a value has the right type but a wrong value",
+      "handles an exception raised in the try block",
+      "an error that happens while a program is running"
+     ],
+     "a": 1,
+     "e": "ValueError: raised when a value has the right type but a wrong value."
+    },
+    {
+     "q": "Which keyword or exception matches: contains code that might raise an exception?",
+     "c": [
+      "else",
+      "try",
+      "except",
+      "IndexError"
+     ],
+     "a": 1,
+     "e": "Try: contains code that might raise an exception."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "ValueError – raised when a value has the right type but a wrong value",
+      "try – raised when an index is out of range",
+      "IndexError – raised when an index is out of range",
+      "assert – raises AssertionError if a condition is false"
+     ],
+     "a": 1,
+     "e": "Try: contains code that might raise an exception."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "raise – raises an exception on purpose",
+      "else – runs when the try block raises no exception",
+      "ZeroDivisionError – contains code that might raise an exception",
+      "IndexError – raised when an index is out of range"
+     ],
+     "a": 2,
+     "e": "ZeroDivisionError: raised when dividing by zero."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "ZeroDivisionError – raised when dividing by zero",
+      "except – handles an exception raised in the try block",
+      "exception – contains code that might raise an exception",
+      "raise – raises an exception on purpose"
+     ],
+     "a": 2,
+     "e": "Exception: an error that happens while a program is running."
+    },
+    {
+     "q": "What is except?",
+     "c": [
+      "runs when the try block raises no exception",
+      "handles an exception raised in the try block",
+      "always runs, whether or not an exception happened",
+      "raised when an index is out of range"
+     ],
+     "a": 1,
+     "e": "Except: handles an exception raised in the try block."
+    },
+    {
+     "q": "What is finally?",
+     "c": [
+      "raised when an index is out of range",
+      "handles an exception raised in the try block",
+      "always runs, whether or not an exception happened",
+      "raised when dividing by zero"
+     ],
+     "a": 2,
+     "e": "Finally: always runs, whether or not an exception happened."
+    },
+    {
+     "q": "Which keyword or exception matches: an error that happens while a program is running?",
+     "c": [
+      "exception",
+      "ValueError",
+      "except",
+      "ZeroDivisionError"
+     ],
+     "a": 0,
+     "e": "Exception: an error that happens while a program is running."
+    },
+    {
+     "q": "Which keyword or exception matches: handles an exception raised in the try block?",
+     "c": [
+      "except",
+      "exception",
+      "finally",
+      "ZeroDivisionError"
+     ],
+     "a": 0,
+     "e": "Except: handles an exception raised in the try block."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "items": [
+    {
+     "q": "Which sentence about exception handling is correct?",
+     "c": [
+      "Syntax errors are found before the program runs.",
+      "Every exception is a ZeroDivisionError.",
+      "else must come before except.",
+      "except runs when there is no error."
+     ],
+     "a": 0,
+     "e": "Syntax errors are found before the program runs."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "else must come before except.",
+      "raise can be used to create an exception on purpose.",
+      "Every exception is a ZeroDivisionError.",
+      "except runs when there is no error."
+     ],
+     "a": 1,
+     "e": "raise can be used to create an exception on purpose."
+    },
+    {
+     "q": "Which sentence about exception handling is NOT correct?",
+     "c": [
+      "raise can be used to create an exception on purpose.",
+      "except runs when there is no error.",
+      "The finally block always runs.",
+      "An unhandled exception stops the program."
+     ],
+     "a": 1,
+     "e": "That statement is false. except runs only when an error is raised."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "A syntax error can be caught with try and except in the same file.",
+      "else must come before except.",
+      "finally runs only when there is an error.",
+      "An unhandled exception stops the program."
+     ],
+     "a": 3,
+     "e": "An unhandled exception stops the program."
+    },
+    {
+     "q": "Which sentence about exception handling is correct?",
+     "c": [
+      "The finally block always runs.",
+      "else must come before except.",
+      "finally runs only when there is an error.",
+      "except runs when there is no error."
+     ],
+     "a": 0,
+     "e": "The finally block always runs."
+    },
+    {
+     "q": "Which sentence about exception handling is NOT correct?",
+     "c": [
+      "Syntax errors are found before the program runs.",
+      "raise can be used to create an exception on purpose.",
+      "finally runs only when there is an error.",
+      "An unhandled exception stops the program."
+     ],
+     "a": 2,
+     "e": "That statement is false. finally always runs."
+    },
+    {
+     "q": "Which statement about exception handling is false?",
+     "c": [
+      "The finally block always runs.",
+      "else must come before except.",
+      "The else block runs only if no exception happened.",
+      "One try can have several except blocks."
+     ],
+     "a": 1,
+     "e": "That statement is false. else comes after the except blocks."
+    },
+    {
+     "q": "Which sentence about exception handling is correct?",
+     "c": [
+      "except runs when there is no error.",
+      "Every exception is a ZeroDivisionError.",
+      "The else block runs only if no exception happened.",
+      "A syntax error can be caught with try and except in the same file."
+     ],
+     "a": 2,
+     "e": "The else block runs only if no exception happened."
+    },
+    {
+     "q": "Which sentence about exception handling is NOT correct?",
+     "c": [
+      "An unhandled exception stops the program.",
+      "Syntax errors are found before the program runs.",
+      "The finally block always runs.",
+      "A syntax error can be caught with try and except in the same file."
+     ],
+     "a": 3,
+     "e": "That statement is false. Syntax errors stop the file before it runs."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "A syntax error can be caught with try and except in the same file.",
+      "Every exception is a ZeroDivisionError.",
+      "finally runs only when there is an error.",
+      "One try can have several except blocks."
+     ],
+     "a": 3,
+     "e": "One try can have several except blocks."
+    },
+    {
+     "q": "Which sentence about exception handling is correct?",
+     "c": [
+      "Every exception is a ZeroDivisionError.",
+      "else must come before except.",
+      "finally runs only when there is an error.",
+      "raise can be used to create an exception on purpose."
+     ],
+     "a": 3,
+     "e": "raise can be used to create an exception on purpose."
+    },
+    {
+     "q": "Which statement about exception handling is false?",
+     "c": [
+      "Every exception is a ZeroDivisionError.",
+      "The else block runs only if no exception happened.",
+      "The finally block always runs.",
+      "raise can be used to create an exception on purpose."
+     ],
+     "a": 0,
+     "e": "That statement is false. There are many exception types."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "Syntax errors are found before the program runs.",
+      "A syntax error can be caught with try and except in the same file.",
+      "Every exception is a ZeroDivisionError.",
+      "else must come before except."
+     ],
+     "a": 0,
+     "e": "Syntax errors are found before the program runs."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "A syntax error can be caught with try and except in the same file.",
+      "Every exception is a ZeroDivisionError.",
+      "The else block runs only if no exception happened.",
+      "except runs when there is no error."
+     ],
+     "a": 2,
+     "e": "The else block runs only if no exception happened."
+    },
+    {
+     "q": "Which sentence about exception handling is NOT correct?",
+     "c": [
+      "The else block runs only if no exception happened.",
+      "An unhandled exception stops the program.",
+      "else must come before except.",
+      "Syntax errors are found before the program runs."
+     ],
+     "a": 2,
+     "e": "That statement is false. else comes after the except blocks."
+    },
+    {
+     "q": "Which sentence about exception handling is correct?",
+     "c": [
+      "else must come before except.",
+      "finally runs only when there is an error.",
+      "An unhandled exception stops the program.",
+      "Every exception is a ZeroDivisionError."
+     ],
+     "a": 2,
+     "e": "An unhandled exception stops the program."
+    },
+    {
+     "q": "Which statement about exception handling is true?",
+     "c": [
+      "finally runs only when there is an error.",
+      "except runs when there is no error.",
+      "Every exception is a ZeroDivisionError.",
+      "The finally block always runs."
+     ],
+     "a": 3,
+     "e": "The finally block always runs."
+    },
+    {
+     "q": "Which statement about exception handling is false?",
+     "c": [
+      "The finally block always runs.",
+      "finally runs only when there is an error.",
+      "raise can be used to create an exception on purpose.",
+      "The else block runs only if no exception happened."
+     ],
+     "a": 1,
+     "e": "That statement is false. finally always runs."
+    },
+    {
+     "q": "Which statement about exception handling is false?",
+     "c": [
+      "except runs when there is no error.",
+      "raise can be used to create an exception on purpose.",
+      "The finally block always runs.",
+      "One try can have several except blocks."
+     ],
+     "a": 0,
+     "e": "That statement is false. except runs only when an error is raised."
+    },
+    {
+     "q": "Which sentence about exception handling is NOT correct?",
+     "c": [
+      "The else block runs only if no exception happened.",
+      "Every exception is a ZeroDivisionError.",
+      "One try can have several except blocks.",
+      "raise can be used to create an exception on purpose."
+     ],
+     "a": 1,
+     "e": "That statement is false. There are many exception types."
+    }
+   ]
+  },
+  {
+   "title": "Tracing code",
+   "items": [
+    {
+     "q": "<span class='code'>try:<br>  x = 46 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "A",
+      "B C",
+      "B"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 28 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "B",
+      "A B C",
+      "A"
+     ],
+     "a": 0,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 33 / 3<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "A B C",
+      "A",
+      "A C"
+     ],
+     "a": 3,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 33 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "B C",
+      "A",
+      "B"
+     ],
+     "a": 1,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 24 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "B",
+      "B C",
+      "A B C"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 24 / 9<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A C",
+      "A B C",
+      "A",
+      "B C"
+     ],
+     "a": 0,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 25 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "A",
+      "A B C",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 8 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "B",
+      "A B C",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 14 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "B C",
+      "A",
+      "B"
+     ],
+     "a": 1,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 45 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "B",
+      "A",
+      "A B C"
+     ],
+     "a": 0,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 17 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "A B C",
+      "B C",
+      "B"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 48 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "B C",
+      "B",
+      "A B C"
+     ],
+     "a": 1,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 47 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B C",
+      "A B C",
+      "B",
+      "A"
+     ],
+     "a": 0,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 40 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "B",
+      "B C",
+      "A B C"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 43 / 6<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A B C",
+      "A",
+      "B C",
+      "A C"
+     ],
+     "a": 3,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 6 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "A",
+      "A B C",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 15 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "B C",
+      "A",
+      "A B C"
+     ],
+     "a": 1,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 19 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "B",
+      "B C",
+      "A B C"
+     ],
+     "a": 2,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 12 / 8<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A C",
+      "A B C",
+      "A",
+      "B C"
+     ],
+     "a": 0,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "Which exception does this code raise?<span class='code'>print(total)</span>",
+     "c": [
+      "IndexError",
+      "NameError",
+      "FileNotFoundError",
+      "KeyError"
+     ],
+     "a": 1,
+     "e": "NameError: the variable total was never created."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about exceptions is correct?",
+     "c": [
+      "A syntax error can be caught with try and except in the same file.",
+      "Every exception is a ZeroDivisionError.",
+      "else must come before except.",
+      "The finally block always runs."
+     ],
+     "a": 3,
+     "e": "The finally block always runs."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 36 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "B",
+      "A",
+      "A B C",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "What does else do?",
+     "c": [
+      "raised when dividing by zero",
+      "runs when the try block raises no exception",
+      "always runs, whether or not an exception happened",
+      "raised when a value has the right type but a wrong value"
+     ],
+     "a": 1,
+     "e": "Else: runs when the try block raises no exception."
+    },
+    {
+     "q": "What does exception do?",
+     "c": [
+      "handles an exception raised in the try block",
+      "always runs, whether or not an exception happened",
+      "an error that happens while a program is running",
+      "raises an exception on purpose"
+     ],
+     "a": 2,
+     "e": "Exception: an error that happens while a program is running."
+    },
+    {
+     "q": "What does try do?",
+     "c": [
+      "always runs, whether or not an exception happened",
+      "raised when an index is out of range",
+      "contains code that might raise an exception",
+      "raised when dividing by zero"
+     ],
+     "a": 2,
+     "e": "Try: contains code that might raise an exception."
+    },
+    {
+     "q": "What does assert do?",
+     "c": [
+      "handles an exception raised in the try block",
+      "raised when an index is out of range",
+      "an error that happens while a program is running",
+      "raises AssertionError if a condition is false"
+     ],
+     "a": 3,
+     "e": "Assert: raises AssertionError if a condition is false."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "try – contains code that might raise an exception",
+      "else – always runs, whether or not an exception happened",
+      "finally – always runs, whether or not an exception happened",
+      "except – handles an exception raised in the try block"
+     ],
+     "a": 1,
+     "e": "Else: runs when the try block raises no exception."
+    },
+    {
+     "q": "Which statement about exceptions is true?",
+     "c": [
+      "except runs when there is no error.",
+      "else must come before except.",
+      "A syntax error can be caught with try and except in the same file.",
+      "raise can be used to create an exception on purpose."
+     ],
+     "a": 3,
+     "e": "raise can be used to create an exception on purpose."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 23 / 2<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A C",
+      "A B C",
+      "B C",
+      "A"
+     ],
+     "a": 0,
+     "e": "No error happens, so the except block is skipped. The finally block always runs."
+    },
+    {
+     "q": "Which sentence about exceptions is NOT correct?",
+     "c": [
+      "An unhandled exception stops the program.",
+      "One try can have several except blocks.",
+      "else must come before except.",
+      "Syntax errors are found before the program runs."
+     ],
+     "a": 2,
+     "e": "That statement is false. else comes after the except blocks."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "assert – raises AssertionError if a condition is false",
+      "else – handles an exception raised in the try block",
+      "raise – handles an exception raised in the try block",
+      "try – runs when the try block raises no exception"
+     ],
+     "a": 0,
+     "e": "Assert: raises AssertionError if a condition is false."
+    },
+    {
+     "q": "Which statement about exceptions is false?",
+     "c": [
+      "The finally block always runs.",
+      "A syntax error can be caught with try and except in the same file.",
+      "Syntax errors are found before the program runs.",
+      "raise can be used to create an exception on purpose."
+     ],
+     "a": 1,
+     "e": "That statement is false. Syntax errors stop the file before it runs."
+    },
+    {
+     "q": "What does ZeroDivisionError do?",
+     "c": [
+      "handles an exception raised in the try block",
+      "contains code that might raise an exception",
+      "raised when dividing by zero",
+      "an error that happens while a program is running"
+     ],
+     "a": 2,
+     "e": "ZeroDivisionError: raised when dividing by zero."
+    },
+    {
+     "q": "Which sentence about exceptions is correct?",
+     "c": [
+      "else must come before except.",
+      "Syntax errors are found before the program runs.",
+      "except runs when there is no error.",
+      "A syntax error can be caught with try and except in the same file."
+     ],
+     "a": 1,
+     "e": "Syntax errors are found before the program runs."
+    },
+    {
+     "q": "Which sentence about exceptions is NOT correct?",
+     "c": [
+      "A syntax error can be caught with try and except in the same file.",
+      "The else block runs only if no exception happened.",
+      "One try can have several except blocks.",
+      "An unhandled exception stops the program."
+     ],
+     "a": 0,
+     "e": "That statement is false. Syntax errors stop the file before it runs."
+    },
+    {
+     "q": "Which sentence about exceptions is correct?",
+     "c": [
+      "Every exception is a ZeroDivisionError.",
+      "finally runs only when there is an error.",
+      "An unhandled exception stops the program.",
+      "A syntax error can be caught with try and except in the same file."
+     ],
+     "a": 2,
+     "e": "An unhandled exception stops the program."
+    },
+    {
+     "q": "Which sentence about exceptions is correct?",
+     "c": [
+      "One try can have several except blocks.",
+      "A syntax error can be caught with try and except in the same file.",
+      "finally runs only when there is an error.",
+      "Every exception is a ZeroDivisionError."
+     ],
+     "a": 0,
+     "e": "One try can have several except blocks."
+    },
+    {
+     "q": "What does raise do?",
+     "c": [
+      "raises an exception on purpose",
+      "an error that happens while a program is running",
+      "contains code that might raise an exception",
+      "handles an exception raised in the try block"
+     ],
+     "a": 0,
+     "e": "Raise: raises an exception on purpose."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 49 / 0<br>  print('A')<br>except ZeroDivisionError:<br>  print('B')<br>finally:<br>  print('C')</span>What is printed? (each word on its own line)",
+     "c": [
+      "A",
+      "A B C",
+      "B",
+      "B C"
+     ],
+     "a": 3,
+     "e": "Dividing by 0 jumps straight to the except block, so A is not printed. The finally block always runs."
+    },
+    {
+     "q": "Which statement about exceptions is true?",
+     "c": [
+      "Every exception is a ZeroDivisionError.",
+      "An unhandled exception stops the program.",
+      "A syntax error can be caught with try and except in the same file.",
+      "finally runs only when there is an error."
+     ],
+     "a": 1,
+     "e": "An unhandled exception stops the program."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "in",
+ "subject": "computer-science",
+ "grade": "class-12"
+}

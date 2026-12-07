@@ -15,7 +15,7 @@ foreach (glob($root . '/content/*/*/*/*.json') as $f) {
     $p = explode('/', substr($f, strlen($root) + 9, -5));      // country/subject/grade/slug
     if (count($p) !== 4) continue;
     list($c, $s, $g, $slug) = $p;
-    if (!preg_match('/^mat|^science$/', $s)) continue;
+    if (subject_group($s) === '') continue;
     $fs = unit_fields($c, $s, $slug);
     if (!$fs) $none[] = "$c/$s/$g/$slug";
     foreach ($fs as $fd) { $out[$fd][] = "$c/$s/$g/$slug"; $n++; }
