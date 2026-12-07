@@ -22,6 +22,8 @@ SUBJ = {
                                 "intro": "Fiches d’informatique avec corrigés pour la 4e, la 5e et la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
     ("sg", "computer-science"): {"name": "Computing", "sort": 4,
                                  "intro": "Singapore O-Level Computing (syllabus 7155) worksheets for Secondary 3 and Secondary 4 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Binary and hexadecimal, spreadsheets and lookups, computer architecture and logic gates, networks, parity and check digits, algorithms, trace tables and Python programming, testing and validation, and ethics and Singapore law."},
+    ("vn", "tin-hoc"): {"name": "Tin học", "sort": 4,
+                        "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 10 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân và thiết kế web."},
     ("th", "computing"): {"name": "วิทยาการคำนวณ", "sort": 4,
                           "intro": "แบบฝึกหัดวิทยาการคำนวณพร้อมเฉลย ชั้น ป.4 ถึง ม.4 ตามหลักสูตรแกนกลางฯ ฉบับปรับปรุง พ.ศ. 2560 (มาตรฐาน ว 4.2): แต่ละเรื่องมีคำอธิบายสั้น ๆ แบบฝึกหัด 100 ข้อพร้อมเฉลยทันที และใบงานพิมพ์ขนาด A4 แนวคิดเชิงคำนวณ อัลกอริทึม การเขียนโปรแกรมด้วยบล็อกและ Python ข้อมูลและเลขฐานสอง ตารางทำงาน เครือข่ายและ IoT ความปลอดภัย กฎหมาย และปัญญาประดิษฐ์"},
     ("se", "programmering"): {"name": "Programmering", "sort": 4,
@@ -128,6 +130,16 @@ DE = {
 SGC = {
     "secondary-3": ("Secondary 3", 9, "Secondary 3 Computing (O-Level 7155): binary and hexadecimal, characters, images and sound, spreadsheet functions, lookups and cell references, computer architecture, logic gates, problem analysis, trace tables, Python programming, data types and strings, and ethics and Singapore law."),
     "secondary-4": ("Secondary 4", 10, "Secondary 4 Computing (O-Level 7155): memory and storage, networks and topologies, parity, checksums and check digits, network security, functions, lists, searching and sorting, validation and testing, and translators and errors."),
+}
+VNT = {
+    3: "Tin học lớp 3: thông tin và xử lí thông tin, máy tính, sắp xếp và thư mục, an toàn trên Internet, làm việc theo các bước.",
+    4: "Tin học lớp 4: phần cứng và phần mềm, tìm kiếm trên Internet, bản quyền, lập trình với Scratch.",
+    5: "Tin học lớp 5: đánh giá thông tin, ứng xử trên mạng, soạn thảo và trình chiếu, biến, rẽ nhánh và cấu trúc lặp.",
+    6: "Tin học lớp 6: thông tin và dữ liệu, mạng máy tính và Internet, web và thư điện tử, an toàn thông tin, thuật toán.",
+    7: "Tin học lớp 7: hệ điều hành và tệp, mạng xã hội, bảng tính điện tử, thuật toán tìm kiếm và sắp xếp.",
+    8: "Tin học lớp 8: lịch sử máy tính, đạo đức và pháp luật trong môi trường số, địa chỉ ô và biểu đồ, lập trình trực quan.",
+    9: "Tin học lớp 9: thế giới kĩ thuật số và IoT, pháp luật và an toàn thông tin, hàm điều kiện, giải quyết vấn đề và mô phỏng.",
+    10: "Tin học lớp 10: lập trình Python, kiểm thử và gỡ lỗi, hệ nhị phân và phép toán lôgic, địa chỉ IP và giao thức, thiết kế web với HTML.",
 }
 THC = {
     "prathom-4": ("ป.4", 4, "วิทยาการคำนวณ ป.4: การแก้ปัญหาอย่างเป็นขั้นตอน การเขียนโปรแกรมด้วยบล็อก การค้นหาข้อมูลบนอินเทอร์เน็ต การนำเสนอข้อมูล และการใช้เทคโนโลยีอย่างปลอดภัย"),
@@ -291,6 +303,11 @@ def main():
         if os.path.isdir(os.path.join(base, "sg", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("sg", "computer-science", slug)]
             c["grades"].append({"country": "sg", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for n, intro in VNT.items():
+        slug = "lop-%d" % n
+        if os.path.isdir(os.path.join(base, "vn", "tin-hoc", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("vn", "tin-hoc", slug)]
+            c["grades"].append({"country": "vn", "subject": "tin-hoc", "slug": slug, "name": "Lớp %d" % n, "intro": intro, "sort": n})
     for slug, (name, sort, intro) in THC.items():
         if os.path.isdir(os.path.join(base, "th", "computing", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("th", "computing", slug)]

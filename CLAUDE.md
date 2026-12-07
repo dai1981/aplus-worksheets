@@ -3004,6 +3004,12 @@ standard_code は「มาตรฐาน ว 4.2 วิทยาการคำ
 トピックは topics.php の `topic_defs_computing_th()`（キーは tw と同じ programming-and-algorithms・data-and-ai・systems-and-networks・spreadsheets-and-databases・security-and-society なので MQ_TOPIC_FIELD はそのまま）
 TH / วิทยาการคำนวณ は ป.4〜ม.4（36 単元）まで完了。ม.5–6 は必要なら後で
 
+VN / Tin học（Chương trình môn Tin học, Chương trình GDPT 2018。単元は SGK Tin học «Kết nối tri thức» の内容）— country `vn`、subject `tin-hoc`（name「Tin học」、sort 4）、grade `lop-3`〜`lop-10`。問題はすべて自前のベトナム語、コードはブロック（lớp 3–9、`[lặp lại 3 lần]` の形。THCS も教科書は lập trình trực quan）と Python（lớp 10）。
+生成：`python3 tools/vn_inf.py lop-7 [slug|番号]`（seed は 370000 + 1000 × lớp + 番号）。単元は `tools/vn_i3.py`（lớp 3–5、U() と表）・`vn_i6.py`（lớp 6–10）の UNITS(grade)、問題関数は `tools/vn_inf_gen.py`（th_inf_gen のベトナム語版に bin_add・sheet_if（IF）・html を足した。数は vn_common.num、小数はコンマ）。K は vn_sci.K、FQ は「‘{k}’ là gì?」。
+domain は chủ đề A Máy tính và cộng đồng／B Mạng máy tính và Internet／C Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin／D Đạo đức, pháp luật và văn hóa trong môi trường số／E Ứng dụng tin học／F Giải quyết vấn đề với sự trợ giúp của máy tính、standard_code は「Chương trình môn Tin học (GDPT 2018) · Lớp 7 · Chủ đề F: …」、standard_url は vn_common.STD_URL。title・kb ≤ 60、ks ≤ 150、文中に「 .docx」のような空白＋点を書かない（vn_sci.ok_text）。
+トピックは topics.php の `topic_defs_tin_hoc_vn()`（キーは tw と同じなので MQ_TOPIC_FIELD はそのまま）
+VN / Tin học は lớp 3〜10（40 単元）まで完了。lớp 11–12（định hướng Tin học ứng dụng / Khoa học máy tính）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
