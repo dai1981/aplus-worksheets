@@ -598,7 +598,7 @@
   Quiz.prototype.rankPill = function (m) {
     var a = this.root.querySelector(".sn-quiz-h .sn-rk");
     if (!a) return;
-    a.querySelector("span").textContent = m && m.p ? t("mixCardP", { p: m.p }) : t("rankBtn");
+    a.querySelector("span").textContent = m && m.p ? t("mixCardP", { p: m.p }) : T.rkQ ? t("rkQ") : t("rankBtn");   // gold "Where do you rank?" (ws.css .sn-mix .sn-rk)
     a.title = t("mixRank");
     a.className = "sn-rk" + (m && m.p ? " on" : "");
   };

@@ -163,6 +163,14 @@ table.sn-table td:first-child{font-weight:700;color:#0b4a2c;}
 .sn-quiz-h .sn-rk svg{width:18px;height:18px;flex:none;}
 @media print{.sn-quiz-h .sn-rk{display:none!important;}}
 .sn-quiz-h .sn-br{display:none;}
+/* the 10-question round: a gold Ranking button ("Where do you rank?" / "Top 15%") that sways and shines once */
+.sn-mix .sn-quiz-h .sn-rk,.sn-mix .sn-quiz-h .sn-rk.on{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffe27a,#f2b01e);color:#5a3200;border-radius:999px;padding:4px 13px 4px 8px;font-size:14px;font-weight:900;box-shadow:0 2px 0 #b07a00;align-self:flex-start;animation:wsRk 2.6s ease-in-out 1.2s 1;}
+.sn-mix .sn-quiz-h .sn-rk svg path{fill:#7a4a00;}
+.sn-mix .sn-quiz-h .sn-rk::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:wsShine 2.6s ease-in-out 1.2s 1;pointer-events:none;}
+.sn-mix .sn-quiz-h .sn-rk:hover{box-shadow:0 2px 0 #b07a00,0 0 0 3px #fff3b0;}
+@keyframes wsRk{0%,50%,100%{transform:scale(1) rotate(0)}10%{transform:scale(1.07) rotate(-2.5deg)}20%{transform:scale(1.07) rotate(2.5deg)}30%{transform:scale(1.03) rotate(-1deg)}40%{transform:scale(1)}}
+@keyframes wsShine{0%,30%{left:-60%}60%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.sn-mix .sn-quiz-h .sn-rk,.sn-mix .sn-quiz-h .sn-rk::after{animation:none;}}
 /* phones: title + Ranking on the first row, score / count / QR on the second row (never wraps) */
 @media (max-width:600px){
 .sn-quiz .sn-quiz-h .t{order:1;flex:1 1 0;min-width:0;}
