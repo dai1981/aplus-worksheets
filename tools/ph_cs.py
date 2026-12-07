@@ -17,6 +17,7 @@ import uk_cs_gcse as GC
 import us_cs_hs as HS
 import us_cs_csa as CSA
 import ph_cs_gen as S
+import cs_common
 
 URL = "https://www.deped.gov.ph/strengthened-shs-program/"
 COURSE = {11: "Computer Programming (Java)", 12: "Computer Systems Servicing"}
@@ -196,6 +197,7 @@ def units(g):
 
 
 def main():
+    cs_common.UPDATED = "2026-12-08"
     g = sys.argv[1]
     only = sys.argv[2:]
     n = lv(g)
