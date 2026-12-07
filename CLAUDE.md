@@ -686,6 +686,11 @@ CA-BC / Math / Kindergarten（5〜6歳）— grade `kindergarten`（name「Kinde
 1. numbers-to-10 ✓ 2. ways-to-make-5 ✓ 3. comparing-quantities-to-10 ✓ 4. decomposing-numbers-to-10 ✓ 5. change-in-quantity-to-10 ✓ 6. repeating-patterns ✓
 7. equal-and-not-equal ✓ 8. comparing-length-mass-and-capacity ✓ 9. 2d-shapes-and-3d-objects ✓ 10. concrete-graphs ✓ 11. likelihood ✓ 12. canadian-coins ✓
 
+CA-BC / Math / Grade 10–12（Foundations of Mathematics and Pre-calculus 10、Pre-calculus 11、Pre-calculus 12）— grade `foundations-and-pre-calculus-10`（sort 10）・`pre-calculus-11`（11）・`pre-calculus-12`（12）。生成は `python3 tools/cabc_hsm.py [grade|slug …]`（seed は 240000 + 1000 × 学年 + sort）。caon_hsm と同じやり方（xport、METRIC・IREP・fix を共用、B.C. の名前と地名）。core.php の grade_standard()、unit.php の年齢に pre-calculus
+10: primary-trigonometric-ratios exponent-laws-and-rational-exponents multiplying-polynomials factoring-polynomials relations-and-functions domain-and-range slope-and-linear-functions systems-of-linear-equations arithmetic-sequences ✓
+11: simplifying-radicals absolute-value rational-expressions rational-and-radical-equations quadratic-functions solving-quadratic-equations linear-and-quadratic-inequalities sine-law-and-cosine-law geometric-sequences-and-series ✓
+12: transformations-of-functions inverse-functions exponential-functions logarithms exponential-and-logarithmic-equations polynomial-functions the-factor-theorem rational-functions radians-and-the-unit-circle graphs-of-trigonometric-functions trigonometric-identities solving-trigonometric-equations permutations-and-combinations the-binomial-theorem ✓（Calculus 12・Foundations 11/12 は必要なら後で）
+
 CA-BC / Math / Grade 1（文はとても短く、絵を多く）
 1. numbers-to-20 ✓
 2. ways-to-make-10 ✓

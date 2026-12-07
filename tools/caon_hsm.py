@@ -56,6 +56,8 @@ IREP = [
     ("−16%s + 64<i>t</i>. When does it land" % T2, [("−16", "−5"), ("64<i>t</i>", "20<i>t</i>"), ("After 16 seconds", "After 5 seconds"), ("After 64 seconds", "After 20 seconds")]),
     ("A rock is dropped from 144 ft", [("144 ft", "45 m"), ("144 − 16", "45 − 5"), ("16<i>t</i><sup>2</sup> = 144", "5<i>t</i><sup>2</sup> = 45"), ("After 12 seconds", "After 15 seconds")]),
     ("−16%s + 48<i>t</i>. At what times" % T2, [("−16", "−5"), ("48<i>t</i>", "15<i>t</i>"), ("32 ft", "10 m"), ("− 32 = 0", "− 10 = 0")]),
+    ("A thermostat is set to 68 °F", [("68 °F", "20 °C"), ("3 °F", "2 °C"), ("− 68|", "− 20|"), ("&gt; 3", "&gt; 2"), ("&lt; 3", "&lt; 2"), ("− 3| &gt; 68", "− 2| &gt; 20"),
+                                      ("“More than 3 away from 68”", "“More than 2 away from 20”"), ("− 68 &gt;", "− 20 &gt;")]),
     ("The temperature goes from 50°F", [("50°F", "10°C"), ("62°F", "22°C"), ("°F", "°C"), ("(62 − 50)", "(22 − 10)")]),
     ("A ball is dropped from a 64 ft tower", [("64 ft", "20 m"), ("≤ 64", "≤ 20"), ("≥ 64", "≥ 20"), ("in feet", "in metres"), ("0 ft", "0 m")]),
 ]
