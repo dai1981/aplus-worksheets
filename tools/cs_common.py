@@ -55,7 +55,7 @@ def us_text(s):
 
 
 def a_an(t):
-    return re.sub(r"(?<![\w'-])([Aa]) (?=(?!uni|use|usu|eu|one|ura|Uni|Use|Eu|One|Ura|URL|USB|OR\b|AND\b|NOT\b|XOR\b)[aeiouAEIOU8])",
+    return re.sub(r"(?<![\w'-])([Aa]) (?=(?!uni|use|usu|eu|one|ura|Uni|Use|Eu|One|Ura|URL|USB|OR\b|AND\b|NOT\b|XOR\b|and\b|or\b|is\b|in\b|at\b|of\b|if\b|as\b)[aeiouAEIOU8])",
                   lambda m: m.group(1) + "n ", t)
 
 

@@ -2846,6 +2846,17 @@ th_sci.H は vn_sci.H と同じ形（「ข้อใดจับคู่ถู�
 ม.4: chemistry-of-life-and-cells atoms-and-periodic-table chemical-bonding motion-and-newtons-laws earth-structure-and-plate-tectonics ✓／ม.5: genetics-and-evolution plant-biology moles-and-stoichiometry gases-and-reaction-rates work-energy-momentum-and-waves atmosphere-and-oceans ✓／ม.6: human-systems-and-immunity acids-bases-and-electrochemistry organic-chemistry-and-polymers electricity-magnetism-and-modern-physics stars-galaxies-and-the-universe ✓
 TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）
 
+## 情報（Computing / Computer Science）
+
+教科は uk `computing`（name「Computing」、sort 3）と us `computer-science`（name「Computer Science」、sort 3）。問題はすべて自前の英語。コードは国の試験に合わせる：KS1–2 はブロック（blk）、KS3 は Python（py）、GCSE・A level は OCR Exam Reference Language（erl）、US AP CSP は College Board の疑似コード（csp）、AP CSA は Java（java）。
+エンジン：`tools/cs_code.py`（1 つの AST を py・erl・csp・java・blk で表示 html(prog, d) と実行 run(prog, d)）、`tools/cs_common.py`（U(...)・K（P・G・TF・B・F）・build。UK はイギリス式（UK_BAD で米国式の語を止める）、US は us_text で直す。a_an は A・B などの記号の後の and/or を直さない）、
+問題関数は `cs_gen.py`（ロボット・繰り返し・変数・分岐・表計算・フローチャート）・`cs_gen2.py`（2 進数・16 進数・単位・画像と音のサイズ・ASCII・RLE・Caesar・論理・パスワード・HTML・データベース）・`cs_gen3.py`（コードのトレース・探索と整列・論理回路）・`cs_gen4.py`（テストデータ・2 次元配列・乱数・型変換・トレース表・ファイル読み込み）・`cs_gen5.py`（A level：2 の補数・浮動小数点・ブール代数・スタックとキュー・LMC・Big O・グラフ（BFS/DFS・Dijkstra）・二分探索木・連結リスト・ハッシュ・再帰・逆ポーランド・正規表現・有限オートマトン・関数型・OOP・Vernam）、
+事実の表は `cs_facts.py`（KS1–3）・`cs_facts2.py`（GCSE）・`cs_facts3.py`（A level）、絵は `cs_pics.py`。コードの表示は `<span class='code'>`（ws.css でスマホは横スクロール）。
+生成：`python3 tools/uk_cs.py year-N [slug|番号]`（seed は 160000 + 1000 × 学年 + sort、単元は uk_cs_ks1・ks2・ks3・gcse・alevel の UNITS(grade)）。学年を足したら `python3 tools/cs_catalog.py` → build_app_ids.py → check.py。
+standard_code は「GCSE 1.2 Memory and storage」「A level 1.4 Boolean algebra」形式、standard_url は GOV.UK の computing programmes of study・GCSE subject content・GCE AS and A level subject content。トピックは topics.php の topic_defs_computing()。
+セットの配分は問題関数ごとの問題数（重複なし）を数えてから書く（scratchpad の gpool.py：`python3 gpool.py uk_cs_gcse year-10`）。TF は 1 つの topic で（真＋偽）× 2 問まで、足りないときは topic を変えて 2 つに分ける
+UK / Computing は Year 1〜13（KS1・KS2・KS3・GCSE・A level、112 単元）まで完了。次は US（K–8 は CSTA、高校は Intro・AP CSP・AP CSA）
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。

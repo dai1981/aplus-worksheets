@@ -1,0 +1,1157 @@
+{
+ "slug": "trees-and-binary-search-trees",
+ "title": "Trees and binary search trees",
+ "seo_title": "Year 13 A Level Computer Science: Trees and binary search trees Worksheets",
+ "short_title": "Trees",
+ "domain": "Algorithms and programming",
+ "standard_code": "A level 1.4 Data structures: trees",
+ "standard_url": "https://www.gov.uk/government/publications/gce-as-and-a-level-for-computer-science",
+ "standard_text": "DfE GCE AS and A level computer science subject content: trees and binary search trees: how to create, traverse, add data to and remove data from them. (summary of the DfE GCE AS and A level subject content for computer science)",
+ "meta_desc": "Free Year 13 A level Computer Science worksheets on trees: binary search trees, adding items, and pre-order, in-order and post-order traversal. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Smaller left, larger right",
+ "key_sub": "In-order traversal of a binary search tree gives the items in order.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>tree</b> is a connected graph with a root and no cycles. In a <b>binary search tree</b> each node’s left subtree holds smaller values and its right subtree larger ones. Traversals: <b>pre-order</b> (node, left, right), <b>in-order</b> (left, node, right) and <b>post-order</b> (left, right, node).</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Add 40, 20, 60, 10 to an empty BST. Where is 10?</p><p class='sn-ex-s'>40 is the root; 20 goes left; 60 goes right.</p><p class='sn-ex-s'>10 &lt; 40 and 10 &lt; 20.</p><p class='sn-ex-a'>Answer: The left child of 20</p></div><h2>Common mistakes</h2><ul><li>Mixing up pre-order and post-order.</li><li>Placing a new item by comparing only with the root.</li></ul>",
+ "faq": [
+  {
+   "q": "Why is an in-order traversal useful?",
+   "a": "For a binary search tree it outputs the values in ascending order."
+  },
+  {
+   "q": "Where are post-order traversals used?",
+   "a": "To delete a tree or to evaluate an expression tree, such as producing reverse Polish notation."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Traversals",
+   "items": [
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>17</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "17, 14, 15, 89, 24, 97",
+      "17, 89, 14, 97, 24, 15",
+      "15, 14, 24, 97, 89, 17",
+      "14, 15, 17, 24, 89, 97"
+     ],
+     "a": 2,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 15, 14, 24, 97, 89, 17."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>83</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "20, 67, 24, 53, 83, 97",
+      "20, 67, 83, 24, 97, 53",
+      "20, 24, 53, 67, 83, 97",
+      "53, 24, 97, 83, 67, 20"
+     ],
+     "a": 3,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 53, 24, 97, 83, 67, 20."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>51</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>27</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "66, 27, 93, 51, 79, 11",
+      "11, 27, 51, 66, 79, 93",
+      "11, 51, 27, 79, 93, 66",
+      "66, 27, 11, 51, 93, 79"
+     ],
+     "a": 1,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 11, 27, 51, 66, 79, 93."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>29</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>18</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>76</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>70</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "18, 29, 62, 70, 76, 93, 96",
+      "70, 93, 18, 29, 62, 76, 96",
+      "70, 18, 29, 62, 93, 76, 96",
+      "62, 29, 18, 76, 96, 93, 70"
+     ],
+     "a": 0,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 18, 29, 62, 70, 76, 93, 96."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>18</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "18, 21, 59, 79, 89, 93",
+      "59, 93, 21, 89, 79, 18",
+      "59, 21, 18, 93, 89, 79",
+      "18, 21, 79, 89, 93, 59"
+     ],
+     "a": 2,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 59, 21, 18, 93, 89, 79."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>18</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>47</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>41</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "41, 18, 47, 73, 63, 87",
+      "18, 63, 87, 73, 47, 41",
+      "18, 41, 47, 63, 73, 87",
+      "41, 47, 73, 87, 18, 63"
+     ],
+     "a": 0,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 41, 18, 47, 73, 63, 87."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>68</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>78</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>82</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "37, 54, 60, 68, 78, 82",
+      "82, 60, 37, 54, 78, 68",
+      "82, 60, 78, 68, 37, 54",
+      "54, 37, 68, 78, 60, 82"
+     ],
+     "a": 0,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 37, 54, 60, 68, 78, 82."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>12</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "67, 31, 20, 12, 26, 45, 97",
+      "12, 20, 26, 31, 45, 67, 97",
+      "67, 31, 20, 45, 97, 12, 26",
+      "12, 26, 20, 45, 31, 97, 67"
+     ],
+     "a": 1,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 12, 20, 26, 31, 45, 67, 97."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>29</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "29, 53, 20, 19, 67, 62",
+      "19, 20, 29, 53, 62, 67",
+      "29, 20, 19, 53, 67, 62",
+      "19, 20, 62, 67, 53, 29"
+     ],
+     "a": 3,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 19, 20, 62, 67, 53, 29."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>49</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>35</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>90</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>88</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "88, 35, 49, 90, 13, 23, 59",
+      "23, 13, 59, 49, 35, 90, 88",
+      "13, 23, 35, 49, 59, 88, 90",
+      "88, 35, 13, 23, 49, 59, 90"
+     ],
+     "a": 1,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 23, 13, 59, 49, 35, 90, 88."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>39</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>92</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>81</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>49</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "44, 39, 13, 92, 81, 79, 49",
+      "49, 13, 39, 44, 79, 81, 92",
+      "13, 39, 44, 49, 79, 81, 92",
+      "49, 79, 13, 39, 81, 92, 44"
+     ],
+     "a": 0,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 44, 39, 13, 92, 81, 79, 49."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>49</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>85</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "44, 62, 49, 63, 54, 31, 85",
+      "44, 31, 62, 49, 54, 63, 85",
+      "31, 44, 49, 54, 62, 63, 85",
+      "31, 54, 49, 85, 63, 62, 44"
+     ],
+     "a": 2,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 31, 44, 49, 54, 62, 63, 85."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>92</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "75, 21, 37, 53, 92, 93",
+      "53, 37, 21, 93, 92, 75",
+      "21, 37, 53, 75, 92, 93",
+      "75, 21, 37, 92, 53, 93"
+     ],
+     "a": 0,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 75, 21, 37, 53, 92, 93."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>47</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "23, 31, 36, 47, 59, 93",
+      "23, 36, 31, 47, 93, 59",
+      "59, 93, 47, 31, 36, 23",
+      "59, 47, 31, 23, 36, 93"
+     ],
+     "a": 3,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 59, 47, 31, 23, 36, 93."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>12</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>88</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "11, 26, 73, 65, 12, 97, 88",
+      "88, 12, 11, 65, 26, 97, 73",
+      "88, 12, 11, 65, 26, 73, 97",
+      "11, 12, 26, 65, 73, 88, 97"
+     ],
+     "a": 3,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 11, 12, 26, 65, 73, 88, 97."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>61</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>64</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>80</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>72</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>30</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "30, 72, 64, 61, 80, 97",
+      "30, 61, 64, 72, 80, 97",
+      "61, 64, 97, 80, 72, 30",
+      "30, 72, 64, 80, 61, 97"
+     ],
+     "a": 2,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 61, 64, 97, 80, 72, 30."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>30</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>47</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>92</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "92, 47, 77, 30, 96, 20",
+      "92, 47, 30, 20, 77, 96",
+      "20, 30, 47, 77, 92, 96",
+      "20, 30, 77, 47, 96, 92"
+     ],
+     "a": 1,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 92, 47, 30, 20, 77, 96."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>71</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>76</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>43</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "77, 43, 28, 76, 71, 89, 96",
+      "77, 43, 76, 28, 71, 89, 96",
+      "28, 43, 71, 76, 77, 89, 96",
+      "28, 71, 76, 43, 96, 89, 77"
+     ],
+     "a": 3,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 28, 71, 76, 43, 96, 89, 77."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>17</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "91, 31, 17, 54, 94, 55",
+      "17, 31, 54, 55, 91, 94",
+      "17, 55, 54, 31, 94, 91",
+      "91, 31, 17, 54, 55, 94"
+     ],
+     "a": 1,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 17, 31, 54, 55, 91, 94."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>16</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "66, 45, 40, 16, 44, 60, 59",
+      "16, 44, 40, 59, 60, 45, 66",
+      "16, 40, 44, 45, 59, 60, 66",
+      "66, 45, 40, 60, 16, 59, 44"
+     ],
+     "a": 2,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 16, 40, 44, 45, 59, 60, 66."
+    }
+   ]
+  },
+  {
+   "title": "Adding items",
+   "items": [
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>69</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>70</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>64</text></g></svg>14 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 64",
+      "the right child of 28",
+      "the left child of 28",
+      "the right child of 64"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 64 → 28, so 14 becomes the left child of 28."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>48</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>74</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>84</text></g></svg>72 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 74",
+      "the left child of 74",
+      "the left child of 65",
+      "the left child of 84"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 84 → 32 → 65 → 74, so 72 becomes the left child of 74."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>18</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text></g></svg>47 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 24",
+      "the left child of 24",
+      "the right child of 63",
+      "the left child of 63"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 63 → 24, so 47 becomes the right child of 24."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>35</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>22</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>48</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>51</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text></g></svg>42 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 45",
+      "the right child of 35",
+      "the left child of 35",
+      "the left child of 75"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 75 → 45 → 22 → 35, so 42 becomes the right child of 35."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>42</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>71</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text></g></svg>45 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 42",
+      "the left child of 53",
+      "the right child of 53",
+      "the left child of 59"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 59 → 26 → 42 → 53, so 45 becomes the left child of 53."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>30</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>76</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>51</text></g></svg>82 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 76",
+      "the right child of 76",
+      "the right child of 98",
+      "the left child of 98"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 51 → 76 → 98, so 82 becomes the left child of 98."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>81</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>74</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>95</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text></g></svg>28 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 74",
+      "the right child of 44",
+      "the left child of 44",
+      "the right child of 74"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 89 → 74 → 44, so 28 becomes the left child of 44."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>41</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>61</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>30</text></g></svg>35 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 61",
+      "the left child of 32",
+      "the right child of 32",
+      "the left child of 30"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 30 → 61 → 41 → 32, so 35 becomes the right child of 32."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>95</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text></g></svg>14 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 73",
+      "the left child of 28",
+      "the right child of 28",
+      "the right child of 73"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 73 → 28, so 14 becomes the left child of 28."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>42</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>57</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>80</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>58</text></g></svg>18 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 24",
+      "the right child of 58",
+      "the right child of 28",
+      "the left child of 24"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 58 → 28 → 24, so 18 becomes the left child of 24."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>33</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>70</text></g></svg>30 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 45",
+      "the left child of 33",
+      "the right child of 45",
+      "the right child of 33"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 70 → 45 → 33, so 30 becomes the left child of 33."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>10</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>72</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text></g></svg>16 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 10",
+      "the left child of 10",
+      "the left child of 20",
+      "the right child of 25"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 25 → 20 → 10, so 16 becomes the right child of 10."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>58</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>83</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>88</text></g></svg>18 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 88",
+      "the right child of 88",
+      "the right child of 55",
+      "the left child of 55"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 88 → 77 → 55, so 18 becomes the left child of 55."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>61</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>81</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text></g></svg>39 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 44",
+      "the left child of 56",
+      "the left child of 44",
+      "the right child of 56"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 56 → 44, so 39 becomes the left child of 44."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text></g></svg>57 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 25",
+      "the right child of 25",
+      "the right child of 65",
+      "the left child of 65"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 91 → 25 → 65, so 57 becomes the left child of 65."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>43</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text></g></svg>87 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 97",
+      "the right child of 97",
+      "the left child of 79",
+      "the right child of 79"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 79 → 97, so 87 becomes the left child of 97."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>30</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>50</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text></g></svg>48 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 14",
+      "the left child of 36",
+      "the right child of 36",
+      "the right child of 14"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 14 → 50 → 36, so 48 becomes the right child of 36."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>27</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>76</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>78</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>49</text></g></svg>13 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 27",
+      "the left child of 36",
+      "the right child of 27",
+      "the right child of 36"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 49 → 36 → 27, so 13 becomes the left child of 27."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>43</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>12</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>78</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text></g></svg>20 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 43",
+      "the right child of 12",
+      "the right child of 63",
+      "the right child of 43"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 63 → 12 → 43, so 20 becomes the left child of 43."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>46</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>33</text></g></svg>58 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 53",
+      "the right child of 33",
+      "the left child of 33",
+      "the right child of 53"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 33 → 62 → 46 → 53, so 58 becomes the right child of 53."
+    }
+   ]
+  },
+  {
+   "title": "Trees and graphs",
+   "items": [
+    {
+     "q": "Which is described here: an ordered set of items that cannot be changed once created?",
+     "c": [
+      "a queue",
+      "a hash table",
+      "an array",
+      "a tuple"
+     ],
+     "a": 3,
+     "e": "A tuple: an ordered set of items that cannot be changed once created."
+    },
+    {
+     "q": "Which is the best description of a graph?",
+     "c": [
+      "a first in, first out (FIFO) structure",
+      "a set of nodes connected by edges",
+      "items that each hold a pointer to the next item",
+      "a last in, first out (LIFO) structure"
+     ],
+     "a": 1,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "Which statement about trees is false?",
+     "c": [
+      "A stack is used to store return addresses when subroutines are called.",
+      "A queue is used to hold print jobs.",
+      "A linked list stores its items next to each other in memory.",
+      "A static data structure has a fixed size."
+     ],
+     "a": 2,
+     "e": "That statement is false. Items can be anywhere; pointers link them."
+    },
+    {
+     "q": "Which is the best description of a list?",
+     "c": [
+      "a set of nodes connected by edges",
+      "a connected graph with a root and no cycles",
+      "an ordered set of items that can change size",
+      "a fixed-size, ordered set of items of the same type"
+     ],
+     "a": 2,
+     "e": "A list: an ordered set of items that can change size."
+    },
+    {
+     "q": "Which is described here: an ordered set of items that can change size?",
+     "c": [
+      "a list",
+      "a stack",
+      "a tuple",
+      "a tree"
+     ],
+     "a": 0,
+     "e": "A list: an ordered set of items that can change size."
+    },
+    {
+     "q": "Which sentence about trees is NOT correct?",
+     "c": [
+      "A linked list stores its items next to each other in memory.",
+      "A stack is used to store return addresses when subroutines are called.",
+      "A static data structure has a fixed size.",
+      "A collision happens when two keys hash to the same position."
+     ],
+     "a": 0,
+     "e": "That statement is false. Items can be anywhere; pointers link them."
+    },
+    {
+     "q": "Which is described here: a last in, first out (LIFO) structure?",
+     "c": [
+      "a stack",
+      "a list",
+      "a binary search tree",
+      "a queue"
+     ],
+     "a": 0,
+     "e": "A stack: a last in, first out (LIFO) structure."
+    },
+    {
+     "q": "Which sentence about trees is correct?",
+     "c": [
+      "Adding to a full static array always works.",
+      "A queue is last in, first out.",
+      "A static data structure has a fixed size.",
+      "A linked list stores its items next to each other in memory."
+     ],
+     "a": 2,
+     "e": "A static data structure has a fixed size."
+    },
+    {
+     "q": "Which is described here: a fixed-size, ordered set of items of the same type?",
+     "c": [
+      "a stack",
+      "an array",
+      "a tuple",
+      "a tree"
+     ],
+     "a": 1,
+     "e": "An array: a fixed-size, ordered set of items of the same type."
+    },
+    {
+     "q": "Which statement about trees is true?",
+     "c": [
+      "A collision happens when two keys hash to the same position.",
+      "A tree can contain cycles.",
+      "A linked list stores its items next to each other in memory.",
+      "A queue is last in, first out."
+     ],
+     "a": 0,
+     "e": "A collision happens when two keys hash to the same position."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a graph – a set of nodes connected by edges",
+      "a tree – a connected graph with a root and no cycles",
+      "a linked list – items that each hold a pointer to the next item",
+      "a hash table – a first in, first out (FIFO) structure"
+     ],
+     "a": 3,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    },
+    {
+     "q": "Which sentence about trees is correct?",
+     "c": [
+      "Adding to a full static array always works.",
+      "A queue is last in, first out.",
+      "A collision happens when two keys hash to the same position.",
+      "A tree can contain cycles."
+     ],
+     "a": 2,
+     "e": "A collision happens when two keys hash to the same position."
+    },
+    {
+     "q": "Which is described here: a set of nodes connected by edges?",
+     "c": [
+      "a list",
+      "a graph",
+      "a linked list",
+      "a tree"
+     ],
+     "a": 1,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "Which sentence about trees is NOT correct?",
+     "c": [
+      "A static data structure has a fixed size.",
+      "A tree can contain cycles.",
+      "A collision happens when two keys hash to the same position.",
+      "A stack is used to store return addresses when subroutines are called."
+     ],
+     "a": 1,
+     "e": "That statement is false. A tree has no cycles."
+    },
+    {
+     "q": "Which statement about trees is true?",
+     "c": [
+      "A queue is used to hold print jobs.",
+      "A queue is last in, first out.",
+      "Adding to a full static array always works.",
+      "A tree can contain cycles."
+     ],
+     "a": 0,
+     "e": "A queue is used to hold print jobs."
+    },
+    {
+     "q": "Which sentence about trees is NOT correct?",
+     "c": [
+      "A stack is used to store return addresses when subroutines are called.",
+      "A collision happens when two keys hash to the same position.",
+      "A queue is used to hold print jobs.",
+      "Adding to a full static array always works."
+     ],
+     "a": 3,
+     "e": "That statement is false. A static structure cannot grow."
+    },
+    {
+     "q": "Which statement about trees is true?",
+     "c": [
+      "A linked list stores its items next to each other in memory.",
+      "A queue is last in, first out.",
+      "A tree can contain cycles.",
+      "A stack is used to store return addresses when subroutines are called."
+     ],
+     "a": 3,
+     "e": "A stack is used to store return addresses when subroutines are called."
+    },
+    {
+     "q": "Which sentence about trees is correct?",
+     "c": [
+      "A queue is last in, first out.",
+      "A queue is used to hold print jobs.",
+      "A tree can contain cycles.",
+      "Adding to a full static array always works."
+     ],
+     "a": 1,
+     "e": "A queue is used to hold print jobs."
+    },
+    {
+     "q": "Which statement about trees is false?",
+     "c": [
+      "A stack is used to store return addresses when subroutines are called.",
+      "A collision happens when two keys hash to the same position.",
+      "A static data structure has a fixed size.",
+      "Adding to a full static array always works."
+     ],
+     "a": 3,
+     "e": "That statement is false. A static structure cannot grow."
+    },
+    {
+     "q": "Which is described here: stores items at positions worked out by a hash function?",
+     "c": [
+      "a linked list",
+      "a list",
+      "a hash table",
+      "a queue"
+     ],
+     "a": 2,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    }
+   ]
+  },
+  {
+   "title": "More traversals",
+   "items": [
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>35</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>50</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text></g></svg>33 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 35",
+      "the right child of 35",
+      "the left child of 40",
+      "the right child of 36"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 40 → 36 → 35, so 33 becomes the left child of 35."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>44</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>46</text></g></svg>64 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 56",
+      "the right child of 94",
+      "the right child of 56",
+      "the right child of 46"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 46 → 94 → 53 → 56, so 64 becomes the right child of 56."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>52</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>84</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "13, 45, 52, 77, 79, 84",
+      "13, 45, 77, 52, 84, 79",
+      "79, 52, 45, 13, 77, 84",
+      "79, 52, 45, 13, 84, 77"
+     ],
+     "a": 0,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 13, 45, 52, 77, 79, 84."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>48</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>47</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "47, 67, 19, 15, 48, 26, 23",
+      "15, 19, 23, 26, 47, 48, 67",
+      "47, 19, 15, 26, 23, 67, 48",
+      "15, 23, 26, 19, 48, 67, 47"
+     ],
+     "a": 2,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 47, 19, 15, 26, 23, 67, 48."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>68</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>49</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "20, 32, 49, 59, 68, 94",
+      "49, 20, 32, 94, 59, 68",
+      "49, 94, 20, 32, 59, 68",
+      "32, 20, 68, 59, 94, 49"
+     ],
+     "a": 1,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 49, 20, 32, 94, 59, 68."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>36</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "37, 24, 14, 54, 75, 36",
+      "14, 24, 36, 37, 54, 75",
+      "14, 36, 24, 75, 54, 37",
+      "37, 24, 14, 36, 54, 75"
+     ],
+     "a": 1,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 14, 24, 36, 37, 54, 75."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>58</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>88</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "65, 15, 58, 88, 73, 91",
+      "65, 88, 73, 15, 91, 58",
+      "15, 58, 65, 73, 88, 91",
+      "58, 15, 73, 91, 88, 65"
+     ],
+     "a": 3,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 58, 15, 73, 91, 88, 65."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>27</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>71</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "54, 13, 27, 71, 66, 60",
+      "27, 13, 60, 66, 71, 54",
+      "54, 71, 13, 66, 27, 60",
+      "13, 27, 54, 60, 66, 71"
+     ],
+     "a": 0,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 54, 13, 27, 71, 66, 60."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>33</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>69</text><line x1='360.0' y1='128.0' x2='385.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='385.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='385.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>93</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>88</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "11, 31, 33, 67, 69, 88, 93",
+      "11, 67, 31, 33, 88, 93, 69",
+      "33, 31, 69, 93, 88, 67, 11",
+      "11, 67, 31, 33, 88, 69, 93"
+     ],
+     "a": 3,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 11, 67, 31, 33, 88, 69, 93."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>18</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>74</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text></g></svg>97 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 75",
+      "the left child of 75",
+      "the left child of 23",
+      "the left child of 74"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 23 → 74 → 75, so 97 becomes the right child of 75."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>35</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>97</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "13, 20, 35, 63, 97, 98",
+      "35, 20, 13, 97, 98, 63",
+      "63, 98, 13, 20, 97, 35",
+      "63, 13, 20, 35, 98, 97"
+     ],
+     "a": 3,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 63, 13, 20, 35, 98, 97."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>59</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "59, 15, 60, 87, 91, 86, 77",
+      "15, 59, 60, 77, 86, 87, 91",
+      "77, 60, 15, 59, 86, 91, 87",
+      "77, 60, 86, 15, 91, 87, 59"
+     ],
+     "a": 0,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 59, 15, 60, 87, 91, 86, 77."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>38</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>22</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text></g></svg>61 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 38",
+      "the left child of 63",
+      "the right child of 38",
+      "the right child of 22"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 63 → 22 → 38, so 61 becomes the right child of 38."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>60</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>72</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>64</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>90</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text></g></svg>82 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 86",
+      "the right child of 72",
+      "the left child of 72",
+      "the left child of 64"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 86 → 64 → 72, so 82 becomes the right child of 72."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>90</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>64</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>92</text></g></svg>35 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 92",
+      "the right child of 64",
+      "the left child of 45",
+      "the right child of 45"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 92 → 64 → 25 → 45, so 35 becomes the left child of 45."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>68</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>98</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text></g></svg>91 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 96",
+      "the right child of 68",
+      "the left child of 96",
+      "the left child of 68"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 96 → 45 → 68, so 91 becomes the right child of 68."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>50</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>43</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>69</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "25, 20, 11, 50, 43, 69, 28",
+      "28, 11, 20, 25, 69, 43, 50",
+      "28, 69, 11, 43, 50, 20, 25",
+      "11, 20, 25, 28, 43, 50, 69"
+     ],
+     "a": 3,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 11, 20, 25, 28, 43, 50, 69."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>29</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>34</text></g></svg>40 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 34",
+      "the left child of 63",
+      "the right child of 34",
+      "the right child of 63"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 34 → 63, so 40 becomes the left child of 63."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>15</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>78</text></g></svg>74 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 15",
+      "the right child of 78",
+      "the right child of 15",
+      "the left child of 78"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 78 → 15, so 74 becomes the right child of 15."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>53</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>71</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>70</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "11, 19, 53, 70, 71, 73, 75",
+      "11, 53, 19, 71, 70, 75, 73",
+      "73, 70, 75, 19, 53, 71, 11",
+      "73, 70, 19, 11, 53, 71, 75"
+     ],
+     "a": 3,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 73, 70, 19, 11, 53, 71, 75."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>83</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text></g></svg>92 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 83",
+      "the right child of 32",
+      "the right child of 83",
+      "the left child of 32"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 32 → 83, so 92 becomes the right child of 83."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>34</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>43</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>84</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>95</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>52</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "19, 34, 43, 52, 84, 95",
+      "52, 43, 19, 34, 95, 84",
+      "34, 19, 43, 84, 95, 52",
+      "52, 43, 95, 19, 84, 34"
+     ],
+     "a": 0,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 19, 34, 43, 52, 84, 95."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>23</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='360.0' y1='128.0' x2='335.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='335.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='335.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>83</text><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>92</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>51</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "51, 79, 92, 83, 54, 23",
+      "51, 23, 79, 54, 92, 83",
+      "23, 54, 83, 92, 79, 51",
+      "23, 51, 54, 79, 83, 92"
+     ],
+     "a": 2,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 23, 54, 83, 92, 79, 51."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>39</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>52</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>81</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>48</text></g></svg>17 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 48",
+      "the left child of 39",
+      "the right child of 39",
+      "the right child of 48"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 48 → 14 → 39, so 17 becomes the left child of 39."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>27</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>80</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text></g></svg>Which list is the <b>in-order</b> traversal of this tree?",
+     "c": [
+      "54, 28, 27, 80, 55, 21",
+      "21, 27, 28, 54, 55, 80",
+      "54, 28, 27, 21, 80, 55",
+      "21, 27, 28, 55, 80, 54"
+     ],
+     "a": 1,
+     "e": "In-order: left subtree, then the node, then the right subtree (for a binary search tree this gives the items in order). Output: 21, 27, 28, 54, 55, 80."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>42</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>45</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>95</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>82</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "96, 82, 45, 95, 42, 66",
+      "96, 82, 45, 42, 66, 95",
+      "42, 66, 45, 95, 82, 96",
+      "42, 45, 66, 82, 95, 96"
+     ],
+     "a": 1,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 96, 82, 45, 42, 66, 95."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>34</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>24</text></g></svg>17 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 19",
+      "the right child of 24",
+      "the right child of 19",
+      "the left child of 24"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 24 → 19, so 17 becomes the left child of 19."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>17</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>20</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>74</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text></g></svg>73 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 74",
+      "the left child of 67",
+      "the right child of 67",
+      "the left child of 74"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 67 → 74, so 73 becomes the left child of 74."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>17</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>39</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>33</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>25</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "25, 17, 11, 33, 26, 39",
+      "11, 17, 26, 39, 33, 25",
+      "11, 17, 25, 26, 33, 39",
+      "25, 33, 39, 26, 17, 11"
+     ],
+     "a": 1,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 11, 17, 26, 39, 33, 25."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>38</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>33</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>16</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>74</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>42</text></g></svg>22 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 16",
+      "the left child of 21",
+      "the right child of 21",
+      "the left child of 42"
+     ],
+     "a": 2,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 42 → 16 → 33 → 21, so 22 becomes the right child of 21."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>11</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='260.0' y1='128.0' x2='235.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='235.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='235.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>21</text><line x1='260.0' y1='128.0' x2='285.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='285.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='285.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>63</text><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>94</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "14, 11, 94, 31, 21, 63",
+      "11, 14, 21, 31, 63, 94",
+      "11, 21, 63, 31, 94, 14",
+      "14, 94, 31, 63, 11, 21"
+     ],
+     "a": 0,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 14, 11, 94, 31, 21, 63."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>34</text><line x1='160.0' y1='128.0' x2='185.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='185.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='185.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>69</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>39</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>31</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>82</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "31, 34, 39, 69, 77, 82, 86",
+      "77, 31, 82, 39, 86, 69, 34",
+      "77, 31, 39, 34, 69, 82, 86",
+      "34, 69, 39, 31, 86, 82, 77"
+     ],
+     "a": 2,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 77, 31, 39, 34, 69, 82, 86."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>22</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>19</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>61</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>37</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>78</text></g></svg>90 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the left child of 78",
+      "the left child of 86",
+      "the right child of 78",
+      "the right child of 86"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 78 → 86, so 90 becomes the right child of 86."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>29</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>27</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>41</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>57</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>52</text></g></svg>39 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 29",
+      "the right child of 41",
+      "the right child of 27",
+      "the left child of 29"
+     ],
+     "a": 0,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 52 → 41 → 27 → 29, so 39 becomes the right child of 29."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>69</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>95</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>75</text></g></svg>94 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 75",
+      "the right child of 91",
+      "the left child of 91",
+      "the left child of 75"
+     ],
+     "a": 1,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 75 → 95 → 91, so 94 becomes the right child of 91."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>42</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>65</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>77</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>56</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>96</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>82</text></g></svg>19 is added to this binary search tree. Where does it go?",
+     "c": [
+      "the right child of 56",
+      "the right child of 42",
+      "the right child of 82",
+      "the left child of 42"
+     ],
+     "a": 3,
+     "e": "Compare with each node: smaller goes left, larger goes right. The path is 82 → 56 → 42, so 19 becomes the left child of 42."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>14</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>62</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='160.0' y1='128.0' x2='135.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='135.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='135.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>73</text><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>80</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>66</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>89</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "89, 66, 54, 14, 62, 80, 73",
+      "14, 54, 62, 66, 73, 80, 89",
+      "89, 66, 80, 73, 54, 14, 62",
+      "14, 62, 54, 73, 80, 66, 89"
+     ],
+     "a": 0,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 89, 66, 54, 14, 62, 80, 73."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>28</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>26</text><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>40</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>79</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>87</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>58</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "58, 40, 87, 26, 79, 28, 54",
+      "58, 40, 26, 28, 54, 87, 79",
+      "28, 26, 54, 40, 79, 87, 58",
+      "26, 28, 40, 54, 58, 79, 87"
+     ],
+     "a": 2,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 28, 26, 54, 40, 79, 87, 58."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 152' width='420' height='152' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='160.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='160.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='160.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>35</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>32</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='310.0' y1='76.0' x2='260.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='260.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='260.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>76</text><line x1='310.0' y1='76.0' x2='360.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='360.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='360.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>91</text><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>86</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>71</text></g></svg>Which list is the <b>pre-order</b> traversal of this tree?",
+     "c": [
+      "71, 86, 91, 32, 76, 35",
+      "32, 35, 71, 76, 86, 91",
+      "35, 32, 76, 91, 86, 71",
+      "71, 32, 35, 86, 76, 91"
+     ],
+     "a": 3,
+     "e": "Pre-order: visit the node, then the left subtree, then the right subtree. Output: 71, 32, 35, 86, 76, 91."
+    },
+    {
+     "q": "<svg data-pf='lg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 204' width='420' height='204' role='img' aria-label='binary tree'><g font-family='Arial, Helvetica, sans-serif'><line x1='210.0' y1='24.0' x2='110.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><line x1='110.0' y1='76.0' x2='60.0' y2='128.0' stroke='#2b2b2b' stroke-width='2'/><line x1='60.0' y1='128.0' x2='35.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='35.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='35.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>13</text><line x1='60.0' y1='128.0' x2='85.0' y2='180.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='85.0' cy='180' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='85.0' y='185.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>54</text><circle cx='60.0' cy='128' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='60.0' y='133.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>29</text><circle cx='110.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='110.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>55</text><line x1='210.0' y1='24.0' x2='310.0' y2='76.0' stroke='#2b2b2b' stroke-width='2'/><circle cx='310.0' cy='76' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='310.0' y='81.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>80</text><circle cx='210.0' cy='24' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='29.0' font-size='14' font-weight='700' fill='#2b2b2b' text-anchor='middle'>67</text></g></svg>Which list is the <b>post-order</b> traversal of this tree?",
+     "c": [
+      "67, 55, 29, 54, 13, 80",
+      "67, 55, 29, 13, 54, 80",
+      "13, 29, 54, 55, 67, 80",
+      "13, 54, 29, 55, 80, 67"
+     ],
+     "a": 3,
+     "e": "Post-order: left subtree, then the right subtree, then the node. Output: 13, 54, 29, 55, 80, 67."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "uk",
+ "subject": "computing",
+ "grade": "year-13"
+}

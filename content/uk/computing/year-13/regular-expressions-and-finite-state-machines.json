@@ -1,0 +1,1157 @@
+{
+ "slug": "regular-expressions-and-finite-state-machines",
+ "title": "Regular expressions and finite state machines",
+ "seo_title": "Year 13 A Level Computer Science: Regular expressions and finite state machines Worksheets",
+ "short_title": "Regex and FSMs",
+ "domain": "Algorithms and programming",
+ "standard_code": "A level Regular expressions and finite state machines",
+ "standard_url": "https://www.gov.uk/government/publications/gce-as-and-a-level-for-computer-science",
+ "standard_text": "DfE GCE AS and A level computer science subject content: computational thinking with abstract machines: regular expressions and finite state machines (as in AQA and other specifications). (summary of the DfE GCE AS and A level subject content for computer science)",
+ "meta_desc": "Free Year 13 A level Computer Science worksheets on regex and FSMs: regular expression symbols (*, +, ?, |, [ ]) and finite state machines with state transition tables. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "* zero or more, + one or more, ? optional",
+ "key_sub": "A finite state machine moves between states on each input; it accepts the input if it ends in an accepting state.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>regular expression</b> describes a set of strings: <b>*</b> zero or more, <b>+</b> one or more, <b>?</b> zero or one, <b>|</b> or, <b>( )</b> grouping and <b>[ ]</b> one of a set. A <b>finite state machine</b> has states, inputs and transitions (shown in a diagram or a state transition table) and accepts an input if it finishes in an accepting state.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Does ab*c match “ac”?</p><p class='sn-ex-s'>b* means zero or more b.</p><p class='sn-ex-s'>Zero b is allowed.</p><p class='sn-ex-a'>Answer: Yes</p></div><h2>Common mistakes</h2><ul><li>Reading a* as “one or more a”.</li><li>Stopping the FSM before the last input.</li></ul>",
+ "faq": [
+  {
+   "q": "Where are regular expressions used?",
+   "a": "To validate input such as emails and postcodes, and to search and replace text."
+  },
+  {
+   "q": "How are regular expressions linked to FSMs?",
+   "a": "Every regular expression can be recognised by a finite state machine."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Does it match?",
+   "items": [
+    {
+     "q": "Which string matches the whole regular expression <b>[A-Z][a-z]+</b>?",
+     "c": [
+      "zaz",
+      "ZZzAAZ",
+      "aZZ",
+      "Az"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “Az” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>go+d</b>?",
+     "c": [
+      "good",
+      "god",
+      "goood",
+      "dood"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “dood” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "00110",
+      "10010",
+      "011100",
+      "10111"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “10111” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "aaaab",
+      "bbbbb",
+      "a",
+      "aab"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “bbbbb” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "10000",
+      "01011",
+      "0000",
+      "1110"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “01011” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[A-Z][a-z]+</b>?",
+     "c": [
+      "Tom",
+      "azazaA",
+      "AZaZ",
+      "aAZz"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “Tom” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "x9",
+      "9090",
+      "12b",
+      "4a"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “9090” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(ab)+</b>?",
+     "c": [
+      "ab",
+      "bbab",
+      "babaab",
+      "bbbaaa"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “ab” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "12b",
+      "x9",
+      "00",
+      "4a"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “00” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "00999",
+      "000099",
+      "x9",
+      "099990"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “x9” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "x9",
+      "4a",
+      "900990",
+      "12b"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “900990” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>1(01)*</b>?",
+     "c": [
+      "10101",
+      "000000",
+      "1",
+      "101"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “000000” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "aa",
+      "bbab",
+      "abbabb",
+      "bbaa"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “aa” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "09999",
+      "4a",
+      "0990",
+      "099090"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “4a” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "babbb",
+      "aa",
+      "aab",
+      "aaa"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “babbb” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(ab)+</b>?",
+     "c": [
+      "ab",
+      "ababab",
+      "bbbbba",
+      "abab"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “bbbbba” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>1(01)*</b>?",
+     "c": [
+      "100110",
+      "001001",
+      "110111",
+      "1"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “1” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "x9",
+      "4a",
+      "99",
+      "12b"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “99” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "001000",
+      "111",
+      "1",
+      "011"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “001000” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "b",
+      "bbaaa",
+      "ba",
+      "aaaab"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “aaaab” matches."
+    }
+   ]
+  },
+  {
+   "title": "Finite state machines",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S1</td></tr><tr><td>S2</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>011</b> accepted?",
+     "c": [
+      "Yes",
+      "Only if it is read twice",
+      "No",
+      "It cannot be worked out"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S0 → S1 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S1</td></tr><tr><td>S2</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>10111</b>?",
+     "c": [
+      "S3",
+      "S0",
+      "S1",
+      "S2"
+     ],
+     "a": 2,
+     "e": "Follow the table one input at a time: S0 → S0 → S1 → S1 → S1 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S2</td></tr><tr><td>S2</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>01110</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "Only if it is read twice",
+      "No",
+      "Yes"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S2 → S1 → S2 → S1 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S1</td></tr><tr><td>S2</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>11100</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "No",
+      "Only if it is read twice",
+      "Yes"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S1</td><td>S0</td></tr><tr><td>S2</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>0111</b>?",
+     "c": [
+      "S1",
+      "S3",
+      "S0",
+      "S2"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S1 → S0 → S2 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1</td><td>S2</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>0000</b>?",
+     "c": [
+      "S0",
+      "S3",
+      "S1",
+      "S2"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S2 → S0 → S2 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S0</td></tr><tr><td>S2</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>01010</b>?",
+     "c": [
+      "S1",
+      "S0",
+      "S3",
+      "S2"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S2 → S2 → S2 → S2 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1</td><td>S0</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>000</b> accepted?",
+     "c": [
+      "No",
+      "It cannot be worked out",
+      "Yes",
+      "Only if it is read twice"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S2 → S1 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S1</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>001</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "No",
+      "Only if it is read twice",
+      "Yes"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S0 → S1. It ends in S1, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>110</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "No",
+      "Yes",
+      "It cannot be worked out"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S1</td><td>S1</td></tr><tr><td>S2</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>001</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "Yes",
+      "It cannot be worked out",
+      "No"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S1 → S1 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S0</td></tr><tr><td>S2</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>1011</b>?",
+     "c": [
+      "S1",
+      "S2",
+      "S0",
+      "S3"
+     ],
+     "a": 2,
+     "e": "Follow the table one input at a time: S0 → S2 → S2 → S1 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S1</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>11010</b>?",
+     "c": [
+      "S0",
+      "S2",
+      "S3",
+      "S1"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S1 → S2 → S1 → S2 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S2</td></tr><tr><td>S2</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>11011</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "Only if it is read twice",
+      "No",
+      "Yes"
+     ],
+     "a": 3,
+     "e": "The path is S0 → S0 → S0 → S1 → S2 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S2</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>100</b>?",
+     "c": [
+      "S0",
+      "S3",
+      "S2",
+      "S1"
+     ],
+     "a": 2,
+     "e": "Follow the table one input at a time: S0 → S2 → S1 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1</td><td>S0</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>0001</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "No",
+      "Yes",
+      "Only if it is read twice"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S2 → S1 → S0 → S1. It ends in S1, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>00001</b> accepted?",
+     "c": [
+      "Yes",
+      "Only if it is read twice",
+      "No",
+      "It cannot be worked out"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S0 → S0 → S0 → S0 → S1. It ends in S1, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S0</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>10111</b> accepted?",
+     "c": [
+      "No",
+      "It cannot be worked out",
+      "Yes",
+      "Only if it is read twice"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S1 → S0 → S1 → S2 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S0</td></tr><tr><td>S2</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>0000</b>?",
+     "c": [
+      "S0",
+      "S1",
+      "S3",
+      "S2"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S2 → S1 → S0 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S0</td></tr><tr><td>S2</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>11111</b> accepted?",
+     "c": [
+      "No",
+      "Yes",
+      "It cannot be worked out",
+      "Only if it is read twice"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S0 → S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    }
+   ]
+  },
+  {
+   "title": "More regular expressions",
+   "items": [
+    {
+     "q": "Which string does NOT match the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "ab",
+      "aaaa",
+      "aa",
+      "abbaa"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “abbaa” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>ab*c</b>?",
+     "c": [
+      "ac",
+      "ccbc",
+      "abbbc",
+      "abbc"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “ccbc” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>[A-Z][a-z]+</b>?",
+     "c": [
+      "Aaaz",
+      "Zaa",
+      "Tom",
+      "A"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “A” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "000110",
+      "0111",
+      "000011",
+      "11001"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “000110” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "4a",
+      "12b",
+      "0090",
+      "x9"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “0090” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "12b",
+      "0009",
+      "4a",
+      "x9"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “0009” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>[A-Z][a-z]+</b>?",
+     "c": [
+      "Za",
+      "AZAzZa",
+      "Zazza",
+      "Azz"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “AZAzZa” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "baaba",
+      "ba",
+      "babbbb",
+      "aaab"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “aaab” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>1(01)*</b>?",
+     "c": [
+      "0101",
+      "1",
+      "101",
+      "10101"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “0101” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "0010",
+      "00",
+      "00111",
+      "100000"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “00111” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "42",
+      "0900",
+      "09999",
+      "12b"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “12b” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[A-Z][a-z]+</b>?",
+     "c": [
+      "zaZ",
+      "Z",
+      "Aa",
+      "aZAAaz"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “Aa” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "0000",
+      "101000",
+      "11101",
+      "111100"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “11101” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "000",
+      "1",
+      "1110",
+      "0100"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “1” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "000",
+      "11011",
+      "1",
+      "1011"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “000” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "111",
+      "100",
+      "1",
+      "00011"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “100” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "aaa",
+      "aaaaab",
+      "aaaa",
+      "aaabaa"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “aaabaa” does not match."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "4a",
+      "12b",
+      "000090",
+      "x9"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “000090” matches."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "abbaaa",
+      "aa",
+      "aaaaaa",
+      "aaaa"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “abbaaa” does not match."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>(0|1)*1</b>?",
+     "c": [
+      "000100",
+      "101011",
+      "1",
+      "0011"
+     ],
+     "a": 0,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “000100” does not match."
+    }
+   ]
+  },
+  {
+   "title": "Accepted or not?",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S2</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>001</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "It cannot be worked out",
+      "No",
+      "Yes"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S0 → S0 → S1. It ends in S1, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>01100</b> accepted?",
+     "c": [
+      "Yes",
+      "Only if it is read twice",
+      "No",
+      "It cannot be worked out"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S0 → S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1</td><td>S1</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>11001</b>?",
+     "c": [
+      "S1",
+      "S3",
+      "S0",
+      "S2"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S0 → S0 → S2 → S1 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1</td><td>S1</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>00011</b>?",
+     "c": [
+      "S0",
+      "S2",
+      "S3",
+      "S1"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S1 → S1 → S1 → S0 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S0</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>1111</b>?",
+     "c": [
+      "S2",
+      "S0",
+      "S1",
+      "S3"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S1 → S2 → S1 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S1</td></tr><tr><td>S2</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>101</b> accepted?",
+     "c": [
+      "No",
+      "Only if it is read twice",
+      "Yes",
+      "It cannot be worked out"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S2 → S1 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1</td><td>S1</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>0111</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "Yes",
+      "Only if it is read twice",
+      "No"
+     ],
+     "a": 3,
+     "e": "The path is S0 → S0 → S1 → S2 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>1000</b>?",
+     "c": [
+      "S3",
+      "S0",
+      "S2",
+      "S1"
+     ],
+     "a": 2,
+     "e": "Follow the table one input at a time: S0 → S0 → S2 → S1 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S1</td></tr><tr><td>S1</td><td>S1</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>10000</b>?",
+     "c": [
+      "S3",
+      "S2",
+      "S0",
+      "S1"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S1 → S1 → S1 → S1 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S1</td></tr><tr><td>S2</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>1111</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "Yes",
+      "No",
+      "It cannot be worked out"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S1 → S1 → S1 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S0</td></tr><tr><td>S2</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>10001</b>?",
+     "c": [
+      "S3",
+      "S2",
+      "S0",
+      "S1"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S1 → S0 → S0 → S0 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S1</td></tr><tr><td>S2</td><td>S0</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>10011</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "No",
+      "Yes",
+      "It cannot be worked out"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S0</td></tr><tr><td>S2</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>0100</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "Yes",
+      "No",
+      "Only if it is read twice"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S1 → S0 → S1 → S2. It ends in S2, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1</td><td>S1</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>101</b>?",
+     "c": [
+      "S2",
+      "S0",
+      "S3",
+      "S1"
+     ],
+     "a": 1,
+     "e": "Follow the table one input at a time: S0 → S0 → S0 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S2</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>010</b>?",
+     "c": [
+      "S0",
+      "S1",
+      "S3",
+      "S2"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S0 → S2 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S0</td></tr><tr><td>S2</td><td>S2</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>0110</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "No",
+      "Yes",
+      "It cannot be worked out"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S1 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1</td><td>S1</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>1111</b> accepted?",
+     "c": [
+      "No",
+      "Only if it is read twice",
+      "Yes",
+      "It cannot be worked out"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S0 → S0 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1</td><td>S0</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>110</b>?",
+     "c": [
+      "S1",
+      "S0",
+      "S2",
+      "S3"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S0 → S0 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S2</td></tr><tr><td>S2</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>000</b>?",
+     "c": [
+      "S1",
+      "S2",
+      "S3",
+      "S0"
+     ],
+     "a": 1,
+     "e": "Follow the table one input at a time: S0 → S2 → S0 → S2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S1</td></tr><tr><td>S1</td><td>S1</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>1101</b>?",
+     "c": [
+      "S1",
+      "S3",
+      "S2",
+      "S0"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S1 → S0 → S1 → S0."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>01010</b>?",
+     "c": [
+      "S2",
+      "S1",
+      "S0",
+      "S3"
+     ],
+     "a": 1,
+     "e": "Follow the table one input at a time: S0 → S1 → S0 → S1 → S0 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1</td><td>S1</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>11100</b> accepted?",
+     "c": [
+      "Yes",
+      "No",
+      "Only if it is read twice",
+      "It cannot be worked out"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S2 → S2 → S2 → S2 → S2. It ends in S2, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S0</td></tr><tr><td>S1</td><td>S0</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>100</b>?",
+     "c": [
+      "S1",
+      "S2",
+      "S3",
+      "S0"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S0 → S0 → S0."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S1</td><td>S0</td></tr><tr><td>S2</td><td>S0</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>100</b>?",
+     "c": [
+      "S1",
+      "S2",
+      "S3",
+      "S0"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S1 → S1 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1</td><td>S0</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>10011</b> accepted?",
+     "c": [
+      "No",
+      "Yes",
+      "It cannot be worked out",
+      "Only if it is read twice"
+     ],
+     "a": 0,
+     "e": "The path is S0 → S2 → S0 → S2 → S1 → S1. It ends in S1, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S0</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S0</td></tr><tr><td>S2</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>1000</b> accepted?",
+     "c": [
+      "Yes",
+      "It cannot be worked out",
+      "No",
+      "Only if it is read twice"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S1 → S2 → S2 → S2. It ends in S2, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "x9",
+      "00000",
+      "4a",
+      "12b"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “00000” matches."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>a+b?</b>?",
+     "c": [
+      "bbaab",
+      "a",
+      "abbaba",
+      "bbba"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “a” matches."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S0</td><td>S1</td></tr><tr><td>S2</td><td>S1</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>1101</b>?",
+     "c": [
+      "S3",
+      "S0",
+      "S1",
+      "S2"
+     ],
+     "a": 2,
+     "e": "Follow the table one input at a time: S0 → S1 → S1 → S0 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S1</td></tr><tr><td>S1 (accepting)</td><td>S2</td><td>S1</td></tr><tr><td>S2</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>000</b> accepted?",
+     "c": [
+      "It cannot be worked out",
+      "Only if it is read twice",
+      "No",
+      "Yes"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S2 → S1 → S2. It ends in S2, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S1</td><td>S0</td></tr><tr><td>S1</td><td>S0</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>1011</b> accepted?",
+     "c": [
+      "Yes",
+      "No",
+      "Only if it is read twice",
+      "It cannot be worked out"
+     ],
+     "a": 1,
+     "e": "The path is S0 → S0 → S1 → S0 → S0. It ends in S0, not the accepting state, so the input is rejected."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1</td><td>S0</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>101</b>?",
+     "c": [
+      "S0",
+      "S1",
+      "S3",
+      "S2"
+     ],
+     "a": 3,
+     "e": "Follow the table one input at a time: S0 → S2 → S2 → S2."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "x9",
+      "4a",
+      "9909",
+      "12b"
+     ],
+     "a": 2,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “9909” matches."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S2</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>0100</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "It cannot be worked out",
+      "Yes",
+      "No"
+     ],
+     "a": 2,
+     "e": "The path is S0 → S2 → S0 → S2 → S2. It ends in S2, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "Which string matches the whole regular expression <b>[0-9]+</b>?",
+     "c": [
+      "4a",
+      "x9",
+      "12b",
+      "900090"
+     ],
+     "a": 3,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “900090” matches."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1 (accepting)</td><td>S1</td><td>S1</td></tr><tr><td>S2</td><td>S0</td><td>S1</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>00111</b> accepted?",
+     "c": [
+      "Only if it is read twice",
+      "No",
+      "It cannot be worked out",
+      "Yes"
+     ],
+     "a": 3,
+     "e": "The path is S0 → S2 → S0 → S2 → S1 → S1. It ends in S1, which is the accepting state, so the input is accepted."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S0</td></tr><tr><td>S1</td><td>S2</td><td>S1</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>0110</b>?",
+     "c": [
+      "S1",
+      "S0",
+      "S2",
+      "S3"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S2 → S2 → S2 → S1."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>S2 (accepting)</td><td>S1</td><td>S2</td></tr></tbody></table></div>This finite state machine starts in S0. Which state is it in after the input <b>101</b>?",
+     "c": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "a": 0,
+     "e": "Follow the table one input at a time: S0 → S2 → S1 → S0."
+    },
+    {
+     "q": "Which string does NOT match the whole regular expression <b>1(01)*</b>?",
+     "c": [
+      "101",
+      "10010",
+      "10101",
+      "1"
+     ],
+     "a": 1,
+     "e": "* means zero or more, + one or more, ? zero or one, | or, and [ ] any one of the characters listed. “10010” does not match."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>State</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody><tr><td>S0</td><td>S2</td><td>S2</td></tr><tr><td>S1</td><td>S1</td><td>S2</td></tr><tr><td>S2 (accepting)</td><td>S0</td><td>S0</td></tr></tbody></table></div>This finite state machine starts in S0. Is the input <b>11011</b> accepted?",
+     "c": [
+      "No",
+      "It cannot be worked out",
+      "Only if it is read twice",
+      "Yes"
+     ],
+     "a": 3,
+     "e": "The path is S0 → S2 → S0 → S2 → S0 → S2. It ends in S2, which is the accepting state, so the input is accepted."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "uk",
+ "subject": "computing",
+ "grade": "year-13"
+}
