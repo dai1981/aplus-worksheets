@@ -154,6 +154,7 @@ FOR_YOU_L = """<script>
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
   var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m&&R[m[1]])c=R[m[1]];}
   var a=c&&document.querySelector('#maths .mc[data-c="'+c+'"]');if(a)a.parentNode.insertBefore(a,a.parentNode.querySelector('.mc'));
+  if(a)[].forEach.call(document.querySelectorAll('#pick a[data-t]'),function(b){var t=a.querySelector('.wt-'+b.getAttribute('data-t'));if(t)b.href='#'+t.id;});
 }catch(e){}})();
 </script>"""
 REDIRECT = """<script>
@@ -259,13 +260,14 @@ def build_index(L):
                 pm = pm.replace('<b>%s</b>' % t["p_m"], '<b>%s</b>' % WSL[L][1])
     pc = ""
     if L != "en" and OWN.get(L) and "m" in order:
-        # 情報（computing）の教科があれば、学習帳の となりに ボタン（下の教科タイルへ）
+        # 理科・英語・情報の教科があれば、学習帳の となりに ボタン（下の教科タイルへ）
         _cc = OWN[L][0]
-        for _s in cards.subjects(_cc):
-            if cards.kind(_s["slug"]) == "computing" and cards.count(_cc, _s["slug"]):
-                pc = cards.pbtn("#s-%s-%s" % (_cc, _s["slug"]), "computing", "pk-computing", html.escape(_s["name"]),
-                                cards.tl(L, cards.count(_cc, _s["slug"])), ' data-k="cs"')
-                break
+        for _k in ("science", "english", "computing"):
+            for _s in cards.subjects(_cc):
+                if cards.kind(_s["slug"]) == _k and cards.count(_cc, _s["slug"]):
+                    pc += cards.pbtn("#s-%s-%s" % (_cc, _s["slug"]), _k, "pk-" + _k, html.escape(_s["name"]),
+                                     cards.tl(L, cards.count(_cc, _s["slug"])), ' data-k="%s" data-t="%s"' % ({"science": "sc", "english": "ew", "computing": "cs"}[_k], _k))
+                    break
     if L == "ja":
         pk = "".join('<a href="%s"><small>%s</small><b>%s</b><span>%s</span></a>' % (u, "英語漬け.com", b, sub) for b, sub, u in JA_SUBJ[:4])
         h += '</div></div>\n<main class="wrap">\n'
