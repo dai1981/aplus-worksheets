@@ -3083,6 +3083,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
+- ページの形は英語漬け.com の /mq/ranking.html に合わせる（views/ranking.php：見出しを低く・操作をぎゅっと、まだ解いていない人への箱 rk-start（その言語の国の教科へのリンク）、下の説明 rk-about、「上位 ◯%」を大きく＋ゲージ、この問題をもう一度。文言は inc/rank_text.php の 15 言語）
 - 本体は eigo-duke.com の共通ファイル（`/common/php/mq.php`・`/common/js/mq.js`・`mq-geo.js`・`mq-rank.js`）。このリポジトリには `views/ranking.php`（ページの型枠）と `api/mq.php`（共通ファイルを読むだけ）だけ
 - 集計テーブルは mq.php と同じ DB の qz_area・qz_done・qz_stat・qz_unit（mq.php が自動で作る。qz_stat・qz_unit は足すだけ）
 - クラス：先生の端末に名前なしのクラス番号（16けた）を残し（localStorage の mq:cls、クラス名は端末の中だけ）、結果を qz_cres（クラス番号×単元×日、足すだけ）に記録。クラスの継続比較・上位 ◯% の表示はまだ（データだけためている）
