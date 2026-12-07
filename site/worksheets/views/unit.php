@@ -53,7 +53,8 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <article>
-<?php $TITLE = '  <span class="sn-grade">' . h(gs($grade['name'], $subject['name']) . ' · ' . $u['domain']) . "</span>\n  <h1>" . h($u['title']) . "</h1>\n"; ?>
+  <span class="sn-grade"><?= h(gs($grade['name'], $subject['name']) . ' · ' . $u['domain']) ?></span>
+<?php $TITLE = '  <h1>' . h($u['title']) . "</h1>\n"; ?>
 <?php if (!$MIX) echo $TITLE; ?>
 
 <?php if ($MIX): ?>
