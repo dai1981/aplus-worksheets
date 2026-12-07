@@ -86,8 +86,7 @@ site_header($crumbs);
     <div class="sn-key-b"><span class="big"><?= h($u['key_big']) ?></span>
     <p class="sub"><?= h($u['key_sub']) ?></p></div>
   </div>
-  <p class="ws-share"><?= pin_link($path, sprintf(T('pin_unit'), $grade['name'], lc($subject['name']), lc($u['short_title']))) ?></p>
-  <?= share_tools($seg[0], $path, $u['title']) ?>
+  <?= share_tools($seg[0], $path, $u['title'], pin_link($path, sprintf(T('pin_unit'), $grade['name'], lc($subject['name']), lc($u['short_title'])))) ?>
 
 
   <?= $u['body_html'] /* trusted: written by us in content/*.json */ ?>

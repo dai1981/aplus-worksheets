@@ -1857,7 +1857,7 @@ function pin_link($page_path, $desc, $class = 'ws-pin') {
 }
 
 /* "Share with your class": the tools teachers use in that country (none that are not used there) */
-function share_tools($cc, $page_path, $title) {
+function share_tools($cc, $page_path, $title, $extra = '') {
     $L = isset($GLOBALS['UI_LANG']) ? $GLOBALS['UI_LANG'] : 'en';
     $W = array(
         'en' => array('Share with your class', 'Copy link', 'Link copied'),
@@ -1902,6 +1902,7 @@ function share_tools($cc, $page_path, $title) {
     $r = '<div class="ws-tools"><span class="ws-tools-h">' . h($w[0]) . '</span>';
     foreach ($t as $x)
         $r .= '<a href="' . h($x[2]) . '" target="_blank" rel="noopener nofollow">' . $svg($x[0]) . h($x[1]) . '</a>';
+    $r .= $extra;   // e.g. Save to Pinterest, in the same row
     $r .= '<button type="button" data-u="' . h($u) . '" data-ok="' . h($w[2]) . '" onclick="var b=this;if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.u).then(function(){b.lastChild.textContent=b.dataset.ok;});}">'
         . $svg('link') . '<span>' . h($w[1]) . '</span></button></div>';
     return $r;
