@@ -1516,6 +1516,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
     if ($subject === 'educacion-digital' && $country === 'ar') return topic_defs_educacion_digital_ar();
     if ($subject === 'informatika' && $country === 'id') return topic_defs_informatika_id();
+    if ($subject === 'bilisim' && $country === 'tr') return topic_defs_bilisim_tr();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1943,6 +1944,21 @@ function topic_defs_informatika_id() {
             'blurb' => 'Rumus dan fungsi lembar kerja, rata-rata, median, dan modus, basis data dan SQL, pemodelan dan simulasi, serta pembelajaran mesin dan akurasi model AI.'),
         'dampak-sosial-dan-keamanan' => array('name' => 'Dampak sosial dan keamanan digital', 'in' => '/^(dampak-sosial-informatika|pelindungan-data-pribadi|literasi-digital-dan-hoaks|keamanan-siber-dan-malware|kriptografi|hukum-dan-etika-digital|proyek-dan-karier-informatika)$/', 'out' => '/^$/',
             'blurb' => 'Netiket dan jejak digital, data pribadi dan UU PDP, kata sandi dan malware, sandi Caesar dan kriptografi, hoaks dan literasi digital, UU ITE dan hak cipta, serta proyek dan profesi di bidang informatika.'),
+    );
+}
+
+function topic_defs_bilisim_tr() {
+    return array(
+        'algoritma-ve-programlama' => array('name' => 'Algoritma ve programlama', 'in' => '/^(algoritma-ve-hata-ayiklama|blok-tabanli-programlama|blok-tabanli-yazilim-gelistirme)$/', 'out' => '/^$/',
+            'blurb' => 'Algoritmalar ve akış şemaları, adımların sırası, robot yönergeleri, blok tabanlı programlamada döngüler, eğer blokları ve değişkenler, yazılım geliştirme süreci ve hata ayıklama.'),
+        'bilgisayar-sistemleri-ve-dijital-urunler' => array('name' => 'Bilgisayar sistemleri ve dijital ürünler', 'in' => '/^(bilisim-teknolojileri-ve-gunluk-yasam|bilgisayar-sistemlerinin-bilesenleri|dosya-ve-klasor-yonetimi|gorsel-tasarim-ve-resim-dosyalari|kelime-islemci-ve-sunum-programlari|yenilikci-bilisim-teknolojileri|ses-ve-video-dosyalari)$/', 'out' => '/^$/',
+            'blurb' => 'Bilişim teknolojileri ve günlük yaşam, donanım ve yazılım, bit ve bayt, dosya ve klasörler, piksel ve çözünürlük, kelime işlemci ve sunum, ses ve video dosyaları ve yenilikçi teknolojiler.'),
+        'veri-ve-yapay-zeka' => array('name' => 'Veri, elektronik tablolar ve yapay zekâ', 'in' => '/^(elektronik-tablolar|yapay-zeka-uygulamalari|yapay-zeka-araclari-ve-modeller|yapay-zeka-destekli-urun-gelistirme)$/', 'out' => '/^$/',
+            'blurb' => 'Elektronik tablolarda formüller, işlevler ve grafikler, yapay zekâ uygulamaları, eğitim verisi ve etiketler, doğruluk, en yakın komşu, öğrenme türleri ve yapay zekâ destekli ürünler.'),
+        'aglar-ve-iletisim' => array('name' => 'Bilgisayar ağları ve iletişim', 'in' => '/^(bilgisayar-aglari-ve-internet|internette-arama-ve-iletisim)$/', 'out' => '/^$/',
+            'blurb' => 'Ağ bileşenleri, kablolu ve kablosuz bağlantılar, paketler ve bağlantı hızı, gelişmiş arama, e-posta ve iletişim araçları.'),
+        'bilisim-etigi-ve-guvenlik' => array('name' => 'Bilişim etiği ve siber güvenlik', 'in' => '/^(dijital-vatandaslik|bilisim-etigi-ve-gizlilik|siber-guvenlik-ve-siber-suclar|telif-hakki-ve-lisanslar)$/', 'out' => '/^$/',
+            'blurb' => 'Dijital vatandaşlık ve netiket, dijital ayak izi, güçlü parola ve KVKK, oltalama ve zararlı yazılımlar, siber suçlar, telif hakkı ve lisans türleri.'),
     );
 }
 

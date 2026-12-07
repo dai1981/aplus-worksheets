@@ -130,6 +130,7 @@ const MQ_TOPIC_FIELD = array(
     'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
     'algoritma-dan-pemrograman' => 'cs-algorithms', 'sistem-komputer-dan-data-digital' => 'cs-systems cs-data', 'jaringan-komputer-dan-internet' => 'cs-networks',
     'analisis-data' => 'cs-databases cs-data', 'dampak-sosial-dan-keamanan' => 'cs-society',
+    'algoritma-ve-programlama' => 'cs-algorithms', 'bilgisayar-sistemleri-ve-dijital-urunler' => 'cs-systems cs-data', 'veri-ve-yapay-zeka' => 'cs-data cs-databases', 'aglar-ve-iletisim' => 'cs-networks', 'bilisim-etigi-ve-guvenlik' => 'cs-society',
     'programacion-y-algoritmos' => 'cs-algorithms', 'datos-e-inteligencia-artificial' => 'cs-data cs-databases', 'seguridad-y-privacidad' => 'cs-society', 'ciudadania-digital' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',

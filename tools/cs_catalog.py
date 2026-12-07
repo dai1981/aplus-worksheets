@@ -30,6 +30,8 @@ SUBJ = {
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
     ("es", "tecnologia-y-digitalizacion"): {"name": "Tecnología y Digitalización", "sort": 4,
                                            "intro": "Fichas de Tecnología y Digitalización de 1.º a 3.º de ESO y de Digitalización de 4.º de ESO con soluciones, según la LOMLOE (Real Decreto 217/2022): para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una ficha para imprimir (A4). Pensamiento computacional y programación en Python, datos y algoritmos, redes e internet, robótica, seguridad y criptografía, inteligencia artificial y ciudadanía digital."},
+    ("tr", "bilisim"): {"name": "Bilişim Teknolojileri ve Yazılım", "sort": 4,
+                         "intro": "Türkiye Yüzyılı Maarif Modeli Bilişim Teknolojileri ve Yazılım Dersi Öğretim Programı’na uygun 5. ve 6. sınıf çalışma kâğıtları: her konu için kısa konu anlatımı, cevaplı ve açıklamalı 100 çevrim içi soru ve A4 yazdırılabilir çalışma kâğıdı. Bilişim teknolojileri ve dijital vatandaşlık, bilgisayarın birimleri, dosya yönetimi, görsel, ses ve video dosyaları, elektronik tablolar, ağlar ve internet, bilişim etiği ve siber güvenlik, yapay zekâ ve blok tabanlı programlama."},
     ("id", "informatika"): {"name": "Informatika", "sort": 4,
                             "intro": "Latihan soal Informatika Kelas 7 sampai Kelas 10 dengan kunci jawaban, sesuai Capaian Pembelajaran Informatika Kurikulum Merdeka (Fase D dan Fase E): untuk setiap bab ada ringkasan materi, 100 soal online dengan pembahasan, dan lembar kerja A4 siap cetak. Berpikir komputasional, algoritma dan pemrograman Python, sistem komputer, jaringan dan internet, analisis data, keamanan digital, dan dampak sosial informatika."},
     ("ar", "educacion-digital"): {"name": "Educación Digital", "sort": 4,
@@ -44,6 +46,8 @@ ES = {"1-eso": ("1.º de ESO", 7, "Tecnología y Digitalización de 1.º de ESO:
       "2-eso": ("2.º de ESO", 8, "Tecnología y Digitalización de 2.º de ESO: listas y diccionarios en Python, depuración, grafos, funciones, protocolos de red, ciudadanía en las redes sociales y creación digital."),
       "3-eso": ("3.º de ESO", 9, "Tecnología y Digitalización de 3.º de ESO: recursividad, búsqueda y ordenación, estructuras de datos, árboles y grafos, simulación, robótica, internet, datos personales y uso crítico de los medios."),
       "4-eso": ("4.º de ESO", 10, "Digitalización de 4.º de ESO: redes, experiencia de usuario, bases de datos y hojas de cálculo, ciberseguridad, criptografía, bienestar digital, inteligencia artificial y derechos digitales.")}
+TR = {"5-sinif": ("5. Sınıf", 5, "5. sınıf Bilişim Teknolojileri ve Yazılım: bilişim teknolojileri ve günlük yaşam, dijital vatandaşlık, bilgisayarın birimleri, dosya ve klasör yönetimi, görsel tasarım, kelime işlemci ve sunum, ağlar ve internet, bilişim etiği, yapay zekâ uygulamaları, algoritmalar ve blok tabanlı programlama."),
+      "6-sinif": ("6. Sınıf", 6, "6. sınıf Bilişim Teknolojileri ve Yazılım: yenilikçi teknolojiler, elektronik tablolar, ses ve video dosyaları, internette arama ve e-posta, siber güvenlik ve siber suçlar, telif hakkı ve lisanslar, yapay zekâ modelleri, blok tabanlı yazılım geliştirme ve yapay zekâ destekli ürünler.")}
 ID = {"kelas-7": ("Kelas 7", 7, "Informatika Kelas 7 SMP: berpikir komputasional, TIK, sistem komputer, jaringan dan internet, analisis data dengan lembar kerja, algoritma dan pemrograman, tipe data, representasi data digital, dan dampak sosial informatika."),
       "kelas-8": ("Kelas 8", 8, "Informatika Kelas 8 SMP: graf, kompresi dan media digital, gerbang logika, protokol dan alamat IP, pengolahan data dan statistik, list dan dictionary, fungsi, debugging, dan pelindungan data pribadi."),
       "kelas-9": ("Kelas 9", 9, "Informatika Kelas 9 SMP: pencarian dan pengurutan, stack dan queue, pohon dan graf, rekursi, pemodelan dan simulasi, robotika dan sensor, komputasi paralel, cara kerja internet, dan literasi digital."),
@@ -192,6 +196,10 @@ def main():
         if os.path.isdir(os.path.join(base, "id", "informatika", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("id", "informatika", slug)]
             c["grades"].append({"country": "id", "subject": "informatika", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in TR.items():
+        if os.path.isdir(os.path.join(base, "tr", "bilisim", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("tr", "bilisim", slug)]
+            c["grades"].append({"country": "tr", "subject": "bilisim", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in AR.items():
         if os.path.isdir(os.path.join(base, "ar", "educacion-digital", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ar", "educacion-digital", slug)]
@@ -212,7 +220,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion", "cultura-digital", "educacion-digital", "informatika")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion", "cultura-digital", "educacion-digital", "informatika", "bilisim")), "computing grades")
 
 
 if __name__ == "__main__":

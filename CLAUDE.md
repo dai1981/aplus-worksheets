@@ -2945,6 +2945,14 @@ Kelas 9: pencarian-dan-pengurutan stack-dan-queue pohon-dan-graf rekursi pemodel
 Kelas 10: basis-data-dan-sql keamanan-siber-dan-malware kriptografi kompleksitas-algoritma bilangan-biner-dan-komplemen-dua automata-dan-logika kecerdasan-artifisial hukum-dan-etika-digital proyek-dan-karier-informatika ✓
 ID / Informatika は Kelas 7〜10（36 単元）まで完了
 
+TR / Bilişim Teknolojileri ve Yazılım（Türkiye Yüzyılı Maarif Modeli, Bilişim Teknolojileri ve Yazılım Dersi Öğretim Programı (5 ve 6. Sınıflar), 2025。zorunlu ders は 5・6. sınıf だけ）— country `tr`、subject `bilisim`（name「Bilişim Teknolojileri ve Yazılım」、sort 4）、grade `5-sinif`・`6-sinif`。問題はすべて自前のトルコ語、コードはブロック（[3 kez tekrarla]・[eğer … ise]・puanı 2 değiştir。DÖP のとおり blok tabanlı）。
+生成：`python3 tools/tr_inf.py 5-sinif [slug|numara]`（seed は 290000 + 1000 × sınıf + sort）。単元は `tools/tr_i5.py` の UNITS(grade)、`tr_inf.I(tema, kodlar, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)`（tema は programın 6 teması 1〜6、kodlar は ["6.1", "6.2"] → standard_code「BTY.5.6.1, BTY.5.6.2 · Yazılım Tasarımı ve Programlama」、domain は tema 名。sets は lambda K（tr_sci.K、P の説明は「‘{k}’: {v}」））。
+問題関数は `tools/tr_inf_gen.py`（robot・block_loop・block_if・degisken・seq_order・block_debug・search、birimler・resim・rle・ses（ses boyutu・fps・MB）、tablo（=TOPLA・=MAK・=MİN・=ORTALAMA・=EĞERSAY(A1:A4;">10")・$ ile sabitleme）、hiz・paket、sifre（PIN・parola・Sezar）、dogruluk・komsu・ogrenme・sensor）。数は 1.000（点）、変数・数の直後に接尾辞を付けない。standard_url は mufredat.meb.gov.tr の bilişim döp PDF。
+トピックは topics.php の `topic_defs_bilisim_tr()`（algoritma-ve-programlama・bilgisayar-sistemleri-ve-dijital-urunler・veri-ve-yapay-zeka・aglar-ve-iletisim（2 単元、非公開）・bilisim-etigi-ve-guvenlik）、MQ_TOPIC_FIELD にも入れた
+5. Sınıf: bilisim-teknolojileri-ve-gunluk-yasam dijital-vatandaslik bilgisayar-sistemlerinin-bilesenleri dosya-ve-klasor-yonetimi gorsel-tasarim-ve-resim-dosyalari kelime-islemci-ve-sunum-programlari bilgisayar-aglari-ve-internet bilisim-etigi-ve-gizlilik yapay-zeka-uygulamalari algoritma-ve-hata-ayiklama blok-tabanli-programlama ✓
+6. Sınıf: yenilikci-bilisim-teknolojileri elektronik-tablolar ses-ve-video-dosyalari internette-arama-ve-iletisim siber-guvenlik-ve-siber-suclar telif-hakki-ve-lisanslar yapay-zeka-araclari-ve-modeller blok-tabanli-yazilim-gelistirme yapay-zeka-destekli-urun-gelistirme ✓
+TR / Bilişim は 5・6. sınıf（20 単元）まで完了。7–8. sınıf（seçmeli: Robotik Kodlama・Yapay Zekâ Uygulamaları DÖP 2026）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
