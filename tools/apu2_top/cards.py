@@ -146,3 +146,27 @@ CSS_PK = ("<style>.pk-i{display:flex;align-items:center;justify-content:center;w
 
 def pk(k, cls):
     return '<span class="pk-i %s" aria-hidden="true">%s</span>' % (cls, icon(k, "pk-ic"))
+
+
+# ヒーローを短く：ボタンは横長（アイコン＋教科名＋小さな数）、説明文の代わりに3つのアイコン
+_P["lesson"] = '<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 13h8M8 17h5"/>'
+_P["quiz"] = '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'
+_P["print"] = '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'
+CSS_HERO = ("<style>.hero h1{font-size:clamp(28px,7vw,46px)}"
+            ".hchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}"
+            ".hchips li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700}"
+            ".hchips .wt-ic{width:18px;height:18px;color:#ffd84d}"
+            ".pick{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px;max-width:640px}"
+            ".pick a{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border-radius:14px}"
+            ".pick a .pk-i{margin:0}.pick a .pk-t{display:flex;flex-direction:column;min-width:0}"
+            ".pick a b{font-size:17px;line-height:1.2}.pick a .pk-t span{font-size:12px;opacity:.85;margin-top:2px}"
+            "@media (max-width:560px){.pick{grid-template-columns:1fr 1fr}.pick a{padding:10px 12px}.pick a b{font-size:15.5px}}</style>")
+
+
+def chips(words):
+    return '<ul class="hchips">%s</ul>' % "".join('<li>%s%s</li>' % (icon(k), html.escape(w)) for k, w in zip(("lesson", "quiz", "print"), words))
+
+
+def pbtn(href, k, cls, name, sub, extra=""):
+    return '<a href="%s"%s>%s<span class="pk-t"><b>%s</b><span>%s</span></span></a>' % (href, extra, pk(k, cls), name, sub)
+

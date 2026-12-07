@@ -16,7 +16,7 @@ C = {
  "us": dict(
   title="Free Math and Science Worksheets, Kindergarten to High School (Common Core, NGSS) | aplus",
   desc="Free math and science worksheets from Kindergarten to high school, matched to Common Core, TEKS and NGSS: Algebra 1, Geometry, Algebra 2, Precalculus, Biology, Chemistry and Physics. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
-  h1="Free math and science worksheets<br><em>for every grade.</em>",
+  h1="Free worksheets<br><em>for every grade.</em>",
   hp="Matched to Common Core, TEKS and NGSS. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-US", subj=[
    ("math", "Math worksheets by grade", "Pick a grade, then a topic. Read the lesson, practice online and print the worksheet.",
@@ -32,7 +32,7 @@ C = {
  "uk": dict(
   title="Free Maths and Science Worksheets, Year 1 to Year 13 (National Curriculum, GCSE, A Level) | aplus",
   desc="Free maths and science worksheets for Year 1 to Year 13, matched to the National Curriculum in England, with KS2 SATs, GCSE and A level practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
-  h1="Free maths and science worksheets<br><em>for every year.</em>",
+  h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the National Curriculum, GCSE and A level. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
   locale="en-GB", subj=[
    ("maths", "Maths worksheets by year", "Pick a year, then a topic. Read the lesson, practise online and print the worksheet.",
@@ -48,7 +48,7 @@ C = {
  "au": dict(
   title="Free Maths and Science Worksheets, Foundation to Year 12 (Australian Curriculum) | aplus",
   desc="Free maths and science worksheets matched to the Australian Curriculum v9.0: maths from Foundation to Year 8 and science from Foundation to Year 12, with NAPLAN practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
-  h1="Free maths and science worksheets<br><em>for every year.</em>",
+  h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the Australian Curriculum v9.0. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
   locale="en-AU", subj=[
    ("maths", "Maths worksheets by year", "Pick a year, then a topic. Read the lesson, practise online and print the worksheet.",
@@ -64,7 +64,7 @@ C = {
  "ca": dict(
   title="Free Math and Science Worksheets for Canada: Ontario and BC, Kindergarten to Grade 12 | aplus",
   desc="Free math and science worksheets matched to the Ontario and British Columbia curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
-  h1="Free math and science worksheets<br><em>for your province and grade.</em>",
+  h1="Free worksheets<br><em>for your province and grade.</em>",
   hp="Matched to the Ontario and BC curricula. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-CA", subj=[
    ("math", "Math worksheets by grade", "Pick your province and grade, then a topic. Read the lesson, practise online and print the worksheet.",
@@ -80,7 +80,7 @@ C = {
  "sg": dict(
   title="Free Maths and Science Worksheets, Primary 1 to Secondary 4 (MOE Syllabus, PSLE, O-Level) | aplus",
   desc="Free maths and science worksheets for Primary 1 to Secondary 4, matched to the Singapore MOE syllabus, with PSLE and O-Level practice. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
-  h1="Free maths and science worksheets<br><em>for your level.</em>",
+  h1="Free worksheets<br><em>for your level.</em>",
   hp="Matched to the MOE syllabus. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-SG", subj=[
    ("maths", "Maths worksheets by level", "Pick a level, then a topic. Read the lesson, practise online and print the worksheet.",
@@ -126,16 +126,15 @@ def build(c):
     h2w = "Worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%d topics</small></h2></div>\n'
-            '  <p class="lead">%s</p>%s\n</div></section>\n' % (ICO_M, h2w, tot, lead, body))
+            '%s\n</div></section>\n' % (ICO_M, h2w, tot, body))
     picks = ""
     for sb in cards.subjects(ccs[0]):
         gs = cards.grades(ccs[0], sb["slug"])
         if gs:
-            picks += '<a href="#s-%s-%s">%s<small>%s</small><b>%s</b><span>%s</span></a>' % (
-                ccs[0], sb["slug"], cards.pk(cards.kind(sb["slug"]), "pk-" + cards.kind(sb["slug"])), "%d topics" % sum(len(g[2]) for g in gs), html.escape(sb["name"]),
-                cards.span(ccs[0], sb["slug"]))
-    hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  <p>%s</p>\n  <div class="pick">%s</div>\n</div></div>\n'
-            % (d["h1"], d["hp"], picks))
+            k = cards.kind(sb["slug"])
+            picks += cards.pbtn("#s-%s-%s" % (ccs[0], sb["slug"]), k, "pk-" + k, html.escape(sb["name"]), "%d topics" % sum(len(g[2]) for g in gs))
+    hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  %s\n  <div class="pick">%s</div>\n</div></div>\n'
+            % (d["h1"], cards.chips(("Lesson", "100 questions", "Print PDF")), picks))
     s = re.sub(r'<div class="hero">.*?</div></div>\n', lambda m: hero, s, count=1, flags=re.S)
     i, j = s.index('<main class="wrap">') + len('<main class="wrap">\n'), s.index('  <div class="feats">')
     s = s[:i] + secs + s[j:]
@@ -159,7 +158,7 @@ def build(c):
         if g["@type"] == "FAQPage":
             g["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False) + s[m.end(1):]
-    s = s.replace("</head>", cards.CSS_G + "\n" + cards.CSS_T + "\n" + cards.CSS_PK + "\n</head>", 1)
+    s = s.replace("</head>", cards.CSS_G + "\n" + cards.CSS_T + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + "\n</head>", 1)
     # フッターに理科
     sci = [p for x in d["subj"] if x[0] == "science" for p in x[3]]
     if sci and "Science worksheets</a>" not in s:

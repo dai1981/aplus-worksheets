@@ -233,10 +233,10 @@ def build_index(L):
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
     ld = {"@context": "https://schema.org", "@graph": graph}
     extra = '<meta name="p:domain_verify" content="e37548685e3ef4a809ffe9ee5c966e11"/>\n' + REDIRECT if L == "en" else ""
-    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n" + CSS_X + "\n" + cards.CSS_PK + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
+    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n" + CSS_X + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
     h += header(L, "index.html", t)
     # ---- hero
-    h += '\n<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  <p>%s</p>\n' % (t["h1"], t["hp"])
+    h += '\n<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n' % t["h1"]
     if L in DICT_J:
         tabs = ('<button type="button" role="tab" class="on" aria-selected="true" data-d="j" data-v="20261109a" data-ph="%s" data-all="%s">%s<small>%s</small></button>'
                 % (html.escape(t["s_jph"]), html.escape(t["s_all"].replace("›", "&rsaquo;")), t["s_j"], t["s_words"].replace("{n}", n(JW, L))))
@@ -245,9 +245,9 @@ def build_index(L):
                      % (html.escape(t["s_eph"]), html.escape(t["s_all"].replace("›", "&rsaquo;")), t["s_e"], t["s_words"].replace("{n}", n(EW, L))))
         h += ('  <form class="ts" data-lang="%s" data-empty="%s" role="search"><div class="ts-tabs" role="tablist">%s</div><div class="ts-box"><input type="search" name="q" placeholder="%s" aria-label="%s"><button type="submit">%s</button></div><a class="ts-all" href="%s">%s</a></form>\n'
               % (L, html.escape(t["s_empty"]), tabs, html.escape(t["s_jph"]), html.escape(t["s_jph"]), t["s_btn"], jdict(L), t["s_all"].replace("›", "&rsaquo;")))
-    pj = '<a href="#japanese" data-k="ja">' + cards.pk("kana", "pk-ja") + '<small>%s</small><b>%s</b><span>JLPT N5–N1</span></a>' % (t["p_learn"], t["p_j"])
-    pe = '<a href="#english" data-k="en">' + cards.pk("english", "pk-en") + '<small>%s</small><b>%s</b><span>IELTS · TOEFL</span></a>' % (t["p_learn"], t["p_e"])
-    pm = '<a href="#maths" data-k="ma">' + cards.pk("sheet" if L != "en" else "math", "pk-ma") + '<small>%s</small><b>%s</b><span>%s</span></a>' % (t["p_prac"], t["p_m"], t["p_my"])
+    pj = cards.pbtn("#japanese", "kana", "pk-ja", t["p_j"], "JLPT N5–N1", ' data-k="ja"')
+    pe = cards.pbtn("#english", "english", "pk-en", t["p_e"], "IELTS · TOEFL", ' data-k="en"')
+    pm = cards.pbtn("#maths", "sheet" if L != "en" else "math", "pk-ma", t["p_m"], t["p_my"], ' data-k="ma"')
     order = t.get("order", "jem" if L == "en" else "mje")
     if L != "en":
         # その言語の内容がある教科だけ
@@ -311,8 +311,8 @@ def build_index(L):
             std = [x for x in cards.CAT["countries"] if x["code"] == cc][0]["standard"]
             blocks += ('<div class="mc" data-c="%s">%s%s</div>'
                        % (c, cards.cty_head(CC[L][c], std) if len(OWN[L]) > 1 else "", cards.tiles(cc, L)))
-        sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n  <p class="lead">%s</p>%s\n</div></section>\n'
-              % (ICO["maths"], WSL[L][0] if L in WSL else t["m_h"], t["m_sub"], t["m_lead"], blocks))
+        sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n%s\n</div></section>\n'
+              % (ICO["maths"], WSL[L][0] if L in WSL else t["m_h"], t["m_sub"], blocks))
     h += "".join({"j": sj, "e": se, "m": sm}[k] for k in order)
     # ---- feats, faq, community
     h += '\n  <div class="feats">' + "".join('<div class="feat">%s<b>%s</b><span>%s</span></div>' % (FEAT_SVG[i], b, s) for i, (b, s) in enumerate(t["feats"])) + "</div>\n"
