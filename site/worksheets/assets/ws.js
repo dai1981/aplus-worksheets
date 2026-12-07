@@ -499,7 +499,9 @@
     this.timer = null;
     this.shell();
     this.begin(this.all);
-    setTimeout(function () { self.lock(); }, 0);
+    // the round on top is measured at once; the sets further down when the page is idle
+    if (this.mix || !window.requestIdleCallback) setTimeout(function () { self.lock(); }, 0);
+    else requestIdleCallback(function () { self.lock(); }, { timeout: 2000 });
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.lock(); }); } catch (e) {}
     window.addEventListener("load", function () { self.lock(); });
     var rt = null;
@@ -526,6 +528,9 @@
       var hd = this.root.querySelector(".sn-quiz-h"), br = document.createElement("i");
       br.className = "sn-br";
       hd.appendChild(rk); hd.appendChild(br);
+      var pre = function () { prefetchRank(rk.href); };
+      rk.addEventListener("pointerenter", pre); rk.addEventListener("focus", pre);
+      try { rk.addEventListener("touchstart", pre, { passive: true }); } catch (e) { rk.addEventListener("touchstart", pre); }
     }
     this.eN = this.root.querySelector(".sn-quiz-h .n");
     this.eDone = this.root.querySelector(".sn-done");
@@ -563,19 +568,21 @@
     probe.className = "sn-quiz";
     probe.style.cssText = "position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:" + w + "px;";
     document.body.appendChild(probe);
-    var max = 0;
+    // every question and its answer box at once, then one read (one layout instead of two per question)
+    var max = 0, out = [], mk = svgMark(false);
     for (var i = 0; i < L.length; i++) {
       var it = L[i], html = "";
       for (var k = 0; k < it.c.length; k++) html += '<button type="button">' + it.c[k] + "</button>";
-      probe.innerHTML = '<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage"><div class="sn-q">'
-        + it.q + '</div><div class="sn-choices' + cols(it.c) + '">' + html + "</div></div></div>";
-      max = Math.max(max, probe.querySelector(".sn-stage").offsetHeight);
-      probe.innerHTML = '<div class="sn-quiz-b"><div class="sn-fb ng" style="position:static"><div class="sn-fb-in"><div class="sn-fb-body">'
-        + '<div class="sn-fb-mk">' + svgMark(false) + '</div><p class="sn-fb-t">' + t("ng") + '</p><p class="sn-fb-a">'
+      out.push('<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage"><div class="sn-q">'
+        + it.q + '</div><div class="sn-choices' + cols(it.c) + '">' + html + "</div></div></div>"
+        + '<div class="sn-quiz-b"><div class="sn-fb ng" style="position:static"><div class="sn-fb-in"><div class="sn-fb-body">'
+        + '<div class="sn-fb-mk">' + mk + '</div><p class="sn-fb-t">' + t("ng") + '</p><p class="sn-fb-a">'
         + t("ans") + " <b>" + it.c[it.a] + "</b></p>" + (it.e ? '<div class="sn-exp">' + it.e + "</div>" : "")
-        + '</div><button type="button" class="sn-next">' + t("next") + "</button></div></div></div>";
-      max = Math.max(max, probe.querySelector(".sn-fb").offsetHeight);
+        + '</div><button type="button" class="sn-next">' + t("next") + "</button></div></div></div>");
     }
+    probe.innerHTML = out.join("");
+    var E = probe.querySelectorAll(".sn-stage,.sn-fb");
+    for (var j = 0; j < E.length; j++) if (E[j].offsetHeight > max) max = E[j].offsetHeight;
     probe.parentNode.removeChild(probe);
     max = Math.max(max, this.eStage.scrollHeight);
     if (max > this.minH) { this.minH = max; this.eStage.style.minHeight = max + "px"; }
@@ -586,7 +593,10 @@
   Quiz.prototype.mark = function () {
     var d = get(this.key), e = this.eDone;
     if (!e) return;
-    if (this.mix) { var m = mixGet(this.mix.key); d = m.r ? { o: m.b, t: 10 } : null; this.rankPill(m); }
+    if (this.mix) {
+      var m = mixGet(this.mix.key); d = m.r ? { o: m.b, t: 10 } : null;
+      this.rankPill(m, this.rkWaiting ? { wait: 1 } : this.rkHold && this.liveP ? { p: this.liveP } : null);
+    }
     if (!d) { e.hidden = true; return; }
     e.innerHTML = CHECK + d.o + " / " + d.t;
     e.className = "sn-done" + (d.o === d.t ? " full" : "");
@@ -594,20 +604,74 @@
     e.hidden = false;
   };
 
-  // the 10-question round: the Ranking button shows "Top 15%" once the position is known
-  Quiz.prototype.rankPill = function (m) {
+  // the 10-question round: the gold Ranking button (ws.css .sn-mix .sn-rk) says where you stand, live
+  //   live = null / { left: questions to go, p: estimate now, up: went up, wait: counting }
+  var UPA = '<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+  function bnum(s) { return "<em>" + esc(s).replace(/\d+/, "<b>$&</b>") + "</em>"; }
+  Quiz.prototype.rankPill = function (m, live) {
     var a = this.root.querySelector(".sn-quiz-h .sn-rk");
     if (!a) return;
-    a.querySelector("span").textContent = m && m.p ? t("mixCardP", { p: m.p }) : T.rkQ ? t("rkQ") : t("rankBtn");   // gold "Where do you rank?" (ws.css .sn-mix .sn-rk)
+    var sp = a.querySelector("span"), p = m && m.p ? m.p : 0, h, on = false;
+    if (live && live.wait) h = esc(t("rkWait")) + '<i class="dots"><i>.</i><i>.</i><i>.</i></i>';
+    else if (live && live.p) { h = (live.up ? UPA : "") + bnum(t("rkLive", { p: live.p })); on = true; }
+    else if (live && live.left > 0 && !p) h = bnum(t("rkLeft", { n: live.left }));
+    else if (p) { h = (T.rkNow ? "<small>" + esc(t("rkNow")) + "</small>" : "") + bnum(t("mixCardP", { p: p })); on = true; }
+    else h = esc(T.rkFirst ? t("rkFirst") : T.rkQ ? t("rkQ") : t("rankBtn"));
+    if (sp.innerHTML !== h) sp.innerHTML = h;
     a.title = t("mixRank");
-    a.className = "sn-rk" + (m && m.p ? " on" : "");
+    a.setAttribute("aria-live", "polite");
+    a.className = "sn-rk" + (on ? " on" : "") + (this.rkAnim ? " " + this.rkAnim : "");
   };
+  // move it for a moment (adding the class again starts the animation again)
+  Quiz.prototype.rankBump = function (kind) {
+    var a = this.root.querySelector(".sn-quiz-h .sn-rk"), self = this;
+    if (!a) return;
+    a.classList.remove("up", "pub");
+    void a.offsetWidth;
+    a.classList.add(kind);
+    this.rkAnim = kind;
+    clearTimeout(this.rkT);
+    this.rkT = setTimeout(function () { self.rkAnim = ""; a.classList.remove(kind); }, kind === "pub" ? 1600 : 900);
+  };
+  // the estimate right now: your record + this round so far (same normal curve as sk_est in mq.php)
+  function ncdf(x) {
+    var tt = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2),
+        q = d * tt * (0.3193815 + tt * (-0.3565638 + tt * (1.781478 + tt * (-1.821256 + tt * 1.330274))));
+    return x > 0 ? 1 - q : q;
+  }
+  function skEst(v) { return Math.max(1, Math.min(99, Math.round(100 * (1 - ncdf((v - 620) / 130))))); }
+  Quiz.prototype.liveRank = function (right) {
+    if (!this.mix || !this.full || !this.root.querySelector(".sn-quiz-h .sn-rk")) return;
+    var st = mixGet(this.cum), n = this.items.length, done = this.i + 1, left = n - done;
+    if (!st.p || st.sk < 0) {                                 // first time: questions to go, then "counting"
+      if (left <= 0) this.rkWaiting = true;
+      this.rankPill(st, left > 0 ? { left: left } : { wait: 1 });
+      return;
+    }
+    var base = skOf(st), h = { h: st.h.slice() };
+    addRound(h, this.ok, done);
+    var p = Math.max(1, Math.min(99, st.p + skEst(skOf(h)) - skEst(base < 0 ? st.sk : base)));
+    var up = right && p < (this.liveP || st.p);
+    this.liveP = p;
+    if (left <= 0) this.rkHold = true;                        // keep it until the server answers
+    this.rankPill(st, { p: p, up: up });
+    if (up) this.rankBump("up");
+  };
+  // open the ranking page sooner: fetch it once when the button is touched
+  var rkPre = false;
+  function prefetchRank(u) {
+    if (rkPre || !u) return;
+    rkPre = true;
+    try { var l = document.createElement("link"); l.rel = "prefetch"; l.href = u; document.head.appendChild(l); } catch (e) { /* old browsers */ }
+  }
 
   Quiz.prototype.begin = function (items) {
     this.items = items.slice();
     this.full = items === this.all;                         // a whole round (not only the misses again)
     this.i = 0; this.ok = 0; this.streak = 0; this.miss = []; this.ended = false;
     this.ans = []; this.ms = 0;                                 // for the anonymous "where do I stand" count
+    this.liveP = 0; this.rkHold = false; this.rkWaiting = false;
+    if (this.mix && this.eDone) this.mark();
     this.draw();
   };
 
@@ -654,6 +718,7 @@
     });
     if (right) { this.ok++; this.streak++; }
     else { clicked.classList.add("ng"); this.streak = 0; this.miss.push(it); }
+    if (this.mix) this.liveRank(right);
     FX.answer(clicked, right, this.root, this.streak, !right || F.expOnCorrect || !F.autoNext);
     if (!right) {
       Array.prototype.forEach.call(btns, function (b, k) { if (self.opts[k].ok) FX.badge(b, true); });
@@ -970,7 +1035,8 @@
   // one line: where you stand (your area if chosen, else the country), the wider place in brackets
   Quiz.prototype.mixStand = function (n) {
     var self = this, key = this.cum, sent = rd("ws:sent", {}), sk = this.mix ? key + "-mix" : this.key, ok = this.ok;
-    if (!window.fetch || !window.JSON) return;
+    function idle() { if (self.rkWaiting || self.rkHold) { self.rkWaiting = false; self.rkHold = false; self.mark(); } }
+    if (!window.fetch || !window.JSON) return idle();
     var cc = pageCC(), rg = myRg(cc) || pageRg(), st0 = mixGet(key), fast = this.ms < SOLO_FAST_MS * n;
     function post(b) {
       return fetch(SOLO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
@@ -1000,14 +1066,14 @@
     if (skOf(st0) < 0) {                                       // nothing counted yet (answered too fast)
       var e0 = this.eStage.querySelector(".mx-pos");
       if (e0 && fast) { e0.innerHTML = "<small class=\"f\">" + t("soloFast") + "</small>"; e0.hidden = false; }
-      return;
+      return idle();
     }
     post({ a: "mix", v: 2, page: location.pathname, from: st0.sk, to: skOf(st0), n: n, ms: this.ms, frg: st0.cr, rg: rg })
       .then(function (j) {
-        if (!j || !j.w) return;
+        if (!j || !j.w) return idle();
         save(j);
         var el = self.eStage.querySelector(".mx-pos");
-        if (!el) return;
+        if (!el) return idle();
         geo(function (G) { draw(j, j.rg || "", G); });
         function draw(p, rgNow, G) {
           var c = G && j.cc && G.c[j.cc], cn = window.WS_CC || (c ? c.n[geoLi()] : ""), rn = "", main = null, wide = null, h = "";
@@ -1019,8 +1085,10 @@
             var x = main[0];
             h = t(x[2] ? "mixPosE" : "mixPos", { c: esc(main[1]), p: x[1] });
             if (wide && wide[0] && wide[0][1] > 0 && !wide[0][2]) h += " <small>(" + t("mixWide", { c: esc(wide[1]), p: wide[0][1] }) + ")</small>";   // estimates only once
-            var st = mixGet(key); st.p = x[1]; mixPut(key, st); redraw(); self.mark();
-          }
+            var st = mixGet(key), first = !st.p || self.rkWaiting, better = st.p && x[1] < st.p;
+            st.p = x[1]; mixPut(key, st); self.rkWaiting = false; self.rkHold = false; redraw(); self.mark();
+            if (first || better) self.rankBump(first ? "pub" : "up");
+          } else idle();
           if (fast) h += "<small class=\"f\">" + t("soloFast") + "</small>";
           if (c && c.r && c.r.length > 1) {
             h += '<span class="sn-rg"><label>' + esc(c.lv[geoLi()]) + ' <select><option value="">' + esc(t("soloPick")) + "</option>"
@@ -1040,7 +1108,7 @@
           });
         }
       })
-      .catch(function () {});
+      .catch(idle);
   };
   // grade page: best of 10 and top % on each skill card, how many skills tried, which one is next
   function drawMx(e) {
@@ -1092,7 +1160,12 @@
     });
     bindClear();
     redraw();
-    loadMQ();
+    // Quiz together is not needed to start: load it when the page is idle (at once when joining a room)
+    if (/[?&]mq=/.test(location.search)) loadMQ();
+    else {
+      var go = function () { if (window.requestIdleCallback) requestIdleCallback(loadMQ, { timeout: 3000 }); else setTimeout(loadMQ, 800); };
+      if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+    }
   }
   // ------------------------------------------------------------ Quiz together (small QR on each quiz)
   //  The QR opens a room that classmates or friends join from their phones.
