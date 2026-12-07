@@ -166,6 +166,7 @@ def _fr_node(s):
     s = re.sub(r"\b(CP|CE1|CE2|CM1|CM2)\b", lambda m: GRADE_FR[m.group(1)], s)
     s = re.sub(r"\b(en|de|du|Maths|maths|SVT|Physique-chimie|élèves de) (6e|5e|4e|3e)\b(?! (?:terme|ligne|colonne|jour|place|rang|étage|fois|année|fraction|chiffre|position|nombre|côté|élève|tour|semaine|mois|heure|mot|case|carré|figure|personne|enfant|coureur|candidat))",
                lambda m: m.group(1) + " " + {"6e": "P6", "5e": "S1", "4e": "S2", "3e": "S3"}[m.group(2)], s)
+    s = re.sub(r"\b(mathématiques|maths) (seconde|première|terminale) (sur|pour)\b", lambda m: "%s %s %s" % (m.group(1), {"seconde": "S4", "première": "S5", "terminale": "S6"}[m.group(2)], m.group(3)), s)
     s = re.sub(r"\((6e|5e|4e|3e|seconde|première|terminale)\)", lambda m: "(" + {"6e": "P6", "5e": "S1", "4e": "S2", "3e": "S3", "seconde": "S4", "première": "S5", "terminale": "S6"}[m.group(1)] + ")", s)
     s = re.sub(r"\ben Questionner le monde\b", "en éveil scientifique", s)
     s = re.sub(r"\bQuestionner le monde\b", "Éveil scientifique", s)

@@ -111,7 +111,7 @@ const MQ_TOPIC_FIELD = array(
     // trigonometry
     'trigonometry' => 'trigonometry', 'goniometria-e-trigonometria' => 'trigonometry', 'trigonometria' => 'trigonometry', 'trigonometri' => 'trigonometry',
     // calculus
-    'calculus' => 'calculus', 'derivation' => 'calculus', 'analisi' => 'calculus', 'analisis' => 'calculus', 'kalkulus' => 'calculus',
+    'calculus' => 'calculus', 'calcul-integral' => 'calculus', 'derivation' => 'calculus', 'analisi' => 'calculus', 'analisis' => 'calculus', 'kalkulus' => 'calculus',
     'limit-ve-turev' => 'calculus', 'derivata-och-integraler' => 'calculus', 'differenzial-und-integralrechnung' => 'calculus',
     // computing (topic_defs_computing, topic_defs_informatik_de)
     'algorithms-and-programming' => 'cs-algorithms', 'algorithmen-und-programmieren' => 'cs-algorithms',

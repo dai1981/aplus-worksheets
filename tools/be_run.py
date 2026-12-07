@@ -38,8 +38,8 @@ VL_EXTRA = {"secundair-4": [("wiskunde-b", 1), ("wiskunde-b", 2), ("wiskunde-a",
             "secundair-6": [("wiskunde-a", 5), ("wiskunde-b", 4), ("wiskunde-b", 5), ("wiskunde-b", 6), ("wiskunde-a", 8), ("wiskunde-a", 9)]}
 VL_SCI = VL_MATH + [("biologie", "biologie"), ("natuurkunde", "fysica"), ("scheikunde", "chemie")]
 FR_MATH = [("cp", "p1"), ("ce1", "p2"), ("ce2", "p3"), ("cm1", "p4"), ("cm2", "p5"), ("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"),
-           ("seconde", "s4"), ("premiere", "s5")]
-FR_SCI = FR_MATH + [("terminale", "s6")]
+           ("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
+FR_SCI = FR_MATH
 VL_INF = [("klas-%d" % k, "secundair-%d" % k) for k in (1, 2, 3, 4)]
 FR_INF = [("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
 SKIP = {("vl", "science", "water-in-nederland")}

@@ -1,0 +1,1157 @@
+{
+ "slug": "denombrement",
+ "title": "Dénombrement : listes, arrangements et combinaisons",
+ "seo_title": "Dénombrement terminale : fiches et exercices avec corrigé",
+ "short_title": "Dénombrement",
+ "domain": "Algèbre",
+ "standard_code": "Terminale spécialité · Algèbre",
+ "standard_url": "https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602919A",
+ "standard_text": "Combinatoire et dénombrement : principe additif et multiplicatif, k-uplets, arrangements, permutations, combinaisons, nombre de parties d’un ensemble, triangle et relation de Pascal (résumé du programme 2026 de spécialité de terminale)",
+ "meta_desc": "Fiches de maths terminale sur le dénombrement : principe multiplicatif, k-uplets, arrangements, permutations, combinaisons, parties et Pascal. 100 exercices corrigés.",
+ "key_big": "Sans ordre : (k parmi n) = n! ÷ (k!(n − k)!)",
+ "key_sub": "Avec ordre et sans répétition : arrangements",
+ "body_html": "<h2>Comment faire</h2><p><b>Principe multiplicatif</b> : si un choix se fait en étapes indépendantes, on multiplie les nombres de possibilités. Il y a nᵏ k-uplets d’un ensemble à n éléments.</p><p>Ordre et sans répétition : n × (n − 1) × … × (n − k + 1) arrangements ; n! permutations de n éléments.</p><p>Sans ordre : (k parmi n) = n! ÷ (k!(n − k)!) combinaisons. Un ensemble à n éléments a 2ⁿ parties. Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1).</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Codes de 4 chiffres</p><p class='sn-ex-s'>10 × 10 × 10 × 10</p><p class='sn-ex-a'>Réponse : 10 000</p></div><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Choisir 3 élèves parmi 10</p><p class='sn-ex-s'>(3 parmi 10) = 10 × 9 × 8 ÷ 6</p><p class='sn-ex-a'>Réponse : 120</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td>Utiliser une combinaison quand l’ordre compte.</td><td>Podium : arrangement, pas combinaison.</td></tr><tr><td>Additionner au lieu de multiplier.</td><td>Entrée ET plat : on multiplie.</td></tr><tr><td>« Au moins un » : compter cas par cas et oublier des cas.</td><td>On passe par le complémentaire.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Comment savoir si l’ordre compte ?",
+   "a": "Si échanger deux éléments donne un résultat différent (podium, code), l’ordre compte."
+  },
+  {
+   "q": "Que vaut 0! ?",
+   "a": "0! = 1, ce qui donne (0 parmi n) = (n parmi n) = 1."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Principe multiplicatif",
+   "items": [
+    {
+     "q": "Combien de listes de 2 éléments peut-on former avec 10 chiffres (répétitions permises) ?",
+     "c": [
+      "45",
+      "20",
+      "1 024",
+      "100"
+     ],
+     "a": 3,
+     "e": "Principe multiplicatif : 10<sup>2</sup> = <b>100</b> (p-uplets)."
+    },
+    {
+     "q": "Combien de listes de 6 éléments peut-on former avec 2 bits (répétitions permises) ?",
+     "c": [
+      "63",
+      "64",
+      "12",
+      "36"
+     ],
+     "a": 1,
+     "e": "Principe multiplicatif : 2<sup>6</sup> = <b>64</b> (p-uplets)."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 5, un plat parmi 2 et un dessert parmi 3. Combien de menus différents ?",
+     "c": [
+      "10",
+      "13",
+      "30",
+      "60"
+     ],
+     "a": 2,
+     "e": "Principe multiplicatif : 5 × 2 × 3 = <b>30</b>."
+    },
+    {
+     "q": "Un code est formé de 3 lettres suivies de 2 chiffres. Combien de codes possibles ?",
+     "c": [
+      "17 676",
+      "1 757 600",
+      "98",
+      "60 466 176"
+     ],
+     "a": 1,
+     "e": "26<sup>3</sup> × 10<sup>2</sup> = <b>1 757 600</b>."
+    },
+    {
+     "q": "Un code est formé de 1 lettre suivie de 4 chiffres. Combien de codes possibles ?",
+     "c": [
+      "10 026",
+      "66",
+      "60 466 176",
+      "260 000"
+     ],
+     "a": 3,
+     "e": "26<sup>1</sup> × 10<sup>4</sup> = <b>260 000</b>."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 5, un plat parmi 6 et un dessert parmi 4. Combien de menus différents ?",
+     "c": [
+      "120",
+      "240",
+      "15",
+      "34"
+     ],
+     "a": 0,
+     "e": "Principe multiplicatif : 5 × 6 × 4 = <b>120</b>."
+    },
+    {
+     "q": "Combien de listes de 3 éléments peut-on former avec 6 faces d’un dé (répétitions permises) ?",
+     "c": [
+      "20",
+      "216",
+      "729",
+      "18"
+     ],
+     "a": 1,
+     "e": "Principe multiplicatif : 6<sup>3</sup> = <b>216</b> (p-uplets)."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 6, un plat parmi 2 et un dessert parmi 2. Combien de menus différents ?",
+     "c": [
+      "14",
+      "10",
+      "24",
+      "48"
+     ],
+     "a": 2,
+     "e": "Principe multiplicatif : 6 × 2 × 2 = <b>24</b>."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 4, un plat parmi 4 et un dessert parmi 3. Combien de menus différents ?",
+     "c": [
+      "48",
+      "19",
+      "96",
+      "11"
+     ],
+     "a": 0,
+     "e": "Principe multiplicatif : 4 × 4 × 3 = <b>48</b>."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 3, un plat parmi 8 et un dessert parmi 5. Combien de menus différents ?",
+     "c": [
+      "29",
+      "240",
+      "16",
+      "120"
+     ],
+     "a": 3,
+     "e": "Principe multiplicatif : 3 × 8 × 5 = <b>120</b>."
+    },
+    {
+     "q": "Combien de listes de 5 éléments peut-on former avec 26 lettres (répétitions permises) ?",
+     "c": [
+      "11 881 376",
+      "130",
+      "65 780",
+      "23 762 752"
+     ],
+     "a": 0,
+     "e": "Principe multiplicatif : 26<sup>5</sup> = <b>11 881 376</b> (p-uplets)."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 6, un plat parmi 2 et un dessert parmi 3. Combien de menus différents ?",
+     "c": [
+      "11",
+      "15",
+      "36",
+      "72"
+     ],
+     "a": 2,
+     "e": "Principe multiplicatif : 6 × 2 × 3 = <b>36</b>."
+    },
+    {
+     "q": "Combien de listes de 6 éléments peut-on former avec 6 faces d’un dé (répétitions permises) ?",
+     "c": [
+      "1",
+      "46 656",
+      "36",
+      "46 657"
+     ],
+     "a": 1,
+     "e": "Principe multiplicatif : 6<sup>6</sup> = <b>46 656</b> (p-uplets)."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 4, un plat parmi 8 et un dessert parmi 3. Combien de menus différents ?",
+     "c": [
+      "35",
+      "192",
+      "15",
+      "96"
+     ],
+     "a": 3,
+     "e": "Principe multiplicatif : 4 × 8 × 3 = <b>96</b>."
+    },
+    {
+     "q": "Combien de listes de 4 éléments peut-on former avec 2 bits (répétitions permises) ?",
+     "c": [
+      "15",
+      "8",
+      "17",
+      "16"
+     ],
+     "a": 3,
+     "e": "Principe multiplicatif : 2<sup>4</sup> = <b>16</b> (p-uplets)."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 3, un plat parmi 3 et un dessert parmi 3. Combien de menus différents ?",
+     "c": [
+      "12",
+      "54",
+      "27",
+      "9"
+     ],
+     "a": 2,
+     "e": "Principe multiplicatif : 3 × 3 × 3 = <b>27</b>."
+    },
+    {
+     "q": "Un menu comprend une entrée parmi 2, un plat parmi 4 et un dessert parmi 4. Combien de menus différents ?",
+     "c": [
+      "64",
+      "12",
+      "32",
+      "10"
+     ],
+     "a": 2,
+     "e": "Principe multiplicatif : 2 × 4 × 4 = <b>32</b>."
+    },
+    {
+     "q": "Un code est formé de 2 lettres suivies de 2 chiffres. Combien de codes possibles ?",
+     "c": [
+      "67 600",
+      "72",
+      "776",
+      "1 679 616"
+     ],
+     "a": 0,
+     "e": "26<sup>2</sup> × 10<sup>2</sup> = <b>67 600</b>."
+    },
+    {
+     "q": "Combien de listes de 4 éléments peut-on former avec 10 chiffres (répétitions permises) ?",
+     "c": [
+      "1 048 576",
+      "10 000",
+      "210",
+      "40"
+     ],
+     "a": 1,
+     "e": "Principe multiplicatif : 10<sup>4</sup> = <b>10 000</b> (p-uplets)."
+    },
+    {
+     "q": "Combien de listes de 6 éléments peut-on former avec 10 chiffres (répétitions permises) ?",
+     "c": [
+      "1 000 000",
+      "60",
+      "60 466 176",
+      "210"
+     ],
+     "a": 0,
+     "e": "Principe multiplicatif : 10<sup>6</sup> = <b>1 000 000</b> (p-uplets)."
+    }
+   ]
+  },
+  {
+   "title": "Arrangements et permutations",
+   "items": [
+    {
+     "q": "Une course compte 20 participants. Combien de podiums (or, argent, bronze) sont possibles ?",
+     "c": [
+      "8 000",
+      "60",
+      "6 840",
+      "1 140"
+     ],
+     "a": 2,
+     "e": "Les rangs comptent et on ne répète pas : 20 × 19 × 18 = <b>6 840</b> (arrangements)."
+    },
+    {
+     "q": "On choisit un président et un trésorier parmi 16 personnes. Combien de choix ?",
+     "c": [
+      "32",
+      "256",
+      "120",
+      "240"
+     ],
+     "a": 3,
+     "e": "Les rangs comptent et on ne répète pas : 16 × 15 = <b>240</b> (arrangements)."
+    },
+    {
+     "q": "On choisit un président et un trésorier parmi 9 personnes. Combien de choix ?",
+     "c": [
+      "81",
+      "36",
+      "18",
+      "72"
+     ],
+     "a": 3,
+     "e": "Les rangs comptent et on ne répète pas : 9 × 8 = <b>72</b> (arrangements)."
+    },
+    {
+     "q": "Une course compte 9 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "36",
+      "126",
+      "3 024",
+      "6 561"
+     ],
+     "a": 2,
+     "e": "Les rangs comptent et on ne répète pas : 9 × 8 × 7 × 6 = <b>3 024</b> (arrangements)."
+    },
+    {
+     "q": "De combien de façons peut-on ranger 4 livres différents sur une étagère ?",
+     "c": [
+      "25",
+      "16",
+      "24",
+      "6"
+     ],
+     "a": 2,
+     "e": "4! = <b>24</b> permutations."
+    },
+    {
+     "q": "Combien d’anagrammes (avec ou sans sens) du mot CHAISE peut-on former ? Les lettres sont toutes différentes.",
+     "c": [
+      "720",
+      "64",
+      "36",
+      "120"
+     ],
+     "a": 0,
+     "e": "6 lettres distinctes : 6! = <b>720</b>."
+    },
+    {
+     "q": "Une course compte 7 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "28",
+      "840",
+      "35",
+      "2 401"
+     ],
+     "a": 1,
+     "e": "Les rangs comptent et on ne répète pas : 7 × 6 × 5 × 4 = <b>840</b> (arrangements)."
+    },
+    {
+     "q": "Une course compte 13 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "52",
+      "715",
+      "28 561",
+      "17 160"
+     ],
+     "a": 3,
+     "e": "Les rangs comptent et on ne répète pas : 13 × 12 × 11 × 10 = <b>17 160</b> (arrangements)."
+    },
+    {
+     "q": "Une course compte 7 participants. Combien de podiums (or, argent, bronze) sont possibles ?",
+     "c": [
+      "21",
+      "343",
+      "35",
+      "210"
+     ],
+     "a": 3,
+     "e": "Les rangs comptent et on ne répète pas : 7 × 6 × 5 = <b>210</b> (arrangements)."
+    },
+    {
+     "q": "De combien de façons peut-on ranger 10 livres différents sur une étagère ?",
+     "c": [
+      "3 628 800",
+      "100",
+      "362 880",
+      "1 024"
+     ],
+     "a": 0,
+     "e": "10! = <b>3 628 800</b> permutations."
+    },
+    {
+     "q": "Combien d’anagrammes (avec ou sans sens) du mot BLANC peut-on former ? Les lettres sont toutes différentes.",
+     "c": [
+      "120",
+      "25",
+      "24",
+      "32"
+     ],
+     "a": 0,
+     "e": "5 lettres distinctes : 5! = <b>120</b>."
+    },
+    {
+     "q": "Combien d’anagrammes (avec ou sans sens) du mot ROUGE peut-on former ? Les lettres sont toutes différentes.",
+     "c": [
+      "32",
+      "120",
+      "24",
+      "25"
+     ],
+     "a": 1,
+     "e": "5 lettres distinctes : 5! = <b>120</b>."
+    },
+    {
+     "q": "Une course compte 14 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "56",
+      "24 024",
+      "1 001",
+      "38 416"
+     ],
+     "a": 1,
+     "e": "Les rangs comptent et on ne répète pas : 14 × 13 × 12 × 11 = <b>24 024</b> (arrangements)."
+    },
+    {
+     "q": "De combien de façons peut-on ranger 8 livres différents sur une étagère ?",
+     "c": [
+      "40 320",
+      "256",
+      "64",
+      "5 040"
+     ],
+     "a": 0,
+     "e": "8! = <b>40 320</b> permutations."
+    },
+    {
+     "q": "Combien d’anagrammes (avec ou sans sens) du mot PLUME peut-on former ? Les lettres sont toutes différentes.",
+     "c": [
+      "32",
+      "120",
+      "24",
+      "25"
+     ],
+     "a": 1,
+     "e": "5 lettres distinctes : 5! = <b>120</b>."
+    },
+    {
+     "q": "Une course compte 8 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "4 096",
+      "32",
+      "70",
+      "1 680"
+     ],
+     "a": 3,
+     "e": "Les rangs comptent et on ne répète pas : 8 × 7 × 6 × 5 = <b>1 680</b> (arrangements)."
+    },
+    {
+     "q": "De combien de façons peut-on ranger 9 livres différents sur une étagère ?",
+     "c": [
+      "40 320",
+      "81",
+      "362 880",
+      "512"
+     ],
+     "a": 2,
+     "e": "9! = <b>362 880</b> permutations."
+    },
+    {
+     "q": "On choisit un président et un trésorier parmi 13 personnes. Combien de choix ?",
+     "c": [
+      "156",
+      "169",
+      "26",
+      "78"
+     ],
+     "a": 0,
+     "e": "Les rangs comptent et on ne répète pas : 13 × 12 = <b>156</b> (arrangements)."
+    },
+    {
+     "q": "De combien de façons peut-on ranger 6 livres différents sur une étagère ?",
+     "c": [
+      "120",
+      "64",
+      "720",
+      "36"
+     ],
+     "a": 2,
+     "e": "6! = <b>720</b> permutations."
+    },
+    {
+     "q": "Une course compte 18 participants. Combien de podiums (or, argent, bronze, 4e place) sont possibles ?",
+     "c": [
+      "72",
+      "73 440",
+      "3 060",
+      "104 976"
+     ],
+     "a": 1,
+     "e": "Les rangs comptent et on ne répète pas : 18 × 17 × 16 × 15 = <b>73 440</b> (arrangements)."
+    }
+   ]
+  },
+  {
+   "title": "Combinaisons",
+   "items": [
+    {
+     "q": "On choisit 4 élèves parmi 19 pour former un groupe. Combien de choix possibles ?",
+     "c": [
+      "93 024",
+      "3 876",
+      "969",
+      "130 321"
+     ],
+     "a": 1,
+     "e": "L’ordre ne compte pas : (4 parmi 19) = 19! ÷ (4! × 15!) = <b>3 876</b>."
+    },
+    {
+     "q": "On tire simultanément 4 boules dans une urne de 20 boules. Combien de choix possibles ?",
+     "c": [
+      "1 140",
+      "4 845",
+      "160 000",
+      "116 280"
+     ],
+     "a": 1,
+     "e": "L’ordre ne compte pas : (4 parmi 20) = 20! ÷ (4! × 16!) = <b>4 845</b>."
+    },
+    {
+     "q": "On tire simultanément 2 boules dans une urne de 26 boules. Combien de choix possibles ?",
+     "c": [
+      "325",
+      "650",
+      "676",
+      "26"
+     ],
+     "a": 0,
+     "e": "L’ordre ne compte pas : (2 parmi 26) = 26! ÷ (2! × 24!) = <b>325</b>."
+    },
+    {
+     "q": "On choisit 3 livres parmi 24 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "276",
+      "13 824",
+      "2 024",
+      "12 144"
+     ],
+     "a": 2,
+     "e": "L’ordre ne compte pas : (3 parmi 24) = 24! ÷ (3! × 21!) = <b>2 024</b>."
+    },
+    {
+     "q": "On choisit 3 élèves parmi 14 pour former un groupe. Combien de choix possibles ?",
+     "c": [
+      "91",
+      "2 744",
+      "364",
+      "2 184"
+     ],
+     "a": 2,
+     "e": "L’ordre ne compte pas : (3 parmi 14) = 14! ÷ (3! × 11!) = <b>364</b>."
+    },
+    {
+     "q": "On tire simultanément 2 boules dans une urne de 7 boules. Combien de choix possibles ?",
+     "c": [
+      "49",
+      "7",
+      "42",
+      "21"
+     ],
+     "a": 3,
+     "e": "L’ordre ne compte pas : (2 parmi 7) = 7! ÷ (2! × 5!) = <b>21</b>."
+    },
+    {
+     "q": "On choisit 2 livres parmi 8 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "8",
+      "28",
+      "64",
+      "56"
+     ],
+     "a": 1,
+     "e": "L’ordre ne compte pas : (2 parmi 8) = 8! ÷ (2! × 6!) = <b>28</b>."
+    },
+    {
+     "q": "On choisit 4 livres parmi 12 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "220",
+      "11 880",
+      "20 736",
+      "495"
+     ],
+     "a": 3,
+     "e": "L’ordre ne compte pas : (4 parmi 12) = 12! ÷ (4! × 8!) = <b>495</b>."
+    },
+    {
+     "q": "On tire simultanément 3 boules dans une urne de 28 boules. Combien de choix possibles ?",
+     "c": [
+      "21 952",
+      "378",
+      "19 656",
+      "3 276"
+     ],
+     "a": 3,
+     "e": "L’ordre ne compte pas : (3 parmi 28) = 28! ÷ (3! × 25!) = <b>3 276</b>."
+    },
+    {
+     "q": "On choisit 2 élèves parmi 20 pour former un groupe. Combien de choix possibles ?",
+     "c": [
+      "400",
+      "20",
+      "190",
+      "380"
+     ],
+     "a": 2,
+     "e": "L’ordre ne compte pas : (2 parmi 20) = 20! ÷ (2! × 18!) = <b>190</b>."
+    },
+    {
+     "q": "On choisit 3 livres parmi 28 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "3 276",
+      "378",
+      "21 952",
+      "19 656"
+     ],
+     "a": 0,
+     "e": "L’ordre ne compte pas : (3 parmi 28) = 28! ÷ (3! × 25!) = <b>3 276</b>."
+    },
+    {
+     "q": "On choisit 5 livres parmi 24 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "42 504",
+      "7 962 624",
+      "5 100 480",
+      "10 626"
+     ],
+     "a": 0,
+     "e": "L’ordre ne compte pas : (5 parmi 24) = 24! ÷ (5! × 19!) = <b>42 504</b>."
+    },
+    {
+     "q": "On choisit 2 livres parmi 16 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "240",
+      "16",
+      "120",
+      "256"
+     ],
+     "a": 2,
+     "e": "L’ordre ne compte pas : (2 parmi 16) = 16! ÷ (2! × 14!) = <b>120</b>."
+    },
+    {
+     "q": "On choisit 4 livres parmi 25 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "12 650",
+      "390 625",
+      "2 300",
+      "303 600"
+     ],
+     "a": 0,
+     "e": "L’ordre ne compte pas : (4 parmi 25) = 25! ÷ (4! × 21!) = <b>12 650</b>."
+    },
+    {
+     "q": "On tire simultanément 5 boules dans une urne de 27 boules. Combien de choix possibles ?",
+     "c": [
+      "14 348 907",
+      "9 687 600",
+      "80 730",
+      "17 550"
+     ],
+     "a": 2,
+     "e": "L’ordre ne compte pas : (5 parmi 27) = 27! ÷ (5! × 22!) = <b>80 730</b>."
+    },
+    {
+     "q": "On tire simultanément 3 boules dans une urne de 17 boules. Combien de choix possibles ?",
+     "c": [
+      "680",
+      "136",
+      "4 913",
+      "4 080"
+     ],
+     "a": 0,
+     "e": "L’ordre ne compte pas : (3 parmi 17) = 17! ÷ (3! × 14!) = <b>680</b>."
+    },
+    {
+     "q": "On tire simultanément 4 boules dans une urne de 25 boules. Combien de choix possibles ?",
+     "c": [
+      "390 625",
+      "2 300",
+      "303 600",
+      "12 650"
+     ],
+     "a": 3,
+     "e": "L’ordre ne compte pas : (4 parmi 25) = 25! ÷ (4! × 21!) = <b>12 650</b>."
+    },
+    {
+     "q": "On choisit 4 livres parmi 29 pour un voyage. Combien de choix possibles ?",
+     "c": [
+      "3 654",
+      "23 751",
+      "570 024",
+      "707 281"
+     ],
+     "a": 1,
+     "e": "L’ordre ne compte pas : (4 parmi 29) = 29! ÷ (4! × 25!) = <b>23 751</b>."
+    },
+    {
+     "q": "On tire simultanément 3 boules dans une urne de 11 boules. Combien de choix possibles ?",
+     "c": [
+      "1 331",
+      "55",
+      "990",
+      "165"
+     ],
+     "a": 3,
+     "e": "L’ordre ne compte pas : (3 parmi 11) = 11! ÷ (3! × 8!) = <b>165</b>."
+    },
+    {
+     "q": "On tire simultanément 4 boules dans une urne de 7 boules. Combien de choix possibles ?",
+     "c": [
+      "2 401",
+      "35",
+      "840",
+      "36"
+     ],
+     "a": 1,
+     "e": "L’ordre ne compte pas : (4 parmi 7) = 7! ÷ (4! × 3!) = <b>35</b>."
+    }
+   ]
+  },
+  {
+   "title": "Parties et triangle de Pascal",
+   "items": [
+    {
+     "q": "(2 parmi 12) = 66 et (3 parmi 12) = 220. Combien vaut (3 parmi 13) ?",
+     "c": [
+      "78",
+      "14 520",
+      "286",
+      "154"
+     ],
+     "a": 2,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>286</b>."
+    },
+    {
+     "q": "Combien de parties (sous-ensembles) possède un ensemble à 10 éléments ?",
+     "c": [
+      "20",
+      "1 024",
+      "3 628 800",
+      "100"
+     ],
+     "a": 1,
+     "e": "Chaque élément est dans la partie ou non : 2<sup>10</sup> = <b>1 024</b>."
+    },
+    {
+     "q": "Combien de parties (sous-ensembles) possède un ensemble à 14 éléments ?",
+     "c": [
+      "16 384",
+      "28",
+      "16 383",
+      "196"
+     ],
+     "a": 0,
+     "e": "Chaque élément est dans la partie ou non : 2<sup>14</sup> = <b>16 384</b>."
+    },
+    {
+     "q": "Sachant que (1 parmi 7) = 7, combien vaut (6 parmi 7) ?",
+     "c": [
+      "14",
+      "21",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>7</b>."
+    },
+    {
+     "q": "(3 parmi 11) = 165 et (4 parmi 11) = 330. Combien vaut (4 parmi 12) ?",
+     "c": [
+      "54 450",
+      "495",
+      "165",
+      "220"
+     ],
+     "a": 1,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>495</b>."
+    },
+    {
+     "q": "(2 parmi 6) = 15 et (3 parmi 6) = 20. Combien vaut (3 parmi 7) ?",
+     "c": [
+      "21",
+      "35",
+      "5",
+      "300"
+     ],
+     "a": 1,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>35</b>."
+    },
+    {
+     "q": "Combien de parties (sous-ensembles) possède un ensemble à 5 éléments ?",
+     "c": [
+      "25",
+      "120",
+      "32",
+      "10"
+     ],
+     "a": 2,
+     "e": "Chaque élément est dans la partie ou non : 2<sup>5</sup> = <b>32</b>."
+    },
+    {
+     "q": "(4 parmi 11) = 330 et (5 parmi 11) = 462. Combien vaut (5 parmi 12) ?",
+     "c": [
+      "132",
+      "495",
+      "152 460",
+      "792"
+     ],
+     "a": 3,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>792</b>."
+    },
+    {
+     "q": "Combien de parties (sous-ensembles) possède un ensemble à 11 éléments ?",
+     "c": [
+      "22",
+      "2 047",
+      "2 048",
+      "121"
+     ],
+     "a": 2,
+     "e": "Chaque élément est dans la partie ou non : 2<sup>11</sup> = <b>2 048</b>."
+    },
+    {
+     "q": "Combien de parties (sous-ensembles) possède un ensemble à 17 éléments ?",
+     "c": [
+      "131 071",
+      "289",
+      "34",
+      "131 072"
+     ],
+     "a": 3,
+     "e": "Chaque élément est dans la partie ou non : 2<sup>17</sup> = <b>131 072</b>."
+    },
+    {
+     "q": "(1 parmi 13) = 13 et (2 parmi 13) = 78. Combien vaut (2 parmi 14) ?",
+     "c": [
+      "65",
+      "91",
+      "1 014",
+      "14"
+     ],
+     "a": 1,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>91</b>."
+    },
+    {
+     "q": "Sachant que (1 parmi 9) = 9, combien vaut (8 parmi 9) ?",
+     "c": [
+      "9",
+      "36",
+      "8",
+      "18"
+     ],
+     "a": 0,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>9</b>."
+    },
+    {
+     "q": "Sachant que (2 parmi 8) = 28, combien vaut (6 parmi 8) ?",
+     "c": [
+      "28",
+      "56",
+      "29",
+      "21"
+     ],
+     "a": 0,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>28</b>."
+    },
+    {
+     "q": "Sachant que (1 parmi 6) = 6, combien vaut (5 parmi 6) ?",
+     "c": [
+      "15",
+      "12",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>6</b>."
+    },
+    {
+     "q": "(4 parmi 12) = 495 et (5 parmi 12) = 792. Combien vaut (5 parmi 13) ?",
+     "c": [
+      "392 040",
+      "715",
+      "1 287",
+      "297"
+     ],
+     "a": 2,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>1 287</b>."
+    },
+    {
+     "q": "(4 parmi 14) = 1 001 et (5 parmi 14) = 2 002. Combien vaut (5 parmi 15) ?",
+     "c": [
+      "1 365",
+      "1 001",
+      "2 004 002",
+      "3 003"
+     ],
+     "a": 3,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>3 003</b>."
+    },
+    {
+     "q": "(2 parmi 14) = 91 et (3 parmi 14) = 364. Combien vaut (3 parmi 15) ?",
+     "c": [
+      "105",
+      "33 124",
+      "455",
+      "273"
+     ],
+     "a": 2,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>455</b>."
+    },
+    {
+     "q": "(3 parmi 8) = 56 et (4 parmi 8) = 70. Combien vaut (4 parmi 9) ?",
+     "c": [
+      "126",
+      "84",
+      "3 920",
+      "14"
+     ],
+     "a": 0,
+     "e": "Relation de Pascal : (k parmi n) + (k + 1 parmi n) = (k + 1 parmi n + 1) : <b>126</b>."
+    },
+    {
+     "q": "Sachant que (2 parmi 12) = 66, combien vaut (10 parmi 12) ?",
+     "c": [
+      "55",
+      "66",
+      "132",
+      "220"
+     ],
+     "a": 1,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>66</b>."
+    },
+    {
+     "q": "Sachant que (4 parmi 7) = 35, combien vaut (3 parmi 7) ?",
+     "c": [
+      "35",
+      "15",
+      "70",
+      "21"
+     ],
+     "a": 0,
+     "e": "Symétrie : (n − k parmi n) = (k parmi n) : <b>35</b>."
+    }
+   ]
+  },
+  {
+   "title": "Problèmes de dénombrement",
+   "items": [
+    {
+     "q": "Une classe compte 11 filles et 6 garçons. Combien de délégations de 1 fille et 2 garçons ?",
+     "c": [
+      "26",
+      "165",
+      "680",
+      "330"
+     ],
+     "a": 1,
+     "e": "(1 parmi 11) × (2 parmi 6) = 11 × 15 = <b>165</b>."
+    },
+    {
+     "q": "Dans un groupe de 13 personnes, 2 sont gauchères. Combien de comités de 5 personnes comptent au moins un gaucher ?",
+     "c": [
+      "462",
+      "660",
+      "1 287",
+      "825"
+     ],
+     "a": 3,
+     "e": "Complémentaire : (5 parmi 13) − (5 parmi 11) = 1 287 − 462 = <b>825</b>."
+    },
+    {
+     "q": "Une classe compte 8 filles et 4 garçons. Combien de délégations de 2 filles et 3 garçons ?",
+     "c": [
+      "112",
+      "1 344",
+      "32",
+      "792"
+     ],
+     "a": 0,
+     "e": "(2 parmi 8) × (3 parmi 4) = 28 × 4 = <b>112</b>."
+    },
+    {
+     "q": "Dans un groupe de 10 personnes, 5 sont gauchères. Combien de comités de 4 personnes comptent au moins un gaucher ?",
+     "c": [
+      "210",
+      "205",
+      "5",
+      "50"
+     ],
+     "a": 1,
+     "e": "Complémentaire : (4 parmi 10) − (4 parmi 5) = 210 − 5 = <b>205</b>."
+    },
+    {
+     "q": "Dans un groupe de 9 personnes, 2 sont gauchères. Combien de comités de 5 personnes comptent au moins un gaucher ?",
+     "c": [
+      "21",
+      "70",
+      "126",
+      "105"
+     ],
+     "a": 3,
+     "e": "Complémentaire : (5 parmi 9) − (5 parmi 7) = 126 − 21 = <b>105</b>."
+    },
+    {
+     "q": "Combien de mains de 5 cartes peut-on tirer dans un jeu de 32 cartes ?",
+     "c": [
+      "24 165 120",
+      "201 376",
+      "35 960",
+      "33 554 432"
+     ],
+     "a": 1,
+     "e": "(5 parmi 32) = <b>201 376</b>."
+    },
+    {
+     "q": "Une classe compte 6 filles et 11 garçons. Combien de délégations de 1 fille et 3 garçons ?",
+     "c": [
+      "990",
+      "2 380",
+      "5 940",
+      "171"
+     ],
+     "a": 0,
+     "e": "(1 parmi 6) × (3 parmi 11) = 6 × 165 = <b>990</b>."
+    },
+    {
+     "q": "Une classe compte 12 filles et 6 garçons. Combien de délégations de 3 filles et 3 garçons ?",
+     "c": [
+      "158 400",
+      "240",
+      "4 400",
+      "18 564"
+     ],
+     "a": 2,
+     "e": "(3 parmi 12) × (3 parmi 6) = 220 × 20 = <b>4 400</b>."
+    },
+    {
+     "q": "Une classe compte 12 filles et 8 garçons. Combien de délégations de 2 filles et 1 garçon ?",
+     "c": [
+      "1 140",
+      "528",
+      "1 056",
+      "74"
+     ],
+     "a": 1,
+     "e": "(2 parmi 12) × (1 parmi 8) = 66 × 8 = <b>528</b>."
+    },
+    {
+     "q": "Une classe compte 8 filles et 4 garçons. Combien de délégations de 3 filles et 1 garçon ?",
+     "c": [
+      "1 344",
+      "224",
+      "495",
+      "60"
+     ],
+     "a": 1,
+     "e": "(3 parmi 8) × (1 parmi 4) = 56 × 4 = <b>224</b>."
+    },
+    {
+     "q": "Une classe compte 4 filles et 6 garçons. Combien de délégations de 1 fille et 2 garçons ?",
+     "c": [
+      "120",
+      "61",
+      "19",
+      "60"
+     ],
+     "a": 3,
+     "e": "(1 parmi 4) × (2 parmi 6) = 4 × 15 = <b>60</b>."
+    },
+    {
+     "q": "Une classe compte 9 filles et 6 garçons. Combien de délégations de 3 filles et 2 garçons ?",
+     "c": [
+      "99",
+      "15 120",
+      "3 003",
+      "1 260"
+     ],
+     "a": 3,
+     "e": "(3 parmi 9) × (2 parmi 6) = 84 × 15 = <b>1 260</b>."
+    },
+    {
+     "q": "Une classe compte 5 filles et 10 garçons. Combien de délégations de 3 filles et 1 garçon ?",
+     "c": [
+      "100",
+      "20",
+      "600",
+      "1 365"
+     ],
+     "a": 0,
+     "e": "(3 parmi 5) × (1 parmi 10) = 10 × 10 = <b>100</b>."
+    },
+    {
+     "q": "Une classe compte 7 filles et 8 garçons. Combien de délégations de 3 filles et 3 garçons ?",
+     "c": [
+      "91",
+      "5 005",
+      "1 960",
+      "70 560"
+     ],
+     "a": 2,
+     "e": "(3 parmi 7) × (3 parmi 8) = 35 × 56 = <b>1 960</b>."
+    },
+    {
+     "q": "Une classe compte 12 filles et 9 garçons. Combien de délégations de 2 filles et 1 garçon ?",
+     "c": [
+      "594",
+      "1 330",
+      "1 188",
+      "75"
+     ],
+     "a": 0,
+     "e": "(2 parmi 12) × (1 parmi 9) = 66 × 9 = <b>594</b>."
+    },
+    {
+     "q": "Dans un groupe de 14 personnes, 3 sont gauchères. Combien de comités de 4 personnes comptent au moins un gaucher ?",
+     "c": [
+      "330",
+      "1 001",
+      "671",
+      "495"
+     ],
+     "a": 2,
+     "e": "Complémentaire : (4 parmi 14) − (4 parmi 11) = 1 001 − 330 = <b>671</b>."
+    },
+    {
+     "q": "Combien de mains de 4 cartes peut-on tirer dans un jeu de 32 cartes ?",
+     "c": [
+      "35 960",
+      "863 040",
+      "4 960",
+      "1 048 576"
+     ],
+     "a": 0,
+     "e": "(4 parmi 32) = <b>35 960</b>."
+    },
+    {
+     "q": "Une classe compte 8 filles et 7 garçons. Combien de délégations de 1 fille et 1 garçon ?",
+     "c": [
+      "15",
+      "57",
+      "56",
+      "105"
+     ],
+     "a": 2,
+     "e": "(1 parmi 8) × (1 parmi 7) = 8 × 7 = <b>56</b>."
+    },
+    {
+     "q": "Une classe compte 6 filles et 7 garçons. Combien de délégations de 1 fille et 1 garçon ?",
+     "c": [
+      "78",
+      "13",
+      "42",
+      "43"
+     ],
+     "a": 2,
+     "e": "(1 parmi 6) × (1 parmi 7) = 6 × 7 = <b>42</b>."
+    },
+    {
+     "q": "Une classe compte 8 filles et 12 garçons. Combien de délégations de 3 filles et 2 garçons ?",
+     "c": [
+      "15 504",
+      "122",
+      "44 352",
+      "3 696"
+     ],
+     "a": 3,
+     "e": "(3 parmi 8) × (2 parmi 12) = 56 × 66 = <b>3 696</b>."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-11-22",
+ "country": "fr",
+ "subject": "maths",
+ "grade": "terminale"
+}

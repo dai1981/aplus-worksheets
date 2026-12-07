@@ -1,0 +1,1157 @@
+{
+ "slug": "raisonnement-par-recurrence",
+ "title": "Raisonnement par récurrence et suites",
+ "seo_title": "Raisonnement par récurrence terminale : fiches et exercices avec corrigé",
+ "short_title": "Raisonnement par récurrence",
+ "domain": "Analyse",
+ "standard_code": "Terminale spécialité · Analyse",
+ "standard_url": "https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602919A",
+ "standard_text": "Raisonnement par récurrence : initialisation et hérédité ; suites définies par récurrence, sens de variation, sommes et inégalité de Bernoulli (résumé du programme 2026 de spécialité de terminale)",
+ "meta_desc": "Fiches de maths terminale sur le raisonnement par récurrence : calculer des termes, sommes, hérédité, sens de variation et inégalité de Bernoulli. 100 exercices corrigés.",
+ "key_big": "Initialisation, puis hérédité",
+ "key_sub": "Si P(n) est vraie, alors P(n + 1) l’est aussi",
+ "body_html": "<h2>Comment faire</h2><p>Pour démontrer qu’une propriété P(n) est vraie pour tout n ⩾ n₀ : <b>initialisation</b> (P(n₀) est vraie), puis <b>hérédité</b> (si P(n) est vraie, alors P(n + 1) est vraie).</p><p>Dans l’hérédité, on part de u<sub>n+1</sub>, on utilise la relation de récurrence et l’hypothèse P(n), puis on arrive à P(n + 1).</p><p>Pour le sens de variation, on étudie le signe de u<sub>n+1</sub> − u<sub>n</sub> (ou u<sub>n+1</sub> ÷ u<sub>n</sub> si les termes sont positifs).</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Montrer que 2ⁿ ⩾ n + 1 pour tout n ⩾ 0</p><p class='sn-ex-s'>Initialisation : 2⁰ = 1 ⩾ 0 + 1.</p><p class='sn-ex-s'>Hérédité : 2ⁿ⁺¹ = 2 × 2ⁿ ⩾ 2(n + 1) = 2n + 2 ⩾ n + 2.</p><p class='sn-ex-a'>Réponse : vrai pour tout n</p></div><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>u<sub>0</sub> = 0, u<sub>n+1</sub> = 2u<sub>n</sub> + 1 : montrer que u<sub>n</sub> = 2ⁿ − 1</p><p class='sn-ex-s'>Initialisation : u<sub>0</sub> = 0 = 2⁰ − 1.</p><p class='sn-ex-s'>Hérédité : u<sub>n+1</sub> = 2(2ⁿ − 1) + 1 = 2ⁿ⁺¹ − 1.</p><p class='sn-ex-a'>Réponse : P(n) est vraie pour tout n</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td>Oublier l’initialisation.</td><td>Sans initialisation, l’hérédité seule ne prouve rien.</td></tr><tr><td>Utiliser P(n + 1) dans la démonstration de l’hérédité.</td><td>On part de P(n) et on démontre P(n + 1).</td></tr><tr><td>Confondre u<sub>n+1</sub> et u<sub>n</sub> + 1.</td><td>u<sub>n+1</sub> est le terme suivant, pas le terme plus un.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "À quoi sert l’initialisation ?",
+   "a": "Elle donne le premier maillon de la chaîne : sans elle, une propriété fausse peut être héréditaire."
+  },
+  {
+   "q": "Le raisonnement par récurrence sert-il seulement aux suites ?",
+   "a": "Non : on l’utilise aussi pour des sommes, des inégalités (Bernoulli) ou des divisibilités."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Calculer des termes",
+   "items": [
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −3 et u<sub>n+1</sub> = 2u<sub>n</sub> − 3. Calcule u<sub>2</sub>.",
+     "c": [
+      "−21",
+      "−45",
+      "−9",
+      "−24"
+     ],
+     "a": 0,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −9, u<sub>2</sub> = −21. Donc <b>u<sub>2</sub> = −21</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −4 et u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> − 3. Calcule u<sub>4</sub>.",
+     "c": [
+      "−<span class='fr'><span class='fn'>71</span><span class='fd'>8</span></span>",
+      "−<span class='fr'><span class='fn'>47</span><span class='fd'>8</span></span>",
+      "−<span class='fr'><span class='fn'>23</span><span class='fd'>4</span></span>",
+      "−<span class='fr'><span class='fn'>95</span><span class='fd'>16</span></span>"
+     ],
+     "a": 1,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −5, u<sub>2</sub> = −<span class='fr'><span class='fn'>11</span><span class='fd'>2</span></span>, u<sub>3</sub> = −<span class='fr'><span class='fn'>23</span><span class='fd'>4</span></span>, u<sub>4</sub> = −<span class='fr'><span class='fn'>47</span><span class='fd'>8</span></span>. Donc <b>u<sub>4</sub> = −<span class='fr'><span class='fn'>47</span><span class='fd'>8</span></span></b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 3 et u<sub>n+1</sub> = 3u<sub>n</sub> − 2. Calcule u<sub>3</sub>.",
+     "c": [
+      "53",
+      "55",
+      "19",
+      "163"
+     ],
+     "a": 1,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 7, u<sub>2</sub> = 19, u<sub>3</sub> = 55. Donc <b>u<sub>3</sub> = 55</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 6 et u<sub>n+1</sub> = −2u<sub>n</sub> + 5. Calcule u<sub>3</sub>.",
+     "c": [
+      "19",
+      "71",
+      "−33",
+      "−28"
+     ],
+     "a": 2,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −7, u<sub>2</sub> = 19, u<sub>3</sub> = −33. Donc <b>u<sub>3</sub> = −33</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 6 et u<sub>n+1</sub> = −2u<sub>n</sub> + 1. Calcule u<sub>4</sub>.",
+     "c": [
+      "91",
+      "−181",
+      "92",
+      "−45"
+     ],
+     "a": 0,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −11, u<sub>2</sub> = 23, u<sub>3</sub> = −45, u<sub>4</sub> = 91. Donc <b>u<sub>4</sub> = 91</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −4 et u<sub>n+1</sub> = −2u<sub>n</sub> + 4. Calcule u<sub>4</sub>.",
+     "c": [
+      "−84",
+      "44",
+      "−80",
+      "172"
+     ],
+     "a": 0,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 12, u<sub>2</sub> = −20, u<sub>3</sub> = 44, u<sub>4</sub> = −84. Donc <b>u<sub>4</sub> = −84</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −1 et u<sub>n+1</sub> = −2u<sub>n</sub> + 1. Calcule u<sub>3</sub>.",
+     "c": [
+      "−21",
+      "11",
+      "−5",
+      "12"
+     ],
+     "a": 1,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 3, u<sub>2</sub> = −5, u<sub>3</sub> = 11. Donc <b>u<sub>3</sub> = 11</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −1 et u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> + 1. Calcule u<sub>3</sub>.",
+     "c": [
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>13</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>21</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>29</span><span class='fd'>16</span></span>"
+     ],
+     "a": 1,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>, u<sub>2</sub> = <span class='fr'><span class='fn'>5</span><span class='fd'>4</span></span>, u<sub>3</sub> = <span class='fr'><span class='fn'>13</span><span class='fd'>8</span></span>. Donc <b>u<sub>3</sub> = <span class='fr'><span class='fn'>13</span><span class='fd'>8</span></span></b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −3 et u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> − 4. Calcule u<sub>4</sub>.",
+     "c": [
+      "−<span class='fr'><span class='fn'>123</span><span class='fd'>16</span></span>",
+      "−<span class='fr'><span class='fn'>59</span><span class='fd'>8</span></span>",
+      "−<span class='fr'><span class='fn'>187</span><span class='fd'>16</span></span>",
+      "−<span class='fr'><span class='fn'>251</span><span class='fd'>32</span></span>"
+     ],
+     "a": 0,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −<span class='fr'><span class='fn'>11</span><span class='fd'>2</span></span>, u<sub>2</sub> = −<span class='fr'><span class='fn'>27</span><span class='fd'>4</span></span>, u<sub>3</sub> = −<span class='fr'><span class='fn'>59</span><span class='fd'>8</span></span>, u<sub>4</sub> = −<span class='fr'><span class='fn'>123</span><span class='fd'>16</span></span>. Donc <b>u<sub>4</sub> = −<span class='fr'><span class='fn'>123</span><span class='fd'>16</span></span></b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 2 et u<sub>n+1</sub> = −2u<sub>n</sub> + 5. Calcule u<sub>3</sub>.",
+     "c": [
+      "3",
+      "4",
+      "−1",
+      "7"
+     ],
+     "a": 2,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 1, u<sub>2</sub> = 3, u<sub>3</sub> = −1. Donc <b>u<sub>3</sub> = −1</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 1 et u<sub>n+1</sub> = 3u<sub>n</sub> − 4. Calcule u<sub>3</sub>.",
+     "c": [
+      "−7",
+      "−25",
+      "−79",
+      "−29"
+     ],
+     "a": 1,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −1, u<sub>2</sub> = −7, u<sub>3</sub> = −25. Donc <b>u<sub>3</sub> = −25</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −1 et u<sub>n+1</sub> = −2u<sub>n</sub> + 2. Calcule u<sub>3</sub>.",
+     "c": [
+      "14",
+      "−6",
+      "−26",
+      "16"
+     ],
+     "a": 0,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 4, u<sub>2</sub> = −6, u<sub>3</sub> = 14. Donc <b>u<sub>3</sub> = 14</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 6 et u<sub>n+1</sub> = 3u<sub>n</sub> − 1. Calcule u<sub>4</sub>.",
+     "c": [
+      "445",
+      "1 337",
+      "149",
+      "446"
+     ],
+     "a": 3,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 17, u<sub>2</sub> = 50, u<sub>3</sub> = 149, u<sub>4</sub> = 446. Donc <b>u<sub>4</sub> = 446</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −3 et u<sub>n+1</sub> = −u<sub>n</sub> + 4. Calcule u<sub>4</sub>.",
+     "c": [
+      "11",
+      "7",
+      "−3",
+      "1"
+     ],
+     "a": 2,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 7, u<sub>2</sub> = −3, u<sub>3</sub> = 7, u<sub>4</sub> = −3. Donc <b>u<sub>4</sub> = −3</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 4 et u<sub>n+1</sub> = −2u<sub>n</sub> + 3. Calcule u<sub>4</sub>.",
+     "c": [
+      "−23",
+      "−95",
+      "49",
+      "52"
+     ],
+     "a": 2,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −5, u<sub>2</sub> = 13, u<sub>3</sub> = −23, u<sub>4</sub> = 49. Donc <b>u<sub>4</sub> = 49</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 2 et u<sub>n+1</sub> = −2u<sub>n</sub> + 2. Calcule u<sub>3</sub>.",
+     "c": [
+      "6",
+      "22",
+      "−8",
+      "−10"
+     ],
+     "a": 3,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −2, u<sub>2</sub> = 6, u<sub>3</sub> = −10. Donc <b>u<sub>3</sub> = −10</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −1 et u<sub>n+1</sub> = 3u<sub>n</sub> − 4. Calcule u<sub>4</sub>.",
+     "c": [
+      "−79",
+      "−245",
+      "−727",
+      "−241"
+     ],
+     "a": 3,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −7, u<sub>2</sub> = −25, u<sub>3</sub> = −79, u<sub>4</sub> = −241. Donc <b>u<sub>4</sub> = −241</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = −2 et u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> + 2. Calcule u<sub>2</sub>.",
+     "c": [
+      "<span class='fr'><span class='fn'>13</span><span class='fd'>4</span></span>",
+      "1",
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>2</span></span>"
+     ],
+     "a": 3,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = 1, u<sub>2</sub> = <span class='fr'><span class='fn'>5</span><span class='fd'>2</span></span>. Donc <b>u<sub>2</sub> = <span class='fr'><span class='fn'>5</span><span class='fd'>2</span></span></b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 3 et u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> + 4. Calcule u<sub>2</sub>.",
+     "c": [
+      "<span class='fr'><span class='fn'>59</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>43</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>11</span><span class='fd'>2</span></span>"
+     ],
+     "a": 2,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = <span class='fr'><span class='fn'>11</span><span class='fd'>2</span></span>, u<sub>2</sub> = <span class='fr'><span class='fn'>27</span><span class='fd'>4</span></span>. Donc <b>u<sub>2</sub> = <span class='fr'><span class='fn'>27</span><span class='fd'>4</span></span></b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) est définie par u<sub>0</sub> = 3 et u<sub>n+1</sub> = −2u<sub>n</sub> − 1. Calcule u<sub>2</sub>.",
+     "c": [
+      "−7",
+      "−27",
+      "12",
+      "13"
+     ],
+     "a": 3,
+     "e": "On calcule de proche en proche : u<sub>1</sub> = −7, u<sub>2</sub> = 13. Donc <b>u<sub>2</sub> = 13</b>."
+    }
+   ]
+  },
+  {
+   "title": "Sommes démontrées par récurrence",
+   "items": [
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 10.",
+     "c": [
+      "65",
+      "66",
+      "45",
+      "55"
+     ],
+     "a": 3,
+     "e": "On remplace n par 10 dans n(n + 1) ÷ 2 : <b>55</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 8.",
+     "c": [
+      "36",
+      "44",
+      "28",
+      "45"
+     ],
+     "a": 0,
+     "e": "On remplace n par 8 dans n(n + 1) ÷ 2 : <b>36</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6. Calcule 1² + 2² + … + 12².",
+     "c": [
+      "819",
+      "506",
+      "650",
+      "662"
+     ],
+     "a": 2,
+     "e": "On remplace n par 12 dans n(n + 1)(2n + 1) ÷ 6 : <b>650</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6. Calcule 1² + 2² + … + 24².",
+     "c": [
+      "5 525",
+      "4 900",
+      "4 924",
+      "4 324"
+     ],
+     "a": 1,
+     "e": "On remplace n par 24 dans n(n + 1)(2n + 1) ÷ 6 : <b>4 900</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1³ + 2³ + … + n³ = (n(n + 1) ÷ 2)². Calcule 1³ + 2³ + … + 14³.",
+     "c": [
+      "11 025",
+      "8 281",
+      "14 400",
+      "11 039"
+     ],
+     "a": 0,
+     "e": "On remplace n par 14 dans (n(n + 1) ÷ 2)² : <b>11 025</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6. Calcule 1² + 2² + … + 22².",
+     "c": [
+      "4 324",
+      "3 817",
+      "3 795",
+      "3 311"
+     ],
+     "a": 2,
+     "e": "On remplace n par 22 dans n(n + 1)(2n + 1) ÷ 6 : <b>3 795</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 25.",
+     "c": [
+      "350",
+      "300",
+      "351",
+      "325"
+     ],
+     "a": 3,
+     "e": "On remplace n par 25 dans n(n + 1) ÷ 2 : <b>325</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 20.",
+     "c": [
+      "231",
+      "210",
+      "230",
+      "190"
+     ],
+     "a": 1,
+     "e": "On remplace n par 20 dans n(n + 1) ÷ 2 : <b>210</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 14.",
+     "c": [
+      "120",
+      "91",
+      "119",
+      "105"
+     ],
+     "a": 3,
+     "e": "On remplace n par 14 dans n(n + 1) ÷ 2 : <b>105</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1³ + 2³ + … + n³ = (n(n + 1) ÷ 2)². Calcule 1³ + 2³ + … + 9³.",
+     "c": [
+      "1 296",
+      "2 034",
+      "3 025",
+      "2 025"
+     ],
+     "a": 3,
+     "e": "On remplace n par 9 dans (n(n + 1) ÷ 2)² : <b>2 025</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 3 + 5 + … + (2n − 1) = n². Calcule 1 + 3 + … + 41.",
+     "c": [
+      "400",
+      "462",
+      "441",
+      "484"
+     ],
+     "a": 2,
+     "e": "On remplace n par 21 dans n² : <b>441</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 3 + 5 + … + (2n − 1) = n². Calcule 1 + 3 + … + 29.",
+     "c": [
+      "196",
+      "256",
+      "240",
+      "225"
+     ],
+     "a": 3,
+     "e": "On remplace n par 15 dans n² : <b>225</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 16.",
+     "c": [
+      "136",
+      "153",
+      "120",
+      "152"
+     ],
+     "a": 0,
+     "e": "On remplace n par 16 dans n(n + 1) ÷ 2 : <b>136</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 3 + 5 + … + (2n − 1) = n². Calcule 1 + 3 + … + 23.",
+     "c": [
+      "121",
+      "144",
+      "156",
+      "169"
+     ],
+     "a": 1,
+     "e": "On remplace n par 12 dans n² : <b>144</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1² + 2² + … + n² = n(n + 1)(2n + 1) ÷ 6. Calcule 1² + 2² + … + 18².",
+     "c": [
+      "1 785",
+      "2 109",
+      "2 470",
+      "2 127"
+     ],
+     "a": 1,
+     "e": "On remplace n par 18 dans n(n + 1)(2n + 1) ÷ 6 : <b>2 109</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + … + n = n(n + 1) ÷ 2. Calcule 1 + 2 + … + 23.",
+     "c": [
+      "276",
+      "253",
+      "299",
+      "300"
+     ],
+     "a": 0,
+     "e": "On remplace n par 23 dans n(n + 1) ÷ 2 : <b>276</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1³ + 2³ + … + n³ = (n(n + 1) ÷ 2)². Calcule 1³ + 2³ + … + 16³.",
+     "c": [
+      "18 496",
+      "14 400",
+      "18 512",
+      "23 409"
+     ],
+     "a": 0,
+     "e": "On remplace n par 16 dans (n(n + 1) ÷ 2)² : <b>18 496</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 3 + 5 + … + (2n − 1) = n². Calcule 1 + 3 + … + 33.",
+     "c": [
+      "306",
+      "324",
+      "289",
+      "256"
+     ],
+     "a": 2,
+     "e": "On remplace n par 17 dans n² : <b>289</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + 2² + … + 2ⁿ = 2ⁿ⁺¹ − 1. Calcule 1 + 2 + 2² + … + 2<sup>13</sup>.",
+     "c": [
+      "32 767",
+      "16 383",
+      "8 191",
+      "16 396"
+     ],
+     "a": 1,
+     "e": "On remplace n par 13 dans 2ⁿ⁺¹ − 1 : <b>16 383</b>."
+    },
+    {
+     "q": "On a démontré par récurrence que 1 + 2 + 2² + … + 2ⁿ = 2ⁿ⁺¹ − 1. Calcule 1 + 2 + 2² + … + 2<sup>17</sup>.",
+     "c": [
+      "262 160",
+      "524 287",
+      "262 143",
+      "131 071"
+     ],
+     "a": 2,
+     "e": "On remplace n par 17 dans 2ⁿ⁺¹ − 1 : <b>262 143</b>."
+    }
+   ]
+  },
+  {
+   "title": "L’hérédité",
+   "items": [
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 2u<sub>n</sub> − 1. On veut montrer par récurrence que u<sub>n</sub> = −2<sup>n</sup> + 1. Hérédité : on suppose u<sub>n</sub> = −2<sup>n</sup> + 1. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−2<sup>n</sup> + 1",
+      "−2<sup>n+1</sup> + 2",
+      "−2 × 2<sup>n+1</sup> + 1",
+      "−2<sup>n+1</sup> + 1"
+     ],
+     "a": 3,
+     "e": "u<sub>n+1</sub> = 2(−2<sup>n</sup> + 1) − 1 = −2<sup>n+1</sup> + 1 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 3u<sub>n</sub>. On veut montrer par récurrence que u<sub>n</sub> = 4 × 3<sup>n</sup>. Hérédité : on suppose u<sub>n</sub> = 4 × 3<sup>n</sup>. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "5 × 3<sup>n+1</sup>",
+      "4 × 3<sup>n</sup>",
+      "4 × 3<sup>n+1</sup> + 1",
+      "4 × 3<sup>n+1</sup>"
+     ],
+     "a": 3,
+     "e": "u<sub>n+1</sub> = 3(4 × 3<sup>n</sup>) + 0 = 4 × 3<sup>n+1</sup> : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 2u<sub>n</sub> + 2. On veut montrer par récurrence que u<sub>n</sub> = 4 × 2<sup>n</sup> − 2. Hérédité : on suppose u<sub>n</sub> = 4 × 2<sup>n</sup> − 2. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "4 × 2<sup>n+1</sup> − 2",
+      "4 × 2<sup>n+1</sup> − 1",
+      "5 × 2<sup>n+1</sup> − 2",
+      "4 × 2<sup>n</sup> − 2"
+     ],
+     "a": 0,
+     "e": "u<sub>n+1</sub> = 2(4 × 2<sup>n</sup> − 2) + 2 = 4 × 2<sup>n+1</sup> − 2 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> + 3. On veut montrer par récurrence que u<sub>n</sub> = −3(−2)<sup>n</sup> + 1. Hérédité : on suppose u<sub>n</sub> = −3(−2)<sup>n</sup> + 1. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−3(−2)<sup>n</sup> + 1",
+      "−2(−2)<sup>n+1</sup> + 1",
+      "−3(−2)<sup>n+1</sup> + 1",
+      "−3(−2)<sup>n+1</sup> + 2"
+     ],
+     "a": 2,
+     "e": "u<sub>n+1</sub> = −2(−3(−2)<sup>n</sup> + 1) + 3 = −3(−2)<sup>n+1</sup> + 1 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 3u<sub>n</sub> + 6. On veut montrer par récurrence que u<sub>n</sub> = 5 × 3<sup>n</sup> − 3. Hérédité : on suppose u<sub>n</sub> = 5 × 3<sup>n</sup> − 3. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "5 × 3<sup>n+1</sup> − 3",
+      "6 × 3<sup>n+1</sup> − 3",
+      "5 × 3<sup>n</sup> − 3",
+      "5 × 3<sup>n+1</sup> − 2"
+     ],
+     "a": 0,
+     "e": "u<sub>n+1</sub> = 3(5 × 3<sup>n</sup> − 3) + 6 = 5 × 3<sup>n+1</sup> − 3 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> + 6. On veut montrer par récurrence que u<sub>n</sub> = (−2)<sup>n</sup> + 2. Hérédité : on suppose u<sub>n</sub> = (−2)<sup>n</sup> + 2. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "(−2)<sup>n+1</sup> + 2",
+      "(−2)<sup>n+1</sup> + 3",
+      "(−2)<sup>n</sup> + 2",
+      "2(−2)<sup>n+1</sup> + 2"
+     ],
+     "a": 0,
+     "e": "u<sub>n+1</sub> = −2((−2)<sup>n</sup> + 2) + 6 = (−2)<sup>n+1</sup> + 2 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> + 6. On veut montrer par récurrence que u<sub>n</sub> = 5(−2)<sup>n</sup> + 2. Hérédité : on suppose u<sub>n</sub> = 5(−2)<sup>n</sup> + 2. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "5(−2)<sup>n</sup> + 2",
+      "6(−2)<sup>n+1</sup> + 2",
+      "5(−2)<sup>n+1</sup> + 2",
+      "5(−2)<sup>n+1</sup> + 3"
+     ],
+     "a": 2,
+     "e": "u<sub>n+1</sub> = −2(5(−2)<sup>n</sup> + 2) + 6 = 5(−2)<sup>n+1</sup> + 2 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> − 3. On veut montrer par récurrence que u<sub>n</sub> = 2(−2)<sup>n</sup> − 1. Hérédité : on suppose u<sub>n</sub> = 2(−2)<sup>n</sup> − 1. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "2(−2)<sup>n+1</sup> − 1",
+      "2(−2)<sup>n</sup> − 1",
+      "2(−2)<sup>n+1</sup>",
+      "3(−2)<sup>n+1</sup> − 1"
+     ],
+     "a": 0,
+     "e": "u<sub>n+1</sub> = −2(2(−2)<sup>n</sup> − 1) − 3 = 2(−2)<sup>n+1</sup> − 1 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 2u<sub>n</sub> − 6. On veut montrer par récurrence que u<sub>n</sub> = −5 × 2<sup>n</sup> + 6. Hérédité : on suppose u<sub>n</sub> = −5 × 2<sup>n</sup> + 6. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−4 × 2<sup>n+1</sup> + 6",
+      "−5 × 2<sup>n+1</sup> + 7",
+      "−5 × 2<sup>n+1</sup> + 6",
+      "−5 × 2<sup>n</sup> + 6"
+     ],
+     "a": 2,
+     "e": "u<sub>n+1</sub> = 2(−5 × 2<sup>n</sup> + 6) − 6 = −5 × 2<sup>n+1</sup> + 6 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> + 9. On veut montrer par récurrence que u<sub>n</sub> = 3(−2)<sup>n</sup> + 3. Hérédité : on suppose u<sub>n</sub> = 3(−2)<sup>n</sup> + 3. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "3(−2)<sup>n+1</sup> + 4",
+      "3(−2)<sup>n+1</sup> + 3",
+      "4(−2)<sup>n+1</sup> + 3",
+      "3(−2)<sup>n</sup> + 3"
+     ],
+     "a": 1,
+     "e": "u<sub>n+1</sub> = −2(3(−2)<sup>n</sup> + 3) + 9 = 3(−2)<sup>n+1</sup> + 3 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub>. On veut montrer par récurrence que u<sub>n</sub> = −4(−2)<sup>n</sup>. Hérédité : on suppose u<sub>n</sub> = −4(−2)<sup>n</sup>. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−4(−2)<sup>n+1</sup> + 1",
+      "−3(−2)<sup>n+1</sup>",
+      "−4(−2)<sup>n+1</sup>",
+      "−4(−2)<sup>n</sup>"
+     ],
+     "a": 2,
+     "e": "u<sub>n+1</sub> = −2(−4(−2)<sup>n</sup>) + 0 = −4(−2)<sup>n+1</sup> : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = −2u<sub>n</sub> − 6. On veut montrer par récurrence que u<sub>n</sub> = 2(−2)<sup>n</sup> − 2. Hérédité : on suppose u<sub>n</sub> = 2(−2)<sup>n</sup> − 2. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "3(−2)<sup>n+1</sup> − 2",
+      "2(−2)<sup>n+1</sup> − 2",
+      "2(−2)<sup>n+1</sup> − 1",
+      "2(−2)<sup>n</sup> − 2"
+     ],
+     "a": 1,
+     "e": "u<sub>n+1</sub> = −2(2(−2)<sup>n</sup> − 2) − 6 = 2(−2)<sup>n+1</sup> − 2 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 2u<sub>n</sub> − 4. On veut montrer par récurrence que u<sub>n</sub> = −4 × 2<sup>n</sup> + 4. Hérédité : on suppose u<sub>n</sub> = −4 × 2<sup>n</sup> + 4. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−4 × 2<sup>n+1</sup> + 4",
+      "−4 × 2<sup>n+1</sup> + 5",
+      "−3 × 2<sup>n+1</sup> + 4",
+      "−4 × 2<sup>n</sup> + 4"
+     ],
+     "a": 0,
+     "e": "u<sub>n+1</sub> = 2(−4 × 2<sup>n</sup> + 4) − 4 = −4 × 2<sup>n+1</sup> + 4 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 3u<sub>n</sub> − 6. On veut montrer par récurrence que u<sub>n</sub> = 2 × 3<sup>n</sup> + 3. Hérédité : on suppose u<sub>n</sub> = 2 × 3<sup>n</sup> + 3. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "2 × 3<sup>n</sup> + 3",
+      "2 × 3<sup>n+1</sup> + 4",
+      "3 × 3<sup>n+1</sup> + 3",
+      "2 × 3<sup>n+1</sup> + 3"
+     ],
+     "a": 3,
+     "e": "u<sub>n+1</sub> = 3(2 × 3<sup>n</sup> + 3) − 6 = 2 × 3<sup>n+1</sup> + 3 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> − 2. On veut montrer par récurrence que u<sub>n</sub> = 3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 4. Hérédité : on suppose u<sub>n</sub> = 3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 4. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 3",
+      "3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 4",
+      "3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 4",
+      "4(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 4"
+     ],
+     "a": 1,
+     "e": "u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>(3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 4) − 2 = 3(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 4 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>u<sub>n</sub> − 1. On veut montrer par récurrence que u<sub>n</sub> = 5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 2. Hérédité : on suppose u<sub>n</sub> = 5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 2. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 1",
+      "6(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 2",
+      "5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 2",
+      "5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 2"
+     ],
+     "a": 3,
+     "e": "u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>(5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n</sup> − 2) − 1 = 5(<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)<sup>n+1</sup> − 2 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 2u<sub>n</sub> + 6. On veut montrer par récurrence que u<sub>n</sub> = 3 × 2<sup>n</sup> − 6. Hérédité : on suppose u<sub>n</sub> = 3 × 2<sup>n</sup> − 6. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "3 × 2<sup>n</sup> − 6",
+      "4 × 2<sup>n+1</sup> − 6",
+      "3 × 2<sup>n+1</sup> − 6",
+      "3 × 2<sup>n+1</sup> − 5"
+     ],
+     "a": 2,
+     "e": "u<sub>n+1</sub> = 2(3 × 2<sup>n</sup> − 6) + 6 = 3 × 2<sup>n+1</sup> − 6 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = 3u<sub>n</sub> − 6. On veut montrer par récurrence que u<sub>n</sub> = −3<sup>n</sup> + 3. Hérédité : on suppose u<sub>n</sub> = −3<sup>n</sup> + 3. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "−2 × 3<sup>n+1</sup> + 3",
+      "−3<sup>n+1</sup> + 4",
+      "−3<sup>n</sup> + 3",
+      "−3<sup>n+1</sup> + 3"
+     ],
+     "a": 3,
+     "e": "u<sub>n+1</sub> = 3(−3<sup>n</sup> + 3) − 6 = −3<sup>n+1</sup> + 3 : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>u<sub>n</sub>. On veut montrer par récurrence que u<sub>n</sub> = 2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup>. Hérédité : on suppose u<sub>n</sub> = 2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup>. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup>",
+      "2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup>",
+      "3(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup>",
+      "2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> + 1"
+     ],
+     "a": 1,
+     "e": "u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>(2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup>) + 0 = 2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> : c’est <b>P(n + 1)</b>."
+    },
+    {
+     "q": "(u<sub>n</sub>) vérifie u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>u<sub>n</sub> + 2. On veut montrer par récurrence que u<sub>n</sub> = 4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup> + 3. Hérédité : on suppose u<sub>n</sub> = 4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup> + 3. Que vaut alors u<sub>n+1</sub> ?",
+     "c": [
+      "4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> + 4",
+      "4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> + 3",
+      "4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup> + 3",
+      "5(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> + 3"
+     ],
+     "a": 1,
+     "e": "u<sub>n+1</sub> = <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>(4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup> + 3) + 2 = 4(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n+1</sup> + 3 : c’est <b>P(n + 1)</b>."
+    }
+   ]
+  },
+  {
+   "title": "Sens de variation",
+   "items": [
+    {
+     "q": "Pour tout n ⩾ 1, u<sub>n+1</sub> ÷ u<sub>n</sub> = <span class='fr'><span class='fn'>n</span><span class='fd'>n + 4</span></span> et les termes sont strictement positifs. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "décroissante",
+      "constante",
+      "croissante",
+      "on ne peut pas savoir"
+     ],
+     "a": 0,
+     "e": "n ÷ (n + 4) &lt; 1 et u<sub>n</sub> &gt; 0 : u<sub>n+1</sub> &lt; u<sub>n</sub>, la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = −n² − 2. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "on ne peut pas savoir",
+      "croissante",
+      "décroissante",
+      "constante"
+     ],
+     "a": 2,
+     "e": "La différence est strictement négative pour tout n : la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = 5 × 2<sup>n</sup> − 5. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "décroissante",
+      "croissante",
+      "ni croissante ni décroissante",
+      "constante"
+     ],
+     "a": 1,
+     "e": "(2)ⁿ est croissante et le coefficient 5 est positif : (u<sub>n</sub>) est <b>croissante</b>."
+    },
+    {
+     "q": "Pour tout n ⩾ 1, u<sub>n+1</sub> ÷ u<sub>n</sub> = <span class='fr'><span class='fn'>n</span><span class='fd'>n + 5</span></span> et les termes sont strictement positifs. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "on ne peut pas savoir",
+      "décroissante",
+      "constante",
+      "croissante"
+     ],
+     "a": 1,
+     "e": "n ÷ (n + 5) &lt; 1 et u<sub>n</sub> &gt; 0 : u<sub>n+1</sub> &lt; u<sub>n</sub>, la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = n² + 1. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "décroissante",
+      "croissante",
+      "on ne peut pas savoir",
+      "constante"
+     ],
+     "a": 1,
+     "e": "La différence est strictement positive pour tout n : la suite est <b>croissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = 2(<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)<sup>n</sup> + 5. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "ni croissante ni décroissante",
+      "décroissante",
+      "constante",
+      "croissante"
+     ],
+     "a": 1,
+     "e": "(<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)ⁿ est décroissante et le coefficient 2 est positif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = −n² − 4. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "constante",
+      "croissante",
+      "on ne peut pas savoir",
+      "décroissante"
+     ],
+     "a": 3,
+     "e": "La différence est strictement négative pour tout n : la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = −4 × 2<sup>n</sup> + 5. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "décroissante",
+      "croissante",
+      "constante",
+      "ni croissante ni décroissante"
+     ],
+     "a": 0,
+     "e": "(2)ⁿ est croissante et le coefficient −4 est négatif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = −2 × 3<sup>n</sup> + 5. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "décroissante",
+      "constante",
+      "ni croissante ni décroissante",
+      "croissante"
+     ],
+     "a": 0,
+     "e": "(3)ⁿ est croissante et le coefficient −2 est négatif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n ⩾ 1, u<sub>n+1</sub> ÷ u<sub>n</sub> = <span class='fr'><span class='fn'>n</span><span class='fd'>n + 2</span></span> et les termes sont strictement positifs. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "croissante",
+      "constante",
+      "décroissante",
+      "on ne peut pas savoir"
+     ],
+     "a": 2,
+     "e": "n ÷ (n + 2) &lt; 1 et u<sub>n</sub> &gt; 0 : u<sub>n+1</sub> &lt; u<sub>n</sub>, la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = 3 × 2<sup>n</sup> + 4. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "ni croissante ni décroissante",
+      "décroissante",
+      "constante",
+      "croissante"
+     ],
+     "a": 3,
+     "e": "(2)ⁿ est croissante et le coefficient 3 est positif : (u<sub>n</sub>) est <b>croissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = −n² − 1. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "constante",
+      "décroissante",
+      "on ne peut pas savoir",
+      "croissante"
+     ],
+     "a": 1,
+     "e": "La différence est strictement négative pour tout n : la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = n² + 2. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "croissante",
+      "constante",
+      "décroissante",
+      "on ne peut pas savoir"
+     ],
+     "a": 0,
+     "e": "La différence est strictement positive pour tout n : la suite est <b>croissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = (<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)<sup>n</sup> + 2. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "constante",
+      "croissante",
+      "décroissante",
+      "ni croissante ni décroissante"
+     ],
+     "a": 2,
+     "e": "(<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)ⁿ est décroissante et le coefficient 1 est positif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n ⩾ 1, u<sub>n+1</sub> ÷ u<sub>n</sub> = <span class='fr'><span class='fn'>n</span><span class='fd'>n + 9</span></span> et les termes sont strictement positifs. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "on ne peut pas savoir",
+      "croissante",
+      "constante",
+      "décroissante"
+     ],
+     "a": 3,
+     "e": "n ÷ (n + 9) &lt; 1 et u<sub>n</sub> &gt; 0 : u<sub>n+1</sub> &lt; u<sub>n</sub>, la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = −n² − 3. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "constante",
+      "croissante",
+      "décroissante",
+      "on ne peut pas savoir"
+     ],
+     "a": 2,
+     "e": "La différence est strictement négative pour tout n : la suite est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = 2(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)<sup>n</sup> − 4. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "croissante",
+      "ni croissante ni décroissante",
+      "constante",
+      "décroissante"
+     ],
+     "a": 3,
+     "e": "(<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)ⁿ est décroissante et le coefficient 2 est positif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = −2 × 3<sup>n</sup> − 4. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "ni croissante ni décroissante",
+      "croissante",
+      "constante",
+      "décroissante"
+     ],
+     "a": 3,
+     "e": "(3)ⁿ est croissante et le coefficient −2 est négatif : (u<sub>n</sub>) est <b>décroissante</b>."
+    },
+    {
+     "q": "Pour tout n, u<sub>n+1</sub> − u<sub>n</sub> = n² + 4. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "croissante",
+      "constante",
+      "on ne peut pas savoir",
+      "décroissante"
+     ],
+     "a": 0,
+     "e": "La différence est strictement positive pour tout n : la suite est <b>croissante</b>."
+    },
+    {
+     "q": "u<sub>n</sub> = 4 × 3<sup>n</sup> − 1. Quel est le sens de variation de (u<sub>n</sub>) ?",
+     "c": [
+      "ni croissante ni décroissante",
+      "décroissante",
+      "croissante",
+      "constante"
+     ],
+     "a": 2,
+     "e": "(3)ⁿ est croissante et le coefficient 4 est positif : (u<sub>n</sub>) est <b>croissante</b>."
+    }
+   ]
+  },
+  {
+   "title": "Inégalités et seuils",
+   "items": [
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 30 265 ?",
+     "c": [
+      "14",
+      "17",
+      "16",
+      "15"
+     ],
+     "a": 3,
+     "e": "2<sup>14</sup> = 16 384 &lt; 30 265 et 2<sup>15</sup> = 32 768 ⩾ 30 265 : <b>n = 15</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 33 625 ?",
+     "c": [
+      "16",
+      "15",
+      "17",
+      "18"
+     ],
+     "a": 0,
+     "e": "2<sup>15</sup> = 32 768 &lt; 33 625 et 2<sup>16</sup> = 65 536 ⩾ 33 625 : <b>n = 16</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 3<sup>n</sup> ⩾ 21 734 ?",
+     "c": [
+      "12",
+      "11",
+      "10",
+      "9"
+     ],
+     "a": 2,
+     "e": "3<sup>9</sup> = 19 683 &lt; 21 734 et 3<sup>10</sup> = 59 049 ⩾ 21 734 : <b>n = 10</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 31 388 ?",
+     "c": [
+      "16",
+      "17",
+      "15",
+      "14"
+     ],
+     "a": 2,
+     "e": "2<sup>14</sup> = 16 384 &lt; 31 388 et 2<sup>15</sup> = 32 768 ⩾ 31 388 : <b>n = 15</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 4 413 ?",
+     "c": [
+      "15",
+      "13",
+      "14",
+      "12"
+     ],
+     "a": 1,
+     "e": "2<sup>12</sup> = 4 096 &lt; 4 413 et 2<sup>13</sup> = 8 192 ⩾ 4 413 : <b>n = 13</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 41 340 ?",
+     "c": [
+      "17",
+      "15",
+      "18",
+      "16"
+     ],
+     "a": 3,
+     "e": "2<sup>15</sup> = 32 768 &lt; 41 340 et 2<sup>16</sup> = 65 536 ⩾ 41 340 : <b>n = 16</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 5<sup>n</sup> ⩾ 43 290 ?",
+     "c": [
+      "9",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "5<sup>6</sup> = 15 625 &lt; 43 290 et 5<sup>7</sup> = 78 125 ⩾ 43 290 : <b>n = 7</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,09)<sup>20</sup> obtient-on ?",
+     "c": [
+      "2,8",
+      "21,09",
+      "1,8",
+      "1,09"
+     ],
+     "a": 0,
+     "e": "1 + 20 × 0,09 = <b>2,8</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 5<sup>n</sup> ⩾ 1 755 ?",
+     "c": [
+      "4",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "5<sup>4</sup> = 625 &lt; 1 755 et 5<sup>5</sup> = 3 125 ⩾ 1 755 : <b>n = 5</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 3<sup>n</sup> ⩾ 16 190 ?",
+     "c": [
+      "11",
+      "8",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "3<sup>8</sup> = 6 561 &lt; 16 190 et 3<sup>9</sup> = 19 683 ⩾ 16 190 : <b>n = 9</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,07)<sup>12</sup> obtient-on ?",
+     "c": [
+      "13,07",
+      "1,07",
+      "1,84",
+      "0,84"
+     ],
+     "a": 2,
+     "e": "1 + 12 × 0,07 = <b>1,84</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,02)<sup>30</sup> obtient-on ?",
+     "c": [
+      "1,6",
+      "0,6",
+      "1,02",
+      "31,02"
+     ],
+     "a": 0,
+     "e": "1 + 30 × 0,02 = <b>1,6</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 5<sup>n</sup> ⩾ 22 153 ?",
+     "c": [
+      "8",
+      "6",
+      "9",
+      "7"
+     ],
+     "a": 3,
+     "e": "5<sup>6</sup> = 15 625 &lt; 22 153 et 5<sup>7</sup> = 78 125 ⩾ 22 153 : <b>n = 7</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,05)<sup>20</sup> obtient-on ?",
+     "c": [
+      "2",
+      "21,05",
+      "1",
+      "1,05"
+     ],
+     "a": 0,
+     "e": "1 + 20 × 0,05 = <b>2</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 1 199 ?",
+     "c": [
+      "13",
+      "11",
+      "12",
+      "10"
+     ],
+     "a": 1,
+     "e": "2<sup>10</sup> = 1 024 &lt; 1 199 et 2<sup>11</sup> = 2 048 ⩾ 1 199 : <b>n = 11</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 22 201 ?",
+     "c": [
+      "17",
+      "15",
+      "16",
+      "14"
+     ],
+     "a": 1,
+     "e": "2<sup>14</sup> = 16 384 &lt; 22 201 et 2<sup>15</sup> = 32 768 ⩾ 22 201 : <b>n = 15</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 26 156 ?",
+     "c": [
+      "16",
+      "17",
+      "14",
+      "15"
+     ],
+     "a": 3,
+     "e": "2<sup>14</sup> = 16 384 &lt; 26 156 et 2<sup>15</sup> = 32 768 ⩾ 26 156 : <b>n = 15</b>."
+    },
+    {
+     "q": "Quel est le plus petit entier n tel que 2<sup>n</sup> ⩾ 4 904 ?",
+     "c": [
+      "12",
+      "14",
+      "15",
+      "13"
+     ],
+     "a": 3,
+     "e": "2<sup>12</sup> = 4 096 &lt; 4 904 et 2<sup>13</sup> = 8 192 ⩾ 4 904 : <b>n = 13</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,01)<sup>38</sup> obtient-on ?",
+     "c": [
+      "1,01",
+      "1,38",
+      "39,01",
+      "0,38"
+     ],
+     "a": 1,
+     "e": "1 + 38 × 0,01 = <b>1,38</b>."
+    },
+    {
+     "q": "Inégalité de Bernoulli : pour x &gt; 0 et n entier, (1 + x)ⁿ ⩾ 1 + nx. Quelle minoration de (1 + 0,07)<sup>9</sup> obtient-on ?",
+     "c": [
+      "1,63",
+      "0,63",
+      "10,07",
+      "1,07"
+     ],
+     "a": 0,
+     "e": "1 + 9 × 0,07 = <b>1,63</b>."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-11-22",
+ "country": "fr",
+ "subject": "maths",
+ "grade": "terminale"
+}
