@@ -634,6 +634,14 @@ CA-ON / Math / Grade 8（EQAO なし。次は Grade 9）
 18. composite-area-and-volume ✓
 19. interest-and-credit ✓
 
+CA-ON / Math / Grade 9–12（Grade 9 は MTH1W（2021）、Grade 10 は MPM2D（2005）、Grade 11 は MCR3U Functions、Grade 12 は MHF4U・MCV4U（ベクトル）・MDM4U（2007）。Grade 12 のページに 3 科目が並ぶ（domain が「MHF4U: Advanced Functions」など））— 生成は `python3 tools/caon_hsm.py [grade-9|slug …]`（1 単元ずつ別のプロセスで。seed は 230000 + 1000 × 学年 + sort）。単元は caon_hsm.UNITS（US 高校・US Grade 7–8・UK Year 9 の生成スクリプト）。
+共通部品は `tools/xport.py`：Country（名前・地名・お金・数の書き方・words・leaks・fix）と port()（make() の形と US Grade 6–8 の write_unit() の形の両方を横取り。rep は文字の置き換え、irep は特定の問題だけの置き換え、drop は問題関数を包んで合う問題を作り直す、swap は関数の差し替え）。
+caon_hsm は METRIC（ft→m、miles→km、mph→km/h、lb→kg、gallon→litre）で単位を書き換え、物理の式が変わる問題（−16t² の落下、v² sin 2θ / 32 の射程）は IREP と _app_metric でメートル法（5t²、9.8）に作り直す。fix は uk_text → ca_cs.FIX（-ize）→ m∠→∠、meter→metre。standard_code は「MTH1W, Strand C: Algebra」「MPM2D: Trigonometry」「MHF4U: Trigonometric Functions」。core.php の grade_standard() に ca-on/math の 9–12
+Grade 9: exponent-laws simplifying-algebraic-expressions solving-linear-equations rearranging-formulas slope-and-rate-of-change linear-relations scatter-plots-and-lines-of-best-fit volume-of-prisms-cylinders-cones-and-spheres angle-properties simple-and-compound-interest ✓
+Grade 10: solving-linear-systems midpoint-and-length-of-a-line-segment equations-of-circles multiplying-polynomials factoring-polynomials solving-quadratic-equations-by-factoring quadratic-formula-and-completing-the-square graphing-quadratic-relations similar-triangles primary-trigonometric-ratios sine-law-and-cosine-law ✓
+Grade 11: functions-and-function-notation domain-and-range inverse-functions transformations-of-functions rational-expressions exponent-laws-and-rational-exponents exponential-functions trigonometric-identities sequences-and-series ✓
+Grade 12: polynomial-functions dividing-polynomials-and-the-factor-theorem rational-functions logarithms exponential-and-logarithmic-equations radian-measure-and-the-unit-circle graphs-of-sinusoidal-functions compound-angle-formulas solving-trigonometric-equations introduction-to-vectors vector-operations permutations-and-combinations pascals-triangle-and-the-binomial-theorem expected-value-and-probability-distributions the-normal-distribution ✓（MCV4U の微分は必要なら後で）
+
 CA-BC / Math（BC Mathematics Curriculum K–9）— country `ca-bc`（name「British Columbia, Canada」）、subject `math`、grade `grade-N`、Letter。生成スクリプトは `gen_cabc_math_*`。
 Ontario と同じカナダ英語・お金・数の書き方。税は GST 5% + PST 7%（HST・13% は使わない）。評価は FSA（Grade 4・7）。
 standard_code は「Grade 4: Number」形式、standard_text は BC の Content 原文、standard_url は https://curriculum.gov.bc.ca/curriculum/mathematics/N/core
