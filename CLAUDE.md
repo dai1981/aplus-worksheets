@@ -2885,6 +2885,11 @@ it_inf.esc は <span class='code'> の外だけ it_sci.esc（前置詞＋冠詞�
 トピックは topics.php の `topic_defs_informatica_it()`、MQ_TOPIC_FIELD にも入れた。学年を足したら `python3 tools/cs_catalog.py`
 IT / Informatica は prima〜quinta liceo（31 単元）まで完了
 
+CA-ON / Computer Studies（The Ontario Curriculum：Grade 10 は ICD2O Digital Technology and Innovations in the Changing World（2022）、Grade 11 は ICS3U、Grade 12 は ICS4U（Computer Studies, Grades 10 to 12, 2008））— country `ca-on`、subject `computer-science`（name「Computer Studies」、sort 3）、grade `grade-10`〜`grade-12`。Python。
+生成：`python3 tools/ca_cs.py grade-11 [slug|番号]`（seed は 210000 + 1000 × grade + sort）。単元は ca_cs.ROWS（UK の GCSE・A level の単元を Python で使い、GCSE は us_cs_hs.OVR、A level の OOP・Boolean algebra は OVR_A で文を直す。法律は自前の law_unit（Criminal Code・PIPEDA・Copyright Act と fair dealing・CASL・AODA））。
+ca_cs.fix：カナダ式（-ize、program、math、students、decimal、postal code、garbage）と、cs_gen5 の OCR 疑似コード（function … endfunction、class … endclass、private、new、MOD、DIV）を code span の中で Python に直す（erl_py）。standard_code は「ICS3U, Strand A: Programming Concepts and Skills」、domain は strand 名。トピックは topic_defs_computing
+CA-ON / Computer Studies は Grade 10〜12（34 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

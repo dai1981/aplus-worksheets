@@ -1,0 +1,1157 @@
+{
+ "slug": "binary-addition-and-shifts",
+ "title": "Binary addition and shifts",
+ "seo_title": "Grade 11 Computer Studies (ICS3U): Binary addition and shifts Worksheets",
+ "short_title": "Binary arithmetic",
+ "domain": "Computer Environments and Systems",
+ "standard_code": "ICS3U, Strand C: Computer Environments and Systems",
+ "standard_url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf",
+ "standard_text": "Add binary numbers, recognize overflow and use binary shifts. (summary of the Ontario curriculum, ICS3U Introduction to Computer Science, Grade 11)",
+ "meta_desc": "Free Ontario Grade 11 computer studies worksheets (ICS3U) on binary arithmetic: adding 8-bit binary numbers, overflow errors and binary shifts left and right. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "A left shift multiplies by 2 for each place",
+ "key_sub": "Shift left n places to multiply by 2ⁿ; shift right to divide by 2ⁿ (bits that fall off are lost).",
+ "body_html": "<h2>How to think about it</h2><p>Add binary from the right, carrying 1 when the column makes 2 or 3. An <b>overflow</b> happens when the result needs more than 8 bits. A <b>binary shift</b> moves every bit: left by 1 doubles the number, right by 1 halves it (rounding down).</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Shift 00010110 two places left.</p><p class='sn-ex-s'>Move every bit 2 places left: 01011000.</p><p class='sn-ex-s'>22 × 4 = 88.</p><p class='sn-ex-a'>Answer: 01011000 (88)</p></div><h2>Common mistakes</h2><ul><li>Forgetting the final carry, which causes the overflow.</li><li>Shifting the wrong way: left multiplies, right divides.</li></ul>",
+ "faq": [
+  {
+   "q": "What happens to the bits shifted off the end?",
+   "a": "They are lost. Shifting right can lose a 1, so the answer is rounded down."
+  },
+  {
+   "q": "Why is overflow a problem?",
+   "a": "The result is wrong because the extra bit cannot be stored, which can cause errors in programs."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Binary addition",
+   "items": [
+    {
+     "q": "What is <b>00001011 + 01010101</b> in binary?",
+     "c": [
+      "01100010",
+      "01011111",
+      "01011110",
+      "01100000"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 11 + 85 = 96."
+    },
+    {
+     "q": "What is <b>01101110 + 00111101</b> in binary?",
+     "c": [
+      "01010011",
+      "10101011",
+      "10101101",
+      "01111111"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 110 + 61 = 171."
+    },
+    {
+     "q": "What is <b>01010000 + 00010010</b> in binary?",
+     "c": [
+      "01010010",
+      "01100010",
+      "01000010",
+      "01100100"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 80 + 18 = 98."
+    },
+    {
+     "q": "What is <b>10001010 + 00000011</b> in binary?",
+     "c": [
+      "10001101",
+      "10001001",
+      "10001011",
+      "10001111"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 138 + 3 = 141."
+    },
+    {
+     "q": "What is <b>01100001 + 01001110</b> in binary?",
+     "c": [
+      "01101111",
+      "10101111",
+      "10110001",
+      "00101111"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 97 + 78 = 175."
+    },
+    {
+     "q": "What is <b>00011100 + 10101111</b> in binary?",
+     "c": [
+      "11001011",
+      "11001101",
+      "10110011",
+      "10111111"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 28 + 175 = 203."
+    },
+    {
+     "q": "What is <b>00111001 + 01100000</b> in binary?",
+     "c": [
+      "10011011",
+      "01011001",
+      "01111001",
+      "10011001"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 57 + 96 = 153."
+    },
+    {
+     "q": "What is <b>10010110 + 00001100</b> in binary?",
+     "c": [
+      "10100100",
+      "10011010",
+      "10100010",
+      "10011110"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 150 + 12 = 162."
+    },
+    {
+     "q": "What is <b>00001110 + 01001111</b> in binary?",
+     "c": [
+      "01001111",
+      "01011111",
+      "01000001",
+      "01011101"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 14 + 79 = 93."
+    },
+    {
+     "q": "What is <b>01001011 + 10001110</b> in binary?",
+     "c": [
+      "11011001",
+      "11011011",
+      "11001111",
+      "11000101"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 75 + 142 = 217."
+    },
+    {
+     "q": "What is <b>00110111 + 00011110</b> in binary?",
+     "c": [
+      "01010101",
+      "00111111",
+      "00101001",
+      "01010111"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 55 + 30 = 85."
+    },
+    {
+     "q": "What is <b>01001011 + 00011111</b> in binary?",
+     "c": [
+      "01101010",
+      "01011111",
+      "01010100",
+      "01101100"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 75 + 31 = 106."
+    },
+    {
+     "q": "What is <b>00111001 + 10100010</b> in binary?",
+     "c": [
+      "11011101",
+      "11011011",
+      "10111011",
+      "10011011"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 57 + 162 = 219."
+    },
+    {
+     "q": "What is <b>00000111 + 01011101</b> in binary?",
+     "c": [
+      "01011111",
+      "01011010",
+      "01100100",
+      "01100110"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 7 + 93 = 100."
+    },
+    {
+     "q": "What is <b>00010101 + 11010111</b> in binary?",
+     "c": [
+      "11010111",
+      "11000010",
+      "11101100",
+      "11101110"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 21 + 215 = 236."
+    },
+    {
+     "q": "What is <b>00001101 + 00010011</b> in binary?",
+     "c": [
+      "00100010",
+      "00100000",
+      "00011110",
+      "00011111"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 13 + 19 = 32."
+    },
+    {
+     "q": "What is <b>00111110 + 01110000</b> in binary?",
+     "c": [
+      "01111110",
+      "10110000",
+      "01001110",
+      "10101110"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 62 + 112 = 174."
+    },
+    {
+     "q": "What is <b>01110010 + 01100011</b> in binary?",
+     "c": [
+      "00010001",
+      "11010111",
+      "11010101",
+      "01110011"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 114 + 99 = 213."
+    },
+    {
+     "q": "What is <b>01010111 + 10010101</b> in binary?",
+     "c": [
+      "11000010",
+      "11101110",
+      "11101100",
+      "11010111"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 87 + 149 = 236."
+    },
+    {
+     "q": "What is <b>01010010 + 01100010</b> in binary?",
+     "c": [
+      "01110010",
+      "10110110",
+      "00110000",
+      "10110100"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 82 + 98 = 180."
+    }
+   ]
+  },
+  {
+   "title": "Overflow",
+   "items": [
+    {
+     "q": "What is <b>10110011 + 01101101</b> in binary?",
+     "c": [
+      "00100010",
+      "11111111",
+      "11011110",
+      "100100000"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 179 + 109 = 288 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "How many different values can 8 bits represent?",
+     "c": [
+      "255",
+      "16",
+      "128",
+      "256"
+     ],
+     "a": 3,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>8</sup> = 256."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>10001110 + 01111010</b>. What happens?",
+     "c": [
+      "The answer is 0",
+      "A carry into bit 1 is lost",
+      "An overflow error: the answer needs 9 bits",
+      "The answer is 00001000 with no error"
+     ],
+     "a": 2,
+     "e": "142 + 122 = 264, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "How many different values can 4 bits represent?",
+     "c": [
+      "16",
+      "15",
+      "8",
+      "12"
+     ],
+     "a": 0,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>4</sup> = 16."
+    },
+    {
+     "q": "What is <b>10011010 + 10010011</b> in binary?",
+     "c": [
+      "00101111",
+      "10011011",
+      "100101101",
+      "00001001"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 154 + 147 = 301 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is <b>00111000 + 11100001</b> in binary?",
+     "c": [
+      "100011001",
+      "11111001",
+      "00011011",
+      "11011001"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 56 + 225 = 281 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is <b>11011011 + 11101001</b> in binary?",
+     "c": [
+      "11111011",
+      "00110010",
+      "11000110",
+      "111000100"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 219 + 233 = 452 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>00000110 + 11111110</b>. What happens?",
+     "c": [
+      "The answer is 0",
+      "The answer is 00000100 with no error",
+      "A carry into bit 1 is lost",
+      "An overflow error: the answer needs 9 bits"
+     ],
+     "a": 3,
+     "e": "6 + 254 = 260, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>00110000 + 11011111</b>. What happens?",
+     "c": [
+      "A carry into bit 1 is lost",
+      "An overflow error: the answer needs 9 bits",
+      "The answer is 0",
+      "The answer is 00001111 with no error"
+     ],
+     "a": 1,
+     "e": "48 + 223 = 271, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "What is the largest number you can store in 4 bits?",
+     "c": [
+      "15",
+      "8",
+      "16",
+      "4"
+     ],
+     "a": 0,
+     "e": "4 bits give 2<sup>4</sup> = 16 patterns, from 0 to 15."
+    },
+    {
+     "q": "How many different values can 3 bits represent?",
+     "c": [
+      "8",
+      "4",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>3</sup> = 8."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>10011110 + 10100011</b>. What happens?",
+     "c": [
+      "A carry into bit 1 is lost",
+      "The answer is 0",
+      "An overflow error: the answer needs 9 bits",
+      "The answer is 01000001 with no error"
+     ],
+     "a": 2,
+     "e": "158 + 163 = 321, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>00110011 + 11101011</b>. What happens?",
+     "c": [
+      "A carry into bit 1 is lost",
+      "The answer is 00011110 with no error",
+      "An overflow error: the answer needs 9 bits",
+      "The answer is 0"
+     ],
+     "a": 2,
+     "e": "51 + 235 = 286, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>11011101 + 11111000</b>. What happens?",
+     "c": [
+      "The answer is 11010101 with no error",
+      "An overflow error: the answer needs 9 bits",
+      "A carry into bit 1 is lost",
+      "The answer is 0"
+     ],
+     "a": 1,
+     "e": "221 + 248 = 469, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "What is <b>10011101 + 11011101</b> in binary?",
+     "c": [
+      "101111010",
+      "01000000",
+      "11011101",
+      "01111100"
+     ],
+     "a": 0,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 157 + 221 = 378 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "How many different values can 10 bits represent?",
+     "c": [
+      "1,023",
+      "1,024",
+      "512",
+      "20"
+     ],
+     "a": 1,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>10</sup> = 1024."
+    },
+    {
+     "q": "What is <b>11010110 + 10011010</b> in binary?",
+     "c": [
+      "01001100",
+      "101110000",
+      "01110010",
+      "11011110"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 214 + 154 = 368 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is the largest number you can store in 5 bits?",
+     "c": [
+      "32",
+      "16",
+      "10",
+      "31"
+     ],
+     "a": 3,
+     "e": "5 bits give 2<sup>5</sup> = 32 patterns, from 0 to 31."
+    },
+    {
+     "q": "What is <b>11101001 + 10010101</b> in binary?",
+     "c": [
+      "10000000",
+      "11111101",
+      "101111110",
+      "01111100"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 233 + 149 = 382 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is <b>01111101 + 11011100</b> in binary?",
+     "c": [
+      "10100001",
+      "101011001",
+      "11111101",
+      "01011011"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 125 + 220 = 345 (it needs 9 bits: overflow)."
+    }
+   ]
+  },
+  {
+   "title": "Binary shifts",
+   "items": [
+    {
+     "q": "The binary number <b>10111101</b> is shifted 2 places to the right. What is the result in decimal?",
+     "c": [
+      "48",
+      "378",
+      "47",
+      "94"
+     ],
+     "a": 2,
+     "e": "A right shift by 2 divides by 2<sup>2</sup> = 4 and drops any remainder: 189 ÷ 4 = 47."
+    },
+    {
+     "q": "The binary number <b>01001111</b> is shifted 3 places to the right. What is the result in decimal?",
+     "c": [
+      "9",
+      "10",
+      "26",
+      "158"
+     ],
+     "a": 0,
+     "e": "A right shift by 3 divides by 2<sup>3</sup> = 8 and drops any remainder: 79 ÷ 8 = 9."
+    },
+    {
+     "q": "The binary number <b>00100011</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "141",
+      "70",
+      "8",
+      "140"
+     ],
+     "a": 3,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 35 × 4 = 140."
+    },
+    {
+     "q": "The binary number <b>00100110</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "19",
+      "76",
+      "38",
+      "77"
+     ],
+     "a": 1,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 38 × 2 = 76."
+    },
+    {
+     "q": "The binary number <b>00010101</b> is shifted 3 places to the left. What is the result in decimal?",
+     "c": [
+      "63",
+      "168",
+      "2",
+      "169"
+     ],
+     "a": 1,
+     "e": "A left shift by 3 multiplies by 2<sup>3</sup> = 8: 21 × 8 = 168."
+    },
+    {
+     "q": "The binary number <b>00011011</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "109",
+      "54",
+      "108",
+      "6"
+     ],
+     "a": 2,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 27 × 4 = 108."
+    },
+    {
+     "q": "The binary number <b>00011011</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "55",
+      "27",
+      "13",
+      "54"
+     ],
+     "a": 3,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 27 × 2 = 54."
+    },
+    {
+     "q": "The binary number <b>00110100</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "104",
+      "105",
+      "52",
+      "26"
+     ],
+     "a": 0,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 52 × 2 = 104."
+    },
+    {
+     "q": "The binary number <b>00001011</b> is shifted 3 places to the right. What is the result in decimal?",
+     "c": [
+      "1",
+      "2",
+      "88",
+      "3"
+     ],
+     "a": 0,
+     "e": "A right shift by 3 divides by 2<sup>3</sup> = 8 and drops any remainder: 11 ÷ 8 = 1."
+    },
+    {
+     "q": "The binary number <b>10010011</b> is shifted 2 places to the right. What is the result in decimal?",
+     "c": [
+      "36",
+      "294",
+      "37",
+      "73"
+     ],
+     "a": 0,
+     "e": "A right shift by 2 divides by 2<sup>2</sup> = 4 and drops any remainder: 147 ÷ 4 = 36."
+    },
+    {
+     "q": "The binary number <b>11001100</b> is shifted 3 places to the right. What is the result in decimal?",
+     "c": [
+      "25",
+      "26",
+      "408",
+      "68"
+     ],
+     "a": 0,
+     "e": "A right shift by 3 divides by 2<sup>3</sup> = 8 and drops any remainder: 204 ÷ 8 = 25."
+    },
+    {
+     "q": "The binary number <b>00100111</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "19",
+      "78",
+      "39",
+      "79"
+     ],
+     "a": 1,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 39 × 2 = 78."
+    },
+    {
+     "q": "The binary number <b>00110001</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "24",
+      "99",
+      "49",
+      "98"
+     ],
+     "a": 3,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 49 × 2 = 98."
+    },
+    {
+     "q": "The binary number <b>00111111</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "63",
+      "31",
+      "127",
+      "126"
+     ],
+     "a": 3,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 63 × 2 = 126."
+    },
+    {
+     "q": "The binary number <b>00010100</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "41",
+      "20",
+      "40",
+      "10"
+     ],
+     "a": 2,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 20 × 2 = 40."
+    },
+    {
+     "q": "The binary number <b>00111111</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "253",
+      "15",
+      "252",
+      "126"
+     ],
+     "a": 2,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 63 × 4 = 252."
+    },
+    {
+     "q": "The binary number <b>00001101</b> is shifted 1 place to the right. What is the result in decimal?",
+     "c": [
+      "7",
+      "13",
+      "26",
+      "6"
+     ],
+     "a": 3,
+     "e": "A right shift by 1 divides by 2<sup>1</sup> = 2 and drops any remainder: 13 ÷ 2 = 6."
+    },
+    {
+     "q": "The binary number <b>00000110</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "12",
+      "24",
+      "25",
+      "1"
+     ],
+     "a": 1,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 6 × 4 = 24."
+    },
+    {
+     "q": "The binary number <b>11010010</b> is shifted 3 places to the right. What is the result in decimal?",
+     "c": [
+      "420",
+      "27",
+      "26",
+      "70"
+     ],
+     "a": 2,
+     "e": "A right shift by 3 divides by 2<sup>3</sup> = 8 and drops any remainder: 210 ÷ 8 = 26."
+    },
+    {
+     "q": "The binary number <b>11000101</b> is shifted 1 place to the right. What is the result in decimal?",
+     "c": [
+      "99",
+      "98",
+      "197",
+      "394"
+     ],
+     "a": 1,
+     "e": "A right shift by 1 divides by 2<sup>1</sup> = 2 and drops any remainder: 197 ÷ 2 = 98."
+    }
+   ]
+  },
+  {
+   "title": "Conversions",
+   "items": [
+    {
+     "q": "What is the decimal number <b>61</b> as an 8-bit binary number?",
+     "c": [
+      "00111110",
+      "00111101",
+      "10111100",
+      "00111100"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 32 + 16 + 8 + 4 + 1 = 61 → 00111101."
+    },
+    {
+     "q": "What is the binary number <b>10111001</b> in decimal?",
+     "c": [
+      "184",
+      "157",
+      "186",
+      "185"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 32 + 16 + 8 + 1 = 185."
+    },
+    {
+     "q": "What is the decimal number <b>25</b> as an 8-bit binary number?",
+     "c": [
+      "00011000",
+      "10011000",
+      "00011001",
+      "00011010"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 16 + 8 + 1 = 25 → 00011001."
+    },
+    {
+     "q": "What is the decimal number <b>216</b> as an 8-bit binary number?",
+     "c": [
+      "11011000",
+      "11010111",
+      "00011011",
+      "11011001"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 16 + 8 = 216 → 11011000."
+    },
+    {
+     "q": "What is the binary number <b>00100000</b> in decimal?",
+     "c": [
+      "4",
+      "33",
+      "32",
+      "31"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 32 = 32."
+    },
+    {
+     "q": "What is the decimal number <b>232</b> as an 8-bit binary number?",
+     "c": [
+      "11100111",
+      "11101000",
+      "11101001",
+      "00010111"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 8 = 232 → 11101000."
+    },
+    {
+     "q": "What is the decimal number <b>73</b> as an 8-bit binary number?",
+     "c": [
+      "01001010",
+      "01001001",
+      "01001000",
+      "10010010"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 64 + 8 + 1 = 73 → 01001001."
+    },
+    {
+     "q": "What is the decimal number <b>51</b> as an 8-bit binary number?",
+     "c": [
+      "00110011",
+      "00110100",
+      "11001100",
+      "00110010"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 32 + 16 + 2 + 1 = 51 → 00110011."
+    },
+    {
+     "q": "What is the binary number <b>11011010</b> in decimal?",
+     "c": [
+      "219",
+      "91",
+      "218",
+      "217"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 128 + 64 + 16 + 8 + 2 = 218."
+    },
+    {
+     "q": "What is the binary number <b>10110011</b> in decimal?",
+     "c": [
+      "178",
+      "205",
+      "180",
+      "179"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 32 + 16 + 2 + 1 = 179."
+    },
+    {
+     "q": "What is the binary number <b>11000100</b> in decimal?",
+     "c": [
+      "196",
+      "195",
+      "35",
+      "197"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 128 + 64 + 4 = 196."
+    },
+    {
+     "q": "What is the binary number <b>10101101</b> in decimal?",
+     "c": [
+      "174",
+      "172",
+      "181",
+      "173"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 32 + 8 + 4 + 1 = 173."
+    },
+    {
+     "q": "What is the decimal number <b>200</b> as an 8-bit binary number?",
+     "c": [
+      "00010011",
+      "11001000",
+      "11001001",
+      "11000111"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 8 = 200 → 11001000."
+    },
+    {
+     "q": "What is the binary number <b>01011110</b> in decimal?",
+     "c": [
+      "93",
+      "95",
+      "122",
+      "94"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 64 + 16 + 8 + 4 + 2 = 94."
+    },
+    {
+     "q": "What is the decimal number <b>168</b> as an 8-bit binary number?",
+     "c": [
+      "10101000",
+      "10101001",
+      "10100111",
+      "00010101"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 8 = 168 → 10101000."
+    },
+    {
+     "q": "What is the decimal number <b>105</b> as an 8-bit binary number?",
+     "c": [
+      "10010110",
+      "01101000",
+      "01101001",
+      "01101010"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 64 + 32 + 8 + 1 = 105 → 01101001."
+    },
+    {
+     "q": "What is the decimal number <b>140</b> as an 8-bit binary number?",
+     "c": [
+      "10001101",
+      "00110001",
+      "10001100",
+      "10001011"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 8 + 4 = 140 → 10001100."
+    },
+    {
+     "q": "What is the binary number <b>11001011</b> in decimal?",
+     "c": [
+      "204",
+      "211",
+      "202",
+      "203"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 64 + 8 + 2 + 1 = 203."
+    },
+    {
+     "q": "What is the binary number <b>01101111</b> in decimal?",
+     "c": [
+      "111",
+      "246",
+      "112",
+      "110"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 64 + 32 + 8 + 4 + 2 + 1 = 111."
+    },
+    {
+     "q": "What is the binary number <b>01011001</b> in decimal?",
+     "c": [
+      "88",
+      "89",
+      "90",
+      "154"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 64 + 16 + 8 + 1 = 89."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "What is the hexadecimal number <b>44</b> in binary?",
+     "c": [
+      "01000101",
+      "11000101",
+      "01000100",
+      "01001100"
+     ],
+     "a": 2,
+     "e": "Each hex digit is 4 bits (a nibble): 4 = 0100 and 4 = 0100, so 44 = 01000100."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>11111000 + 00010110</b>. What happens?",
+     "c": [
+      "The answer is 0",
+      "An overflow error: the answer needs 9 bits",
+      "The answer is 00001110 with no error",
+      "A carry into bit 1 is lost"
+     ],
+     "a": 1,
+     "e": "248 + 22 = 270, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "The binary number <b>00110101</b> is shifted 1 place to the left. What is the result in decimal?",
+     "c": [
+      "53",
+      "106",
+      "107",
+      "26"
+     ],
+     "a": 1,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 53 × 2 = 106."
+    },
+    {
+     "q": "Add these 8-bit binary numbers: <b>11010110 + 11100001</b>. What happens?",
+     "c": [
+      "The answer is 0",
+      "The answer is 10110111 with no error",
+      "An overflow error: the answer needs 9 bits",
+      "A carry into bit 1 is lost"
+     ],
+     "a": 2,
+     "e": "214 + 225 = 439, which is more than 255, the largest 8-bit number, so there is an overflow."
+    },
+    {
+     "q": "The binary number <b>10010100</b> is shifted 2 places to the right. What is the result in decimal?",
+     "c": [
+      "37",
+      "296",
+      "74",
+      "38"
+     ],
+     "a": 0,
+     "e": "A right shift by 2 divides by 2<sup>2</sup> = 4 and drops any remainder: 148 ÷ 4 = 37."
+    },
+    {
+     "q": "What is <b>01001010 + 11000100</b> in binary?",
+     "c": [
+      "00010000",
+      "10001110",
+      "11001110",
+      "100001110"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 74 + 196 = 270 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "The binary number <b>00001000</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "32",
+      "2",
+      "33",
+      "16"
+     ],
+     "a": 0,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 8 × 4 = 32."
+    },
+    {
+     "q": "What is <b>10010011 + 11010101</b> in binary?",
+     "c": [
+      "01000110",
+      "101101000",
+      "11010111",
+      "01101010"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 147 + 213 = 360 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is the hexadecimal number <b>8D</b> in binary?",
+     "c": [
+      "00001101",
+      "11011000",
+      "10001110",
+      "10001101"
+     ],
+     "a": 3,
+     "e": "Each hex digit is 4 bits (a nibble): 8 = 1000 and D = 1101, so 8D = 10001101."
+    },
+    {
+     "q": "What is <b>10001101 + 01100101</b> in binary?",
+     "c": [
+      "11101101",
+      "11110100",
+      "11110010",
+      "11101000"
+     ],
+     "a": 2,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 141 + 101 = 242."
+    },
+    {
+     "q": "The binary number <b>00011100</b> is shifted 2 places to the left. What is the result in decimal?",
+     "c": [
+      "112",
+      "56",
+      "7",
+      "113"
+     ],
+     "a": 0,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 28 × 4 = 112."
+    },
+    {
+     "q": "The binary number <b>10110000</b> is shifted 2 places to the right. What is the result in decimal?",
+     "c": [
+      "352",
+      "88",
+      "44",
+      "45"
+     ],
+     "a": 2,
+     "e": "A right shift by 2 divides by 2<sup>2</sup> = 4 and drops any remainder: 176 ÷ 4 = 44."
+    },
+    {
+     "q": "What is <b>00001110 + 11101111</b> in binary?",
+     "c": [
+      "11100001",
+      "11111111",
+      "11101111",
+      "11111101"
+     ],
+     "a": 3,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 14 + 239 = 253."
+    },
+    {
+     "q": "What is the hexadecimal number <b>AC</b> in binary?",
+     "c": [
+      "10101100",
+      "10101101",
+      "10101110",
+      "11001010"
+     ],
+     "a": 0,
+     "e": "Each hex digit is 4 bits (a nibble): A = 1010 and C = 1100, so AC = 10101100."
+    },
+    {
+     "q": "The binary number <b>11011101</b> is shifted 3 places to the right. What is the result in decimal?",
+     "c": [
+      "28",
+      "442",
+      "73",
+      "27"
+     ],
+     "a": 3,
+     "e": "A right shift by 3 divides by 2<sup>3</sup> = 8 and drops any remainder: 221 ÷ 8 = 27."
+    },
+    {
+     "q": "What is the hexadecimal number <b>FE</b> in binary?",
+     "c": [
+      "11110110",
+      "11111110",
+      "11101111",
+      "11111111"
+     ],
+     "a": 1,
+     "e": "Each hex digit is 4 bits (a nibble): F = 1111 and E = 1110, so FE = 11111110."
+    },
+    {
+     "q": "What is <b>11010111 + 11101110</b> in binary?",
+     "c": [
+      "00111001",
+      "111000101",
+      "11000111",
+      "11111111"
+     ],
+     "a": 1,
+     "e": "Add from the right: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11 (write 1, carry 1). In decimal 215 + 238 = 453 (it needs 9 bits: overflow)."
+    },
+    {
+     "q": "What is the hexadecimal number <b>55</b> in binary?",
+     "c": [
+      "01010110",
+      "01010100",
+      "11010101",
+      "01010101"
+     ],
+     "a": 3,
+     "e": "Each hex digit is 4 bits (a nibble): 5 = 0101 and 5 = 0101, so 55 = 01010101."
+    },
+    {
+     "q": "The binary number <b>10000001</b> is shifted 2 places to the right. What is the result in decimal?",
+     "c": [
+      "32",
+      "258",
+      "64",
+      "33"
+     ],
+     "a": 0,
+     "e": "A right shift by 2 divides by 2<sup>2</sup> = 4 and drops any remainder: 129 ÷ 4 = 32."
+    },
+    {
+     "q": "What is the hexadecimal number <b>E7</b> in binary?",
+     "c": [
+      "11110111",
+      "01111110",
+      "11100111",
+      "11101000"
+     ],
+     "a": 2,
+     "e": "Each hex digit is 4 bits (a nibble): E = 1110 and 7 = 0111, so E7 = 11100111."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "ca-on",
+ "subject": "computer-science",
+ "grade": "grade-11"
+}

@@ -20,6 +20,13 @@ SUBJ = {
                              "intro": "Fiches d’informatique pour le lycée avec corrigés : SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
     ("it", "informatica"): {"name": "Informatica", "sort": 4,
                             "intro": "Schede di informatica per il liceo scientifico, opzione scienze applicate, con soluzioni: per ogni argomento una lezione breve, 100 esercizi corretti online e una scheda da stampare (A4). Architettura del computer, codifica dei dati, algoritmi e programmazione in Python, foglio elettronico, Internet e reti, basi di dati e SQL, calcolo numerico, teoria della computazione e sicurezza."},
+    ("ca-on", "computer-science"): {"name": "Computer Studies", "sort": 3,
+                                    "intro": "Ontario computer studies worksheets with answers for Grades 10 to 12 (ICD2O, ICS3U and ICS4U): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, Python programming, data representation, computer hardware and software, networks, algorithms and data structures, and the law and ethics of digital technology."},
+}
+CAON = {
+    "grade-10": ("Grade 10", 10, "Grade 10 computer studies (ICD2O): computational thinking, Python basics, data types and strings, trace tables, the CPU, memory and storage, operating systems, binary and hexadecimal, network security, and law, ethics and the environment."),
+    "grade-11": ("Grade 11", 11, "Grade 11 computer science (ICS3U): functions, lists and files, searching and sorting, robust programs and testing, languages and IDEs, Boolean logic, binary arithmetic, characters, images and sound, networks, compression and SQL."),
+    "grade-12": ("Grade 12", 12, "Grade 12 computer science (ICS4U): software development, object-oriented programming, big O, sorting, recursion, stacks and queues, linked lists and hash tables, trees, graphs, two's complement, Boolean algebra, encryption and computational methods."),
 }
 IT = {
     "prima-liceo": ("Prima liceo", 9, "Informatica in prima liceo: architettura del computer, sistema operativo e file, sistema binario ed esadecimale, codifica di testo, immagini e suoni, foglio elettronico, algoritmi e diagrammi di flusso, primi programmi in Python."),
@@ -98,6 +105,10 @@ def main():
         if os.path.isdir(os.path.join(base, "fr", "informatique", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("fr", "informatique", slug)]
             c["grades"].append({"country": "fr", "subject": "informatique", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in CAON.items():
+        if os.path.isdir(os.path.join(base, "ca-on", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ca-on", "computer-science", slug)]
+            c["grades"].append({"country": "ca-on", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in IT.items():
         if os.path.isdir(os.path.join(base, "it", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("it", "informatica", slug)]

@@ -1,0 +1,1157 @@
+{
+ "slug": "recursion",
+ "title": "Recursion",
+ "seo_title": "Grade 12 Computer Studies (ICS4U): Recursion Worksheets",
+ "short_title": "Recursion",
+ "domain": "Algorithms and Data Structures",
+ "standard_code": "ICS4U, Strand B: Algorithms and Data Structures",
+ "standard_url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/computer10to12_2008.pdf",
+ "standard_text": "Design recursive algorithms with base cases and recursive calls, and trace the call stack. (summary of the Ontario curriculum, ICS4U Computer Science, Grade 12)",
+ "meta_desc": "Free Ontario Grade 12 computer studies worksheets (ICS4U) on recursion: recursive functions and procedures, base cases, the call stack and tracing recursive code. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Every recursion needs a base case",
+ "key_sub": "Each call waits on the stack until the base case returns; then the results are combined on the way back.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>recursive</b> subroutine calls itself with a simpler input until it reaches a <b>base case</b>. Each call is pushed onto the <b>call stack</b> and its result is used as the calls return. Without a base case the stack overflows. Recursion is often shorter than iteration but uses more memory.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>f(n) = n + f(n − 1), f(0) = 0. What is f(4)?</p><p class='sn-ex-s'>4 + 3 + 2 + 1 + 0.</p><p class='sn-ex-a'>Answer: 10</p></div><h2>Common mistakes</h2><ul><li>Forgetting the base case in the count.</li><li>Printing values in the wrong order when print comes after the recursive call.</li></ul>",
+ "faq": [
+  {
+   "q": "Why can recursion cause a stack overflow?",
+   "a": "Each call uses stack memory; too many calls (or a missing base case) fill the stack."
+  },
+  {
+   "q": "Is recursion faster than iteration?",
+   "a": "Usually not: the extra calls use time and memory, but the code can be clearer."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Trace the function",
+   "items": [
+    {
+     "q": "<span class='code'>def p(b, e):<br>    if e == 0:<br>        return 1<br>    else:<br>        return b * p(b, e - 1)</span>What does p(2, 3) return?",
+     "c": [
+      "4",
+      "16",
+      "8",
+      "6"
+     ],
+     "a": 2,
+     "e": "p(2, 3) multiplies 2 by itself 3 times: 8."
+    },
+    {
+     "q": "<span class='code'>def p(b, e):<br>    if e == 0:<br>        return 1<br>    else:<br>        return b * p(b, e - 1)</span>What does p(3, 4) return?",
+     "c": [
+      "81",
+      "27",
+      "243",
+      "12"
+     ],
+     "a": 0,
+     "e": "p(3, 4) multiplies 3 by itself 4 times: 81."
+    },
+    {
+     "q": "<span class='code'>def p(b, e):<br>    if e == 0:<br>        return 1<br>    else:<br>        return b * p(b, e - 1)</span>What does p(3, 6) return?",
+     "c": [
+      "2,187",
+      "729",
+      "18",
+      "243"
+     ],
+     "a": 1,
+     "e": "p(3, 6) multiplies 3 by itself 6 times: 729."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(757) return?",
+     "c": [
+      "19",
+      "75",
+      "7",
+      "20"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 7 + 5 + 7 = 19."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5766) return?",
+     "c": [
+      "6",
+      "25",
+      "24",
+      "576"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 7 + 6 + 6 = 24."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(3539) return?",
+     "c": [
+      "21",
+      "20",
+      "353",
+      "9"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 3 + 5 + 3 + 9 = 20."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(9) runs?",
+     "c": [
+      "9",
+      "18",
+      "8",
+      "10"
+     ],
+     "a": 3,
+     "e": "f(9), f(8) … down to f(0): that is 10 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(11) runs?",
+     "c": [
+      "10",
+      "12",
+      "11",
+      "22"
+     ],
+     "a": 1,
+     "e": "f(11), f(10) … down to f(0): that is 12 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 1:<br>        return 1<br>    else:<br>        return n * f(n - 1)</span>What does f(5) return?",
+     "c": [
+      "15",
+      "720",
+      "120",
+      "24"
+     ],
+     "a": 2,
+     "e": "f(5) = 5 × 4 × 3 × 2 × 1 = 120 (n factorial)."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>What does f(4) return?",
+     "c": [
+      "16",
+      "6",
+      "15",
+      "10"
+     ],
+     "a": 3,
+     "e": "f(4) = 4 + 3 + 2 + 1 = 10."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(9998) return?",
+     "c": [
+      "36",
+      "8",
+      "35",
+      "999"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 9 + 9 + 9 + 8 = 35."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(7598) return?",
+     "c": [
+      "8",
+      "29",
+      "30",
+      "759"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 7 + 5 + 9 + 8 = 29."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 1:<br>        return 1<br>    else:<br>        return n * f(n - 1)</span>What does f(6) return?",
+     "c": [
+      "21",
+      "5,040",
+      "720",
+      "120"
+     ],
+     "a": 2,
+     "e": "f(6) = 6 × 5 × 4 × 3 × 2 × 1 = 720 (n factorial)."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(3) runs?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "f(3), f(2) … down to f(0): that is 4 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1603) return?",
+     "c": [
+      "11",
+      "10",
+      "160",
+      "3"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 6 + 0 + 3 = 10."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(7232) return?",
+     "c": [
+      "14",
+      "723",
+      "15",
+      "2"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 7 + 2 + 3 + 2 = 14."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 0:<br>        return 0<br>    else:<br>        return 1 + f(n - 2)</span>What does f(11) return?",
+     "c": [
+      "6",
+      "11",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "Each call takes 2 off n and adds 1, until n is 0 or less: 6 calls add 1, so f(11) = 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(4) runs?",
+     "c": [
+      "4",
+      "8",
+      "3",
+      "5"
+     ],
+     "a": 3,
+     "e": "f(4), f(3) … down to f(0): that is 5 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>What does f(6) return?",
+     "c": [
+      "21",
+      "36",
+      "15",
+      "28"
+     ],
+     "a": 0,
+     "e": "f(6) = 6 + 5 + 4 + 3 + 2 + 1 = 21."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(6) runs?",
+     "c": [
+      "6",
+      "12",
+      "5",
+      "7"
+     ],
+     "a": 3,
+     "e": "f(6), f(5) … down to f(0): that is 7 calls, each one waiting on the stack until the base case returns."
+    }
+   ]
+  },
+  {
+   "title": "Output order",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>What does f(7) return?",
+     "c": [
+      "28",
+      "21",
+      "36",
+      "49"
+     ],
+     "a": 0,
+     "e": "f(7) = 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(4943) return?",
+     "c": [
+      "20",
+      "3",
+      "494",
+      "21"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 4 + 9 + 4 + 3 = 20."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        show(n - 1)<br>        print(n)</span>What is printed when show(4) is called?",
+     "c": [
+      "1, 2, 3, 4",
+      "4",
+      "4, 3, 2, 1",
+      "0, 1, 2, 3, 4"
+     ],
+     "a": 0,
+     "e": "print comes after the recursive call, so nothing is printed until the base case is reached; the values are printed as the calls return: 1, 2, 3, 4."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8853) return?",
+     "c": [
+      "24",
+      "25",
+      "3",
+      "885"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 8 + 5 + 3 = 24."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(2691) return?",
+     "c": [
+      "1",
+      "18",
+      "269",
+      "19"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 2 + 6 + 9 + 1 = 18."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        print(n)<br>        show(n - 1)</span>What is printed when show(8) is called?",
+     "c": [
+      "1, 2, 3, 4, 5, 6, 7, 8",
+      "8, 7, 6, 5, 4, 3, 2, 1, 0",
+      "8, 7, 6, 5, 4, 3, 2, 1",
+      "8"
+     ],
+     "a": 2,
+     "e": "print comes before the recursive call, so each value is printed on the way down: 8, 7, 6, 5, 4, 3, 2, 1."
+    },
+    {
+     "q": "<span class='code'>def p(b, e):<br>    if e == 0:<br>        return 1<br>    else:<br>        return b * p(b, e - 1)</span>What does p(2, 5) return?",
+     "c": [
+      "10",
+      "16",
+      "64",
+      "32"
+     ],
+     "a": 3,
+     "e": "p(2, 5) multiplies 2 by itself 5 times: 32."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(3890) return?",
+     "c": [
+      "0",
+      "389",
+      "20",
+      "21"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 3 + 8 + 9 + 0 = 20."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(9924) return?",
+     "c": [
+      "24",
+      "4",
+      "25",
+      "992"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 9 + 9 + 2 + 4 = 24."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        show(n - 1)<br>        print(n)</span>What is printed when show(5) is called?",
+     "c": [
+      "0, 1, 2, 3, 4, 5",
+      "5, 4, 3, 2, 1",
+      "5",
+      "1, 2, 3, 4, 5"
+     ],
+     "a": 3,
+     "e": "print comes after the recursive call, so nothing is printed until the base case is reached; the values are printed as the calls return: 1, 2, 3, 4, 5."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        show(n - 1)<br>        print(n)</span>What is printed when show(8) is called?",
+     "c": [
+      "8, 7, 6, 5, 4, 3, 2, 1",
+      "8",
+      "0, 1, 2, 3, 4, 5, 6, 7, 8",
+      "1, 2, 3, 4, 5, 6, 7, 8"
+     ],
+     "a": 3,
+     "e": "print comes after the recursive call, so nothing is printed until the base case is reached; the values are printed as the calls return: 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 0:<br>        return 0<br>    else:<br>        return 1 + f(n - 2)</span>What does f(5) return?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Each call takes 2 off n and adds 1, until n is 0 or less: 3 calls add 1, so f(5) = 3."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        print(n)<br>        show(n - 1)</span>What is printed when show(3) is called?",
+     "c": [
+      "1, 2, 3",
+      "3, 2, 1",
+      "3",
+      "3, 2, 1, 0"
+     ],
+     "a": 1,
+     "e": "print comes before the recursive call, so each value is printed on the way down: 3, 2, 1."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 0:<br>        return 0<br>    else:<br>        return 1 + f(n - 2)</span>What does f(7) return?",
+     "c": [
+      "7",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each call takes 2 off n and adds 1, until n is 0 or less: 4 calls add 1, so f(7) = 4."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1645) return?",
+     "c": [
+      "5",
+      "17",
+      "16",
+      "164"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 6 + 4 + 5 = 16."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(465) return?",
+     "c": [
+      "46",
+      "15",
+      "5",
+      "16"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 4 + 6 + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>What does f(3) return?",
+     "c": [
+      "3",
+      "6",
+      "10",
+      "9"
+     ],
+     "a": 1,
+     "e": "f(3) = 3 + 2 + 1 = 6."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        print(n)<br>        show(n - 1)</span>What is printed when show(5) is called?",
+     "c": [
+      "5, 4, 3, 2, 1, 0",
+      "5, 4, 3, 2, 1",
+      "1, 2, 3, 4, 5",
+      "5"
+     ],
+     "a": 1,
+     "e": "print comes before the recursive call, so each value is printed on the way down: 5, 4, 3, 2, 1."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8286) return?",
+     "c": [
+      "6",
+      "828",
+      "24",
+      "25"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 2 + 8 + 6 = 24."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n &lt;= 1:<br>        return 1<br>    else:<br>        return n * f(n - 1)</span>What does f(4) return?",
+     "c": [
+      "6",
+      "10",
+      "24",
+      "120"
+     ],
+     "a": 2,
+     "e": "f(4) = 4 × 3 × 2 × 1 = 24 (n factorial)."
+    }
+   ]
+  },
+  {
+   "title": "Digit sums",
+   "items": [
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5836) return?",
+     "c": [
+      "583",
+      "22",
+      "23",
+      "6"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 8 + 3 + 6 = 22."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(3499) return?",
+     "c": [
+      "26",
+      "25",
+      "349",
+      "9"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 3 + 4 + 9 + 9 = 25."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1008) return?",
+     "c": [
+      "100",
+      "10",
+      "9",
+      "8"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 0 + 0 + 8 = 9."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5918) return?",
+     "c": [
+      "23",
+      "24",
+      "8",
+      "591"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 9 + 1 + 8 = 23."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(432) return?",
+     "c": [
+      "10",
+      "2",
+      "43",
+      "9"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 4 + 3 + 2 = 9."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1827) return?",
+     "c": [
+      "18",
+      "182",
+      "19",
+      "7"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 8 + 2 + 7 = 18."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(216) return?",
+     "c": [
+      "6",
+      "10",
+      "21",
+      "9"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 2 + 1 + 6 = 9."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(9427) return?",
+     "c": [
+      "22",
+      "23",
+      "7",
+      "942"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 9 + 4 + 2 + 7 = 22."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(6746) return?",
+     "c": [
+      "24",
+      "6",
+      "674",
+      "23"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 6 + 7 + 4 + 6 = 23."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5090) return?",
+     "c": [
+      "14",
+      "0",
+      "15",
+      "509"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 0 + 9 + 0 = 14."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5451) return?",
+     "c": [
+      "545",
+      "1",
+      "16",
+      "15"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 4 + 5 + 1 = 15."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1164) return?",
+     "c": [
+      "116",
+      "13",
+      "4",
+      "12"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 1 + 6 + 4 = 12."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8444) return?",
+     "c": [
+      "844",
+      "4",
+      "20",
+      "21"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 4 + 4 + 4 = 20."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(6775) return?",
+     "c": [
+      "677",
+      "5",
+      "25",
+      "26"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 6 + 7 + 7 + 5 = 25."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8267) return?",
+     "c": [
+      "23",
+      "7",
+      "24",
+      "826"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 2 + 6 + 7 = 23."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(3696) return?",
+     "c": [
+      "25",
+      "369",
+      "24",
+      "6"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 3 + 6 + 9 + 6 = 24."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1662) return?",
+     "c": [
+      "16",
+      "15",
+      "2",
+      "166"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 6 + 6 + 2 = 15."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(3301) return?",
+     "c": [
+      "8",
+      "7",
+      "330",
+      "1"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 3 + 3 + 0 + 1 = 7."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(5311) return?",
+     "c": [
+      "531",
+      "10",
+      "11",
+      "1"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 5 + 3 + 1 + 1 = 10."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(6012) return?",
+     "c": [
+      "2",
+      "10",
+      "9",
+      "601"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 6 + 0 + 1 + 2 = 9."
+    }
+   ]
+  },
+  {
+   "title": "Functions",
+   "items": [
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        show(n - 1)<br>        print(n)</span>What is printed when show(3) is called?",
+     "c": [
+      "3, 2, 1",
+      "1, 2, 3",
+      "3",
+      "0, 1, 2, 3"
+     ],
+     "a": 1,
+     "e": "print comes after the recursive call, so nothing is printed until the base case is reached; the values are printed as the calls return: 1, 2, 3."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 4<br>print(calc(calc(4)))</span>What is printed when this code runs?",
+     "c": [
+      "84",
+      "88",
+      "20",
+      "68"
+     ],
+     "a": 0,
+     "e": "calc(4) = 4 × 4 + 4 = 20, then calc(20) = 84."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 1<br>print(f(2) + f(4))</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "15",
+      "14",
+      "13"
+     ],
+     "a": 2,
+     "e": "f(2) = 5 and f(4) = 9, so the sum is 14."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 3 + 1<br>print(process(6) + process(2))</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "27",
+      "26",
+      "24"
+     ],
+     "a": 2,
+     "e": "process(6) = 19 and process(2) = 7, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 2 + 4<br>print(calc(6) + calc(5))</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "30",
+      "26",
+      "31"
+     ],
+     "a": 1,
+     "e": "calc(6) = 16 and calc(5) = 14, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 2<br>print(f(1) + f(5))</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "28",
+      "24",
+      "29"
+     ],
+     "a": 1,
+     "e": "f(1) = 6 and f(5) = 22, so the sum is 28."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 8<br>print(score(score(2)))</span>What is printed when this code runs?",
+     "c": [
+      "40",
+      "12",
+      "16",
+      "32"
+     ],
+     "a": 3,
+     "e": "score(2) = 2 × 2 + 8 = 12, then score(12) = 32."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 7<br>print(update(update(6)))</span>What is printed when this code runs?",
+     "c": [
+      "131",
+      "103",
+      "31",
+      "138"
+     ],
+     "a": 0,
+     "e": "update(6) = 6 × 4 + 7 = 31, then update(31) = 131."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 7<br>print(f(3) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "41",
+      "42",
+      "34",
+      "27"
+     ],
+     "a": 0,
+     "e": "f(3) = 16 and f(6) = 25, so the sum is 41."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 1<br>print(score(score(1)))</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "5",
+      "21",
+      "17"
+     ],
+     "a": 2,
+     "e": "score(1) = 1 × 4 + 1 = 5, then score(5) = 21."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        print(n)<br>        show(n - 1)</span>What is printed when show(2) is called?",
+     "c": [
+      "2",
+      "2, 1, 0",
+      "1, 2",
+      "2, 1"
+     ],
+     "a": 3,
+     "e": "print comes before the recursive call, so each value is printed on the way down: 2, 1."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 8<br>print(change(change(3)))</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "67",
+      "59",
+      "17"
+     ],
+     "a": 2,
+     "e": "change(3) = 3 × 3 + 8 = 17, then change(17) = 59."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(12) runs?",
+     "c": [
+      "24",
+      "13",
+      "12",
+      "11"
+     ],
+     "a": 1,
+     "e": "f(12), f(11) … down to f(0): that is 13 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 6<br>print(score(score(6)))</span>What is printed when this code runs?",
+     "c": [
+      "126",
+      "132",
+      "102",
+      "30"
+     ],
+     "a": 0,
+     "e": "score(6) = 6 × 4 + 6 = 30, then score(30) = 126."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    if n == 0:<br>        return 0<br>    else:<br>        return n + f(n - 1)</span>How many times is f called in total (including the first call) when f(8) runs?",
+     "c": [
+      "8",
+      "7",
+      "16",
+      "9"
+     ],
+     "a": 3,
+     "e": "f(8), f(7) … down to f(0): that is 9 calls, each one waiting on the stack until the base case returns."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 1<br>print(change(1) + change(6))</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "14",
+      "17",
+      "16"
+     ],
+     "a": 3,
+     "e": "change(1) = 3 and change(6) = 13, so the sum is 16."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 8<br>print(score(score(1)))</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "10",
+      "36",
+      "28"
+     ],
+     "a": 3,
+     "e": "score(1) = 1 × 2 + 8 = 10, then score(10) = 28."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        print(n)<br>        show(n - 1)</span>What is printed when show(7) is called?",
+     "c": [
+      "7, 6, 5, 4, 3, 2, 1, 0",
+      "1, 2, 3, 4, 5, 6, 7",
+      "7, 6, 5, 4, 3, 2, 1",
+      "7"
+     ],
+     "a": 2,
+     "e": "print comes before the recursive call, so each value is printed on the way down: 7, 6, 5, 4, 3, 2, 1."
+    },
+    {
+     "q": "<span class='code'>def show(n):<br>    if n &gt; 0:<br>        show(n - 1)<br>        print(n)</span>What is printed when show(9) is called?",
+     "c": [
+      "1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "9, 8, 7, 6, 5, 4, 3, 2, 1",
+      "0, 1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "9"
+     ],
+     "a": 0,
+     "e": "print comes after the recursive call, so nothing is printed until the base case is reached; the values are printed as the calls return: 1, 2, 3, 4, 5, 6, 7, 8, 9."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 5<br>print(change(6) + change(6))</span>What is printed when this code runs?",
+     "c": [
+      "47",
+      "46",
+      "41",
+      "36"
+     ],
+     "a": 1,
+     "e": "change(6) = 23 and change(6) = 23, so the sum is 46."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(931) return?",
+     "c": [
+      "14",
+      "93",
+      "13",
+      "1"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 9 + 3 + 1 = 13."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 3<br>print(calc(calc(4)))</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "79",
+      "82",
+      "67"
+     ],
+     "a": 1,
+     "e": "calc(4) = 4 × 4 + 3 = 19, then calc(19) = 79."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 8<br>print(update(6) + update(1))</span>What is printed when this code runs?",
+     "c": [
+      "45",
+      "28",
+      "44",
+      "36"
+     ],
+     "a": 2,
+     "e": "update(6) = 32 and update(1) = 12, so the sum is 44."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8975) return?",
+     "c": [
+      "29",
+      "5",
+      "897",
+      "30"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 9 + 7 + 5 = 29."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 7<br>print(process(4) + process(4))</span>What is printed when this code runs?",
+     "c": [
+      "47",
+      "32",
+      "46",
+      "39"
+     ],
+     "a": 2,
+     "e": "process(4) = 23 and process(4) = 23, so the sum is 46."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(9956) return?",
+     "c": [
+      "29",
+      "30",
+      "995",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 9 + 9 + 5 + 6 = 29."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(1330) return?",
+     "c": [
+      "0",
+      "7",
+      "133",
+      "8"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 1 + 3 + 3 + 0 = 7."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 1<br>print(score(5) + score(6))</span>What is printed when this code runs?",
+     "c": [
+      "23",
+      "24",
+      "25",
+      "22"
+     ],
+     "a": 1,
+     "e": "score(5) = 11 and score(6) = 13, so the sum is 24."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(8175) return?",
+     "c": [
+      "22",
+      "5",
+      "817",
+      "21"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 8 + 1 + 7 + 5 = 21."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 1<br>print(score(3) + score(6))</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "21",
+      "18",
+      "20"
+     ],
+     "a": 3,
+     "e": "score(3) = 7 and score(6) = 13, so the sum is 20."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(4488) return?",
+     "c": [
+      "24",
+      "8",
+      "448",
+      "25"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 4 + 4 + 8 + 8 = 24."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(6578) return?",
+     "c": [
+      "657",
+      "27",
+      "26",
+      "8"
+     ],
+     "a": 2,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 6 + 5 + 7 + 8 = 26."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 2 + 8<br>print(process(2) + process(1))</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "23",
+      "14",
+      "22"
+     ],
+     "a": 3,
+     "e": "process(2) = 12 and process(1) = 10, so the sum is 22."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 6<br>print(process(process(4)))</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "70",
+      "94",
+      "100"
+     ],
+     "a": 2,
+     "e": "process(4) = 4 × 4 + 6 = 22, then process(22) = 94."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(2846) return?",
+     "c": [
+      "20",
+      "284",
+      "21",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 2 + 8 + 4 + 6 = 20."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(7671) return?",
+     "c": [
+      "22",
+      "21",
+      "767",
+      "1"
+     ],
+     "a": 1,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 7 + 6 + 7 + 1 = 21."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 4<br>print(score(score(1)))</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "20",
+      "40",
+      "8"
+     ],
+     "a": 0,
+     "e": "score(1) = 1 × 4 + 4 = 8, then score(8) = 36."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 4<br>print(update(update(3)))</span>What is printed when this code runs?",
+     "c": [
+      "52",
+      "68",
+      "16",
+      "72"
+     ],
+     "a": 1,
+     "e": "update(3) = 3 × 4 + 4 = 16, then update(16) = 68."
+    },
+    {
+     "q": "<span class='code'>def ds(n):<br>    if n &lt; 10:<br>        return n<br>    else:<br>        return n % 10 + ds(n // 10)</span>What does ds(6026) return?",
+     "c": [
+      "602",
+      "6",
+      "15",
+      "14"
+     ],
+     "a": 3,
+     "e": "Each call adds the last digit (n % 10) and passes on the rest (n // 10): 6 + 0 + 2 + 6 = 14."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 2<br>print(update(update(3)))</span>What is printed when this code runs?",
+     "c": [
+      "60",
+      "14",
+      "50",
+      "58"
+     ],
+     "a": 3,
+     "e": "update(3) = 3 × 4 + 2 = 14, then update(14) = 58."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "ca-on",
+ "subject": "computer-science",
+ "grade": "grade-12"
+}
