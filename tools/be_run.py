@@ -32,6 +32,10 @@ ORDF = {1: "1re", 2: "2e", 3: "3e", 4: "4e", 5: "5e", 6: "6e"}
 
 # (bron-graad, be-graad)
 VL_MATH = [("groep-1-2", "kleuter")] + [("groep-%d" % g, "leerjaar-%d" % (g - 2)) for g in range(3, 9)] + [("klas-%d" % k, "secundair-%d" % k) for k in (1, 2, 3)]
+# 2de・3de graad：Nederland wiskunde A/B の単元を学年ごとに（(bron-graad, nummer)、並び順が sort）
+VL_EXTRA = {"secundair-4": [("wiskunde-b", 1), ("wiskunde-b", 2), ("wiskunde-a", 1), ("wiskunde-a", 2), ("wiskunde-b", 7), ("wiskunde-a", 6)],
+            "secundair-5": [("wiskunde-a", 3), ("wiskunde-a", 4), ("wiskunde-b", 3), ("wiskunde-b", 8), ("wiskunde-b", 9), ("wiskunde-b", 10), ("wiskunde-a", 7)],
+            "secundair-6": [("wiskunde-a", 5), ("wiskunde-b", 4), ("wiskunde-b", 5), ("wiskunde-b", 6), ("wiskunde-a", 8), ("wiskunde-a", 9)]}
 VL_SCI = VL_MATH + [("biologie", "biologie"), ("natuurkunde", "fysica"), ("scheikunde", "chemie")]
 FR_MATH = [("cp", "p1"), ("ce1", "p2"), ("ce2", "p3"), ("cm1", "p4"), ("cm2", "p5"), ("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"),
            ("seconde", "s4"), ("premiere", "s5")]
@@ -133,6 +137,8 @@ def one(comm, kind, sgrade, src, bgrade, off):
         runpy.run_path(src, run_name="__main__")
     assert len(got) == 1, len(got)
     u = got[0]
+    if kind == "nlm" and bgrade in VL_EXTRA:
+        u = dict(u, sort=VL_EXTRA[bgrade].index((sgrade, int(src))) + 1)
     write_be(comm, kind, sgrade, bgrade, u, node, lk)
 
 
@@ -170,7 +176,7 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
             code = ("Minimumdoelen wetenschap en techniek · " if sci else "Minimumdoelen wiskunde · ") + dom
             url, std = VL_STD_BASIS, "%s (samenvatting; %s voor het basisonderwijs, Vlaanderen, %s)." % (summ, doc, gn)
         elif bgrade.startswith("secundair-"):
-            gr = "eerste graad" if bgrade != "secundair-3" else "tweede graad"
+            gr = {1: "eerste", 2: "eerste", 3: "tweede", 4: "tweede", 5: "derde", 6: "derde"}[int(bgrade[-1])] + " graad"
             vak = "natuurwetenschappen" if sci else "wiskunde"
             code = "Eindtermen %s · %s" % (gr, vak.capitalize())
             url, std = VL_STD_SEC, "%s (samenvatting; eindtermen %s secundair onderwijs, %s, Vlaanderen)." % (summ, gr, vak)
@@ -195,6 +201,8 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
             url = FR_STD_SCI if sci else FR_STD_MATH
             std = "%s (résumé ; référentiel de %s du tronc commun, Fédération Wallonie-Bruxelles, %s)." % (summ, "sciences" if sci else "mathématiques", gn)
         seo = "%s – %s %s : fiches et exercices corrigés" % (u["short_title"], "sciences" if sci else "mathématiques", gn)
+    if comm == "vl":
+        u["meta_desc"] = re.sub(r"^Gratis wiskunde [AB]-werkbladen ASO:", "Gratis wiskundewerkbladen %s:" % gn, u["meta_desc"])
     u.update(slug=slug, seo_title=seo, standard_code=code, standard_url=url, standard_text=std, updated=B.UPDATED, pdf_url="")
     for k in ("title", "meta_desc", "key_big", "key_sub", "body_html", "standard_text", "seo_title"):
         bad = B.leaks(u[k], lk)
@@ -220,6 +228,11 @@ def jobs(comm, only):
             if only and b not in only:
                 continue
             for i in range(1, len(nl_run.GRADES[nl_run.gnum(s)]) + 1):
+                out.append(("nlm", s, str(i), b))
+        for b, lst in VL_EXTRA.items():
+            if only and b not in only:
+                continue
+            for s, i in lst:
                 out.append(("nlm", s, str(i), b))
         for s, b in VL_SCI:
             if only and b not in only:
