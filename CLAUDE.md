@@ -2873,6 +2873,11 @@ IN / Computer Science（CBSE Computer Science (083), Senior Secondary 2025-26）
 standard_code は「Class 11, Unit II: Computational Thinking and Programming – 1」、1 KB = 1024 bytes（CBSE）。cs_common.build は cfg の bad で禁止語の正規表現を替えられる
 IN / Computer Science は Class 11・12（26 単元）まで完了。Class 9–10（IT 402・AI 417）は必要なら後で
 
+FR / Informatique（SNT : programme de seconde, BO spécial n° 1 du 22 janvier 2019；NSI : spécialité de première (même BO) et de terminale (BO spécial n° 8 du 25 juillet 2019)）— country `fr`、subject `informatique`（name「Informatique」、sort 4）、grade `seconde`（SNT）・`premiere`・`terminale`（NSI）。問題はすべて自前のフランス語、コードは Python。
+生成：`python3 tools/fr_inf.py premiere [slug|番号]`（seed は 190000 + 1000 × n + 番号、n は 10〜12）。単元は `tools/fr_i10.py`・`fr_i11.py`・`fr_i12.py` の UNITS()、`fr_inf.I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)`（sets は lambda K、K は fr_sci.K）。問題関数は `tools/fr_inf_gen.py`（Python のコードは exec して答えを出す：pyout・pynum。bases・complement2・texte・booleen・porte・affect・boucle・condition・tableau・tuple_dico・fonction・chaine・tri_insertion・tri_selection・dichotomie・glouton・knn・table_donnees・ip_reseau・debit・image・graphe・pile_file・recursif・arbre・sql・ordonnancement・rip・cesar・xor・tri_fusion・prog_dyn・occurrences・poo）。
+TF は 1 つの topic で 20 問作ると足りないので 10 + 10 に分ける。standard_code は「Programme de SNT · Internet」「Spécialité NSI de première · Algorithmique」。トピックは topics.php の `topic_defs_informatique_fr()`、MQ_TOPIC_FIELD にも入れた
+FR / Informatique は seconde（SNT 8）・première（NSI 14）・terminale（NSI 12）の 34 単元まで完了。collège（algorithmique et programmation、Scratch）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

@@ -1,0 +1,1157 @@
+{
+ "slug": "dictionnaires",
+ "title": "Dictionnaires en Python",
+ "seo_title": "Dictionnaires – NSI première : fiches et exercices corrigés",
+ "short_title": "Dictionnaires",
+ "domain": "Représentation des données",
+ "standard_code": "Spécialité NSI de première · Représentation des données",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special1/MENE1901633A.htm",
+ "standard_text": "Construire une entrée de dictionnaire, itérer sur les clés et les valeurs, et utiliser les méthodes keys(), values() et items(). (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de première, BO spécial n° 1 du 22 janvier 2019)",
+ "meta_desc": "Dictionnaires en NSI (première) : dictionnaires, clés et valeurs, ajout et modification, parcours, keys(), values() et items(). 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Une clé donne une valeur",
+ "key_sub": "d[cle] lit ou modifie une valeur ; cle in d teste la présence d’une clé.",
+ "body_html": "<h2>Comment faire</h2><p>Un <b>dictionnaire</b> associe des <b>clés</b> à des <b>valeurs</b> : notes = {&#39;Léa&#39;: 15, &#39;Tom&#39;: 12}.</p><p>notes[&#39;Léa&#39;] donne 15 ; notes[&#39;Inès&#39;] = 17 ajoute un couple. Une clé absente provoque une KeyError ; &#39;Inès&#39; in notes teste sa présence.</p><p>On parcourt avec for cle in d, d.values() ou d.items().</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>d = {&#39;a&#39;: 1, &#39;b&#39;: 2}. Que vaut len(d) après d[&#39;c&#39;] = 3 ?</p><p class='sn-ex-s'>Une nouvelle clé est ajoutée.</p><p class='sn-ex-a'>Réponse : 3</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Accéder à une clé absente.</td><td>Tester avec in ou utiliser d.get(cle).</td></tr><tr><td>Croire que for x in d parcourt les valeurs.</td><td>Il parcourt les clés.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "À quoi servent les dictionnaires ?",
+   "a": "À retrouver vite une information par un nom : annuaire, notes, compteurs de mots."
+  },
+  {
+   "q": "Les clés peuvent-elles être des nombres ?",
+   "a": "Oui, toute valeur non modifiable peut être une clé."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Dictionnaires et p-uplets",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 19, &#39;Léa&#39;: 11, &#39;Hugo&#39;: 16}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 19, &#39;Louis&#39;: 17, &#39;Nathan&#39;: 15}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "14",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 8, &#39;Inès&#39;: 18, &#39;Nathan&#39;: 10}<br>print(d[&#39;Inès&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "8",
+      "18",
+      "Inès"
+     ],
+     "a": 2,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 9, &#39;Léa&#39;: 10, &#39;Jade&#39;: 11}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "14"
+     ],
+     "a": 2,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Nathan&#39;: 14, &#39;Chloé&#39;: 8, &#39;Léa&#39;: 12}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "35",
+      "Nathan",
+      "14",
+      "34"
+     ],
+     "a": 3,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 19, &#39;Inès&#39;: 13, &#39;Nathan&#39;: 11}<br>print(d[&#39;Inès&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "Inès",
+      "13",
+      "19",
+      "11"
+     ],
+     "a": 1,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 16, &#39;Nathan&#39;: 19, &#39;Chloé&#39;: 9}<br>print(&#39;Chloé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "None",
+      "True",
+      "False",
+      "KeyError"
+     ],
+     "a": 1,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Louis&#39;: 18, &#39;Tom&#39;: 14, &#39;Hugo&#39;: 9}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "14"
+     ],
+     "a": 1,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Nathan&#39;: 18, &#39;Tom&#39;: 9, &#39;Hugo&#39;: 14}<br>print(d[&#39;Tom&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "18",
+      "Tom",
+      "9"
+     ],
+     "a": 3,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 11, &#39;Jade&#39;: 18, &#39;Inès&#39;: 10}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "14",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>p = (3, 16)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "(3, 16)",
+      "19",
+      "13",
+      "-13"
+     ],
+     "a": 2,
+     "e": "On décompose le p-uplet : x = 3 et y = 16."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 17, &#39;Tom&#39;: 11, &#39;Léa&#39;: 18}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "46",
+      "47",
+      "18",
+      "Chloé"
+     ],
+     "a": 0,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 15, &#39;Nathan&#39;: 9, &#39;Léa&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "32",
+      "15",
+      "33",
+      "Hugo"
+     ],
+     "a": 0,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 14, &#39;Léa&#39;: 17, &#39;Chloé&#39;: 9}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "14",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>p = (8, 14)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "(8, 14)",
+      "-6",
+      "22",
+      "6"
+     ],
+     "a": 3,
+     "e": "On décompose le p-uplet : x = 8 et y = 14."
+    },
+    {
+     "q": "<span class='code'>p = (2, 14)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "(2, 14)",
+      "12",
+      "-12",
+      "16"
+     ],
+     "a": 1,
+     "e": "On décompose le p-uplet : x = 2 et y = 14."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 18, &#39;Chloé&#39;: 17, &#39;Léa&#39;: 8}<br>print(&#39;Zoé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "KeyError",
+      "True",
+      "False",
+      "None"
+     ],
+     "a": 2,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 17, &#39;Tom&#39;: 16, &#39;Inès&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Jade",
+      "42",
+      "17",
+      "41"
+     ],
+     "a": 3,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>p = (3, 15)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "-12",
+      "(3, 15)",
+      "12",
+      "18"
+     ],
+     "a": 2,
+     "e": "On décompose le p-uplet : x = 3 et y = 15."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 14, &#39;Nathan&#39;: 15, &#39;Louis&#39;: 12}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Chloé",
+      "41",
+      "15",
+      "42"
+     ],
+     "a": 1,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "keys() – une suite de valeurs non modifiable, écrite entre parenthèses",
+      "len() – donne le nombre d’éléments",
+      "append() – ajoute un élément à la fin d’un tableau",
+      "items() – donne les couples (clé, valeur) d’un dictionnaire"
+     ],
+     "a": 0,
+     "e": "La bonne association est : keys() – donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne les clés d’un dictionnaire ?",
+     "c": [
+      "indice",
+      "keys()",
+      "p-uplet (tuple)",
+      "append()"
+     ],
+     "a": 1,
+     "e": "Keys() : donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : construit un tableau avec une expression du type [f(x) for x in t] ?",
+     "c": [
+      "tableau (list)",
+      "append()",
+      "p-uplet (tuple)",
+      "liste en compréhension"
+     ],
+     "a": 3,
+     "e": "Liste en compréhension : construit un tableau avec une expression du type [f(x) for x in t]."
+    },
+    {
+     "q": "Que désigne : p-uplet (tuple) ?",
+     "c": [
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "ajoute un élément à la fin d’un tableau",
+      "donne le nombre d’éléments",
+      "un ensemble de couples clé : valeur"
+     ],
+     "a": 0,
+     "e": "P-uplet (tuple) : une suite de valeurs non modifiable, écrite entre parenthèses."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "dictionnaire – donne le nombre d’éléments",
+      "indice – une suite de valeurs non modifiable, écrite entre parenthèses",
+      "items() – donne les couples (clé, valeur) d’un dictionnaire",
+      "liste en compréhension – ajoute un élément à la fin d’un tableau"
+     ],
+     "a": 2,
+     "e": "Items() : donne les couples (clé, valeur) d’un dictionnaire."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "len() – donne le nombre d’éléments",
+      "dictionnaire – un ensemble de couples clé : valeur",
+      "items() – donne les clés d’un dictionnaire",
+      "append() – ajoute un élément à la fin d’un tableau"
+     ],
+     "a": 2,
+     "e": "La bonne association est : items() – donne les couples (clé, valeur) d’un dictionnaire."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne les couples (clé, valeur) d’un dictionnaire ?",
+     "c": [
+      "len()",
+      "items()",
+      "keys()",
+      "indice"
+     ],
+     "a": 1,
+     "e": "Items() : donne les couples (clé, valeur) d’un dictionnaire."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "len() – donne les couples (clé, valeur) d’un dictionnaire",
+      "liste en compréhension – construit un tableau avec une expression du type [f(x) for x in t]",
+      "indice – la position d’un élément dans un tableau, à partir de 0",
+      "tableau (list) – une suite de valeurs modifiable, écrite entre crochets"
+     ],
+     "a": 0,
+     "e": "La bonne association est : len() – donne le nombre d’éléments."
+    },
+    {
+     "q": "Que désigne : keys() ?",
+     "c": [
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "un ensemble de couples clé : valeur",
+      "donne les clés d’un dictionnaire",
+      "une suite de valeurs modifiable, écrite entre crochets"
+     ],
+     "a": 2,
+     "e": "Keys() : donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un ensemble de couples clé : valeur ?",
+     "c": [
+      "liste en compréhension",
+      "p-uplet (tuple)",
+      "dictionnaire",
+      "tableau (list)"
+     ],
+     "a": 2,
+     "e": "Dictionnaire : un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne le nombre d’éléments ?",
+     "c": [
+      "append()",
+      "tableau (list)",
+      "p-uplet (tuple)",
+      "len()"
+     ],
+     "a": 3,
+     "e": "Len() : donne le nombre d’éléments."
+    },
+    {
+     "q": "Que désigne : tableau (list) ?",
+     "c": [
+      "ajoute un élément à la fin d’un tableau",
+      "la position d’un élément dans un tableau, à partir de 0",
+      "donne le nombre d’éléments",
+      "une suite de valeurs modifiable, écrite entre crochets"
+     ],
+     "a": 3,
+     "e": "Tableau (list) : une suite de valeurs modifiable, écrite entre crochets."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "liste en compréhension – une suite de valeurs non modifiable, écrite entre parenthèses",
+      "dictionnaire – donne le nombre d’éléments",
+      "keys() – ajoute un élément à la fin d’un tableau",
+      "tableau de tableaux – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j"
+     ],
+     "a": 3,
+     "e": "Tableau de tableaux : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j."
+    },
+    {
+     "q": "Que désigne : dictionnaire ?",
+     "c": [
+      "donne les couples (clé, valeur) d’un dictionnaire",
+      "un ensemble de couples clé : valeur",
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "donne les clés d’un dictionnaire"
+     ],
+     "a": 1,
+     "e": "Dictionnaire : un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "indice – la position d’un élément dans un tableau, à partir de 0",
+      "items() – ajoute un élément à la fin d’un tableau",
+      "liste en compréhension – un ensemble de couples clé : valeur",
+      "keys() – un ensemble de couples clé : valeur"
+     ],
+     "a": 0,
+     "e": "Indice : la position d’un élément dans un tableau, à partir de 0."
+    },
+    {
+     "q": "Que désigne : items() ?",
+     "c": [
+      "construit un tableau avec une expression du type [f(x) for x in t]",
+      "donne les couples (clé, valeur) d’un dictionnaire",
+      "la position d’un élément dans un tableau, à partir de 0",
+      "une matrice : t[i][j] est l’élément de la ligne i et de la colonne j"
+     ],
+     "a": 1,
+     "e": "Items() : donne les couples (clé, valeur) d’un dictionnaire."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "len() – donne les clés d’un dictionnaire",
+      "indice – ajoute un élément à la fin d’un tableau",
+      "dictionnaire – un ensemble de couples clé : valeur",
+      "p-uplet (tuple) – donne les couples (clé, valeur) d’un dictionnaire"
+     ],
+     "a": 2,
+     "e": "Dictionnaire : un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j ?",
+     "c": [
+      "liste en compréhension",
+      "p-uplet (tuple)",
+      "dictionnaire",
+      "tableau de tableaux"
+     ],
+     "a": 3,
+     "e": "Tableau de tableaux : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j."
+    },
+    {
+     "q": "Que désigne : liste en compréhension ?",
+     "c": [
+      "la position d’un élément dans un tableau, à partir de 0",
+      "construit un tableau avec une expression du type [f(x) for x in t]",
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "une suite de valeurs modifiable, écrite entre crochets"
+     ],
+     "a": 1,
+     "e": "Liste en compréhension : construit un tableau avec une expression du type [f(x) for x in t]."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "len() – un ensemble de couples clé : valeur",
+      "tableau de tableaux – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "indice – la position d’un élément dans un tableau, à partir de 0",
+      "items() – donne les couples (clé, valeur) d’un dictionnaire"
+     ],
+     "a": 0,
+     "e": "La bonne association est : len() – donne le nombre d’éléments."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "t[-1] est le dernier élément de t."
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément de t."
+    },
+    {
+     "q": "Quelle phrase sur les dictionnaires est juste ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "len(t) donne le dernier indice de t.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 2,
+     "e": "On peut parcourir un dictionnaire avec for cle in d."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Les indices d’un tableau commencent à 0.",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "On peut parcourir un dictionnaire avec for cle in d."
+     ],
+     "a": 2,
+     "e": "La phrase « On peut modifier p[0] si p est un p-uplet » est fausse. Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle affirmation sur les dictionnaires est vraie ?",
+     "c": [
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "Le premier élément de t est t[1].",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 1,
+     "e": "Une fonction peut renvoyer un p-uplet."
+    },
+    {
+     "q": "Quelle affirmation sur les dictionnaires est vraie ?",
+     "c": [
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Un p-uplet n’est pas modifiable.",
+      "Le premier élément de t est t[1].",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 1,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "t[-1] est le dernier élément de t."
+     ],
+     "a": 0,
+     "e": "La phrase « len(t) donne le dernier indice de t » est fausse. len(t) donne le nombre d’éléments ; le dernier indice est len(t) − 1."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "t[-1] est le dernier élément de t.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Une liste peut servir de clé de dictionnaire."
+     ],
+     "a": 3,
+     "e": "La phrase « Une liste peut servir de clé de dictionnaire » est fausse. Une clé doit être non modifiable."
+    },
+    {
+     "q": "Quelle affirmation sur les dictionnaires est fausse ?",
+     "c": [
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un p-uplet n’est pas modifiable."
+     ],
+     "a": 0,
+     "e": "La phrase « Un dictionnaire peut avoir deux fois la même clé » est fausse. Les clés sont uniques."
+    },
+    {
+     "q": "Quelle phrase sur les dictionnaires est juste ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 2,
+     "e": "Les clés d’un dictionnaire sont uniques."
+    },
+    {
+     "q": "Quelle affirmation sur les dictionnaires est fausse ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "len(t) donne le dernier indice de t.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un p-uplet n’est pas modifiable."
+     ],
+     "a": 1,
+     "e": "La phrase « len(t) donne le dernier indice de t » est fausse. len(t) donne le nombre d’éléments ; le dernier indice est len(t) − 1."
+    },
+    {
+     "q": "Quelle affirmation sur les dictionnaires est fausse ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Les indices d’un tableau commencent à 0.",
+      "Le premier élément de t est t[1]."
+     ],
+     "a": 3,
+     "e": "La phrase « Le premier élément de t est t[1] » est fausse. C’est t[0]."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Le premier élément de t est t[1].",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 2,
+     "e": "Les clés d’un dictionnaire sont uniques."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Les indices d’un tableau commencent à 0.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Les clés d’un dictionnaire sont uniques."
+     ],
+     "a": 2,
+     "e": "La phrase « Un dictionnaire peut avoir deux fois la même clé » est fausse. Les clés sont uniques."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "t[-1] est le dernier élément de t.",
+      "Le premier élément de t est t[1]."
+     ],
+     "a": 3,
+     "e": "La phrase « Le premier élément de t est t[1] » est fausse. C’est t[0]."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un p-uplet n’est pas modifiable."
+     ],
+     "a": 1,
+     "e": "La phrase « Une liste peut servir de clé de dictionnaire » est fausse. Une clé doit être non modifiable."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "Un p-uplet n’est pas modifiable.",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "len(t) donne le dernier indice de t."
+     ],
+     "a": 1,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur les dictionnaires est juste ?",
+     "c": [
+      "Une fonction peut renvoyer un p-uplet.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Le premier élément de t est t[1].",
+      "len(t) donne le dernier indice de t."
+     ],
+     "a": 0,
+     "e": "Une fonction peut renvoyer un p-uplet."
+    },
+    {
+     "q": "Quelle phrase sur les dictionnaires est fausse ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "Les indices d’un tableau commencent à 0.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "Un p-uplet n’est pas modifiable."
+     ],
+     "a": 0,
+     "e": "La phrase « Le premier élément de t est t[1] » est fausse. C’est t[0]."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "len(t) donne le dernier indice de t.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 0,
+     "e": "t[-1] est le dernier élément de t."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Le premier élément de t est t[1].",
+      "On peut parcourir un dictionnaire avec for cle in d."
+     ],
+     "a": 3,
+     "e": "On peut parcourir un dictionnaire avec for cle in d."
+    }
+   ]
+  },
+  {
+   "title": "Programmes",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 13, &#39;Jade&#39;: 12, &#39;Inès&#39;: 9}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>p = (1, 13)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "(1, 13)",
+      "12",
+      "14",
+      "-12"
+     ],
+     "a": 1,
+     "e": "On décompose le p-uplet : x = 1 et y = 13."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 18, &#39;Inès&#39;: 16, &#39;Jade&#39;: 10}<br>print(&#39;Chloé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "None",
+      "False",
+      "KeyError",
+      "True"
+     ],
+     "a": 3,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 8, &#39;Inès&#39;: 9, &#39;Jade&#39;: 11}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "28",
+      "29",
+      "11",
+      "Tom"
+     ],
+     "a": 0,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 18, &#39;Chloé&#39;: 14, &#39;Hugo&#39;: 13}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "14"
+     ],
+     "a": 0,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 16, &#39;Louis&#39;: 8, &#39;Chloé&#39;: 19}<br>print(&#39;Chloé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "KeyError",
+      "None",
+      "False",
+      "True"
+     ],
+     "a": 3,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 10, &#39;Inès&#39;: 19, &#39;Louis&#39;: 13}<br>print(&#39;Zoé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "None",
+      "KeyError",
+      "False"
+     ],
+     "a": 3,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 11, &#39;Nathan&#39;: 10, &#39;Tom&#39;: 12}<br>print(d[&#39;Nathan&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "11",
+      "10",
+      "Nathan"
+     ],
+     "a": 2,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>p = (5, 11)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "(5, 11)",
+      "-6",
+      "6"
+     ],
+     "a": 3,
+     "e": "On décompose le p-uplet : x = 5 et y = 11."
+    },
+    {
+     "q": "<span class='code'>p = (4, 18)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "22",
+      "14",
+      "(4, 18)",
+      "-14"
+     ],
+     "a": 1,
+     "e": "On décompose le p-uplet : x = 4 et y = 18."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 8, &#39;Inès&#39;: 11, &#39;Hugo&#39;: 17}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "37",
+      "Jade",
+      "36",
+      "17"
+     ],
+     "a": 2,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>p = (8, 13)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "(8, 13)",
+      "21",
+      "5",
+      "-5"
+     ],
+     "a": 2,
+     "e": "On décompose le p-uplet : x = 8 et y = 13."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Nathan&#39;: 16, &#39;Chloé&#39;: 8, &#39;Tom&#39;: 10}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "14"
+     ],
+     "a": 2,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Louis&#39;: 12, &#39;Inès&#39;: 16, &#39;Tom&#39;: 10}<br>print(d[&#39;Inès&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "10",
+      "12",
+      "Inès"
+     ],
+     "a": 0,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 10, &#39;Nathan&#39;: 16, &#39;Hugo&#39;: 9}<br>print(d[&#39;Nathan&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "Nathan",
+      "16",
+      "10",
+      "9"
+     ],
+     "a": 1,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 18, &#39;Léa&#39;: 11, &#39;Chloé&#39;: 13}<br>print(d[&#39;Léa&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "18",
+      "Léa",
+      "11",
+      "13"
+     ],
+     "a": 2,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Inès&#39;: 12, &#39;Louis&#39;: 16, &#39;Tom&#39;: 18}<br>print(&#39;Tom&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "KeyError",
+      "True",
+      "None",
+      "False"
+     ],
+     "a": 1,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Léa&#39;: 16, &#39;Inès&#39;: 11, &#39;Jade&#39;: 17}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "44",
+      "17",
+      "45",
+      "Léa"
+     ],
+     "a": 0,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 14, &#39;Inès&#39;: 9, &#39;Louis&#39;: 16}<br>print(d[&#39;Inès&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "14",
+      "Inès",
+      "16"
+     ],
+     "a": 0,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Nathan&#39;: 9, &#39;Tom&#39;: 11, &#39;Louis&#39;: 19}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "40",
+      "19",
+      "Nathan",
+      "39"
+     ],
+     "a": 3,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>p = (7, 13)<br>x, y = p<br>print(y - x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "(7, 13)",
+      "20",
+      "-6"
+     ],
+     "a": 0,
+     "e": "On décompose le p-uplet : x = 7 et y = 13."
+    },
+    {
+     "q": "Quelle affirmation sur les types construits est fausse ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 3,
+     "e": "La phrase « On peut modifier p[0] si p est un p-uplet » est fausse. Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 16, &#39;Chloé&#39;: 11, &#39;Louis&#39;: 8}<br>print(&#39;Zoé&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "None",
+      "False",
+      "KeyError",
+      "True"
+     ],
+     "a": 1,
+     "e": "in teste la présence d’une clé."
+    },
+    {
+     "q": "<span class='code'>t = [35, 7, 37, 48, 49, 46]<br>t.append(58)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "8",
+      "7",
+      "58"
+     ],
+     "a": 2,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [[0] * 4 for i in range(3)]<br>t[1][2] = 5<br>print(len(t), len(t[0]))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3 4",
+      "4 4",
+      "4 3",
+      "3 3"
+     ],
+     "a": 0,
+     "e": "Il y a 3 lignes de 4 éléments."
+    },
+    {
+     "q": "Quelle affirmation sur les types construits est vraie ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "len(t) donne le dernier indice de t.",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 0,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "<span class='code'>t = [47, 28, 21, 3, 18, 5]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "47",
+      "3",
+      "122"
+     ],
+     "a": 1,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Léa&#39;: 15, &#39;Chloé&#39;: 17, &#39;Inès&#39;: 19}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "14"
+     ],
+     "a": 2,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "Quelle phrase sur les types construits est fausse ?",
+     "c": [
+      "Une fonction peut renvoyer un p-uplet.",
+      "len(t) donne le dernier indice de t.",
+      "t[-1] est le dernier élément de t.",
+      "Les clés d’un dictionnaire sont uniques."
+     ],
+     "a": 1,
+     "e": "La phrase « len(t) donne le dernier indice de t » est fausse. len(t) donne le nombre d’éléments ; le dernier indice est len(t) − 1."
+    },
+    {
+     "q": "Quelle phrase sur les types construits est juste ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Une liste peut servir de clé de dictionnaire."
+     ],
+     "a": 2,
+     "e": "Les clés d’un dictionnaire sont uniques."
+    },
+    {
+     "q": "<span class='code'>t = [16, 9, 41, 44, 48, 26, 32]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "42",
+      "16",
+      "41",
+      "48"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 13, &#39;Nathan&#39;: 8, &#39;Inès&#39;: 18}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "18",
+      "40",
+      "39",
+      "Tom"
+     ],
+     "a": 2,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "Quelle affirmation sur les types construits est vraie ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Le premier élément de t est t[1].",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 0,
+     "e": "t[-1] est le dernier élément de t."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 18, &#39;Inès&#39;: 9, &#39;Chloé&#39;: 19}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "47",
+      "46",
+      "19",
+      "Hugo"
+     ],
+     "a": 1,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>t = [20, 39, 18, 43, 25]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "43",
+      "25",
+      "20",
+      "18"
+     ],
+     "a": 0,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "Quelle phrase sur les types construits est juste ?",
+     "c": [
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "len(t) donne le dernier indice de t.",
+      "On peut parcourir un dictionnaire avec for cle in d."
+     ],
+     "a": 3,
+     "e": "On peut parcourir un dictionnaire avec for cle in d."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Tom&#39;: 12, &#39;Léa&#39;: 11, &#39;Hugo&#39;: 18}<br>print(d[&#39;Léa&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "Léa",
+      "12",
+      "18",
+      "11"
+     ],
+     "a": 3,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Jade&#39;: 13, &#39;Hugo&#39;: 19, &#39;Inès&#39;: 11}<br>print(d[&#39;Hugo&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "Hugo",
+      "13",
+      "19"
+     ],
+     "a": 3,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Louis&#39;: 18, &#39;Chloé&#39;: 11, &#39;Jade&#39;: 13}<br>print(d[&#39;Chloé&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "Chloé",
+      "18",
+      "11",
+      "13"
+     ],
+     "a": 2,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>t = [35, 44, 12, 34, 27, 8]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "35",
+      "44",
+      "8",
+      "160"
+     ],
+     "a": 1,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "premiere"
+}

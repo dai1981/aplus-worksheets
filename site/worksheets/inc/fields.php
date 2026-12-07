@@ -120,6 +120,8 @@ const MQ_TOPIC_FIELD = array(
     'networks-and-the-internet' => 'cs-networks', 'netze-und-internet' => 'cs-networks',
     'data-and-databases' => 'cs-databases', 'tabellen-und-datenbanken' => 'cs-databases',
     'safety-and-impacts' => 'cs-society', 'informatik-und-gesellschaft' => 'cs-society',
+    'algorithmique-et-programmation' => 'cs-algorithms', 'representation-des-donnees' => 'cs-data', 'architecture-et-reseaux' => 'cs-networks cs-systems',
+    'web-et-donnees' => 'cs-databases cs-networks', 'informatique-et-societe' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',

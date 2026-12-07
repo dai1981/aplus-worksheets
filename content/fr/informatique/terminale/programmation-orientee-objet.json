@@ -1,0 +1,1157 @@
+{
+ "slug": "programmation-orientee-objet",
+ "title": "Programmation orientée objet",
+ "seo_title": "Programmation objet – NSI terminale : fiches et exercices corrigés",
+ "short_title": "Programmation objet",
+ "domain": "Structures de données",
+ "standard_code": "Spécialité NSI de terminale · Structures de données",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special8/MENE1921247A.htm",
+ "standard_text": "Écrire la définition d’une classe, accéder aux attributs et méthodes d’une classe, et distinguer interface et implémentation. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de terminale, BO spécial n° 8 du 25 juillet 2019)",
+ "meta_desc": "Programmation objet en NSI (terminale) : classes, objets, attributs, méthodes, constructeur __init__, self, interface et implémentation. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Une classe est un modèle, un objet une instance",
+ "key_sub": "Le constructeur __init__ initialise les attributs ; self désigne l’objet courant.",
+ "body_html": "<h2>Comment faire</h2><p>Une <b>classe</b> décrit un type d’objets : ses <b>attributs</b> (données) et ses <b>méthodes</b> (fonctions).</p><p><b>c = Compte(100)</b> crée un objet : Python appelle le <b>constructeur</b> __init__. Dans une méthode, <b>self</b> désigne l’objet.</p><p>L’<b>interface</b> dit ce qu’on peut faire ; l’<b>implémentation</b> dit comment c’est programmé.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>c = Compte(50); c.depot(20). Que vaut c.solde ?</p><p class='sn-ex-s'>Le constructeur met 50.</p><p class='sn-ex-s'>depot ajoute 20.</p><p class='sn-ex-a'>Réponse : 70</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier self dans une méthode.</td><td>Le premier paramètre d’une méthode est self.</td></tr><tr><td>Confondre classe et objet.</td><td>Compte est la classe ; c est un objet.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi programmer avec des objets ?",
+   "a": "Pour regrouper données et traitements et réutiliser le code."
+  },
+  {
+   "q": "Que vaut print(c) sans méthode __str__ ?",
+   "a": "Une adresse en mémoire ; __str__ permet un affichage lisible."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Lire des classes",
+   "items": [
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(53)<br>p.empiler(8)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "2",
+      "53",
+      "61"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(85)<br>p.empiler(23)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "23",
+      "2",
+      "85",
+      "108"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(71)<br>p.empiler(5)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "71",
+      "76",
+      "5"
+     ],
+     "a": 3,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(65)<br>c.depot(3)<br>c.depot(3)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "65",
+      "68",
+      "6",
+      "71"
+     ],
+     "a": 3,
+     "e": "Le constructeur fixe le solde à 65 ; chaque appel de depot ajoute 3."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(29)<br>p.empiler(16)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "29",
+      "16",
+      "45",
+      "2"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(56)<br>c.depot(4)<br>c.depot(4)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "64",
+      "56",
+      "60",
+      "8"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 56 ; chaque appel de depot ajoute 4."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(72)<br>c.depot(4)<br>c.depot(4)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "76",
+      "80",
+      "8",
+      "72"
+     ],
+     "a": 1,
+     "e": "Le constructeur fixe le solde à 72 ; chaque appel de depot ajoute 4."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(25)<br>p.empiler(1)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "26",
+      "25",
+      "2"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(32)<br>p.empiler(10)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "42",
+      "32",
+      "10"
+     ],
+     "a": 3,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(53)<br>p.empiler(19)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "53",
+      "72",
+      "19",
+      "2"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(65, 4)<br>q = Point(4, 65)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "70",
+      "74",
+      "69",
+      "9"
+     ],
+     "a": 1,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(55)<br>p.empiler(25)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "80",
+      "25",
+      "55"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(15, 5)<br>q = Point(5, 15)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "20",
+      "30",
+      "25"
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(83)<br>p.empiler(3)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "83",
+      "2",
+      "86",
+      "3"
+     ],
+     "a": 3,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(36)<br>p.empiler(20)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "20",
+      "36",
+      "56"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(50)<br>c.depot(23)<br>c.depot(23)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "96",
+      "73",
+      "46",
+      "50"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 50 ; chaque appel de depot ajoute 23."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(37)<br>p.empiler(7)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "44",
+      "7",
+      "37"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(80)<br>p.empiler(27)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "107",
+      "27",
+      "80"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(86, 22)<br>q = Point(22, 86)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "108",
+      "27",
+      "113",
+      "91"
+     ],
+     "a": 2,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(42)<br>p.empiler(12)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "12",
+      "54",
+      "42"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "encapsulation – une donnée propre à un objet, comme self.solde",
+      "self – cacher les détails internes derrière des méthodes",
+      "objet – la méthode __init__, appelée à la création de l’objet",
+      "constructeur – la méthode __init__, appelée à la création de l’objet"
+     ],
+     "a": 3,
+     "e": "Constructeur : la méthode __init__, appelée à la création de l’objet."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "implémentation – la façon concrète de programmer une interface",
+      "encapsulation – cacher les détails internes derrière des méthodes",
+      "attribut – la liste des opérations qu’offre une structure de données",
+      "instanciation – la création d’un objet à partir d’une classe"
+     ],
+     "a": 2,
+     "e": "La bonne association est : attribut – une donnée propre à un objet, comme self.solde."
+    },
+    {
+     "q": "Que désigne : constructeur ?",
+     "c": [
+      "la liste des opérations qu’offre une structure de données",
+      "la création d’un objet à partir d’une classe",
+      "la méthode __init__, appelée à la création de l’objet",
+      "la façon concrète de programmer une interface"
+     ],
+     "a": 2,
+     "e": "Constructeur : la méthode __init__, appelée à la création de l’objet."
+    },
+    {
+     "q": "Que désigne : interface ?",
+     "c": [
+      "une instance d’une classe",
+      "la façon concrète de programmer une interface",
+      "la méthode __init__, appelée à la création de l’objet",
+      "la liste des opérations qu’offre une structure de données"
+     ],
+     "a": 3,
+     "e": "Interface : la liste des opérations qu’offre une structure de données."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : désigne l’objet sur lequel la méthode est appelée ?",
+     "c": [
+      "self",
+      "implémentation",
+      "méthode",
+      "constructeur"
+     ],
+     "a": 0,
+     "e": "Self : désigne l’objet sur lequel la méthode est appelée."
+    },
+    {
+     "q": "Que désigne : encapsulation ?",
+     "c": [
+      "une instance d’une classe",
+      "cacher les détails internes derrière des méthodes",
+      "la façon concrète de programmer une interface",
+      "une donnée propre à un objet, comme self.solde"
+     ],
+     "a": 1,
+     "e": "Encapsulation : cacher les détails internes derrière des méthodes."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "objet – une instance d’une classe",
+      "attribut – une donnée propre à un objet, comme self.solde",
+      "instanciation – la création d’un objet à partir d’une classe",
+      "implémentation – la liste des opérations qu’offre une structure de données"
+     ],
+     "a": 3,
+     "e": "La bonne association est : implémentation – la façon concrète de programmer une interface."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la méthode __init__, appelée à la création de l’objet ?",
+     "c": [
+      "méthode",
+      "constructeur",
+      "encapsulation",
+      "instanciation"
+     ],
+     "a": 1,
+     "e": "Constructeur : la méthode __init__, appelée à la création de l’objet."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : cacher les détails internes derrière des méthodes ?",
+     "c": [
+      "attribut",
+      "constructeur",
+      "instanciation",
+      "encapsulation"
+     ],
+     "a": 3,
+     "e": "Encapsulation : cacher les détails internes derrière des méthodes."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "constructeur – la création d’un objet à partir d’une classe",
+      "self – désigne l’objet sur lequel la méthode est appelée",
+      "instanciation – la création d’un objet à partir d’une classe",
+      "méthode – une fonction définie dans une classe"
+     ],
+     "a": 0,
+     "e": "La bonne association est : constructeur – la méthode __init__, appelée à la création de l’objet."
+    },
+    {
+     "q": "Que désigne : implémentation ?",
+     "c": [
+      "désigne l’objet sur lequel la méthode est appelée",
+      "la façon concrète de programmer une interface",
+      "une instance d’une classe",
+      "la méthode __init__, appelée à la création de l’objet"
+     ],
+     "a": 1,
+     "e": "Implémentation : la façon concrète de programmer une interface."
+    },
+    {
+     "q": "Que désigne : méthode ?",
+     "c": [
+      "le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "la méthode __init__, appelée à la création de l’objet",
+      "une fonction définie dans une classe",
+      "désigne l’objet sur lequel la méthode est appelée"
+     ],
+     "a": 2,
+     "e": "Méthode : une fonction définie dans une classe."
+    },
+    {
+     "q": "Que désigne : classe ?",
+     "c": [
+      "le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "la façon concrète de programmer une interface",
+      "la liste des opérations qu’offre une structure de données",
+      "la méthode __init__, appelée à la création de l’objet"
+     ],
+     "a": 0,
+     "e": "Classe : le modèle qui décrit les attributs et les méthodes d’un type d’objets."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une instance d’une classe ?",
+     "c": [
+      "instanciation",
+      "self",
+      "objet",
+      "implémentation"
+     ],
+     "a": 2,
+     "e": "Objet : une instance d’une classe."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "encapsulation – cacher les détails internes derrière des méthodes",
+      "méthode – désigne l’objet sur lequel la méthode est appelée",
+      "self – désigne l’objet sur lequel la méthode est appelée",
+      "instanciation – la création d’un objet à partir d’une classe"
+     ],
+     "a": 1,
+     "e": "La bonne association est : méthode – une fonction définie dans une classe."
+    },
+    {
+     "q": "Que désigne : objet ?",
+     "c": [
+      "le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "une instance d’une classe",
+      "désigne l’objet sur lequel la méthode est appelée",
+      "la méthode __init__, appelée à la création de l’objet"
+     ],
+     "a": 1,
+     "e": "Objet : une instance d’une classe."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la façon concrète de programmer une interface ?",
+     "c": [
+      "implémentation",
+      "attribut",
+      "encapsulation",
+      "classe"
+     ],
+     "a": 0,
+     "e": "Implémentation : la façon concrète de programmer une interface."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "encapsulation – cacher les détails internes derrière des méthodes",
+      "interface – la liste des opérations qu’offre une structure de données",
+      "instanciation – la méthode __init__, appelée à la création de l’objet",
+      "attribut – une donnée propre à un objet, comme self.solde"
+     ],
+     "a": 2,
+     "e": "La bonne association est : instanciation – la création d’un objet à partir d’une classe."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une donnée propre à un objet, comme self.solde ?",
+     "c": [
+      "objet",
+      "implémentation",
+      "méthode",
+      "attribut"
+     ],
+     "a": 3,
+     "e": "Attribut : une donnée propre à un objet, comme self.solde."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la liste des opérations qu’offre une structure de données ?",
+     "c": [
+      "interface",
+      "méthode",
+      "instanciation",
+      "implémentation"
+     ],
+     "a": 0,
+     "e": "Interface : la liste des opérations qu’offre une structure de données."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur les classes est juste ?",
+     "c": [
+      "Une classe est un objet particulier.",
+      "Une classe peut créer plusieurs objets.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 1,
+     "e": "Une classe peut créer plusieurs objets."
+    },
+    {
+     "q": "Quelle phrase sur les classes est fausse ?",
+     "c": [
+      "Une classe est un objet particulier.",
+      "Une même interface peut avoir plusieurs implémentations.",
+      "Une méthode reçoit self en premier paramètre.",
+      "Une classe peut créer plusieurs objets."
+     ],
+     "a": 0,
+     "e": "La phrase « Une classe est un objet particulier » est fausse. La classe est le modèle ; l’objet est une instance."
+    },
+    {
+     "q": "Quelle affirmation sur les objets est vraie ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une méthode ne peut pas modifier les attributs."
+     ],
+     "a": 1,
+     "e": "Chaque objet a ses propres valeurs d’attributs."
+    },
+    {
+     "q": "Quelle phrase sur les objets est juste ?",
+     "c": [
+      "Une méthode ne peut pas modifier les attributs.",
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Une classe est un objet particulier.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 1,
+     "e": "Chaque objet a ses propres valeurs d’attributs."
+    },
+    {
+     "q": "Quelle phrase sur les objets est juste ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une classe peut créer plusieurs objets.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une méthode ne peut pas modifier les attributs."
+     ],
+     "a": 1,
+     "e": "Une classe peut créer plusieurs objets."
+    },
+    {
+     "q": "Quelle phrase sur les objets est fausse ?",
+     "c": [
+      "__init__ est appelée à la création d’un objet.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une classe peut créer plusieurs objets.",
+      "Une même interface peut avoir plusieurs implémentations."
+     ],
+     "a": 1,
+     "e": "La phrase « Tous les objets d’une classe partagent les mêmes valeurs d’attributs » est fausse. Chacun a ses propres valeurs."
+    },
+    {
+     "q": "Quelle phrase sur les objets est fausse ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une méthode reçoit self en premier paramètre.",
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Une classe peut créer plusieurs objets."
+     ],
+     "a": 0,
+     "e": "La phrase « On appelle __init__ en écrivant obj.__init__() » est fausse. Python l’appelle lors de Compte(…)."
+    },
+    {
+     "q": "Quelle affirmation sur les classes est vraie ?",
+     "c": [
+      "Une classe est un objet particulier.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "__init__ est appelée à la création d’un objet.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 2,
+     "e": "__init__ est appelée à la création d’un objet."
+    },
+    {
+     "q": "Quelle phrase sur les classes est juste ?",
+     "c": [
+      "Une même interface peut avoir plusieurs implémentations.",
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une classe est un objet particulier.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs."
+     ],
+     "a": 0,
+     "e": "Une même interface peut avoir plusieurs implémentations."
+    },
+    {
+     "q": "Quelle phrase sur les classes est juste ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une classe est un objet particulier.",
+      "Chaque objet a ses propres valeurs d’attributs."
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres valeurs d’attributs."
+    },
+    {
+     "q": "Quelle affirmation sur les objets est vraie ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une classe est un objet particulier.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "Une méthode reçoit self en premier paramètre."
+     ],
+     "a": 3,
+     "e": "Une méthode reçoit self en premier paramètre."
+    },
+    {
+     "q": "Quelle affirmation sur les objets est fausse ?",
+     "c": [
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Une classe peut créer plusieurs objets.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une méthode reçoit self en premier paramètre."
+     ],
+     "a": 2,
+     "e": "La phrase « Tous les objets d’une classe partagent les mêmes valeurs d’attributs » est fausse. Chacun a ses propres valeurs."
+    },
+    {
+     "q": "Quelle affirmation sur les objets est fausse ?",
+     "c": [
+      "Une méthode reçoit self en premier paramètre.",
+      "Une même interface peut avoir plusieurs implémentations.",
+      "Une classe peut créer plusieurs objets.",
+      "Une méthode ne peut pas modifier les attributs."
+     ],
+     "a": 3,
+     "e": "La phrase « Une méthode ne peut pas modifier les attributs » est fausse. Elle peut les modifier via self."
+    },
+    {
+     "q": "Quelle affirmation sur les classes est fausse ?",
+     "c": [
+      "Une méthode reçoit self en premier paramètre.",
+      "__init__ est appelée à la création d’un objet.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Chaque objet a ses propres valeurs d’attributs."
+     ],
+     "a": 2,
+     "e": "La phrase « Tous les objets d’une classe partagent les mêmes valeurs d’attributs » est fausse. Chacun a ses propres valeurs."
+    },
+    {
+     "q": "Quelle affirmation sur les classes est vraie ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Une méthode ne peut pas modifier les attributs."
+     ],
+     "a": 2,
+     "e": "Chaque objet a ses propres valeurs d’attributs."
+    },
+    {
+     "q": "Quelle affirmation sur les objets est vraie ?",
+     "c": [
+      "Une classe peut créer plusieurs objets.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "Une classe est un objet particulier.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs."
+     ],
+     "a": 0,
+     "e": "Une classe peut créer plusieurs objets."
+    },
+    {
+     "q": "Quelle affirmation sur les classes est fausse ?",
+     "c": [
+      "Une même interface peut avoir plusieurs implémentations.",
+      "Une classe peut créer plusieurs objets.",
+      "__init__ est appelée à la création d’un objet.",
+      "Une classe est un objet particulier."
+     ],
+     "a": 3,
+     "e": "La phrase « Une classe est un objet particulier » est fausse. La classe est le modèle ; l’objet est une instance."
+    },
+    {
+     "q": "Quelle phrase sur les classes est fausse ?",
+     "c": [
+      "Une classe peut créer plusieurs objets.",
+      "__init__ est appelée à la création d’un objet.",
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une méthode reçoit self en premier paramètre."
+     ],
+     "a": 2,
+     "e": "La phrase « On appelle __init__ en écrivant obj.__init__() » est fausse. Python l’appelle lors de Compte(…)."
+    },
+    {
+     "q": "Quelle affirmation sur les classes est vraie ?",
+     "c": [
+      "Une méthode reçoit self en premier paramètre.",
+      "Une classe est un objet particulier.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 0,
+     "e": "Une méthode reçoit self en premier paramètre."
+    },
+    {
+     "q": "Quelle phrase sur les classes est juste ?",
+     "c": [
+      "Une classe est un objet particulier.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une méthode reçoit self en premier paramètre."
+     ],
+     "a": 3,
+     "e": "Une méthode reçoit self en premier paramètre."
+    }
+   ]
+  },
+  {
+   "title": "Objets et méthodes",
+   "items": [
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(76)<br>c.depot(26)<br>c.depot(26)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "128",
+      "76",
+      "102",
+      "52"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 76 ; chaque appel de depot ajoute 26."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(36)<br>c.depot(13)<br>c.depot(13)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "36",
+      "26",
+      "49",
+      "62"
+     ],
+     "a": 3,
+     "e": "Le constructeur fixe le solde à 36 ; chaque appel de depot ajoute 13."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(37)<br>p.empiler(21)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "37",
+      "58",
+      "21",
+      "2"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(79)<br>p.empiler(15)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "94",
+      "15",
+      "2",
+      "79"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(82)<br>c.depot(2)<br>c.depot(2)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "82",
+      "84",
+      "86",
+      "4"
+     ],
+     "a": 2,
+     "e": "Le constructeur fixe le solde à 82 ; chaque appel de depot ajoute 2."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(33)<br>p.empiler(22)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "55",
+      "2",
+      "33",
+      "22"
+     ],
+     "a": 3,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(57)<br>c.depot(15)<br>c.depot(15)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "57",
+      "30",
+      "87",
+      "72"
+     ],
+     "a": 2,
+     "e": "Le constructeur fixe le solde à 57 ; chaque appel de depot ajoute 15."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(76)<br>c.depot(28)<br>c.depot(28)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "76",
+      "132",
+      "104",
+      "56"
+     ],
+     "a": 1,
+     "e": "Le constructeur fixe le solde à 76 ; chaque appel de depot ajoute 28."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(85)<br>c.depot(30)<br>c.depot(30)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "145",
+      "60",
+      "115",
+      "85"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 85 ; chaque appel de depot ajoute 30."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(32)<br>p.empiler(21)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "32",
+      "53",
+      "21",
+      "2"
+     ],
+     "a": 2,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(80, 6)<br>q = Point(6, 80)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "86",
+      "91",
+      "85",
+      "11"
+     ],
+     "a": 1,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(90, 19)<br>q = Point(19, 90)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "109",
+      "95",
+      "24",
+      "114"
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(35, 17)<br>q = Point(17, 35)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "40",
+      "22",
+      "52",
+      "57"
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(48)<br>c.depot(13)<br>c.depot(13)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "74",
+      "61",
+      "26",
+      "48"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 48 ; chaque appel de depot ajoute 13."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(37)<br>p.empiler(23)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "23",
+      "60",
+      "37"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(30, 4)<br>q = Point(4, 30)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "35",
+      "39",
+      "34"
+     ],
+     "a": 2,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(28)<br>c.depot(18)<br>c.depot(18)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "46",
+      "28",
+      "36",
+      "64"
+     ],
+     "a": 3,
+     "e": "Le constructeur fixe le solde à 28 ; chaque appel de depot ajoute 18."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(32)<br>c.depot(6)<br>c.depot(6)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "44",
+      "38",
+      "32"
+     ],
+     "a": 1,
+     "e": "Le constructeur fixe le solde à 32 ; chaque appel de depot ajoute 6."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(72)<br>c.depot(14)<br>c.depot(14)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "100",
+      "28",
+      "72",
+      "86"
+     ],
+     "a": 0,
+     "e": "Le constructeur fixe le solde à 72 ; chaque appel de depot ajoute 14."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(74)<br>p.empiler(18)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "18",
+      "92",
+      "2",
+      "74"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(73)<br>c.depot(27)<br>c.depot(27)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "54",
+      "127",
+      "73",
+      "100"
+     ],
+     "a": 1,
+     "e": "Le constructeur fixe le solde à 73 ; chaque appel de depot ajoute 27."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(74)<br>c.depot(10)<br>c.depot(10)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "20",
+      "84",
+      "74",
+      "94"
+     ],
+     "a": 3,
+     "e": "Le constructeur fixe le solde à 74 ; chaque appel de depot ajoute 10."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation objet est fausse ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Une classe peut créer plusieurs objets.",
+      "__init__ est appelée à la création d’un objet.",
+      "Chaque objet a ses propres valeurs d’attributs."
+     ],
+     "a": 0,
+     "e": "La phrase « On appelle __init__ en écrivant obj.__init__() » est fausse. Python l’appelle lors de Compte(…)."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(84, 15)<br>q = Point(15, 84)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "89",
+      "99",
+      "20",
+      "104"
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(25)<br>p.empiler(21)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "25",
+      "21",
+      "46",
+      "2"
+     ],
+     "a": 1,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(35)<br>p.empiler(28)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "28",
+      "2",
+      "63",
+      "35"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation objet est vraie ?",
+     "c": [
+      "On appelle __init__ en écrivant obj.__init__().",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "Une méthode ne peut pas modifier les attributs.",
+      "Chaque objet a ses propres valeurs d’attributs."
+     ],
+     "a": 3,
+     "e": "Chaque objet a ses propres valeurs d’attributs."
+    },
+    {
+     "q": "Quel est le rôle de : interface ?",
+     "c": [
+      "le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "la liste des opérations qu’offre une structure de données",
+      "cacher les détails internes derrière des méthodes",
+      "une instance d’une classe"
+     ],
+     "a": 1,
+     "e": "Interface : la liste des opérations qu’offre une structure de données."
+    },
+    {
+     "q": "Quel est le rôle de : objet ?",
+     "c": [
+      "la création d’un objet à partir d’une classe",
+      "une instance d’une classe",
+      "la liste des opérations qu’offre une structure de données",
+      "cacher les détails internes derrière des méthodes"
+     ],
+     "a": 1,
+     "e": "Objet : une instance d’une classe."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation objet est vraie ?",
+     "c": [
+      "Une même interface peut avoir plusieurs implémentations.",
+      "Une classe est un objet particulier.",
+      "Tous les objets d’une classe partagent les mêmes valeurs d’attributs.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 0,
+     "e": "Une même interface peut avoir plusieurs implémentations."
+    },
+    {
+     "q": "<span class='code'>class Pile:<br>  def __init__(self):<br>    self.t = []<br>  def empiler(self, x):<br>    self.t.append(x)<br>  def depiler(self):<br>    return self.t.pop()<br>p = Pile()<br>p.empiler(74)<br>p.empiler(19)<br>print(p.depiler())</span>Qu’affiche ce programme ?",
+     "c": [
+      "19",
+      "2",
+      "74",
+      "93"
+     ],
+     "a": 0,
+     "e": "Une pile renvoie le dernier élément empilé."
+    },
+    {
+     "q": "<span class='code'>class Compte:<br>  def __init__(self, solde):<br>    self.solde = solde<br>  def depot(self, x):<br>    self.solde = self.solde + x<br>c = Compte(86)<br>c.depot(8)<br>c.depot(8)<br>print(c.solde)</span>Qu’affiche ce programme ?",
+     "c": [
+      "94",
+      "16",
+      "102",
+      "86"
+     ],
+     "a": 2,
+     "e": "Le constructeur fixe le solde à 86 ; chaque appel de depot ajoute 8."
+    },
+    {
+     "q": "<span class='code'>class Point:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def deplace(self, dx):<br>    self.x = self.x + dx<br>p = Point(25, 1)<br>q = Point(1, 25)<br>p.deplace(5)<br>print(p.x + q.x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "31",
+      "26",
+      "30",
+      "6"
+     ],
+     "a": 0,
+     "e": "Chaque objet a ses propres attributs : seul p est déplacé."
+    },
+    {
+     "q": "Quel est le rôle de : attribut ?",
+     "c": [
+      "le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "une fonction définie dans une classe",
+      "une donnée propre à un objet, comme self.solde",
+      "la méthode __init__, appelée à la création de l’objet"
+     ],
+     "a": 2,
+     "e": "Attribut : une donnée propre à un objet, comme self.solde."
+    },
+    {
+     "q": "Quelle phrase sur la programmation objet est fausse ?",
+     "c": [
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "__init__ est appelée à la création d’un objet.",
+      "Une méthode reçoit self en premier paramètre.",
+      "On appelle __init__ en écrivant obj.__init__()."
+     ],
+     "a": 3,
+     "e": "La phrase « On appelle __init__ en écrivant obj.__init__() » est fausse. Python l’appelle lors de Compte(…)."
+    },
+    {
+     "q": "Quel est le rôle de : constructeur ?",
+     "c": [
+      "la liste des opérations qu’offre une structure de données",
+      "cacher les détails internes derrière des méthodes",
+      "la méthode __init__, appelée à la création de l’objet",
+      "la façon concrète de programmer une interface"
+     ],
+     "a": 2,
+     "e": "Constructeur : la méthode __init__, appelée à la création de l’objet."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "objet – une instance d’une classe",
+      "méthode – la création d’un objet à partir d’une classe",
+      "constructeur – la méthode __init__, appelée à la création de l’objet",
+      "attribut – une donnée propre à un objet, comme self.solde"
+     ],
+     "a": 1,
+     "e": "La bonne association est : méthode – une fonction définie dans une classe."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation objet est fausse ?",
+     "c": [
+      "Chaque objet a ses propres valeurs d’attributs.",
+      "Une classe peut créer plusieurs objets.",
+      "Une classe est un objet particulier.",
+      "Une même interface peut avoir plusieurs implémentations."
+     ],
+     "a": 2,
+     "e": "La phrase « Une classe est un objet particulier » est fausse. La classe est le modèle ; l’objet est une instance."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "encapsulation – désigne l’objet sur lequel la méthode est appelée",
+      "attribut – la méthode __init__, appelée à la création de l’objet",
+      "classe – le modèle qui décrit les attributs et les méthodes d’un type d’objets",
+      "self – la création d’un objet à partir d’une classe"
+     ],
+     "a": 2,
+     "e": "Classe : le modèle qui décrit les attributs et les méthodes d’un type d’objets."
+    },
+    {
+     "q": "Quelle phrase sur la programmation objet est fausse ?",
+     "c": [
+      "Une méthode reçoit self en premier paramètre.",
+      "Une classe peut créer plusieurs objets.",
+      "Une même interface peut avoir plusieurs implémentations.",
+      "Une méthode ne peut pas modifier les attributs."
+     ],
+     "a": 3,
+     "e": "La phrase « Une méthode ne peut pas modifier les attributs » est fausse. Elle peut les modifier via self."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "terminale"
+}

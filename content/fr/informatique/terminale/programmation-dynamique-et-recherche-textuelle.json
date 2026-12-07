@@ -1,0 +1,1157 @@
+{
+ "slug": "programmation-dynamique-et-recherche-textuelle",
+ "title": "Programmation dynamique et recherche textuelle",
+ "seo_title": "Programmation dynamique – NSI terminale : fiches et exercices corrigés",
+ "short_title": "Programmation dynamique",
+ "domain": "Algorithmique",
+ "standard_code": "Spécialité NSI de terminale · Algorithmique",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special8/MENE1921247A.htm",
+ "standard_text": "Utiliser la programmation dynamique pour écrire un algorithme, et étudier l’algorithme de Boyer-Moore pour la recherche d’un motif dans un texte. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de terminale, BO spécial n° 8 du 25 juillet 2019)",
+ "meta_desc": "Programmation dynamique en NSI (terminale) : programmation dynamique, mémoïsation, rendu de monnaie optimal, suite de Fibonacci, recherche textuelle et algorithme de Boyer-Moore. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Calculer une fois, mémoriser",
+ "key_sub": "La programmation dynamique stocke les résultats des sous-problèmes pour ne pas les recalculer.",
+ "body_html": "<h2>Comment faire</h2><p>La <b>programmation dynamique</b> résout chaque sous-problème <b>une seule fois</b> et garde le résultat dans un tableau ou un dictionnaire.</p><p>Exemple : le <b>rendu de monnaie optimal</b> ; le glouton peut se tromper, la programmation dynamique non.</p><p>La <b>recherche textuelle</b> trouve un motif dans un texte ; <b>Boyer-Moore</b> compare de droite à gauche et saute plusieurs positions.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Pièces 1, 3, 4 : rendre 6 de façon optimale.</p><p class='sn-ex-s'>Le glouton : 4 + 1 + 1 = 3 pièces.</p><p class='sn-ex-s'>Mieux : 3 + 3.</p><p class='sn-ex-a'>Réponse : 2 pièces</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Recalculer les mêmes valeurs.</td><td>Mémoriser avec un dictionnaire.</td></tr><tr><td>Croire que le glouton suffit toujours.</td><td>Il peut ne pas être optimal.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Programmation dynamique ou diviser pour régner ?",
+   "a": "Les deux découpent ; la programmation dynamique sert quand les sous-problèmes se répètent."
+  },
+  {
+   "q": "Où sert la recherche textuelle ?",
+   "a": "Ctrl+F, moteurs de recherche, analyse de séquences d’ADN."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Rendu de monnaie et Fibonacci",
+   "items": [
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>14</b> (programmation dynamique) ?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "On calcule le minimum pour chaque montant de 1 à 14 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "La fonction récursive naïve fib(n) = fib(n − 1) + fib(n − 2) (avec fib(0) = 0, fib(1) = 1) fait combien d’appels au total pour calculer <b>fib(9)</b> ?",
+     "c": [
+      "10",
+      "67",
+      "109",
+      "34"
+     ],
+     "a": 2,
+     "e": "Le nombre d’appels explose ; la mémoïsation ne ferait que 10 appels utiles."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>11</b> (programmation dynamique) ?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "On calcule le minimum pour chaque montant de 1 à 11 en réutilisant les résultats déjà trouvés. Le glouton donnerait 3 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 7, 10, quel est le nombre minimal de pièces pour rendre <b>11</b> (programmation dynamique) ?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "On calcule le minimum pour chaque montant de 1 à 11 en réutilisant les résultats déjà trouvés. Le glouton donnerait 2 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 5, 6, quel est le nombre minimal de pièces pour rendre <b>10</b> (programmation dynamique) ?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 10 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 4, 6, quel est le nombre minimal de pièces pour rendre <b>18</b> (programmation dynamique) ?",
+     "c": [
+      "5",
+      "3",
+      "18",
+      "4"
+     ],
+     "a": 1,
+     "e": "On calcule le minimum pour chaque montant de 1 à 18 en réutilisant les résultats déjà trouvés. Le glouton donnerait 3 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 5, 6, quel est le nombre minimal de pièces pour rendre <b>20</b> (programmation dynamique) ?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "On calcule le minimum pour chaque montant de 1 à 20 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 4, 6, quel est le nombre minimal de pièces pour rendre <b>14</b> (programmation dynamique) ?",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "On calcule le minimum pour chaque montant de 1 à 14 en réutilisant les résultats déjà trouvés. Le glouton donnerait 4 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 7, 10, quel est le nombre minimal de pièces pour rendre <b>9</b> (programmation dynamique) ?",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 9 en réutilisant les résultats déjà trouvés. Le glouton donnerait 3 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>18</b> (programmation dynamique) ?",
+     "c": [
+      "4",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "On calcule le minimum pour chaque montant de 1 à 18 en réutilisant les résultats déjà trouvés. Le glouton donnerait 6 pièces."
+    },
+    {
+     "q": "La fonction récursive naïve fib(n) = fib(n − 1) + fib(n − 2) (avec fib(0) = 0, fib(1) = 1) fait combien d’appels au total pour calculer <b>fib(8)</b> ?",
+     "c": [
+      "9",
+      "67",
+      "21",
+      "41"
+     ],
+     "a": 1,
+     "e": "Le nombre d’appels explose ; la mémoïsation ne ferait que 9 appels utiles."
+    },
+    {
+     "q": "Avec des pièces de 1, 4, 6, quel est le nombre minimal de pièces pour rendre <b>19</b> (programmation dynamique) ?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 19 en réutilisant les résultats déjà trouvés. Le glouton donnerait 4 pièces."
+    },
+    {
+     "q": "La fonction récursive naïve fib(n) = fib(n − 1) + fib(n − 2) (avec fib(0) = 0, fib(1) = 1) fait combien d’appels au total pour calculer <b>fib(5)</b> ?",
+     "c": [
+      "5",
+      "6",
+      "15",
+      "9"
+     ],
+     "a": 2,
+     "e": "Le nombre d’appels explose ; la mémoïsation ne ferait que 6 appels utiles."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>10</b> (programmation dynamique) ?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "On calcule le minimum pour chaque montant de 1 à 10 en réutilisant les résultats déjà trouvés. Le glouton donnerait 4 pièces."
+    },
+    {
+     "q": "La fonction récursive naïve fib(n) = fib(n − 1) + fib(n − 2) (avec fib(0) = 0, fib(1) = 1) fait combien d’appels au total pour calculer <b>fib(6)</b> ?",
+     "c": [
+      "25",
+      "7",
+      "15",
+      "8"
+     ],
+     "a": 0,
+     "e": "Le nombre d’appels explose ; la mémoïsation ne ferait que 7 appels utiles."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>20</b> (programmation dynamique) ?",
+     "c": [
+      "20",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "On calcule le minimum pour chaque montant de 1 à 20 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>15</b> (programmation dynamique) ?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "On calcule le minimum pour chaque montant de 1 à 15 en réutilisant les résultats déjà trouvés. Le glouton donnerait 4 pièces."
+    },
+    {
+     "q": "Avec des pièces de 1, 5, 6, quel est le nombre minimal de pièces pour rendre <b>15</b> (programmation dynamique) ?",
+     "c": [
+      "2",
+      "15",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 15 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "La fonction récursive naïve fib(n) = fib(n − 1) + fib(n − 2) (avec fib(0) = 0, fib(1) = 1) fait combien d’appels au total pour calculer <b>fib(7)</b> ?",
+     "c": [
+      "13",
+      "8",
+      "25",
+      "41"
+     ],
+     "a": 3,
+     "e": "Le nombre d’appels explose ; la mémoïsation ne ferait que 8 appels utiles."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>19</b> (programmation dynamique) ?",
+     "c": [
+      "7",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "On calcule le minimum pour chaque montant de 1 à 19 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    }
+   ]
+  },
+  {
+   "title": "Recherche textuelle",
+   "items": [
+    {
+     "q": "Combien de fois le motif <b>AB</b> apparaît-il dans le texte <b>ABRACADABRA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Le motif apparaît aux positions 0, 7."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TA</b> dans <b>TATATATA</b> ?",
+     "c": [
+      "2",
+      "0",
+      "6",
+      "1"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "Combien de fois le motif <b>AO</b> apparaît-il dans le texte <b>CACAOCACAO</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Le motif apparaît aux positions 3, 8."
+    },
+    {
+     "q": "Combien de fois le motif <b>ATA</b> apparaît-il dans le texte <b>TATATATA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Le motif apparaît aux positions 1, 3, 5."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>RAC</b> dans <b>ABRACADABRA</b> ?",
+     "c": [
+      "8",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 2."
+    },
+    {
+     "q": "Combien de fois le motif <b>AGT</b> apparaît-il dans le texte <b>GCATCGCAGAGAGTATACAGTACG</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "2",
+      "1",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "Le motif apparaît aux positions 11, 18."
+    },
+    {
+     "q": "Combien de fois le motif <b>TAT</b> apparaît-il dans le texte <b>TATATATA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "Le motif apparaît aux positions 0, 2, 4."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>ATA</b> dans <b>TATATATA</b> ?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 1."
+    },
+    {
+     "q": "Combien de fois le motif <b>NA</b> apparaît-il dans le texte <b>BANANANA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Le motif apparaît aux positions 2, 4, 6."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>ABR</b> dans <b>ABRACADABRA</b> ?",
+     "c": [
+      "7",
+      "0",
+      "8",
+      "1"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>ATC</b> dans <b>GCATCGCAGAGAGTATACAGTACG</b> ?",
+     "c": [
+      "2",
+      "21",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 2."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>ATA</b> dans <b>GCATCGCAGAGAGTATACAGTACG</b> ?",
+     "c": [
+      "21",
+      "16",
+      "15",
+      "14"
+     ],
+     "a": 3,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 14."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TA</b> dans <b>ATTAGATTACA</b> ?",
+     "c": [
+      "7",
+      "3",
+      "2",
+      "9"
+     ],
+     "a": 2,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 2."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>CAC</b> dans <b>CACAOCACAO</b> ?",
+     "c": [
+      "1",
+      "5",
+      "7",
+      "0"
+     ],
+     "a": 3,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TTA</b> dans <b>ATTAGATTACA</b> ?",
+     "c": [
+      "8",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 1."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TAT</b> dans <b>TATATATA</b> ?",
+     "c": [
+      "4",
+      "5",
+      "0",
+      "1"
+     ],
+     "a": 2,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "Combien de fois le motif <b>TT</b> apparaît-il dans le texte <b>ATTAGATTACA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Le motif apparaît aux positions 1, 6."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>AT</b> dans <b>ATTAGATTACA</b> ?",
+     "c": [
+      "0",
+      "1",
+      "9",
+      "5"
+     ],
+     "a": 0,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>CA</b> dans <b>CACAOCACAO</b> ?",
+     "c": [
+      "7",
+      "0",
+      "1",
+      "8"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TAC</b> dans <b>GCATCGCAGAGAGTATACAGTACG</b> ?",
+     "c": [
+      "20",
+      "15",
+      "16",
+      "21"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 15."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "mémoïsation – compare le motif de droite à gauche et saute plusieurs positions",
+      "algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions",
+      "coût en n log n – le coût du tri fusion"
+     ],
+     "a": 1,
+     "e": "La bonne association est : mémoïsation – garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "diviser pour régner – découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "recherche textuelle – trouver les positions d’un motif dans un texte",
+      "tri fusion – trie chaque moitié puis fusionne les deux moitiés triées",
+      "mémoïsation – trouver les positions d’un motif dans un texte"
+     ],
+     "a": 3,
+     "e": "La bonne association est : mémoïsation – garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : trouver les positions d’un motif dans un texte ?",
+     "c": [
+      "recherche textuelle",
+      "algorithme de Boyer-Moore",
+      "coût en n log n",
+      "tri fusion"
+     ],
+     "a": 0,
+     "e": "Recherche textuelle : trouver les positions d’un motif dans un texte."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : compare le motif de droite à gauche et saute plusieurs positions ?",
+     "c": [
+      "tri fusion",
+      "mémoïsation",
+      "coût en n log n",
+      "algorithme de Boyer-Moore"
+     ],
+     "a": 3,
+     "e": "Algorithme de Boyer-Moore : compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : résoudre chaque sous-problème une seule fois et mémoriser son résultat ?",
+     "c": [
+      "tri fusion",
+      "mémoïsation",
+      "programmation dynamique",
+      "recherche textuelle"
+     ],
+     "a": 2,
+     "e": "Programmation dynamique : résoudre chaque sous-problème une seule fois et mémoriser son résultat."
+    },
+    {
+     "q": "Que désigne : coût quadratique ?",
+     "c": [
+      "le coût du tri fusion",
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "le coût du tri par insertion dans le pire des cas",
+      "trouver les positions d’un motif dans un texte"
+     ],
+     "a": 2,
+     "e": "Coût quadratique : le coût du tri par insertion dans le pire des cas."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "programmation dynamique – le coût du tri fusion",
+      "algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions",
+      "recherche textuelle – trouver les positions d’un motif dans un texte",
+      "mémoïsation – garder en mémoire les résultats déjà calculés"
+     ],
+     "a": 0,
+     "e": "La bonne association est : programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat."
+    },
+    {
+     "q": "Que désigne : coût en n log n ?",
+     "c": [
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "le coût du tri fusion",
+      "le coût du tri par insertion dans le pire des cas",
+      "garder en mémoire les résultats déjà calculés"
+     ],
+     "a": 1,
+     "e": "Coût en n log n : le coût du tri fusion."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût en n log n – le coût du tri fusion",
+      "tri fusion – trie chaque moitié puis fusionne les deux moitiés triées",
+      "mémoïsation – le coût du tri fusion",
+      "coût quadratique – le coût du tri par insertion dans le pire des cas"
+     ],
+     "a": 2,
+     "e": "La bonne association est : mémoïsation – garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Que désigne : diviser pour régner ?",
+     "c": [
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "garder en mémoire les résultats déjà calculés"
+     ],
+     "a": 1,
+     "e": "Diviser pour régner : découper un problème en sous-problèmes, les résoudre puis combiner les résultats."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : découper un problème en sous-problèmes, les résoudre puis combiner les résultats ?",
+     "c": [
+      "programmation dynamique",
+      "coût quadratique",
+      "diviser pour régner",
+      "algorithme de Boyer-Moore"
+     ],
+     "a": 2,
+     "e": "Diviser pour régner : découper un problème en sous-problèmes, les résoudre puis combiner les résultats."
+    },
+    {
+     "q": "Que désigne : programmation dynamique ?",
+     "c": [
+      "le coût du tri par insertion dans le pire des cas",
+      "compare le motif de droite à gauche et saute plusieurs positions",
+      "le coût du tri fusion",
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat"
+     ],
+     "a": 3,
+     "e": "Programmation dynamique : résoudre chaque sous-problème une seule fois et mémoriser son résultat."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le coût du tri fusion ?",
+     "c": [
+      "coût en n log n",
+      "coût quadratique",
+      "recherche textuelle",
+      "programmation dynamique"
+     ],
+     "a": 0,
+     "e": "Coût en n log n : le coût du tri fusion."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : garder en mémoire les résultats déjà calculés ?",
+     "c": [
+      "algorithme de Boyer-Moore",
+      "tri fusion",
+      "mémoïsation",
+      "recherche textuelle"
+     ],
+     "a": 2,
+     "e": "Mémoïsation : garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "mémoïsation – garder en mémoire les résultats déjà calculés",
+      "coût en n log n – compare le motif de droite à gauche et saute plusieurs positions",
+      "tri fusion – trie chaque moitié puis fusionne les deux moitiés triées",
+      "recherche textuelle – trouver les positions d’un motif dans un texte"
+     ],
+     "a": 1,
+     "e": "La bonne association est : coût en n log n – le coût du tri fusion."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions",
+      "diviser pour régner – garder en mémoire les résultats déjà calculés",
+      "coût en n log n – le coût du tri par insertion dans le pire des cas",
+      "coût quadratique – résoudre chaque sous-problème une seule fois et mémoriser son résultat"
+     ],
+     "a": 0,
+     "e": "Algorithme de Boyer-Moore : compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Que désigne : algorithme de Boyer-Moore ?",
+     "c": [
+      "le coût du tri par insertion dans le pire des cas",
+      "trouver les positions d’un motif dans un texte",
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "compare le motif de droite à gauche et saute plusieurs positions"
+     ],
+     "a": 3,
+     "e": "Algorithme de Boyer-Moore : compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : trie chaque moitié puis fusionne les deux moitiés triées ?",
+     "c": [
+      "tri fusion",
+      "diviser pour régner",
+      "coût en n log n",
+      "coût quadratique"
+     ],
+     "a": 0,
+     "e": "Tri fusion : trie chaque moitié puis fusionne les deux moitiés triées."
+    },
+    {
+     "q": "Que désigne : tri fusion ?",
+     "c": [
+      "compare le motif de droite à gauche et saute plusieurs positions",
+      "le coût du tri par insertion dans le pire des cas",
+      "garder en mémoire les résultats déjà calculés",
+      "trie chaque moitié puis fusionne les deux moitiés triées"
+     ],
+     "a": 3,
+     "e": "Tri fusion : trie chaque moitié puis fusionne les deux moitiés triées."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le coût du tri par insertion dans le pire des cas ?",
+     "c": [
+      "tri fusion",
+      "coût quadratique",
+      "programmation dynamique",
+      "mémoïsation"
+     ],
+     "a": 1,
+     "e": "Coût quadratique : le coût du tri par insertion dans le pire des cas."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur la recherche textuelle est juste ?",
+     "c": [
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 1,
+     "e": "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+    },
+    {
+     "q": "Quelle phrase sur la recherche textuelle est fausse ?",
+     "c": [
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Le tri fusion a un coût en n log n."
+     ],
+     "a": 1,
+     "e": "La phrase « L’algorithme glouton donne toujours le rendu optimal » est fausse. Pas pour tous les systèmes de pièces."
+    },
+    {
+     "q": "Quelle affirmation sur la recherche textuelle est fausse ?",
+     "c": [
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Le tri fusion a un coût en n log n.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique."
+     ],
+     "a": 0,
+     "e": "La phrase « L’algorithme glouton donne toujours le rendu optimal » est fausse. Pas pour tous les systèmes de pièces."
+    },
+    {
+     "q": "Quelle phrase sur la recherche textuelle est juste ?",
+     "c": [
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 2,
+     "e": "Boyer-Moore peut sauter plusieurs positions à la fois."
+    },
+    {
+     "q": "Quelle phrase sur la recherche textuelle est fausse ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+     ],
+     "a": 0,
+     "e": "La phrase « Boyer-Moore compare toujours le motif de gauche à droite » est fausse. Il compare de droite à gauche."
+    },
+    {
+     "q": "Quelle phrase sur la programmation dynamique est juste ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût en n log n.",
+      "La mémoïsation recalcule chaque valeur à chaque fois."
+     ],
+     "a": 2,
+     "e": "Le tri fusion a un coût en n log n."
+    },
+    {
+     "q": "Quelle affirmation sur la recherche textuelle est fausse ?",
+     "c": [
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+     ],
+     "a": 1,
+     "e": "La phrase « La mémoïsation recalcule chaque valeur à chaque fois » est fausse. Elle mémorise les valeurs déjà calculées."
+    },
+    {
+     "q": "Quelle phrase sur la programmation dynamique est juste ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "L’algorithme glouton donne toujours le rendu optimal."
+     ],
+     "a": 1,
+     "e": "Boyer-Moore peut sauter plusieurs positions à la fois."
+    },
+    {
+     "q": "Quelle affirmation sur la recherche textuelle est fausse ?",
+     "c": [
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 3,
+     "e": "La phrase « Boyer-Moore compare toujours le motif de gauche à droite » est fausse. Il compare de droite à gauche."
+    },
+    {
+     "q": "Quelle phrase sur la recherche textuelle est juste ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique."
+     ],
+     "a": 3,
+     "e": "Le rendu de monnaie optimal se résout par programmation dynamique."
+    },
+    {
+     "q": "Quelle phrase sur la programmation dynamique est fausse ?",
+     "c": [
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Le tri fusion a un coût en n log n.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 3,
+     "e": "La phrase « Boyer-Moore compare toujours le motif de gauche à droite » est fausse. Il compare de droite à gauche."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation dynamique est vraie ?",
+     "c": [
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le tri fusion a un coût quadratique.",
+      "La mémoïsation recalcule chaque valeur à chaque fois."
+     ],
+     "a": 0,
+     "e": "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+    },
+    {
+     "q": "Quelle phrase sur la programmation dynamique est juste ?",
+     "c": [
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 0,
+     "e": "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+    },
+    {
+     "q": "Quelle affirmation sur la recherche textuelle est vraie ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le tri fusion a un coût en n log n.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 1,
+     "e": "Le tri fusion a un coût en n log n."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation dynamique est vraie ?",
+     "c": [
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 0,
+     "e": "Boyer-Moore peut sauter plusieurs positions à la fois."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation dynamique est fausse ?",
+     "c": [
+      "Le tri fusion a un coût en n log n.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 2,
+     "e": "La phrase « L’algorithme glouton donne toujours le rendu optimal » est fausse. Pas pour tous les systèmes de pièces."
+    },
+    {
+     "q": "Quelle phrase sur la programmation dynamique est juste ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 2,
+     "e": "Le rendu de monnaie optimal se résout par programmation dynamique."
+    },
+    {
+     "q": "Quelle phrase sur la recherche textuelle est fausse ?",
+     "c": [
+      "Le tri fusion a un coût en n log n.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Le tri fusion a un coût quadratique.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 2,
+     "e": "La phrase « Le tri fusion a un coût quadratique » est fausse. Il est en n log n."
+    },
+    {
+     "q": "Quelle affirmation sur la recherche textuelle est vraie ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+     ],
+     "a": 3,
+     "e": "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+    },
+    {
+     "q": "Quelle affirmation sur la programmation dynamique est fausse ?",
+     "c": [
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La mémoïsation recalcule chaque valeur à chaque fois."
+     ],
+     "a": 3,
+     "e": "La phrase « La mémoïsation recalcule chaque valeur à chaque fois » est fausse. Elle mémorise les valeurs déjà calculées."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "On rend <b>223 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "50 c",
+      "20 c",
+      "100 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 223 : 200."
+    },
+    {
+     "q": "Combien de fois le motif <b>AG</b> apparaît-il dans le texte <b>ATTAGATTACA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "Le motif apparaît aux positions 3."
+    },
+    {
+     "q": "Avec des pièces de 1, 5, 6, quel est le nombre minimal de pièces pour rendre <b>12</b> (programmation dynamique) ?",
+     "c": [
+      "4",
+      "12",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 12 en réutilisant les résultats déjà trouvés. Le glouton donnerait 2 pièces."
+    },
+    {
+     "q": "On rend <b>356 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "50 c",
+      "20 c",
+      "100 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 356 : 200."
+    },
+    {
+     "q": "Combien de fois le motif <b>ACA</b> apparaît-il dans le texte <b>GCATCGCAGAGAGTATACAGTACG</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "2",
+      "1",
+      "8",
+      "3"
+     ],
+     "a": 1,
+     "e": "Le motif apparaît aux positions 16."
+    },
+    {
+     "q": "On rend <b>213 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "20 c",
+      "200 c",
+      "50 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 213 : 200."
+    },
+    {
+     "q": "Avec des pièces de 1, 4, 6, quel est le nombre minimal de pièces pour rendre <b>15</b> (programmation dynamique) ?",
+     "c": [
+      "6",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 15 en réutilisant les résultats déjà trouvés. Le glouton donnerait 5 pièces."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>AC</b> dans <b>ABRACADABRA</b> ?",
+     "c": [
+      "4",
+      "9",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 3."
+    },
+    {
+     "q": "On rend <b>397 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "20 c",
+      "200 c",
+      "50 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 397 : 200."
+    },
+    {
+     "q": "On rend <b>305 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "On prend toujours la plus grande pièce possible : 200 + 100 + 5."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>ACA</b> dans <b>CACAOCACAO</b> ?",
+     "c": [
+      "2",
+      "1",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 1."
+    },
+    {
+     "q": "On rend <b>69 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "1",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "On prend toujours la plus grande pièce possible : 50 + 10 + 5 + 2 + 2."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>TA</b> dans <b>GCATCGCAGAGAGTATACAGTACG</b> ?",
+     "c": [
+      "13",
+      "22",
+      "20",
+      "14"
+     ],
+     "a": 0,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 13."
+    },
+    {
+     "q": "Combien de fois le motif <b>ANA</b> apparaît-il dans le texte <b>BANANANA</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Le motif apparaît aux positions 1, 3, 5."
+    },
+    {
+     "q": "À quelle position (en comptant à partir de 0) se trouve la première occurrence de <b>AB</b> dans <b>ABRACADABRA</b> ?",
+     "c": [
+      "7",
+      "9",
+      "0",
+      "1"
+     ],
+     "a": 2,
+     "e": "On fait glisser le motif sur le texte ; il correspond pour la première fois à la position 0."
+    },
+    {
+     "q": "Avec des pièces de 1, 3, 4, quel est le nombre minimal de pièces pour rendre <b>9</b> (programmation dynamique) ?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "On calcule le minimum pour chaque montant de 1 à 9 en réutilisant les résultats déjà trouvés. Le glouton donnerait 3 pièces."
+    },
+    {
+     "q": "On rend <b>350 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "20 c",
+      "100 c",
+      "50 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 350 : 200."
+    },
+    {
+     "q": "On rend <b>135 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "100 c",
+      "200 c",
+      "20 c"
+     ],
+     "a": 1,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 135 : 100."
+    },
+    {
+     "q": "Avec des pièces de 1, 4, 6, quel est le nombre minimal de pièces pour rendre <b>13</b> (programmation dynamique) ?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "On calcule le minimum pour chaque montant de 1 à 13 en réutilisant les résultats déjà trouvés. Le glouton donnerait 3 pièces."
+    },
+    {
+     "q": "Combien de fois le motif <b>CA</b> apparaît-il dans le texte <b>CACAOCACAO</b> (les occurrences peuvent se chevaucher) ?",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "Le motif apparaît aux positions 0, 2, 5, 7."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 11,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "terminale"
+}

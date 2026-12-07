@@ -1,0 +1,1157 @@
+{
+ "slug": "tableaux-et-p-uplets",
+ "title": "Tableaux et p-uplets en Python",
+ "seo_title": "Tableaux et p-uplets – NSI première : fiches et exercices corrigés",
+ "short_title": "Tableaux et p-uplets",
+ "domain": "Représentation des données",
+ "standard_code": "Spécialité NSI de première · Représentation des données",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special1/MENE1901633A.htm",
+ "standard_text": "Écrire, lire et modifier des tableaux par indices, construire un tableau en compréhension, utiliser des tableaux de tableaux et des p-uplets. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de première, BO spécial n° 1 du 22 janvier 2019)",
+ "meta_desc": "Tableaux et p-uplets en NSI (première) : p-uplets, tableaux indexés, accès par indice, parcours, listes en compréhension et matrices. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Les indices commencent à 0",
+ "key_sub": "t[0] est le premier élément, t[-1] le dernier, len(t) le nombre d’éléments.",
+ "body_html": "<h2>Comment faire</h2><p>Un <b>p-uplet</b> (2, 5, 9) n’est pas modifiable. Un <b>tableau</b> [2, 5, 9] l’est : t[1] = 7.</p><p>Les <b>indices</b> commencent à 0 ; t[-1] est le dernier élément. On parcourt avec for x in t ou for i in range(len(t)).</p><p>Une <b>liste en compréhension</b> construit un tableau : [x * x for x in t if x &gt; 0]. Un tableau de tableaux représente une matrice : m[i][j].</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>t = [4, 8, 15]. Que vaut t[len(t) − 1] ?</p><p class='sn-ex-s'>len(t) = 3.</p><p class='sn-ex-s'>t[2] = 15.</p><p class='sn-ex-a'>Réponse : 15</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Utiliser t[len(t)].</td><td>Le dernier indice est len(t) − 1.</td></tr><tr><td>Vouloir modifier un p-uplet.</td><td>Il faut créer un nouveau p-uplet.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Quelle différence entre tableau et p-uplet ?",
+   "a": "Le tableau est modifiable, le p-uplet non ; un p-uplet sert à renvoyer plusieurs valeurs."
+  },
+  {
+   "q": "Comment créer une matrice 3 × 4 de zéros ?",
+   "a": "[[0] * 4 for i in range(3)] ; éviter [[0] * 4] * 3 qui répète la même ligne."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Accès et parcours",
+   "items": [
+    {
+     "q": "<span class='code'>t = [44, 2, 16, 8, 17, 45]<br>print(t[1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "16",
+      "44",
+      "1"
+     ],
+     "a": 0,
+     "e": "Les indices commencent à 0 : t[1] est le 2e élément."
+    },
+    {
+     "q": "<span class='code'>t = [1, 44, 23, 4, 2]<br>print(t[1:3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[23, 4]",
+      "[1, 44]",
+      "[44, 23, 4]",
+      "[44, 23]"
+     ],
+     "a": 3,
+     "e": "La tranche t[1:3] s’arrête avant l’indice 3."
+    },
+    {
+     "q": "<span class='code'>t = [41, 28, 31, 30, 3]<br>print(t[2])</span>Qu’affiche ce programme ?",
+     "c": [
+      "30",
+      "28",
+      "2",
+      "31"
+     ],
+     "a": 3,
+     "e": "Les indices commencent à 0 : t[2] est le 3e élément."
+    },
+    {
+     "q": "<span class='code'>t = [8, 43, 12, 19, 16]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "24",
+      "59",
+      "27"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [[0] * 3 for i in range(2)]<br>t[1][2] = 5<br>print(len(t), len(t[0]))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3 2",
+      "3 3",
+      "2 2",
+      "2 3"
+     ],
+     "a": 3,
+     "e": "Il y a 2 lignes de 3 éléments."
+    },
+    {
+     "q": "<span class='code'>t = [30, 26, 45, 37, 4, 48, 42]<br>t.append(59)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "8",
+      "59",
+      "9"
+     ],
+     "a": 1,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [26, 35, 15, 47, 19, 36, 31]<br>t.append(50)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "9",
+      "50",
+      "8"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [35, 29, 38, 24, 6, 11]<br>t.append(94)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "94",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [5, 27, 33, 28, 49]<br>print(t[2:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[27, 33]",
+      "[33, 28, 49]",
+      "[33, 28]",
+      "[28, 49]"
+     ],
+     "a": 2,
+     "e": "La tranche t[2:4] s’arrête avant l’indice 4."
+    },
+    {
+     "q": "<span class='code'>t = [37, 4, 31, 25, 32, 19, 24]<br>print(t[1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "37",
+      "31",
+      "4",
+      "1"
+     ],
+     "a": 2,
+     "e": "Les indices commencent à 0 : t[1] est le 2e élément."
+    },
+    {
+     "q": "<span class='code'>t = [47, 3, 24, 13, 20, 16]<br>t.append(61)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "61",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [[0] * 5 for i in range(4)]<br>t[1][2] = 5<br>print(len(t), len(t[0]))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4 5",
+      "5 4",
+      "4 4",
+      "5 5"
+     ],
+     "a": 0,
+     "e": "Il y a 4 lignes de 5 éléments."
+    },
+    {
+     "q": "<span class='code'>t = [43, 18, 23, 29, 21]<br>print(t[2:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[23, 29]",
+      "[18, 23]",
+      "[29, 21]",
+      "[23, 29, 21]"
+     ],
+     "a": 0,
+     "e": "La tranche t[2:4] s’arrête avant l’indice 4."
+    },
+    {
+     "q": "<span class='code'>t = [27, 25, 10, 8, 4, 44, 22]<br>print(t[6])</span>Qu’affiche ce programme ?",
+     "c": [
+      "44",
+      "6",
+      "22",
+      "27"
+     ],
+     "a": 2,
+     "e": "Les indices commencent à 0 : t[6] est le 7e élément."
+    },
+    {
+     "q": "<span class='code'>t = [46, 24, 28, 48, 4, 1]<br>print(t[1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "28",
+      "46",
+      "24",
+      "1"
+     ],
+     "a": 2,
+     "e": "Les indices commencent à 0 : t[1] est le 2e élément."
+    },
+    {
+     "q": "<span class='code'>t = [28, 7, 14, 5, 6, 35]<br>t.append(96)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "96",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [16, 8, 14, 47, 9, 10]<br>print(t[3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "9",
+      "47",
+      "14"
+     ],
+     "a": 2,
+     "e": "Les indices commencent à 0 : t[3] est le 4e élément."
+    },
+    {
+     "q": "<span class='code'>t = [23, 6, 35, 27, 7, 34]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "30",
+      "57",
+      "23",
+      "40"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [13, 5, 35, 44, 8, 21]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "21",
+      "34",
+      "13",
+      "26"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [30, 34, 21, 12, 32]<br>t.append(52)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "52"
+     ],
+     "a": 0,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    }
+   ]
+  },
+  {
+   "title": "Chaînes de caractères",
+   "items": [
+    {
+     "q": "<span class='code'>m = &#39;données&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "s",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;algorithme&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "e",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;informatique&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;m&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "1",
+      "12",
+      "2"
+     ],
+     "a": 1,
+     "e": "On compte les « m » : 1."
+    },
+    {
+     "q": "<span class='code'>m = &#39;algorithme&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "lgo",
+      "alg",
+      "go",
+      "lgor"
+     ],
+     "a": 0,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>m = &#39;variable&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "ariable",
+      "variable",
+      "elbairav",
+      "lbairav"
+     ],
+     "a": 2,
+     "e": "La tranche [::-1] renverse la chaîne."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;t&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "On compte les « t » : 1."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "ytho",
+      "yth",
+      "pyt",
+      "th"
+     ],
+     "a": 1,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>m = &#39;données&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "don",
+      "nn",
+      "onné",
+      "onn"
+     ],
+     "a": 3,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>m = &#39;ordinateur&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "r",
+      "10",
+      "9"
+     ],
+     "a": 2,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "nohtyp",
+      "ython",
+      "ohtyp",
+      "python"
+     ],
+     "a": 0,
+     "e": "La tranche [::-1] renverse la chaîne."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "n",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;n&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "On compte les « n » : 1."
+    },
+    {
+     "q": "<span class='code'>m = &#39;informatique&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "12",
+      "e",
+      "11"
+     ],
+     "a": 1,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;variable&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "ri",
+      "ari",
+      "var",
+      "aria"
+     ],
+     "a": 1,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>m = &#39;ordinateur&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "ruetanidro",
+      "rdinateur",
+      "ordinateur",
+      "uetanidro"
+     ],
+     "a": 0,
+     "e": "La tranche [::-1] renverse la chaîne."
+    },
+    {
+     "q": "<span class='code'>m = &#39;binaire&#39;<br>print(len(m))</span>Qu’affiche ce programme ?",
+     "c": [
+      "e",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "len donne le nombre de caractères."
+    },
+    {
+     "q": "<span class='code'>m = &#39;python&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;p&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "0",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "On compte les « p » : 1."
+    },
+    {
+     "q": "<span class='code'>m = &#39;ordinateur&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "ord",
+      "rdin",
+      "rdi",
+      "di"
+     ],
+     "a": 2,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>m = &#39;binaire&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;b&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "0",
+      "2",
+      "1",
+      "7"
+     ],
+     "a": 2,
+     "e": "On compte les « b » : 1."
+    },
+    {
+     "q": "<span class='code'>m = &#39;informatique&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "euqitamrofni",
+      "informatique",
+      "uqitamrofni",
+      "nformatique"
+     ],
+     "a": 0,
+     "e": "La tranche [::-1] renverse la chaîne."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : dictionnaire ?",
+     "c": [
+      "une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "donne le nombre d’éléments",
+      "la position d’un élément dans un tableau, à partir de 0",
+      "un ensemble de couples clé : valeur"
+     ],
+     "a": 3,
+     "e": "Dictionnaire : un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j ?",
+     "c": [
+      "p-uplet (tuple)",
+      "tableau de tableaux",
+      "dictionnaire",
+      "keys()"
+     ],
+     "a": 1,
+     "e": "Tableau de tableaux : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "items() – donne le nombre d’éléments",
+      "tableau de tableaux – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "tableau (list) – donne les clés d’un dictionnaire",
+      "len() – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j"
+     ],
+     "a": 1,
+     "e": "Tableau de tableaux : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j."
+    },
+    {
+     "q": "Que désigne : indice ?",
+     "c": [
+      "une suite de valeurs modifiable, écrite entre crochets",
+      "donne les couples (clé, valeur) d’un dictionnaire",
+      "construit un tableau avec une expression du type [f(x) for x in t]",
+      "la position d’un élément dans un tableau, à partir de 0"
+     ],
+     "a": 3,
+     "e": "Indice : la position d’un élément dans un tableau, à partir de 0."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "keys() – donne les clés d’un dictionnaire",
+      "append() – donne le nombre d’éléments",
+      "tableau de tableaux – donne les clés d’un dictionnaire",
+      "len() – un ensemble de couples clé : valeur"
+     ],
+     "a": 0,
+     "e": "Keys() : donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Que désigne : append() ?",
+     "c": [
+      "donne les clés d’un dictionnaire",
+      "la position d’un élément dans un tableau, à partir de 0",
+      "une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "ajoute un élément à la fin d’un tableau"
+     ],
+     "a": 3,
+     "e": "Append() : ajoute un élément à la fin d’un tableau."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un ensemble de couples clé : valeur ?",
+     "c": [
+      "tableau de tableaux",
+      "dictionnaire",
+      "tableau (list)",
+      "liste en compréhension"
+     ],
+     "a": 1,
+     "e": "Dictionnaire : un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Que désigne : liste en compréhension ?",
+     "c": [
+      "construit un tableau avec une expression du type [f(x) for x in t]",
+      "donne les couples (clé, valeur) d’un dictionnaire",
+      "donne les clés d’un dictionnaire",
+      "la position d’un élément dans un tableau, à partir de 0"
+     ],
+     "a": 0,
+     "e": "Liste en compréhension : construit un tableau avec une expression du type [f(x) for x in t]."
+    },
+    {
+     "q": "Que désigne : tableau (list) ?",
+     "c": [
+      "une suite de valeurs modifiable, écrite entre crochets",
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "ajoute un élément à la fin d’un tableau",
+      "donne les couples (clé, valeur) d’un dictionnaire"
+     ],
+     "a": 0,
+     "e": "Tableau (list) : une suite de valeurs modifiable, écrite entre crochets."
+    },
+    {
+     "q": "Que désigne : tableau de tableaux ?",
+     "c": [
+      "la position d’un élément dans un tableau, à partir de 0",
+      "une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "une suite de valeurs non modifiable, écrite entre parenthèses",
+      "donne les clés d’un dictionnaire"
+     ],
+     "a": 1,
+     "e": "Tableau de tableaux : une matrice : t[i][j] est l’élément de la ligne i et de la colonne j."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "len() – donne le nombre d’éléments",
+      "dictionnaire – un ensemble de couples clé : valeur",
+      "items() – construit un tableau avec une expression du type [f(x) for x in t]",
+      "p-uplet (tuple) – une suite de valeurs non modifiable, écrite entre parenthèses"
+     ],
+     "a": 2,
+     "e": "La bonne association est : items() – donne les couples (clé, valeur) d’un dictionnaire."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : ajoute un élément à la fin d’un tableau ?",
+     "c": [
+      "tableau de tableaux",
+      "liste en compréhension",
+      "append()",
+      "indice"
+     ],
+     "a": 2,
+     "e": "Append() : ajoute un élément à la fin d’un tableau."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "append() – une suite de valeurs modifiable, écrite entre crochets",
+      "keys() – une suite de valeurs non modifiable, écrite entre parenthèses",
+      "liste en compréhension – construit un tableau avec une expression du type [f(x) for x in t]",
+      "p-uplet (tuple) – ajoute un élément à la fin d’un tableau"
+     ],
+     "a": 2,
+     "e": "Liste en compréhension : construit un tableau avec une expression du type [f(x) for x in t]."
+    },
+    {
+     "q": "Que désigne : keys() ?",
+     "c": [
+      "construit un tableau avec une expression du type [f(x) for x in t]",
+      "donne les clés d’un dictionnaire",
+      "une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "donne le nombre d’éléments"
+     ],
+     "a": 1,
+     "e": "Keys() : donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "keys() – donne les clés d’un dictionnaire",
+      "tableau de tableaux – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "indice – une suite de valeurs modifiable, écrite entre crochets",
+      "append() – ajoute un élément à la fin d’un tableau"
+     ],
+     "a": 2,
+     "e": "La bonne association est : indice – la position d’un élément dans un tableau, à partir de 0."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "tableau (list) – construit un tableau avec une expression du type [f(x) for x in t]",
+      "items() – donne les couples (clé, valeur) d’un dictionnaire",
+      "len() – donne le nombre d’éléments",
+      "dictionnaire – un ensemble de couples clé : valeur"
+     ],
+     "a": 0,
+     "e": "La bonne association est : tableau (list) – une suite de valeurs modifiable, écrite entre crochets."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne les clés d’un dictionnaire ?",
+     "c": [
+      "append()",
+      "dictionnaire",
+      "len()",
+      "keys()"
+     ],
+     "a": 3,
+     "e": "Keys() : donne les clés d’un dictionnaire."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "dictionnaire – construit un tableau avec une expression du type [f(x) for x in t]",
+      "keys() – donne les clés d’un dictionnaire",
+      "tableau de tableaux – une matrice : t[i][j] est l’élément de la ligne i et de la colonne j",
+      "p-uplet (tuple) – une suite de valeurs non modifiable, écrite entre parenthèses"
+     ],
+     "a": 0,
+     "e": "La bonne association est : dictionnaire – un ensemble de couples clé : valeur."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : construit un tableau avec une expression du type [f(x) for x in t] ?",
+     "c": [
+      "keys()",
+      "indice",
+      "tableau (list)",
+      "liste en compréhension"
+     ],
+     "a": 3,
+     "e": "Liste en compréhension : construit un tableau avec une expression du type [f(x) for x in t]."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "liste en compréhension – construit un tableau avec une expression du type [f(x) for x in t]",
+      "tableau (list) – une suite de valeurs modifiable, écrite entre crochets",
+      "items() – un ensemble de couples clé : valeur",
+      "p-uplet (tuple) – une suite de valeurs non modifiable, écrite entre parenthèses"
+     ],
+     "a": 2,
+     "e": "La bonne association est : items() – donne les couples (clé, valeur) d’un dictionnaire."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Les clés d’un dictionnaire sont uniques.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "Les indices d’un tableau commencent à 0.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 3,
+     "e": "La phrase « Un dictionnaire peut avoir deux fois la même clé » est fausse. Les clés sont uniques."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "Une fonction peut renvoyer un p-uplet.",
+      "len(t) donne le dernier indice de t.",
+      "Une liste peut servir de clé de dictionnaire."
+     ],
+     "a": 1,
+     "e": "Une fonction peut renvoyer un p-uplet."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est juste ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 0,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est fausse ?",
+     "c": [
+      "Les clés d’un dictionnaire sont uniques.",
+      "Un p-uplet n’est pas modifiable.",
+      "len(t) donne le dernier indice de t.",
+      "Les indices d’un tableau commencent à 0."
+     ],
+     "a": 2,
+     "e": "La phrase « len(t) donne le dernier indice de t » est fausse. len(t) donne le nombre d’éléments ; le dernier indice est len(t) − 1."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Les indices d’un tableau commencent à 0."
+     ],
+     "a": 3,
+     "e": "Les indices d’un tableau commencent à 0."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "On peut modifier p[0] si p est un p-uplet.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "len(t) donne le dernier indice de t."
+     ],
+     "a": 1,
+     "e": "On peut parcourir un dictionnaire avec for cle in d."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Un p-uplet n’est pas modifiable.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 1,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "Une fonction peut renvoyer un p-uplet.",
+      "Un dictionnaire peut avoir deux fois la même clé."
+     ],
+     "a": 3,
+     "e": "La phrase « Un dictionnaire peut avoir deux fois la même clé » est fausse. Les clés sont uniques."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Une fonction peut renvoyer un p-uplet.",
+      "Les indices d’un tableau commencent à 0.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 3,
+     "e": "La phrase « On peut modifier p[0] si p est un p-uplet » est fausse. Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est juste ?",
+     "c": [
+      "len(t) donne le dernier indice de t.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Les indices d’un tableau commencent à 0.",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 2,
+     "e": "Les indices d’un tableau commencent à 0."
+    },
+    {
+     "q": "Quelle affirmation sur les tableaux est vraie ?",
+     "c": [
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Un p-uplet n’est pas modifiable.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Une liste peut servir de clé de dictionnaire."
+     ],
+     "a": 1,
+     "e": "Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle affirmation sur les tableaux est fausse ?",
+     "c": [
+      "Les indices d’un tableau commencent à 0.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Une fonction peut renvoyer un p-uplet."
+     ],
+     "a": 2,
+     "e": "La phrase « Un dictionnaire peut avoir deux fois la même clé » est fausse. Les clés sont uniques."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est fausse ?",
+     "c": [
+      "Les clés d’un dictionnaire sont uniques.",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "t[-1] est le dernier élément de t.",
+      "On peut modifier p[0] si p est un p-uplet."
+     ],
+     "a": 3,
+     "e": "La phrase « On peut modifier p[0] si p est un p-uplet » est fausse. Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "t[-1] est le dernier élément de t.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "len(t) donne le dernier indice de t.",
+      "Le premier élément de t est t[1]."
+     ],
+     "a": 0,
+     "e": "t[-1] est le dernier élément de t."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Les indices d’un tableau commencent à 0.",
+      "Les clés d’un dictionnaire sont uniques.",
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Un p-uplet n’est pas modifiable."
+     ],
+     "a": 2,
+     "e": "La phrase « On peut modifier p[0] si p est un p-uplet » est fausse. Un p-uplet n’est pas modifiable."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est fausse ?",
+     "c": [
+      "Le premier élément de t est t[1].",
+      "On peut parcourir un dictionnaire avec for cle in d.",
+      "t[-1] est le dernier élément de t.",
+      "Les indices d’un tableau commencent à 0."
+     ],
+     "a": 0,
+     "e": "La phrase « Le premier élément de t est t[1] » est fausse. C’est t[0]."
+    },
+    {
+     "q": "Quelle phrase sur les tableaux est juste ?",
+     "c": [
+      "On peut modifier p[0] si p est un p-uplet.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "t[-1] est le dernier élément de t.",
+      "len(t) donne le dernier indice de t."
+     ],
+     "a": 2,
+     "e": "t[-1] est le dernier élément de t."
+    },
+    {
+     "q": "Quelle affirmation sur les tableaux est vraie ?",
+     "c": [
+      "Les indices d’un tableau commencent à 0.",
+      "Le premier élément de t est t[1].",
+      "Une liste peut servir de clé de dictionnaire.",
+      "len(t) donne le dernier indice de t."
+     ],
+     "a": 0,
+     "e": "Les indices d’un tableau commencent à 0."
+    },
+    {
+     "q": "Quelle affirmation sur les tableaux est vraie ?",
+     "c": [
+      "Les clés d’un dictionnaire sont uniques.",
+      "Une liste peut servir de clé de dictionnaire.",
+      "Un dictionnaire peut avoir deux fois la même clé.",
+      "Le premier élément de t est t[1]."
+     ],
+     "a": 0,
+     "e": "Les clés d’un dictionnaire sont uniques."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un p-uplet n’est pas modifiable.",
+      "Le premier élément de t est t[1].",
+      "t[-1] est le dernier élément de t.",
+      "Les indices d’un tableau commencent à 0."
+     ],
+     "a": 1,
+     "e": "La phrase « Le premier élément de t est t[1] » est fausse. C’est t[0]."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Chloé&#39;: 12, &#39;Jade&#39;: 19, &#39;Tom&#39;: 14}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "14",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>m = &#39;réseau&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "réseau",
+      "aesér",
+      "éseau",
+      "uaesér"
+     ],
+     "a": 3,
+     "e": "La tranche [::-1] renverse la chaîne."
+    },
+    {
+     "q": "<span class='code'>t = [8, 26, 23, 16, 40]<br>print(t[2])</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "23",
+      "2",
+      "26"
+     ],
+     "a": 1,
+     "e": "Les indices commencent à 0 : t[2] est le 3e élément."
+    },
+    {
+     "q": "<span class='code'>t = [21, 31, 23, 27, 26, 9, 2]<br>print(t[4:6])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[26, 9, 2]",
+      "[26, 9]",
+      "[9, 2]",
+      "[27, 26]"
+     ],
+     "a": 1,
+     "e": "La tranche t[4:6] s’arrête avant l’indice 6."
+    },
+    {
+     "q": "<span class='code'>m = &#39;données&#39;<br>print(m[::-1])</span>Qu’affiche ce programme ?",
+     "c": [
+      "onnées",
+      "seénnod",
+      "eénnod",
+      "données"
+     ],
+     "a": 1,
+     "e": "La tranche [::-1] renverse la chaîne."
+    },
+    {
+     "q": "<span class='code'>t = [41, 17, 26, 39, 2, 30, 44]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "41",
+      "71",
+      "61",
+      "85"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Inès&#39;: 10, &#39;Léa&#39;: 17, &#39;Louis&#39;: 9}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "14",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>t = [48, 45, 30, 6, 9, 10]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "48",
+      "6",
+      "10",
+      "148"
+     ],
+     "a": 0,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>t = [37, 16, 9, 40, 1, 44]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "37",
+      "147",
+      "1",
+      "44"
+     ],
+     "a": 3,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Nathan&#39;: 19, &#39;Tom&#39;: 10, &#39;Inès&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "37",
+      "19",
+      "38",
+      "Nathan"
+     ],
+     "a": 0,
+     "e": "Parcourir un dictionnaire parcourt ses clés ; d[c] donne la valeur."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Louis&#39;: 10, &#39;Nathan&#39;: 15, &#39;Tom&#39;: 16}<br>d[&#39;Zoé&#39;] = 14<br>print(len(d))</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Ajouter une nouvelle clé ajoute un couple : 4 éléments."
+    },
+    {
+     "q": "<span class='code'>t = [39, 10, 35, 48, 44, 37]<br>print(t[1:3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[10, 35]",
+      "[10, 35, 48]",
+      "[35, 48]",
+      "[39, 10]"
+     ],
+     "a": 0,
+     "e": "La tranche t[1:3] s’arrête avant l’indice 3."
+    },
+    {
+     "q": "<span class='code'>t = [31, 15, 37, 14, 10, 40]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "41",
+      "71",
+      "55",
+      "31"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>m = &#39;binaire&#39;<br>print(m[1:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "na",
+      "inai",
+      "ina",
+      "bin"
+     ],
+     "a": 2,
+     "e": "La tranche m[1:4] prend les indices 1, 2 et 3."
+    },
+    {
+     "q": "<span class='code'>t = [12, 8, 19, 2, 39, 26, 34]<br>t.append(97)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "8",
+      "97",
+      "7"
+     ],
+     "a": 1,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [3, 45, 15, 27, 13]<br>print(t[2:4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[15, 27, 13]",
+      "[45, 15]",
+      "[15, 27]",
+      "[27, 13]"
+     ],
+     "a": 2,
+     "e": "La tranche t[2:4] s’arrête avant l’indice 4."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Inès&#39;: 9, &#39;Tom&#39;: 16, &#39;Chloé&#39;: 15}<br>print(d[&#39;Tom&#39;])</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "9",
+      "Tom",
+      "15"
+     ],
+     "a": 0,
+     "e": "On accède à une valeur par sa clé."
+    },
+    {
+     "q": "<span class='code'>t = [11, 49, 34, 24, 6, 40, 27]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "51",
+      "76",
+      "11",
+      "38"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>m = &#39;données&#39;<br>n = 0<br>for c in m:<br>  if c == &#39;n&#39;:<br>    n = n + 1<br>print(n)</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "0",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "On compte les « n » : 2."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Hugo&#39;: 10, &#39;Jade&#39;: 9, &#39;Louis&#39;: 16}<br>print(&#39;Louis&#39; in d)</span>Qu’affiche ce programme ?",
+     "c": [
+      "None",
+      "False",
+      "True",
+      "KeyError"
+     ],
+     "a": 2,
+     "e": "in teste la présence d’une clé."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "premiere"
+}

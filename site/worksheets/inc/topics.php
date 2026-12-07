@@ -1509,6 +1509,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'computing' || $subject === 'computer-science') return topic_defs_computing();
     if ($subject === 'informatik') return topic_defs_informatik_de();
+    if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1854,6 +1855,21 @@ function topic_lc($name) {
 }
 
 /* Computing (UK) and Computer Science (US): one set of topics, matched on the unit slug */
+function topic_defs_informatique_fr() {
+    return array(
+        'algorithmique-et-programmation' => array('name' => 'Algorithmique et programmation', 'in' => '/(programmation|fonctions|tableaux|dictionnaires|tris|dichotomie|voisins|recursivite|piles|arbres|graphes|diviser|paradigmes)/', 'out' => '/^$/',
+            'blurb' => 'Python, fonctions et tests, tableaux et dictionnaires, tris, dichotomie, algorithmes gloutons, k plus proches voisins, récursivité, piles, arbres, graphes et programmation dynamique.'),
+        'representation-des-donnees' => array('name' => 'Représentation des données', 'in' => '/(entiers|booleens|photographie|securisation)/', 'out' => '/^$/',
+            'blurb' => 'Bases 2, 10 et 16, complément à 2, flottants, booléens, codage du texte, images numériques et chiffrement.'),
+        'architecture-et-reseaux' => array('name' => 'Architecture, systèmes et réseaux', 'in' => '/(^internet$|reseaux-et|architecture|processus|routage|objets-connectes|localisation)/', 'out' => '/^$/',
+            'blurb' => 'Internet et les protocoles, adresses IP, routage, architecture de von Neumann, système d’exploitation, processus, objets connectés et géolocalisation.'),
+        'web-et-donnees' => array('name' => 'Web, données et bases de données', 'in' => '/(le-web|web-et|donnees|bases-de-donnees)/', 'out' => '/^$/',
+            'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
+        'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
+            'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+    );
+}
+
 function topic_defs_informatik_de() {
     return array(
         'algorithmen-und-programmieren' => array('name' => 'Algorithmen und Programmieren', 'in' => '/(algorithmen|roboter|schleifen|verzweigungen|variablen|python|listen|funktionen|suchen|sortier|stapel|rekursion|objektorient|komplexitaet)/', 'out' => '/^$/',

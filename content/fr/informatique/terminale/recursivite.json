@@ -1,0 +1,1157 @@
+{
+ "slug": "recursivite",
+ "title": "Récursivité",
+ "seo_title": "Récursivité – NSI terminale : fiches et exercices corrigés",
+ "short_title": "Récursivité",
+ "domain": "Langages et programmation",
+ "standard_code": "Spécialité NSI de terminale · Langages et programmation",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special8/MENE1921247A.htm",
+ "standard_text": "Écrire un programme récursif, identifier le cas de base, analyser le fonctionnement d’un programme récursif. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de terminale, BO spécial n° 8 du 25 juillet 2019)",
+ "meta_desc": "Récursivité en NSI (terminale) : fonctions récursives, cas de base, appels récursifs, pile d’appels, terminaison et exemples classiques. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Toujours un cas de base",
+ "key_sub": "Chaque appel doit rapprocher du cas de base, sinon RecursionError.",
+ "body_html": "<h2>Comment faire</h2><p>Une <b>fonction récursive</b> s’appelle elle-même sur un problème plus petit.</p><p>Elle a toujours un <b>cas de base</b> qui renvoie un résultat directement, par exemple f(0) = 1.</p><p>Les appels en attente sont gardés dans la <b>pile d’appels</b> ; trop d’appels provoquent une RecursionError.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>def f(n): return 1 if n == 0 else 2 * f(n − 1). Que vaut f(3) ?</p><p class='sn-ex-s'>f(3) = 2 × f(2) = 2 × 2 × f(1)…</p><p class='sn-ex-s'>2 × 2 × 2 × 1.</p><p class='sn-ex-a'>Réponse : 8</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier le cas de base.</td><td>La fonction ne s’arrête jamais.</td></tr><tr><td>Faire grandir n à chaque appel.</td><td>n doit se rapprocher du cas de base.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Récursif ou itératif ?",
+   "a": "Le récursif est souvent plus lisible pour les arbres ; l’itératif consomme moins de mémoire."
+  },
+  {
+   "q": "Pourquoi fib récursive est-elle lente ?",
+   "a": "Elle recalcule les mêmes valeurs ; la mémoïsation corrige cela."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Fonctions récursives",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "720",
+      "5 040",
+      "40 320",
+      "28"
+     ],
+     "a": 1,
+     "e": "f calcule la factorielle : 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "21",
+      "720",
+      "120",
+      "5 040"
+     ],
+     "a": 1,
+     "e": "f calcule la factorielle : 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9329))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "23",
+      "39",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 9329."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "3",
+      "5",
+      "8"
+     ],
+     "a": 2,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(5) = 5."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 4))</span>Qu’affiche ce programme ?",
+     "c": [
+      "81",
+      "27",
+      "12",
+      "64"
+     ],
+     "a": 0,
+     "e": "p(a, n) calcule a puissance n : 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4104))</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "10",
+      "9",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 4104."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "7",
+      "21",
+      "13"
+     ],
+     "a": 3,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(7) = 13."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(4) = 3."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2893))</span>Qu’affiche ce programme ?",
+     "c": [
+      "22",
+      "3",
+      "82",
+      "4"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 2893."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5021))</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "8"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 5021."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8560))</span>Qu’affiche ce programme ?",
+     "c": [
+      "58",
+      "20",
+      "4",
+      "19"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 8560."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "9",
+      "6",
+      "24"
+     ],
+     "a": 2,
+     "e": "f calcule la factorielle : 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3496))</span>Qu’affiche ce programme ?",
+     "c": [
+      "43",
+      "22",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 3496."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7363))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "37",
+      "19",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 7363."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "125",
+      "243",
+      "81"
+     ],
+     "a": 2,
+     "e": "p(a, n) calcule a puissance n : 3^5 = 243."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "32",
+      "64",
+      "12",
+      "36"
+     ],
+     "a": 1,
+     "e": "p(a, n) calcule a puissance n : 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3470))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "43",
+      "15",
+      "14"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 3470."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 3))</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "4",
+      "9",
+      "6"
+     ],
+     "a": 0,
+     "e": "p(a, n) calcule a puissance n : 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>Qu’affiche ce programme ?",
+     "c": [
+      "24",
+      "10",
+      "6",
+      "120"
+     ],
+     "a": 0,
+     "e": "f calcule la factorielle : 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6247))</span>Qu’affiche ce programme ?",
+     "c": [
+      "26",
+      "4",
+      "7",
+      "19"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 6247."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : fonction récursive ?",
+     "c": [
+      "la mémoire où Python garde les appels en attente",
+      "une fonction qui s’appelle elle-même",
+      "le fait que la récursivité s’arrête toujours",
+      "l’appel de la fonction sur un problème plus petit"
+     ],
+     "a": 1,
+     "e": "Fonction récursive : une fonction qui s’appelle elle-même."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le cas où la fonction renvoie un résultat sans s’appeler ?",
+     "c": [
+      "RecursionError",
+      "cas de base",
+      "terminaison",
+      "fonction récursive"
+     ],
+     "a": 1,
+     "e": "Cas de base : le cas où la fonction renvoie un résultat sans s’appeler."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "24",
+      "120",
+      "720"
+     ],
+     "a": 2,
+     "e": "f calcule la factorielle : 5! = 120."
+    },
+    {
+     "q": "Que désigne : terminaison ?",
+     "c": [
+      "une fonction qui s’appelle elle-même",
+      "l’appel de la fonction sur un problème plus petit",
+      "le cas où la fonction renvoie un résultat sans s’appeler",
+      "le fait que la récursivité s’arrête toujours"
+     ],
+     "a": 3,
+     "e": "Terminaison : le fait que la récursivité s’arrête toujours."
+    },
+    {
+     "q": "Que désigne : cas de base ?",
+     "c": [
+      "une fonction qui s’appelle elle-même",
+      "l’appel de la fonction sur un problème plus petit",
+      "la mémoire où Python garde les appels en attente",
+      "le cas où la fonction renvoie un résultat sans s’appeler"
+     ],
+     "a": 3,
+     "e": "Cas de base : le cas où la fonction renvoie un résultat sans s’appeler."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : l’erreur levée quand il y a trop d’appels imbriqués ?",
+     "c": [
+      "terminaison",
+      "appel récursif",
+      "cas de base",
+      "RecursionError"
+     ],
+     "a": 3,
+     "e": "RecursionError : l’erreur levée quand il y a trop d’appels imbriqués."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : l’appel de la fonction sur un problème plus petit ?",
+     "c": [
+      "appel récursif",
+      "RecursionError",
+      "fonction récursive",
+      "terminaison"
+     ],
+     "a": 0,
+     "e": "Appel récursif : l’appel de la fonction sur un problème plus petit."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "appel récursif – le cas où la fonction renvoie un résultat sans s’appeler",
+      "fonction récursive – une fonction qui s’appelle elle-même",
+      "cas de base – le cas où la fonction renvoie un résultat sans s’appeler",
+      "RecursionError – l’erreur levée quand il y a trop d’appels imbriqués"
+     ],
+     "a": 0,
+     "e": "La bonne association est : appel récursif – l’appel de la fonction sur un problème plus petit."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le fait que la récursivité s’arrête toujours ?",
+     "c": [
+      "cas de base",
+      "appel récursif",
+      "terminaison",
+      "fonction récursive"
+     ],
+     "a": 2,
+     "e": "Terminaison : le fait que la récursivité s’arrête toujours."
+    },
+    {
+     "q": "Que désigne : pile d’appels ?",
+     "c": [
+      "l’erreur levée quand il y a trop d’appels imbriqués",
+      "une fonction qui s’appelle elle-même",
+      "le fait que la récursivité s’arrête toujours",
+      "la mémoire où Python garde les appels en attente"
+     ],
+     "a": 3,
+     "e": "Pile d’appels : la mémoire où Python garde les appels en attente."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8870))</span>Qu’affiche ce programme ?",
+     "c": [
+      "88",
+      "23",
+      "24",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 8870."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3637))</span>Qu’affiche ce programme ?",
+     "c": [
+      "19",
+      "7",
+      "4",
+      "63"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 3637."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "pile d’appels – le fait que la récursivité s’arrête toujours",
+      "appel récursif – l’appel de la fonction sur un problème plus petit",
+      "RecursionError – l’erreur levée quand il y a trop d’appels imbriqués",
+      "cas de base – le cas où la fonction renvoie un résultat sans s’appeler"
+     ],
+     "a": 0,
+     "e": "La bonne association est : pile d’appels – la mémoire où Python garde les appels en attente."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "RecursionError – l’erreur levée quand il y a trop d’appels imbriqués",
+      "appel récursif – l’appel de la fonction sur un problème plus petit",
+      "cas de base – l’appel de la fonction sur un problème plus petit",
+      "fonction récursive – une fonction qui s’appelle elle-même"
+     ],
+     "a": 2,
+     "e": "La bonne association est : cas de base – le cas où la fonction renvoie un résultat sans s’appeler."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7807))</span>Qu’affiche ce programme ?",
+     "c": [
+      "87",
+      "7",
+      "22",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 7807."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "fonction récursive – l’appel de la fonction sur un problème plus petit",
+      "terminaison – le fait que la récursivité s’arrête toujours",
+      "pile d’appels – la mémoire où Python garde les appels en attente",
+      "cas de base – le cas où la fonction renvoie un résultat sans s’appeler"
+     ],
+     "a": 0,
+     "e": "La bonne association est : fonction récursive – une fonction qui s’appelle elle-même."
+    },
+    {
+     "q": "Que désigne : appel récursif ?",
+     "c": [
+      "la mémoire où Python garde les appels en attente",
+      "l’appel de la fonction sur un problème plus petit",
+      "l’erreur levée quand il y a trop d’appels imbriqués",
+      "une fonction qui s’appelle elle-même"
+     ],
+     "a": 1,
+     "e": "Appel récursif : l’appel de la fonction sur un problème plus petit."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "fonction récursive – une fonction qui s’appelle elle-même",
+      "cas de base – le cas où la fonction renvoie un résultat sans s’appeler",
+      "terminaison – le fait que la récursivité s’arrête toujours",
+      "appel récursif – la mémoire où Python garde les appels en attente"
+     ],
+     "a": 3,
+     "e": "La bonne association est : appel récursif – l’appel de la fonction sur un problème plus petit."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la mémoire où Python garde les appels en attente ?",
+     "c": [
+      "RecursionError",
+      "terminaison",
+      "pile d’appels",
+      "fonction récursive"
+     ],
+     "a": 2,
+     "e": "Pile d’appels : la mémoire où Python garde les appels en attente."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une fonction qui s’appelle elle-même ?",
+     "c": [
+      "pile d’appels",
+      "fonction récursive",
+      "cas de base",
+      "terminaison"
+     ],
+     "a": 1,
+     "e": "Fonction récursive : une fonction qui s’appelle elle-même."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur les fonctions récursives est juste ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "Les appels récursifs ne consomment pas de mémoire."
+     ],
+     "a": 2,
+     "e": "Tout programme récursif peut s’écrire avec une boucle."
+    },
+    {
+     "q": "Quelle phrase sur les fonctions récursives est juste ?",
+     "c": [
+      "Une fonction récursive doit avoir un cas de base.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "Une fonction récursive n’a pas besoin de cas de base."
+     ],
+     "a": 0,
+     "e": "Une fonction récursive doit avoir un cas de base."
+    },
+    {
+     "q": "Quelle phrase sur les fonctions récursives est juste ?",
+     "c": [
+      "La factorielle se définit facilement de façon récursive.",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Une fonction récursive n’a pas besoin de cas de base."
+     ],
+     "a": 0,
+     "e": "La factorielle se définit facilement de façon récursive."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est fausse ?",
+     "c": [
+      "La factorielle se définit facilement de façon récursive.",
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "Une fonction récursive n’a pas besoin de cas de base."
+     ],
+     "a": 3,
+     "e": "La phrase « Une fonction récursive n’a pas besoin de cas de base » est fausse. Sans cas de base, elle ne s’arrête jamais."
+    },
+    {
+     "q": "Quelle affirmation sur les fonctions récursives est fausse ?",
+     "c": [
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "Python limite par défaut le nombre d’appels imbriqués."
+     ],
+     "a": 2,
+     "e": "La phrase « Une fonction récursive n’a pas besoin de cas de base » est fausse. Sans cas de base, elle ne s’arrête jamais."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est fausse ?",
+     "c": [
+      "Python limite par défaut le nombre d’appels imbriqués.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Tout programme récursif peut s’écrire avec une boucle."
+     ],
+     "a": 2,
+     "e": "La phrase « La récursivité est toujours plus rapide qu’une boucle » est fausse. Pas forcément : elle peut recalculer les mêmes valeurs."
+    },
+    {
+     "q": "Quelle affirmation sur la récursivité est vraie ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Les appels récursifs ne consomment pas de mémoire."
+     ],
+     "a": 1,
+     "e": "Tout programme récursif peut s’écrire avec une boucle."
+    },
+    {
+     "q": "Quelle phrase sur les fonctions récursives est fausse ?",
+     "c": [
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "Python limite par défaut le nombre d’appels imbriqués.",
+      "La factorielle se définit facilement de façon récursive."
+     ],
+     "a": 0,
+     "e": "La phrase « Une fonction récursive n’a pas besoin de cas de base » est fausse. Sans cas de base, elle ne s’arrête jamais."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est juste ?",
+     "c": [
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Chaque appel récursif doit rapprocher du cas de base."
+     ],
+     "a": 3,
+     "e": "Chaque appel récursif doit rapprocher du cas de base."
+    },
+    {
+     "q": "Quelle affirmation sur la récursivité est vraie ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "La factorielle se définit facilement de façon récursive."
+     ],
+     "a": 3,
+     "e": "La factorielle se définit facilement de façon récursive."
+    },
+    {
+     "q": "Quelle affirmation sur la récursivité est vraie ?",
+     "c": [
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "Python limite par défaut le nombre d’appels imbriqués.",
+      "La récursivité est toujours plus rapide qu’une boucle."
+     ],
+     "a": 2,
+     "e": "Python limite par défaut le nombre d’appels imbriqués."
+    },
+    {
+     "q": "Quelle phrase sur les fonctions récursives est fausse ?",
+     "c": [
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "La factorielle se définit facilement de façon récursive."
+     ],
+     "a": 0,
+     "e": "La phrase « f(n) = n * f(n + 1) se rapproche du cas f(0) » est fausse. n augmente : il faut n − 1."
+    },
+    {
+     "q": "Quelle phrase sur les fonctions récursives est fausse ?",
+     "c": [
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "Python limite par défaut le nombre d’appels imbriqués."
+     ],
+     "a": 1,
+     "e": "La phrase « Les appels récursifs ne consomment pas de mémoire » est fausse. Chaque appel occupe la pile d’appels."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est fausse ?",
+     "c": [
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Python limite par défaut le nombre d’appels imbriqués."
+     ],
+     "a": 0,
+     "e": "La phrase « f(n) = n * f(n + 1) se rapproche du cas f(0) » est fausse. n augmente : il faut n − 1."
+    },
+    {
+     "q": "Quelle affirmation sur les fonctions récursives est vraie ?",
+     "c": [
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Python limite par défaut le nombre d’appels imbriqués.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "La récursivité est toujours plus rapide qu’une boucle."
+     ],
+     "a": 1,
+     "e": "Python limite par défaut le nombre d’appels imbriqués."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est juste ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0)."
+     ],
+     "a": 2,
+     "e": "Une fonction récursive doit avoir un cas de base."
+    },
+    {
+     "q": "Quelle affirmation sur les fonctions récursives est fausse ?",
+     "c": [
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "La récursivité est toujours plus rapide qu’une boucle."
+     ],
+     "a": 3,
+     "e": "La phrase « La récursivité est toujours plus rapide qu’une boucle » est fausse. Pas forcément : elle peut recalculer les mêmes valeurs."
+    },
+    {
+     "q": "Quelle affirmation sur la récursivité est vraie ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0)."
+     ],
+     "a": 1,
+     "e": "Chaque appel récursif doit rapprocher du cas de base."
+    },
+    {
+     "q": "Quelle affirmation sur les fonctions récursives est vraie ?",
+     "c": [
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "La factorielle se définit facilement de façon récursive.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Les appels récursifs ne consomment pas de mémoire."
+     ],
+     "a": 1,
+     "e": "La factorielle se définit facilement de façon récursive."
+    },
+    {
+     "q": "Quelle phrase sur la récursivité est juste ?",
+     "c": [
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "La factorielle se définit facilement de façon récursive."
+     ],
+     "a": 3,
+     "e": "La factorielle se définit facilement de façon récursive."
+    }
+   ]
+  },
+  {
+   "title": "Dérouler des appels",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9747))</span>Qu’affiche ce programme ?",
+     "c": [
+      "79",
+      "27",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 9747."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7701))</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "1",
+      "4",
+      "77"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 7701."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5718))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "75",
+      "8",
+      "21"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 5718."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "243",
+      "18",
+      "216",
+      "729"
+     ],
+     "a": 3,
+     "e": "p(a, n) calcule a puissance n : 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4848))</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "84",
+      "4",
+      "24"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 4848."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6997))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "31",
+      "4",
+      "96"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 6997."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8139))</span>Qu’affiche ce programme ?",
+     "c": [
+      "18",
+      "21",
+      "9",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 8139."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2633))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "62",
+      "3",
+      "14"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 2633."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3208))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "23",
+      "13",
+      "8"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 3208."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5977))</span>Qu’affiche ce programme ?",
+     "c": [
+      "95",
+      "7",
+      "28",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 5977."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(233))</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "3",
+      "9",
+      "32"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 233."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "32",
+      "10",
+      "25",
+      "16"
+     ],
+     "a": 0,
+     "e": "p(a, n) calcule a puissance n : 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1290))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "21",
+      "12",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 1290."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2078))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "17",
+      "8",
+      "2"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 2078."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1810))</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "4",
+      "10",
+      "81"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 1810."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1246))</span>Qu’affiche ce programme ?",
+     "c": [
+      "21",
+      "4",
+      "6",
+      "13"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 1246."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8995))</span>Qu’affiche ce programme ?",
+     "c": [
+      "31",
+      "98",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 8995."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "13"
+     ],
+     "a": 1,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(8))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "8",
+      "21",
+      "34"
+     ],
+     "a": 2,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(8) = 21."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7791))</span>Qu’affiche ce programme ?",
+     "c": [
+      "24",
+      "4",
+      "1",
+      "77"
+     ],
+     "a": 0,
+     "e": "s additionne les chiffres de 7791."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "10",
+      "15",
+      "25"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "Quelle phrase sur la pile d’appels est fausse ?",
+     "c": [
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Tout programme récursif peut s’écrire avec une boucle.",
+      "Python limite par défaut le nombre d’appels imbriqués."
+     ],
+     "a": 0,
+     "e": "La phrase « Une fonction récursive n’a pas besoin de cas de base » est fausse. Sans cas de base, elle ne s’arrête jamais."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7881))</span>Qu’affiche ce programme ?",
+     "c": [
+      "87",
+      "24",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 7881."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3664))</span>Qu’affiche ce programme ?",
+     "c": [
+      "63",
+      "19",
+      "20",
+      "4"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 3664."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "49",
+      "8",
+      "21",
+      "28"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "21",
+      "36",
+      "7",
+      "15"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "Quelle affirmation sur la pile d’appels est vraie ?",
+     "c": [
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Une fonction récursive doit avoir un cas de base.",
+      "Une fonction récursive n’a pas besoin de cas de base."
+     ],
+     "a": 2,
+     "e": "Une fonction récursive doit avoir un cas de base."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3560))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "15",
+      "14",
+      "53"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 3560."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 2<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "38",
+      "50",
+      "48",
+      "8"
+     ],
+     "a": 1,
+     "e": "f(1) = 8 puis f(8) = 50."
+    },
+    {
+     "q": "Quelle affirmation sur la pile d’appels est fausse ?",
+     "c": [
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "Tout programme récursif peut s’écrire avec une boucle."
+     ],
+     "a": 2,
+     "e": "La phrase « Les appels récursifs ne consomment pas de mémoire » est fausse. Chaque appel occupe la pile d’appels."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 6<br>print(g(13) + g(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "13",
+      "14",
+      "19"
+     ],
+     "a": 3,
+     "e": "g(13) = 6 et g(7) = 13."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 2:<br>    return x - 2<br>  return x + 6<br>print(g(8) + g(2))</span>Qu’affiche ce programme ?",
+     "c": [
+      "14",
+      "8",
+      "12",
+      "9"
+     ],
+     "a": 0,
+     "e": "g(8) = 6 et g(2) = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(661))</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "3",
+      "66",
+      "13"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 661."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2151))</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "12",
+      "9",
+      "4"
+     ],
+     "a": 2,
+     "e": "s additionne les chiffres de 2151."
+    },
+    {
+     "q": "Quelle affirmation sur la pile d’appels est vraie ?",
+     "c": [
+      "La factorielle se définit facilement de façon récursive.",
+      "Les appels récursifs ne consomment pas de mémoire.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "La récursivité est toujours plus rapide qu’une boucle."
+     ],
+     "a": 0,
+     "e": "La factorielle se définit facilement de façon récursive."
+    },
+    {
+     "q": "Quelle phrase sur la pile d’appels est juste ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Une fonction récursive n’a pas besoin de cas de base.",
+      "f(n) = n * f(n + 1) se rapproche du cas f(0).",
+      "Tout programme récursif peut s’écrire avec une boucle."
+     ],
+     "a": 3,
+     "e": "Tout programme récursif peut s’écrire avec une boucle."
+    },
+    {
+     "q": "Quelle affirmation sur la pile d’appels est fausse ?",
+     "c": [
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "Chaque appel récursif doit rapprocher du cas de base.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Python limite par défaut le nombre d’appels imbriqués."
+     ],
+     "a": 0,
+     "e": "La phrase « La récursivité est toujours plus rapide qu’une boucle » est fausse. Pas forcément : elle peut recalculer les mêmes valeurs."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9005))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "5",
+      "4",
+      "14"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 9005."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 1<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "13",
+      "10",
+      "12"
+     ],
+     "a": 1,
+     "e": "f(1) = 4 puis f(4) = 13."
+    },
+    {
+     "q": "Quelle phrase sur la pile d’appels est fausse ?",
+     "c": [
+      "Une fonction récursive doit avoir un cas de base.",
+      "La récursivité est toujours plus rapide qu’une boucle.",
+      "La factorielle se définit facilement de façon récursive.",
+      "Chaque appel récursif doit rapprocher du cas de base."
+     ],
+     "a": 1,
+     "e": "La phrase « La récursivité est toujours plus rapide qu’une boucle » est fausse. Pas forcément : elle peut recalculer les mêmes valeurs."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "terminale"
+}

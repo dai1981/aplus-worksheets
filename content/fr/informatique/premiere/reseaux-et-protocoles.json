@@ -1,0 +1,1157 @@
+{
+ "slug": "reseaux-et-protocoles",
+ "title": "Réseaux et protocoles",
+ "seo_title": "Réseaux – NSI première : fiches et exercices corrigés",
+ "short_title": "Réseaux",
+ "domain": "Architectures matérielles et systèmes d’exploitation",
+ "standard_code": "Spécialité NSI de première · Architectures matérielles et systèmes d’exploitation",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special1/MENE1901633A.htm",
+ "standard_text": "Décrire la transmission de données par paquets, l’encapsulation, le rôle des protocoles et le protocole du bit alterné, et analyser une adresse IP. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de première, BO spécial n° 1 du 22 janvier 2019)",
+ "meta_desc": "Réseaux en NSI (première) : transmission par paquets, encapsulation, protocoles TCP et IP, adresses IP et masques, commutateurs et routeurs, protocole du bit alterné. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Chaque couche encapsule la précédente",
+ "key_sub": "TCP fiabilise, IP achemine ; le masque sépare réseau et machine.",
+ "body_html": "<h2>Comment faire</h2><p>Les données sont découpées en <b>paquets</b>. Chaque couche ajoute ses informations : c’est l’<b>encapsulation</b>.</p><p><b>IP</b> achemine les paquets avec les <b>adresses IP</b> ; <b>TCP</b> rend la transmission fiable avec des <b>accusés de réception</b>.</p><p>Un <b>masque</b> /24 indique que les 24 premiers bits désignent le réseau. Le <b>protocole du bit alterné</b> détecte les pertes avec un bit 0 ou 1.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Adresse du réseau de 192.168.5.37/24 ?</p><p class='sn-ex-s'>/24 garde les trois premiers octets.</p><p class='sn-ex-a'>Réponse : 192.168.5.0</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier les adresses de réseau et de diffusion.</td><td>Un /24 adresse 254 machines, pas 256.</td></tr><tr><td>Confondre commutateur et routeur.</td><td>Le commutateur relie un réseau local ; le routeur relie des réseaux.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "À quoi sert le bit alterné ?",
+   "a": "Le récepteur sait si une trame est nouvelle ou répétée, et l’émetteur renvoie si l’accusé n’arrive pas."
+  },
+  {
+   "q": "Pourquoi IPv6 ?",
+   "a": "IPv4 n’a qu’environ 4 milliards d’adresses ; IPv6 en a bien plus."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Adresses IP",
+   "items": [
+    {
+     "q": "Les machines <b>172.242.132.8</b> et <b>172.242.133.8</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "non",
+      "seulement avec un routeur",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.53.155.197/16</b> ?",
+     "c": [
+      "172.53.0.0",
+      "172.53.155.255",
+      "172.0.0.0",
+      "172.53.155.0"
+     ],
+     "a": 0,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.84.89.113/8</b> ?",
+     "c": [
+      "10.0.0.0",
+      "10.84.89.0",
+      "10.84.89.255",
+      "10.84.0.0"
+     ],
+     "a": 0,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>172.189.43.167</b> et <b>172.189.44.167</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "non",
+      "seulement avec un routeur",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.34.45.123/16</b> ?",
+     "c": [
+      "172.34.0.0",
+      "172.0.0.0",
+      "172.34.45.255",
+      "172.34.45.0"
+     ],
+     "a": 0,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>192.168.53.83/8</b> ?",
+     "c": [
+      "192.168.0.0",
+      "192.0.0.0",
+      "192.168.53.0",
+      "192.168.53.255"
+     ],
+     "a": 1,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>172.242.87.71</b> et <b>172.242.87.14</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "seulement avec un routeur",
+      "oui",
+      "non"
+     ],
+     "a": 2,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Combien de machines peut-on adresser dans un réseau <b>/24</b> ?",
+     "c": [
+      "256",
+      "254",
+      "1,68 × 10⁷",
+      "255"
+     ],
+     "a": 1,
+     "e": "Il reste 8 bits pour les machines : 2^8 − 2 = 254 (on retire l’adresse du réseau et celle de diffusion)."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.161.105.254/24</b> ?",
+     "c": [
+      "10.161.105.255",
+      "10.161.105.0",
+      "10.161.0.0",
+      "10.0.0.0"
+     ],
+     "a": 1,
+     "e": "Le masque /24 garde les 24 premiers bits (3 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.117.251.39/24</b> ?",
+     "c": [
+      "172.117.251.255",
+      "172.0.0.0",
+      "172.117.251.0",
+      "172.117.0.0"
+     ],
+     "a": 2,
+     "e": "Le masque /24 garde les 24 premiers bits (3 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>192.168.189.145/24</b> ?",
+     "c": [
+      "192.168.189.255",
+      "192.0.0.0",
+      "192.168.0.0",
+      "192.168.189.0"
+     ],
+     "a": 3,
+     "e": "Le masque /24 garde les 24 premiers bits (3 octets) et met les autres à 0."
+    },
+    {
+     "q": "Combien de machines peut-on adresser dans un réseau <b>/16</b> ?",
+     "c": [
+      "65 534",
+      "65 536",
+      "65 535",
+      "16"
+     ],
+     "a": 0,
+     "e": "Il reste 16 bits pour les machines : 2^16 − 2 = 65 534 (on retire l’adresse du réseau et celle de diffusion)."
+    },
+    {
+     "q": "Les machines <b>172.35.168.83</b> et <b>172.35.169.83</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "non",
+      "seulement avec un routeur",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.186.14</b> et <b>192.168.187.14</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "oui",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 1,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.140.171</b> et <b>192.168.141.171</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "on ne peut pas savoir",
+      "oui",
+      "seulement avec un routeur"
+     ],
+     "a": 2,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>172.200.122.235</b> et <b>172.200.123.235</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "non",
+      "on ne peut pas savoir",
+      "seulement avec un routeur"
+     ],
+     "a": 0,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.83.151.223/16</b> ?",
+     "c": [
+      "172.83.151.0",
+      "172.83.151.255",
+      "172.83.0.0",
+      "172.0.0.0"
+     ],
+     "a": 2,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>10.63.170.135</b> et <b>10.63.170.229</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "oui",
+      "on ne peut pas savoir",
+      "seulement avec un routeur"
+     ],
+     "a": 1,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>10.143.179.137</b> et <b>10.143.180.137</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "oui",
+      "non",
+      "seulement avec un routeur"
+     ],
+     "a": 2,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.48.13</b> et <b>192.168.49.13</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "seulement avec un routeur",
+      "on ne peut pas savoir",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : routeur ?",
+     "c": [
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "un message qui confirme qu’un paquet est arrivé",
+      "chaque couche ajoute ses informations autour des données",
+      "l’identifiant matériel d’une carte réseau"
+     ],
+     "a": 0,
+     "e": "Routeur : relie des réseaux différents et choisit où envoyer les paquets."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : chaque couche ajoute ses informations autour des données ?",
+     "c": [
+      "protocole IP",
+      "encapsulation",
+      "protocole du bit alterné",
+      "commutateur (switch)"
+     ],
+     "a": 1,
+     "e": "Encapsulation : chaque couche ajoute ses informations autour des données."
+    },
+    {
+     "q": "Que désigne : protocole du bit alterné ?",
+     "c": [
+      "assure une transmission fiable : accusés de réception, réémission et remise en ordre",
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "relie les machines d’un même réseau local"
+     ],
+     "a": 2,
+     "e": "Protocole du bit alterné : un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes."
+    },
+    {
+     "q": "Que désigne : adresse MAC ?",
+     "c": [
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "chaque couche ajoute ses informations autour des données",
+      "l’identifiant matériel d’une carte réseau",
+      "achemine les paquets grâce aux adresses IP"
+     ],
+     "a": 2,
+     "e": "Adresse MAC : l’identifiant matériel d’une carte réseau."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "commutateur (switch) – relie les machines d’un même réseau local",
+      "protocole TCP – assure une transmission fiable : accusés de réception, réémission et remise en ordre",
+      "protocole IP – achemine les paquets grâce aux adresses IP",
+      "protocole du bit alterné – relie les machines d’un même réseau local"
+     ],
+     "a": 3,
+     "e": "La bonne association est : protocole du bit alterné – un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "masque de sous-réseau – indique la partie de l’adresse IP qui désigne le réseau",
+      "protocole du bit alterné – chaque couche ajoute ses informations autour des données",
+      "protocole IP – achemine les paquets grâce aux adresses IP",
+      "encapsulation – chaque couche ajoute ses informations autour des données"
+     ],
+     "a": 1,
+     "e": "La bonne association est : protocole du bit alterné – un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes."
+    },
+    {
+     "q": "Que désigne : encapsulation ?",
+     "c": [
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "indique la partie de l’adresse IP qui désigne le réseau",
+      "chaque couche ajoute ses informations autour des données",
+      "achemine les paquets grâce aux adresses IP"
+     ],
+     "a": 2,
+     "e": "Encapsulation : chaque couche ajoute ses informations autour des données."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un message qui confirme qu’un paquet est arrivé ?",
+     "c": [
+      "protocole du bit alterné",
+      "routeur",
+      "adresse MAC",
+      "accusé de réception"
+     ],
+     "a": 3,
+     "e": "Accusé de réception : un message qui confirme qu’un paquet est arrivé."
+    },
+    {
+     "q": "Que désigne : masque de sous-réseau ?",
+     "c": [
+      "achemine les paquets grâce aux adresses IP",
+      "indique la partie de l’adresse IP qui désigne le réseau",
+      "chaque couche ajoute ses informations autour des données",
+      "l’identifiant matériel d’une carte réseau"
+     ],
+     "a": 1,
+     "e": "Masque de sous-réseau : indique la partie de l’adresse IP qui désigne le réseau."
+    },
+    {
+     "q": "Que désigne : commutateur (switch) ?",
+     "c": [
+      "achemine les paquets grâce aux adresses IP",
+      "l’identifiant matériel d’une carte réseau",
+      "relie les machines d’un même réseau local",
+      "chaque couche ajoute ses informations autour des données"
+     ],
+     "a": 2,
+     "e": "Commutateur (switch) : relie les machines d’un même réseau local."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "encapsulation – relie les machines d’un même réseau local",
+      "masque de sous-réseau – achemine les paquets grâce aux adresses IP",
+      "adresse MAC – un message qui confirme qu’un paquet est arrivé",
+      "protocole du bit alterné – un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes"
+     ],
+     "a": 3,
+     "e": "Protocole du bit alterné : un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : achemine les paquets grâce aux adresses IP ?",
+     "c": [
+      "protocole IP",
+      "accusé de réception",
+      "protocole TCP",
+      "commutateur (switch)"
+     ],
+     "a": 0,
+     "e": "Protocole IP : achemine les paquets grâce aux adresses IP."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "protocole du bit alterné – un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "protocole IP – achemine les paquets grâce aux adresses IP",
+      "encapsulation – chaque couche ajoute ses informations autour des données",
+      "commutateur (switch) – un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes"
+     ],
+     "a": 3,
+     "e": "La bonne association est : commutateur (switch) – relie les machines d’un même réseau local."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "masque de sous-réseau – indique la partie de l’adresse IP qui désigne le réseau",
+      "accusé de réception – achemine les paquets grâce aux adresses IP",
+      "commutateur (switch) – un message qui confirme qu’un paquet est arrivé",
+      "adresse MAC – assure une transmission fiable : accusés de réception, réémission et remise en ordre"
+     ],
+     "a": 0,
+     "e": "Masque de sous-réseau : indique la partie de l’adresse IP qui désigne le réseau."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "protocole TCP – assure une transmission fiable : accusés de réception, réémission et remise en ordre",
+      "protocole du bit alterné – relie les machines d’un même réseau local",
+      "commutateur (switch) – un message qui confirme qu’un paquet est arrivé",
+      "protocole IP – un message qui confirme qu’un paquet est arrivé"
+     ],
+     "a": 0,
+     "e": "Protocole TCP : assure une transmission fiable : accusés de réception, réémission et remise en ordre."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "adresse MAC – chaque couche ajoute ses informations autour des données",
+      "encapsulation – indique la partie de l’adresse IP qui désigne le réseau",
+      "accusé de réception – un message qui confirme qu’un paquet est arrivé",
+      "commutateur (switch) – chaque couche ajoute ses informations autour des données"
+     ],
+     "a": 2,
+     "e": "Accusé de réception : un message qui confirme qu’un paquet est arrivé."
+    },
+    {
+     "q": "Que désigne : accusé de réception ?",
+     "c": [
+      "un message qui confirme qu’un paquet est arrivé",
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "assure une transmission fiable : accusés de réception, réémission et remise en ordre",
+      "chaque couche ajoute ses informations autour des données"
+     ],
+     "a": 0,
+     "e": "Accusé de réception : un message qui confirme qu’un paquet est arrivé."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "protocole IP – achemine les paquets grâce aux adresses IP",
+      "protocole TCP – un message qui confirme qu’un paquet est arrivé",
+      "adresse MAC – l’identifiant matériel d’une carte réseau",
+      "routeur – relie des réseaux différents et choisit où envoyer les paquets"
+     ],
+     "a": 1,
+     "e": "La bonne association est : protocole TCP – assure une transmission fiable : accusés de réception, réémission et remise en ordre."
+    },
+    {
+     "q": "Que désigne : protocole IP ?",
+     "c": [
+      "l’identifiant matériel d’une carte réseau",
+      "achemine les paquets grâce aux adresses IP",
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "indique la partie de l’adresse IP qui désigne le réseau"
+     ],
+     "a": 1,
+     "e": "Protocole IP : achemine les paquets grâce aux adresses IP."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : relie des réseaux différents et choisit où envoyer les paquets ?",
+     "c": [
+      "accusé de réception",
+      "commutateur (switch)",
+      "protocole IP",
+      "routeur"
+     ],
+     "a": 3,
+     "e": "Routeur : relie des réseaux différents et choisit où envoyer les paquets."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Le commutateur relie Internet à la maison.",
+      "Une adresse IPv4 compte 32 bits.",
+      "TCP renvoie les paquets perdus.",
+      "Avec un masque /24, les trois premiers octets désignent le réseau."
+     ],
+     "a": 0,
+     "e": "La phrase « Le commutateur relie Internet à la maison » est fausse. C’est le rôle du routeur ou de la box."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Le commutateur relie Internet à la maison.",
+      "TCP renvoie les paquets perdus.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 1,
+     "e": "TCP renvoie les paquets perdus."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent.",
+      "Une adresse IPv4 compte 32 bits.",
+      "Le commutateur relie Internet à la maison."
+     ],
+     "a": 2,
+     "e": "Une adresse IPv4 compte 32 bits."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Une adresse IPv4 compte 32 bits.",
+      "Une adresse IPv4 compte 64 bits.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 0,
+     "e": "Une adresse IPv4 compte 32 bits."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est fausse ?",
+     "c": [
+      "Une adresse IPv4 compte 32 bits.",
+      "TCP renvoie les paquets perdus.",
+      "Le commutateur relie Internet à la maison.",
+      "Avec un masque /24, les trois premiers octets désignent le réseau."
+     ],
+     "a": 2,
+     "e": "La phrase « Le commutateur relie Internet à la maison » est fausse. C’est le rôle du routeur ou de la box."
+    },
+    {
+     "q": "Quelle affirmation sur les réseaux est vraie ?",
+     "c": [
+      "IP garantit que tous les paquets arrivent.",
+      "Un routeur relie des réseaux différents.",
+      "Le commutateur relie Internet à la maison.",
+      "Une adresse IPv4 compte 64 bits."
+     ],
+     "a": 1,
+     "e": "Un routeur relie des réseaux différents."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Une adresse IPv4 compte 64 bits.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent.",
+      "Avec un masque /24, les trois premiers octets désignent le réseau."
+     ],
+     "a": 3,
+     "e": "Avec un masque /24, les trois premiers octets désignent le réseau."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est juste ?",
+     "c": [
+      "Le commutateur relie Internet à la maison.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent.",
+      "Le protocole du bit alterné permet de détecter une trame perdue."
+     ],
+     "a": 3,
+     "e": "Le protocole du bit alterné permet de détecter une trame perdue."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Avec un masque /24, les trois premiers octets désignent le réseau.",
+      "Une adresse IPv4 compte 64 bits.",
+      "TCP renvoie les paquets perdus.",
+      "Une adresse IPv4 compte 32 bits."
+     ],
+     "a": 1,
+     "e": "La phrase « Une adresse IPv4 compte 64 bits » est fausse. Elle compte 32 bits."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Une adresse IPv4 compte 64 bits.",
+      "Le protocole du bit alterné permet de détecter une trame perdue.",
+      "Le commutateur relie Internet à la maison.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 1,
+     "e": "Le protocole du bit alterné permet de détecter une trame perdue."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est fausse ?",
+     "c": [
+      "Un routeur relie des réseaux différents.",
+      "TCP renvoie les paquets perdus.",
+      "Une adresse IPv4 compte 32 bits.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 3,
+     "e": "La phrase « IP garantit que tous les paquets arrivent » est fausse. C’est TCP qui s’en charge."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Le commutateur relie Internet à la maison.",
+      "Le protocole du bit alterné permet de détecter une trame perdue.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 1,
+     "e": "Le protocole du bit alterné permet de détecter une trame perdue."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est juste ?",
+     "c": [
+      "Le commutateur relie Internet à la maison.",
+      "IP garantit que tous les paquets arrivent.",
+      "TCP renvoie les paquets perdus.",
+      "Deux machines du même réseau local ont la même adresse IP."
+     ],
+     "a": 2,
+     "e": "TCP renvoie les paquets perdus."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est juste ?",
+     "c": [
+      "Avec un masque /24, les trois premiers octets désignent le réseau.",
+      "IP garantit que tous les paquets arrivent.",
+      "Une adresse IPv4 compte 64 bits.",
+      "Deux machines du même réseau local ont la même adresse IP."
+     ],
+     "a": 0,
+     "e": "Avec un masque /24, les trois premiers octets désignent le réseau."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Avec un masque /24, les trois premiers octets désignent le réseau.",
+      "TCP renvoie les paquets perdus.",
+      "Un routeur relie des réseaux différents.",
+      "Le commutateur relie Internet à la maison."
+     ],
+     "a": 3,
+     "e": "La phrase « Le commutateur relie Internet à la maison » est fausse. C’est le rôle du routeur ou de la box."
+    },
+    {
+     "q": "Quelle affirmation sur les réseaux est vraie ?",
+     "c": [
+      "IP garantit que tous les paquets arrivent.",
+      "Le commutateur relie Internet à la maison.",
+      "Une adresse IPv4 compte 64 bits.",
+      "Le protocole du bit alterné permet de détecter une trame perdue."
+     ],
+     "a": 3,
+     "e": "Le protocole du bit alterné permet de détecter une trame perdue."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Une adresse IPv4 compte 32 bits.",
+      "Un routeur relie des réseaux différents.",
+      "IP garantit que tous les paquets arrivent.",
+      "TCP renvoie les paquets perdus."
+     ],
+     "a": 2,
+     "e": "La phrase « IP garantit que tous les paquets arrivent » est fausse. C’est TCP qui s’en charge."
+    },
+    {
+     "q": "Quelle phrase sur les réseaux est fausse ?",
+     "c": [
+      "Une adresse IPv4 compte 64 bits.",
+      "Le protocole du bit alterné permet de détecter une trame perdue.",
+      "Une adresse IPv4 compte 32 bits.",
+      "TCP renvoie les paquets perdus."
+     ],
+     "a": 0,
+     "e": "La phrase « Une adresse IPv4 compte 64 bits » est fausse. Elle compte 32 bits."
+    },
+    {
+     "q": "Quelle affirmation sur les réseaux est fausse ?",
+     "c": [
+      "Une adresse IPv4 compte 64 bits.",
+      "Une adresse IPv4 compte 32 bits.",
+      "TCP renvoie les paquets perdus.",
+      "Le protocole du bit alterné permet de détecter une trame perdue."
+     ],
+     "a": 0,
+     "e": "La phrase « Une adresse IPv4 compte 64 bits » est fausse. Elle compte 32 bits."
+    },
+    {
+     "q": "Quelle affirmation sur les réseaux est fausse ?",
+     "c": [
+      "TCP renvoie les paquets perdus.",
+      "Un routeur relie des réseaux différents.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "Le protocole du bit alterné permet de détecter une trame perdue."
+     ],
+     "a": 2,
+     "e": "La phrase « Deux machines du même réseau local ont la même adresse IP » est fausse. Chaque machine a sa propre adresse."
+    }
+   ]
+  },
+  {
+   "title": "Débits",
+   "items": [
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>10 Mo</b> avec un débit de <b>4 Mbit/s</b> ?",
+     "c": [
+      "40 s",
+      "21 s",
+      "160 s",
+      "20 s"
+     ],
+     "a": 3,
+     "e": "10 Mo = 80 Mbit ; 80 ÷ 4 = 20 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>5 Mo</b> avec un débit de <b>4 Mbit/s</b> ?",
+     "c": [
+      "10 s",
+      "20 s",
+      "11 s",
+      "80 s"
+     ],
+     "a": 0,
+     "e": "5 Mo = 40 Mbit ; 40 ÷ 4 = 10 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>20 Mo</b> avec un débit de <b>2 Mbit/s</b> ?",
+     "c": [
+      "80 s",
+      "10 s",
+      "640 s",
+      "40 s"
+     ],
+     "a": 0,
+     "e": "20 Mo = 160 Mbit ; 160 ÷ 2 = 80 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>50 Mo</b> avec un débit de <b>10 Mbit/s</b> ?",
+     "c": [
+      "500 s",
+      "5 s",
+      "320 s",
+      "40 s"
+     ],
+     "a": 3,
+     "e": "50 Mo = 400 Mbit ; 400 ÷ 10 = 40 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>5 Mo</b> avec un débit de <b>10 Mbit/s</b> ?",
+     "c": [
+      "5 s",
+      "4 s",
+      "50 s",
+      "32 s"
+     ],
+     "a": 1,
+     "e": "5 Mo = 40 Mbit ; 40 ÷ 10 = 4 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>50 Mo</b> avec un débit de <b>5 Mbit/s</b> ?",
+     "c": [
+      "80 s",
+      "640 s",
+      "10 s",
+      "250 s"
+     ],
+     "a": 0,
+     "e": "50 Mo = 400 Mbit ; 400 ÷ 5 = 80 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>100 Mo</b> avec un débit de <b>5 Mbit/s</b> ?",
+     "c": [
+      "500 s",
+      "1 280 s",
+      "160 s",
+      "20 s"
+     ],
+     "a": 2,
+     "e": "100 Mo = 800 Mbit ; 800 ÷ 5 = 160 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>200 Mo</b> avec un débit de <b>2 Mbit/s</b> ?",
+     "c": [
+      "400 s",
+      "100 s",
+      "800 s",
+      "6 400 s"
+     ],
+     "a": 2,
+     "e": "200 Mo = 1600 Mbit ; 1600 ÷ 2 = 800 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>40 Mo</b> avec un débit de <b>2 Mbit/s</b> ?",
+     "c": [
+      "80 s",
+      "1 280 s",
+      "20 s",
+      "160 s"
+     ],
+     "a": 3,
+     "e": "40 Mo = 320 Mbit ; 320 ÷ 2 = 160 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>5 Mo</b> avec un débit de <b>5 Mbit/s</b> ?",
+     "c": [
+      "8 s",
+      "1 s",
+      "64 s",
+      "25 s"
+     ],
+     "a": 0,
+     "e": "5 Mo = 40 Mbit ; 40 ÷ 5 = 8 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>40 Mo</b> avec un débit de <b>20 Mbit/s</b> ?",
+     "c": [
+      "128 s",
+      "16 s",
+      "800 s",
+      "2 s"
+     ],
+     "a": 1,
+     "e": "40 Mo = 320 Mbit ; 320 ÷ 20 = 16 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>20 Mo</b> avec un débit de <b>5 Mbit/s</b> ?",
+     "c": [
+      "32 s",
+      "256 s",
+      "4 s",
+      "100 s"
+     ],
+     "a": 0,
+     "e": "20 Mo = 160 Mbit ; 160 ÷ 5 = 32 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>40 Mo</b> avec un débit de <b>8 Mbit/s</b> ?",
+     "c": [
+      "5 s",
+      "20 s",
+      "40 s",
+      "320 s"
+     ],
+     "a": 2,
+     "e": "40 Mo = 320 Mbit ; 320 ÷ 8 = 40 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>100 Mo</b> avec un débit de <b>10 Mbit/s</b> ?",
+     "c": [
+      "10 s",
+      "640 s",
+      "80 s",
+      "1 000 s"
+     ],
+     "a": 2,
+     "e": "100 Mo = 800 Mbit ; 800 ÷ 10 = 80 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>5 Mo</b> avec un débit de <b>40 Mbit/s</b> ?",
+     "c": [
+      "8 s",
+      "1 s",
+      "2 s",
+      "200 s"
+     ],
+     "a": 1,
+     "e": "5 Mo = 40 Mbit ; 40 ÷ 40 = 1 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>20 Mo</b> avec un débit de <b>40 Mbit/s</b> ?",
+     "c": [
+      "32 s",
+      "800 s",
+      "4 s",
+      "5 s"
+     ],
+     "a": 2,
+     "e": "20 Mo = 160 Mbit ; 160 ÷ 40 = 4 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>100 Mo</b> avec un débit de <b>4 Mbit/s</b> ?",
+     "c": [
+      "25 s",
+      "400 s",
+      "1 600 s",
+      "200 s"
+     ],
+     "a": 3,
+     "e": "100 Mo = 800 Mbit ; 800 ÷ 4 = 200 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>50 Mo</b> avec un débit de <b>4 Mbit/s</b> ?",
+     "c": [
+      "800 s",
+      "101 s",
+      "200 s",
+      "100 s"
+     ],
+     "a": 3,
+     "e": "50 Mo = 400 Mbit ; 400 ÷ 4 = 100 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>10 Mo</b> avec un débit de <b>20 Mbit/s</b> ?",
+     "c": [
+      "5 s",
+      "4 s",
+      "32 s",
+      "200 s"
+     ],
+     "a": 1,
+     "e": "10 Mo = 80 Mbit ; 80 ÷ 20 = 4 s."
+    },
+    {
+     "q": "Combien de secondes faut-il pour transférer un fichier de <b>5 Mo</b> avec un débit de <b>2 Mbit/s</b> ?",
+     "c": [
+      "160 s",
+      "20 s",
+      "10 s",
+      "21 s"
+     ],
+     "a": 1,
+     "e": "5 Mo = 40 Mbit ; 40 ÷ 2 = 20 s."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Les machines <b>10.232.194.118</b> et <b>10.232.195.118</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "seulement avec un routeur",
+      "non",
+      "oui"
+     ],
+     "a": 2,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est fausse ?",
+     "c": [
+      "Le protocole du bit alterné permet de détecter une trame perdue.",
+      "Un routeur relie des réseaux différents.",
+      "TCP renvoie les paquets perdus.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 3,
+     "e": "La phrase « IP garantit que tous les paquets arrivent » est fausse. C’est TCP qui s’en charge."
+    },
+    {
+     "q": "Quel est le rôle de : protocole du bit alterné ?",
+     "c": [
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "chaque couche ajoute ses informations autour des données",
+      "un message qui confirme qu’un paquet est arrivé"
+     ],
+     "a": 1,
+     "e": "Protocole du bit alterné : un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "commutateur (switch) – l’identifiant matériel d’une carte réseau",
+      "adresse MAC – l’identifiant matériel d’une carte réseau",
+      "protocole TCP – relie des réseaux différents et choisit où envoyer les paquets",
+      "masque de sous-réseau – relie des réseaux différents et choisit où envoyer les paquets"
+     ],
+     "a": 1,
+     "e": "Adresse MAC : l’identifiant matériel d’une carte réseau."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est vraie ?",
+     "c": [
+      "Une adresse IPv4 compte 64 bits.",
+      "Une adresse IPv4 compte 32 bits.",
+      "Deux machines du même réseau local ont la même adresse IP.",
+      "IP garantit que tous les paquets arrivent."
+     ],
+     "a": 1,
+     "e": "Une adresse IPv4 compte 32 bits."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.52.55.88/24</b> ?",
+     "c": [
+      "10.52.55.255",
+      "10.52.0.0",
+      "10.52.55.0",
+      "10.0.0.0"
+     ],
+     "a": 2,
+     "e": "Le masque /24 garde les 24 premiers bits (3 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est vraie ?",
+     "c": [
+      "IP garantit que tous les paquets arrivent.",
+      "Le commutateur relie Internet à la maison.",
+      "Un routeur relie des réseaux différents.",
+      "Une adresse IPv4 compte 64 bits."
+     ],
+     "a": 2,
+     "e": "Un routeur relie des réseaux différents."
+    },
+    {
+     "q": "Les machines <b>10.211.124.218</b> et <b>10.211.124.214</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "non",
+      "seulement avec un routeur",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "encapsulation – relie des réseaux différents et choisit où envoyer les paquets",
+      "routeur – relie des réseaux différents et choisit où envoyer les paquets",
+      "commutateur (switch) – relie les machines d’un même réseau local",
+      "adresse MAC – l’identifiant matériel d’une carte réseau"
+     ],
+     "a": 0,
+     "e": "La bonne association est : encapsulation – chaque couche ajoute ses informations autour des données."
+    },
+    {
+     "q": "Les machines <b>172.75.184.82</b> et <b>172.75.184.105</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "seulement avec un routeur",
+      "on ne peut pas savoir",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quel est le rôle de : protocole IP ?",
+     "c": [
+      "achemine les paquets grâce aux adresses IP",
+      "indique la partie de l’adresse IP qui désigne le réseau",
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "relie des réseaux différents et choisit où envoyer les paquets"
+     ],
+     "a": 0,
+     "e": "Protocole IP : achemine les paquets grâce aux adresses IP."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.135.231.136/8</b> ?",
+     "c": [
+      "10.135.231.0",
+      "10.135.0.0",
+      "10.0.0.0",
+      "10.135.231.255"
+     ],
+     "a": 2,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.35.150.175/8</b> ?",
+     "c": [
+      "10.0.0.0",
+      "10.35.0.0",
+      "10.35.150.255",
+      "10.35.150.0"
+     ],
+     "a": 0,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est fausse ?",
+     "c": [
+      "TCP renvoie les paquets perdus.",
+      "Une adresse IPv4 compte 32 bits.",
+      "Le commutateur relie Internet à la maison.",
+      "Le protocole du bit alterné permet de détecter une trame perdue."
+     ],
+     "a": 2,
+     "e": "La phrase « Le commutateur relie Internet à la maison » est fausse. C’est le rôle du routeur ou de la box."
+    },
+    {
+     "q": "Les machines <b>10.60.112.188</b> et <b>10.60.113.188</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "on ne peut pas savoir",
+      "non",
+      "seulement avec un routeur"
+     ],
+     "a": 0,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>10.222.13.230</b> et <b>10.222.13.85</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "oui",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 1,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.182.132.18/16</b> ?",
+     "c": [
+      "172.182.132.0",
+      "172.182.0.0",
+      "172.182.132.255",
+      "172.0.0.0"
+     ],
+     "a": 1,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quel est le rôle de : accusé de réception ?",
+     "c": [
+      "un protocole simple où chaque trame porte un bit 0 ou 1 pour détecter les pertes",
+      "relie des réseaux différents et choisit où envoyer les paquets",
+      "relie les machines d’un même réseau local",
+      "un message qui confirme qu’un paquet est arrivé"
+     ],
+     "a": 3,
+     "e": "Accusé de réception : un message qui confirme qu’un paquet est arrivé."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est juste ?",
+     "c": [
+      "Le protocole du bit alterné permet de détecter une trame perdue.",
+      "Une adresse IPv4 compte 64 bits.",
+      "IP garantit que tous les paquets arrivent.",
+      "Deux machines du même réseau local ont la même adresse IP."
+     ],
+     "a": 0,
+     "e": "Le protocole du bit alterné permet de détecter une trame perdue."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est juste ?",
+     "c": [
+      "IP garantit que tous les paquets arrivent.",
+      "Une adresse IPv4 compte 64 bits.",
+      "Le commutateur relie Internet à la maison.",
+      "TCP renvoie les paquets perdus."
+     ],
+     "a": 3,
+     "e": "TCP renvoie les paquets perdus."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "premiere"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "booleens-et-texte",
+ "title": "Booléens et représentation du texte",
+ "seo_title": "Booléens et texte – NSI première : fiches et exercices corrigés",
+ "short_title": "Booléens et texte",
+ "domain": "Représentation des données",
+ "standard_code": "Spécialité NSI de première · Représentation des données",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special1/MENE1901633A.htm",
+ "standard_text": "Dresser une table de vérité, évaluer une expression booléenne, et identifier les codages ASCII, ISO-8859-1 et UTF-8. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de première, BO spécial n° 1 du 22 janvier 2019)",
+ "meta_desc": "Booléens et texte en NSI (première) : opérateurs and, or et not, portes logiques, tables de vérité, codages ASCII, ISO-8859-1 et Unicode (UTF-8). 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "and : les deux ; or : au moins un",
+ "key_sub": "Une table de vérité à n entrées a 2ⁿ lignes. En UTF-8, é occupe 2 octets.",
+ "body_html": "<h2>Comment faire</h2><p>Les <b>booléens</b> valent True ou False. <b>and</b> est vrai si les deux sont vrais, <b>or</b> si au moins un l’est, <b>not</b> inverse.</p><p>Une <b>table de vérité</b> donne la sortie pour toutes les entrées ; les portes ET, OU, NON, OU exclusif sont réalisées par des circuits.</p><p>Le texte est codé en nombres : <b>ASCII</b> (128 caractères), <b>ISO-8859-1</b> et <b>UTF-8</b>, qui code Unicode sur 1 à 4 octets.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>a = 3. Que vaut (a > 2) and not (a == 3) ?</p><p class='sn-ex-s'>a > 2 est vrai.</p><p class='sn-ex-s'>not (a == 3) est faux.</p><p class='sn-ex-a'>Réponse : False</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Confondre OU et OU exclusif.</td><td>Pour 1 et 1, OU donne 1, OU exclusif donne 0.</td></tr><tr><td>Compter un octet par caractère en UTF-8.</td><td>Les caractères accentués en prennent 2.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Qu’est-ce que l’évaluation paresseuse ?",
+   "a": "Avec and, si la première condition est fausse, Python n’évalue pas la seconde."
+  },
+  {
+   "q": "Pourquoi voit-on parfois Ã© à la place d’é ?",
+   "a": "Le texte écrit en UTF-8 est lu comme du ISO-8859-1."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Expressions booléennes",
+   "items": [
+    {
+     "q": "<span class='code'>a = 7<br>b = 6<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "True",
+      "Erreur",
+      "7"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 8<br>b = 3<br>print((a + b) &gt; 20)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "8",
+      "Erreur",
+      "False"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 13<br>b = 2<br>print(not a &gt; b and b &gt; 3)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "13",
+      "True",
+      "Erreur"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 19<br>b = 9<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "False",
+      "Erreur",
+      "19"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 14<br>b = 20<br>print(a &gt; b or a == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "14",
+      "True",
+      "Erreur"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 10<br>b = 18<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "False",
+      "True",
+      "Erreur"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 5<br>b = 19<br>print(a &gt; b or a == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "True",
+      "5",
+      "False"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 9<br>b = 8<br>print(a != b and not b == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "False",
+      "Erreur",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 20<br>b = 13<br>print(a &gt; 5 or b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "Erreur",
+      "True",
+      "20"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 13<br>b = 12<br>print((a + b) &gt; 20)</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "False",
+      "Erreur",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 15<br>b = 0<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "Erreur",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 8<br>b = 9<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "Erreur",
+      "8",
+      "True"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 19<br>b = 2<br>print(a != b and not b == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "False",
+      "Erreur",
+      "19"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 12<br>b = 10<br>print((a + b) &gt; 20)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "12",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 12<br>b = 5<br>print(a &gt; b or a == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "True",
+      "12",
+      "Erreur"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 20<br>b = 8<br>print(a != b and not b == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "20",
+      "Erreur",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 13<br>b = 3<br>print(not a &gt; b and b &gt; 3)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "True",
+      "False",
+      "13"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 17<br>b = 16<br>print(a != b and not b == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "17",
+      "False",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 7<br>b = 18<br>print(not a &gt; b and b &gt; 3)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "False",
+      "7",
+      "Erreur"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 3<br>b = 15<br>print(not a &gt; b and b &gt; 3)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "True",
+      "Erreur",
+      "3"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    }
+   ]
+  },
+  {
+   "title": "Portes logiques",
+   "items": [
+    {
+     "q": "<span class='code'>a = 20<br>b = 15<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "False",
+      "True",
+      "20"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 14<br>b = 6<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "14",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 4<br>b = 0<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "4",
+      "Erreur",
+      "True"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>OU exclusif</b> pour les entrées a = 1 et b = 1 ?",
+     "c": [
+      "1",
+      "0",
+      "Impossible à dire",
+      "2"
+     ],
+     "a": 1,
+     "e": "Table de vérité de OU exclusif : pour (1, 1) la sortie vaut 0."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>ET</b> pour les entrées a = 0 et b = 0 ?",
+     "c": [
+      "2",
+      "1",
+      "Impossible à dire",
+      "0"
+     ],
+     "a": 3,
+     "e": "Table de vérité de ET : pour (0, 0) la sortie vaut 0."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>NON-ET</b> pour les entrées a = 0 et b = 1 ?",
+     "c": [
+      "1",
+      "Impossible à dire",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "Table de vérité de NON-ET : pour (0, 1) la sortie vaut 1."
+    },
+    {
+     "q": "Dans la table de vérité de la porte <b>NON-OU</b> à deux entrées, combien de lignes donnent la sortie 1 ?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "On teste les 4 combinaisons (0,0), (0,1), (1,0), (1,1) : 1 donnent 1."
+    },
+    {
+     "q": "<span class='code'>a = 13<br>b = 18<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "Erreur",
+      "13",
+      "True"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 20<br>b = 16<br>print(not (a == b))</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "False",
+      "Erreur",
+      "20"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 11<br>b = 14<br>print(not a &gt; b and b &gt; 3)</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "Erreur",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 7<br>b = 20<br>print((a + b) &gt; 20)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "7",
+      "False",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Dans la table de vérité de la porte <b>NON-ET</b> à deux entrées, combien de lignes donnent la sortie 1 ?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "On teste les 4 combinaisons (0,0), (0,1), (1,0), (1,1) : 3 donnent 1."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>NON-OU</b> pour les entrées a = 0 et b = 0 ?",
+     "c": [
+      "Impossible à dire",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "Table de vérité de NON-OU : pour (0, 0) la sortie vaut 1."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>NON-OU</b> pour les entrées a = 1 et b = 1 ?",
+     "c": [
+      "1",
+      "Impossible à dire",
+      "2",
+      "0"
+     ],
+     "a": 3,
+     "e": "Table de vérité de NON-OU : pour (1, 1) la sortie vaut 0."
+    },
+    {
+     "q": "<span class='code'>a = 15<br>b = 12<br>print(a &gt; 5 or b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "15",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 15<br>b = 15<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "False",
+      "Erreur",
+      "True"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>NON-ET</b> pour les entrées a = 1 et b = 0 ?",
+     "c": [
+      "2",
+      "1",
+      "0",
+      "Impossible à dire"
+     ],
+     "a": 1,
+     "e": "Table de vérité de NON-ET : pour (1, 0) la sortie vaut 1."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>OU exclusif</b> pour les entrées a = 0 et b = 0 ?",
+     "c": [
+      "Impossible à dire",
+      "1",
+      "2",
+      "0"
+     ],
+     "a": 3,
+     "e": "Table de vérité de OU exclusif : pour (0, 0) la sortie vaut 0."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>OU exclusif</b> pour les entrées a = 1 et b = 0 ?",
+     "c": [
+      "2",
+      "0",
+      "Impossible à dire",
+      "1"
+     ],
+     "a": 3,
+     "e": "Table de vérité de OU exclusif : pour (1, 0) la sortie vaut 1."
+    },
+    {
+     "q": "Dans la table de vérité de la porte <b>ET</b> à deux entrées, combien de lignes donnent la sortie 1 ?",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "On teste les 4 combinaisons (0,0), (0,1), (1,0), (1,1) : 1 donnent 1."
+    }
+   ]
+  },
+  {
+   "title": "Codage du texte",
+   "items": [
+    {
+     "q": "En ASCII, le code de « a » est 97. Quel est le code de « p » ?",
+     "c": [
+      "111",
+      "113",
+      "112",
+      "80"
+     ],
+     "a": 2,
+     "e": "97 + 15 = 112."
+    },
+    {
+     "q": "Que désigne : ASCII ?",
+     "c": [
+      "un codage des caractères sur 7 bits (128 caractères)",
+      "un codage d’Unicode sur 1 à 4 octets, compatible avec ASCII",
+      "une table qui donne un numéro à presque tous les caractères du monde",
+      "le numéro Unicode d’un caractère, comme U+00E9 pour é"
+     ],
+     "a": 0,
+     "e": "ASCII : un codage des caractères sur 7 bits (128 caractères)."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest ?",
+     "c": [
+      "chr()",
+      "Unicode",
+      "ISO-8859-1",
+      "UTF-8"
+     ],
+     "a": 2,
+     "e": "ISO-8859-1 : un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest."
+    },
+    {
+     "q": "Que désigne : UTF-8 ?",
+     "c": [
+      "donne le point de code d’un caractère en Python",
+      "un codage d’Unicode sur 1 à 4 octets, compatible avec ASCII",
+      "un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest",
+      "un codage des caractères sur 7 bits (128 caractères)"
+     ],
+     "a": 1,
+     "e": "UTF-8 : un codage d’Unicode sur 1 à 4 octets, compatible avec ASCII."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « H » ?",
+     "c": [
+      "72",
+      "73",
+      "71",
+      "104"
+     ],
+     "a": 0,
+     "e": "Les lettres se suivent : H est la 8e lettre, donc 65 + 7 = 72."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>Noël</b> codé en UTF-8 ?",
+     "c": [
+      "8",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 5 octets."
+    },
+    {
+     "q": "Que désigne : ISO-8859-1 ?",
+     "c": [
+      "un codage des caractères sur 7 bits (128 caractères)",
+      "le numéro Unicode d’un caractère, comme U+00E9 pour é",
+      "donne le point de code d’un caractère en Python",
+      "un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest"
+     ],
+     "a": 3,
+     "e": "ISO-8859-1 : un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>café</b> codé en UTF-8 ?",
+     "c": [
+      "5",
+      "6",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 5 octets."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « B » ?",
+     "c": [
+      "98",
+      "67",
+      "66",
+      "65"
+     ],
+     "a": 2,
+     "e": "Les lettres se suivent : B est la 2e lettre, donc 65 + 1 = 66."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne le point de code d’un caractère en Python ?",
+     "c": [
+      "ord()",
+      "UTF-8",
+      "ISO-8859-1",
+      "ASCII"
+     ],
+     "a": 0,
+     "e": "Ord() : donne le point de code d’un caractère en Python."
+    },
+    {
+     "q": "En ASCII, le code de « a » est 97. Quel est le code de « t » ?",
+     "c": [
+      "115",
+      "117",
+      "84",
+      "116"
+     ],
+     "a": 3,
+     "e": "97 + 19 = 116."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « R » ?",
+     "c": [
+      "114",
+      "82",
+      "83",
+      "81"
+     ],
+     "a": 1,
+     "e": "Les lettres se suivent : R est la 18e lettre, donc 65 + 17 = 82."
+    },
+    {
+     "q": "Que désigne : Unicode ?",
+     "c": [
+      "le numéro Unicode d’un caractère, comme U+00E9 pour é",
+      "donne le point de code d’un caractère en Python",
+      "une table qui donne un numéro à presque tous les caractères du monde",
+      "donne le caractère d’un point de code en Python"
+     ],
+     "a": 2,
+     "e": "Unicode : une table qui donne un numéro à presque tous les caractères du monde."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « W » ?",
+     "c": [
+      "87",
+      "88",
+      "86",
+      "119"
+     ],
+     "a": 0,
+     "e": "Les lettres se suivent : W est la 23e lettre, donc 65 + 22 = 87."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un codage des caractères sur 7 bits (128 caractères) ?",
+     "c": [
+      "UTF-8",
+      "Unicode",
+      "ASCII",
+      "chr()"
+     ],
+     "a": 2,
+     "e": "ASCII : un codage des caractères sur 7 bits (128 caractères)."
+    },
+    {
+     "q": "Que désigne : point de code ?",
+     "c": [
+      "un codage des caractères sur 7 bits (128 caractères)",
+      "donne le point de code d’un caractère en Python",
+      "un codage sur 8 bits qui ajoute les lettres accentuées d’Europe de l’Ouest",
+      "le numéro Unicode d’un caractère, comme U+00E9 pour é"
+     ],
+     "a": 3,
+     "e": "Point de code : le numéro Unicode d’un caractère, comme U+00E9 pour é."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « F » ?",
+     "c": [
+      "69",
+      "102",
+      "71",
+      "70"
+     ],
+     "a": 3,
+     "e": "Les lettres se suivent : F est la 6e lettre, donc 65 + 5 = 70."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>là</b> codé en UTF-8 ?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "8"
+     ],
+     "a": 1,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 3 octets."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : donne le caractère d’un point de code en Python ?",
+     "c": [
+      "point de code",
+      "chr()",
+      "ASCII",
+      "Unicode"
+     ],
+     "a": 1,
+     "e": "Chr() : donne le caractère d’un point de code en Python."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>maïs</b> codé en UTF-8 ?",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 5 octets."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur Unicode est vraie ?",
+     "c": [
+      "ord(&#39;B&#39;) vaut 98.",
+      "ASCII code chaque caractère sur 16 bits.",
+      "ASCII contient toutes les lettres accentuées.",
+      "UTF-8 est le codage le plus utilisé sur le Web."
+     ],
+     "a": 3,
+     "e": "UTF-8 est le codage le plus utilisé sur le Web."
+    },
+    {
+     "q": "Quelle phrase sur Unicode est juste ?",
+     "c": [
+      "chr(97) vaut &#39;a&#39;.",
+      "ASCII contient toutes les lettres accentuées.",
+      "Unicode et UTF-8 sont exactement la même chose.",
+      "chr(65) vaut &#39;a&#39;."
+     ],
+     "a": 0,
+     "e": "chr(97) vaut &#39;a&#39;."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est vraie ?",
+     "c": [
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ASCII contient toutes les lettres accentuées.",
+      "chr(97) vaut &#39;a&#39;.",
+      "Unicode et UTF-8 sont exactement la même chose."
+     ],
+     "a": 2,
+     "e": "chr(97) vaut &#39;a&#39;."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est vraie ?",
+     "c": [
+      "ASCII contient toutes les lettres accentuées.",
+      "ord(&#39;B&#39;) vaut 98.",
+      "En UTF-8, é occupe deux octets.",
+      "ASCII code chaque caractère sur 16 bits."
+     ],
+     "a": 2,
+     "e": "En UTF-8, é occupe deux octets."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est fausse ?",
+     "c": [
+      "ord(&#39;B&#39;) vaut 98.",
+      "En UTF-8, é occupe deux octets.",
+      "Un texte mal décodé peut afficher des caractères bizarres comme Ã©.",
+      "En UTF-8, les caractères ASCII prennent un octet."
+     ],
+     "a": 0,
+     "e": "La phrase « ord(&#39;B&#39;) vaut 98 » est fausse. ord(&#39;B&#39;) vaut 66 ; 98 est le code de &#39;b&#39;."
+    },
+    {
+     "q": "Quelle phrase sur le codage du texte est fausse ?",
+     "c": [
+      "Unicode et UTF-8 sont exactement la même chose.",
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "Un texte mal décodé peut afficher des caractères bizarres comme Ã©.",
+      "En UTF-8, les caractères ASCII prennent un octet."
+     ],
+     "a": 0,
+     "e": "La phrase « Unicode et UTF-8 sont exactement la même chose » est fausse. Unicode numérote les caractères, UTF-8 les code en octets."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est fausse ?",
+     "c": [
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "ASCII contient toutes les lettres accentuées.",
+      "En UTF-8, é occupe deux octets.",
+      "En UTF-8, les caractères ASCII prennent un octet."
+     ],
+     "a": 1,
+     "e": "La phrase « ASCII contient toutes les lettres accentuées » est fausse. ASCII ne contient que 128 caractères sans accents."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est fausse ?",
+     "c": [
+      "UTF-8 est le codage le plus utilisé sur le Web.",
+      "En UTF-8, les caractères ASCII prennent un octet.",
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "Unicode et UTF-8 sont exactement la même chose."
+     ],
+     "a": 3,
+     "e": "La phrase « Unicode et UTF-8 sont exactement la même chose » est fausse. Unicode numérote les caractères, UTF-8 les code en octets."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est fausse ?",
+     "c": [
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "Unicode contient des caractères de presque toutes les langues.",
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ord(&#39;A&#39;) vaut 65."
+     ],
+     "a": 2,
+     "e": "La phrase « En UTF-8, chaque caractère occupe 4 octets » est fausse. De 1 à 4 octets selon le caractère."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est fausse ?",
+     "c": [
+      "Unicode contient des caractères de presque toutes les langues.",
+      "ord(&#39;A&#39;) vaut 65.",
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "ASCII code chaque caractère sur 16 bits."
+     ],
+     "a": 3,
+     "e": "La phrase « ASCII code chaque caractère sur 16 bits » est fausse. ASCII utilise 7 bits."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est fausse ?",
+     "c": [
+      "UTF-8 est le codage le plus utilisé sur le Web.",
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ord(&#39;A&#39;) vaut 65.",
+      "En UTF-8, é occupe deux octets."
+     ],
+     "a": 1,
+     "e": "La phrase « En UTF-8, chaque caractère occupe 4 octets » est fausse. De 1 à 4 octets selon le caractère."
+    },
+    {
+     "q": "Quelle phrase sur Unicode est juste ?",
+     "c": [
+      "ord(&#39;B&#39;) vaut 98.",
+      "En UTF-8, les caractères ASCII prennent un octet.",
+      "ASCII code chaque caractère sur 16 bits.",
+      "En UTF-8, chaque caractère occupe 4 octets."
+     ],
+     "a": 1,
+     "e": "En UTF-8, les caractères ASCII prennent un octet."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est vraie ?",
+     "c": [
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "Unicode et UTF-8 sont exactement la même chose.",
+      "ASCII code chaque caractère sur 16 bits."
+     ],
+     "a": 1,
+     "e": "ISO-8859-1 code chaque caractère sur un octet."
+    },
+    {
+     "q": "Quelle phrase sur Unicode est fausse ?",
+     "c": [
+      "ord(&#39;A&#39;) vaut 65.",
+      "Un texte mal décodé peut afficher des caractères bizarres comme Ã©.",
+      "ASCII contient toutes les lettres accentuées.",
+      "Unicode contient des caractères de presque toutes les langues."
+     ],
+     "a": 2,
+     "e": "La phrase « ASCII contient toutes les lettres accentuées » est fausse. ASCII ne contient que 128 caractères sans accents."
+    },
+    {
+     "q": "Quelle phrase sur le codage du texte est fausse ?",
+     "c": [
+      "ord(&#39;A&#39;) vaut 65.",
+      "ASCII contient toutes les lettres accentuées.",
+      "UTF-8 est le codage le plus utilisé sur le Web.",
+      "Unicode contient des caractères de presque toutes les langues."
+     ],
+     "a": 1,
+     "e": "La phrase « ASCII contient toutes les lettres accentuées » est fausse. ASCII ne contient que 128 caractères sans accents."
+    },
+    {
+     "q": "Quelle phrase sur Unicode est fausse ?",
+     "c": [
+      "ISO-8859-1 code chaque caractère sur un octet.",
+      "ord(&#39;A&#39;) vaut 65.",
+      "ASCII code chaque caractère sur 16 bits.",
+      "Unicode contient des caractères de presque toutes les langues."
+     ],
+     "a": 2,
+     "e": "La phrase « ASCII code chaque caractère sur 16 bits » est fausse. ASCII utilise 7 bits."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est vraie ?",
+     "c": [
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ord(&#39;B&#39;) vaut 98.",
+      "chr(65) vaut &#39;a&#39;.",
+      "En UTF-8, les caractères ASCII prennent un octet."
+     ],
+     "a": 3,
+     "e": "En UTF-8, les caractères ASCII prennent un octet."
+    },
+    {
+     "q": "Quelle phrase sur le codage du texte est juste ?",
+     "c": [
+      "Un texte mal décodé peut afficher des caractères bizarres comme Ã©.",
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "ASCII code chaque caractère sur 16 bits.",
+      "ASCII contient toutes les lettres accentuées."
+     ],
+     "a": 0,
+     "e": "Un texte mal décodé peut afficher des caractères bizarres comme Ã©."
+    },
+    {
+     "q": "Quelle affirmation sur Unicode est vraie ?",
+     "c": [
+      "En UTF-8, é occupe deux octets.",
+      "ord(&#39;B&#39;) vaut 98.",
+      "ASCII contient toutes les lettres accentuées.",
+      "Unicode et UTF-8 sont exactement la même chose."
+     ],
+     "a": 0,
+     "e": "En UTF-8, é occupe deux octets."
+    },
+    {
+     "q": "Quelle affirmation sur le codage du texte est vraie ?",
+     "c": [
+      "ASCII contient toutes les lettres accentuées.",
+      "Unicode et UTF-8 sont exactement la même chose.",
+      "En UTF-8, chaque caractère occupe 4 octets.",
+      "chr(97) vaut &#39;a&#39;."
+     ],
+     "a": 3,
+     "e": "chr(97) vaut &#39;a&#39;."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Combien d’octets occupe le mot <b>élève</b> codé en UTF-8 ?",
+     "c": [
+      "5",
+      "10",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 7 octets."
+    },
+    {
+     "q": "Quelle est la sortie de la porte <b>OU exclusif</b> pour les entrées a = 0 et b = 1 ?",
+     "c": [
+      "2",
+      "Impossible à dire",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "Table de vérité de OU exclusif : pour (0, 1) la sortie vaut 1."
+    },
+    {
+     "q": "<span class='code'>a = 15<br>b = 5<br>print(not (a == b))</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "Erreur",
+      "15",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>début</b> codé en UTF-8 ?",
+     "c": [
+      "10",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 6 octets."
+    },
+    {
+     "q": "<span class='code'>a = 20<br>b = 19<br>print(a &gt; 5 or b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "True",
+      "20",
+      "False",
+      "Erreur"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 18<br>b = 3<br>print(not (a == b))</span>Qu’affiche ce programme ?",
+     "c": [
+      "18",
+      "Erreur",
+      "False",
+      "True"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>ça</b> codé en UTF-8 ?",
+     "c": [
+      "8",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 3 octets."
+    },
+    {
+     "q": "<span class='code'>a = 12<br>b = 18<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "False",
+      "True",
+      "Erreur"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "En ASCII, le code de « a » est 97. Quel est le code de « f » ?",
+     "c": [
+      "102",
+      "101",
+      "70",
+      "103"
+     ],
+     "a": 0,
+     "e": "97 + 5 = 102."
+    },
+    {
+     "q": "<span class='code'>a = 4<br>b = 7<br>print(a &gt; b or a == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "4",
+      "Erreur",
+      "True"
+     ],
+     "a": 0,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 2<br>b = 0<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "False",
+      "True",
+      "2"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 16<br>b = 15<br>print(a % 2 == 0 and b % 2 == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "True",
+      "False",
+      "Erreur"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « E » ?",
+     "c": [
+      "68",
+      "69",
+      "101",
+      "70"
+     ],
+     "a": 1,
+     "e": "Les lettres se suivent : E est la 5e lettre, donc 65 + 4 = 69."
+    },
+    {
+     "q": "<span class='code'>a = 16<br>b = 16<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "Erreur",
+      "True",
+      "False"
+     ],
+     "a": 3,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 11<br>b = 10<br>print(a &gt; 5 or b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "True",
+      "Erreur",
+      "11"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "Dans la table de vérité de la porte <b>OU</b> à deux entrées, combien de lignes donnent la sortie 1 ?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 0,
+     "e": "On teste les 4 combinaisons (0,0), (0,1), (1,0), (1,1) : 3 donnent 1."
+    },
+    {
+     "q": "Combien d’octets occupe le mot <b>fenêtre</b> codé en UTF-8 ?",
+     "c": [
+      "14",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "Les lettres ASCII prennent 1 octet, les lettres accentuées 2 octets en UTF-8 : 8 octets."
+    },
+    {
+     "q": "<span class='code'>a = 1<br>b = 12<br>print(a != b and not b == 0)</span>Qu’affiche ce programme ?",
+     "c": [
+      "False",
+      "Erreur",
+      "True",
+      "1"
+     ],
+     "a": 2,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "<span class='code'>a = 2<br>b = 4<br>print(a &gt; 5 and b &lt; 10)</span>Qu’affiche ce programme ?",
+     "c": [
+      "Erreur",
+      "False",
+      "True",
+      "2"
+     ],
+     "a": 1,
+     "e": "Il faut évaluer chaque comparaison puis combiner : and est vrai si les deux sont vrais, or si au moins un est vrai."
+    },
+    {
+     "q": "En ASCII, le code de « A » est 65. Quel est le code de « T » ?",
+     "c": [
+      "84",
+      "83",
+      "116",
+      "85"
+     ],
+     "a": 0,
+     "e": "Les lettres se suivent : T est la 20e lettre, donc 65 + 19 = 84."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "premiere"
+}

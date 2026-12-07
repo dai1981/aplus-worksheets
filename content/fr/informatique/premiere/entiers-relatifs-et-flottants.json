@@ -1,0 +1,1157 @@
+{
+ "slug": "entiers-relatifs-et-flottants",
+ "title": "Entiers relatifs et nombres flottants",
+ "seo_title": "Relatifs et flottants – NSI première : fiches et exercices corrigés",
+ "short_title": "Relatifs et flottants",
+ "domain": "Représentation des données",
+ "standard_code": "Spécialité NSI de première · Représentation des données",
+ "standard_url": "https://www.education.gouv.fr/bo/19/Special1/MENE1901633A.htm",
+ "standard_text": "Utiliser le complément à 2 pour représenter les entiers relatifs et comprendre que les flottants sont des valeurs approchées. (résumé du programme de l’enseignement de spécialité numérique et sciences informatiques de première, BO spécial n° 1 du 22 janvier 2019)",
+ "meta_desc": "Relatifs et flottants en NSI (première) : complément à 2, intervalle représentable, dépassement de capacité, représentation approximative des nombres réels. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "−x : inverser les bits puis ajouter 1",
+ "key_sub": "Sur 8 bits, on code de −128 à 127. Les flottants sont souvent des valeurs approchées.",
+ "body_html": "<h2>Comment faire</h2><p>En <b>complément à 2</b> sur n bits, on code les entiers de −2ⁿ⁻¹ à 2ⁿ⁻¹ − 1. Le bit de poids fort vaut 1 pour un négatif.</p><p>Pour coder −x, on écrit x en binaire, on <b>inverse tous les bits</b> puis on <b>ajoute 1</b>.</p><p>Les <b>flottants</b> ont une précision limitée : en Python, 0.1 + 0.2 == 0.3 donne False.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Coder −5 sur 8 bits.</p><p class='sn-ex-s'>5 = 00000101.</p><p class='sn-ex-s'>Inverser : 11111010.</p><p class='sn-ex-s'>Ajouter 1.</p><p class='sn-ex-a'>Réponse : 11111011</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier d’ajouter 1.</td><td>Inverser seulement donne le complément à 1.</td></tr><tr><td>Tester l’égalité de flottants avec ==.</td><td>Comparer abs(a − b) à une petite tolérance.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi le complément à 2 ?",
+   "a": "L’addition binaire habituelle marche aussi avec les négatifs : le processeur n’a besoin que d’un additionneur."
+  },
+  {
+   "q": "Pourquoi 0,1 est-il approché ?",
+   "a": "Comme 1/3 en décimal, 0,1 a une écriture infinie en binaire."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Complément à 2",
+   "items": [
+    {
+     "q": "Quelle est l’écriture de <b>−63</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "11000001",
+      "10111111",
+      "11000000",
+      "00111111"
+     ],
+     "a": 0,
+     "e": "On écrit 63 = 00111111, on inverse les bits (11000000) puis on ajoute 1 : 11000001."
+    },
+    {
+     "q": "En complément à 2 sur <b>4 bits</b>, quel est le plus petit entier représentable ?",
+     "c": [
+      "−8",
+      "−9",
+      "−7",
+      "−16"
+     ],
+     "a": 0,
+     "e": "Sur 4 bits on code de −2^3 = -8 à 2^3 − 1 = 7."
+    },
+    {
+     "q": "Quelle est l’écriture de <b>−90</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "11011010",
+      "10100101",
+      "01011010",
+      "10100110"
+     ],
+     "a": 3,
+     "e": "On écrit 90 = 01011010, on inverse les bits (10100101) puis on ajoute 1 : 10100110."
+    },
+    {
+     "q": "Le mot de 8 bits <b>11111011</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "251",
+      "5",
+      "−5",
+      "−123"
+     ],
+     "a": 2,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 251 − 256 = -5."
+    },
+    {
+     "q": "Quelle est l’écriture de <b>−82</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "10101110",
+      "11010010",
+      "01010010",
+      "10101101"
+     ],
+     "a": 0,
+     "e": "On écrit 82 = 01010010, on inverse les bits (10101101) puis on ajoute 1 : 10101110."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10000001</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "129",
+      "−1",
+      "−127",
+      "127"
+     ],
+     "a": 2,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 129 − 256 = -127."
+    },
+    {
+     "q": "Quelle est l’écriture de <b>−28</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "10011100",
+      "00011100",
+      "11100011",
+      "11100100"
+     ],
+     "a": 3,
+     "e": "On écrit 28 = 00011100, on inverse les bits (11100011) puis on ajoute 1 : 11100100."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10101001</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "87",
+      "−87",
+      "169",
+      "−41"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 169 − 256 = -87."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10001011</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "117",
+      "−117",
+      "−11",
+      "139"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 139 − 256 = -117."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10100111</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "167",
+      "−39",
+      "89",
+      "−89"
+     ],
+     "a": 3,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 167 − 256 = -89."
+    },
+    {
+     "q": "En complément à 2 sur <b>8 bits</b>, quel est le plus petit entier représentable ?",
+     "c": [
+      "−127",
+      "−129",
+      "−128",
+      "−256"
+     ],
+     "a": 2,
+     "e": "Sur 8 bits on code de −2^7 = -128 à 2^7 − 1 = 127."
+    },
+    {
+     "q": "Quelle est l’écriture de <b>−13</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "11110010",
+      "00001101",
+      "11110011",
+      "10001101"
+     ],
+     "a": 2,
+     "e": "On écrit 13 = 00001101, on inverse les bits (11110010) puis on ajoute 1 : 11110011."
+    },
+    {
+     "q": "Le mot de 8 bits <b>11000110</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "−70",
+      "−58",
+      "198",
+      "58"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 198 − 256 = -58."
+    },
+    {
+     "q": "En complément à 2 sur <b>8 bits</b>, quel est le plus grand entier représentable ?",
+     "c": [
+      "127",
+      "129",
+      "255",
+      "128"
+     ],
+     "a": 0,
+     "e": "Sur 8 bits on code de -128 à 127."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10111000</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "184",
+      "−56",
+      "72",
+      "−72"
+     ],
+     "a": 3,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 184 − 256 = -72."
+    },
+    {
+     "q": "En complément à 2 sur <b>16 bits</b>, quel est le plus grand entier représentable ?",
+     "c": [
+      "32 767",
+      "32 769",
+      "32 768",
+      "65 535"
+     ],
+     "a": 0,
+     "e": "Sur 16 bits on code de -32768 à 32767."
+    },
+    {
+     "q": "En complément à 2 sur <b>4 bits</b>, quel est le plus grand entier représentable ?",
+     "c": [
+      "9",
+      "8",
+      "15",
+      "7"
+     ],
+     "a": 3,
+     "e": "Sur 4 bits on code de -8 à 7."
+    },
+    {
+     "q": "Le mot de 8 bits <b>11000001</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "63",
+      "−63",
+      "193",
+      "−65"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 193 − 256 = -63."
+    },
+    {
+     "q": "En complément à 2 sur <b>16 bits</b>, quel est le plus petit entier représentable ?",
+     "c": [
+      "−32 769",
+      "−32 767",
+      "−32 768",
+      "−65 536"
+     ],
+     "a": 2,
+     "e": "Sur 16 bits on code de −2^15 = -32768 à 2^15 − 1 = 32767."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10000110</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "−6",
+      "−122",
+      "134",
+      "122"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 134 − 256 = -122."
+    }
+   ]
+  },
+  {
+   "title": "Addition binaire",
+   "items": [
+    {
+     "q": "Calcule en binaire : <b>00011110 + 00001011</b>",
+     "c": [
+      "00011111",
+      "00101010",
+      "00010101",
+      "00101001"
+     ],
+     "a": 3,
+     "e": "30 + 11 = 41, soit 00101001 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00111101 + 01001100</b>",
+     "c": [
+      "01111101",
+      "10001001",
+      "10001010",
+      "01110001"
+     ],
+     "a": 1,
+     "e": "61 + 76 = 137, soit 10001001 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01011100 + 01011011</b>",
+     "c": [
+      "01011111",
+      "10111000",
+      "00000111",
+      "10110111"
+     ],
+     "a": 3,
+     "e": "92 + 91 = 183, soit 10110111 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01110010 + 00011010</b>",
+     "c": [
+      "10001101",
+      "10001100",
+      "01111010",
+      "01101000"
+     ],
+     "a": 1,
+     "e": "114 + 26 = 140, soit 10001100 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01011111 + 01101110</b>",
+     "c": [
+      "01111111",
+      "11001110",
+      "11001101",
+      "00110001"
+     ],
+     "a": 2,
+     "e": "95 + 110 = 205, soit 11001101 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00101100 + 00011101</b>",
+     "c": [
+      "01001001",
+      "01001010",
+      "00110001",
+      "00111101"
+     ],
+     "a": 0,
+     "e": "44 + 29 = 73, soit 01001001 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00110101 + 01010000</b>",
+     "c": [
+      "10000101",
+      "01100101",
+      "10000110",
+      "01110101"
+     ],
+     "a": 0,
+     "e": "53 + 80 = 133, soit 10000101 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00110010 + 00010000</b>",
+     "c": [
+      "01000010",
+      "01000011",
+      "00110010",
+      "00100010"
+     ],
+     "a": 0,
+     "e": "50 + 16 = 66, soit 01000010 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01101101 + 00000101</b>",
+     "c": [
+      "01110011",
+      "01101101",
+      "01110010",
+      "01101000"
+     ],
+     "a": 2,
+     "e": "109 + 5 = 114, soit 01110010 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00111111 + 00001011</b>",
+     "c": [
+      "00110100",
+      "01001010",
+      "00111111",
+      "01001011"
+     ],
+     "a": 1,
+     "e": "63 + 11 = 74, soit 01001010 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00011101 + 01001110</b>",
+     "c": [
+      "01101011",
+      "01011111",
+      "01010011",
+      "01101100"
+     ],
+     "a": 0,
+     "e": "29 + 78 = 107, soit 01101011 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01010011 + 00011101</b>",
+     "c": [
+      "01110000",
+      "01110001",
+      "01001110",
+      "01011111"
+     ],
+     "a": 0,
+     "e": "83 + 29 = 112, soit 01110000 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00000011 + 01010101</b>",
+     "c": [
+      "01010111",
+      "01010110",
+      "01011000",
+      "01011001"
+     ],
+     "a": 2,
+     "e": "3 + 85 = 88, soit 01011000 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01111011 + 01010011</b>",
+     "c": [
+      "11001111",
+      "00101000",
+      "11001110",
+      "01111011"
+     ],
+     "a": 2,
+     "e": "123 + 83 = 206, soit 11001110 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00101010 + 01110010</b>",
+     "c": [
+      "01111010",
+      "01011000",
+      "10011101",
+      "10011100"
+     ],
+     "a": 3,
+     "e": "42 + 114 = 156, soit 10011100 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01011011 + 00000101</b>",
+     "c": [
+      "01011110",
+      "01100000",
+      "01100001",
+      "01011111"
+     ],
+     "a": 1,
+     "e": "91 + 5 = 96, soit 01100000 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01011110 + 00011001</b>",
+     "c": [
+      "01111000",
+      "01000111",
+      "01110111",
+      "01011111"
+     ],
+     "a": 2,
+     "e": "94 + 25 = 119, soit 01110111 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01110111 + 01101001</b>",
+     "c": [
+      "01111111",
+      "11100000",
+      "11100001",
+      "00011110"
+     ],
+     "a": 1,
+     "e": "119 + 105 = 224, soit 11100000 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>01100010 + 00010010</b>",
+     "c": [
+      "01110101",
+      "01110010",
+      "01110000",
+      "01110100"
+     ],
+     "a": 3,
+     "e": "98 + 18 = 116, soit 01110100 en binaire (avec les retenues)."
+    },
+    {
+     "q": "Calcule en binaire : <b>00001000 + 00011000</b>",
+     "c": [
+      "00011000",
+      "00010000",
+      "00100001",
+      "00100000"
+     ],
+     "a": 3,
+     "e": "8 + 24 = 32, soit 00100000 en binaire (avec les retenues)."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur les nombres en machine est fausse ?",
+     "c": [
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Il faut comparer deux flottants avec ==.",
+      "0.1 + 0.2 == 0.3 vaut False en Python."
+     ],
+     "a": 2,
+     "e": "La phrase « Il faut comparer deux flottants avec == » est fausse. On compare plutôt la différence à une petite tolérance."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Un chiffre hexadécimal correspond à 4 bits.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "0.1 + 0.2 == 0.3 vaut False en Python."
+     ],
+     "a": 1,
+     "e": "La phrase « Le complément à 2 consiste seulement à inverser les bits » est fausse. Il faut ensuite ajouter 1."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Les flottants sont souvent des valeurs approchées.",
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Un octet compte 4 bits."
+     ],
+     "a": 3,
+     "e": "La phrase « Un octet compte 4 bits » est fausse. Un octet compte 8 bits."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Un octet compte 4 bits.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255."
+     ],
+     "a": 0,
+     "e": "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif."
+    },
+    {
+     "q": "Quelle phrase sur les nombres en machine est fausse ?",
+     "c": [
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Les flottants sont souvent des valeurs approchées.",
+      "Un chiffre hexadécimal correspond à 4 bits."
+     ],
+     "a": 1,
+     "e": "La phrase « Le complément à 2 consiste seulement à inverser les bits » est fausse. Il faut ensuite ajouter 1."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Un chiffre hexadécimal correspond à 4 bits.",
+      "Les flottants sont souvent des valeurs approchées.",
+      "Il faut comparer deux flottants avec ==."
+     ],
+     "a": 3,
+     "e": "La phrase « Il faut comparer deux flottants avec == » est fausse. On compare plutôt la différence à une petite tolérance."
+    },
+    {
+     "q": "Quelle affirmation sur les nombres en machine est vraie ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Un octet compte 4 bits.",
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255."
+     ],
+     "a": 2,
+     "e": "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif."
+    },
+    {
+     "q": "Quelle phrase sur les nombres en machine est juste ?",
+     "c": [
+      "Il faut comparer deux flottants avec ==.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255."
+     ],
+     "a": 2,
+     "e": "Avec n bits, on peut coder 2ⁿ entiers naturels."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Le complément à 2 consiste seulement à inverser les bits."
+     ],
+     "a": 0,
+     "e": "Sur 8 bits en complément à 2, on code de −128 à 127."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Un octet compte 4 bits.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255."
+     ],
+     "a": 2,
+     "e": "0.1 + 0.2 == 0.3 vaut False en Python."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Les flottants sont souvent des valeurs approchées.",
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Le complément à 2 consiste seulement à inverser les bits."
+     ],
+     "a": 3,
+     "e": "La phrase « Le complément à 2 consiste seulement à inverser les bits » est fausse. Il faut ensuite ajouter 1."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Les flottants sont souvent des valeurs approchées.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "Il faut comparer deux flottants avec ==."
+     ],
+     "a": 0,
+     "e": "Les flottants sont souvent des valeurs approchées."
+    },
+    {
+     "q": "Quelle phrase sur les nombres en machine est fausse ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "Il faut comparer deux flottants avec ==.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif."
+     ],
+     "a": 1,
+     "e": "La phrase « Il faut comparer deux flottants avec == » est fausse. On compare plutôt la différence à une petite tolérance."
+    },
+    {
+     "q": "Quelle affirmation sur les nombres en machine est vraie ?",
+     "c": [
+      "Il faut comparer deux flottants avec ==.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels."
+     ],
+     "a": 3,
+     "e": "Avec n bits, on peut coder 2ⁿ entiers naturels."
+    },
+    {
+     "q": "Quelle phrase sur les nombres en machine est fausse ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Un chiffre hexadécimal correspond à 4 bits."
+     ],
+     "a": 1,
+     "e": "La phrase « 0.1 + 0.2 == 0.3 vaut True en Python » est fausse. 0,1 n’a pas d’écriture binaire exacte : le test donne False."
+    },
+    {
+     "q": "Quelle phrase sur les nombres en machine est fausse ?",
+     "c": [
+      "Un octet compte 4 bits.",
+      "Un chiffre hexadécimal correspond à 4 bits.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "0.1 + 0.2 == 0.3 vaut False en Python."
+     ],
+     "a": 0,
+     "e": "La phrase « Un octet compte 4 bits » est fausse. Un octet compte 8 bits."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Un chiffre hexadécimal correspond à 4 bits.",
+      "Il faut comparer deux flottants avec ==.",
+      "Un octet compte 4 bits.",
+      "0.1 + 0.2 == 0.3 vaut True en Python."
+     ],
+     "a": 0,
+     "e": "Un chiffre hexadécimal correspond à 4 bits."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Il faut comparer deux flottants avec ==."
+     ],
+     "a": 3,
+     "e": "La phrase « Il faut comparer deux flottants avec == » est fausse. On compare plutôt la différence à une petite tolérance."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Il faut comparer deux flottants avec ==.",
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "0.1 + 0.2 == 0.3 vaut True en Python."
+     ],
+     "a": 2,
+     "e": "Sur 8 bits en complément à 2, on code de −128 à 127."
+    },
+    {
+     "q": "Quelle affirmation sur les nombres en machine est vraie ?",
+     "c": [
+      "Un octet compte 4 bits.",
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "Il faut comparer deux flottants avec ==."
+     ],
+     "a": 1,
+     "e": "0.1 + 0.2 == 0.3 vaut False en Python."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "base 2 – le système binaire, avec les chiffres 0 et 1",
+      "bit de poids fort – un groupe de 8 bits",
+      "complément à 2 – la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1",
+      "base 16 – le système hexadécimal, avec les chiffres 0 à 9 et A à F"
+     ],
+     "a": 1,
+     "e": "La bonne association est : bit de poids fort – le bit le plus à gauche."
+    },
+    {
+     "q": "Que désigne : base 16 ?",
+     "c": [
+      "le système binaire, avec les chiffres 0 et 1",
+      "le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "un résultat trop grand pour le nombre de bits disponibles",
+      "la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1"
+     ],
+     "a": 1,
+     "e": "Base 16 : le système hexadécimal, avec les chiffres 0 à 9 et A à F."
+    },
+    {
+     "q": "Que désigne : octet ?",
+     "c": [
+      "un chiffre binaire, 0 ou 1",
+      "un résultat trop grand pour le nombre de bits disponibles",
+      "un groupe de 8 bits",
+      "un nombre à virgule représenté avec un signe, une mantisse et un exposant"
+     ],
+     "a": 2,
+     "e": "Octet : un groupe de 8 bits."
+    },
+    {
+     "q": "Que désigne : base 2 ?",
+     "c": [
+      "le système binaire, avec les chiffres 0 et 1",
+      "la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1",
+      "un résultat trop grand pour le nombre de bits disponibles",
+      "le système hexadécimal, avec les chiffres 0 à 9 et A à F"
+     ],
+     "a": 0,
+     "e": "Base 2 : le système binaire, avec les chiffres 0 et 1."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "base 2 – le système binaire, avec les chiffres 0 et 1",
+      "booléen – une valeur True ou False",
+      "dépassement de capacité – un résultat trop grand pour le nombre de bits disponibles",
+      "octet – un chiffre binaire, 0 ou 1"
+     ],
+     "a": 3,
+     "e": "La bonne association est : octet – un groupe de 8 bits."
+    },
+    {
+     "q": "Que désigne : bit de poids fort ?",
+     "c": [
+      "le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "un nombre à virgule représenté avec un signe, une mantisse et un exposant",
+      "une valeur True ou False",
+      "le bit le plus à gauche"
+     ],
+     "a": 3,
+     "e": "Bit de poids fort : le bit le plus à gauche."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1 ?",
+     "c": [
+      "complément à 2",
+      "octet",
+      "dépassement de capacité",
+      "base 2"
+     ],
+     "a": 0,
+     "e": "Complément à 2 : la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1."
+    },
+    {
+     "q": "Que désigne : nombre flottant ?",
+     "c": [
+      "un chiffre binaire, 0 ou 1",
+      "un nombre à virgule représenté avec un signe, une mantisse et un exposant",
+      "le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "un résultat trop grand pour le nombre de bits disponibles"
+     ],
+     "a": 1,
+     "e": "Nombre flottant : un nombre à virgule représenté avec un signe, une mantisse et un exposant."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "bit de poids fort – un nombre à virgule représenté avec un signe, une mantisse et un exposant",
+      "booléen – une valeur True ou False",
+      "base 16 – le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "base 2 – le système binaire, avec les chiffres 0 et 1"
+     ],
+     "a": 0,
+     "e": "La bonne association est : bit de poids fort – le bit le plus à gauche."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un résultat trop grand pour le nombre de bits disponibles ?",
+     "c": [
+      "bit de poids fort",
+      "nombre flottant",
+      "base 16",
+      "dépassement de capacité"
+     ],
+     "a": 3,
+     "e": "Dépassement de capacité : un résultat trop grand pour le nombre de bits disponibles."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "booléen – le bit le plus à gauche",
+      "base 2 – le système binaire, avec les chiffres 0 et 1",
+      "base 16 – le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "nombre flottant – un nombre à virgule représenté avec un signe, une mantisse et un exposant"
+     ],
+     "a": 0,
+     "e": "La bonne association est : booléen – une valeur True ou False."
+    },
+    {
+     "q": "Que désigne : dépassement de capacité ?",
+     "c": [
+      "un groupe de 8 bits",
+      "un chiffre binaire, 0 ou 1",
+      "le système binaire, avec les chiffres 0 et 1",
+      "un résultat trop grand pour le nombre de bits disponibles"
+     ],
+     "a": 3,
+     "e": "Dépassement de capacité : un résultat trop grand pour le nombre de bits disponibles."
+    },
+    {
+     "q": "Que désigne : booléen ?",
+     "c": [
+      "un nombre à virgule représenté avec un signe, une mantisse et un exposant",
+      "le bit le plus à gauche",
+      "le système binaire, avec les chiffres 0 et 1",
+      "une valeur True ou False"
+     ],
+     "a": 3,
+     "e": "Booléen : une valeur True ou False."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "booléen – un groupe de 8 bits",
+      "base 16 – le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "bit de poids fort – le système hexadécimal, avec les chiffres 0 à 9 et A à F",
+      "bit – le système binaire, avec les chiffres 0 et 1"
+     ],
+     "a": 1,
+     "e": "Base 16 : le système hexadécimal, avec les chiffres 0 à 9 et A à F."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un nombre à virgule représenté avec un signe, une mantisse et un exposant ?",
+     "c": [
+      "nombre flottant",
+      "complément à 2",
+      "base 16",
+      "octet"
+     ],
+     "a": 0,
+     "e": "Nombre flottant : un nombre à virgule représenté avec un signe, une mantisse et un exposant."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un chiffre binaire, 0 ou 1 ?",
+     "c": [
+      "nombre flottant",
+      "dépassement de capacité",
+      "bit",
+      "base 2"
+     ],
+     "a": 2,
+     "e": "Bit : un chiffre binaire, 0 ou 1."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une valeur True ou False ?",
+     "c": [
+      "dépassement de capacité",
+      "complément à 2",
+      "booléen",
+      "nombre flottant"
+     ],
+     "a": 2,
+     "e": "Booléen : une valeur True ou False."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le bit le plus à gauche ?",
+     "c": [
+      "dépassement de capacité",
+      "booléen",
+      "bit de poids fort",
+      "base 16"
+     ],
+     "a": 2,
+     "e": "Bit de poids fort : le bit le plus à gauche."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un groupe de 8 bits ?",
+     "c": [
+      "bit de poids fort",
+      "octet",
+      "complément à 2",
+      "bit"
+     ],
+     "a": 1,
+     "e": "Octet : un groupe de 8 bits."
+    },
+    {
+     "q": "Que désigne : bit ?",
+     "c": [
+      "la représentation des entiers relatifs où l’on inverse les bits puis ajoute 1",
+      "le système binaire, avec les chiffres 0 et 1",
+      "un chiffre binaire, 0 ou 1",
+      "un groupe de 8 bits"
+     ],
+     "a": 2,
+     "e": "Bit : un chiffre binaire, 0 ou 1."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Le mot de 8 bits <b>11010011</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "−45",
+      "45",
+      "−83",
+      "211"
+     ],
+     "a": 0,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 211 − 256 = -45."
+    },
+    {
+     "q": "Quelle est la valeur décimale de <b>E0</b>₁₆ ?",
+     "c": [
+      "240",
+      "208",
+      "225",
+      "224"
+     ],
+     "a": 3,
+     "e": "E0₁₆ = 14 × 16 + 0 = 224."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10111101</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "189",
+      "67",
+      "−61",
+      "−67"
+     ],
+     "a": 3,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 189 − 256 = -67."
+    },
+    {
+     "q": "Quelle affirmation sur les flottants est fausse ?",
+     "c": [
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Les flottants sont souvent des valeurs approchées.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels."
+     ],
+     "a": 2,
+     "e": "La phrase « Le complément à 2 consiste seulement à inverser les bits » est fausse. Il faut ensuite ajouter 1."
+    },
+    {
+     "q": "Quelle phrase sur les flottants est juste ?",
+     "c": [
+      "Un octet compte 4 bits.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "Un chiffre hexadécimal correspond à 4 bits."
+     ],
+     "a": 3,
+     "e": "Un chiffre hexadécimal correspond à 4 bits."
+    },
+    {
+     "q": "Quelle est la valeur décimale du nombre binaire <b>11011110</b>₂ ?",
+     "c": [
+      "123",
+      "221",
+      "222",
+      "223"
+     ],
+     "a": 2,
+     "e": "On additionne les puissances de 2 sous les 1 : 128 + 64 + 16 + 8 + 4 + 2 = 222."
+    },
+    {
+     "q": "Quelle phrase sur les flottants est juste ?",
+     "c": [
+      "Sur 8 bits en complément à 2, on code de −128 à 127.",
+      "Un octet compte 4 bits.",
+      "Le complément à 2 consiste seulement à inverser les bits.",
+      "0.1 + 0.2 == 0.3 vaut True en Python."
+     ],
+     "a": 0,
+     "e": "Sur 8 bits en complément à 2, on code de −128 à 127."
+    },
+    {
+     "q": "Quelle est l’écriture de <b>−77</b> en complément à 2 sur 8 bits ?",
+     "c": [
+      "10110010",
+      "11001101",
+      "01001101",
+      "10110011"
+     ],
+     "a": 3,
+     "e": "On écrit 77 = 01001101, on inverse les bits (10110010) puis on ajoute 1 : 10110011."
+    },
+    {
+     "q": "Comment s’écrit <b>01110111</b>₂ en hexadécimal ?",
+     "c": [
+      "67",
+      "78",
+      "76",
+      "77"
+     ],
+     "a": 3,
+     "e": "On regroupe les bits par 4 : 0111 0111 → 77."
+    },
+    {
+     "q": "Le mot de 8 bits <b>11001101</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "205",
+      "−51",
+      "51",
+      "−77"
+     ],
+     "a": 1,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 205 − 256 = -51."
+    },
+    {
+     "q": "Quelle phrase sur les flottants est fausse ?",
+     "c": [
+      "En complément à 2, le bit de poids fort vaut 1 pour un nombre négatif.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Les flottants sont souvent des valeurs approchées."
+     ],
+     "a": 1,
+     "e": "La phrase « 0.1 + 0.2 == 0.3 vaut True en Python » est fausse. 0,1 n’a pas d’écriture binaire exacte : le test donne False."
+    },
+    {
+     "q": "Le mot de 8 bits <b>11101100</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "20",
+      "−108",
+      "−20",
+      "236"
+     ],
+     "a": 2,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 236 − 256 = -20."
+    },
+    {
+     "q": "Le mot de 8 bits <b>10101110</b> code un entier relatif en complément à 2. Quelle est sa valeur ?",
+     "c": [
+      "−82",
+      "82",
+      "−46",
+      "174"
+     ],
+     "a": 0,
+     "e": "Le bit de poids fort vaut 1 : le nombre est négatif. 174 − 256 = -82."
+    },
+    {
+     "q": "Comment s’écrit <b>00111110</b>₂ en hexadécimal ?",
+     "c": [
+      "E3",
+      "3F",
+      "3E",
+      "2E"
+     ],
+     "a": 2,
+     "e": "On regroupe les bits par 4 : 0011 1110 → 3E."
+    },
+    {
+     "q": "Quel est le plus grand entier naturel que l’on peut écrire avec <b>5 bits</b> ?",
+     "c": [
+      "16",
+      "31",
+      "32",
+      "10"
+     ],
+     "a": 1,
+     "e": "Avec 5 bits on code 2^5 = 32 valeurs, de 0 à 31."
+    },
+    {
+     "q": "Comment s’écrit <b>104</b> en binaire ?",
+     "c": [
+      "1101000",
+      "1101001",
+      "1100111",
+      "1011"
+     ],
+     "a": 0,
+     "e": "Divisions successives par 2 : 104 = 1101000₂."
+    },
+    {
+     "q": "Quelle est la valeur décimale de <b>B2</b>₁₆ ?",
+     "c": [
+      "178",
+      "162",
+      "179",
+      "194"
+     ],
+     "a": 0,
+     "e": "B2₁₆ = 11 × 16 + 2 = 178."
+    },
+    {
+     "q": "Quelle phrase sur les flottants est fausse ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "Un chiffre hexadécimal correspond à 4 bits.",
+      "Un octet compte 4 bits.",
+      "Sur 8 bits en complément à 2, on code de −128 à 127."
+     ],
+     "a": 2,
+     "e": "La phrase « Un octet compte 4 bits » est fausse. Un octet compte 8 bits."
+    },
+    {
+     "q": "Quelle phrase sur les flottants est juste ?",
+     "c": [
+      "Sur 8 bits en complément à 2, on code de 0 à 255.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "0.1 + 0.2 == 0.3 vaut True en Python.",
+      "Il faut comparer deux flottants avec ==."
+     ],
+     "a": 1,
+     "e": "Avec n bits, on peut coder 2ⁿ entiers naturels."
+    },
+    {
+     "q": "Quelle affirmation sur les flottants est fausse ?",
+     "c": [
+      "0.1 + 0.2 == 0.3 vaut False en Python.",
+      "Un octet compte 4 bits.",
+      "Avec n bits, on peut coder 2ⁿ entiers naturels.",
+      "Sur 8 bits en complément à 2, on code de −128 à 127."
+     ],
+     "a": 1,
+     "e": "La phrase « Un octet compte 4 bits » est fausse. Un octet compte 8 bits."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "fr",
+ "subject": "informatique",
+ "grade": "premiere"
+}

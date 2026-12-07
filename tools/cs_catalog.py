@@ -16,6 +16,13 @@ SUBJ = {
                            "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
     ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "CBSE Computer Science (083) worksheets for Class 11 and Class 12 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Python programming, Boolean logic, number systems, files, stacks, computer networks, SQL and Python–MySQL connectivity."},
+    ("fr", "informatique"): {"name": "Informatique", "sort": 4,
+                             "intro": "Fiches d’informatique pour le lycée avec corrigés : SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
+}
+FR = {
+    "seconde": ("Seconde", 10, "SNT en seconde : Internet, le Web, les réseaux sociaux, les données structurées, la localisation et la cartographie, les objets connectés, la photographie numérique et la programmation en Python."),
+    "premiere": ("Première", 11, "Spécialité NSI en première : bases 2, 10 et 16, entiers relatifs et flottants, booléens et codage du texte, tableaux, p-uplets et dictionnaires, données en tables, Web, architecture, réseaux, fonctions et tests, tris, dichotomie, gloutons et k plus proches voisins."),
+    "terminale": ("Terminale", 12, "Spécialité NSI en terminale : programmation objet, piles et files, récursivité, arbres et graphes, bases de données et SQL, processus, routage, chiffrement, diviser pour régner, programmation dynamique et calculabilité."),
 }
 IN = {
     11: "CBSE Class 11 Computer Science: computer organisation, Boolean logic, number systems, encoding schemes, software, Python fundamentals, flow of control, strings, lists, tuples and dictionaries, Python modules, cyber safety, intellectual property and the IT Act.",
@@ -78,6 +85,10 @@ def main():
         if os.path.isdir(os.path.join(base, "us", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("us", "computer-science", slug)]
             c["grades"].append({"country": "us", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in FR.items():
+        if os.path.isdir(os.path.join(base, "fr", "informatique", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("fr", "informatique", slug)]
+            c["grades"].append({"country": "fr", "subject": "informatique", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in IN.items():
         slug = "class-%d" % n
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
@@ -90,7 +101,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique")), "computing grades")
 
 
 if __name__ == "__main__":
