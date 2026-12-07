@@ -326,6 +326,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $lr['typicalAgeRange'] = '5-6';   // Australia: first year of school
     // the same year has a different name in each state
     $lr['educationalLevel'] = array('Foundation', 'Prep', 'Kindergarten', 'Pre-primary', 'Reception', 'Transition');
+} elseif ($country['code'] === 'us' && isset(array('intro-to-computer-science' => 1, 'ap-computer-science-principles' => 1, 'ap-computer-science-a' => 1)[$grade['slug']])) {
+    $lr['typicalAgeRange'] = array('intro-to-computer-science' => '14-16', 'ap-computer-science-principles' => '15-18', 'ap-computer-science-a' => '16-18')[$grade['slug']];
+    $lr['educationalLevel'] = array($grade['name'], 'High school');
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'uk') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 4) . '-' . ((int)$gm[1] + 5);   // England: Year 4 = age 8-9
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'au') {

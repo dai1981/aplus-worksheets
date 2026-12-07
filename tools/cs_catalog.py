@@ -1,0 +1,71 @@
+# -*- coding: utf-8 -*-
+"""catalog.json: computing subjects (UK Computing, US Computer Science) and the grades that exist in content/. Same result every run.
+  python3 cs_catalog.py"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = os.path.join(HERE, "..", "content", "catalog.json")
+
+SUBJ = {
+    ("uk", "computing"): {"name": "Computing", "sort": 3,
+                          "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
+    ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
+                                 "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+}
+UK = {
+    1: "Year 1 computing: following instructions in order, moving a floor robot with arrows, naming the parts of a computer, technology around us and staying safe online.",
+    2: "Year 2 computing: algorithms in everyday life, programming a robot, finding and fixing bugs, using a computer, technology around us, sorting data with yes/no questions and being safe and kind online.",
+    3: "Year 3 computing: sequences of forward and turn instructions, repeat loops, debugging, inputs, outputs and storage, branching databases and strong passwords.",
+    4: "Year 4 computing: loops inside loops, if … then … else, the internet and the World Wide Web, searching the web, data in tables and spreadsheets, and being responsible online.",
+    5: "Year 5 computing: variables, conditions, flowcharts, spreadsheet formulas, how search engines work, networks and packets, and your digital footprint.",
+    6: "Year 6 computing: variables and loops, selection, binary numbers, how the internet works, HTML web pages, databases, inside a computer, and online safety and wellbeing.",
+    7: "Year 7 computing: computational thinking, algorithms and flowcharts, Python sequence, variables and selection, binary numbers, hardware and software, spreadsheets, networks and online safety.",
+    8: "Year 8 computing: Python loops and lists, searching and sorting algorithms, binary addition and hexadecimal, images, sound and text, Boolean logic and logic gates, HTML and cyber security.",
+    9: "Year 9 computing: Python functions and strings, data representation, the CPU and memory, networks and protocols, databases and SQL, encryption and the legal and ethical side of computing.",
+    10: "Year 10 GCSE Computer Science: systems architecture, memory and storage, binary, hexadecimal and binary arithmetic, characters, images and sound, compression, networks, protocols, network security, system software and ethical and legal issues.",
+    11: "Year 11 GCSE Computer Science: computational thinking, searching and sorting algorithms, flowcharts and trace tables, programming fundamentals, data types and strings, arrays and files, SQL, subprograms, robust programs and testing, Boolean logic and languages and IDEs.",
+    12: "Year 12 A level Computer Science: number systems and two's complement, floating point, Boolean algebra, data structures, programming paradigms and OOP, the processor and assembly language, operating systems, networks and databases.",
+    13: "Year 13 A level Computer Science: Big O, advanced searching and sorting, trees and graphs, graph algorithms, hash tables and linked lists, regular expressions and finite state machines, computability and functional programming.",
+}
+US = {
+    "kindergarten": ("Kindergarten", 0, "Kindergarten computer science: steps in order, moving a robot with arrows, parts of a computer and staying safe online."),
+    "grade-1": ("Grade 1", 1, "Grade 1 computer science: algorithms in everyday life, programming a robot, finding bugs, using devices and being safe and kind online."),
+    "grade-2": ("Grade 2", 2, "Grade 2 computer science: sequences and loops with robots, debugging, sorting data, technology around us and online safety."),
+    "grade-3": ("Grade 3", 3, "Grade 3 computer science: sequences, loops, debugging, inputs and outputs, branching data and strong passwords."),
+    "grade-4": ("Grade 4", 4, "Grade 4 computer science: nested loops, conditionals, the internet and the web, searching online, data tables and responsible use."),
+    "grade-5": ("Grade 5", 5, "Grade 5 computer science: variables, conditions, flowcharts, spreadsheets, search engines, networks and packets, and digital footprints."),
+    "grade-6": ("Grade 6", 6, "Grade 6 computer science: variables, loops and conditionals in Python, binary numbers, how the internet works, HTML, data and online safety."),
+    "grade-7": ("Grade 7", 7, "Grade 7 computer science: algorithms and flowcharts, Python lists and loops, searching and sorting, binary and hexadecimal, hardware, networks and cybersecurity."),
+    "grade-8": ("Grade 8", 8, "Grade 8 computer science: functions and strings, data representation, Boolean logic, the CPU and memory, protocols, databases and the impacts of computing."),
+    "intro-to-computer-science": ("Intro to Computer Science", 9, "High school Intro to Computer Science (CSTA level 3A): algorithms, Python programming, data representation, computing systems, networks, cybersecurity and impacts of computing."),
+    "ap-computer-science-principles": ("AP Computer Science Principles", 10, "AP Computer Science Principles practice in the exam's pseudocode: creative development, data, algorithms and programming, computer systems and networks, and the impact of computing."),
+    "ap-computer-science-a": ("AP Computer Science A", 11, "AP Computer Science A practice in Java: primitive types, objects and String methods, Boolean expressions and if statements, iteration, classes, arrays, ArrayList, 2D arrays, inheritance and recursion."),
+}
+
+
+def main():
+    c = json.load(open(P, encoding="utf-8"))
+    for (cc, slug), s in SUBJ.items():
+        if not os.path.isdir(os.path.join(HERE, "..", "content", cc, slug)):
+            continue
+        row = {"country": cc, "slug": slug, "name": s["name"], "intro": s["intro"], "sort": s["sort"]}
+        c["subjects"] = [x for x in c["subjects"] if not (x["country"] == cc and x["slug"] == slug)] + [row]
+    have = {(g["country"], g["subject"], g["slug"]) for g in c["grades"]}
+    base = os.path.join(HERE, "..", "content")
+    for n, intro in UK.items():
+        slug = "year-%d" % n
+        if os.path.isdir(os.path.join(base, "uk", "computing", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("uk", "computing", slug)]
+            c["grades"].append({"country": "uk", "subject": "computing", "slug": slug, "name": "Year %d" % n, "intro": intro, "sort": n})
+    for slug, (name, sort, intro) in US.items():
+        if os.path.isdir(os.path.join(base, "us", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("us", "computer-science", slug)]
+            c["grades"].append({"country": "us", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    with open(P, "w", encoding="utf-8") as f:
+        f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science")), "computing grades")
+
+
+if __name__ == "__main__":
+    main()

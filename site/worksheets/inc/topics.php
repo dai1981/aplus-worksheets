@@ -1507,6 +1507,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();
     if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
+    if ($subject === 'computing' || $subject === 'computer-science') return topic_defs_computing();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1849,4 +1850,22 @@ function topic_range($units) {
 /* lower case for use inside a sentence, keeping "2D", "3D" */
 function topic_lc($name) {
     return preg_replace_callback('/\b[A-Za-z]+\b/', function ($m) { return strtolower($m[0]); }, $name);
+}
+
+/* Computing (UK) and Computer Science (US): one set of topics, matched on the unit slug */
+function topic_defs_computing() {
+    return array(
+        'algorithms-and-programming' => array('name' => 'Algorithms and programming', 'in' => '/(algorithm|instruction|robot|sequence|repetition|loop|debug|bug|selection|conditional|variable|flowchart|python|programming|subprogram|function|string|array|iteration|computational|trace|recursion|object|class|java|procedure|robust|testing|abstraction|decomposition|searching-and-sorting|sorting-algorithm|searching-algorithm|big-o|graph-algorithm|data-structure|stack|queue|linked-list|hash|tree|paradigm)/', 'out' => '/(search-engine|searching-the-web|database|sql|network|internet)/',
+            'blurb' => 'Algorithms as steps in order, robots and block code, loops, selection and variables, flowcharts, Python and pseudocode, searching and sorting, subprograms, testing and, at A level, data structures and Big O.'),
+        'data-representation' => array('name' => 'Binary and data representation', 'in' => '/(binary|hexadecimal|data-representation|characters|images-and-sound|compression|number-system|floating|units-and|twos-complement)/', 'out' => '/^$/',
+            'blurb' => 'Bits and bytes, binary and denary, hexadecimal, binary addition, overflow and shifts, characters and ASCII, images, sound, compression and, at A level, two’s complement and floating point.'),
+        'computer-systems' => array('name' => 'Computer systems', 'in' => '/(parts-of-a-computer|using-a-computer|inputs|inside-a-computer|hardware|cpu|memory|storage|systems-architecture|processor|assembly|operating-system|system-software|logic|boolean|languages-and-ides|turing|finite-state|regular-expression)/', 'out' => '/(network|safe)/',
+            'blurb' => 'Input, output and storage, the CPU and the fetch–execute cycle, memory, operating systems, Boolean logic and logic gates, programming languages and translators, and the theory of computation.'),
+        'networks-and-the-internet' => array('name' => 'Networks and the internet', 'in' => '/(network|internet|the-web|searching-the-web|search-engine|packet|protocol|html|web-pages)/', 'out' => '/(security|safe)/',
+            'blurb' => 'The internet and the World Wide Web, searching well, packets, IP addresses, routers and DNS, HTML, network topologies and protocols such as TCP/IP.'),
+        'data-and-databases' => array('name' => 'Data, spreadsheets and databases', 'in' => '/(database|sql|spreadsheet|data-in-tables|sorting-and-grouping|branching|records|big-data|normalisation|normalization)/', 'out' => '/^$/',
+            'blurb' => 'Sorting with yes/no questions, branching databases, spreadsheets and formulas, records and fields, searching a database and SQL.'),
+        'safety-and-impacts' => array('name' => 'Online safety and impacts of computing', 'in' => '/(safe|safety|responsible|footprint|wellbeing|security|cyber|encryption|ethic|legal|impact|technology-around)/', 'out' => '/^$/',
+            'blurb' => 'Keeping personal information private, strong passwords, being kind online, reliable information, cyber security threats and protection, encryption and the legal, ethical and environmental impacts of computing.'),
+    );
 }
