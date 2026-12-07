@@ -3021,6 +3021,11 @@ ZA / Computer Applications Technology（CAPS CAT Grades 10–12。IT（Delphi）
 fix：コード・表の外の 1,024 → 1 024、$ → R（$B$2 の $ は変えない）、CEOP → SAPS・Childline 116、AVR → UPS。domain は CAPS の 6 分野（Systems／Network／Internet Technologies、Information Management、Social Implications、Solution Development）、standard_code は「CAPS CAT Grade 10 · Solution Development」。topic_defs_computing に emerging-technologies・information-management・e-commerce を足した
 ZA / Computer Applications Technology は Grade 10〜12（23 単元）まで完了
 
+NG / Digital Technologies（NERDC の改訂カリキュラム（2025 年度から）：Digital Technologies は JSS 1–3 の教科で、SSS では 5 つの必修科目の 1 つ）— country `ng`、subject `computer-science`（name「Digital Technologies」、sort 4）、grade `jss-1`〜`jss-3`・`sss-1`〜`sss-3`。イギリス英語、students、₦。
+生成：`python3 tools/ng_cs.py jss-2 [slug|番号]`（seed は 400000 + 1000 × n + sort、n は jss-N が 6 + N、sss-N が 9 + N）。JSS は KS3 の単元（JSS N = Year 6 + N、Python。UK の法律の ethical-legal-and-environmental-issues は使わず、JSS 3 に emerging-technologies（AI））、SSS は GCSE の単元（us_cs_hs.OVR）・SG の表計算（名前とお金は sg_cs_gen.NAMES・money を ₦ に）・ZA の自前の単元（za_cs.S を ng_cs_gen にして使う。表は ng_cs_gen.L で learners・cellphone・EFT・isiZulu などを直す）と自前の nigerian-ict-law-and-ethics（Nigeria Data Protection Act 2023・NDPC、Cybercrimes Act 2015、Copyright Act 2022、NITDA・NCC・EFCC・NIMC、Evidence Act 2011。USSD・BVN の e-commerce）。
+domain は Computer Systems／Data and Information／Algorithms and Programming／Networks and the Internet／Digital Applications／Digital Safety, Ethics and Law／Emerging Technologies、standard_code は「NERDC Digital Technologies SSS 2 · Algorithms and Programming」、standard_url は nerdc.gov.ng。leak で UK・SG・PH・ZA の語を止める
+NG / Digital Technologies は JSS 1〜SSS 3（54 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

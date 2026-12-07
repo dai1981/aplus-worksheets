@@ -1,0 +1,1157 @@
+{
+ "slug": "spreadsheet-lookups-and-what-if-analysis",
+ "title": "Lookups, cell references and what-if analysis",
+ "seo_title": "SSS 2 Digital Technologies: Lookups, cell references and what-if analysis Worksheets (NERDC)",
+ "short_title": "Lookups and references",
+ "domain": "Digital Applications",
+ "standard_code": "NERDC Digital Technologies SSS 2 · Digital Applications",
+ "standard_url": "https://nerdc.gov.ng/",
+ "standard_text": "Use lookup functions, absolute and relative cell references and what-if analysis in spreadsheets. (summary of the NERDC Digital Technologies curriculum, Senior Secondary School)",
+ "meta_desc": "Free SSS 2 Digital Technologies worksheets on lookups and references: VLOOKUP and HLOOKUP, relative and absolute cell references, conditional formatting and goal seek for what-if analysis. 100 practice questions with answers and a printable worksheet (NERDC curriculum).",
+ "key_big": "$ fixes a reference when it is copied",
+ "key_sub": "B2 changes when a formula is copied but $B$2 does not. VLOOKUP searches down the first column and HLOOKUP across the first row.",
+ "body_html": "<h2>How to think about it</h2><p><b>VLOOKUP</b>(value, range, column, FALSE) searches <b>down</b> the first column of the range for an exact match and returns the value in the given column of the same row. <b>HLOOKUP</b> searches <b>across</b> the first row and returns the value in the given row. When a formula is copied, a <b>relative</b> reference such as B2 changes, but an <b>absolute</b> reference such as $B$2 stays the same; B$2 fixes only the row. <b>Goal seek</b> changes one input until a formula gives the result you want, which is a kind of <b>what-if analysis</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>C2 contains =B2*$E$1 and is copied to C4. What is in C4?</p><p class='sn-ex-s'>B2 is relative, so it becomes B4.</p><p class='sn-ex-s'>$E$1 is absolute, so it stays.</p><p class='sn-ex-a'>Answer: =B4*$E$1</p></div><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>A table has codes in column A and prices in column C. Which formula finds the price of code B07 in A2:C6?</p><p class='sn-ex-s'>VLOOKUP searches column A.</p><p class='sn-ex-s'>The price is the 3rd column of the range.</p><p class='sn-ex-a'>Answer: =VLOOKUP(\"B07\", A2:C6, 3, FALSE)</p></div><h2>Common mistakes</h2><ul><li>Forgetting the $ signs, so a tax rate cell moves when the formula is copied.</li><li>Counting the column number from column A of the sheet instead of the first column of the range.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use FALSE in VLOOKUP?",
+   "a": "FALSE asks for an exact match, so a code that is not in the table gives an error instead of a wrong price."
+  },
+  {
+   "q": "When is goal seek useful?",
+   "a": "When you know the result you want, for example the selling price needed to make $500 profit, and want the spreadsheet to find the input."
+  }
+ ],
+ "sets": [
+  {
+   "title": "VLOOKUP",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>notebook</td><td>₦3,900</td></tr><tr><th>3</th><td>B07</td><td>stapler</td><td>₦800</td></tr><tr><th>4</th><td>C05</td><td>ruler</td><td>₦13,800</td></tr><tr><th>5</th><td>D10</td><td>file</td><td>₦7,300</td></tr><tr><th>6</th><td>D12</td><td>pen</td><td>₦11,400</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "D12",
+      "pen",
+      "₦11,400",
+      "notebook"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 2 of the range: pen."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>ruler</td><td>₦1,200</td></tr><tr><th>3</th><td>B07</td><td>highlighter</td><td>₦3,400</td></tr><tr><th>4</th><td>B11</td><td>marker</td><td>₦11,100</td></tr><tr><th>5</th><td>C03</td><td>eraser</td><td>₦3,900</td></tr><tr><th>6</th><td>C05</td><td>notebook</td><td>₦13,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"B07\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "B07",
+      "₦3,400",
+      "marker",
+      "highlighter"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for B07 (row 3), then returns the value in column 2 of the range: highlighter."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>file</td><td>₦1,700</td></tr><tr><th>3</th><td>B07</td><td>stapler</td><td>₦1,100</td></tr><tr><th>4</th><td>C03</td><td>eraser</td><td>₦4,200</td></tr><tr><th>5</th><td>D10</td><td>notebook</td><td>₦11,100</td></tr><tr><th>6</th><td>D12</td><td>highlighter</td><td>₦1,000</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A02\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦1,000",
+      "file",
+      "₦1,700",
+      "₦1,100"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for A02 (row 2), then returns the value in column 3 of the range: ₦1,700."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>marker</td><td>₦1,700</td></tr><tr><th>3</th><td>B07</td><td>glue</td><td>₦6,100</td></tr><tr><th>4</th><td>B11</td><td>highlighter</td><td>₦8,500</td></tr><tr><th>5</th><td>C05</td><td>notebook</td><td>₦11,600</td></tr><tr><th>6</th><td>D10</td><td>file</td><td>₦9,100</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"B07\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "highlighter",
+      "glue",
+      "B07",
+      "₦6,100"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for B07 (row 3), then returns the value in column 2 of the range: glue."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>highlighter</td><td>₦14,200</td></tr><tr><th>3</th><td>B11</td><td>stapler</td><td>₦14,100</td></tr><tr><th>4</th><td>C03</td><td>marker</td><td>₦3,800</td></tr><tr><th>5</th><td>C05</td><td>eraser</td><td>₦13,800</td></tr><tr><th>6</th><td>D10</td><td>glue</td><td>₦1,600</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D10\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "₦1,600",
+      "glue",
+      "highlighter",
+      "D10"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for D10 (row 6), then returns the value in column 2 of the range: glue."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>highlighter</td><td>₦3,500</td></tr><tr><th>3</th><td>B07</td><td>marker</td><td>₦10,100</td></tr><tr><th>4</th><td>C03</td><td>pen</td><td>₦7,500</td></tr><tr><th>5</th><td>C05</td><td>file</td><td>₦7,400</td></tr><tr><th>6</th><td>D10</td><td>stapler</td><td>₦7,500</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C03\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "₦7,500",
+      "C03",
+      "file",
+      "pen"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for C03 (row 4), then returns the value in column 2 of the range: pen."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>calculator</td><td>₦4,800</td></tr><tr><th>3</th><td>B11</td><td>glue</td><td>₦1,300</td></tr><tr><th>4</th><td>C03</td><td>eraser</td><td>₦3,200</td></tr><tr><th>5</th><td>D10</td><td>pen</td><td>₦4,500</td></tr><tr><th>6</th><td>D12</td><td>marker</td><td>₦5,100</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D10\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦5,100",
+      "₦3,200",
+      "pen",
+      "₦4,500"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for D10 (row 5), then returns the value in column 3 of the range: ₦4,500."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>pen</td><td>₦2,200</td></tr><tr><th>3</th><td>B07</td><td>marker</td><td>₦3,200</td></tr><tr><th>4</th><td>C03</td><td>file</td><td>₦14,800</td></tr><tr><th>5</th><td>C05</td><td>highlighter</td><td>₦13,700</td></tr><tr><th>6</th><td>D10</td><td>notebook</td><td>₦9,900</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C05\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "₦13,700",
+      "notebook",
+      "C05",
+      "highlighter"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for C05 (row 5), then returns the value in column 2 of the range: highlighter."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>B11</td><td>marker</td><td>₦6,100</td></tr><tr><th>3</th><td>C03</td><td>ruler</td><td>₦1,400</td></tr><tr><th>4</th><td>C05</td><td>pen</td><td>₦11,300</td></tr><tr><th>5</th><td>D10</td><td>file</td><td>₦9,000</td></tr><tr><th>6</th><td>D12</td><td>calculator</td><td>₦8,400</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C05\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦11,300",
+      "pen",
+      "₦1,400",
+      "₦9,000"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for C05 (row 4), then returns the value in column 3 of the range: ₦11,300."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>marker</td><td>₦13,800</td></tr><tr><th>3</th><td>B07</td><td>eraser</td><td>₦14,100</td></tr><tr><th>4</th><td>B11</td><td>ruler</td><td>₦3,500</td></tr><tr><th>5</th><td>C03</td><td>highlighter</td><td>₦4,500</td></tr><tr><th>6</th><td>D10</td><td>glue</td><td>₦7,900</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A02\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦13,800",
+      "marker",
+      "₦7,900",
+      "₦14,100"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for A02 (row 2), then returns the value in column 3 of the range: ₦13,800."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>eraser</td><td>₦5,000</td></tr><tr><th>3</th><td>B11</td><td>highlighter</td><td>₦5,500</td></tr><tr><th>4</th><td>C03</td><td>calculator</td><td>₦9,300</td></tr><tr><th>5</th><td>D10</td><td>file</td><td>₦2,500</td></tr><tr><th>6</th><td>D12</td><td>stapler</td><td>₦1,000</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "stapler",
+      "₦1,000",
+      "D12",
+      "eraser"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 2 of the range: stapler."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>B07</td><td>calculator</td><td>₦4,300</td></tr><tr><th>3</th><td>B11</td><td>stapler</td><td>₦11,100</td></tr><tr><th>4</th><td>C03</td><td>glue</td><td>₦5,900</td></tr><tr><th>5</th><td>D10</td><td>eraser</td><td>₦6,400</td></tr><tr><th>6</th><td>D12</td><td>file</td><td>₦10,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "calculator",
+      "₦10,200",
+      "file",
+      "D12"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 2 of the range: file."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>calculator</td><td>₦6,000</td></tr><tr><th>3</th><td>A02</td><td>eraser</td><td>₦9,300</td></tr><tr><th>4</th><td>B07</td><td>file</td><td>₦9,800</td></tr><tr><th>5</th><td>B11</td><td>pen</td><td>₦5,100</td></tr><tr><th>6</th><td>C03</td><td>highlighter</td><td>₦3,400</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C03\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "₦3,400",
+      "calculator",
+      "highlighter",
+      "C03"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for C03 (row 6), then returns the value in column 2 of the range: highlighter."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>B11</td><td>file</td><td>₦9,800</td></tr><tr><th>3</th><td>C03</td><td>glue</td><td>₦13,800</td></tr><tr><th>4</th><td>C05</td><td>pen</td><td>₦11,000</td></tr><tr><th>5</th><td>D10</td><td>calculator</td><td>₦6,900</td></tr><tr><th>6</th><td>D12</td><td>eraser</td><td>₦13,700</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "file",
+      "D12",
+      "₦13,700",
+      "eraser"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 2 of the range: eraser."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>glue</td><td>₦5,700</td></tr><tr><th>3</th><td>B07</td><td>marker</td><td>₦6,000</td></tr><tr><th>4</th><td>C05</td><td>pen</td><td>₦3,000</td></tr><tr><th>5</th><td>D10</td><td>notebook</td><td>₦8,600</td></tr><tr><th>6</th><td>D12</td><td>stapler</td><td>₦8,600</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"B07\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "pen",
+      "B07",
+      "marker",
+      "₦6,000"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for B07 (row 3), then returns the value in column 2 of the range: marker."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>glue</td><td>₦9,900</td></tr><tr><th>3</th><td>A02</td><td>stapler</td><td>₦12,700</td></tr><tr><th>4</th><td>B11</td><td>eraser</td><td>₦11,800</td></tr><tr><th>5</th><td>C03</td><td>notebook</td><td>₦7,700</td></tr><tr><th>6</th><td>D10</td><td>calculator</td><td>₦7,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A01\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦12,700",
+      "₦9,900",
+      "₦7,200",
+      "glue"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for A01 (row 2), then returns the value in column 3 of the range: ₦9,900."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>calculator</td><td>₦13,800</td></tr><tr><th>3</th><td>B07</td><td>notebook</td><td>₦6,000</td></tr><tr><th>4</th><td>B11</td><td>eraser</td><td>₦3,300</td></tr><tr><th>5</th><td>C05</td><td>file</td><td>₦11,700</td></tr><tr><th>6</th><td>D12</td><td>glue</td><td>₦7,000</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦11,700",
+      "₦7,000",
+      "₦13,800",
+      "glue"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 3 of the range: ₦7,000."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>notebook</td><td>₦1,600</td></tr><tr><th>3</th><td>B07</td><td>ruler</td><td>₦9,000</td></tr><tr><th>4</th><td>B11</td><td>glue</td><td>₦14,500</td></tr><tr><th>5</th><td>C05</td><td>marker</td><td>₦6,100</td></tr><tr><th>6</th><td>D12</td><td>highlighter</td><td>₦1,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A01\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "notebook",
+      "A01",
+      "₦1,600",
+      "ruler"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for A01 (row 2), then returns the value in column 2 of the range: notebook."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>pen</td><td>₦3,100</td></tr><tr><th>3</th><td>B11</td><td>calculator</td><td>₦10,700</td></tr><tr><th>4</th><td>C05</td><td>glue</td><td>₦10,700</td></tr><tr><th>5</th><td>D10</td><td>eraser</td><td>₦9,400</td></tr><tr><th>6</th><td>D12</td><td>ruler</td><td>₦11,700</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D10\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦9,400",
+      "₦10,700",
+      "eraser",
+      "₦11,700"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for D10 (row 5), then returns the value in column 3 of the range: ₦9,400."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>eraser</td><td>₦11,700</td></tr><tr><th>3</th><td>A02</td><td>calculator</td><td>₦10,600</td></tr><tr><th>4</th><td>C03</td><td>stapler</td><td>₦3,800</td></tr><tr><th>5</th><td>D10</td><td>highlighter</td><td>₦1,100</td></tr><tr><th>6</th><td>D12</td><td>notebook</td><td>₦1,700</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A01\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "eraser",
+      "₦10,600",
+      "₦11,700",
+      "₦1,700"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for A01 (row 2), then returns the value in column 3 of the range: ₦11,700."
+    }
+   ]
+  },
+  {
+   "title": "HLOOKUP",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>32</td><td>30</td><td>28</td><td>26</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>38</td><td>10</td><td>1</td><td>39</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Mon\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "38",
+      "10",
+      "39",
+      "32"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Mon, then goes down to row 3 of the range: 38."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>30</td><td>33</td><td>26</td><td>30</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>1</td><td>25</td><td>22</td><td>1</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Thu\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "33",
+      "26",
+      "22",
+      "30"
+     ],
+     "a": 1,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Thu, then goes down to row 2 of the range: 26."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>30</td><td>30</td><td>30</td><td>34</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>20</td><td>24</td><td>26</td><td>3</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "20",
+      "24",
+      "30",
+      "26"
+     ],
+     "a": 1,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 3 of the range: 24."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>27</td><td>29</td><td>31</td><td>31</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>5</td><td>11</td><td>39</td><td>37</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "29",
+      "31",
+      "27",
+      "11"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 2 of the range: 29."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>31</td><td>26</td><td>26</td><td>32</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>7</td><td>2</td><td>1</td><td>17</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "1",
+      "32",
+      "4",
+      "26"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 2 of the range: 26."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>27</td><td>31</td><td>34</td><td>32</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>10</td><td>3</td><td>27</td><td>30</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "31",
+      "3",
+      "10",
+      "27"
+     ],
+     "a": 1,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 3 of the range: 3."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>29</td><td>29</td><td>32</td><td>31</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>7</td><td>4</td><td>30</td><td>37</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "29",
+      "31",
+      "32",
+      "30"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 2 of the range: 32."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>29</td><td>26</td><td>32</td><td>29</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>22</td><td>3</td><td>18</td><td>9</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "2",
+      "22",
+      "26",
+      "29"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 2 of the range: 29."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>28</td><td>26</td><td>32</td><td>28</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>23</td><td>33</td><td>7</td><td>21</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "7",
+      "33",
+      "26",
+      "23"
+     ],
+     "a": 1,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 3 of the range: 33."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>26</td><td>28</td><td>30</td><td>34</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>27</td><td>5</td><td>13</td><td>16</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Thu\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "30",
+      "5",
+      "16",
+      "13"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Thu, then goes down to row 3 of the range: 13."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>26</td><td>29</td><td>30</td><td>30</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>37</td><td>19</td><td>13</td><td>18</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Thu\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "19",
+      "18",
+      "30",
+      "13"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Thu, then goes down to row 3 of the range: 13."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>28</td><td>30</td><td>32</td><td>26</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>2</td><td>40</td><td>28</td><td>27</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "30",
+      "26",
+      "32",
+      "28"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 2 of the range: 32."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>28</td><td>32</td><td>31</td><td>34</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>21</td><td>4</td><td>34</td><td>15</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Fri\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "34",
+      "28",
+      "15",
+      "31"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Fri, then goes down to row 2 of the range: 34."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>27</td><td>26</td><td>26</td><td>32</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>35</td><td>33</td><td>18</td><td>29</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Thu\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "33",
+      "29",
+      "26",
+      "18"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Thu, then goes down to row 3 of the range: 18."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>26</td><td>31</td><td>33</td><td>33</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>25</td><td>39</td><td>30</td><td>35</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Mon\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "25",
+      "35",
+      "26",
+      "39"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Mon, then goes down to row 3 of the range: 25."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>33</td><td>29</td><td>31</td><td>28</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>27</td><td>21</td><td>39</td><td>40</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Fri\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "40",
+      "28",
+      "31",
+      "33"
+     ],
+     "a": 1,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Fri, then goes down to row 2 of the range: 28."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>32</td><td>26</td><td>28</td><td>26</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>27</td><td>25</td><td>17</td><td>33</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "26",
+      "17",
+      "25",
+      "27"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 3 of the range: 25."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>32</td><td>26</td><td>32</td><td>27</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>19</td><td>14</td><td>10</td><td>15</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Fri\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "32",
+      "15",
+      "27",
+      "5"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Fri, then goes down to row 2 of the range: 27."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>30</td><td>28</td><td>34</td><td>30</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>20</td><td>18</td><td>3</td><td>13</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Mon\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "30",
+      "20",
+      "28",
+      "2"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Mon, then goes down to row 2 of the range: 30."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>31</td><td>29</td><td>31</td><td>29</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>17</td><td>28</td><td>12</td><td>21</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Thu\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "12",
+      "29",
+      "31",
+      "4"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Thu, then goes down to row 2 of the range: 31."
+    }
+   ]
+  },
+  {
+   "title": "Copying formulas",
+   "items": [
+    {
+     "q": "Cell C2 contains <b>=B2+E2</b>. It is copied down to cell C3. What formula is in C3?",
+     "c": [
+      "=B3+E3",
+      "=B3+E2",
+      "=B2+E2",
+      "=B3+$E$2"
+     ],
+     "a": 0,
+     "e": "Both references are relative, so both move down 1 rows: B3+E3."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2/E2</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B2/E2",
+      "=B5/$E$2",
+      "=B5/E5",
+      "=B5/E2"
+     ],
+     "a": 2,
+     "e": "Both references are relative, so both move down 3 rows: B5/E5."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2+E$1</b>. It is copied down to cell C4. What formula is in C4?",
+     "c": [
+      "=B2+E$1",
+      "=B4+E$3",
+      "=B4+E3",
+      "=B4+E$1"
+     ],
+     "a": 3,
+     "e": "In E$1 the $ fixes the row, so copying down keeps row 1; B2 changes to B4."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4/G2</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7/G5",
+      "=B7/$G$2",
+      "=B4/G2",
+      "=B7/G2"
+     ],
+     "a": 0,
+     "e": "Both references are relative, so both move down 3 rows: B7/G5."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3*F1</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B8*F6",
+      "=B8*$F$1",
+      "=B3*F1",
+      "=B8*F1"
+     ],
+     "a": 0,
+     "e": "Both references are relative, so both move down 5 rows: B8*F6."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3/E$2</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B8/E7",
+      "=B8/E$2",
+      "=B3/E$2",
+      "=B8/E$7"
+     ],
+     "a": 1,
+     "e": "In E$2 the $ fixes the row, so copying down keeps row 2; B3 changes to B8."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3+F2</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7+$F$2",
+      "=B7+F6",
+      "=B3+F2",
+      "=B7+F2"
+     ],
+     "a": 1,
+     "e": "Both references are relative, so both move down 4 rows: B7+F6."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4+$E$1</b>. It is copied down to cell C6. What formula is in C6?",
+     "c": [
+      "=B4+$E$1",
+      "=B6+$E$1",
+      "=B6+$E$3",
+      "=B6+E3"
+     ],
+     "a": 1,
+     "e": "B4 is relative, so it changes to B6; $E$1 is absolute, so it stays the same."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2+F$2</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7+F7",
+      "=B7+F$7",
+      "=B7+F$2",
+      "=B2+F$2"
+     ],
+     "a": 2,
+     "e": "In F$2 the $ fixes the row, so copying down keeps row 2; B2 changes to B7."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4*E$2</b>. It is copied down to cell C9. What formula is in C9?",
+     "c": [
+      "=B4*E$2",
+      "=B9*E$2",
+      "=B9*E$7",
+      "=B9*E7"
+     ],
+     "a": 1,
+     "e": "In E$2 the $ fixes the row, so copying down keeps row 2; B4 changes to B9."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4+$F$1</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B8+F5",
+      "=B8+$F$5",
+      "=B4+$F$1",
+      "=B8+$F$1"
+     ],
+     "a": 3,
+     "e": "B4 is relative, so it changes to B8; $F$1 is absolute, so it stays the same."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2/$E$2</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7/$E$7",
+      "=B7/E7",
+      "=B2/$E$2",
+      "=B7/$E$2"
+     ],
+     "a": 3,
+     "e": "B2 is relative, so it changes to B7; $E$2 is absolute, so it stays the same."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4*G2</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B4*G2",
+      "=B5*G3",
+      "=B5*$G$2",
+      "=B5*G2"
+     ],
+     "a": 1,
+     "e": "Both references are relative, so both move down 1 rows: B5*G3."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3/$F$1</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B5/$F$1",
+      "=B5/$F$3",
+      "=B3/$F$1",
+      "=B5/F3"
+     ],
+     "a": 0,
+     "e": "B3 is relative, so it changes to B5; $F$1 is absolute, so it stays the same."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3+F2</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B8+$F$2",
+      "=B3+F2",
+      "=B8+F7",
+      "=B8+F2"
+     ],
+     "a": 2,
+     "e": "Both references are relative, so both move down 5 rows: B8+F7."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4+E1</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B4+E1",
+      "=B8+E1",
+      "=B8+$E$1",
+      "=B8+E5"
+     ],
+     "a": 3,
+     "e": "Both references are relative, so both move down 4 rows: B8+E5."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4/F$1</b>. It is copied down to cell C8. What formula is in C8?",
+     "c": [
+      "=B4/F$1",
+      "=B8/F5",
+      "=B8/F$5",
+      "=B8/F$1"
+     ],
+     "a": 3,
+     "e": "In F$1 the $ fixes the row, so copying down keeps row 1; B4 changes to B8."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2*F$2</b>. It is copied down to cell C4. What formula is in C4?",
+     "c": [
+      "=B4*F$4",
+      "=B4*F4",
+      "=B4*F$2",
+      "=B2*F$2"
+     ],
+     "a": 2,
+     "e": "In F$2 the $ fixes the row, so copying down keeps row 2; B2 changes to B4."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4*E$2</b>. It is copied down to cell C6. What formula is in C6?",
+     "c": [
+      "=B6*E$2",
+      "=B6*E$4",
+      "=B4*E$2",
+      "=B6*E4"
+     ],
+     "a": 0,
+     "e": "In E$2 the $ fixes the row, so copying down keeps row 2; B4 changes to B6."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3+G1</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B5+G1",
+      "=B3+G1",
+      "=B5+G3",
+      "=B5+$G$1"
+     ],
+     "a": 2,
+     "e": "Both references are relative, so both move down 2 rows: B5+G3."
+    }
+   ]
+  },
+  {
+   "title": "Spreadsheet features",
+   "items": [
+    {
+     "q": "What does what-if analysis do?",
+     "c": [
+      "looks down the first column of a table and returns a value from the same row",
+      "changing input values to see how the results of formulas change",
+      "changes the colour or style of cells that meet a condition",
+      "counts the cells in a range that meet a condition"
+     ],
+     "a": 1,
+     "e": "What-if analysis: changing input values to see how the results of formulas change."
+    },
+    {
+     "q": "Which feature shows one value if a condition is true and another if it is false?",
+     "c": [
+      "what-if analysis",
+      "a cell reference such as $B$4",
+      "IF",
+      "HLOOKUP"
+     ],
+     "a": 2,
+     "e": "IF: shows one value if a condition is true and another if it is false."
+    },
+    {
+     "q": "Which sentence about spreadsheet features is correct?",
+     "c": [
+      "$B$4 does not change when the formula is copied.",
+      "HLOOKUP searches down the first column.",
+      "Goal seek changes the formula until the input is right.",
+      "B4 stays the same when the formula is copied down."
+     ],
+     "a": 0,
+     "e": "$B$4 does not change when the formula is copied."
+    },
+    {
+     "q": "Which feature changes one input value until a formula gives the result you want?",
+     "c": [
+      "conditional formatting",
+      "what-if analysis",
+      "VLOOKUP",
+      "goal seek"
+     ],
+     "a": 3,
+     "e": "Goal seek: changes one input value until a formula gives the result you want."
+    },
+    {
+     "q": "Which feature changing input values to see how the results of formulas change?",
+     "c": [
+      "a cell reference such as B4",
+      "RANDBETWEEN",
+      "what-if analysis",
+      "VLOOKUP"
+     ],
+     "a": 2,
+     "e": "What-if analysis: changing input values to see how the results of formulas change."
+    },
+    {
+     "q": "What does conditional formatting do?",
+     "c": [
+      "changes the colour or style of cells that meet a condition",
+      "changes when a formula is copied to another cell (a relative reference)",
+      "gives a random whole number between two values",
+      "looks across the first row of a table and returns a value from the same column"
+     ],
+     "a": 0,
+     "e": "Conditional formatting: changes the colour or style of cells that meet a condition."
+    },
+    {
+     "q": "What does RANDBETWEEN do?",
+     "c": [
+      "looks down the first column of a table and returns a value from the same row",
+      "looks across the first row of a table and returns a value from the same column",
+      "gives a random whole number between two values",
+      "stays the same when a formula is copied (an absolute reference)"
+     ],
+     "a": 2,
+     "e": "RANDBETWEEN: gives a random whole number between two values."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "what-if analysis – changing input values to see how the results of formulas change",
+      "goal seek – changes one input value until a formula gives the result you want",
+      "HLOOKUP – changes one input value until a formula gives the result you want",
+      "COUNTIF – counts the cells in a range that meet a condition"
+     ],
+     "a": 2,
+     "e": "HLOOKUP: looks across the first row of a table and returns a value from the same column."
+    },
+    {
+     "q": "Which sentence about spreadsheet features is correct?",
+     "c": [
+      "ROUND(3.45, 1) gives 3.",
+      "Goal seek changes the formula until the input is right.",
+      "B4 stays the same when the formula is copied down.",
+      "INT(7.9) gives 7."
+     ],
+     "a": 3,
+     "e": "INT(7.9) gives 7."
+    },
+    {
+     "q": "What does IF do?",
+     "c": [
+      "shows one value if a condition is true and another if it is false",
+      "counts the cells in a range that meet a condition",
+      "looks across the first row of a table and returns a value from the same column",
+      "gives a random whole number between two values"
+     ],
+     "a": 0,
+     "e": "IF: shows one value if a condition is true and another if it is false."
+    },
+    {
+     "q": "Which sentence about spreadsheet features is NOT correct?",
+     "c": [
+      "VLOOKUP searches the first column of the range.",
+      "B4 stays the same when the formula is copied down.",
+      "INT(7.9) gives 7.",
+      "Goal seek works backwards from the result you want."
+     ],
+     "a": 1,
+     "e": "That statement is false. B4 is relative, so its row number changes."
+    },
+    {
+     "q": "Which sentence about spreadsheet features is NOT correct?",
+     "c": [
+      "INT(7.9) gives 7.",
+      "ROUND(3.45, 1) gives 3.",
+      "MOD gives the remainder after division.",
+      "Goal seek works backwards from the result you want."
+     ],
+     "a": 1,
+     "e": "That statement is false. ROUND(3.45, 1) rounds to one decimal place: 3.5."
+    },
+    {
+     "q": "What does a cell reference such as $B$4 do?",
+     "c": [
+      "shows one value if a condition is true and another if it is false",
+      "looks down the first column of a table and returns a value from the same row",
+      "changes one input value until a formula gives the result you want",
+      "stays the same when a formula is copied (an absolute reference)"
+     ],
+     "a": 3,
+     "e": "A cell reference such as $B$4: stays the same when a formula is copied (an absolute reference)"
+    },
+    {
+     "q": "What does HLOOKUP do?",
+     "c": [
+      "looks down the first column of a table and returns a value from the same row",
+      "changes one input value until a formula gives the result you want",
+      "stays the same when a formula is copied (an absolute reference)",
+      "looks across the first row of a table and returns a value from the same column"
+     ],
+     "a": 3,
+     "e": "HLOOKUP: looks across the first row of a table and returns a value from the same column."
+    },
+    {
+     "q": "Which statement about spreadsheet features is true?",
+     "c": [
+      "COUNTIF adds up the cells that meet a condition.",
+      "COUNTIF counts cells; it does not add them up.",
+      "HLOOKUP searches down the first column.",
+      "B4 stays the same when the formula is copied down."
+     ],
+     "a": 1,
+     "e": "COUNTIF counts cells; it does not add them up."
+    },
+    {
+     "q": "Which feature looks down the first column of a table and returns a value from the same row?",
+     "c": [
+      "VLOOKUP",
+      "IF",
+      "a cell reference such as B4",
+      "what-if analysis"
+     ],
+     "a": 0,
+     "e": "VLOOKUP: looks down the first column of a table and returns a value from the same row."
+    },
+    {
+     "q": "Which feature stays the same when a formula is copied (an absolute reference)?",
+     "c": [
+      "a cell reference such as $B$4",
+      "goal seek",
+      "HLOOKUP",
+      "IF"
+     ],
+     "a": 0,
+     "e": "A cell reference such as $B$4: stays the same when a formula is copied (an absolute reference)"
+    },
+    {
+     "q": "Which statement about spreadsheet features is true?",
+     "c": [
+      "HLOOKUP searches down the first column.",
+      "INT(7.9) gives 7.",
+      "INT(7.9) gives 8.",
+      "COUNTIF adds up the cells that meet a condition."
+     ],
+     "a": 1,
+     "e": "INT(7.9) gives 7."
+    },
+    {
+     "q": "Which sentence about spreadsheet features is correct?",
+     "c": [
+      "COUNTIF adds up the cells that meet a condition.",
+      "HLOOKUP searches down the first column.",
+      "Goal seek works backwards from the result you want.",
+      "ROUND(3.45, 1) gives 3."
+     ],
+     "a": 2,
+     "e": "Goal seek works backwards from the result you want."
+    },
+    {
+     "q": "Which statement about spreadsheet features is false?",
+     "c": [
+      "MOD gives the remainder after division.",
+      "Conditional formatting can highlight marks below 50 in red.",
+      "A formula in a spreadsheet starts with =.",
+      "Goal seek changes the formula until the input is right."
+     ],
+     "a": 3,
+     "e": "That statement is false. Goal seek changes an input cell until the formula gives the target."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>ruler</td><td>₦3,700</td></tr><tr><th>3</th><td>A02</td><td>highlighter</td><td>₦1,800</td></tr><tr><th>4</th><td>B11</td><td>stapler</td><td>₦2,900</td></tr><tr><th>5</th><td>C05</td><td>marker</td><td>₦11,900</td></tr><tr><th>6</th><td>D12</td><td>glue</td><td>₦3,300</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A02\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "highlighter",
+      "₦2,900",
+      "₦3,700",
+      "₦1,800"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for A02 (row 3), then returns the value in column 3 of the range: ₦1,800."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>33</td><td>31</td><td>33</td><td>32</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>10</td><td>0</td><td>15</td><td>28</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "33",
+      "3",
+      "31",
+      "0"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 2 of the range: 31."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>pen</td><td>₦3,900</td></tr><tr><th>3</th><td>B07</td><td>eraser</td><td>₦10,500</td></tr><tr><th>4</th><td>B11</td><td>glue</td><td>₦9,200</td></tr><tr><th>5</th><td>C05</td><td>ruler</td><td>₦8,900</td></tr><tr><th>6</th><td>D12</td><td>highlighter</td><td>₦10,000</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C05\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦8,900",
+      "₦10,000",
+      "ruler",
+      "₦9,200"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for C05 (row 5), then returns the value in column 3 of the range: ₦8,900."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>27</td><td>34</td><td>31</td><td>34</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>7</td><td>4</td><td>29</td><td>26</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Wed\", B1:E3, 3, FALSE)</b> show?",
+     "c": [
+      "34",
+      "29",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Wed, then goes down to row 3 of the range: 4."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3+G$1</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7+G$5",
+      "=B7+G$1",
+      "=B7+G5",
+      "=B3+G$1"
+     ],
+     "a": 1,
+     "e": "In G$1 the $ fixes the row, so copying down keeps row 1; B3 changes to B7."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3/E1</b>. It is copied down to cell C4. What formula is in C4?",
+     "c": [
+      "=B4/$E$1",
+      "=B4/E1",
+      "=B3/E1",
+      "=B4/E2"
+     ],
+     "a": 3,
+     "e": "Both references are relative, so both move down 1 rows: B4/E2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>B11</td><td>file</td><td>₦3,600</td></tr><tr><th>3</th><td>C03</td><td>notebook</td><td>₦8,100</td></tr><tr><th>4</th><td>C05</td><td>glue</td><td>₦5,400</td></tr><tr><th>5</th><td>D10</td><td>marker</td><td>₦2,100</td></tr><tr><th>6</th><td>D12</td><td>pen</td><td>₦3,900</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"C03\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "notebook",
+      "glue",
+      "₦8,100",
+      "C03"
+     ],
+     "a": 0,
+     "e": "VLOOKUP searches down the first column for C03 (row 3), then returns the value in column 2 of the range: notebook."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>31</td><td>27</td><td>34</td><td>33</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>17</td><td>26</td><td>18</td><td>36</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Tue\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "34",
+      "26",
+      "31",
+      "27"
+     ],
+     "a": 3,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Tue, then goes down to row 2 of the range: 27."
+    },
+    {
+     "q": "Cell C4 contains <b>=B4*F1</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B4*F1",
+      "=B7*F4",
+      "=B7*F1",
+      "=B7*$F$1"
+     ],
+     "a": 1,
+     "e": "Both references are relative, so both move down 3 rows: B7*F4."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>ruler</td><td>₦11,400</td></tr><tr><th>3</th><td>A02</td><td>eraser</td><td>₦6,700</td></tr><tr><th>4</th><td>B07</td><td>highlighter</td><td>₦5,000</td></tr><tr><th>5</th><td>B11</td><td>calculator</td><td>₦8,300</td></tr><tr><th>6</th><td>C03</td><td>notebook</td><td>₦11,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"B11\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦5,000",
+      "₦8,300",
+      "calculator",
+      "₦11,200"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for B11 (row 5), then returns the value in column 3 of the range: ₦8,300."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2*G1</b>. It is copied down to cell C7. What formula is in C7?",
+     "c": [
+      "=B7*G6",
+      "=B7*G1",
+      "=B7*$G$1",
+      "=B2*G1"
+     ],
+     "a": 0,
+     "e": "Both references are relative, so both move down 5 rows: B7*G6."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A02</td><td>pen</td><td>₦3,800</td></tr><tr><th>3</th><td>B11</td><td>file</td><td>₦8,800</td></tr><tr><th>4</th><td>C03</td><td>eraser</td><td>₦10,300</td></tr><tr><th>5</th><td>D10</td><td>marker</td><td>₦8,400</td></tr><tr><th>6</th><td>D12</td><td>stapler</td><td>₦7,300</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D10\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "D10",
+      "₦8,400",
+      "marker",
+      "stapler"
+     ],
+     "a": 2,
+     "e": "VLOOKUP searches down the first column for D10 (row 5), then returns the value in column 2 of the range: marker."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2/E1</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B5/E4",
+      "=B2/E1",
+      "=B5/E1",
+      "=B5/$E$1"
+     ],
+     "a": 0,
+     "e": "Both references are relative, so both move down 3 rows: B5/E4."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>26</td><td>28</td><td>32</td><td>26</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>37</td><td>35</td><td>3</td><td>0</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Fri\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "0",
+      "5",
+      "26",
+      "32"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Fri, then goes down to row 2 of the range: 26."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>notebook</td><td>₦3,200</td></tr><tr><th>3</th><td>B07</td><td>ruler</td><td>₦7,000</td></tr><tr><th>4</th><td>B11</td><td>pen</td><td>₦5,100</td></tr><tr><th>5</th><td>C05</td><td>marker</td><td>₦1,600</td></tr><tr><th>6</th><td>D12</td><td>file</td><td>₦12,200</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"D12\", A2:C6, 3, FALSE)</b> show?",
+     "c": [
+      "₦3,200",
+      "₦12,200",
+      "₦1,600",
+      "file"
+     ],
+     "a": 1,
+     "e": "VLOOKUP searches down the first column for D12 (row 6), then returns the value in column 3 of the range: ₦12,200."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Tue</b></td><td><b>Wed</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>28</td><td>27</td><td>28</td><td>33</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>0</td><td>18</td><td>0</td><td>25</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Mon\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "27",
+      "33",
+      "28",
+      "0"
+     ],
+     "a": 2,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Mon, then goes down to row 2 of the range: 28."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Item</b></td><td><b>Price</b></td></tr><tr><th>2</th><td>A01</td><td>calculator</td><td>₦6,300</td></tr><tr><th>3</th><td>B07</td><td>ruler</td><td>₦12,000</td></tr><tr><th>4</th><td>B11</td><td>pen</td><td>₦9,600</td></tr><tr><th>5</th><td>D10</td><td>file</td><td>₦12,200</td></tr><tr><th>6</th><td>D12</td><td>eraser</td><td>₦2,300</td></tr></tbody></table></div>What does <b>=VLOOKUP(\"A01\", A2:C6, 2, FALSE)</b> show?",
+     "c": [
+      "ruler",
+      "₦6,300",
+      "A01",
+      "calculator"
+     ],
+     "a": 3,
+     "e": "VLOOKUP searches down the first column for A01 (row 2), then returns the value in column 2 of the range: calculator."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th>1</th><td><b>Day</b></td><td><b>Mon</b></td><td><b>Wed</b></td><td><b>Thu</b></td><td><b>Fri</b></td></tr><tr><th>2</th><td>Temperature (°C)</td><td>32</td><td>31</td><td>31</td><td>32</td></tr><tr><th>3</th><td>Rainfall (mm)</td><td>30</td><td>19</td><td>3</td><td>21</td></tr></tbody></table></div>What does <b>=HLOOKUP(\"Fri\", B1:E3, 2, FALSE)</b> show?",
+     "c": [
+      "32",
+      "31",
+      "21",
+      "5"
+     ],
+     "a": 0,
+     "e": "HLOOKUP searches across the first row of B1:E3 for Fri, then goes down to row 2 of the range: 32."
+    },
+    {
+     "q": "Cell C3 contains <b>=B3/G$2</b>. It is copied down to cell C5. What formula is in C5?",
+     "c": [
+      "=B5/G4",
+      "=B5/G$2",
+      "=B3/G$2",
+      "=B5/G$4"
+     ],
+     "a": 1,
+     "e": "In G$2 the $ fixes the row, so copying down keeps row 2; B3 changes to B5."
+    },
+    {
+     "q": "Cell C2 contains <b>=B2*E$1</b>. It is copied down to cell C3. What formula is in C3?",
+     "c": [
+      "=B2*E$1",
+      "=B3*E2",
+      "=B3*E$2",
+      "=B3*E$1"
+     ],
+     "a": 3,
+     "e": "In E$1 the $ fixes the row, so copying down keeps row 1; B2 changes to B3."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "ng",
+ "subject": "computer-science",
+ "grade": "sss-2"
+}

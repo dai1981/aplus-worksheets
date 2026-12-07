@@ -26,6 +26,8 @@ SUBJ = {
                                  "intro": "Philippine senior high school ICT worksheets with answers, based on the ICT Support and Computer Programming Technologies electives of the DepEd Strengthened SHS curriculum: a short lesson, 100 practice questions and a printable worksheet for every topic. Grade 11 Computer Programming (Java) and Grade 12 Computer Systems Servicing: computer assembly and tools, operating systems, network cabling and IP configuration, servers and services, troubleshooting and maintenance, network security and Philippine ICT laws."},
     ("za", "computer-science"): {"name": "Computer Applications Technology", "sort": 4,
                                  "intro": "South African Computer Applications Technology (CAT) worksheets for Grades 10 to 12 with answers, following CAPS: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Hardware, software and storage, networks and the internet, e-mail and data costs, spreadsheets and databases, HTML, information management, emerging technologies, e-commerce, cyber security and South African ICT law."},
+    ("ng", "computer-science"): {"name": "Digital Technologies", "sort": 4,
+                                 "intro": "Nigerian Digital Technologies worksheets for JSS 1 to SSS 3 with answers, following the NERDC revised curriculum (Digital Technologies is a core subject in junior and senior secondary school): a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Computational thinking and Python programming, binary and data representation, hardware and networks, the internet, spreadsheets and databases, artificial intelligence and emerging technologies, e-commerce, cyber security and Nigerian ICT law."},
     ("vn", "tin-hoc"): {"name": "Tin học", "sort": 4,
                         "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 10 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân và thiết kế web."},
     ("th", "computing"): {"name": "วิทยาการคำนวณ", "sort": 4,
@@ -138,6 +140,14 @@ SGC = {
 PHC = {
     "grade-11": ("Grade 11", 11, "Grade 11 Computer Programming (Java): variables and primitive types, casting, the Math class, objects and strings, if statements and Boolean expressions, loops, writing classes and methods, arrays, ArrayList, 2D arrays, searching and sorting, recursion and text files."),
     "grade-12": ("Grade 12", 12, "Grade 12 Computer Systems Servicing: computer components, assembly and tools, memory and storage, operating systems, binary and hexadecimal, networks, cabling and IP configuration, protocols, servers and services, troubleshooting and maintenance, network security and Philippine ICT laws."),
+}
+NGC = {
+    "jss-1": ("JSS 1", 7, "JSS 1 Digital Technologies: computational thinking, algorithms and flowcharts, Python sequence, variables and selection, binary numbers, hardware and software, spreadsheets, networks and online safety."),
+    "jss-2": ("JSS 2", 8, "JSS 2 Digital Technologies: Python loops and lists, searching and sorting, binary addition and hexadecimal, images and sound, logic gates, HTML and CSS, and cyber security."),
+    "jss-3": ("JSS 3", 9, "JSS 3 Digital Technologies: Python functions and strings, text and compression, the CPU and memory, networks and protocols, databases and SQL, encryption, and artificial intelligence and emerging technologies."),
+    "sss-1": ("SSS 1", 10, "SSS 1 Digital Technologies: computer systems, memory and storage, operating systems, binary, hexadecimal and shifts, text, images and sound, compression, networks, the internet and e-mail, and spreadsheet functions."),
+    "sss-2": ("SSS 2", 11, "SSS 2 Digital Technologies: protocols, network security, computational thinking, searching and sorting, trace tables, Python programming, strings, logic gates, spreadsheet lookups and information management."),
+    "sss-3": ("SSS 3", 12, "SSS 3 Digital Technologies: arrays and files, functions, robust programs, SQL, programming languages and IDEs, troubleshooting and maintenance, e-commerce and Nigerian ICT law."),
 }
 ZAC = {
     "grade-10": ("Grade 10", 10, "Grade 10 CAT: computer components, memory and storage, operating systems, binary and units of storage, networks, the internet and e-mail, spreadsheet functions, HTML and online safety."),
@@ -320,6 +330,10 @@ def main():
         if os.path.isdir(os.path.join(base, "ph", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ph", "computer-science", slug)]
             c["grades"].append({"country": "ph", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in NGC.items():
+        if os.path.isdir(os.path.join(base, "ng", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ng", "computer-science", slug)]
+            c["grades"].append({"country": "ng", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in ZAC.items():
         if os.path.isdir(os.path.join(base, "za", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("za", "computer-science", slug)]
