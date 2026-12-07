@@ -14,6 +14,8 @@ SUBJ = {
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
     ("tw", "informatics"): {"name": "資訊科技", "sort": 4,
                             "intro": "國中七年級到高中的資訊科技練習題（附答案）：每個單元有簡短講解、100 題線上練習（立即批改、附詳解）和 A4 可列印的學習單。依十二年國教課綱（108 課綱）科技領域「資訊科技」的學習內容編排：運算思維與演算法、Python 程式設計、資料表示與處理、電腦系統與網路、資訊安全、個資與著作權，以及人工智慧。"},
+    ("cn", "informatics"): {"name": "信息科技", "sort": 4,
+                            "intro": "七年级到高中的信息科技练习题（附答案）：每个单元有简短讲解、100 道在线练习（即时批改、附详解）和可打印的 A4 练习单。依据义务教育信息科技课程标准（2022年版）第四学段和普通高中信息技术课程标准（必修）编排：计算思维与算法、Python 编程、数据与编码、计算机系统与网络、物联网、信息安全、个人信息保护与著作权，以及人工智能。"},
     ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
                             "intro": "Karty pracy z informatyki z odpowiedziami dla klas 6–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
     ("be-vl", "informatica"): {"name": "Informatica", "sort": 4,
@@ -202,6 +204,12 @@ TWI = {
     "grade-9": ("國中九年級", 9, "國中九年級資訊科技：搜尋與排序、堆疊與佇列、樹與圖、遞迴、模型與模擬、機器人與感測器、平行運算、網際網路的運作、假訊息與媒體素養。"),
     "grade-10": ("高中", 10, "高中資訊科技：資料庫與 SQL、資訊安全、密碼學、演算法的效率、2 的補數、有限狀態機與邏輯、人工智慧、資訊法律與倫理、專題製作與資訊職涯。"),
 }
+CNI = {
+    "grade-7": ("七年级", 7, "七年级信息科技：计算思维、文件与应用软件、计算机硬件与软件、网络与互联网、二进制与数据编码、数字媒体与压缩、电子表格、算法与流程图、网络素养与信息伦理。"),
+    "grade-8": ("八年级", 8, "八年级信息科技：Python 的变量与数据类型、条件判断与循环、列表与字典、函数与模块、程序调试、逻辑门、通信协议与 IP 地址、个人信息保护、数据分析。"),
+    "grade-9": ("九年级", 9, "九年级信息科技：查找与排序、栈与队列、树与图、递归、建模与仿真、机器人与传感器、并行计算、互联网的运作、虚假信息与媒介素养。"),
+    "grade-10": ("高中", 10, "高中信息技术（必修1 数据与计算、必修2 信息系统与社会）：数据库与 SQL、信息安全、密码学、算法的效率、补码、有限状态机与逻辑、人工智能、信息法律与伦理、项目实践与信息职业。"),
+}
 PLI = {
     "klasa-6": ("Klasa 6", 6, "Informatyka w klasie 6: myślenie komputacyjne, pliki i aplikacje, sprzęt i oprogramowanie, sieci, arkusz kalkulacyjny, algorytmy i programowanie w Pythonie, typy danych, bity i bajty oraz odpowiedzialność w sieci."),
     "klasa-7": ("Klasa 7", 7, "Informatyka w klasie 7: grafy, kompresja i multimedia, bramki logiczne, protokoły i adresy IP, dane i statystyka, listy i słowniki, funkcje, debugowanie oraz prywatność i bezpieczne konta."),
@@ -364,6 +372,10 @@ def main():
         if os.path.isdir(os.path.join(base, "tw", "informatics", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("tw", "informatics", slug)]
             c["grades"].append({"country": "tw", "subject": "informatics", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in CNI.items():
+        if os.path.isdir(os.path.join(base, "cn", "informatics", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("cn", "informatics", slug)]
+            c["grades"].append({"country": "cn", "subject": "informatics", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in PLI.items():
         if os.path.isdir(os.path.join(base, "pl", "informatyka", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("pl", "informatyka", slug)]

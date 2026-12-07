@@ -3026,6 +3026,13 @@ NG / Digital Technologies（NERDC の改訂カリキュラム（2025 年度か�
 domain は Computer Systems／Data and Information／Algorithms and Programming／Networks and the Internet／Digital Applications／Digital Safety, Ethics and Law／Emerging Technologies、standard_code は「NERDC Digital Technologies SSS 2 · Algorithms and Programming」、standard_url は nerdc.gov.ng。leak で UK・SG・PH・ZA の語を止める
 NG / Digital Technologies は JSS 1〜SSS 3（54 単元）まで完了
 
+CN / 信息科技（义务教育信息科技课程标准（2022年版）第四学段（7～9年级）、普通高中信息技术课程标准（2017年版2020年修订）必修1 数据与计算・必修2 信息系统与社会）— country `cn`、subject `informatics`（name「信息科技」、sort 4）、grade `grade-7`〜`grade-9`（七〜九年级）・`grade-10`（name「高中」）。
+生成：`python3 tools/cn_inf.py grade-8 [slug|番号]`（seed は 410000 + 1000 × 学年 + 番号）。台湾の資訊科技（tw_i7・tw_i9・tw_inf_gen、tw_inf.build）を新しい seed で動かし、tw_inf.write_unit を横取りして簡体字にする：PRE（繁体字のまま、台湾の制度 → 中国：个人信息保护法、网络安全法と刑法、96110・110、12377、CNCERT/CC、CNNIC、知识共享（CC）、著作権は死後 50 年、地名・名前、位元組 → 字节）、
+台湾の 列（row）・欄（column）を 行・列 に入れ替え（rowcol）、OpenCC tw2sp、POST（电子表格・单元格・列表・栈・队列・补码・二进制・顺序查找・二分查找・二叉搜索树・SQL 查询・逻辑门・子网掩码・局部变量・并行计算・信息茧房・虚假信息…）、名前（浩宇・梓轩・欣怡…）と成績の 甲 → 良。コードの中も同じ変換（文字数・バイト数が変わらない語だけ）。
+繁体字・LEAKS（台湾・TWCERT・iWIN・个资・程式・资讯・网路・位元・试算表…）が残ると止まる。domain は義務教育が逻辑主线（数据・算法・网络・信息处理・信息安全・人工智能、LINE）、高中が 数据与计算・信息系统与社会。standard_code は「义务教育信息科技课程标准 · 第四学段（7～9年级） · 算法」「普通高中信息技术课程标准 · 必修2 信息系统与社会」。
+tw_i*.py・tw_inf_gen.py を直したら cn_inf.py も実行する。トピックは topics.php の `topic_defs_informatics_cn()`（tw を簡体字にしたもの、キーは同じ）。core.php の subject_standard()・grade_standard() に cn/informatics。`python3 tools/build_cjk_font.py`
+CN / 信息科技 は七年级〜高中（36 単元）まで完了。三〜六年级（第二・三学段：信息交流与分享、在线学习与生活、数据与编码、身边的算法、过程与控制）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

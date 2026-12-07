@@ -1524,6 +1524,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'bilisim' && $country === 'tr') return topic_defs_bilisim_tr();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'informatics' && $country === 'tw') return topic_defs_informatics_tw();
+    if ($subject === 'informatics' && $country === 'cn') return topic_defs_informatics_cn();
     if ($subject === 'tin-hoc' && $country === 'vn') return topic_defs_tin_hoc_vn();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1897,6 +1898,21 @@ function topic_defs_informatics_tw() {
             'blurb' => '試算表的公式與函數、平均數、中位數和眾數、資料表與主鍵，以及 SQL 查詢。'),
         'security-and-society' => array('name' => '資訊安全與社會', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers)$/', 'out' => '/^$/',
             'blurb' => '網路禮儀與數位足跡、個資法與帳號安全、假訊息與深度偽造、惡意程式、密碼學、著作權與授權，以及資訊職涯。'),
+    );
+}
+
+function topic_defs_informatics_cn() {
+    return array(
+        'programming-and-algorithms' => array('name' => '算法与编程', 'in' => '/^(computational-thinking|algorithms-and-flowcharts|python-variables-and-data-types|conditions-and-loops|lists-and-dictionaries|functions-and-modules|debugging|searching-and-sorting|stacks-and-queues|trees-and-graphs|recursion|modeling-and-simulation|robotics-and-sensors|algorithm-complexity|automata-and-logic)$/', 'out' => '/^$/',
+            'blurb' => '计算思维、流程图、Python 的变量、条件、循环、列表和函数、调试、查找与排序、栈、队列、树与图、递归、仿真、机器人、算法效率与有限状态机。'),
+        'data-and-ai' => array('name' => '数据表示与人工智能', 'in' => '/^(data-representation|digital-media-and-compression|twos-complement|artificial-intelligence)$/', 'out' => '/^$/',
+            'blurb' => '位与字节、二进制与十六进制、文本和图像的数字化、压缩、补码，以及从数据学习的人工智能。'),
+        'systems-and-networks' => array('name' => '系统平台与网络', 'in' => '/^(files-and-applications|hardware-and-software|networks-and-the-internet|logic-gates|protocols-and-ip-addresses|parallel-and-distributed-computing|how-the-web-works)$/', 'out' => '/^$/',
+            'blurb' => '文件与应用软件、电脑硬件与软件、逻辑门、网络与数据包、通信协议与 IP 地址、并行计算和互联网的运作。'),
+        'spreadsheets-and-databases' => array('name' => '电子表格与数据库', 'in' => '/^(spreadsheets|data-analysis|databases-and-sql)$/', 'out' => '/^$/',
+            'blurb' => '电子表格的公式与函数、平均数、中位数和众数、数据表与主键，以及 SQL 查询。'),
+        'security-and-society' => array('name' => '信息安全与社会', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers)$/', 'out' => '/^$/',
+            'blurb' => '网络礼仪与数字足迹、个人信息保护法与账号安全、虚假信息与深度伪造、恶意程序、密码学、著作权与授权，以及信息职业。'),
     );
 }
 
