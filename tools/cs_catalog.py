@@ -16,6 +16,10 @@ SUBJ = {
                             "intro": "國中七年級到高中的資訊科技練習題（附答案）：每個單元有簡短講解、100 題線上練習（立即批改、附詳解）和 A4 可列印的學習單。依十二年國教課綱（108 課綱）科技領域「資訊科技」的學習內容編排：運算思維與演算法、Python 程式設計、資料表示與處理、電腦系統與網路、資訊安全、個資與著作權，以及人工智慧。"},
     ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
                             "intro": "Karty pracy z informatyki z odpowiedziami dla klas 6–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
+    ("be-vl", "informatica"): {"name": "Informatica", "sort": 4,
+                               "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
+    ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
+                                "intro": "Fiches d’informatique avec corrigés pour la 4e, la 5e et la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
                             "intro": "Werkbladen informatica met antwoorden voor klas 1 tot en met 3 (conceptkerndoelen digitale geletterdheid) en klas 4 havo/vwo (examenprogramma informatica): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om te printen. Computational thinking en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en kunstmatige intelligentie."},
     ("ch", "informatik"): {"name": "Informatik", "sort": 4,
@@ -120,6 +124,17 @@ NLI = {
     "klas-2": ("Klas 2", 10, "Informatica klas 2: grafen, compressie en media, logische poorten, protocollen en IP-adressen, data en statistiek, lijsten en dictionaries, functies, debuggen en privacy."),
     "klas-3": ("Klas 3", 11, "Informatica klas 3: zoeken en sorteren, stacks en queues, bomen en grafen, recursie, simulaties, robotica en sensoren, parallel rekenen, hoe internet werkt en nepnieuws."),
     "klas-4": ("Klas 4 (havo/vwo)", 12, "Informatica klas 4 havo/vwo (examenprogramma informatica): databases en SQL, cyberveiligheid, cryptografie, complexiteit, two’s complement, automaten, kunstmatige intelligentie, recht en ethiek en projecten."),
+}
+BEVLI = {
+    "secundair-1": ("1ste jaar secundair", 7, "Informatica 1ste jaar secundair: computationeel denken, bestanden en apps, hardware en software, netwerken en internet, data in een spreadsheet, algoritmen en programmeren, datatypen en variabelen, digitale representatie en jij en de digitale wereld."),
+    "secundair-2": ("2de jaar secundair", 8, "Informatica 2de jaar secundair: grafen, compressie en media, logische poorten, protocollen en IP-adressen, data en statistiek, lijsten en dictionaries, functies, debuggen en privacy en accountbeveiliging."),
+    "secundair-3": ("3de jaar secundair", 9, "Informatica 3de jaar secundair: zoeken en sorteren, stacks en queues, bomen en grafen, recursie, modelleren en simuleren, robotica en sensoren, parallel rekenen, hoe internet werkt en nepnieuws en mediawijsheid."),
+    "secundair-4": ("4de jaar secundair", 10, "Informatica 4de jaar secundair: databases en SQL, cyberveiligheid en malware, cryptografie, complexiteit van algoritmen, two’s complement, automaten en logica, artificiële intelligentie, recht en ethiek en projecten en beroepen."),
+}
+BEFRI = {
+    "s4": ("4e secondaire", 10, "Informatique en 4e secondaire : Internet, le Web, les réseaux sociaux, les données structurées, la localisation, les objets connectés, la photographie numérique et la programmation en Python."),
+    "s5": ("5e secondaire", 11, "Informatique en 5e secondaire : représentation des données, types construits, tris et algorithmes, Python, réseaux, Web et interactions, architecture et histoire de l’informatique."),
+    "s6": ("6e secondaire", 12, "Informatique en 6e secondaire : structures de données, récursivité, arbres et graphes, bases de données et SQL, processus, routage, sécurisation des communications et algorithmique avancée."),
 }
 TWI = {
     "grade-7": ("國中七年級", 7, "國中七年級資訊科技：運算思維、檔案與應用軟體、電腦硬體與軟體、網路、二進位與資料表示、數位媒體與壓縮、試算表、演算法與流程圖、資訊倫理。"),
@@ -251,6 +266,11 @@ def main():
         if os.path.isdir(os.path.join(base, "nl", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("nl", "informatica", slug)]
             c["grades"].append({"country": "nl", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for (cc, subj, tab) in (("be-vl", "informatica", BEVLI), ("be-fr", "informatique", BEFRI)):
+        for slug, (name, sort, intro) in tab.items():
+            if os.path.isdir(os.path.join(base, cc, subj, slug)):
+                c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != (cc, subj, slug)]
+                c["grades"].append({"country": cc, "subject": subj, "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in TWI.items():
         if os.path.isdir(os.path.join(base, "tw", "informatics", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("tw", "informatics", slug)]

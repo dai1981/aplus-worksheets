@@ -1,0 +1,1157 @@
+{
+ "slug": "k-plus-proches-voisins",
+ "title": "Algorithme des k plus proches voisins",
+ "seo_title": "k plus proches voisins – informatique 5e secondaire : fiches et exercices corrigés",
+ "short_title": "k plus proches voisins",
+ "domain": "Algorithmique",
+ "standard_code": "Humanités générales · Informatique · Algorithmique",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Écrire un algorithme qui prédit la classe d’un élément en fonction de la classe majoritaire de ses k plus proches voisins (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 5e secondaire).",
+ "meta_desc": "k plus proches voisins en informatique (S5) : distance euclidienne, k plus proches voisins, classe majoritaire, choix de k et apprentissage automatique. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "La classe la plus fréquente parmi les k voisins",
+ "key_sub": "On calcule toutes les distances, on garde les k plus petites et on vote.",
+ "body_html": "<h2>Comment faire</h2><p>L’algorithme des <b>k plus proches voisins</b> classe un nouvel élément d’après des exemples déjà classés.</p><p>On calcule la <b>distance</b> du nouveau point à chaque exemple, on garde les <b>k plus proches</b>, puis on choisit la <b>classe majoritaire</b>.</p><p>Le résultat dépend de <b>k</b> et de la distance choisie ; on prend souvent k impair pour éviter les égalités.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Les 3 plus proches voisins sont rouge, bleu, rouge.</p><p class='sn-ex-s'>Rouge apparaît 2 fois.</p><p class='sn-ex-a'>Réponse : Rouge</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier la racine ou comparer des distances différentes.</td><td>Comparer les carrés des distances suffit si on le fait partout.</td></tr><tr><td>Choisir k pair.</td><td>Un k pair peut donner une égalité.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Est-ce de l’intelligence artificielle ?",
+   "a": "C’est un algorithme simple d’apprentissage automatique : il apprend à partir d’exemples étiquetés."
+  },
+  {
+   "q": "Que se passe-t-il si k est trop grand ?",
+   "a": "On tient compte de points éloignés et la prédiction devient moins précise."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Classer un point",
+   "items": [
+    {
+     "q": "Points connus : (0 ; 6) rouge, (9 ; 0) rouge, (7 ; 8) bleu, (7 ; 4) bleu, (6 ; 5) rouge, (7 ; 3) rouge, (5 ; 1) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 8) ?",
+     "c": [
+      "bleu",
+      "aucune",
+      "rouge",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 5 plus proches voisins sont : (0 ; 6) rouge, (7 ; 8) bleu, (6 ; 5) rouge, (7 ; 4) bleu, (7 ; 3) rouge."
+    },
+    {
+     "q": "Points connus : (4 ; 9) bleu, (8 ; 3) bleu, (0 ; 9) rouge, (9 ; 7) bleu, (7 ; 7) rouge, (2 ; 2) rouge, (6 ; 9) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 4) ?",
+     "c": [
+      "bleu",
+      "les deux à égalité",
+      "aucune",
+      "rouge"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (8 ; 3) bleu, (7 ; 7) rouge, (9 ; 7) bleu, (6 ; 9) bleu, (2 ; 2) rouge."
+    },
+    {
+     "q": "Points connus : (6 ; 3) bleu, (5 ; 0) bleu, (7 ; 4) rouge, (8 ; 4) bleu, (6 ; 6) bleu, (9 ; 4) rouge, (0 ; 5) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 4) ?",
+     "c": [
+      "rouge",
+      "bleu",
+      "les deux à égalité",
+      "aucune"
+     ],
+     "a": 1,
+     "e": "Les 1 plus proches voisins sont : (0 ; 5) bleu."
+    },
+    {
+     "q": "Points connus : (0 ; 9) bleu, (0 ; 6) rouge, (4 ; 7) rouge, (9 ; 4) bleu, (6 ; 4) bleu, (5 ; 3) rouge, (8 ; 1) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 6) ?",
+     "c": [
+      "bleu",
+      "aucune",
+      "les deux à égalité",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 3 plus proches voisins sont : (0 ; 6) rouge, (0 ; 9) bleu, (4 ; 7) rouge."
+    },
+    {
+     "q": "Points connus : (2 ; 0) bleu, (6 ; 7) rouge, (6 ; 6) rouge, (0 ; 1) bleu, (7 ; 7) bleu, (7 ; 2) bleu, (4 ; 5) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 5) ?",
+     "c": [
+      "bleu",
+      "les deux à égalité",
+      "aucune",
+      "rouge"
+     ],
+     "a": 0,
+     "e": "Les 1 plus proches voisins sont : (4 ; 5) bleu."
+    },
+    {
+     "q": "Points connus : (1 ; 9) bleu, (9 ; 0) rouge, (0 ; 4) bleu, (1 ; 3) rouge, (8 ; 5) bleu, (0 ; 9) rouge, (2 ; 5) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 8) ?",
+     "c": [
+      "aucune",
+      "bleu",
+      "les deux à égalité",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 3 plus proches voisins sont : (1 ; 9) bleu, (0 ; 9) rouge, (2 ; 5) rouge."
+    },
+    {
+     "q": "Points connus : (9 ; 7) rouge, (2 ; 9) rouge, (0 ; 0) rouge, (8 ; 2) rouge, (8 ; 0) rouge, (4 ; 0) rouge, (6 ; 1) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (7 ; 8) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "aucune",
+      "les deux à égalité"
+     ],
+     "a": 1,
+     "e": "Les 1 plus proches voisins sont : (9 ; 7) rouge."
+    },
+    {
+     "q": "Points connus : (2 ; 9) rouge, (7 ; 2) rouge, (8 ; 7) bleu, (6 ; 2) bleu, (0 ; 9) rouge, (3 ; 3) bleu, (6 ; 5) rouge. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 2) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "les deux à égalité",
+      "bleu"
+     ],
+     "a": 3,
+     "e": "Les 1 plus proches voisins sont : (3 ; 3) bleu."
+    },
+    {
+     "q": "Points connus : (8 ; 9) rouge, (9 ; 6) bleu, (5 ; 5) rouge, (2 ; 2) rouge, (0 ; 1) rouge, (2 ; 5) bleu, (9 ; 2) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 3) ?",
+     "c": [
+      "rouge",
+      "bleu",
+      "les deux à égalité",
+      "aucune"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (2 ; 2) rouge, (2 ; 5) bleu, (0 ; 1) rouge, (5 ; 5) rouge, (9 ; 2) rouge."
+    },
+    {
+     "q": "Points connus : (5 ; 9) rouge, (2 ; 9) rouge, (2 ; 0) bleu, (4 ; 7) bleu, (4 ; 6) bleu, (8 ; 3) bleu, (7 ; 1) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 8) ?",
+     "c": [
+      "les deux à égalité",
+      "aucune",
+      "bleu",
+      "rouge"
+     ],
+     "a": 2,
+     "e": "Les 3 plus proches voisins sont : (2 ; 9) rouge, (4 ; 7) bleu, (4 ; 6) bleu."
+    },
+    {
+     "q": "Points connus : (0 ; 5) rouge, (5 ; 9) bleu, (4 ; 2) bleu, (5 ; 6) bleu, (1 ; 9) bleu, (5 ; 3) rouge, (7 ; 4) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 8) ?",
+     "c": [
+      "aucune",
+      "rouge",
+      "les deux à égalité",
+      "bleu"
+     ],
+     "a": 3,
+     "e": "Les 5 plus proches voisins sont : (5 ; 9) bleu, (5 ; 6) bleu, (7 ; 4) rouge, (5 ; 3) rouge, (1 ; 9) bleu."
+    },
+    {
+     "q": "Points connus : (1 ; 7) rouge, (6 ; 7) bleu, (1 ; 9) rouge, (9 ; 1) rouge, (5 ; 7) rouge, (7 ; 7) bleu, (5 ; 2) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 7) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "aucune",
+      "bleu"
+     ],
+     "a": 1,
+     "e": "Les 5 plus proches voisins sont : (5 ; 7) rouge, (6 ; 7) bleu, (1 ; 7) rouge, (7 ; 7) bleu, (1 ; 9) rouge."
+    },
+    {
+     "q": "Points connus : (2 ; 5) rouge, (8 ; 6) rouge, (0 ; 9) bleu, (6 ; 1) bleu, (7 ; 3) bleu, (2 ; 2) rouge, (0 ; 2) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 7) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "bleu",
+      "les deux à égalité"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (8 ; 6) rouge, (7 ; 3) bleu, (2 ; 5) rouge, (6 ; 1) bleu, (2 ; 2) rouge."
+    },
+    {
+     "q": "Points connus : (0 ; 5) rouge, (5 ; 7) bleu, (6 ; 3) bleu, (9 ; 7) bleu, (3 ; 4) rouge, (5 ; 8) rouge, (4 ; 4) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 6) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "rouge",
+      "bleu"
+     ],
+     "a": 2,
+     "e": "Les 5 plus proches voisins sont : (5 ; 7) bleu, (4 ; 4) rouge, (3 ; 4) rouge, (5 ; 8) rouge, (6 ; 3) bleu."
+    },
+    {
+     "q": "Points connus : (7 ; 8) rouge, (0 ; 6) bleu, (7 ; 2) rouge, (7 ; 5) bleu, (3 ; 4) rouge, (0 ; 7) rouge, (2 ; 4) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 5) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "bleu",
+      "aucune"
+     ],
+     "a": 1,
+     "e": "Les 3 plus proches voisins sont : (2 ; 4) rouge, (3 ; 4) rouge, (0 ; 6) bleu."
+    },
+    {
+     "q": "Points connus : (9 ; 9) bleu, (8 ; 3) bleu, (6 ; 0) rouge, (4 ; 7) bleu, (9 ; 3) rouge, (3 ; 6) rouge, (9 ; 0) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 8) ?",
+     "c": [
+      "les deux à égalité",
+      "aucune",
+      "rouge",
+      "bleu"
+     ],
+     "a": 2,
+     "e": "Les 1 plus proches voisins sont : (3 ; 6) rouge."
+    },
+    {
+     "q": "Points connus : (8 ; 8) bleu, (2 ; 2) bleu, (1 ; 7) bleu, (8 ; 7) bleu, (9 ; 8) bleu, (2 ; 0) rouge, (1 ; 8) bleu. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 7) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "bleu",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 3 plus proches voisins sont : (1 ; 7) bleu, (1 ; 8) bleu, (2 ; 2) bleu."
+    },
+    {
+     "q": "Points connus : (3 ; 5) bleu, (3 ; 0) bleu, (1 ; 6) bleu, (2 ; 7) rouge, (8 ; 8) bleu, (0 ; 7) rouge, (9 ; 3) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 4) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "les deux à égalité",
+      "aucune"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (3 ; 5) bleu, (1 ; 6) bleu, (2 ; 7) rouge, (3 ; 0) bleu, (0 ; 7) rouge."
+    },
+    {
+     "q": "Points connus : (2 ; 0) bleu, (5 ; 1) rouge, (5 ; 0) bleu, (1 ; 3) bleu, (3 ; 7) rouge, (8 ; 3) bleu, (3 ; 5) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (5 ; 7) ?",
+     "c": [
+      "les deux à égalité",
+      "aucune",
+      "bleu",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 1 plus proches voisins sont : (3 ; 7) rouge."
+    },
+    {
+     "q": "Points connus : (9 ; 4) bleu, (3 ; 9) rouge, (8 ; 2) rouge, (8 ; 3) rouge, (9 ; 6) bleu, (6 ; 7) bleu, (8 ; 9) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 5) ?",
+     "c": [
+      "rouge",
+      "bleu",
+      "aucune",
+      "les deux à égalité"
+     ],
+     "a": 1,
+     "e": "Les 5 plus proches voisins sont : (9 ; 4) bleu, (9 ; 6) bleu, (8 ; 3) rouge, (6 ; 7) bleu, (8 ; 2) rouge."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : variant de boucle ?",
+     "c": [
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "une quantité entière qui décroît et prouve que la boucle se termine",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 1,
+     "e": "Variant de boucle : une quantité entière qui décroît et prouve que la boucle se termine."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "k plus proches voisins – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "coût quadratique – le temps est multiplié par 4 quand la taille double",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine",
+      "coût linéaire – une quantité entière qui décroît et prouve que la boucle se termine"
+     ],
+     "a": 3,
+     "e": "La bonne association est : coût linéaire – le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une propriété vraie avant et après chaque tour de boucle ?",
+     "c": [
+      "recherche dichotomique",
+      "invariant de boucle",
+      "coût quadratique",
+      "variant de boucle"
+     ],
+     "a": 1,
+     "e": "Invariant de boucle : une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "recherche dichotomique – le temps est multiplié par 4 quand la taille double",
+      "coût logarithmique – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coût quadratique – insère chaque élément à sa place dans la partie déjà triée"
+     ],
+     "a": 2,
+     "e": "Tri par sélection : cherche le minimum de la partie non triée et l’échange avec son premier élément."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût quadratique – le temps est multiplié par 2 quand la taille double",
+      "coût logarithmique – le temps augmente d’une étape quand la taille double",
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine"
+     ],
+     "a": 0,
+     "e": "La bonne association est : coût quadratique – le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : insère chaque élément à sa place dans la partie déjà triée ?",
+     "c": [
+      "tri par insertion",
+      "variant de boucle",
+      "invariant de boucle",
+      "tri par sélection"
+     ],
+     "a": 0,
+     "e": "Tri par insertion : insère chaque élément à sa place dans la partie déjà triée."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "tri par insertion – le temps est multiplié par 4 quand la taille double",
+      "coût linéaire – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "variant de boucle – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape"
+     ],
+     "a": 3,
+     "e": "Recherche dichotomique : coupe en deux une zone triée à chaque étape."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le temps est multiplié par 4 quand la taille double ?",
+     "c": [
+      "coût logarithmique",
+      "k plus proches voisins",
+      "coût quadratique",
+      "recherche dichotomique"
+     ],
+     "a": 2,
+     "e": "Coût quadratique : le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût logarithmique – le temps est multiplié par 2 quand la taille double",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine",
+      "invariant de boucle – une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 0,
+     "e": "La bonne association est : coût logarithmique – le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Que désigne : k plus proches voisins ?",
+     "c": [
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "le temps augmente d’une étape quand la taille double",
+      "le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 1,
+     "e": "K plus proches voisins : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches ?",
+     "c": [
+      "recherche dichotomique",
+      "k plus proches voisins",
+      "algorithme glouton",
+      "coût linéaire"
+     ],
+     "a": 1,
+     "e": "K plus proches voisins : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût quadratique – le temps est multiplié par 4 quand la taille double",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double",
+      "algorithme glouton – le temps augmente d’une étape quand la taille double",
+      "coût logarithmique – le temps augmente d’une étape quand la taille double"
+     ],
+     "a": 2,
+     "e": "La bonne association est : algorithme glouton – fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Que désigne : recherche dichotomique ?",
+     "c": [
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coupe en deux une zone triée à chaque étape",
+      "le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 2,
+     "e": "Recherche dichotomique : coupe en deux une zone triée à chaque étape."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une quantité entière qui décroît et prouve que la boucle se termine ?",
+     "c": [
+      "k plus proches voisins",
+      "recherche dichotomique",
+      "variant de boucle",
+      "tri par insertion"
+     ],
+     "a": 2,
+     "e": "Variant de boucle : une quantité entière qui décroît et prouve que la boucle se termine."
+    },
+    {
+     "q": "Que désigne : tri par sélection ?",
+     "c": [
+      "le temps est multiplié par 4 quand la taille double",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "le temps est multiplié par 2 quand la taille double",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment"
+     ],
+     "a": 1,
+     "e": "Tri par sélection : cherche le minimum de la partie non triée et l’échange avec son premier élément."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le temps est multiplié par 2 quand la taille double ?",
+     "c": [
+      "tri par insertion",
+      "tri par sélection",
+      "coût quadratique",
+      "coût linéaire"
+     ],
+     "a": 3,
+     "e": "Coût linéaire : le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Que désigne : invariant de boucle ?",
+     "c": [
+      "une propriété vraie avant et après chaque tour de boucle",
+      "le temps augmente d’une étape quand la taille double",
+      "le temps est multiplié par 4 quand la taille double",
+      "une quantité entière qui décroît et prouve que la boucle se termine"
+     ],
+     "a": 0,
+     "e": "Invariant de boucle : une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double",
+      "coût logarithmique – le temps augmente d’une étape quand la taille double",
+      "variant de boucle – une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 3,
+     "e": "La bonne association est : variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : fait à chaque étape le choix qui semble le meilleur sur le moment ?",
+     "c": [
+      "invariant de boucle",
+      "coût linéaire",
+      "coût logarithmique",
+      "algorithme glouton"
+     ],
+     "a": 3,
+     "e": "Algorithme glouton : fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "tri par insertion – une propriété vraie avant et après chaque tour de boucle",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double",
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "algorithme glouton – fait à chaque étape le choix qui semble le meilleur sur le moment"
+     ],
+     "a": 0,
+     "e": "La bonne association est : tri par insertion – insère chaque élément à sa place dans la partie déjà triée."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 1,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique.",
+      "La dichotomie fonctionne sur un tableau non trié."
+     ],
+     "a": 0,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un variant de boucle prouve la terminaison.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 3,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un variant de boucle prouve la terminaison.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 1,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 1,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un variant de boucle prouve la terminaison.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 3,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 2,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 0,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 0,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 3,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un variant de boucle prouve la terminaison."
+     ],
+     "a": 3,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 1,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 0,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un variant de boucle prouve la terminaison.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 0,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 3,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 1,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    }
+   ]
+  },
+  {
+   "title": "Classer encore",
+   "items": [
+    {
+     "q": "Points connus : (9 ; 4) rouge, (8 ; 9) bleu, (5 ; 8) rouge, (7 ; 8) rouge, (4 ; 5) bleu, (4 ; 4) rouge, (3 ; 4) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 4) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 3 plus proches voisins sont : (3 ; 4) rouge, (4 ; 4) rouge, (4 ; 5) bleu."
+    },
+    {
+     "q": "Points connus : (5 ; 8) bleu, (6 ; 0) rouge, (7 ; 5) bleu, (3 ; 8) bleu, (3 ; 4) rouge, (5 ; 1) rouge, (2 ; 6) rouge. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 2) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "les deux à égalité",
+      "bleu"
+     ],
+     "a": 0,
+     "e": "Les 1 plus proches voisins sont : (3 ; 4) rouge."
+    },
+    {
+     "q": "Points connus : (2 ; 4) rouge, (2 ; 8) bleu, (0 ; 9) bleu, (2 ; 2) bleu, (4 ; 5) bleu, (0 ; 6) rouge, (8 ; 6) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 8) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "bleu",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 5 plus proches voisins sont : (2 ; 8) bleu, (0 ; 9) bleu, (0 ; 6) rouge, (4 ; 5) bleu, (2 ; 4) rouge."
+    },
+    {
+     "q": "Points connus : (9 ; 6) bleu, (9 ; 5) rouge, (8 ; 3) bleu, (3 ; 8) bleu, (5 ; 3) rouge, (1 ; 2) rouge, (5 ; 2) rouge. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 4) ?",
+     "c": [
+      "les deux à égalité",
+      "bleu",
+      "aucune",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 1 plus proches voisins sont : (1 ; 2) rouge."
+    },
+    {
+     "q": "Points connus : (0 ; 9) rouge, (1 ; 8) rouge, (8 ; 2) bleu, (9 ; 9) rouge, (9 ; 5) bleu, (0 ; 3) rouge, (7 ; 8) rouge. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (6 ; 1) ?",
+     "c": [
+      "bleu",
+      "les deux à égalité",
+      "aucune",
+      "rouge"
+     ],
+     "a": 0,
+     "e": "Les 1 plus proches voisins sont : (8 ; 2) bleu."
+    },
+    {
+     "q": "Points connus : (6 ; 6) bleu, (5 ; 6) rouge, (7 ; 8) bleu, (2 ; 0) rouge, (3 ; 4) bleu, (1 ; 6) rouge, (7 ; 0) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 6) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "bleu",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 5 plus proches voisins sont : (1 ; 6) rouge, (3 ; 4) bleu, (5 ; 6) rouge, (6 ; 6) bleu, (7 ; 8) bleu."
+    },
+    {
+     "q": "Points connus : (5 ; 6) rouge, (2 ; 5) bleu, (0 ; 5) rouge, (2 ; 4) bleu, (5 ; 8) rouge, (8 ; 2) rouge, (0 ; 4) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (6 ; 4) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 5 plus proches voisins sont : (5 ; 6) rouge, (8 ; 2) rouge, (2 ; 4) bleu, (2 ; 5) bleu, (5 ; 8) rouge."
+    },
+    {
+     "q": "Points connus : (6 ; 8) rouge, (6 ; 0) bleu, (8 ; 3) rouge, (1 ; 1) rouge, (4 ; 4) bleu, (2 ; 3) rouge, (7 ; 8) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 8) ?",
+     "c": [
+      "bleu",
+      "aucune",
+      "rouge",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 3 plus proches voisins sont : (6 ; 8) rouge, (7 ; 8) rouge, (4 ; 4) bleu."
+    },
+    {
+     "q": "Points connus : (7 ; 6) bleu, (1 ; 8) bleu, (5 ; 7) rouge, (2 ; 4) rouge, (2 ; 9) bleu, (7 ; 0) bleu, (2 ; 0) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 7) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "les deux à égalité",
+      "aucune"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (5 ; 7) rouge, (1 ; 8) bleu, (2 ; 9) bleu, (2 ; 4) rouge, (7 ; 6) bleu."
+    },
+    {
+     "q": "Points connus : (3 ; 1) bleu, (3 ; 7) rouge, (2 ; 5) bleu, (8 ; 4) rouge, (4 ; 7) rouge, (3 ; 8) bleu, (3 ; 2) bleu. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 3) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "bleu",
+      "aucune"
+     ],
+     "a": 2,
+     "e": "Les 3 plus proches voisins sont : (3 ; 2) bleu, (3 ; 1) bleu, (2 ; 5) bleu."
+    },
+    {
+     "q": "Points connus : (1 ; 0) bleu, (1 ; 2) bleu, (9 ; 6) bleu, (9 ; 0) rouge, (8 ; 1) bleu, (7 ; 8) bleu, (8 ; 0) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 2) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 2,
+     "e": "Les 1 plus proches voisins sont : (1 ; 2) bleu."
+    },
+    {
+     "q": "Points connus : (7 ; 8) bleu, (7 ; 7) rouge, (1 ; 5) bleu, (5 ; 0) rouge, (1 ; 6) rouge, (6 ; 9) rouge, (9 ; 0) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 5) ?",
+     "c": [
+      "rouge",
+      "les deux à égalité",
+      "aucune",
+      "bleu"
+     ],
+     "a": 0,
+     "e": "Les 5 plus proches voisins sont : (1 ; 5) bleu, (1 ; 6) rouge, (7 ; 7) rouge, (5 ; 0) rouge, (6 ; 9) rouge."
+    },
+    {
+     "q": "Points connus : (8 ; 0) bleu, (1 ; 2) rouge, (4 ; 6) rouge, (9 ; 3) bleu, (6 ; 8) bleu, (6 ; 0) rouge, (9 ; 6) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 2) ?",
+     "c": [
+      "bleu",
+      "les deux à égalité",
+      "aucune",
+      "rouge"
+     ],
+     "a": 0,
+     "e": "Les 1 plus proches voisins sont : (9 ; 3) bleu."
+    },
+    {
+     "q": "Points connus : (8 ; 9) bleu, (0 ; 5) rouge, (6 ; 1) rouge, (1 ; 5) bleu, (7 ; 4) rouge, (6 ; 4) bleu, (1 ; 4) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 4) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "aucune",
+      "bleu"
+     ],
+     "a": 3,
+     "e": "Les 5 plus proches voisins sont : (7 ; 4) rouge, (6 ; 4) bleu, (6 ; 1) rouge, (8 ; 9) bleu, (1 ; 4) bleu."
+    },
+    {
+     "q": "Points connus : (0 ; 7) rouge, (0 ; 0) bleu, (2 ; 4) rouge, (6 ; 0) rouge, (4 ; 7) rouge, (9 ; 3) rouge, (4 ; 4) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 7) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "bleu",
+      "aucune"
+     ],
+     "a": 1,
+     "e": "Les 5 plus proches voisins sont : (0 ; 7) rouge, (4 ; 7) rouge, (2 ; 4) rouge, (4 ; 4) bleu, (0 ; 0) bleu."
+    },
+    {
+     "q": "Points connus : (7 ; 9) bleu, (6 ; 8) rouge, (5 ; 7) bleu, (4 ; 0) rouge, (7 ; 0) rouge, (4 ; 7) bleu, (0 ; 5) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (2 ; 4) ?",
+     "c": [
+      "aucune",
+      "rouge",
+      "les deux à égalité",
+      "bleu"
+     ],
+     "a": 3,
+     "e": "Les 5 plus proches voisins sont : (0 ; 5) bleu, (4 ; 7) bleu, (5 ; 7) bleu, (4 ; 0) rouge, (6 ; 8) rouge."
+    },
+    {
+     "q": "Points connus : (6 ; 6) bleu, (1 ; 8) bleu, (6 ; 0) rouge, (8 ; 5) rouge, (1 ; 0) bleu, (9 ; 9) bleu, (4 ; 7) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (6 ; 6) ?",
+     "c": [
+      "rouge",
+      "bleu",
+      "aucune",
+      "les deux à égalité"
+     ],
+     "a": 1,
+     "e": "Les 5 plus proches voisins sont : (6 ; 6) bleu, (4 ; 7) rouge, (8 ; 5) rouge, (9 ; 9) bleu, (1 ; 8) bleu."
+    },
+    {
+     "q": "Points connus : (7 ; 4) rouge, (8 ; 6) bleu, (9 ; 0) rouge, (3 ; 5) bleu, (9 ; 5) rouge, (4 ; 7) rouge, (7 ; 0) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 2) ?",
+     "c": [
+      "aucune",
+      "rouge",
+      "les deux à égalité",
+      "bleu"
+     ],
+     "a": 1,
+     "e": "Les 3 plus proches voisins sont : (7 ; 0) rouge, (7 ; 4) rouge, (9 ; 0) rouge."
+    },
+    {
+     "q": "Points connus : (9 ; 5) bleu, (0 ; 3) rouge, (8 ; 1) bleu, (5 ; 6) rouge, (5 ; 3) rouge, (9 ; 4) rouge, (3 ; 7) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (3 ; 5) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "les deux à égalité",
+      "aucune"
+     ],
+     "a": 1,
+     "e": "Les 5 plus proches voisins sont : (3 ; 7) bleu, (5 ; 6) rouge, (5 ; 3) rouge, (0 ; 3) rouge, (9 ; 5) bleu."
+    },
+    {
+     "q": "Points connus : (8 ; 7) bleu, (1 ; 8) rouge, (6 ; 2) rouge, (7 ; 9) rouge, (0 ; 6) rouge, (1 ; 7) rouge, (8 ; 3) rouge. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (7 ; 2) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "aucune",
+      "les deux à égalité"
+     ],
+     "a": 1,
+     "e": "Les 3 plus proches voisins sont : (6 ; 2) rouge, (8 ; 3) rouge, (8 ; 7) bleu."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Points connus : (1 ; 9) bleu, (9 ; 8) bleu, (5 ; 5) bleu, (8 ; 2) bleu, (9 ; 1) bleu, (8 ; 4) rouge, (8 ; 9) bleu. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (1 ; 7) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 2,
+     "e": "Les 5 plus proches voisins sont : (1 ; 9) bleu, (5 ; 5) bleu, (8 ; 9) bleu, (8 ; 4) rouge, (9 ; 8) bleu."
+    },
+    {
+     "q": "<span class='code'>t = [6, 44, 30, 38, 22]<br>t.append(68)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "5",
+      "68",
+      "6"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [18, 6, 11, 38, 8, 27]<br>print(t[1:3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[6, 11, 38]",
+      "[6, 11]",
+      "[11, 38]",
+      "[18, 6]"
+     ],
+     "a": 1,
+     "e": "La tranche t[1:3] s’arrête avant l’indice 3."
+    },
+    {
+     "q": "Points connus : (1 ; 4) bleu, (8 ; 6) bleu, (6 ; 8) bleu, (8 ; 5) bleu, (3 ; 2) bleu, (7 ; 9) bleu, (1 ; 5) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 8) ?",
+     "c": [
+      "rouge",
+      "aucune",
+      "bleu",
+      "les deux à égalité"
+     ],
+     "a": 2,
+     "e": "Les 1 plus proches voisins sont : (7 ; 9) bleu."
+    },
+    {
+     "q": "Quelle phrase sur les k plus proches voisins est fausse ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Pour les k plus proches voisins, on choisit souvent k impair."
+     ],
+     "a": 0,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "<span class='code'>t = [42, 31, 46, 25, 16, 40]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "42",
+      "71",
+      "58",
+      "82"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "Quelle phrase sur les k plus proches voisins est fausse ?",
+     "c": [
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 1,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle affirmation sur les k plus proches voisins est vraie ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 1,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Points connus : (4 ; 4) rouge, (2 ; 2) rouge, (8 ; 7) bleu, (0 ; 5) bleu, (8 ; 1) bleu, (1 ; 3) bleu, (2 ; 7) rouge. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 3) ?",
+     "c": [
+      "les deux à égalité",
+      "rouge",
+      "bleu",
+      "aucune"
+     ],
+     "a": 2,
+     "e": "Les 1 plus proches voisins sont : (8 ; 1) bleu."
+    },
+    {
+     "q": "Points connus : (6 ; 7) rouge, (3 ; 7) rouge, (2 ; 6) bleu, (9 ; 2) bleu, (5 ; 4) rouge, (2 ; 1) bleu, (6 ; 3) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (5 ; 5) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 1 plus proches voisins sont : (5 ; 4) rouge."
+    },
+    {
+     "q": "<span class='code'>t = [19, 20, 38, 27, 24, 9, 28]<br>print(t[4])</span>Qu’affiche ce programme ?",
+     "c": [
+      "27",
+      "24",
+      "9",
+      "4"
+     ],
+     "a": 1,
+     "e": "Les indices commencent à 0 : t[4] est le 5e élément."
+    },
+    {
+     "q": "Points connus : (6 ; 9) rouge, (5 ; 9) bleu, (7 ; 0) rouge, (2 ; 0) bleu, (5 ; 8) bleu, (6 ; 0) rouge, (2 ; 4) bleu. Avec la distance euclidienne et <b>k = 1</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 7) ?",
+     "c": [
+      "bleu",
+      "rouge",
+      "aucune",
+      "les deux à égalité"
+     ],
+     "a": 0,
+     "e": "Les 1 plus proches voisins sont : (5 ; 8) bleu."
+    },
+    {
+     "q": "Quelle phrase sur les k plus proches voisins est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Points connus : (3 ; 4) bleu, (4 ; 2) bleu, (7 ; 4) bleu, (8 ; 5) rouge, (4 ; 1) bleu, (5 ; 8) bleu, (9 ; 4) bleu. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (4 ; 1) ?",
+     "c": [
+      "les deux à égalité",
+      "bleu",
+      "aucune",
+      "rouge"
+     ],
+     "a": 1,
+     "e": "Les 3 plus proches voisins sont : (4 ; 1) bleu, (4 ; 2) bleu, (3 ; 4) bleu."
+    },
+    {
+     "q": "Quelle affirmation sur les k plus proches voisins est fausse ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un variant de boucle prouve la terminaison."
+     ],
+     "a": 0,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "<span class='code'>t = [49, 47, 44, 6, 37]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "86",
+      "49",
+      "84",
+      "55"
+     ],
+     "a": 0,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "Quelle affirmation sur les k plus proches voisins est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 3,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "<span class='code'>t = [17, 32, 29, 2, 12, 13]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "30",
+      "29",
+      "45",
+      "17"
+     ],
+     "a": 0,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "Points connus : (9 ; 7) rouge, (7 ; 3) rouge, (3 ; 0) rouge, (6 ; 4) bleu, (4 ; 7) rouge, (9 ; 6) rouge, (0 ; 0) rouge. Avec la distance euclidienne et <b>k = 5</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (8 ; 4) ?",
+     "c": [
+      "bleu",
+      "aucune",
+      "les deux à égalité",
+      "rouge"
+     ],
+     "a": 3,
+     "e": "Les 5 plus proches voisins sont : (7 ; 3) rouge, (6 ; 4) bleu, (9 ; 6) rouge, (9 ; 7) rouge, (4 ; 7) rouge."
+    },
+    {
+     "q": "Points connus : (8 ; 7) bleu, (6 ; 1) bleu, (2 ; 2) bleu, (8 ; 1) rouge, (8 ; 8) rouge, (9 ; 2) bleu, (7 ; 6) bleu. Avec la distance euclidienne et <b>k = 3</b>, quelle classe l’algorithme des k plus proches voisins donne-t-il au point (5 ; 7) ?",
+     "c": [
+      "aucune",
+      "les deux à égalité",
+      "bleu",
+      "rouge"
+     ],
+     "a": 2,
+     "e": "Les 3 plus proches voisins sont : (7 ; 6) bleu, (8 ; 7) bleu, (8 ; 8) rouge."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 13,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s5"
+}

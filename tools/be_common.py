@@ -32,6 +32,10 @@ VL_WOORDEN = [
     (r"\bbrugklas\b", "1ste jaar"), (r"\bbovenbouw van havo en vwo\b", "derde graad van het secundair onderwijs"),
     (r"\bhavo en vwo\b", "het ASO"), (r"\bhavo/vwo\b", "ASO"), (r"\bkerndoelen\b", "minimumdoelen"), (r"\bKerndoelen\b", "Minimumdoelen"),
     (r"\bconceptkerndoelen\b", "eindtermen"), (r"\bexamenprogramma\b", "eindtermen"), (r"\bSLO\b", "Vlaamse overheid"),
+    (r"\bAMS-IX\b", "BNIX"), (r"\bin Amsterdam\b", "in Brussel"), (r"\bAutoriteit Persoonsgegevens\b", "Gegevensbeschermingsautoriteit (GBA)"),
+    (r"\bhet BSN\b", "het rijksregisternummer"), (r"\bJe BSN\b", "Je rijksregisternummer"), (r"\bBSN\b", "rijksregisternummer"),
+    (r"\bde Auteurswet\b", "de wet op het auteursrecht"), (r"\bAuteurswet\b", "Wet op het auteursrecht"), (r"\bcomputervredebreuk\b", "hacking"),
+    (r"\bklas 4 \(ASO\)", "het 4de jaar secundair"), (r"\bklas 4\b", "het 4de jaar"),
     (r"\bprimair onderwijs\b", "lager onderwijs"), (r"\bnatuur en techniek\b", "wetenschap en techniek"), (r"\bNatuur en techniek\b", "Wetenschap en techniek"),
 ]
 _ORD = {1: "1ste", 2: "2de", 3: "3de", 4: "4de", 5: "5de", 6: "6de", 7: "7de", 8: "8ste"}
@@ -54,6 +58,10 @@ VL_PRE = [
      "In België is het normale tarief 21% en het verlaagde tarief 6% (bijvoorbeeld voor eten)."),
     ("(veel van Nederland ligt onder NAP)", "(zoals in sommige polders aan de kust)"),
     ("Waddenzee", "Noordzee"),
+    ("Het AMS-IX in Amsterdam is een van de grootste internetknooppunten ter wereld.", "Het BNIX in Brussel verbindt de netwerken van Belgische providers met elkaar."),
+    ("Een internetknooppunt in Amsterdam waar honderden netwerken", "Een internetknooppunt in Brussel waar tientallen netwerken"),
+    ("anoniem bij de Kindertelefoon of bij Helpwanted.nl", "anoniem bij Awel (102) of bij Child Focus (116 000)"),
+    ("bij de Fraudehelpdesk", "bij het Meldpunt van de FOD Economie"), ("Bij de Fraudehelpdesk", "Bij het Meldpunt van de FOD Economie"),
     ("Een groot deel van Nederland ligt onder zeeniveau.", "De kust en de polders liggen laag."),
     ("Bijvoorbeeld in krijtgroeves in Limburg.", "Bijvoorbeeld in de kleiputten van Boom en op het strand aan de kust (haaientanden)."),
     ("onder andere in Zuid-Limburg", "onder andere in de kleiputten van Boom"),
@@ -65,6 +73,8 @@ VL_PRE = [
 VL_DROP = ["inwoners van Nederland", "Domtoren"]
 FR_DROP = []
 FR_PRE = [
+    (r"Le 3018 est le numéro national contre le cyberharcèlement\.", "Le 103 (Écoute-Enfants) aide les jeunes victimes de cyberharcèlement."),
+    (r"appeler le 3018", "appeler le 103 (Écoute-Enfants)"), (r"\ben (?:NSI|SNT) \((seconde|première|terminale|S[4-6])\)", r"en informatique (\1)"),
     (r"personnes vivent en France", "personnes vivent dans un pays"), (r"utilisé chaque jour en France", "utilisé chaque jour dans ce pays"),
     (r"(trajet (?:en voiture )?de )Paris à Lyon( (?:fait|mesure)(?: environ)? )465", r"\1Bruxelles à Arlon\g<2>190"),
     (r"Paris a pour coordonnées environ 49° N, 2° E", "Bruxelles a pour coordonnées environ 51° N, 4° E"),
@@ -110,7 +120,7 @@ def _vl_node(s):
 
 VL_LEAKS = ["Nederland", "groep 3", "groep 4", "groep 5", "groep 6", "groep 7", "groep 8", "Groep ", "havo", "vwo", "VWO", "HAVO", "CITO", "Cito",
             "eindtoets", "IJsselmeer", "Waddenzee", "Afsluitdijk", "Deltawerken", "Zuiderzee", "NAP", "polderwater", "Rijkswaterstaat",
-            "Friesland", "Gelderland", "Holland", "Zeeland", "Limburg (NL)", "Drenthe", "Overijssel", "Flevoland", "pinnen", "gulden", "kwartje", "dubbeltje"]
+            "Friesland", "AMS-IX", "Autoriteit Persoonsgegevens", "BSN", "Auteurswet", "computervredebreuk", "Kindertelefoon", "Fraudehelpdesk", "Helpwanted", "Gelderland", "Holland", "Zeeland", "Limburg (NL)", "Drenthe", "Overijssel", "Flevoland", "pinnen", "gulden", "kwartje", "dubbeltje"]
 
 
 # ------------------------------------------------------------ Fédération Wallonie-Bruxelles
@@ -170,7 +180,7 @@ def _fr_node(s):
     return s
 
 
-FR_LEAKS = ["Éducation nationale", "collège", "lycée", "brevet", "baccalauréat", " bac ", "France", "Français", "TVA", "SMIC", "Smic",
+FR_LEAKS = ["3018", "NSI", "SNT", "CNIL", "Éducation nationale", "collège", "lycée", "brevet", "baccalauréat", " bac ", "France", "Français", "TVA", "SMIC", "Smic",
             "cycle 2", "cycle 3", "cycle 4", "BO ", "eduscol", "Eduscol", "académie", "Marseille", "département", "Paris",
             " CP", "CE1", "CE2", "CM1", "CM2", "soixante-dix", "quatre-vingt-dix", "soixante et onze", "SNCF", "La Poste", "francs"]
 

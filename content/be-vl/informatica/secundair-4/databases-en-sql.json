@@ -1,0 +1,1157 @@
+{
+ "slug": "databases-en-sql",
+ "title": "Databases en SQL",
+ "seo_title": "Databases en SQL – informatica 4de jaar secundair: werkbladen met oplossingen",
+ "short_title": "Databases en SQL",
+ "domain": "Databases",
+ "standard_code": "Eindtermen tweede graad · Digitale competentie en mediawijsheid · Databases",
+ "standard_url": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/ict-en-digitale-competenties-in-de-onderwijsdoelen-bereid-je-leerlingen-voor-op-de-digitale-toekomst",
+ "standard_text": "Leerlingen ontwerpen tabellen met primaire en vreemde sleutels en vragen gegevens op met SQL (samenvatting; eindtermen tweede graad secundair onderwijs, sleutelcompetentie digitale competentie en mediawijsheid, Vlaanderen, 4de jaar secundair).",
+ "meta_desc": "Oefenen met databases en sql voor informatica in het 4de jaar secundair: tabellen, records en attributen, primaire en vreemde sleutels, SELECT, WHERE, ORDER BY, GROUP BY, COUNT en MAX. 100 oefenvragen online met uitleg en een werkblad om te printen, met antwoorden.",
+ "key_big": "SELECT … FROM … WHERE",
+ "key_sub": "Met SQL zeg je welke kolommen je wilt, uit welke tabel en aan welke voorwaarde de rijen moeten voldoen.",
+ "body_html": "<h2>Zo pak je het aan</h2><p>Een <b>tabel</b> heeft <b>records</b> (rijen) en <b>attributen</b> (kolommen). Een <b>primaire sleutel</b> maakt elk record uniek.</p><p><b>SELECT</b> kiest de kolommen, <b>WHERE</b> filtert de rijen en <b>ORDER BY</b> sorteert.</p><p><b>COUNT</b>, <b>MAX</b> en <b>GROUP BY</b> vatten rijen samen, bijvoorbeeld het aantal leerlingen per klas.</p><div class='sn-ex'><span class='sn-ex-t'>Voorbeeld</span><p class='sn-ex-q'>Hoeveel rijen geeft SELECT naam FROM Leerling WHERE punten &gt;= 80 als de punten 85, 70, 92 en 78 zijn?</p><p class='sn-ex-s'>85 en 92 zijn 80 of meer.</p><p class='sn-ex-a'>Antwoord: 2</p></div><h2>Veelgemaakte fouten</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fout</th><th>Goed</th></tr></thead><tbody><tr><td>WHERE en ORDER BY verwisselen.</td><td>WHERE filtert; ORDER BY sorteert.</td></tr><tr><td>Een naam als primaire sleutel kiezen.</td><td>Namen kunnen dubbel voorkomen; gebruik een uniek nummer.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Waarom niet alles in één grote tabel?",
+   "a": "Dan staan gegevens dubbel en kunnen ze elkaar tegenspreken; met sleutels koppel je tabellen."
+  },
+  {
+   "q": "Waar worden databases gebruikt?",
+   "a": "Bijvoorbeeld in Magister of Somtoday, in webwinkels en bij banken."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrippen",
+   "items": [
+    {
+     "q": "Welk begrip past bij deze omschrijving: een attribuut dat verwijst naar de primaire sleutel van een andere tabel?",
+     "c": [
+      "vreemde sleutel",
+      "primaire sleutel",
+      "tabel",
+      "ORDER BY"
+     ],
+     "a": 0,
+     "e": "‘vreemde sleutel’: een attribuut dat verwijst naar de primaire sleutel van een andere tabel."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: gegevens in rijen en kolommen over één soort ding?",
+     "c": [
+      "SELECT",
+      "WHERE",
+      "tabel",
+      "record"
+     ],
+     "a": 2,
+     "e": "‘tabel’: gegevens in rijen en kolommen over één soort ding."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: één rij in een tabel, bijvoorbeeld één leerling?",
+     "c": [
+      "ORDER BY",
+      "record",
+      "database",
+      "primaire sleutel"
+     ],
+     "a": 1,
+     "e": "‘record’: één rij in een tabel, bijvoorbeeld één leerling."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het deel van een query dat rijen met dezelfde waarde samenvoegt?",
+     "c": [
+      "ORDER BY",
+      "SELECT",
+      "GROUP BY",
+      "record"
+     ],
+     "a": 2,
+     "e": "‘GROUP BY’: het deel van een query dat rijen met dezelfde waarde samenvoegt."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "GROUP BY – het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "ORDER BY – het deel van een query dat het resultaat sorteert",
+      "record – één rij in een tabel, bijvoorbeeld één leerling",
+      "WHERE – een attribuut dat verwijst naar de primaire sleutel van een andere tabel"
+     ],
+     "a": 3,
+     "e": "Bij ‘WHERE’ hoort ‘het deel van een query dat de rijen filtert’."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de SQL-opdracht om gegevens op te vragen?",
+     "c": [
+      "GROUP BY",
+      "record",
+      "SELECT",
+      "attribuut"
+     ],
+     "a": 2,
+     "e": "‘SELECT’: de SQL-opdracht om gegevens op te vragen."
+    },
+    {
+     "q": "Wat betekent ‘attribuut’?",
+     "c": [
+      "het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "een kolom in een tabel, bijvoorbeeld naam of klas",
+      "één rij in een tabel, bijvoorbeeld één leerling",
+      "de SQL-opdracht om gegevens op te vragen"
+     ],
+     "a": 1,
+     "e": "‘attribuut’: een kolom in een tabel, bijvoorbeeld naam of klas."
+    },
+    {
+     "q": "Wat betekent ‘database’?",
+     "c": [
+      "een geordende verzameling gegevens die een computer beheert",
+      "de taal om gegevens in een database op te vragen en te wijzigen",
+      "een kolom in een tabel, bijvoorbeeld naam of klas",
+      "een attribuut dat verwijst naar de primaire sleutel van een andere tabel"
+     ],
+     "a": 0,
+     "e": "‘database’: een geordende verzameling gegevens die een computer beheert."
+    },
+    {
+     "q": "Wat betekent ‘SELECT’?",
+     "c": [
+      "één rij in een tabel, bijvoorbeeld één leerling",
+      "het deel van een query dat de rijen filtert",
+      "de SQL-opdracht om gegevens op te vragen",
+      "de taal om gegevens in een database op te vragen en te wijzigen"
+     ],
+     "a": 2,
+     "e": "‘SELECT’: de SQL-opdracht om gegevens op te vragen."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "WHERE – de SQL-opdracht om gegevens op te vragen",
+      "primaire sleutel – een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer",
+      "SELECT – de SQL-opdracht om gegevens op te vragen",
+      "record – één rij in een tabel, bijvoorbeeld één leerling"
+     ],
+     "a": 0,
+     "e": "Bij ‘WHERE’ hoort ‘het deel van een query dat de rijen filtert’."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het deel van een query dat het resultaat sorteert?",
+     "c": [
+      "tabel",
+      "GROUP BY",
+      "vreemde sleutel",
+      "ORDER BY"
+     ],
+     "a": 3,
+     "e": "‘ORDER BY’: het deel van een query dat het resultaat sorteert."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een geordende verzameling gegevens die een computer beheert?",
+     "c": [
+      "WHERE",
+      "database",
+      "GROUP BY",
+      "SELECT"
+     ],
+     "a": 1,
+     "e": "‘database’: een geordende verzameling gegevens die een computer beheert."
+    },
+    {
+     "q": "Wat betekent ‘primaire sleutel’?",
+     "c": [
+      "een attribuut dat verwijst naar de primaire sleutel van een andere tabel",
+      "het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "het deel van een query dat de rijen filtert",
+      "een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer"
+     ],
+     "a": 3,
+     "e": "‘primaire sleutel’: een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "GROUP BY – het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "SELECT – een attribuut dat verwijst naar de primaire sleutel van een andere tabel",
+      "database – een geordende verzameling gegevens die een computer beheert",
+      "primaire sleutel – een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer"
+     ],
+     "a": 1,
+     "e": "Bij ‘SELECT’ hoort ‘de SQL-opdracht om gegevens op te vragen’."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer?",
+     "c": [
+      "primaire sleutel",
+      "SQL",
+      "vreemde sleutel",
+      "GROUP BY"
+     ],
+     "a": 0,
+     "e": "‘primaire sleutel’: een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer."
+    },
+    {
+     "q": "Wat betekent ‘SQL’?",
+     "c": [
+      "een geordende verzameling gegevens die een computer beheert",
+      "het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "één rij in een tabel, bijvoorbeeld één leerling",
+      "de taal om gegevens in een database op te vragen en te wijzigen"
+     ],
+     "a": 3,
+     "e": "‘SQL’: de taal om gegevens in een database op te vragen en te wijzigen."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "attribuut – een kolom in een tabel, bijvoorbeeld naam of klas",
+      "primaire sleutel – een attribuut dat verwijst naar de primaire sleutel van een andere tabel",
+      "ORDER BY – één rij in een tabel, bijvoorbeeld één leerling",
+      "WHERE – een geordende verzameling gegevens die een computer beheert"
+     ],
+     "a": 0,
+     "e": "‘attribuut’: een kolom in een tabel, bijvoorbeeld naam of klas."
+    },
+    {
+     "q": "Wat betekent ‘ORDER BY’?",
+     "c": [
+      "gegevens in rijen en kolommen over één soort ding",
+      "één rij in een tabel, bijvoorbeeld één leerling",
+      "het deel van een query dat het resultaat sorteert",
+      "een geordende verzameling gegevens die een computer beheert"
+     ],
+     "a": 2,
+     "e": "‘ORDER BY’: het deel van een query dat het resultaat sorteert."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het deel van een query dat de rijen filtert?",
+     "c": [
+      "vreemde sleutel",
+      "SELECT",
+      "database",
+      "WHERE"
+     ],
+     "a": 3,
+     "e": "‘WHERE’: het deel van een query dat de rijen filtert."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "database – een geordende verzameling gegevens die een computer beheert",
+      "tabel – het deel van een query dat het resultaat sorteert",
+      "primaire sleutel – een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer",
+      "attribuut – een kolom in een tabel, bijvoorbeeld naam of klas"
+     ],
+     "a": 1,
+     "e": "Bij ‘tabel’ hoort ‘gegevens in rijen en kolommen over één soort ding’."
+    }
+   ]
+  },
+  {
+   "title": "SQL-query’s",
+   "items": [
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 75;</span>",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Alleen de rijen met 75 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT MAX(punten) FROM Leerling WHERE klas = &#39;4A&#39;;</span>",
+     "c": [
+      "85",
+      "81",
+      "166",
+      "2"
+     ],
+     "a": 0,
+     "e": "Het hoogste aantal punten in klas 4A is 85."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr></table>Welke naam staat in de eerste rij van het resultaat?<span class='code'>SELECT naam FROM Leerling ORDER BY punten;</span>",
+     "c": [
+      "Sem",
+      "Lucas",
+      "Finn",
+      "Daan"
+     ],
+     "a": 1,
+     "e": "ORDER BY sorteert van klein naar groot als er niets anders staat."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 80;</span>",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Alleen de rijen met 80 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 85;</span>",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Alleen de rijen met 85 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "6",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 80;</span>",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Alleen de rijen met 80 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 75;</span>",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Alleen de rijen met 75 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 80;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Alleen de rijen met 80 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "3",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr></table>Welke naam staat in de eerste rij van het resultaat?<span class='code'>SELECT naam FROM Leerling ORDER BY punten;</span>",
+     "c": [
+      "Lucas",
+      "Finn",
+      "Daan",
+      "Julia"
+     ],
+     "a": 0,
+     "e": "ORDER BY sorteert van klein naar groot als er niets anders staat."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 85;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Alleen de rijen met 85 punten of meer blijven over."
+    }
+   ]
+  },
+  {
+   "title": "Spreadsheets",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>5</td><td>3</td></tr><tr><th>2</th><td>30</td><td>13</td></tr><tr><th>3</th><td>23</td><td>7</td></tr><tr><th>4</th><td>5</td><td>26</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;20&quot;)</b>?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Tel de cellen met een waarde groter dan 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>26</td><td>29</td></tr><tr><th>2</th><td>16</td><td>30</td></tr><tr><th>3</th><td>29</td><td>18</td></tr><tr><th>4</th><td>24</td><td>2</td></tr></table>Welke waarde toont de formule <b>=A1*B1</b>?",
+     "c": [
+      "754",
+      "780",
+      "676",
+      "55"
+     ],
+     "a": 0,
+     "e": "26 × 29 = 754."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>13</td><td>16</td></tr><tr><th>2</th><td>17</td><td>12</td></tr><tr><th>3</th><td>26</td><td>27</td></tr><tr><th>4</th><td>10</td><td>3</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "76",
+      "58",
+      "53",
+      "66"
+     ],
+     "a": 3,
+     "e": "De som van A1 tot en met A4: 66."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>14</td><td>28</td></tr><tr><th>2</th><td>30</td><td>18</td></tr><tr><th>3</th><td>9</td><td>29</td></tr><tr><th>4</th><td>18</td><td>24</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;20&quot;)</b>?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Tel de cellen met een waarde groter dan 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>14</td><td>5</td></tr><tr><th>2</th><td>29</td><td>8</td></tr><tr><th>3</th><td>9</td><td>22</td></tr><tr><th>4</th><td>30</td><td>17</td></tr></table>Welke waarde toont een cel met de formule <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "52",
+      "17",
+      "22",
+      "5"
+     ],
+     "a": 2,
+     "e": "De grootste waarde van B1 tot en met B4 is 22."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>19</td><td>6</td></tr><tr><th>2</th><td>25</td><td>18</td></tr><tr><th>3</th><td>21</td><td>19</td></tr><tr><th>4</th><td>13</td><td>18</td></tr></table>Welke waarde toont de formule <b>=A2*B2</b>?",
+     "c": [
+      "625",
+      "450",
+      "475",
+      "43"
+     ],
+     "a": 1,
+     "e": "25 × 18 = 450."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>29</td><td>13</td></tr><tr><th>2</th><td>27</td><td>29</td></tr><tr><th>3</th><td>22</td><td>24</td></tr><tr><th>4</th><td>12</td><td>9</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "75",
+      "61",
+      "102",
+      "90"
+     ],
+     "a": 3,
+     "e": "De som van A1 tot en met A4: 90."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>27</td><td>6</td></tr><tr><th>2</th><td>23</td><td>14</td></tr><tr><th>3</th><td>29</td><td>4</td></tr><tr><th>4</th><td>12</td><td>22</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "64",
+      "46",
+      "103",
+      "91"
+     ],
+     "a": 3,
+     "e": "De som van A1 tot en met A4: 91."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>4</td><td>10</td></tr><tr><th>2</th><td>18</td><td>5</td></tr><tr><th>3</th><td>9</td><td>24</td></tr><tr><th>4</th><td>17</td><td>12</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "48",
+      "65",
+      "51",
+      "44"
+     ],
+     "a": 0,
+     "e": "De som van A1 tot en met A4: 48."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>9</td><td>2</td></tr><tr><th>2</th><td>4</td><td>12</td></tr><tr><th>3</th><td>12</td><td>25</td></tr><tr><th>4</th><td>29</td><td>12</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "45",
+      "51",
+      "83",
+      "54"
+     ],
+     "a": 3,
+     "e": "De som van A1 tot en met A4: 54."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>17</td><td>9</td></tr><tr><th>2</th><td>20</td><td>22</td></tr><tr><th>3</th><td>17</td><td>16</td></tr><tr><th>4</th><td>28</td><td>3</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;20&quot;)</b>?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Tel de cellen met een waarde groter dan 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>27</td><td>7</td></tr><tr><th>2</th><td>8</td><td>9</td></tr><tr><th>3</th><td>13</td><td>5</td></tr><tr><th>4</th><td>15</td><td>15</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "42",
+      "36",
+      "63",
+      "78"
+     ],
+     "a": 2,
+     "e": "De som van A1 tot en met A4: 63."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>30</td><td>13</td></tr><tr><th>2</th><td>17</td><td>2</td></tr><tr><th>3</th><td>30</td><td>19</td></tr><tr><th>4</th><td>15</td><td>7</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;20&quot;)</b>?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Tel de cellen met een waarde groter dan 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>30</td><td>13</td></tr><tr><th>2</th><td>13</td><td>15</td></tr><tr><th>3</th><td>4</td><td>25</td></tr><tr><th>4</th><td>4</td><td>13</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;15&quot;)</b>?",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Tel de cellen met een waarde groter dan 15."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>30</td><td>9</td></tr><tr><th>2</th><td>23</td><td>29</td></tr><tr><th>3</th><td>3</td><td>14</td></tr><tr><th>4</th><td>28</td><td>30</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;20&quot;)</b>?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Tel de cellen met een waarde groter dan 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>2</td><td>14</td></tr><tr><th>2</th><td>11</td><td>10</td></tr><tr><th>3</th><td>2</td><td>29</td></tr><tr><th>4</th><td>26</td><td>25</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "39",
+      "78",
+      "41",
+      "67"
+     ],
+     "a": 2,
+     "e": "De som van A1 tot en met A4: 41."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>11</td><td>5</td></tr><tr><th>2</th><td>16</td><td>13</td></tr><tr><th>3</th><td>25</td><td>28</td></tr><tr><th>4</th><td>3</td><td>16</td></tr></table>Welke waarde toont een cel met de formule <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "28",
+      "16",
+      "62",
+      "5"
+     ],
+     "a": 0,
+     "e": "De grootste waarde van B1 tot en met B4 is 28."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>16</td><td>7</td></tr><tr><th>2</th><td>6</td><td>10</td></tr><tr><th>3</th><td>3</td><td>3</td></tr><tr><th>4</th><td>27</td><td>13</td></tr></table>Welke waarde toont een cel met de formule <b>=SOM(A1:A4)</b>?",
+     "c": [
+      "52",
+      "33",
+      "79",
+      "36"
+     ],
+     "a": 0,
+     "e": "De som van A1 tot en met A4: 52."
+    },
+    {
+     "q": "In cel C1 staat <b>=A1+B$1</b>. Welke formule krijg je als je deze kopieert naar C3?",
+     "c": [
+      "=A3+B3",
+      "=A3+B$3",
+      "=A1+B$1",
+      "=A3+B$1"
+     ],
+     "a": 3,
+     "e": "De relatieve verwijzing A1 wordt A3; bij B$1 staat de rij vast door het dollarteken."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>4</td><td>27</td></tr><tr><th>2</th><td>24</td><td>24</td></tr><tr><th>3</th><td>17</td><td>3</td></tr><tr><th>4</th><td>30</td><td>25</td></tr></table>Welke waarde toont de formule <b>=AANTAL.ALS(A1:A4;&quot;&gt;15&quot;)</b>?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "Tel de cellen met een waarde groter dan 15."
+    }
+   ]
+  },
+  {
+   "title": "Waar of niet waar?",
+   "items": [
+    {
+     "q": "Welke zin over databases klopt?",
+     "c": [
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "GROUP BY sorteert het resultaat.",
+      "Een attribuut is een rij in de tabel.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat."
+     ],
+     "a": 3,
+     "e": "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat."
+    },
+    {
+     "q": "Wat is waar over SQL?",
+     "c": [
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "GROUP BY sorteert het resultaat.",
+      "SELECT verwijdert rijen uit een tabel.",
+      "ORDER BY sorteert standaard van klein naar groot."
+     ],
+     "a": 3,
+     "e": "ORDER BY sorteert standaard van klein naar groot."
+    },
+    {
+     "q": "Welke zin over databases klopt NIET?",
+     "c": [
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "Een primaire sleutel is voor elk record anders.",
+      "COUNT telt het aantal rijen.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat."
+     ],
+     "a": 0,
+     "e": "‘Twee records mogen dezelfde primaire sleutel hebben’ klopt niet. Een primaire sleutel moet uniek zijn."
+    },
+    {
+     "q": "Welke zin over databases klopt NIET?",
+     "c": [
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "Met een vreemde sleutel koppel je twee tabellen aan elkaar.",
+      "Een primaire sleutel is voor elk record anders.",
+      "SELECT verwijdert rijen uit een tabel."
+     ],
+     "a": 3,
+     "e": "‘SELECT verwijdert rijen uit een tabel’ klopt niet. SELECT vraagt gegevens op; verwijderen doe je met DELETE."
+    },
+    {
+     "q": "Wat is niet waar over databases?",
+     "c": [
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "ORDER BY sorteert standaard van klein naar groot.",
+      "Een primaire sleutel is voor elk record anders.",
+      "SELECT verwijdert rijen uit een tabel."
+     ],
+     "a": 3,
+     "e": "‘SELECT verwijdert rijen uit een tabel’ klopt niet. SELECT vraagt gegevens op; verwijderen doe je met DELETE."
+    },
+    {
+     "q": "Wat is niet waar over SQL?",
+     "c": [
+      "GROUP BY sorteert het resultaat.",
+      "Een primaire sleutel is voor elk record anders.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "Met een vreemde sleutel koppel je twee tabellen aan elkaar."
+     ],
+     "a": 0,
+     "e": "‘GROUP BY sorteert het resultaat’ klopt niet. GROUP BY voegt rijen samen; sorteren doet ORDER BY."
+    },
+    {
+     "q": "Wat is niet waar over databases?",
+     "c": [
+      "COUNT telt het aantal rijen.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "GROUP BY sorteert het resultaat.",
+      "Een primaire sleutel is voor elk record anders."
+     ],
+     "a": 2,
+     "e": "‘GROUP BY sorteert het resultaat’ klopt niet. GROUP BY voegt rijen samen; sorteren doet ORDER BY."
+    },
+    {
+     "q": "Welke zin over databases klopt?",
+     "c": [
+      "Een attribuut is een rij in de tabel.",
+      "SELECT verwijdert rijen uit een tabel.",
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen."
+     ],
+     "a": 3,
+     "e": "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen."
+    },
+    {
+     "q": "Welke zin over SQL klopt?",
+     "c": [
+      "GROUP BY sorteert het resultaat.",
+      "Met een vreemde sleutel koppel je twee tabellen aan elkaar.",
+      "Een attribuut is een rij in de tabel.",
+      "Twee records mogen dezelfde primaire sleutel hebben."
+     ],
+     "a": 1,
+     "e": "Met een vreemde sleutel koppel je twee tabellen aan elkaar."
+    },
+    {
+     "q": "Welke zin over databases klopt NIET?",
+     "c": [
+      "GROUP BY sorteert het resultaat.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "Een primaire sleutel is voor elk record anders.",
+      "COUNT telt het aantal rijen."
+     ],
+     "a": 0,
+     "e": "‘GROUP BY sorteert het resultaat’ klopt niet. GROUP BY voegt rijen samen; sorteren doet ORDER BY."
+    },
+    {
+     "q": "Wat is waar over SQL?",
+     "c": [
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "SELECT verwijdert rijen uit een tabel.",
+      "Een attribuut is een rij in de tabel."
+     ],
+     "a": 1,
+     "e": "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat."
+    },
+    {
+     "q": "Welke zin over databases klopt?",
+     "c": [
+      "SELECT verwijdert rijen uit een tabel.",
+      "COUNT telt het aantal rijen.",
+      "Een attribuut is een rij in de tabel.",
+      "GROUP BY sorteert het resultaat."
+     ],
+     "a": 1,
+     "e": "COUNT telt het aantal rijen."
+    },
+    {
+     "q": "Welke zin over SQL klopt?",
+     "c": [
+      "Een attribuut is een rij in de tabel.",
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen.",
+      "SELECT verwijdert rijen uit een tabel."
+     ],
+     "a": 2,
+     "e": "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen."
+    },
+    {
+     "q": "Welke zin over SQL klopt NIET?",
+     "c": [
+      "Een primaire sleutel is voor elk record anders.",
+      "SELECT verwijdert rijen uit een tabel.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "ORDER BY sorteert standaard van klein naar groot."
+     ],
+     "a": 1,
+     "e": "‘SELECT verwijdert rijen uit een tabel’ klopt niet. SELECT vraagt gegevens op; verwijderen doe je met DELETE."
+    },
+    {
+     "q": "Wat is waar over databases?",
+     "c": [
+      "SELECT verwijdert rijen uit een tabel.",
+      "Een attribuut is een rij in de tabel.",
+      "ORDER BY sorteert standaard van klein naar groot.",
+      "Twee records mogen dezelfde primaire sleutel hebben."
+     ],
+     "a": 2,
+     "e": "ORDER BY sorteert standaard van klein naar groot."
+    },
+    {
+     "q": "Wat is niet waar over databases?",
+     "c": [
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "ORDER BY sorteert standaard van klein naar groot.",
+      "Met een vreemde sleutel koppel je twee tabellen aan elkaar.",
+      "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen."
+     ],
+     "a": 0,
+     "e": "‘Twee records mogen dezelfde primaire sleutel hebben’ klopt niet. Een primaire sleutel moet uniek zijn."
+    },
+    {
+     "q": "Welke zin over SQL klopt?",
+     "c": [
+      "Een primaire sleutel is voor elk record anders.",
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "SELECT verwijdert rijen uit een tabel.",
+      "Een attribuut is een rij in de tabel."
+     ],
+     "a": 0,
+     "e": "Een primaire sleutel is voor elk record anders."
+    },
+    {
+     "q": "Wat is waar over SQL?",
+     "c": [
+      "SELECT verwijdert rijen uit een tabel.",
+      "Twee records mogen dezelfde primaire sleutel hebben.",
+      "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen.",
+      "Een attribuut is een rij in de tabel."
+     ],
+     "a": 2,
+     "e": "Met WHERE selecteer je alleen de rijen die aan een voorwaarde voldoen."
+    },
+    {
+     "q": "Welke zin over SQL klopt?",
+     "c": [
+      "Een attribuut is een rij in de tabel.",
+      "GROUP BY sorteert het resultaat.",
+      "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat.",
+      "SELECT verwijdert rijen uit een tabel."
+     ],
+     "a": 2,
+     "e": "Een database voorkomt dat je dezelfde gegevens steeds opnieuw opslaat."
+    },
+    {
+     "q": "Wat is waar over databases?",
+     "c": [
+      "GROUP BY sorteert het resultaat.",
+      "Een primaire sleutel is voor elk record anders.",
+      "Een attribuut is een rij in de tabel.",
+      "SELECT verwijdert rijen uit een tabel."
+     ],
+     "a": 1,
+     "e": "Een primaire sleutel is voor elk record anders."
+    }
+   ]
+  },
+  {
+   "title": "Gemengde oefening",
+   "items": [
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een kolom in een tabel, bijvoorbeeld naam of klas?",
+     "c": [
+      "tabel",
+      "GROUP BY",
+      "attribuut",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "‘attribuut’: een kolom in een tabel, bijvoorbeeld naam of klas."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "SQL – het deel van een query dat rijen met dezelfde waarde samenvoegt",
+      "attribuut – een kolom in een tabel, bijvoorbeeld naam of klas",
+      "WHERE – het deel van een query dat de rijen filtert",
+      "primaire sleutel – een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer"
+     ],
+     "a": 0,
+     "e": "Bij ‘SQL’ hoort ‘de taal om gegevens in een database op te vragen en te wijzigen’."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT MAX(punten) FROM Leerling WHERE klas = &#39;4A&#39;;</span>",
+     "c": [
+      "92",
+      "2",
+      "85",
+      "177"
+     ],
+     "a": 0,
+     "e": "Het hoogste aantal punten in klas 4A is 92."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT naam FROM Leerling WHERE punten &gt;= 75;</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Alleen de rijen met 75 punten of meer blijven over."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT MAX(punten) FROM Leerling WHERE klas = &#39;4B&#39;;</span>",
+     "c": [
+      "244",
+      "70",
+      "3",
+      "96"
+     ],
+     "a": 3,
+     "e": "Het hoogste aantal punten in klas 4B is 96."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr></table>Welke naam staat in de eerste rij van het resultaat?<span class='code'>SELECT naam FROM Leerling ORDER BY punten;</span>",
+     "c": [
+      "Sem",
+      "Finn",
+      "Sophie",
+      "Julia"
+     ],
+     "a": 0,
+     "e": "ORDER BY sorteert van klein naar groot als er niets anders staat."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "database – een geordende verzameling gegevens die een computer beheert",
+      "record – één rij in een tabel, bijvoorbeeld één leerling",
+      "ORDER BY – een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer",
+      "WHERE – het deel van een query dat de rijen filtert"
+     ],
+     "a": 2,
+     "e": "Bij ‘ORDER BY’ hoort ‘het deel van een query dat het resultaat sorteert’."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "WHERE – het deel van een query dat de rijen filtert",
+      "SELECT – de SQL-opdracht om gegevens op te vragen",
+      "primaire sleutel – een kolom in een tabel, bijvoorbeeld naam of klas",
+      "ORDER BY – het deel van een query dat het resultaat sorteert"
+     ],
+     "a": 2,
+     "e": "Bij ‘primaire sleutel’ hoort ‘een attribuut dat elk record uniek maakt, bijvoorbeeld een leerlingnummer’."
+    },
+    {
+     "q": "Wat betekent ‘WHERE’?",
+     "c": [
+      "gegevens in rijen en kolommen over één soort ding",
+      "een attribuut dat verwijst naar de primaire sleutel van een andere tabel",
+      "het deel van een query dat de rijen filtert",
+      "het deel van een query dat rijen met dezelfde waarde samenvoegt"
+     ],
+     "a": 2,
+     "e": "‘WHERE’: het deel van een query dat de rijen filtert."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr></table>Welke naam staat in de eerste rij van het resultaat?<span class='code'>SELECT naam FROM Leerling ORDER BY punten;</span>",
+     "c": [
+      "Tess",
+      "Daan",
+      "Finn",
+      "Lucas"
+     ],
+     "a": 3,
+     "e": "ORDER BY sorteert van klein naar groot als er niets anders staat."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "Wat betekent ‘record’?",
+     "c": [
+      "de SQL-opdracht om gegevens op te vragen",
+      "een attribuut dat verwijst naar de primaire sleutel van een andere tabel",
+      "het deel van een query dat de rijen filtert",
+      "één rij in een tabel, bijvoorbeeld één leerling"
+     ],
+     "a": 3,
+     "e": "‘record’: één rij in een tabel, bijvoorbeeld één leerling."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de taal om gegevens in een database op te vragen en te wijzigen?",
+     "c": [
+      "ORDER BY",
+      "SQL",
+      "primaire sleutel",
+      "SELECT"
+     ],
+     "a": 1,
+     "e": "‘SQL’: de taal om gegevens in een database op te vragen en te wijzigen."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Julia</td><td>4B</td><td>78</td></tr><tr><td>Sem</td><td>4C</td><td>74</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr></table>Wat is het resultaat van deze query?<span class='code'>SELECT COUNT(DISTINCT klas) FROM Leerling;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT telt elke klas maar één keer."
+    },
+    {
+     "q": "<b>Leerling</b><table class='sn-table'><tr><th>naam</th><th>klas</th><th>punten</th></tr><tr><td>Lucas</td><td>4C</td><td>65</td></tr><tr><td>Sophie</td><td>4A</td><td>92</td></tr><tr><td>Daan</td><td>4B</td><td>70</td></tr><tr><td>Tess</td><td>4A</td><td>81</td></tr><tr><td>Emma</td><td>4A</td><td>85</td></tr><tr><td>Finn</td><td>4B</td><td>96</td></tr></table>Hoeveel rijen geeft deze query?<span class='code'>SELECT klas, COUNT(*) FROM Leerling GROUP BY klas;</span>",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY maakt één rij voor elke verschillende klas."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-11-29",
+ "country": "be-vl",
+ "subject": "informatica",
+ "grade": "secundair-4"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "bases-de-donnees-et-sql",
+ "title": "Bases de données relationnelles et SQL",
+ "seo_title": "Bases de données – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Bases de données",
+ "domain": "Bases de données",
+ "standard_code": "Humanités générales · Informatique · Bases de données",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Identifier les concepts du modèle relationnel, les clés primaires et étrangères, et écrire des requêtes SQL de sélection et de mise à jour (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Bases de données en informatique (S6) : modèle relationnel, relations, attributs et domaines, clés primaires et étrangères, requêtes SELECT, WHERE, JOIN, ORDER BY, COUNT, UPDATE, INSERT et DELETE. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "SELECT colonnes FROM table WHERE condition",
+ "key_sub": "Une clé primaire identifie chaque ligne ; une clé étrangère référence une autre table.",
+ "body_html": "<h2>Comment faire</h2><p>Une base relationnelle est faite de <b>relations</b> (tables) dont les colonnes sont des <b>attributs</b> avec un <b>domaine</b>.</p><p>La <b>clé primaire</b> identifie chaque ligne ; une <b>clé étrangère</b> fait référence à la clé primaire d’une autre table.</p><p>SQL : SELECT … FROM … WHERE …, ORDER BY, COUNT, JOIN … ON …, et UPDATE, INSERT, DELETE pour modifier les données.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Que renvoie SELECT COUNT(*) FROM Eleve WHERE note &gt;= 10 ?</p><p class='sn-ex-s'>COUNT compte les lignes retenues.</p><p class='sn-ex-a'>Réponse : Le nombre d’élèves ayant au moins 10</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Confondre WHERE et SELECT.</td><td>SELECT : colonnes ; WHERE : lignes.</td></tr><tr><td>Oublier WHERE dans un DELETE.</td><td>Toutes les lignes seraient supprimées.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi plusieurs tables ?",
+   "a": "Pour éviter les répétitions et les incohérences ; les jointures relient les tables."
+  },
+  {
+   "q": "Qu’est-ce qu’un SGBD ?",
+   "a": "Un logiciel comme SQLite ou MySQL qui stocke les données et gère les accès."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Requêtes SQL",
+   "items": [
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "45",
+      "17",
+      "3",
+      "13"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2A est 17."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 13;</span>",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "On garde les notes supérieures ou égales à 13."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "Que fait la requête ?<span class='code'>UPDATE Eleve SET note = note + 2 WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "elle augmente de 2 toutes les notes",
+      "elle augmente de 2 la note des élèves de 2A",
+      "elle supprime les élèves de 2A",
+      "elle ajoute une ligne à la table"
+     ],
+     "a": 1,
+     "e": "UPDATE modifie des lignes existantes ; WHERE choisit lesquelles."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 15;</span>",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "On garde les notes supérieures ou égales à 15."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "Que fait la requête ?<span class='code'>UPDATE Eleve SET note = note + 1 WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "elle augmente de 1 la note des élèves de 2A",
+      "elle augmente de 1 toutes les notes",
+      "elle ajoute une ligne à la table",
+      "elle supprime les élèves de 2A"
+     ],
+     "a": 0,
+     "e": "UPDATE modifie des lignes existantes ; WHERE choisit lesquelles."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "45",
+      "17",
+      "13",
+      "3"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2A est 17."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2B&#39;;</span>",
+     "c": [
+      "44",
+      "3",
+      "18",
+      "12"
+     ],
+     "a": 2,
+     "e": "La meilleure note de la 2B est 18."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2B&#39;;</span>",
+     "c": [
+      "2",
+      "14",
+      "12",
+      "26"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2B est 14."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 13;</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "On garde les notes supérieures ou égales à 13."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 10;</span>",
+     "c": [
+      "4",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "On garde les notes supérieures ou égales à 10."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : SGBD ?",
+     "c": [
+      "le logiciel qui gère la base de données",
+      "modifie des lignes existantes",
+      "ajoute une ligne",
+      "un attribut qui fait référence à la clé primaire d’une autre relation"
+     ],
+     "a": 0,
+     "e": "SGBD : le logiciel qui gère la base de données."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "INSERT – ajoute une ligne",
+      "DELETE – supprime des lignes",
+      "WHERE – le logiciel qui gère la base de données",
+      "SGBD – le logiciel qui gère la base de données"
+     ],
+     "a": 2,
+     "e": "La bonne association est : WHERE – filtre les lignes selon une condition."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "SELECT – supprime des lignes",
+      "DELETE – l’ensemble des valeurs possibles d’un attribut",
+      "clé étrangère – un attribut qui fait référence à la clé primaire d’une autre relation",
+      "domaine – une colonne d’une relation"
+     ],
+     "a": 2,
+     "e": "Clé étrangère : un attribut qui fait référence à la clé primaire d’une autre relation."
+    },
+    {
+     "q": "Que désigne : relation ?",
+     "c": [
+      "une table du modèle relationnel",
+      "ajoute une ligne",
+      "modifie des lignes existantes",
+      "choisit les colonnes à afficher"
+     ],
+     "a": 0,
+     "e": "Relation : une table du modèle relationnel."
+    },
+    {
+     "q": "Que désigne : clé primaire ?",
+     "c": [
+      "le logiciel qui gère la base de données",
+      "un attribut qui identifie chaque ligne de façon unique",
+      "l’ensemble des valeurs possibles d’un attribut",
+      "supprime des lignes"
+     ],
+     "a": 1,
+     "e": "Clé primaire : un attribut qui identifie chaque ligne de façon unique."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "DELETE – modifie des lignes existantes",
+      "JOIN – choisit les colonnes à afficher",
+      "attribut – un attribut qui fait référence à la clé primaire d’une autre relation",
+      "UPDATE – modifie des lignes existantes"
+     ],
+     "a": 3,
+     "e": "UPDATE : modifie des lignes existantes."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : réunit les lignes de deux tables ?",
+     "c": [
+      "JOIN",
+      "attribut",
+      "SELECT",
+      "relation"
+     ],
+     "a": 0,
+     "e": "JOIN : réunit les lignes de deux tables."
+    },
+    {
+     "q": "Que désigne : JOIN ?",
+     "c": [
+      "filtre les lignes selon une condition",
+      "choisit les colonnes à afficher",
+      "une table du modèle relationnel",
+      "réunit les lignes de deux tables"
+     ],
+     "a": 3,
+     "e": "JOIN : réunit les lignes de deux tables."
+    },
+    {
+     "q": "Que désigne : INSERT ?",
+     "c": [
+      "filtre les lignes selon une condition",
+      "un attribut qui fait référence à la clé primaire d’une autre relation",
+      "un attribut qui identifie chaque ligne de façon unique",
+      "ajoute une ligne"
+     ],
+     "a": 3,
+     "e": "INSERT : ajoute une ligne."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : filtre les lignes selon une condition ?",
+     "c": [
+      "clé étrangère",
+      "JOIN",
+      "WHERE",
+      "INSERT"
+     ],
+     "a": 2,
+     "e": "WHERE : filtre les lignes selon une condition."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une table du modèle relationnel ?",
+     "c": [
+      "SGBD",
+      "SELECT",
+      "relation",
+      "JOIN"
+     ],
+     "a": 2,
+     "e": "Relation : une table du modèle relationnel."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : choisit les colonnes à afficher ?",
+     "c": [
+      "clé étrangère",
+      "WHERE",
+      "SELECT",
+      "relation"
+     ],
+     "a": 2,
+     "e": "SELECT : choisit les colonnes à afficher."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : l’ensemble des valeurs possibles d’un attribut ?",
+     "c": [
+      "INSERT",
+      "domaine",
+      "attribut",
+      "SGBD"
+     ],
+     "a": 1,
+     "e": "Domaine : l’ensemble des valeurs possibles d’un attribut."
+    },
+    {
+     "q": "Que désigne : clé étrangère ?",
+     "c": [
+      "ajoute une ligne",
+      "réunit les lignes de deux tables",
+      "supprime des lignes",
+      "un attribut qui fait référence à la clé primaire d’une autre relation"
+     ],
+     "a": 3,
+     "e": "Clé étrangère : un attribut qui fait référence à la clé primaire d’une autre relation."
+    },
+    {
+     "q": "Que désigne : DELETE ?",
+     "c": [
+      "le logiciel qui gère la base de données",
+      "modifie des lignes existantes",
+      "filtre les lignes selon une condition",
+      "supprime des lignes"
+     ],
+     "a": 3,
+     "e": "DELETE : supprime des lignes."
+    },
+    {
+     "q": "Que désigne : domaine ?",
+     "c": [
+      "une colonne d’une relation",
+      "l’ensemble des valeurs possibles d’un attribut",
+      "une table du modèle relationnel",
+      "le logiciel qui gère la base de données"
+     ],
+     "a": 1,
+     "e": "Domaine : l’ensemble des valeurs possibles d’un attribut."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "domaine – choisit les colonnes à afficher",
+      "SELECT – choisit les colonnes à afficher",
+      "INSERT – ajoute une ligne",
+      "relation – une table du modèle relationnel"
+     ],
+     "a": 0,
+     "e": "La bonne association est : domaine – l’ensemble des valeurs possibles d’un attribut."
+    },
+    {
+     "q": "Que désigne : attribut ?",
+     "c": [
+      "choisit les colonnes à afficher",
+      "une colonne d’une relation",
+      "un attribut qui fait référence à la clé primaire d’une autre relation",
+      "réunit les lignes de deux tables"
+     ],
+     "a": 1,
+     "e": "Attribut : une colonne d’une relation."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : ajoute une ligne ?",
+     "c": [
+      "INSERT",
+      "clé primaire",
+      "domaine",
+      "clé étrangère"
+     ],
+     "a": 0,
+     "e": "INSERT : ajoute une ligne."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le logiciel qui gère la base de données ?",
+     "c": [
+      "relation",
+      "SGBD",
+      "UPDATE",
+      "JOIN"
+     ],
+     "a": 1,
+     "e": "SGBD : le logiciel qui gère la base de données."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur les bases de données est fausse ?",
+     "c": [
+      "Une clé étrangère relie deux tables.",
+      "Une clé primaire peut être vide.",
+      "COUNT(*) compte les lignes.",
+      "ORDER BY trie le résultat."
+     ],
+     "a": 1,
+     "e": "La phrase « Une clé primaire peut être vide » est fausse. Elle doit toujours avoir une valeur."
+    },
+    {
+     "q": "Quelle phrase sur les bases de données est juste ?",
+     "c": [
+      "COUNT(*) compte les lignes.",
+      "Une clé primaire peut être vide.",
+      "WHERE choisit les colonnes.",
+      "DELETE supprime la table entière avec sa structure."
+     ],
+     "a": 0,
+     "e": "COUNT(*) compte les lignes."
+    },
+    {
+     "q": "Quelle affirmation sur SQL est vraie ?",
+     "c": [
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "WHERE choisit les colonnes.",
+      "Une clé étrangère relie deux tables.",
+      "Une clé primaire peut être vide."
+     ],
+     "a": 2,
+     "e": "Une clé étrangère relie deux tables."
+    },
+    {
+     "q": "Quelle affirmation sur SQL est vraie ?",
+     "c": [
+      "DELETE supprime la table entière avec sa structure.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "WHERE choisit les colonnes.",
+      "Une clé primaire ne peut pas contenir de doublon."
+     ],
+     "a": 3,
+     "e": "Une clé primaire ne peut pas contenir de doublon."
+    },
+    {
+     "q": "Quelle phrase sur les bases de données est fausse ?",
+     "c": [
+      "COUNT(*) compte les lignes.",
+      "WHERE choisit les colonnes.",
+      "ORDER BY trie le résultat.",
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs."
+     ],
+     "a": 1,
+     "e": "La phrase « WHERE choisit les colonnes » est fausse. SELECT choisit les colonnes ; WHERE filtre les lignes."
+    },
+    {
+     "q": "Quelle phrase sur SQL est juste ?",
+     "c": [
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs.",
+      "DELETE supprime la table entière avec sa structure.",
+      "Une clé primaire peut être vide.",
+      "ORDER BY trie par ordre décroissant par défaut."
+     ],
+     "a": 0,
+     "e": "Un SGBD gère les accès simultanés de plusieurs utilisateurs."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est vraie ?",
+     "c": [
+      "Une clé primaire peut être vide.",
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "WHERE choisit les colonnes."
+     ],
+     "a": 1,
+     "e": "Un SGBD gère les accès simultanés de plusieurs utilisateurs."
+    },
+    {
+     "q": "Quelle phrase sur les bases de données est juste ?",
+     "c": [
+      "DELETE supprime la table entière avec sa structure.",
+      "ORDER BY trie le résultat.",
+      "Une clé primaire peut être vide.",
+      "ORDER BY trie par ordre décroissant par défaut."
+     ],
+     "a": 1,
+     "e": "ORDER BY trie le résultat."
+    },
+    {
+     "q": "Quelle affirmation sur SQL est fausse ?",
+     "c": [
+      "ORDER BY trie le résultat.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "Une clé étrangère relie deux tables.",
+      "COUNT(*) compte les lignes."
+     ],
+     "a": 1,
+     "e": "La phrase « ORDER BY trie par ordre décroissant par défaut » est fausse. Par défaut l’ordre est croissant."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est fausse ?",
+     "c": [
+      "Une clé étrangère relie deux tables.",
+      "Une clé primaire ne peut pas contenir de doublon.",
+      "COUNT(*) compte les lignes.",
+      "DELETE supprime la table entière avec sa structure."
+     ],
+     "a": 3,
+     "e": "La phrase « DELETE supprime la table entière avec sa structure » est fausse. DELETE supprime des lignes ; DROP TABLE supprime la table."
+    },
+    {
+     "q": "Quelle phrase sur SQL est juste ?",
+     "c": [
+      "ORDER BY trie le résultat.",
+      "Une clé primaire peut être vide.",
+      "DELETE supprime la table entière avec sa structure.",
+      "ORDER BY trie par ordre décroissant par défaut."
+     ],
+     "a": 0,
+     "e": "ORDER BY trie le résultat."
+    },
+    {
+     "q": "Quelle phrase sur SQL est fausse ?",
+     "c": [
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs.",
+      "COUNT(*) compte les lignes.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "Une clé étrangère relie deux tables."
+     ],
+     "a": 2,
+     "e": "La phrase « ORDER BY trie par ordre décroissant par défaut » est fausse. Par défaut l’ordre est croissant."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est vraie ?",
+     "c": [
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "WHERE choisit les colonnes.",
+      "DELETE supprime la table entière avec sa structure.",
+      "Une clé primaire ne peut pas contenir de doublon."
+     ],
+     "a": 3,
+     "e": "Une clé primaire ne peut pas contenir de doublon."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est vraie ?",
+     "c": [
+      "DELETE supprime la table entière avec sa structure.",
+      "WHERE choisit les colonnes.",
+      "COUNT(*) compte les lignes.",
+      "Une clé primaire peut être vide."
+     ],
+     "a": 2,
+     "e": "COUNT(*) compte les lignes."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est fausse ?",
+     "c": [
+      "Une clé primaire peut être vide.",
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs.",
+      "Une clé primaire ne peut pas contenir de doublon.",
+      "ORDER BY trie le résultat."
+     ],
+     "a": 0,
+     "e": "La phrase « Une clé primaire peut être vide » est fausse. Elle doit toujours avoir une valeur."
+    },
+    {
+     "q": "Quelle phrase sur SQL est juste ?",
+     "c": [
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "WHERE choisit les colonnes.",
+      "Une clé primaire ne peut pas contenir de doublon.",
+      "DELETE supprime la table entière avec sa structure."
+     ],
+     "a": 2,
+     "e": "Une clé primaire ne peut pas contenir de doublon."
+    },
+    {
+     "q": "Quelle phrase sur SQL est fausse ?",
+     "c": [
+      "WHERE choisit les colonnes.",
+      "Une clé étrangère relie deux tables.",
+      "COUNT(*) compte les lignes.",
+      "ORDER BY trie le résultat."
+     ],
+     "a": 0,
+     "e": "La phrase « WHERE choisit les colonnes » est fausse. SELECT choisit les colonnes ; WHERE filtre les lignes."
+    },
+    {
+     "q": "Quelle phrase sur SQL est fausse ?",
+     "c": [
+      "COUNT(*) compte les lignes.",
+      "ORDER BY trie le résultat.",
+      "Une clé étrangère relie deux tables.",
+      "Une clé primaire peut être vide."
+     ],
+     "a": 3,
+     "e": "La phrase « Une clé primaire peut être vide » est fausse. Elle doit toujours avoir une valeur."
+    },
+    {
+     "q": "Quelle phrase sur SQL est fausse ?",
+     "c": [
+      "Une clé étrangère relie deux tables.",
+      "ORDER BY trie le résultat.",
+      "DELETE supprime la table entière avec sa structure.",
+      "COUNT(*) compte les lignes."
+     ],
+     "a": 2,
+     "e": "La phrase « DELETE supprime la table entière avec sa structure » est fausse. DELETE supprime des lignes ; DROP TABLE supprime la table."
+    },
+    {
+     "q": "Quelle affirmation sur les bases de données est vraie ?",
+     "c": [
+      "DELETE supprime la table entière avec sa structure.",
+      "WHERE choisit les colonnes.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "ORDER BY trie le résultat."
+     ],
+     "a": 3,
+     "e": "ORDER BY trie le résultat."
+    }
+   ]
+  },
+  {
+   "title": "Encore des requêtes",
+   "items": [
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Inès",
+      "Nathan",
+      "Chloé",
+      "Tom"
+     ],
+     "a": 3,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 15;</span>",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "On garde les notes supérieures ou égales à 15."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Tom",
+      "Nathan",
+      "Léa",
+      "Inès"
+     ],
+     "a": 0,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 14;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "On garde les notes supérieures ou égales à 14."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Inès",
+      "Nathan",
+      "Hugo",
+      "Jade"
+     ],
+     "a": 1,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 12;</span>",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "On garde les notes supérieures ou égales à 12."
+    },
+    {
+     "q": "Que fait la requête ?<span class='code'>UPDATE Eleve SET note = note + 3 WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "elle ajoute une ligne à la table",
+      "elle augmente de 3 toutes les notes",
+      "elle augmente de 3 la note des élèves de 2A",
+      "elle supprime les élèves de 2A"
+     ],
+     "a": 2,
+     "e": "UPDATE modifie des lignes existantes ; WHERE choisit lesquelles."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Tom",
+      "Nathan",
+      "Louis",
+      "Jade"
+     ],
+     "a": 0,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2B&#39;;</span>",
+     "c": [
+      "14",
+      "18",
+      "2",
+      "32"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2B est 18."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 13;</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "On garde les notes supérieures ou égales à 13."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2C&#39;;</span>",
+     "c": [
+      "11",
+      "2",
+      "20",
+      "9"
+     ],
+     "a": 0,
+     "e": "La meilleure note de la 2C est 11."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "13",
+      "3",
+      "17",
+      "45"
+     ],
+     "a": 2,
+     "e": "La meilleure note de la 2A est 17."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Quelle affirmation sur les clés est vraie ?",
+     "c": [
+      "Une clé étrangère relie deux tables.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "DELETE supprime la table entière avec sa structure.",
+      "WHERE choisit les colonnes."
+     ],
+     "a": 0,
+     "e": "Une clé étrangère relie deux tables."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "clé étrangère – réunit les lignes de deux tables",
+      "UPDATE – modifie des lignes existantes",
+      "attribut – une colonne d’une relation",
+      "JOIN – réunit les lignes de deux tables"
+     ],
+     "a": 0,
+     "e": "La bonne association est : clé étrangère – un attribut qui fait référence à la clé primaire d’une autre relation."
+    },
+    {
+     "q": "Quelle phrase sur les clés est fausse ?",
+     "c": [
+      "Une clé primaire peut être vide.",
+      "ORDER BY trie le résultat.",
+      "COUNT(*) compte les lignes.",
+      "Une clé étrangère relie deux tables."
+     ],
+     "a": 0,
+     "e": "La phrase « Une clé primaire peut être vide » est fausse. Elle doit toujours avoir une valeur."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "2",
+      "28",
+      "13",
+      "15"
+     ],
+     "a": 3,
+     "e": "La meilleure note de la 2A est 15."
+    },
+    {
+     "q": "Quelle affirmation sur les clés est fausse ?",
+     "c": [
+      "COUNT(*) compte les lignes.",
+      "DELETE supprime la table entière avec sa structure.",
+      "Un SGBD gère les accès simultanés de plusieurs utilisateurs.",
+      "ORDER BY trie le résultat."
+     ],
+     "a": 1,
+     "e": "La phrase « DELETE supprime la table entière avec sa structure » est fausse. DELETE supprime des lignes ; DROP TABLE supprime la table."
+    },
+    {
+     "q": "Que signifie : clé primaire ?",
+     "c": [
+      "une colonne d’une relation",
+      "une table du modèle relationnel",
+      "filtre les lignes selon une condition",
+      "un attribut qui identifie chaque ligne de façon unique"
+     ],
+     "a": 3,
+     "e": "Clé primaire : un attribut qui identifie chaque ligne de façon unique."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2A&#39;;</span>",
+     "c": [
+      "30",
+      "13",
+      "17",
+      "2"
+     ],
+     "a": 2,
+     "e": "La meilleure note de la 2A est 17."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Eleve;</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "DISTINCT ne compte chaque classe qu’une fois."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2B&#39;;</span>",
+     "c": [
+      "44",
+      "18",
+      "3",
+      "12"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2B est 18."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Nathan",
+      "Tom",
+      "Louis",
+      "Hugo"
+     ],
+     "a": 1,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Combien de lignes renvoie la requête ?<span class='code'>SELECT nom FROM Eleve WHERE note &gt;= 12;</span>",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "On garde les notes supérieures ou égales à 12."
+    },
+    {
+     "q": "Quelle phrase sur les clés est juste ?",
+     "c": [
+      "Une clé primaire peut être vide.",
+      "DELETE supprime la table entière avec sa structure.",
+      "WHERE choisit les colonnes.",
+      "Une clé étrangère relie deux tables."
+     ],
+     "a": 3,
+     "e": "Une clé étrangère relie deux tables."
+    },
+    {
+     "q": "Que signifie : DELETE ?",
+     "c": [
+      "l’ensemble des valeurs possibles d’un attribut",
+      "le logiciel qui gère la base de données",
+      "supprime des lignes",
+      "choisit les colonnes à afficher"
+     ],
+     "a": 2,
+     "e": "DELETE : supprime des lignes."
+    },
+    {
+     "q": "Que signifie : JOIN ?",
+     "c": [
+      "un attribut qui identifie chaque ligne de façon unique",
+      "ajoute une ligne",
+      "réunit les lignes de deux tables",
+      "filtre les lignes selon une condition"
+     ],
+     "a": 2,
+     "e": "JOIN : réunit les lignes de deux tables."
+    },
+    {
+     "q": "Quelle phrase sur les clés est juste ?",
+     "c": [
+      "Une clé primaire peut être vide.",
+      "ORDER BY trie par ordre décroissant par défaut.",
+      "ORDER BY trie le résultat.",
+      "DELETE supprime la table entière avec sa structure."
+     ],
+     "a": 2,
+     "e": "ORDER BY trie le résultat."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Louis</td><td>2B</td><td>18</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2B&#39;;</span>",
+     "c": [
+      "3",
+      "18",
+      "12",
+      "44"
+     ],
+     "a": 1,
+     "e": "La meilleure note de la 2B est 18."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr><tr><td>Inès</td><td>2A</td><td>17</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr></table>Que renvoie la requête ?<span class='code'>SELECT MAX(note) FROM Eleve WHERE classe = &#39;2C&#39;;</span>",
+     "c": [
+      "11",
+      "9",
+      "20",
+      "2"
+     ],
+     "a": 0,
+     "e": "La meilleure note de la 2C est 11."
+    },
+    {
+     "q": "<b>Eleve</b><table class='sn-table'><tr><th>nom</th><th>classe</th><th>note</th></tr><tr><td>Hugo</td><td>2B</td><td>12</td></tr><tr><td>Léa</td><td>2A</td><td>15</td></tr><tr><td>Chloé</td><td>2A</td><td>13</td></tr><tr><td>Jade</td><td>2B</td><td>14</td></tr><tr><td>Tom</td><td>2C</td><td>9</td></tr><tr><td>Nathan</td><td>2C</td><td>11</td></tr></table>Quel nom est en première ligne ?<span class='code'>SELECT nom FROM Eleve ORDER BY note;</span>",
+     "c": [
+      "Léa",
+      "Hugo",
+      "Nathan",
+      "Tom"
+     ],
+     "a": 3,
+     "e": "ORDER BY trie par ordre croissant par défaut : la plus petite note vient en premier."
+    },
+    {
+     "q": "Que signifie : domaine ?",
+     "c": [
+      "un attribut qui fait référence à la clé primaire d’une autre relation",
+      "l’ensemble des valeurs possibles d’un attribut",
+      "un attribut qui identifie chaque ligne de façon unique",
+      "filtre les lignes selon une condition"
+     ],
+     "a": 1,
+     "e": "Domaine : l’ensemble des valeurs possibles d’un attribut."
+    },
+    {
+     "q": "Que signifie : WHERE ?",
+     "c": [
+      "un attribut qui fait référence à la clé primaire d’une autre relation",
+      "choisit les colonnes à afficher",
+      "modifie des lignes existantes",
+      "filtre les lignes selon une condition"
+     ],
+     "a": 3,
+     "e": "WHERE : filtre les lignes selon une condition."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

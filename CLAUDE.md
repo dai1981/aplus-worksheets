@@ -2979,6 +2979,12 @@ TW / 資訊科技（十二年國民基本教育課程綱要 科技領域：資�
 tw_inf.ok_text は OpenCC s2tw で 1 文字ずつ簡體字を検出する（台・干・里・占・布・只・才・祕 は許可）。title・kb ≤ 40、ks ≤ 80。**tw の単元を足したら `python3 tools/build_cjk_font.py`**。トピックは topics.php の `topic_defs_informatics_tw()`（programming-and-algorithms など）、MQ_TOPIC_FIELD にも入れた
 TW / 資訊科技 は國中七年級〜高中（36 単元）まで完了。高中の加深加廣選修（進階程式設計など）は必要なら後で
 
+BE / Informatica・Informatique（België: Vlaanderen は eindtermen eerste en tweede graad secundair onderwijs, sleutelcompetentie digitale competentie en mediawijsheid；FWB は secondaire supérieur の informatique（référentiel FMTTN du tronc commun の続き））— country `be-vl` の subject `informatica`（grade secundair-1〜4）と `be-fr` の subject `informatique`（grade s4〜s6）。
+算数・理科と同じく `python3 tools/be_run.py vl inf`・`python3 tools/be_run.py fr inf`（kind nli・fri）：NL の nl_inf（klas-1〜4 → secundair-1〜4）と FR の fr_inf（seconde・première・terminale → s4〜s6）を seed + 7000 で動かし、nl_sci.it・fr_sci.it を fix_item で包んで書く。コード（<span class='code'>）の中は B.apply が変えない。
+be_common の置き換え：AMS-IX → BNIX（Brussel）、Autoriteit Persoonsgegevens → Gegevensbeschermingsautoriteit (GBA)、BSN → rijksregisternummer、Auteurswet → wet op het auteursrecht、computervredebreuk → hacking、Kindertelefoon → Awel (102)・Child Focus (116 000)、Fraudehelpdesk → Meldpunt van de FOD Economie；FR は 3018 → 103 (Écoute-Enfants)、「en NSI/SNT (…)」→「en informatique (…)」（LEAKS にも足した）。
+standard_code は「Eindtermen eerste graad · Digitale competentie en mediawijsheid · Programmeren」「Humanités générales · Informatique · Programmation」。トピックは topic_defs_informatica_nl・topic_defs_informatique_fr を共用。NL・FR の情報を直したら be_run.py も実行する
+BE / Informatica は 1ste〜4de jaar secundair（36 単元）、Informatique は 4e〜6e secondaire（34 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

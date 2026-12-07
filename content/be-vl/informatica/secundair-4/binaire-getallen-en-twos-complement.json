@@ -1,0 +1,1157 @@
+{
+ "slug": "binaire-getallen-en-twos-complement",
+ "title": "Binaire getallen en two’s complement",
+ "seo_title": "Two’s complement – informatica 4de jaar secundair: werkbladen met oplossingen",
+ "short_title": "Two’s complement",
+ "domain": "Informatie",
+ "standard_code": "Eindtermen tweede graad · Digitale competentie en mediawijsheid · Informatie",
+ "standard_url": "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/ict-en-digitale-competenties-in-de-onderwijsdoelen-bereid-je-leerlingen-voor-op-de-digitale-toekomst",
+ "standard_text": "Leerlingen rekenen binair en slaan negatieve gehele getallen op met two’s complement (samenvatting; eindtermen tweede graad secundair onderwijs, sleutelcompetentie digitale competentie en mediawijsheid, Vlaanderen, 4de jaar secundair).",
+ "meta_desc": "Oefenen met two’s complement voor informatica in het 4de jaar secundair: omrekenen tussen decimaal, binair en hexadecimaal, binair optellen, two’s complement, het tekenbit, overflow en het bereik. 100 oefenvragen online met uitleg en een werkblad om te printen, met antwoorden.",
+ "key_big": "Omkeren en 1 erbij",
+ "key_sub": "In two’s complement krijg je −x door alle bits van x om te keren en er 1 bij op te tellen.",
+ "body_html": "<h2>Zo pak je het aan</h2><p>Negatieve getallen sla je op in <b>two’s complement</b>: keer alle bits van x om en tel er 1 bij op. Zo wordt 5 = 00000101 tot −5 = 11111011.</p><p>Het meest linkse bit is het <b>tekenbit</b>. Met 8 bits loopt het bereik van −128 tot en met 127.</p><p>Past een uitkomst niet meer, dan ontstaat <b>overflow</b> en is de uitkomst fout.</p><div class='sn-ex'><span class='sn-ex-t'>Voorbeeld</span><p class='sn-ex-q'>Hoe schrijf je −6 in 8-bits two’s complement?</p><p class='sn-ex-s'>6 = 00000110.</p><p class='sn-ex-s'>Omkeren: 11111001.</p><p class='sn-ex-s'>Plus 1.</p><p class='sn-ex-a'>Antwoord: 11111010</p></div><h2>Veelgemaakte fouten</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fout</th><th>Goed</th></tr></thead><tbody><tr><td>Na het omkeren de 1 vergeten.</td><td>Eerst omkeren, dan 1 erbij.</td></tr><tr><td>Het bereik tot 255 laten lopen.</td><td>Met een tekenbit gaat het maar tot 127.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Waarom two’s complement?",
+   "a": "Dan kan de processor aftrekken als optellen doen en heeft hij maar één rekeneenheid nodig."
+  },
+  {
+   "q": "Wat gebeurt er bij 127 + 1 met 8 bits?",
+   "a": "Je krijgt 10000000, dat is −128: een overflow."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrippen",
+   "items": [
+    {
+     "q": "Welk begrip past bij deze omschrijving: een groep van 4 bits, die je met één hexadecimaal cijfer schrijft?",
+     "c": [
+      "tekenbit",
+      "two’s complement",
+      "nibble",
+      "hexadecimaal"
+     ],
+     "a": 2,
+     "e": "‘nibble’: een groep van 4 bits, die je met één hexadecimaal cijfer schrijft."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een groep van 8 bits?",
+     "c": [
+      "hexadecimaal",
+      "two’s complement",
+      "binair optellen",
+      "byte"
+     ],
+     "a": 3,
+     "e": "‘byte’: een groep van 8 bits."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "tekenbit – het meest linkse bit, dat aangeeft of het getal negatief is",
+      "nibble – een groep van 4 bits, die je met één hexadecimaal cijfer schrijft",
+      "binair optellen – een groep van 8 bits",
+      "bitsgewijs omkeren – elke 0 een 1 maken en elke 1 een 0"
+     ],
+     "a": 2,
+     "e": "Bij ‘binair optellen’ hoort ‘optellen met 0 en 1, waarbij 1 + 1 = 10’."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "byte – de kleinste en de grootste waarde die je met een aantal bits kunt opslaan",
+      "nibble – een groep van 4 bits, die je met één hexadecimaal cijfer schrijft",
+      "hexadecimaal – het talstelsel met grondtal 16, met 0–9 en A–F",
+      "onthouden – de 1 die je bij binair optellen naar de volgende plaats doorschuift"
+     ],
+     "a": 0,
+     "e": "Bij ‘byte’ hoort ‘een groep van 8 bits’."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een uitkomst die te groot is voor het aantal bits?",
+     "c": [
+      "overflow",
+      "two’s complement",
+      "byte",
+      "bitsgewijs omkeren"
+     ],
+     "a": 0,
+     "e": "‘overflow’: een uitkomst die te groot is voor het aantal bits."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: optellen met 0 en 1, waarbij 1 + 1 = 10?",
+     "c": [
+      "binair optellen",
+      "onthouden",
+      "hexadecimaal",
+      "tekenbit"
+     ],
+     "a": 0,
+     "e": "‘binair optellen’: optellen met 0 en 1, waarbij 1 + 1 = 10."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: elke 0 een 1 maken en elke 1 een 0?",
+     "c": [
+      "overflow",
+      "two’s complement",
+      "binair optellen",
+      "bitsgewijs omkeren"
+     ],
+     "a": 3,
+     "e": "‘bitsgewijs omkeren’: elke 0 een 1 maken en elke 1 een 0."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het talstelsel met grondtal 16, met 0–9 en A–F?",
+     "c": [
+      "two’s complement",
+      "hexadecimaal",
+      "onthouden",
+      "nibble"
+     ],
+     "a": 1,
+     "e": "‘hexadecimaal’: het talstelsel met grondtal 16, met 0–9 en A–F."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de 1 die je bij binair optellen naar de volgende plaats doorschuift?",
+     "c": [
+      "overflow",
+      "two’s complement",
+      "onthouden",
+      "binair optellen"
+     ],
+     "a": 2,
+     "e": "‘onthouden’: de 1 die je bij binair optellen naar de volgende plaats doorschuift."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "two’s complement – de kleinste en de grootste waarde die je met een aantal bits kunt opslaan",
+      "binair optellen – optellen met 0 en 1, waarbij 1 + 1 = 10",
+      "byte – de 1 die je bij binair optellen naar de volgende plaats doorschuift",
+      "bereik – de 1 die je bij binair optellen naar de volgende plaats doorschuift"
+     ],
+     "a": 1,
+     "e": "‘binair optellen’: optellen met 0 en 1, waarbij 1 + 1 = 10."
+    },
+    {
+     "q": "Wat betekent ‘onthouden’?",
+     "c": [
+      "elke 0 een 1 maken en elke 1 een 0",
+      "de 1 die je bij binair optellen naar de volgende plaats doorschuift",
+      "een manier om negatieve gehele getallen binair op te slaan",
+      "het meest linkse bit, dat aangeeft of het getal negatief is"
+     ],
+     "a": 1,
+     "e": "‘onthouden’: de 1 die je bij binair optellen naar de volgende plaats doorschuift."
+    },
+    {
+     "q": "Wat betekent ‘binair optellen’?",
+     "c": [
+      "een groep van 4 bits, die je met één hexadecimaal cijfer schrijft",
+      "het meest linkse bit, dat aangeeft of het getal negatief is",
+      "het talstelsel met grondtal 16, met 0–9 en A–F",
+      "optellen met 0 en 1, waarbij 1 + 1 = 10"
+     ],
+     "a": 3,
+     "e": "‘binair optellen’: optellen met 0 en 1, waarbij 1 + 1 = 10."
+    },
+    {
+     "q": "Wat betekent ‘hexadecimaal’?",
+     "c": [
+      "de kleinste en de grootste waarde die je met een aantal bits kunt opslaan",
+      "de 1 die je bij binair optellen naar de volgende plaats doorschuift",
+      "het meest linkse bit, dat aangeeft of het getal negatief is",
+      "het talstelsel met grondtal 16, met 0–9 en A–F"
+     ],
+     "a": 3,
+     "e": "‘hexadecimaal’: het talstelsel met grondtal 16, met 0–9 en A–F."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "byte – elke 0 een 1 maken en elke 1 een 0",
+      "tekenbit – een uitkomst die te groot is voor het aantal bits",
+      "two’s complement – een manier om negatieve gehele getallen binair op te slaan",
+      "overflow – de kleinste en de grootste waarde die je met een aantal bits kunt opslaan"
+     ],
+     "a": 2,
+     "e": "‘two’s complement’: een manier om negatieve gehele getallen binair op te slaan."
+    },
+    {
+     "q": "Wat betekent ‘bitsgewijs omkeren’?",
+     "c": [
+      "de 1 die je bij binair optellen naar de volgende plaats doorschuift",
+      "elke 0 een 1 maken en elke 1 een 0",
+      "de kleinste en de grootste waarde die je met een aantal bits kunt opslaan",
+      "een groep van 8 bits"
+     ],
+     "a": 1,
+     "e": "‘bitsgewijs omkeren’: elke 0 een 1 maken en elke 1 een 0."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "byte – het talstelsel met grondtal 16, met 0–9 en A–F",
+      "tekenbit – elke 0 een 1 maken en elke 1 een 0",
+      "bitsgewijs omkeren – elke 0 een 1 maken en elke 1 een 0",
+      "onthouden – een uitkomst die te groot is voor het aantal bits"
+     ],
+     "a": 2,
+     "e": "‘bitsgewijs omkeren’: elke 0 een 1 maken en elke 1 een 0."
+    },
+    {
+     "q": "Wat betekent ‘tekenbit’?",
+     "c": [
+      "een groep van 8 bits",
+      "het meest linkse bit, dat aangeeft of het getal negatief is",
+      "de kleinste en de grootste waarde die je met een aantal bits kunt opslaan",
+      "de 1 die je bij binair optellen naar de volgende plaats doorschuift"
+     ],
+     "a": 1,
+     "e": "‘tekenbit’: het meest linkse bit, dat aangeeft of het getal negatief is."
+    },
+    {
+     "q": "Wat betekent ‘two’s complement’?",
+     "c": [
+      "het meest linkse bit, dat aangeeft of het getal negatief is",
+      "een groep van 8 bits",
+      "het talstelsel met grondtal 16, met 0–9 en A–F",
+      "een manier om negatieve gehele getallen binair op te slaan"
+     ],
+     "a": 3,
+     "e": "‘two’s complement’: een manier om negatieve gehele getallen binair op te slaan."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het meest linkse bit, dat aangeeft of het getal negatief is?",
+     "c": [
+      "tekenbit",
+      "bitsgewijs omkeren",
+      "bereik",
+      "byte"
+     ],
+     "a": 0,
+     "e": "‘tekenbit’: het meest linkse bit, dat aangeeft of het getal negatief is."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de kleinste en de grootste waarde die je met een aantal bits kunt opslaan?",
+     "c": [
+      "bereik",
+      "tekenbit",
+      "overflow",
+      "hexadecimaal"
+     ],
+     "a": 0,
+     "e": "‘bereik’: de kleinste en de grootste waarde die je met een aantal bits kunt opslaan."
+    }
+   ]
+  },
+  {
+   "title": "Getallen omrekenen",
+   "items": [
+    {
+     "q": "Hoe schrijf je <b>10010100</b>₂ hexadecimaal?",
+     "c": [
+      "94",
+      "49",
+      "95",
+      "84"
+     ],
+     "a": 0,
+     "e": "Groepeer de bits per 4: 1001 0100 → 94."
+    },
+    {
+     "q": "Hoe schrijf je <b>99</b> binair?",
+     "c": [
+      "1100010",
+      "1100011",
+      "11000110",
+      "1100100"
+     ],
+     "a": 1,
+     "e": "Deel steeds door 2 en lees de resten van onder naar boven: 99 = 1100011₂."
+    },
+    {
+     "q": "Hoe schrijf je <b>206</b> binair?",
+     "c": [
+      "11001110",
+      "1110011",
+      "11001101",
+      "11001111"
+     ],
+     "a": 0,
+     "e": "Deel steeds door 2 en lees de resten van onder naar boven: 206 = 11001110₂."
+    },
+    {
+     "q": "Hoe schrijf je <b>223</b> binair?",
+     "c": [
+      "11100000",
+      "11011111",
+      "11011110",
+      "11111011"
+     ],
+     "a": 1,
+     "e": "Deel steeds door 2 en lees de resten van onder naar boven: 223 = 11011111₂."
+    },
+    {
+     "q": "Wat is het grootste natuurlijke getal dat je met <b>5 bits</b> kunt schrijven?",
+     "c": [
+      "16",
+      "32",
+      "31",
+      "10"
+     ],
+     "a": 2,
+     "e": "Met 5 bits zijn er 2^5 = 32 combinaties, van 0 tot en met 31."
+    },
+    {
+     "q": "Wat is het grootste natuurlijke getal dat je met <b>4 bits</b> kunt schrijven?",
+     "c": [
+      "8",
+      "4",
+      "16",
+      "15"
+     ],
+     "a": 3,
+     "e": "Met 4 bits zijn er 2^4 = 16 combinaties, van 0 tot en met 15."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>69</b>₁₆?",
+     "c": [
+      "105",
+      "89",
+      "106",
+      "69"
+     ],
+     "a": 0,
+     "e": "69₁₆ = 6 × 16 + 9 = 105."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>8D</b>₁₆?",
+     "c": [
+      "125",
+      "142",
+      "141",
+      "157"
+     ],
+     "a": 2,
+     "e": "8D₁₆ = 8 × 16 + 13 = 141."
+    },
+    {
+     "q": "Wat is de decimale waarde van het binaire getal <b>11101</b>₂?",
+     "c": [
+      "29",
+      "28",
+      "23",
+      "30"
+     ],
+     "a": 0,
+     "e": "Tel de machten van 2 op waar een 1 staat: 16 + 8 + 4 + 1 = 29."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>84</b>₁₆?",
+     "c": [
+      "133",
+      "84",
+      "132",
+      "116"
+     ],
+     "a": 2,
+     "e": "84₁₆ = 8 × 16 + 4 = 132."
+    },
+    {
+     "q": "Wat is de decimale waarde van het binaire getal <b>1000</b>₂?",
+     "c": [
+      "9",
+      "8",
+      "1",
+      "7"
+     ],
+     "a": 1,
+     "e": "Tel de machten van 2 op waar een 1 staat: 8 = 8."
+    },
+    {
+     "q": "Wat is het grootste natuurlijke getal dat je met <b>16 bits</b> kunt schrijven?",
+     "c": [
+      "32 768",
+      "65 536",
+      "32",
+      "65 535"
+     ],
+     "a": 3,
+     "e": "Met 16 bits zijn er 2^16 = 65 536 combinaties, van 0 tot en met 65 535."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>B6</b>₁₆?",
+     "c": [
+      "182",
+      "166",
+      "183",
+      "198"
+     ],
+     "a": 0,
+     "e": "B6₁₆ = 11 × 16 + 6 = 182."
+    },
+    {
+     "q": "Wat is de decimale waarde van het binaire getal <b>1110</b>₂?",
+     "c": [
+      "15",
+      "7",
+      "13",
+      "14"
+     ],
+     "a": 3,
+     "e": "Tel de machten van 2 op waar een 1 staat: 8 + 4 + 2 = 14."
+    },
+    {
+     "q": "Hoe schrijf je <b>49</b> hexadecimaal?",
+     "c": [
+      "30",
+      "31",
+      "32",
+      "13"
+     ],
+     "a": 1,
+     "e": "49 = 3 × 16 + 1, dus 31₁₆."
+    },
+    {
+     "q": "Hoe schrijf je <b>81</b> binair?",
+     "c": [
+      "1000101",
+      "1010001",
+      "1010000",
+      "1010010"
+     ],
+     "a": 1,
+     "e": "Deel steeds door 2 en lees de resten van onder naar boven: 81 = 1010001₂."
+    },
+    {
+     "q": "Hoe schrijf je <b>159</b> binair?",
+     "c": [
+      "10100000",
+      "11111001",
+      "10011110",
+      "10011111"
+     ],
+     "a": 3,
+     "e": "Deel steeds door 2 en lees de resten van onder naar boven: 159 = 10011111₂."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>EA</b>₁₆?",
+     "c": [
+      "235",
+      "218",
+      "234",
+      "250"
+     ],
+     "a": 2,
+     "e": "EA₁₆ = 14 × 16 + 10 = 234."
+    },
+    {
+     "q": "Wat is het grootste natuurlijke getal dat je met <b>6 bits</b> kunt schrijven?",
+     "c": [
+      "32",
+      "12",
+      "64",
+      "63"
+     ],
+     "a": 3,
+     "e": "Met 6 bits zijn er 2^6 = 64 combinaties, van 0 tot en met 63."
+    },
+    {
+     "q": "Wat is de decimale waarde van <b>13</b>₁₆?",
+     "c": [
+      "20",
+      "13",
+      "19",
+      "3"
+     ],
+     "a": 2,
+     "e": "13₁₆ = 1 × 16 + 3 = 19."
+    }
+   ]
+  },
+  {
+   "title": "Binair optellen",
+   "items": [
+    {
+     "q": "Reken binair uit: <b>00010010 + 00111101</b>",
+     "c": [
+      "00111111",
+      "01010000",
+      "00101111",
+      "01001111"
+     ],
+     "a": 3,
+     "e": "18 + 61 = 79, binair 01001111 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01111000 + 00011010</b>",
+     "c": [
+      "01100010",
+      "01111010",
+      "10010011",
+      "10010010"
+     ],
+     "a": 3,
+     "e": "120 + 26 = 146, binair 10010010 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00010011 + 00100111</b>",
+     "c": [
+      "00110100",
+      "00111010",
+      "00111011",
+      "00110111"
+     ],
+     "a": 1,
+     "e": "19 + 39 = 58, binair 00111010 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01001011 + 01100101</b>",
+     "c": [
+      "01101111",
+      "10110000",
+      "10110001",
+      "00101110"
+     ],
+     "a": 1,
+     "e": "75 + 101 = 176, binair 10110000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00000111 + 01010110</b>",
+     "c": [
+      "01010001",
+      "01010111",
+      "01011101",
+      "01011110"
+     ],
+     "a": 2,
+     "e": "7 + 86 = 93, binair 01011101 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01001000 + 01000001</b>",
+     "c": [
+      "10001010",
+      "00001001",
+      "10001001",
+      "01001001"
+     ],
+     "a": 2,
+     "e": "72 + 65 = 137, binair 10001001 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00001100 + 01001100</b>",
+     "c": [
+      "01011000",
+      "01011001",
+      "01000000",
+      "01001100"
+     ],
+     "a": 0,
+     "e": "12 + 76 = 88, binair 01011000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01100111 + 00101110</b>",
+     "c": [
+      "01101111",
+      "10010110",
+      "10010101",
+      "01001001"
+     ],
+     "a": 2,
+     "e": "103 + 46 = 149, binair 10010101 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00010100 + 01001111</b>",
+     "c": [
+      "01011011",
+      "01100011",
+      "01011111",
+      "01100100"
+     ],
+     "a": 1,
+     "e": "20 + 79 = 99, binair 01100011 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01111010 + 00100110</b>",
+     "c": [
+      "10100001",
+      "01011100",
+      "01111110",
+      "10100000"
+     ],
+     "a": 3,
+     "e": "122 + 38 = 160, binair 10100000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00100110 + 01100010</b>",
+     "c": [
+      "01100110",
+      "01000100",
+      "10001000",
+      "10001001"
+     ],
+     "a": 2,
+     "e": "38 + 98 = 136, binair 10001000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00010100 + 00000100</b>",
+     "c": [
+      "00010100",
+      "00011000",
+      "00011001",
+      "00010000"
+     ],
+     "a": 1,
+     "e": "20 + 4 = 24, binair 00011000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01100001 + 00100101</b>",
+     "c": [
+      "10000110",
+      "01100101",
+      "10000111",
+      "01000100"
+     ],
+     "a": 0,
+     "e": "97 + 37 = 134, binair 10000110 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01100101 + 01011100</b>",
+     "c": [
+      "01111101",
+      "11000001",
+      "00111001",
+      "11000010"
+     ],
+     "a": 1,
+     "e": "101 + 92 = 193, binair 11000001 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01101100 + 01111000</b>",
+     "c": [
+      "00010100",
+      "01111100",
+      "11100101",
+      "11100100"
+     ],
+     "a": 3,
+     "e": "108 + 120 = 228, binair 11100100 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00111010 + 01000011</b>",
+     "c": [
+      "01111101",
+      "01111110",
+      "01111001",
+      "01111011"
+     ],
+     "a": 0,
+     "e": "58 + 67 = 125, binair 01111101 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01100100 + 01001011</b>",
+     "c": [
+      "10101111",
+      "10110000",
+      "01101111",
+      "00101111"
+     ],
+     "a": 0,
+     "e": "100 + 75 = 175, binair 10101111 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01000101 + 01001011</b>",
+     "c": [
+      "10010000",
+      "01001111",
+      "00001110",
+      "10010001"
+     ],
+     "a": 0,
+     "e": "69 + 75 = 144, binair 10010000 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>00001101 + 00101001</b>",
+     "c": [
+      "00110111",
+      "00101101",
+      "00100100",
+      "00110110"
+     ],
+     "a": 3,
+     "e": "13 + 41 = 54, binair 00110110 (met onthouden)."
+    },
+    {
+     "q": "Reken binair uit: <b>01100110 + 01011011</b>",
+     "c": [
+      "01111111",
+      "11000010",
+      "11000001",
+      "00111101"
+     ],
+     "a": 2,
+     "e": "102 + 91 = 193, binair 11000001 (met onthouden)."
+    }
+   ]
+  },
+  {
+   "title": "Two’s complement",
+   "items": [
+    {
+     "q": "Hoe schrijf je <b>−21</b> in 8-bits two’s complement?",
+     "c": [
+      "00010101",
+      "11101010",
+      "10010101",
+      "11101011"
+     ],
+     "a": 3,
+     "e": "Schrijf 21 = 00010101, keer alle bits om (11101010) en tel er 1 bij op: 11101011."
+    },
+    {
+     "q": "Wat is het kleinste getal dat je in two’s complement met <b>4 bits</b> kunt schrijven?",
+     "c": [
+      "−16",
+      "−7",
+      "−15",
+      "−8"
+     ],
+     "a": 3,
+     "e": "Met 4 bits loopt het bereik van −8 tot en met 7."
+    },
+    {
+     "q": "Het 8-bits woord <b>10110010</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "−50",
+      "78",
+      "−78",
+      "178"
+     ],
+     "a": 2,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 178 − 256 = -78."
+    },
+    {
+     "q": "Wat is het kleinste getal dat je in two’s complement met <b>16 bits</b> kunt schrijven?",
+     "c": [
+      "−32 768",
+      "−32 767",
+      "−65 535",
+      "−65 536"
+     ],
+     "a": 0,
+     "e": "Met 16 bits loopt het bereik van −32 768 tot en met 32 767."
+    },
+    {
+     "q": "Het 8-bits woord <b>10101010</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "86",
+      "−86",
+      "170",
+      "−42"
+     ],
+     "a": 1,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 170 − 256 = -86."
+    },
+    {
+     "q": "Het 8-bits woord <b>10111111</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "−65",
+      "65",
+      "191",
+      "−63"
+     ],
+     "a": 0,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 191 − 256 = -65."
+    },
+    {
+     "q": "Het 8-bits woord <b>11010101</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "−85",
+      "43",
+      "213",
+      "−43"
+     ],
+     "a": 3,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 213 − 256 = -43."
+    },
+    {
+     "q": "Het 8-bits woord <b>11010001</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "47",
+      "−47",
+      "209",
+      "−81"
+     ],
+     "a": 1,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 209 − 256 = -47."
+    },
+    {
+     "q": "Het 8-bits woord <b>10101101</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "−83",
+      "83",
+      "−45",
+      "173"
+     ],
+     "a": 0,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 173 − 256 = -83."
+    },
+    {
+     "q": "Hoe schrijf je <b>−49</b> in 8-bits two’s complement?",
+     "c": [
+      "00110001",
+      "11001110",
+      "11001111",
+      "10110001"
+     ],
+     "a": 2,
+     "e": "Schrijf 49 = 00110001, keer alle bits om (11001110) en tel er 1 bij op: 11001111."
+    },
+    {
+     "q": "Hoe schrijf je <b>−111</b> in 8-bits two’s complement?",
+     "c": [
+      "11101111",
+      "10010000",
+      "10010001",
+      "01101111"
+     ],
+     "a": 2,
+     "e": "Schrijf 111 = 01101111, keer alle bits om (10010000) en tel er 1 bij op: 10010001."
+    },
+    {
+     "q": "Het 8-bits woord <b>11001100</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "204",
+      "−76",
+      "−52",
+      "52"
+     ],
+     "a": 2,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 204 − 256 = -52."
+    },
+    {
+     "q": "Wat is het grootste getal dat je in two’s complement met <b>16 bits</b> kunt schrijven?",
+     "c": [
+      "32 769",
+      "32 768",
+      "65 535",
+      "32 767"
+     ],
+     "a": 3,
+     "e": "Met 16 bits loopt het bereik van −32 768 tot en met 32 767."
+    },
+    {
+     "q": "Wat is het grootste getal dat je in two’s complement met <b>8 bits</b> kunt schrijven?",
+     "c": [
+      "128",
+      "127",
+      "255",
+      "129"
+     ],
+     "a": 1,
+     "e": "Met 8 bits loopt het bereik van −128 tot en met 127."
+    },
+    {
+     "q": "Hoe schrijf je <b>−1</b> in 8-bits two’s complement?",
+     "c": [
+      "11111110",
+      "10000001",
+      "11111111",
+      "00000001"
+     ],
+     "a": 2,
+     "e": "Schrijf 1 = 00000001, keer alle bits om (11111110) en tel er 1 bij op: 11111111."
+    },
+    {
+     "q": "Wat is het kleinste getal dat je in two’s complement met <b>8 bits</b> kunt schrijven?",
+     "c": [
+      "−256",
+      "−128",
+      "−255",
+      "−127"
+     ],
+     "a": 1,
+     "e": "Met 8 bits loopt het bereik van −128 tot en met 127."
+    },
+    {
+     "q": "Hoe schrijf je <b>−15</b> in 8-bits two’s complement?",
+     "c": [
+      "11110001",
+      "11110000",
+      "10001111",
+      "00001111"
+     ],
+     "a": 0,
+     "e": "Schrijf 15 = 00001111, keer alle bits om (11110000) en tel er 1 bij op: 11110001."
+    },
+    {
+     "q": "Wat is het grootste getal dat je in two’s complement met <b>4 bits</b> kunt schrijven?",
+     "c": [
+      "7",
+      "15",
+      "8",
+      "9"
+     ],
+     "a": 0,
+     "e": "Met 4 bits loopt het bereik van −8 tot en met 7."
+    },
+    {
+     "q": "Het 8-bits woord <b>10000100</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "132",
+      "124",
+      "−4",
+      "−124"
+     ],
+     "a": 3,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 132 − 256 = -124."
+    },
+    {
+     "q": "Het 8-bits woord <b>10000110</b> is een geheel getal in two’s complement. Welke waarde heeft het?",
+     "c": [
+      "−6",
+      "−122",
+      "122",
+      "134"
+     ],
+     "a": 1,
+     "e": "Het meest linkse bit is 1, dus het getal is negatief: 134 − 256 = -122."
+    }
+   ]
+  },
+  {
+   "title": "Waar of niet waar?",
+   "items": [
+    {
+     "q": "Wat is niet waar over two’s complement?",
+     "c": [
+      "Binair 1 + 1 is 10.",
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "Binair 1 + 1 is 2.",
+      "Eén hexadecimaal cijfer staat voor 4 bits."
+     ],
+     "a": 2,
+     "e": "‘Binair 1 + 1 is 2’ klopt niet. In het binaire stelsel bestaat het cijfer 2 niet; 1 + 1 = 10."
+    },
+    {
+     "q": "Welke zin over binair rekenen klopt?",
+     "c": [
+      "Binair 1 + 1 is 10.",
+      "Binair 1 + 1 is 2.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Overflow betekent dat het getal negatief is."
+     ],
+     "a": 0,
+     "e": "Binair 1 + 1 is 10."
+    },
+    {
+     "q": "Wat is niet waar over binair rekenen?",
+     "c": [
+      "In two’s complement is een getal negatief als het meest linkse bit 1 is.",
+      "Eén hexadecimaal cijfer staat voor 4 bits.",
+      "Binair 1 + 1 is 2.",
+      "Binair 1 + 1 is 10."
+     ],
+     "a": 2,
+     "e": "‘Binair 1 + 1 is 2’ klopt niet. In het binaire stelsel bestaat het cijfer 2 niet; 1 + 1 = 10."
+    },
+    {
+     "q": "Wat is waar over two’s complement?",
+     "c": [
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op.",
+      "Bij two’s complement keer je alleen de bits om.",
+      "Binair 1 + 1 is 2.",
+      "Overflow betekent dat het getal negatief is."
+     ],
+     "a": 0,
+     "e": "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+    },
+    {
+     "q": "Wat is waar over binair rekenen?",
+     "c": [
+      "Binair 1 + 1 is 10.",
+      "Overflow betekent dat het getal negatief is.",
+      "Bij two’s complement keer je alleen de bits om.",
+      "Binair 1 + 1 is 2."
+     ],
+     "a": 0,
+     "e": "Binair 1 + 1 is 10."
+    },
+    {
+     "q": "Wat is niet waar over two’s complement?",
+     "c": [
+      "Binair 1 + 1 is 10.",
+      "In two’s complement is een getal negatief als het meest linkse bit 1 is.",
+      "Eén hexadecimaal cijfer staat voor 4 bits.",
+      "In 8-bits two’s complement is 255 het grootste getal."
+     ],
+     "a": 3,
+     "e": "‘In 8-bits two’s complement is 255 het grootste getal’ klopt niet. Het grootste getal is 127."
+    },
+    {
+     "q": "Wat is niet waar over two’s complement?",
+     "c": [
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op.",
+      "In two’s complement is een getal negatief als het meest linkse bit 1 is.",
+      "Overflow betekent dat het getal negatief is.",
+      "In 8-bits two’s complement loopt het bereik van −128 tot en met 127."
+     ],
+     "a": 2,
+     "e": "‘Overflow betekent dat het getal negatief is’ klopt niet. Overflow betekent dat de uitkomst niet in de bits past."
+    },
+    {
+     "q": "Welke zin over binair rekenen klopt?",
+     "c": [
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "Overflow betekent dat het getal negatief is.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Binair 1 + 1 is 2."
+     ],
+     "a": 0,
+     "e": "127 + 1 geeft in 8-bits two’s complement een overflow."
+    },
+    {
+     "q": "Wat is waar over binair rekenen?",
+     "c": [
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Overflow betekent dat het getal negatief is.",
+      "Binair 1 + 1 is 2.",
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+     ],
+     "a": 3,
+     "e": "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+    },
+    {
+     "q": "Wat is waar over binair rekenen?",
+     "c": [
+      "Overflow betekent dat het getal negatief is.",
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "Bij two’s complement keer je alleen de bits om.",
+      "In 8-bits two’s complement is 255 het grootste getal."
+     ],
+     "a": 1,
+     "e": "127 + 1 geeft in 8-bits two’s complement een overflow."
+    },
+    {
+     "q": "Welke zin over two’s complement klopt NIET?",
+     "c": [
+      "In two’s complement is een getal negatief als het meest linkse bit 1 is.",
+      "Overflow betekent dat het getal negatief is.",
+      "Eén hexadecimaal cijfer staat voor 4 bits.",
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+     ],
+     "a": 1,
+     "e": "‘Overflow betekent dat het getal negatief is’ klopt niet. Overflow betekent dat de uitkomst niet in de bits past."
+    },
+    {
+     "q": "Welke zin over two’s complement klopt?",
+     "c": [
+      "Overflow betekent dat het getal negatief is.",
+      "Binair 1 + 1 is 2.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Eén hexadecimaal cijfer staat voor 4 bits."
+     ],
+     "a": 3,
+     "e": "Eén hexadecimaal cijfer staat voor 4 bits."
+    },
+    {
+     "q": "Wat is waar over two’s complement?",
+     "c": [
+      "Bij two’s complement keer je alleen de bits om.",
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "Binair 1 + 1 is 2.",
+      "Overflow betekent dat het getal negatief is."
+     ],
+     "a": 1,
+     "e": "127 + 1 geeft in 8-bits two’s complement een overflow."
+    },
+    {
+     "q": "Welke zin over two’s complement klopt NIET?",
+     "c": [
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Binair 1 + 1 is 10.",
+      "127 + 1 geeft in 8-bits two’s complement een overflow."
+     ],
+     "a": 1,
+     "e": "‘In 8-bits two’s complement is 255 het grootste getal’ klopt niet. Het grootste getal is 127."
+    },
+    {
+     "q": "Welke zin over binair rekenen klopt?",
+     "c": [
+      "Bij two’s complement keer je alleen de bits om.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Binair 1 + 1 is 2.",
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+     ],
+     "a": 3,
+     "e": "Voor −x keer je alle bits van x om en tel je er 1 bij op."
+    },
+    {
+     "q": "Welke zin over two’s complement klopt?",
+     "c": [
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "Binair 1 + 1 is 2.",
+      "In 8-bits two’s complement is 255 het grootste getal.",
+      "Bij two’s complement keer je alleen de bits om."
+     ],
+     "a": 0,
+     "e": "127 + 1 geeft in 8-bits two’s complement een overflow."
+    },
+    {
+     "q": "Welke zin over binair rekenen klopt?",
+     "c": [
+      "Overflow betekent dat het getal negatief is.",
+      "Bij two’s complement keer je alleen de bits om.",
+      "In two’s complement is een getal negatief als het meest linkse bit 1 is.",
+      "In 8-bits two’s complement is 255 het grootste getal."
+     ],
+     "a": 2,
+     "e": "In two’s complement is een getal negatief als het meest linkse bit 1 is."
+    },
+    {
+     "q": "Wat is waar over binair rekenen?",
+     "c": [
+      "Binair 1 + 1 is 2.",
+      "In 8-bits two’s complement loopt het bereik van −128 tot en met 127.",
+      "Bij two’s complement keer je alleen de bits om.",
+      "In 8-bits two’s complement is 255 het grootste getal."
+     ],
+     "a": 1,
+     "e": "In 8-bits two’s complement loopt het bereik van −128 tot en met 127."
+    },
+    {
+     "q": "Wat is niet waar over binair rekenen?",
+     "c": [
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op.",
+      "127 + 1 geeft in 8-bits two’s complement een overflow.",
+      "In 8-bits two’s complement loopt het bereik van −128 tot en met 127.",
+      "Bij two’s complement keer je alleen de bits om."
+     ],
+     "a": 3,
+     "e": "‘Bij two’s complement keer je alleen de bits om’ klopt niet. Na het omkeren tel je er nog 1 bij op."
+    },
+    {
+     "q": "Welke zin over two’s complement klopt NIET?",
+     "c": [
+      "Binair 1 + 1 is 10.",
+      "Voor −x keer je alle bits van x om en tel je er 1 bij op.",
+      "Binair 1 + 1 is 2.",
+      "Eén hexadecimaal cijfer staat voor 4 bits."
+     ],
+     "a": 2,
+     "e": "‘Binair 1 + 1 is 2’ klopt niet. In het binaire stelsel bestaat het cijfer 2 niet; 1 + 1 = 10."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-11-29",
+ "country": "be-vl",
+ "subject": "informatica",
+ "grade": "secundair-4"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "graphes",
+ "title": "Graphes : représentations et parcours",
+ "seo_title": "Graphes – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Graphes",
+ "domain": "Structures de données",
+ "standard_code": "Humanités générales · Informatique · Structures de données",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Modéliser une situation par un graphe, passer d’une représentation à une autre, et parcourir un graphe en largeur et en profondeur (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Graphes en informatique (S6) : graphes orientés ou non, degrés, chemins et cycles, matrices et listes d’adjacence, parcours en largeur et en profondeur. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Largeur : file ; profondeur : pile",
+ "key_sub": "Le parcours en largeur visite par distance croissante ; le parcours en profondeur va le plus loin possible.",
+ "body_html": "<h2>Comment faire</h2><p>Un <b>graphe</b> est fait de <b>sommets</b> reliés par des <b>arêtes</b> (ou des <b>arcs</b> s’il est orienté).</p><p>On le représente par une <b>matrice d’adjacence</b> ou une <b>liste d’adjacence</b> (un dictionnaire de voisins en Python).</p><p>Le <b>parcours en largeur</b> utilise une <b>file</b> ; le <b>parcours en profondeur</b> une <b>pile</b> ou la récursivité.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Arêtes A–B, A–C, B–D. Parcours en largeur depuis A ?</p><p class='sn-ex-s'>A, puis ses voisins B et C.</p><p class='sn-ex-s'>Puis D, voisin de B.</p><p class='sn-ex-a'>Réponse : A B C D</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Utiliser une pile pour le parcours en largeur.</td><td>Il faut une file.</td></tr><tr><td>Oublier de marquer les sommets visités.</td><td>Sinon le parcours tourne en rond dans un cycle.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Liste ou matrice d’adjacence ?",
+   "a": "La liste est plus économe pour un graphe avec peu d’arêtes ; la matrice répond vite à « i et j sont-ils reliés ? »."
+  },
+  {
+   "q": "À quoi servent les parcours ?",
+   "a": "Trouver un chemin, tester si un graphe est connexe, détecter un cycle."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Degrés et parcours",
+   "items": [
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–E, B–C, B–D, C–D, C–F, E–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "9",
+      "16",
+      "8",
+      "6"
+     ],
+     "a": 2,
+     "e": "On compte les couples listés : 8."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–E, B–C, C–D, C–F, D–E, E–F. Quel est le degré du sommet <b>D</b> ?",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 1,
+     "e": "D est relié à C, E."
+    },
+    {
+     "q": "Graphe : A–B, A–C, B–C, B–E, C–D, D–F, E–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D E F",
+      "A B C D F E",
+      "A B C E D F",
+      "A F E D C B"
+     ],
+     "a": 2,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, C–D, C–E, C–F, E–F. Quel est le degré du sommet <b>B</b> ?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "B est relié à A."
+    },
+    {
+     "q": "Graphe : A–B, A–D, A–E, B–C, B–D, C–E, C–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C E F D",
+      "A F E D C B",
+      "A B D E C F",
+      "A B C D E F"
+     ],
+     "a": 2,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–D, C–E, C–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B D C E F",
+      "A F E D C B",
+      "A B C D E F",
+      "A B C E D F"
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Graphe : A–B, A–C, B–C, B–D, C–F, D–E, D–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C F D E",
+      "A B C D E F",
+      "A B C D F E",
+      "A F E D C B"
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–F, C–D, C–E, D–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A F E D C B",
+      "A B C D E F",
+      "A B C E F D",
+      "A B F D C E"
+     ],
+     "a": 3,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, B–C, B–E, C–D, D–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "5",
+      "12",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–E, A–F, B–D, B–E. Combien a-t-il d’arêtes ?",
+     "c": [
+      "6",
+      "7",
+      "12",
+      "5"
+     ],
+     "a": 0,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Graphe : A–B, A–C, B–E, C–D, D–E, D–F, E–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D E F",
+      "A B C E D F",
+      "A F E D C B",
+      "A B E D C F"
+     ],
+     "a": 1,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–E, A–F, B–C, B–D, C–E, C–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "14",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "On compte les couples listés : 7."
+    },
+    {
+     "q": "Graphe : A–B, A–D, B–C, C–F, D–E, D–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B D C E F",
+      "A B C F D E",
+      "A F E D C B",
+      "A B C D E F"
+     ],
+     "a": 0,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, B–E, B–F, C–D, D–E. Combien a-t-il d’arêtes ?",
+     "c": [
+      "5",
+      "6",
+      "12",
+      "7"
+     ],
+     "a": 1,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, B–C, C–D, D–E, D–F. Quel est le degré du sommet <b>B</b> ?",
+     "c": [
+      "1",
+      "3",
+      "7",
+      "2"
+     ],
+     "a": 3,
+     "e": "B est relié à A, C."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–C, B–D, C–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C F D E",
+      "A B C E D F",
+      "A F E D C B",
+      "A B C D E F"
+     ],
+     "a": 1,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, A–E, B–C, B–E, C–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "12",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Graphe : A–B, A–C, B–F, C–D, C–E, E–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B F E C D",
+      "A F E D C B",
+      "A B C D E F",
+      "A B C F D E"
+     ],
+     "a": 3,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, A–E, B–C, B–E, D–E, E–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "9",
+      "6",
+      "16",
+      "8"
+     ],
+     "a": 3,
+     "e": "On compte les couples listés : 8."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, B–C, B–E, B–F, C–D. Combien a-t-il d’arêtes ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "12"
+     ],
+     "a": 0,
+     "e": "On compte les couples listés : 6."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "graphe pondéré – un chemin qui revient à son point de départ",
+      "parcours en profondeur – le nombre d’arêtes reliées à un sommet",
+      "matrice d’adjacence – pour chaque sommet, la liste de ses voisins",
+      "liste d’adjacence – pour chaque sommet, la liste de ses voisins"
+     ],
+     "a": 3,
+     "e": "Liste d’adjacence : pour chaque sommet, la liste de ses voisins."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : utilise une file et visite les sommets par distance croissante ?",
+     "c": [
+      "degré",
+      "parcours en largeur",
+      "graphe orienté",
+      "liste d’adjacence"
+     ],
+     "a": 1,
+     "e": "Parcours en largeur : utilise une file et visite les sommets par distance croissante."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un tableau où la case (i, j) vaut 1 si i et j sont reliés ?",
+     "c": [
+      "parcours en profondeur",
+      "parcours en largeur",
+      "chemin",
+      "matrice d’adjacence"
+     ],
+     "a": 3,
+     "e": "Matrice d’adjacence : un tableau où la case (i, j) vaut 1 si i et j sont reliés."
+    },
+    {
+     "q": "Que désigne : liste d’adjacence ?",
+     "c": [
+      "utilise une file et visite les sommets par distance croissante",
+      "un graphe dont les liens, appelés arcs, ont un sens",
+      "pour chaque sommet, la liste de ses voisins",
+      "un chemin qui revient à son point de départ"
+     ],
+     "a": 2,
+     "e": "Liste d’adjacence : pour chaque sommet, la liste de ses voisins."
+    },
+    {
+     "q": "Que désigne : matrice d’adjacence ?",
+     "c": [
+      "un ensemble de sommets reliés par des arêtes",
+      "une suite de sommets reliés par des arêtes",
+      "un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "un graphe dont les liens, appelés arcs, ont un sens"
+     ],
+     "a": 2,
+     "e": "Matrice d’adjacence : un tableau où la case (i, j) vaut 1 si i et j sont reliés."
+    },
+    {
+     "q": "Que désigne : graphe pondéré ?",
+     "c": [
+      "un graphe dont les liens, appelés arcs, ont un sens",
+      "un chemin qui revient à son point de départ",
+      "un graphe dont les arêtes portent un poids",
+      "utilise une pile ou la récursivité et va le plus loin possible"
+     ],
+     "a": 2,
+     "e": "Graphe pondéré : un graphe dont les arêtes portent un poids."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "matrice d’adjacence – un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "cycle – un chemin qui revient à son point de départ",
+      "liste d’adjacence – pour chaque sommet, la liste de ses voisins",
+      "graphe orienté – pour chaque sommet, la liste de ses voisins"
+     ],
+     "a": 3,
+     "e": "La bonne association est : graphe orienté – un graphe dont les liens, appelés arcs, ont un sens."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "chemin – un graphe dont les liens, appelés arcs, ont un sens",
+      "graphe – un ensemble de sommets reliés par des arêtes",
+      "liste d’adjacence – pour chaque sommet, la liste de ses voisins",
+      "matrice d’adjacence – un tableau où la case (i, j) vaut 1 si i et j sont reliés"
+     ],
+     "a": 0,
+     "e": "La bonne association est : chemin – une suite de sommets reliés par des arêtes."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un chemin qui revient à son point de départ ?",
+     "c": [
+      "cycle",
+      "matrice d’adjacence",
+      "degré",
+      "graphe"
+     ],
+     "a": 0,
+     "e": "Cycle : un chemin qui revient à son point de départ."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une suite de sommets reliés par des arêtes ?",
+     "c": [
+      "matrice d’adjacence",
+      "chemin",
+      "parcours en largeur",
+      "cycle"
+     ],
+     "a": 1,
+     "e": "Chemin : une suite de sommets reliés par des arêtes."
+    },
+    {
+     "q": "Que désigne : parcours en profondeur ?",
+     "c": [
+      "utilise une pile ou la récursivité et va le plus loin possible",
+      "utilise une file et visite les sommets par distance croissante",
+      "un ensemble de sommets reliés par des arêtes",
+      "un chemin qui revient à son point de départ"
+     ],
+     "a": 0,
+     "e": "Parcours en profondeur : utilise une pile ou la récursivité et va le plus loin possible."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "graphe orienté – un ensemble de sommets reliés par des arêtes",
+      "liste d’adjacence – pour chaque sommet, la liste de ses voisins",
+      "graphe – un ensemble de sommets reliés par des arêtes",
+      "graphe pondéré – un graphe dont les arêtes portent un poids"
+     ],
+     "a": 0,
+     "e": "La bonne association est : graphe orienté – un graphe dont les liens, appelés arcs, ont un sens."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "graphe orienté – une suite de sommets reliés par des arêtes",
+      "cycle – un chemin qui revient à son point de départ",
+      "parcours en profondeur – un graphe dont les liens, appelés arcs, ont un sens",
+      "graphe pondéré – un tableau où la case (i, j) vaut 1 si i et j sont reliés"
+     ],
+     "a": 1,
+     "e": "Cycle : un chemin qui revient à son point de départ."
+    },
+    {
+     "q": "Que désigne : graphe ?",
+     "c": [
+      "le nombre d’arêtes reliées à un sommet",
+      "un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "un chemin qui revient à son point de départ",
+      "un ensemble de sommets reliés par des arêtes"
+     ],
+     "a": 3,
+     "e": "Graphe : un ensemble de sommets reliés par des arêtes."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le nombre d’arêtes reliées à un sommet ?",
+     "c": [
+      "graphe",
+      "degré",
+      "matrice d’adjacence",
+      "parcours en profondeur"
+     ],
+     "a": 1,
+     "e": "Degré : le nombre d’arêtes reliées à un sommet."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "graphe orienté – un graphe dont les liens, appelés arcs, ont un sens",
+      "cycle – utilise une pile ou la récursivité et va le plus loin possible",
+      "degré – le nombre d’arêtes reliées à un sommet",
+      "parcours en profondeur – utilise une pile ou la récursivité et va le plus loin possible"
+     ],
+     "a": 1,
+     "e": "La bonne association est : cycle – un chemin qui revient à son point de départ."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : utilise une pile ou la récursivité et va le plus loin possible ?",
+     "c": [
+      "cycle",
+      "graphe pondéré",
+      "parcours en profondeur",
+      "parcours en largeur"
+     ],
+     "a": 2,
+     "e": "Parcours en profondeur : utilise une pile ou la récursivité et va le plus loin possible."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un graphe dont les arêtes portent un poids ?",
+     "c": [
+      "cycle",
+      "matrice d’adjacence",
+      "graphe pondéré",
+      "graphe"
+     ],
+     "a": 2,
+     "e": "Graphe pondéré : un graphe dont les arêtes portent un poids."
+    },
+    {
+     "q": "Que désigne : graphe orienté ?",
+     "c": [
+      "pour chaque sommet, la liste de ses voisins",
+      "un graphe dont les arêtes portent un poids",
+      "un chemin qui revient à son point de départ",
+      "un graphe dont les liens, appelés arcs, ont un sens"
+     ],
+     "a": 3,
+     "e": "Graphe orienté : un graphe dont les liens, appelés arcs, ont un sens."
+    },
+    {
+     "q": "Que désigne : degré ?",
+     "c": [
+      "le nombre d’arêtes reliées à un sommet",
+      "utilise une file et visite les sommets par distance croissante",
+      "une suite de sommets reliés par des arêtes",
+      "un chemin qui revient à son point de départ"
+     ],
+     "a": 0,
+     "e": "Degré : le nombre d’arêtes reliées à un sommet."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur les parcours est juste ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en profondeur peut s’écrire récursivement."
+     ],
+     "a": 3,
+     "e": "Le parcours en profondeur peut s’écrire récursivement."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est fausse ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en profondeur peut s’écrire récursivement.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 0,
+     "e": "La phrase « Dans un graphe orienté, A → B implique B → A » est fausse. Les arcs ont un sens."
+    },
+    {
+     "q": "Quelle phrase sur les graphes est fausse ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Un réseau routier peut être modélisé par un graphe pondéré.",
+      "Le parcours en largeur utilise une file.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 0,
+     "e": "La phrase « Dans un graphe orienté, A → B implique B → A » est fausse. Les arcs ont un sens."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est juste ?",
+     "c": [
+      "Le parcours en largeur utilise une file.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en largeur utilise une pile."
+     ],
+     "a": 0,
+     "e": "Le parcours en largeur utilise une file."
+    },
+    {
+     "q": "Quelle phrase sur les graphes est fausse ?",
+     "c": [
+      "Un réseau routier peut être modélisé par un graphe pondéré.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Le parcours en largeur utilise une file.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 1,
+     "e": "La phrase « Un graphe ne peut pas contenir de cycle » est fausse. Il peut en contenir."
+    },
+    {
+     "q": "Quelle affirmation sur les parcours est vraie ?",
+     "c": [
+      "Le parcours en largeur utilise une file.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases."
+     ],
+     "a": 0,
+     "e": "Le parcours en largeur utilise une file."
+    },
+    {
+     "q": "Quelle phrase sur les graphes est juste ?",
+     "c": [
+      "Le parcours en profondeur peut s’écrire récursivement.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en largeur utilise une pile.",
+      "Un graphe ne peut pas contenir de cycle."
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur peut s’écrire récursivement."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est fausse ?",
+     "c": [
+      "Un réseau routier peut être modélisé par un graphe pondéré.",
+      "Le parcours en largeur utilise une pile.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 1,
+     "e": "La phrase « Le parcours en largeur utilise une pile » est fausse. Il utilise une file."
+    },
+    {
+     "q": "Quelle affirmation sur les graphes est vraie ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en largeur utilise une pile.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases."
+     ],
+     "a": 2,
+     "e": "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est juste ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en largeur utilise une pile.",
+      "Un réseau routier peut être modélisé par un graphe pondéré."
+     ],
+     "a": 3,
+     "e": "Un réseau routier peut être modélisé par un graphe pondéré."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est juste ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases."
+     ],
+     "a": 1,
+     "e": "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+    },
+    {
+     "q": "Quelle phrase sur les graphes est juste ?",
+     "c": [
+      "Le parcours en largeur utilise une pile.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 3,
+     "e": "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+    },
+    {
+     "q": "Quelle phrase sur les parcours est fausse ?",
+     "c": [
+      "Un réseau routier peut être modélisé par un graphe pondéré.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Le parcours en profondeur peut s’écrire récursivement."
+     ],
+     "a": 2,
+     "e": "La phrase « Un graphe ne peut pas contenir de cycle » est fausse. Il peut en contenir."
+    },
+    {
+     "q": "Quelle affirmation sur les graphes est fausse ?",
+     "c": [
+      "Le parcours en largeur utilise une file.",
+      "Le parcours en largeur utilise une pile.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "Le parcours en profondeur peut s’écrire récursivement."
+     ],
+     "a": 1,
+     "e": "La phrase « Le parcours en largeur utilise une pile » est fausse. Il utilise une file."
+    },
+    {
+     "q": "Quelle affirmation sur les parcours est vraie ?",
+     "c": [
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en largeur utilise une pile.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+     ],
+     "a": 3,
+     "e": "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+    },
+    {
+     "q": "Quelle affirmation sur les parcours est vraie ?",
+     "c": [
+      "Un graphe ne peut pas contenir de cycle.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en largeur utilise une pile.",
+      "Un parcours permet de savoir si deux sommets sont reliés."
+     ],
+     "a": 3,
+     "e": "Un parcours permet de savoir si deux sommets sont reliés."
+    },
+    {
+     "q": "Quelle affirmation sur les parcours est fausse ?",
+     "c": [
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Un réseau routier peut être modélisé par un graphe pondéré."
+     ],
+     "a": 2,
+     "e": "La phrase « Un graphe ne peut pas contenir de cycle » est fausse. Il peut en contenir."
+    },
+    {
+     "q": "Quelle affirmation sur les graphes est vraie ?",
+     "c": [
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "Un graphe ne peut pas contenir de cycle."
+     ],
+     "a": 2,
+     "e": "Un parcours permet de savoir si deux sommets sont reliés."
+    },
+    {
+     "q": "Quelle affirmation sur les parcours est vraie ?",
+     "c": [
+      "Un graphe ne peut pas contenir de cycle.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en profondeur peut s’écrire récursivement.",
+      "Le parcours en largeur utilise une pile."
+     ],
+     "a": 2,
+     "e": "Le parcours en profondeur peut s’écrire récursivement."
+    },
+    {
+     "q": "Quelle phrase sur les graphes est juste ?",
+     "c": [
+      "Un graphe ne peut pas contenir de cycle.",
+      "Un parcours permet de savoir si deux sommets sont reliés.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases.",
+      "Le parcours en largeur utilise une pile."
+     ],
+     "a": 1,
+     "e": "Un parcours permet de savoir si deux sommets sont reliés."
+    }
+   ]
+  },
+  {
+   "title": "Parcourir des graphes",
+   "items": [
+    {
+     "q": "Graphe : A–B, A–C, A–F, B–D, B–E, B–F, C–D. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C F D E",
+      "A B C D E F",
+      "A B D C E F",
+      "A F E D C B"
+     ],
+     "a": 2,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–D, C–E, E–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B D C E F",
+      "A B C D E F",
+      "A B C E D F",
+      "A F E D C B"
+     ],
+     "a": 2,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, B–C, B–D, B–E, B–F, C–D, C–E. Quel est le degré du sommet <b>D</b> ?",
+     "c": [
+      "1",
+      "7",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "D est relié à B, C."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–C, B–D, B–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A F E D C B",
+      "A B C D F E",
+      "A B C D E F",
+      "A B C E D F"
+     ],
+     "a": 1,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, A–F, B–D, C–E, D–E, E–F. Quel est le degré du sommet <b>F</b> ?",
+     "c": [
+      "1",
+      "8",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "F est relié à A, E."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–D, B–F, E–F. Quel est l’ordre de visite du parcours en largeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B D F E C",
+      "A F E D C B",
+      "A B C D E F",
+      "A B C E D F"
+     ],
+     "a": 3,
+     "e": "Le parcours en largeur visite tous les voisins de A, puis les voisins de leurs voisins (file)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–F, B–C, B–D, B–E, C–F, D–F. Quel est le degré du sommet <b>E</b> ?",
+     "c": [
+      "4",
+      "7",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "E est relié à B."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–F, B–C, B–E, C–D, C–E, C–F, E–F. Quel est le degré du sommet <b>B</b> ?",
+     "c": [
+      "3",
+      "8",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "B est relié à A, C, E."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, B–E, C–D, D–E, E–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "5",
+      "6",
+      "12",
+      "7"
+     ],
+     "a": 1,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, A–E, A–F, B–C, D–F. Quel est le degré du sommet <b>D</b> ?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "D est relié à A, F."
+    },
+    {
+     "q": "Graphe : A–B, A–C, B–C, B–D, B–F, C–E. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C E D F",
+      "A B C D E F",
+      "A B C D F E",
+      "A F E D C B"
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–F, B–C, B–D, B–E, C–E. Quel est le degré du sommet <b>C</b> ?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "C est relié à B, E."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, B–C, C–D, C–E, C–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "7",
+      "5",
+      "12",
+      "6"
+     ],
+     "a": 3,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, B–D, C–F, D–E, D–F. Quel est le degré du sommet <b>E</b> ?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "7"
+     ],
+     "a": 2,
+     "e": "E est relié à D."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–C, C–D, D–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D E F",
+      "A B C D F E",
+      "A B C E D F",
+      "A F E D C B"
+     ],
+     "a": 1,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Graphe : A–B, A–D, A–F, B–C, B–E, C–D, C–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D F E",
+      "A B C D E F",
+      "A B D F C E",
+      "A F E D C B"
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–D, A–F, B–D, B–F, C–E, D–E. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D F E",
+      "A B D E C F",
+      "A B C D E F",
+      "A F E D C B"
+     ],
+     "a": 1,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, A–E, B–C, C–E, E–F. Quel est le degré du sommet <b>C</b> ?",
+     "c": [
+      "7",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "C est relié à A, B, E."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–E, A–F, B–C, B–D, D–E. Quel est le degré du sommet <b>F</b> ?",
+     "c": [
+      "4",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "F est relié à A."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–D, A–E, B–D, B–F, D–F. Quel est le degré du sommet <b>A</b> ?",
+     "c": [
+      "4",
+      "7",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "A est relié à B, C, D, E."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "parcours en profondeur – un graphe dont les liens, appelés arcs, ont un sens",
+      "matrice d’adjacence – un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "parcours en largeur – utilise une file et visite les sommets par distance croissante",
+      "graphe pondéré – un graphe dont les arêtes portent un poids"
+     ],
+     "a": 0,
+     "e": "La bonne association est : parcours en profondeur – utilise une pile ou la récursivité et va le plus loin possible."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, A–E, B–C, B–D, D–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "12"
+     ],
+     "a": 1,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–D, A–F, B–C, B–E, C–F, D–E, D–F. Quel est le degré du sommet <b>C</b> ?",
+     "c": [
+      "2",
+      "8",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "C est relié à B, F."
+    },
+    {
+     "q": "Que signifie : degré ?",
+     "c": [
+      "un chemin qui revient à son point de départ",
+      "un graphe dont les arêtes portent un poids",
+      "le nombre d’arêtes reliées à un sommet",
+      "un tableau où la case (i, j) vaut 1 si i et j sont reliés"
+     ],
+     "a": 2,
+     "e": "Degré : le nombre d’arêtes reliées à un sommet."
+    },
+    {
+     "q": "Que signifie : matrice d’adjacence ?",
+     "c": [
+      "un chemin qui revient à son point de départ",
+      "un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "utilise une file et visite les sommets par distance croissante",
+      "une suite de sommets reliés par des arêtes"
+     ],
+     "a": 1,
+     "e": "Matrice d’adjacence : un tableau où la case (i, j) vaut 1 si i et j sont reliés."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, B–C, B–E, C–D, C–E, D–F, E–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "14",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "On compte les couples listés : 7."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, B–C, B–E, B–F, C–D, D–F. Quel est le degré du sommet <b>A</b> ?",
+     "c": [
+      "7",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "A est relié à B, C."
+    },
+    {
+     "q": "Quelle affirmation sur les représentations est vraie ?",
+     "c": [
+      "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes.",
+      "Un graphe ne peut pas contenir de cycle.",
+      "Le parcours en largeur utilise une pile.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases."
+     ],
+     "a": 0,
+     "e": "La somme des degrés d’un graphe vaut deux fois le nombre d’arêtes."
+    },
+    {
+     "q": "Graphe : A–B, A–E, B–C, B–D, B–F, C–E, D–E. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B C D E F",
+      "A F E D C B",
+      "A B E C D F",
+      "A B C E D F"
+     ],
+     "a": 3,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, A–F, B–D, B–F, C–E, D–E. Quel est le degré du sommet <b>D</b> ?",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "D est relié à B, E."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "graphe – un ensemble de sommets reliés par des arêtes",
+      "parcours en profondeur – utilise une pile ou la récursivité et va le plus loin possible",
+      "parcours en largeur – un tableau où la case (i, j) vaut 1 si i et j sont reliés",
+      "graphe pondéré – un graphe dont les arêtes portent un poids"
+     ],
+     "a": 2,
+     "e": "La bonne association est : parcours en largeur – utilise une file et visite les sommets par distance croissante."
+    },
+    {
+     "q": "Que signifie : cycle ?",
+     "c": [
+      "un graphe dont les liens, appelés arcs, ont un sens",
+      "un ensemble de sommets reliés par des arêtes",
+      "le nombre d’arêtes reliées à un sommet",
+      "un chemin qui revient à son point de départ"
+     ],
+     "a": 3,
+     "e": "Cycle : un chemin qui revient à son point de départ."
+    },
+    {
+     "q": "Graphe : A–B, A–C, A–E, B–F, C–D, D–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B F D C E",
+      "A F E D C B",
+      "A B C E F D",
+      "A B C D E F"
+     ],
+     "a": 0,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Quelle affirmation sur les représentations est vraie ?",
+     "c": [
+      "Le parcours en largeur utilise une pile.",
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en largeur utilise une file.",
+      "Une matrice d’adjacence de 5 sommets a 5 cases."
+     ],
+     "a": 2,
+     "e": "Le parcours en largeur utilise une file."
+    },
+    {
+     "q": "Quelle phrase sur les représentations est fausse ?",
+     "c": [
+      "Le parcours en profondeur peut s’écrire récursivement.",
+      "Le parcours en largeur utilise une file.",
+      "Un réseau routier peut être modélisé par un graphe pondéré.",
+      "Dans un graphe orienté, A → B implique B → A."
+     ],
+     "a": 3,
+     "e": "La phrase « Dans un graphe orienté, A → B implique B → A » est fausse. Les arcs ont un sens."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–C, B–D, C–D, C–E, D–F. Combien a-t-il d’arêtes ?",
+     "c": [
+      "12",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "On compte les couples listés : 6."
+    },
+    {
+     "q": "Quelle affirmation sur les représentations est fausse ?",
+     "c": [
+      "Dans un graphe orienté, A → B implique B → A.",
+      "Le parcours en largeur utilise une file.",
+      "Le parcours en profondeur peut s’écrire récursivement.",
+      "Un parcours permet de savoir si deux sommets sont reliés."
+     ],
+     "a": 0,
+     "e": "La phrase « Dans un graphe orienté, A → B implique B → A » est fausse. Les arcs ont un sens."
+    },
+    {
+     "q": "Un graphe non orienté a les arêtes : A–B, A–E, A–F, B–C, B–D, E–F. Quel est le degré du sommet <b>B</b> ?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "B est relié à A, C, D."
+    },
+    {
+     "q": "Graphe : A–B, A–F, B–C, B–D, B–E, D–F. Quel est l’ordre de visite du parcours en profondeur depuis A (voisins pris dans l’ordre alphabétique) ?",
+     "c": [
+      "A B F C D E",
+      "A B C D E F",
+      "A B C D F E",
+      "A F E D C B"
+     ],
+     "a": 2,
+     "e": "Le parcours en profondeur va le plus loin possible avant de revenir en arrière (pile ou récursivité)."
+    },
+    {
+     "q": "Quelle phrase sur les représentations est juste ?",
+     "c": [
+      "Un graphe ne peut pas contenir de cycle.",
+      "Le parcours en largeur utilise une file.",
+      "Le parcours en largeur utilise une pile.",
+      "Dans un graphe orienté, A → B implique B → A."
+     ],
+     "a": 1,
+     "e": "Le parcours en largeur utilise une file."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

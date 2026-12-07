@@ -1,0 +1,1157 @@
+{
+ "slug": "routage",
+ "title": "Protocoles de routage RIP et OSPF",
+ "seo_title": "Routage – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Routage",
+ "domain": "Architectures matérielles et systèmes d’exploitation",
+ "standard_code": "Humanités générales · Informatique · Architectures matérielles et systèmes d’exploitation",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Identifier, suivant le protocole de routage utilisé, la route empruntée par un paquet (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Routage en informatique (S6) : routeurs et tables de routage, protocole RIP (nombre de sauts), protocole OSPF (coût selon le débit), adresses IP et masques. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "RIP : moins de sauts ; OSPF : coût minimal",
+ "key_sub": "Chaque routeur consulte sa table de routage pour choisir le prochain saut.",
+ "body_html": "<h2>Comment faire</h2><p>Un <b>routeur</b> envoie chaque paquet vers la passerelle suivante grâce à sa <b>table de routage</b>.</p><p><b>RIP</b> choisit la route qui traverse le moins de routeurs (nombre de <b>sauts</b>).</p><p><b>OSPF</b> attribue à chaque liaison un <b>coût</b> lié au débit et choisit la route de coût total minimal.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>A–B coût 10, B–C coût 10, A–C coût 100. Route OSPF de A à C ?</p><p class='sn-ex-s'>A–B–C coûte 20.</p><p class='sn-ex-s'>A–C coûte 100.</p><p class='sn-ex-a'>Réponse : A–B–C</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Confondre les deux métriques.</td><td>RIP : sauts ; OSPF : coûts.</td></tr><tr><td>Croire qu’un routeur connaît tout le chemin.</td><td>Il ne connaît que le prochain saut.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Comment calcule-t-on un coût OSPF ?",
+   "a": "Souvent coût = 10⁸ / débit en bit/s : une liaison rapide coûte peu."
+  },
+  {
+   "q": "Pourquoi RIP limite-t-il à 15 sauts ?",
+   "a": "Pour éviter que des paquets tournent sans fin."
+  }
+ ],
+ "sets": [
+  {
+   "title": "RIP et OSPF",
+   "items": [
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–D (coût 3), A–F (coût 3), B–C (coût 8), B–E (coût 6), C–D (coût 1), C–E (coût 8), D–E (coût 8). Avec le protocole OSPF, quel est le coût minimal de A à <b>D</b> ?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 3."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 8), B–C (coût 7), B–D (coût 4), C–E (coût 6), D–E (coût 5), D–F (coût 9), E–F (coût 3). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "13",
+      "2",
+      "12",
+      "14"
+     ],
+     "a": 2,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 12."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–C (coût 1), A–D (coût 3), A–E (coût 6), B–F (coût 7), C–E (coût 9), D–E (coût 6), D–F (coût 4). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "6",
+      "1",
+      "7",
+      "8"
+     ],
+     "a": 0,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 6."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–F (coût 2), B–C (coût 6), B–D (coût 7), B–F (coût 3), C–E (coût 9), C–F (coût 4), E–F (coût 1). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 5), A–D (coût 5), A–E (coût 3), A–F (coût 5), B–C (coût 2), B–D (coût 8), C–E (coût 7), C–F (coût 9). Avec le protocole OSPF, quel est le coût minimal de A à <b>D</b> ?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 5."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 9), A–E (coût 6), B–C (coût 2), B–F (coût 3), C–D (coût 6), C–F (coût 6), D–E (coût 8), D–F (coût 6). Avec le protocole OSPF, quel est le coût minimal de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "14",
+      "16",
+      "15"
+     ],
+     "a": 1,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 14."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–C (coût 4), A–F (coût 2), B–D (coût 2), C–D (coût 9), C–F (coût 1), D–E (coût 5), D–F (coût 5). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–C (coût 6), A–D (coût 2), B–E (coût 6), C–D (coût 7), C–F (coût 3), D–E (coût 5), D–F (coût 9). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "3",
+      "7",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 2), A–F (coût 6), B–C (coût 5), B–D (coût 3), C–D (coût 1), C–F (coût 8), D–E (coût 7), D–F (coût 3). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "12"
+     ],
+     "a": 2,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 3."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 2), A–E (coût 4), B–C (coût 7), B–D (coût 5), C–D (coût 1), C–E (coût 7), C–F (coût 7), D–F (coût 2). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "3",
+      "7",
+      "1"
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 6), A–C (coût 3), A–E (coût 8), B–D (coût 6), B–F (coût 8), C–D (coût 2), C–F (coût 6), D–F (coût 4). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 5), A–D (coût 9), A–E (coût 4), B–C (coût 9), B–D (coût 8), B–F (coût 7), D–E (coût 6), D–F (coût 1). Avec le protocole OSPF, quel est le coût minimal de A à <b>F</b> ?",
+     "c": [
+      "11",
+      "12",
+      "10",
+      "2"
+     ],
+     "a": 2,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 10."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 5), A–C (coût 6), A–E (coût 5), B–D (coût 5), B–E (coût 8), B–F (coût 3), C–E (coût 9), E–F (coût 6). Avec le protocole OSPF, quel est le coût minimal de A à <b>F</b> ?",
+     "c": [
+      "2",
+      "8",
+      "10",
+      "9"
+     ],
+     "a": 1,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 8."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 2), A–C (coût 4), A–E (coût 9), B–C (coût 9), B–E (coût 1), B–F (coût 8), C–D (coût 7), D–E (coût 1). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–D (coût 5), A–E (coût 8), A–F (coût 4), B–C (coût 3), B–F (coût 4), C–E (coût 1), C–F (coût 6). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 1."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 8), A–C (coût 1), A–E (coût 2), A–F (coût 9), B–D (coût 6), B–E (coût 8), B–F (coût 4), C–D (coût 6). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "7",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 2), A–D (coût 8), A–E (coût 4), A–F (coût 2), B–C (coût 2), B–D (coût 4), C–F (coût 6), D–F (coût 2). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "1"
+     ],
+     "a": 1,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 4."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 1), A–E (coût 3), A–F (coût 2), B–C (coût 1), B–D (coût 7), C–D (coût 7), C–F (coût 6), D–E (coût 5). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "1",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 1."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 5), A–D (coût 5), A–E (coût 8), A–F (coût 7), C–E (coût 6), D–E (coût 5), D–F (coût 6). Avec le protocole OSPF, quel est le coût minimal de A à <b>F</b> ?",
+     "c": [
+      "7",
+      "1",
+      "9",
+      "8"
+     ],
+     "a": 0,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 7."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 9), A–C (coût 4), A–D (coût 1), A–F (coût 5), B–D (coût 2), C–E (coût 8), C–F (coût 8), D–E (coût 3). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>F</b> ?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à F en compte 1."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "passerelle – choisit la route de coût total minimal, selon les débits",
+      "protocole OSPF – le routeur vers lequel envoyer un paquet",
+      "routeur – transmet les paquets d’un réseau à un autre",
+      "métrique – le routeur vers lequel envoyer un paquet"
+     ],
+     "a": 2,
+     "e": "Routeur : transmet les paquets d’un réseau à un autre."
+    },
+    {
+     "q": "Que désigne : routeur ?",
+     "c": [
+      "indique, pour chaque réseau, par où envoyer les paquets",
+      "transmet les paquets d’un réseau à un autre",
+      "choisit la route qui traverse le moins de routeurs",
+      "la valeur qui mesure la qualité d’une route"
+     ],
+     "a": 1,
+     "e": "Routeur : transmet les paquets d’un réseau à un autre."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la valeur qui mesure la qualité d’une route ?",
+     "c": [
+      "routeur",
+      "protocole OSPF",
+      "métrique",
+      "saut"
+     ],
+     "a": 2,
+     "e": "Métrique : la valeur qui mesure la qualité d’une route."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 6), A–C (coût 5), B–D (coût 9), B–E (coût 5), C–F (coût 7), D–E (coût 8), D–F (coût 3), E–F (coût 1). Avec le protocole OSPF, quel est le coût minimal de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "16",
+      "15",
+      "17"
+     ],
+     "a": 2,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 15."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "passerelle – le routeur vers lequel envoyer un paquet",
+      "saut – transmet les paquets d’un réseau à un autre",
+      "routeur – transmet les paquets d’un réseau à un autre",
+      "métrique – la valeur qui mesure la qualité d’une route"
+     ],
+     "a": 1,
+     "e": "La bonne association est : saut – le passage d’un routeur à un autre."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "protocole RIP – choisit la route qui traverse le moins de routeurs",
+      "routeur – le passage d’un routeur à un autre",
+      "protocole OSPF – choisit la route de coût total minimal, selon les débits",
+      "métrique – la valeur qui mesure la qualité d’une route"
+     ],
+     "a": 1,
+     "e": "La bonne association est : routeur – transmet les paquets d’un réseau à un autre."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "métrique – choisit la route qui traverse le moins de routeurs",
+      "protocole OSPF – choisit la route de coût total minimal, selon les débits",
+      "table de routage – indique, pour chaque réseau, par où envoyer les paquets",
+      "routeur – transmet les paquets d’un réseau à un autre"
+     ],
+     "a": 0,
+     "e": "La bonne association est : métrique – la valeur qui mesure la qualité d’une route."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le passage d’un routeur à un autre ?",
+     "c": [
+      "saut",
+      "routeur",
+      "table de routage",
+      "protocole RIP"
+     ],
+     "a": 0,
+     "e": "Saut : le passage d’un routeur à un autre."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 7), A–E (coût 4), B–C (coût 8), B–D (coût 6), B–E (coût 8), B–F (coût 1), C–F (coût 2). Avec le protocole OSPF, quel est le coût minimal de A à <b>D</b> ?",
+     "c": [
+      "10",
+      "11",
+      "9",
+      "2"
+     ],
+     "a": 2,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 9."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : indique, pour chaque réseau, par où envoyer les paquets ?",
+     "c": [
+      "saut",
+      "table de routage",
+      "passerelle",
+      "protocole RIP"
+     ],
+     "a": 1,
+     "e": "Table de routage : indique, pour chaque réseau, par où envoyer les paquets."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : transmet les paquets d’un réseau à un autre ?",
+     "c": [
+      "table de routage",
+      "protocole OSPF",
+      "saut",
+      "routeur"
+     ],
+     "a": 3,
+     "e": "Routeur : transmet les paquets d’un réseau à un autre."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 7), B–C (coût 5), B–D (coût 6), B–F (coût 5), C–E (coût 6), D–E (coût 8), D–F (coût 4). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "3",
+      "9",
+      "1"
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 2), A–D (coût 4), A–E (coût 2), A–F (coût 7), B–C (coût 4), C–D (coût 8), C–F (coût 8), D–E (coût 2). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 2."
+    },
+    {
+     "q": "Que désigne : protocole OSPF ?",
+     "c": [
+      "choisit la route qui traverse le moins de routeurs",
+      "transmet les paquets d’un réseau à un autre",
+      "le routeur vers lequel envoyer un paquet",
+      "choisit la route de coût total minimal, selon les débits"
+     ],
+     "a": 3,
+     "e": "Protocole OSPF : choisit la route de coût total minimal, selon les débits."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 1), A–E (coût 8), B–C (coût 3), B–D (coût 8), B–F (coût 5), C–D (coût 5), D–E (coût 7), E–F (coût 1). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "9",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 8), A–C (coût 8), A–D (coût 8), A–E (coût 8), B–C (coût 8), B–D (coût 4), B–F (coût 5), C–F (coût 3). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "8",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 1."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–D (coût 7), A–E (coût 3), B–C (coût 7), B–E (coût 6), C–D (coût 7), C–F (coût 9), D–F (coût 5). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>F</b> ?",
+     "c": [
+      "3",
+      "12",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à F en compte 2."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 6), A–D (coût 6), B–C (coût 5), B–D (coût 6), C–E (coût 9), C–F (coût 1), D–F (coût 2). Avec le protocole OSPF, quel est le coût minimal de A à <b>F</b> ?",
+     "c": [
+      "7",
+      "2",
+      "8",
+      "9"
+     ],
+     "a": 0,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 7."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "protocole RIP – choisit la route qui traverse le moins de routeurs",
+      "table de routage – indique, pour chaque réseau, par où envoyer les paquets",
+      "passerelle – le passage d’un routeur à un autre",
+      "routeur – transmet les paquets d’un réseau à un autre"
+     ],
+     "a": 2,
+     "e": "La bonne association est : passerelle – le routeur vers lequel envoyer un paquet."
+    },
+    {
+     "q": "Que désigne : table de routage ?",
+     "c": [
+      "indique, pour chaque réseau, par où envoyer les paquets",
+      "le passage d’un routeur à un autre",
+      "choisit la route qui traverse le moins de routeurs",
+      "transmet les paquets d’un réseau à un autre"
+     ],
+     "a": 0,
+     "e": "Table de routage : indique, pour chaque réseau, par où envoyer les paquets."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur le routage est fausse ?",
+     "c": [
+      "RIP compte le nombre de sauts.",
+      "RIP limite la distance à 15 sauts.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "OSPF tient compte du débit des liaisons."
+     ],
+     "a": 2,
+     "e": "La phrase « Un routeur connaît tout le chemin jusqu’à la destination » est fausse. Il connaît seulement le prochain saut."
+    },
+    {
+     "q": "Quelle affirmation sur le routage est fausse ?",
+     "c": [
+      "RIP limite la distance à 15 sauts.",
+      "Une table de routage indique la passerelle suivante.",
+      "OSPF tient compte du débit des liaisons.",
+      "RIP utilise le débit des liaisons."
+     ],
+     "a": 3,
+     "e": "La phrase « RIP utilise le débit des liaisons » est fausse. RIP ne compte que les sauts."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est fausse ?",
+     "c": [
+      "RIP compte le nombre de sauts.",
+      "OSPF tient compte du débit des liaisons.",
+      "Les tables de routage ne changent jamais.",
+      "RIP limite la distance à 15 sauts."
+     ],
+     "a": 2,
+     "e": "La phrase « Les tables de routage ne changent jamais » est fausse. Elles sont mises à jour quand le réseau change."
+    },
+    {
+     "q": "Quelle affirmation sur le routage est fausse ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "Les tables de routage ne changent jamais.",
+      "RIP compte le nombre de sauts.",
+      "OSPF tient compte du débit des liaisons."
+     ],
+     "a": 1,
+     "e": "La phrase « Les tables de routage ne changent jamais » est fausse. Elles sont mises à jour quand le réseau change."
+    },
+    {
+     "q": "Quelle phrase sur le routage est juste ?",
+     "c": [
+      "RIP utilise le débit des liaisons.",
+      "Les tables de routage ne changent jamais.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "OSPF tient compte du débit des liaisons."
+     ],
+     "a": 3,
+     "e": "OSPF tient compte du débit des liaisons."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est fausse ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "RIP limite la distance à 15 sauts.",
+      "RIP compte le nombre de sauts."
+     ],
+     "a": 1,
+     "e": "La phrase « Un routeur connaît tout le chemin jusqu’à la destination » est fausse. Il connaît seulement le prochain saut."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est fausse ?",
+     "c": [
+      "RIP utilise le débit des liaisons.",
+      "RIP limite la distance à 15 sauts.",
+      "OSPF tient compte du débit des liaisons.",
+      "RIP compte le nombre de sauts."
+     ],
+     "a": 0,
+     "e": "La phrase « RIP utilise le débit des liaisons » est fausse. RIP ne compte que les sauts."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est vraie ?",
+     "c": [
+      "RIP limite la distance à 15 sauts.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Les tables de routage ne changent jamais.",
+      "OSPF choisit toujours la route avec le moins de routeurs."
+     ],
+     "a": 0,
+     "e": "RIP limite la distance à 15 sauts."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est juste ?",
+     "c": [
+      "RIP utilise le débit des liaisons.",
+      "Une table de routage indique la passerelle suivante.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "OSPF choisit toujours la route avec le moins de routeurs."
+     ],
+     "a": 1,
+     "e": "Une table de routage indique la passerelle suivante."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est fausse ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "OSPF tient compte du débit des liaisons.",
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "RIP limite la distance à 15 sauts."
+     ],
+     "a": 2,
+     "e": "La phrase « OSPF choisit toujours la route avec le moins de routeurs » est fausse. C’est RIP ; OSPF minimise le coût."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est vraie ?",
+     "c": [
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Une table de routage indique la passerelle suivante.",
+      "RIP utilise le débit des liaisons.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 1,
+     "e": "Une table de routage indique la passerelle suivante."
+    },
+    {
+     "q": "Quelle phrase sur le routage est juste ?",
+     "c": [
+      "RIP utilise le débit des liaisons.",
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "Les tables de routage ne changent jamais.",
+      "RIP limite la distance à 15 sauts."
+     ],
+     "a": 3,
+     "e": "RIP limite la distance à 15 sauts."
+    },
+    {
+     "q": "Quelle phrase sur les protocoles est fausse ?",
+     "c": [
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "RIP compte le nombre de sauts.",
+      "Une table de routage indique la passerelle suivante.",
+      "RIP limite la distance à 15 sauts."
+     ],
+     "a": 0,
+     "e": "La phrase « OSPF choisit toujours la route avec le moins de routeurs » est fausse. C’est RIP ; OSPF minimise le coût."
+    },
+    {
+     "q": "Quelle phrase sur le routage est fausse ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "OSPF tient compte du débit des liaisons.",
+      "RIP compte le nombre de sauts.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 3,
+     "e": "La phrase « Les tables de routage ne changent jamais » est fausse. Elles sont mises à jour quand le réseau change."
+    },
+    {
+     "q": "Quelle phrase sur le routage est juste ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "RIP utilise le débit des liaisons.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 0,
+     "e": "Une table de routage indique la passerelle suivante."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est fausse ?",
+     "c": [
+      "RIP limite la distance à 15 sauts.",
+      "Une table de routage indique la passerelle suivante.",
+      "RIP compte le nombre de sauts.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 3,
+     "e": "La phrase « Les tables de routage ne changent jamais » est fausse. Elles sont mises à jour quand le réseau change."
+    },
+    {
+     "q": "Quelle affirmation sur le routage est vraie ?",
+     "c": [
+      "RIP compte le nombre de sauts.",
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "RIP utilise le débit des liaisons.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de sauts."
+    },
+    {
+     "q": "Quelle phrase sur le routage est fausse ?",
+     "c": [
+      "RIP limite la distance à 15 sauts.",
+      "RIP utilise le débit des liaisons.",
+      "OSPF tient compte du débit des liaisons.",
+      "Une table de routage indique la passerelle suivante."
+     ],
+     "a": 1,
+     "e": "La phrase « RIP utilise le débit des liaisons » est fausse. RIP ne compte que les sauts."
+    },
+    {
+     "q": "Quelle affirmation sur les protocoles est vraie ?",
+     "c": [
+      "RIP utilise le débit des liaisons.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "RIP compte le nombre de sauts.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 2,
+     "e": "RIP compte le nombre de sauts."
+    },
+    {
+     "q": "Quelle affirmation sur le routage est vraie ?",
+     "c": [
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "OSPF tient compte du débit des liaisons.",
+      "RIP utilise le débit des liaisons."
+     ],
+     "a": 2,
+     "e": "OSPF tient compte du débit des liaisons."
+    }
+   ]
+  },
+  {
+   "title": "Adresses et réseaux",
+   "items": [
+    {
+     "q": "Les machines <b>192.168.120.128</b> et <b>192.168.120.186</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "seulement avec un routeur",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 0,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.203.91.152/8</b> ?",
+     "c": [
+      "10.0.0.0",
+      "10.203.91.255",
+      "10.203.0.0",
+      "10.203.91.0"
+     ],
+     "a": 0,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>10.158.22.248</b> et <b>10.158.23.248</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "oui",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 2,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>172.109.30.238/16</b> ?",
+     "c": [
+      "172.109.30.0",
+      "172.109.30.255",
+      "172.109.0.0",
+      "172.0.0.0"
+     ],
+     "a": 2,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>192.168.124.48</b> et <b>192.168.124.165</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "on ne peut pas savoir",
+      "seulement avec un routeur",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>192.168.164.213/16</b> ?",
+     "c": [
+      "192.168.0.0",
+      "192.168.164.255",
+      "192.0.0.0",
+      "192.168.164.0"
+     ],
+     "a": 0,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.69.118.244/16</b> ?",
+     "c": [
+      "10.69.118.255",
+      "10.69.0.0",
+      "10.69.118.0",
+      "10.0.0.0"
+     ],
+     "a": 1,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Combien de machines peut-on adresser dans un réseau <b>/16</b> ?",
+     "c": [
+      "65 536",
+      "65 534",
+      "65 535",
+      "16"
+     ],
+     "a": 1,
+     "e": "Il reste 16 bits pour les machines : 2^16 − 2 = 65 534 (on retire l’adresse du réseau et celle de diffusion)."
+    },
+    {
+     "q": "Les machines <b>192.168.43.210</b> et <b>192.168.43.92</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "seulement avec un routeur",
+      "oui",
+      "non"
+     ],
+     "a": 2,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.85.116</b> et <b>192.168.86.116</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "seulement avec un routeur",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 2,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>192.168.166.61/16</b> ?",
+     "c": [
+      "192.168.0.0",
+      "192.168.166.255",
+      "192.0.0.0",
+      "192.168.166.0"
+     ],
+     "a": 0,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>192.168.64.180/24</b> ?",
+     "c": [
+      "192.168.0.0",
+      "192.168.64.0",
+      "192.168.64.255",
+      "192.0.0.0"
+     ],
+     "a": 1,
+     "e": "Le masque /24 garde les 24 premiers bits (3 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>10.93.28.44</b> et <b>10.93.28.143</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "seulement avec un routeur",
+      "on ne peut pas savoir",
+      "oui"
+     ],
+     "a": 3,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.27.154</b> et <b>192.168.28.154</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "on ne peut pas savoir",
+      "oui",
+      "seulement avec un routeur"
+     ],
+     "a": 0,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.235.50</b> et <b>192.168.235.69</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "oui",
+      "on ne peut pas savoir",
+      "seulement avec un routeur"
+     ],
+     "a": 1,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Combien de machines peut-on adresser dans un réseau <b>/24</b> ?",
+     "c": [
+      "255",
+      "1,68 × 10⁷",
+      "256",
+      "254"
+     ],
+     "a": 3,
+     "e": "Il reste 8 bits pour les machines : 2^8 − 2 = 254 (on retire l’adresse du réseau et celle de diffusion)."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.178.139.160/8</b> ?",
+     "c": [
+      "10.178.139.255",
+      "10.178.139.0",
+      "10.178.0.0",
+      "10.0.0.0"
+     ],
+     "a": 3,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>10.180.155.8</b> et <b>10.180.155.85</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "oui",
+      "on ne peut pas savoir",
+      "non"
+     ],
+     "a": 1,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.89.192.8/16</b> ?",
+     "c": [
+      "10.89.192.0",
+      "10.89.192.255",
+      "10.0.0.0",
+      "10.89.0.0"
+     ],
+     "a": 3,
+     "e": "Le masque /16 garde les 16 premiers bits (2 octets) et met les autres à 0."
+    },
+    {
+     "q": "Les machines <b>172.34.34.79</b> et <b>172.34.35.79</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "non",
+      "on ne peut pas savoir",
+      "oui",
+      "seulement avec un routeur"
+     ],
+     "a": 2,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Réseau de routeurs : A–B (coût 3), A–C (coût 1), B–C (coût 7), B–D (coût 5), B–E (coût 7), C–F (coût 7), D–E (coût 5), D–F (coût 2). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "12",
+      "11",
+      "10",
+      "2"
+     ],
+     "a": 2,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 10."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 8), A–D (coût 7), B–C (coût 9), B–D (coût 1), C–E (coût 4), C–F (coût 3), D–E (coût 8), E–F (coût 2). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>E</b> ?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "15"
+     ],
+     "a": 1,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à E en compte 2."
+    },
+    {
+     "q": "Quelle est l’adresse du réseau de la machine <b>10.35.160.142/8</b> ?",
+     "c": [
+      "10.35.160.255",
+      "10.35.160.0",
+      "10.35.0.0",
+      "10.0.0.0"
+     ],
+     "a": 3,
+     "e": "Le masque /8 garde les 8 premiers bits (1 octets) et met les autres à 0."
+    },
+    {
+     "q": "Quelle affirmation sur les routeurs est fausse ?",
+     "c": [
+      "RIP compte le nombre de sauts.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Une table de routage indique la passerelle suivante.",
+      "OSPF tient compte du débit des liaisons."
+     ],
+     "a": 1,
+     "e": "La phrase « Un routeur connaît tout le chemin jusqu’à la destination » est fausse. Il connaît seulement le prochain saut."
+    },
+    {
+     "q": "Quelle phrase sur les routeurs est fausse ?",
+     "c": [
+      "Une table de routage indique la passerelle suivante.",
+      "RIP compte le nombre de sauts.",
+      "RIP limite la distance à 15 sauts.",
+      "Les tables de routage ne changent jamais."
+     ],
+     "a": 3,
+     "e": "La phrase « Les tables de routage ne changent jamais » est fausse. Elles sont mises à jour quand le réseau change."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 6), A–C (coût 3), A–D (coût 2), A–F (coût 9), B–E (coût 4), B–F (coût 9), D–F (coût 4), E–F (coût 6). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "12",
+      "2",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 10."
+    },
+    {
+     "q": "Quelle phrase sur les routeurs est juste ?",
+     "c": [
+      "Les tables de routage ne changent jamais.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Une table de routage indique la passerelle suivante.",
+      "RIP utilise le débit des liaisons."
+     ],
+     "a": 2,
+     "e": "Une table de routage indique la passerelle suivante."
+    },
+    {
+     "q": "Les machines <b>192.168.10.142</b> et <b>192.168.10.82</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "seulement avec un routeur",
+      "non",
+      "on ne peut pas savoir"
+     ],
+     "a": 0,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 7), A–E (coût 5), A–F (coût 4), B–C (coût 4), B–D (coût 3), B–F (coût 7), C–E (coût 8), D–E (coût 1). Avec le protocole OSPF, quel est le coût minimal de A à <b>E</b> ?",
+     "c": [
+      "5",
+      "1",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 5."
+    },
+    {
+     "q": "Les machines <b>192.168.89.250</b> et <b>192.168.90.250</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "oui",
+      "non",
+      "on ne peut pas savoir",
+      "seulement avec un routeur"
+     ],
+     "a": 0,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–C (coût 9), A–E (coût 9), B–C (coût 2), B–F (coût 9), C–D (coût 6), C–E (coût 7), C–F (coût 9). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>F</b> ?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "13"
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à F en compte 2."
+    },
+    {
+     "q": "Quelle phrase sur les routeurs est juste ?",
+     "c": [
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "Un routeur connaît tout le chemin jusqu’à la destination.",
+      "Les tables de routage ne changent jamais.",
+      "RIP limite la distance à 15 sauts."
+     ],
+     "a": 3,
+     "e": "RIP limite la distance à 15 sauts."
+    },
+    {
+     "q": "Les machines <b>172.3.193.86</b> et <b>172.3.194.86</b> ont le masque /24. Sont-elles sur le même réseau ?",
+     "c": [
+      "on ne peut pas savoir",
+      "non",
+      "oui",
+      "seulement avec un routeur"
+     ],
+     "a": 1,
+     "e": "On compare les 3 premiers octets des deux adresses."
+    },
+    {
+     "q": "Les machines <b>192.168.181.57</b> et <b>192.168.181.90</b> ont le masque /8. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "on ne peut pas savoir",
+      "oui",
+      "non"
+     ],
+     "a": 2,
+     "e": "On compare les 1 premiers octets des deux adresses."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–E (coût 9), A–F (coût 7), B–C (coût 7), B–D (coût 1), C–D (coût 4), C–F (coût 1), D–F (coût 7). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 2."
+    },
+    {
+     "q": "Quelle phrase sur les routeurs est juste ?",
+     "c": [
+      "RIP compte le nombre de sauts.",
+      "Les tables de routage ne changent jamais.",
+      "RIP utilise le débit des liaisons.",
+      "OSPF choisit toujours la route avec le moins de routeurs."
+     ],
+     "a": 0,
+     "e": "RIP compte le nombre de sauts."
+    },
+    {
+     "q": "Quelle phrase sur les routeurs est juste ?",
+     "c": [
+      "OSPF choisit toujours la route avec le moins de routeurs.",
+      "RIP utilise le débit des liaisons.",
+      "OSPF tient compte du débit des liaisons.",
+      "Un routeur connaît tout le chemin jusqu’à la destination."
+     ],
+     "a": 2,
+     "e": "OSPF tient compte du débit des liaisons."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 8), A–C (coût 4), A–D (coût 7), A–F (coût 3), B–E (coût 5), C–D (coût 4), C–F (coût 1), D–E (coût 5). Avec le protocole RIP, quelle est la distance (en sauts) de A à <b>D</b> ?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "RIP compte le nombre de routeurs traversés ; le plus court chemin de A à D en compte 1."
+    },
+    {
+     "q": "Réseau de routeurs : A–B (coût 4), A–C (coût 4), A–D (coût 3), A–E (coût 8), B–D (coût 2), B–F (coût 1), C–E (coût 1), D–E (coût 4). Avec le protocole OSPF, quel est le coût minimal de A à <b>F</b> ?",
+     "c": [
+      "7",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "OSPF additionne les coûts des liaisons et choisit le chemin de coût minimal : 5."
+    },
+    {
+     "q": "Les machines <b>192.168.152.169</b> et <b>192.168.153.169</b> ont le masque /16. Sont-elles sur le même réseau ?",
+     "c": [
+      "seulement avec un routeur",
+      "on ne peut pas savoir",
+      "oui",
+      "non"
+     ],
+     "a": 2,
+     "e": "On compare les 2 premiers octets des deux adresses."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 8,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

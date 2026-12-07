@@ -1,0 +1,1157 @@
+{
+ "slug": "processus-et-ordonnancement",
+ "title": "Processus, ordonnancement et systèmes sur puce",
+ "seo_title": "Processus – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Processus",
+ "domain": "Architectures matérielles et systèmes d’exploitation",
+ "standard_code": "Humanités générales · Informatique · Architectures matérielles et systèmes d’exploitation",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Décrire la création et l’ordonnancement des processus, mettre en évidence un interblocage, et identifier les composants d’un système sur puce (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Processus en informatique (S6) : processus et PID, états prêt, élu et bloqué, ordonnancement FIFO et tourniquet, interblocage, commandes ps et kill, systèmes sur puce. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "L’ordonnanceur partage le processeur",
+ "key_sub": "Un processus est prêt, élu ou bloqué ; le tourniquet donne un quantum à chacun.",
+ "body_html": "<h2>Comment faire</h2><p>Un <b>processus</b> est un programme en cours d’exécution, identifié par un <b>PID</b>. Il est <b>prêt</b>, <b>élu</b> ou <b>bloqué</b>.</p><p>L’<b>ordonnanceur</b> choisit le processus élu : premier arrivé premier servi, <b>tourniquet</b>, priorités…</p><p>Un <b>interblocage</b> se produit quand des processus s’attendent mutuellement. Un <b>SoC</b> réunit processeur, mémoire et interfaces sur une puce.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>P1 dure 3, P2 dure 2, arrivés en même temps, FIFO. Quand P2 finit-il ?</p><p class='sn-ex-s'>P1 de 0 à 3.</p><p class='sn-ex-s'>P2 de 3 à 5.</p><p class='sn-ex-a'>Réponse : 5</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Croire qu’un cœur exécute deux processus en même temps.</td><td>Il alterne très vite.</td></tr><tr><td>Confondre bloqué et prêt.</td><td>Bloqué : attend une ressource ; prêt : attend le processeur.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Comment voir les processus ?",
+   "a": "ps ou top sous Linux, le gestionnaire des tâches sous Windows ; kill termine un processus."
+  },
+  {
+   "q": "Pourquoi les SoC ?",
+   "a": "Ils sont compacts et économes : parfaits pour les smartphones."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Ordonnancement",
+   "items": [
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 1, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P2 P3 P3 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P3 P3",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 2,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 3, P2 : 4, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P1 P2 P2 P3",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 1, 2), (P3, 3, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "1",
+      "9",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 3, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 1,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 2, 2), (P3, 4, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "11",
+      "10",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 7, P3 finit à 10."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 2, 2), (P3, 4, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 4, P2 : 4, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 2, 3), (P3, 4, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "9",
+      "2",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 8, P3 finit à 10."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 1, 2), (P3, 4, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 4, P3 finit à 7."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 1, 2), (P3, 2, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 5, P3 finit à 7."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 2, 2), (P3, 4, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "2",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 5, P3 finit à 7."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 3, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 3), (P3, 3, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 5, P3 finit à 7."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 2, 3), (P3, 2, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 6, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 2, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P3",
+      "P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 2, 4), (P3, 3, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "2",
+      "8",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 7, P3 finit à 9."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 3, P2 : 4, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P2 P2 P3 P3",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 3, P2 : 2, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P2 P2 P3 P3",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 2), (P3, 4, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 4, P3 finit à 6."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 3, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P1 P2 P2 P3",
+      "P1 P2 P3 P1 P2 P1"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quel terme correspond à cette définition : chaque processus reçoit à tour de rôle un petit temps de calcul ?",
+     "c": [
+      "état bloqué",
+      "état prêt",
+      "tourniquet",
+      "processus"
+     ],
+     "a": 2,
+     "e": "Tourniquet : chaque processus reçoit à tour de rôle un petit temps de calcul."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : plusieurs processus s’attendent mutuellement et aucun n’avance ?",
+     "c": [
+      "PID",
+      "interblocage",
+      "état bloqué",
+      "ordonnanceur"
+     ],
+     "a": 1,
+     "e": "Interblocage : plusieurs processus s’attendent mutuellement et aucun n’avance."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce ?",
+     "c": [
+      "interblocage",
+      "tourniquet",
+      "état bloqué",
+      "SoC"
+     ],
+     "a": 3,
+     "e": "SoC : un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "ordonnanceur – le processus attend une ressource, comme une lecture disque",
+      "SoC – un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "PID – le numéro d’un processus",
+      "état prêt – le processus attend que le processeur soit libre"
+     ],
+     "a": 0,
+     "e": "La bonne association est : ordonnanceur – la partie du système qui choisit quel processus s’exécute."
+    },
+    {
+     "q": "Que désigne : processus ?",
+     "c": [
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "un programme en cours d’exécution",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul",
+      "le numéro d’un processus"
+     ],
+     "a": 1,
+     "e": "Processus : un programme en cours d’exécution."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "état prêt – le processus attend que le processeur soit libre",
+      "SoC – un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "PID – un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "interblocage – plusieurs processus s’attendent mutuellement et aucun n’avance"
+     ],
+     "a": 2,
+     "e": "La bonne association est : PID – le numéro d’un processus."
+    },
+    {
+     "q": "Que désigne : SoC ?",
+     "c": [
+      "le processus attend une ressource, comme une lecture disque",
+      "un programme en cours d’exécution",
+      "plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce"
+     ],
+     "a": 3,
+     "e": "SoC : un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un programme en cours d’exécution ?",
+     "c": [
+      "état prêt",
+      "ordonnanceur",
+      "processus",
+      "état bloqué"
+     ],
+     "a": 2,
+     "e": "Processus : un programme en cours d’exécution."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le processus attend une ressource, comme une lecture disque ?",
+     "c": [
+      "processus",
+      "SoC",
+      "état bloqué",
+      "état prêt"
+     ],
+     "a": 2,
+     "e": "État bloqué : le processus attend une ressource, comme une lecture disque."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le processus attend que le processeur soit libre ?",
+     "c": [
+      "tourniquet",
+      "état bloqué",
+      "interblocage",
+      "état prêt"
+     ],
+     "a": 3,
+     "e": "État prêt : le processus attend que le processeur soit libre."
+    },
+    {
+     "q": "Que désigne : interblocage ?",
+     "c": [
+      "plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "la partie du système qui choisit quel processus s’exécute",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul"
+     ],
+     "a": 0,
+     "e": "Interblocage : plusieurs processus s’attendent mutuellement et aucun n’avance."
+    },
+    {
+     "q": "Que désigne : état prêt ?",
+     "c": [
+      "chaque processus reçoit à tour de rôle un petit temps de calcul",
+      "le processus attend que le processeur soit libre",
+      "la partie du système qui choisit quel processus s’exécute",
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce"
+     ],
+     "a": 1,
+     "e": "État prêt : le processus attend que le processeur soit libre."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "interblocage – plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "processus – un programme en cours d’exécution",
+      "état prêt – le numéro d’un processus",
+      "état bloqué – le processus attend une ressource, comme une lecture disque"
+     ],
+     "a": 2,
+     "e": "La bonne association est : état prêt – le processus attend que le processeur soit libre."
+    },
+    {
+     "q": "Que désigne : état bloqué ?",
+     "c": [
+      "plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "le processus attend une ressource, comme une lecture disque",
+      "le processus attend que le processeur soit libre",
+      "un programme en cours d’exécution"
+     ],
+     "a": 1,
+     "e": "État bloqué : le processus attend une ressource, comme une lecture disque."
+    },
+    {
+     "q": "Que désigne : ordonnanceur ?",
+     "c": [
+      "la partie du système qui choisit quel processus s’exécute",
+      "un programme en cours d’exécution",
+      "plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce"
+     ],
+     "a": 0,
+     "e": "Ordonnanceur : la partie du système qui choisit quel processus s’exécute."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "interblocage – plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "ordonnanceur – plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "tourniquet – un programme en cours d’exécution",
+      "processus – chaque processus reçoit à tour de rôle un petit temps de calcul"
+     ],
+     "a": 0,
+     "e": "Interblocage : plusieurs processus s’attendent mutuellement et aucun n’avance."
+    },
+    {
+     "q": "Que désigne : tourniquet ?",
+     "c": [
+      "le processus attend une ressource, comme une lecture disque",
+      "le numéro d’un processus",
+      "plusieurs processus s’attendent mutuellement et aucun n’avance",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul"
+     ],
+     "a": 3,
+     "e": "Tourniquet : chaque processus reçoit à tour de rôle un petit temps de calcul."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "processus – le processus attend une ressource, comme une lecture disque",
+      "interblocage – le processus attend une ressource, comme une lecture disque",
+      "SoC – un programme en cours d’exécution",
+      "état prêt – le processus attend que le processeur soit libre"
+     ],
+     "a": 3,
+     "e": "État prêt : le processus attend que le processeur soit libre."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le numéro d’un processus ?",
+     "c": [
+      "PID",
+      "processus",
+      "tourniquet",
+      "état prêt"
+     ],
+     "a": 0,
+     "e": "PID : le numéro d’un processus."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la partie du système qui choisit quel processus s’exécute ?",
+     "c": [
+      "processus",
+      "ordonnanceur",
+      "PID",
+      "état prêt"
+     ],
+     "a": 1,
+     "e": "Ordonnanceur : la partie du système qui choisit quel processus s’exécute."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur l’ordonnancement est vraie ?",
+     "c": [
+      "Un processus bloqué utilise le processeur.",
+      "Un interblocage se résout toujours tout seul.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "La commande ps affiche les processus."
+     ],
+     "a": 3,
+     "e": "La commande ps affiche les processus."
+    },
+    {
+     "q": "Quelle phrase sur les processus est fausse ?",
+     "c": [
+      "Un processus bloqué utilise le processeur.",
+      "Un smartphone utilise un système sur puce.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "La commande ps affiche les processus."
+     ],
+     "a": 0,
+     "e": "La phrase « Un processus bloqué utilise le processeur » est fausse. Il attend une ressource."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est fausse ?",
+     "c": [
+      "Un interblocage se résout toujours tout seul.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un smartphone utilise un système sur puce.",
+      "La commande ps affiche les processus."
+     ],
+     "a": 0,
+     "e": "La phrase « Un interblocage se résout toujours tout seul » est fausse. Il faut souvent tuer un processus."
+    },
+    {
+     "q": "Quelle phrase sur l’ordonnancement est fausse ?",
+     "c": [
+      "Un même programme peut donner plusieurs processus.",
+      "Un smartphone utilise un système sur puce.",
+      "La commande ps affiche les processus.",
+      "Un interblocage se résout toujours tout seul."
+     ],
+     "a": 3,
+     "e": "La phrase « Un interblocage se résout toujours tout seul » est fausse. Il faut souvent tuer un processus."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est vraie ?",
+     "c": [
+      "Un même programme peut donner plusieurs processus.",
+      "Un processus bloqué utilise le processeur.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Un interblocage se résout toujours tout seul."
+     ],
+     "a": 0,
+     "e": "Un même programme peut donner plusieurs processus."
+    },
+    {
+     "q": "Quelle phrase sur l’ordonnancement est juste ?",
+     "c": [
+      "Le PID est le nom du programme.",
+      "Un processus bloqué utilise le processeur.",
+      "Un interblocage se résout toujours tout seul.",
+      "Un même programme peut donner plusieurs processus."
+     ],
+     "a": 3,
+     "e": "Un même programme peut donner plusieurs processus."
+    },
+    {
+     "q": "Quelle phrase sur les processus est juste ?",
+     "c": [
+      "Le PID est le nom du programme.",
+      "Un processus bloqué utilise le processeur.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un interblocage se résout toujours tout seul."
+     ],
+     "a": 2,
+     "e": "Le tourniquet partage le processeur entre les processus."
+    },
+    {
+     "q": "Quelle affirmation sur l’ordonnancement est vraie ?",
+     "c": [
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Un interblocage se résout toujours tout seul.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "Le PID est le nom du programme."
+     ],
+     "a": 2,
+     "e": "Le tourniquet partage le processeur entre les processus."
+    },
+    {
+     "q": "Quelle phrase sur l’ordonnancement est juste ?",
+     "c": [
+      "Un interblocage se résout toujours tout seul.",
+      "Un processus bloqué utilise le processeur.",
+      "Un smartphone utilise un système sur puce.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant."
+     ],
+     "a": 2,
+     "e": "Un smartphone utilise un système sur puce."
+    },
+    {
+     "q": "Quelle affirmation sur l’ordonnancement est vraie ?",
+     "c": [
+      "Un processus bloqué utilise le processeur.",
+      "Un même programme peut donner plusieurs processus.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Le PID est le nom du programme."
+     ],
+     "a": 1,
+     "e": "Un même programme peut donner plusieurs processus."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est vraie ?",
+     "c": [
+      "Un smartphone utilise un système sur puce.",
+      "Un processus bloqué utilise le processeur.",
+      "Un interblocage se résout toujours tout seul.",
+      "Le PID est le nom du programme."
+     ],
+     "a": 0,
+     "e": "Un smartphone utilise un système sur puce."
+    },
+    {
+     "q": "Quelle phrase sur l’ordonnancement est fausse ?",
+     "c": [
+      "Un smartphone utilise un système sur puce.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "La commande ps affiche les processus."
+     ],
+     "a": 1,
+     "e": "La phrase « Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant » est fausse. Il alterne très vite entre eux."
+    },
+    {
+     "q": "Quelle affirmation sur l’ordonnancement est fausse ?",
+     "c": [
+      "Un même programme peut donner plusieurs processus.",
+      "Le PID est le nom du programme.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Le tourniquet partage le processeur entre les processus."
+     ],
+     "a": 1,
+     "e": "La phrase « Le PID est le nom du programme » est fausse. C’est son numéro."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est fausse ?",
+     "c": [
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Un smartphone utilise un système sur puce.",
+      "Le PID est le nom du programme.",
+      "Le tourniquet partage le processeur entre les processus."
+     ],
+     "a": 2,
+     "e": "La phrase « Le PID est le nom du programme » est fausse. C’est son numéro."
+    },
+    {
+     "q": "Quelle phrase sur les processus est fausse ?",
+     "c": [
+      "Le tourniquet partage le processeur entre les processus.",
+      "La commande ps affiche les processus.",
+      "Le PID est le nom du programme.",
+      "Un même programme peut donner plusieurs processus."
+     ],
+     "a": 2,
+     "e": "La phrase « Le PID est le nom du programme » est fausse. C’est son numéro."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est vraie ?",
+     "c": [
+      "Un interblocage se résout toujours tout seul.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Un processus bloqué utilise le processeur.",
+      "Le PID est le nom du programme."
+     ],
+     "a": 1,
+     "e": "Un interblocage peut bloquer définitivement des processus."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est vraie ?",
+     "c": [
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un interblocage se résout toujours tout seul.",
+      "Le PID est le nom du programme.",
+      "Un processus bloqué utilise le processeur."
+     ],
+     "a": 0,
+     "e": "Le tourniquet partage le processeur entre les processus."
+    },
+    {
+     "q": "Quelle affirmation sur les processus est vraie ?",
+     "c": [
+      "Un interblocage se résout toujours tout seul.",
+      "La commande ps affiche les processus.",
+      "Le PID est le nom du programme.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant."
+     ],
+     "a": 1,
+     "e": "La commande ps affiche les processus."
+    },
+    {
+     "q": "Quelle affirmation sur l’ordonnancement est fausse ?",
+     "c": [
+      "La commande ps affiche les processus.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant."
+     ],
+     "a": 3,
+     "e": "La phrase « Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant » est fausse. Il alterne très vite entre eux."
+    },
+    {
+     "q": "Quelle phrase sur les processus est fausse ?",
+     "c": [
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Un smartphone utilise un système sur puce.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant."
+     ],
+     "a": 3,
+     "e": "La phrase « Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant » est fausse. Il alterne très vite entre eux."
+    }
+   ]
+  },
+  {
+   "title": "Planifier des processus",
+   "items": [
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 3, P2 : 2, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P1",
+      "P1 P1 P1 P2 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 4, P2 : 2, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P2 P2 P3 P3",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 1, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P2 P3 P1"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 1, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P1 P2 P3",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P2 P3 P1 P1 P1",
+      "P1 P1 P1 P2 P2 P2"
+     ],
+     "a": 2,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 1, 2), (P3, 2, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "6",
+      "2",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 4, P2 : 3, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P1",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P3"
+     ],
+     "a": 1,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 1, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P3 P3",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P2 P3 P1 P3 P1",
+      "P1 P1 P1 P2 P2 P2"
+     ],
+     "a": 2,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 2, 1), (P3, 4, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 6, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 3, P2 : 3, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P3",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 4, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P3",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 1), (P3, 2, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 3, P3 finit à 4."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 1, 3), (P3, 4, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "6",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 5, P3 finit à 6."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 1), (P3, 4, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "5",
+      "2",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 3, P3 finit à 6."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 2, 4), (P3, 3, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "1",
+      "7",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 2), (P3, 2, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "7",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 4, P3 finit à 7."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 2, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P3",
+      "P1 P2 P3 P1 P2 P1",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2"
+     ],
+     "a": 1,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 4), (P2, 2, 4), (P3, 3, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "10",
+      "1",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 4, P2 finit à 8, P3 finit à 9."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 4, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P2 P3 P1 P2 P3 P2",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 1,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 1, 2), (P3, 4, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "9",
+      "7",
+      "3",
+      "8"
+     ],
+     "a": 3,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 5, P3 finit à 8."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 1, 1), (P3, 3, 2). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "9",
+      "7",
+      "2"
+     ],
+     "a": 0,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 6, P3 finit à 8."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 3, P3 : 1. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P2 P3 P1 P2 P3",
+      "P1 P1 P2 P2 P2 P3",
+      "P1 P2 P3 P1 P2 P2"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 2, P2 : 4, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3",
+      "P2 P3 P1 P2 P3 P2",
+      "P1 P2 P3 P1 P2 P3"
+     ],
+     "a": 3,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 5), (P2, 1, 4), (P3, 3, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "10",
+      "9",
+      "12"
+     ],
+     "a": 2,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 5, P2 finit à 9, P3 finit à 12."
+    },
+    {
+     "q": "Quelle phrase sur le système est juste ?",
+     "c": [
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Un interblocage se résout toujours tout seul.",
+      "Un même programme peut donner plusieurs processus.",
+      "Un processus bloqué utilise le processeur."
+     ],
+     "a": 2,
+     "e": "Un même programme peut donner plusieurs processus."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 4), (P2, 1, 1), (P3, 2, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "3",
+      "7",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 4, P2 finit à 5, P3 finit à 8."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "ordonnanceur – la partie du système qui choisit quel processus s’exécute",
+      "état bloqué – le processus attend une ressource, comme une lecture disque",
+      "interblocage – la partie du système qui choisit quel processus s’exécute",
+      "SoC – un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce"
+     ],
+     "a": 2,
+     "e": "La bonne association est : interblocage – plusieurs processus s’attendent mutuellement et aucun n’avance."
+    },
+    {
+     "q": "Que signifie : processus ?",
+     "c": [
+      "un programme en cours d’exécution",
+      "le processus attend que le processeur soit libre",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul",
+      "le numéro d’un processus"
+     ],
+     "a": 0,
+     "e": "Processus : un programme en cours d’exécution."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 5, P2 : 2, P3 : 2. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3",
+      "P1 P2 P3 P1 P2 P3",
+      "P2 P3 P1 P2 P3 P1"
+     ],
+     "a": 2,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 1, 4), (P3, 2, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "4",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 2), (P2, 2, 2), (P3, 4, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 2, P2 finit à 4, P3 finit à 5."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 2, 4), (P3, 2, 1). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P3</b> se termine-t-il ?",
+     "c": [
+      "9",
+      "8",
+      "1",
+      "7"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 7, P3 finit à 8."
+    },
+    {
+     "q": "Que signifie : SoC ?",
+     "c": [
+      "le processus attend une ressource, comme une lecture disque",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul",
+      "un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce",
+      "le processus attend que le processeur soit libre"
+     ],
+     "a": 2,
+     "e": "SoC : un système sur puce qui réunit processeur, mémoire et circuits sur une seule puce."
+    },
+    {
+     "q": "Quelle phrase sur le système est juste ?",
+     "c": [
+      "Un processus bloqué utilise le processeur.",
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Un interblocage se résout toujours tout seul.",
+      "Le tourniquet partage le processeur entre les processus."
+     ],
+     "a": 3,
+     "e": "Le tourniquet partage le processeur entre les processus."
+    },
+    {
+     "q": "Que signifie : état bloqué ?",
+     "c": [
+      "le processus attend que le processeur soit libre",
+      "le processus attend une ressource, comme une lecture disque",
+      "le numéro d’un processus",
+      "la partie du système qui choisit quel processus s’exécute"
+     ],
+     "a": 1,
+     "e": "État bloqué : le processus attend une ressource, comme une lecture disque."
+    },
+    {
+     "q": "Quelle affirmation sur le système est vraie ?",
+     "c": [
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "La commande ps affiche les processus.",
+      "Un processus bloqué utilise le processeur.",
+      "Le PID est le nom du programme."
+     ],
+     "a": 1,
+     "e": "La commande ps affiche les processus."
+    },
+    {
+     "q": "Quelle affirmation sur le système est fausse ?",
+     "c": [
+      "Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant.",
+      "Un même programme peut donner plusieurs processus.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Le tourniquet partage le processeur entre les processus."
+     ],
+     "a": 0,
+     "e": "La phrase « Un processeur à un cœur exécute plusieurs instructions de processus différents au même instant » est fausse. Il alterne très vite entre eux."
+    },
+    {
+     "q": "Que signifie : interblocage ?",
+     "c": [
+      "un programme en cours d’exécution",
+      "le processus attend que le processeur soit libre",
+      "chaque processus reçoit à tour de rôle un petit temps de calcul",
+      "plusieurs processus s’attendent mutuellement et aucun n’avance"
+     ],
+     "a": 3,
+     "e": "Interblocage : plusieurs processus s’attendent mutuellement et aucun n’avance."
+    },
+    {
+     "q": "Quelle affirmation sur le système est fausse ?",
+     "c": [
+      "Un interblocage se résout toujours tout seul.",
+      "Un interblocage peut bloquer définitivement des processus.",
+      "Le tourniquet partage le processeur entre les processus.",
+      "Un même programme peut donner plusieurs processus."
+     ],
+     "a": 0,
+     "e": "La phrase « Un interblocage se résout toujours tout seul » est fausse. Il faut souvent tuer un processus."
+    },
+    {
+     "q": "Processus (nom, arrivée, durée) : (P1, 0, 3), (P2, 1, 2), (P3, 4, 3). Avec l’ordonnancement FIFO (premier arrivé, premier servi), à quel instant <b>P2</b> se termine-t-il ?",
+     "c": [
+      "8",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Les processus s’exécutent l’un après l’autre dans l’ordre d’arrivée : P1 finit à 3, P2 finit à 5, P3 finit à 8."
+    },
+    {
+     "q": "Processus présents dès le départ avec les durées P1 : 4, P2 : 3, P3 : 3. Avec le tourniquet (quantum = 1, ordre P1, P2, P3), quelles sont les 6 premières unités de temps ?",
+     "c": [
+      "P1 P2 P3 P1 P2 P3",
+      "P2 P3 P1 P2 P3 P1",
+      "P1 P1 P1 P2 P2 P2",
+      "P1 P1 P2 P2 P3 P3"
+     ],
+     "a": 0,
+     "e": "Chaque processus reçoit 1 unité à tour de rôle ; un processus terminé quitte la file."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

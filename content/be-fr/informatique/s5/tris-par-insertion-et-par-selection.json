@@ -1,0 +1,1157 @@
+{
+ "slug": "tris-par-insertion-et-par-selection",
+ "title": "Tris par insertion et par sélection",
+ "seo_title": "Tris – informatique 5e secondaire : fiches et exercices corrigés",
+ "short_title": "Tris",
+ "domain": "Algorithmique",
+ "standard_code": "Humanités générales · Informatique · Algorithmique",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Écrire et dérouler un tri par insertion et un tri par sélection, et connaître leur coût quadratique (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 5e secondaire).",
+ "meta_desc": "Tris en informatique (S5) : tri par insertion, tri par sélection, déroulement pas à pas, invariant de boucle et coût quadratique. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Deux tris au coût quadratique",
+ "key_sub": "Insertion : on insère chaque élément dans la partie triée. Sélection : on place le minimum au début.",
+ "body_html": "<h2>Comment faire</h2><p>Le <b>tri par insertion</b> prend les éléments un à un et les insère à leur place dans la partie gauche déjà triée.</p><p>Le <b>tri par sélection</b> cherche le minimum de la partie non triée et l’échange avec son premier élément.</p><p>Dans le pire des cas, les deux ont un <b>coût quadratique</b> : deux fois plus de données, quatre fois plus de temps.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Tri par sélection, première étape sur [5, 2, 8, 1].</p><p class='sn-ex-s'>Le minimum est 1.</p><p class='sn-ex-s'>On l’échange avec 5.</p><p class='sn-ex-a'>Réponse : [1, 2, 8, 5]</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Confondre les deux tris.</td><td>Insertion : on décale ; sélection : on échange avec le minimum.</td></tr><tr><td>Croire que trier 2 fois plus de données prend 2 fois plus de temps.</td><td>Coût quadratique : environ 4 fois plus.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Lequel est le plus rapide ?",
+   "a": "Sur un tableau presque trié, l’insertion est très rapide ; sinon les deux sont quadratiques."
+  },
+  {
+   "q": "Qu’est-ce qu’un invariant de boucle ?",
+   "a": "Une propriété vraie à chaque tour, par exemple : la partie gauche est triée."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Tri par insertion",
+   "items": [
+    {
+     "q": "On applique le tri par insertion à [26, 2, 3, 39, 14, 37]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[26, 2, 3, 39, 14, 37]",
+      "[2, 3, 14, 26, 37, 39]",
+      "[2, 3, 14, 26, 39, 37]",
+      "[2, 3, 26, 39, 14, 37]"
+     ],
+     "a": 3,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [15, 30, 7, 10, 28, 6]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[15, 30, 7, 10, 28, 6]",
+      "[7, 15, 30, 10, 28, 6]",
+      "[6, 7, 10, 15, 28, 30]",
+      "[7, 10, 15, 30, 28, 6]"
+     ],
+     "a": 3,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [8, 26, 21, 15, 19, 25]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[8, 21, 26, 15, 19, 25]",
+      "[8, 15, 21, 26, 19, 25]",
+      "[8, 26, 21, 15, 19, 25]",
+      "[8, 15, 19, 21, 25, 26]"
+     ],
+     "a": 1,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [35, 25, 3, 9, 33, 31]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[3, 25, 35, 9, 33, 31]",
+      "[3, 9, 25, 31, 33, 35]",
+      "[25, 35, 3, 9, 33, 31]",
+      "[35, 25, 3, 9, 33, 31]"
+     ],
+     "a": 0,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [38, 18, 12, 29, 22, 1]. Quel est le tableau après le traitement des indices 1 à 4 ?",
+     "c": [
+      "[1, 12, 18, 22, 29, 38]",
+      "[38, 18, 12, 29, 22, 1]",
+      "[12, 18, 22, 29, 38, 1]",
+      "[12, 18, 29, 38, 22, 1]"
+     ],
+     "a": 2,
+     "e": "Après 4 étapes, les 5 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [39, 33, 13, 36, 7, 14]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[7, 13, 14, 33, 36, 39]",
+      "[33, 39, 13, 36, 7, 14]",
+      "[39, 33, 13, 36, 7, 14]",
+      "[13, 33, 39, 36, 7, 14]"
+     ],
+     "a": 3,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [32, 10, 39, 19, 31, 27]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[10, 19, 32, 39, 31, 27]",
+      "[10, 32, 39, 19, 31, 27]",
+      "[32, 10, 39, 19, 31, 27]",
+      "[10, 19, 27, 31, 32, 39]"
+     ],
+     "a": 1,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [19, 14, 5, 35, 9, 20]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[5, 14, 19, 35, 9, 20]",
+      "[5, 9, 14, 19, 20, 35]",
+      "[14, 19, 5, 35, 9, 20]",
+      "[19, 14, 5, 35, 9, 20]"
+     ],
+     "a": 0,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [23, 15, 38, 26, 18, 11]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[15, 23, 26, 38, 18, 11]",
+      "[11, 15, 18, 23, 26, 38]",
+      "[23, 15, 38, 26, 18, 11]",
+      "[15, 23, 38, 26, 18, 11]"
+     ],
+     "a": 3,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [36, 25, 17, 3, 14, 13]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[3, 13, 14, 17, 25, 36]",
+      "[3, 17, 25, 36, 14, 13]",
+      "[36, 25, 17, 3, 14, 13]",
+      "[17, 25, 36, 3, 14, 13]"
+     ],
+     "a": 1,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [24, 31, 3, 4, 14, 10]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[3, 4, 24, 31, 14, 10]",
+      "[3, 4, 10, 14, 24, 31]",
+      "[24, 31, 3, 4, 14, 10]",
+      "[3, 24, 31, 4, 14, 10]"
+     ],
+     "a": 0,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [32, 9, 11, 27, 29, 5]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[5, 9, 11, 27, 29, 32]",
+      "[9, 32, 11, 27, 29, 5]",
+      "[32, 9, 11, 27, 29, 5]",
+      "[9, 11, 32, 27, 29, 5]"
+     ],
+     "a": 3,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [39, 29, 10, 1, 2, 12]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[1, 10, 29, 39, 2, 12]",
+      "[39, 29, 10, 1, 2, 12]",
+      "[10, 29, 39, 1, 2, 12]",
+      "[1, 2, 10, 12, 29, 39]"
+     ],
+     "a": 0,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [31, 8, 39, 16, 38, 15]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[8, 15, 16, 31, 38, 39]",
+      "[31, 8, 39, 16, 38, 15]",
+      "[8, 16, 31, 39, 38, 15]",
+      "[8, 31, 39, 16, 38, 15]"
+     ],
+     "a": 2,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [21, 1, 12, 35, 3, 39]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[1, 3, 12, 21, 35, 39]",
+      "[1, 21, 12, 35, 3, 39]",
+      "[1, 12, 21, 35, 3, 39]",
+      "[21, 1, 12, 35, 3, 39]"
+     ],
+     "a": 2,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [9, 26, 12, 15, 5, 22]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[9, 12, 15, 26, 5, 22]",
+      "[9, 12, 26, 15, 5, 22]",
+      "[9, 26, 12, 15, 5, 22]",
+      "[5, 9, 12, 15, 22, 26]"
+     ],
+     "a": 1,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [38, 20, 8, 19, 39, 12]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[8, 20, 38, 19, 39, 12]",
+      "[8, 12, 19, 20, 38, 39]",
+      "[8, 19, 20, 38, 39, 12]",
+      "[38, 20, 8, 19, 39, 12]"
+     ],
+     "a": 2,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [34, 8, 37, 15, 20, 21]. Quel est le tableau après le traitement des indices 1 à 4 ?",
+     "c": [
+      "[8, 15, 20, 34, 37, 21]",
+      "[8, 15, 34, 37, 20, 21]",
+      "[8, 15, 20, 21, 34, 37]",
+      "[34, 8, 37, 15, 20, 21]"
+     ],
+     "a": 0,
+     "e": "Après 4 étapes, les 5 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [35, 37, 17, 39, 30, 20]. Quel est le tableau après le traitement des indices 1 à 4 ?",
+     "c": [
+      "[17, 35, 37, 39, 30, 20]",
+      "[17, 30, 35, 37, 39, 20]",
+      "[17, 20, 30, 35, 37, 39]",
+      "[35, 37, 17, 39, 30, 20]"
+     ],
+     "a": 1,
+     "e": "Après 4 étapes, les 5 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [39, 9, 1, 24, 8, 12]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[1, 8, 9, 12, 24, 39]",
+      "[39, 9, 1, 24, 8, 12]",
+      "[1, 9, 24, 39, 8, 12]",
+      "[1, 9, 39, 24, 8, 12]"
+     ],
+     "a": 2,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    }
+   ]
+  },
+  {
+   "title": "Tri par sélection",
+   "items": [
+    {
+     "q": "On applique le tri par sélection à [21, 34, 6, 33, 17, 37]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[6, 17, 21, 33, 34, 37]",
+      "[21, 34, 6, 33, 17, 37]",
+      "[6, 17, 21, 34, 33, 37]",
+      "[6, 21, 33, 34, 17, 37]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [32, 20, 2, 36, 33, 19]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[2, 20, 32, 36, 33, 19]",
+      "[2, 19, 32, 36, 33, 20]",
+      "[32, 20, 2, 36, 33, 19]",
+      "[2, 19, 20, 32, 33, 36]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [22, 33, 30, 12, 2, 5]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[12, 22, 30, 33, 2, 5]",
+      "[2, 5, 12, 22, 30, 33]",
+      "[22, 33, 30, 12, 2, 5]",
+      "[2, 5, 12, 30, 22, 33]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [31, 27, 20, 26, 13, 23]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[13, 20, 23, 26, 27, 31]",
+      "[13, 20, 23, 26, 31, 27]",
+      "[31, 27, 20, 26, 13, 23]",
+      "[20, 26, 27, 31, 13, 23]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [13, 28, 11, 7, 6, 1]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[1, 6, 7, 11, 13, 28]",
+      "[13, 28, 11, 7, 6, 1]",
+      "[1, 28, 11, 7, 6, 13]",
+      "[1, 13, 28, 11, 7, 6]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [32, 12, 16, 30, 4, 10]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[32, 12, 16, 30, 4, 10]",
+      "[4, 10, 12, 30, 32, 16]",
+      "[4, 10, 12, 16, 30, 32]",
+      "[12, 16, 30, 32, 4, 10]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [17, 22, 31, 37, 14, 35]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[17, 22, 31, 37, 14, 35]",
+      "[14, 17, 22, 31, 37, 35]",
+      "[14, 17, 22, 31, 35, 37]",
+      "[14, 17, 22, 37, 31, 35]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [18, 17, 35, 39, 28, 12]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[17, 18, 35, 39, 28, 12]",
+      "[12, 17, 18, 28, 35, 39]",
+      "[18, 17, 35, 39, 28, 12]",
+      "[12, 17, 35, 39, 28, 18]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [27, 3, 20, 6, 38, 31]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[3, 6, 20, 27, 31, 38]",
+      "[3, 20, 27, 6, 38, 31]",
+      "[27, 3, 20, 6, 38, 31]",
+      "[3, 6, 20, 27, 38, 31]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [5, 33, 4, 22, 1, 36]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[1, 33, 4, 22, 5, 36]",
+      "[5, 33, 4, 22, 1, 36]",
+      "[1, 4, 5, 22, 33, 36]",
+      "[1, 5, 33, 4, 22, 36]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [7, 4, 20, 1, 18, 35]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[1, 4, 7, 18, 20, 35]",
+      "[4, 7, 20, 1, 18, 35]",
+      "[1, 4, 20, 7, 18, 35]",
+      "[7, 4, 20, 1, 18, 35]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [9, 5, 25, 6, 33, 23]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[5, 6, 25, 9, 33, 23]",
+      "[5, 9, 25, 6, 33, 23]",
+      "[9, 5, 25, 6, 33, 23]",
+      "[5, 6, 9, 23, 25, 33]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [22, 13, 39, 29, 1, 15]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[22, 13, 39, 29, 1, 15]",
+      "[1, 13, 15, 22, 29, 39]",
+      "[13, 22, 39, 29, 1, 15]",
+      "[1, 13, 39, 29, 22, 15]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [39, 37, 16, 1, 13, 17]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[1, 13, 16, 17, 37, 39]",
+      "[1, 16, 37, 39, 13, 17]",
+      "[1, 13, 16, 39, 37, 17]",
+      "[39, 37, 16, 1, 13, 17]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [28, 35, 4, 21, 24, 14]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[4, 35, 28, 21, 24, 14]",
+      "[4, 14, 21, 24, 28, 35]",
+      "[28, 35, 4, 21, 24, 14]",
+      "[4, 28, 35, 21, 24, 14]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [17, 32, 29, 11, 5, 21]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[5, 17, 32, 29, 11, 21]",
+      "[5, 32, 29, 11, 17, 21]",
+      "[17, 32, 29, 11, 5, 21]",
+      "[5, 11, 17, 21, 29, 32]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [2, 32, 23, 8, 34, 38]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[2, 8, 32, 23, 34, 38]",
+      "[2, 32, 23, 8, 34, 38]",
+      "[2, 8, 23, 32, 34, 38]",
+      "[2, 23, 32, 8, 34, 38]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [38, 39, 20, 27, 37, 15]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[38, 39, 20, 27, 37, 15]",
+      "[15, 39, 20, 27, 37, 38]",
+      "[15, 20, 27, 37, 38, 39]",
+      "[15, 38, 39, 20, 27, 37]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [18, 6, 4, 28, 11, 10]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[4, 6, 10, 28, 11, 18]",
+      "[4, 6, 10, 11, 18, 28]",
+      "[18, 6, 4, 28, 11, 10]",
+      "[4, 6, 18, 28, 11, 10]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [30, 9, 20, 31, 5, 29]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[30, 9, 20, 31, 5, 29]",
+      "[5, 9, 20, 29, 30, 31]",
+      "[5, 9, 20, 31, 30, 29]",
+      "[9, 20, 30, 31, 5, 29]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    }
+   ]
+  },
+  {
+   "title": "Algorithmes et coûts",
+   "items": [
+    {
+     "q": "Que désigne : recherche dichotomique ?",
+     "c": [
+      "le temps est multiplié par 2 quand la taille double",
+      "coupe en deux une zone triée à chaque étape",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 1,
+     "e": "Recherche dichotomique : coupe en deux une zone triée à chaque étape."
+    },
+    {
+     "q": "Que désigne : tri par insertion ?",
+     "c": [
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 2,
+     "e": "Tri par insertion : insère chaque élément à sa place dans la partie déjà triée."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le temps est multiplié par 2 quand la taille double ?",
+     "c": [
+      "coût linéaire",
+      "k plus proches voisins",
+      "variant de boucle",
+      "coût quadratique"
+     ],
+     "a": 0,
+     "e": "Coût linéaire : le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape",
+      "tri par insertion – insère chaque élément à sa place dans la partie déjà triée",
+      "coût linéaire – une quantité entière qui décroît et prouve que la boucle se termine"
+     ],
+     "a": 3,
+     "e": "La bonne association est : coût linéaire – le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une propriété vraie avant et après chaque tour de boucle ?",
+     "c": [
+      "invariant de boucle",
+      "coût quadratique",
+      "tri par insertion",
+      "algorithme glouton"
+     ],
+     "a": 0,
+     "e": "Invariant de boucle : une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : fait à chaque étape le choix qui semble le meilleur sur le moment ?",
+     "c": [
+      "coût logarithmique",
+      "algorithme glouton",
+      "invariant de boucle",
+      "k plus proches voisins"
+     ],
+     "a": 1,
+     "e": "Algorithme glouton : fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une quantité entière qui décroît et prouve que la boucle se termine ?",
+     "c": [
+      "variant de boucle",
+      "tri par sélection",
+      "coût logarithmique",
+      "invariant de boucle"
+     ],
+     "a": 0,
+     "e": "Variant de boucle : une quantité entière qui décroît et prouve que la boucle se termine."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : insère chaque élément à sa place dans la partie déjà triée ?",
+     "c": [
+      "k plus proches voisins",
+      "coût linéaire",
+      "tri par insertion",
+      "algorithme glouton"
+     ],
+     "a": 2,
+     "e": "Tri par insertion : insère chaque élément à sa place dans la partie déjà triée."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût quadratique – le temps est multiplié par 4 quand la taille double",
+      "invariant de boucle – une propriété vraie avant et après chaque tour de boucle",
+      "tri par insertion – insère chaque élément à sa place dans la partie déjà triée",
+      "coût logarithmique – une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 3,
+     "e": "La bonne association est : coût logarithmique – le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Que désigne : k plus proches voisins ?",
+     "c": [
+      "le temps est multiplié par 2 quand la taille double",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "une quantité entière qui décroît et prouve que la boucle se termine",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment"
+     ],
+     "a": 1,
+     "e": "K plus proches voisins : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : cherche le minimum de la partie non triée et l’échange avec son premier élément ?",
+     "c": [
+      "variant de boucle",
+      "tri par sélection",
+      "coût logarithmique",
+      "algorithme glouton"
+     ],
+     "a": 1,
+     "e": "Tri par sélection : cherche le minimum de la partie non triée et l’échange avec son premier élément."
+    },
+    {
+     "q": "Que désigne : coût quadratique ?",
+     "c": [
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "le temps est multiplié par 2 quand la taille double",
+      "le temps est multiplié par 4 quand la taille double",
+      "insère chaque élément à sa place dans la partie déjà triée"
+     ],
+     "a": 2,
+     "e": "Coût quadratique : le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Que désigne : algorithme glouton ?",
+     "c": [
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "le temps augmente d’une étape quand la taille double",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 2,
+     "e": "Algorithme glouton : fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "invariant de boucle – insère chaque élément à sa place dans la partie déjà triée",
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape",
+      "coût quadratique – le temps est multiplié par 4 quand la taille double",
+      "k plus proches voisins – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 0,
+     "e": "La bonne association est : invariant de boucle – une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "invariant de boucle – une propriété vraie avant et après chaque tour de boucle",
+      "k plus proches voisins – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coût logarithmique – une quantité entière qui décroît et prouve que la boucle se termine"
+     ],
+     "a": 3,
+     "e": "La bonne association est : coût logarithmique – le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : coupe en deux une zone triée à chaque étape ?",
+     "c": [
+      "invariant de boucle",
+      "recherche dichotomique",
+      "coût quadratique",
+      "tri par insertion"
+     ],
+     "a": 1,
+     "e": "Recherche dichotomique : coupe en deux une zone triée à chaque étape."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "recherche dichotomique – le temps augmente d’une étape quand la taille double",
+      "variant de boucle – fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "coût logarithmique – le temps augmente d’une étape quand la taille double",
+      "tri par insertion – coupe en deux une zone triée à chaque étape"
+     ],
+     "a": 2,
+     "e": "Coût logarithmique : le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût quadratique – cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine",
+      "invariant de boucle – une propriété vraie avant et après chaque tour de boucle",
+      "k plus proches voisins – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 0,
+     "e": "La bonne association est : coût quadratique – le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Que désigne : coût logarithmique ?",
+     "c": [
+      "une quantité entière qui décroît et prouve que la boucle se termine",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "le temps est multiplié par 2 quand la taille double",
+      "le temps augmente d’une étape quand la taille double"
+     ],
+     "a": 3,
+     "e": "Coût logarithmique : le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "coût logarithmique – insère chaque élément à sa place dans la partie déjà triée",
+      "algorithme glouton – le temps est multiplié par 4 quand la taille double",
+      "recherche dichotomique – fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double"
+     ],
+     "a": 3,
+     "e": "Coût linéaire : le temps est multiplié par 2 quand la taille double."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 0,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur les tris est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 2,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 3,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle affirmation sur les tris est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 1,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle affirmation sur les tris est fausse ?",
+     "c": [
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un variant de boucle prouve la terminaison.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 3,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 3,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle affirmation sur les tris est vraie ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 1,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique.",
+      "La dichotomie fonctionne sur un tableau non trié."
+     ],
+     "a": 0,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur les tris est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche dichotomique exige un tableau trié.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 1,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 1,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Un invariant prouve que la boucle se termine.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 1,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur les tris est juste ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 0,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle affirmation sur les tris est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 2,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle phrase sur les tris est fausse ?",
+     "c": [
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La recherche dichotomique exige un tableau trié.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 3,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 3,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "Quelle phrase sur les tris est juste ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle phrase sur les tris est juste ?",
+     "c": [
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 0,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La recherche dichotomique exige un tableau trié.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un variant de boucle prouve la terminaison."
+     ],
+     "a": 2,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un variant de boucle prouve la terminaison.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 0,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "On applique le tri par sélection à [17, 13, 1, 36, 35, 22]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[1, 13, 17, 22, 35, 36]",
+      "[1, 13, 17, 36, 35, 22]",
+      "[17, 13, 1, 36, 35, 22]",
+      "[13, 17, 1, 36, 35, 22]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [6, 35, 2, 33, 26, 5]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[2, 6, 33, 35, 26, 5]",
+      "[2, 5, 6, 33, 26, 35]",
+      "[2, 5, 6, 26, 33, 35]",
+      "[6, 35, 2, 33, 26, 5]"
+     ],
+     "a": 1,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [19, 9, 12, 18, 39, 1]. Quel est le tableau après 1 étape ?",
+     "c": [
+      "[19, 9, 12, 18, 39, 1]",
+      "[9, 19, 12, 18, 39, 1]",
+      "[1, 9, 12, 18, 19, 39]",
+      "[1, 9, 12, 18, 39, 19]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "Quelle phrase sur le coût des algorithmes est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Un variant de boucle prouve la terminaison.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 3,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "On applique le tri par insertion à [14, 23, 17, 2, 16, 38]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[2, 14, 16, 17, 23, 38]",
+      "[14, 17, 23, 2, 16, 38]",
+      "[14, 23, 17, 2, 16, 38]",
+      "[2, 14, 17, 23, 16, 38]"
+     ],
+     "a": 1,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par sélection à [33, 15, 30, 36, 10, 17]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[10, 15, 17, 36, 33, 30]",
+      "[15, 30, 33, 36, 10, 17]",
+      "[10, 15, 17, 30, 33, 36]",
+      "[33, 15, 30, 36, 10, 17]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par sélection à [26, 22, 13, 34, 11, 39]. Quel est le tableau après 2 étapes ?",
+     "c": [
+      "[11, 13, 22, 34, 26, 39]",
+      "[26, 22, 13, 34, 11, 39]",
+      "[11, 13, 22, 26, 34, 39]",
+      "[13, 22, 26, 34, 11, 39]"
+     ],
+     "a": 0,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "Quelle affirmation sur le coût des algorithmes est vraie ?",
+     "c": [
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 0,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "On applique le tri par insertion à [39, 22, 28, 20, 1, 6]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[1, 6, 20, 22, 28, 39]",
+      "[22, 39, 28, 20, 1, 6]",
+      "[22, 28, 39, 20, 1, 6]",
+      "[39, 22, 28, 20, 1, 6]"
+     ],
+     "a": 2,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par sélection à [16, 8, 25, 32, 6, 27]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[16, 8, 25, 32, 6, 27]",
+      "[8, 16, 25, 32, 6, 27]",
+      "[6, 8, 16, 25, 27, 32]",
+      "[6, 8, 16, 32, 25, 27]"
+     ],
+     "a": 3,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par insertion à [8, 2, 15, 30, 18, 7]. Quel est le tableau après le traitement des indices 1 à 4 ?",
+     "c": [
+      "[2, 8, 15, 30, 18, 7]",
+      "[8, 2, 15, 30, 18, 7]",
+      "[2, 8, 15, 18, 30, 7]",
+      "[2, 7, 8, 15, 18, 30]"
+     ],
+     "a": 2,
+     "e": "Après 4 étapes, les 5 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "Quelle affirmation sur le coût des algorithmes est vraie ?",
+     "c": [
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 3,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle phrase sur le coût des algorithmes est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle phrase sur le coût des algorithmes est juste ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 1,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "On applique le tri par insertion à [25, 10, 16, 38, 2, 24]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[2, 10, 16, 25, 38, 24]",
+      "[2, 10, 16, 24, 25, 38]",
+      "[25, 10, 16, 38, 2, 24]",
+      "[10, 16, 25, 38, 2, 24]"
+     ],
+     "a": 3,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "Quelle phrase sur le coût des algorithmes est fausse ?",
+     "c": [
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Le tri par sélection a un coût logarithmique.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 2,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "On applique le tri par insertion à [25, 21, 26, 22, 4, 16]. Quel est le tableau après le traitement des indices 1 à 4 ?",
+     "c": [
+      "[4, 16, 21, 22, 25, 26]",
+      "[4, 21, 22, 25, 26, 16]",
+      "[21, 22, 25, 26, 4, 16]",
+      "[25, 21, 26, 22, 4, 16]"
+     ],
+     "a": 1,
+     "e": "Après 4 étapes, les 5 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par insertion à [35, 38, 37, 39, 1, 31]. Quel est le tableau après le traitement des indices 1 à 3 ?",
+     "c": [
+      "[35, 37, 38, 39, 1, 31]",
+      "[1, 31, 35, 37, 38, 39]",
+      "[35, 38, 37, 39, 1, 31]",
+      "[1, 35, 37, 38, 39, 31]"
+     ],
+     "a": 0,
+     "e": "Après 3 étapes, les 4 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    },
+    {
+     "q": "On applique le tri par sélection à [12, 27, 2, 29, 11, 3]. Quel est le tableau après 3 étapes ?",
+     "c": [
+      "[2, 3, 11, 12, 27, 29]",
+      "[12, 27, 2, 29, 11, 3]",
+      "[2, 3, 11, 29, 12, 27]",
+      "[2, 12, 27, 29, 11, 3]"
+     ],
+     "a": 2,
+     "e": "À chaque étape, on cherche le minimum de la partie non triée et on l’échange avec le premier élément de cette partie."
+    },
+    {
+     "q": "On applique le tri par insertion à [35, 24, 8, 7, 6, 34]. Quel est le tableau après le traitement des indices 1 à 2 ?",
+     "c": [
+      "[8, 24, 35, 7, 6, 34]",
+      "[24, 35, 8, 7, 6, 34]",
+      "[35, 24, 8, 7, 6, 34]",
+      "[6, 7, 8, 24, 34, 35]"
+     ],
+     "a": 0,
+     "e": "Après 2 étapes, les 3 premiers éléments sont triés entre eux ; les autres n’ont pas bougé."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 11,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s5"
+}

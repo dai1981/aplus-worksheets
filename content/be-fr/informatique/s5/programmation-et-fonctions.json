@@ -1,0 +1,1157 @@
+{
+ "slug": "programmation-et-fonctions",
+ "title": "Programmation : fonctions, spécification et tests",
+ "seo_title": "Fonctions et tests – informatique 5e secondaire : fiches et exercices corrigés",
+ "short_title": "Fonctions et tests",
+ "domain": "Langages et programmation",
+ "standard_code": "Humanités générales · Informatique · Langages et programmation",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Écrire et appeler des fonctions, spécifier un programme, utiliser des assertions et des jeux de tests, et utiliser des bibliothèques (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 5e secondaire).",
+ "meta_desc": "Fonctions et tests en informatique (S5) : constructions élémentaires, fonctions, portée des variables, spécification, préconditions et assertions, tests et bibliothèques. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Spécifier, tester, puis corriger",
+ "key_sub": "assert vérifie une précondition ; un jeu de tests compare résultats obtenus et attendus.",
+ "body_html": "<h2>Comment faire</h2><p>Une <b>fonction</b> se définit avec <b>def</b>, reçoit des paramètres et renvoie un résultat avec <b>return</b>.</p><p>Sa <b>spécification</b> dit ce qu’elle fait (docstring), avec des <b>préconditions</b> sur les paramètres et des <b>postconditions</b> sur le résultat.</p><p><b>assert</b> vérifie une condition ; un <b>jeu de tests</b> vérifie des exemples, sans prouver que tout est juste.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>def carre(x): return x * x. Quel test est juste ?</p><p class='sn-ex-s'>carre(3) = 9.</p><p class='sn-ex-a'>Réponse : assert carre(3) == 9</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Penser que des tests réussis prouvent le programme.</td><td>Ils montrent seulement l’absence d’erreur sur ces exemples.</td></tr><tr><td>Confondre print et return.</td><td>print affiche ; return renvoie une valeur.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi écrire une docstring ?",
+   "a": "Pour que les autres (et soi-même plus tard) sachent comment utiliser la fonction ; help() l’affiche."
+  },
+  {
+   "q": "Qu’est-ce que la portée d’une variable ?",
+   "a": "Une variable créée dans une fonction n’existe que dans cette fonction."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Fonctions",
+   "items": [
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 5<br>print(g(6) + g(1))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "7",
+      "11",
+      "10"
+     ],
+     "a": 2,
+     "e": "g(6) = 5 et g(1) = 6."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "6",
+      "25",
+      "15"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 4<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "6",
+      "12",
+      "8"
+     ],
+     "a": 0,
+     "e": "f(1) = 6 puis f(6) = 16."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 3<br>print(g(9) + g(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "9",
+      "10",
+      "12"
+     ],
+     "a": 3,
+     "e": "g(9) = 3 et g(6) = 9."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 3<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "28",
+      "8",
+      "43",
+      "40"
+     ],
+     "a": 2,
+     "e": "f(1) = 8 puis f(8) = 43."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 1<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "12",
+      "10",
+      "4"
+     ],
+     "a": 0,
+     "e": "f(1) = 4 puis f(4) = 13."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 5<br>print(g(12) + g(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "13",
+      "12",
+      "17"
+     ],
+     "a": 3,
+     "e": "g(12) = 5 et g(7) = 12."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "21",
+      "8",
+      "49",
+      "28"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 6<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "46",
+      "40",
+      "22",
+      "10"
+     ],
+     "a": 0,
+     "e": "f(1) = 10 puis f(10) = 46."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 4<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "49",
+      "9",
+      "29",
+      "45"
+     ],
+     "a": 0,
+     "e": "f(1) = 9 puis f(9) = 49."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 3<br>print(g(11) + g(8))</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "14",
+      "6",
+      "11"
+     ],
+     "a": 1,
+     "e": "g(11) = 3 et g(8) = 11."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 3:<br>    return x - 3<br>  return x + 6<br>print(g(9) + g(3))</span>Qu’affiche ce programme ?",
+     "c": [
+      "12",
+      "15",
+      "10",
+      "9"
+     ],
+     "a": 1,
+     "e": "g(9) = 6 et g(3) = 9."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 3<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "13",
+      "10",
+      "5"
+     ],
+     "a": 1,
+     "e": "f(1) = 5 puis f(5) = 13."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 2<br>print(g(8) + g(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "8",
+      "10",
+      "4"
+     ],
+     "a": 2,
+     "e": "g(8) = 2 et g(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 2<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "5",
+      "17",
+      "11"
+     ],
+     "a": 2,
+     "e": "f(1) = 5 puis f(5) = 17."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(3))</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 1<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "26",
+      "31",
+      "6",
+      "30"
+     ],
+     "a": 1,
+     "e": "f(1) = 6 puis f(6) = 31."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 2<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "35",
+      "27",
+      "7",
+      "37"
+     ],
+     "a": 3,
+     "e": "f(1) = 7 puis f(7) = 37."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 3<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "31",
+      "28",
+      "7",
+      "19"
+     ],
+     "a": 0,
+     "e": "f(1) = 7 puis f(7) = 31."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 6<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "33",
+      "9",
+      "27"
+     ],
+     "a": 1,
+     "e": "f(1) = 9 puis f(9) = 33."
+    }
+   ]
+  },
+  {
+   "title": "Boucles",
+   "items": [
+    {
+     "q": "<span class='code'>n = 88<br>c = 0<br>while n &gt; 0:<br>  n = n // 3<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "29",
+      "5",
+      "1"
+     ],
+     "a": 2,
+     "e": "On divise 88 par 3 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>n = 27<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "13",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "On divise 27 par 2 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>t = [7, 3, 5, 27, 23, 14]<br>c = 0<br>for x in t:<br>  if x &gt; 12:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "On compte les éléments strictement supérieurs à 12."
+    },
+    {
+     "q": "<span class='code'>n = 60<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "6",
+      "30",
+      "7"
+     ],
+     "a": 1,
+     "e": "On divise 60 par 2 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 9):<br>  s = s + i<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "35",
+      "45",
+      "44",
+      "33"
+     ],
+     "a": 0,
+     "e": "range(2, 9) va de 2 à 8 (la borne de fin est exclue) : s = 35."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(3, 9):<br>  s = s + i<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "30",
+      "42",
+      "33",
+      "43"
+     ],
+     "a": 2,
+     "e": "range(3, 9) va de 3 à 8 (la borne de fin est exclue) : s = 33."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(2):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "5",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "Boucles imbriquées : 5 × 2 = 10 tours."
+    },
+    {
+     "q": "<span class='code'>n = 24<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "5",
+      "1",
+      "12"
+     ],
+     "a": 1,
+     "e": "On divise 24 par 2 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "15",
+      "5",
+      "16",
+      "8"
+     ],
+     "a": 0,
+     "e": "Boucles imbriquées : 5 × 3 = 15 tours."
+    },
+    {
+     "q": "<span class='code'>n = 61<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "1",
+      "30",
+      "2"
+     ],
+     "a": 0,
+     "e": "On divise 61 par 2 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>n = 22<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "On divise 22 par 5 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 7):<br>  s = s + i<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "22",
+      "29",
+      "28",
+      "21"
+     ],
+     "a": 3,
+     "e": "range(0, 7) va de 0 à 6 (la borne de fin est exclue) : s = 21."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "9",
+      "10",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Boucles imbriquées : 3 × 3 = 9 tours."
+    },
+    {
+     "q": "<span class='code'>t = [16, 21, 27, 5, 2, 4]<br>c = 0<br>for x in t:<br>  if x &gt; 15:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "On compte les éléments strictement supérieurs à 15."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(4):<br>  for j in range(2):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "8",
+      "9",
+      "6"
+     ],
+     "a": 1,
+     "e": "Boucles imbriquées : 4 × 2 = 8 tours."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(6):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "19",
+      "18",
+      "6",
+      "9"
+     ],
+     "a": 1,
+     "e": "Boucles imbriquées : 6 × 3 = 18 tours."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 9):<br>  s = s + i<br>print(s)</span>Qu’affiche ce programme ?",
+     "c": [
+      "46",
+      "36",
+      "37",
+      "45"
+     ],
+     "a": 1,
+     "e": "range(0, 9) va de 0 à 8 (la borne de fin est exclue) : s = 36."
+    },
+    {
+     "q": "<span class='code'>t = [13, 14, 10, 23, 26, 20]<br>c = 0<br>for x in t:<br>  if x &gt; 15:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "On compte les éléments strictement supérieurs à 15."
+    },
+    {
+     "q": "<span class='code'>t = [4, 21, 13, 26, 17, 22]<br>c = 0<br>for x in t:<br>  if x &gt; 12:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "On compte les éléments strictement supérieurs à 12."
+    },
+    {
+     "q": "<span class='code'>t = [20, 27, 14, 6, 1, 17]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "On compte les éléments strictement supérieurs à 18."
+    }
+   ]
+  },
+  {
+   "title": "Spécification et tests",
+   "items": [
+    {
+     "q": "Quel terme correspond à cette définition : arrête le programme avec une erreur si la condition est fausse ?",
+     "c": [
+      "précondition",
+      "bogue",
+      "bibliothèque",
+      "assert"
+     ],
+     "a": 3,
+     "e": "Assert : arrête le programme avec une erreur si la condition est fausse."
+    },
+    {
+     "q": "Que désigne : docstring ?",
+     "c": [
+      "un ensemble d’appels avec les résultats attendus",
+      "un texte entre triples guillemets qui documente une fonction",
+      "une condition que doivent vérifier les paramètres",
+      "arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 1,
+     "e": "Docstring : un texte entre triples guillemets qui documente une fonction."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "docstring – une variable créée dans une fonction et inconnue ailleurs",
+      "postcondition – une propriété vérifiée par le résultat",
+      "spécification – décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions",
+      "assert – arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 0,
+     "e": "La bonne association est : docstring – un texte entre triples guillemets qui documente une fonction."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une condition que doivent vérifier les paramètres ?",
+     "c": [
+      "précondition",
+      "jeu de tests",
+      "bibliothèque",
+      "docstring"
+     ],
+     "a": 0,
+     "e": "Précondition : une condition que doivent vérifier les paramètres."
+    },
+    {
+     "q": "Que désigne : jeu de tests ?",
+     "c": [
+      "un texte entre triples guillemets qui documente une fonction",
+      "une variable créée dans une fonction et inconnue ailleurs",
+      "une erreur dans un programme",
+      "un ensemble d’appels avec les résultats attendus"
+     ],
+     "a": 3,
+     "e": "Jeu de tests : un ensemble d’appels avec les résultats attendus."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une erreur dans un programme ?",
+     "c": [
+      "assert",
+      "bogue",
+      "précondition",
+      "jeu de tests"
+     ],
+     "a": 1,
+     "e": "Bogue : une erreur dans un programme."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "docstring – un texte entre triples guillemets qui documente une fonction",
+      "bogue – une erreur dans un programme",
+      "précondition – décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions",
+      "assert – arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 2,
+     "e": "La bonne association est : précondition – une condition que doivent vérifier les paramètres."
+    },
+    {
+     "q": "Que désigne : assert ?",
+     "c": [
+      "une condition que doivent vérifier les paramètres",
+      "une variable créée dans une fonction et inconnue ailleurs",
+      "un texte entre triples guillemets qui documente une fonction",
+      "arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 3,
+     "e": "Assert : arrête le programme avec une erreur si la condition est fausse."
+    },
+    {
+     "q": "Que désigne : spécification ?",
+     "c": [
+      "un texte entre triples guillemets qui documente une fonction",
+      "une variable créée dans une fonction et inconnue ailleurs",
+      "décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions",
+      "un ensemble de fonctions prêtes à l’emploi, comme math"
+     ],
+     "a": 2,
+     "e": "Spécification : décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "assert – arrête le programme avec une erreur si la condition est fausse",
+      "docstring – une propriété vérifiée par le résultat",
+      "bogue – une variable créée dans une fonction et inconnue ailleurs",
+      "variable locale – un ensemble d’appels avec les résultats attendus"
+     ],
+     "a": 0,
+     "e": "Assert : arrête le programme avec une erreur si la condition est fausse."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un ensemble d’appels avec les résultats attendus ?",
+     "c": [
+      "spécification",
+      "assert",
+      "jeu de tests",
+      "docstring"
+     ],
+     "a": 2,
+     "e": "Jeu de tests : un ensemble d’appels avec les résultats attendus."
+    },
+    {
+     "q": "Que désigne : précondition ?",
+     "c": [
+      "une erreur dans un programme",
+      "un texte entre triples guillemets qui documente une fonction",
+      "une condition que doivent vérifier les paramètres",
+      "arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 2,
+     "e": "Précondition : une condition que doivent vérifier les paramètres."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une propriété vérifiée par le résultat ?",
+     "c": [
+      "spécification",
+      "bibliothèque",
+      "jeu de tests",
+      "postcondition"
+     ],
+     "a": 3,
+     "e": "Postcondition : une propriété vérifiée par le résultat."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un texte entre triples guillemets qui documente une fonction ?",
+     "c": [
+      "bibliothèque",
+      "docstring",
+      "bogue",
+      "spécification"
+     ],
+     "a": 1,
+     "e": "Docstring : un texte entre triples guillemets qui documente une fonction."
+    },
+    {
+     "q": "Que désigne : variable locale ?",
+     "c": [
+      "une variable créée dans une fonction et inconnue ailleurs",
+      "arrête le programme avec une erreur si la condition est fausse",
+      "un texte entre triples guillemets qui documente une fonction",
+      "une propriété vérifiée par le résultat"
+     ],
+     "a": 0,
+     "e": "Variable locale : une variable créée dans une fonction et inconnue ailleurs."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "jeu de tests – un texte entre triples guillemets qui documente une fonction",
+      "bogue – une erreur dans un programme",
+      "précondition – un ensemble de fonctions prêtes à l’emploi, comme math",
+      "spécification – une condition que doivent vérifier les paramètres"
+     ],
+     "a": 1,
+     "e": "Bogue : une erreur dans un programme."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "bogue – une erreur dans un programme",
+      "spécification – décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions",
+      "précondition – une condition que doivent vérifier les paramètres",
+      "variable locale – un ensemble d’appels avec les résultats attendus"
+     ],
+     "a": 3,
+     "e": "La bonne association est : variable locale – une variable créée dans une fonction et inconnue ailleurs."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "assert – une variable créée dans une fonction et inconnue ailleurs",
+      "bibliothèque – une propriété vérifiée par le résultat",
+      "docstring – un texte entre triples guillemets qui documente une fonction",
+      "spécification – un texte entre triples guillemets qui documente une fonction"
+     ],
+     "a": 2,
+     "e": "Docstring : un texte entre triples guillemets qui documente une fonction."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un ensemble de fonctions prêtes à l’emploi, comme math ?",
+     "c": [
+      "variable locale",
+      "bibliothèque",
+      "précondition",
+      "postcondition"
+     ],
+     "a": 1,
+     "e": "Bibliothèque : un ensemble de fonctions prêtes à l’emploi, comme math."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "postcondition – un texte entre triples guillemets qui documente une fonction",
+      "spécification – décrit ce que fait une fonction : ses entrées, sa sortie et ses conditions",
+      "variable locale – une variable créée dans une fonction et inconnue ailleurs",
+      "assert – arrête le programme avec une erreur si la condition est fausse"
+     ],
+     "a": 0,
+     "e": "La bonne association est : postcondition – une propriété vérifiée par le résultat."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur les tests est fausse ?",
+     "c": [
+      "Un test ne prouve pas qu’un programme est correct.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "assert permet de vérifier une précondition.",
+      "Si tous les tests passent, le programme est forcément juste."
+     ],
+     "a": 3,
+     "e": "La phrase « Si tous les tests passent, le programme est forcément juste » est fausse. Les tests ne couvrent pas tous les cas."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "assert corrige automatiquement les erreurs.",
+      "Un test ne prouve pas qu’un programme est correct.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "Une fonction sans return renvoie 0."
+     ],
+     "a": 1,
+     "e": "Un test ne prouve pas qu’un programme est correct."
+    },
+    {
+     "q": "Quelle phrase sur les tests est juste ?",
+     "c": [
+      "import math donne accès à math.sqrt.",
+      "Une fonction sans return renvoie 0.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "assert corrige automatiquement les erreurs."
+     ],
+     "a": 0,
+     "e": "import math donne accès à math.sqrt."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "Un test ne prouve pas qu’un programme est correct.",
+      "import math donne accès à math.sqrt.",
+      "Une docstring explique ce que fait une fonction.",
+      "Une précondition porte sur le résultat."
+     ],
+     "a": 3,
+     "e": "La phrase « Une précondition porte sur le résultat » est fausse. Elle porte sur les paramètres ; la postcondition porte sur le résultat."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "import math donne accès à math.sqrt.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "Une précondition porte sur le résultat.",
+      "assert permet de vérifier une précondition."
+     ],
+     "a": 2,
+     "e": "La phrase « Une précondition porte sur le résultat » est fausse. Elle porte sur les paramètres ; la postcondition porte sur le résultat."
+    },
+    {
+     "q": "Quelle phrase sur les tests est juste ?",
+     "c": [
+      "Une fonction sans return renvoie 0.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "Une précondition porte sur le résultat."
+     ],
+     "a": 1,
+     "e": "Une variable locale n’existe que dans sa fonction."
+    },
+    {
+     "q": "Quelle affirmation sur les tests est fausse ?",
+     "c": [
+      "Un test ne prouve pas qu’un programme est correct.",
+      "assert permet de vérifier une précondition.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "assert corrige automatiquement les erreurs."
+     ],
+     "a": 3,
+     "e": "La phrase « assert corrige automatiquement les erreurs » est fausse. assert arrête seulement le programme."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Une docstring explique ce que fait une fonction.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "assert corrige automatiquement les erreurs.",
+      "Une précondition porte sur le résultat."
+     ],
+     "a": 0,
+     "e": "Une docstring explique ce que fait une fonction."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Une fonction sans return renvoie 0.",
+      "Une précondition porte sur le résultat.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "import math donne accès à math.sqrt."
+     ],
+     "a": 3,
+     "e": "import math donne accès à math.sqrt."
+    },
+    {
+     "q": "Quelle affirmation sur les tests est fausse ?",
+     "c": [
+      "assert permet de vérifier une précondition.",
+      "Une fonction sans return renvoie 0.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "Une docstring explique ce que fait une fonction."
+     ],
+     "a": 1,
+     "e": "La phrase « Une fonction sans return renvoie 0 » est fausse. Elle renvoie None."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "assert permet de vérifier une précondition.",
+      "assert corrige automatiquement les erreurs.",
+      "Une docstring explique ce que fait une fonction.",
+      "Une variable locale n’existe que dans sa fonction."
+     ],
+     "a": 1,
+     "e": "La phrase « assert corrige automatiquement les erreurs » est fausse. assert arrête seulement le programme."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Une fonction sans return renvoie 0.",
+      "assert corrige automatiquement les erreurs.",
+      "Une précondition porte sur le résultat.",
+      "Une docstring explique ce que fait une fonction."
+     ],
+     "a": 3,
+     "e": "Une docstring explique ce que fait une fonction."
+    },
+    {
+     "q": "Quelle affirmation sur les tests est vraie ?",
+     "c": [
+      "Une docstring explique ce que fait une fonction.",
+      "Une fonction sans return renvoie 0.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "Une précondition porte sur le résultat."
+     ],
+     "a": 0,
+     "e": "Une docstring explique ce que fait une fonction."
+    },
+    {
+     "q": "Quelle affirmation sur les tests est vraie ?",
+     "c": [
+      "assert permet de vérifier une précondition.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "assert corrige automatiquement les erreurs.",
+      "Une précondition porte sur le résultat."
+     ],
+     "a": 0,
+     "e": "assert permet de vérifier une précondition."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "import math donne accès à math.sqrt.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "Un test ne prouve pas qu’un programme est correct.",
+      "assert permet de vérifier une précondition."
+     ],
+     "a": 1,
+     "e": "La phrase « Si tous les tests passent, le programme est forcément juste » est fausse. Les tests ne couvrent pas tous les cas."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Un test ne prouve pas qu’un programme est correct.",
+      "Une variable locale n’existe que dans sa fonction.",
+      "Une fonction sans return renvoie 0.",
+      "Une docstring explique ce que fait une fonction."
+     ],
+     "a": 2,
+     "e": "La phrase « Une fonction sans return renvoie 0 » est fausse. Elle renvoie None."
+    },
+    {
+     "q": "Quelle affirmation sur les tests est vraie ?",
+     "c": [
+      "Une fonction sans return renvoie 0.",
+      "Si tous les tests passent, le programme est forcément juste.",
+      "import math donne accès à math.sqrt.",
+      "assert corrige automatiquement les erreurs."
+     ],
+     "a": 2,
+     "e": "import math donne accès à math.sqrt."
+    },
+    {
+     "q": "Quelle phrase sur les tests est fausse ?",
+     "c": [
+      "Une docstring explique ce que fait une fonction.",
+      "import math donne accès à math.sqrt.",
+      "assert corrige automatiquement les erreurs.",
+      "assert permet de vérifier une précondition."
+     ],
+     "a": 2,
+     "e": "La phrase « assert corrige automatiquement les erreurs » est fausse. assert arrête seulement le programme."
+    },
+    {
+     "q": "Quelle phrase sur les tests est fausse ?",
+     "c": [
+      "Un test ne prouve pas qu’un programme est correct.",
+      "import math donne accès à math.sqrt.",
+      "Une précondition porte sur le résultat.",
+      "assert permet de vérifier une précondition."
+     ],
+     "a": 2,
+     "e": "La phrase « Une précondition porte sur le résultat » est fausse. Elle porte sur les paramètres ; la postcondition porte sur le résultat."
+    },
+    {
+     "q": "Quelle phrase sur les tests est juste ?",
+     "c": [
+      "Une docstring explique ce que fait une fonction.",
+      "Une précondition porte sur le résultat.",
+      "Une fonction sans return renvoie 0.",
+      "Si tous les tests passent, le programme est forcément juste."
+     ],
+     "a": 0,
+     "e": "Une docstring explique ce que fait une fonction."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 6<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "22",
+      "8",
+      "16",
+      "10"
+     ],
+     "a": 0,
+     "e": "f(1) = 8 puis f(8) = 22."
+    },
+    {
+     "q": "<span class='code'>t = [26, 12, 21, 17, 10, 22]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "5",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "On compte les éléments strictement supérieurs à 10."
+    },
+    {
+     "q": "<span class='code'>print(8 ** 2 + 16 / 2)</span>Qu’affiche ce programme ?",
+     "c": [
+      "72",
+      "72.0",
+      "73.0",
+      "24"
+     ],
+     "a": 1,
+     "e": "** est la puissance et / donne toujours un flottant."
+    },
+    {
+     "q": "<span class='code'>def somme(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somme(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "36",
+      "15",
+      "21"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>a = 15<br>b = 7<br>a = a + b<br>b = a - b<br>print(a, b)</span>Qu’affiche ce programme ?",
+     "c": [
+      "15 7",
+      "7 15",
+      "22 15",
+      "22 7"
+     ],
+     "a": 2,
+     "e": "On suit les affectations ligne par ligne."
+    },
+    {
+     "q": "<span class='code'>x = 34<br>print(x // 7, x % 7)</span>Qu’affiche ce programme ?",
+     "c": [
+      "5 6",
+      "4 6",
+      "6 4",
+      "4.857142857142857 6"
+     ],
+     "a": 1,
+     "e": "// donne le quotient entier et % le reste de la division euclidienne."
+    },
+    {
+     "q": "<span class='code'>print(7 ** 2 + 18 / 2)</span>Qu’affiche ce programme ?",
+     "c": [
+      "23",
+      "59.0",
+      "58.0",
+      "58"
+     ],
+     "a": 2,
+     "e": "** est la puissance et / donne toujours un flottant."
+    },
+    {
+     "q": "<span class='code'>t = [12, 15, 27, 7, 1, 19]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "On compte les éléments strictement supérieurs à 18."
+    },
+    {
+     "q": "<span class='code'>n = 69<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "3",
+      "1",
+      "5"
+     ],
+     "a": 1,
+     "e": "On divise 69 par 5 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>n = 39<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "19",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 3,
+     "e": "On divise 39 par 2 jusqu’à 0 et on compte les tours."
+    },
+    {
+     "q": "<span class='code'>x = 44<br>print(x // 2, x % 2)</span>Qu’affiche ce programme ?",
+     "c": [
+      "23 0",
+      "22.0 0",
+      "22 0",
+      "0 22"
+     ],
+     "a": 2,
+     "e": "// donne le quotient entier et % le reste de la division euclidienne."
+    },
+    {
+     "q": "<span class='code'>t = [20, 8, 17, 1, 19, 21]<br>c = 0<br>for x in t:<br>  if x &gt; 15:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "On compte les éléments strictement supérieurs à 15."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 2<br>print(g(11) + g(9))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "4",
+      "11",
+      "12"
+     ],
+     "a": 0,
+     "e": "g(11) = 2 et g(9) = 11."
+    },
+    {
+     "q": "<span class='code'>x = 9<br>x = x * 2<br>x = x - 8<br>print(x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "18",
+      "1",
+      "2"
+     ],
+     "a": 0,
+     "e": "x vaut 9, puis 18, puis 10."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 2:<br>    return x - 2<br>  return x + 5<br>print(g(7) + g(2))</span>Qu’affiche ce programme ?",
+     "c": [
+      "10",
+      "7",
+      "12",
+      "8"
+     ],
+     "a": 2,
+     "e": "g(7) = 5 et g(2) = 7."
+    },
+    {
+     "q": "<span class='code'>x = 9<br>x = x * 2<br>x = x - 7<br>print(x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "2",
+      "18",
+      "4"
+     ],
+     "a": 0,
+     "e": "x vaut 9, puis 18, puis 11."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 8<br>print(f(f(1)))</span>Qu’affiche ce programme ?",
+     "c": [
+      "11",
+      "17",
+      "33",
+      "41"
+     ],
+     "a": 3,
+     "e": "f(1) = 11 puis f(11) = 41."
+    },
+    {
+     "q": "<span class='code'>t = [25, 9, 20, 15, 17, 13]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "1",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "On compte les éléments strictement supérieurs à 10."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "13",
+      "12",
+      "7"
+     ],
+     "a": 2,
+     "e": "Boucles imbriquées : 3 × 4 = 12 tours."
+    },
+    {
+     "q": "<span class='code'>x = 12<br>x = x * 2<br>x = x - 8<br>print(x)</span>Qu’affiche ce programme ?",
+     "c": [
+      "8",
+      "24",
+      "4",
+      "16"
+     ],
+     "a": 3,
+     "e": "x vaut 12, puis 24, puis 16."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s5"
+}

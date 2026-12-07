@@ -1,0 +1,1157 @@
+{
+ "slug": "securisation-des-communications",
+ "title": "Sécurisation des communications",
+ "seo_title": "Chiffrement – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Chiffrement",
+ "domain": "Architectures matérielles et systèmes d’exploitation",
+ "standard_code": "Humanités générales · Informatique · Architectures matérielles et systèmes d’exploitation",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Décrire les principes du chiffrement symétrique et asymétrique et le fonctionnement de HTTPS (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Chiffrement en informatique (S6) : chiffrement de César et XOR, chiffrement symétrique et asymétrique, clés publique et privée, certificats et HTTPS. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Clé publique pour chiffrer, clé privée pour déchiffrer",
+ "key_sub": "HTTPS échange une clé avec l’asymétrique, puis chiffre en symétrique.",
+ "body_html": "<h2>Comment faire</h2><p>En <b>chiffrement symétrique</b>, la même clé chiffre et déchiffre (César, XOR, AES). Il faut partager la clé en secret.</p><p>En <b>chiffrement asymétrique</b>, on chiffre avec la <b>clé publique</b> du destinataire ; seule sa <b>clé privée</b> déchiffre.</p><p><b>HTTPS</b> vérifie le <b>certificat</b> du site, échange une clé de session par l’asymétrique, puis chiffre en symétrique.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Avec César de clé 3, que devient ABC ?</p><p class='sn-ex-s'>Chaque lettre avance de 3.</p><p class='sn-ex-a'>Réponse : DEF</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Partager sa clé privée.</td><td>Seule la clé publique se partage.</td></tr><tr><td>Croire que César est sûr.</td><td>25 essais suffisent pour le casser.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi combiner les deux types ?",
+   "a": "L’asymétrique règle l’échange de clé ; le symétrique est bien plus rapide."
+  },
+  {
+   "q": "Qu’apporte un certificat ?",
+   "a": "Il prouve que la clé publique appartient bien au site visité."
+  }
+ ],
+ "sets": [
+  {
+   "title": "César",
+   "items": [
+    {
+     "q": "On chiffre <b>MESSAGE</b> avec le chiffrement de César de clé 3 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "HJDVVHP",
+      "QIWWEKI",
+      "PHVVDJH",
+      "JBPPXDB"
+     ],
+     "a": 2,
+     "e": "Chaque lettre avance de 3 rangs dans l’alphabet."
+    },
+    {
+     "q": "Le message <b>QIWWEKI</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "NFTTBHF",
+      "UMAAIOM",
+      "EGASSEM",
+      "MESSAGE"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "Le message <b>NFTTBHF</b> a été chiffré par César avec la clé 1. Quel est le message en clair ?",
+     "c": [
+      "EGASSEM",
+      "NFTTBHF",
+      "MESSAGE",
+      "OGUUCIG"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 1 rangs."
+    },
+    {
+     "q": "On chiffre <b>MESSAGE</b> avec le chiffrement de César de clé 5 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "SKYYGMK",
+      "JLFXXJR",
+      "RJXXFLJ",
+      "HZNNVBZ"
+     ],
+     "a": 2,
+     "e": "Chaque lettre avance de 5 rangs dans l’alphabet."
+    },
+    {
+     "q": "Le message <b>ITSSJJX</b> a été chiffré par César avec la clé 5. Quel est le message en clair ?",
+     "c": [
+      "DONNEES",
+      "SEENNOD",
+      "EPOOFFT",
+      "NYXXOOC"
+     ],
+     "a": 0,
+     "e": "On recule chaque lettre de 5 rangs."
+    },
+    {
+     "q": "Le message <b>RJXXFLJ</b> a été chiffré par César avec la clé 5. Quel est le message en clair ?",
+     "c": [
+      "EGASSEM",
+      "WOCCKQO",
+      "MESSAGE",
+      "NFTTBHF"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 5 rangs."
+    },
+    {
+     "q": "Le message <b>FQPPGGU</b> a été chiffré par César avec la clé 2. Quel est le message en clair ?",
+     "c": [
+      "HSRRIIW",
+      "SEENNOD",
+      "DONNEES",
+      "EPOOFFT"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 2 rangs."
+    },
+    {
+     "q": "Le message <b>TGUGCW</b> a été chiffré par César avec la clé 2. Quel est le message en clair ?",
+     "c": [
+      "UAESER",
+      "VIWIEY",
+      "SFTFBV",
+      "RESEAU"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 2 rangs."
+    },
+    {
+     "q": "Le message <b>FMREMVI</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "BINAIRE",
+      "CJOBJSF",
+      "ERIANIB",
+      "JQVIQZM"
+     ],
+     "a": 0,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "On chiffre <b>BINAIRE</b> avec le chiffrement de César de clé 1 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "CJOBJSF",
+      "FSJBOJC",
+      "DKPCKTG",
+      "AHMZHQD"
+     ],
+     "a": 0,
+     "e": "Chaque lettre avance de 1 rangs dans l’alphabet."
+    },
+    {
+     "q": "Le message <b>XJHWJY</b> a été chiffré par César avec la clé 5. Quel est le message en clair ?",
+     "c": [
+      "TFDSFU",
+      "COMBOD",
+      "TERCES",
+      "SECRET"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 5 rangs."
+    },
+    {
+     "q": "Le message <b>PHVVDJH</b> a été chiffré par César avec la clé 3. Quel est le message en clair ?",
+     "c": [
+      "SKYYGMK",
+      "MESSAGE",
+      "EGASSEM",
+      "NFTTBHF"
+     ],
+     "a": 1,
+     "e": "On recule chaque lettre de 3 rangs."
+    },
+    {
+     "q": "Le message <b>VSYXIYV</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "ROUTEUR",
+      "SPVUFVS",
+      "RUETUOR",
+      "ZWCBMCZ"
+     ],
+     "a": 0,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "Le message <b>WIGVIX</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "AMKZMB",
+      "SECRET",
+      "TERCES",
+      "TFDSFU"
+     ],
+     "a": 1,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "Le message <b>EPOOFFT</b> a été chiffré par César avec la clé 1. Quel est le message en clair ?",
+     "c": [
+      "EPOOFFT",
+      "FQPPGGU",
+      "SEENNOD",
+      "DONNEES"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 1 rangs."
+    },
+    {
+     "q": "Le message <b>WTZYJZW</b> a été chiffré par César avec la clé 5. Quel est le message en clair ?",
+     "c": [
+      "ROUTEUR",
+      "BYEDOEB",
+      "SPVUFVS",
+      "RUETUOR"
+     ],
+     "a": 0,
+     "e": "On recule chaque lettre de 5 rangs."
+    },
+    {
+     "q": "On chiffre <b>ROUTEUR</b> avec le chiffrement de César de clé 4 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "NKQPAQN",
+      "VSYXIYV",
+      "WTZYJZW",
+      "VYIXYSV"
+     ],
+     "a": 1,
+     "e": "Chaque lettre avance de 4 rangs dans l’alphabet."
+    },
+    {
+     "q": "On chiffre <b>SECRET</b> avec le chiffrement de César de clé 4 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "OAYNAP",
+      "WIGVIX",
+      "XJHWJY",
+      "XIVGIW"
+     ],
+     "a": 1,
+     "e": "Chaque lettre avance de 4 rangs dans l’alphabet."
+    },
+    {
+     "q": "Le message <b>FODYLHU</b> a été chiffré par César avec la clé 3. Quel est le message en clair ?",
+     "c": [
+      "IRGBOKX",
+      "CLAVIER",
+      "DMBWJFS",
+      "REIVALC"
+     ],
+     "a": 1,
+     "e": "On recule chaque lettre de 3 rangs."
+    },
+    {
+     "q": "Le message <b>GRQQHHV</b> a été chiffré par César avec la clé 3. Quel est le message en clair ?",
+     "c": [
+      "EPOOFFT",
+      "SEENNOD",
+      "JUTTKKY",
+      "DONNEES"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 3 rangs."
+    }
+   ]
+  },
+  {
+   "title": "XOR",
+   "items": [
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10110000 XOR 01110011</b>",
+     "c": [
+      "11110011",
+      "00110000",
+      "11000010",
+      "11000011"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>00110101 XOR 10010100</b>",
+     "c": [
+      "10100000",
+      "10100001",
+      "10110101",
+      "00010100"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>00110110 XOR 00100110</b>",
+     "c": [
+      "00110110",
+      "00010001",
+      "00010000",
+      "00100110"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01010110 XOR 10010100</b>",
+     "c": [
+      "11000010",
+      "11010110",
+      "00010100",
+      "11000011"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11010100 XOR 01100100</b>",
+     "c": [
+      "10110001",
+      "11110100",
+      "01000100",
+      "10110000"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01001011 XOR 01110000</b>",
+     "c": [
+      "00111011",
+      "01000000",
+      "00111010",
+      "01111011"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>00001101 XOR 00001011</b>",
+     "c": [
+      "00001111",
+      "00001001",
+      "00000111",
+      "00000110"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11000101 XOR 10100001</b>",
+     "c": [
+      "11100101",
+      "10000001",
+      "01100101",
+      "01100100"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>00111001 XOR 10100110</b>",
+     "c": [
+      "00100000",
+      "10111111",
+      "10011110",
+      "10011111"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10011011 XOR 00110000</b>",
+     "c": [
+      "10101011",
+      "10111011",
+      "10101010",
+      "00010000"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10110000 XOR 00100100</b>",
+     "c": [
+      "10010100",
+      "10110100",
+      "00100000",
+      "10010101"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11100111 XOR 00001111</b>",
+     "c": [
+      "00000111",
+      "11101001",
+      "11101000",
+      "11101111"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11001010 XOR 11100101</b>",
+     "c": [
+      "00101111",
+      "11101111",
+      "11000000",
+      "00101110"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10100000 XOR 11001011</b>",
+     "c": [
+      "01101010",
+      "01101011",
+      "10000000",
+      "11101011"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10111000 XOR 00011100</b>",
+     "c": [
+      "10100101",
+      "10111100",
+      "10100100",
+      "00011000"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01101111 XOR 10000110</b>",
+     "c": [
+      "11101000",
+      "00000110",
+      "11101001",
+      "11101111"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01001010 XOR 11111000</b>",
+     "c": [
+      "10110011",
+      "10110010",
+      "01001000",
+      "11111010"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11110100 XOR 00001101</b>",
+     "c": [
+      "00000100",
+      "11111000",
+      "11111001",
+      "11111101"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10111011 XOR 11110111</b>",
+     "c": [
+      "01001101",
+      "01001100",
+      "11111111",
+      "10110011"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01100110 XOR 11010100</b>",
+     "c": [
+      "11110110",
+      "10110010",
+      "10110011",
+      "01000100"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "HTTPS – HTTP sécurisé par TLS",
+      "chiffrement symétrique – la même clé sert à chiffrer et à déchiffrer",
+      "chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre",
+      "clé privée – décale chaque lettre d’un même nombre de rangs"
+     ],
+     "a": 3,
+     "e": "La bonne association est : clé privée – une clé que seul son propriétaire connaît."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "chiffrement de César – décale chaque lettre d’un même nombre de rangs",
+      "chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre",
+      "certificat – HTTP sécurisé par TLS",
+      "HTTPS – HTTP sécurisé par TLS"
+     ],
+     "a": 2,
+     "e": "La bonne association est : certificat – garantit qu’une clé publique appartient bien à un site."
+    },
+    {
+     "q": "Que désigne : HTTPS ?",
+     "c": [
+      "une clé publique chiffre, une clé privée déchiffre",
+      "le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "une clé que tout le monde peut connaître",
+      "HTTP sécurisé par TLS"
+     ],
+     "a": 3,
+     "e": "HTTPS : HTTP sécurisé par TLS."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une clé que seul son propriétaire connaît ?",
+     "c": [
+      "chiffrement symétrique",
+      "certificat",
+      "clé privée",
+      "HTTPS"
+     ],
+     "a": 2,
+     "e": "Clé privée : une clé que seul son propriétaire connaît."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : HTTP sécurisé par TLS ?",
+     "c": [
+      "chiffrement de César",
+      "chiffrement asymétrique",
+      "HTTPS",
+      "clé publique"
+     ],
+     "a": 2,
+     "e": "HTTPS : HTTP sécurisé par TLS."
+    },
+    {
+     "q": "Que désigne : chiffrement de César ?",
+     "c": [
+      "HTTP sécurisé par TLS",
+      "le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "décale chaque lettre d’un même nombre de rangs",
+      "une clé que tout le monde peut connaître"
+     ],
+     "a": 2,
+     "e": "Chiffrement de César : décale chaque lettre d’un même nombre de rangs."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "chiffrement de César – une clé que tout le monde peut connaître",
+      "chiffrement symétrique – la même clé sert à chiffrer et à déchiffrer",
+      "clé publique – une clé que tout le monde peut connaître",
+      "chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre"
+     ],
+     "a": 0,
+     "e": "La bonne association est : chiffrement de César – décale chaque lettre d’un même nombre de rangs."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "XOR – une clé publique chiffre, une clé privée déchiffre",
+      "chiffrement de César – décale chaque lettre d’un même nombre de rangs",
+      "clé privée – garantit qu’une clé publique appartient bien à un site",
+      "HTTPS – garantit qu’une clé publique appartient bien à un site"
+     ],
+     "a": 1,
+     "e": "Chiffrement de César : décale chaque lettre d’un même nombre de rangs."
+    },
+    {
+     "q": "Que désigne : clé privée ?",
+     "c": [
+      "la même clé sert à chiffrer et à déchiffrer",
+      "le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "une clé que tout le monde peut connaître",
+      "une clé que seul son propriétaire connaît"
+     ],
+     "a": 3,
+     "e": "Clé privée : une clé que seul son propriétaire connaît."
+    },
+    {
+     "q": "Que désigne : XOR ?",
+     "c": [
+      "une clé que tout le monde peut connaître",
+      "le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "une clé que seul son propriétaire connaît",
+      "garantit qu’une clé publique appartient bien à un site"
+     ],
+     "a": 1,
+     "e": "XOR : le OU exclusif bit à bit, utilisé dans des chiffrements symétriques."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une clé que tout le monde peut connaître ?",
+     "c": [
+      "clé privée",
+      "XOR",
+      "chiffrement asymétrique",
+      "clé publique"
+     ],
+     "a": 3,
+     "e": "Clé publique : une clé que tout le monde peut connaître."
+    },
+    {
+     "q": "Que désigne : certificat ?",
+     "c": [
+      "garantit qu’une clé publique appartient bien à un site",
+      "une clé publique chiffre, une clé privée déchiffre",
+      "une clé que tout le monde peut connaître",
+      "une clé que seul son propriétaire connaît"
+     ],
+     "a": 0,
+     "e": "Certificat : garantit qu’une clé publique appartient bien à un site."
+    },
+    {
+     "q": "Que désigne : chiffrement asymétrique ?",
+     "c": [
+      "une clé publique chiffre, une clé privée déchiffre",
+      "HTTP sécurisé par TLS",
+      "la même clé sert à chiffrer et à déchiffrer",
+      "une clé que tout le monde peut connaître"
+     ],
+     "a": 0,
+     "e": "Chiffrement asymétrique : une clé publique chiffre, une clé privée déchiffre."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "XOR – le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "certificat – une clé publique chiffre, une clé privée déchiffre",
+      "clé privée – une clé que seul son propriétaire connaît",
+      "chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre"
+     ],
+     "a": 1,
+     "e": "La bonne association est : certificat – garantit qu’une clé publique appartient bien à un site."
+    },
+    {
+     "q": "Que désigne : chiffrement symétrique ?",
+     "c": [
+      "la même clé sert à chiffrer et à déchiffrer",
+      "une clé publique chiffre, une clé privée déchiffre",
+      "une clé que seul son propriétaire connaît",
+      "HTTP sécurisé par TLS"
+     ],
+     "a": 0,
+     "e": "Chiffrement symétrique : la même clé sert à chiffrer et à déchiffrer."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : la même clé sert à chiffrer et à déchiffrer ?",
+     "c": [
+      "chiffrement asymétrique",
+      "chiffrement symétrique",
+      "HTTPS",
+      "clé publique"
+     ],
+     "a": 1,
+     "e": "Chiffrement symétrique : la même clé sert à chiffrer et à déchiffrer."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : garantit qu’une clé publique appartient bien à un site ?",
+     "c": [
+      "clé privée",
+      "certificat",
+      "chiffrement symétrique",
+      "chiffrement asymétrique"
+     ],
+     "a": 1,
+     "e": "Certificat : garantit qu’une clé publique appartient bien à un site."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre",
+      "certificat – HTTP sécurisé par TLS",
+      "chiffrement de César – une clé que tout le monde peut connaître",
+      "clé publique – le OU exclusif bit à bit, utilisé dans des chiffrements symétriques"
+     ],
+     "a": 0,
+     "e": "Chiffrement asymétrique : une clé publique chiffre, une clé privée déchiffre."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "chiffrement asymétrique – le OU exclusif bit à bit, utilisé dans des chiffrements symétriques",
+      "clé publique – une clé que seul son propriétaire connaît",
+      "certificat – garantit qu’une clé publique appartient bien à un site",
+      "chiffrement symétrique – le OU exclusif bit à bit, utilisé dans des chiffrements symétriques"
+     ],
+     "a": 2,
+     "e": "Certificat : garantit qu’une clé publique appartient bien à un site."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "chiffrement de César – décale chaque lettre d’un même nombre de rangs",
+      "clé privée – une clé que seul son propriétaire connaît",
+      "clé publique – une clé que tout le monde peut connaître",
+      "chiffrement asymétrique – HTTP sécurisé par TLS"
+     ],
+     "a": 3,
+     "e": "La bonne association est : chiffrement asymétrique – une clé publique chiffre, une clé privée déchiffre."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur le chiffrement est juste ?",
+     "c": [
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "La clé privée doit être envoyée à tout le monde.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 0,
+     "e": "Le chiffrement symétrique est plus rapide que l’asymétrique."
+    },
+    {
+     "q": "Quelle affirmation sur HTTPS est fausse ?",
+     "c": [
+      "Une clé privée ne doit jamais être partagée.",
+      "La clé privée doit être envoyée à tout le monde.",
+      "Le chiffrement de César est facile à casser.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message."
+     ],
+     "a": 1,
+     "e": "La phrase « La clé privée doit être envoyée à tout le monde » est fausse. C’est la clé publique qu’on partage."
+    },
+    {
+     "q": "Quelle phrase sur le chiffrement est fausse ?",
+     "c": [
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "HTTPS empêche tout piratage du site.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "Une clé privée ne doit jamais être partagée."
+     ],
+     "a": 1,
+     "e": "La phrase « HTTPS empêche tout piratage du site » est fausse. Il protège seulement les échanges."
+    },
+    {
+     "q": "Quelle affirmation sur HTTPS est vraie ?",
+     "c": [
+      "HTTPS empêche tout piratage du site.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "La clé privée doit être envoyée à tout le monde."
+     ],
+     "a": 2,
+     "e": "HTTPS combine chiffrement asymétrique et symétrique."
+    },
+    {
+     "q": "Quelle affirmation sur le chiffrement est vraie ?",
+     "c": [
+      "Le chiffrement de César est facile à casser.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "La clé privée doit être envoyée à tout le monde.",
+      "En chiffrement symétrique, il y a deux clés différentes."
+     ],
+     "a": 0,
+     "e": "Le chiffrement de César est facile à casser."
+    },
+    {
+     "q": "Quelle phrase sur HTTPS est juste ?",
+     "c": [
+      "La clé privée doit être envoyée à tout le monde.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Le chiffrement de César est facile à casser.",
+      "En chiffrement symétrique, il y a deux clés différentes."
+     ],
+     "a": 2,
+     "e": "Le chiffrement de César est facile à casser."
+    },
+    {
+     "q": "Quelle affirmation sur le chiffrement est fausse ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Le chiffrement de César est facile à casser.",
+      "Une clé privée ne doit jamais être partagée.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique."
+     ],
+     "a": 0,
+     "e": "La phrase « Le chiffrement de César a des milliards de clés possibles » est fausse. Il n’en a que 25."
+    },
+    {
+     "q": "Quelle affirmation sur le chiffrement est fausse ?",
+     "c": [
+      "La clé privée doit être envoyée à tout le monde.",
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "Le chiffrement de César est facile à casser.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique."
+     ],
+     "a": 0,
+     "e": "La phrase « La clé privée doit être envoyée à tout le monde » est fausse. C’est la clé publique qu’on partage."
+    },
+    {
+     "q": "Quelle affirmation sur HTTPS est fausse ?",
+     "c": [
+      "Une clé privée ne doit jamais être partagée.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "Le chiffrement de César est facile à casser."
+     ],
+     "a": 1,
+     "e": "La phrase « En chiffrement symétrique, il y a deux clés différentes » est fausse. Une seule clé, partagée."
+    },
+    {
+     "q": "Quelle affirmation sur HTTPS est vraie ?",
+     "c": [
+      "La clé privée doit être envoyée à tout le monde.",
+      "HTTPS empêche tout piratage du site.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement de César est facile à casser."
+     ],
+     "a": 3,
+     "e": "Le chiffrement de César est facile à casser."
+    },
+    {
+     "q": "Quelle phrase sur le chiffrement est juste ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Une clé privée ne doit jamais être partagée.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 1,
+     "e": "Une clé privée ne doit jamais être partagée."
+    },
+    {
+     "q": "Quelle phrase sur HTTPS est fausse ?",
+     "c": [
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message.",
+      "HTTPS empêche tout piratage du site.",
+      "Le chiffrement de César est facile à casser."
+     ],
+     "a": 2,
+     "e": "La phrase « HTTPS empêche tout piratage du site » est fausse. Il protège seulement les échanges."
+    },
+    {
+     "q": "Quelle phrase sur le chiffrement est juste ?",
+     "c": [
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 1,
+     "e": "HTTPS combine chiffrement asymétrique et symétrique."
+    },
+    {
+     "q": "Quelle phrase sur HTTPS est juste ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Une clé privée ne doit jamais être partagée.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 2,
+     "e": "Une clé privée ne doit jamais être partagée."
+    },
+    {
+     "q": "Quelle phrase sur HTTPS est fausse ?",
+     "c": [
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "Une clé privée ne doit jamais être partagée.",
+      "En chiffrement symétrique, il y a deux clés différentes."
+     ],
+     "a": 3,
+     "e": "La phrase « En chiffrement symétrique, il y a deux clés différentes » est fausse. Une seule clé, partagée."
+    },
+    {
+     "q": "Quelle affirmation sur le chiffrement est vraie ?",
+     "c": [
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "La clé privée doit être envoyée à tout le monde.",
+      "HTTPS empêche tout piratage du site.",
+      "HTTPS combine chiffrement asymétrique et symétrique."
+     ],
+     "a": 3,
+     "e": "HTTPS combine chiffrement asymétrique et symétrique."
+    },
+    {
+     "q": "Quelle affirmation sur le chiffrement est vraie ?",
+     "c": [
+      "La clé privée doit être envoyée à tout le monde.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "HTTPS empêche tout piratage du site.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message."
+     ],
+     "a": 3,
+     "e": "Chiffrer deux fois avec XOR et la même clé redonne le message."
+    },
+    {
+     "q": "Quelle affirmation sur HTTPS est fausse ?",
+     "c": [
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "Une clé privée ne doit jamais être partagée.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 3,
+     "e": "La phrase « HTTPS empêche tout piratage du site » est fausse. Il protège seulement les échanges."
+    },
+    {
+     "q": "Quelle phrase sur HTTPS est juste ?",
+     "c": [
+      "Chiffrer deux fois avec XOR et la même clé redonne le message.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "La clé privée doit être envoyée à tout le monde."
+     ],
+     "a": 0,
+     "e": "Chiffrer deux fois avec XOR et la même clé redonne le message."
+    },
+    {
+     "q": "Quelle phrase sur le chiffrement est fausse ?",
+     "c": [
+      "Chiffrer deux fois avec XOR et la même clé redonne le message.",
+      "Une clé privée ne doit jamais être partagée.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Le chiffrement de César est facile à casser."
+     ],
+     "a": 2,
+     "e": "La phrase « Le chiffrement de César a des milliards de clés possibles » est fausse. Il n’en a que 25."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Quelle affirmation sur la sécurité est vraie ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "HTTPS empêche tout piratage du site.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement de César est facile à casser."
+     ],
+     "a": 3,
+     "e": "Le chiffrement de César est facile à casser."
+    },
+    {
+     "q": "Quelle phrase sur la sécurité est fausse ?",
+     "c": [
+      "Le chiffrement de César est facile à casser.",
+      "HTTPS combine chiffrement asymétrique et symétrique.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique."
+     ],
+     "a": 2,
+     "e": "La phrase « En chiffrement symétrique, il y a deux clés différentes » est fausse. Une seule clé, partagée."
+    },
+    {
+     "q": "Le message <b>TCXLSR</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "QZUIPO",
+      "NOHTYP",
+      "PYTHON",
+      "XGBPWV"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11000001 XOR 01000011</b>",
+     "c": [
+      "10000011",
+      "10000010",
+      "11000011",
+      "01000001"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Quelle phrase sur la sécurité est juste ?",
+     "c": [
+      "Chiffrer deux fois avec XOR et la même clé redonne le message.",
+      "HTTPS empêche tout piratage du site.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "La clé privée doit être envoyée à tout le monde."
+     ],
+     "a": 0,
+     "e": "Chiffrer deux fois avec XOR et la même clé redonne le message."
+    },
+    {
+     "q": "Quelle affirmation sur la sécurité est vraie ?",
+     "c": [
+      "La clé privée doit être envoyée à tout le monde.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message."
+     ],
+     "a": 3,
+     "e": "Chiffrer deux fois avec XOR et la même clé redonne le message."
+    },
+    {
+     "q": "Quelle phrase sur la sécurité est juste ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Le chiffrement de César est facile à casser.",
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "HTTPS empêche tout piratage du site."
+     ],
+     "a": 1,
+     "e": "Le chiffrement de César est facile à casser."
+    },
+    {
+     "q": "Le message <b>UHVHDX</b> a été chiffré par César avec la clé 3. Quel est le message en clair ?",
+     "c": [
+      "SFTFBV",
+      "UAESER",
+      "RESEAU",
+      "XKYKGA"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 3 rangs."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11010100 XOR 00111001</b>",
+     "c": [
+      "11111101",
+      "11101101",
+      "11101100",
+      "00010000"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01011100 XOR 10010100</b>",
+     "c": [
+      "11001000",
+      "00010100",
+      "11011100",
+      "11001001"
+     ],
+     "a": 0,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Le message <b>VIWIEY</b> a été chiffré par César avec la clé 4. Quel est le message en clair ?",
+     "c": [
+      "UAESER",
+      "RESEAU",
+      "ZMAMIC",
+      "SFTFBV"
+     ],
+     "a": 1,
+     "e": "On recule chaque lettre de 4 rangs."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>10010111 XOR 11111101</b>",
+     "c": [
+      "01101011",
+      "11111111",
+      "10010101",
+      "01101010"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Le message <b>DMBWJFS</b> a été chiffré par César avec la clé 1. Quel est le message en clair ?",
+     "c": [
+      "REIVALC",
+      "ENCXKGT",
+      "CLAVIER",
+      "DMBWJFS"
+     ],
+     "a": 2,
+     "e": "On recule chaque lettre de 1 rangs."
+    },
+    {
+     "q": "Le message <b>SBWKRQ</b> a été chiffré par César avec la clé 3. Quel est le message en clair ?",
+     "c": [
+      "QZUIPO",
+      "NOHTYP",
+      "VEZNUT",
+      "PYTHON"
+     ],
+     "a": 3,
+     "e": "On recule chaque lettre de 3 rangs."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>11111000 XOR 00101001</b>",
+     "c": [
+      "11010000",
+      "11111001",
+      "11010001",
+      "00101000"
+     ],
+     "a": 2,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Quelle affirmation sur la sécurité est fausse ?",
+     "c": [
+      "Le chiffrement de César a des milliards de clés possibles.",
+      "Le chiffrement de César est facile à casser.",
+      "Une clé privée ne doit jamais être partagée.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message."
+     ],
+     "a": 0,
+     "e": "La phrase « Le chiffrement de César a des milliards de clés possibles » est fausse. Il n’en a que 25."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>01101010 XOR 10101111</b>",
+     "c": [
+      "00101010",
+      "11000101",
+      "11000100",
+      "11101111"
+     ],
+     "a": 1,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Calcule le OU exclusif bit à bit : <b>00011001 XOR 00110011</b>",
+     "c": [
+      "00111011",
+      "00010001",
+      "00101011",
+      "00101010"
+     ],
+     "a": 3,
+     "e": "Le XOR donne 1 quand les deux bits sont différents. Chiffrer deux fois avec la même clé rend le message de départ."
+    },
+    {
+     "q": "Quelle affirmation sur la sécurité est fausse ?",
+     "c": [
+      "En chiffrement symétrique, il y a deux clés différentes.",
+      "Le chiffrement symétrique est plus rapide que l’asymétrique.",
+      "Le chiffrement de César est facile à casser.",
+      "Chiffrer deux fois avec XOR et la même clé redonne le message."
+     ],
+     "a": 0,
+     "e": "La phrase « En chiffrement symétrique, il y a deux clés différentes » est fausse. Une seule clé, partagée."
+    },
+    {
+     "q": "On chiffre <b>MESSAGE</b> avec le chiffrement de César de clé 2 (décalage vers la droite). Quel est le message chiffré ?",
+     "c": [
+      "OGUUCIG",
+      "PHVVDJH",
+      "KCQQYEC",
+      "GICUUGO"
+     ],
+     "a": 0,
+     "e": "Chaque lettre avance de 2 rangs dans l’alphabet."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

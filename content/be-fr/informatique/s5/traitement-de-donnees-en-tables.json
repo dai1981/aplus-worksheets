@@ -1,0 +1,1157 @@
+{
+ "slug": "traitement-de-donnees-en-tables",
+ "title": "Traitement de données en tables",
+ "seo_title": "Données en tables – informatique 5e secondaire : fiches et exercices corrigés",
+ "short_title": "Données en tables",
+ "domain": "Traitement de données en tables",
+ "standard_code": "Humanités générales · Informatique · Traitement de données en tables",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Importer une table depuis un fichier CSV, rechercher des lignes selon des critères, trier une table et fusionner des tables (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 5e secondaire).",
+ "meta_desc": "Données en tables en informatique (S5) : fichiers CSV, descripteurs, sélection, projection, tri selon une colonne, fusion de tables et contrôle de cohérence. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Sélection = lignes, projection = colonnes",
+ "key_sub": "On importe un CSV en tableau de dictionnaires, puis on filtre et on trie.",
+ "body_html": "<h2>Comment faire</h2><p>Une <b>table</b> se range dans un fichier <b>CSV</b>. En Python, on la lit souvent en <b>tableau de dictionnaires</b>, un dictionnaire par ligne.</p><p>Une <b>sélection</b> garde les lignes qui vérifient une condition ; une <b>projection</b> garde certaines colonnes. sorted(table, key=lambda r: r[&#39;note&#39;]) trie.</p><p>La <b>fusion</b> réunit deux tables grâce à un descripteur commun.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>On garde les villes de plus de 300 000 habitants : sélection ou projection ?</p><p class='sn-ex-s'>On garde des lignes.</p><p class='sn-ex-a'>Réponse : Sélection</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Oublier de convertir les nombres lus en chaînes.</td><td>Utiliser int() ou float().</td></tr><tr><td>Confondre sélection et projection.</td><td>Lignes ou colonnes.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Comment trier par ordre décroissant ?",
+   "a": "sorted(t, key=…, reverse=True)."
+  },
+  {
+   "q": "Pourquoi vérifier les doublons avant une fusion ?",
+   "a": "Sinon une ligne peut être associée plusieurs fois."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Lire une table CSV",
+   "items": [
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Bretagne,225000<br>Ville B,Occitanie,500000<br>Ville C,Occitanie,300000<br>Ville D,Nouvelle-Aquitaine,260000<br>Ville E,Provence-Alpes-Côte d’Azur,340000<br>Ville F,Pays de la Loire,320000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,300000<br>Ville B,Occitanie,500000<br>Ville C,Auvergne-Rhône-Alpes,520000<br>Ville D,Provence-Alpes-Côte d’Azur,340000<br>Ville E,Pays de la Loire,320000<br>Ville F,Grand Est,290000</span>Combien de lignes donne la sélection des villes de la région <b>Grand Est</b> ?",
+     "c": [
+      "1",
+      "6",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "On garde les lignes dont le descripteur region vaut Grand Est."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,300000<br>Ville B,Provence-Alpes-Côte d’Azur,340000<br>Ville C,Bretagne,225000<br>Ville D,Pays de la Loire,320000<br>Ville E,Grand Est,290000<br>Ville F,Auvergne-Rhône-Alpes,520000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "6",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 3,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,300000<br>Ville B,Pays de la Loire,320000<br>Ville C,Auvergne-Rhône-Alpes,520000<br>Ville D,Grand Est,290000<br>Ville E,Occitanie,500000<br>Ville F,Bretagne,225000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "7",
+      "6",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Provence-Alpes-Côte d’Azur,870000<br>Ville B,Occitanie,500000<br>Ville C,Occitanie,300000<br>Ville D,Auvergne-Rhône-Alpes,160000<br>Ville E,Bretagne,225000<br>Ville F,Provence-Alpes-Côte d’Azur,340000</span>Combien de lignes donne la sélection des villes de la région <b>Auvergne-Rhône-Alpes</b> ?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "On garde les lignes dont le descripteur region vaut Auvergne-Rhône-Alpes."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Occitanie,500000<br>Ville C,Pays de la Loire,320000<br>Ville D,Bretagne,225000<br>Ville E,Nouvelle-Aquitaine,260000<br>Ville F,Provence-Alpes-Côte d’Azur,340000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Provence-Alpes-Côte d’Azur,870000<br>Ville B,Nouvelle-Aquitaine,260000<br>Ville C,Grand Est,290000<br>Ville D,Bretagne,225000<br>Ville E,Pays de la Loire,320000<br>Ville F,Occitanie,500000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "7",
+      "3",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Auvergne-Rhône-Alpes,520000<br>Ville B,Auvergne-Rhône-Alpes,160000<br>Ville C,Grand Est,290000<br>Ville D,Provence-Alpes-Côte d’Azur,340000<br>Ville E,Occitanie,500000<br>Ville F,Occitanie,300000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,500000<br>Ville B,Provence-Alpes-Côte d’Azur,870000<br>Ville C,Nouvelle-Aquitaine,260000<br>Ville D,Grand Est,290000<br>Ville E,Provence-Alpes-Côte d’Azur,340000<br>Ville F,Pays de la Loire,320000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,500000<br>Ville B,Provence-Alpes-Côte d’Azur,870000<br>Ville C,Auvergne-Rhône-Alpes,520000<br>Ville D,Bretagne,225000<br>Ville E,Provence-Alpes-Côte d’Azur,340000<br>Ville F,Grand Est,290000</span>On trie la table par nombre d’habitants décroissant. Quelle ville est en premier ?",
+     "c": [
+      "Ville A",
+      "Ville D",
+      "Ville C",
+      "Ville B"
+     ],
+     "a": 3,
+     "e": "Ordre décroissant : la plus grande valeur vient en premier (Ville B)."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Occitanie,500000<br>Ville C,Nouvelle-Aquitaine,260000<br>Ville D,Auvergne-Rhône-Alpes,520000<br>Ville E,Pays de la Loire,320000<br>Ville F,Provence-Alpes-Côte d’Azur,870000</span>Combien de lignes donne la sélection des villes de la région <b>Grand Est</b> ?",
+     "c": [
+      "6",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "On garde les lignes dont le descripteur region vaut Grand Est."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Nouvelle-Aquitaine,260000<br>Ville C,Bretagne,225000<br>Ville D,Provence-Alpes-Côte d’Azur,340000<br>Ville E,Auvergne-Rhône-Alpes,520000<br>Ville F,Auvergne-Rhône-Alpes,160000</span>On trie la table par nombre d’habitants décroissant. Quelle ville est en premier ?",
+     "c": [
+      "Ville A",
+      "Ville F",
+      "Ville D",
+      "Ville E"
+     ],
+     "a": 3,
+     "e": "Ordre décroissant : la plus grande valeur vient en premier (Ville E)."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Bretagne,225000<br>Ville B,Pays de la Loire,320000<br>Ville C,Occitanie,300000<br>Ville D,Provence-Alpes-Côte d’Azur,870000<br>Ville E,Provence-Alpes-Côte d’Azur,340000<br>Ville F,Occitanie,500000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,500000<br>Ville B,Grand Est,290000<br>Ville C,Provence-Alpes-Côte d’Azur,340000<br>Ville D,Auvergne-Rhône-Alpes,520000<br>Ville E,Nouvelle-Aquitaine,260000<br>Ville F,Occitanie,300000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "3",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Nouvelle-Aquitaine,260000<br>Ville C,Occitanie,500000<br>Ville D,Auvergne-Rhône-Alpes,520000<br>Ville E,Auvergne-Rhône-Alpes,160000<br>Ville F,Provence-Alpes-Côte d’Azur,870000</span>Combien de lignes donne la sélection des villes de la région <b>Grand Est</b> ?",
+     "c": [
+      "5",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "On garde les lignes dont le descripteur region vaut Grand Est."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Occitanie,500000<br>Ville C,Pays de la Loire,320000<br>Ville D,Auvergne-Rhône-Alpes,160000<br>Ville E,Auvergne-Rhône-Alpes,520000<br>Ville F,Provence-Alpes-Côte d’Azur,340000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Bretagne,225000<br>Ville B,Pays de la Loire,320000<br>Ville C,Nouvelle-Aquitaine,260000<br>Ville D,Auvergne-Rhône-Alpes,520000<br>Ville E,Auvergne-Rhône-Alpes,160000<br>Ville F,Provence-Alpes-Côte d’Azur,870000</span>Combien de lignes donne la sélection des villes de la région <b>Provence-Alpes-Côte d’Azur</b> ?",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "On garde les lignes dont le descripteur region vaut Provence-Alpes-Côte d’Azur."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Pays de la Loire,320000<br>Ville C,Occitanie,300000<br>Ville D,Bretagne,225000<br>Ville E,Provence-Alpes-Côte d’Azur,870000<br>Ville F,Auvergne-Rhône-Alpes,160000</span>On trie la table par nombre d’habitants décroissant. Quelle ville est en premier ?",
+     "c": [
+      "Ville F",
+      "Ville E",
+      "Ville A",
+      "Ville B"
+     ],
+     "a": 1,
+     "e": "Ordre décroissant : la plus grande valeur vient en premier (Ville E)."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Pays de la Loire,320000<br>Ville B,Auvergne-Rhône-Alpes,520000<br>Ville C,Provence-Alpes-Côte d’Azur,340000<br>Ville D,Grand Est,290000<br>Ville E,Nouvelle-Aquitaine,260000<br>Ville F,Auvergne-Rhône-Alpes,160000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "3",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Auvergne-Rhône-Alpes,520000<br>Ville B,Provence-Alpes-Côte d’Azur,340000<br>Ville C,Provence-Alpes-Côte d’Azur,870000<br>Ville D,Occitanie,300000<br>Ville E,Auvergne-Rhône-Alpes,160000<br>Ville F,Pays de la Loire,320000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "2",
+      "7",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "Les descripteurs sont ville, region et habitants."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quel terme correspond à cette définition : ranger les lignes selon un descripteur ?",
+     "c": [
+      "descripteur",
+      "table",
+      "tri",
+      "CSV"
+     ],
+     "a": 2,
+     "e": "Tri : ranger les lignes selon un descripteur."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "tri – ranger les lignes selon un descripteur",
+      "CSV – un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "table – le nom d’une colonne",
+      "enregistrement – une ligne de la table"
+     ],
+     "a": 2,
+     "e": "La bonne association est : table – un ensemble de données organisées en lignes et en colonnes."
+    },
+    {
+     "q": "Que désigne : tri ?",
+     "c": [
+      "ranger les lignes selon un descripteur",
+      "une ligne de la table",
+      "réunir deux tables qui ont un descripteur commun",
+      "un enregistrement présent deux fois"
+     ],
+     "a": 0,
+     "e": "Tri : ranger les lignes selon un descripteur."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules ?",
+     "c": [
+      "CSV",
+      "descripteur",
+      "fusion",
+      "tri"
+     ],
+     "a": 0,
+     "e": "CSV : un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules."
+    },
+    {
+     "q": "Que désigne : doublon ?",
+     "c": [
+      "une ligne de la table",
+      "un enregistrement présent deux fois",
+      "un ensemble de données organisées en lignes et en colonnes",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules"
+     ],
+     "a": 1,
+     "e": "Doublon : un enregistrement présent deux fois."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "enregistrement – une ligne de la table",
+      "module csv – permet de lire un fichier CSV en Python",
+      "descripteur – le nom d’une colonne",
+      "tri – garder seulement certaines colonnes"
+     ],
+     "a": 3,
+     "e": "La bonne association est : tri – ranger les lignes selon un descripteur."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "descripteur – le nom d’une colonne",
+      "tri – un enregistrement présent deux fois",
+      "module csv – ranger les lignes selon un descripteur",
+      "enregistrement – ranger les lignes selon un descripteur"
+     ],
+     "a": 0,
+     "e": "Descripteur : le nom d’une colonne."
+    },
+    {
+     "q": "Que désigne : table ?",
+     "c": [
+      "permet de lire un fichier CSV en Python",
+      "un enregistrement présent deux fois",
+      "un ensemble de données organisées en lignes et en colonnes",
+      "garder seulement certaines colonnes"
+     ],
+     "a": 2,
+     "e": "Table : un ensemble de données organisées en lignes et en colonnes."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "table – un ensemble de données organisées en lignes et en colonnes",
+      "module csv – permet de lire un fichier CSV en Python",
+      "tri – ranger les lignes selon un descripteur",
+      "enregistrement – garder seulement certaines colonnes"
+     ],
+     "a": 3,
+     "e": "La bonne association est : enregistrement – une ligne de la table."
+    },
+    {
+     "q": "Que désigne : fusion ?",
+     "c": [
+      "un enregistrement présent deux fois",
+      "réunir deux tables qui ont un descripteur commun",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "garder seulement certaines colonnes"
+     ],
+     "a": 1,
+     "e": "Fusion : réunir deux tables qui ont un descripteur commun."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "table – un ensemble de données organisées en lignes et en colonnes",
+      "fusion – réunir deux tables qui ont un descripteur commun",
+      "projection – garder seulement certaines colonnes",
+      "descripteur – garder seulement certaines colonnes"
+     ],
+     "a": 3,
+     "e": "La bonne association est : descripteur – le nom d’une colonne."
+    },
+    {
+     "q": "Que désigne : module csv ?",
+     "c": [
+      "permet de lire un fichier CSV en Python",
+      "garder les lignes qui vérifient une condition",
+      "garder seulement certaines colonnes",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules"
+     ],
+     "a": 0,
+     "e": "Module csv : permet de lire un fichier CSV en Python."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : réunir deux tables qui ont un descripteur commun ?",
+     "c": [
+      "fusion",
+      "table",
+      "sélection",
+      "enregistrement"
+     ],
+     "a": 0,
+     "e": "Fusion : réunir deux tables qui ont un descripteur commun."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : permet de lire un fichier CSV en Python ?",
+     "c": [
+      "projection",
+      "module csv",
+      "descripteur",
+      "enregistrement"
+     ],
+     "a": 1,
+     "e": "Module csv : permet de lire un fichier CSV en Python."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "fusion – garder les lignes qui vérifient une condition",
+      "sélection – le nom d’une colonne",
+      "table – réunir deux tables qui ont un descripteur commun",
+      "CSV – un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules"
+     ],
+     "a": 3,
+     "e": "CSV : un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules."
+    },
+    {
+     "q": "Que désigne : sélection ?",
+     "c": [
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "garder les lignes qui vérifient une condition",
+      "une ligne de la table",
+      "réunir deux tables qui ont un descripteur commun"
+     ],
+     "a": 1,
+     "e": "Sélection : garder les lignes qui vérifient une condition."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une ligne de la table ?",
+     "c": [
+      "tri",
+      "enregistrement",
+      "doublon",
+      "fusion"
+     ],
+     "a": 1,
+     "e": "Enregistrement : une ligne de la table."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : un enregistrement présent deux fois ?",
+     "c": [
+      "module csv",
+      "CSV",
+      "tri",
+      "doublon"
+     ],
+     "a": 3,
+     "e": "Doublon : un enregistrement présent deux fois."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : garder les lignes qui vérifient une condition ?",
+     "c": [
+      "tri",
+      "doublon",
+      "sélection",
+      "table"
+     ],
+     "a": 2,
+     "e": "Sélection : garder les lignes qui vérifient une condition."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "table – un ensemble de données organisées en lignes et en colonnes",
+      "doublon – un enregistrement présent deux fois",
+      "fusion – le nom d’une colonne",
+      "descripteur – le nom d’une colonne"
+     ],
+     "a": 2,
+     "e": "La bonne association est : fusion – réunir deux tables qui ont un descripteur commun."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Un fichier CSV est un fichier binaire.",
+      "Une sélection garde des lignes.",
+      "Avant une fusion, il faut un descripteur commun."
+     ],
+     "a": 1,
+     "e": "La phrase « Un fichier CSV est un fichier binaire » est fausse. C’est un fichier texte."
+    },
+    {
+     "q": "Quelle phrase sur les tables est juste ?",
+     "c": [
+      "Une projection garde des colonnes.",
+      "Un fichier CSV est un fichier binaire.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une sélection garde certaines colonnes."
+     ],
+     "a": 0,
+     "e": "Une projection garde des colonnes."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Une sélection garde certaines colonnes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Une projection garde des colonnes."
+     ],
+     "a": 0,
+     "e": "La phrase « Une sélection garde certaines colonnes » est fausse. Elle garde des lignes ; la projection garde des colonnes."
+    },
+    {
+     "q": "Quelle phrase sur les tables est juste ?",
+     "c": [
+      "Un fichier CSV est un fichier binaire.",
+      "Trier une table change les valeurs des lignes.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Avant une fusion, il faut un descripteur commun."
+     ],
+     "a": 3,
+     "e": "Avant une fusion, il faut un descripteur commun."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Une projection garde des colonnes.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une sélection garde certaines colonnes.",
+      "Un fichier CSV est un fichier binaire."
+     ],
+     "a": 0,
+     "e": "Une projection garde des colonnes."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une sélection garde certaines colonnes."
+     ],
+     "a": 1,
+     "e": "La première ligne d’un fichier CSV contient souvent les descripteurs."
+    },
+    {
+     "q": "Quelle phrase sur les tables est juste ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "Une sélection garde certaines colonnes.",
+      "Un fichier CSV est un fichier binaire.",
+      "Une sélection garde des lignes."
+     ],
+     "a": 3,
+     "e": "Une sélection garde des lignes."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Un fichier CSV est un fichier binaire.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Trier une table change les valeurs des lignes."
+     ],
+     "a": 2,
+     "e": "sorted(t, key=…) peut trier une table selon un descripteur."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Une sélection garde des lignes.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs."
+     ],
+     "a": 2,
+     "e": "La phrase « Lu avec le module csv, un nombre est déjà un entier » est fausse. Les valeurs lues sont des chaînes : il faut les convertir."
+    },
+    {
+     "q": "Quelle affirmation sur les tables est fausse ?",
+     "c": [
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Trier une table change les valeurs des lignes.",
+      "Une sélection garde des lignes."
+     ],
+     "a": 2,
+     "e": "La phrase « Trier une table change les valeurs des lignes » est fausse. Le tri change seulement l’ordre."
+    },
+    {
+     "q": "Quelle phrase sur les tables est fausse ?",
+     "c": [
+      "Une sélection garde des lignes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Trier une table change les valeurs des lignes."
+     ],
+     "a": 3,
+     "e": "La phrase « Trier une table change les valeurs des lignes » est fausse. Le tri change seulement l’ordre."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une sélection garde des lignes.",
+      "Un fichier CSV est un fichier binaire."
+     ],
+     "a": 2,
+     "e": "Une sélection garde des lignes."
+    },
+    {
+     "q": "Quelle phrase sur les tables est fausse ?",
+     "c": [
+      "Un fichier CSV est un fichier binaire.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Une projection garde des colonnes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur."
+     ],
+     "a": 0,
+     "e": "La phrase « Un fichier CSV est un fichier binaire » est fausse. C’est un fichier texte."
+    },
+    {
+     "q": "Quelle phrase sur les tables est juste ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "Un fichier CSV est un fichier binaire.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs."
+     ],
+     "a": 3,
+     "e": "La première ligne d’un fichier CSV contient souvent les descripteurs."
+    },
+    {
+     "q": "Quelle affirmation sur les tables est fausse ?",
+     "c": [
+      "Avant une fusion, il faut un descripteur commun.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Une sélection garde certaines colonnes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur."
+     ],
+     "a": 2,
+     "e": "La phrase « Une sélection garde certaines colonnes » est fausse. Elle garde des lignes ; la projection garde des colonnes."
+    },
+    {
+     "q": "Quelle phrase sur les tables est fausse ?",
+     "c": [
+      "Une sélection garde certaines colonnes.",
+      "Une projection garde des colonnes.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs."
+     ],
+     "a": 0,
+     "e": "La phrase « Une sélection garde certaines colonnes » est fausse. Elle garde des lignes ; la projection garde des colonnes."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "Une sélection garde des lignes.",
+      "Une sélection garde certaines colonnes.",
+      "Un fichier CSV est un fichier binaire."
+     ],
+     "a": 1,
+     "e": "Une sélection garde des lignes."
+    },
+    {
+     "q": "Quelle affirmation sur les tables est fausse ?",
+     "c": [
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une projection garde des colonnes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur."
+     ],
+     "a": 1,
+     "e": "La phrase « Lu avec le module csv, un nombre est déjà un entier » est fausse. Les valeurs lues sont des chaînes : il faut les convertir."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Trier une table change les valeurs des lignes.",
+      "Une projection garde des colonnes.",
+      "Une sélection garde certaines colonnes.",
+      "Lu avec le module csv, un nombre est déjà un entier."
+     ],
+     "a": 1,
+     "e": "Une projection garde des colonnes."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Une projection garde des colonnes.",
+      "La première ligne d’un fichier CSV contient souvent les descripteurs.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Trier une table change les valeurs des lignes."
+     ],
+     "a": 3,
+     "e": "La phrase « Trier une table change les valeurs des lignes » est fausse. Le tri change seulement l’ordre."
+    }
+   ]
+  },
+  {
+   "title": "Parcourir une table",
+   "items": [
+    {
+     "q": "<span class='code'>t = [10, 32, 38, 40, 6, 17]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "49",
+      "16",
+      "10",
+      "27"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [17, 4, 1, 41, 30, 3, 28]<br>print(t[6])</span>Qu’affiche ce programme ?",
+     "c": [
+      "17",
+      "28",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Les indices commencent à 0 : t[6] est le 7e élément."
+    },
+    {
+     "q": "<span class='code'>t = [49, 38, 20, 21, 33, 43, 39]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "77",
+      "92",
+      "88",
+      "49"
+     ],
+     "a": 2,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [20, 26, 24, 1, 46, 8]<br>t.append(80)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "7",
+      "8",
+      "80",
+      "6"
+     ],
+     "a": 0,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [38, 18, 48, 12, 10, 33]<br>t.append(78)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "6",
+      "8",
+      "78",
+      "7"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [16, 41, 27, 3, 39]<br>t.append(96)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "96",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [24, 46, 27, 11, 47, 9]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "71",
+      "33",
+      "24",
+      "55"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [26, 48, 15, 11, 4, 13, 31]<br>print(t[1:3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "[48, 15]",
+      "[48, 15, 11]",
+      "[15, 11]",
+      "[26, 48]"
+     ],
+     "a": 0,
+     "e": "La tranche t[1:3] s’arrête avant l’indice 3."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Pays de la Loire,320000<br>Ville B,Provence-Alpes-Côte d’Azur,340000<br>Ville C,Bretagne,225000<br>Ville D,Occitanie,500000<br>Ville E,Auvergne-Rhône-Alpes,160000<br>Ville F,Nouvelle-Aquitaine,260000</span>On trie la table par nombre d’habitants décroissant. Quelle ville est en premier ?",
+     "c": [
+      "Ville E",
+      "Ville A",
+      "Ville D",
+      "Ville B"
+     ],
+     "a": 2,
+     "e": "Ordre décroissant : la plus grande valeur vient en premier (Ville D)."
+    },
+    {
+     "q": "<span class='code'>t = [34, 24, 43, 4, 37, 5]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "71",
+      "34",
+      "29",
+      "39"
+     ],
+     "a": 3,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "<span class='code'>t = [1, 21, 41, 3, 47, 6]<br>t.append(52)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "52",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "<span class='code'>t = [[0] * 5 for i in range(4)]<br>t[1][2] = 5<br>print(len(t), len(t[0]))</span>Qu’affiche ce programme ?",
+     "c": [
+      "5 4",
+      "5 5",
+      "4 5",
+      "4 4"
+     ],
+     "a": 2,
+     "e": "Il y a 4 lignes de 5 éléments."
+    },
+    {
+     "q": "<span class='code'>t = [16, 40, 5, 27, 37]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "5",
+      "40",
+      "37",
+      "16"
+     ],
+     "a": 1,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>t = [2, 15, 48, 18, 35]<br>t.append(78)<br>print(len(t))</span>Qu’affiche ce programme ?",
+     "c": [
+      "78",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "append ajoute un élément à la fin : la longueur augmente de 1."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Bretagne,225000<br>Ville C,Provence-Alpes-Côte d’Azur,340000<br>Ville D,Occitanie,300000<br>Ville E,Auvergne-Rhône-Alpes,520000<br>Ville F,Nouvelle-Aquitaine,260000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "3"
+     ],
+     "a": 1,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "<span class='code'>t = [28, 46, 15, 48, 41, 39]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "28",
+      "39",
+      "48",
+      "15"
+     ],
+     "a": 2,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>t = [38, 37, 1, 45, 2, 43]<br>print(t[3])</span>Qu’affiche ce programme ?",
+     "c": [
+      "45",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Les indices commencent à 0 : t[3] est le 4e élément."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Occitanie,300000<br>Ville B,Grand Est,290000<br>Ville C,Nouvelle-Aquitaine,260000<br>Ville D,Provence-Alpes-Côte d’Azur,870000<br>Ville E,Bretagne,225000<br>Ville F,Pays de la Loire,320000</span>Combien de lignes donne la sélection des villes de la région <b>Provence-Alpes-Côte d’Azur</b> ?",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "On garde les lignes dont le descripteur region vaut Provence-Alpes-Côte d’Azur."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Pays de la Loire,320000<br>Ville B,Auvergne-Rhône-Alpes,520000<br>Ville C,Occitanie,300000<br>Ville D,Provence-Alpes-Côte d’Azur,870000<br>Ville E,Occitanie,500000<br>Ville F,Bretagne,225000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Pays de la Loire,320000<br>Ville B,Provence-Alpes-Côte d’Azur,340000<br>Ville C,Provence-Alpes-Côte d’Azur,870000<br>Ville D,Grand Est,290000<br>Ville E,Bretagne,225000<br>Ville F,Occitanie,300000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 2,
+     "e": "Les descripteurs sont ville, region et habitants."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Que signifie : module csv ?",
+     "c": [
+      "garder les lignes qui vérifient une condition",
+      "permet de lire un fichier CSV en Python",
+      "une ligne de la table",
+      "garder seulement certaines colonnes"
+     ],
+     "a": 1,
+     "e": "Module csv : permet de lire un fichier CSV en Python."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Nouvelle-Aquitaine,260000<br>Ville B,Grand Est,290000<br>Ville C,Occitanie,500000<br>Ville D,Auvergne-Rhône-Alpes,520000<br>Ville E,Provence-Alpes-Côte d’Azur,340000<br>Ville F,Auvergne-Rhône-Alpes,160000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 2,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Quelle affirmation sur les fichiers CSV est fausse ?",
+     "c": [
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Une sélection garde certaines colonnes.",
+      "Une projection garde des colonnes."
+     ],
+     "a": 2,
+     "e": "La phrase « Une sélection garde certaines colonnes » est fausse. Elle garde des lignes ; la projection garde des colonnes."
+    },
+    {
+     "q": "Que signifie : enregistrement ?",
+     "c": [
+      "une ligne de la table",
+      "ranger les lignes selon un descripteur",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "un enregistrement présent deux fois"
+     ],
+     "a": 0,
+     "e": "Enregistrement : une ligne de la table."
+    },
+    {
+     "q": "Que signifie : descripteur ?",
+     "c": [
+      "permet de lire un fichier CSV en Python",
+      "réunir deux tables qui ont un descripteur commun",
+      "garder les lignes qui vérifient une condition",
+      "le nom d’une colonne"
+     ],
+     "a": 3,
+     "e": "Descripteur : le nom d’une colonne."
+    },
+    {
+     "q": "Quelle phrase sur les fichiers CSV est juste ?",
+     "c": [
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Un fichier CSV est un fichier binaire.",
+      "Une sélection garde certaines colonnes.",
+      "Une projection garde des colonnes."
+     ],
+     "a": 3,
+     "e": "Une projection garde des colonnes."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Occitanie,300000<br>Ville C,Bretagne,225000<br>Ville D,Pays de la Loire,320000<br>Ville E,Provence-Alpes-Côte d’Azur,870000<br>Ville F,Occitanie,500000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Quelle phrase sur les fichiers CSV est fausse ?",
+     "c": [
+      "sorted(t, key=…) peut trier une table selon un descripteur.",
+      "Un fichier CSV est un fichier binaire.",
+      "Une sélection garde des lignes.",
+      "Avant une fusion, il faut un descripteur commun."
+     ],
+     "a": 1,
+     "e": "La phrase « Un fichier CSV est un fichier binaire » est fausse. C’est un fichier texte."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Nouvelle-Aquitaine,260000<br>Ville B,Provence-Alpes-Côte d’Azur,340000<br>Ville C,Auvergne-Rhône-Alpes,160000<br>Ville D,Grand Est,290000<br>Ville E,Pays de la Loire,320000<br>Ville F,Occitanie,500000</span>Combien de lignes donne la sélection des villes de la région <b>Pays de la Loire</b> ?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "On garde les lignes dont le descripteur region vaut Pays de la Loire."
+    },
+    {
+     "q": "Quelle phrase sur les fichiers CSV est fausse ?",
+     "c": [
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une projection garde des colonnes.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Une sélection garde des lignes."
+     ],
+     "a": 0,
+     "e": "La phrase « Lu avec le module csv, un nombre est déjà un entier » est fausse. Les valeurs lues sont des chaînes : il faut les convertir."
+    },
+    {
+     "q": "Quelle affirmation sur les fichiers CSV est vraie ?",
+     "c": [
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Une sélection garde certaines colonnes.",
+      "Trier une table change les valeurs des lignes."
+     ],
+     "a": 1,
+     "e": "Avant une fusion, il faut un descripteur commun."
+    },
+    {
+     "q": "Quelle affirmation sur les fichiers CSV est vraie ?",
+     "c": [
+      "Une projection garde des colonnes.",
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Une sélection garde certaines colonnes.",
+      "Trier une table change les valeurs des lignes."
+     ],
+     "a": 0,
+     "e": "Une projection garde des colonnes."
+    },
+    {
+     "q": "Que signifie : doublon ?",
+     "c": [
+      "garder seulement certaines colonnes",
+      "réunir deux tables qui ont un descripteur commun",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "un enregistrement présent deux fois"
+     ],
+     "a": 3,
+     "e": "Doublon : un enregistrement présent deux fois."
+    },
+    {
+     "q": "Quelle affirmation sur les fichiers CSV est fausse ?",
+     "c": [
+      "Lu avec le module csv, un nombre est déjà un entier.",
+      "Avant une fusion, il faut un descripteur commun.",
+      "Une sélection garde des lignes.",
+      "sorted(t, key=…) peut trier une table selon un descripteur."
+     ],
+     "a": 0,
+     "e": "La phrase « Lu avec le module csv, un nombre est déjà un entier » est fausse. Les valeurs lues sont des chaînes : il faut les convertir."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Auvergne-Rhône-Alpes,520000<br>Ville B,Provence-Alpes-Côte d’Azur,870000<br>Ville C,Occitanie,500000<br>Ville D,Pays de la Loire,320000<br>Ville E,Bretagne,225000<br>Ville F,Auvergne-Rhône-Alpes,160000</span>Combien de descripteurs (colonnes) a cette table ?",
+     "c": [
+      "7",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "Les descripteurs sont ville, region et habitants."
+    },
+    {
+     "q": "Que signifie : fusion ?",
+     "c": [
+      "un ensemble de données organisées en lignes et en colonnes",
+      "garder les lignes qui vérifient une condition",
+      "une ligne de la table",
+      "réunir deux tables qui ont un descripteur commun"
+     ],
+     "a": 3,
+     "e": "Fusion : réunir deux tables qui ont un descripteur commun."
+    },
+    {
+     "q": "Le fichier CSV contient :<span class='code'>ville,region,habitants<br>Ville A,Grand Est,290000<br>Ville B,Occitanie,500000<br>Ville C,Provence-Alpes-Côte d’Azur,870000<br>Ville D,Provence-Alpes-Côte d’Azur,340000<br>Ville E,Nouvelle-Aquitaine,260000<br>Ville F,Occitanie,300000</span>Combien d’enregistrements (lignes de données) contient cette table ?",
+     "c": [
+      "7",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 3,
+     "e": "La première ligne est l’en-tête ; il reste 6 enregistrements."
+    },
+    {
+     "q": "Que signifie : table ?",
+     "c": [
+      "un ensemble de données organisées en lignes et en colonnes",
+      "permet de lire un fichier CSV en Python",
+      "une ligne de la table",
+      "réunir deux tables qui ont un descripteur commun"
+     ],
+     "a": 0,
+     "e": "Table : un ensemble de données organisées en lignes et en colonnes."
+    },
+    {
+     "q": "Quelle phrase sur les fichiers CSV est fausse ?",
+     "c": [
+      "Une projection garde des colonnes.",
+      "Une sélection garde des lignes.",
+      "Trier une table change les valeurs des lignes.",
+      "Avant une fusion, il faut un descripteur commun."
+     ],
+     "a": 2,
+     "e": "La phrase « Trier une table change les valeurs des lignes » est fausse. Le tri change seulement l’ordre."
+    },
+    {
+     "q": "Que signifie : tri ?",
+     "c": [
+      "une ligne de la table",
+      "un format texte où chaque ligne est un enregistrement et les valeurs sont séparées par des virgules",
+      "ranger les lignes selon un descripteur",
+      "le nom d’une colonne"
+     ],
+     "a": 2,
+     "e": "Tri : ranger les lignes selon un descripteur."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s5"
+}

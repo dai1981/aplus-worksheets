@@ -23,6 +23,9 @@ VL_STD_SEC = "https://onderwijsdoelen.be"
 FR_STD_MATH = "https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf"
 FR_STD_SCI = "https://ifpc.cfwb.be/v5/documents/tc/refSCIENCES.pdf"
 FR_STD_SUP = "https://gallilex.cfwb.be/sites/default/files/imports/41032_001.pdf"
+VL_STD_DIG = "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/ict-en-digitale-competenties-in-de-onderwijsdoelen-bereid-je-leerlingen-voor-op-de-digitale-toekomst"
+FR_STD_INF = "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur"
+CODE_RE = re.compile(r"(<span class='code'>.*?</span>)", re.S)
 
 ORD = {1: "1ste", 2: "2de", 3: "3de", 4: "4de", 5: "5de", 6: "6de"}
 ORDF = {1: "1re", 2: "2e", 3: "3e", 4: "4e", 5: "5e", 6: "6e"}
@@ -33,6 +36,8 @@ VL_SCI = VL_MATH + [("biologie", "biologie"), ("natuurkunde", "fysica"), ("schei
 FR_MATH = [("cp", "p1"), ("ce1", "p2"), ("ce2", "p3"), ("cm1", "p4"), ("cm2", "p5"), ("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"),
            ("seconde", "s4"), ("premiere", "s5")]
 FR_SCI = FR_MATH + [("terminale", "s6")]
+VL_INF = [("klas-%d" % k, "secundair-%d" % k) for k in (1, 2, 3, 4)]
+FR_INF = [("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
 SKIP = {("vl", "science", "water-in-nederland")}
 SLUG = {("vl", "dieren-in-nederland"): "dieren-in-belgie"}
 
@@ -101,7 +106,19 @@ def one(comm, kind, sgrade, src, bgrade, off):
         om = fr_common.mcq
         fr_common.mcq = lambda *a, **k: fix_item(om(*a, **k))
         fr_common.write_unit = cap
-    if kind in ("nls", "frs"):
+    if kind in ("nli", "fri"):
+        orig = B.apply
+        B.apply = lambda t, nd: "".join(p if p.startswith("<span class='code'>") else orig(p, nd) for p in CODE_RE.split(t)) if isinstance(t, str) else t
+        sm = __import__("nl_sci" if kind == "nli" else "fr_sci")
+        oi = sm.it
+        sm.it = lambda *a, **k: fix_item(oi(*a, **k))
+        mod = __import__("nl_inf" if kind == "nli" else "fr_inf")
+        mod.write_unit = cap
+        import importlib
+        g = mod.GR[sgrade]
+        us = importlib.import_module(g[1]).UNITS(sgrade) if kind == "nli" else importlib.import_module(g[3]).UNITS()
+        mod.build(sgrade, us[int(src) - 1], int(src))
+    elif kind in ("nls", "frs"):
         sm = __import__("nl_sci" if kind == "nls" else "fr_sci")
         oi = sm.it
         sm.it = lambda *a, **k: fix_item(oi(*a, **k))
@@ -126,6 +143,7 @@ def _strip_paren(t):
 def write_be(comm, kind, sgrade, bgrade, u, node, lk):
     import be_common as B
     sci = kind in ("nls", "frs")
+    inf = kind in ("nli", "fri")
     u = dict(u)
     slug = SLUG.get((comm, u["slug"]), u["slug"])
     for k in ("title", "short_title", "meta_desc", "key_big", "key_sub", "body_html", "domain"):
@@ -135,7 +153,18 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
     summ = B.apply(_strip_paren(u["standard_text"]), node)
     gn = gname(comm, bgrade)
     dom = u["domain"]
-    if comm == "vl":
+    if inf and comm == "vl":
+        gr = "eerste graad" if bgrade in ("secundair-1", "secundair-2") else "tweede graad"
+        code = "Eindtermen %s · Digitale competentie en mediawijsheid · %s" % (gr, dom)
+        url = VL_STD_DIG
+        std = "%s (samenvatting; eindtermen %s secundair onderwijs, sleutelcompetentie digitale competentie en mediawijsheid, Vlaanderen, %s)." % (summ, gr, gn)
+        seo = "%s – informatica %s: werkbladen met oplossingen" % (u["short_title"], gn)
+    elif inf:
+        code = "Humanités générales · Informatique · %s" % dom
+        url = FR_STD_INF
+        std = "%s (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, %s)." % (summ, gn)
+        seo = "%s – informatique %s : fiches et exercices corrigés" % (u["short_title"], gn)
+    elif comm == "vl":
         if bgrade == "kleuter" or bgrade.startswith("leerjaar-"):
             doc = "minimumdoelen wetenschap en techniek" if sci else "minimumdoelen wiskunde"
             code = ("Minimumdoelen wetenschap en techniek · " if sci else "Minimumdoelen wiskunde · ") + dom
@@ -177,7 +206,7 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
         assert not B.leaks(s["title"], lk), (slug, s["title"])
     for k in ("country", "subject", "grade"):
         u.pop(k, None)
-    subj = "science" if sci else ("wiskunde" if comm == "vl" else "maths")
+    subj = ("informatica" if comm == "vl" else "informatique") if inf else "science" if sci else ("wiskunde" if comm == "vl" else "maths")
     REAL_WRITE("be-" + comm, subj, bgrade, u)
 
 
@@ -199,7 +228,23 @@ def jobs(comm, only):
                 if ("vl", "science", u["slug"]) in SKIP:
                     continue
                 out.append(("nls", s, str(i), b))
+        import importlib
+        import nl_inf
+        for s, b in VL_INF:
+            if only and b not in only and "inf" not in only:
+                continue
+            for i in range(1, len(importlib.import_module(nl_inf.GR[s][1]).UNITS(s)) + 1):
+                out.append(("nli", s, str(i), b))
     else:
+        import importlib
+        import fr_inf
+        for s, b in FR_INF:
+            if only and b not in only and "inf" not in only:
+                continue
+            for i in range(1, len(importlib.import_module(fr_inf.GR[s][3]).UNITS()) + 1):
+                out.append(("fri", s, str(i), b))
+        if only == ["inf"]:
+            return out
         import fr_sci
         for s, b in FR_MATH:
             if only and b not in only:

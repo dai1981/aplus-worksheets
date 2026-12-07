@@ -1,0 +1,1157 @@
+{
+ "slug": "diviser-pour-regner-et-tri-fusion",
+ "title": "Diviser pour régner et tri fusion",
+ "seo_title": "Diviser pour régner – informatique 6e secondaire : fiches et exercices corrigés",
+ "short_title": "Diviser pour régner",
+ "domain": "Algorithmique",
+ "standard_code": "Humanités générales · Informatique · Algorithmique",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Écrire un algorithme utilisant la méthode diviser pour régner, en particulier le tri fusion, et connaître son coût (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e secondaire).",
+ "meta_desc": "Diviser pour régner en informatique (S6) : méthode diviser pour régner, tri fusion, fusion de listes triées, coût en n log n, recherche dichotomique. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Découper, résoudre, combiner",
+ "key_sub": "Le tri fusion coupe en deux, trie chaque moitié et fusionne : coût en n log n.",
+ "body_html": "<h2>Comment faire</h2><p>La méthode <b>diviser pour régner</b> découpe un problème en sous-problèmes plus petits, les résout (souvent récursivement) puis combine les résultats.</p><p>Le <b>tri fusion</b> coupe la liste en deux, trie chaque moitié, puis <b>fusionne</b> deux listes triées.</p><p>Son coût est en <b>n log n</b>, bien meilleur que le tri par insertion (quadratique) pour de grandes listes.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Fusionner [1, 4] et [2, 3].</p><p class='sn-ex-s'>1 &lt; 2 : 1.</p><p class='sn-ex-s'>2 &lt; 4 : 2, puis 3, puis 4.</p><p class='sn-ex-a'>Réponse : [1, 2, 3, 4]</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Concaténer au lieu de fusionner.</td><td>Il faut comparer les têtes des deux listes.</td></tr><tr><td>Croire que le tri fusion est quadratique.</td><td>Il est en n log n.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi n log n ?",
+   "a": "Il y a log₂(n) niveaux de découpage et chaque niveau traite les n éléments."
+  },
+  {
+   "q": "Autres exemples ?",
+   "a": "Recherche dichotomique, exponentiation rapide."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Tri fusion",
+   "items": [
+    {
+     "q": "On fusionne les listes triées [10, 20, 35, 46] et [4, 7, 24, 41]. Quel est le résultat ?",
+     "c": [
+      "[46, 41, 35, 24, 20, 10, 7, 4]",
+      "[4, 7, 10, 20, 24, 35, 41, 46]",
+      "[10, 20, 35, 46, 4, 7, 24, 41]",
+      "[4, 7, 24, 41, 10, 20, 35, 46]"
+     ],
+     "a": 1,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [3, 7, 12, 44] et [4, 22, 35, 45]. Quel est le résultat ?",
+     "c": [
+      "[3, 4, 7, 12, 22, 35, 44, 45]",
+      "[3, 7, 12, 44, 4, 22, 35, 45]",
+      "[45, 44, 35, 22, 12, 7, 4, 3]",
+      "[4, 22, 35, 45, 3, 7, 12, 44]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "Combien de niveaux de découpage le tri fusion fait-il pour une liste de <b>1024</b> éléments (jusqu’aux listes d’un élément) ?",
+     "c": [
+      "11",
+      "10",
+      "1 024",
+      "512"
+     ],
+     "a": 1,
+     "e": "À chaque niveau on coupe en deux : log₂(1024) = 10 niveaux."
+    },
+    {
+     "q": "On fusionne les listes triées [5, 31, 37, 40] et [7, 28, 34, 35]. Quel est le résultat ?",
+     "c": [
+      "[7, 28, 34, 35, 5, 31, 37, 40]",
+      "[40, 37, 35, 34, 31, 28, 7, 5]",
+      "[5, 31, 37, 40, 7, 28, 34, 35]",
+      "[5, 7, 28, 31, 34, 35, 37, 40]"
+     ],
+     "a": 3,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "Combien de niveaux de découpage le tri fusion fait-il pour une liste de <b>8</b> éléments (jusqu’aux listes d’un élément) ?",
+     "c": [
+      "3",
+      "8",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "À chaque niveau on coupe en deux : log₂(8) = 3 niveaux."
+    },
+    {
+     "q": "On fusionne les listes triées [9, 19, 22, 45] et [28, 33, 40, 41]. Quel est le résultat ?",
+     "c": [
+      "[45, 41, 40, 33, 28, 22, 19, 9]",
+      "[28, 33, 40, 41, 9, 19, 22, 45]",
+      "[9, 19, 22, 28, 33, 40, 41, 45]",
+      "[9, 19, 22, 45, 28, 33, 40, 41]"
+     ],
+     "a": 2,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [6, 23, 36, 46] et [20, 22, 35, 39]. Quel est le résultat ?",
+     "c": [
+      "[20, 22, 35, 39, 6, 23, 36, 46]",
+      "[6, 20, 22, 23, 35, 36, 39, 46]",
+      "[6, 23, 36, 46, 20, 22, 35, 39]",
+      "[46, 39, 36, 35, 23, 22, 20, 6]"
+     ],
+     "a": 1,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [21, 23, 25, 29] et [7, 12, 16, 35]. Quel est le résultat ?",
+     "c": [
+      "[21, 23, 25, 29, 7, 12, 16, 35]",
+      "[7, 12, 16, 35, 21, 23, 25, 29]",
+      "[35, 29, 25, 23, 21, 16, 12, 7]",
+      "[7, 12, 16, 21, 23, 25, 29, 35]"
+     ],
+     "a": 3,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [4, 18, 28, 38] et [7, 14, 22, 29]. Quel est le résultat ?",
+     "c": [
+      "[7, 14, 22, 29, 4, 18, 28, 38]",
+      "[4, 7, 14, 18, 22, 28, 29, 38]",
+      "[38, 29, 28, 22, 18, 14, 7, 4]",
+      "[4, 18, 28, 38, 7, 14, 22, 29]"
+     ],
+     "a": 1,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [22, 39, 42, 47] et [8, 17, 20, 24]. Quel est le résultat ?",
+     "c": [
+      "[8, 17, 20, 22, 24, 39, 42, 47]",
+      "[8, 17, 20, 24, 22, 39, 42, 47]",
+      "[22, 39, 42, 47, 8, 17, 20, 24]",
+      "[47, 42, 39, 24, 22, 20, 17, 8]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "Combien de niveaux de découpage le tri fusion fait-il pour une liste de <b>32</b> éléments (jusqu’aux listes d’un élément) ?",
+     "c": [
+      "16",
+      "32",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "À chaque niveau on coupe en deux : log₂(32) = 5 niveaux."
+    },
+    {
+     "q": "On fusionne les listes triées [9, 27, 40, 47] et [8, 15, 33, 48]. Quel est le résultat ?",
+     "c": [
+      "[8, 15, 33, 48, 9, 27, 40, 47]",
+      "[9, 27, 40, 47, 8, 15, 33, 48]",
+      "[8, 9, 15, 27, 33, 40, 47, 48]",
+      "[48, 47, 40, 33, 27, 15, 9, 8]"
+     ],
+     "a": 2,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [7, 8, 25, 46] et [16, 30, 42, 45]. Quel est le résultat ?",
+     "c": [
+      "[7, 8, 25, 46, 16, 30, 42, 45]",
+      "[16, 30, 42, 45, 7, 8, 25, 46]",
+      "[46, 45, 42, 30, 25, 16, 8, 7]",
+      "[7, 8, 16, 25, 30, 42, 45, 46]"
+     ],
+     "a": 3,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [11, 21, 31, 47] et [8, 26, 40, 45]. Quel est le résultat ?",
+     "c": [
+      "[11, 21, 31, 47, 8, 26, 40, 45]",
+      "[8, 26, 40, 45, 11, 21, 31, 47]",
+      "[8, 11, 21, 26, 31, 40, 45, 47]",
+      "[47, 45, 40, 31, 26, 21, 11, 8]"
+     ],
+     "a": 2,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [5, 8, 17, 48] et [7, 21, 26, 36]. Quel est le résultat ?",
+     "c": [
+      "[5, 7, 8, 17, 21, 26, 36, 48]",
+      "[48, 36, 26, 21, 17, 8, 7, 5]",
+      "[7, 21, 26, 36, 5, 8, 17, 48]",
+      "[5, 8, 17, 48, 7, 21, 26, 36]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "Combien de niveaux de découpage le tri fusion fait-il pour une liste de <b>16</b> éléments (jusqu’aux listes d’un élément) ?",
+     "c": [
+      "16",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "À chaque niveau on coupe en deux : log₂(16) = 4 niveaux."
+    },
+    {
+     "q": "On fusionne les listes triées [12, 32, 34, 36] et [4, 10, 19, 25]. Quel est le résultat ?",
+     "c": [
+      "[4, 10, 19, 25, 12, 32, 34, 36]",
+      "[4, 10, 12, 19, 25, 32, 34, 36]",
+      "[36, 34, 32, 25, 19, 12, 10, 4]",
+      "[12, 32, 34, 36, 4, 10, 19, 25]"
+     ],
+     "a": 1,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "Combien de niveaux de découpage le tri fusion fait-il pour une liste de <b>64</b> éléments (jusqu’aux listes d’un élément) ?",
+     "c": [
+      "64",
+      "32",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "À chaque niveau on coupe en deux : log₂(64) = 6 niveaux."
+    },
+    {
+     "q": "On fusionne les listes triées [27, 37, 38, 41] et [12, 16, 28, 29]. Quel est le résultat ?",
+     "c": [
+      "[27, 37, 38, 41, 12, 16, 28, 29]",
+      "[41, 38, 37, 29, 28, 27, 16, 12]",
+      "[12, 16, 28, 29, 27, 37, 38, 41]",
+      "[12, 16, 27, 28, 29, 37, 38, 41]"
+     ],
+     "a": 3,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [1, 4, 9, 48] et [3, 8, 26, 38]. Quel est le résultat ?",
+     "c": [
+      "[1, 3, 4, 8, 9, 26, 38, 48]",
+      "[3, 8, 26, 38, 1, 4, 9, 48]",
+      "[1, 4, 9, 48, 3, 8, 26, 38]",
+      "[48, 38, 26, 9, 8, 4, 3, 1]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    }
+   ]
+  },
+  {
+   "title": "Dichotomie",
+   "items": [
+    {
+     "q": "On cherche <b>8</b> par dichotomie dans [1, 6, 8, 14, 23, 37, 40, 61, 82] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 8 ?",
+     "c": [
+      "4",
+      "3",
+      "9",
+      "2"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 23, 6, 8."
+    },
+    {
+     "q": "Dans un tableau trié de <b>31</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "31",
+      "15",
+      "5",
+      "10"
+     ],
+     "a": 2,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 5 comparaisons."
+    },
+    {
+     "q": "Dans un tableau trié de <b>1 000 000</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "20",
+      "1 × 10⁶",
+      "500 000",
+      "40"
+     ],
+     "a": 0,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 20 comparaisons."
+    },
+    {
+     "q": "On cherche <b>39</b> par dichotomie dans [3, 4, 7, 10, 39, 42, 64, 92, 97] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 39 ?",
+     "c": [
+      "9",
+      "2",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 39."
+    },
+    {
+     "q": "On cherche <b>98</b> par dichotomie dans [12, 36, 42, 43, 50, 51, 75, 89, 98] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 98 ?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "9"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 50, 75, 89, 98."
+    },
+    {
+     "q": "On cherche <b>19</b> par dichotomie dans [2, 15, 17, 19, 36, 57, 60, 77, 78] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 19 ?",
+     "c": [
+      "3",
+      "9",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 36, 15, 17, 19."
+    },
+    {
+     "q": "On cherche <b>69</b> par dichotomie dans [7, 14, 17, 25, 27, 34, 39, 60, 69] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 69 ?",
+     "c": [
+      "4",
+      "9",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 27, 39, 60, 69."
+    },
+    {
+     "q": "On cherche <b>94</b> par dichotomie dans [26, 43, 48, 60, 61, 64, 89, 91, 94] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 94 ?",
+     "c": [
+      "3",
+      "5",
+      "9",
+      "4"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 61, 89, 91, 94."
+    },
+    {
+     "q": "On cherche <b>77</b> par dichotomie dans [35, 47, 57, 67, 68, 77, 80, 88, 90] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 77 ?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 68, 80, 77."
+    },
+    {
+     "q": "On cherche <b>21</b> par dichotomie dans [1, 8, 10, 21, 27, 38, 49, 83, 93] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 21 ?",
+     "c": [
+      "5",
+      "4",
+      "9",
+      "3"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 27, 8, 10, 21."
+    },
+    {
+     "q": "On cherche <b>75</b> par dichotomie dans [5, 9, 14, 16, 35, 71, 75, 78, 89] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 75 ?",
+     "c": [
+      "9",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 35, 75."
+    },
+    {
+     "q": "Dans un tableau trié de <b>63</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "6",
+      "12",
+      "63",
+      "31"
+     ],
+     "a": 0,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 6 comparaisons."
+    },
+    {
+     "q": "Dans un tableau trié de <b>100</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "7",
+      "100",
+      "50",
+      "14"
+     ],
+     "a": 0,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 7 comparaisons."
+    },
+    {
+     "q": "On cherche <b>19</b> par dichotomie dans [1, 19, 20, 30, 33, 40, 49, 67, 70] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 19 ?",
+     "c": [
+      "1",
+      "9",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 33, 19."
+    },
+    {
+     "q": "On cherche <b>80</b> par dichotomie dans [29, 37, 43, 47, 49, 50, 51, 78, 80] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 80 ?",
+     "c": [
+      "3",
+      "5",
+      "9",
+      "4"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 49, 51, 78, 80."
+    },
+    {
+     "q": "On cherche <b>36</b> par dichotomie dans [3, 5, 9, 14, 17, 27, 36, 82, 98] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 36 ?",
+     "c": [
+      "2",
+      "3",
+      "7",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 17, 36."
+    },
+    {
+     "q": "On cherche <b>92</b> par dichotomie dans [4, 8, 14, 45, 48, 76, 85, 92, 95] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 92 ?",
+     "c": [
+      "9",
+      "4",
+      "8",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 48, 85, 92."
+    },
+    {
+     "q": "On cherche <b>66</b> par dichotomie dans [9, 29, 35, 43, 46, 63, 66, 69, 86] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 66 ?",
+     "c": [
+      "7",
+      "3",
+      "2",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 46, 66."
+    },
+    {
+     "q": "On cherche <b>74</b> par dichotomie dans [29, 31, 35, 49, 68, 74, 82, 93, 96] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 74 ?",
+     "c": [
+      "6",
+      "9",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 68, 82, 74."
+    },
+    {
+     "q": "On cherche <b>44</b> par dichotomie dans [25, 31, 44, 48, 76, 79, 81, 82, 89] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 44 ?",
+     "c": [
+      "2",
+      "3",
+      "9",
+      "4"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 76, 31, 44."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "mémoïsation – trouver les positions d’un motif dans un texte",
+      "tri fusion – trie chaque moitié puis fusionne les deux moitiés triées",
+      "diviser pour régner – découper un problème en sous-problèmes, les résoudre puis combiner les résultats"
+     ],
+     "a": 1,
+     "e": "La bonne association est : mémoïsation – garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "coût quadratique – le coût du tri par insertion dans le pire des cas",
+      "tri fusion – trouver les positions d’un motif dans un texte",
+      "recherche textuelle – trouver les positions d’un motif dans un texte"
+     ],
+     "a": 2,
+     "e": "La bonne association est : tri fusion – trie chaque moitié puis fusionne les deux moitiés triées."
+    },
+    {
+     "q": "Que désigne : mémoïsation ?",
+     "c": [
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "garder en mémoire les résultats déjà calculés",
+      "trouver les positions d’un motif dans un texte",
+      "compare le motif de droite à gauche et saute plusieurs positions"
+     ],
+     "a": 1,
+     "e": "Mémoïsation : garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Que désigne : tri fusion ?",
+     "c": [
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "garder en mémoire les résultats déjà calculés"
+     ],
+     "a": 2,
+     "e": "Tri fusion : trie chaque moitié puis fusionne les deux moitiés triées."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : trouver les positions d’un motif dans un texte ?",
+     "c": [
+      "tri fusion",
+      "recherche textuelle",
+      "programmation dynamique",
+      "mémoïsation"
+     ],
+     "a": 1,
+     "e": "Recherche textuelle : trouver les positions d’un motif dans un texte."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "programmation dynamique – le coût du tri par insertion dans le pire des cas",
+      "tri fusion – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "recherche textuelle – compare le motif de droite à gauche et saute plusieurs positions",
+      "algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions"
+     ],
+     "a": 3,
+     "e": "Algorithme de Boyer-Moore : compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Que désigne : diviser pour régner ?",
+     "c": [
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "garder en mémoire les résultats déjà calculés",
+      "le coût du tri fusion"
+     ],
+     "a": 0,
+     "e": "Diviser pour régner : découper un problème en sous-problèmes, les résoudre puis combiner les résultats."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "tri fusion – le coût du tri fusion",
+      "coût en n log n – découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "mémoïsation – compare le motif de droite à gauche et saute plusieurs positions",
+      "recherche textuelle – trouver les positions d’un motif dans un texte"
+     ],
+     "a": 3,
+     "e": "Recherche textuelle : trouver les positions d’un motif dans un texte."
+    },
+    {
+     "q": "Que désigne : recherche textuelle ?",
+     "c": [
+      "trouver les positions d’un motif dans un texte",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "le coût du tri par insertion dans le pire des cas",
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat"
+     ],
+     "a": 0,
+     "e": "Recherche textuelle : trouver les positions d’un motif dans un texte."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût quadratique – le coût du tri par insertion dans le pire des cas",
+      "mémoïsation – garder en mémoire les résultats déjà calculés",
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "algorithme de Boyer-Moore – le coût du tri fusion"
+     ],
+     "a": 3,
+     "e": "La bonne association est : algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Que désigne : coût en n log n ?",
+     "c": [
+      "trouver les positions d’un motif dans un texte",
+      "le coût du tri fusion",
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats"
+     ],
+     "a": 1,
+     "e": "Coût en n log n : le coût du tri fusion."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : trie chaque moitié puis fusionne les deux moitiés triées ?",
+     "c": [
+      "algorithme de Boyer-Moore",
+      "recherche textuelle",
+      "coût quadratique",
+      "tri fusion"
+     ],
+     "a": 3,
+     "e": "Tri fusion : trie chaque moitié puis fusionne les deux moitiés triées."
+    },
+    {
+     "q": "Que désigne : coût quadratique ?",
+     "c": [
+      "le coût du tri fusion",
+      "le coût du tri par insertion dans le pire des cas",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "compare le motif de droite à gauche et saute plusieurs positions"
+     ],
+     "a": 1,
+     "e": "Coût quadratique : le coût du tri par insertion dans le pire des cas."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût en n log n – le coût du tri fusion",
+      "algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions",
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "mémoïsation – trie chaque moitié puis fusionne les deux moitiés triées"
+     ],
+     "a": 3,
+     "e": "La bonne association est : mémoïsation – garder en mémoire les résultats déjà calculés."
+    },
+    {
+     "q": "Que désigne : programmation dynamique ?",
+     "c": [
+      "résoudre chaque sous-problème une seule fois et mémoriser son résultat",
+      "compare le motif de droite à gauche et saute plusieurs positions",
+      "trouver les positions d’un motif dans un texte",
+      "le coût du tri fusion"
+     ],
+     "a": 0,
+     "e": "Programmation dynamique : résoudre chaque sous-problème une seule fois et mémoriser son résultat."
+    },
+    {
+     "q": "Que désigne : algorithme de Boyer-Moore ?",
+     "c": [
+      "compare le motif de droite à gauche et saute plusieurs positions",
+      "trie chaque moitié puis fusionne les deux moitiés triées",
+      "garder en mémoire les résultats déjà calculés",
+      "découper un problème en sous-problèmes, les résoudre puis combiner les résultats"
+     ],
+     "a": 0,
+     "e": "Algorithme de Boyer-Moore : compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "coût en n log n – le coût du tri fusion",
+      "coût quadratique – le coût du tri par insertion dans le pire des cas",
+      "algorithme de Boyer-Moore – le coût du tri par insertion dans le pire des cas",
+      "programmation dynamique – résoudre chaque sous-problème une seule fois et mémoriser son résultat"
+     ],
+     "a": 2,
+     "e": "La bonne association est : algorithme de Boyer-Moore – compare le motif de droite à gauche et saute plusieurs positions."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : découper un problème en sous-problèmes, les résoudre puis combiner les résultats ?",
+     "c": [
+      "mémoïsation",
+      "algorithme de Boyer-Moore",
+      "diviser pour régner",
+      "programmation dynamique"
+     ],
+     "a": 2,
+     "e": "Diviser pour régner : découper un problème en sous-problèmes, les résoudre puis combiner les résultats."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "diviser pour régner – découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "coût quadratique – découper un problème en sous-problèmes, les résoudre puis combiner les résultats",
+      "algorithme de Boyer-Moore – garder en mémoire les résultats déjà calculés",
+      "coût en n log n – résoudre chaque sous-problème une seule fois et mémoriser son résultat"
+     ],
+     "a": 0,
+     "e": "Diviser pour régner : découper un problème en sous-problèmes, les résoudre puis combiner les résultats."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : le coût du tri par insertion dans le pire des cas ?",
+     "c": [
+      "recherche textuelle",
+      "tri fusion",
+      "coût quadratique",
+      "coût en n log n"
+     ],
+     "a": 2,
+     "e": "Coût quadratique : le coût du tri par insertion dans le pire des cas."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle affirmation sur diviser pour régner est vraie ?",
+     "c": [
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 1,
+     "e": "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+    },
+    {
+     "q": "Quelle phrase sur diviser pour régner est fausse ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 0,
+     "e": "La phrase « Le tri fusion a un coût quadratique » est fausse. Il est en n log n."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 3,
+     "e": "La phrase « Le tri fusion a un coût quadratique » est fausse. Il est en n log n."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est fausse ?",
+     "c": [
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Le tri fusion a un coût en n log n.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 2,
+     "e": "La phrase « La mémoïsation recalcule chaque valeur à chaque fois » est fausse. Elle mémorise les valeurs déjà calculées."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est fausse ?",
+     "c": [
+      "Le tri fusion a un coût en n log n.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Le tri fusion a un coût quadratique.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 2,
+     "e": "La phrase « Le tri fusion a un coût quadratique » est fausse. Il est en n log n."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est vraie ?",
+     "c": [
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois."
+     ],
+     "a": 3,
+     "e": "Boyer-Moore peut sauter plusieurs positions à la fois."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est fausse ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "Le tri fusion a un coût en n log n.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 0,
+     "e": "La phrase « Le tri fusion a un coût quadratique » est fausse. Il est en n log n."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 1,
+     "e": "La recherche dichotomique utilise le principe diviser pour régner."
+    },
+    {
+     "q": "Quelle phrase sur diviser pour régner est juste ?",
+     "c": [
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore compare toujours le motif de gauche à droite."
+     ],
+     "a": 0,
+     "e": "Le rendu de monnaie optimal se résout par programmation dynamique."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est fausse ?",
+     "c": [
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes."
+     ],
+     "a": 0,
+     "e": "La phrase « L’algorithme glouton donne toujours le rendu optimal » est fausse. Pas pour tous les systèmes de pièces."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est fausse ?",
+     "c": [
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Le tri fusion a un coût en n log n."
+     ],
+     "a": 2,
+     "e": "La phrase « La mémoïsation recalcule chaque valeur à chaque fois » est fausse. Elle mémorise les valeurs déjà calculées."
+    },
+    {
+     "q": "Quelle phrase sur diviser pour régner est juste ?",
+     "c": [
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Le tri fusion a un coût quadratique."
+     ],
+     "a": 0,
+     "e": "Boyer-Moore peut sauter plusieurs positions à la fois."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois."
+     ],
+     "a": 2,
+     "e": "La phrase « L’algorithme glouton donne toujours le rendu optimal » est fausse. Pas pour tous les systèmes de pièces."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est vraie ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "L’algorithme glouton donne toujours le rendu optimal."
+     ],
+     "a": 1,
+     "e": "La recherche dichotomique utilise le principe diviser pour régner."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est vraie ?",
+     "c": [
+      "Le tri fusion a un coût quadratique.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique."
+     ],
+     "a": 3,
+     "e": "Le rendu de monnaie optimal se résout par programmation dynamique."
+    },
+    {
+     "q": "Quelle phrase sur diviser pour régner est fausse ?",
+     "c": [
+      "La recherche dichotomique utilise le principe diviser pour régner.",
+      "Le tri fusion a un coût en n log n.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois."
+     ],
+     "a": 2,
+     "e": "La phrase « La mémoïsation recalcule chaque valeur à chaque fois » est fausse. Elle mémorise les valeurs déjà calculées."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Le tri fusion a un coût quadratique.",
+      "La mémoïsation recalcule chaque valeur à chaque fois.",
+      "Le tri fusion a un coût en n log n."
+     ],
+     "a": 3,
+     "e": "Le tri fusion a un coût en n log n."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "L’algorithme glouton donne toujours le rendu optimal.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le tri fusion a un coût quadratique.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique."
+     ],
+     "a": 3,
+     "e": "Le rendu de monnaie optimal se résout par programmation dynamique."
+    },
+    {
+     "q": "Quelle affirmation sur diviser pour régner est fausse ?",
+     "c": [
+      "Boyer-Moore peut sauter plusieurs positions à la fois.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "La recherche dichotomique utilise le principe diviser pour régner."
+     ],
+     "a": 1,
+     "e": "La phrase « Boyer-Moore compare toujours le motif de gauche à droite » est fausse. Il compare de droite à gauche."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "La programmation dynamique évite de recalculer les mêmes sous-problèmes.",
+      "Boyer-Moore compare toujours le motif de gauche à droite.",
+      "Le rendu de monnaie optimal se résout par programmation dynamique.",
+      "Boyer-Moore peut sauter plusieurs positions à la fois."
+     ],
+     "a": 1,
+     "e": "La phrase « Boyer-Moore compare toujours le motif de gauche à droite » est fausse. Il compare de droite à gauche."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "On cherche <b>58</b> par dichotomie dans [6, 19, 21, 28, 33, 52, 58, 59, 79] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 58 ?",
+     "c": [
+      "9",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 33, 58."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6990))</span>Qu’affiche ce programme ?",
+     "c": [
+      "96",
+      "4",
+      "25",
+      "24"
+     ],
+     "a": 3,
+     "e": "s additionne les chiffres de 6990."
+    },
+    {
+     "q": "On fusionne les listes triées [6, 20, 24, 49] et [28, 32, 35, 44]. Quel est le résultat ?",
+     "c": [
+      "[28, 32, 35, 44, 6, 20, 24, 49]",
+      "[49, 44, 35, 32, 28, 24, 20, 6]",
+      "[6, 20, 24, 28, 32, 35, 44, 49]",
+      "[6, 20, 24, 49, 28, 32, 35, 44]"
+     ],
+     "a": 2,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "243",
+      "729",
+      "18",
+      "216"
+     ],
+     "a": 1,
+     "e": "p(a, n) calcule a puissance n : 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "120",
+      "15",
+      "720",
+      "24"
+     ],
+     "a": 0,
+     "e": "f calcule la factorielle : 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(849))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "21",
+      "48",
+      "9"
+     ],
+     "a": 1,
+     "e": "s additionne les chiffres de 849."
+    },
+    {
+     "q": "On cherche <b>65</b> par dichotomie dans [23, 41, 43, 57, 59, 60, 65, 82, 90] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 65 ?",
+     "c": [
+      "3",
+      "7",
+      "2",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 59, 65."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Qu’affiche ce programme ?",
+     "c": [
+      "120",
+      "5 040",
+      "21",
+      "720"
+     ],
+     "a": 3,
+     "e": "f calcule la factorielle : 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(7))</span>Qu’affiche ce programme ?",
+     "c": [
+      "13",
+      "21",
+      "7",
+      "8"
+     ],
+     "a": 0,
+     "e": "C’est la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, 13, 21… donc f(7) = 13."
+    },
+    {
+     "q": "On fusionne les listes triées [17, 18, 36, 43] et [4, 5, 12, 31]. Quel est le résultat ?",
+     "c": [
+      "[4, 5, 12, 17, 18, 31, 36, 43]",
+      "[43, 36, 31, 18, 17, 12, 5, 4]",
+      "[17, 18, 36, 43, 4, 5, 12, 31]",
+      "[4, 5, 12, 31, 17, 18, 36, 43]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On cherche <b>60</b> par dichotomie dans [11, 17, 28, 47, 55, 58, 60, 93, 97] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 60 ?",
+     "c": [
+      "7",
+      "9",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 55, 60."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 3))</span>Qu’affiche ce programme ?",
+     "c": [
+      "4",
+      "8",
+      "6",
+      "9"
+     ],
+     "a": 1,
+     "e": "p(a, n) calcule a puissance n : 2^3 = 8."
+    },
+    {
+     "q": "On cherche <b>48</b> par dichotomie dans [6, 11, 12, 42, 48, 53, 57, 65, 89] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 48 ?",
+     "c": [
+      "5",
+      "2",
+      "9",
+      "1"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 48."
+    },
+    {
+     "q": "On cherche <b>22</b> par dichotomie dans [6, 21, 22, 46, 58, 64, 66, 73, 83] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 22 ?",
+     "c": [
+      "2",
+      "9",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 58, 21, 22."
+    },
+    {
+     "q": "On fusionne les listes triées [9, 26, 33, 44] et [11, 19, 24, 45]. Quel est le résultat ?",
+     "c": [
+      "[9, 11, 19, 24, 26, 33, 44, 45]",
+      "[45, 44, 33, 26, 24, 19, 11, 9]",
+      "[9, 26, 33, 44, 11, 19, 24, 45]",
+      "[11, 19, 24, 45, 9, 26, 33, 44]"
+     ],
+     "a": 0,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On fusionne les listes triées [34, 35, 43, 45] et [11, 19, 25, 39]. Quel est le résultat ?",
+     "c": [
+      "[11, 19, 25, 39, 34, 35, 43, 45]",
+      "[34, 35, 43, 45, 11, 19, 25, 39]",
+      "[11, 19, 25, 34, 35, 39, 43, 45]",
+      "[45, 43, 39, 35, 34, 25, 19, 11]"
+     ],
+     "a": 2,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "On cherche <b>49</b> par dichotomie dans [7, 13, 21, 33, 37, 48, 49, 58, 66] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 49 ?",
+     "c": [
+      "2",
+      "9",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 37, 49."
+    },
+    {
+     "q": "On fusionne les listes triées [1, 22, 42, 44] et [8, 21, 23, 37]. Quel est le résultat ?",
+     "c": [
+      "[8, 21, 23, 37, 1, 22, 42, 44]",
+      "[44, 42, 37, 23, 22, 21, 8, 1]",
+      "[1, 22, 42, 44, 8, 21, 23, 37]",
+      "[1, 8, 21, 22, 23, 37, 42, 44]"
+     ],
+     "a": 3,
+     "e": "La fusion compare les têtes des deux listes et prend à chaque fois la plus petite."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 5))</span>Qu’affiche ce programme ?",
+     "c": [
+      "16",
+      "32",
+      "10",
+      "25"
+     ],
+     "a": 1,
+     "e": "p(a, n) calcule a puissance n : 2^5 = 32."
+    },
+    {
+     "q": "On cherche <b>23</b> par dichotomie dans [11, 23, 26, 44, 45, 47, 55, 60, 77] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 23 ?",
+     "c": [
+      "9",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 45, 23."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s6"
+}

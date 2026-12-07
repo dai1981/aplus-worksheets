@@ -1,0 +1,1157 @@
+{
+ "slug": "dichotomie-et-algorithmes-gloutons",
+ "title": "Recherche dichotomique et algorithmes gloutons",
+ "seo_title": "Dichotomie et glouton – informatique 5e secondaire : fiches et exercices corrigés",
+ "short_title": "Dichotomie et glouton",
+ "domain": "Algorithmique",
+ "standard_code": "Humanités générales · Informatique · Algorithmique",
+ "standard_url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur",
+ "standard_text": "Dérouler une recherche dichotomique dans un tableau trié et résoudre un problème par une méthode gloutonne, comme le rendu de monnaie (résumé ; contenus d’informatique du secondaire supérieur, dans le prolongement du référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 5e secondaire).",
+ "meta_desc": "Dichotomie et glouton en informatique (S5) : recherche dichotomique, coût logarithmique, algorithmes gloutons, rendu de monnaie, recherche d’extremum et de moyenne. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Diviser la zone par 2 à chaque étape",
+ "key_sub": "La dichotomie exige un tableau trié. Un glouton choisit à chaque étape le meilleur choix immédiat.",
+ "body_html": "<h2>Comment faire</h2><p>La <b>recherche dichotomique</b> compare la valeur cherchée à l’élément du milieu et garde la bonne moitié. Elle exige un tableau <b>trié</b>.</p><p>Son coût est <b>logarithmique</b> : un million d’éléments demandent environ 20 comparaisons.</p><p>Un <b>algorithme glouton</b> fait le choix localement le meilleur, comme rendre d’abord la plus grosse pièce.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Rendre 37 c avec 20, 10, 5, 2, 1.</p><p class='sn-ex-s'>20, reste 17.</p><p class='sn-ex-s'>10, reste 7.</p><p class='sn-ex-s'>5, puis 2.</p><p class='sn-ex-a'>Réponse : 4 pièces</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Utiliser la dichotomie sur un tableau non trié.</td><td>Il faut d’abord trier.</td></tr><tr><td>Croire que le glouton est toujours optimal.</td><td>Avec des pièces 1, 3 et 4, rendre 6 donne 4 + 1 + 1 au lieu de 3 + 3.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi la dichotomie est-elle si rapide ?",
+   "a": "Chaque comparaison élimine la moitié des candidats."
+  },
+  {
+   "q": "Où utilise-t-on des gloutons ?",
+   "a": "Rendu de monnaie, planning de salles, sac à dos approché."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Recherche dichotomique",
+   "items": [
+    {
+     "q": "On cherche <b>34</b> par dichotomie dans [1, 7, 32, 34, 37, 51, 82, 94, 98] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 34 ?",
+     "c": [
+      "5",
+      "9",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 37, 7, 32, 34."
+    },
+    {
+     "q": "On cherche <b>1</b> par dichotomie dans [1, 5, 26, 33, 37, 54, 70, 73, 81] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 1 ?",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "9"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 37, 5, 1."
+    },
+    {
+     "q": "On cherche <b>95</b> par dichotomie dans [14, 27, 33, 46, 49, 61, 71, 76, 95] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 95 ?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 49, 71, 76, 95."
+    },
+    {
+     "q": "Dans un tableau trié de <b>1 000 000</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "500 000",
+      "40",
+      "20",
+      "1 × 10⁶"
+     ],
+     "a": 2,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 20 comparaisons."
+    },
+    {
+     "q": "On cherche <b>71</b> par dichotomie dans [2, 9, 29, 41, 47, 71, 79, 84, 86] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 71 ?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 47, 79, 71."
+    },
+    {
+     "q": "On cherche <b>52</b> par dichotomie dans [22, 40, 44, 48, 49, 52, 58, 93, 95] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 52 ?",
+     "c": [
+      "4",
+      "3",
+      "9",
+      "6"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 49, 58, 52."
+    },
+    {
+     "q": "On cherche <b>78</b> par dichotomie dans [18, 24, 38, 53, 59, 60, 74, 78, 80] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 78 ?",
+     "c": [
+      "8",
+      "4",
+      "9",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 59, 74, 78."
+    },
+    {
+     "q": "Dans un tableau trié de <b>63</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "12",
+      "63",
+      "6",
+      "31"
+     ],
+     "a": 2,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 6 comparaisons."
+    },
+    {
+     "q": "Dans un tableau trié de <b>31</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "5",
+      "15",
+      "31",
+      "10"
+     ],
+     "a": 0,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 5 comparaisons."
+    },
+    {
+     "q": "On cherche <b>22</b> par dichotomie dans [15, 22, 25, 35, 41, 51, 60, 78, 81] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 22 ?",
+     "c": [
+      "9",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 41, 22."
+    },
+    {
+     "q": "On cherche <b>86</b> par dichotomie dans [3, 12, 59, 60, 81, 85, 86, 87, 91] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 86 ?",
+     "c": [
+      "2",
+      "3",
+      "7",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 81, 86."
+    },
+    {
+     "q": "On cherche <b>29</b> par dichotomie dans [2, 27, 29, 37, 73, 80, 84, 89, 98] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 29 ?",
+     "c": [
+      "2",
+      "9",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 73, 27, 29."
+    },
+    {
+     "q": "On cherche <b>23</b> par dichotomie dans [3, 21, 23, 37, 44, 47, 56, 71, 92] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 23 ?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 44, 21, 23."
+    },
+    {
+     "q": "On cherche <b>25</b> par dichotomie dans [2, 4, 8, 17, 25, 29, 49, 78, 80] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 25 ?",
+     "c": [
+      "5",
+      "9",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 25."
+    },
+    {
+     "q": "On cherche <b>10</b> par dichotomie dans [1, 5, 8, 10, 22, 42, 48, 57, 79] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 10 ?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valeurs comparées : 22, 5, 8, 10."
+    },
+    {
+     "q": "On cherche <b>79</b> par dichotomie dans [20, 34, 40, 55, 59, 69, 71, 79, 86] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 79 ?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 59, 71, 79."
+    },
+    {
+     "q": "On cherche <b>11</b> par dichotomie dans [4, 8, 11, 12, 17, 40, 50, 72, 80] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 11 ?",
+     "c": [
+      "3",
+      "2",
+      "9",
+      "4"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 17, 8, 11."
+    },
+    {
+     "q": "On cherche <b>56</b> par dichotomie dans [5, 12, 34, 36, 46, 54, 56, 77, 81] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 56 ?",
+     "c": [
+      "7",
+      "3",
+      "9",
+      "2"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 46, 56."
+    },
+    {
+     "q": "On cherche <b>76</b> par dichotomie dans [32, 41, 60, 71, 76, 77, 81, 83, 93] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 76 ?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 76."
+    },
+    {
+     "q": "On cherche <b>82</b> par dichotomie dans [1, 6, 7, 56, 65, 67, 72, 82, 85] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 82 ?",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "9"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 65, 72, 82."
+    }
+   ]
+  },
+  {
+   "title": "Rendu de monnaie",
+   "items": [
+    {
+     "q": "On rend <b>251 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "On prend toujours la plus grande pièce possible : 200 + 50 + 1."
+    },
+    {
+     "q": "On rend <b>57 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "20 c",
+      "100 c",
+      "200 c",
+      "50 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 57 : 50."
+    },
+    {
+     "q": "On rend <b>140 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "50 c",
+      "20 c",
+      "200 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 140 : 100."
+    },
+    {
+     "q": "On rend <b>139 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "50 c",
+      "200 c",
+      "20 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 139 : 100."
+    },
+    {
+     "q": "On rend <b>86 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "5",
+      "4",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "On prend toujours la plus grande pièce possible : 50 + 20 + 10 + 5 + 1."
+    },
+    {
+     "q": "On rend <b>166 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "On prend toujours la plus grande pièce possible : 100 + 50 + 10 + 5 + 1."
+    },
+    {
+     "q": "On rend <b>146 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "On prend toujours la plus grande pièce possible : 100 + 20 + 20 + 5 + 1."
+    },
+    {
+     "q": "On rend <b>98 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "20 c",
+      "100 c",
+      "200 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 98 : 50."
+    },
+    {
+     "q": "On rend <b>368 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "20 c",
+      "100 c",
+      "200 c",
+      "50 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 368 : 200."
+    },
+    {
+     "q": "On rend <b>85 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "50 c",
+      "200 c",
+      "20 c"
+     ],
+     "a": 1,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 85 : 50."
+    },
+    {
+     "q": "On rend <b>103 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "50 c",
+      "100 c",
+      "20 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 103 : 100."
+    },
+    {
+     "q": "On rend <b>193 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "200 c",
+      "20 c",
+      "100 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 193 : 100."
+    },
+    {
+     "q": "On rend <b>294 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "On prend toujours la plus grande pièce possible : 200 + 50 + 20 + 20 + 2 + 2."
+    },
+    {
+     "q": "On rend <b>170 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "50 c",
+      "100 c",
+      "20 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 170 : 100."
+    },
+    {
+     "q": "On rend <b>249 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "50 c",
+      "200 c",
+      "20 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 249 : 200."
+    },
+    {
+     "q": "On rend <b>118 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "On prend toujours la plus grande pièce possible : 100 + 10 + 5 + 2 + 1."
+    },
+    {
+     "q": "On rend <b>349 centimes</b> avec l’algorithme glouton et les pièces de 200, 100, 50, 20, 10, 5, 2 et 1 centimes. Combien de pièces rend-on ?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "On prend toujours la plus grande pièce possible : 200 + 100 + 20 + 20 + 5 + 2 + 2."
+    },
+    {
+     "q": "On rend <b>178 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "100 c",
+      "20 c",
+      "50 c"
+     ],
+     "a": 1,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 178 : 100."
+    },
+    {
+     "q": "On rend <b>349 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "20 c",
+      "50 c",
+      "200 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 349 : 200."
+    },
+    {
+     "q": "On rend <b>379 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "20 c",
+      "100 c",
+      "200 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 379 : 200."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulaire",
+   "items": [
+    {
+     "q": "Que désigne : tri par insertion ?",
+     "c": [
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coupe en deux une zone triée à chaque étape",
+      "le temps est multiplié par 2 quand la taille double"
+     ],
+     "a": 0,
+     "e": "Tri par insertion : insère chaque élément à sa place dans la partie déjà triée."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine",
+      "tri par insertion – le temps est multiplié par 4 quand la taille double",
+      "invariant de boucle – une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 2,
+     "e": "La bonne association est : tri par insertion – insère chaque élément à sa place dans la partie déjà triée."
+    },
+    {
+     "q": "Que désigne : k plus proches voisins ?",
+     "c": [
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 2,
+     "e": "K plus proches voisins : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches."
+    },
+    {
+     "q": "Que désigne : coût logarithmique ?",
+     "c": [
+      "le temps augmente d’une étape quand la taille double",
+      "une quantité entière qui décroît et prouve que la boucle se termine",
+      "coupe en deux une zone triée à chaque étape",
+      "le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 0,
+     "e": "Coût logarithmique : le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "tri par sélection – le temps est multiplié par 4 quand la taille double",
+      "tri par insertion – une propriété vraie avant et après chaque tour de boucle",
+      "recherche dichotomique – une propriété vraie avant et après chaque tour de boucle",
+      "coût quadratique – le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 3,
+     "e": "Coût quadratique : le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Que désigne : invariant de boucle ?",
+     "c": [
+      "une propriété vraie avant et après chaque tour de boucle",
+      "le temps est multiplié par 2 quand la taille double",
+      "le temps augmente d’une étape quand la taille double",
+      "le temps est multiplié par 4 quand la taille double"
+     ],
+     "a": 0,
+     "e": "Invariant de boucle : une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Que désigne : algorithme glouton ?",
+     "c": [
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "le temps est multiplié par 2 quand la taille double",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment"
+     ],
+     "a": 3,
+     "e": "Algorithme glouton : fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Que désigne : tri par sélection ?",
+     "c": [
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coupe en deux une zone triée à chaque étape",
+      "une propriété vraie avant et après chaque tour de boucle"
+     ],
+     "a": 1,
+     "e": "Tri par sélection : cherche le minimum de la partie non triée et l’échange avec son premier élément."
+    },
+    {
+     "q": "Que désigne : coût quadratique ?",
+     "c": [
+      "le temps est multiplié par 2 quand la taille double",
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "le temps est multiplié par 4 quand la taille double",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément"
+     ],
+     "a": 2,
+     "e": "Coût quadratique : le temps est multiplié par 4 quand la taille double."
+    },
+    {
+     "q": "Que désigne : variant de boucle ?",
+     "c": [
+      "fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "une quantité entière qui décroît et prouve que la boucle se termine",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément"
+     ],
+     "a": 1,
+     "e": "Variant de boucle : une quantité entière qui décroît et prouve que la boucle se termine."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : cherche le minimum de la partie non triée et l’échange avec son premier élément ?",
+     "c": [
+      "coût linéaire",
+      "coût quadratique",
+      "tri par insertion",
+      "tri par sélection"
+     ],
+     "a": 3,
+     "e": "Tri par sélection : cherche le minimum de la partie non triée et l’échange avec son premier élément."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape",
+      "k plus proches voisins – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "coût logarithmique – coupe en deux une zone triée à chaque étape",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double"
+     ],
+     "a": 2,
+     "e": "La bonne association est : coût logarithmique – le temps augmente d’une étape quand la taille double."
+    },
+    {
+     "q": "Quelle association est fausse ?",
+     "c": [
+      "invariant de boucle – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches",
+      "variant de boucle – une quantité entière qui décroît et prouve que la boucle se termine",
+      "recherche dichotomique – coupe en deux une zone triée à chaque étape",
+      "tri par sélection – cherche le minimum de la partie non triée et l’échange avec son premier élément"
+     ],
+     "a": 0,
+     "e": "La bonne association est : invariant de boucle – une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : une propriété vraie avant et après chaque tour de boucle ?",
+     "c": [
+      "invariant de boucle",
+      "tri par sélection",
+      "coût linéaire",
+      "recherche dichotomique"
+     ],
+     "a": 0,
+     "e": "Invariant de boucle : une propriété vraie avant et après chaque tour de boucle."
+    },
+    {
+     "q": "Que désigne : coût linéaire ?",
+     "c": [
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coupe en deux une zone triée à chaque étape",
+      "insère chaque élément à sa place dans la partie déjà triée",
+      "le temps est multiplié par 2 quand la taille double"
+     ],
+     "a": 3,
+     "e": "Coût linéaire : le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Que désigne : recherche dichotomique ?",
+     "c": [
+      "le temps est multiplié par 2 quand la taille double",
+      "cherche le minimum de la partie non triée et l’échange avec son premier élément",
+      "coupe en deux une zone triée à chaque étape",
+      "le temps augmente d’une étape quand la taille double"
+     ],
+     "a": 2,
+     "e": "Recherche dichotomique : coupe en deux une zone triée à chaque étape."
+    },
+    {
+     "q": "Quelle association est correcte ?",
+     "c": [
+      "variant de boucle – le temps est multiplié par 4 quand la taille double",
+      "coût linéaire – le temps est multiplié par 2 quand la taille double",
+      "coût logarithmique – fait à chaque étape le choix qui semble le meilleur sur le moment",
+      "coût quadratique – prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches"
+     ],
+     "a": 1,
+     "e": "Coût linéaire : le temps est multiplié par 2 quand la taille double."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : fait à chaque étape le choix qui semble le meilleur sur le moment ?",
+     "c": [
+      "coût logarithmique",
+      "algorithme glouton",
+      "k plus proches voisins",
+      "coût linéaire"
+     ],
+     "a": 1,
+     "e": "Algorithme glouton : fait à chaque étape le choix qui semble le meilleur sur le moment."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches ?",
+     "c": [
+      "invariant de boucle",
+      "variant de boucle",
+      "recherche dichotomique",
+      "k plus proches voisins"
+     ],
+     "a": 3,
+     "e": "K plus proches voisins : prédit la classe d’un point d’après la classe majoritaire de ses voisins les plus proches."
+    },
+    {
+     "q": "Quel terme correspond à cette définition : insère chaque élément à sa place dans la partie déjà triée ?",
+     "c": [
+      "recherche dichotomique",
+      "tri par insertion",
+      "invariant de boucle",
+      "coût quadratique"
+     ],
+     "a": 1,
+     "e": "Tri par insertion : insère chaque élément à sa place dans la partie déjà triée."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 3,
+     "e": "La phrase « Un invariant prouve que la boucle se termine » est fausse. Il prouve la correction ; c’est le variant qui prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est vraie ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 0,
+     "e": "La recherche dichotomique exige un tableau trié."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique."
+     ],
+     "a": 1,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est fausse ?",
+     "c": [
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "La dichotomie fonctionne sur un tableau non trié."
+     ],
+     "a": 3,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "La recherche dichotomique exige un tableau trié."
+     ],
+     "a": 2,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La dichotomie fonctionne sur un tableau non trié."
+     ],
+     "a": 2,
+     "e": "Pour les k plus proches voisins, on choisit souvent k impair."
+    },
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est juste ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 2,
+     "e": "Le tri par insertion a un coût quadratique dans le pire des cas."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est vraie ?",
+     "c": [
+      "La recherche d’un maximum dans un tableau a un coût linéaire.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 0,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Le tri par sélection a un coût logarithmique.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 0,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un variant de boucle prouve la terminaison.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas."
+     ],
+     "a": 1,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est juste ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "Un invariant prouve que la boucle se termine.",
+      "Le tri par sélection a un coût logarithmique.",
+      "La dichotomie fonctionne sur un tableau non trié."
+     ],
+     "a": 0,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un variant de boucle prouve la terminaison."
+     ],
+     "a": 2,
+     "e": "La phrase « Le tri par sélection a un coût logarithmique » est fausse. Il a un coût quadratique."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est fausse ?",
+     "c": [
+      "La recherche dichotomique exige un tableau trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Pour les k plus proches voisins, on choisit souvent k impair."
+     ],
+     "a": 1,
+     "e": "La phrase « Un algorithme glouton donne toujours la solution optimale » est fausse. Pas toujours : cela dépend du problème."
+    },
+    {
+     "q": "Quelle phrase sur ce thème est juste ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution.",
+      "Le tri par sélection a un coût logarithmique.",
+      "Un invariant prouve que la boucle se termine."
+     ],
+     "a": 1,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle affirmation sur la dichotomie et les gloutons est vraie ?",
+     "c": [
+      "Un variant de boucle prouve la terminaison.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale."
+     ],
+     "a": 0,
+     "e": "Un variant de boucle prouve la terminaison."
+    },
+    {
+     "q": "Quelle affirmation sur ce thème est vraie ?",
+     "c": [
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 3,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est fausse ?",
+     "c": [
+      "Pour les k plus proches voisins, on choisit souvent k impair.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "Le tri par insertion a un coût quadratique dans le pire des cas.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 1,
+     "e": "La phrase « La dichotomie fonctionne sur un tableau non trié » est fausse. Le tableau doit être trié."
+    },
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est juste ?",
+     "c": [
+      "Le tri par sélection a un coût logarithmique.",
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "Un algorithme glouton ne donne pas toujours la meilleure solution."
+     ],
+     "a": 3,
+     "e": "Un algorithme glouton ne donne pas toujours la meilleure solution."
+    },
+    {
+     "q": "Quelle phrase sur la dichotomie et les gloutons est juste ?",
+     "c": [
+      "Un invariant prouve que la boucle se termine.",
+      "Un algorithme glouton donne toujours la solution optimale.",
+      "La dichotomie fonctionne sur un tableau non trié.",
+      "La recherche d’un maximum dans un tableau a un coût linéaire."
+     ],
+     "a": 3,
+     "e": "La recherche d’un maximum dans un tableau a un coût linéaire."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "<span class='code'>t = [43, 44, 49, 13, 3, 31]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "3",
+      "43",
+      "49",
+      "31"
+     ],
+     "a": 2,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "On rend <b>194 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "20 c",
+      "50 c",
+      "200 c"
+     ],
+     "a": 0,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 194 : 100."
+    },
+    {
+     "q": "On rend <b>222 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "200 c",
+      "20 c",
+      "100 c"
+     ],
+     "a": 1,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 222 : 200."
+    },
+    {
+     "q": "On cherche <b>60</b> par dichotomie dans [23, 25, 26, 43, 56, 60, 63, 68, 70] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 60 ?",
+     "c": [
+      "3",
+      "6",
+      "9",
+      "4"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 56, 63, 60."
+    },
+    {
+     "q": "<span class='code'>t = [2, 6, 3, 40, 36, 27, 22]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "28",
+      "24",
+      "29"
+     ],
+     "a": 2,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "On cherche <b>23</b> par dichotomie dans [23, 28, 52, 64, 65, 75, 77, 83, 97] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 23 ?",
+     "c": [
+      "9",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 65, 28, 23."
+    },
+    {
+     "q": "Dans un tableau trié de <b>100</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "7",
+      "50",
+      "14",
+      "100"
+     ],
+     "a": 0,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 7 comparaisons."
+    },
+    {
+     "q": "<span class='code'>t = [[0] * 3 for i in range(2)]<br>t[1][2] = 5<br>print(len(t), len(t[0]))</span>Qu’affiche ce programme ?",
+     "c": [
+      "3 2",
+      "3 3",
+      "2 3",
+      "2 2"
+     ],
+     "a": 2,
+     "e": "Il y a 2 lignes de 3 éléments."
+    },
+    {
+     "q": "On rend <b>353 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "100 c",
+      "20 c",
+      "50 c",
+      "200 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 353 : 200."
+    },
+    {
+     "q": "Dans un tableau trié de <b>1 000</b> éléments, combien de comparaisons faut-il au maximum pour une recherche dichotomique ?",
+     "c": [
+      "500",
+      "1 000",
+      "10",
+      "20"
+     ],
+     "a": 2,
+     "e": "À chaque étape on divise la zone par 2 : environ log₂(n) + 1 = 10 comparaisons."
+    },
+    {
+     "q": "On rend <b>89 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "20 c",
+      "100 c",
+      "200 c",
+      "50 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 89 : 50."
+    },
+    {
+     "q": "<span class='code'>t = [11, 18, 2, 28, 26, 32]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "2",
+      "32",
+      "11",
+      "117"
+     ],
+     "a": 1,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "<span class='code'>t = [41, 13, 20, 44, 49, 3]<br>print(t[-1] + t[0])</span>Qu’affiche ce programme ?",
+     "c": [
+      "41",
+      "44",
+      "90",
+      "16"
+     ],
+     "a": 1,
+     "e": "t[-1] est le dernier élément et t[0] le premier."
+    },
+    {
+     "q": "On rend <b>185 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "20 c",
+      "200 c",
+      "100 c"
+     ],
+     "a": 3,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 185 : 100."
+    },
+    {
+     "q": "On rend <b>94 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "200 c",
+      "100 c",
+      "50 c",
+      "20 c"
+     ],
+     "a": 2,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 94 : 50."
+    },
+    {
+     "q": "On rend <b>111 centimes</b> avec l’algorithme glouton (pièces de 200, 100, 50, 20, 10, 5, 2 et 1). Quelle est la première pièce rendue ?",
+     "c": [
+      "50 c",
+      "100 c",
+      "20 c",
+      "200 c"
+     ],
+     "a": 1,
+     "e": "Le glouton choisit d’abord la plus grande pièce inférieure ou égale à 111 : 100."
+    },
+    {
+     "q": "On cherche <b>24</b> par dichotomie dans [15, 24, 46, 51, 58, 69, 75, 77, 93] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 24 ?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valeurs comparées : 58, 24."
+    },
+    {
+     "q": "<span class='code'>t = [24, 20, 2, 48, 8]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Qu’affiche ce programme ?",
+     "c": [
+      "48",
+      "2",
+      "24",
+      "8"
+     ],
+     "a": 0,
+     "e": "C’est l’algorithme du maximum : m garde la plus grande valeur rencontrée."
+    },
+    {
+     "q": "On cherche <b>33</b> par dichotomie dans [33, 43, 67, 70, 72, 84, 93, 97, 98] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 33 ?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Valeurs comparées : 72, 43, 33."
+    },
+    {
+     "q": "On cherche <b>22</b> par dichotomie dans [15, 22, 24, 45, 51, 55, 66, 86, 87] (milieu = (g + d) // 2). Combien de valeurs sont comparées à 22 ?",
+     "c": [
+      "1",
+      "9",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Valeurs comparées : 51, 22."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 12,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "s5"
+}

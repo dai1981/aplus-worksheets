@@ -1512,7 +1512,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
-    if ($subject === 'informatica' && $country === 'nl') return topic_defs_informatica_nl();
+    if ($subject === 'informatica' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_informatica_nl();
     if ($subject === 'informatyka' && $country === 'pl') return topic_defs_informatyka_pl();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
