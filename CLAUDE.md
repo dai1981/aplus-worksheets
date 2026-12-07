@@ -2855,7 +2855,7 @@ TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単�
 生成：`python3 tools/uk_cs.py year-N [slug|番号]`（seed は 160000 + 1000 × 学年 + sort、単元は uk_cs_ks1・ks2・ks3・gcse・alevel の UNITS(grade)）。学年を足したら `python3 tools/cs_catalog.py` → build_app_ids.py → check.py。
 standard_code は「GCSE 1.2 Memory and storage」「A level 1.4 Boolean algebra」形式、standard_url は GOV.UK の computing programmes of study・GCSE subject content・GCE AS and A level subject content。トピックは topics.php の topic_defs_computing()。
 セットの配分は問題関数ごとの問題数（重複なし）を数えてから書く（scratchpad の gpool.py：`python3 gpool.py uk_cs_gcse year-10`）。TF は 1 つの topic で（真＋偽）× 2 問まで、足りないときは topic を変えて 2 つに分ける
-UK / Computing は Year 1〜13（KS1・KS2・KS3・GCSE・A level、112 単元）まで完了。次は US（K–8 は CSTA、高校は Intro・AP CSP・AP CSA）
+UK / Computing は Year 1〜13（KS1・KS2・KS3・GCSE・A level、111 単元）まで完了。次は US（K–8 は CSTA、高校は Intro・AP CSP・AP CSA）
 
 ## 英語（外国語としての英語、subject `english`）
 
