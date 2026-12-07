@@ -1,0 +1,1157 @@
+{
+ "slug": "grafer",
+ "title": "Grafer och vägar",
+ "seo_title": "Grafer – programmering årskurs 8: arbetsblad med facit",
+ "short_title": "Grafer",
+ "domain": "Algoritmer och programmering",
+ "standard_code": "Lgr22 åk 7–9 · Matematik och teknik · Algoritmer och programmering",
+ "standard_url": "https://www.skolverket.se/undervisning/grundskolan/laroplan-och-kursplaner-for-grundskolan/kursplaner-i-grundskolan/matematik",
+ "standard_text": "Eleverna modellerar nätverk och vägar med grafer och bestämmer grader, vägar och sökordning. (sammanfattning av det centrala innehållet i kursplanerna i matematik och teknik, Lgr22, årskurs 7–9)",
+ "meta_desc": "Öva på grafer i programmering, årskurs 8: noder och kanter, grad, vägar, riktade och viktade grafer, den kortaste vägen och bredden-först-sökning. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Noder förbundna med kanter",
+ "key_sub": "Med en graf modellerar du vägar, vänskapsrelationer och nätverk.",
+ "body_html": "<h2>Så tänker du</h2><p>En <b>graf</b> består av <b>noder</b> och <b>kanter</b>. En nods <b>grad</b> är antalet kanter vid noden.</p><p>En <b>väg</b> är en färdväg längs kanter. I en <b>viktad graf</b> har varje kant ett värde, till exempel ett avstånd.</p><p><b>Bredden-först-sökning (BFS)</b> besöker först alla grannar till startnoden och sedan grannarnas grannar.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>En graf har kanterna A–B, A–C, B–C och C–D. Vilken grad har C?</p><p class='sn-ex-s'>C är förbunden med A, B och D.</p><p class='sn-ex-a'>Svar: 3</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Att räkna en kant två gånger vid samma nod.</td><td>En kant räknas en gång vid var och en av sina två ändar.</td></tr><tr><td>Att blanda ihop grad med avstånd.</td><td>Graden är antalet kanter vid en nod.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Var används grafer?",
+   "a": "I navigeringsappar, i sociala nätverk och när man planerar bussars och tågs linjer."
+  },
+  {
+   "q": "Varför är summan av graderna alltid jämn?",
+   "a": "Varje kant räknas två gånger, en gång i varje ände."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vad betyder ”väg”?",
+     "c": [
+      "att söka igenom en graf lager för lager med en kö",
+      "en följd av noder som förbinds av kanter",
+      "en nod som är direkt förbunden med en kant",
+      "en graf med kanter som har en riktning, som enkelriktade gator"
+     ],
+     "a": 1,
+     "e": "”väg”: en följd av noder som förbinds av kanter."
+    },
+    {
+     "q": "Vad betyder ”kant”?",
+     "c": [
+      "antalet kanter som går ut från en nod",
+      "en linje som förbinder två noder",
+      "en graf där det finns en väg mellan varje par av noder",
+      "en punkt i en graf"
+     ],
+     "a": 1,
+     "e": "”kant”: en linje som förbinder två noder."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en graf där varje kant har ett värde, till exempel ett avstånd?",
+     "c": [
+      "cykel",
+      "viktad graf",
+      "graf",
+      "grad"
+     ],
+     "a": 1,
+     "e": "”viktad graf”: en graf där varje kant har ett värde, till exempel ett avstånd."
+    },
+    {
+     "q": "Vad betyder ”riktad graf”?",
+     "c": [
+      "antalet kanter som går ut från en nod",
+      "en väg som börjar och slutar i samma nod",
+      "en mängd noder som är förbundna med kanter",
+      "en graf med kanter som har en riktning, som enkelriktade gator"
+     ],
+     "a": 3,
+     "e": "”riktad graf”: en graf med kanter som har en riktning, som enkelriktade gator."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en punkt i en graf?",
+     "c": [
+      "cykel",
+      "sammanhängande graf",
+      "väg",
+      "nod"
+     ],
+     "a": 3,
+     "e": "”nod”: en punkt i en graf."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en nod som är direkt förbunden med en kant?",
+     "c": [
+      "cykel",
+      "granne",
+      "graf",
+      "nod"
+     ],
+     "a": 1,
+     "e": "”granne”: en nod som är direkt förbunden med en kant."
+    },
+    {
+     "q": "Vad betyder ”viktad graf”?",
+     "c": [
+      "en graf där varje kant har ett värde, till exempel ett avstånd",
+      "en linje som förbinder två noder",
+      "en graf där det finns en väg mellan varje par av noder",
+      "en mängd noder som är förbundna med kanter"
+     ],
+     "a": 0,
+     "e": "”viktad graf”: en graf där varje kant har ett värde, till exempel ett avstånd."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en följd av noder som förbinds av kanter?",
+     "c": [
+      "väg",
+      "granne",
+      "viktad graf",
+      "sammanhängande graf"
+     ],
+     "a": 0,
+     "e": "”väg”: en följd av noder som förbinds av kanter."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "sammanhängande graf – en graf där det finns en väg mellan varje par av noder",
+      "cykel – en väg som börjar och slutar i samma nod",
+      "riktad graf – en graf med kanter som har en riktning, som enkelriktade gator",
+      "viktad graf – en linje som förbinder två noder"
+     ],
+     "a": 3,
+     "e": "Rätt par är: viktad graf – en graf där varje kant har ett värde, till exempel ett avstånd."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "kant – antalet kanter som går ut från en nod",
+      "BFS – en graf med kanter som har en riktning, som enkelriktade gator",
+      "nod – att söka igenom en graf lager för lager med en kö",
+      "väg – en följd av noder som förbinds av kanter"
+     ],
+     "a": 3,
+     "e": "”väg”: en följd av noder som förbinds av kanter."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "grad – en mängd noder som är förbundna med kanter",
+      "viktad graf – en graf där varje kant har ett värde, till exempel ett avstånd",
+      "cykel – en väg som börjar och slutar i samma nod",
+      "nod – en punkt i en graf"
+     ],
+     "a": 0,
+     "e": "Rätt par är: grad – antalet kanter som går ut från en nod."
+    },
+    {
+     "q": "Vad betyder ”graf”?",
+     "c": [
+      "en mängd noder som är förbundna med kanter",
+      "en graf där det finns en väg mellan varje par av noder",
+      "en nod som är direkt förbunden med en kant",
+      "att söka igenom en graf lager för lager med en kö"
+     ],
+     "a": 0,
+     "e": "”graf”: en mängd noder som är förbundna med kanter."
+    },
+    {
+     "q": "Vad betyder ”BFS”?",
+     "c": [
+      "en graf med kanter som har en riktning, som enkelriktade gator",
+      "antalet kanter som går ut från en nod",
+      "att söka igenom en graf lager för lager med en kö",
+      "en linje som förbinder två noder"
+     ],
+     "a": 2,
+     "e": "”BFS”: att söka igenom en graf lager för lager med en kö."
+    },
+    {
+     "q": "Vad betyder ”granne”?",
+     "c": [
+      "antalet kanter som går ut från en nod",
+      "en mängd noder som är förbundna med kanter",
+      "en nod som är direkt förbunden med en kant",
+      "en graf där det finns en väg mellan varje par av noder"
+     ],
+     "a": 2,
+     "e": "”granne”: en nod som är direkt förbunden med en kant."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "BFS – att söka igenom en graf lager för lager med en kö",
+      "graf – en väg som börjar och slutar i samma nod",
+      "viktad graf – en graf där varje kant har ett värde, till exempel ett avstånd",
+      "sammanhängande graf – en graf där det finns en väg mellan varje par av noder"
+     ],
+     "a": 1,
+     "e": "Rätt par är: graf – en mängd noder som är förbundna med kanter."
+    },
+    {
+     "q": "Vad betyder ”grad”?",
+     "c": [
+      "en graf där varje kant har ett värde, till exempel ett avstånd",
+      "en följd av noder som förbinds av kanter",
+      "antalet kanter som går ut från en nod",
+      "en väg som börjar och slutar i samma nod"
+     ],
+     "a": 2,
+     "e": "”grad”: antalet kanter som går ut från en nod."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: att söka igenom en graf lager för lager med en kö?",
+     "c": [
+      "sammanhängande graf",
+      "graf",
+      "BFS",
+      "nod"
+     ],
+     "a": 2,
+     "e": "”BFS”: att söka igenom en graf lager för lager med en kö."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: antalet kanter som går ut från en nod?",
+     "c": [
+      "grad",
+      "BFS",
+      "granne",
+      "kant"
+     ],
+     "a": 0,
+     "e": "”grad”: antalet kanter som går ut från en nod."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en graf med kanter som har en riktning, som enkelriktade gator?",
+     "c": [
+      "grad",
+      "sammanhängande graf",
+      "granne",
+      "riktad graf"
+     ],
+     "a": 3,
+     "e": "”riktad graf”: en graf med kanter som har en riktning, som enkelriktade gator."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en graf där det finns en väg mellan varje par av noder?",
+     "c": [
+      "graf",
+      "granne",
+      "sammanhängande graf",
+      "väg"
+     ],
+     "a": 2,
+     "e": "”sammanhängande graf”: en graf där det finns en väg mellan varje par av noder."
+    }
+   ]
+  },
+  {
+   "title": "Grader och kanter",
+   "items": [
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–D, C–E, D–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "11",
+      "5",
+      "10"
+     ],
+     "a": 3,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 5 = 10."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, A–F, B–C, C–D, C–F, D–E. Hur många kanter har grafen?",
+     "c": [
+      "6",
+      "14",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "Räkna paren i listan: 7."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–F, B–C, B–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "14",
+      "15",
+      "7"
+     ],
+     "a": 1,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 7 = 14."
+    },
+    {
+     "q": "En graf har kanterna A–B, B–C, B–D, C–E, D–F, E–F. Hur många kanter har den kortaste vägen från A till <b>D</b>?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Börja i A och gå lager för lager via grannarna: D nås efter 2 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, B–E, C–D. Vad blir summan av alla noders grad?",
+     "c": [
+      "5",
+      "11",
+      "6",
+      "10"
+     ],
+     "a": 3,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 5 = 10."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, B–E, B–F, C–E. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–D, C–E. Hur många kanter har grafen?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "12"
+     ],
+     "a": 0,
+     "e": "Räkna paren i listan: 6."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–F, B–C, C–D, C–E, D–F, E–F. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "B är förbunden med A, C."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, B–D, B–F, D–E. Hur många kanter har den kortaste vägen från A till <b>F</b>?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Börja i A och gå lager för lager via grannarna: F nås efter 2 kanter."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, B–D, B–E, B–F. Hur många kanter har den kortaste vägen från A till <b>F</b>?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Börja i A och gå lager för lager via grannarna: F nås efter 2 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, A–F, B–C, B–D, B–E, E–F. Vilken grad har noden <b>D</b>?",
+     "c": [
+      "1",
+      "4",
+      "7",
+      "2"
+     ],
+     "a": 0,
+     "e": "D är förbunden med B."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, A–E. Hur många kanter har den kortaste vägen från A till <b>D</b>?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Börja i A och gå lager för lager via grannarna: D nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, B–C, B–F, C–E, D–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "17",
+      "8",
+      "16",
+      "6"
+     ],
+     "a": 2,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 8 = 16."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, A–F, B–E, D–E. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–C, B–D, B–E, C–D, C–E. Hur många kanter har grafen?",
+     "c": [
+      "14",
+      "7",
+      "8",
+      "5"
+     ],
+     "a": 1,
+     "e": "Räkna paren i listan: 7."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–F, C–D, C–E, D–E. Hur många kanter har grafen?",
+     "c": [
+      "7",
+      "8",
+      "14",
+      "6"
+     ],
+     "a": 0,
+     "e": "Räkna paren i listan: 7."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, A–F, B–C, B–D, D–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "7",
+      "13",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–F, B–C, C–D, C–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "14",
+      "15",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 7 = 14."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, D–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "13",
+      "6",
+      "7",
+      "12"
+     ],
+     "a": 3,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, A–F, C–E. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A B C D E F",
+      "A F E D C B",
+      "A B C D F E",
+      "A B C E D F"
+     ],
+     "a": 2,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    }
+   ]
+  },
+  {
+   "title": "Vägar och sökning",
+   "items": [
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–E, C–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "B är förbunden med A."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–D, A–F, B–C, B–E, B–F. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, C–D, D–E. Vilken grad har noden <b>A</b>?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "A är förbunden med B, D, E."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–D, C–D, D–E, D–F. Vilken grad har noden <b>C</b>?",
+     "c": [
+      "6",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "C är förbunden med B, D."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–F, B–C, B–F, D–E. Vilken grad har noden <b>E</b>?",
+     "c": [
+      "7",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "E är förbunden med D."
+    },
+    {
+     "q": "En graf har kanterna A–B, B–C, B–E, C–D, C–F. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A B C D E F",
+      "A F E D C B",
+      "A B C D F E",
+      "A B C E D F"
+     ],
+     "a": 3,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, C–D, C–E, C–F, D–F. Hur många kanter har den kortaste vägen från A till <b>F</b>?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: F nås efter 2 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, A–F, B–C, B–D, D–E. Vilken grad har noden <b>E</b>?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "E är förbunden med A, D."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–E, B–D, B–E. Vilken grad har noden <b>D</b>?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "D är förbunden med B."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, C–D, C–E, D–E. Hur många kanter har grafen?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "10"
+     ],
+     "a": 2,
+     "e": "Räkna paren i listan: 5."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, B–D, C–F, D–E, E–F. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "5",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, B–C, B–D, B–F, D–E. Hur många kanter har den kortaste vägen från A till <b>D</b>?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Börja i A och gå lager för lager via grannarna: D nås efter 2 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–D, B–E, C–E, D–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "B är förbunden med A, D, E."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–E, C–D, C–E, D–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "15",
+      "7",
+      "14",
+      "6"
+     ],
+     "a": 2,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 7 = 14."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–D, C–D, C–E. Vilken grad har noden <b>A</b>?",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "A är förbunden med B."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–D, B–C, B–D, C–E, D–E. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A E D C B",
+      "A B D C E",
+      "A B C E D",
+      "A B C D E"
+     ],
+     "a": 1,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, C–D, C–E. Hur många kanter har grafen?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "8"
+     ],
+     "a": 1,
+     "e": "Räkna paren i listan: 4."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–C, B–D, B–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "11",
+      "10",
+      "5"
+     ],
+     "a": 2,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 5 = 10."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–D, D–E. Vilken grad har noden <b>D</b>?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "D är förbunden med B, E."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, C–D, C–F, D–E, D–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "12",
+      "13",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilken mening om noder och kanter stämmer?",
+     "c": [
+      "En nods grad är avståndet till nod A.",
+      "På en karta kan städer vara noder och vägar kanter.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en viktad graf har alla kanter värdet 1."
+     ],
+     "a": 1,
+     "e": "På en karta kan städer vara noder och vägar kanter."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är sant?",
+     "c": [
+      "En nods grad är avståndet till nod A.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En kant förbinder tre noder."
+     ],
+     "a": 1,
+     "e": "Vänskapsrelationer i sociala medier kan visas som en graf."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En nods grad är avståndet till nod A.",
+      "I en viktad graf har alla kanter värdet 1.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A."
+     ],
+     "a": 3,
+     "e": "I en riktad graf går en kant från A till B inte automatiskt från B till A."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är sant?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en viktad graf har alla kanter värdet 1.",
+      "Summan av alla grader är två gånger antalet kanter.",
+      "En nods grad är avståndet till nod A."
+     ],
+     "a": 2,
+     "e": "Summan av alla grader är två gånger antalet kanter."
+    },
+    {
+     "q": "Vilken mening om noder och kanter stämmer?",
+     "c": [
+      "En kant förbinder tre noder.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en viktad graf har alla kanter värdet 1."
+     ],
+     "a": 1,
+     "e": "Vänskapsrelationer i sociala medier kan visas som en graf."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Med en graf kan du rita en stads bussnät.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En kant förbinder tre noder.",
+      "I en viktad graf har alla kanter värdet 1."
+     ],
+     "a": 0,
+     "e": "Med en graf kan du rita en stads bussnät."
+    },
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en viktad graf har alla kanter värdet 1.",
+      "En kant förbinder tre noder.",
+      "Summan av alla grader är två gånger antalet kanter."
+     ],
+     "a": 3,
+     "e": "Summan av alla grader är två gånger antalet kanter."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är sant?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En kant förbinder tre noder.",
+      "På en karta kan städer vara noder och vägar kanter.",
+      "En nods grad är avståndet till nod A."
+     ],
+     "a": 2,
+     "e": "På en karta kan städer vara noder och vägar kanter."
+    },
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "Med en graf kan du rita en stads bussnät.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En kant förbinder tre noder.",
+      "En nods grad är avståndet till nod A."
+     ],
+     "a": 0,
+     "e": "Med en graf kan du rita en stads bussnät."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Summan av alla grader är två gånger antalet kanter.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En kant förbinder tre noder.",
+      "En nods grad är avståndet till nod A."
+     ],
+     "a": 0,
+     "e": "Summan av alla grader är två gånger antalet kanter."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "Summan av alla grader är två gånger antalet kanter.",
+      "På en karta kan städer vara noder och vägar kanter.",
+      "I en viktad graf har alla kanter värdet 1.",
+      "En navigeringsapp använder en viktad graf för att hitta den kortaste vägen."
+     ],
+     "a": 2,
+     "e": "Meningen ”I en viktad graf har alla kanter värdet 1” är falsk. Varje kant kan ha ett eget värde."
+    },
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "En kant förbinder tre noder.",
+      "I en viktad graf har alla kanter värdet 1.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder."
+     ],
+     "a": 2,
+     "e": "I en riktad graf går en kant från A till B inte automatiskt från B till A."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "Med en graf kan du rita en stads bussnät.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "Summan av alla grader är två gånger antalet kanter.",
+      "En kant förbinder tre noder."
+     ],
+     "a": 3,
+     "e": "Meningen ”En kant förbinder tre noder” är falsk. En kant förbinder två noder."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är falskt?",
+     "c": [
+      "En navigeringsapp använder en viktad graf för att hitta den kortaste vägen.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "På en karta kan städer vara noder och vägar kanter.",
+      "En nods grad är avståndet till nod A."
+     ],
+     "a": 3,
+     "e": "Meningen ”En nods grad är avståndet till nod A” är falsk. Graden är antalet kanter vid noden."
+    },
+    {
+     "q": "Vilken mening om noder och kanter stämmer inte?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "Summan av alla grader är två gånger antalet kanter.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf."
+     ],
+     "a": 0,
+     "e": "Meningen ”I en graf måste varje nod vara direkt förbunden med alla andra noder” är falsk. Alla noder behöver inte vara direkt förbundna."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är sant?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "En nods grad är avståndet till nod A.",
+      "En navigeringsapp använder en viktad graf för att hitta den kortaste vägen.",
+      "I en viktad graf har alla kanter värdet 1."
+     ],
+     "a": 2,
+     "e": "En navigeringsapp använder en viktad graf för att hitta den kortaste vägen."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "En nods grad är avståndet till nod A.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "Med en graf kan du rita en stads bussnät."
+     ],
+     "a": 1,
+     "e": "Meningen ”En nods grad är avståndet till nod A” är falsk. Graden är antalet kanter vid noden."
+    },
+    {
+     "q": "Vilken mening om noder och kanter stämmer inte?",
+     "c": [
+      "I en viktad graf har alla kanter värdet 1.",
+      "En navigeringsapp använder en viktad graf för att hitta den kortaste vägen.",
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "Summan av alla grader är två gånger antalet kanter."
+     ],
+     "a": 0,
+     "e": "Meningen ”I en viktad graf har alla kanter värdet 1” är falsk. Varje kant kan ha ett eget värde."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är falskt?",
+     "c": [
+      "Vänskapsrelationer i sociala medier kan visas som en graf.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "Summan av alla grader är två gånger antalet kanter.",
+      "En kant förbinder tre noder."
+     ],
+     "a": 3,
+     "e": "Meningen ”En kant förbinder tre noder” är falsk. En kant förbinder två noder."
+    },
+    {
+     "q": "Vilket påstående om noder och kanter är sant?",
+     "c": [
+      "I en graf måste varje nod vara direkt förbunden med alla andra noder.",
+      "I en riktad graf går en kant från A till B inte automatiskt från B till A.",
+      "En kant förbinder tre noder.",
+      "I en viktad graf har alla kanter värdet 1."
+     ],
+     "a": 1,
+     "e": "I en riktad graf går en kant från A till B inte automatiskt från B till A."
+    }
+   ]
+  },
+  {
+   "title": "Blandad övning",
+   "items": [
+    {
+     "q": "Vad betyder ”cykel”?",
+     "c": [
+      "en graf där det finns en väg mellan varje par av noder",
+      "en väg som börjar och slutar i samma nod",
+      "en punkt i en graf",
+      "en följd av noder som förbinds av kanter"
+     ],
+     "a": 1,
+     "e": "”cykel”: en väg som börjar och slutar i samma nod."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, B–C, C–D, C–F, D–E. Hur många kanter har grafen?",
+     "c": [
+      "8",
+      "14",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Räkna paren i listan: 7."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–E, B–E, C–D. Hur många kanter har den kortaste vägen från A till <b>E</b>?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "Börja i A och gå lager för lager via grannarna: E nås efter 1 kanter."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–D, B–C, D–E. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–E, C–D. Hur många kanter har grafen?",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "Räkna paren i listan: 4."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "10",
+      "11",
+      "5"
+     ],
+     "a": 1,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 5 = 10."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, B–C, C–D, C–F, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "12",
+      "6",
+      "13",
+      "7"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en linje som förbinder två noder?",
+     "c": [
+      "grad",
+      "sammanhängande graf",
+      "kant",
+      "viktad graf"
+     ],
+     "a": 2,
+     "e": "”kant”: en linje som förbinder två noder."
+    },
+    {
+     "q": "Vad betyder ”nod”?",
+     "c": [
+      "att söka igenom en graf lager för lager med en kö",
+      "en punkt i en graf",
+      "en följd av noder som förbinds av kanter",
+      "en graf med kanter som har en riktning, som enkelriktade gator"
+     ],
+     "a": 1,
+     "e": "”nod”: en punkt i en graf."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–C, B–E, C–D, C–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "13",
+      "12",
+      "5"
+     ],
+     "a": 2,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: en mängd noder som är förbundna med kanter?",
+     "c": [
+      "graf",
+      "cykel",
+      "nod",
+      "granne"
+     ],
+     "a": 0,
+     "e": "”graf”: en mängd noder som är förbundna med kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–E. Hur många kanter har grafen?",
+     "c": [
+      "4",
+      "6",
+      "10",
+      "5"
+     ],
+     "a": 3,
+     "e": "Räkna paren i listan: 5."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–D, B–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "12",
+      "13",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–F, B–C, B–D, B–E, E–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "17",
+      "16",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 8 = 16."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "BFS – att söka igenom en graf lager för lager med en kö",
+      "graf – en mängd noder som är förbundna med kanter",
+      "cykel – en linje som förbinder två noder",
+      "granne – en nod som är direkt förbunden med en kant"
+     ],
+     "a": 2,
+     "e": "Rätt par är: cykel – en väg som börjar och slutar i samma nod."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–E, A–F, C–D, C–F. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En graf har kanterna A–B, B–C, B–E, C–D, C–E, C–F. Hur många kanter har den kortaste vägen från A till <b>C</b>?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: C nås efter 2 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–D, B–E, C–D, D–E. Hur många kanter har grafen?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "12"
+     ],
+     "a": 1,
+     "e": "Räkna paren i listan: 6."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–D, B–C, B–F, C–E. Hur många kanter har den kortaste vägen från A till <b>B</b>?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: B nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–D, B–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 4 = 8."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "arskurs-8"
+}

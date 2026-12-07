@@ -1,0 +1,1157 @@
+{
+ "slug": "rekursion",
+ "title": "Rekursion",
+ "seo_title": "Rekursion – programmering årskurs 9: arbetsblad med facit",
+ "short_title": "Rekursion",
+ "domain": "Algoritmer och programmering",
+ "standard_code": "Lgr22 åk 7–9 · Matematik och teknik · Algoritmer och programmering",
+ "standard_url": "https://www.skolverket.se/undervisning/grundskolan/laroplan-och-kursplaner-for-grundskolan/kursplaner-i-grundskolan/matematik",
+ "standard_text": "Eleverna förstår och spårar rekursiva funktioner, bestämmer basfallet och jämför rekursion med iteration. (sammanfattning av det centrala innehållet i kursplanerna i matematik och teknik, Lgr22, årskurs 7–9)",
+ "meta_desc": "Öva på rekursion i programmering, årskurs 9: rekursiva funktioner, basfall och rekursivt fall, fakultet, potenser, Fibonaccitalen och anropsstacken. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Ett mindre problem av samma sort",
+ "key_sub": "En rekursiv funktion anropar sig själv med mindre indata, ända tills basfallet nås.",
+ "body_html": "<h2>Så tänker du</h2><p>En <b>rekursiv</b> funktion anropar sig själv. <b>Basfallet</b> ger svaret direkt, så att funktionen slutar.</p><p>Exempel: f(n) = n · f(n − 1) med f(0) = 1 räknar ut <b>fakulteten</b> n!.</p><p>Varje anrop hamnar på <b>anropsstacken</b>. Utan basfall växer stacken tills det blir fel (stack overflow).</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>def f(n): om n == 0 return 1, annars return n * f(n - 1). Vad är f(4)?</p><p class='sn-ex-s'>f(4) = 4 · f(3).</p><p class='sn-ex-s'>= 4 · 3 · 2 · 1 · f(0).</p><p class='sn-ex-a'>Svar: 24</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Att glömma basfallet.</td><td>Då tar funktionen aldrig slut.</td></tr><tr><td>Att inte göra n mindre i f(n − 1).</td><td>Indata måste bli mindre vid varje anrop.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Varför använder man rekursion?",
+   "a": "Vissa problem, som att gå igenom träd, blir mycket kortare att skriva rekursivt."
+  },
+  {
+   "q": "Är rekursion alltid bättre än en loop?",
+   "a": "Nej, rekursion kan använda mer minne; ofta fungerar en loop lika bra."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: fallet där funktionen ger ett svar utan att anropa sig själv igen?",
+     "c": [
+      "anropsstack",
+      "basfall",
+      "rekursion",
+      "söndra och härska"
+     ],
+     "a": 1,
+     "e": "”basfall”: fallet där funktionen ger ett svar utan att anropa sig själv igen."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: felet som uppstår när för många anrop ligger på stacken samtidigt?",
+     "c": [
+      "rekursivt fall",
+      "stack overflow",
+      "basfall",
+      "rekursion"
+     ],
+     "a": 1,
+     "e": "”stack overflow”: felet som uppstår när för många anrop ligger på stacken samtidigt."
+    },
+    {
+     "q": "Vad betyder ”stack overflow”?",
+     "c": [
+      "fallet där funktionen anropar sig själv med ett mindre problem",
+      "talföljden där varje tal är summan av de två föregående",
+      "felet som uppstår när för många anrop ligger på stacken samtidigt",
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna"
+     ],
+     "a": 2,
+     "e": "”stack overflow”: felet som uppstår när för många anrop ligger på stacken samtidigt."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "basfall – produkten 1 · 2 · … · n, skriven n!",
+      "Fibonaccitalen – att lösa ett problem med en loop i stället för rekursion",
+      "rekursion – fallet där funktionen anropar sig själv med ett mindre problem",
+      "stack overflow – felet som uppstår när för många anrop ligger på stacken samtidigt"
+     ],
+     "a": 3,
+     "e": "”stack overflow”: felet som uppstår när för många anrop ligger på stacken samtidigt."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "iteration – talföljden där varje tal är summan av de två föregående",
+      "Fibonaccitalen – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "basfall – fallet där funktionen ger ett svar utan att anropa sig själv igen",
+      "anrop – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår"
+     ],
+     "a": 2,
+     "e": "”basfall”: fallet där funktionen ger ett svar utan att anropa sig själv igen."
+    },
+    {
+     "q": "Vad betyder ”Fibonaccitalen”?",
+     "c": [
+      "talföljden där varje tal är summan av de två föregående",
+      "fallet där funktionen ger ett svar utan att anropa sig själv igen",
+      "felet som uppstår när för många anrop ligger på stacken samtidigt",
+      "produkten 1 · 2 · … · n, skriven n!"
+     ],
+     "a": 0,
+     "e": "”Fibonaccitalen”: talföljden där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "söndra och härska – felet som uppstår när för många anrop ligger på stacken samtidigt",
+      "fakultet – att köra en funktion med vissa värden",
+      "rekursivt fall – att köra en funktion med vissa värden",
+      "Fibonaccitalen – talföljden där varje tal är summan av de två föregående"
+     ],
+     "a": 3,
+     "e": "”Fibonaccitalen”: talföljden där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vad betyder ”söndra och härska”?",
+     "c": [
+      "att lösa ett problem med en loop i stället för rekursion",
+      "talföljden där varje tal är summan av de två föregående",
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "produkten 1 · 2 · … · n, skriven n!"
+     ],
+     "a": 2,
+     "e": "”söndra och härska”: att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: den stack där datorn kommer ihåg vilka anrop som fortfarande pågår?",
+     "c": [
+      "rekursion",
+      "anropsstack",
+      "rekursivt fall",
+      "iteration"
+     ],
+     "a": 1,
+     "e": "”anropsstack”: den stack där datorn kommer ihåg vilka anrop som fortfarande pågår."
+    },
+    {
+     "q": "Vad betyder ”basfall”?",
+     "c": [
+      "när en funktion anropar sig själv",
+      "att köra en funktion med vissa värden",
+      "den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "fallet där funktionen ger ett svar utan att anropa sig själv igen"
+     ],
+     "a": 3,
+     "e": "”basfall”: fallet där funktionen ger ett svar utan att anropa sig själv igen."
+    },
+    {
+     "q": "Vad betyder ”fakultet”?",
+     "c": [
+      "produkten 1 · 2 · … · n, skriven n!",
+      "den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "talföljden där varje tal är summan av de två föregående",
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna"
+     ],
+     "a": 0,
+     "e": "”fakultet”: produkten 1 · 2 · … · n, skriven n!"
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: produkten 1 · 2 · … · n, skriven n!?",
+     "c": [
+      "anrop",
+      "söndra och härska",
+      "fakultet",
+      "iteration"
+     ],
+     "a": 2,
+     "e": "”fakultet”: produkten 1 · 2 · … · n, skriven n!"
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "fakultet – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "söndra och härska – att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "iteration – att lösa ett problem med en loop i stället för rekursion"
+     ],
+     "a": 0,
+     "e": "Rätt par är: fakultet – produkten 1 · 2 · … · n, skriven n!"
+    },
+    {
+     "q": "Vad betyder ”rekursivt fall”?",
+     "c": [
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "att köra en funktion med vissa värden",
+      "fallet där funktionen anropar sig själv med ett mindre problem",
+      "att lösa ett problem med en loop i stället för rekursion"
+     ],
+     "a": 2,
+     "e": "”rekursivt fall”: fallet där funktionen anropar sig själv med ett mindre problem."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: att köra en funktion med vissa värden?",
+     "c": [
+      "fakultet",
+      "anropsstack",
+      "basfall",
+      "anrop"
+     ],
+     "a": 3,
+     "e": "”anrop”: att köra en funktion med vissa värden."
+    },
+    {
+     "q": "Vad betyder ”anropsstack”?",
+     "c": [
+      "den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "att lösa ett problem med en loop i stället för rekursion",
+      "talföljden där varje tal är summan av de två föregående",
+      "produkten 1 · 2 · … · n, skriven n!"
+     ],
+     "a": 0,
+     "e": "”anropsstack”: den stack där datorn kommer ihåg vilka anrop som fortfarande pågår."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna?",
+     "c": [
+      "fakultet",
+      "anrop",
+      "iteration",
+      "söndra och härska"
+     ],
+     "a": 3,
+     "e": "”söndra och härska”: att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "anrop – att köra en funktion med vissa värden",
+      "stack overflow – när en funktion anropar sig själv",
+      "iteration – fallet där funktionen ger ett svar utan att anropa sig själv igen",
+      "rekursion – fallet där funktionen ger ett svar utan att anropa sig själv igen"
+     ],
+     "a": 0,
+     "e": "”anrop”: att köra en funktion med vissa värden."
+    },
+    {
+     "q": "Vad betyder ”anrop”?",
+     "c": [
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "att köra en funktion med vissa värden",
+      "fallet där funktionen ger ett svar utan att anropa sig själv igen",
+      "fallet där funktionen anropar sig själv med ett mindre problem"
+     ],
+     "a": 1,
+     "e": "”anrop”: att köra en funktion med vissa värden."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "iteration – att lösa ett problem med en loop i stället för rekursion",
+      "fakultet – fallet där funktionen anropar sig själv med ett mindre problem",
+      "Fibonaccitalen – talföljden där varje tal är summan av de två föregående",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem"
+     ],
+     "a": 1,
+     "e": "Rätt par är: fakultet – produkten 1 · 2 · … · n, skriven n!"
+    }
+   ]
+  },
+  {
+   "title": "Spåra den rekursiva funktionen",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7017))</span>Vad skriver programmet ut?",
+     "c": [
+      "7",
+      "16",
+      "4",
+      "15"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 7017."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "720",
+      "120",
+      "24"
+     ],
+     "a": 2,
+     "e": "f räknar ut fakulteten: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7099))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "4",
+      "7",
+      "25"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 7099."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5065))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "5",
+      "16",
+      "17"
+     ],
+     "a": 2,
+     "e": "s räknar ut siffersumman av 5065."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "4",
+      "9",
+      "8",
+      "16"
+     ],
+     "a": 1,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(4) ger totalt 9 anrop."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6637))</span>Vad skriver programmet ut?",
+     "c": [
+      "22",
+      "4",
+      "66",
+      "7"
+     ],
+     "a": 0,
+     "e": "s räknar ut siffersumman av 6637."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(319))</span>Vad skriver programmet ut?",
+     "c": [
+      "14",
+      "13",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "s räknar ut siffersumman av 319."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6331))</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "4",
+      "36",
+      "1"
+     ],
+     "a": 0,
+     "e": "s räknar ut siffersumman av 6331."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1393))</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "4",
+      "31",
+      "3"
+     ],
+     "a": 0,
+     "e": "s räknar ut siffersumman av 1393."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "64",
+      "25",
+      "24",
+      "6"
+     ],
+     "a": 1,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(6) ger totalt 25 anrop."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "24",
+      "120",
+      "6"
+     ],
+     "a": 1,
+     "e": "f räknar ut fakulteten: 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "3",
+      "8",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(3) ger totalt 5 anrop."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "81",
+      "125",
+      "243",
+      "15"
+     ],
+     "a": 2,
+     "e": "p räknar ut en potens: 3^5 = 243."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "15",
+      "32",
+      "5",
+      "14"
+     ],
+     "a": 0,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(5) ger totalt 15 anrop."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 4))</span>Vad skriver programmet ut?",
+     "c": [
+      "27",
+      "64",
+      "12",
+      "81"
+     ],
+     "a": 3,
+     "e": "p räknar ut en potens: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>Vad skriver programmet ut?",
+     "c": [
+      "28",
+      "720",
+      "40 320",
+      "5 040"
+     ],
+     "a": 3,
+     "e": "f räknar ut fakulteten: 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6942))</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "21",
+      "96",
+      "4"
+     ],
+     "a": 1,
+     "e": "s räknar ut siffersumman av 6942."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "32",
+      "16",
+      "25",
+      "10"
+     ],
+     "a": 0,
+     "e": "p räknar ut en potens: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6156))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "6",
+      "16",
+      "18"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 6156."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "24",
+      "6",
+      "9"
+     ],
+     "a": 2,
+     "e": "f räknar ut fakulteten: 3! = 6."
+    }
+   ]
+  },
+  {
+   "title": "Funktioner och loopar",
+   "items": [
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(4))</span>Vad skriver programmet ut?",
+     "c": [
+      "5",
+      "10",
+      "6",
+      "16"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>t = [26, 8, 3, 15, 11, 2]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Räkna elementen som är större än 18."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 7):<br>  s = s + i<br>print(s)</span>Vad skriver programmet ut?",
+     "c": [
+      "22",
+      "28",
+      "29",
+      "21"
+     ],
+     "a": 3,
+     "e": "range(0, 7) går från 0 till och med 6 (det sista värdet är inte med): s = 21."
+    },
+    {
+     "q": "<span class='code'>t = [5, 10, 4, 8, 23, 28]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Räkna elementen som är större än 18."
+    },
+    {
+     "q": "<span class='code'>n = 49<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "24"
+     ],
+     "a": 1,
+     "e": "49 delas med 2 om och om igen tills 0 återstår, och stegen räknas."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(2):<br>    c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "Nästlade loopar: 3 · 2 = 6."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(3, 5) + area(5, 2))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "16",
+      "22",
+      "25"
+     ],
+     "a": 3,
+     "e": "Samma funktion fungerar för olika rektanglar: 15 + 10 = 25."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 2:<br>    return x - 2<br>  return x + 5<br>print(g(7) + g(2))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "12",
+      "8",
+      "7"
+     ],
+     "a": 1,
+     "e": "g(7) = 5 och g(2) = 7."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "21",
+      "36",
+      "15",
+      "7"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(3, 9):<br>  s = s + i<br>print(s)</span>Vad skriver programmet ut?",
+     "c": [
+      "42",
+      "43",
+      "33",
+      "30"
+     ],
+     "a": 2,
+     "e": "range(3, 9) går från 3 till och med 8 (det sista värdet är inte med): s = 33."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(4, 8) + area(8, 2))</span>Vad skriver programmet ut?",
+     "c": [
+      "48",
+      "24",
+      "32",
+      "42"
+     ],
+     "a": 0,
+     "e": "Samma funktion fungerar för olika rektanglar: 32 + 16 = 48."
+    },
+    {
+     "q": "<span class='code'>n = 40<br>c = 0<br>while n &gt; 0:<br>  n = n // 3<br>  c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 1,
+     "e": "40 delas med 3 om och om igen tills 0 återstår, och stegen räknas."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "25",
+      "6",
+      "10",
+      "15"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "6",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "Nästlade loopar: 3 · 3 = 9."
+    },
+    {
+     "q": "<span class='code'>n = 57<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "1",
+      "28",
+      "2"
+     ],
+     "a": 0,
+     "e": "57 delas med 2 om och om igen tills 0 återstår, och stegen räknas."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(8, 5) + area(5, 2))</span>Vad skriver programmet ut?",
+     "c": [
+      "40",
+      "47",
+      "26",
+      "50"
+     ],
+     "a": 3,
+     "e": "Samma funktion fungerar för olika rektanglar: 40 + 10 = 50."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 6<br>print(g(15) + g(9))</span>Vad skriver programmet ut?",
+     "c": [
+      "12",
+      "21",
+      "16",
+      "15"
+     ],
+     "a": 1,
+     "e": "g(15) = 6 och g(9) = 15."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(4):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "21",
+      "20",
+      "4"
+     ],
+     "a": 2,
+     "e": "Nästlade loopar: 4 · 5 = 20."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(5, 6) + area(6, 2))</span>Vad skriver programmet ut?",
+     "c": [
+      "22",
+      "30",
+      "42",
+      "38"
+     ],
+     "a": 2,
+     "e": "Samma funktion fungerar för olika rektanglar: 30 + 12 = 42."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilket påstående om basfallet är sant?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Rekursion är alltid snabbare än en loop.",
+      "Vid varje rekursivt anrop måste problemet bli mindre."
+     ],
+     "a": 3,
+     "e": "Vid varje rekursivt anrop måste problemet bli mindre."
+    },
+    {
+     "q": "Vilken mening om basfallet stämmer inte?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "Fakulteten av 4 är 24.",
+      "Vid varje rekursivt anrop måste problemet bli mindre.",
+      "Många rekursiva funktioner kan också skrivas med en loop."
+     ],
+     "a": 0,
+     "e": "Meningen ”Basfallet anropar funktionen igen” är falsk. Basfallet ger svaret direkt."
+    },
+    {
+     "q": "Vilket påstående om basfallet är falskt?",
+     "c": [
+      "Många rekursiva funktioner kan också skrivas med en loop.",
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "Fakulteten av 4 är 24.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv."
+     ],
+     "a": 1,
+     "e": "Meningen ”En rekursiv funktion anropar alltid en annan funktion” är falsk. En rekursiv funktion anropar sig själv."
+    },
+    {
+     "q": "Vilken mening om basfallet stämmer?",
+     "c": [
+      "En rekursiv funktion behöver ett basfall.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "Rekursion är alltid snabbare än en loop."
+     ],
+     "a": 0,
+     "e": "En rekursiv funktion behöver ett basfall."
+    },
+    {
+     "q": "Vilket påstående om basfallet är falskt?",
+     "c": [
+      "En rekursiv funktion behöver ett basfall.",
+      "Fakulteten av 4 är 24.",
+      "Rekursion är alltid snabbare än en loop.",
+      "Samsortering är ett exempel på söndra och härska."
+     ],
+     "a": 2,
+     "e": "Meningen ”Rekursion är alltid snabbare än en loop” är falsk. Rekursion kan också vara långsammare och använda mer minne."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer inte?",
+     "c": [
+      "Rekursion är alltid snabbare än en loop.",
+      "Vid varje rekursivt anrop måste problemet bli mindre.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv.",
+      "Fakulteten av 4 är 24."
+     ],
+     "a": 0,
+     "e": "Meningen ”Rekursion är alltid snabbare än en loop” är falsk. Rekursion kan också vara långsammare och använda mer minne."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "En rekursiv funktion behöver ett basfall.",
+      "Rekursion är alltid snabbare än en loop."
+     ],
+     "a": 2,
+     "e": "En rekursiv funktion behöver ett basfall."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer?",
+     "c": [
+      "Rekursion är alltid snabbare än en loop.",
+      "Samsortering är ett exempel på söndra och härska.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Basfallet anropar funktionen igen."
+     ],
+     "a": 1,
+     "e": "Samsortering är ett exempel på söndra och härska."
+    },
+    {
+     "q": "Vilket påstående om basfallet är falskt?",
+     "c": [
+      "Fakulteten av 4 är 24.",
+      "En rekursiv funktion behöver ett basfall.",
+      "Vid varje rekursivt anrop måste problemet bli mindre.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1."
+     ],
+     "a": 3,
+     "e": "Meningen ”Fakulteten av 4 är 4 + 3 + 2 + 1” är falsk. 4! = 4 · 3 · 2 · 1 = 24."
+    },
+    {
+     "q": "Vilket påstående om basfallet är falskt?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv.",
+      "Fakulteten av 4 är 24.",
+      "Många rekursiva funktioner kan också skrivas med en loop."
+     ],
+     "a": 0,
+     "e": "Meningen ”Basfallet anropar funktionen igen” är falsk. Basfallet ger svaret direkt."
+    },
+    {
+     "q": "Vilken mening om basfallet stämmer inte?",
+     "c": [
+      "Många rekursiva funktioner kan också skrivas med en loop.",
+      "Fakulteten av 4 är 24.",
+      "Samsortering är ett exempel på söndra och härska.",
+      "En rekursiv funktion anropar alltid en annan funktion."
+     ],
+     "a": 3,
+     "e": "Meningen ”En rekursiv funktion anropar alltid en annan funktion” är falsk. En rekursiv funktion anropar sig själv."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "En rekursiv funktion behöver ett basfall.",
+      "Rekursion är alltid snabbare än en loop."
+     ],
+     "a": 2,
+     "e": "En rekursiv funktion behöver ett basfall."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Rekursion är alltid snabbare än en loop.",
+      "Fakulteten av 4 är 24.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Basfallet anropar funktionen igen."
+     ],
+     "a": 1,
+     "e": "Fakulteten av 4 är 24."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "Samsortering är ett exempel på söndra och härska.",
+      "Basfallet anropar funktionen igen.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv.",
+      "Många rekursiva funktioner kan också skrivas med en loop."
+     ],
+     "a": 1,
+     "e": "Meningen ”Basfallet anropar funktionen igen” är falsk. Basfallet ger svaret direkt."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Rekursion är alltid snabbare än en loop.",
+      "Vid varje rekursivt anrop måste problemet bli mindre."
+     ],
+     "a": 3,
+     "e": "Vid varje rekursivt anrop måste problemet bli mindre."
+    },
+    {
+     "q": "Vilken mening om basfallet stämmer?",
+     "c": [
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Basfallet anropar funktionen igen.",
+      "Samsortering är ett exempel på söndra och härska."
+     ],
+     "a": 3,
+     "e": "Samsortering är ett exempel på söndra och härska."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Rekursion är alltid snabbare än en loop.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv.",
+      "Basfallet anropar funktionen igen.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1."
+     ],
+     "a": 1,
+     "e": "Utan basfall tar en rekursiv funktion inte slut av sig själv."
+    },
+    {
+     "q": "Vilket påstående om basfallet är sant?",
+     "c": [
+      "Basfallet anropar funktionen igen.",
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "Utan basfall tar en rekursiv funktion inte slut av sig själv.",
+      "Rekursion är alltid snabbare än en loop."
+     ],
+     "a": 2,
+     "e": "Utan basfall tar en rekursiv funktion inte slut av sig själv."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "En rekursiv funktion anropar alltid en annan funktion.",
+      "Vid varje rekursivt anrop måste problemet bli mindre.",
+      "En rekursiv funktion behöver ett basfall.",
+      "Fakulteten av 4 är 24."
+     ],
+     "a": 0,
+     "e": "Meningen ”En rekursiv funktion anropar alltid en annan funktion” är falsk. En rekursiv funktion anropar sig själv."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer inte?",
+     "c": [
+      "Samsortering är ett exempel på söndra och härska.",
+      "Fakulteten av 4 är 24.",
+      "Fakulteten av 4 är 4 + 3 + 2 + 1.",
+      "Många rekursiva funktioner kan också skrivas med en loop."
+     ],
+     "a": 2,
+     "e": "Meningen ”Fakulteten av 4 är 4 + 3 + 2 + 1” är falsk. 4! = 4 · 3 · 2 · 1 = 24."
+    }
+   ]
+  },
+  {
+   "title": "Blandad övning",
+   "items": [
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: talföljden där varje tal är summan av de två föregående?",
+     "c": [
+      "anropsstack",
+      "rekursivt fall",
+      "anrop",
+      "Fibonaccitalen"
+     ],
+     "a": 3,
+     "e": "”Fibonaccitalen”: talföljden där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9326))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "20",
+      "39",
+      "4"
+     ],
+     "a": 1,
+     "e": "s räknar ut siffersumman av 9326."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "stack overflow – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår",
+      "basfall – talföljden där varje tal är summan av de två föregående",
+      "söndra och härska – att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "rekursivt fall – talföljden där varje tal är summan av de två föregående"
+     ],
+     "a": 2,
+     "e": "”söndra och härska”: att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "fakultet – produkten 1 · 2 · … · n, skriven n!",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "anropsstack – talföljden där varje tal är summan av de två föregående",
+      "basfall – fallet där funktionen ger ett svar utan att anropa sig själv igen"
+     ],
+     "a": 2,
+     "e": "Rätt par är: anropsstack – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår."
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: att lösa ett problem med en loop i stället för rekursion?",
+     "c": [
+      "iteration",
+      "fakultet",
+      "anropsstack",
+      "rekursivt fall"
+     ],
+     "a": 0,
+     "e": "”iteration”: att lösa ett problem med en loop i stället för rekursion."
+    },
+    {
+     "q": "Vad betyder ”iteration”?",
+     "c": [
+      "att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "att köra en funktion med vissa värden",
+      "att lösa ett problem med en loop i stället för rekursion",
+      "den stack där datorn kommer ihåg vilka anrop som fortfarande pågår"
+     ],
+     "a": 2,
+     "e": "”iteration”: att lösa ett problem med en loop i stället för rekursion."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4961))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "1",
+      "94",
+      "20"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 4961."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7567))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "57",
+      "7",
+      "25"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 7567."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 6))</span>Vad skriver programmet ut?",
+     "c": [
+      "18",
+      "216",
+      "729",
+      "243"
+     ],
+     "a": 2,
+     "e": "p räknar ut en potens: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "6",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "p räknar ut en potens: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4649))</span>Vad skriver programmet ut?",
+     "c": [
+      "64",
+      "4",
+      "9",
+      "23"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 4649."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7754))</span>Vad skriver programmet ut?",
+     "c": [
+      "24",
+      "23",
+      "77",
+      "4"
+     ],
+     "a": 1,
+     "e": "s räknar ut siffersumman av 7754."
+    },
+    {
+     "q": "Vad betyder ”rekursion”?",
+     "c": [
+      "felet som uppstår när för många anrop ligger på stacken samtidigt",
+      "när en funktion anropar sig själv",
+      "att lösa ett problem med en loop i stället för rekursion",
+      "produkten 1 · 2 · … · n, skriven n!"
+     ],
+     "a": 1,
+     "e": "”rekursion”: när en funktion anropar sig själv."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8635))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "68",
+      "22",
+      "5"
+     ],
+     "a": 2,
+     "e": "s räknar ut siffersumman av 8635."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "fakultet – fallet där funktionen ger ett svar utan att anropa sig själv igen",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "stack overflow – felet som uppstår när för många anrop ligger på stacken samtidigt",
+      "rekursion – när en funktion anropar sig själv"
+     ],
+     "a": 0,
+     "e": "Rätt par är: fakultet – produkten 1 · 2 · … · n, skriven n!"
+    },
+    {
+     "q": "Vilket begrepp passar in på beskrivningen: fallet där funktionen anropar sig själv med ett mindre problem?",
+     "c": [
+      "rekursivt fall",
+      "anropsstack",
+      "söndra och härska",
+      "Fibonaccitalen"
+     ],
+     "a": 0,
+     "e": "”rekursivt fall”: fallet där funktionen anropar sig själv med ett mindre problem."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6759))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "76",
+      "9",
+      "27"
+     ],
+     "a": 3,
+     "e": "s räknar ut siffersumman av 6759."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "5 040",
+      "720",
+      "21",
+      "120"
+     ],
+     "a": 1,
+     "e": "f räknar ut fakulteten: 6! = 720."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "anrop – att köra en funktion med vissa värden",
+      "stack overflow – att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "anropsstack – den stack där datorn kommer ihåg vilka anrop som fortfarande pågår"
+     ],
+     "a": 1,
+     "e": "Rätt par är: stack overflow – felet som uppstår när för många anrop ligger på stacken samtidigt."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "basfall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "rekursivt fall – fallet där funktionen anropar sig själv med ett mindre problem",
+      "söndra och härska – att dela upp ett problem i mindre delar, lösa dem och slå ihop lösningarna",
+      "fakultet – produkten 1 · 2 · … · n, skriven n!"
+     ],
+     "a": 0,
+     "e": "Rätt par är: basfall – fallet där funktionen ger ett svar utan att anropa sig själv igen."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "arskurs-9"
+}

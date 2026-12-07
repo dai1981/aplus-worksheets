@@ -1513,6 +1513,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'informatica' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_informatica_nl();
+    if ($subject === 'programmering' && $country === 'se') return topic_defs_programmering_se();
     if ($subject === 'informatyka' && $country === 'pl') return topic_defs_informatyka_pl();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
@@ -2002,6 +2003,21 @@ function topic_defs_informatyka_pl() {
             'blurb' => 'Formuły i funkcje arkusza kalkulacyjnego, średnia, mediana i dominanta, tabele i klucze oraz zapytania SQL.'),
         'bezpieczenstwo-i-spoleczenstwo' => array('name' => 'Bezpieczeństwo i społeczeństwo', 'in' => '/^(bezpiecznie-i-odpowiedzialnie-w-sieci|prywatnosc-i-bezpieczne-konta|falszywe-informacje|cyberbezpieczenstwo|kryptografia|prawo-i-etyka|projekty-i-zawody)$/', 'out' => '/^$/',
             'blurb' => 'Netykieta i cyfrowy ślad, dane osobowe i RODO, silne hasła, fałszywe informacje i deepfake, złośliwe oprogramowanie, kryptografia, prawo autorskie i zawody informatyczne.'),
+    );
+}
+
+function topic_defs_programmering_se() {
+    return array(
+        'programmering-och-algoritmer' => array('name' => 'Programmering och algoritmer', 'in' => '/^(datalogiskt-tankande|algoritmer-och-programmering|datatyper-och-variabler|grafer|listor-och-ordbocker|funktioner|felsokning|sokning-och-sortering|stackar-och-koer|trad-och-grafer|rekursion|modellering-och-simulering|datatyper-och-operatorer|kontrollstrukturer|funktioner-och-rackvidd|klasser-och-objekt|listor-strangar-och-ordbocker|sok-och-sorteringsalgoritmer|datastrukturer|undantagshantering-och-felsokning|grafiska-anvandargranssnitt)$/', 'out' => '/^$/',
+            'blurb' => 'Datalogiskt tänkande och programmering i Python med variabler, villkor, loopar, listor och funktioner, felsökning, sökning och sortering, stackar, köer, träd och grafer, rekursion, simuleringar, klasser och objekt och undantagshantering.'),
+        'data-och-representation' => array('name' => 'Data och representation', 'in' => '/^(digital-representation|komprimering-och-digitala-medier)$/', 'out' => '/^$/',
+            'blurb' => 'Bitar och byte, binära och hexadecimala tal, text och bild i bitar och komprimering av bilder, ljud och video.'),
+        'digitala-system-och-natverk' => array('name' => 'Digitala system och nätverk', 'in' => '/^(filer-mappar-och-program|hardvara-och-mjukvara|natverk-och-internet|logik-och-logiska-grindar|protokoll-och-ip-adresser|styrning-och-sensorer|parallella-och-distribuerade-berakningar|hur-fungerar-internet|fran-kallkod-till-program)$/', 'out' => '/^$/',
+            'blurb' => 'Filer och program, hårdvara och mjukvara, logiska grindar, nätverk, datapaket, protokoll och IP-adresser, styrning med sensorer, parallella beräkningar och hur källkod blir ett körbart program.'),
+        'kalkylblad-och-data' => array('name' => 'Kalkylblad och data', 'in' => '/^(data-i-kalkylblad|data-och-statistik)$/', 'out' => '/^$/',
+            'blurb' => 'Formler och funktioner i kalkylblad, medelvärde, median och typvärde och diagram.'),
+        'sakerhet-och-samhalle' => array('name' => 'Säkerhet och samhälle', 'in' => '/^(du-och-den-digitala-varlden|integritet-och-sakra-konton|kallkritik-och-falska-nyheter)$/', 'out' => '/^$/',
+            'blurb' => 'Nätikett och ditt digitala fotavtryck, integritet och GDPR, säkra lösenord, källkritik, falska nyheter och deepfakes.'),
     );
 }
 

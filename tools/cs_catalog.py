@@ -20,6 +20,8 @@ SUBJ = {
                                "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
     ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
                                 "intro": "Fiches d’informatique avec corrigés pour la 4e, la 5e et la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
+    ("se", "programmering"): {"name": "Programmering", "sort": 4,
+                              "intro": "Arbetsblad i programmering med facit för årskurs 7–9 (Lgr22, algoritmer och programmering i matematik och teknik) och för gymnasiets Programmering nivå 1 (Gy25): till varje område en kort genomgång, 100 övningsfrågor med direkt rättning och ett arbetsblad att skriva ut (A4). Datalogiskt tänkande och programmering i Python, binära tal, datorer och nätverk, kalkylblad, integritet och källkritik, algoritmer och datastrukturer, klasser och objekt och undantagshantering."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
                             "intro": "Werkbladen informatica met antwoorden voor klas 1 tot en met 3 (conceptkerndoelen digitale geletterdheid) en klas 4 havo/vwo (examenprogramma informatica): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om te printen. Computational thinking en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en kunstmatige intelligentie."},
     ("ch", "informatik"): {"name": "Informatik", "sort": 4,
@@ -118,6 +120,12 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+}
+SEP = {
+    "arskurs-7": ("Årskurs 7", 7, "Programmering i årskurs 7: datalogiskt tänkande, filer och program, hårdvara och mjukvara, nätverk och internet, data i kalkylblad, algoritmer och programmering i Python, datatyper och variabler, binära tal och du i den digitala världen."),
+    "arskurs-8": ("Årskurs 8", 8, "Programmering i årskurs 8: grafer, komprimering och digitala medier, logiska grindar, protokoll och IP-adresser, data och statistik, listor och ordböcker, funktioner, felsökning och integritet och säkra konton."),
+    "arskurs-9": ("Årskurs 9", 9, "Programmering i årskurs 9: sökning och sortering, stackar och köer, träd och grafer, rekursion, modellering och simulering, styrning och sensorer, parallella beräkningar, hur internet fungerar och källkritik."),
+    "programmering-1": ("Programmering nivå 1", 10, "Programmering nivå 1 (Gy25): datatyper och operatorer, kontrollstrukturer och aktivitetsdiagram, funktioner och räckvidd, klasser och objekt, listor och strängar, sök- och sorteringsalgoritmer, rekursion, datastrukturer, undantagshantering, från källkod till program och grafiska gränssnitt."),
 }
 NLI = {
     "klas-1": ("Klas 1", 9, "Informatica klas 1: computational thinking, bestanden en apps, hardware en software, netwerken, data in een spreadsheet, algoritmen en programmeren in Python, datatypen, bits en bytes en jij in de digitale wereld."),
@@ -262,6 +270,10 @@ def main():
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("in", "computer-science", slug)]
             c["grades"].append({"country": "in", "subject": "computer-science", "slug": slug, "name": "Class %d" % n, "intro": intro, "sort": n})
+    for slug, (name, sort, intro) in SEP.items():
+        if os.path.isdir(os.path.join(base, "se", "programmering", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("se", "programmering", slug)]
+            c["grades"].append({"country": "se", "subject": "programmering", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in NLI.items():
         if os.path.isdir(os.path.join(base, "nl", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("nl", "informatica", slug)]
