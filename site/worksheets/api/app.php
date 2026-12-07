@@ -189,7 +189,9 @@ function app_quiz_text($lang) {
     $keep = array('ok', 'ng', 'ans', 'next', 'result', 'done', 'score', 'best', 'm100', 'm80', 'mlow', 'redoMiss', 'redoAll',
                   'okWords', 'ngWords', 'streak', 'perfect', 'good', 'soloTop', 'soloFew', 'soloOne', 'soloFast', 'soloC', 'soloE', 'soloW', 'soloWE', 'total', 'notYet', 'start',
                   'soloR', 'soloWR', 'soloRR', 'soloRRUp', 'soloRRTop', 'soloPick', 'soloRgN', 'rankBtn',
-                  'tier', 'rankOf', 'toGo', 'levelUp', 'keepGoing', 'yay', 'achieved', 'ask', 'goFor', 'later', 'allDone', 'lap', 'laps');   // levels (ranks)
+                  'tier', 'rankOf', 'toGo', 'levelUp', 'keepGoing', 'yay', 'achieved', 'ask', 'goFor', 'later', 'allDone', 'lap', 'laps',   // levels (ranks)
+                  'mixScore', 'mixNext', 'mixBest', 'mixFirst', 'mixSk', 'mixPos', 'mixPosE', 'mixWide', 'mixWorld', 'mixCardP',   // 10-question round
+                  'rkQ', 'rkFirst', 'rkLeft', 'rkWait', 'rkNow', 'rkLive');
     $o = array();
     foreach ($keep as $k) if (isset($j[$k])) $o[$k] = $j[$k];
     return $o;
@@ -220,7 +222,30 @@ function app_rank_text($lang) {
     );
     $k = isset($R[$lang]) ? $lang : (isset($R[substr($lang, 0, 2)]) ? substr($lang, 0, 2) : 'en');
     $keys = array('back', 'rkT', 'est', 'mine', 'plays', 'none', 'ladT', 'ladYou', 'ladNx', 'ladTop', 'rank', 'estN', 'pick');
-    return array_combine($keys, $R[$k]);
+    $o = array_combine($keys, $R[$k]);
+    // the word under the big "top N%": top 10% / 30% / 50% / the rest
+    $G = array(
+        'en' => array('Top class!', 'Amazing!', 'Above average!', 'Room to grow'),
+        'ja' => array('トップクラス！', 'すごい！', '平均より上！', 'のびしろたっぷり'),
+        'de' => array('Spitzenklasse!', 'Super!', 'Über dem Durchschnitt!', 'Noch viel Luft nach oben'),
+        'fr' => array('Au top !', 'Génial !', 'Au-dessus de la moyenne !', 'Belle marge de progrès'),
+        'it' => array('Al top!', 'Fantastico!', 'Sopra la media!', 'Tanto spazio per crescere'),
+        'es' => array('¡De lo mejor!', '¡Genial!', '¡Por encima de la media!', 'Mucho por crecer'),
+        'pt' => array('Entre os melhores!', 'Incrível!', 'Acima da média!', 'Muito espaço para crescer'),
+        'nl' => array('Topklasse!', 'Super!', 'Boven het gemiddelde!', 'Nog veel ruimte om te groeien'),
+        'pl' => array('Ścisła czołówka!', 'Świetnie!', 'Powyżej średniej!', 'Dużo miejsca na postęp'),
+        'sv' => array('Toppklass!', 'Grymt!', 'Över snittet!', 'Mycket kvar att vinna'),
+        'tr' => array('Zirvedesin!', 'Harika!', 'Ortalamanın üstünde!', 'Gelişmeye çok açık'),
+        'id' => array('Kelas atas!', 'Hebat!', 'Di atas rata-rata!', 'Masih banyak ruang tumbuh'),
+        'vi' => array('Top đầu!', 'Tuyệt vời!', 'Trên trung bình!', 'Còn nhiều cơ hội tiến bộ'),
+        'th' => array('ระดับท็อป!', 'สุดยอด!', 'สูงกว่าค่าเฉลี่ย!', 'ยังพัฒนาได้อีกเยอะ'),
+        'ko' => array('최상위권!', '대단해요!', '평균 이상!', '성장할 여지가 많아요'),
+        'zh-TW' => array('頂尖！', '太厲害了！', '高於平均！', '進步空間很大'),
+        'zh-CN' => array('顶尖！', '太厉害了！', '高于平均！', '进步空间很大'),
+    );
+    $g = isset($G[$lang]) ? $lang : (isset($G[substr($lang, 0, 2)]) ? substr($lang, 0, 2) : 'en');
+    $o['tags'] = $G[$g];
+    return $o;
 }
 
 /* question: plain text + blocks (only when there are pictures or tables) */
@@ -439,7 +464,7 @@ try {
         app_out(array('lang' => $lang, 'title' => $own[0], 'loading' => $own[1], 'fail' => $own[2], 'retry' => $own[3],
                       'country' => $own[4], 'subject' => T('pick_subject'), 'grade' => T('pick_grade'),
                       'questions' => T('questions'), 'key' => T('points'), 'quiz100' => T('quiz100'), 'quiz_lead' => T('quiz_lead'),
-                      'your_score' => T('your_score'), 'q' => app_quiz_text($lang), 'rk' => app_rank_text($lang)), 86400);
+                      'your_score' => T('your_score'), 'mix_title' => T('mix_title'), 'mix_sets' => T('mix_sets'), 'quiz_lead10' => T('quiz_lead10'), 'q' => app_quiz_text($lang), 'rk' => app_rank_text($lang)), 86400);
     }
 } catch (PDOException $e) {
     app_fail('db', 503);

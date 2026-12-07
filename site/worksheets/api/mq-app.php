@@ -3,7 +3,9 @@
    This file only checks the request and then runs api/mq.php with the same request:
    - POST a = solo (JSON): the result of one quiz. Its answer already has the position in the
      world / country / area (p). page must be a unit that the app knows (../inc/app-ids.json),
-     set is s1..s5 when the app played one whole web set, otherwise "app", no qs / ans
+     set is s1..s10 (a set of 10), mix (the 10-question round) or app, no qs / ans
+   - POST a = mix (JSON): the skill score of this unit moved from "from" to "to" (the same as the web's
+     10-question round). Its answer has the position (r / c / w) and the new score (moved)
    - GET a = rank (read only): the ranking of one app unit by country or by area (src=b: together and on my own)
    - GET a = pos (read only): where a score stands (after the player chooses an area)
    - GET a = geo (read only): country and area names from the shared /common/js/mq-geo.js, in one language
@@ -80,10 +82,14 @@ if ($method === 'GET') {
     $raw = file_get_contents('php://input');
     if (strlen($raw) > 4000) mqa_fail('size');
     $in = json_decode($raw, true);
-    if (!is_array($in) || !isset($in['a']) || $in['a'] !== 'solo') mqa_fail('a');
+    if (!is_array($in) || !isset($in['a']) || ($in['a'] !== 'solo' && $in['a'] !== 'mix')) mqa_fail('a');
     if (isset($in['qs']) || isset($in['ans'])) mqa_fail('fields');
     if (!mqa_page_ok(isset($in['page']) ? $in['page'] : '')) mqa_fail('page');
-    if (!isset($in['set']) || !preg_match('/^(s[1-5]|app)$/', (string)$in['set'])) mqa_fail('set');
+    if ($in['a'] === 'solo' && (!isset($in['set']) || !preg_match('/^(s([1-9]|10)|mix|app)$/', (string)$in['set']))) mqa_fail('set');
+    if ($in['a'] === 'mix') {
+        foreach (array('v', 'from', 'to', 'n', 'ms') as $f) if (!isset($in[$f]) || !is_numeric($in[$f])) mqa_fail('fields');
+        foreach (array_keys($in) as $f) if (!in_array($f, array('a', 'v', 'page', 'from', 'to', 'n', 'ms', 'frg', 'rg'), true)) mqa_fail('fields');
+    }
 } else {
     mqa_fail('method', 405);
 }
