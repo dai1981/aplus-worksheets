@@ -105,24 +105,35 @@ def build(c):
     s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(d["desc"]), s, count=1)
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(d["title"]), s, count=1)
     s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(d["desc"]), s, count=1)
-    # 本文
-    secs, items, picks = "", [], ""
+    # 本文：その国の全教科を、アイコンつきの大きなタイル＋学年ボタンで
+    ccs = []
     for sid, h2, lead, parts in d["subj"]:
-        body, tot, rng = "", 0, []
         for sub, cc, subj, std in parts:
-            n = cards.count(cc, subj)
-            tot += n
-            rng.append(cards.span(cc, subj))
-            if sub or len(parts) > 1:
-                body += '<h3 class="gsub">%s<small>%s · %d topics · %s</small></h3>' % (sub, cards.span(cc, subj), n, std)
-            body += cards.gcards(cc, subj, "en")
-            for slug, name, us in cards.grades(cc, subj):
-                items.append(("%s%s %s worksheets" % (sub + " " if sub and len(parts) > 1 else "", name, NAME[subj].lower()),
-                              "%s/worksheets/%s/%s/%s/" % (SITE, cc, subj, slug)))
-        std0 = parts[0][3] if len(parts) == 1 else " and ".join(p[0] for p in parts)
-        secs += ('<section class="lang" id="%s"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%d topics · %s</small></h2></div>\n'
-                 '  <p class="lead">%s</p>%s\n</div></section>\n' % (sid, ICO_S if sid == "science" else ICO_M, h2, tot, std0, lead, body))
-        picks += '<a href="#%s"><small>%s</small><b>%s</b><span>%s</span></a>' % (sid, "%d topics" % tot, NAME[sid if sid in NAME else "math"], " · ".join(rng) if len(rng) == 1 else ", ".join(p[0] for p in parts))
+            if cc not in ccs:
+                ccs.append(cc)
+    LBL = {"us": "Common Core · NGSS · CSTA", "us-tx": "Texas (TEKS)", "ca-on": "Ontario", "ca-bc": "British Columbia"}
+    items, tot, body = [], 0, ""
+    for cc in ccs:
+        crow = [x for x in cards.CAT["countries"] if x["code"] == cc][0]
+        if len(ccs) > 1:
+            body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc != "us" else "")
+        body += cards.tiles(cc, "en")
+        for sb in cards.subjects(cc):
+            for slug, name, us in cards.grades(cc, sb["slug"]):
+                tot += len(us)
+                items.append(("%s%s %s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc") else "", name, sb["name"].lower()),
+                              "%s/worksheets/%s/%s/%s/" % (SITE, cc, sb["slug"], slug)))
+    h2w = "Worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
+    lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
+    secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%d topics</small></h2></div>\n'
+            '  <p class="lead">%s</p>%s\n</div></section>\n' % (ICO_M, h2w, tot, lead, body))
+    picks = ""
+    for sb in cards.subjects(ccs[0]):
+        gs = cards.grades(ccs[0], sb["slug"])
+        if gs:
+            picks += '<a href="#s-%s-%s">%s<small>%s</small><b>%s</b><span>%s</span></a>' % (
+                ccs[0], sb["slug"], cards.pk(cards.kind(sb["slug"]), "pk-" + cards.kind(sb["slug"])), "%d topics" % sum(len(g[2]) for g in gs), html.escape(sb["name"]),
+                cards.span(ccs[0], sb["slug"]))
     hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  <p>%s</p>\n  <div class="pick">%s</div>\n</div></div>\n'
             % (d["h1"], d["hp"], picks))
     s = re.sub(r'<div class="hero">.*?</div></div>\n', lambda m: hero, s, count=1, flags=re.S)
@@ -140,7 +151,7 @@ def build(c):
     for g in ld["@graph"]:
         if g["@type"] == "CollectionPage":
             g["name"], g["description"] = d["title"], d["desc"]
-            g["about"] = ["Mathematics", "Science"]
+            g["about"] = [x["name"] for x in cards.subjects(ccs[0])]
             g.pop("educationalAlignment", None)
         if g["@type"] == "ItemList":
             g["name"] = "Worksheets by grade"
@@ -148,7 +159,7 @@ def build(c):
         if g["@type"] == "FAQPage":
             g["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False) + s[m.end(1):]
-    s = s.replace("</head>", cards.CSS_G + "\n</head>", 1)
+    s = s.replace("</head>", cards.CSS_G + "\n" + cards.CSS_T + "\n" + cards.CSS_PK + "\n</head>", 1)
     # フッターに理科
     sci = [p for x in d["subj"] if x[0] == "science" for p in x[3]]
     if sci and "Science worksheets</a>" not in s:

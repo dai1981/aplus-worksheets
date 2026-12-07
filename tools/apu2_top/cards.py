@@ -66,3 +66,83 @@ def gcards(cc, subj, L, label=None, sep=", "):
 def span(cc, subj, dash="–"):
     g = grades(cc, subj)
     return "%s %s %s" % (g[0][1], dash, g[-1][1]) if len(g) > 1 else g[0][1]
+
+
+# ------------------------------------------------------------------ 教科タイル（アイコン＋教科名＋学年ボタン）
+# 同じ見た目を /worksheets/{国}/ と /worksheets/ のトップ（site/worksheets/inc/home_text.php）でも使う
+_P = {
+    "math": '<path d="M5 6h6M8 3v6M13 6h6M5 15l5 5M10 15l-5 5M13 16h6M13 20h6"/>',
+    "science": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/>',
+    "english": '<path d="M4 5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7 13l2-5 2 5M7.8 11.2h2.4"/>',
+    "computing": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 8l-2 2 2 2M15 8l2 2-2 2"/>',
+    "japanese": '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 7h5M9 10h5"/>',
+    "social": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+    "health": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    "pin": '<path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+}
+import re as _re
+
+
+def kind(slug):
+    if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
+    if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
+    if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|computacao|informatics|digital-technologies)$", slug): return "computing"
+    return "math"
+
+
+def icon(k, cls="wt-ic"):
+    return ('<svg class="%s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+            % (cls, _P.get(k, _P["math"])))
+
+
+CSS_T = ("<style>.wtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:6px 0 4px}"
+         ".wt{--c:#006633;--bg:#eef7f1;border:3px solid var(--c);border-bottom-width:6px;border-radius:18px;background:#fff;overflow:hidden}"
+         ".wt-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg);color:#1f3b2c;text-decoration:none}"
+         ".wt-h:hover{filter:brightness(.97)}"
+         ".wt-i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;background:var(--c);color:#fff;flex:0 0 auto}"
+         ".wt-i .wt-ic{width:30px;height:30px}"
+         ".wt-n{flex:1;font-size:20px;font-weight:800;line-height:1.25}.wt-n small{display:block;font-size:12.5px;font-weight:700;color:var(--c);margin-top:2px}"
+         ".wt-ar{width:20px;height:20px;color:var(--c);flex:0 0 auto}"
+         ".wt-g{list-style:none;margin:0;padding:12px 14px 14px;display:flex;flex-wrap:wrap;gap:6px}"
+         ".wt-g a{display:block;padding:6px 11px;border-radius:10px;border:1.5px solid #e2dbcc;color:#1f3b2c;text-decoration:none;font-weight:700;font-size:13.5px}"
+         ".wt-g a:hover{border-color:var(--c);color:var(--c)}"
+         ".wt-math{--c:#2b6cb0;--bg:#ebf4ff}.wt-science{--c:#2f855a;--bg:#ecf8f0}.wt-english{--c:#c05621;--bg:#fff3e8}"
+         ".wt-computing{--c:#6b46c1;--bg:#f3efff}.wt-japanese{--c:#b83280;--bg:#fdeef6}.wt-social{--c:#2c7a7b;--bg:#e8f7f7}"
+         ".wt-health{--c:#c53030;--bg:#fdecec}.wt-home{--c:#b7791f;--bg:#fdf5e6}"
+         ".wt-cty{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:18px 0 8px;font-size:13.5px;color:var(--sub)}.wt-cty:first-child{margin-top:4px}"
+         ".wt-cty b{font-size:17px;color:var(--green-d)}.wt-cty .wt-ic{width:18px;height:18px;color:var(--green)}"
+         ".pick a .wt-ic{width:20px;height:20px;vertical-align:-4px;margin-right:4px}"
+         "@media (max-width:560px){.wtiles{grid-template-columns:1fr}.wt-n{font-size:19px}}</style>")
+ARR_T = '<svg class="wt-ar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
+
+
+def tiles(cc, L):
+    """その国の全教科：大きなアイコン＋教科名＋単元数、下に学年ボタン"""
+    r = ""
+    for s in subjects(cc):
+        gs = grades(cc, s["slug"])
+        if not gs:
+            continue
+        k, n = kind(s["slug"]), sum(len(g[2]) for g in gs)
+        r += ('<div class="wt wt-%s" id="s-%s-%s"><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
+              % (k, cc, s["slug"], cc, s["slug"], icon(k), html.escape(s["name"]), tl(L, n), ARR_T,
+                 "".join('<li><a href="/worksheets/%s/%s/%s/">%s</a></li>' % (cc, s["slug"], g[0], html.escape(g[1])) for g in gs)))
+    return '<div class="wtiles">%s</div>' % r
+
+
+def cty_head(name, std):
+    return '<p class="wt-cty">%s<b>%s</b><span>%s</span></p>' % (icon("pin"), html.escape(name), html.escape(std))
+
+
+# ヒーローの 大きなボタン（学習単・日本語・英語）に つける アイコン
+_P["kana"] = '<path d="M4 5h16v14H4z"/><path d="M8.5 8.5h5M11 7v6.5c0 1.5-1 2.5-2.3 2.5S7 15 7.8 13.6c.8-1.4 3.4-2.6 6.2-1.6 1.6.6 2.2 2 1.4 3"/>'
+_P["sheet"] = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/>'
+CSS_PK = ("<style>.pk-i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;margin-bottom:8px;color:#fff;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.35)}"
+          ".pk-i svg{width:24px;height:24px}.pk-ma{background:#2b6cb0}.pk-ja{background:#b83280}.pk-en{background:#c05621}.pk-sc{background:#38a169}.pk-cs{background:#6b46c1}"
+          ".pk-math{background:#2b6cb0}.pk-science{background:#38a169}.pk-computing{background:#6b46c1}.pk-english{background:#c05621}"
+          ".pick a .pk-i+small{display:block}</style>")
+
+
+def pk(k, cls):
+    return '<span class="pk-i %s" aria-hidden="true">%s</span>' % (cls, icon(k, "pk-ic"))

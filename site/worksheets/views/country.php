@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/../inc/home_text.php';
 $country = get_country($seg[0]);
 if (!$country) not_found();
 T(array($country['lang']));
@@ -6,6 +7,9 @@ $subjects = qa('SELECT * FROM ws_subject WHERE country=? ORDER BY sort, name', a
 $base = $country['code'] . '/';
 $stds = array();
 foreach ($subjects as $s) $stds[subject_standard($country, $s['slug'])] = 1;   // math and science can follow different standards
+$gr = array();
+foreach (qa('SELECT country, subject, slug, name FROM ws_grade WHERE country=? ORDER BY sort', array($country['code'])) as $g)
+    $gr[$g['country'] . '/' . $g['subject']][] = $g;
 $crumbs = array(array(T('worksheets'), ''), array($country['name'], $base));
 
 page_head(array(
@@ -16,15 +20,16 @@ page_head(array(
 ));
 site_header($crumbs);
 ?>
-<main class="sn-wrap">
+<main class="sn-wrap hm">
 <h1><?= h(sprintf(T('country_h1'), $country['name'])) ?></h1>
-<div class="sx-hero"><p><?= h($country['intro']) ?></p></div>
-<h2><?= h(T('pick_subject')) ?></h2>
-<ul class="sx-grades">
-<?php foreach ($subjects as $s): ?>
-  <li><a href="<?= url($base . $s['slug'] . '/') ?>"><?= h($s['name']) ?><span class="n"><?= h(subject_standard($country, $s['slug'])) ?></span></a></li>
-<?php endforeach; ?>
+<?php home_country($country, $subjects, $gr, true); ?>
+<section class="hm-about">
+<p><?= h($country['intro']) ?></p>
+<ul class="hm-stds">
+<?php foreach ($subjects as $s) { ?>  <li><b><?= h($s['name']) ?></b>: <?= h(subject_standard($country, $s['slug'])) ?></li>
+<?php } ?>
 </ul>
+</section>
 </main>
 <?php
 echo breadcrumb_ld($crumbs);

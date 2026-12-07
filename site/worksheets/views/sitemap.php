@@ -40,7 +40,10 @@ if ($SM === '') {                                   // index
 }
 
 if ($SM === 'pages') {                              // home and the ranking in every language (linked to each other by hreflang)
-    $urls = array(array('', $ALL));
+    require_once __DIR__ . '/../inc/home_text.php';
+    $halt = home_alternates();
+    $urls = array(array('', $ALL, null, $halt));
+    foreach ($halt as $hl => $ap) if ($hl !== 'x-default' && $ap !== '') $urls[] = array($ap, $ALL, null, $halt);
     $alt = rank_alternates();
     foreach ($alt as $hl => $ap) if ($hl !== 'x-default') $urls[] = array($ap, null, null, $alt);
     sm_urlset($urls);
