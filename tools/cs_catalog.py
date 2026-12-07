@@ -24,6 +24,8 @@ SUBJ = {
                                  "intro": "Singapore O-Level Computing (syllabus 7155) worksheets for Secondary 3 and Secondary 4 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Binary and hexadecimal, spreadsheets and lookups, computer architecture and logic gates, networks, parity and check digits, algorithms, trace tables and Python programming, testing and validation, and ethics and Singapore law."},
     ("ph", "computer-science"): {"name": "ICT", "sort": 4,
                                  "intro": "Philippine senior high school ICT worksheets with answers, based on the ICT Support and Computer Programming Technologies electives of the DepEd Strengthened SHS curriculum: a short lesson, 100 practice questions and a printable worksheet for every topic. Grade 11 Computer Programming (Java) and Grade 12 Computer Systems Servicing: computer assembly and tools, operating systems, network cabling and IP configuration, servers and services, troubleshooting and maintenance, network security and Philippine ICT laws."},
+    ("za", "computer-science"): {"name": "Computer Applications Technology", "sort": 4,
+                                 "intro": "South African Computer Applications Technology (CAT) worksheets for Grades 10 to 12 with answers, following CAPS: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Hardware, software and storage, networks and the internet, e-mail and data costs, spreadsheets and databases, HTML, information management, emerging technologies, e-commerce, cyber security and South African ICT law."},
     ("vn", "tin-hoc"): {"name": "Tin học", "sort": 4,
                         "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 10 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân và thiết kế web."},
     ("th", "computing"): {"name": "วิทยาการคำนวณ", "sort": 4,
@@ -136,6 +138,11 @@ SGC = {
 PHC = {
     "grade-11": ("Grade 11", 11, "Grade 11 Computer Programming (Java): variables and primitive types, casting, the Math class, objects and strings, if statements and Boolean expressions, loops, writing classes and methods, arrays, ArrayList, 2D arrays, searching and sorting, recursion and text files."),
     "grade-12": ("Grade 12", 12, "Grade 12 Computer Systems Servicing: computer components, assembly and tools, memory and storage, operating systems, binary and hexadecimal, networks, cabling and IP configuration, protocols, servers and services, troubleshooting and maintenance, network security and Philippine ICT laws."),
+}
+ZAC = {
+    "grade-10": ("Grade 10", 10, "Grade 10 CAT: computer components, memory and storage, operating systems, binary and units of storage, networks, the internet and e-mail, spreadsheet functions, HTML and online safety."),
+    "grade-11": ("Grade 11", 11, "Grade 11 CAT: text, images and sound, compression, protocols, network security, spreadsheet lookups and cell references, databases, information management and South African ICT law."),
+    "grade-12": ("Grade 12", 12, "Grade 12 CAT: emerging technologies, troubleshooting and maintenance, e-commerce and online banking, encryption, database queries and cyber security."),
 }
 VNT = {
     3: "Tin học lớp 3: thông tin và xử lí thông tin, máy tính, sắp xếp và thư mục, an toàn trên Internet, làm việc theo các bước.",
@@ -313,6 +320,10 @@ def main():
         if os.path.isdir(os.path.join(base, "ph", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ph", "computer-science", slug)]
             c["grades"].append({"country": "ph", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in ZAC.items():
+        if os.path.isdir(os.path.join(base, "za", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("za", "computer-science", slug)]
+            c["grades"].append({"country": "za", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in VNT.items():
         slug = "lop-%d" % n
         if os.path.isdir(os.path.join(base, "vn", "tin-hoc", slug)):

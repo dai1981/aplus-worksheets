@@ -3016,6 +3016,11 @@ Grade 12 は GCSE の単元（systems-architecture・memory-and-storage・system
 leak で AP・College Board・exam・GCSE・$・£ などを止める。standard_code は「Strengthened SHS TechPro · Computer Systems Servicing · Setting Up Computer Networks」、standard_url は DepEd の strengthened SHS program ページ。トピックは topic_defs_computing（slug で自動）
 PH / ICT は Grade 11・12（29 単元）まで完了
 
+ZA / Computer Applications Technology（CAPS CAT Grades 10–12。IT（Delphi）はコードの書き方が合わないので CAT にした）— country `za`、subject `computer-science`（name「Computer Applications Technology」、sort 4）、grade `grade-10`〜`grade-12`。イギリス英語、learners。
+生成：`python3 tools/za_cs.py grade-10 [slug|番号]`（seed は 390000 + 1000 × grade + sort）。GCSE（uk_cs_gcse）・KS3（uk_cs_ks3：html-and-css・online-safety・databases-and-sql・encryption・cyber-security）、SG の表計算の 2 単元（sg_cs.u_sheet1・u_sheet2、名前とお金は sg_cs_gen.NAMES・money を差し替え）、PH の troubleshooting と、自前の単元（`tools/za_cs_gen.py`：internet-and-e-communication（URL の部分、ダウンロード時間とデータ量）、information-management、emerging-technologies、e-commerce-and-online-banking、south-african-ict-law-and-ethics（POPIA・Cybercrimes Act・ECTA・Copyright Act・PAIA・RICA））。
+fix：コード・表の外の 1,024 → 1 024、$ → R（$B$2 の $ は変えない）、CEOP → SAPS・Childline 116、AVR → UPS。domain は CAPS の 6 分野（Systems／Network／Internet Technologies、Information Management、Social Implications、Solution Development）、standard_code は「CAPS CAT Grade 10 · Solution Development」。topic_defs_computing に emerging-technologies・information-management・e-commerce を足した
+ZA / Computer Applications Technology は Grade 10〜12（23 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
