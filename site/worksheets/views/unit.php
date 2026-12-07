@@ -53,8 +53,8 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <article>
-  <span class="sn-grade"><?= h(gs($grade['name'], $subject['name']) . ' · ' . $u['domain']) ?></span>
-  <h1><?= h($u['title']) ?></h1>
+<?php $TITLE = '  <span class="sn-grade">' . h(gs($grade['name'], $subject['name']) . ' · ' . $u['domain']) . "</span>\n  <h1>" . h($u['title']) . "</h1>\n"; ?>
+<?php if (!$MIX) echo $TITLE; ?>
 
 <?php if ($MIX): ?>
   <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"></div>
@@ -66,6 +66,8 @@ site_header($crumbs);
 <?php endif; ?>
   </nav>
   <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
+  <div class="mx-title">
+<?= $TITLE ?>  </div>
 
 <?php else: ?>
   <div class="qz-hook" data-k="<?= h($pkey) ?>" data-n="<?= count($sets) ?>">
