@@ -30,6 +30,8 @@ SUBJ = {
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
     ("es", "tecnologia-y-digitalizacion"): {"name": "Tecnología y Digitalización", "sort": 4,
                                            "intro": "Fichas de Tecnología y Digitalización de 1.º a 3.º de ESO y de Digitalización de 4.º de ESO con soluciones, según la LOMLOE (Real Decreto 217/2022): para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una ficha para imprimir (A4). Pensamiento computacional y programación en Python, datos y algoritmos, redes e internet, robótica, seguridad y criptografía, inteligencia artificial y ciudadanía digital."},
+    ("ar", "educacion-digital"): {"name": "Educación Digital", "sort": 4,
+                                  "intro": "Fichas de Educación Digital, Programación y Robótica para la secundaria, de 1.er a 4.º año, con respuestas, según los NAP (Res. CFE 343/18): para cada tema, una explicación breve, 100 ejercicios que se corrigen al momento y una ficha para imprimir (A4). Pensamiento computacional y programación en Python, datos y algoritmos, redes e internet, robótica, seguridad y criptografía, inteligencia artificial y ciudadanía digital."},
     ("mx", "cultura-digital"): {"name": "Cultura Digital", "sort": 4,
                                "intro": "Ejercicios de Cultura Digital I, II y III para el bachillerato, con respuestas, según las progresiones de aprendizaje del MCCEMS: para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una hoja para imprimir. Ciudadanía digital, seguridad y datos personales, comunicación y colaboración, pensamiento algorítmico y programación en Python, bases de datos, redes, robótica e inteligencia artificial."},
 }
@@ -40,6 +42,10 @@ ES = {"1-eso": ("1.º de ESO", 7, "Tecnología y Digitalización de 1.º de ESO:
       "2-eso": ("2.º de ESO", 8, "Tecnología y Digitalización de 2.º de ESO: listas y diccionarios en Python, depuración, grafos, funciones, protocolos de red, ciudadanía en las redes sociales y creación digital."),
       "3-eso": ("3.º de ESO", 9, "Tecnología y Digitalización de 3.º de ESO: recursividad, búsqueda y ordenación, estructuras de datos, árboles y grafos, simulación, robótica, internet, datos personales y uso crítico de los medios."),
       "4-eso": ("4.º de ESO", 10, "Digitalización de 4.º de ESO: redes, experiencia de usuario, bases de datos y hojas de cálculo, ciberseguridad, criptografía, bienestar digital, inteligencia artificial y derechos digitales.")}
+AR = {"1-ano": ("1.er año", 7, "Educación Digital de 1.er año: tipos de datos, entradas y salidas, algoritmos con secuencia, selección y repetición, descomposición y funciones, almacenamiento y compresión, paquetes de datos y sustentabilidad digital."),
+      "2-ano": ("2.º año", 8, "Educación Digital de 2.º año: listas y diccionarios en Python, depuración, grafos, funciones, protocolos de red, ciudadanía en las redes sociales y creación digital."),
+      "3-ano": ("3.er año", 9, "Educación Digital de 3.er año: recursividad, búsqueda y ordenación, estructuras de datos, árboles y grafos, simulación, robótica, internet, datos personales y uso crítico de los medios."),
+      "4-ano": ("4.º año", 10, "Educación Digital de 4.º año: redes de computadoras, experiencia de usuario, bases de datos y hojas de cálculo, ciberseguridad, criptografía, bienestar digital, inteligencia artificial y derechos digitales.")}
 AU = {
     "foundation": ("Foundation", 0, "Foundation Digital Technologies: the parts of a computer, technology around us, sorting data into groups and keeping personal information safe."),
     "year-1": ("Year 1", 1, "Year 1 Digital Technologies: following instructions in order, moving a floor robot, finding bugs, using a computer and being safe and kind online."),
@@ -176,6 +182,10 @@ def main():
         if os.path.isdir(os.path.join(base, "mx", "cultura-digital", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("mx", "cultura-digital", slug)]
             c["grades"].append({"country": "mx", "subject": "cultura-digital", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in AR.items():
+        if os.path.isdir(os.path.join(base, "ar", "educacion-digital", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ar", "educacion-digital", slug)]
+            c["grades"].append({"country": "ar", "subject": "educacion-digital", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in ES.items():
         if os.path.isdir(os.path.join(base, "es", "tecnologia-y-digitalizacion", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("es", "tecnologia-y-digitalizacion", slug)]
@@ -192,7 +202,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion", "cultura-digital")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion", "cultura-digital", "educacion-digital")), "computing grades")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1157 @@
+{
+ "slug": "paralelismo-y-sistemas-distribuidos",
+ "title": "Paralelismo y sistemas distribuidos",
+ "seo_title": "Paralelismo – Educación Digital 3.er año: fichas con respuestas",
+ "short_title": "Paralelismo",
+ "domain": "Entornos digitales de aprendizaje",
+ "standard_code": "NAP Educación Digital, Programación y Robótica · secundaria, ciclo básico · Entornos digitales de aprendizaje",
+ "standard_url": "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/nap_educacion_digital_programacion_y_robotica.pdf",
+ "standard_text": "Comprender el paralelismo, la concurrencia y el almacenamiento y el procesamiento distribuidos, como los servicios en la nube. (síntesis de los NAP de Educación Digital, Programación y Robótica, Res. CFE 343/18, educación secundaria, ciclo básico)",
+ "meta_desc": "Paralelismo en Educación Digital de 3.er año (secundaria, NAP): paralelismo y concurrencia, procesadores multinúcleo, ahorro de tiempo, partes secuenciales, sistemas distribuidos, la nube y redundancia. 100 ejercicios que se corrigen al momento, con explicaciones, y una ficha para imprimir con respuestas.",
+ "key_big": "Repartir el trabajo para ganar tiempo",
+ "key_sub": "Las tareas independientes se pueden hacer a la vez; la parte secuencial sigue tardando lo mismo.",
+ "body_html": "<h2>Cómo se piensa</h2><p>En el <b>paralelismo</b>, varias tareas se ejecutan a la vez en <b>núcleos</b> o computadoras distintas.</p><p>La mejora tiene un límite: la parte del trabajo que hay que hacer en secuencia no se acelera, por muchos procesadores que se usen.</p><p>En un <b>sistema distribuido</b>, varias computadoras conectados en red guardan y procesan datos. Las copias en varios servidores (<b>redundancia</b>) evitan pérdidas.</p><div class='sn-ex'><span class='sn-ex-t'>Ejemplo</span><p class='sn-ex-q'>Un trabajo tiene 20 s secuenciales y 60 s que se pueden repartir. ¿Cuánto tarda con 3 procesadores?</p><p class='sn-ex-s'>La parte secuencial sigue siendo de 20 s.</p><p class='sn-ex-s'>60 : 3 = 20 s.</p><p class='sn-ex-s'>20 + 20 = 40 s.</p><p class='sn-ex-a'>Respuesta: 40 s</p></div><h2>Errores frecuentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Error frecuente</th><th>Lo que hay que recordar</th></tr></thead><tbody><tr><td>Pensar que el doble de procesadores siempre reduce el tiempo a la mitad.</td><td>La parte secuencial y la comunicación limitan la mejora.</td></tr><tr><td>Confundir paralelismo y concurrencia.</td><td>En la concurrencia, las tareas se turnan en el uso de los recursos.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "¿Qué es la computación en la nube?",
+   "a": "Es usar el almacenamiento y el procesamiento de servidores de centros de datos a través de internet."
+  },
+  {
+   "q": "¿Por qué guardar copias en varios sitios?",
+   "a": "Si un servidor falla, los datos siguen disponibles en otro."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Cálculos de tiempo",
+   "items": [
+    {
+     "q": "Una tarea tarda <b>40 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>2 procesadores</b>, en el caso ideal?",
+     "c": [
+      "20 min",
+      "40 min",
+      "80 min",
+      "38 min"
+     ],
+     "a": 0,
+     "e": "Cada procesador hace 1/2 del trabajo al mismo tiempo: 40 : 2 = 20 min."
+    },
+    {
+     "q": "Una tarea tarda <b>80 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>5 procesadores</b>, en el caso ideal?",
+     "c": [
+      "75 min",
+      "16 min",
+      "80 min",
+      "400 min"
+     ],
+     "a": 1,
+     "e": "Cada procesador hace 1/5 del trabajo al mismo tiempo: 80 : 5 = 16 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>12 servidores</b> distintos, con 4 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "5",
+      "4",
+      "11",
+      "3"
+     ],
+     "a": 3,
+     "e": "Si cada parte tiene 4 copias, solo se pierde cuando fallan las 4: se aguantan 3 fallos."
+    },
+    {
+     "q": "Un archivo se guarda en <b>18 servidores</b> distintos, con 3 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "17",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "Si cada parte tiene 3 copias, solo se pierde cuando fallan las 3: se aguantan 2 fallos."
+    },
+    {
+     "q": "Un archivo se guarda en <b>10 servidores</b> distintos, con 2 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "9",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si cada parte tiene 2 copias, solo se pierde cuando fallan las 2: se aguantan 1 fallos."
+    },
+    {
+     "q": "Una tarea tarda <b>80 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>4 procesadores</b>, en el caso ideal?",
+     "c": [
+      "80 min",
+      "76 min",
+      "20 min",
+      "320 min"
+     ],
+     "a": 2,
+     "e": "Cada procesador hace 1/4 del trabajo al mismo tiempo: 80 : 4 = 20 min."
+    },
+    {
+     "q": "Una tarea tarda <b>120 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>5 procesadores</b>, en el caso ideal?",
+     "c": [
+      "600 min",
+      "115 min",
+      "120 min",
+      "24 min"
+     ],
+     "a": 3,
+     "e": "Cada procesador hace 1/5 del trabajo al mismo tiempo: 120 : 5 = 24 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>15 servidores</b> distintos, con 3 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "14",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 3 copias, solo se pierde cuando fallan las 3: se aguantan 2 fallos."
+    },
+    {
+     "q": "Un archivo se guarda en <b>8 servidores</b> distintos, con 2 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "2",
+      "7",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 2 copias, solo se pierde cuando fallan las 2: se aguantan 1 fallos."
+    },
+    {
+     "q": "Una tarea tarda <b>120 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>8 procesadores</b>, en el caso ideal?",
+     "c": [
+      "960 min",
+      "120 min",
+      "112 min",
+      "15 min"
+     ],
+     "a": 3,
+     "e": "Cada procesador hace 1/8 del trabajo al mismo tiempo: 120 : 8 = 15 min."
+    },
+    {
+     "q": "Un programa tiene <b>30 s</b> de trabajo que solo se puede hacer en secuencia y <b>60 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 2 procesadores?",
+     "c": [
+      "90 s",
+      "60 s",
+      "30 s",
+      "45 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 30 + 60 : 2 = 60 s."
+    },
+    {
+     "q": "Un archivo se guarda en <b>20 servidores</b> distintos, con 4 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "3",
+      "5",
+      "19",
+      "4"
+     ],
+     "a": 0,
+     "e": "Si cada parte tiene 4 copias, solo se pierde cuando fallan las 4: se aguantan 3 fallos."
+    },
+    {
+     "q": "Un programa tiene <b>20 s</b> de trabajo que solo se puede hacer en secuencia y <b>80 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 5 procesadores?",
+     "c": [
+      "16 s",
+      "36 s",
+      "20 s",
+      "100 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 20 + 80 : 5 = 36 s."
+    },
+    {
+     "q": "Un programa tiene <b>20 s</b> de trabajo que solo se puede hacer en secuencia y <b>80 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 2 procesadores?",
+     "c": [
+      "60 s",
+      "40 s",
+      "100 s",
+      "50 s"
+     ],
+     "a": 0,
+     "e": "La parte secuencial no se acelera: 20 + 80 : 2 = 60 s."
+    },
+    {
+     "q": "Una tarea tarda <b>80 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>8 procesadores</b>, en el caso ideal?",
+     "c": [
+      "72 min",
+      "10 min",
+      "640 min",
+      "80 min"
+     ],
+     "a": 1,
+     "e": "Cada procesador hace 1/8 del trabajo al mismo tiempo: 80 : 8 = 10 min."
+    },
+    {
+     "q": "Un programa tiene <b>20 s</b> de trabajo que solo se puede hacer en secuencia y <b>80 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 10 procesadores?",
+     "c": [
+      "8 s",
+      "28 s",
+      "10 s",
+      "100 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 20 + 80 : 10 = 28 s."
+    },
+    {
+     "q": "Una tarea tarda <b>60 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>10 procesadores</b>, en el caso ideal?",
+     "c": [
+      "6 min",
+      "600 min",
+      "60 min",
+      "50 min"
+     ],
+     "a": 0,
+     "e": "Cada procesador hace 1/10 del trabajo al mismo tiempo: 60 : 10 = 6 min."
+    },
+    {
+     "q": "Un programa tiene <b>20 s</b> de trabajo que solo se puede hacer en secuencia y <b>40 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 2 procesadores?",
+     "c": [
+      "30 s",
+      "20 s",
+      "40 s",
+      "60 s"
+     ],
+     "a": 2,
+     "e": "La parte secuencial no se acelera: 20 + 40 : 2 = 40 s."
+    },
+    {
+     "q": "Un archivo se guarda en <b>9 servidores</b> distintos, con 3 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "8",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 3 copias, solo se pierde cuando fallan las 3: se aguantan 2 fallos."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>50 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 10 procesadores?",
+     "c": [
+      "15 s",
+      "6 s",
+      "5 s",
+      "60 s"
+     ],
+     "a": 0,
+     "e": "La parte secuencial no se acelera: 10 + 50 : 10 = 15 s."
+    }
+   ]
+  },
+  {
+   "title": "Conceptos",
+   "items": [
+    {
+     "q": "¿Qué significa «almacenamiento distribuido»?",
+     "c": [
+      "una unidad de procesamiento dentro del procesador",
+      "ejecutar varias tareas a la vez en procesadores distintos",
+      "guardar partes o copias de los datos en varias computadoras",
+      "varias tareas que comparten los mismos recursos y se turnan"
+     ],
+     "a": 2,
+     "e": "«almacenamiento distribuido»: guardar partes o copias de los datos en varias computadoras."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: varias tareas que comparten los mismos recursos y se turnan?",
+     "c": [
+      "computación en la nube",
+      "centro de datos",
+      "sistema distribuido",
+      "concurrencia"
+     ],
+     "a": 3,
+     "e": "«concurrencia»: varias tareas que comparten los mismos recursos y se turnan."
+    },
+    {
+     "q": "¿Qué significa «procesador multinúcleo»?",
+     "c": [
+      "un edificio con miles de servidores",
+      "un chip con varios núcleos que trabajan a la vez",
+      "una unidad de procesamiento dentro del procesador",
+      "varias computadoras conectados en red que trabajan juntos"
+     ],
+     "a": 1,
+     "e": "«procesador multinúcleo»: un chip con varios núcleos que trabajan a la vez."
+    },
+    {
+     "q": "¿Qué significa «concurrencia»?",
+     "c": [
+      "usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "una unidad de procesamiento dentro del procesador",
+      "varias tareas que comparten los mismos recursos y se turnan",
+      "mantener copias extra para no perder datos cuando algo falla"
+     ],
+     "a": 2,
+     "e": "«concurrencia»: varias tareas que comparten los mismos recursos y se turnan."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: mantener copias extra para no perder datos cuando algo falla?",
+     "c": [
+      "servidor",
+      "paralelismo",
+      "almacenamiento distribuido",
+      "redundancia"
+     ],
+     "a": 3,
+     "e": "«redundancia»: mantener copias extra para no perder datos cuando algo falla."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una computadora que ofrece servicios a otros por la red?",
+     "c": [
+      "sistema distribuido",
+      "almacenamiento distribuido",
+      "paralelismo",
+      "servidor"
+     ],
+     "a": 3,
+     "e": "«servidor»: una computadora que ofrece servicios a otros por la red."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "sistema distribuido – varias tareas que comparten los mismos recursos y se turnan",
+      "servidor – una computadora que ofrece servicios a otros por la red",
+      "procesador multinúcleo – un chip con varios núcleos que trabajan a la vez",
+      "núcleo – una unidad de procesamiento dentro del procesador"
+     ],
+     "a": 0,
+     "e": "La pareja correcta es: sistema distribuido – varias computadoras conectados en red que trabajan juntos."
+    },
+    {
+     "q": "¿Qué significa «computación en la nube»?",
+     "c": [
+      "usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "un edificio con miles de servidores",
+      "un chip con varios núcleos que trabajan a la vez",
+      "mantener copias extra para no perder datos cuando algo falla"
+     ],
+     "a": 0,
+     "e": "«computación en la nube»: usar el procesamiento y el almacenamiento de servidores a través de internet."
+    },
+    {
+     "q": "¿Qué significa «centro de datos»?",
+     "c": [
+      "guardar partes o copias de los datos en varias computadoras",
+      "varias computadoras conectados en red que trabajan juntos",
+      "un edificio con miles de servidores",
+      "ejecutar varias tareas a la vez en procesadores distintos"
+     ],
+     "a": 2,
+     "e": "«centro de datos»: un edificio con miles de servidores."
+    },
+    {
+     "q": "¿Qué pareja es correcta?",
+     "c": [
+      "redundancia – guardar partes o copias de los datos en varias computadoras",
+      "concurrencia – usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "paralelismo – ejecutar varias tareas a la vez en procesadores distintos",
+      "centro de datos – varias computadoras conectados en red que trabajan juntos"
+     ],
+     "a": 2,
+     "e": "«paralelismo»: ejecutar varias tareas a la vez en procesadores distintos."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "concurrencia – ejecutar varias tareas a la vez en procesadores distintos",
+      "centro de datos – un edificio con miles de servidores",
+      "procesador multinúcleo – un chip con varios núcleos que trabajan a la vez",
+      "computación en la nube – usar el procesamiento y el almacenamiento de servidores a través de internet"
+     ],
+     "a": 0,
+     "e": "La pareja correcta es: concurrencia – varias tareas que comparten los mismos recursos y se turnan."
+    },
+    {
+     "q": "¿Qué significa «sistema distribuido»?",
+     "c": [
+      "usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "ejecutar varias tareas a la vez en procesadores distintos",
+      "mantener copias extra para no perder datos cuando algo falla",
+      "varias computadoras conectados en red que trabajan juntos"
+     ],
+     "a": 3,
+     "e": "«sistema distribuido»: varias computadoras conectados en red que trabajan juntos."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: varias computadoras conectados en red que trabajan juntos?",
+     "c": [
+      "concurrencia",
+      "redundancia",
+      "paralelismo",
+      "sistema distribuido"
+     ],
+     "a": 3,
+     "e": "«sistema distribuido»: varias computadoras conectados en red que trabajan juntos."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: ejecutar varias tareas a la vez en procesadores distintos?",
+     "c": [
+      "paralelismo",
+      "almacenamiento distribuido",
+      "concurrencia",
+      "computación en la nube"
+     ],
+     "a": 0,
+     "e": "«paralelismo»: ejecutar varias tareas a la vez en procesadores distintos."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "servidor – una computadora que ofrece servicios a otros por la red",
+      "centro de datos – varias tareas que comparten los mismos recursos y se turnan",
+      "computación en la nube – usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "redundancia – mantener copias extra para no perder datos cuando algo falla"
+     ],
+     "a": 1,
+     "e": "La pareja correcta es: centro de datos – un edificio con miles de servidores."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: usar el procesamiento y el almacenamiento de servidores a través de internet?",
+     "c": [
+      "paralelismo",
+      "computación en la nube",
+      "almacenamiento distribuido",
+      "redundancia"
+     ],
+     "a": 1,
+     "e": "«computación en la nube»: usar el procesamiento y el almacenamiento de servidores a través de internet."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: un edificio con miles de servidores?",
+     "c": [
+      "centro de datos",
+      "redundancia",
+      "almacenamiento distribuido",
+      "núcleo"
+     ],
+     "a": 0,
+     "e": "«centro de datos»: un edificio con miles de servidores."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: un chip con varios núcleos que trabajan a la vez?",
+     "c": [
+      "centro de datos",
+      "procesador multinúcleo",
+      "almacenamiento distribuido",
+      "paralelismo"
+     ],
+     "a": 1,
+     "e": "«procesador multinúcleo»: un chip con varios núcleos que trabajan a la vez."
+    },
+    {
+     "q": "¿Qué significa «servidor»?",
+     "c": [
+      "un chip con varios núcleos que trabajan a la vez",
+      "una computadora que ofrece servicios a otros por la red",
+      "varias computadoras conectados en red que trabajan juntos",
+      "guardar partes o copias de los datos en varias computadoras"
+     ],
+     "a": 1,
+     "e": "«servidor»: una computadora que ofrece servicios a otros por la red."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "sistema distribuido – varias computadoras conectados en red que trabajan juntos",
+      "paralelismo – ejecutar varias tareas a la vez en procesadores distintos",
+      "núcleo – una computadora que ofrece servicios a otros por la red",
+      "computación en la nube – usar el procesamiento y el almacenamiento de servidores a través de internet"
+     ],
+     "a": 2,
+     "e": "La pareja correcta es: núcleo – una unidad de procesamiento dentro del procesador."
+    }
+   ]
+  },
+  {
+   "title": "¿Verdadero o falso?",
+   "items": [
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es correcta?",
+     "c": [
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Redundancia significa borrar las copias repetidas."
+     ],
+     "a": 1,
+     "e": "Guardar copias en varios servidores protege los datos frente a fallos."
+    },
+    {
+     "q": "¿Qué afirmación sobre el paralelismo es falsa?",
+     "c": [
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos."
+     ],
+     "a": 2,
+     "e": "La frase «Un sistema distribuido es una única computadora muy grande» es falsa. Son varias computadoras conectados en red."
+    },
+    {
+     "q": "¿Qué afirmación sobre el paralelismo es verdadera?",
+     "c": [
+      "Redundancia significa borrar las copias repetidas.",
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido."
+     ],
+     "a": 1,
+     "e": "Repartir un trabajo entre computadoras puede reducir el tiempo total."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sistemas distribuidos es verdadera?",
+     "c": [
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Redundancia significa borrar las copias repetidas.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Guardar copias en varios servidores protege los datos frente a fallos."
+     ],
+     "a": 3,
+     "e": "Guardar copias en varios servidores protege los datos frente a fallos."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es correcta?",
+     "c": [
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "Redundancia significa borrar las copias repetidas.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Un sistema distribuido es una única computadora muy grande."
+     ],
+     "a": 0,
+     "e": "Repartir un trabajo entre computadoras puede reducir el tiempo total."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es incorrecta?",
+     "c": [
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos."
+     ],
+     "a": 0,
+     "e": "La frase «Un sistema distribuido es una única computadora muy grande» es falsa. Son varias computadoras conectados en red."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es correcta?",
+     "c": [
+      "Los servicios en la nube usan muchos servidores que trabajan juntos.",
+      "Redundancia significa borrar las copias repetidas.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Un sistema distribuido es una única computadora muy grande."
+     ],
+     "a": 0,
+     "e": "Los servicios en la nube usan muchos servidores que trabajan juntos."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es incorrecta?",
+     "c": [
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores."
+     ],
+     "a": 2,
+     "e": "La frase «En la nube, los archivos se guardan solo en tu propio celular» es falsa. Se guardan en servidores de centros de datos."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es correcta?",
+     "c": [
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Redundancia significa borrar las copias repetidas.",
+      "Guardar copias en varios servidores protege los datos frente a fallos."
+     ],
+     "a": 3,
+     "e": "Guardar copias en varios servidores protege los datos frente a fallos."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es correcta?",
+     "c": [
+      "Redundancia significa borrar las copias repetidas.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "En la nube, los archivos se guardan solo en tu propio celular."
+     ],
+     "a": 2,
+     "e": "Repartir un trabajo entre computadoras puede reducir el tiempo total."
+    },
+    {
+     "q": "¿Qué afirmación sobre el paralelismo es verdadera?",
+     "c": [
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Redundancia significa borrar las copias repetidas."
+     ],
+     "a": 1,
+     "e": "Guardar copias en varios servidores protege los datos frente a fallos."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es incorrecta?",
+     "c": [
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos.",
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores."
+     ],
+     "a": 0,
+     "e": "La frase «En la nube, los archivos se guardan solo en tu propio celular» es falsa. Se guardan en servidores de centros de datos."
+    },
+    {
+     "q": "¿Qué afirmación sobre el paralelismo es falsa?",
+     "c": [
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores.",
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido."
+     ],
+     "a": 3,
+     "e": "La frase «Con el doble de procesadores, cualquier programa va exactamente el doble de rápido» es falsa. Las partes secuenciales y la comunicación entre procesadores limitan la mejora."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es incorrecta?",
+     "c": [
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos."
+     ],
+     "a": 0,
+     "e": "La frase «Un sistema distribuido es una única computadora muy grande» es falsa. Son varias computadoras conectados en red."
+    },
+    {
+     "q": "¿Qué frase sobre el paralelismo es correcta?",
+     "c": [
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Redundancia significa borrar las copias repetidas."
+     ],
+     "a": 1,
+     "e": "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es correcta?",
+     "c": [
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Redundancia significa borrar las copias repetidas."
+     ],
+     "a": 1,
+     "e": "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es incorrecta?",
+     "c": [
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "Guardar copias en varios servidores protege los datos frente a fallos."
+     ],
+     "a": 2,
+     "e": "La frase «Con el doble de procesadores, cualquier programa va exactamente el doble de rápido» es falsa. Las partes secuenciales y la comunicación entre procesadores limitan la mejora."
+    },
+    {
+     "q": "¿Qué afirmación sobre el paralelismo es falsa?",
+     "c": [
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "Un procesador de 4 núcleos puede ejecutar 4 tareas a la vez.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "La parte de un programa que tiene que hacerse en secuencia no se acelera con más procesadores."
+     ],
+     "a": 2,
+     "e": "La frase «En la nube, los archivos se guardan solo en tu propio celular» es falsa. Se guardan en servidores de centros de datos."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sistemas distribuidos es falsa?",
+     "c": [
+      "Repartir un trabajo entre computadoras puede reducir el tiempo total.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos.",
+      "Guardar copias en varios servidores protege los datos frente a fallos.",
+      "En la nube, los archivos se guardan solo en tu propio celular."
+     ],
+     "a": 3,
+     "e": "La frase «En la nube, los archivos se guardan solo en tu propio celular» es falsa. Se guardan en servidores de centros de datos."
+    },
+    {
+     "q": "¿Qué frase sobre los sistemas distribuidos es correcta?",
+     "c": [
+      "Un sistema distribuido es una única computadora muy grande.",
+      "Con el doble de procesadores, cualquier programa va exactamente el doble de rápido.",
+      "En la nube, los archivos se guardan solo en tu propio celular.",
+      "Los servicios en la nube usan muchos servidores que trabajan juntos."
+     ],
+     "a": 3,
+     "e": "Los servicios en la nube usan muchos servidores que trabajan juntos."
+    }
+   ]
+  },
+  {
+   "title": "Procesadores y servidores",
+   "items": [
+    {
+     "q": "Una tarea tarda <b>120 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>10 procesadores</b>, en el caso ideal?",
+     "c": [
+      "120 min",
+      "1200 min",
+      "110 min",
+      "12 min"
+     ],
+     "a": 3,
+     "e": "Cada procesador hace 1/10 del trabajo al mismo tiempo: 120 : 10 = 12 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>16 servidores</b> distintos, con 4 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "15"
+     ],
+     "a": 1,
+     "e": "Si cada parte tiene 4 copias, solo se pierde cuando fallan las 4: se aguantan 3 fallos."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "centro de datos – guardar partes o copias de los datos en varias computadoras",
+      "procesador multinúcleo – un chip con varios núcleos que trabajan a la vez",
+      "servidor – una computadora que ofrece servicios a otros por la red",
+      "paralelismo – ejecutar varias tareas a la vez en procesadores distintos"
+     ],
+     "a": 0,
+     "e": "La pareja correcta es: centro de datos – un edificio con miles de servidores."
+    },
+    {
+     "q": "¿Qué pareja es correcta?",
+     "c": [
+      "procesador multinúcleo – un edificio con miles de servidores",
+      "redundancia – un edificio con miles de servidores",
+      "computación en la nube – usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "paralelismo – un edificio con miles de servidores"
+     ],
+     "a": 2,
+     "e": "«computación en la nube»: usar el procesamiento y el almacenamiento de servidores a través de internet."
+    },
+    {
+     "q": "¿Qué significa «núcleo»?",
+     "c": [
+      "un edificio con miles de servidores",
+      "una unidad de procesamiento dentro del procesador",
+      "usar el procesamiento y el almacenamiento de servidores a través de internet",
+      "varias tareas que comparten los mismos recursos y se turnan"
+     ],
+     "a": 1,
+     "e": "«núcleo»: una unidad de procesamiento dentro del procesador."
+    },
+    {
+     "q": "Una tarea tarda <b>40 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>8 procesadores</b>, en el caso ideal?",
+     "c": [
+      "40 min",
+      "320 min",
+      "32 min",
+      "5 min"
+     ],
+     "a": 3,
+     "e": "Cada procesador hace 1/8 del trabajo al mismo tiempo: 40 : 8 = 5 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>12 servidores</b> distintos, con 3 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "11",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 3 copias, solo se pierde cuando fallan las 3: se aguantan 2 fallos."
+    },
+    {
+     "q": "Una tarea tarda <b>40 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>4 procesadores</b>, en el caso ideal?",
+     "c": [
+      "36 min",
+      "10 min",
+      "40 min",
+      "160 min"
+     ],
+     "a": 1,
+     "e": "Cada procesador hace 1/4 del trabajo al mismo tiempo: 40 : 4 = 10 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>12 servidores</b> distintos, con 2 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "11",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 2 copias, solo se pierde cuando fallan las 2: se aguantan 1 fallos."
+    },
+    {
+     "q": "Un archivo se guarda en <b>6 servidores</b> distintos, con 2 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Si cada parte tiene 2 copias, solo se pierde cuando fallan las 2: se aguantan 1 fallos."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>90 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 5 procesadores?",
+     "c": [
+      "100 s",
+      "20 s",
+      "18 s",
+      "28 s"
+     ],
+     "a": 3,
+     "e": "La parte secuencial no se acelera: 10 + 90 : 5 = 28 s."
+    },
+    {
+     "q": "Una tarea tarda <b>200 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>4 procesadores</b>, en el caso ideal?",
+     "c": [
+      "196 min",
+      "800 min",
+      "200 min",
+      "50 min"
+     ],
+     "a": 3,
+     "e": "Cada procesador hace 1/4 del trabajo al mismo tiempo: 200 : 4 = 50 min."
+    },
+    {
+     "q": "¿Qué significa «redundancia»?",
+     "c": [
+      "mantener copias extra para no perder datos cuando algo falla",
+      "ejecutar varias tareas a la vez en procesadores distintos",
+      "guardar partes o copias de los datos en varias computadoras",
+      "varias tareas que comparten los mismos recursos y se turnan"
+     ],
+     "a": 0,
+     "e": "«redundancia»: mantener copias extra para no perder datos cuando algo falla."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "redundancia – mantener copias extra para no perder datos cuando algo falla",
+      "sistema distribuido – varias computadoras conectados en red que trabajan juntos",
+      "centro de datos – un edificio con miles de servidores",
+      "paralelismo – un chip con varios núcleos que trabajan a la vez"
+     ],
+     "a": 3,
+     "e": "La pareja correcta es: paralelismo – ejecutar varias tareas a la vez en procesadores distintos."
+    },
+    {
+     "q": "Un programa tiene <b>30 s</b> de trabajo que solo se puede hacer en secuencia y <b>60 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 5 procesadores?",
+     "c": [
+      "90 s",
+      "42 s",
+      "12 s",
+      "18 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 30 + 60 : 5 = 42 s."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>90 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 10 procesadores?",
+     "c": [
+      "9 s",
+      "100 s",
+      "19 s",
+      "10 s"
+     ],
+     "a": 2,
+     "e": "La parte secuencial no se acelera: 10 + 90 : 10 = 19 s."
+    },
+    {
+     "q": "Una tarea tarda <b>40 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>5 procesadores</b>, en el caso ideal?",
+     "c": [
+      "8 min",
+      "200 min",
+      "40 min",
+      "35 min"
+     ],
+     "a": 0,
+     "e": "Cada procesador hace 1/5 del trabajo al mismo tiempo: 40 : 5 = 8 min."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una unidad de procesamiento dentro del procesador?",
+     "c": [
+      "núcleo",
+      "computación en la nube",
+      "servidor",
+      "paralelismo"
+     ],
+     "a": 0,
+     "e": "«núcleo»: una unidad de procesamiento dentro del procesador."
+    },
+    {
+     "q": "Un programa tiene <b>20 s</b> de trabajo que solo se puede hacer en secuencia y <b>40 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 10 procesadores?",
+     "c": [
+      "60 s",
+      "4 s",
+      "24 s",
+      "6 s"
+     ],
+     "a": 2,
+     "e": "La parte secuencial no se acelera: 20 + 40 : 10 = 24 s."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>90 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 2 procesadores?",
+     "c": [
+      "100 s",
+      "55 s",
+      "45 s",
+      "50 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 10 + 90 : 2 = 55 s."
+    }
+   ]
+  },
+  {
+   "title": "Ejercicios variados",
+   "items": [
+    {
+     "q": "¿Cuántos bits hay en <b>4 bytes</b>?",
+     "c": [
+      "32",
+      "8",
+      "64",
+      "16"
+     ],
+     "a": 0,
+     "e": "1 byte = 8 bits: 4 × 8 = 32 bits."
+    },
+    {
+     "q": "Una tarea tarda <b>120 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>4 procesadores</b>, en el caso ideal?",
+     "c": [
+      "116 min",
+      "30 min",
+      "480 min",
+      "120 min"
+     ],
+     "a": 1,
+     "e": "Cada procesador hace 1/4 del trabajo al mismo tiempo: 120 : 4 = 30 min."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>2 KiB</b> (1 KiB = 1024 bytes)?",
+     "c": [
+      "2048",
+      "2000",
+      "1024",
+      "16.384"
+     ],
+     "a": 0,
+     "e": "2 × 1024 = 2048 bytes."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>3 MB</b> (prefijos del Sistema Internacional, 1 kB = 1000 bytes)?",
+     "c": [
+      "30.000.000",
+      "3000",
+      "24.000.000",
+      "3.000.000"
+     ],
+     "a": 3,
+     "e": "3 × 1.000.000 = 3.000.000 bytes."
+    },
+    {
+     "q": "En un pendrive de <b>32 GB</b> se van a guardar archivos de 2 MB cada uno. ¿Cuántos archivos caben como máximo (1 GB = 1000 MB)?",
+     "c": [
+      "16",
+      "16.384",
+      "16.000",
+      "64.000"
+     ],
+     "a": 2,
+     "e": "32 GB = 32.000 MB; 32.000 : 2 = 16.000."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>3 GB</b> (prefijos del Sistema Internacional, 1 kB = 1000 bytes)?",
+     "c": [
+      "30.000.000.000",
+      "3.000.000",
+      "3.000.000.000",
+      "24.000.000.000"
+     ],
+     "a": 2,
+     "e": "3 × 1.000.000.000 = 3.000.000.000 bytes."
+    },
+    {
+     "q": "Una tarea tarda <b>60 minutos</b> en un solo procesador y se puede dividir en partes iguales e independientes. ¿Cuánto tarda con <b>5 procesadores</b>, en el caso ideal?",
+     "c": [
+      "55 min",
+      "300 min",
+      "12 min",
+      "60 min"
+     ],
+     "a": 2,
+     "e": "Cada procesador hace 1/5 del trabajo al mismo tiempo: 60 : 5 = 12 min."
+    },
+    {
+     "q": "Un archivo se guarda en <b>24 servidores</b> distintos, con 4 copias de cada parte. ¿Cuántos servidores pueden fallar a la vez sin que se pierda ninguna parte, en el peor caso?",
+     "c": [
+      "23",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si cada parte tiene 4 copias, solo se pierde cuando fallan las 4: se aguantan 3 fallos."
+    },
+    {
+     "q": "¿Cuántos bits hay en <b>128 bytes</b>?",
+     "c": [
+      "16",
+      "2048",
+      "256",
+      "1024"
+     ],
+     "a": 3,
+     "e": "1 byte = 8 bits: 128 × 8 = 1024 bits."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>4 KiB</b> (1 KiB = 1024 bytes)?",
+     "c": [
+      "4096",
+      "4000",
+      "2048",
+      "32.768"
+     ],
+     "a": 0,
+     "e": "4 × 1024 = 4096 bytes."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>50 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 5 procesadores?",
+     "c": [
+      "12 s",
+      "60 s",
+      "10 s",
+      "20 s"
+     ],
+     "a": 3,
+     "e": "La parte secuencial no se acelera: 10 + 50 : 5 = 20 s."
+    },
+    {
+     "q": "En un pendrive de <b>64 GB</b> se van a guardar archivos de 8 MB cada uno. ¿Cuántos archivos caben como máximo (1 GB = 1000 MB)?",
+     "c": [
+      "512.000",
+      "8000",
+      "8",
+      "8192"
+     ],
+     "a": 1,
+     "e": "64 GB = 64.000 MB; 64.000 : 8 = 8000."
+    },
+    {
+     "q": "Un programa tiene <b>10 s</b> de trabajo que solo se puede hacer en secuencia y <b>50 s</b> que se pueden repartir entre procesadores. ¿Cuánto tarda con 2 procesadores?",
+     "c": [
+      "60 s",
+      "35 s",
+      "25 s",
+      "30 s"
+     ],
+     "a": 1,
+     "e": "La parte secuencial no se acelera: 10 + 50 : 2 = 35 s."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>5 kB</b> (prefijos del Sistema Internacional, 1 kB = 1000 bytes)?",
+     "c": [
+      "40.000",
+      "5000",
+      "50.000",
+      "5120"
+     ],
+     "a": 1,
+     "e": "5 × 1000 = 5000 bytes."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>4 MB</b> (prefijos del Sistema Internacional, 1 kB = 1000 bytes)?",
+     "c": [
+      "4000",
+      "4.000.000",
+      "40.000.000",
+      "32.000.000"
+     ],
+     "a": 1,
+     "e": "4 × 1.000.000 = 4.000.000 bytes."
+    },
+    {
+     "q": "En un pendrive de <b>128 GB</b> se van a guardar archivos de 2 MB cada uno. ¿Cuántos archivos caben como máximo (1 GB = 1000 MB)?",
+     "c": [
+      "64.000",
+      "256.000",
+      "64",
+      "65.536"
+     ],
+     "a": 0,
+     "e": "128 GB = 128.000 MB; 128.000 : 2 = 64.000."
+    },
+    {
+     "q": "¿Cuántos bits hay en <b>256 bytes</b>?",
+     "c": [
+      "32",
+      "4096",
+      "512",
+      "2048"
+     ],
+     "a": 3,
+     "e": "1 byte = 8 bits: 256 × 8 = 2048 bits."
+    },
+    {
+     "q": "En un pendrive de <b>256 GB</b> se van a guardar archivos de 8 MB cada uno. ¿Cuántos archivos caben como máximo (1 GB = 1000 MB)?",
+     "c": [
+      "32",
+      "32.768",
+      "2,05 · 10⁶",
+      "32.000"
+     ],
+     "a": 3,
+     "e": "256 GB = 256.000 MB; 256.000 : 8 = 32.000."
+    },
+    {
+     "q": "En un pendrive de <b>64 GB</b> se van a guardar archivos de 4 MB cada uno. ¿Cuántos archivos caben como máximo (1 GB = 1000 MB)?",
+     "c": [
+      "16",
+      "256.000",
+      "16.000",
+      "16.384"
+     ],
+     "a": 2,
+     "e": "64 GB = 64.000 MB; 64.000 : 4 = 16.000."
+    },
+    {
+     "q": "¿Cuántos bytes hay en <b>8 KiB</b> (1 KiB = 1024 bytes)?",
+     "c": [
+      "8192",
+      "4096",
+      "65.536",
+      "8000"
+     ],
+     "a": 0,
+     "e": "8 × 1024 = 8192 bytes."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "ar",
+ "subject": "educacion-digital",
+ "grade": "3-ano"
+}

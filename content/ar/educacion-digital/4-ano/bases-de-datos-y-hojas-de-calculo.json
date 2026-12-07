@@ -1,0 +1,1157 @@
+{
+ "slug": "bases-de-datos-y-hojas-de-calculo",
+ "title": "Bases de datos y hojas de cálculo",
+ "seo_title": "Bases de datos – Educación Digital 4.º año: fichas con respuestas",
+ "short_title": "Bases de datos",
+ "domain": "Entornos digitales de aprendizaje",
+ "standard_code": "NAP Educación Digital, Programación y Robótica · secundaria, ciclo orientado · Entornos digitales de aprendizaje",
+ "standard_url": "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/nap_educacion_digital_programacion_y_robotica.pdf",
+ "standard_text": "Organizar, analizar y presentar datos con hojas de cálculo y bases de datos para resolver problemas y comunicar resultados. (síntesis de los NAP de Educación Digital, Programación y Robótica, Res. CFE 343/18, educación secundaria, ciclo orientado)",
+ "meta_desc": "Bases de datos en Educación Digital de 4.º año (secundaria, NAP): tablas, registros y atributos, consultas SQL con SELECT, WHERE, COUNT, MAX y GROUP BY, hojas de cálculo, media, mediana y rango. 100 ejercicios que se corrigen al momento, con explicaciones, y una ficha para imprimir con respuestas.",
+ "key_big": "Los datos se convierten en información",
+ "key_sub": "Organizados en tablas y consultados con SQL o con hojas de cálculo, los datos responden preguntas.",
+ "body_html": "<h2>Cómo se piensa</h2><p>En una <b>base de datos</b>, los datos están en <b>tablas</b>: cada fila es un <b>registro</b> y cada columna es un <b>atributo</b>.</p><p>El lenguaje <b>SQL</b> hace consultas: SELECT elige columnas, WHERE filtra filas, COUNT cuenta, MAX busca el mayor y GROUP BY agrupa.</p><p>Con las <b>hojas de cálculo</b> y los programas calculamos la <b>media</b>, la <b>mediana</b> y el <b>rango</b>, y con gráficos comunicamos lo que muestran los datos.</p><div class='sn-ex'><span class='sn-ex-t'>Ejemplo</span><p class='sn-ex-q'>¿Cómo se cuentan los alumnos con nota mayor o igual que 7?</p><p class='sn-ex-s'>Se filtran las filas con WHERE nota &gt;= 7.</p><p class='sn-ex-s'>Se cuentan con COUNT(*).</p><p class='sn-ex-a'>Respuesta: SELECT COUNT(*) FROM Alumno WHERE nota &gt;= 7;</p></div><h2>Errores frecuentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Error frecuente</th><th>Lo que hay que recordar</th></tr></thead><tbody><tr><td>Confundir un registro (fila) con un atributo (columna).</td><td>Cada fila describe un elemento; cada columna, una característica.</td></tr><tr><td>Sacar conclusiones con pocos datos.</td><td>Las muestras pequeñas pueden engañar.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "¿Qué hace la ciencia de datos?",
+   "a": "Recoge, organiza, analiza y representa datos para responder preguntas y ayudar a decidir."
+  },
+  {
+   "q": "¿Cuándo se usa la mediana en lugar de la media?",
+   "a": "Cuando hay valores muy altos o muy bajos que tiran de la media."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Consultas SQL",
+   "items": [
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT MAX(nota) FROM Alumno WHERE grupo = &#39;1B&#39;;</span>",
+     "c": [
+      "10",
+      "23",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "La nota más alta del grupo 1B es 10."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "1",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 6;</span>",
+     "c": [
+      "6",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Se quedan las notas mayores o iguales que 6."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 6;</span>",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Se quedan las notas mayores o iguales que 6."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT COUNT(DISTINCT grupo) FROM Alumno;</span>",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "DISTINCT cuenta cada grupo una sola vez."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT MAX(nota) FROM Alumno WHERE grupo = &#39;1A&#39;;</span>",
+     "c": [
+      "2",
+      "17",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "La nota más alta del grupo 1A es 9."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 7;</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Se quedan las notas mayores o iguales que 7."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 6;</span>",
+     "c": [
+      "4",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "Se quedan las notas mayores o iguales que 6."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT COUNT(DISTINCT grupo) FROM Alumno;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "DISTINCT cuenta cada grupo una sola vez."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "4",
+      "6",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr></table>¿Qué nombre aparece en la primera fila del resultado?<span class='code'>SELECT nombre FROM Alumno ORDER BY nota;</span>",
+     "c": [
+      "Lola",
+      "Thiago",
+      "Valentina",
+      "Daniel"
+     ],
+     "a": 1,
+     "e": "ORDER BY ordena de menor a mayor cuando no se indica nada más."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 8;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Se quedan las notas mayores o iguales que 8."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT MAX(nota) FROM Alumno WHERE grupo = &#39;1B&#39;;</span>",
+     "c": [
+      "10",
+      "3",
+      "6",
+      "23"
+     ],
+     "a": 0,
+     "e": "La nota más alta del grupo 1B es 10."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT MAX(nota) FROM Alumno WHERE grupo = &#39;1C&#39;;</span>",
+     "c": [
+      "2",
+      "6",
+      "11",
+      "5"
+     ],
+     "a": 1,
+     "e": "La nota más alta del grupo 1C es 6."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "3",
+      "6",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT COUNT(DISTINCT grupo) FROM Alumno;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT cuenta cada grupo una sola vez."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT COUNT(DISTINCT grupo) FROM Alumno;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT cuenta cada grupo una sola vez."
+    }
+   ]
+  },
+  {
+   "title": "Hojas de cálculo",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>5</td><td>4</td></tr><tr><th>2</th><td>9</td><td>15</td></tr><tr><th>3</th><td>2</td><td>21</td></tr><tr><th>4</th><td>25</td><td>13</td></tr></table>¿Qué valor muestra la fórmula <b>=A4*B4</b>?",
+     "c": [
+      "625",
+      "38",
+      "325",
+      "100"
+     ],
+     "a": 2,
+     "e": "25 × 13 = 325."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>20</td><td>26</td></tr><tr><th>2</th><td>3</td><td>4</td></tr><tr><th>3</th><td>19</td><td>19</td></tr><tr><th>4</th><td>21</td><td>10</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "4",
+      "26",
+      "10",
+      "59"
+     ],
+     "a": 1,
+     "e": "El mayor valor de B1 a B4 es 26."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>2</td><td>10</td></tr><tr><th>2</th><td>15</td><td>25</td></tr><tr><th>3</th><td>15</td><td>21</td></tr><tr><th>4</th><td>4</td><td>15</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "36",
+      "71",
+      "40",
+      "34"
+     ],
+     "a": 0,
+     "e": "Suma de A1 a A4: 36."
+    },
+    {
+     "q": "La celda C1 contiene <b>=A1+B$1</b>. ¿Qué fórmula aparece al copiarla en C3?",
+     "c": [
+      "=A1+B$1",
+      "=A3+B$1",
+      "=A3+B3",
+      "=A3+B$3"
+     ],
+     "a": 1,
+     "e": "La referencia relativa A1 pasa a A3; en B$1 la fila está fijada por el signo de dólar."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>27</td><td>20</td></tr><tr><th>2</th><td>28</td><td>20</td></tr><tr><th>3</th><td>13</td><td>6</td></tr><tr><th>4</th><td>12</td><td>5</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "20",
+      "28",
+      "5",
+      "51"
+     ],
+     "a": 0,
+     "e": "El mayor valor de B1 a B4 es 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>25</td><td>21</td></tr><tr><th>2</th><td>18</td><td>18</td></tr><tr><th>3</th><td>7</td><td>3</td></tr><tr><th>4</th><td>3</td><td>3</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "56",
+      "45",
+      "53",
+      "28"
+     ],
+     "a": 2,
+     "e": "Suma de A1 a A4: 53."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>29</td><td>28</td></tr><tr><th>2</th><td>21</td><td>13</td></tr><tr><th>3</th><td>14</td><td>22</td></tr><tr><th>4</th><td>22</td><td>7</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>20&quot;)</b>?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 0,
+     "e": "Se cuentan las celdas mayores que 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>12</td><td>2</td></tr><tr><th>2</th><td>26</td><td>29</td></tr><tr><th>3</th><td>6</td><td>7</td></tr><tr><th>4</th><td>23</td><td>4</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>10&quot;)</b>?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Se cuentan las celdas mayores que 10."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>25</td><td>13</td></tr><tr><th>2</th><td>21</td><td>11</td></tr><tr><th>3</th><td>7</td><td>23</td></tr><tr><th>4</th><td>23</td><td>25</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "26",
+      "25",
+      "11",
+      "72"
+     ],
+     "a": 1,
+     "e": "El mayor valor de B1 a B4 es 25."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>24</td><td>19</td></tr><tr><th>2</th><td>13</td><td>4</td></tr><tr><th>3</th><td>3</td><td>25</td></tr><tr><th>4</th><td>26</td><td>2</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>15&quot;)</b>?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Se cuentan las celdas mayores que 15."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>29</td><td>12</td></tr><tr><th>2</th><td>5</td><td>24</td></tr><tr><th>3</th><td>7</td><td>4</td></tr><tr><th>4</th><td>30</td><td>12</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>15&quot;)</b>?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Se cuentan las celdas mayores que 15."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>24</td><td>30</td></tr><tr><th>2</th><td>10</td><td>12</td></tr><tr><th>3</th><td>10</td><td>11</td></tr><tr><th>4</th><td>27</td><td>15</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "15",
+      "30",
+      "68",
+      "11"
+     ],
+     "a": 1,
+     "e": "El mayor valor de B1 a B4 es 30."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>2</td><td>7</td></tr><tr><th>2</th><td>7</td><td>21</td></tr><tr><th>3</th><td>25</td><td>11</td></tr><tr><th>4</th><td>15</td><td>3</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>15&quot;)</b>?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Se cuentan las celdas mayores que 15."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>10</td><td>30</td></tr><tr><th>2</th><td>3</td><td>10</td></tr><tr><th>3</th><td>29</td><td>4</td></tr><tr><th>4</th><td>30</td><td>8</td></tr></table>¿Qué valor muestra la fórmula <b>=A3*B3</b>?",
+     "c": [
+      "841",
+      "33",
+      "232",
+      "116"
+     ],
+     "a": 3,
+     "e": "29 × 4 = 116."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>2</td><td>26</td></tr><tr><th>2</th><td>19</td><td>17</td></tr><tr><th>3</th><td>6</td><td>8</td></tr><tr><th>4</th><td>21</td><td>23</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "74",
+      "23",
+      "8",
+      "26"
+     ],
+     "a": 3,
+     "e": "El mayor valor de B1 a B4 es 26."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>29</td><td>24</td></tr><tr><th>2</th><td>12</td><td>21</td></tr><tr><th>3</th><td>15</td><td>19</td></tr><tr><th>4</th><td>23</td><td>13</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "13",
+      "29",
+      "24",
+      "77"
+     ],
+     "a": 2,
+     "e": "El mayor valor de B1 a B4 es 24."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>25</td><td>18</td></tr><tr><th>2</th><td>17</td><td>29</td></tr><tr><th>3</th><td>26</td><td>6</td></tr><tr><th>4</th><td>12</td><td>16</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "80",
+      "69",
+      "55",
+      "92"
+     ],
+     "a": 0,
+     "e": "Suma de A1 a A4: 80."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>16</td><td>30</td></tr><tr><th>2</th><td>20</td><td>9</td></tr><tr><th>3</th><td>22</td><td>10</td></tr><tr><th>4</th><td>13</td><td>12</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "84",
+      "55",
+      "71",
+      "61"
+     ],
+     "a": 2,
+     "e": "Suma de A1 a A4: 71."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>19</td><td>17</td></tr><tr><th>2</th><td>20</td><td>16</td></tr><tr><th>3</th><td>19</td><td>18</td></tr><tr><th>4</th><td>24</td><td>8</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>20&quot;)</b>?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "Se cuentan las celdas mayores que 20."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>23</td><td>6</td></tr><tr><th>2</th><td>19</td><td>29</td></tr><tr><th>3</th><td>13</td><td>29</td></tr><tr><th>4</th><td>14</td><td>19</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "83",
+      "37",
+      "69",
+      "46"
+     ],
+     "a": 2,
+     "e": "Suma de A1 a A4: 69."
+    }
+   ]
+  },
+  {
+   "title": "Estadística con Python",
+   "items": [
+    {
+     "q": "<span class='code'>t = [27, 14, 32, 2, 17]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "5",
+      "19",
+      "92",
+      "18"
+     ],
+     "a": 3,
+     "e": "sum suma los valores y // da la parte entera de la media: 92 // 5."
+    },
+    {
+     "q": "<span class='code'>t = [18, 8, 33, 31, 17]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "17",
+      "18",
+      "33",
+      "31"
+     ],
+     "a": 1,
+     "e": "Después de ordenar, el elemento central es la mediana: 18."
+    },
+    {
+     "q": "<span class='code'>t = [6, 33, 28, 9, 24, 3, 32]<br>print(max(t) - min(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "36",
+      "33",
+      "30",
+      "7"
+     ],
+     "a": 2,
+     "e": "El rango es el mayor menos el menor: 33 − 3."
+    },
+    {
+     "q": "<span class='code'>t = [36, 5, 19, 39, 27, 17, 34]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "19",
+      "27",
+      "39",
+      "34"
+     ],
+     "a": 1,
+     "e": "Después de ordenar, el elemento central es la mediana: 27."
+    },
+    {
+     "q": "<span class='code'>t = [39, 4, 19, 3, 14]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "16",
+      "15",
+      "79",
+      "5"
+     ],
+     "a": 1,
+     "e": "sum suma los valores y // da la parte entera de la media: 79 // 5."
+    },
+    {
+     "q": "<span class='code'>t = [36, 34, 30, 26, 33, 5, 4]<br>print(max(t) - min(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "36",
+      "40",
+      "7",
+      "32"
+     ],
+     "a": 3,
+     "e": "El rango es el mayor menos el menor: 36 − 4."
+    },
+    {
+     "q": "<span class='code'>t = [4, 27, 12, 6, 19, 36, 17]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "12",
+      "17",
+      "19",
+      "6"
+     ],
+     "a": 1,
+     "e": "Después de ordenar, el elemento central es la mediana: 17."
+    },
+    {
+     "q": "<span class='code'>t = [26, 34, 20, 2, 10]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "5",
+      "92",
+      "18",
+      "19"
+     ],
+     "a": 2,
+     "e": "sum suma los valores y // da la parte entera de la media: 92 // 5."
+    },
+    {
+     "q": "<span class='code'>t = [6, 22, 4, 18, 36, 33, 37]<br>print(max(t) - min(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "41",
+      "37",
+      "7",
+      "33"
+     ],
+     "a": 3,
+     "e": "El rango es el mayor menos el menor: 37 − 4."
+    },
+    {
+     "q": "<span class='code'>t = [3, 7, 25, 12, 17, 5, 34]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "14",
+      "15",
+      "103",
+      "7"
+     ],
+     "a": 0,
+     "e": "sum suma los valores y // da la parte entera de la media: 103 // 7."
+    },
+    {
+     "q": "<span class='code'>t = [22, 32, 21, 6, 24, 3, 17]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "125",
+      "17",
+      "18",
+      "7"
+     ],
+     "a": 1,
+     "e": "sum suma los valores y // da la parte entera de la media: 125 // 7."
+    },
+    {
+     "q": "<span class='code'>t = [15, 26, 13, 37, 34, 27, 7]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "22",
+      "7",
+      "159",
+      "23"
+     ],
+     "a": 0,
+     "e": "sum suma los valores y // da la parte entera de la media: 159 // 7."
+    },
+    {
+     "q": "<span class='code'>t = [9, 16, 8, 4, 30, 17, 2]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "4",
+      "8",
+      "9",
+      "16"
+     ],
+     "a": 2,
+     "e": "Después de ordenar, el elemento central es la mediana: 9."
+    },
+    {
+     "q": "<span class='code'>t = [7, 6, 17, 18, 31]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "79",
+      "16",
+      "15",
+      "5"
+     ],
+     "a": 2,
+     "e": "sum suma los valores y // da la parte entera de la media: 79 // 5."
+    },
+    {
+     "q": "<span class='code'>t = [22, 24, 26, 6, 32, 13, 27]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "24",
+      "26",
+      "6",
+      "22"
+     ],
+     "a": 0,
+     "e": "Después de ordenar, el elemento central es la mediana: 24."
+    },
+    {
+     "q": "<span class='code'>t = [12, 38, 10, 31, 26, 21, 4]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "12",
+      "26",
+      "31",
+      "21"
+     ],
+     "a": 3,
+     "e": "Después de ordenar, el elemento central es la mediana: 21."
+    },
+    {
+     "q": "<span class='code'>t = [27, 36, 24, 26, 28, 16, 8]<br>t.sort()<br>print(t[len(t) // 2])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "26",
+      "27",
+      "24",
+      "23"
+     ],
+     "a": 0,
+     "e": "Después de ordenar, el elemento central es la mediana: 26."
+    },
+    {
+     "q": "<span class='code'>t = [22, 21, 23, 16, 26]<br>print(max(t) - min(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "42",
+      "26",
+      "5",
+      "10"
+     ],
+     "a": 3,
+     "e": "El rango es el mayor menos el menor: 26 − 16."
+    },
+    {
+     "q": "<span class='code'>t = [39, 34, 11, 4, 12, 8, 24]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "18",
+      "19",
+      "7",
+      "132"
+     ],
+     "a": 0,
+     "e": "sum suma los valores y // da la parte entera de la media: 132 // 7."
+    },
+    {
+     "q": "<span class='code'>t = [35, 39, 14, 9, 5, 17, 32]<br>print(sum(t) // len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "151",
+      "7",
+      "21",
+      "22"
+     ],
+     "a": 2,
+     "e": "sum suma los valores y // da la parte entera de la media: 151 // 7."
+    }
+   ]
+  },
+  {
+   "title": "Conceptos",
+   "items": [
+    {
+     "q": "¿Qué afirmación sobre los datos es verdadera?",
+     "c": [
+      "WHERE filtra las filas de una consulta SQL.",
+      "La media y la mediana siempre son iguales.",
+      "En una tabla, cada columna es un registro.",
+      "SELECT borra filas de la tabla."
+     ],
+     "a": 0,
+     "e": "WHERE filtra las filas de una consulta SQL."
+    },
+    {
+     "q": "¿Qué afirmación sobre los datos es verdadera?",
+     "c": [
+      "SELECT borra filas de la tabla.",
+      "Más datos significan siempre conclusiones seguras.",
+      "La media y la mediana siempre son iguales.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos."
+     ],
+     "a": 3,
+     "e": "Un gráfico puede hacer más fácil ver un patrón en los datos."
+    },
+    {
+     "q": "¿Qué significa «mediana»?",
+     "c": [
+      "una colección organizada de datos, como una tabla",
+      "la orden que elige qué columnas mostrar",
+      "una fila de la tabla",
+      "el valor central cuando los datos están ordenados"
+     ],
+     "a": 3,
+     "e": "«mediana»: el valor central cuando los datos están ordenados."
+    },
+    {
+     "q": "¿Qué significa «SELECT»?",
+     "c": [
+      "el área que obtiene conocimiento a partir de los datos",
+      "la orden que elige qué columnas mostrar",
+      "el valor central cuando los datos están ordenados",
+      "un conjunto de filas y columnas con datos del mismo tema"
+     ],
+     "a": 1,
+     "e": "«SELECT»: la orden que elige qué columnas mostrar."
+    },
+    {
+     "q": "¿Qué afirmación sobre los datos es falsa?",
+     "c": [
+      "Más datos significan siempre conclusiones seguras.",
+      "WHERE filtra las filas de una consulta SQL.",
+      "En una tabla, cada fila es un registro.",
+      "La mediana es el valor central de los datos ordenados."
+     ],
+     "a": 0,
+     "e": "La frase «Más datos significan siempre conclusiones seguras» es falsa. Los datos malos o sesgados llevan a conclusiones equivocadas."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una fila de la tabla?",
+     "c": [
+      "atributo",
+      "registro",
+      "SELECT",
+      "SQL"
+     ],
+     "a": 1,
+     "e": "«registro»: una fila de la tabla."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "SQL – una fila de la tabla",
+      "tabla – un conjunto de filas y columnas con datos del mismo tema",
+      "atributo – una columna de la tabla",
+      "mediana – el valor central cuando los datos están ordenados"
+     ],
+     "a": 0,
+     "e": "La pareja correcta es: SQL – el lenguaje que se usa para consultar bases de datos."
+    },
+    {
+     "q": "¿Qué significa «media»?",
+     "c": [
+      "la suma de los valores dividida entre el número de valores",
+      "el lenguaje que se usa para consultar bases de datos",
+      "un sistema que guarda y organiza grandes cantidades de datos",
+      "el valor central cuando los datos están ordenados"
+     ],
+     "a": 0,
+     "e": "«media»: la suma de los valores dividida entre el número de valores."
+    },
+    {
+     "q": "¿Qué significa «ciencia de datos»?",
+     "c": [
+      "la suma de los valores dividida entre el número de valores",
+      "el área que obtiene conocimiento a partir de los datos",
+      "un conjunto de filas y columnas con datos del mismo tema",
+      "el valor central cuando los datos están ordenados"
+     ],
+     "a": 1,
+     "e": "«ciencia de datos»: el área que obtiene conocimiento a partir de los datos."
+    },
+    {
+     "q": "¿Qué afirmación sobre los datos es verdadera?",
+     "c": [
+      "COUNT cuenta cuántas filas hay en el resultado.",
+      "SELECT borra filas de la tabla.",
+      "La media y la mediana siempre son iguales.",
+      "En una tabla, cada columna es un registro."
+     ],
+     "a": 0,
+     "e": "COUNT cuenta cuántas filas hay en el resultado."
+    },
+    {
+     "q": "¿Qué frase sobre los datos es correcta?",
+     "c": [
+      "En una tabla, cada columna es un registro.",
+      "La media y la mediana siempre son iguales.",
+      "SELECT borra filas de la tabla.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos."
+     ],
+     "a": 3,
+     "e": "Un gráfico puede hacer más fácil ver un patrón en los datos."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "WHERE – la parte de la consulta que filtra las filas",
+      "atributo – la orden que elige qué columnas mostrar",
+      "base de datos – un sistema que guarda y organiza grandes cantidades de datos",
+      "tabla – un conjunto de filas y columnas con datos del mismo tema"
+     ],
+     "a": 1,
+     "e": "La pareja correcta es: atributo – una columna de la tabla."
+    },
+    {
+     "q": "¿Qué frase sobre los datos es incorrecta?",
+     "c": [
+      "COUNT cuenta cuántas filas hay en el resultado.",
+      "En una tabla, cada columna es un registro.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos.",
+      "En una tabla, cada fila es un registro."
+     ],
+     "a": 1,
+     "e": "La frase «En una tabla, cada columna es un registro» es falsa. Cada columna es un atributo; cada fila es un registro."
+    },
+    {
+     "q": "¿Qué frase sobre los datos es correcta?",
+     "c": [
+      "En una tabla, cada columna es un registro.",
+      "Más datos significan siempre conclusiones seguras.",
+      "WHERE filtra las filas de una consulta SQL.",
+      "SELECT borra filas de la tabla."
+     ],
+     "a": 2,
+     "e": "WHERE filtra las filas de una consulta SQL."
+    },
+    {
+     "q": "¿Qué frase sobre los datos es incorrecta?",
+     "c": [
+      "En una tabla, cada fila es un registro.",
+      "WHERE filtra las filas de una consulta SQL.",
+      "COUNT cuenta cuántas filas hay en el resultado.",
+      "SELECT borra filas de la tabla."
+     ],
+     "a": 3,
+     "e": "La frase «SELECT borra filas de la tabla» es falsa. SELECT solo consulta los datos."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: el área que obtiene conocimiento a partir de los datos?",
+     "c": [
+      "registro",
+      "media",
+      "ciencia de datos",
+      "mediana"
+     ],
+     "a": 2,
+     "e": "«ciencia de datos»: el área que obtiene conocimiento a partir de los datos."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una columna de la tabla?",
+     "c": [
+      "registro",
+      "ciencia de datos",
+      "tabla",
+      "atributo"
+     ],
+     "a": 3,
+     "e": "«atributo»: una columna de la tabla."
+    },
+    {
+     "q": "¿Qué afirmación sobre los datos es verdadera?",
+     "c": [
+      "Más datos significan siempre conclusiones seguras.",
+      "La media y la mediana siempre son iguales.",
+      "La mediana es el valor central de los datos ordenados.",
+      "SELECT borra filas de la tabla."
+     ],
+     "a": 2,
+     "e": "La mediana es el valor central de los datos ordenados."
+    },
+    {
+     "q": "¿Qué significa «conjunto de datos»?",
+     "c": [
+      "un gráfico que muestra los datos con claridad",
+      "el área que obtiene conocimiento a partir de los datos",
+      "una colección organizada de datos, como una tabla",
+      "el lenguaje que se usa para consultar bases de datos"
+     ],
+     "a": 2,
+     "e": "«conjunto de datos»: una colección organizada de datos, como una tabla."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: el lenguaje que se usa para consultar bases de datos?",
+     "c": [
+      "mediana",
+      "visualización de datos",
+      "SQL",
+      "atributo"
+     ],
+     "a": 2,
+     "e": "«SQL»: el lenguaje que se usa para consultar bases de datos."
+    }
+   ]
+  },
+  {
+   "title": "Ejercicios variados",
+   "items": [
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Catalina</td><td>1A</td><td>9</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 8;</span>",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Se quedan las notas mayores o iguales que 8."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT nombre FROM Alumno WHERE nota &gt;= 7;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Se quedan las notas mayores o iguales que 7."
+    },
+    {
+     "q": "¿Qué frase sobre las bases de datos es correcta?",
+     "c": [
+      "En una tabla, cada columna es un registro.",
+      "SELECT borra filas de la tabla.",
+      "COUNT cuenta cuántas filas hay en el resultado.",
+      "La media y la mediana siempre son iguales."
+     ],
+     "a": 2,
+     "e": "COUNT cuenta cuántas filas hay en el resultado."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>5</td><td>20</td></tr><tr><th>2</th><td>30</td><td>4</td></tr><tr><th>3</th><td>29</td><td>22</td></tr><tr><th>4</th><td>30</td><td>11</td></tr></table>¿Qué valor muestra la fórmula <b>=CONTAR.SI(A1:A4;&quot;>15&quot;)</b>?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Se cuentan las celdas mayores que 15."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>12</td><td>11</td></tr><tr><th>2</th><td>24</td><td>28</td></tr><tr><th>3</th><td>14</td><td>27</td></tr><tr><th>4</th><td>10</td><td>22</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=MAX(B1:B4)</b>?",
+     "c": [
+      "88",
+      "28",
+      "11",
+      "22"
+     ],
+     "a": 1,
+     "e": "El mayor valor de B1 a B4 es 28."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>3</td><td>9</td></tr><tr><th>2</th><td>21</td><td>10</td></tr><tr><th>3</th><td>8</td><td>3</td></tr><tr><th>4</th><td>24</td><td>11</td></tr></table>¿Qué valor muestra la fórmula <b>=A1*B1</b>?",
+     "c": [
+      "27",
+      "30",
+      "12",
+      "9"
+     ],
+     "a": 0,
+     "e": "3 × 9 = 27."
+    },
+    {
+     "q": "¿Qué afirmación sobre las bases de datos es verdadera?",
+     "c": [
+      "Más datos significan siempre conclusiones seguras.",
+      "La media y la mediana siempre son iguales.",
+      "En una tabla, cada columna es un registro.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos."
+     ],
+     "a": 3,
+     "e": "Un gráfico puede hacer más fácil ver un patrón en los datos."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>12</td><td>10</td></tr><tr><th>2</th><td>19</td><td>26</td></tr><tr><th>3</th><td>18</td><td>19</td></tr><tr><th>4</th><td>6</td><td>7</td></tr></table>¿Qué valor muestra la fórmula <b>=A2*B2</b>?",
+     "c": [
+      "495",
+      "361",
+      "494",
+      "45"
+     ],
+     "a": 2,
+     "e": "19 × 26 = 494."
+    },
+    {
+     "q": "¿Qué afirmación sobre las bases de datos es falsa?",
+     "c": [
+      "WHERE filtra las filas de una consulta SQL.",
+      "La media y la mediana siempre son iguales.",
+      "COUNT cuenta cuántas filas hay en el resultado.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos."
+     ],
+     "a": 1,
+     "e": "La frase «La media y la mediana siempre son iguales» es falsa. Los valores extremos alejan la media de la mediana."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>10</td><td>24</td></tr><tr><th>2</th><td>13</td><td>21</td></tr><tr><th>3</th><td>30</td><td>14</td></tr><tr><th>4</th><td>28</td><td>13</td></tr></table>¿Qué valor muestra la fórmula <b>=A4*B4</b>?",
+     "c": [
+      "784",
+      "41",
+      "672",
+      "364"
+     ],
+     "a": 3,
+     "e": "28 × 13 = 364."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT COUNT(DISTINCT grupo) FROM Alumno;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "DISTINCT cuenta cada grupo una sola vez."
+    },
+    {
+     "q": "¿Qué afirmación sobre las bases de datos es falsa?",
+     "c": [
+      "La mediana es el valor central de los datos ordenados.",
+      "Un gráfico puede hacer más fácil ver un patrón en los datos.",
+      "En una tabla, cada fila es un registro.",
+      "En una tabla, cada columna es un registro."
+     ],
+     "a": 3,
+     "e": "La frase «En una tabla, cada columna es un registro» es falsa. Cada columna es un atributo; cada fila es un registro."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr><tr><td>Sofía</td><td>1B</td><td>7</td></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr></table>¿Qué devuelve la consulta?<span class='code'>SELECT MAX(nota) FROM Alumno WHERE grupo = &#39;1C&#39;;</span>",
+     "c": [
+      "6",
+      "5",
+      "2",
+      "11"
+     ],
+     "a": 0,
+     "e": "La nota más alta del grupo 1C es 6."
+    },
+    {
+     "q": "¿Qué frase sobre las bases de datos es incorrecta?",
+     "c": [
+      "SELECT borra filas de la tabla.",
+      "En una tabla, cada fila es un registro.",
+      "La mediana es el valor central de los datos ordenados.",
+      "WHERE filtra las filas de una consulta SQL."
+     ],
+     "a": 0,
+     "e": "La frase «SELECT borra filas de la tabla» es falsa. SELECT solo consulta los datos."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>8</td><td>12</td></tr><tr><th>2</th><td>18</td><td>24</td></tr><tr><th>3</th><td>28</td><td>20</td></tr><tr><th>4</th><td>13</td><td>4</td></tr></table>¿Qué valor muestra la fórmula <b>=A4*B4</b>?",
+     "c": [
+      "52",
+      "169",
+      "17",
+      "156"
+     ],
+     "a": 0,
+     "e": "13 × 4 = 52."
+    },
+    {
+     "q": "¿Qué afirmación sobre las bases de datos es verdadera?",
+     "c": [
+      "En una tabla, cada columna es un registro.",
+      "La media y la mediana siempre son iguales.",
+      "SELECT borra filas de la tabla.",
+      "La mediana es el valor central de los datos ordenados."
+     ],
+     "a": 3,
+     "e": "La mediana es el valor central de los datos ordenados."
+    },
+    {
+     "q": "<b>Alumno</b><table class='sn-table'><tr><th>nombre</th><th>grupo</th><th>nota</th></tr><tr><td>Lola</td><td>1A</td><td>7</td></tr><tr><td>Mateo</td><td>1C</td><td>6</td></tr><tr><td>Thiago</td><td>1B</td><td>6</td></tr><tr><td>Joaquín</td><td>1C</td><td>5</td></tr><tr><td>Daniel</td><td>1B</td><td>10</td></tr><tr><td>Valentina</td><td>1A</td><td>8</td></tr></table>¿Cuántas filas devuelve la consulta?<span class='code'>SELECT grupo, COUNT(*) FROM Alumno GROUP BY grupo;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una fila para cada grupo distinto."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>11</td><td>27</td></tr><tr><th>2</th><td>4</td><td>25</td></tr><tr><th>3</th><td>18</td><td>3</td></tr><tr><th>4</th><td>24</td><td>24</td></tr></table>¿Qué valor muestra la celda con la fórmula <b>=SUMA(A1:A4)</b>?",
+     "c": [
+      "57",
+      "81",
+      "46",
+      "79"
+     ],
+     "a": 0,
+     "e": "Suma de A1 a A4: 57."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "ar",
+ "subject": "educacion-digital",
+ "grade": "4-ano"
+}

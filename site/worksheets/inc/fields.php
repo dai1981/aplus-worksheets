@@ -10,7 +10,7 @@
 function subject_group($s) {
     if ($s === 'science') return 'science';
     if (preg_match('/^(mat|toan$|rekenen$|wiskunde$)/', $s)) return 'math';
-    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|computacao|tecnologia-y-digitalizacion|cultura-digital|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
+    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|computacao|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
     return '';
 }
 

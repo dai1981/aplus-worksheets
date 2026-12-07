@@ -1514,6 +1514,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
     if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
+    if ($subject === 'educacion-digital' && $country === 'ar') return topic_defs_educacion_digital_ar();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1926,6 +1927,15 @@ function topic_defs_cultura_digital_mx() {
     $t['redes-e-internet']['blurb'] = 'Paquetes de datos, protocolos, direcciones IP, cómo funciona internet, redes de computadoras y sistemas distribuidos.';
     $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, derechos ARCO y leyes del entorno digital.';
     $t['ciudadania-digital']['blurb'] = 'Netiqueta y sostenibilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
+    return $t;
+}
+
+function topic_defs_educacion_digital_ar() {
+    $t = topic_defs_tecnologia_es();
+    $t['redes-e-internet']['in'] = str_replace('redes-de-ordenadores', 'redes-de-computadoras', $t['redes-e-internet']['in']);
+    $t['redes-e-internet']['blurb'] = 'Paquetes de datos, protocolos, direcciones IP, cómo funciona internet, redes de computadoras y sistemas distribuidos.';
+    $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, Ley 25.326 y leyes del entorno digital.';
+    $t['ciudadania-digital']['blurb'] = 'Netiqueta y sustentabilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
     return $t;
 }
 

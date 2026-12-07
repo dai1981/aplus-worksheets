@@ -2928,6 +2928,13 @@ Cultura Digital II: tipos-de-datos-entradas-y-salidas algoritmos-secuencia-selec
 Cultura Digital III: bases-de-datos-y-hojas-de-calculo modelizacion-y-simulacion robotica inteligencia-artificial redes-de-computadoras protocolos-de-red paralelismo-y-sistemas-distribuidos criptografia experiencia-de-usuario residuos-electronicos-y-creacion-digital seguridad-y-privacidad tecnologia-digital-y-sociedad tecnologias-digitales-y-mundo-laboral ✓
 トピックは topic_defs_cultura_digital_mx()（topic_defs_tecnologia_es の写しに redes-de-computadoras とメキシコ向けの blurb）。es_i*.py・es_inf_gen.py を直したら mx_inf.py も実行する。secundaria（Tecnología）は情報だけの科目ではないので作らない
 
+AR / Educación Digital（NAP de Educación Digital, Programación y Robótica, Res. CFE 343/18、secundaria）— country `ar`、subject `educacion-digital`（name「Educación Digital」、sort 4）、grade `1-ano`〜`4-ano`（1〜3 は ciclo básico、4 は ciclo orientado）。
+生成：`python3 tools/ar_inf.py 2-ano [slug|番号]`（seed は 270000 + 1000 × año + sort）。España の es_i1・es_i3・es_i4 の単元をそのまま学年に対応させる（1-eso → 1-ano … 4-eso → 4-ano、redes-de-ordenadores → redes-de-computadoras）。
+直し方（ar_inf.conv）：コード・表の中は人名と都市名だけ、ほかの文は ARR（ordenador の冠詞と性、bulo → noticia falsa、vídeo → video、tres en raya → ta-te-ti）と VOS（voseo を句ごとに。ar_common._vos は 3 人称の «reduce»・«Simplifica» まで変えるので ar_inf の中では単語だけの _vos に差し替える）→ ar_common.apply。
+España の法律・機関の表は patch() でアルゼンチンのものに（Ley 25.326 de Protección de los Datos Personales と hábeas data、AAIP、Ley 11.723、Ley 26.388 delitos informáticos、Ley 26.904 grooming、Ley Olimpia 27.736、Ley 27.078 Argentina Digital（neutralidad de la red）、Línea 102、UFECI、dominio público は死後 70 年）、単元の文は OV。DNI はアルゼンチンにもあるのでそのまま。
+standard_code は「NAP Educación Digital, Programación y Robótica · secundaria, ciclo básico · …」、standard_url は NAP EDPR の PDF。トピックは topic_defs_educacion_digital_ar()（topic_defs_tecnologia_es の写し）。es_i*.py・es_inf_gen.py を直したら ar_inf.py も実行する
+AR / Educación Digital は 1.er〜4.º año（36 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
