@@ -126,6 +126,8 @@ const MQ_TOPIC_FIELD = array(
     'basi-di-dati-e-fogli-di-calcolo' => 'cs-databases', 'calcolo-e-computazione' => 'cs-algorithms cs-systems', 'sicurezza' => 'cs-society',
     'algoritmos-e-programacao' => 'cs-algorithms', 'dados-e-representacao' => 'cs-data cs-databases', 'redes-e-internet' => 'cs-networks cs-systems',
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
+    'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',
+    'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',

@@ -24,6 +24,8 @@ SUBJ = {
                                     "intro": "Ontario computer studies worksheets with answers for Grades 10 to 12 (ICD2O, ICS3U and ICS4U): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, Python programming, data representation, computer hardware and software, networks, algorithms and data structures, and the law and ethics of digital technology."},
     ("br", "computacao"): {"name": "Computação", "sort": 4,
                            "intro": "Atividades de computação com gabarito do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio, de acordo com a BNCC Computação: para cada conteúdo, uma aula curta, 100 exercícios corrigidos na hora e uma atividade para imprimir (A4). Pensamento computacional e programação em Python, dados e algoritmos, redes e internet, segurança e criptografia, inteligência artificial e cultura digital."},
+    ("kr", "informatics"): {"name": "정보", "sort": 4,
+                            "intro": "초등 5·6학년 실과의 소프트웨어·인공지능 교육부터 중학교 정보, 고등학교 정보까지 무료 학습지: 단원마다 개념 정리, 100문제 온라인 연습, 정답이 있는 A4 인쇄용 학습지가 있습니다. 2022 개정 정보과 교육과정에 맞추어 컴퓨팅 시스템, 데이터, 알고리즘과 프로그래밍(블록 코딩과 파이썬), 인공지능, 디지털 문화를 다룹니다."},
     ("au", "digital-technologies"): {"name": "Digital Technologies", "sort": 3,
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
 }
@@ -77,6 +79,14 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+}
+KR = {
+    "grade-5": ("초등 5학년", 5, "초등 5학년 정보(실과 ‘디지털 사회와 인공지능’): 컴퓨터와 소프트웨어, 생활 속 알고리즘, 블록 코딩의 순차·반복·조건, 디지털 예절과 안전. 단원마다 100문제와 정답이 있습니다."),
+    "grade-6": ("초등 6학년", 6, "초등 6학년 정보(실과 ‘디지털 사회와 인공지능’): 데이터 모으고 정리하기, 센서로 만드는 피지컬 컴퓨팅, 우리 생활 속 인공지능, 프로그래밍으로 문제 해결하기, 개인정보와 저작권. 단원마다 100문제와 정답이 있습니다."),
+    "grade-7": ("중학교 1학년", 7, "중학교 정보(2022 개정): 컴퓨팅 시스템의 구성, 운영체제, 이진수와 디지털 데이터, 이미지와 소리의 표현, 추상화, 알고리즘과 순서도, 디지털 시민과 저작권. 단원마다 100문제와 정답이 있습니다."),
+    "grade-8": ("중학교 2학년", 8, "중학교 정보(2022 개정): 파이썬의 변수와 연산, 선택 구조, 반복 구조, 리스트, 데이터 수집과 분석, 네트워크와 인터넷, 개인정보 보호와 보안. 단원마다 100문제와 정답이 있습니다."),
+    "grade-9": ("중학교 3학년", 9, "중학교 정보(2022 개정): 함수, 탐색과 정렬, 피지컬 컴퓨팅, 인공지능의 이해, 기계학습으로 분류와 예측, 인공지능과 윤리, 디지털 사회와 진로. 단원마다 100문제와 정답이 있습니다."),
+    "high-school": ("고등학교", 10, "고등학교 정보(2022 개정 정보과 교육과정): 네트워크와 사물인터넷, 데이터 압축과 암호화, 빅데이터 분석, 문제 분해와 모델링, 정렬과 탐색 알고리즘, 자료형과 입출력, 다차원 데이터 구조, 제어 구조, 클래스와 인스턴스, 지능 에이전트와 기계학습, 정보 보호와 보안, 디지털 사회와 진로. 단원마다 100문제와 정답이 있습니다."),
 }
 UK = {
     1: "Year 1 computing: following instructions in order, moving a floor robot with arrows, naming the parts of a computer, technology around us and staying safe online.",
@@ -143,6 +153,10 @@ def main():
         if os.path.isdir(os.path.join(base, "au", "digital-technologies", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("au", "digital-technologies", slug)]
             c["grades"].append({"country": "au", "subject": "digital-technologies", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in KR.items():
+        if os.path.isdir(os.path.join(base, "kr", "informatics", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("kr", "informatics", slug)]
+            c["grades"].append({"country": "kr", "subject": "informatics", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in BR.items():
         if os.path.isdir(os.path.join(base, "br", "computacao", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("br", "computacao", slug)]
@@ -159,7 +173,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics")), "computing grades")
 
 
 if __name__ == "__main__":

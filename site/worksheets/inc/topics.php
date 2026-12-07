@@ -1512,6 +1512,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
+    if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1869,6 +1870,21 @@ function topic_defs_informatique_fr() {
             'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
         'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
             'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+    );
+}
+
+function topic_defs_informatics_kr() {
+    return array(
+        'algorithms-and-programs' => array('name' => '알고리즘과 프로그래밍', 'in' => '/^(algorithms-and-flowcharts|algorithms-in-daily-life|block-coding-conditions|block-coding-sequence-and-loops|classes-and-instances|control-structures|data-types-and-input-output|functions|lists|loop-structures|multidimensional-data-structures|problem-decomposition-and-modeling|problem-solving-and-abstraction|problem-solving-with-programming|search-algorithms|searching-and-sorting|selection-structures|sorting-algorithms|variables-and-operators)$/', 'out' => '/^$/',
+            'blurb' => '생활 속 알고리즘과 순서도, 블록 코딩의 순차·반복·선택, 파이썬의 변수·조건문·반복문·리스트·함수, 탐색과 정렬, 다차원 데이터 구조, 클래스와 인스턴스.'),
+        'computing-systems' => array('name' => '컴퓨팅 시스템', 'in' => '/^(computers-and-software|computing-system-components|operating-systems-and-software|physical-computing|physical-computing-with-sensors|networks-and-the-internet|networks-and-iot)$/', 'out' => '/^$/',
+            'blurb' => '입력·처리·출력·저장 장치, CPU와 메모리, 운영체제와 소프트웨어, 네트워크와 IP 주소, 센서로 만드는 피지컬 컴퓨팅과 사물인터넷.'),
+        'data-and-information' => array('name' => '데이터', 'in' => '/^(binary-and-digital-data|images-sound-and-compression|collecting-and-organizing-data|data-collection-and-analysis|big-data-analysis|data-compression|data-encryption)$/', 'out' => '/^$/',
+            'blurb' => '이진수와 십육진수, 문자·이미지·소리의 디지털 표현, 압축과 암호화, 데이터 수집과 분석, 스프레드시트와 빅데이터 시각화.'),
+        'artificial-intelligence' => array('name' => '인공지능', 'in' => '/^(artificial-intelligence-around-us|understanding-artificial-intelligence|machine-learning-practice|ai-ethics|intelligent-agents-and-machine-learning)$/', 'out' => '/^$/',
+            'blurb' => '생활 속 인공지능, 지도·비지도·강화 학습, k-최근접 이웃과 정확도, 지능 에이전트, 데이터 편향과 인공지능 윤리.'),
+        'digital-culture' => array('name' => '디지털 문화', 'in' => '/^(digital-etiquette-and-safety|personal-information-and-copyright|digital-citizenship-and-copyright|personal-information-and-security|digital-society-and-careers|information-protection-and-security)$/', 'out' => '/^$/',
+            'blurb' => '디지털 예절과 안전, 개인정보와 저작권, 안전한 비밀번호와 정보 보안, 디지털 사회의 변화와 진로.'),
     );
 }
 
