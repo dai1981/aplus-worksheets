@@ -1303,7 +1303,13 @@ DE / Mathe / Klasse 10（Sek I の最後の学年）— 生成スクリプトは
 Bogenmaß は 180° = π。三角関数の値は「½√3」の形。電卓の答えは小数第 1〜2 位まで（「≈」）。トピック exponential-potenz-und-winkelfunktionen（Exponential-, Potenz- und Winkelfunktionen）を足した（lineare-funktionen-… の out に exponential|potenzfunktion|polynom|sinus、zahlen の out に potenzfunktion）。logarithm→zahlen、bogenmass・einheitskreis・sinussatz→geometrie、erwartungswert→daten-und-zufall
 1. exponentialfunktionen ✓ 2. exponentielles-wachstum-und-zerfall ✓ 3. logarithmus ✓ 4. potenzfunktionen ✓ 5. polynomfunktionen ✓ 6. bogenmass-und-kreisausschnitt ✓
 7. trigonometrie-am-einheitskreis ✓ 8. sinus-und-kosinusfunktion ✓ 9. sinussatz-und-kosinussatz ✓ 10. erwartungswert ✓
-DE / Mathe は Klasse 1〜10 まで完了。次は GDP 順で次の国（日本は国内向けで別サイト。インドは下）
+DE / Mathe / Klasse 11–13（gymnasiale Oberstufe：11 = Einführungsphase、12 = Q1、13 = Q2。KMK-Bildungsstandards Mathematik für die Allgemeine Hochschulreife 2012、de_ober.STD_URL_AHR、domain は Leitidee（Algorithmus und Zahl／Messen／Raum und Form／Funktionaler Zusammenhang／Daten und Zufall））— `python3 tools/de_ober.py [klasse-11|slug …]`（seed は 113000 + 1000 × (Klasse − 11) + sort）。
+Schweiz Gymnasium の自前の単元（ch_gym_a・b・c の spec）を作り、スイス式をドイツ式に直す（SZ で ss → ß、WORDS で Gipfeli → Brötchen・Velo → Fahrrad・Franken → Euro・Lotto 6 aus 49、C.chf → D.eur、Noten 1–6 のセットは Punkte 0–15 に）。ch_common を import すると de_common が書き換わるので、import の前後で de_common を戻す。最後に ss を含む語の一覧を出すので、ß にすべき語があれば SZ に足す。
+トピックは topic_defs_de_gym()（topic_defs_de と topic_defs_ch で共通：differenzial-und-integralrechnung・vektorgeometrie）。ch_gym_* を直したら de_ober.py も実行する
+Klasse 11: gleichungssysteme-mit-drei-unbekannten arithmetische-und-geometrische-folgen reihen-und-grenzwerte gebrochenrationale-funktionen-und-asymptoten ableitung-und-tangente ableitungsregeln ✓
+Klasse 12: kurvendiskussion extremwertaufgaben stammfunktionen bestimmtes-integral-und-flaechen vektoren skalarprodukt-und-winkel ✓
+Klasse 13: geraden-und-ebenen-im-raum kombinatorik bedingte-wahrscheinlichkeit binomialverteilung statistische-kennzahlen ✓
+DE / Mathe は Klasse 1〜13 まで完了。次は GDP 順で次の国（日本は国内向けで別サイト。インドは下）
 
 IN / Maths（CBSE 2025-26 / NCERT 教科書の章立て）— country `in`（name「India」、lang en、hreflang en-in）、subject `maths`、grade `class-N`（name「Class N」、N+5〜N+6 歳、unit.php）、A4。生成スクリプトは `gen_in_maths_cN_*`、共通部品は `tools/in_common.py`（sg_sec と同じ API。インドの数の書き方 1,23,456（lakh）・₹（inr）・インドの名前と地名、fv、adopt（他国の生成スクリプトの名前・お金・数をインド式に）、ok（LEAKS で $・GST・Singapore・miles など他国の語を落とす。4 桁以上の小数の選択肢も落とす）、collect は名前と代名詞を除いた問題文で重複を判定、make（CBSE の Unit と NCERT の章番号。q の先頭の図は qfig に入れて後ろへ、図は data-pf='lg'、ハイフンのマイナスを − に））。
 1 単元 = NCERT の 1 章（章の名前を slug に）。standard_code は「Class 10, Chapter 4: Quadratic Equations」、domain は CBSE の Unit 名（Number Systems／Algebra／Coordinate Geometry／Geometry／Trigonometry／Mensuration／Statistics and Probability）、standard_text は CBSE シラバスの要約、standard_url は cbseacademic の Maths_Sec_2025-26.pdf。

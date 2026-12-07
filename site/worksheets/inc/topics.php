@@ -238,7 +238,7 @@ function topic_defs_cn() {
 
 /* Germany (de): German topic names and German unit slugs */
 function topic_defs_de() {
-    return array(
+    return topic_defs_de_gym(array(
         'zahlen-und-stellenwerte' => array('name' => 'Zahlen und Stellenwerte',
             'in' => '/^zahlen-(bis|vergleichen)|stellenwert|runden|zahlenraum|zahlen-ordnen|negative|potenz|rational|wurzel|logarithm/', 'out' => '/potenzfunktion/',
             'blurb' => 'Zahlen lesen und schreiben, Hunderter, Zehner und Einer, Zahlen vergleichen und ordnen, der Zahlenstrahl und das Runden. Dazu negative und rationale Zahlen, Potenzen und Potenzgesetze, Zehnerpotenzen, Quadratwurzeln, Wurzelgesetze, reelle Zahlen und Logarithmen.'),
@@ -275,7 +275,27 @@ function topic_defs_de() {
         'daten-und-zufall' => array('name' => 'Daten und Zufall',
             'in' => '/diagramm|tabellen|daten|wahrscheinlich|zufall|kombinatorik|boxplot|vierfelder|erwartungswert/', 'out' => '/^$/',
             'blurb' => 'Strichlisten, Tabellen, Säulen- und Liniendiagramme lesen und auswerten, Kennwerte und Boxplots, Kombinationen zählen, Wahrscheinlichkeiten, mehrstufige Baumdiagramme, Pfad- und Summenregel, Vierfeldertafeln, bedingte Wahrscheinlichkeit und der Erwartungswert.'),
-    );
+    ));
+}
+
+/* gymnasiale Oberstufe (de Klasse 11–13, ch Gymnasium): Analysis, Vektorgeometrie, Folgen, Stochastik */
+function topic_defs_de_gym($d) {
+    $gym = array('exponential-potenz-und-winkelfunktionen' => 'gebrochenrational', 'muster-und-strukturen' => 'folgen|reihen-und',
+                 'daten-und-zufall' => 'binomial|statistische');
+    foreach ($gym as $k => $re) {
+        $d[$k]['in'] = preg_replace('#/$#', '|' . $re . '/', $d[$k]['in']);
+    }
+    $gout = 'gebrochenrational|stammfunktion|integral|ableitung|kurvendiskussion|extremwert|vektor|skalarprodukt|geraden-und-ebenen';
+    foreach (array('zahlen-und-stellenwerte', 'lineare-funktionen-und-gleichungssysteme', 'geometrie') as $k) {
+        $d[$k]['out'] = $d[$k]['out'] === '/^$/' ? '/' . $gout . '/' : preg_replace('#/$#', '|' . $gout . '/', $d[$k]['out']);
+    }
+    $d['differenzial-und-integralrechnung'] = array('name' => 'Differenzial- und Integralrechnung',
+        'in' => '/ableitung|kurvendiskussion|extremwert|stammfunktion|integral/', 'out' => '/^$/',
+        'blurb' => 'Ableitungen und Tangenten, Ableitungsregeln, Kurvendiskussion, Extremwertaufgaben, Stammfunktionen, bestimmte Integrale und Flächen.');
+    $d['vektorgeometrie'] = array('name' => 'Vektorgeometrie',
+        'in' => '/vektor|skalarprodukt|geraden-und-ebenen/', 'out' => '/^$/',
+        'blurb' => 'Vektoren in der Ebene und im Raum, Betrag, Skalar- und Vektorprodukt, Winkel, Geraden und Ebenen, Schnittpunkte und Abstände.');
+    return $d;
 }
 
 /* Switzerland (ch, Deutschschweiz): the German topics and slugs, written the Swiss way (ss, Franken und Rappen) */
@@ -292,22 +312,6 @@ function topic_defs_ch() {
     foreach ($kg as $k => $re) {
         $d[$k]['in'] = preg_replace('#/$#', '|' . $re . '/', $d[$k]['in']);
     }
-    // Gymnasium slugs
-    $gym = array('exponential-potenz-und-winkelfunktionen' => 'gebrochenrational', 'muster-und-strukturen' => 'folgen|reihen-und',
-                 'daten-und-zufall' => 'binomial|statistische');
-    foreach ($gym as $k => $re) {
-        $d[$k]['in'] = preg_replace('#/$#', '|' . $re . '/', $d[$k]['in']);
-    }
-    $gout = 'gebrochenrational|stammfunktion|integral|ableitung|kurvendiskussion|extremwert|vektor|skalarprodukt|geraden-und-ebenen';
-    foreach (array('zahlen-und-stellenwerte', 'lineare-funktionen-und-gleichungssysteme', 'geometrie') as $k) {
-        $d[$k]['out'] = $d[$k]['out'] === '/^$/' ? '/' . $gout . '/' : preg_replace('#/$#', '|' . $gout . '/', $d[$k]['out']);
-    }
-    $d['differenzial-und-integralrechnung'] = array('name' => 'Differenzial- und Integralrechnung',
-        'in' => '/ableitung|kurvendiskussion|extremwert|stammfunktion|integral/', 'out' => '/^$/',
-        'blurb' => 'Ableitungen und Tangenten, Ableitungsregeln, Kurvendiskussion, Extremwertaufgaben, Stammfunktionen, bestimmte Integrale und Flächen.');
-    $d['vektorgeometrie'] = array('name' => 'Vektorgeometrie',
-        'in' => '/vektor|skalarprodukt|geraden-und-ebenen/', 'out' => '/^$/',
-        'blurb' => 'Vektoren in der Ebene und im Raum, Betrag, Skalar- und Vektorprodukt, Winkel, Geraden und Ebenen, Schnittpunkte und Abstände.');
     return $d;
 }
 
