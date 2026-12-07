@@ -103,7 +103,8 @@ DOMAIN = [("SP", "Space"), ("ST", "Statistics"), ("N", "Number"), ("A", "Algebra
 
 
 def domain_of(code):
-    tail = code[5:]  # AC9M7 + strand + nn
+    import re
+    tail = re.sub(r"^AC9M\d+", "", code)  # AC9M7 + strand + nn
     for k, name in DOMAIN:
         if tail.startswith(k):
             return name

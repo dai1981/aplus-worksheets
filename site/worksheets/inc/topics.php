@@ -1617,7 +1617,7 @@ function topic_defs($country = null, $subject = null) {
             'blurb' => 'Factoring quadratics, solving by factoring, square roots, completing the square and the quadratic formula, and graphing parabolas.',
             'blurb_gb' => 'Expanding and factorising quadratics, solving quadratic equations, completing the square and quadratic graphs.'),
         'money' => array('name' => 'Money and Financial Literacy',
-            'in' => '/money|coins|financial|budget|best-buys|interest|exchange|discount-gst|finance|credit-and-loans|saving-and-investing|paying-for-college|annuities/', 'out' => '/^$/',
+            'in' => '/money|coins|financial|budget|best-buys|interest|exchange|discount-gst|finance|credit-and-loans|saving-and-investing|paying-for-college|annuities|^growth-and-decay$/', 'out' => '/^$/',
             'blurb' => 'Counting coins and bills, making change, budgets, discounts and tax, saving and interest.',
             'blurb_gb' => 'Counting coins and notes, giving change, budgets, discounts, saving and interest.'),
         'time' => array('name' => 'Time',
@@ -1651,7 +1651,7 @@ function topic_defs($country = null, $subject = null) {
             'in' => '/symmetr|transform|reflection|translation|tessellation|scale-|similar|dilation/', 'out' => '/properties-of-circles|transformations-of-(linear|quadratic)-functions|similar-fractions|dissimilar|proportionality-and-similarity/',
             'blurb' => 'Lines of symmetry, slides, flips and turns, combining transformations, tessellations and scale drawings.'),
         'coordinates-and-position' => array('name' => 'Coordinates and Position',
-            'in' => '/coordinat|cartesian|position|direction|maps|location|grid-ref|bearing|loci|distance-and-midpoint|distance-slope-and-midpoint|segments-midpoints|equations-of-circles|conic-sections|ellipses-and-hyperbolas|analytical-geometry/', 'out' => '/composition|velocity/',
+            'in' => '/coordinat|cartesian|position|direction|maps|location|grid-ref|bearing|loci|distance-and-midpoint|distance-slope-and-midpoint|gradient-midpoint|segments-midpoints|equations-of-circles|conic-sections|ellipses-and-hyperbolas|analytical-geometry/', 'out' => '/composition|velocity/',
             'blurb' => 'Position and direction words, maps and grid references, plotting points and the coordinate plane.'),
         'data-and-graphs' => array('name' => 'Data and Graphs',
             'in' => '/graph|chart|data|plot|stem-and-leaf|tally|pictogra|mean|median|average|statistic|central-tendency|sorting|sort-and-count|two-way|organize|sampling|random-samples|distribution|correlation|statistical-studies|standard-deviation/',
@@ -1668,7 +1668,7 @@ function topic_defs($country = null, $subject = null) {
             'in' => '/limits-and-first|differentiation|equations-of-tangents|cubic-functions|optimisation/', 'out' => '/^$/',
             'blurb' => 'Limits and first principles, the rules of differentiation, equations of tangents, cubic graphs with stationary points, and optimisation and rates of change.'),
         'probability' => array('name' => 'Probability',  'name_au' => 'Chance and Probability',
-            'in' => '/probab|chance|sample-spaces|likelihood|permutations-and-combinations|expected-value|^venn-diagrams/', 'out' => '/^$/',
+            'in' => '/probab|chance|sample-spaces|likelihood|permutations-and-combinations|expected-value|^venn-diagrams|compound-events-and-tree/', 'out' => '/^$/',
             'blurb' => 'Likelihood words, spinners and number cubes, probability as a fraction, experiments and tree diagrams.'),
     );
     if ($country === 'ng') {

@@ -464,6 +464,12 @@ AU / Maths / Year 8
 7. linear-inequalities ✓ 8. graphing-linear-relations ✓ 9. area-and-perimeter-of-composite-shapes ✓ 10. volume-and-capacity ✓ 11. circumference-and-area-of-circles ✓ 12. time-zones-and-duration ✓
 13. rates ✓ 14. pythagoras-theorem ✓ 15. congruent-and-similar-triangles ✓ 16. properties-of-quadrilaterals ✓ 17. sampling-and-data ✓ 18. probability-of-two-events ✓
 
+AU / Maths / Year 9–10（v9 の AC9M9・AC9M10。10A の内容（二次方程式の解の公式、正弦・余弦定理）も Year 10 に入れた）— 生成は `python3 tools/au_y910.py [9|10|slug …]`（1 単元ずつ別のプロセスで。seed は 99000 + 100 × 学年 + sort）。単元は au_y910.UNITS（学年, sort, slug, 種類, 元の生成スクリプト, v9 コード, 原文の要約, title, short, meta, extra）。
+共通部品は `tools/au_port.py`：port() は UK Year 9（uk_ks3）・SG Secondary（sg_sec）・US 高校（us_hs）の make() の形の生成スクリプトを新しい seed・AU の名前・$・数の書き方で動かして make を横取り、auify（£→$、10p→10c、pupils→students、standard form→scientific notation、UK の名前・地名→AU、4,536→4536、12,345→12 345）して au_hs.make で書く。ukport() は UK GCSE の生成スクリプト（uk_gcse.port を呼ぶもの）の引数（元のモジュール・rep・swap）を取り出して同じことをする。
+LEAKS（£・pence・VAT・GCSE・UK の地名・feet・miles・Singapore など）が残ると止まるので、extra の rep・swap で直す（real-life-graphs は CONV を AUD・€・¥ に、miles→km）。au_hs.domain_of は AC9M10 も読める。トピック：gradient-midpoint→coordinates、^growth-and-decay$→money、compound-events-and-tree→probability
+Year 9: 1. real-numbers-and-surds ✓ 2. index-laws-with-integer-exponents ✓ 3. expanding-and-factorising-quadratics ✓ 4. gradient-midpoint-and-distance ✓ 5. quadratic-graphs ✓ 6. real-life-graphs ✓ 7. surface-area-and-volume-of-prisms-and-cylinders ✓ 8. scientific-notation ✓ 9. similarity-and-enlargement ✓ 10. trigonometric-ratios ✓ 11. ratio-rates-and-best-buys ✓ 12. comparing-data-sets ✓ 13. compound-events-and-tree-diagrams ✓
+Year 10: 1. algebraic-fractions ✓ 2. simultaneous-equations ✓ 3. inequalities ✓ 4. exponential-and-other-non-linear-graphs ✓ 5. growth-and-decay ✓ 6. volume-and-surface-area-of-composite-objects ✓ 7. bearings-and-angles-of-elevation ✓ 8. congruence-and-similarity-proofs ✓ 9. circle-geometry ✓ 10. box-plots ✓ 11. scatterplots-and-correlation ✓ 12. venn-diagrams-and-conditional-probability ✓ 13. solving-quadratic-equations ✓ 14. sine-and-cosine-rules ✓
+
 CA-ON / Math（Ontario Curriculum 2020）— country `ca-on`（name「Ontario, Canada」）、subject `math`、grade `grade-N`、Letter。生成スクリプトは `gen_caon_math_*`。
 カナダ英語（colour, metre, centre, math, grade, students, trapezoid, counterclockwise, bar graph）。お金は $ と ¢（nickel 5¢・dime・quarter・loonie・toonie、ペニーなし）。
 数は 4 桁はそのまま、5 桁以上はノーブレークスペース区切り。standard_code は「Grade 3: B2.2」形式。EQAO は Grade 3・6
