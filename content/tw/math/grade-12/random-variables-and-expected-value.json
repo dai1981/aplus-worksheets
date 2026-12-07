@@ -1,0 +1,1153 @@
+{
+ "slug": "random-variables-and-expected-value",
+ "title": "隨機變數及其分佈：均值、變異數、二項分佈和超幾何分佈",
+ "seo_title": "隨機變數及其分佈｜高三數學練習題（附答案）",
+ "short_title": "隨機變數及其分佈",
+ "domain": "資料與不確定性",
+ "standard_code": "十二年國教課綱 數學 · 第五學習階段（高中） · 資料與不確定性",
+ "standard_url": "https://www.naer.edu.tw/upload/1/16/doc/288/十二年國教課程綱要國民中小學暨普通型高級中等學校-數學領域.pdf",
+ "standard_text": "能寫出離散型隨機變數的機率分佈，並計算期望值、變異數與二項分佈。（十二年國民基本教育課程綱要 數學領域，普通型高級中等學校，學習內容摘要）",
+ "meta_desc": "高三數學練習：隨機變數及其分佈：均值、變異數、二項分佈和超幾何分佈。100 題線上練習（立即批改、附詳解），另有可列印的 A4 學習單與答案。",
+ "key_big": "X ～ B(n, p)：E(X) ＝ np，D(X) ＝ np(1 － p)",
+ "key_sub": "E(aX ＋ b) ＝ aE(X) ＋ b，D(aX ＋ b) ＝ a²D(X)。不放回抽取用超幾何分佈，獨立重複試驗用二項分佈。",
+ "body_html": "<h2>怎麼想</h2><p><b>分佈列</b>：各機率非負，和為 1。<b>均值</b> E(X) ＝ Σxᵢpᵢ，<b>變異數</b> D(X) ＝ Σ(xᵢ － E(X))²pᵢ。</p><p><b>二項分佈</b> X ～ B(n, p)：n 次獨立重複試驗中成功的次數，P(X ＝ k) ＝ C(n, k)pᵏ(1 － p)ⁿ⁻ᵏ。</p><p><b>超幾何分佈</b>：N 件中有 M 件次品，不放回取 n 件，P(X ＝ k) ＝ C(M, k)C(N － M, n － k) ÷ C(N, n)。</p><div class='sn-ex'><span class='sn-ex-t'>例題</span><p class='sn-ex-q'>X ～ B(10, 0.3) 的均值和變異數</p><p class='sn-ex-s'>np ＝ 3</p><p class='sn-ex-s'>np(1 － p) ＝ 2.1</p><p class='sn-ex-a'>答：3，2.1</p></div><div class='sn-ex'><span class='sn-ex-t'>例題</span><p class='sn-ex-q'>D(X) ＝ 2，求 D(3X ＋ 1)</p><p class='sn-ex-s'>3² × 2</p><p class='sn-ex-a'>答：18</p></div><h2>常見錯誤</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>常見錯誤</th><th>正確的想法</th></tr></thead><tbody><tr><td>D(aX ＋ b) 寫成 aD(X) ＋ b</td><td>常數 b 不影響變異數，係數 a 要平方。</td></tr><tr><td>不放回抽取用了二項分佈</td><td>不放回時每次的機率會變，用超幾何分佈。</td></tr><tr><td>二項分佈機率忘了乘 C(n, k)</td><td>恰好 k 次成功可以出現在不同的位置。</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "均值和平均數有什麼關係？",
+   "a": "均值是隨機變數取值的加權平均（權是機率），反映取值的平均水平。"
+  }
+ ],
+ "sets": [
+  {
+   "title": "分佈列和均值",
+   "items": [
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.2，P(X ＝ 2) ＝ 0.4，P(X ＝ 3) ＝ a。求 E(X)。",
+     "c": [
+      "5.2",
+      "1.67",
+      "2",
+      "2.1"
+     ],
+     "a": 2,
+     "e": "先由機率之和為 1 得 a ＝ 0.4，E(X) ＝ Σxᵢpᵢ ＝ <b>2</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 1) ＝ 0.3，P(X ＝ 2) ＝ a，P(X ＝ 3) ＝ 0.6。求 E(X)。",
+     "c": [
+      "2",
+      "2.4",
+      "2.3",
+      "6.1"
+     ],
+     "a": 2,
+     "e": "先由機率之和為 1 得 a ＝ 0.1，E(X) ＝ Σxᵢpᵢ ＝ <b>2.3</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.3，P(X ＝ 1) ＝ a，P(X ＝ 5) ＝ 0.3。求 E(X)。",
+     "c": [
+      "1.6",
+      "8.2",
+      "1.7",
+      "1.67"
+     ],
+     "a": 0,
+     "e": "先由機率之和為 1 得 a ＝ 0.4，E(X) ＝ Σxᵢpᵢ ＝ <b>1.6</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.5，P(X ＝ 3) ＝ 0.3，P(X ＝ 5) ＝ a。求 E(X)。",
+     "c": [
+      "1.9",
+      "2.67",
+      "2",
+      "7.7"
+     ],
+     "a": 0,
+     "e": "先由機率之和為 1 得 a ＝ 0.2，E(X) ＝ Σxᵢpᵢ ＝ <b>1.9</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.3，P(X ＝ 3) ＝ a，P(X ＝ 5) ＝ 0.4。求 E(X)。",
+     "c": [
+      "2.6",
+      "2.33",
+      "2.7",
+      "13"
+     ],
+     "a": 0,
+     "e": "先由機率之和為 1 得 a ＝ 0.3，E(X) ＝ Σxᵢpᵢ ＝ <b>2.6</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ a，P(X ＝ 1) ＝ 0.3，P(X ＝ 3) ＝ 0.5。求 E(X)。",
+     "c": [
+      "1.7",
+      "1",
+      "1.6",
+      "5"
+     ],
+     "a": 2,
+     "e": "先由機率之和為 1 得 a ＝ 0.2，E(X) ＝ Σxᵢpᵢ ＝ <b>1.6</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.3，P(X ＝ 0) ＝ 0.2，P(X ＝ 2) ＝ a。求 E(X)。",
+     "c": [
+      "0.7",
+      "0.8",
+      "0.33",
+      "2.3"
+     ],
+     "a": 0,
+     "e": "先由機率之和為 1 得 a ＝ 0.5，E(X) ＝ Σxᵢpᵢ ＝ <b>0.7</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.5，P(X ＝ 1) ＝ 0.1，P(X ＝ 3) ＝ a。求 E(X)。",
+     "c": [
+      "4.2",
+      "0.9",
+      "0.8",
+      "1"
+     ],
+     "a": 2,
+     "e": "先由機率之和為 1 得 a ＝ 0.4，E(X) ＝ Σxᵢpᵢ ＝ <b>0.8</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.2，P(X ＝ 2) ＝ a，P(X ＝ 5) ＝ 0.4。求 E(X)。",
+     "c": [
+      "11.6",
+      "2.8",
+      "2.33",
+      "2.9"
+     ],
+     "a": 1,
+     "e": "先由機率之和為 1 得 a ＝ 0.4，E(X) ＝ Σxᵢpᵢ ＝ <b>2.8</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 1) ＝ 0.2，P(X ＝ 4) ＝ a，P(X ＝ 5) ＝ 0.7。求 E(X)。",
+     "c": [
+      "19.3",
+      "3.33",
+      "4.2",
+      "4.1"
+     ],
+     "a": 3,
+     "e": "先由機率之和為 1 得 a ＝ 0.1，E(X) ＝ Σxᵢpᵢ ＝ <b>4.1</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.5，P(X ＝ 4) ＝ a，P(X ＝ 5) ＝ 0.2。求 E(X)。",
+     "c": [
+      "2.3",
+      "2.2",
+      "3",
+      "9.8"
+     ],
+     "a": 1,
+     "e": "先由機率之和為 1 得 a ＝ 0.3，E(X) ＝ Σxᵢpᵢ ＝ <b>2.2</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.4，P(X ＝ 1) ＝ 0.1，P(X ＝ 3) ＝ a。求 E(X)。",
+     "c": [
+      "1.7",
+      "1.6",
+      "1.33",
+      "4.6"
+     ],
+     "a": 1,
+     "e": "先由機率之和為 1 得 a ＝ 0.5，E(X) ＝ Σxᵢpᵢ ＝ <b>1.6</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ a，P(X ＝ 1) ＝ 0.3，P(X ＝ 5) ＝ 0.3。求 E(X)。",
+     "c": [
+      "7.8",
+      "2",
+      "1.8",
+      "1.9"
+     ],
+     "a": 2,
+     "e": "先由機率之和為 1 得 a ＝ 0.4，E(X) ＝ Σxᵢpᵢ ＝ <b>1.8</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ 0.5，P(X ＝ 1) ＝ 0.3，P(X ＝ 3) ＝ a。求 E(X)。",
+     "c": [
+      "2.1",
+      "1.33",
+      "1",
+      "0.9"
+     ],
+     "a": 3,
+     "e": "先由機率之和為 1 得 a ＝ 0.2，E(X) ＝ Σxᵢpᵢ ＝ <b>0.9</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ a，P(X ＝ 3) ＝ 0.4，P(X ＝ 5) ＝ 0.4。求 E(X)。",
+     "c": [
+      "13.8",
+      "3",
+      "2.33",
+      "3.1"
+     ],
+     "a": 1,
+     "e": "先由機率之和為 1 得 a ＝ 0.2，E(X) ＝ Σxᵢpᵢ ＝ <b>3</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ a，P(X ＝ 3) ＝ 0.1，P(X ＝ 4) ＝ 0.7。求 E(X)。",
+     "c": [
+      "3",
+      "2.9",
+      "2",
+      "12.3"
+     ],
+     "a": 1,
+     "e": "先由機率之和為 1 得 a ＝ 0.2，E(X) ＝ Σxᵢpᵢ ＝ <b>2.9</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.2，P(X ＝ 1) ＝ 0.3，P(X ＝ 5) ＝ a。求 E(X)。",
+     "c": [
+      "1.67",
+      "13",
+      "2.7",
+      "2.6"
+     ],
+     "a": 3,
+     "e": "先由機率之和為 1 得 a ＝ 0.5，E(X) ＝ Σxᵢpᵢ ＝ <b>2.6</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 0) ＝ a，P(X ＝ 1) ＝ 0.1，P(X ＝ 2) ＝ 0.8。求 E(X)。",
+     "c": [
+      "1.8",
+      "3.3",
+      "1",
+      "1.7"
+     ],
+     "a": 3,
+     "e": "先由機率之和為 1 得 a ＝ 0.1，E(X) ＝ Σxᵢpᵢ ＝ <b>1.7</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ －1) ＝ 0.3，P(X ＝ 0) ＝ 0.2，P(X ＝ 4) ＝ a。求 E(X)。",
+     "c": [
+      "1.7",
+      "1.8",
+      "8.3",
+      "1"
+     ],
+     "a": 0,
+     "e": "先由機率之和為 1 得 a ＝ 0.5，E(X) ＝ Σxᵢpᵢ ＝ <b>1.7</b>。"
+    },
+    {
+     "q": "X 的分佈列：P(X ＝ 3) ＝ 0.3，P(X ＝ 4) ＝ a，P(X ＝ 5) ＝ 0.6。求 E(X)。",
+     "c": [
+      "4",
+      "19.3",
+      "4.4",
+      "4.3"
+     ],
+     "a": 3,
+     "e": "先由機率之和為 1 得 a ＝ 0.1，E(X) ＝ Σxᵢpᵢ ＝ <b>4.3</b>。"
+    }
+   ]
+  },
+  {
+   "title": "二項分佈的均值和變異數",
+   "items": [
+    {
+     "q": "X ～ B(8, <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>)，D(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>96</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>16</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>48</span><span class='fd'>25</span></span>"
+     ],
+     "a": 3,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 8 × <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span> × <span class='fr'><span class='fn'>3</span><span class='fd'>5</span></span> ＝ <b><span class='fr'><span class='fn'>48</span><span class='fd'>25</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(12, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，D(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>12</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>48</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>12</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>96</span><span class='fd'>25</span></span>"
+     ],
+     "a": 1,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 12 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> × <span class='fr'><span class='fn'>4</span><span class='fd'>5</span></span> ＝ <b><span class='fr'><span class='fn'>48</span><span class='fd'>25</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(25, <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>)，D(X) ＝ ？",
+     "c": [
+      "6",
+      "12",
+      "4",
+      "10"
+     ],
+     "a": 0,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 25 × <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span> × <span class='fr'><span class='fn'>3</span><span class='fd'>5</span></span> ＝ <b>6</b>。"
+    },
+    {
+     "q": "X ～ B(8, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>16</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>25</span></span>"
+     ],
+     "a": 0,
+     "e": "二項分佈 E(X) ＝ np ＝ 8 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b><span class='fr'><span class='fn'>8</span><span class='fd'>5</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(50, <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>)，D(X) ＝ ？",
+     "c": [
+      "12",
+      "20",
+      "24",
+      "8"
+     ],
+     "a": 0,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 50 × <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span> × <span class='fr'><span class='fn'>3</span><span class='fd'>5</span></span> ＝ <b>12</b>。"
+    },
+    {
+     "q": "X ～ B(5, <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)，D(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>20</span><span class='fd'>9</span></span>",
+      "<span class='fr'><span class='fn'>10</span><span class='fd'>9</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>9</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>3</span></span>"
+     ],
+     "a": 1,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 5 × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span> × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span> ＝ <b><span class='fr'><span class='fn'>10</span><span class='fd'>9</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(20, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，D(X) ＝ ？",
+     "c": [
+      "5",
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>2</span></span>"
+     ],
+     "a": 1,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 20 × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span> × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> ＝ <b><span class='fr'><span class='fn'>15</span><span class='fd'>4</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(5, <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "4",
+      "3",
+      "<span class='fr'><span class='fn'>6</span><span class='fd'>5</span></span>",
+      "2"
+     ],
+     "a": 3,
+     "e": "二項分佈 E(X) ＝ np ＝ 5 × <span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span> ＝ <b>2</b>。"
+    },
+    {
+     "q": "X ～ B(50, <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)，D(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>75</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>225</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>75</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>75</span><span class='fd'>4</span></span>"
+     ],
+     "a": 2,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 50 × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span> ＝ <b><span class='fr'><span class='fn'>75</span><span class='fd'>8</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(50, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "20",
+      "40",
+      "8",
+      "10"
+     ],
+     "a": 3,
+     "e": "二項分佈 E(X) ＝ np ＝ 50 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b>10</b>。"
+    },
+    {
+     "q": "X ～ B(25, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "5",
+      "4",
+      "10",
+      "20"
+     ],
+     "a": 0,
+     "e": "二項分佈 E(X) ＝ np ＝ 25 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b>5</b>。"
+    },
+    {
+     "q": "X ～ B(20, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "16",
+      "8",
+      "4",
+      "<span class='fr'><span class='fn'>16</span><span class='fd'>5</span></span>"
+     ],
+     "a": 2,
+     "e": "二項分佈 E(X) ＝ np ＝ 20 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b>4</b>。"
+    },
+    {
+     "q": "X ～ B(20, <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)，D(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>45</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>4</span></span>",
+      "15",
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>2</span></span>"
+     ],
+     "a": 1,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 20 × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span> ＝ <b><span class='fr'><span class='fn'>15</span><span class='fd'>4</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(6, <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>2</span></span>",
+      "9"
+     ],
+     "a": 1,
+     "e": "二項分佈 E(X) ＝ np ＝ 6 × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> ＝ <b><span class='fr'><span class='fn'>9</span><span class='fd'>2</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(100, <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>200</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>400</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>100</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>200</span><span class='fd'>9</span></span>"
+     ],
+     "a": 0,
+     "e": "二項分佈 E(X) ＝ np ＝ 100 × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span> ＝ <b><span class='fr'><span class='fn'>200</span><span class='fd'>3</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(100, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，D(X) ＝ ？",
+     "c": [
+      "4",
+      "32",
+      "16",
+      "20"
+     ],
+     "a": 2,
+     "e": "二項分佈 D(X) ＝ np(1 － p) ＝ 100 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> × <span class='fr'><span class='fn'>4</span><span class='fd'>5</span></span> ＝ <b>16</b>。"
+    },
+    {
+     "q": "X ～ B(20, <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>4</span></span>",
+      "5",
+      "30",
+      "15"
+     ],
+     "a": 3,
+     "e": "二項分佈 E(X) ＝ np ＝ 20 × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> ＝ <b>15</b>。"
+    },
+    {
+     "q": "X ～ B(6, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>24</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>12</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>6</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>24</span><span class='fd'>25</span></span>"
+     ],
+     "a": 2,
+     "e": "二項分佈 E(X) ＝ np ＝ 6 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b><span class='fr'><span class='fn'>6</span><span class='fd'>5</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(12, <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>)，E(X) ＝ ？",
+     "c": [
+      "<span class='fr'><span class='fn'>24</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>48</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>12</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>48</span><span class='fd'>5</span></span>"
+     ],
+     "a": 2,
+     "e": "二項分佈 E(X) ＝ np ＝ 12 × <span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span> ＝ <b><span class='fr'><span class='fn'>12</span><span class='fd'>5</span></span></b>。"
+    },
+    {
+     "q": "X ～ B(50, <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>)，E(X) ＝ ？",
+     "c": [
+      "75",
+      "<span class='fr'><span class='fn'>75</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>25</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>75</span><span class='fd'>2</span></span>"
+     ],
+     "a": 3,
+     "e": "二項分佈 E(X) ＝ np ＝ 50 × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span> ＝ <b><span class='fr'><span class='fn'>75</span><span class='fd'>2</span></span></b>。"
+    }
+   ]
+  },
+  {
+   "title": "均值和變異數的性質",
+   "items": [
+    {
+     "q": "已知 E(X) ＝ 3，D(X) ＝ 3，求 D(3X － 5)。",
+     "c": [
+      "22",
+      "4",
+      "9",
+      "27"
+     ],
+     "a": 3,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 9 × 3 ＝ <b>27</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －2，D(X) ＝ 2，求 E(－3X ＋ 4)。",
+     "c": [
+      "2",
+      "10",
+      "6",
+      "－14"
+     ],
+     "a": 1,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>10</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 2，D(X) ＝ 1，求 D(4X ＋ 1)。",
+     "c": [
+      "5",
+      "4",
+      "16",
+      "17"
+     ],
+     "a": 2,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 16 × 1 ＝ <b>16</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 7，D(X) ＝ 5，求 E(4X － 5)。",
+     "c": [
+      "23",
+      "28",
+      "107",
+      "2"
+     ],
+     "a": 0,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>23</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 6，D(X) ＝ 3，求 E(4X ＋ 1)。",
+     "c": [
+      "7",
+      "24",
+      "25",
+      "97"
+     ],
+     "a": 2,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>25</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －3，D(X) ＝ 9，求 E(4X ＋ 1)。",
+     "c": [
+      "－11",
+      "－12",
+      "－2",
+      "－47"
+     ],
+     "a": 0,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>－11</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －1，D(X) ＝ 6，求 D(－X ＋ 3)。",
+     "c": [
+      "6",
+      "－6",
+      "9",
+      "－3"
+     ],
+     "a": 0,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 1 × 6 ＝ <b>6</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －3，D(X) ＝ 5，求 E(3X ＋ 1)。",
+     "c": [
+      "－8",
+      "－9",
+      "－2",
+      "－26"
+     ],
+     "a": 0,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>－8</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 5，D(X) ＝ 1，求 D(－2X ＋ 3)。",
+     "c": [
+      "7",
+      "－2",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 4 × 1 ＝ <b>4</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －3，D(X) ＝ 2，求 E(－4X ＋ 5)。",
+     "c": [
+      "17",
+      "12",
+      "2",
+      "－43"
+     ],
+     "a": 0,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>17</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 6，D(X) ＝ 7，求 E(－2X ＋ 1)。",
+     "c": [
+      "－12",
+      "7",
+      "25",
+      "－11"
+     ],
+     "a": 3,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>－11</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 5，D(X) ＝ 6，求 D(－X － 1)。",
+     "c": [
+      "－7",
+      "6",
+      "5",
+      "－6"
+     ],
+     "a": 1,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 1 × 6 ＝ <b>6</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 0，D(X) ＝ 3，求 D(3X － 6)。",
+     "c": [
+      "9",
+      "21",
+      "3",
+      "27"
+     ],
+     "a": 3,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 9 × 3 ＝ <b>27</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 6，D(X) ＝ 5，求 D(2X － 4)。",
+     "c": [
+      "16",
+      "20",
+      "6",
+      "10"
+     ],
+     "a": 1,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 4 × 5 ＝ <b>20</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 6，D(X) ＝ 4，求 D(4X － 3)。",
+     "c": [
+      "61",
+      "13",
+      "64",
+      "16"
+     ],
+     "a": 2,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 16 × 4 ＝ <b>64</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －2，D(X) ＝ 1，求 E(－2X ＋ 2)。",
+     "c": [
+      "－6",
+      "4",
+      "6",
+      "0"
+     ],
+     "a": 2,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>6</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 4，D(X) ＝ 1，求 E(2X ＋ 5)。",
+     "c": [
+      "8",
+      "13",
+      "21",
+      "9"
+     ],
+     "a": 1,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>13</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －2，D(X) ＝ 9，求 E(3X － 1)。",
+     "c": [
+      "－6",
+      "－7",
+      "－3",
+      "－19"
+     ],
+     "a": 1,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>－7</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ 8，D(X) ＝ 6，求 E(2X ＋ 5)。",
+     "c": [
+      "37",
+      "16",
+      "13",
+      "21"
+     ],
+     "a": 3,
+     "e": "E(aX ＋ b) ＝ aE(X) ＋ b ＝ <b>21</b>。"
+    },
+    {
+     "q": "已知 E(X) ＝ －2，D(X) ＝ 9，求 D(2X ＋ 2)。",
+     "c": [
+      "18",
+      "20",
+      "36",
+      "38"
+     ],
+     "a": 2,
+     "e": "D(aX ＋ b) ＝ a²D(X) ＝ 4 × 9 ＝ <b>36</b>。"
+    }
+   ]
+  },
+  {
+   "title": "超幾何分佈",
+   "items": [
+    {
+     "q": "10 件產品中有 4 件次品，從中任取 3 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span>",
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>125</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>120</span></span>"
+     ],
+     "a": 0,
+     "e": "超幾何分佈：C(4, 0)C(6, 3) ÷ C(10, 3) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span></b>。"
+    },
+    {
+     "q": "8 件產品中有 3 件次品，從中任取 2 件，恰有 1 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>32</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>28</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>28</span></span>"
+     ],
+     "a": 2,
+     "e": "超幾何分佈：C(3, 1)C(5, 1) ÷ C(8, 2) ＝ <b><span class='fr'><span class='fn'>15</span><span class='fd'>28</span></span></b>。"
+    },
+    {
+     "q": "12 件產品中有 4 件次品，從中任取 4 件，恰有 3 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>81</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>495</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>495</span></span>"
+     ],
+     "a": 3,
+     "e": "超幾何分佈：C(4, 3)C(8, 1) ÷ C(12, 4) ＝ <b><span class='fr'><span class='fn'>32</span><span class='fd'>495</span></span></b>。"
+    },
+    {
+     "q": "10 件產品中有 7 件次品，從中任取 4 件，恰有 3 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1029</span><span class='fd'>2500</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>"
+     ],
+     "a": 1,
+     "e": "超幾何分佈：C(7, 3)C(3, 1) ÷ C(10, 4) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span></b>。"
+    },
+    {
+     "q": "11 件產品中有 6 件次品，從中任取 3 件，恰有 1 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>450</span><span class='fd'>1331</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>55</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>11</span></span>"
+     ],
+     "a": 3,
+     "e": "超幾何分佈：C(6, 1)C(5, 2) ÷ C(11, 3) ＝ <b><span class='fr'><span class='fn'>4</span><span class='fd'>11</span></span></b>。"
+    },
+    {
+     "q": "11 件產品中有 8 件次品，從中任取 4 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>3456</span><span class='fd'>14641</span></span>",
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>165</span></span>",
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span>"
+     ],
+     "a": 3,
+     "e": "超幾何分佈：C(8, 2)C(3, 2) ÷ C(11, 4) ＝ <b><span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span></b>。"
+    },
+    {
+     "q": "11 件產品中有 4 件次品，從中任取 3 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>55</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>336</span><span class='fd'>1331</span></span>",
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span>"
+     ],
+     "a": 3,
+     "e": "超幾何分佈：C(4, 2)C(7, 1) ÷ C(11, 3) ＝ <b><span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span></b>。"
+    },
+    {
+     "q": "12 件產品中有 5 件次品，從中任取 4 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>33</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>1225</span><span class='fd'>3456</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>99</span></span>"
+     ],
+     "a": 0,
+     "e": "超幾何分佈：C(5, 2)C(7, 2) ÷ C(12, 4) ＝ <b><span class='fr'><span class='fn'>14</span><span class='fd'>33</span></span></b>。"
+    },
+    {
+     "q": "12 件產品中有 8 件次品，從中任取 3 件，恰有 3 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>27</span></span>",
+      "<span class='fr'><span class='fn'>41</span><span class='fd'>55</span></span>",
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>8</span></span>"
+     ],
+     "a": 2,
+     "e": "超幾何分佈：C(8, 3)C(4, 0) ÷ C(12, 3) ＝ <b><span class='fr'><span class='fn'>14</span><span class='fd'>55</span></span></b>。"
+    },
+    {
+     "q": "9 件產品中有 5 件次品，從中任取 4 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>126</span></span>",
+      "<span class='fr'><span class='fn'>125</span><span class='fd'>126</span></span>",
+      "<span class='fr'><span class='fn'>256</span><span class='fd'>6561</span></span>"
+     ],
+     "a": 1,
+     "e": "超幾何分佈：C(5, 0)C(4, 4) ÷ C(9, 4) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>126</span></span></b>。"
+    },
+    {
+     "q": "9 件產品中有 5 件次品，從中任取 2 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>36</span></span>",
+      "<span class='fr'><span class='fn'>16</span><span class='fd'>81</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span>"
+     ],
+     "a": 3,
+     "e": "超幾何分佈：C(5, 0)C(4, 2) ÷ C(9, 2) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span></b>。"
+    },
+    {
+     "q": "10 件產品中有 7 件次品，從中任取 3 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>7</span><span class='fd'>40</span></span>",
+      "<span class='fr'><span class='fn'>21</span><span class='fd'>40</span></span>",
+      "<span class='fr'><span class='fn'>441</span><span class='fd'>1000</span></span>"
+     ],
+     "a": 2,
+     "e": "超幾何分佈：C(7, 2)C(3, 1) ÷ C(10, 3) ＝ <b><span class='fr'><span class='fn'>21</span><span class='fd'>40</span></span></b>。"
+    },
+    {
+     "q": "8 件產品中有 3 件次品，從中任取 4 件，恰有 3 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>70</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>14</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>135</span><span class='fd'>1024</span></span>"
+     ],
+     "a": 1,
+     "e": "超幾何分佈：C(3, 3)C(5, 1) ÷ C(8, 4) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>14</span></span></b>。"
+    },
+    {
+     "q": "9 件產品中有 5 件次品，從中任取 3 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>100</span><span class='fd'>243</span></span>",
+      "<span class='fr'><span class='fn'>10</span><span class='fd'>21</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>42</span></span>"
+     ],
+     "a": 1,
+     "e": "超幾何分佈：C(5, 2)C(4, 1) ÷ C(9, 3) ＝ <b><span class='fr'><span class='fn'>10</span><span class='fd'>21</span></span></b>。"
+    },
+    {
+     "q": "8 件產品中有 3 件次品，從中任取 2 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>28</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>25</span><span class='fd'>28</span></span>",
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>64</span></span>"
+     ],
+     "a": 0,
+     "e": "超幾何分佈：C(3, 2)C(5, 0) ÷ C(8, 2) ＝ <b><span class='fr'><span class='fn'>3</span><span class='fd'>28</span></span></b>。"
+    },
+    {
+     "q": "11 件產品中有 5 件次品，從中任取 3 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>33</span></span>",
+      "<span class='fr'><span class='fn'>216</span><span class='fd'>1331</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>165</span></span>"
+     ],
+     "a": 0,
+     "e": "超幾何分佈：C(5, 0)C(6, 3) ÷ C(11, 3) ＝ <b><span class='fr'><span class='fn'>4</span><span class='fd'>33</span></span></b>。"
+    },
+    {
+     "q": "11 件產品中有 7 件次品，從中任取 2 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>6</span><span class='fd'>55</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>16</span><span class='fd'>121</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>55</span></span>"
+     ],
+     "a": 0,
+     "e": "超幾何分佈：C(7, 0)C(4, 2) ÷ C(11, 2) ＝ <b><span class='fr'><span class='fn'>6</span><span class='fd'>55</span></span></b>。"
+    },
+    {
+     "q": "10 件產品中有 6 件次品，從中任取 2 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>25</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>"
+     ],
+     "a": 2,
+     "e": "超幾何分佈：C(6, 2)C(4, 0) ÷ C(10, 2) ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span></b>。"
+    },
+    {
+     "q": "10 件產品中有 3 件次品，從中任取 3 件，恰有 0 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>343</span><span class='fd'>1000</span></span>",
+      "<span class='fr'><span class='fn'>7</span><span class='fd'>24</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>120</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>8</span></span>"
+     ],
+     "a": 1,
+     "e": "超幾何分佈：C(3, 0)C(7, 3) ÷ C(10, 3) ＝ <b><span class='fr'><span class='fn'>7</span><span class='fd'>24</span></span></b>。"
+    },
+    {
+     "q": "12 件產品中有 8 件次品，從中任取 2 件，恰有 2 件次品的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>19</span><span class='fd'>33</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>14</span><span class='fd'>33</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>9</span></span>"
+     ],
+     "a": 2,
+     "e": "超幾何分佈：C(8, 2)C(4, 0) ÷ C(12, 2) ＝ <b><span class='fr'><span class='fn'>14</span><span class='fd'>33</span></span></b>。"
+    }
+   ]
+  },
+  {
+   "title": "二項分佈的機率",
+   "items": [
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>，獨立投籃 4 次，恰好命中 3 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>81</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>81</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>32</span><span class='fd'>27</span></span>"
+     ],
+     "a": 1,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)，P(X ＝ 3) ＝ C(4, 3) × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>³ × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>¹ ＝ <b><span class='fr'><span class='fn'>32</span><span class='fd'>81</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>，獨立投籃 3 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>27</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>9</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>"
+     ],
+     "a": 2,
+     "e": "X ～ B(3, <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)，P(X ＝ 2) ＝ C(3, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>² × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>¹ ＝ <b><span class='fr'><span class='fn'>2</span><span class='fd'>9</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 5 次，恰好命中 1 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>405</span><span class='fd'>1024</span></span>",
+      "<span class='fr'><span class='fn'>81</span><span class='fd'>1024</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>4</span></span>"
+     ],
+     "a": 0,
+     "e": "X ～ B(5, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 1) ＝ C(5, 1) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>¹ × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>⁴ ＝ <b><span class='fr'><span class='fn'>405</span><span class='fd'>1024</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 5 次，恰好命中 4 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>32</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>5</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>32</span></span>"
+     ],
+     "a": 3,
+     "e": "X ～ B(5, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 4) ＝ C(5, 4) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>⁴ × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>¹ ＝ <b><span class='fr'><span class='fn'>5</span><span class='fd'>32</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>，獨立投籃 3 次，恰好命中 1 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "2",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>27</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>9</span></span>"
+     ],
+     "a": 3,
+     "e": "X ～ B(3, <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)，P(X ＝ 1) ＝ C(3, 1) × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>¹ × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>² ＝ <b><span class='fr'><span class='fn'>2</span><span class='fd'>9</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 4 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>128</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>256</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>"
+     ],
+     "a": 0,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 2) ＝ C(4, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>² × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>² ＝ <b><span class='fr'><span class='fn'>27</span><span class='fd'>128</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 6 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>15</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>1215</span><span class='fd'>4096</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>81</span><span class='fd'>4096</span></span>"
+     ],
+     "a": 1,
+     "e": "X ～ B(6, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 2) ＝ C(6, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>² × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>⁴ ＝ <b><span class='fr'><span class='fn'>1215</span><span class='fd'>4096</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>，獨立投籃 6 次，恰好命中 3 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>20</span><span class='fd'>27</span></span>",
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>729</span></span>",
+      "<span class='fr'><span class='fn'>160</span><span class='fd'>729</span></span>"
+     ],
+     "a": 3,
+     "e": "X ～ B(6, <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)，P(X ＝ 3) ＝ C(6, 3) × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>³ × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>³ ＝ <b><span class='fr'><span class='fn'>160</span><span class='fd'>729</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>，獨立投籃 6 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>20</span><span class='fd'>243</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>729</span></span>",
+      "<span class='fr'><span class='fn'>20</span><span class='fd'>3</span></span>"
+     ],
+     "a": 0,
+     "e": "X ～ B(6, <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)，P(X ＝ 2) ＝ C(6, 2) × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>² × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>⁴ ＝ <b><span class='fr'><span class='fn'>20</span><span class='fd'>243</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 4 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>"
+     ],
+     "a": 2,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 2) ＝ C(4, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>² × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>² ＝ <b><span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 5 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>32</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>"
+     ],
+     "a": 2,
+     "e": "X ～ B(5, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 2) ＝ C(5, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>² × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>³ ＝ <b><span class='fr'><span class='fn'>5</span><span class='fd'>16</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 3 次，恰好命中 1 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>64</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>64</span></span>"
+     ],
+     "a": 3,
+     "e": "X ～ B(3, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 1) ＝ C(3, 1) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>¹ × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>² ＝ <b><span class='fr'><span class='fn'>27</span><span class='fd'>64</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 6 次，恰好命中 3 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>5</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>64</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>"
+     ],
+     "a": 1,
+     "e": "X ～ B(6, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 3) ＝ C(6, 3) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>³ × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>³ ＝ <b><span class='fr'><span class='fn'>5</span><span class='fd'>16</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 4 次，恰好命中 3 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>16</span></span>"
+     ],
+     "a": 1,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 3) ＝ C(4, 3) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>³ × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>¹ ＝ <b><span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>，獨立投籃 4 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>81</span></span>",
+      "<span class='fr'><span class='fn'>8</span><span class='fd'>27</span></span>"
+     ],
+     "a": 3,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>)，P(X ＝ 2) ＝ C(4, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>² × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>² ＝ <b><span class='fr'><span class='fn'>8</span><span class='fd'>27</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 6 次，恰好命中 1 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>729</span><span class='fd'>2048</span></span>",
+      "<span class='fr'><span class='fn'>243</span><span class='fd'>4096</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>2</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>6</span></span>"
+     ],
+     "a": 0,
+     "e": "X ～ B(6, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 1) ＝ C(6, 1) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>¹ × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>⁵ ＝ <b><span class='fr'><span class='fn'>729</span><span class='fd'>2048</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 3 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>16</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>9</span><span class='fd'>64</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>64</span></span>"
+     ],
+     "a": 2,
+     "e": "X ～ B(3, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 2) ＝ C(3, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>² × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>¹ ＝ <b><span class='fr'><span class='fn'>9</span><span class='fd'>64</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>，獨立投籃 4 次，恰好命中 1 次的機率是多少？",
+     "c": [
+      "1",
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>64</span></span>",
+      "<span class='fr'><span class='fn'>27</span><span class='fd'>256</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>"
+     ],
+     "a": 1,
+     "e": "X ～ B(4, <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>)，P(X ＝ 1) ＝ C(4, 1) × <span class='fr'><span class='fn'>1</span><span class='fd'>4</span></span>¹ × <span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>³ ＝ <b><span class='fr'><span class='fn'>27</span><span class='fd'>64</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>，獨立投籃 3 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>4</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>",
+      "<span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span>",
+      "<span class='fr'><span class='fn'>1</span><span class='fd'>8</span></span>"
+     ],
+     "a": 2,
+     "e": "X ～ B(3, <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>)，P(X ＝ 2) ＝ C(3, 2) × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>² × <span class='fr'><span class='fn'>1</span><span class='fd'>2</span></span>¹ ＝ <b><span class='fr'><span class='fn'>3</span><span class='fd'>8</span></span></b>。"
+    },
+    {
+     "q": "某人每次投籃命中的機率是 <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>，獨立投籃 5 次，恰好命中 2 次的機率是多少？",
+     "c": [
+      "<span class='fr'><span class='fn'>40</span><span class='fd'>243</span></span>",
+      "<span class='fr'><span class='fn'>4</span><span class='fd'>243</span></span>",
+      "<span class='fr'><span class='fn'>40</span><span class='fd'>9</span></span>",
+      "<span class='fr'><span class='fn'>2</span><span class='fd'>5</span></span>"
+     ],
+     "a": 0,
+     "e": "X ～ B(5, <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>)，P(X ＝ 2) ＝ C(5, 2) × <span class='fr'><span class='fn'>2</span><span class='fd'>3</span></span>² × <span class='fr'><span class='fn'>1</span><span class='fd'>3</span></span>³ ＝ <b><span class='fr'><span class='fn'>40</span><span class='fd'>243</span></span></b>。"
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-11-25",
+ "country": "tw",
+ "subject": "math",
+ "grade": "grade-12"
+}

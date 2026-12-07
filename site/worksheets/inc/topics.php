@@ -163,6 +163,16 @@ function topic_defs_tw() {
             'blurb' => '分類整理、統計表、長條圖、折線圖、圓形圖、平均數、中位數、眾數和盒狀圖。'),
         'probability' => array('name' => '機率與可能性', 'in' => '/probab|likelihood|^counting$/', 'out' => '/^$/',
             'blurb' => '可能性的大小、樹狀圖與數數，以及機率的計算。'),
+        'trigonometry' => array('name' => '三角函數', 'in' => '/trigonometric|law-of-sines/', 'out' => '/^$/',
+            'blurb' => '廣義角與弧度、三角函數的定義與正負、和角與倍角公式、正弦函數的圖形，以及正弦定理和餘弦定理。'),
+        'vectors-and-complex-numbers' => array('name' => '向量與複數', 'in' => '/vectors|complex-numbers/', 'out' => '/^$/',
+            'blurb' => '平面向量與空間向量的坐標運算、內積與夾角，以及複數的四則運算和複數平面。'),
+        'analytic-geometry' => array('name' => '坐標幾何與圓錐曲線', 'in' => '/lines-and-slope|equations-of-circles|ellipses|hyperbolas|parabolas/', 'out' => '/^$/',
+            'blurb' => '直線的斜率與方程式、圓的方程式，以及橢圓、雙曲線、拋物線的標準式。'),
+        'calculus' => array('name' => '導數與微分', 'in' => '/derivatives/', 'out' => '/^$/',
+            'blurb' => '極限與導數、微分公式、切線，以及用導數求函數的遞增、遞減、極值和最大最小值。'),
+        'counting-and-probability' => array('name' => '排列組合與機率分佈', 'in' => '/permutations|binomial-theorem|random-variables|conditional-probability|correlation/', 'out' => '/^$/',
+            'blurb' => '加法原理與乘法原理、排列組合、二項式定理、隨機變數與期望值、條件機率、常態分佈，以及相關與迴歸。'),
     );
 }
 

@@ -1062,7 +1062,12 @@ TW / Math / Grade 2（國小二年級）— 直式・積木・尺・分數の絵
 12. centimeters-and-meters ✓ 13. capacity-weight-and-area ✓ 14. telling-time ✓ 15. years-months-and-days ✓ 16. shapes ✓
 17. comparing-and-number-properties ✓ 18. sorting-and-tables ✓
 
-TW / Math は國小一年級〜國中九年級まで完了。次は下の「その後」から
+TW / Math / 高中（十二年國教課綱 數學領域，普通型高級中等學校。grade-10〜12 = 高中一〜三年級、sort 10〜12）— `python3 tools/tw_hsm.py [grade-10|slug …]`：中国の高中の単元（cn_hsa・cn_hsb・cn_hsc）を seed + 50000 で作り、cn_common.write_unit を横取りして OpenCC s2twp と TERMS（公分・公斤・函數・變異數・常態分佈・期望值・坐標・內積・向量的長度・圖形…）で台灣の用語にする。簡體字・LEAKS（必修・人教・人民幣…）が残ると止まる。
+domain は 108 課綱の主題（數與量／空間與形狀／坐標幾何／代數／函數／資料與不確定性）、standard_code「十二年國教課綱 數學 · 第五學習階段（高中） · 函數」。トピック（topic_defs_tw）に trigonometry・vectors-and-complex-numbers・analytic-geometry・calculus・counting-and-probability を足した。cn_hs* を直したら tw_hsm.py も実行する
+高一: quadratic-inequalities lines-and-slope equations-of-circles sequences-and-series data-analysis permutations-and-combinations binomial-theorem probability trigonometric-ratios-and-the-law-of-sines-and-cosines ✓
+高二: angles-and-trigonometric-functions trigonometric-identities graphs-of-trigonometric-functions exponents-and-logarithms exponential-and-logarithmic-functions plane-vectors space-vectors lines-and-planes-in-space ellipses hyperbolas parabolas ✓
+高三: complex-numbers derivatives applications-of-derivatives random-variables-and-expected-value conditional-probability-and-normal-distribution correlation-and-regression ✓
+TW / Math は國小一年級〜高中三年級まで完了
 tw のトピック別ページは `topic_defs_tw()`（topics.php、中国語の name・blurb、tw の slug 用の正規表現）。tw の単元を足したらどのトピックに入るか確認する
 グラフ・物差しなど印刷で大きく出したい図は `<svg data-pf='lg' ...>` にする
 
