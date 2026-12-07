@@ -1127,7 +1127,9 @@
     });
     if (!nx) list.forEach(function (u) { if (!nx && mixGet(u[0]).b === low) nx = u; });
     e.innerHTML = '<span class="c">' + t("mixTried", { d: d, n: list.length }) + "</span>"
-      + (nx ? '<span class="u">' + t("mixUp") + ' <a href="' + esc(nx[1]) + '">' + esc(nx[2]) + "</a></span>" : "");
+      + (nx ? '<a class="mx-nx" href="' + esc(nx[1]) + '"><span class="l">' + esc(String(t("mixUp")).replace(/\s*[:：]\s*$/, ""))
+        + '</span><span class="n">' + esc(nx[2]) + '</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+        + '<path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : "");
   }
 
   // ------------------------------------------------------------ boot

@@ -35,10 +35,9 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <h1><?= h(gws($grade['name'], $subject['name'])) ?></h1>
-<div class="sx-hero"><p><?= h($grade['intro']) ?></p></div>
+<?php if ($MIX): ?><div class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></div><?php endif; ?>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
-<?php if ($MIX): ?><p class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></p><?php endif; ?>
 
 <?php foreach ($groups as $domain => $list): ?>
 <h2><?= h($domain) ?></h2>
@@ -89,6 +88,7 @@ if (count($ograd) > 1): ?>
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>
+<?php if (trim($grade['intro']) !== ''): ?><div class="sx-hero sx-about"><p><?= h($grade['intro']) ?></p></div><?php endif; ?>
 </main>
 <?php
 echo breadcrumb_ld($crumbs);
