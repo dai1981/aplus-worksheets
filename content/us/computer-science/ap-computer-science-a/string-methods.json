@@ -1,0 +1,1157 @@
+{
+ "slug": "string-methods",
+ "title": "String methods",
+ "seo_title": "AP CSA: String methods Practice Questions",
+ "short_title": "Strings",
+ "domain": "Using Objects and Methods",
+ "standard_code": "AP CSA 1.15",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-a",
+ "standard_text": "String objects and String methods: length, substring, indexOf, equals and compareTo; String concatenation with other values. (summary of the AP Computer Science A Course and Exam Description; code is in Java)",
+ "meta_desc": "Free AP Computer Science A practice on strings: String length, substring, indexOf, equals and compareTo, and joining Strings with numbers. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "substring(a, b) stops before b",
+ "key_sub": "Indexes start at 0. s.substring(2, 5) gives the characters at 2, 3 and 4. indexOf returns −1 if not found.",
+ "body_html": "<h2>How to think about it</h2><p>Strings are objects. <b>length()</b> gives the number of characters. <b>substring(a, b)</b> returns the characters from index an up to but not including b, and <b>substring(a)</b> goes to the end. <b>indexOf(str)</b> gives the index of the first match or −1. Compare text with <b>equals</b> (true or false) and <b>compareTo</b> (negative, zero or positive in dictionary order). With +, Java works left to right: once one operand is a String, + joins text.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>\"PROGRAM\".substring(2, 5)?</p><p class='sn-ex-s'>Index 2 is O.</p><p class='sn-ex-s'>Stop before index 5: O, G, R.</p><p class='sn-ex-a'>Answer: OGR</p></div><h2>Common mistakes</h2><ul><li>Including the end index in substring.</li><li>Expecting 1 + 2 + \"3\" to be \"123\" (it is \"33\").</li></ul>",
+ "faq": [
+  {
+   "q": "Why can't Strings be changed?",
+   "a": "Strings are immutable: methods such as substring return a new String and leave the original unchanged."
+  },
+  {
+   "q": "When does compareTo return a negative number?",
+   "a": "When the String it is called on comes before the argument in dictionary order."
+  }
+ ],
+ "sets": [
+  {
+   "title": "length and substring",
+   "items": [
+    {
+     "q": "<span class='code'>String s = \"DATABASE\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "9",
+      "E",
+      "7",
+      "8"
+     ],
+     "a": 3,
+     "e": "length() counts the characters: 8."
+    },
+    {
+     "q": "<span class='code'>String s = \"ALGEBRA\";<br>System.out.println(s.indexOf(\"G\"));</span>What is printed?",
+     "c": [
+      "3",
+      "1",
+      "-1",
+      "2"
+     ],
+     "a": 3,
+     "e": "indexOf gives the index of the first “G”, counting from 0: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"DATABASE\";<br>System.out.println(s.indexOf(\"B\"));</span>What is printed?",
+     "c": [
+      "-1",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "indexOf gives the index of the first “B”, counting from 0: 4."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMPUTER\";<br>System.out.println(s.indexOf(\"P\"));</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "-1"
+     ],
+     "a": 0,
+     "e": "indexOf gives the index of the first “P”, counting from 0: 3."
+    },
+    {
+     "q": "<span class='code'>String s = \"NETWORK\";<br>System.out.println(s.substring(3, 6));</span>What is printed?",
+     "c": [
+      "WOR",
+      "ORK",
+      "WORK",
+      "TWOR"
+     ],
+     "a": 0,
+     "e": "substring(3, 6) starts at index 3 and stops before index 6: “WOR”."
+    },
+    {
+     "q": "<span class='code'>String code = \"MONITOR\";<br>System.out.println(code.indexOf(\"O\"));</span>What is printed?",
+     "c": [
+      "5",
+      "-1",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "indexOf gives the first position of “O”, counting from 0: 1."
+    },
+    {
+     "q": "<span class='code'>String code = \"MONITOR\";<br>System.out.println(code.length());</span>What is printed?",
+     "c": [
+      "R",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "length() gives the number of characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"NETWORK\";<br>System.out.println(s.indexOf(\"N\"));</span>What is printed?",
+     "c": [
+      "0",
+      "-1",
+      "7",
+      "1"
+     ],
+     "a": 0,
+     "e": "indexOf gives the first position of “N”, counting from 0: 0."
+    },
+    {
+     "q": "<span class='code'>String s = \"VARIABLE\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "E",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "length() counts the characters: 8."
+    },
+    {
+     "q": "<span class='code'>String a = \"lemon\";<br>String b = \"Zebra\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "true",
+      "a positive number",
+      "0",
+      "a negative number"
+     ],
+     "a": 1,
+     "e": "compareTo compares in dictionary (Unicode) order: “lemon” comes after “Zebra” (capital letters come before lowercase)."
+    },
+    {
+     "q": "<span class='code'>String s = \"PYTHON\";<br>System.out.println(s.substring(0, 3));</span>What is printed?",
+     "c": [
+      "YTH",
+      "PY",
+      "PYT",
+      "PYTH"
+     ],
+     "a": 2,
+     "e": "substring(0, 3) starts at index 0 and stops before index 3: “PYT”."
+    },
+    {
+     "q": "<span class='code'>String s = \"SCIENCE\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "6",
+      "E",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMPUTER\";<br>System.out.println(s.indexOf(\"J\"));</span>What is printed?",
+     "c": [
+      "8",
+      "an error message",
+      "-1",
+      "0"
+     ],
+     "a": 2,
+     "e": "“J” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String s = \"NETWORK\";<br>System.out.println(s.indexOf(\"R\"));</span>What is printed?",
+     "c": [
+      "-1",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "indexOf gives the index of the first “R”, counting from 0: 5."
+    },
+    {
+     "q": "<span class='code'>String s = \"ALGEBRA\";<br>System.out.println(s.indexOf(\"B\"));</span>What is printed?",
+     "c": [
+      "4",
+      "-1",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "indexOf gives the index of the first “B”, counting from 0: 4."
+    },
+    {
+     "q": "<span class='code'>String a = \"lemon\";<br>String b = \"zebra\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "0",
+      "a negative number",
+      "a positive number",
+      "true"
+     ],
+     "a": 1,
+     "e": "compareTo compares in dictionary (Unicode) order: “lemon” comes before “zebra”."
+    },
+    {
+     "q": "<span class='code'>String s = \"ALGEBRA\";<br>System.out.println(s.substring(4, 6));</span>What is printed?",
+     "c": [
+      "BR",
+      "BRA",
+      "EB",
+      "RA"
+     ],
+     "a": 0,
+     "e": "substring(4, 6) starts at index 4 and stops before index 6: “BR”."
+    },
+    {
+     "q": "<span class='code'>String s = \"DATABASE\";<br>System.out.println(s.substring(5, 7));</span>What is printed?",
+     "c": [
+      "SE",
+      "ASE",
+      "AS",
+      "BA"
+     ],
+     "a": 2,
+     "e": "substring(5, 7) starts at index 5 and stops before index 7: “AS”."
+    },
+    {
+     "q": "<span class='code'>String s = \"PIXELATE\";<br>System.out.println(s.indexOf(\"Z\"));</span>What is printed?",
+     "c": [
+      "an error message",
+      "-1",
+      "0",
+      "8"
+     ],
+     "a": 1,
+     "e": "“Z” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String word = \"COMPUTER\";<br>System.out.println(word.length());</span>What is printed?",
+     "c": [
+      "7",
+      "9",
+      "R",
+      "8"
+     ],
+     "a": 3,
+     "e": "length() gives the number of characters: 8."
+    }
+   ]
+  },
+  {
+   "title": "indexOf and compareTo",
+   "items": [
+    {
+     "q": "<span class='code'>String s = \"MONITOR\";<br>System.out.println(s.substring(1));</span>What is printed?",
+     "c": [
+      "ONITOR",
+      "NITOR",
+      "M",
+      "MONITOR"
+     ],
+     "a": 0,
+     "e": "substring(1) goes from index 1 to the end: “ONITOR”."
+    },
+    {
+     "q": "<span class='code'>String s = \"LIBRARY\";<br>System.out.println(s.substring(4, 6));</span>What is printed?",
+     "c": [
+      "ARY",
+      "RA",
+      "AR",
+      "RY"
+     ],
+     "a": 2,
+     "e": "substring(4, 6) starts at index 4 and stops before index 6: “AR”."
+    },
+    {
+     "q": "<span class='code'>String s = \"MONITOR\";<br>System.out.println(s.indexOf(\"M\"));</span>What is printed?",
+     "c": [
+      "1",
+      "2",
+      "-1",
+      "0"
+     ],
+     "a": 3,
+     "e": "indexOf gives the index of the first “M”, counting from 0: 0."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMPUTER\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "8",
+      "7",
+      "R",
+      "9"
+     ],
+     "a": 0,
+     "e": "length() counts the characters: 8."
+    },
+    {
+     "q": "<span class='code'>String s = \"PROGRAM\";<br>System.out.println(s.substring(4));</span>What is printed?",
+     "c": [
+      "RAM",
+      "PROG",
+      "AM",
+      "GRAM"
+     ],
+     "a": 0,
+     "e": "substring(4) goes from index 4 to the end: “RAM”."
+    },
+    {
+     "q": "<span class='code'>String s = \"MONITOR\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "6",
+      "8",
+      "R",
+      "7"
+     ],
+     "a": 3,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"SCIENCE\";<br>System.out.println(s.substring(3));</span>What is printed?",
+     "c": [
+      "ENCE",
+      "SCI",
+      "NCE",
+      "IENCE"
+     ],
+     "a": 0,
+     "e": "substring(3) goes from index 3 to the end: “ENCE”."
+    },
+    {
+     "q": "<span class='code'>String a = \"lemon\";<br>String b = \"grape\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "true",
+      "a positive number",
+      "a negative number",
+      "0"
+     ],
+     "a": 1,
+     "e": "compareTo compares in dictionary (Unicode) order: “lemon” comes after “grape”."
+    },
+    {
+     "q": "<span class='code'>String s = \"VARIABLE\";<br>System.out.println(s.indexOf(\"X\"));</span>What is printed?",
+     "c": [
+      "8",
+      "-1",
+      "0",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "“X” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.indexOf(\"N\"));</span>What is printed?",
+     "c": [
+      "-1",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "indexOf gives the index of the first “N”, counting from 0: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.substring(3, 6));</span>What is printed?",
+     "c": [
+      "EGE",
+      "EGER",
+      "TEG",
+      "GER"
+     ],
+     "a": 0,
+     "e": "substring(3, 6) starts at index 3 and stops before index 6: “EGE”."
+    },
+    {
+     "q": "<span class='code'>String s = \"NETWORK\";<br>System.out.println(s.indexOf(\"O\"));</span>What is printed?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "-1"
+     ],
+     "a": 2,
+     "e": "indexOf gives the index of the first “O”, counting from 0: 4."
+    },
+    {
+     "q": "<span class='code'>String s = \"PROGRAM\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "M"
+     ],
+     "a": 2,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"PIXELATE\";<br>System.out.println(s.substring(3));</span>What is printed?",
+     "c": [
+      "PIX",
+      "XELATE",
+      "LATE",
+      "ELATE"
+     ],
+     "a": 3,
+     "e": "substring(3) goes from index 3 to the end: “ELATE”."
+    },
+    {
+     "q": "<span class='code'>String s = \"LIBRARY\";<br>System.out.println(s.indexOf(\"J\"));</span>What is printed?",
+     "c": [
+      "an error message",
+      "7",
+      "0",
+      "-1"
+     ],
+     "a": 3,
+     "e": "“J” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.indexOf(\"G\"));</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "-1"
+     ],
+     "a": 1,
+     "e": "indexOf gives the index of the first “G”, counting from 0: 4."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOLEAN\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "N",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"VARIABLE\";<br>System.out.println(s.indexOf(\"J\"));</span>What is printed?",
+     "c": [
+      "8",
+      "0",
+      "-1",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "“J” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String s = \"ALGEBRA\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "A",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOLEAN\";<br>System.out.println(s.substring(0, 4));</span>What is printed?",
+     "c": [
+      "BOOLE",
+      "BOOL",
+      "OOLE",
+      "BOO"
+     ],
+     "a": 1,
+     "e": "substring(0, 4) starts at index 0 and stops before index 4: “BOOL”."
+    }
+   ]
+  },
+  {
+   "title": "Joining Strings",
+   "items": [
+    {
+     "q": "<span class='code'>System.out.println(\"2\" + (1 + 3));</span>What is printed?",
+     "c": [
+      "6",
+      "33",
+      "213",
+      "24"
+     ],
+     "a": 3,
+     "e": "The brackets are added first (4), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(7 + 9 + \"3\");</span>What is printed?",
+     "c": [
+      "712",
+      "163",
+      "793",
+      "19"
+     ],
+     "a": 1,
+     "e": "Left to right: 7 + 9 = 16 is int addition, then + \"3\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(7 + 6 + \"3\");</span>What is printed?",
+     "c": [
+      "133",
+      "79",
+      "16",
+      "763"
+     ],
+     "a": 0,
+     "e": "Left to right: 7 + 6 = 13 is int addition, then + \"3\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(8 + 4 + \"2\");</span>What is printed?",
+     "c": [
+      "842",
+      "14",
+      "122",
+      "86"
+     ],
+     "a": 2,
+     "e": "Left to right: 8 + 4 = 12 is int addition, then + \"2\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"5\" + 8 + 8);</span>What is printed?",
+     "c": [
+      "21",
+      "588",
+      "5 8 8",
+      "516"
+     ],
+     "a": 1,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"2\" + (4 + 6));</span>What is printed?",
+     "c": [
+      "210",
+      "66",
+      "246",
+      "12"
+     ],
+     "a": 0,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"5\" + (5 + 5));</span>What is printed?",
+     "c": [
+      "105",
+      "15",
+      "555",
+      "510"
+     ],
+     "a": 3,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(5 + 1 + \"1\");</span>What is printed?",
+     "c": [
+      "61",
+      "52",
+      "511",
+      "7"
+     ],
+     "a": 0,
+     "e": "Left to right: 5 + 1 = 6 is int addition, then + \"1\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(3 + 6 + \"6\");</span>What is printed?",
+     "c": [
+      "15",
+      "312",
+      "96",
+      "366"
+     ],
+     "a": 2,
+     "e": "Left to right: 3 + 6 = 9 is int addition, then + \"6\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"4\" + (2 + 8));</span>What is printed?",
+     "c": [
+      "14",
+      "68",
+      "428",
+      "410"
+     ],
+     "a": 3,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"9\" + (2 + 2));</span>What is printed?",
+     "c": [
+      "13",
+      "922",
+      "94",
+      "112"
+     ],
+     "a": 2,
+     "e": "The brackets are added first (4), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"7\" + (2 + 8));</span>What is printed?",
+     "c": [
+      "728",
+      "98",
+      "710",
+      "17"
+     ],
+     "a": 2,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(8 + 2 + \"3\");</span>What is printed?",
+     "c": [
+      "85",
+      "823",
+      "103",
+      "13"
+     ],
+     "a": 2,
+     "e": "Left to right: 8 + 2 = 10 is int addition, then + \"3\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(9 + 3 + \"2\");</span>What is printed?",
+     "c": [
+      "932",
+      "122",
+      "95",
+      "14"
+     ],
+     "a": 1,
+     "e": "Left to right: 9 + 3 = 12 is int addition, then + \"2\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"2\" + (1 + 7));</span>What is printed?",
+     "c": [
+      "217",
+      "28",
+      "37",
+      "10"
+     ],
+     "a": 1,
+     "e": "The brackets are added first (8), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"6\" + (5 + 6));</span>What is printed?",
+     "c": [
+      "611",
+      "17",
+      "116",
+      "656"
+     ],
+     "a": 0,
+     "e": "The brackets are added first (11), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(8 + 2 + \"7\");</span>What is printed?",
+     "c": [
+      "17",
+      "107",
+      "89",
+      "827"
+     ],
+     "a": 1,
+     "e": "Left to right: 8 + 2 = 10 is int addition, then + \"7\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(4 + 1 + \"7\");</span>What is printed?",
+     "c": [
+      "48",
+      "417",
+      "12",
+      "57"
+     ],
+     "a": 3,
+     "e": "Left to right: 4 + 1 = 5 is int addition, then + \"7\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"1\" + 6 + 2);</span>What is printed?",
+     "c": [
+      "162",
+      "1 6 2",
+      "9",
+      "18"
+     ],
+     "a": 0,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(5 + 8 + \"4\");</span>What is printed?",
+     "c": [
+      "512",
+      "584",
+      "17",
+      "134"
+     ],
+     "a": 3,
+     "e": "Left to right: 5 + 8 = 13 is int addition, then + \"4\" joins text."
+    }
+   ]
+  },
+  {
+   "title": "equals and ==",
+   "items": [
+    {
+     "q": "<span class='code'>String a = new String(\"java\");<br>String b = new String(\"java\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "java",
+      "an error message",
+      "true"
+     ],
+     "a": 3,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "code"
+     ],
+     "a": 1,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"hello\");<br>String b = new String(\"hello\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "an error message",
+      "hello",
+      "true",
+      "false"
+     ],
+     "a": 2,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>String a = \"zebra\";<br>String b = \"grape\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "a positive number",
+      "a negative number",
+      "0",
+      "true"
+     ],
+     "a": 0,
+     "e": "compareTo compares in dictionary (Unicode) order: “zebra” comes after “grape”."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"hello\");<br>String b = new String(\"hello\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "an error message",
+      "false",
+      "true",
+      "hello"
+     ],
+     "a": 1,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.indexOf(\"X\"));</span>What is printed?",
+     "c": [
+      "7",
+      "0",
+      "an error message",
+      "-1"
+     ],
+     "a": 3,
+     "e": "“X” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String a = \"banana\";<br>String b = \"zebra\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "a negative number",
+      "0",
+      "true",
+      "a positive number"
+     ],
+     "a": 0,
+     "e": "compareTo compares in dictionary (Unicode) order: “banana” comes before “zebra”."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"java\");<br>String b = new String(\"java\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "true",
+      "java",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "array"
+     ],
+     "a": 1,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"class\");<br>String b = new String(\"class\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "class",
+      "true",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String s = \"PROGRAM\";<br>System.out.println(s.indexOf(\"M\"));</span>What is printed?",
+     "c": [
+      "5",
+      "-1",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "indexOf gives the index of the first “M”, counting from 0: 6."
+    },
+    {
+     "q": "<span class='code'>String s = \"LIBRARY\";<br>System.out.println(s.substring(2));</span>What is printed?",
+     "c": [
+      "LI",
+      "IBRARY",
+      "BRARY",
+      "RARY"
+     ],
+     "a": 2,
+     "e": "substring(2) goes from index 2 to the end: “BRARY”."
+    },
+    {
+     "q": "<span class='code'>String s = \"MONITOR\";<br>System.out.println(s.substring(4));</span>What is printed?",
+     "c": [
+      "TOR",
+      "OR",
+      "ITOR",
+      "MONI"
+     ],
+     "a": 0,
+     "e": "substring(4) goes from index 4 to the end: “TOR”."
+    },
+    {
+     "q": "<span class='code'>String s = \"LIBRARY\";<br>System.out.println(s.indexOf(\"I\"));</span>What is printed?",
+     "c": [
+      "0",
+      "1",
+      "-1",
+      "2"
+     ],
+     "a": 1,
+     "e": "indexOf gives the index of the first “I”, counting from 0: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.indexOf(\"Z\"));</span>What is printed?",
+     "c": [
+      "0",
+      "7",
+      "an error message",
+      "-1"
+     ],
+     "a": 3,
+     "e": "“Z” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String s = \"VARIABLE\";<br>System.out.println(s.substring(2));</span>What is printed?",
+     "c": [
+      "VA",
+      "RIABLE",
+      "IABLE",
+      "ARIABLE"
+     ],
+     "a": 1,
+     "e": "substring(2) goes from index 2 to the end: “RIABLE”."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "an error message",
+      "array",
+      "true"
+     ],
+     "a": 0,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "an error message",
+      "array",
+      "true",
+      "false"
+     ],
+     "a": 2,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>String s = \"INTEGER\";<br>System.out.println(s.indexOf(\"Q\"));</span>What is printed?",
+     "c": [
+      "7",
+      "an error message",
+      "-1",
+      "0"
+     ],
+     "a": 2,
+     "e": "“Q” is not in the string, so indexOf returns −1."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "code",
+      "false"
+     ],
+     "a": 3,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>System.out.println(2 + 2 + \"4\");</span>What is printed?",
+     "c": [
+      "26",
+      "224",
+      "44",
+      "8"
+     ],
+     "a": 2,
+     "e": "Left to right: 2 + 2 = 4 is int addition, then + \"4\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"4\" + (1 + 9));</span>What is printed?",
+     "c": [
+      "419",
+      "59",
+      "410",
+      "14"
+     ],
+     "a": 2,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>String s = \"VARIABLE\";<br>System.out.println(s.indexOf(\"L\"));</span>What is printed?",
+     "c": [
+      "5",
+      "7",
+      "-1",
+      "6"
+     ],
+     "a": 3,
+     "e": "indexOf gives the index of the first “L”, counting from 0: 6."
+    },
+    {
+     "q": "<span class='code'>String name = \"PROGRAM\";<br>System.out.println(name.length());</span>What is printed?",
+     "c": [
+      "8",
+      "M",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "length() gives the number of characters: 7."
+    },
+    {
+     "q": "<span class='code'>String name = \"NETWORK\";<br>System.out.println(name.substring(0, 2));</span>What is printed?",
+     "c": [
+      "NET",
+      "N",
+      "ET",
+      "NE"
+     ],
+     "a": 3,
+     "e": "substring(0, 2) starts at index 0 and stops before index 2: “NE”."
+    },
+    {
+     "q": "<span class='code'>String a = \"banana\";<br>String b = \"kiwi\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "a positive number",
+      "a negative number",
+      "true",
+      "0"
+     ],
+     "a": 1,
+     "e": "compareTo compares in dictionary (Unicode) order: “banana” comes before “kiwi”."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"8\" + (7 + 3));</span>What is printed?",
+     "c": [
+      "153",
+      "873",
+      "810",
+      "18"
+     ],
+     "a": 2,
+     "e": "The brackets are added first (10), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>String s = \"ALGEBRA\";<br>System.out.println(s.indexOf(\"L\"));</span>What is printed?",
+     "c": [
+      "2",
+      "1",
+      "-1",
+      "0"
+     ],
+     "a": 1,
+     "e": "indexOf gives the index of the first “L”, counting from 0: 1."
+    },
+    {
+     "q": "<span class='code'>String name = \"BINARY\";<br>System.out.println(name.length());</span>What is printed?",
+     "c": [
+      "6",
+      "Y",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "length() gives the number of characters: 6."
+    },
+    {
+     "q": "<span class='code'>System.out.println(9 + 2 + \"2\");</span>What is printed?",
+     "c": [
+      "112",
+      "94",
+      "922",
+      "13"
+     ],
+     "a": 0,
+     "e": "Left to right: 9 + 2 = 11 is int addition, then + \"2\" joins text."
+    },
+    {
+     "q": "<span class='code'>String name = \"COMPUTER\";<br>System.out.println(name.substring(0, 4));</span>What is printed?",
+     "c": [
+      "COMPU",
+      "COM",
+      "OMPU",
+      "COMP"
+     ],
+     "a": 3,
+     "e": "substring(0, 4) starts at index 0 and stops before index 4: “COMP”."
+    },
+    {
+     "q": "<span class='code'>String s = \"PIXELATE\";<br>System.out.println(s.indexOf(\"A\"));</span>What is printed?",
+     "c": [
+      "-1",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "indexOf gives the index of the first “A”, counting from 0: 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"4\" + 5 + 8);</span>What is printed?",
+     "c": [
+      "413",
+      "458",
+      "17",
+      "4 5 8"
+     ],
+     "a": 1,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(4 + 7 + \"6\");</span>What is printed?",
+     "c": [
+      "116",
+      "17",
+      "476",
+      "413"
+     ],
+     "a": 0,
+     "e": "Left to right: 4 + 7 = 11 is int addition, then + \"6\" joins text."
+    },
+    {
+     "q": "<span class='code'>String s = \"LIBRARY\";<br>System.out.println(s.length());</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "Y"
+     ],
+     "a": 0,
+     "e": "length() counts the characters: 7."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOLEAN\";<br>System.out.println(s.substring(1));</span>What is printed?",
+     "c": [
+      "OLEAN",
+      "BOOLEAN",
+      "B",
+      "OOLEAN"
+     ],
+     "a": 3,
+     "e": "substring(1) goes from index 1 to the end: “OOLEAN”."
+    },
+    {
+     "q": "<span class='code'>String a = \"Zebra\";<br>String b = \"apple\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "a positive number",
+      "true",
+      "a negative number",
+      "0"
+     ],
+     "a": 2,
+     "e": "compareTo compares in dictionary (Unicode) order: “Zebra” comes before “apple” (capital letters come before lowercase)."
+    },
+    {
+     "q": "<span class='code'>String code = \"KEYBOARD\";<br>System.out.println(code.indexOf(\"K\"));</span>What is printed?",
+     "c": [
+      "8",
+      "1",
+      "0",
+      "-1"
+     ],
+     "a": 2,
+     "e": "indexOf gives the first position of “K”, counting from 0: 0."
+    },
+    {
+     "q": "<span class='code'>String word = \"NETWORK\";<br>System.out.println(word.substring(4));</span>What is printed?",
+     "c": [
+      "ORK",
+      "NETW",
+      "RK",
+      "WORK"
+     ],
+     "a": 0,
+     "e": "substring(4) runs from index 4 to the end: “ORK”."
+    },
+    {
+     "q": "<span class='code'>String a = \"grape\";<br>String b = \"cherry\";<br>System.out.println(a.compareTo(b));</span>What kind of value is printed?",
+     "c": [
+      "true",
+      "a positive number",
+      "a negative number",
+      "0"
+     ],
+     "a": 1,
+     "e": "compareTo compares in dictionary (Unicode) order: “grape” comes after “cherry”."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

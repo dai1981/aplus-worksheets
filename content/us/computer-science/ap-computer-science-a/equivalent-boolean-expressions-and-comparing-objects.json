@@ -1,0 +1,1157 @@
+{
+ "slug": "equivalent-boolean-expressions-and-comparing-objects",
+ "title": "Equivalent Boolean expressions and comparing objects",
+ "seo_title": "AP CSA: Equivalent Boolean expressions and comparing objects Practice Questions",
+ "short_title": "De Morgan's laws",
+ "domain": "Selection and Iteration",
+ "standard_code": "AP CSA 2.5, 2.6",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-a",
+ "standard_text": "Equivalent Boolean expressions, including De Morgan's laws; comparing object references with == and object contents with equals. (summary of the AP Computer Science A Course and Exam Description; code is in Java)",
+ "meta_desc": "Free AP Computer Science A practice on de Morgan's laws: De Morgan's laws, rewriting conditions without !, and comparing objects with == and equals. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "!(A && B) is !A || !B",
+ "key_sub": "Push ! inside the brackets, swap && and ||, and flip each comparison.",
+ "body_html": "<h2>How to think about it</h2><p><b>De Morgan's laws</b>: !(A &amp;&amp; B) is the same as !A || !B, and !(A || B) is the same as !A &amp;&amp; !B. The opposite of &gt; is &lt;=, of &lt; is &gt;=, and of == is !=. For objects, <b>==</b> checks whether two references point to the <b>same object</b>, while <b>equals</b> compares their contents. Use equals to compare Strings.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Rewrite !(x > 5 || y == 2) without !.</p><p class='sn-ex-s'>Swap || for &&.</p><p class='sn-ex-s'>x > 5 becomes x <= 5; y == 2 becomes y != 2.</p><p class='sn-ex-a'>Answer: x <= 5 && y != 2</p></div><h2>Common mistakes</h2><ul><li>Forgetting to swap && and || when moving the !.</li><li>Using == to compare the text of two Strings.</li></ul>",
+ "faq": [
+  {
+   "q": "Why is the opposite of x > 5 not x < 5?",
+   "a": "x could equal 5, which is neither. The opposite of x > 5 is x <= 5."
+  },
+  {
+   "q": "When is a == b true for two String variables?",
+   "a": "Only when they refer to the same object, for example after b = a."
+  }
+ ],
+ "sets": [
+  {
+   "title": "De Morgan's laws",
+   "items": [
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 2 || y &gt; 16)</b>?",
+     "c": [
+      "x &gt;= 2 || y &lt;= 16",
+      "x &gt;= 2 && y &lt;= 16",
+      "x &lt; 2 && y &gt; 16",
+      "!x &lt; 2 || !y &gt; 16"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 8 && y &gt;= 10)</b>?",
+     "c": [
+      "!x &lt; 8 && !y &gt;= 10",
+      "x &lt; 8 || y &gt;= 10",
+      "x &gt;= 8 || y &lt; 10",
+      "x &gt;= 8 && y &lt; 10"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 16 && y &lt; 7)</b>?",
+     "c": [
+      "!x &gt;= 16 && !y &lt; 7",
+      "x &lt; 16 || y &gt;= 7",
+      "x &lt; 16 && y &gt;= 7",
+      "x &gt;= 16 || y &lt; 7"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt;= is &lt;, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 17 || y == 20)</b>?",
+     "c": [
+      "x &gt;= 17 && y != 20",
+      "x &lt; 17 && y == 20",
+      "!x &lt; 17 || !y == 20",
+      "x &gt;= 17 || y != 20"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 18 || y == 17)</b>?",
+     "c": [
+      "!x &lt; 18 || !y == 17",
+      "x &gt;= 18 && y != 17",
+      "x &lt; 18 && y == 17",
+      "x &gt;= 18 || y != 17"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 13 || y &lt; 6)</b>?",
+     "c": [
+      "x != 13 && y &gt;= 6",
+      "x == 13 && y &lt; 6",
+      "!x == 13 || !y &lt; 6",
+      "x != 13 || y &gt;= 6"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 8 && y == 15)</b>?",
+     "c": [
+      "x &gt;= 8 && y != 15",
+      "x &lt; 8 || y == 15",
+      "!x &lt; 8 && !y == 15",
+      "x &gt;= 8 || y != 15"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 12 || y &gt;= 10)</b>?",
+     "c": [
+      "x != 12 || y &lt; 10",
+      "!x == 12 || !y &gt;= 10",
+      "x != 12 && y &lt; 10",
+      "x == 12 && y &gt;= 10"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 6 && y == 19)</b>?",
+     "c": [
+      "x &lt; 6 || y != 19",
+      "!x &gt;= 6 && !y == 19",
+      "x &gt;= 6 || y == 19",
+      "x &lt; 6 && y != 19"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt;= is &lt;, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 11 && y &gt; 4)</b>?",
+     "c": [
+      "x &gt;= 11 && y &lt;= 4",
+      "x &lt; 11 || y &gt; 4",
+      "x &gt;= 11 || y &lt;= 4",
+      "!x &lt; 11 && !y &gt; 4"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 1 || y &lt; 9)</b>?",
+     "c": [
+      "x &lt; 1 && y &gt;= 9",
+      "!x &gt;= 1 || !y &lt; 9",
+      "x &lt; 1 || y &gt;= 9",
+      "x &gt;= 1 && y &lt; 9"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt;= is &lt;, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 19 || y &lt; 18)</b>?",
+     "c": [
+      "x != 19 || y &gt;= 18",
+      "x == 19 && y &lt; 18",
+      "!x == 19 || !y &lt; 18",
+      "x != 19 && y &gt;= 18"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 17 || y &lt; 13)</b>?",
+     "c": [
+      "x != 17 || y &gt;= 13",
+      "!x == 17 || !y &lt; 13",
+      "x == 17 && y &lt; 13",
+      "x != 17 && y &gt;= 13"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 5 && y &gt;= 18)</b>?",
+     "c": [
+      "x &lt; 5 || y &gt;= 18",
+      "!x &lt; 5 && !y &gt;= 18",
+      "x &gt;= 5 && y &lt; 18",
+      "x &gt;= 5 || y &lt; 18"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 13 || y &gt;= 2)</b>?",
+     "c": [
+      "!x &lt; 13 || !y &gt;= 2",
+      "x &gt;= 13 && y &lt; 2",
+      "x &gt;= 13 || y &lt; 2",
+      "x &lt; 13 && y &gt;= 2"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 6 && y &gt;= 6)</b>?",
+     "c": [
+      "x &lt; 6 || y &gt;= 6",
+      "!x &lt; 6 && !y &gt;= 6",
+      "x &gt;= 6 || y &lt; 6",
+      "x &gt;= 6 && y &lt; 6"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 13 || y &lt; 5)</b>?",
+     "c": [
+      "x &gt;= 13 && y &lt; 5",
+      "x &lt; 13 && y &gt;= 5",
+      "!x &gt;= 13 || !y &lt; 5",
+      "x &lt; 13 || y &gt;= 5"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt;= is &lt;, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 17 && y &lt; 3)</b>?",
+     "c": [
+      "x == 17 || y &lt; 3",
+      "x != 17 && y &gt;= 3",
+      "!x == 17 && !y &lt; 3",
+      "x != 17 || y &gt;= 3"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 3 && y &gt;= 4)</b>?",
+     "c": [
+      "!x &lt; 3 && !y &gt;= 4",
+      "x &gt;= 3 && y &lt; 4",
+      "x &gt;= 3 || y &lt; 4",
+      "x &lt; 3 || y &gt;= 4"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 5 && y &gt;= 3)</b>?",
+     "c": [
+      "x &gt;= 5 || y &lt; 3",
+      "x &lt; 5 || y &gt;= 3",
+      "x &gt;= 5 && y &lt; 3",
+      "!x &lt; 5 && !y &gt;= 3"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    }
+   ]
+  },
+  {
+   "title": "== and equals",
+   "items": [
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "array",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 1,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>int y = 10;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "9",
+      "false",
+      "true",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 9 and y = 10, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"loop\");<br>String b = new String(\"loop\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "loop"
+     ],
+     "a": 2,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"java\");<br>String b = new String(\"java\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "java"
+     ],
+     "a": 2,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 0;<br>System.out.println(x &gt; 12 && y &lt; 12);</span>What is printed?",
+     "c": [
+      "true",
+      "8",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 8 and y = 0, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 8;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "6",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 6 and y = 8, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 2;<br>System.out.println(x &gt; 12 || y &lt; 12);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "1"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 1 and y = 2, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"class\");<br>String b = new String(\"class\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "class"
+     ],
+     "a": 0,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 11;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "8"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 8 and y = 11, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 3;<br>System.out.println(x &gt; 12 && y &lt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "2",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 2 and y = 3, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 12;<br>System.out.println(!(x &gt;= 7 && y != 2));</span>What is printed?",
+     "c": [
+      "5",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 5 and y = 12, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 9;<br>System.out.println(!(x &gt;= 3 && y != 2));</span>What is printed?",
+     "c": [
+      "8",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 8 and y = 9, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 9;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "false",
+      "11",
+      "true",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 11 and y = 9, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"class\");<br>String b = new String(\"class\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "class",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "array",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 2;<br>System.out.println(x &gt; 12 && y &lt; 5);</span>What is printed?",
+     "c": [
+      "6",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 6 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 11;<br>System.out.println(!(x &gt;= 2 && y != 6));</span>What is printed?",
+     "c": [
+      "true",
+      "11",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 11 and y = 11, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "code"
+     ],
+     "a": 2,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"hello\");<br>String b = new String(\"hello\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "false",
+      "hello",
+      "an error message",
+      "true"
+     ],
+     "a": 0,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "code",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    }
+   ]
+  },
+  {
+   "title": "Boolean values",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 19;<br>int y = 16;<br>System.out.println(x &gt; 19 &amp;&amp; y &lt; 7);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "true",
+      "19",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 19 is false and y &lt; 7 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 2;<br>System.out.println(!(x &gt;= 4 && y != 6));</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "6"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 6 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 1;<br>System.out.println(!(x &gt;= 3 && y != 12));</span>What is printed?",
+     "c": [
+      "true",
+      "5",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 5 and y = 1, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 14;<br>System.out.println(x &gt; 1 &amp;&amp; y &lt; 3);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "an error message",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "x &gt; 1 is true and y &lt; 3 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 0;<br>System.out.println(!(x &gt;= 11 && y != 12));</span>What is printed?",
+     "c": [
+      "3",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 3 and y = 0, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 12;<br>System.out.println(!(x &gt;= 8 && y != 6));</span>What is printed?",
+     "c": [
+      "an error message",
+      "12",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 12 and y = 12, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 0;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "6",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 6 and y = 0, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 18;<br>int y = 12;<br>System.out.println(x &gt; 20 || y &lt; 20);</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "x &gt; 20 is false and y &lt; 20 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 5;<br>System.out.println(x &gt; 6 && y &lt; 12);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "7",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 7 and y = 5, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 7;<br>System.out.println(x &gt; 14 || y &lt; 16);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "1",
+      "an error message",
+      "false"
+     ],
+     "a": 0,
+     "e": "x &gt; 14 is false and y &lt; 16 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 5;<br>System.out.println(x &gt; 20 &amp;&amp; y &lt; 10);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "2"
+     ],
+     "a": 1,
+     "e": "x &gt; 20 is false and y &lt; 10 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 10;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "8"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 8 and y = 10, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int y = 3;<br>System.out.println(x &gt; 1 && y &lt; 5);</span>What is printed?",
+     "c": [
+      "true",
+      "4",
+      "false",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 4 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 18;<br>System.out.println(x &gt; 20 &amp;&amp; y &lt; 1);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "x &gt; 20 is false and y &lt; 1 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>int y = 2;<br>System.out.println(x &gt; 8 || y &lt; 5);</span>What is printed?",
+     "c": [
+      "true",
+      "9",
+      "an error message",
+      "false"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 9 and y = 2, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 2;<br>System.out.println(x &gt; 11 || y &lt; 4);</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "false",
+      "true",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "x &gt; 11 is false and y &lt; 4 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 5;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "0",
+      "an ArithmeticException",
+      "false"
+     ],
+     "a": 3,
+     "e": "x != 0 is false, so && stops there (short-circuit evaluation) and y / x is never calculated."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 4;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an ArithmeticException",
+      "false",
+      "true",
+      "0"
+     ],
+     "a": 1,
+     "e": "x != 0 is false, so && stops there (short-circuit evaluation) and y / x is never calculated."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 5;<br>System.out.println(x &gt; 18 || y &lt; 20);</span>What is printed when this code runs?",
+     "c": [
+      "an error message",
+      "false",
+      "1",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 18 is false and y &lt; 20 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 6;<br>System.out.println(x &gt; 10 && y &lt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "11"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 11 and y = 6, then combine them: the result is false."
+    }
+   ]
+  },
+  {
+   "title": "Equivalent expressions",
+   "items": [
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 12 || y &gt; 8)</b>?",
+     "c": [
+      "x &gt;= 12 || y &lt;= 8",
+      "x &gt;= 12 && y &lt;= 8",
+      "!x &lt; 12 || !y &gt; 8",
+      "x &lt; 12 && y &gt; 8"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 11 || y &gt; 15)</b>?",
+     "c": [
+      "!x == 11 || !y &gt; 15",
+      "x == 11 && y &gt; 15",
+      "x != 11 || y &lt;= 15",
+      "x != 11 && y &lt;= 15"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 11 || y == 7)</b>?",
+     "c": [
+      "!x &gt; 11 || !y == 7",
+      "x &lt;= 11 && y != 7",
+      "x &lt;= 11 || y != 7",
+      "x &gt; 11 && y == 7"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt; is &lt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 9 || y == 1)</b>?",
+     "c": [
+      "x &gt;= 9 && y != 1",
+      "!x &lt; 9 || !y == 1",
+      "x &gt;= 9 || y != 1",
+      "x &lt; 9 && y == 1"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 6 && y &gt; 10)</b>?",
+     "c": [
+      "x != 6 || y &lt;= 10",
+      "x != 6 && y &lt;= 10",
+      "!x == 6 && !y &gt; 10",
+      "x == 6 || y &gt; 10"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of == is !=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 14 || y &gt; 20)</b>?",
+     "c": [
+      "x &gt;= 14 || y &lt;= 20",
+      "x &lt; 14 && y &gt; 20",
+      "!x &lt; 14 || !y &gt; 20",
+      "x &gt;= 14 && y &lt;= 20"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 13 && y == 5)</b>?",
+     "c": [
+      "x &lt; 13 || y == 5",
+      "x &gt;= 13 && y != 5",
+      "!x &lt; 13 && !y == 5",
+      "x &gt;= 13 || y != 5"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 5 && y &gt; 2)</b>?",
+     "c": [
+      "x != 5 || y &lt;= 2",
+      "!x == 5 && !y &gt; 2",
+      "x != 5 && y &lt;= 2",
+      "x == 5 || y &gt; 2"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of == is !=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 14 && y &gt;= 14)</b>?",
+     "c": [
+      "x &lt;= 14 || y &lt; 14",
+      "x &gt; 14 || y &gt;= 14",
+      "!x &gt; 14 && !y &gt;= 14",
+      "x &lt;= 14 && y &lt; 14"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 16 && y == 9)</b>?",
+     "c": [
+      "!x &lt; 16 && !y == 9",
+      "x &lt; 16 || y == 9",
+      "x &gt;= 16 || y != 9",
+      "x &gt;= 16 && y != 9"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 19 && y &gt; 3)</b>?",
+     "c": [
+      "x &lt; 19 || y &lt;= 3",
+      "!x &gt;= 19 && !y &gt; 3",
+      "x &lt; 19 && y &lt;= 3",
+      "x &gt;= 19 || y &gt; 3"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt;= is &lt;, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 6 && y == 18)</b>?",
+     "c": [
+      "x &gt;= 6 && y != 18",
+      "x &gt;= 6 || y != 18",
+      "!x &lt; 6 && !y == 18",
+      "x &lt; 6 || y == 18"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 5 || y &lt; 17)</b>?",
+     "c": [
+      "x &lt;= 5 || y &gt;= 17",
+      "x &gt; 5 && y &lt; 17",
+      "!x &gt; 5 || !y &lt; 17",
+      "x &lt;= 5 && y &gt;= 17"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt; is &lt;=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 3 || y == 13)</b>?",
+     "c": [
+      "!x &gt; 3 || !y == 13",
+      "x &lt;= 3 && y != 13",
+      "x &gt; 3 && y == 13",
+      "x &lt;= 3 || y != 13"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt; is &lt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 3 && y &gt; 12)</b>?",
+     "c": [
+      "!x &lt; 3 && !y &gt; 12",
+      "x &gt;= 3 && y &lt;= 12",
+      "x &gt;= 3 || y &lt;= 12",
+      "x &lt; 3 || y &gt; 12"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 3 && y &gt;= 18)</b>?",
+     "c": [
+      "x &lt;= 3 && y &lt; 18",
+      "!x &gt; 3 && !y &gt;= 18",
+      "x &lt;= 3 || y &lt; 18",
+      "x &gt; 3 || y &gt;= 18"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 2 && y == 11)</b>?",
+     "c": [
+      "x &lt;= 2 && y != 11",
+      "x &lt;= 2 || y != 11",
+      "x &gt; 2 || y == 11",
+      "!x &gt; 2 && !y == 11"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of == is !=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 7 && y &gt;= 4)</b>?",
+     "c": [
+      "x &gt; 7 || y &gt;= 4",
+      "!x &gt; 7 && !y &gt;= 4",
+      "x &lt;= 7 || y &lt; 4",
+      "x &lt;= 7 && y &lt; 4"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 8 && y &lt; 8)</b>?",
+     "c": [
+      "x &lt;= 8 && y &gt;= 8",
+      "x &gt; 8 || y &lt; 8",
+      "!x &gt; 8 && !y &lt; 8",
+      "x &lt;= 8 || y &gt;= 8"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 9 || y &gt;= 15)</b>?",
+     "c": [
+      "x != 9 || y &lt; 15",
+      "!x == 9 || !y &gt;= 15",
+      "x != 9 && y &lt; 15",
+      "x == 9 && y &gt;= 15"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &gt;= is &lt;."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which expression is equivalent to <b>!(x == 14 || y &lt; 11)</b>?",
+     "c": [
+      "x != 14 && y &gt;= 11",
+      "!x == 14 || !y &lt; 11",
+      "x == 14 && y &lt; 11",
+      "x != 14 || y &gt;= 11"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 5;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "5",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 5 and y = 5, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"java\");<br>String b = new String(\"java\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "java",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 11 || y == 13)</b>?",
+     "c": [
+      "x &gt;= 11 && y == 13",
+      "x &lt; 11 && y != 13",
+      "x &lt; 11 || y != 13",
+      "!x &gt;= 11 || !y == 13"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt;= is &lt;, of == is !=."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int y = 11;<br>System.out.println(x &gt; 10 || y &lt; 7);</span>What is printed?",
+     "c": [
+      "4",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 4 and y = 11, then combine them: the result is false."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 20 || y &gt;= 20)</b>?",
+     "c": [
+      "x &lt; 20 && y &gt;= 20",
+      "x &gt;= 20 || y &lt; 20",
+      "x &gt;= 20 && y &lt; 20",
+      "!x &lt; 20 || !y &gt;= 20"
+     ],
+     "a": 2,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &lt; is &gt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 3;<br>System.out.println(x &gt; 8 && y &lt; 7);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "11",
+      "false"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 11 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 3;<br>System.out.println(!(x &gt;= 8 && y != 2));</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "an error message",
+      "7"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 7 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 8 && y &gt; 10)</b>?",
+     "c": [
+      "x != 8 && y &lt;= 10",
+      "x != 8 || y &lt;= 10",
+      "!x == 8 && !y &gt; 10",
+      "x == 8 || y &gt; 10"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of == is !=, of &gt; is &lt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &lt; 7 && y &gt; 13)</b>?",
+     "c": [
+      "x &gt;= 7 || y &lt;= 13",
+      "x &lt; 7 || y &gt; 13",
+      "x &gt;= 7 && y &lt;= 13",
+      "!x &lt; 7 && !y &gt; 13"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &lt; is &gt;=, of &gt; is &lt;=."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"hello\");<br>String b = new String(\"hello\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "hello",
+      "false",
+      "true",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 6 || y &lt; 9)</b>?",
+     "c": [
+      "x != 6 && y &gt;= 9",
+      "x != 6 || y &gt;= 9",
+      "!x == 6 || !y &lt; 9",
+      "x == 6 && y &lt; 9"
+     ],
+     "a": 0,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of == is !=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 11 || y &lt; 8)</b>?",
+     "c": [
+      "!x &gt; 11 || !y &lt; 8",
+      "x &lt;= 11 || y &gt;= 8",
+      "x &gt; 11 && y &lt; 8",
+      "x &lt;= 11 && y &gt;= 8"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt; is &lt;=, of &lt; is &gt;=."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x == 14 && y &gt;= 2)</b>?",
+     "c": [
+      "x != 14 && y &lt; 2",
+      "x != 14 || y &lt; 2",
+      "x == 14 || y &gt;= 2",
+      "!x == 14 && !y &gt;= 2"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of == is !=, of &gt;= is &lt;."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt;= 7 || y &lt; 11)</b>?",
+     "c": [
+      "x &lt; 7 || y &gt;= 11",
+      "x &gt;= 7 && y &lt; 11",
+      "!x &gt;= 7 || !y &lt; 11",
+      "x &lt; 7 && y &gt;= 11"
+     ],
+     "a": 3,
+     "e": "De Morgan’s law: !(A || B) is the same as !A && !B, and the opposite of &gt;= is &lt;, of &lt; is &gt;=."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 0;<br>System.out.println(x &gt; 5 || y &lt; 5);</span>What is printed?",
+     "c": [
+      "8",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 8 and y = 0, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 4;<br>System.out.println(x &gt; 5 && y &lt; 12);</span>What is printed?",
+     "c": [
+      "true",
+      "12",
+      "an error message",
+      "false"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 12 and y = 4, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"loop\");<br>String b = new String(\"loop\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "loop",
+      "false",
+      "true",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "Which expression is equivalent to <b>!(x &gt; 20 && y &gt;= 8)</b>?",
+     "c": [
+      "x &lt;= 20 && y &lt; 8",
+      "x &lt;= 20 || y &lt; 8",
+      "x &gt; 20 || y &gt;= 8",
+      "!x &gt; 20 && !y &gt;= 8"
+     ],
+     "a": 1,
+     "e": "De Morgan’s law: !(A && B) is the same as !A || !B, and the opposite of &gt; is &lt;=, of &gt;= is &lt;."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int y = 4;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "4"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 4 and y = 4, then combine them: the result is false."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

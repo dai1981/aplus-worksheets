@@ -30,17 +30,17 @@ UK = {
 }
 US = {
     "kindergarten": ("Kindergarten", 0, "Kindergarten computer science: steps in order, moving a robot with arrows, parts of a computer and staying safe online."),
-    "grade-1": ("Grade 1", 1, "Grade 1 computer science: algorithms in everyday life, programming a robot, finding bugs, using devices and being safe and kind online."),
-    "grade-2": ("Grade 2", 2, "Grade 2 computer science: sequences and loops with robots, debugging, sorting data, technology around us and online safety."),
-    "grade-3": ("Grade 3", 3, "Grade 3 computer science: sequences, loops, debugging, inputs and outputs, branching data and strong passwords."),
-    "grade-4": ("Grade 4", 4, "Grade 4 computer science: nested loops, conditionals, the internet and the web, searching online, data tables and responsible use."),
-    "grade-5": ("Grade 5", 5, "Grade 5 computer science: variables, conditions, flowcharts, spreadsheets, search engines, networks and packets, and digital footprints."),
-    "grade-6": ("Grade 6", 6, "Grade 6 computer science: variables, loops and conditionals in Python, binary numbers, how the internet works, HTML, data and online safety."),
-    "grade-7": ("Grade 7", 7, "Grade 7 computer science: algorithms and flowcharts, Python lists and loops, searching and sorting, binary and hexadecimal, hardware, networks and cybersecurity."),
-    "grade-8": ("Grade 8", 8, "Grade 8 computer science: functions and strings, data representation, Boolean logic, the CPU and memory, protocols, databases and the impacts of computing."),
+    "grade-1": ("Grade 1", 1, "Grade 1 computer science: algorithms in everyday life, programming a robot, finding bugs, using a computer, technology around us, sorting data and being safe and kind online."),
+    "grade-2": ("Grade 2", 2, "Grade 2 computer science: sequences of robot instructions, repeat loops, debugging, inputs, outputs and storage, yes/no branching data and strong passwords."),
+    "grade-3": ("Grade 3", 3, "Grade 3 computer science: loops, if … then … else, the internet and the web, searching the web, data in tables and being responsible online."),
+    "grade-4": ("Grade 4", 4, "Grade 4 computer science: variables, conditions, flowcharts, spreadsheet formulas, how search engines work, networks and packets, and your digital footprint."),
+    "grade-5": ("Grade 5", 5, "Grade 5 computer science: variables and loops, selection, binary numbers, how the internet works, HTML web pages, databases, inside a computer and online safety."),
+    "grade-6": ("Grade 6", 6, "Grade 6 computer science: computational thinking, algorithms and flowcharts, Python variables and selection, binary numbers, hardware and software, spreadsheet models, networks and digital citizenship."),
+    "grade-7": ("Grade 7", 7, "Grade 7 computer science: Python loops and lists, searching and sorting algorithms, binary addition and hexadecimal, images and sound, Boolean logic and logic gates, HTML and CSS, and cybersecurity."),
+    "grade-8": ("Grade 8", 8, "Grade 8 computer science: Python functions and strings, text and compression, the CPU and memory, networks and protocols, databases and SQL, encryption, and computer law and ethics."),
     "intro-to-computer-science": ("Intro to Computer Science", 9, "High school Intro to Computer Science (CSTA level 3A): algorithms, Python programming, data representation, computing systems, networks, cybersecurity and impacts of computing."),
     "ap-computer-science-principles": ("AP Computer Science Principles", 10, "AP Computer Science Principles practice in the exam's pseudocode: creative development, data, algorithms and programming, computer systems and networks, and the impact of computing."),
-    "ap-computer-science-a": ("AP Computer Science A", 11, "AP Computer Science A practice in Java: primitive types, objects and String methods, Boolean expressions and if statements, iteration, classes, arrays, ArrayList, 2D arrays, inheritance and recursion."),
+    "ap-computer-science-a": ("AP Computer Science A", 11, "AP Computer Science A practice in Java: primitive types and casting, the Math class, objects and String methods, Boolean expressions and if statements, loops, writing classes, arrays, ArrayList, 2D arrays, searching and sorting, recursion and text files."),
 }
 
 

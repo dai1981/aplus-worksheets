@@ -1,0 +1,1157 @@
+{
+ "slug": "binary-numbers-and-overflow",
+ "title": "Binary numbers and overflow",
+ "seo_title": "AP CSP: Binary numbers and overflow Practice Questions",
+ "short_title": "Binary numbers",
+ "domain": "Data",
+ "standard_code": "AP CSP 2.1 (DAT-1.A–DAT-1.C)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Data values are represented with bits; abstraction; the number of bits limits the values that can be represented, leading to overflow and round-off errors; converting between binary and decimal. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on binary numbers: bits and bytes, converting between binary and decimal, how many values n bits can store, overflow and round-off errors. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "n bits make 2ⁿ values",
+ "key_sub": "Each place in binary is worth twice the one to its right. A value too big for its bits causes overflow.",
+ "body_html": "<h2>How to think about it</h2><p>Computers store everything as <b>bits</b> (0s and 1s); a <b>byte</b> is 8 bits. In <b>binary</b> (base 2) the place values are 1, 2, 4, 8, 16, … so 1011 = 8 + 2 + 1 = 11. <b>n bits</b> can make 2<sup>n</sup> different patterns. If a fixed number of bits is used, a result that is too big causes an <b>overflow error</b>; real numbers can have <b>round-off errors</b>. The same bits can mean different things (a number, a letter, a color) depending on how they are used.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Convert 10110 to decimal.</p><p class='sn-ex-s'>Place values: 16, 8, 4, 2, 1.</p><p class='sn-ex-s'>16 + 4 + 2.</p><p class='sn-ex-a'>Answer: 22</p></div><h2>Common mistakes</h2><ul><li>Reading binary place values from the left as 1, 2, 4 …</li><li>Thinking n bits make n values instead of 2<sup>n</sup>.</li></ul>",
+ "faq": [
+  {
+   "q": "Why do computers use binary?",
+   "a": "Electronic circuits are easy to make with two states, on and off, which stand for 1 and 0."
+  },
+  {
+   "q": "What is an overflow error?",
+   "a": "When a calculation gives a number too large to fit in the fixed number of bits used to store it."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Binary to decimal",
+   "items": [
+    {
+     "q": "What is the binary number <b>00111100</b> in decimal?",
+     "c": [
+      "60",
+      "4",
+      "59",
+      "61"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 32 + 16 + 8 + 4 = 60."
+    },
+    {
+     "q": "In an 8-bit binary number, what is the place value of bit 6 counting from the left?",
+     "c": [
+      "4",
+      "8",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "From the right the place values are 1, 2, 4, 8, 16, 32, 64, 128 …; bit 6 from the left is 4."
+    },
+    {
+     "q": "In an 8-bit binary number, what is the place value of bit 1 counting from the left?",
+     "c": [
+      "256",
+      "128",
+      "1",
+      "64"
+     ],
+     "a": 1,
+     "e": "From the right the place values are 1, 2, 4, 8, 16, 32, 64, 128 …; bit 1 from the left is 128."
+    },
+    {
+     "q": "What is the binary number <b>11100001</b> in decimal?",
+     "c": [
+      "135",
+      "225",
+      "226",
+      "224"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 128 + 64 + 32 + 1 = 225."
+    },
+    {
+     "q": "What is the binary number <b>10000000</b> in decimal?",
+     "c": [
+      "1",
+      "127",
+      "128",
+      "129"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 128 = 128."
+    },
+    {
+     "q": "What is the binary number <b>00011100</b> in decimal?",
+     "c": [
+      "29",
+      "27",
+      "56",
+      "28"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 16 + 8 + 4 = 28."
+    },
+    {
+     "q": "In an 8-bit binary number, what is the place value of bit 7 counting from the left?",
+     "c": [
+      "4",
+      "7",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "From the right the place values are 1, 2, 4, 8, 16, 32, 64, 128 …; bit 7 from the left is 2."
+    },
+    {
+     "q": "What is the binary number <b>01100110</b> in decimal?",
+     "c": [
+      "103",
+      "101",
+      "4",
+      "102"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 64 + 32 + 4 + 2 = 102."
+    },
+    {
+     "q": "What is the binary number <b>01111110</b> in decimal?",
+     "c": [
+      "6",
+      "125",
+      "126",
+      "127"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 64 + 32 + 16 + 8 + 4 + 2 = 126."
+    },
+    {
+     "q": "What is the binary number <b>11001011</b> in decimal?",
+     "c": [
+      "211",
+      "202",
+      "204",
+      "203"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 64 + 8 + 2 + 1 = 203."
+    },
+    {
+     "q": "In an 8-bit binary number, what is the place value of bit 4 counting from the left?",
+     "c": [
+      "32",
+      "8",
+      "16",
+      "4"
+     ],
+     "a": 2,
+     "e": "From the right the place values are 1, 2, 4, 8, 16, 32, 64, 128 …; bit 4 from the left is 16."
+    },
+    {
+     "q": "In an 8-bit binary number, what is the place value of bit 5 counting from the left?",
+     "c": [
+      "5",
+      "16",
+      "4",
+      "8"
+     ],
+     "a": 3,
+     "e": "From the right the place values are 1, 2, 4, 8, 16, 32, 64, 128 …; bit 5 from the left is 8."
+    },
+    {
+     "q": "What is the binary number <b>10000011</b> in decimal?",
+     "c": [
+      "131",
+      "132",
+      "130",
+      "193"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 128 + 2 + 1 = 131."
+    },
+    {
+     "q": "What is the binary number <b>11000101</b> in decimal?",
+     "c": [
+      "196",
+      "198",
+      "197",
+      "163"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 128 + 64 + 4 + 1 = 197."
+    },
+    {
+     "q": "What is the binary number <b>10010011</b> in decimal?",
+     "c": [
+      "146",
+      "148",
+      "147",
+      "201"
+     ],
+     "a": 2,
+     "e": "Add the place values that have a 1: 128 + 16 + 2 + 1 = 147."
+    },
+    {
+     "q": "What is the binary number <b>01010011</b> in decimal?",
+     "c": [
+      "82",
+      "83",
+      "202",
+      "84"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 64 + 16 + 2 + 1 = 83."
+    },
+    {
+     "q": "What is the binary number <b>11111001</b> in decimal?",
+     "c": [
+      "249",
+      "250",
+      "159",
+      "248"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 128 + 64 + 32 + 16 + 8 + 1 = 249."
+    },
+    {
+     "q": "What is the binary number <b>01101011</b> in decimal?",
+     "c": [
+      "214",
+      "107",
+      "108",
+      "106"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 64 + 32 + 8 + 2 + 1 = 107."
+    },
+    {
+     "q": "What is the binary number <b>10110011</b> in decimal?",
+     "c": [
+      "179",
+      "205",
+      "178",
+      "180"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 128 + 32 + 16 + 2 + 1 = 179."
+    },
+    {
+     "q": "What is the binary number <b>11110100</b> in decimal?",
+     "c": [
+      "47",
+      "244",
+      "243",
+      "245"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 128 + 64 + 32 + 16 + 4 = 244."
+    }
+   ]
+  },
+  {
+   "title": "Decimal to binary",
+   "items": [
+    {
+     "q": "What is the decimal number <b>179</b> as an 8-bit binary number?",
+     "c": [
+      "11001101",
+      "10110100",
+      "10110011",
+      "10110010"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 16 + 2 + 1 = 179 → 10110011."
+    },
+    {
+     "q": "What is the decimal number <b>94</b> as an 8-bit binary number?",
+     "c": [
+      "01111010",
+      "01011111",
+      "01011110",
+      "01011101"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 64 + 16 + 8 + 4 + 2 = 94 → 01011110."
+    },
+    {
+     "q": "What is the decimal number <b>177</b> as an 8-bit binary number?",
+     "c": [
+      "10110001",
+      "10110010",
+      "10110000",
+      "10001101"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 16 + 1 = 177 → 10110001."
+    },
+    {
+     "q": "What is the decimal number <b>69</b> as an 8-bit binary number?",
+     "c": [
+      "10100010",
+      "01000101",
+      "01000110",
+      "01000100"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 64 + 4 + 1 = 69 → 01000101."
+    },
+    {
+     "q": "What is the decimal number <b>186</b> as an 8-bit binary number?",
+     "c": [
+      "10111011",
+      "10111010",
+      "01011101",
+      "10111001"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 16 + 8 + 2 = 186 → 10111010."
+    },
+    {
+     "q": "What is the decimal number <b>11</b> as an 8-bit binary number?",
+     "c": [
+      "00001011",
+      "11010000",
+      "00001100",
+      "00001010"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 8 + 2 + 1 = 11 → 00001011."
+    },
+    {
+     "q": "What is the decimal number <b>210</b> as an 8-bit binary number?",
+     "c": [
+      "11010010",
+      "01001011",
+      "11010001",
+      "11010011"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 16 + 2 = 210 → 11010010."
+    },
+    {
+     "q": "What is the decimal number <b>249</b> as an 8-bit binary number?",
+     "c": [
+      "11111000",
+      "11111010",
+      "10011111",
+      "11111001"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 16 + 8 + 1 = 249 → 11111001."
+    },
+    {
+     "q": "What is the decimal number <b>131</b> as an 8-bit binary number?",
+     "c": [
+      "10000011",
+      "10000100",
+      "10000010",
+      "11000001"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 2 + 1 = 131 → 10000011."
+    },
+    {
+     "q": "What is the decimal number <b>178</b> as an 8-bit binary number?",
+     "c": [
+      "10110011",
+      "10110010",
+      "10110001",
+      "01001101"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 16 + 2 = 178 → 10110010."
+    },
+    {
+     "q": "What is the decimal number <b>4</b> as an 8-bit binary number?",
+     "c": [
+      "00000101",
+      "00000011",
+      "00000100",
+      "00100000"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 4 = 4 → 00000100."
+    },
+    {
+     "q": "What is the decimal number <b>133</b> as an 8-bit binary number?",
+     "c": [
+      "10000110",
+      "10000101",
+      "10000100",
+      "10100001"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 4 + 1 = 133 → 10000101."
+    },
+    {
+     "q": "What is the decimal number <b>31</b> as an 8-bit binary number?",
+     "c": [
+      "00100000",
+      "11111000",
+      "00011110",
+      "00011111"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 16 + 8 + 4 + 2 + 1 = 31 → 00011111."
+    },
+    {
+     "q": "What is the decimal number <b>236</b> as an 8-bit binary number?",
+     "c": [
+      "11101101",
+      "00110111",
+      "11101011",
+      "11101100"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 8 + 4 = 236 → 11101100."
+    },
+    {
+     "q": "What is the decimal number <b>14</b> as an 8-bit binary number?",
+     "c": [
+      "00001111",
+      "00001101",
+      "01110000",
+      "00001110"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 8 + 4 + 2 = 14 → 00001110."
+    },
+    {
+     "q": "What is the decimal number <b>176</b> as an 8-bit binary number?",
+     "c": [
+      "00001101",
+      "10110000",
+      "10101111",
+      "10110001"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 16 = 176 → 10110000."
+    },
+    {
+     "q": "What is the decimal number <b>246</b> as an 8-bit binary number?",
+     "c": [
+      "11110110",
+      "01101111",
+      "11110101",
+      "11110111"
+     ],
+     "a": 0,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 16 + 4 + 2 = 246 → 11110110."
+    },
+    {
+     "q": "What is the decimal number <b>226</b> as an 8-bit binary number?",
+     "c": [
+      "01000111",
+      "11100001",
+      "11100010",
+      "11100011"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 2 = 226 → 11100010."
+    },
+    {
+     "q": "What is the decimal number <b>7</b> as an 8-bit binary number?",
+     "c": [
+      "00001000",
+      "11100000",
+      "00000110",
+      "00000111"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 4 + 2 + 1 = 7 → 00000111."
+    },
+    {
+     "q": "What is the decimal number <b>231</b> as an 8-bit binary number?",
+     "c": [
+      "11100110",
+      "11101000",
+      "11100111",
+      "11000111"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 64 + 32 + 4 + 2 + 1 = 231 → 11100111."
+    }
+   ]
+  },
+  {
+   "title": "How many values?",
+   "items": [
+    {
+     "q": "How many different values can be represented with <b>7 bits</b>?",
+     "c": [
+      "127",
+      "128",
+      "14",
+      "49"
+     ],
+     "a": 1,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>7</sup> = 128."
+    },
+    {
+     "q": "A program stores whole numbers in <b>8 bits</b> (no negative numbers). What is the largest number it can store?",
+     "c": [
+      "128",
+      "16",
+      "255",
+      "256"
+     ],
+     "a": 2,
+     "e": "8 bits can make 2<sup>8</sup> = 256 patterns, from 0 up to 255. A bigger result causes an overflow error."
+    },
+    {
+     "q": "A school wants to give each of its 421 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "9",
+      "8",
+      "52",
+      "10"
+     ],
+     "a": 0,
+     "e": "2<sup>8</sup> = 256 is not enough, but 2<sup>9</sup> = 512 is, so 9 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 700 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "11",
+      "9",
+      "10",
+      "87"
+     ],
+     "a": 2,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 140 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "7",
+      "9",
+      "8",
+      "17"
+     ],
+     "a": 2,
+     "e": "2<sup>7</sup> = 128 is not enough, but 2<sup>8</sup> = 256 is, so 8 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 224 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "8",
+      "28",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "2<sup>7</sup> = 128 is not enough, but 2<sup>8</sup> = 256 is, so 8 bits are needed."
+    },
+    {
+     "q": "A program stores whole numbers in <b>10 bits</b> (no negative numbers). What is the largest number it can store?",
+     "c": [
+      "1,024",
+      "512",
+      "1,023",
+      "20"
+     ],
+     "a": 2,
+     "e": "10 bits can make 2<sup>10</sup> = 1024 patterns, from 0 up to 1023. A bigger result causes an overflow error."
+    },
+    {
+     "q": "A school wants to give each of its 921 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "11",
+      "9",
+      "115",
+      "10"
+     ],
+     "a": 3,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "A program stores whole numbers in <b>7 bits</b> (no negative numbers). What is the largest number it can store?",
+     "c": [
+      "128",
+      "127",
+      "64",
+      "14"
+     ],
+     "a": 1,
+     "e": "7 bits can make 2<sup>7</sup> = 128 patterns, from 0 up to 127. A bigger result causes an overflow error."
+    },
+    {
+     "q": "How many different values can be represented with <b>5 bits</b>?",
+     "c": [
+      "32",
+      "31",
+      "10",
+      "25"
+     ],
+     "a": 0,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>5</sup> = 32."
+    },
+    {
+     "q": "A school wants to give each of its 107 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "6",
+      "7",
+      "13",
+      "8"
+     ],
+     "a": 1,
+     "e": "2<sup>6</sup> = 64 is not enough, but 2<sup>7</sup> = 128 is, so 7 bits are needed."
+    },
+    {
+     "q": "How many different values can be represented with <b>6 bits</b>?",
+     "c": [
+      "12",
+      "63",
+      "36",
+      "64"
+     ],
+     "a": 3,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>6</sup> = 64."
+    },
+    {
+     "q": "A school wants to give each of its 241 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "30",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "2<sup>7</sup> = 128 is not enough, but 2<sup>8</sup> = 256 is, so 8 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 798 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "99",
+      "11",
+      "9",
+      "10"
+     ],
+     "a": 3,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 476 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "10",
+      "59",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "2<sup>8</sup> = 256 is not enough, but 2<sup>9</sup> = 512 is, so 9 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 836 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "10",
+      "11",
+      "104",
+      "9"
+     ],
+     "a": 0,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 791 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "98",
+      "11",
+      "10",
+      "9"
+     ],
+     "a": 2,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "A program stores whole numbers in <b>6 bits</b> (no negative numbers). What is the largest number it can store?",
+     "c": [
+      "32",
+      "63",
+      "12",
+      "64"
+     ],
+     "a": 1,
+     "e": "6 bits can make 2<sup>6</sup> = 64 patterns, from 0 up to 63. A bigger result causes an overflow error."
+    },
+    {
+     "q": "How many different values can be represented with <b>9 bits</b>?",
+     "c": [
+      "512",
+      "18",
+      "511",
+      "81"
+     ],
+     "a": 0,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>9</sup> = 512."
+    },
+    {
+     "q": "How many different values can be represented with <b>3 bits</b>?",
+     "c": [
+      "9",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 3,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>3</sup> = 8."
+    }
+   ]
+  },
+  {
+   "title": "Overflow and round-off",
+   "items": [
+    {
+     "q": "Which term is described here: measuring an analog signal at regular intervals so it can be stored digitally?",
+     "c": [
+      "sampling",
+      "a byte",
+      "a round-off error",
+      "a bit"
+     ],
+     "a": 0,
+     "e": "Sampling: measuring an analog signal at regular intervals so it can be stored digitally."
+    },
+    {
+     "q": "Which term is described here: 8 bits?",
+     "c": [
+      "a byte",
+      "sampling",
+      "abstraction",
+      "analog data"
+     ],
+     "a": 0,
+     "e": "A byte: 8 bits."
+    },
+    {
+     "q": "A computer stores whole numbers using 5 bits. It calculates 20 + 21. What happens?",
+     "c": [
+      "An overflow error happens",
+      "A round-off error happens",
+      "A syntax error happens",
+      "It stores the answer 41 correctly"
+     ],
+     "a": 0,
+     "e": "5 bits can only store 0 to 31, so 41 is too big: overflow."
+    },
+    {
+     "q": "What is a byte?",
+     "c": [
+      "the base-10 number system, which uses the digits 0 to 9",
+      "8 bits",
+      "a real number is stored only approximately because of a limited number of bits",
+      "a binary digit, 0 or 1"
+     ],
+     "a": 1,
+     "e": "A byte: 8 bits."
+    },
+    {
+     "q": "Which statement about binary data is true?",
+     "c": [
+      "Overflow errors only happen with decimals.",
+      "A bit can hold any digit from 0 to 9.",
+      "Analog data can be stored exactly in a computer.",
+      "Adding one bit doubles the number of values that can be represented."
+     ],
+     "a": 3,
+     "e": "Adding one bit doubles the number of values that can be represented."
+    },
+    {
+     "q": "A computer stores whole numbers using 3 bits. It calculates 7 + 6. What happens?",
+     "c": [
+      "A syntax error happens",
+      "It stores the answer 13 correctly",
+      "An overflow error happens",
+      "A round-off error happens"
+     ],
+     "a": 2,
+     "e": "3 bits can only store 0 to 7, so 13 is too big: overflow."
+    },
+    {
+     "q": "A computer stores whole numbers using 3 bits. It calculates 5 + 1. What happens?",
+     "c": [
+      "An overflow error happens",
+      "It stores the answer 6 correctly",
+      "A round-off error happens",
+      "It stores 7"
+     ],
+     "a": 1,
+     "e": "3 bits can store 0 to 7, and 6 fits."
+    },
+    {
+     "q": "A computer stores whole numbers using 3 bits. It calculates 6 + 6. What happens?",
+     "c": [
+      "An overflow error happens",
+      "A syntax error happens",
+      "It stores the answer 12 correctly",
+      "A round-off error happens"
+     ],
+     "a": 0,
+     "e": "3 bits can only store 0 to 7, so 12 is too big: overflow."
+    },
+    {
+     "q": "Which statement about binary data is true?",
+     "c": [
+      "Analog data can be stored exactly in a computer.",
+      "Overflow errors only happen with decimals.",
+      "In binary, each place is worth twice the place to its right.",
+      "8 bits can represent 8 different values."
+     ],
+     "a": 2,
+     "e": "In binary, each place is worth twice the place to its right."
+    },
+    {
+     "q": "A computer stores whole numbers using 4 bits. It calculates 12 + 2. What happens?",
+     "c": [
+      "It stores 15",
+      "It stores the answer 14 correctly",
+      "A round-off error happens",
+      "An overflow error happens"
+     ],
+     "a": 1,
+     "e": "4 bits can store 0 to 15, and 14 fits."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an overflow error – the result of a calculation is too big for the number of bits used",
+      "analog data – values that change smoothly and continuously, such as the pitch of a sound",
+      "a byte – the base-2 number system, which uses only the digits 0 and 1",
+      "a bit – a binary digit, 0 or 1"
+     ],
+     "a": 2,
+     "e": "A byte: 8 bits."
+    },
+    {
+     "q": "Which term is described here: the base-10 number system, which uses the digits 0 to 9?",
+     "c": [
+      "decimal",
+      "analog data",
+      "an overflow error",
+      "binary"
+     ],
+     "a": 0,
+     "e": "Decimal: the base-10 number system, which uses the digits 0 to 9."
+    },
+    {
+     "q": "A computer stores whole numbers using 8 bits. It calculates 254 + 1. What happens?",
+     "c": [
+      "An overflow error happens",
+      "It stores 256",
+      "A round-off error happens",
+      "It stores the answer 255 correctly"
+     ],
+     "a": 3,
+     "e": "8 bits can store 0 to 255, and 255 fits."
+    },
+    {
+     "q": "Which statement about binary data is true?",
+     "c": [
+      "Analog data can be stored exactly in a computer.",
+      "8 bits can represent 8 different values.",
+      "Real numbers stored in a computer can have round-off errors.",
+      "Overflow errors only happen with decimals."
+     ],
+     "a": 2,
+     "e": "Real numbers stored in a computer can have round-off errors."
+    },
+    {
+     "q": "Which sentence about binary data is correct?",
+     "c": [
+      "Overflow errors only happen with decimals.",
+      "Adding one bit adds just one more value that can be represented.",
+      "Analog data can be stored exactly in a computer.",
+      "In binary, each place is worth twice the place to its right."
+     ],
+     "a": 3,
+     "e": "In binary, each place is worth twice the place to its right."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a round-off error – a real number is stored only approximately because of a limited number of bits",
+      "analog data – the result of a calculation is too big for the number of bits used",
+      "binary – the base-2 number system, which uses only the digits 0 and 1",
+      "a byte – 8 bits"
+     ],
+     "a": 1,
+     "e": "Analog data: values that change smoothly and continuously, such as the pitch of a sound."
+    },
+    {
+     "q": "A computer stores whole numbers using 5 bits. It calculates 20 + 26. What happens?",
+     "c": [
+      "A syntax error happens",
+      "A round-off error happens",
+      "An overflow error happens",
+      "It stores the answer 46 correctly"
+     ],
+     "a": 2,
+     "e": "5 bits can only store 0 to 31, so 46 is too big: overflow."
+    },
+    {
+     "q": "Which statement about binary data is false?",
+     "c": [
+      "The same sequence of bits can represent different kinds of data, such as a number or a color.",
+      "Adding one bit adds just one more value that can be represented.",
+      "Adding one bit doubles the number of values that can be represented.",
+      "Real numbers stored in a computer can have round-off errors."
+     ],
+     "a": 1,
+     "e": "That statement is false. It doubles the number of values."
+    },
+    {
+     "q": "A computer stores whole numbers using 5 bits. It calculates 27 + 30. What happens?",
+     "c": [
+      "A round-off error happens",
+      "It stores the answer 57 correctly",
+      "A syntax error happens",
+      "An overflow error happens"
+     ],
+     "a": 3,
+     "e": "5 bits can only store 0 to 31, so 57 is too big: overflow."
+    },
+    {
+     "q": "Which sentence about binary data is NOT correct?",
+     "c": [
+      "Some languages store whole numbers with a fixed number of bits, which limits their range.",
+      "The same sequence of bits can represent different kinds of data, such as a number or a color.",
+      "Real numbers stored in a computer can have round-off errors.",
+      "A bit can hold any digit from 0 to 9."
+     ],
+     "a": 3,
+     "e": "That statement is false. A bit is only 0 or 1."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "What is the binary number <b>11111101</b> in decimal?",
+     "c": [
+      "191",
+      "253",
+      "252",
+      "254"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 128 + 64 + 32 + 16 + 8 + 4 + 1 = 253."
+    },
+    {
+     "q": "What is the decimal number <b>84</b> as an 8-bit binary number?",
+     "c": [
+      "01010011",
+      "00101010",
+      "01010101",
+      "01010100"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 64 + 16 + 4 = 84 → 01010100."
+    },
+    {
+     "q": "A school wants to give each of its 834 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "10",
+      "104",
+      "9",
+      "11"
+     ],
+     "a": 0,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "Which sentence about bits is correct?",
+     "c": [
+      "Analog data can be stored exactly in a computer.",
+      "Overflow errors only happen with decimals.",
+      "Some languages store whole numbers with a fixed number of bits, which limits their range.",
+      "A bit can hold any digit from 0 to 9."
+     ],
+     "a": 2,
+     "e": "Some languages store whole numbers with a fixed number of bits, which limits their range."
+    },
+    {
+     "q": "Which statement about bits is true?",
+     "c": [
+      "In binary, each place is worth twice the place to its right.",
+      "8 bits can represent 8 different values.",
+      "A bit can hold any digit from 0 to 9.",
+      "Analog data can be stored exactly in a computer."
+     ],
+     "a": 0,
+     "e": "In binary, each place is worth twice the place to its right."
+    },
+    {
+     "q": "What is the decimal number <b>165</b> as an 8-bit binary number?",
+     "c": [
+      "10100100",
+      "10100001",
+      "10100101",
+      "10100110"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 32 + 4 + 1 = 165 → 10100101."
+    },
+    {
+     "q": "What is the binary number <b>10010010</b> in decimal?",
+     "c": [
+      "147",
+      "145",
+      "73",
+      "146"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 16 + 2 = 146."
+    },
+    {
+     "q": "What is the binary number <b>01100010</b> in decimal?",
+     "c": [
+      "98",
+      "70",
+      "97",
+      "99"
+     ],
+     "a": 0,
+     "e": "Add the place values that have a 1: 64 + 32 + 2 = 98."
+    },
+    {
+     "q": "Which sentence about bits is correct?",
+     "c": [
+      "Analog data can be stored exactly in a computer.",
+      "Real numbers stored in a computer can have round-off errors.",
+      "8 bits can represent 8 different values.",
+      "Overflow errors only happen with decimals."
+     ],
+     "a": 1,
+     "e": "Real numbers stored in a computer can have round-off errors."
+    },
+    {
+     "q": "A program stores whole numbers in <b>3 bits</b> (no negative numbers). What is the largest number it can store?",
+     "c": [
+      "6",
+      "7",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "3 bits can make 2<sup>3</sup> = 8 patterns, from 0 up to 7. A bigger result causes an overflow error."
+    },
+    {
+     "q": "What is the decimal number <b>59</b> as an 8-bit binary number?",
+     "c": [
+      "00111100",
+      "11011100",
+      "00111010",
+      "00111011"
+     ],
+     "a": 3,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 32 + 16 + 8 + 2 + 1 = 59 → 00111011."
+    },
+    {
+     "q": "Which statement about bits is false?",
+     "c": [
+      "Digital data is an approximation of analog data.",
+      "The same sequence of bits can represent different kinds of data, such as a number or a color.",
+      "A bit can hold any digit from 0 to 9.",
+      "Adding one bit doubles the number of values that can be represented."
+     ],
+     "a": 2,
+     "e": "That statement is false. A bit is only 0 or 1."
+    },
+    {
+     "q": "Which sentence about bits is NOT correct?",
+     "c": [
+      "8 bits can represent 8 different values.",
+      "Adding one bit doubles the number of values that can be represented.",
+      "In binary, each place is worth twice the place to its right.",
+      "Some languages store whole numbers with a fixed number of bits, which limits their range."
+     ],
+     "a": 0,
+     "e": "That statement is false. 8 bits can represent 2<sup>8</sup> = 256 values."
+    },
+    {
+     "q": "What is the binary number <b>10010110</b> in decimal?",
+     "c": [
+      "149",
+      "105",
+      "151",
+      "150"
+     ],
+     "a": 3,
+     "e": "Add the place values that have a 1: 128 + 16 + 4 + 2 = 150."
+    },
+    {
+     "q": "What is the binary number <b>00010010</b> in decimal?",
+     "c": [
+      "19",
+      "18",
+      "72",
+      "17"
+     ],
+     "a": 1,
+     "e": "Add the place values that have a 1: 16 + 2 = 18."
+    },
+    {
+     "q": "What is the decimal number <b>150</b> as an 8-bit binary number?",
+     "c": [
+      "10010101",
+      "01101001",
+      "10010110",
+      "10010111"
+     ],
+     "a": 2,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 128 + 16 + 4 + 2 = 150 → 10010110."
+    },
+    {
+     "q": "How many different values can be represented with <b>8 bits</b>?",
+     "c": [
+      "64",
+      "16",
+      "255",
+      "256"
+     ],
+     "a": 3,
+     "e": "Each extra bit doubles the number of patterns: 2<sup>8</sup> = 256."
+    },
+    {
+     "q": "A school wants to give each of its 393 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "9",
+      "10",
+      "8",
+      "49"
+     ],
+     "a": 0,
+     "e": "2<sup>8</sup> = 256 is not enough, but 2<sup>9</sup> = 512 is, so 9 bits are needed."
+    },
+    {
+     "q": "A school wants to give each of its 854 students a different binary ID number. What is the fewest bits each ID needs?",
+     "c": [
+      "11",
+      "106",
+      "10",
+      "9"
+     ],
+     "a": 2,
+     "e": "2<sup>9</sup> = 512 is not enough, but 2<sup>10</sup> = 1024 is, so 10 bits are needed."
+    },
+    {
+     "q": "What is the decimal number <b>52</b> as an 8-bit binary number?",
+     "c": [
+      "00110101",
+      "00110100",
+      "00101100",
+      "00110011"
+     ],
+     "a": 1,
+     "e": "Place values 128 64 32 16 8 4 2 1. Take the biggest that fit: 32 + 16 + 4 = 52 → 00110100."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

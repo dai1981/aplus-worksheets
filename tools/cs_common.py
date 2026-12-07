@@ -29,23 +29,22 @@ def dot(e):
 
 # ------------------------------------------------------------ spelling
 US = [("colour", "color"), ("Colour", "Color"), ("favourite", "favorite"), ("behaviour", "behavior"), ("Behaviour", "Behavior"),
-      ("organis", "organiz"), ("Organis", "Organiz"), ("recognis", "recogniz"), ("Recognis", "Recogniz"), ("analys", "analyz"),
-      ("Analys", "Analyz"), ("minimis", "minimiz"), ("maximis", "maximiz"), ("optimis", "optimiz"), ("Optimis", "Optimiz"),
+      ("organis", "organiz"), ("Organis", "Organiz"), ("recognis", "recogniz"), ("Recognis", "Recogniz"), ("analyse", "analyze"), ("Analyse", "Analyze"), ("minimis", "minimiz"), ("maximis", "maximiz"), ("optimis", "optimiz"), ("Optimis", "Optimiz"),
       ("prioritis", "prioritiz"), ("summaris", "summariz"), ("categoris", "categoriz"), ("authoris", "authoriz"),
       ("Authoris", "Authoriz"), ("customis", "customiz"), ("visualis", "visualiz"), ("standardis", "standardiz"),
       ("normalis", "normaliz"), ("Normalis", "Normaliz"), ("serialis", "serializ"), ("initialis", "initializ"),
       ("Initialis", "Initializ"), ("digitis", "digitiz"), ("synchronis", "synchroniz"), ("memoris", "memoriz"),
       ("centre", "center"), ("Centre", "Center"), ("licence", "license"), ("Licence", "License"), ("grey", "gray"),
       ("labelled", "labeled"), ("labelling", "labeling"), ("travelling", "traveling"), ("cancelled", "canceled"),
-      ("modelling", "modeling"), ("catalogue", "catalog"), ("programme", "program"), ("Programme", "Program"),
+      ("modelling", "modeling"), ("catalogue", "catalog"), ("programmes", "programs"), ("programme", "program"), ("Programme", "Program"),
       ("defence", "defense"), ("offence", "offense"), ("Mum", "Mom"), ("mum", "mom"), ("maths", "math"), ("Maths", "Math"),
       ("pupils", "students"), ("pupil", "student"), ("practise", "practice"), ("judgement", "judgment"),
       ("enrol", "enroll"), ("fulfil ", "fulfill "), ("Year ", "Grade ")]
 UK_BAD = re.compile(r"\b(color|favorite|behavior|organiz|recogniz|analyz|center|gray|Mom|math\b|Grade \d)")
-US_BAD = re.compile(r"\b(colour|favourite|behaviour|organis|recognis|analys[ei]|centre|grey|Mum\b|maths|pupils?|Year \d)")
+US_BAD = re.compile(r"\b(colour|favourite|behaviour|organis|recognis|analys(e|ed|ing)\b|centre|grey|Mum\b|maths|pupils?|Year \d)")
 
 
-WHOLE = {"Mum", "mum", "grey", "maths", "Maths", "pupils", "pupil", "enrol", "practise"}
+WHOLE = {"programmes", "programme", "Programme", "Mum", "mum", "grey", "maths", "Maths", "pupils", "pupil", "enrol", "practise"}
 
 
 def us_text(s):
@@ -248,7 +247,8 @@ def build(cfg, grade, u, sort, code, std, seed, L):
     """cfg: dict(country, subject, kids (grades with picture lessons), us (bool), url(grade), label(grade), domain(dom),
     seo(label, title), meta(label, u, code), std_tail(grade))"""
     us = cfg["us"]
-    conv = us_text if us else (lambda s: s)
+    fix = cfg.get("fix") or (lambda s: s)
+    conv = (lambda s: fix(us_text(s))) if us else fix
     bad = UK_BAD if not us else US_BAD
     bad = re.compile(bad.pattern + "|" + cfg["leak"]) if cfg.get("leak") else bad
     U_ = Unit(seed)

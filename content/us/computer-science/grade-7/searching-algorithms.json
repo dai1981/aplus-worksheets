@@ -1,0 +1,1157 @@
+{
+ "slug": "searching-algorithms",
+ "title": "Searching algorithms",
+ "seo_title": "Grade 7 Computer Science: Searching algorithms Worksheets",
+ "short_title": "Searching",
+ "domain": "Algorithms and Programming",
+ "standard_code": "2-AP-10",
+ "standard_url": "https://csteachers.org/k12standards/",
+ "standard_text": "Use flowcharts and/or pseudocode to address complex problems as algorithms. (CSTA K–12 Computer Science Standards, 2017)",
+ "meta_desc": "Free Grade 7 computer science worksheets on searching: linear search and binary search: how they work, how many items are checked and when each can be used. 100 practice questions with answers and a printable worksheet (CSTA 2-AP-10).",
+ "key_big": "Binary search halves the list each time",
+ "key_sub": "Linear search checks every item in turn. Binary search needs a sorted list and throws away half of it after each comparison.",
+ "body_html": "<h2>How to think about it</h2><p><b>Linear search</b> checks each item from the start until it finds the target. <b>Binary search</b> only works on a <b>sorted</b> list: compare the middle item, then keep only the half that could contain the target, and repeat.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Binary search for 31 in [4, 9, 15, 22, 31, 40, 52]. Which item is checked first?</p><p class='sn-ex-s'>low = 0, high = 6, middle = 3.</p><p class='sn-ex-s'>Index 3 is 22.</p><p class='sn-ex-a'>Answer: 22</p></div><h2>Common mistakes</h2><ul><li>Using binary search on an unsorted list.</li><li>Counting the middle position from 1 instead of 0.</li></ul>",
+ "faq": [
+  {
+   "q": "Which search is faster?",
+   "a": "On a long sorted list binary search is much faster: 1,000 items need at most 10 comparisons, linear search up to 1,000."
+  },
+  {
+   "q": "When is linear search better?",
+   "a": "When the list is short or not sorted."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Linear search",
+   "items": [
+    {
+     "q": "A linear search looks for <b>18</b> in [14, 12, 28, 55, 23, 43, 42, 20, 18]. How many items are checked?",
+     "c": [
+      "4",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 18 in position 9."
+    },
+    {
+     "q": "A linear search looks for <b>45</b> in [29, 16, 22, 6, 30, 25, 45]. How many items are checked?",
+     "c": [
+      "6",
+      "8",
+      "7",
+      "3"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 45 in position 7."
+    },
+    {
+     "q": "A linear search looks for <b>44</b> in [49, 21, 44, 32, 6, 36, 17]. How many items are checked?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 44 in position 3."
+    },
+    {
+     "q": "A linear search looks for <b>57</b> in [31, 57, 8, 53, 50, 4, 23, 27]. How many items are checked?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 57 in position 2."
+    },
+    {
+     "q": "A linear search looks for <b>50</b> in [46, 59, 50, 45, 53, 43]. How many items are checked?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 50 in position 3."
+    },
+    {
+     "q": "A linear search looks for <b>13</b> in [25, 42, 6, 51, 23, 53, 8, 54, 32]. How many items are checked?",
+     "c": [
+      "9",
+      "10",
+      "4",
+      "8"
+     ],
+     "a": 0,
+     "e": "13 is not in the list, so every one of the 9 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>55</b> in [6, 13, 52, 15, 56, 55, 58]. How many items are checked?",
+     "c": [
+      "5",
+      "3",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 55 in position 6."
+    },
+    {
+     "q": "A linear search looks for <b>2</b> in [2, 4, 48, 29, 43, 9, 56]. How many items are checked?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 2 in position 1."
+    },
+    {
+     "q": "A linear search looks for <b>52</b> in [52, 20, 22, 25, 3, 9, 29, 4, 10]. How many items are checked?",
+     "c": [
+      "0",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 52 in position 1."
+    },
+    {
+     "q": "A linear search looks for <b>34</b> in [38, 24, 43, 46, 49, 19, 12, 50, 37]. How many items are checked?",
+     "c": [
+      "9",
+      "10",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "34 is not in the list, so every one of the 9 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>36</b> in [32, 4, 28, 48, 57, 31]. How many items are checked?",
+     "c": [
+      "7",
+      "6",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "36 is not in the list, so every one of the 6 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>16</b> in [48, 20, 53, 52, 14, 30, 25, 16]. How many items are checked?",
+     "c": [
+      "9",
+      "4",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 16 in position 8."
+    },
+    {
+     "q": "A linear search looks for <b>53</b> in [42, 9, 37, 58, 53, 10, 35, 54]. How many items are checked?",
+     "c": [
+      "5",
+      "1",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 53 in position 5."
+    },
+    {
+     "q": "A linear search looks for <b>48</b> in [48, 13, 27, 16, 33, 24, 45]. How many items are checked?",
+     "c": [
+      "1",
+      "0",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 48 in position 1."
+    },
+    {
+     "q": "A linear search looks for <b>49</b> in [10, 6, 29, 49, 28, 40]. How many items are checked?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 49 in position 4."
+    },
+    {
+     "q": "A linear search looks for <b>16</b> in [34, 19, 15, 54, 18, 45, 22, 55, 14]. How many items are checked?",
+     "c": [
+      "9",
+      "4",
+      "8",
+      "10"
+     ],
+     "a": 0,
+     "e": "16 is not in the list, so every one of the 9 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>51</b> in [43, 54, 42, 51, 29, 37]. How many items are checked?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 51 in position 4."
+    },
+    {
+     "q": "A linear search looks for <b>41</b> in [50, 16, 15, 20, 41, 28, 12, 33, 48]. How many items are checked?",
+     "c": [
+      "1",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 41 in position 5."
+    },
+    {
+     "q": "A linear search looks for <b>54</b> in [34, 38, 56, 33, 44, 16, 54, 4, 35]. How many items are checked?",
+     "c": [
+      "8",
+      "4",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 54 in position 7."
+    },
+    {
+     "q": "A linear search looks for <b>45</b> in [38, 40, 11, 4, 19, 58, 53, 50, 45]. How many items are checked?",
+     "c": [
+      "4",
+      "10",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 45 in position 9."
+    }
+   ]
+  },
+  {
+   "title": "Binary search",
+   "items": [
+    {
+     "q": "A binary search looks for <b>83</b> in [19, 36, 46, 54, 62, 69, 83]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "62",
+      "83",
+      "54",
+      "19"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 54."
+    },
+    {
+     "q": "A binary search looks for <b>71</b> in [6, 31, 52, 60, 70, 71, 87, 90, 94, 98]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "The items compared are 70, 90, 71."
+    },
+    {
+     "q": "A binary search looks for <b>38</b> in [9, 14, 22, 30, 38, 47, 64, 68, 84, 87, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The items compared are 47, 22, 30, 38."
+    },
+    {
+     "q": "A binary search looks for <b>79</b> in [21, 32, 44, 48, 49, 59, 77, 79]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "8",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "The items compared are 48, 59, 77, 79."
+    },
+    {
+     "q": "A binary search looks for <b>76</b> in [8, 9, 19, 21, 32, 50, 58, 76, 81, 96]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "8",
+      "32",
+      "96",
+      "50"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 32."
+    },
+    {
+     "q": "A binary search looks for <b>81</b> in [8, 11, 13, 14, 31, 36, 48, 60, 81, 87]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "8",
+      "36",
+      "87",
+      "31"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 31."
+    },
+    {
+     "q": "A binary search looks for <b>46</b> in [12, 30, 36, 40, 41, 46, 47, 61, 67, 72]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "The items compared are 41, 61, 46."
+    },
+    {
+     "q": "A binary search looks for <b>3</b> in [3, 14, 38, 43, 67, 78, 83, 98]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "The items compared are 43, 14, 3."
+    },
+    {
+     "q": "A binary search looks for <b>7</b> in [7, 9, 27, 44, 54, 69, 73, 81, 90, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "69",
+      "98",
+      "54",
+      "7"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 54."
+    },
+    {
+     "q": "A binary search looks for <b>75</b> in [10, 13, 16, 44, 62, 63, 69, 74, 75, 79, 83]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "63",
+      "69",
+      "83",
+      "10"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 63."
+    },
+    {
+     "q": "A binary search looks for <b>95</b> in [29, 31, 33, 41, 48, 63, 80, 85, 90, 95, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "80",
+      "63",
+      "98",
+      "29"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 63."
+    },
+    {
+     "q": "A binary search looks for <b>46</b> in [1, 2, 6, 7, 38, 43, 45, 46, 89, 96]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "1",
+      "43",
+      "96",
+      "38"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 38."
+    },
+    {
+     "q": "A binary search looks for <b>60</b> in [9, 23, 36, 41, 60, 76, 94]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "94",
+      "9",
+      "41",
+      "60"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 41."
+    },
+    {
+     "q": "A binary search looks for <b>26</b> in [15, 20, 26, 38, 51, 60, 63, 72, 80, 97]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "60",
+      "15",
+      "97",
+      "51"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 51."
+    },
+    {
+     "q": "A binary search looks for <b>33</b> in [17, 18, 22, 25, 26, 33, 56, 62, 72, 82]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "The items compared are 26, 62, 33."
+    },
+    {
+     "q": "A binary search looks for <b>34</b> in [18, 30, 34, 41, 69, 72, 76, 83, 85]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "69",
+      "72",
+      "18",
+      "85"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 8, so the middle index is 4 and the item is 69."
+    },
+    {
+     "q": "A binary search looks for <b>85</b> in [48, 53, 75, 79, 85, 91, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "79",
+      "98",
+      "85",
+      "48"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 79."
+    },
+    {
+     "q": "A binary search looks for <b>94</b> in [22, 28, 59, 63, 71, 78, 86, 94]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "63",
+      "71",
+      "94",
+      "22"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 63."
+    },
+    {
+     "q": "A binary search looks for <b>28</b> in [12, 22, 28, 42, 44, 46, 57, 65, 82, 84, 85]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "85",
+      "12",
+      "46",
+      "57"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 46."
+    },
+    {
+     "q": "A binary search looks for <b>21</b> in [9, 21, 27, 31, 44, 57, 63, 88, 93]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 1,
+     "e": "The items compared are 44, 21."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Insertion sort compares only the first two items.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "A binary search works on an unsorted list.",
+      "Insertion sort builds up a sorted section one item at a time."
+     ],
+     "a": 3,
+     "e": "Insertion sort builds up a sorted section one item at a time."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Merge sort splits the list into single items and then merges them.",
+      "A binary search works on an unsorted list.",
+      "Insertion sort compares only the first two items.",
+      "A linear search starts in the middle of the list."
+     ],
+     "a": 0,
+     "e": "Merge sort splits the list into single items and then merges them."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Searching and sorting mean the same thing.",
+      "Insertion sort builds up a sorted section one item at a time.",
+      "Binary search always checks every item.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 1,
+     "e": "Insertion sort builds up a sorted section one item at a time."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Bubble sort is the fastest sort for very long lists.",
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Binary search halves the number of items left to check each time.",
+      "A linear search works on a sorted or an unsorted list."
+     ],
+     "a": 0,
+     "e": "That statement is false. Bubble sort is slow on long lists; merge sort is faster."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "A linear search starts in the middle of the list.",
+      "Merge sort splits the list into single items and then merges them.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 0,
+     "e": "That statement is false. It starts at the first item and checks each in turn."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "A binary search works on an unsorted list.",
+      "Insertion sort compares only the first two items.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Binary search always checks every item."
+     ],
+     "a": 2,
+     "e": "Bubble sort can stop early if a pass makes no swaps."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Bubble sort is the fastest sort for very long lists.",
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Searching and sorting mean the same thing.",
+      "Merge sort never needs any extra memory."
+     ],
+     "a": 1,
+     "e": "After the first pass of a bubble sort, the largest item is at the end."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Binary search always checks every item.",
+      "Merge sort never needs any extra memory.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 3,
+     "e": "A binary search only works on a sorted list."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "A linear search works on a sorted or an unsorted list.",
+      "Binary search always checks every item.",
+      "A binary search works on an unsorted list.",
+      "A linear search starts in the middle of the list."
+     ],
+     "a": 0,
+     "e": "A linear search works on a sorted or an unsorted list."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Binary search halves the number of items left to check each time.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "A binary search works on an unsorted list.",
+      "A linear search works on a sorted or an unsorted list."
+     ],
+     "a": 2,
+     "e": "That statement is false. The list must be sorted first."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Binary search halves the number of items left to check each time.",
+      "A binary search works on an unsorted list.",
+      "Binary search always checks every item.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 0,
+     "e": "Binary search halves the number of items left to check each time."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Bubble sort is the fastest sort for very long lists.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "A linear search starts in the middle of the list.",
+      "Binary search always checks every item."
+     ],
+     "a": 1,
+     "e": "Bubble sort can stop early if a pass makes no swaps."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Binary search always checks every item.",
+      "Searching and sorting mean the same thing.",
+      "A binary search only works on a sorted list.",
+      "A linear search starts in the middle of the list."
+     ],
+     "a": 2,
+     "e": "A binary search only works on a sorted list."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Merge sort never needs any extra memory.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "Insertion sort compares only the first two items.",
+      "Merge sort is usually faster than bubble sort on long lists."
+     ],
+     "a": 3,
+     "e": "Merge sort is usually faster than bubble sort on long lists."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Binary search halves the number of items left to check each time.",
+      "Merge sort never needs any extra memory.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 2,
+     "e": "That statement is false. Merge sort needs extra memory to hold the merged lists."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Insertion sort builds up a sorted section one item at a time.",
+      "Merge sort splits the list into single items and then merges them.",
+      "Binary search always checks every item.",
+      "After the first pass of a bubble sort, the largest item is at the end."
+     ],
+     "a": 2,
+     "e": "That statement is false. It discards half of the remaining items each time."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Merge sort splits the list into single items and then merges them.",
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "A linear search works on a sorted or an unsorted list.",
+      "Merge sort never needs any extra memory."
+     ],
+     "a": 3,
+     "e": "That statement is false. Merge sort needs extra memory to hold the merged lists."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Merge sort splits the list into single items and then merges them.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "Insertion sort builds up a sorted section one item at a time.",
+      "After the first pass of a bubble sort, the largest item is at the end."
+     ],
+     "a": 1,
+     "e": "That statement is false. Bubble sort is slow on long lists; merge sort is faster."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Merge sort splits the list into single items and then merges them.",
+      "Searching and sorting mean the same thing.",
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Insertion sort builds up a sorted section one item at a time."
+     ],
+     "a": 1,
+     "e": "That statement is false. Searching finds an item; sorting puts items in order."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Bubble sort is the fastest sort for very long lists.",
+      "Searching and sorting mean the same thing.",
+      "A linear search starts in the middle of the list.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 3,
+     "e": "Merge sort splits the list into single items and then merges them."
+    }
+   ]
+  },
+  {
+   "title": "Compare the searches",
+   "items": [
+    {
+     "q": "A linear search looks for <b>51</b> in [27, 11, 14, 22, 44, 12, 40, 9, 1]. How many items are checked?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "10"
+     ],
+     "a": 1,
+     "e": "51 is not in the list, so every one of the 9 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>1</b> in [58, 9, 36, 50, 30, 1]. How many items are checked?",
+     "c": [
+      "6",
+      "5",
+      "3",
+      "7"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 1 in position 6."
+    },
+    {
+     "q": "A linear search looks for <b>3</b> in [18, 45, 1, 38, 11, 32, 3]. How many items are checked?",
+     "c": [
+      "8",
+      "6",
+      "3",
+      "7"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 3 in position 7."
+    },
+    {
+     "q": "A linear search looks for <b>7</b> in [46, 38, 7, 35, 41, 28, 3, 4, 8]. How many items are checked?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 7 in position 3."
+    },
+    {
+     "q": "A binary search looks for <b>84</b> in [25, 44, 50, 64, 79, 84, 93]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "79",
+      "93",
+      "25",
+      "64"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 64."
+    },
+    {
+     "q": "A binary search looks for <b>78</b> in [9, 16, 25, 38, 51, 61, 65, 69, 78, 84]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "9",
+      "61",
+      "51",
+      "84"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 51."
+    },
+    {
+     "q": "A linear search looks for <b>56</b> in [10, 16, 51, 56, 15, 31, 22, 12]. How many items are checked?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 56 in position 4."
+    },
+    {
+     "q": "A binary search looks for <b>61</b> in [7, 8, 15, 16, 32, 47, 57, 61, 63, 76, 85]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The items compared are 47, 63, 57, 61."
+    },
+    {
+     "q": "A binary search looks for <b>5</b> in [2, 5, 18, 23, 32, 57, 66]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "32",
+      "2",
+      "66",
+      "23"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 23."
+    },
+    {
+     "q": "A linear search looks for <b>50</b> in [44, 26, 50, 33, 24, 13, 35, 48]. How many items are checked?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 50 in position 3."
+    },
+    {
+     "q": "A binary search looks for <b>98</b> in [12, 15, 22, 45, 65, 70, 72, 73, 89, 98]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "10"
+     ],
+     "a": 1,
+     "e": "The items compared are 65, 73, 89, 98."
+    },
+    {
+     "q": "A binary search looks for <b>90</b> in [5, 19, 27, 41, 58, 61, 70, 84, 90, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "4",
+      "9",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "The items compared are 58, 84, 90."
+    },
+    {
+     "q": "A binary search looks for <b>28</b> in [28, 38, 40, 42, 58, 60, 65, 76, 84, 87, 95]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 1,
+     "e": "The items compared are 60, 40, 28."
+    },
+    {
+     "q": "A linear search looks for <b>17</b> in [53, 25, 13, 8, 17, 45, 24, 30, 54]. How many items are checked?",
+     "c": [
+      "1",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 17 in position 5."
+    },
+    {
+     "q": "A binary search looks for <b>59</b> in [11, 18, 21, 22, 33, 40, 56, 59, 67, 75, 93]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "40",
+      "93",
+      "11",
+      "56"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 40."
+    },
+    {
+     "q": "A binary search looks for <b>38</b> in [3, 13, 18, 31, 38, 61, 69, 74, 77, 82, 87]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The items compared are 61, 18, 31, 38."
+    },
+    {
+     "q": "A linear search looks for <b>36</b> in [1, 14, 26, 36, 8, 55, 22]. How many items are checked?",
+     "c": [
+      "5",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 36 in position 4."
+    },
+    {
+     "q": "A binary search looks for <b>94</b> in [1, 27, 32, 52, 57, 82, 91, 93, 94, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "9",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "The items compared are 57, 93, 94."
+    },
+    {
+     "q": "A linear search looks for <b>36</b> in [36, 55, 42, 48, 37, 32, 21, 31, 20]. How many items are checked?",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "4"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 36 in position 1."
+    },
+    {
+     "q": "A linear search looks for <b>45</b> in [51, 4, 10, 32, 37, 3, 14]. How many items are checked?",
+     "c": [
+      "6",
+      "3",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "45 is not in the list, so every one of the 7 items is checked."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which statement about algorithms is false?",
+     "c": [
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Merge sort splits the list into single items and then merges them.",
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "Merge sort never needs any extra memory."
+     ],
+     "a": 3,
+     "e": "That statement is false. Merge sort needs extra memory to hold the merged lists."
+    },
+    {
+     "q": "A binary search looks for <b>68</b> in [8, 9, 11, 58, 68, 77, 85, 90, 92, 96, 97]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "8",
+      "77",
+      "85",
+      "97"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 77."
+    },
+    {
+     "q": "A linear search looks for <b>12</b> in [39, 17, 2, 6, 29, 9, 34, 55, 32]. How many items are checked?",
+     "c": [
+      "10",
+      "8",
+      "4",
+      "9"
+     ],
+     "a": 3,
+     "e": "12 is not in the list, so every one of the 9 items is checked."
+    },
+    {
+     "q": "A binary search looks for <b>69</b> in [16, 19, 20, 36, 43, 45, 55, 69, 94, 96, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "The items compared are 45, 94, 55, 69."
+    },
+    {
+     "q": "A binary search looks for <b>27</b> in [11, 27, 31, 36, 38, 41, 47, 51, 52, 55, 98]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The items compared are 41, 31, 11, 27."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "A linear search works on a sorted or an unsorted list.",
+      "Searching and sorting mean the same thing.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "After the first pass of a bubble sort, the largest item is at the end."
+     ],
+     "a": 1,
+     "e": "That statement is false. Searching finds an item; sorting puts items in order."
+    },
+    {
+     "q": "A binary search looks for <b>84</b> in [5, 21, 22, 29, 30, 52, 67, 84]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "The items compared are 29, 52, 67, 84."
+    },
+    {
+     "q": "A linear search looks for <b>47</b> in [13, 6, 2, 21, 32, 47, 30]. How many items are checked?",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 47 in position 6."
+    },
+    {
+     "q": "A linear search looks for <b>22</b> in [3, 35, 56, 8, 22, 53]. How many items are checked?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 22 in position 5."
+    },
+    {
+     "q": "A linear search looks for <b>55</b> in [4, 35, 6, 20, 55, 11, 57]. How many items are checked?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "It checks each item from the start until it finds 55 in position 5."
+    },
+    {
+     "q": "A binary search looks for <b>87</b> in [9, 10, 15, 18, 50, 62, 86, 87]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "The items compared are 18, 62, 86, 87."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "Insertion sort compares only the first two items.",
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 1,
+     "e": "That statement is false. Each new item is compared with the sorted items before it."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Binary search always checks every item.",
+      "Insertion sort compares only the first two items.",
+      "Searching and sorting mean the same thing.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 3,
+     "e": "Merge sort splits the list into single items and then merges them."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "A binary search only works on a sorted list.",
+      "Merge sort splits the list into single items and then merges them.",
+      "A linear search starts in the middle of the list.",
+      "A linear search works on a sorted or an unsorted list."
+     ],
+     "a": 2,
+     "e": "That statement is false. It starts at the first item and checks each in turn."
+    },
+    {
+     "q": "A linear search looks for <b>28</b> in [48, 32, 22, 47, 56, 58, 28, 54]. How many items are checked?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 28 in position 7."
+    },
+    {
+     "q": "Which statement about algorithms is false?",
+     "c": [
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "A binary search works on an unsorted list.",
+      "Insertion sort builds up a sorted section one item at a time."
+     ],
+     "a": 2,
+     "e": "That statement is false. The list must be sorted first."
+    },
+    {
+     "q": "A binary search looks for <b>47</b> in [5, 6, 7, 8, 37, 47, 51, 63, 90, 98]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "The items compared are 37, 63, 47."
+    },
+    {
+     "q": "A binary search looks for <b>27</b> in [3, 19, 20, 27, 50, 51, 72, 81, 83, 96, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "51",
+      "98",
+      "72",
+      "3"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 51."
+    },
+    {
+     "q": "A binary search looks for <b>37</b> in [17, 19, 36, 37, 38, 40, 43, 56, 64, 94]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "17",
+      "40",
+      "94",
+      "38"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 9, so the middle index is 4 and the item is 38."
+    },
+    {
+     "q": "A linear search looks for <b>53</b> in [51, 16, 53, 25, 31, 33, 39]. How many items are checked?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 53 in position 3."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "grade-7"
+}

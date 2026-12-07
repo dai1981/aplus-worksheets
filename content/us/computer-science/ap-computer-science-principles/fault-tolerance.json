@@ -1,0 +1,1157 @@
+{
+ "slug": "fault-tolerance",
+ "title": "Fault tolerance",
+ "seo_title": "AP CSP: Fault tolerance Practice Questions",
+ "short_title": "Fault tolerance",
+ "domain": "Computer Systems and Networks",
+ "standard_code": "AP CSP 4.2 (CSN-1.E)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Fault tolerance: redundancy in routing, how the internet keeps working when parts fail, and finding how many connections must fail to disconnect devices. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on fault tolerance: redundant paths, how many connections must fail before devices are cut off, and why the internet keeps working. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "More paths, more fault tolerance",
+ "key_sub": "Count the paths between two devices. The fewer connections whose failure cuts them off, the less fault-tolerant the network.",
+ "body_html": "<h2>How to think about it</h2><p>A system is <b>fault-tolerant</b> if it keeps working when some parts fail. The internet achieves this with <b>redundancy</b>: there is usually more than one path between devices, so packets are routed around a broken connection. To find how fault-tolerant a network is, look for the fewest connections that, if they all failed, would leave no path between two devices.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>A and B are joined by two separate paths. How many connections must fail to cut them off?</p><p class='sn-ex-s'>Breaking one path leaves the other.</p><p class='sn-ex-s'>One connection on each path must fail.</p><p class='sn-ex-a'>Answer: 2</p></div><h2>Common mistakes</h2><ul><li>Counting all the connections instead of the fewest that cut every path.</li><li>Thinking redundancy makes a network less reliable.</li></ul>",
+ "faq": [
+  {
+   "q": "Why is redundancy worth the cost?",
+   "a": "It keeps the system working when parts fail, which matters for things like hospitals, banks and emergency services."
+  },
+  {
+   "q": "What is a single point of failure?",
+   "a": "One part that, if it fails, stops the whole system working."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Cut the connections",
+   "items": [
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to A?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "List every route from B to A that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to F?",
+     "c": [
+      "5",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 1,
+     "e": "List every route from D to F that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to C?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "List every route from F to C that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to E?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "List every route from A to E that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to F?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "List every route from B to F that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to F?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "List every route from B to F that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to D?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "List every route from A to D that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to E?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "List every route from C to E that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to A?",
+     "c": [
+      "9",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "List every route from F to A that never visits a device twice: there are 7. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to F?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "List every route from A to F that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to F?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "List every route from E to F that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to C?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "List every route from B to C that never visits a device twice: there are 5. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to D?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "9"
+     ],
+     "a": 2,
+     "e": "List every route from E to D that never visits a device twice: there are 7. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to F?",
+     "c": [
+      "7",
+      "10",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "List every route from D to F that never visits a device twice: there are 8. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to E?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "List every route from A to E that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to D?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "List every route from E to D that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to D?",
+     "c": [
+      "8",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "List every route from F to D that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to E?",
+     "c": [
+      "9",
+      "11",
+      "8",
+      "10"
+     ],
+     "a": 0,
+     "e": "List every route from B to E that never visits a device twice: there are 9. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to D?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "List every route from C to D that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>Each line is a connection between two devices. What is the smallest number of connections that must fail before device C can no longer send data to device D?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Find the fewest connections whose removal leaves no path from C to D. Here 2 are enough; with fewer, another path is always left. Extra paths make a network fault-tolerant."
+    }
+   ]
+  },
+  {
+   "title": "Count the paths",
+   "items": [
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to B?",
+     "c": [
+      "5",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 3,
+     "e": "List every route from D to B that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to B?",
+     "c": [
+      "10",
+      "9",
+      "11",
+      "8"
+     ],
+     "a": 1,
+     "e": "List every route from D to B that never visits a device twice: there are 9. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to F?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "List every route from C to F that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to B?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "List every route from A to B that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to D?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "List every route from F to D that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to A?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "List every route from E to A that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to B?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "List every route from A to B that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to E?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "List every route from F to E that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to D?",
+     "c": [
+      "8",
+      "10",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "List every route from E to D that never visits a device twice: there are 8. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to B?",
+     "c": [
+      "8",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "List every route from E to B that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to D?",
+     "c": [
+      "4",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "List every route from E to D that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to A?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "List every route from C to A that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to A?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "List every route from B to A that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to D?",
+     "c": [
+      "8",
+      "10",
+      "9",
+      "11"
+     ],
+     "a": 2,
+     "e": "List every route from A to D that never visits a device twice: there are 9. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to C?",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "List every route from B to C that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to E?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "List every route from B to E that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to B?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "List every route from E to B that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to B?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "List every route from C to B that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to B?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "List every route from E to B that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to A?",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "List every route from E to A that never visits a device twice: there are 3. More paths mean more redundancy."
+    }
+   ]
+  },
+  {
+   "title": "Key words",
+   "items": [
+    {
+     "q": "What is sequential computing?",
+     "c": [
+      "operations are carried out in order, one at a time",
+      "the ability of a system to grow to meet new demands",
+      "a sequence of directly connected devices from the sender to the receiver",
+      "finding a path from the sender to the receiver"
+     ],
+     "a": 0,
+     "e": "Sequential computing: operations are carried out in order, one at a time."
+    },
+    {
+     "q": "Which term is described here: operations are carried out in order, one at a time?",
+     "c": [
+      "routing",
+      "a path",
+      "sequential computing",
+      "scalability"
+     ],
+     "a": 2,
+     "e": "Sequential computing: operations are carried out in order, one at a time."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "redundancy – including extra components so that a system keeps working if one fails",
+      "sequential computing – operations are carried out in order, one at a time",
+      "a path – a sequence of directly connected devices from the sender to the receiver",
+      "routing – the ability of a system to grow to meet new demands"
+     ],
+     "a": 3,
+     "e": "Routing: finding a path from the sender to the receiver."
+    },
+    {
+     "q": "Which sentence about fault tolerance is NOT correct?",
+     "c": [
+      "Adding redundant connections makes a network less reliable.",
+      "If a router fails, packets can often be sent along another path.",
+      "A network with redundant paths can still deliver data when one router fails.",
+      "Fault tolerance usually needs extra hardware."
+     ],
+     "a": 0,
+     "e": "That statement is false. Extra paths let data get through when one fails."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "sequential computing – operations are carried out in order, one at a time",
+      "scalability – including extra components so that a system keeps working if one fails",
+      "a path – a sequence of directly connected devices from the sender to the receiver",
+      "fault tolerance – a system's ability to keep working when some of its parts fail"
+     ],
+     "a": 1,
+     "e": "Scalability: the ability of a system to grow to meet new demands."
+    },
+    {
+     "q": "Which term is described here: the ability of a system to grow to meet new demands?",
+     "c": [
+      "fault tolerance",
+      "redundancy",
+      "scalability",
+      "sequential computing"
+     ],
+     "a": 2,
+     "e": "Scalability: the ability of a system to grow to meet new demands."
+    },
+    {
+     "q": "Which statement about fault tolerance is true?",
+     "c": [
+      "Redundancy is free.",
+      "Packets that cannot use one path are always lost.",
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "Cloud services copy data to several places so it is not lost."
+     ],
+     "a": 3,
+     "e": "Cloud services copy data to several places so it is not lost."
+    },
+    {
+     "q": "Which term is described here: including extra components so that a system keeps working if one fails?",
+     "c": [
+      "scalability",
+      "sequential computing",
+      "redundancy",
+      "a path"
+     ],
+     "a": 2,
+     "e": "Redundancy: including extra components so that a system keeps working if one fails."
+    },
+    {
+     "q": "Which sentence about fault tolerance is correct?",
+     "c": [
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Adding redundant connections makes a network less reliable.",
+      "If a router fails, packets can often be sent along another path."
+     ],
+     "a": 3,
+     "e": "If a router fails, packets can often be sent along another path."
+    },
+    {
+     "q": "Which sentence about fault tolerance is NOT correct?",
+     "c": [
+      "If any one connection on the internet fails, the whole internet stops.",
+      "A network with redundant paths can still deliver data when one router fails.",
+      "Having more than one path between devices makes a network more fault-tolerant.",
+      "Redundancy costs more but makes a system more reliable."
+     ],
+     "a": 0,
+     "e": "That statement is false. Data is routed around the failure."
+    },
+    {
+     "q": "Which term is described here: a sequence of directly connected devices from the sender to the receiver?",
+     "c": [
+      "redundancy",
+      "a path",
+      "sequential computing",
+      "a single point of failure"
+     ],
+     "a": 1,
+     "e": "A path: a sequence of directly connected devices from the sender to the receiver."
+    },
+    {
+     "q": "Which statement about fault tolerance is true?",
+     "c": [
+      "Adding redundant connections makes a network less reliable.",
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "A network with redundant paths can still deliver data when one router fails.",
+      "Packets that cannot use one path are always lost."
+     ],
+     "a": 2,
+     "e": "A network with redundant paths can still deliver data when one router fails."
+    },
+    {
+     "q": "Which statement about fault tolerance is true?",
+     "c": [
+      "If a router fails, packets can often be sent along another path.",
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Adding redundant connections makes a network less reliable."
+     ],
+     "a": 0,
+     "e": "If a router fails, packets can often be sent along another path."
+    },
+    {
+     "q": "Which sentence about fault tolerance is NOT correct?",
+     "c": [
+      "If a router fails, packets can often be sent along another path.",
+      "The internet was designed so it keeps working when some connections fail.",
+      "A network with redundant paths can still deliver data when one router fails.",
+      "A network with one path between every pair of devices is fault-tolerant."
+     ],
+     "a": 3,
+     "e": "That statement is false. Any failed connection on that path cuts the devices off."
+    },
+    {
+     "q": "Which term is described here: a part whose failure stops the whole system working?",
+     "c": [
+      "a single point of failure",
+      "routing",
+      "fault tolerance",
+      "sequential computing"
+     ],
+     "a": 0,
+     "e": "A single point of failure: a part whose failure stops the whole system working."
+    },
+    {
+     "q": "Which sentence about fault tolerance is correct?",
+     "c": [
+      "Packets that cannot use one path are always lost.",
+      "The internet was designed so it keeps working when some connections fail.",
+      "Fault tolerance means that no part of a system ever fails.",
+      "If any one connection on the internet fails, the whole internet stops."
+     ],
+     "a": 1,
+     "e": "The internet was designed so it keeps working when some connections fail."
+    },
+    {
+     "q": "Which statement about fault tolerance is false?",
+     "c": [
+      "Fault tolerance usually needs extra hardware.",
+      "Data can be sent along a longer path if the shortest one is broken.",
+      "Redundancy is free.",
+      "A network with redundant paths can still deliver data when one router fails."
+     ],
+     "a": 2,
+     "e": "That statement is false. Extra paths and devices cost money."
+    },
+    {
+     "q": "Which statement about fault tolerance is false?",
+     "c": [
+      "Redundancy costs more but makes a system more reliable.",
+      "Fault tolerance means that no part of a system ever fails.",
+      "Data can be sent along a longer path if the shortest one is broken.",
+      "A network with redundant paths can still deliver data when one router fails."
+     ],
+     "a": 1,
+     "e": "That statement is false. Parts do fail; the system keeps working anyway."
+    },
+    {
+     "q": "What is scalability?",
+     "c": [
+      "operations are carried out in order, one at a time",
+      "the ability of a system to grow to meet new demands",
+      "finding a path from the sender to the receiver",
+      "a system's ability to keep working when some of its parts fail"
+     ],
+     "a": 1,
+     "e": "Scalability: the ability of a system to grow to meet new demands."
+    },
+    {
+     "q": "Which sentence about fault tolerance is correct?",
+     "c": [
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Packets that cannot use one path are always lost.",
+      "Adding redundant connections makes a network less reliable.",
+      "Fault tolerance usually needs extra hardware."
+     ],
+     "a": 3,
+     "e": "Fault tolerance usually needs extra hardware."
+    }
+   ]
+  },
+  {
+   "title": "Networks",
+   "items": [
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to A?",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "List every route from D to A that never visits a device twice: there are 4. More paths mean more redundancy."
+    },
+    {
+     "q": "Which sentence about routing is NOT correct?",
+     "c": [
+      "The World Wide Web runs on the internet but is not the same thing as the internet.",
+      "All packets in a message must take the same path.",
+      "TCP asks for missing packets to be sent again.",
+      "A router forwards packets toward their destination."
+     ],
+     "a": 1,
+     "e": "That statement is false. Packets can take different paths."
+    },
+    {
+     "q": "Which sentence about routing is NOT correct?",
+     "c": [
+      "The internet uses open protocols, so any device can connect if it follows them.",
+      "IP addresses are used to send packets to the right device.",
+      "Packets can arrive at the destination in a different order from the one they were sent in.",
+      "UDP checks that every packet arrives."
+     ],
+     "a": 3,
+     "e": "That statement is false. That is TCP; UDP is faster but does not check."
+    },
+    {
+     "q": "Which statement about routing is true?",
+     "c": [
+      "The internet uses open protocols, so any device can connect if it follows them.",
+      "UDP checks that every packet arrives.",
+      "All packets in a message must take the same path.",
+      "The internet and the World Wide Web are the same thing."
+     ],
+     "a": 0,
+     "e": "The internet uses open protocols, so any device can connect if it follows them."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to F?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "List every route from A to F that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>Each line is a connection between two devices. What is the smallest number of connections that must fail before device E can no longer send data to device B?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Find the fewest connections whose removal leaves no path from E to B. Here 2 are enough; with fewer, another path is always left. Extra paths make a network fault-tolerant."
+    },
+    {
+     "q": "Which statement about routing is true?",
+     "c": [
+      "The internet is owned and controlled by one company.",
+      "Packets can arrive at the destination in a different order from the one they were sent in.",
+      "DNS sends web pages to your browser.",
+      "All packets in a message must take the same path."
+     ],
+     "a": 1,
+     "e": "Packets can arrive at the destination in a different order from the one they were sent in."
+    },
+    {
+     "q": "Which sentence about routing is correct?",
+     "c": [
+      "The internet is owned and controlled by one company.",
+      "DNS sends web pages to your browser.",
+      "The internet and the World Wide Web are the same thing.",
+      "Routing on the internet is dynamic: paths are not fixed in advance."
+     ],
+     "a": 3,
+     "e": "Routing on the internet is dynamic: paths are not fixed in advance."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to F?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "List every route from C to F that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "Which sentence about routing is correct?",
+     "c": [
+      "All packets in a message must take the same path.",
+      "The internet is owned and controlled by one company.",
+      "UDP checks that every packet arrives.",
+      "Bandwidth is measured in bits per second."
+     ],
+     "a": 3,
+     "e": "Bandwidth is measured in bits per second."
+    },
+    {
+     "q": "Which statement about routing is true?",
+     "c": [
+      "The internet and the World Wide Web are the same thing.",
+      "All packets in a message must take the same path.",
+      "Bandwidth is measured in bits per second.",
+      "DNS sends web pages to your browser."
+     ],
+     "a": 2,
+     "e": "Bandwidth is measured in bits per second."
+    },
+    {
+     "q": "Which sentence about routing is correct?",
+     "c": [
+      "DNS sends web pages to your browser.",
+      "A router forwards packets toward their destination.",
+      "All packets in a message must take the same path.",
+      "The internet and the World Wide Web are the same thing."
+     ],
+     "a": 1,
+     "e": "A router forwards packets toward their destination."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to F?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "List every route from E to F that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from D to A?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "List every route from D to A that never visits a device twice: there are 6. More paths mean more redundancy."
+    },
+    {
+     "q": "Which sentence about routing is correct?",
+     "c": [
+      "The internet uses open protocols, so any device can connect if it follows them.",
+      "All packets in a message must take the same path.",
+      "The internet is owned and controlled by one company.",
+      "DNS sends web pages to your browser."
+     ],
+     "a": 0,
+     "e": "The internet uses open protocols, so any device can connect if it follows them."
+    },
+    {
+     "q": "Which statement about routing is false?",
+     "c": [
+      "The internet and the World Wide Web are the same thing.",
+      "TCP asks for missing packets to be sent again.",
+      "The internet uses open protocols, so any device can connect if it follows them.",
+      "Bandwidth is measured in bits per second."
+     ],
+     "a": 0,
+     "e": "That statement is false. The web is one service that runs on the internet."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to F?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "List every route from B to F that never visits a device twice: there are 5. More paths mean more redundancy."
+    },
+    {
+     "q": "Which statement about routing is true?",
+     "c": [
+      "DNS sends web pages to your browser.",
+      "All packets in a message must take the same path.",
+      "A router forwards packets toward their destination.",
+      "UDP checks that every packet arrives."
+     ],
+     "a": 2,
+     "e": "A router forwards packets toward their destination."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to A?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "List every route from B to A that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from E to C?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "List every route from E to C that never visits a device twice: there are 5. More paths mean more redundancy."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about redundancy is correct?",
+     "c": [
+      "If a router fails, packets can often be sent along another path.",
+      "Redundancy is free.",
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "Packets that cannot use one path are always lost."
+     ],
+     "a": 0,
+     "e": "If a router fails, packets can often be sent along another path."
+    },
+    {
+     "q": "Which statement about redundancy is false?",
+     "c": [
+      "Redundancy is free.",
+      "Fault tolerance usually needs extra hardware.",
+      "If a router fails, packets can often be sent along another path.",
+      "Having more than one path between devices makes a network more fault-tolerant."
+     ],
+     "a": 0,
+     "e": "That statement is false. Extra paths and devices cost money."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from F to C?",
+     "c": [
+      "7",
+      "8",
+      "10",
+      "9"
+     ],
+     "a": 1,
+     "e": "List every route from F to C that never visits a device twice: there are 8. More paths mean more redundancy."
+    },
+    {
+     "q": "Which sentence about redundancy is correct?",
+     "c": [
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "Packets that cannot use one path are always lost.",
+      "Having more than one path between devices makes a network more fault-tolerant.",
+      "Fault tolerance means that no part of a system ever fails."
+     ],
+     "a": 2,
+     "e": "Having more than one path between devices makes a network more fault-tolerant."
+    },
+    {
+     "q": "Which sentence about redundancy is correct?",
+     "c": [
+      "A network with redundant paths can still deliver data when one router fails.",
+      "Adding redundant connections makes a network less reliable.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "A network with one path between every pair of devices is fault-tolerant."
+     ],
+     "a": 0,
+     "e": "A network with redundant paths can still deliver data when one router fails."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to B?",
+     "c": [
+      "4",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 3,
+     "e": "List every route from C to B that never visits a device twice: there are 5. More paths mean more redundancy."
+    },
+    {
+     "q": "Which sentence about redundancy is NOT correct?",
+     "c": [
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Having more than one path between devices makes a network more fault-tolerant.",
+      "Fault tolerance usually needs extra hardware.",
+      "The internet was designed so it keeps working when some connections fail."
+     ],
+     "a": 0,
+     "e": "That statement is false. Data is routed around the failure."
+    },
+    {
+     "q": "Which statement about redundancy is false?",
+     "c": [
+      "A network with redundant paths can still deliver data when one router fails.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "If a router fails, packets can often be sent along another path.",
+      "The internet was designed so it keeps working when some connections fail."
+     ],
+     "a": 1,
+     "e": "That statement is false. Data is routed around the failure."
+    },
+    {
+     "q": "Which sentence about redundancy is correct?",
+     "c": [
+      "Adding redundant connections makes a network less reliable.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Redundancy is free.",
+      "The internet was designed so it keeps working when some connections fail."
+     ],
+     "a": 3,
+     "e": "The internet was designed so it keeps working when some connections fail."
+    },
+    {
+     "q": "Which sentence about redundancy is NOT correct?",
+     "c": [
+      "Redundancy costs more but makes a system more reliable.",
+      "Cloud services copy data to several places so it is not lost.",
+      "Fault tolerance usually needs extra hardware.",
+      "Fault tolerance means that no part of a system ever fails."
+     ],
+     "a": 3,
+     "e": "That statement is false. Parts do fail; the system keeps working anyway."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to F?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "List every route from A to F that never visits a device twice: there are 5. More paths mean more redundancy."
+    },
+    {
+     "q": "Which statement about redundancy is true?",
+     "c": [
+      "Redundancy is free.",
+      "A network with redundant paths can still deliver data when one router fails.",
+      "A network with one path between every pair of devices is fault-tolerant.",
+      "Packets that cannot use one path are always lost."
+     ],
+     "a": 1,
+     "e": "A network with redundant paths can still deliver data when one router fails."
+    },
+    {
+     "q": "Which statement about redundancy is true?",
+     "c": [
+      "Adding redundant connections makes a network less reliable.",
+      "Packets that cannot use one path are always lost.",
+      "Redundancy is free.",
+      "Cloud services copy data to several places so it is not lost."
+     ],
+     "a": 3,
+     "e": "Cloud services copy data to several places so it is not lost."
+    },
+    {
+     "q": "Which statement about redundancy is true?",
+     "c": [
+      "Adding redundant connections makes a network less reliable.",
+      "Redundancy is free.",
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Data can be sent along a longer path if the shortest one is broken."
+     ],
+     "a": 3,
+     "e": "Data can be sent along a longer path if the shortest one is broken."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from A to E?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "List every route from A to E that never visits a device twice: there are 2. More paths mean more redundancy."
+    },
+    {
+     "q": "Which statement about redundancy is true?",
+     "c": [
+      "Having more than one path between devices makes a network more fault-tolerant.",
+      "Fault tolerance means that no part of a system ever fails.",
+      "Adding redundant connections makes a network less reliable.",
+      "Redundancy is free."
+     ],
+     "a": 0,
+     "e": "Having more than one path between devices makes a network more fault-tolerant."
+    },
+    {
+     "q": "Which sentence about redundancy is correct?",
+     "c": [
+      "If any one connection on the internet fails, the whole internet stops.",
+      "Redundancy costs more but makes a system more reliable.",
+      "Packets that cannot use one path are always lost.",
+      "Adding redundant connections makes a network less reliable."
+     ],
+     "a": 1,
+     "e": "Redundancy costs more but makes a system more reliable."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from B to E?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "List every route from B to E that never visits a device twice: there are 3. More paths mean more redundancy."
+    },
+    {
+     "q": "Which statement about redundancy is false?",
+     "c": [
+      "The internet was designed so it keeps working when some connections fail.",
+      "If a router fails, packets can often be sent along another path.",
+      "Fault tolerance means that no part of a system ever fails.",
+      "Having more than one path between devices makes a network more fault-tolerant."
+     ],
+     "a": 2,
+     "e": "That statement is false. Parts do fail; the system keeps working anyway."
+    },
+    {
+     "q": "<div class='qfig'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 250' width='310' height='250' role='img' aria-label='network of devices A to F'><g font-family='Arial, Helvetica, sans-serif'><line x1='90.0' y1='50.0' x2='210.0' y2='50.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='50.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='50.0' x2='270.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='270.0' y1='130.0' x2='210.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='210.0' y1='210.0' x2='90.0' y2='210.0' stroke='#2b2b2b' stroke-width='2.5'/><line x1='90.0' y1='210.0' x2='30.0' y2='130.0' stroke='#2b2b2b' stroke-width='2.5'/><circle cx='90' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>A</text><circle cx='210' cy='50' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='56.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>B</text><circle cx='270' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='270.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>C</text><circle cx='210' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='210.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>D</text><circle cx='90' cy='210' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='90.0' y='216.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>E</text><circle cx='30' cy='130' r='17' fill='#cfe6d6' stroke='#006633' stroke-width='2'/><text x='30.0' y='136.0' font-size='17' font-weight='700' fill='#006633' text-anchor='middle'>F</text></g></svg></div>How many different paths without repeated devices are there from C to E?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "List every route from C to E that never visits a device twice: there are 2. More paths mean more redundancy."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 15,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

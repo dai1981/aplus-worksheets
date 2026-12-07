@@ -2855,7 +2855,12 @@ TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単�
 生成：`python3 tools/uk_cs.py year-N [slug|番号]`（seed は 160000 + 1000 × 学年 + sort、単元は uk_cs_ks1・ks2・ks3・gcse・alevel の UNITS(grade)）。学年を足したら `python3 tools/cs_catalog.py` → build_app_ids.py → check.py。
 standard_code は「GCSE 1.2 Memory and storage」「A level 1.4 Boolean algebra」形式、standard_url は GOV.UK の computing programmes of study・GCSE subject content・GCE AS and A level subject content。トピックは topics.php の topic_defs_computing()。
 セットの配分は問題関数ごとの問題数（重複なし）を数えてから書く（scratchpad の gpool.py：`python3 gpool.py uk_cs_gcse year-10`）。TF は 1 つの topic で（真＋偽）× 2 問まで、足りないときは topic を変えて 2 つに分ける
-UK / Computing は Year 1〜13（KS1・KS2・KS3・GCSE・A level、111 単元）まで完了。次は US（K–8 は CSTA、高校は Intro・AP CSP・AP CSA）
+UK / Computing は Year 1〜13（KS1・KS2・KS3・GCSE・A level、111 単元）まで完了。
+
+US / Computer Science（CSTA K–12 Computer Science Standards 2017、AP CSP・AP CSA の Course and Exam Description）— grade は kindergarten・grade-1〜grade-8・intro-to-computer-science（sort 9）・ap-computer-science-principles（10）・ap-computer-science-a（11）。
+`python3 tools/us_cs.py 学年 [slug|番号]`（seed は 170000 + 1000 × GRADES の順番 + sort）。K–8 は同じ年齢の UK の単元（US Grade N = UK Year N + 1）を us_cs.K8 の表で CSTA コード・分野（AP／DA／CS／NI／IC）付きで使い、cs_common.us_text のあと us_cs.FIX で米国式に（ad・cell phone・curb・store・decimal・NCMEC など）。法律の単元は us_cs.us_law_unit（CFAA・COPPA・FERPA・copyright・fair use）。
+Intro は `tools/us_cs_hs.py`（GCSE の単元を uk_cs_gcse._y10("py")・_y11("py") で Python にし、OVR で文を Python 向けに）。AP CSP は `tools/us_cs_csp.py`＋`tools/cs_csp.py`（参照シートの疑似コード、リストは 1 から、ロボット・RANDOM・fault tolerance・speedup）、AP CSA は `tools/us_cs_csa.py`＋`tools/cs_csa.py`（Java、2025 CED の 4 単元：継承なし、テキストファイルあり）。コードの字下げはノーブレークスペース（NB = "\u00a0"）
+US / Computer Science は Kindergarten〜AP CSA（124 単元）まで完了。次は他の国の情報
 
 ## 英語（外国語としての英語、subject `english`）
 

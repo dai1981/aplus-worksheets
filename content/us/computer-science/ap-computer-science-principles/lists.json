@@ -1,0 +1,1157 @@
+{
+ "slug": "lists",
+ "title": "Lists",
+ "seo_title": "AP CSP: Lists Practice Questions",
+ "short_title": "Lists",
+ "domain": "Algorithms and Programming",
+ "standard_code": "AP CSP 3.10 (AAP-1.C, AAP-1.D, AAP-2.N, AAP-2.O)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Lists: creating lists, accessing elements by index (starting at 1), APPEND, INSERT, REMOVE, LENGTH, and traversing lists with FOR EACH; common list algorithms such as finding a total, minimum or maximum. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on lists: lists counted from 1, APPEND, INSERT, REMOVE and LENGTH, and traversing a list with FOR EACH. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "AP lists start at index 1",
+ "key_sub": "aList[1] is the first element. INSERT shifts elements right; REMOVE shifts them left.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>list</b> is an ordered sequence of elements. In AP pseudocode the first element is <b>aList[1]</b>. <b>APPEND(aList, v)</b> adds v to the end, <b>INSERT(aList, i, v)</b> puts v at index i and shifts later elements right, <b>REMOVE(aList, i)</b> deletes element i and shifts the rest left, and <b>LENGTH(aList)</b> is the number of elements. <b>FOR EACH item IN aList</b> visits every element in order. Using an index outside 1 to LENGTH(aList) is an error.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>aList ← [5, 8, 2]. INSERT(aList, 2, 9). What is aList?</p><p class='sn-ex-s'>9 goes in at index 2.</p><p class='sn-ex-s'>8 and 2 move one place right.</p><p class='sn-ex-a'>Answer: [5, 9, 8, 2]</p></div><h2>Common mistakes</h2><ul><li>Counting list positions from 0 as Python does: AP pseudocode starts at 1.</li><li>Forgetting that INSERT and REMOVE shift the other elements.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use a list instead of separate variables?",
+   "a": "A list can hold any number of values under one name, and a loop can process them all. This is data abstraction."
+  },
+  {
+   "q": "What is a traversal?",
+   "a": "Visiting the elements of a list one by one, often with FOR EACH."
+  }
+ ],
+ "sets": [
+  {
+   "title": "List operations",
+   "items": [
+    {
+     "q": "<span class='code'>data ← [1, 8, 16]<br>data[2] ← 1<br>APPEND(data, 9)<br>APPEND(data, 21)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[1, 1, 16, 9, 21]",
+      "[1, 8, 1, 9, 21]",
+      "[1, 1, 16, 9]",
+      "[21, 9, 16, 1, 1]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [1, 1, 16, 9, 21]."
+    },
+    {
+     "q": "<span class='code'>data ← [14, 12, 17, 11]<br>REMOVE(data, 2)<br>data[2] ← 20<br>DISPLAY(data[2])</span>What is displayed?",
+     "c": [
+      "14",
+      "11",
+      "20",
+      "12"
+     ],
+     "a": 2,
+     "e": "The list ends as [14, 20, 11]. Counting from 1, element 2 is 20."
+    },
+    {
+     "q": "<span class='code'>nums ← [19, 14, 5, 16]<br>nums[1] ← 25<br>INSERT(nums, 1, 10)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[16, 5, 14, 25, 10]",
+      "[25, 14, 5, 16]",
+      "[19, 10, 25, 5, 16]",
+      "[10, 25, 14, 5, 16]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [10, 25, 14, 5, 16]."
+    },
+    {
+     "q": "<span class='code'>aList ← [17, 9, 7, 11, 6]<br>INSERT(aList, 4, 18)<br>aList[1] ← 15<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[15, 9, 7, 18, 11, 6]",
+      "[17, 9, 7, 18, 11, 6]",
+      "[6, 11, 18, 7, 9, 15]",
+      "[17, 15, 7, 11, 18, 6]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [15, 9, 7, 18, 11, 6]."
+    },
+    {
+     "q": "<span class='code'>aList ← [7, 2, 1, 6]<br>REMOVE(aList, 3)<br>INSERT(aList, 2, 30)<br>DISPLAY(aList[3])</span>What is displayed?",
+     "c": [
+      "30",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "The list ends as [7, 30, 2, 6]. Counting from 1, element 3 is 2."
+    },
+    {
+     "q": "<span class='code'>scores ← [16, 12, 9, 16]<br>REMOVE(scores, 3)<br>APPEND(scores, 5)<br>REMOVE(scores, 2)<br>DISPLAY(scores)</span>What is displayed?",
+     "c": [
+      "[5, 16, 16]",
+      "[16, 12, 5]",
+      "[16, 12, 16, 5]",
+      "[16, 16, 5]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [16, 16, 5]."
+    },
+    {
+     "q": "<span class='code'>scores ← [1, 9, 10, 5]<br>scores[2] ← 11<br>INSERT(scores, 2, 25)<br>DISPLAY(scores[2])</span>What is displayed?",
+     "c": [
+      "9",
+      "11",
+      "25",
+      "1"
+     ],
+     "a": 2,
+     "e": "The list ends as [1, 25, 11, 10, 5]. Counting from 1, element 2 is 25."
+    },
+    {
+     "q": "<span class='code'>nums ← [14, 1, 7]<br>REMOVE(nums, 2)<br>INSERT(nums, 2, 17)<br>INSERT(nums, 1, 23)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[14, 23, 1, 17]",
+      "[23, 14, 17, 7]",
+      "[14, 17, 7]",
+      "[7, 17, 14, 23]"
+     ],
+     "a": 1,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [23, 14, 17, 7]."
+    },
+    {
+     "q": "<span class='code'>nums ← [1, 11, 9]<br>nums[2] ← 17<br>INSERT(nums, 3, 8)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[1, 11, 17, 8]",
+      "[9, 8, 17, 1]",
+      "[1, 17, 9]",
+      "[1, 17, 8, 9]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [1, 17, 8, 9]."
+    },
+    {
+     "q": "<span class='code'>data ← [8, 20, 11, 19]<br>data[1] ← 7<br>APPEND(data, 4)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[8, 7, 11, 19, 4]",
+      "[4, 19, 11, 20, 7]",
+      "[7, 20, 11, 19]",
+      "[7, 20, 11, 19, 4]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [7, 20, 11, 19, 4]."
+    },
+    {
+     "q": "<span class='code'>data ← [1, 13, 13]<br>data[1] ← 24<br>REMOVE(data, 2)<br>APPEND(data, 18)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[1, 24, 18]",
+      "[24, 13, 18]",
+      "[24, 13]",
+      "[18, 13, 24]"
+     ],
+     "a": 1,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [24, 13, 18]."
+    },
+    {
+     "q": "<span class='code'>aList ← [5, 13, 3]<br>INSERT(aList, 2, 12)<br>APPEND(aList, 15)<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[5, 12, 13, 3, 15]",
+      "[15, 3, 13, 12, 5]",
+      "[5, 12, 13, 3]",
+      "[5, 13, 12, 3, 15]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [5, 12, 13, 3, 15]."
+    },
+    {
+     "q": "<span class='code'>aList ← [20, 8, 9]<br>INSERT(aList, 2, 27)<br>REMOVE(aList, 3)<br>DISPLAY(aList[2])</span>What is displayed?",
+     "c": [
+      "20",
+      "8",
+      "27",
+      "9"
+     ],
+     "a": 2,
+     "e": "The list ends as [20, 27, 9]. Counting from 1, element 2 is 27."
+    },
+    {
+     "q": "<span class='code'>nums ← [10, 11, 19, 4, 2]<br>INSERT(nums, 4, 1)<br>REMOVE(nums, 1)<br>INSERT(nums, 3, 26)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[11, 19, 1, 4, 2]",
+      "[10, 19, 4, 26, 1, 2]",
+      "[11, 19, 26, 1, 4, 2]",
+      "[2, 4, 1, 26, 19, 11]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [11, 19, 26, 1, 4, 2]."
+    },
+    {
+     "q": "<span class='code'>aList ← [12, 13, 5, 14, 12]<br>APPEND(aList, 1)<br>REMOVE(aList, 5)<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[12, 13, 5, 14, 12, 1]",
+      "[12, 13, 5, 14, 12]",
+      "[12, 13, 5, 14, 1]",
+      "[1, 14, 5, 13, 12]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [12, 13, 5, 14, 1]."
+    },
+    {
+     "q": "<span class='code'>scores ← [10, 18, 2, 4]<br>INSERT(scores, 1, 8)<br>INSERT(scores, 5, 22)<br>DISPLAY(LENGTH(scores))</span>What is displayed?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Count the elements after every step: the list ends as [8, 10, 18, 2, 22, 4], so LENGTH is 6."
+    },
+    {
+     "q": "<span class='code'>aList ← [20, 6, 12, 12]<br>REMOVE(aList, 2)<br>REMOVE(aList, 1)<br>aList[1] ← 15<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[12, 12]",
+      "[15, 12]",
+      "[12, 15]",
+      "[20, 15]"
+     ],
+     "a": 1,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [15, 12]."
+    },
+    {
+     "q": "<span class='code'>scores ← [14, 1, 18, 17]<br>INSERT(scores, 4, 4)<br>INSERT(scores, 5, 18)<br>DISPLAY(scores)</span>What is displayed?",
+     "c": [
+      "[14, 1, 18, 4, 18, 17]",
+      "[14, 1, 18, 4, 17]",
+      "[14, 1, 18, 17, 4, 18]",
+      "[17, 18, 4, 18, 1, 14]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [14, 1, 18, 4, 18, 17]."
+    },
+    {
+     "q": "<span class='code'>nums ← [20, 7, 2, 10, 15]<br>nums[2] ← 24<br>REMOVE(nums, 2)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[20, 7, 10, 15]",
+      "[20, 2, 10, 15]",
+      "[15, 10, 2, 20]",
+      "[20, 24, 2, 10, 15]"
+     ],
+     "a": 1,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [20, 2, 10, 15]."
+    },
+    {
+     "q": "<span class='code'>aList ← [6, 16, 14]<br>INSERT(aList, 3, 4)<br>aList[2] ← 22<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[6, 16, 22, 4]",
+      "[14, 4, 22, 6]",
+      "[6, 16, 4, 14]",
+      "[6, 22, 4, 14]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [6, 22, 4, 14]."
+    }
+   ]
+  },
+  {
+   "title": "Index from 1",
+   "items": [
+    {
+     "q": "<span class='code'>nums ← [6, 5, 19, 13]<br>DISPLAY(nums[2])</span>What is displayed when this code runs?",
+     "c": [
+      "19",
+      "1",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Lists in this pseudocode start at index 1, so nums[2] is 5."
+    },
+    {
+     "q": "<span class='code'>scores ← [30, 34, 18, 20]<br>m ← scores[1]<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "34",
+      "30",
+      "18",
+      "20"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 34."
+    },
+    {
+     "q": "<span class='code'>scores ← [6, 16, 38, 39, 20, 8]<br>m ← scores[1]<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "8",
+      "39",
+      "127"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>scores ← [4, 2, 27, 15, 32, 19]<br>c ← 0<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; 27)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 27: 32."
+    },
+    {
+     "q": "<span class='code'>scores ← [7, 31, 18, 23, 14, 26]<br>t ← 0<br>FOR EACH v IN scores<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "31",
+      "93",
+      "112",
+      "119"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 7 + 31 + 18 + 23 + 14 + 26 = 119."
+    },
+    {
+     "q": "<span class='code'>scores ← [30, 6, 35, 3, 9, 17]<br>DISPLAY(scores[5])</span>What is displayed when this code runs?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "17"
+     ],
+     "a": 0,
+     "e": "Lists in this pseudocode start at index 1, so scores[5] is 9."
+    },
+    {
+     "q": "<span class='code'>scores ← [31, 33, 6, 23, 9, 29]<br>t ← 0<br>FOR EACH v IN scores<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "100",
+      "102",
+      "131",
+      "33"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 31 + 33 + 6 + 23 + 9 + 29 = 131."
+    },
+    {
+     "q": "<span class='code'>data ← [23, 37, 9, 8, 33]<br>DISPLAY(data[4])</span>What is displayed when this code runs?",
+     "c": [
+      "9",
+      "33",
+      "8",
+      "3"
+     ],
+     "a": 2,
+     "e": "Lists in this pseudocode start at index 1, so data[4] is 8."
+    },
+    {
+     "q": "<span class='code'>scores ← [2, 39, 5, 35]<br>c ← 0<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; 35)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 35: 39."
+    },
+    {
+     "q": "<span class='code'>scores ← [7, 37, 17, 15]<br>m ← scores[1]<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "76",
+      "37",
+      "7",
+      "15"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>nums ← [23, 9, 18, 12, 5, 37]<br>m ← nums[1]<br>FOR EACH v IN nums<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "23",
+      "104",
+      "5",
+      "37"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>nums ← [27, 12, 9, 26, 2]<br>t ← 0<br>FOR EACH v IN nums<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "49",
+      "76",
+      "27",
+      "74"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 27 + 12 + 9 + 26 + 2 = 76."
+    },
+    {
+     "q": "<span class='code'>scores ← [14, 36, 39, 12, 31, 27]<br>t ← 0<br>FOR EACH v IN scores<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "39",
+      "145",
+      "132",
+      "159"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 14 + 36 + 39 + 12 + 31 + 27 = 159."
+    },
+    {
+     "q": "<span class='code'>data ← [37, 14, 4, 23]<br>t ← 0<br>FOR EACH v IN data<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "37",
+      "78",
+      "55",
+      "41"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 37 + 14 + 4 + 23 = 78."
+    },
+    {
+     "q": "<span class='code'>data ← [23, 13, 31, 28, 22, 27]<br>c ← 0<br>FOR EACH v IN data<br>{<br>    IF (v &gt; 22)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 22: 23, 31, 28, 27."
+    },
+    {
+     "q": "<span class='code'>nums ← [37, 24, 35, 17, 26]<br>DISPLAY(nums[3])</span>What is displayed when this code runs?",
+     "c": [
+      "24",
+      "35",
+      "17",
+      "2"
+     ],
+     "a": 1,
+     "e": "Lists in this pseudocode start at index 1, so nums[3] is 35."
+    },
+    {
+     "q": "<span class='code'>nums ← [39, 11, 16, 3, 34]<br>c ← 0<br>FOR EACH v IN nums<br>{<br>    IF (v &gt; 11)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 11: 39, 16, 34."
+    },
+    {
+     "q": "<span class='code'>data ← [36, 33, 12, 17, 22]<br>c ← 0<br>FOR EACH v IN data<br>{<br>    IF (v &gt; 33)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 33: 36."
+    },
+    {
+     "q": "<span class='code'>scores ← [36, 17, 15, 18]<br>t ← 0<br>FOR EACH v IN scores<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "86",
+      "50",
+      "36",
+      "68"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 36 + 17 + 15 + 18 = 86."
+    },
+    {
+     "q": "<span class='code'>scores ← [36, 22, 31, 37, 19]<br>DISPLAY(scores[3])</span>What is displayed when this code runs?",
+     "c": [
+      "22",
+      "37",
+      "31",
+      "2"
+     ],
+     "a": 2,
+     "e": "Lists in this pseudocode start at index 1, so scores[3] is 31."
+    }
+   ]
+  },
+  {
+   "title": "FOR EACH",
+   "items": [
+    {
+     "q": "myList ← [8, 6, 4, 13, 10]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "4",
+      "13",
+      "41",
+      "28"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 8 + 6 + 4 + 10."
+    },
+    {
+     "q": "myList ← [19, 4, 18, 3, 6, 19]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "69",
+      "3",
+      "28",
+      "41"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 4 + 18 + 6."
+    },
+    {
+     "q": "myList ← [15, 7, 13, 4, 7]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "4",
+      "1",
+      "46",
+      "42"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 4."
+    },
+    {
+     "q": "myList ← [8, 19, 18, 4, 13]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "32",
+      "62",
+      "30",
+      "3"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 8 + 18 + 4."
+    },
+    {
+     "q": "myList ← [14, 10, 10, 18, 20, 9]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "72",
+      "9",
+      "5",
+      "81"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 14 + 10 + 10 + 18 + 20."
+    },
+    {
+     "q": "myList ← [16, 1, 15, 20, 11]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "1",
+      "11",
+      "16",
+      "20"
+     ],
+     "a": 3,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 20."
+    },
+    {
+     "q": "myList ← [4, 3, 9, 6, 8]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "18",
+      "30",
+      "3",
+      "12"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 4 + 6 + 8."
+    },
+    {
+     "q": "myList ← [20, 17, 11, 13, 2, 8]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "3",
+      "71",
+      "41",
+      "30"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 20 + 2 + 8."
+    },
+    {
+     "q": "myList ← [2, 11, 17, 20, 15]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "22",
+      "43",
+      "2",
+      "65"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 2 + 20."
+    },
+    {
+     "q": "myList ← [10, 16, 12, 11]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "11",
+      "38",
+      "49",
+      "3"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 10 + 16 + 12."
+    },
+    {
+     "q": "myList ← [9, 19, 14, 1, 11]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "11",
+      "9",
+      "19",
+      "1"
+     ],
+     "a": 2,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 19."
+    },
+    {
+     "q": "myList ← [9, 8, 14, 12, 5]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "3",
+      "48",
+      "14",
+      "34"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 8 + 14 + 12."
+    },
+    {
+     "q": "myList ← [19, 10, 10, 16, 18]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "4",
+      "73",
+      "54",
+      "19"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 10 + 10 + 16 + 18."
+    },
+    {
+     "q": "myList ← [8, 9, 20, 19, 8]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "64",
+      "36",
+      "28",
+      "3"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 8 + 20 + 8."
+    },
+    {
+     "q": "myList ← [1, 7, 5, 7, 2]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "22",
+      "1",
+      "2",
+      "20"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 2."
+    },
+    {
+     "q": "myList ← [15, 3, 19, 1, 1, 16]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "55",
+      "16",
+      "1",
+      "39"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 16."
+    },
+    {
+     "q": "myList ← [1, 15, 4, 15, 18, 1]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "22",
+      "2",
+      "54",
+      "32"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 4 + 18."
+    },
+    {
+     "q": "myList ← [2, 15, 7, 16, 1, 6]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "2",
+      "16",
+      "6",
+      "1"
+     ],
+     "a": 1,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 16."
+    },
+    {
+     "q": "myList ← [15, 4, 2, 4, 13, 4]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "42",
+      "4",
+      "28",
+      "14"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 4 + 2 + 4 + 4."
+    },
+    {
+     "q": "myList ← [18, 11, 15, 2, 11, 4]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "37",
+      "24",
+      "3",
+      "61"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 18 + 2 + 4."
+    }
+   ]
+  },
+  {
+   "title": "Lists and loops",
+   "items": [
+    {
+     "q": "<span class='code'>data ← [4, 2, 4, 18]<br>REMOVE(data, 1)<br>INSERT(data, 3, 10)<br>APPEND(data, 30)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[4, 4, 18, 10, 30]",
+      "[2, 4, 10, 18]",
+      "[2, 4, 10, 18, 30]",
+      "[30, 18, 10, 4, 2]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [2, 4, 10, 18, 30]."
+    },
+    {
+     "q": "<span class='code'>scores ← [20, 1, 15, 19]<br>REMOVE(scores, 2)<br>REMOVE(scores, 2)<br>DISPLAY(scores)</span>What is displayed?",
+     "c": [
+      "[19, 20]",
+      "[20, 1]",
+      "[20, 15, 19]",
+      "[20, 19]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [20, 19]."
+    },
+    {
+     "q": "myList ← [12, 6, 14, 6, 5]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "4",
+      "38",
+      "5",
+      "43"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 12 + 6 + 14 + 6."
+    },
+    {
+     "q": "<span class='code'>data ← [13, 2, 9]<br>data[1] ← 6<br>REMOVE(data, 2)<br>APPEND(data, 27)<br>DISPLAY(data[2])</span>What is displayed?",
+     "c": [
+      "27",
+      "9",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The list ends as [6, 9, 27]. Counting from 1, element 2 is 9."
+    },
+    {
+     "q": "myList ← [14, 2, 9, 16, 19, 18]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "18",
+      "19",
+      "2",
+      "14"
+     ],
+     "a": 1,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 19."
+    },
+    {
+     "q": "<span class='code'>aList ← [12, 4, 17, 15, 7]<br>aList[2] ← 9<br>INSERT(aList, 5, 7)<br>APPEND(aList, 9)<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[9, 7, 7, 15, 17, 9, 12]",
+      "[12, 9, 17, 15, 7, 7]",
+      "[12, 4, 9, 15, 7, 7, 9]",
+      "[12, 9, 17, 15, 7, 7, 9]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [12, 9, 17, 15, 7, 7, 9]."
+    },
+    {
+     "q": "<span class='code'>nums ← [6, 9, 8]<br>APPEND(nums, 5)<br>APPEND(nums, 16)<br>DISPLAY(LENGTH(nums))</span>What is displayed?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Count the elements after every step: the list ends as [6, 9, 8, 5, 16], so LENGTH is 5."
+    },
+    {
+     "q": "myList ← [17, 5, 12, 2, 19]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "14",
+      "55",
+      "41",
+      "2"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 12 + 2."
+    },
+    {
+     "q": "<span class='code'>scores ← [13, 3, 3, 1]<br>REMOVE(scores, 2)<br>APPEND(scores, 24)<br>INSERT(scores, 4, 18)<br>DISPLAY(scores)</span>What is displayed?",
+     "c": [
+      "[13, 3, 1, 18, 24]",
+      "[13, 3, 1, 24, 18]",
+      "[24, 18, 1, 3, 13]",
+      "[13, 3, 1, 24]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [13, 3, 1, 18, 24]."
+    },
+    {
+     "q": "myList ← [18, 16, 5, 3, 12, 9]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "46",
+      "17",
+      "3",
+      "63"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 18 + 16 + 12."
+    },
+    {
+     "q": "myList ← [9, 7, 10, 7]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "1",
+      "33",
+      "10",
+      "23"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 10."
+    },
+    {
+     "q": "<span class='code'>aList ← [2, 10, 16, 20, 12]<br>REMOVE(aList, 2)<br>INSERT(aList, 2, 8)<br>aList[3] ← 15<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[2, 8, 15, 20, 12]",
+      "[2, 10, 8, 15, 12]",
+      "[2, 8, 16, 20, 12]",
+      "[12, 20, 15, 8, 2]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [2, 8, 15, 20, 12]."
+    },
+    {
+     "q": "myList ← [7, 7, 12, 15, 20, 17]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "78",
+      "46",
+      "32",
+      "2"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 12 + 20."
+    },
+    {
+     "q": "<span class='code'>scores ← [5, 4, 11, 20]<br>REMOVE(scores, 2)<br>APPEND(scores, 14)<br>DISPLAY(scores)</span>What is displayed?",
+     "c": [
+      "[5, 4, 20, 14]",
+      "[14, 20, 11, 5]",
+      "[5, 11, 20]",
+      "[5, 11, 20, 14]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [5, 11, 20, 14]."
+    },
+    {
+     "q": "<span class='code'>data ← [16, 3, 11, 11]<br>APPEND(data, 24)<br>data[2] ← 14<br>DISPLAY(data[2])</span>What is displayed?",
+     "c": [
+      "16",
+      "11",
+      "3",
+      "14"
+     ],
+     "a": 3,
+     "e": "The list ends as [16, 14, 11, 11, 24]. Counting from 1, element 2 is 14."
+    },
+    {
+     "q": "myList ← [12, 4, 14, 1, 5]<span class='code'>count ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item > 12)<br>    {<br>        count ← count + 1<br>    }<br>}<br>DISPLAY(count)</span>What is displayed?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Count the elements greater than 12: 14."
+    },
+    {
+     "q": "myList ← [12, 3, 11, 13]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "27",
+      "12",
+      "1",
+      "39"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 12."
+    },
+    {
+     "q": "<span class='code'>data ← [20, 8, 8, 20, 10]<br>REMOVE(data, 1)<br>INSERT(data, 1, 29)<br>INSERT(data, 3, 28)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[20, 29, 8, 28, 20, 10]",
+      "[29, 8, 8, 20, 10]",
+      "[29, 8, 28, 8, 20, 10]",
+      "[10, 20, 8, 28, 8, 29]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [29, 8, 28, 8, 20, 10]."
+    },
+    {
+     "q": "<span class='code'>data ← [14, 12, 11, 18, 16]<br>APPEND(data, 25)<br>INSERT(data, 4, 20)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[25, 16, 18, 20, 11, 12, 14]",
+      "[14, 12, 11, 18, 20, 16, 25]",
+      "[14, 12, 11, 18, 16, 25]",
+      "[14, 12, 11, 20, 18, 16, 25]"
+     ],
+     "a": 3,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [14, 12, 11, 20, 18, 16, 25]."
+    },
+    {
+     "q": "<span class='code'>scores ← [12, 17, 15]<br>INSERT(scores, 3, 8)<br>APPEND(scores, 7)<br>scores[4] ← 9<br>DISPLAY(scores[3])</span>What is displayed?",
+     "c": [
+      "17",
+      "8",
+      "15",
+      "9"
+     ],
+     "a": 1,
+     "e": "The list ends as [12, 17, 8, 9, 7]. Counting from 1, element 3 is 8."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>scores ← [26, 10, 32, 12, 27]<br>c ← 0<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; 12)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 12: 26, 32, 27."
+    },
+    {
+     "q": "<span class='code'>data ← [21, 3, 38, 35]<br>m ← data[1]<br>FOR EACH v IN data<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "38",
+      "3",
+      "35",
+      "21"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "myList ← [10, 5, 7, 18, 16, 20]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "12",
+      "64",
+      "4",
+      "76"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 10 + 18 + 16 + 20."
+    },
+    {
+     "q": "<span class='code'>nums ← [11, 13, 5, 9]<br>REMOVE(nums, 2)<br>INSERT(nums, 2, 3)<br>INSERT(nums, 2, 17)<br>DISPLAY(nums)</span>What is displayed?",
+     "c": [
+      "[11, 17, 3, 5, 9]",
+      "[9, 5, 3, 17, 11]",
+      "[11, 3, 5, 9]",
+      "[11, 13, 17, 3, 9]"
+     ],
+     "a": 0,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [11, 17, 3, 5, 9]."
+    },
+    {
+     "q": "<span class='code'>nums ← [12, 19, 37, 38, 26, 25]<br>m ← nums[1]<br>FOR EACH v IN nums<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "157",
+      "38",
+      "12",
+      "25"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>aList ← [3, 18, 20, 7]<br>APPEND(aList, 21)<br>APPEND(aList, 19)<br>INSERT(aList, 4, 17)<br>DISPLAY(LENGTH(aList))</span>What is displayed?",
+     "c": [
+      "4",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "Count the elements after every step: the list ends as [3, 18, 20, 17, 7, 21, 19], so LENGTH is 7."
+    },
+    {
+     "q": "myList ← [7, 6, 18, 4, 17]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "18",
+      "17",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 18."
+    },
+    {
+     "q": "<span class='code'>data ← [21, 13, 34, 29]<br>t ← 0<br>FOR EACH v IN data<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "97",
+      "68",
+      "34",
+      "76"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 21 + 13 + 34 + 29 = 97."
+    },
+    {
+     "q": "<span class='code'>data ← [11, 33, 16, 22, 27]<br>c ← 0<br>FOR EACH v IN data<br>{<br>    IF (v &gt; 27)<br>    {<br>        c ← c + 1<br>    }<br>}<br>DISPLAY(c)</span>What is displayed when this code runs?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 27: 33."
+    },
+    {
+     "q": "<span class='code'>aList ← [14, 20, 18]<br>APPEND(aList, 5)<br>REMOVE(aList, 1)<br>DISPLAY(aList)</span>What is displayed?",
+     "c": [
+      "[5, 18, 20]",
+      "[14, 18, 5]",
+      "[20, 18, 5]",
+      "[14, 20, 18, 5]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [20, 18, 5]."
+    },
+    {
+     "q": "<span class='code'>scores ← [5, 26, 23, 18, 28, 35]<br>t ← 0<br>FOR EACH v IN scores<br>{<br>    t ← t + v<br>}<br>DISPLAY(t)</span>What is displayed when this code runs?",
+     "c": [
+      "130",
+      "35",
+      "100",
+      "135"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 5 + 26 + 23 + 18 + 28 + 35 = 135."
+    },
+    {
+     "q": "myList ← [6, 11, 6, 17]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "40",
+      "12",
+      "2",
+      "28"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 6 + 6."
+    },
+    {
+     "q": "<span class='code'>nums ← [25, 4, 28, 32]<br>DISPLAY(nums[3])</span>What is displayed when this code runs?",
+     "c": [
+      "4",
+      "32",
+      "28",
+      "2"
+     ],
+     "a": 2,
+     "e": "Lists in this pseudocode start at index 1, so nums[3] is 28."
+    },
+    {
+     "q": "<span class='code'>data ← [16, 3, 13, 15, 14]<br>data[4] ← 12<br>data[2] ← 27<br>INSERT(data, 1, 1)<br>DISPLAY(data[4])</span>What is displayed?",
+     "c": [
+      "15",
+      "13",
+      "27",
+      "12"
+     ],
+     "a": 1,
+     "e": "The list ends as [1, 16, 27, 13, 12, 14]. Counting from 1, element 4 is 13."
+    },
+    {
+     "q": "<span class='code'>scores ← [16, 27, 22, 26, 18, 17]<br>m ← scores[1]<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "126",
+      "17",
+      "16",
+      "27"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 27."
+    },
+    {
+     "q": "myList ← [20, 1, 5, 9, 9]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "24",
+      "44",
+      "20",
+      "1"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 20."
+    },
+    {
+     "q": "myList ← [2, 12, 11, 5, 14]<span class='code'>count ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item > 5)<br>    {<br>        count ← count + 1<br>    }<br>}<br>DISPLAY(count)</span>What is displayed?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Count the elements greater than 5: 12, 11, 14."
+    },
+    {
+     "q": "myList ← [14, 17, 4, 19]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "2",
+      "36",
+      "54",
+      "18"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 14 + 4."
+    },
+    {
+     "q": "<span class='code'>scores ← [20, 4, 12, 28]<br>m ← scores[1]<br>FOR EACH v IN scores<br>{<br>    IF (v &gt; m)<br>    {<br>        m ← v<br>    }<br>}<br>DISPLAY(m)</span>What is displayed when this code runs?",
+     "c": [
+      "28",
+      "4",
+      "64",
+      "20"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 28."
+    },
+    {
+     "q": "<span class='code'>data ← [20, 9, 18, 12, 15]<br>REMOVE(data, 1)<br>APPEND(data, 15)<br>DISPLAY(data)</span>What is displayed?",
+     "c": [
+      "[9, 18, 12, 15]",
+      "[20, 18, 12, 15, 15]",
+      "[9, 18, 12, 15, 15]",
+      "[15, 15, 12, 18, 9]"
+     ],
+     "a": 2,
+     "e": "In AP pseudocode the first element is at index 1. INSERT(list, i, v) puts v at index i and moves the rest along; REMOVE(list, i) deletes the element at i. The list ends as [9, 18, 12, 15, 15]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "searching-and-algorithmic-efficiency",
+ "title": "Searching and algorithmic efficiency",
+ "seo_title": "AP CSP: Searching and algorithmic efficiency Practice Questions",
+ "short_title": "Efficiency",
+ "domain": "Algorithms and Programming",
+ "standard_code": "AP CSP 3.11, 3.17, 3.18 (AAP-2.P, AAP-4.A, AAP-4.B)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Binary search on sorted data; algorithmic efficiency, reasonable and unreasonable time; heuristics; decidable and undecidable problems. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on efficiency: linear and binary search, how many steps they take, reasonable and unreasonable time, heuristics and undecidable problems. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "Binary search halves the list each step",
+ "key_sub": "Binary search needs sorted data but takes far fewer steps. Exponential-time algorithms are unreasonable.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>linear search</b> checks each element in turn; in the worst case it looks at all n. A <b>binary search</b> checks the middle of a <b>sorted</b> list and discards half each time, so it needs about log<sub>2</sub> n steps. Algorithms whose steps grow like a polynomial (n, n², n³) run in <b>reasonable time</b>; exponential (2<sup>n</sup>) or factorial (n!) growth is <b>unreasonable</b>, so a <b>heuristic</b> may be used instead. Some problems are <b>undecidable</b>: no algorithm can always answer them correctly.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>At most how many elements does binary search check in a sorted list of 1,000?</p><p class='sn-ex-s'>2<sup>9</sup> = 512 is less than 1,000.</p><p class='sn-ex-s'>2<sup>10</sup> = 1,024 is enough.</p><p class='sn-ex-a'>Answer: 10</p></div><h2>Common mistakes</h2><ul><li>Using binary search on unsorted data.</li><li>Thinking an undecidable problem just needs a faster computer.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the halting problem?",
+   "a": "Deciding, for any program and input, whether the program will eventually stop. It is undecidable."
+  },
+  {
+   "q": "When is a heuristic used?",
+   "a": "When finding the best answer would take an unreasonable amount of time, such as planning the shortest route through many cities."
+  }
+ ],
+ "sets": [
+  {
+   "title": "How many steps?",
+   "items": [
+    {
+     "q": "A list has 246 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "8",
+      "123",
+      "246",
+      "245"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 246."
+    },
+    {
+     "q": "A sorted list has 52,904 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "26,452",
+      "52,904",
+      "18",
+      "16"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 16 steps (2<sup>16</sup> = 65,536 is the first power of 2 above 52,904)."
+    },
+    {
+     "q": "A sorted list has 15 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "7",
+      "6",
+      "15",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 4 steps (2<sup>4</sup> = 16 is the first power of 2 above 15)."
+    },
+    {
+     "q": "A list has 1,307 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "653",
+      "11",
+      "1,306",
+      "1,307"
+     ],
+     "a": 3,
+     "e": "A linear search may have to check every element, so the worst case is all 1,307."
+    },
+    {
+     "q": "A list has 961 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "480",
+      "961",
+      "10",
+      "960"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 961."
+    },
+    {
+     "q": "A list has 355 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "9",
+      "355",
+      "177",
+      "354"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 355."
+    },
+    {
+     "q": "A list has 2,583 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "2,582",
+      "12",
+      "2,583",
+      "1,291"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 2,583."
+    },
+    {
+     "q": "A sorted list has 23,875 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "11,937",
+      "15",
+      "17",
+      "23,875"
+     ],
+     "a": 1,
+     "e": "Each step halves the part of the list that is left, so it takes at most 15 steps (2<sup>15</sup> = 32,768 is the first power of 2 above 23,875)."
+    },
+    {
+     "q": "A list has 92 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "91",
+      "92",
+      "7",
+      "46"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 92."
+    },
+    {
+     "q": "A list has 971 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "971",
+      "970",
+      "485",
+      "10"
+     ],
+     "a": 0,
+     "e": "A linear search may have to check every element, so the worst case is all 971."
+    },
+    {
+     "q": "A sorted list has 127 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "7",
+      "9",
+      "63",
+      "127"
+     ],
+     "a": 0,
+     "e": "Each step halves the part of the list that is left, so it takes at most 7 steps (2<sup>7</sup> = 128 is the first power of 2 above 127)."
+    },
+    {
+     "q": "A sorted list has 55 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "8",
+      "27",
+      "6",
+      "55"
+     ],
+     "a": 2,
+     "e": "Each step halves the part of the list that is left, so it takes at most 6 steps (2<sup>6</sup> = 64 is the first power of 2 above 55)."
+    },
+    {
+     "q": "A sorted list has 876 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "876",
+      "438",
+      "10",
+      "12"
+     ],
+     "a": 2,
+     "e": "Each step halves the part of the list that is left, so it takes at most 10 steps (2<sup>10</sup> = 1,024 is the first power of 2 above 876)."
+    },
+    {
+     "q": "A list has 63 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "31",
+      "63",
+      "6",
+      "62"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 63."
+    },
+    {
+     "q": "A list has 42 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "42",
+      "21",
+      "41",
+      "6"
+     ],
+     "a": 0,
+     "e": "A linear search may have to check every element, so the worst case is all 42."
+    },
+    {
+     "q": "A list has 7,497 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "3,748",
+      "7,496",
+      "7,497",
+      "13"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 7,497."
+    },
+    {
+     "q": "A list has 65 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "64",
+      "7",
+      "32",
+      "65"
+     ],
+     "a": 3,
+     "e": "A linear search may have to check every element, so the worst case is all 65."
+    },
+    {
+     "q": "A sorted list has 94,380 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "17",
+      "47,190",
+      "94,380",
+      "19"
+     ],
+     "a": 0,
+     "e": "Each step halves the part of the list that is left, so it takes at most 17 steps (2<sup>17</sup> = 131,072 is the first power of 2 above 94,380)."
+    },
+    {
+     "q": "A sorted list has 5,198 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "2,599",
+      "15",
+      "5,198",
+      "13"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 13 steps (2<sup>13</sup> = 8,192 is the first power of 2 above 5,198)."
+    },
+    {
+     "q": "A sorted list has 58,163 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "16",
+      "18",
+      "29,081",
+      "58,163"
+     ],
+     "a": 0,
+     "e": "Each step halves the part of the list that is left, so it takes at most 16 steps (2<sup>16</sup> = 65,536 is the first power of 2 above 58,163)."
+    }
+   ]
+  },
+  {
+   "title": "Reasonable or not?",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an unreasonable time algorithm – has a number of steps that grows exponentially or factorially with the input size",
+      "a reasonable time algorithm – has a number of steps that grows exponentially or factorially with the input size",
+      "an optimization problem – a problem that asks for the best answer among many",
+      "an undecidable problem – a problem for which no algorithm can always give a correct yes or no answer"
+     ],
+     "a": 1,
+     "e": "A reasonable time algorithm: has a number of steps that grows no faster than a polynomial of the input size."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a reasonable time algorithm – has a number of steps that grows no faster than a polynomial of the input size",
+      "an unreasonable time algorithm – has a number of steps that grows no faster than a polynomial of the input size",
+      "an undecidable problem – a problem for which no algorithm can always give a correct yes or no answer",
+      "an optimization problem – a problem that asks for the best answer among many"
+     ],
+     "a": 1,
+     "e": "An unreasonable time algorithm: has a number of steps that grows exponentially or factorially with the input size."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a decision problem – a problem with a yes or no answer",
+      "a reasonable time algorithm – has a number of steps that grows no faster than a polynomial of the input size",
+      "an unreasonable time algorithm – an approach that finds a good enough answer when finding the best one would take too long",
+      "an undecidable problem – a problem for which no algorithm can always give a correct yes or no answer"
+     ],
+     "a": 2,
+     "e": "An unreasonable time algorithm: has a number of steps that grows exponentially or factorially with the input size."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an optimization problem – a problem that asks for the best answer among many",
+      "a decision problem – a problem that asks for the best answer among many",
+      "a heuristic – has a number of steps that grows exponentially or factorially with the input size",
+      "an undecidable problem – a problem that asks for the best answer among many"
+     ],
+     "a": 0,
+     "e": "An optimization problem: a problem that asks for the best answer among many."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a reasonable time algorithm – has a number of steps that grows no faster than a polynomial of the input size",
+      "an unreasonable time algorithm – has a number of steps that grows no faster than a polynomial of the input size",
+      "a heuristic – has a number of steps that grows no faster than a polynomial of the input size",
+      "a decision problem – a problem for which no algorithm can always give a correct yes or no answer"
+     ],
+     "a": 0,
+     "e": "A reasonable time algorithm: has a number of steps that grows no faster than a polynomial of the input size."
+    },
+    {
+     "q": "An algorithm takes about <b>10<sup>n</sup></b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "Yes: it is polynomial",
+      "It depends only on the computer's speed",
+      "Yes: every algorithm is reasonable",
+      "No: it grows too fast, so it is unreasonable"
+     ],
+     "a": 3,
+     "e": "10<sup>n</sup> grows exponentially, so even a small increase in n makes it far slower."
+    },
+    {
+     "q": "An algorithm takes about <b>n · 2<sup>n</sup></b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "No: it grows too fast, so it is unreasonable",
+      "Yes: every algorithm is reasonable",
+      "It depends only on the computer's speed",
+      "Yes: it is polynomial"
+     ],
+     "a": 0,
+     "e": "n · 2<sup>n</sup> grows exponentially, so even a small increase in n makes it far slower."
+    },
+    {
+     "q": "An algorithm takes about <b>log n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "It cannot be decided",
+      "No: only constant-time algorithms are reasonable",
+      "No: it is exponential",
+      "Yes: its steps grow no faster than a polynomial"
+     ],
+     "a": 3,
+     "e": "log n is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>3<sup>n</sup></b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "Yes: it is polynomial",
+      "Yes: every algorithm is reasonable",
+      "No: it grows too fast, so it is unreasonable",
+      "It depends only on the computer's speed"
+     ],
+     "a": 2,
+     "e": "3<sup>n</sup> grows exponentially, so even a small increase in n makes it far slower."
+    },
+    {
+     "q": "An algorithm takes about <b>2<sup>n</sup> + n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "Yes: it is polynomial",
+      "It depends only on the computer's speed",
+      "No: it grows too fast, so it is unreasonable",
+      "Yes: every algorithm is reasonable"
+     ],
+     "a": 2,
+     "e": "2<sup>n</sup> + n grows exponentially, so even a small increase in n makes it far slower."
+    },
+    {
+     "q": "An algorithm takes about <b>2n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "No: it is exponential",
+      "It cannot be decided",
+      "No: only constant-time algorithms are reasonable",
+      "Yes: its steps grow no faster than a polynomial"
+     ],
+     "a": 3,
+     "e": "2n is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "No: it is exponential",
+      "No: only constant-time algorithms are reasonable",
+      "It cannot be decided",
+      "Yes: its steps grow no faster than a polynomial"
+     ],
+     "a": 3,
+     "e": "n is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>2<sup>n</sup></b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "No: it grows too fast, so it is unreasonable",
+      "Yes: it is polynomial",
+      "It depends only on the computer's speed",
+      "Yes: every algorithm is reasonable"
+     ],
+     "a": 0,
+     "e": "2<sup>n</sup> grows exponentially, so even a small increase in n makes it far slower."
+    },
+    {
+     "q": "An algorithm takes about <b>100n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "It cannot be decided",
+      "No: only constant-time algorithms are reasonable",
+      "Yes: its steps grow no faster than a polynomial",
+      "No: it is exponential"
+     ],
+     "a": 2,
+     "e": "100n is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>5n + 3</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "It cannot be decided",
+      "No: it is exponential",
+      "No: only constant-time algorithms are reasonable",
+      "Yes: its steps grow no faster than a polynomial"
+     ],
+     "a": 3,
+     "e": "5n + 3 is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>n² + n</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "No: only constant-time algorithms are reasonable",
+      "Yes: its steps grow no faster than a polynomial",
+      "It cannot be decided",
+      "No: it is exponential"
+     ],
+     "a": 1,
+     "e": "n² + n is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>n⁴</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "It cannot be decided",
+      "No: only constant-time algorithms are reasonable",
+      "Yes: its steps grow no faster than a polynomial",
+      "No: it is exponential"
+     ],
+     "a": 2,
+     "e": "n⁴ is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an unreasonable time algorithm – has a number of steps that grows exponentially or factorially with the input size",
+      "an optimization problem – a problem with a yes or no answer",
+      "an undecidable problem – a problem for which no algorithm can always give a correct yes or no answer",
+      "a decision problem – a problem with a yes or no answer"
+     ],
+     "a": 1,
+     "e": "An optimization problem: a problem that asks for the best answer among many."
+    },
+    {
+     "q": "An algorithm takes about <b>n²</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "Yes: its steps grow no faster than a polynomial",
+      "No: only constant-time algorithms are reasonable",
+      "No: it is exponential",
+      "It cannot be decided"
+     ],
+     "a": 0,
+     "e": "n² is polynomial (or slower-growing), which counts as reasonable time."
+    },
+    {
+     "q": "An algorithm takes about <b>n!</b> steps for an input of size n. Does it run in a reasonable amount of time?",
+     "c": [
+      "It depends only on the computer's speed",
+      "No: it grows too fast, so it is unreasonable",
+      "Yes: every algorithm is reasonable",
+      "Yes: it is polynomial"
+     ],
+     "a": 1,
+     "e": "n! grows factorially, so even a small increase in n makes it far slower."
+    }
+   ]
+  },
+  {
+   "title": "Binary search",
+   "items": [
+    {
+     "q": "A sorted list has 9,750 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "9,750",
+      "4,875",
+      "16",
+      "14"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 14 steps (2<sup>14</sup> = 16,384 is the first power of 2 above 9,750)."
+    },
+    {
+     "q": "A binary search looks for <b>54</b> in [20, 54, 62, 67, 75, 87, 88]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "67",
+      "88",
+      "20",
+      "75"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 67."
+    },
+    {
+     "q": "A list has 228 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "114",
+      "228",
+      "227",
+      "8"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 228."
+    },
+    {
+     "q": "A sorted list has 84,691 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "19",
+      "84,691",
+      "42,345",
+      "17"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 17 steps (2<sup>17</sup> = 131,072 is the first power of 2 above 84,691)."
+    },
+    {
+     "q": "A list has 1,023 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "1,022",
+      "511",
+      "1,023",
+      "10"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 1,023."
+    },
+    {
+     "q": "A list has 6,866 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "6,866",
+      "13",
+      "3,433",
+      "6,865"
+     ],
+     "a": 0,
+     "e": "A linear search may have to check every element, so the worst case is all 6,866."
+    },
+    {
+     "q": "A binary search looks for <b>96</b> in [5, 24, 63, 86, 90, 91, 93, 96, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "91",
+      "90",
+      "5",
+      "98"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 8, so the middle index is 4 and the item is 90."
+    },
+    {
+     "q": "A sorted list has 258 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "9",
+      "129",
+      "11",
+      "258"
+     ],
+     "a": 0,
+     "e": "Each step halves the part of the list that is left, so it takes at most 9 steps (2<sup>9</sup> = 512 is the first power of 2 above 258)."
+    },
+    {
+     "q": "A sorted list has 608 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "304",
+      "10",
+      "12",
+      "608"
+     ],
+     "a": 1,
+     "e": "Each step halves the part of the list that is left, so it takes at most 10 steps (2<sup>10</sup> = 1,024 is the first power of 2 above 608)."
+    },
+    {
+     "q": "A list has 4,095 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "4,094",
+      "4,095",
+      "2,047",
+      "12"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 4,095."
+    },
+    {
+     "q": "A binary search looks for <b>95</b> in [8, 17, 34, 37, 58, 70, 80, 95]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "95",
+      "37",
+      "58",
+      "8"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 37."
+    },
+    {
+     "q": "A binary search looks for <b>2</b> in [2, 8, 11, 52, 53, 62, 63, 66]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "52",
+      "2",
+      "53",
+      "66"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 52."
+    },
+    {
+     "q": "A list has 70 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "7",
+      "35",
+      "70",
+      "69"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 70."
+    },
+    {
+     "q": "A binary search looks for <b>57</b> in [6, 14, 17, 24, 39, 57, 70, 76]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "The items compared are 24, 57."
+    },
+    {
+     "q": "A binary search looks for <b>30</b> in [25, 30, 36, 37, 53, 71, 79, 83, 92]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The items compared are 53, 30."
+    },
+    {
+     "q": "A binary search looks for <b>49</b> in [7, 28, 30, 39, 49, 52, 60, 68, 82, 86, 88]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "88",
+      "60",
+      "7",
+      "52"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 52."
+    },
+    {
+     "q": "A binary search looks for <b>90</b> in [9, 29, 30, 37, 41, 69, 76, 90]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "37",
+      "41",
+      "9",
+      "90"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 37."
+    },
+    {
+     "q": "A binary search looks for <b>68</b> in [17, 32, 43, 68, 69, 85, 91]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "The items compared are 68."
+    },
+    {
+     "q": "A binary search looks for <b>2</b> in [2, 9, 20, 42, 44, 59, 61, 68, 71]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The items compared are 44, 9, 2."
+    },
+    {
+     "q": "A sorted list has 89 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "89",
+      "44",
+      "7",
+      "9"
+     ],
+     "a": 2,
+     "e": "Each step halves the part of the list that is left, so it takes at most 7 steps (2<sup>7</sup> = 128 is the first power of 2 above 89)."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "A heuristic always finds the best possible answer.",
+      "Sorting a list is never needed before a binary search.",
+      "Different algorithms can be written to solve the same problem."
+     ],
+     "a": 3,
+     "e": "Different algorithms can be written to solve the same problem."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Efficiency can be measured by the number of steps an algorithm takes as the input grows.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "An undecidable problem can be solved by a faster computer.",
+      "Linear search is always faster than binary search."
+     ],
+     "a": 0,
+     "e": "Efficiency can be measured by the number of steps an algorithm takes as the input grows."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "A linear search works on unsorted lists.",
+      "A heuristic can be useful for finding a route through many cities.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Binary search only works on sorted data."
+     ],
+     "a": 2,
+     "e": "That statement is false. Exponential time is unreasonable."
+    },
+    {
+     "q": "Which statement about algorithms is false?",
+     "c": [
+      "Efficiency can be measured by the number of steps an algorithm takes as the input grows.",
+      "Binary search is usually more efficient than linear search on large sorted lists.",
+      "A heuristic always finds the best possible answer.",
+      "The halting problem is an example of an undecidable problem."
+     ],
+     "a": 2,
+     "e": "That statement is false. It finds an answer that is good enough."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Linear search is always faster than binary search.",
+      "Every algorithm can be written using sequencing, selection and iteration.",
+      "A heuristic always finds the best possible answer.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time."
+     ],
+     "a": 1,
+     "e": "Every algorithm can be written using sequencing, selection and iteration."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "An undecidable problem can be solved by a faster computer.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Different algorithms can be written to solve the same problem.",
+      "Sorting a list is never needed before a binary search."
+     ],
+     "a": 2,
+     "e": "Different algorithms can be written to solve the same problem."
+    },
+    {
+     "q": "Which statement about algorithms is false?",
+     "c": [
+      "Binary search works on any list.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used.",
+      "Binary search only works on sorted data.",
+      "Every algorithm can be written using sequencing, selection and iteration."
+     ],
+     "a": 0,
+     "e": "That statement is false. The list must be sorted."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Binary search works on any list.",
+      "Efficiency can be measured by the number of steps an algorithm takes as the input grows.",
+      "Sorting a list is never needed before a binary search."
+     ],
+     "a": 2,
+     "e": "Efficiency can be measured by the number of steps an algorithm takes as the input grows."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Linear search is always faster than binary search.",
+      "A linear search works on unsorted lists.",
+      "An undecidable problem can be solved by a faster computer.",
+      "Sorting a list is never needed before a binary search."
+     ],
+     "a": 1,
+     "e": "A linear search works on unsorted lists."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Binary search only works on sorted data.",
+      "Binary search works on any list.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Sorting a list is never needed before a binary search."
+     ],
+     "a": 0,
+     "e": "Binary search only works on sorted data."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "Binary search only works on sorted data.",
+      "Binary search works on any list.",
+      "Binary search is usually more efficient than linear search on large sorted lists.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+     ],
+     "a": 1,
+     "e": "That statement is false. The list must be sorted."
+    },
+    {
+     "q": "Which statement about algorithms is false?",
+     "c": [
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used.",
+      "The halting problem is an example of an undecidable problem.",
+      "Every algorithm can be written using sequencing, selection and iteration.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time."
+     ],
+     "a": 3,
+     "e": "That statement is false. Exponential time is unreasonable."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "Efficiency can be measured by the number of steps an algorithm takes as the input grows.",
+      "Binary search is usually more efficient than linear search on large sorted lists.",
+      "Linear search is always faster than binary search.",
+      "Every algorithm can be written using sequencing, selection and iteration."
+     ],
+     "a": 2,
+     "e": "That statement is false. On large sorted lists binary search takes far fewer steps."
+    },
+    {
+     "q": "Which sentence about algorithms is NOT correct?",
+     "c": [
+      "Different algorithms can be written to solve the same problem.",
+      "An undecidable problem can be solved by a faster computer.",
+      "Binary search only works on sorted data.",
+      "A linear search works on unsorted lists."
+     ],
+     "a": 1,
+     "e": "That statement is false. No algorithm can decide it for every input, however fast the computer."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "A heuristic can be useful for finding a route through many cities.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Linear search is always faster than binary search.",
+      "Sorting a list is never needed before a binary search."
+     ],
+     "a": 0,
+     "e": "A heuristic can be useful for finding a route through many cities."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "An undecidable problem can be solved by a faster computer.",
+      "Sorting a list is never needed before a binary search.",
+      "Binary search works on any list.",
+      "Binary search is usually more efficient than linear search on large sorted lists."
+     ],
+     "a": 3,
+     "e": "Binary search is usually more efficient than linear search on large sorted lists."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "Binary search works on any list.",
+      "An undecidable problem can be solved by a faster computer.",
+      "A heuristic always finds the best possible answer.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+     ],
+     "a": 3,
+     "e": "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+    },
+    {
+     "q": "Which sentence about algorithms is correct?",
+     "c": [
+      "A linear search works on unsorted lists.",
+      "Sorting a list is never needed before a binary search.",
+      "An undecidable problem can be solved by a faster computer.",
+      "Linear search is always faster than binary search."
+     ],
+     "a": 0,
+     "e": "A linear search works on unsorted lists."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "A heuristic always finds the best possible answer.",
+      "An undecidable problem can be solved by a faster computer.",
+      "Linear search is always faster than binary search.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+     ],
+     "a": 3,
+     "e": "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+    },
+    {
+     "q": "Which statement about algorithms is true?",
+     "c": [
+      "Linear search is always faster than binary search.",
+      "A heuristic can be useful for finding a route through many cities.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "A heuristic always finds the best possible answer."
+     ],
+     "a": 1,
+     "e": "A heuristic can be useful for finding a route through many cities."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about efficiency is correct?",
+     "c": [
+      "Binary search works on any list.",
+      "A heuristic always finds the best possible answer.",
+      "A linear search works on unsorted lists.",
+      "An undecidable problem can be solved by a faster computer."
+     ],
+     "a": 2,
+     "e": "A linear search works on unsorted lists."
+    },
+    {
+     "q": "A list has 10,657 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "14",
+      "5,328",
+      "10,656",
+      "10,657"
+     ],
+     "a": 3,
+     "e": "A linear search may have to check every element, so the worst case is all 10,657."
+    },
+    {
+     "q": "A sorted list has 6,346 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "6,346",
+      "3,173",
+      "13",
+      "15"
+     ],
+     "a": 2,
+     "e": "Each step halves the part of the list that is left, so it takes at most 13 steps (2<sup>13</sup> = 8,192 is the first power of 2 above 6,346)."
+    },
+    {
+     "q": "What is selection?",
+     "c": [
+      "running steps in the order they are written",
+      "a finite set of instructions that accomplish a specific task",
+      "repeating part of an algorithm a set number of times or until a condition is met",
+      "choosing which part of an algorithm runs based on a condition"
+     ],
+     "a": 3,
+     "e": "Selection: choosing which part of an algorithm runs based on a condition."
+    },
+    {
+     "q": "A sorted list has 12 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "2",
+      "6",
+      "12",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each step halves the part of the list that is left, so it takes at most 4 steps (2<sup>4</sup> = 16 is the first power of 2 above 12)."
+    },
+    {
+     "q": "Which term is described here: running steps in the order they are written?",
+     "c": [
+      "iteration",
+      "selection",
+      "an algorithm",
+      "sequencing"
+     ],
+     "a": 3,
+     "e": "Sequencing: running steps in the order they are written."
+    },
+    {
+     "q": "A sorted list has 24,513 elements. What is the greatest number of elements a <b>binary search</b> examines to find a value (or find that it is not there)?",
+     "c": [
+      "24,513",
+      "15",
+      "12,256",
+      "17"
+     ],
+     "a": 1,
+     "e": "Each step halves the part of the list that is left, so it takes at most 15 steps (2<sup>15</sup> = 32,768 is the first power of 2 above 24,513)."
+    },
+    {
+     "q": "A list has 3,782 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "3,781",
+      "3,782",
+      "1,891",
+      "12"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 3,782."
+    },
+    {
+     "q": "Which sentence about efficiency is NOT correct?",
+     "c": [
+      "Linear search is always faster than binary search.",
+      "A linear search works on unsorted lists.",
+      "A heuristic can be useful for finding a route through many cities.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+     ],
+     "a": 0,
+     "e": "That statement is false. On large sorted lists binary search takes far fewer steps."
+    },
+    {
+     "q": "Which statement about efficiency is false?",
+     "c": [
+      "Binary search only works on sorted data.",
+      "Binary search works on any list.",
+      "Every algorithm can be written using sequencing, selection and iteration.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used."
+     ],
+     "a": 1,
+     "e": "That statement is false. The list must be sorted."
+    },
+    {
+     "q": "Which statement about efficiency is false?",
+     "c": [
+      "Sorting a list is never needed before a binary search.",
+      "Binary search is usually more efficient than linear search on large sorted lists.",
+      "The halting problem is an example of an undecidable problem.",
+      "Efficiency can be measured by the number of steps an algorithm takes as the input grows."
+     ],
+     "a": 0,
+     "e": "That statement is false. Binary search needs the list to be sorted."
+    },
+    {
+     "q": "A list has 127 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "7",
+      "63",
+      "127",
+      "126"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 127."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a decision problem – a problem that asks for the best answer among many",
+      "a linear search – starts at the middle of a sorted list and removes half of the remaining data each step",
+      "a heuristic – has a number of steps that grows no faster than a polynomial of the input size",
+      "an algorithm – a finite set of instructions that accomplish a specific task"
+     ],
+     "a": 3,
+     "e": "An algorithm: a finite set of instructions that accomplish a specific task."
+    },
+    {
+     "q": "A list has 15 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "7",
+      "14",
+      "15",
+      "4"
+     ],
+     "a": 2,
+     "e": "A linear search may have to check every element, so the worst case is all 15."
+    },
+    {
+     "q": "Which statement about efficiency is true?",
+     "c": [
+      "Every algorithm can be written using sequencing, selection and iteration.",
+      "Binary search works on any list.",
+      "A heuristic always finds the best possible answer.",
+      "Linear search is always faster than binary search."
+     ],
+     "a": 0,
+     "e": "Every algorithm can be written using sequencing, selection and iteration."
+    },
+    {
+     "q": "A list has 7,059 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "3,529",
+      "7,059",
+      "7,058",
+      "13"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 7,059."
+    },
+    {
+     "q": "A list has 1,572 elements in no particular order. In the worst case, how many elements does a <b>linear search</b> examine?",
+     "c": [
+      "1,571",
+      "1,572",
+      "786",
+      "11"
+     ],
+     "a": 1,
+     "e": "A linear search may have to check every element, so the worst case is all 1,572."
+    },
+    {
+     "q": "Which statement about efficiency is false?",
+     "c": [
+      "The halting problem is an example of an undecidable problem.",
+      "Every algorithm can be written using sequencing, selection and iteration.",
+      "A heuristic always finds the best possible answer.",
+      "Different algorithms can be written to solve the same problem."
+     ],
+     "a": 2,
+     "e": "That statement is false. It finds an answer that is good enough."
+    },
+    {
+     "q": "Which sentence about efficiency is correct?",
+     "c": [
+      "A heuristic can be useful for finding a route through many cities.",
+      "A heuristic always finds the best possible answer.",
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Binary search works on any list."
+     ],
+     "a": 0,
+     "e": "A heuristic can be useful for finding a route through many cities."
+    },
+    {
+     "q": "Which statement about efficiency is false?",
+     "c": [
+      "An algorithm that takes 2<sup>n</sup> steps runs in reasonable time.",
+      "Binary search only works on sorted data.",
+      "Some problems cannot be solved in a reasonable amount of time, so heuristics are used.",
+      "Every algorithm can be written using sequencing, selection and iteration."
+     ],
+     "a": 0,
+     "e": "That statement is false. Exponential time is unreasonable."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 12,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

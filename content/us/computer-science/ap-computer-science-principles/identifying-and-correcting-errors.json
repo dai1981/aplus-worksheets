@@ -1,0 +1,1157 @@
+{
+ "slug": "identifying-and-correcting-errors",
+ "title": "Identifying and correcting errors",
+ "seo_title": "AP CSP: Identifying and correcting errors Practice Questions",
+ "short_title": "Errors and testing",
+ "domain": "Creative Development",
+ "standard_code": "AP CSP 1.4 (CRD-2.I, CRD-2.J)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Identify and correct errors in algorithms and programs: logic, syntax, run-time and overflow errors; use test cases, hand tracing, visualizations and debuggers. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on errors and testing: syntax, logic, run-time and overflow errors, test cases, hand tracing and debugging. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "Syntax, logic, run-time, overflow",
+ "key_sub": "A program that runs can still be wrong. Test with many inputs, including values at the limits.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>syntax error</b> breaks the rules of the language, so the program will not run. A <b>logic error</b> makes it behave incorrectly. A <b>run-time error</b> happens while it runs (such as dividing by zero or using an index outside a list). An <b>overflow error</b> is a number too big for its bits. Find errors with <b>test cases</b> (including edge values), <b>hand tracing</b>, extra DISPLAY statements and debuggers.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>IF (score > 90) should include 90. What kind of error is it?</p><p class='sn-ex-s'>The program runs.</p><p class='sn-ex-s'>It gives the wrong result for 90.</p><p class='sn-ex-a'>Answer: A logic error</p></div><h2>Common mistakes</h2><ul><li>Thinking a program that runs has no errors.</li><li>Calling an index outside a list a syntax error: it only fails when the code runs, so it is a run-time error.</li></ul>",
+ "faq": [
+  {
+   "q": "What is an edge case?",
+   "a": "An input at the limit of what the program accepts, such as 0, the largest allowed value or an empty list."
+  },
+  {
+   "q": "What is hand tracing?",
+   "a": "Following the code step by step on paper, writing down the value of each variable."
+  }
+ ],
+ "sets": [
+  {
+   "title": "What kind of error?",
+   "items": [
+    {
+     "q": "What kind of error is this?<span class='code'>REPEAT UNTIL (count = 10)<br>{<br>    DISPLAY(count)<br>}  (count never changes)</span>",
+     "c": [
+      "an overflow error",
+      "a run-time error",
+      "a round-off error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: the loop never ends, so the program does not do what was intended."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [2, 2]<br>DISPLAY(myList[4])</span>",
+     "c": [
+      "a run-time error",
+      "a logic error",
+      "an overflow error",
+      "a round-off error"
+     ],
+     "a": 0,
+     "e": "A run-time error: the list has only 2 elements, so index 4 does not exist."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>DISPLAY(total / 0)</span>",
+     "c": [
+      "a syntax error",
+      "a round-off error",
+      "a run-time error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A run-time error: dividing by zero can only fail while the program runs."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>points ← 1<br>REPEAT UNTIL (points = 14)<br>{<br>    points ← points + 2<br>}</span>",
+     "c": [
+      "an overflow error",
+      "a run-time error",
+      "a round-off error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: points goes 1, 3, 5, … and is never 14, so the loop never ends."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>price ← 1<br>REPEAT UNTIL (price = 8)<br>{<br>    price ← price + 2<br>}</span>",
+     "c": [
+      "a round-off error",
+      "a logic error",
+      "an overflow error",
+      "a run-time error"
+     ],
+     "a": 1,
+     "e": "A logic error: price goes 1, 3, 5, … and is never 8, so the loop never ends."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>IF (age > 18)  (18-year-olds should be allowed)</span>",
+     "c": [
+      "a syntax error",
+      "an overflow error",
+      "a run-time error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: it should be age ≥ 18."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>price ← 9<br>DISPLAY(price / (price − 9))</span>",
+     "c": [
+      "a round-off error",
+      "an overflow error",
+      "a run-time error",
+      "a logic error"
+     ],
+     "a": 2,
+     "e": "A run-time error: price − 9 is 0, and dividing by zero fails while the program runs."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>speed ← (6 + 7</span>",
+     "c": [
+      "a syntax error",
+      "a logic error",
+      "an overflow error",
+      "a round-off error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>DISPLAY(myList[7])  (myList has 4 elements)</span>",
+     "c": [
+      "a syntax error",
+      "a run-time error",
+      "an overflow error",
+      "a round-off error"
+     ],
+     "a": 1,
+     "e": "A run-time error: the index is outside the list."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [1, 3]<br>DISPLAY(myList[3])</span>",
+     "c": [
+      "a run-time error",
+      "a syntax error",
+      "a logic error",
+      "an overflow error"
+     ],
+     "a": 0,
+     "e": "A run-time error: the list has only 2 elements, so index 3 does not exist."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [3, 9, 9, 2]<br>DISPLAY(myList[6])</span>",
+     "c": [
+      "a round-off error",
+      "a run-time error",
+      "a syntax error",
+      "a logic error"
+     ],
+     "a": 1,
+     "e": "A run-time error: the list has only 4 elements, so index 6 does not exist."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>avg ← a + b / 2  (meant to average a and b)</span>",
+     "c": [
+      "a logic error",
+      "an overflow error",
+      "a run-time error",
+      "a syntax error"
+     ],
+     "a": 0,
+     "e": "A logic error: it divides only b by 2; it should be (a + b) / 2."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>age ← (3 + 4</span>",
+     "c": [
+      "a logic error",
+      "an overflow error",
+      "a run-time error",
+      "a syntax error"
+     ],
+     "a": 3,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>IF (score > 20)  (it should include 20)</span>",
+     "c": [
+      "a run-time error",
+      "a syntax error",
+      "a logic error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A logic error: it should be score ≥ 20."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>x ← (3 + 4</span>",
+     "c": [
+      "a syntax error",
+      "a logic error",
+      "a round-off error",
+      "an overflow error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>sum ← (2 + 3</span>",
+     "c": [
+      "a round-off error",
+      "a logic error",
+      "an overflow error",
+      "a syntax error"
+     ],
+     "a": 3,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>speed ← (9 + 10</span>",
+     "c": [
+      "a logic error",
+      "an overflow error",
+      "a syntax error",
+      "a round-off error"
+     ],
+     "a": 2,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>DISPALY(score)</span>",
+     "c": [
+      "a logic error",
+      "a run-time error",
+      "a syntax error",
+      "a round-off error"
+     ],
+     "a": 2,
+     "e": "A syntax error: DISPLAY is misspelled."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>age ← 1<br>REPEAT UNTIL (age = 10)<br>{<br>    age ← age + 2<br>}</span>",
+     "c": [
+      "a run-time error",
+      "a logic error",
+      "a round-off error",
+      "a syntax error"
+     ],
+     "a": 1,
+     "e": "A logic error: age goes 1, 3, 5, … and is never 10, so the loop never ends."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>score ← 1<br>REPEAT UNTIL (score = 14)<br>{<br>    score ← score + 2<br>}</span>",
+     "c": [
+      "a syntax error",
+      "a logic error",
+      "a run-time error",
+      "a round-off error"
+     ],
+     "a": 1,
+     "e": "A logic error: score goes 1, 3, 5, … and is never 14, so the loop never ends."
+    }
+   ]
+  },
+  {
+   "title": "Error words",
+   "items": [
+    {
+     "q": "What kind of error is this?<span class='code'>IF (price > 60)  (it should include 60)</span>",
+     "c": [
+      "a logic error",
+      "a run-time error",
+      "an overflow error",
+      "a round-off error"
+     ],
+     "a": 0,
+     "e": "A logic error: it should be price ≥ 60."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>age ← 1<br>REPEAT UNTIL (age = 12)<br>{<br>    age ← age + 2<br>}</span>",
+     "c": [
+      "a logic error",
+      "an overflow error",
+      "a syntax error",
+      "a round-off error"
+     ],
+     "a": 0,
+     "e": "A logic error: age goes 1, 3, 5, … and is never 12, so the loop never ends."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>points ← (6 + 7</span>",
+     "c": [
+      "a syntax error",
+      "an overflow error",
+      "a logic error",
+      "a round-off error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>count ← (6 + 7</span>",
+     "c": [
+      "a syntax error",
+      "a run-time error",
+      "a logic error",
+      "an overflow error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>DISPLAY(0.1 + 0.2)  (shows 0.30000000000000004)</span>",
+     "c": [
+      "a syntax error",
+      "a run-time error",
+      "a round-off error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A round-off error: 0.1 and 0.2 cannot be stored exactly in binary."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a logic error – the program runs but behaves incorrectly",
+      "a round-off error – a number is too large for the fixed number of bits",
+      "a run-time error – a mistake that only shows up while the program is running",
+      "an overflow error – a number is too large for the fixed number of bits"
+     ],
+     "a": 1,
+     "e": "A round-off error: a decimal is stored only approximately because of a limited number of bits."
+    },
+    {
+     "q": "Which kind of error is it when a decimal is stored only approximately because of a limited number of bits?",
+     "c": [
+      "an overflow error",
+      "a syntax error",
+      "a run-time error",
+      "a round-off error"
+     ],
+     "a": 3,
+     "e": "A round-off error: a decimal is stored only approximately because of a limited number of bits."
+    },
+    {
+     "q": "Which kind of error is it when a number is too large for the fixed number of bits?",
+     "c": [
+      "a round-off error",
+      "a logic error",
+      "a run-time error",
+      "an overflow error"
+     ],
+     "a": 3,
+     "e": "An overflow error: a number is too large for the fixed number of bits."
+    },
+    {
+     "q": "Which kind of error is it when the program runs but behaves incorrectly?",
+     "c": [
+      "a run-time error",
+      "a round-off error",
+      "an overflow error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: the program runs but behaves incorrectly."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>total ← total + price  (the loop should add every price, but total is reset to 0 inside the loop)</span>",
+     "c": [
+      "a round-off error",
+      "a run-time error",
+      "a logic error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A logic error: the running total is lost each time round."
+    },
+    {
+     "q": "What is a syntax error?",
+     "c": [
+      "the program runs but behaves incorrectly",
+      "the rules of the programming language are not followed",
+      "a number is too large for the fixed number of bits",
+      "a decimal is stored only approximately because of a limited number of bits"
+     ],
+     "a": 1,
+     "e": "A syntax error: the rules of the programming language are not followed."
+    },
+    {
+     "q": "What is a logic error?",
+     "c": [
+      "a mistake that only shows up while the program is running",
+      "the rules of the programming language are not followed",
+      "the program runs but behaves incorrectly",
+      "a number is too large for the fixed number of bits"
+     ],
+     "a": 2,
+     "e": "A logic error: the program runs but behaves incorrectly."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>speed ← 1<br>REPEAT UNTIL (speed = 10)<br>{<br>    speed ← speed + 2<br>}</span>",
+     "c": [
+      "a logic error",
+      "a run-time error",
+      "a syntax error",
+      "an overflow error"
+     ],
+     "a": 0,
+     "e": "A logic error: speed goes 1, 3, 5, … and is never 10, so the loop never ends."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [8, 6, 5]<br>DISPLAY(myList[5])</span>",
+     "c": [
+      "a round-off error",
+      "a logic error",
+      "a syntax error",
+      "a run-time error"
+     ],
+     "a": 3,
+     "e": "A run-time error: the list has only 3 elements, so index 5 does not exist."
+    },
+    {
+     "q": "Which kind of error is it when the rules of the programming language are not followed?",
+     "c": [
+      "an overflow error",
+      "a run-time error",
+      "a logic error",
+      "a syntax error"
+     ],
+     "a": 3,
+     "e": "A syntax error: the rules of the programming language are not followed."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [7, 5]<br>DISPLAY(myList[5])</span>",
+     "c": [
+      "a logic error",
+      "a round-off error",
+      "a run-time error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A run-time error: the list has only 2 elements, so index 5 does not exist."
+    },
+    {
+     "q": "What is a run-time error?",
+     "c": [
+      "a decimal is stored only approximately because of a limited number of bits",
+      "the program runs but behaves incorrectly",
+      "a mistake that only shows up while the program is running",
+      "the rules of the programming language are not followed"
+     ],
+     "a": 2,
+     "e": "A run-time error: a mistake that only shows up while the program is running."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>myList ← [5, 8]<br>DISPLAY(myList[5])</span>",
+     "c": [
+      "an overflow error",
+      "a run-time error",
+      "a round-off error",
+      "a syntax error"
+     ],
+     "a": 1,
+     "e": "A run-time error: the list has only 2 elements, so index 5 does not exist."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>sum ← 1<br>REPEAT UNTIL (sum = 4)<br>{<br>    sum ← sum + 2<br>}</span>",
+     "c": [
+      "a round-off error",
+      "a logic error",
+      "a run-time error",
+      "a syntax error"
+     ],
+     "a": 1,
+     "e": "A logic error: sum goes 1, 3, 5, … and is never 4, so the loop never ends."
+    },
+    {
+     "q": "What is an overflow error?",
+     "c": [
+      "the program runs but behaves incorrectly",
+      "a number is too large for the fixed number of bits",
+      "a mistake that only shows up while the program is running",
+      "a decimal is stored only approximately because of a limited number of bits"
+     ],
+     "a": 1,
+     "e": "An overflow error: a number is too large for the fixed number of bits."
+    }
+   ]
+  },
+  {
+   "title": "Testing and debugging",
+   "items": [
+    {
+     "q": "Which statement about testing programs is false?",
+     "c": [
+      "Test cases should include values at the limits of what the program accepts.",
+      "Testing one input is enough to show a program is correct.",
+      "An empty list is a useful test case for a list algorithm.",
+      "Fixing one bug and testing again is better than changing many things at once."
+     ],
+     "a": 1,
+     "e": "That statement is false. Use many inputs, including edge cases."
+    },
+    {
+     "q": "Which statement about testing programs is true?",
+     "c": [
+      "If a program runs, it has no errors.",
+      "Visualizations and debuggers can help find errors.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Testing one input is enough to show a program is correct."
+     ],
+     "a": 1,
+     "e": "Visualizations and debuggers can help find errors."
+    },
+    {
+     "q": "Which sentence about testing programs is correct?",
+     "c": [
+      "An empty list is a useful test case for a list algorithm.",
+      "Hand tracing is only for programs with no loops.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "A logic error stops the program from running at all."
+     ],
+     "a": 0,
+     "e": "An empty list is a useful test case for a list algorithm."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "Overflow errors happen when a program divides by zero.",
+      "Hand tracing means following the code step by step with paper and pencil.",
+      "A test case gives an input and the output the program should produce.",
+      "Adding DISPLAY statements is a way to find where a program goes wrong."
+     ],
+     "a": 0,
+     "e": "That statement is false. Dividing by zero is a run-time error; overflow is a number too big for its bits."
+    },
+    {
+     "q": "Which sentence about testing programs is correct?",
+     "c": [
+      "Hand tracing is only for programs with no loops.",
+      "Overflow errors happen when a program divides by zero.",
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "If a program runs, it has no errors."
+     ],
+     "a": 2,
+     "e": "Fixing one bug and testing again is better than changing many things at once."
+    },
+    {
+     "q": "Which statement about testing programs is true?",
+     "c": [
+      "If a program runs, it has no errors.",
+      "Testing one input is enough to show a program is correct.",
+      "A logic error stops the program from running at all.",
+      "Adding DISPLAY statements is a way to find where a program goes wrong."
+     ],
+     "a": 3,
+     "e": "Adding DISPLAY statements is a way to find where a program goes wrong."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "A test case gives an input and the output the program should produce.",
+      "An empty list is a useful test case for a list algorithm.",
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "Testing one input is enough to show a program is correct."
+     ],
+     "a": 3,
+     "e": "That statement is false. Use many inputs, including edge cases."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "An empty list is a useful test case for a list algorithm.",
+      "If a program runs, it has no errors."
+     ],
+     "a": 3,
+     "e": "That statement is false. It may still contain logic errors."
+    },
+    {
+     "q": "Which statement about testing programs is false?",
+     "c": [
+      "Testing with many different inputs makes errors more likely to be found.",
+      "Overflow errors happen when a program divides by zero.",
+      "Adding DISPLAY statements is a way to find where a program goes wrong.",
+      "Hand tracing means following the code step by step with paper and pencil."
+     ],
+     "a": 1,
+     "e": "That statement is false. Dividing by zero is a run-time error; overflow is a number too big for its bits."
+    },
+    {
+     "q": "Which statement about testing programs is true?",
+     "c": [
+      "A logic error stops the program from running at all.",
+      "Hand tracing means following the code step by step with paper and pencil.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Hand tracing is only for programs with no loops."
+     ],
+     "a": 1,
+     "e": "Hand tracing means following the code step by step with paper and pencil."
+    },
+    {
+     "q": "Which sentence about testing programs is correct?",
+     "c": [
+      "Adding DISPLAY statements is a way to find where a program goes wrong.",
+      "Testing one input is enough to show a program is correct.",
+      "If a program runs, it has no errors.",
+      "Overflow errors happen when a program divides by zero."
+     ],
+     "a": 0,
+     "e": "Adding DISPLAY statements is a way to find where a program goes wrong."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "Adding DISPLAY statements is a way to find where a program goes wrong.",
+      "A test case gives an input and the output the program should produce.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Visualizations and debuggers can help find errors."
+     ],
+     "a": 2,
+     "e": "That statement is false. They stop the program from running at all, so they are found quickly."
+    },
+    {
+     "q": "Which statement about testing programs is true?",
+     "c": [
+      "Test cases should include values at the limits of what the program accepts.",
+      "A logic error stops the program from running at all.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Hand tracing is only for programs with no loops."
+     ],
+     "a": 0,
+     "e": "Test cases should include values at the limits of what the program accepts."
+    },
+    {
+     "q": "Which statement about testing programs is false?",
+     "c": [
+      "Testing with many different inputs makes errors more likely to be found.",
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "Hand tracing is only for programs with no loops.",
+      "A test case gives an input and the output the program should produce."
+     ],
+     "a": 2,
+     "e": "That statement is false. Loops can be traced too, one repeat at a time."
+    },
+    {
+     "q": "Which statement about testing programs is false?",
+     "c": [
+      "A logic error stops the program from running at all.",
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "Adding DISPLAY statements is a way to find where a program goes wrong.",
+      "An empty list is a useful test case for a list algorithm."
+     ],
+     "a": 0,
+     "e": "That statement is false. That is a syntax error; a logic error gives wrong results."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "Visualizations and debuggers can help find errors.",
+      "A logic error stops the program from running at all.",
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "Testing with many different inputs makes errors more likely to be found."
+     ],
+     "a": 1,
+     "e": "That statement is false. That is a syntax error; a logic error gives wrong results."
+    },
+    {
+     "q": "Which sentence about testing programs is NOT correct?",
+     "c": [
+      "A test case gives an input and the output the program should produce.",
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "A program can run without crashing and still contain a logic error.",
+      "Hand tracing is only for programs with no loops."
+     ],
+     "a": 3,
+     "e": "That statement is false. Loops can be traced too, one repeat at a time."
+    },
+    {
+     "q": "Which sentence about testing programs is correct?",
+     "c": [
+      "Syntax errors are found only after the program has been used for a long time.",
+      "If a program runs, it has no errors.",
+      "Hand tracing means following the code step by step with paper and pencil.",
+      "A logic error stops the program from running at all."
+     ],
+     "a": 2,
+     "e": "Hand tracing means following the code step by step with paper and pencil."
+    },
+    {
+     "q": "Which statement about testing programs is false?",
+     "c": [
+      "Test cases should include values at the limits of what the program accepts.",
+      "Fixing one bug and testing again is better than changing many things at once.",
+      "If a program runs, it has no errors.",
+      "Logic errors can be found by comparing the actual output with the expected output."
+     ],
+     "a": 2,
+     "e": "That statement is false. It may still contain logic errors."
+    },
+    {
+     "q": "Which sentence about testing programs is correct?",
+     "c": [
+      "A logic error stops the program from running at all.",
+      "If a program runs, it has no errors.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "A test case gives an input and the output the program should produce."
+     ],
+     "a": 3,
+     "e": "A test case gives an input and the output the program should produce."
+    }
+   ]
+  },
+  {
+   "title": "Trace the code",
+   "items": [
+    {
+     "q": "<span class='code'>x ← 3<br>steps ← 0<br>REPEAT UNTIL (x ≥ 73)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "7",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>speed ← 20<br>IF (speed ≥ 65)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 20)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "20",
+      "bronze",
+      "gold",
+      "silver"
+     ],
+     "a": 3,
+     "e": "speed is 20. Check the conditions from the top: 20 &gt;= 65 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>x ← 4<br>steps ← 0<br>REPEAT UNTIL (x ≥ 29)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 3."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>steps ← 0<br>REPEAT UNTIL (x ≥ 43)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "4",
+      "7",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>temp ← 48<br>IF (temp ≥ 45)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 20)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "48",
+      "OK",
+      "fast",
+      "slow"
+     ],
+     "a": 2,
+     "e": "temp is 48. Check the conditions from the top: 48 &gt;= 45 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>speed ← 51<br>IF (speed ≥ 50)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 25)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "51",
+      "low",
+      "high",
+      "medium"
+     ],
+     "a": 2,
+     "e": "speed is 51. Check the conditions from the top: 51 &gt;= 50 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>speed ← 65<br>IF (speed ≥ 65)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 60)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "65",
+      "high",
+      "medium",
+      "low"
+     ],
+     "a": 1,
+     "e": "speed is 65. Check the conditions from the top: 65 &gt;= 65 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>n ← 89<br>REPEAT UNTIL (n ≤ 0)<br>{<br>    n ← n - 6<br>}<br>DISPLAY(n)</span>What is displayed when this code runs?",
+     "c": [
+      "-1",
+      "0",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>mark ← 25<br>IF (mark ≥ 25)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 20)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "hot",
+      "warm",
+      "25",
+      "cold"
+     ],
+     "a": 0,
+     "e": "mark is 25. Check the conditions from the top: 25 &gt;= 25 is true, so the first true branch prints “hot”."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>steps ← 0<br>REPEAT UNTIL (x ≥ 53)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "7",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>x ← 5<br>steps ← 0<br>REPEAT UNTIL (x ≥ 67)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 4."
+    },
+    {
+     "q": "<span class='code'>mark ← 30<br>IF (mark &gt; 40)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (mark &gt; 10)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "30",
+      "cold",
+      "hot",
+      "warm"
+     ],
+     "a": 3,
+     "e": "mark is 30. Check the conditions from the top: 30 &gt; 40 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>score ← 24<br>IF (score &gt; 35)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (score &gt; 25)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "gold",
+      "24",
+      "silver",
+      "bronze"
+     ],
+     "a": 3,
+     "e": "score is 24. Check the conditions from the top: 24 &gt; 35 is false, so the first true branch prints “bronze”."
+    },
+    {
+     "q": "<span class='code'>temp ← 81<br>IF (temp &gt; 80)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp &gt; 30)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "fast",
+      "slow",
+      "OK",
+      "81"
+     ],
+     "a": 0,
+     "e": "temp is 81. Check the conditions from the top: 81 &gt; 80 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>score ← 33<br>IF (score ≥ 30)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (score ≥ 20)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "gold",
+      "33",
+      "silver",
+      "bronze"
+     ],
+     "a": 0,
+     "e": "score is 33. Check the conditions from the top: 33 &gt;= 30 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>score ← 50<br>IF (score &gt; 70)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (score &gt; 50)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "50",
+      "OK",
+      "fast",
+      "slow"
+     ],
+     "a": 3,
+     "e": "score is 50. Check the conditions from the top: 50 &gt; 70 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>age ← 10<br>IF (age ≥ 40)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (age ≥ 10)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "medium",
+      "low",
+      "high",
+      "10"
+     ],
+     "a": 0,
+     "e": "age is 10. Check the conditions from the top: 10 &gt;= 40 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>x ← 3<br>steps ← 0<br>REPEAT UNTIL (x ≥ 44)<br>{<br>    x ← x * 2<br>    steps ← steps + 1<br>}<br>DISPLAY(steps)</span>What is displayed when this code runs?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 4."
+    },
+    {
+     "q": "<span class='code'>mark ← 52<br>IF (mark ≥ 50)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 45)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "OK",
+      "52",
+      "fast",
+      "slow"
+     ],
+     "a": 2,
+     "e": "mark is 52. Check the conditions from the top: 52 &gt;= 50 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>speed ← 44<br>IF (speed &gt; 75)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (speed &gt; 10)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "44",
+      "warm",
+      "hot",
+      "cold"
+     ],
+     "a": 1,
+     "e": "speed is 44. Check the conditions from the top: 44 &gt; 75 is false, so the first true branch prints “warm”."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "What kind of error is this?<span class='code'>IF (count > 40)  (it should include 40)</span>",
+     "c": [
+      "an overflow error",
+      "a round-off error",
+      "a logic error",
+      "a run-time error"
+     ],
+     "a": 2,
+     "e": "A logic error: it should be count ≥ 40."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>points ← 1<br>REPEAT UNTIL (points = 4)<br>{<br>    points ← points + 2<br>}</span>",
+     "c": [
+      "a run-time error",
+      "a logic error",
+      "an overflow error",
+      "a round-off error"
+     ],
+     "a": 1,
+     "e": "A logic error: points goes 1, 3, 5, … and is never 4, so the loop never ends."
+    },
+    {
+     "q": "Which statement about debugging is false?",
+     "c": [
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "A test case gives an input and the output the program should produce.",
+      "Testing one input is enough to show a program is correct.",
+      "Hand tracing means following the code step by step with paper and pencil."
+     ],
+     "a": 2,
+     "e": "That statement is false. Use many inputs, including edge cases."
+    },
+    {
+     "q": "Which sentence about debugging is correct?",
+     "c": [
+      "Testing one input is enough to show a program is correct.",
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "Overflow errors happen when a program divides by zero.",
+      "Hand tracing is only for programs with no loops."
+     ],
+     "a": 1,
+     "e": "Logic errors can be found by comparing the actual output with the expected output."
+    },
+    {
+     "q": "Which sentence about debugging is correct?",
+     "c": [
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Overflow errors happen when a program divides by zero.",
+      "A logic error stops the program from running at all.",
+      "Hand tracing means following the code step by step with paper and pencil."
+     ],
+     "a": 3,
+     "e": "Hand tracing means following the code step by step with paper and pencil."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>score ← 1<br>REPEAT UNTIL (score = 4)<br>{<br>    score ← score + 2<br>}</span>",
+     "c": [
+      "a round-off error",
+      "an overflow error",
+      "a syntax error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: score goes 1, 3, 5, … and is never 4, so the loop never ends."
+    },
+    {
+     "q": "<span class='code'>p ← 5<br>y ← 3<br>p ← p + y<br>y ← p * 2<br>DISPLAY(y)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "8",
+      "10",
+      "16"
+     ],
+     "a": 3,
+     "e": "p becomes 5 + 3 = 8, then y = 8 × 2 = 16."
+    },
+    {
+     "q": "Which statement about debugging is false?",
+     "c": [
+      "Adding DISPLAY statements is a way to find where a program goes wrong.",
+      "Hand tracing is only for programs with no loops.",
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "A program can run without crashing and still contain a logic error."
+     ],
+     "a": 1,
+     "e": "That statement is false. Loops can be traced too, one repeat at a time."
+    },
+    {
+     "q": "<span class='code'>q ← 6<br>q ← q + 3<br>q ← q - 3<br>DISPLAY(q)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "9",
+      "0",
+      "3"
+     ],
+     "a": 0,
+     "e": "6 + 3 = 9, then − 3 = 6."
+    },
+    {
+     "q": "Which sentence about debugging is NOT correct?",
+     "c": [
+      "An empty list is a useful test case for a list algorithm.",
+      "Test cases should include values at the limits of what the program accepts.",
+      "A program can run without crashing and still contain a logic error.",
+      "If a program runs, it has no errors."
+     ],
+     "a": 3,
+     "e": "That statement is false. It may still contain logic errors."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>PROCEDURE double(n)<br>{<br>    RETURN(n * 2)<br>  (no closing brace)</span>",
+     "c": [
+      "a syntax error",
+      "an overflow error",
+      "a round-off error",
+      "a run-time error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a brace is missing."
+    },
+    {
+     "q": "<span class='code'>b ← 9<br>x ← 8<br>b ← b + x<br>x ← b * 2<br>DISPLAY(x)</span>What is displayed when this code runs?",
+     "c": [
+      "17",
+      "34",
+      "18",
+      "16"
+     ],
+     "a": 1,
+     "e": "b becomes 9 + 8 = 17, then x = 17 × 2 = 34."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>IF (age > 50)  (it should include 50)</span>",
+     "c": [
+      "a logic error",
+      "a run-time error",
+      "a syntax error",
+      "an overflow error"
+     ],
+     "a": 0,
+     "e": "A logic error: it should be age ≥ 50."
+    },
+    {
+     "q": "Which statement about debugging is false?",
+     "c": [
+      "Logic errors can be found by comparing the actual output with the expected output.",
+      "Testing with many different inputs makes errors more likely to be found.",
+      "Syntax errors are found only after the program has been used for a long time.",
+      "Visualizations and debuggers can help find errors."
+     ],
+     "a": 2,
+     "e": "That statement is false. They stop the program from running at all, so they are found quickly."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>sum ← 7<br>DISPLAY(sum / (sum − 7))</span>",
+     "c": [
+      "a logic error",
+      "an overflow error",
+      "a run-time error",
+      "a syntax error"
+     ],
+     "a": 2,
+     "e": "A run-time error: sum − 7 is 0, and dividing by zero fails while the program runs."
+    },
+    {
+     "q": "<span class='code'>b ← 7<br>a ← 10<br>b ← a<br>a ← b<br>DISPLAY(b + a * 10)</span>What is displayed when this code runs?",
+     "c": [
+      "110",
+      "107",
+      "77",
+      "80"
+     ],
+     "a": 0,
+     "e": "After b = a, both hold 10, so a = b copies 10 too (this is not a swap)."
+    },
+    {
+     "q": "What kind of error is this?<span class='code'>total ← 3<br>DISPLAY(total / (total − 3))</span>",
+     "c": [
+      "a logic error",
+      "a syntax error",
+      "a run-time error",
+      "an overflow error"
+     ],
+     "a": 2,
+     "e": "A run-time error: total − 3 is 0, and dividing by zero fails while the program runs."
+    },
+    {
+     "q": "Which statement about debugging is false?",
+     "c": [
+      "Hand tracing means following the code step by step with paper and pencil.",
+      "Testing with many different inputs makes errors more likely to be found.",
+      "An empty list is a useful test case for a list algorithm.",
+      "If a program runs, it has no errors."
+     ],
+     "a": 3,
+     "e": "That statement is false. It may still contain logic errors."
+    },
+    {
+     "q": "<span class='code'>y ← 6<br>a ← y * 4 + 12<br>DISPLAY(a)</span>What is displayed when this code runs?",
+     "c": [
+      "36",
+      "22",
+      "96",
+      "24"
+     ],
+     "a": 0,
+     "e": "Multiplication first: 6 × 4 = 24, then + 12 = 36."
+    },
+    {
+     "q": "<span class='code'>q ← 4<br>p ← 5<br>q ← q + p<br>p ← q * 2<br>DISPLAY(p)</span>What is displayed when this code runs?",
+     "c": [
+      "10",
+      "18",
+      "8",
+      "9"
+     ],
+     "a": 1,
+     "e": "q becomes 4 + 5 = 9, then p = 9 × 2 = 18."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

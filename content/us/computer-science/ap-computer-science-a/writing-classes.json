@@ -1,0 +1,1157 @@
+{
+ "slug": "writing-classes",
+ "title": "Writing classes and constructors",
+ "seo_title": "AP CSA: Writing classes and constructors Practice Questions",
+ "short_title": "Writing classes",
+ "domain": "Class Creation",
+ "standard_code": "AP CSA 3.1–3.5",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-a",
+ "standard_text": "Abstraction and program design; the impact of program design; anatomy of a class with private instance variables; constructors; methods including accessors and mutators. (summary of the AP Computer Science A Course and Exam Description; code is in Java)",
+ "meta_desc": "Free AP Computer Science A practice on writing classes: instance variables, private and public, constructors, accessor and mutator methods, encapsulation and this. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "Private data, public methods",
+ "key_sub": "Instance variables are private; constructors set them up; accessors return values and mutators change them.",
+ "body_html": "<h2>How to think about it</h2><p>A class is written with <b>private instance variables</b> (each object has its own copy), one or more <b>constructors</b> that set the starting state, and <b>public methods</b>. An <b>accessor</b> (such as getCount) returns a value; a <b>mutator</b> (such as add) changes the object. Keeping data private and using methods is <b>encapsulation</b>. <b>this</b> refers to the current object, as in this.name = name;.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Two Counter objects c and d both start at 4. d.add(3). c.getCount()?</p><p class='sn-ex-s'>c and d are different objects.</p><p class='sn-ex-s'>Only d changed.</p><p class='sn-ex-a'>Answer: 4</p></div><h2>Common mistakes</h2><ul><li>Giving a constructor a return type.</li><li>Thinking a change to one object changes another object of the same class.</li></ul>",
+ "faq": [
+  {
+   "q": "Why make instance variables private?",
+   "a": "So other classes can only change them through the methods, which can check that the values make sense."
+  },
+  {
+   "q": "What does this.name = name; do?",
+   "a": "It stores the parameter name in the instance variable name of the current object."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Objects and state",
+   "items": [
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>Counter d = c;<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "1",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 1 through d changes the count that c sees: 6."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(9);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "17",
+      "12",
+      "20",
+      "21"
+     ],
+     "a": 2,
+     "e": "count starts at 3, then add(9) and add(8) give 20."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>c.add(3);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "4",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "count starts at 6, then add(3) and add(1) give 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = new Counter(8);<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "0",
+      "7",
+      "8",
+      "15"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 8."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "5",
+      "10",
+      "4"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "11",
+      "6",
+      "4",
+      "10"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = new Counter(3);<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "11",
+      "0",
+      "3"
+     ],
+     "a": 3,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 3."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = new Counter(1);<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "3",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 1."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>c.add(1);<br>c.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "14",
+      "9",
+      "5",
+      "13"
+     ],
+     "a": 3,
+     "e": "count starts at 8, then add(1) and add(4) give 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(9);<br>c.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "16",
+      "25",
+      "26",
+      "18"
+     ],
+     "a": 1,
+     "e": "count starts at 9, then add(9) and add(7) give 25."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = c;<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "10",
+      "2",
+      "11"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 2 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = new Counter(2);<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "2",
+      "0",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 2."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = new Counter(2);<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "a": 1,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 2."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>c.add(4);<br>c.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "13",
+      "14",
+      "9"
+     ],
+     "a": 1,
+     "e": "count starts at 5, then add(4) and add(4) give 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "12",
+      "5",
+      "13",
+      "7"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = c;<br>d.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "11",
+      "12",
+      "2"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 9 through d changes the count that c sees: 11."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "7",
+      "12",
+      "5"
+     ],
+     "a": 2,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>c.add(7);<br>c.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "19",
+      "20",
+      "12",
+      "14"
+     ],
+     "a": 0,
+     "e": "count starts at 7, then add(7) and add(5) give 19."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>Counter d = new Counter(7);<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "7",
+      "9",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 7."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>c.add(8);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "17",
+      "15",
+      "9",
+      "16"
+     ],
+     "a": 3,
+     "e": "count starts at 7, then add(8) and add(1) give 16."
+    }
+   ]
+  },
+  {
+   "title": "Class words",
+   "items": [
+    {
+     "q": "Which term is described here: returns the value of an instance variable without changing it?",
+     "c": [
+      "public",
+      "a local variable",
+      "a mutator method",
+      "an accessor method"
+     ],
+     "a": 3,
+     "e": "An accessor method: returns the value of an instance variable without changing it."
+    },
+    {
+     "q": "What is private?",
+     "c": [
+      "can only be used inside the class itself",
+      "one variable shared by every object of the class",
+      "refers to the object whose method or constructor is running",
+      "keeping instance variables private and giving access through methods"
+     ],
+     "a": 0,
+     "e": "Private: can only be used inside the class itself."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a mutator method – changes the value of an instance variable",
+      "an overloaded constructor – one of several constructors with different parameter lists",
+      "a local variable – returns the value of an instance variable without changing it",
+      "this – refers to the object whose method or constructor is running"
+     ],
+     "a": 2,
+     "e": "A local variable: a variable declared inside a method that only exists while the method runs."
+    },
+    {
+     "q": "What is encapsulation?",
+     "c": [
+      "keeping instance variables private and giving access through methods",
+      "one variable shared by every object of the class",
+      "returns the value of an instance variable without changing it",
+      "one of several constructors with different parameter lists"
+     ],
+     "a": 0,
+     "e": "Encapsulation: keeping instance variables private and giving access through methods."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "this – refers to the object whose method or constructor is running",
+      "a mutator method – returns the value of an instance variable without changing it",
+      "private – can only be used inside the class itself",
+      "an accessor method – returns the value of an instance variable without changing it"
+     ],
+     "a": 1,
+     "e": "A mutator method: changes the value of an instance variable."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a static variable – one variable shared by every object of the class",
+      "public – can be used from any other class",
+      "a local variable – a variable declared inside a method that only exists while the method runs",
+      "encapsulation – refers to the object whose method or constructor is running"
+     ],
+     "a": 3,
+     "e": "Encapsulation: keeping instance variables private and giving access through methods."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a mutator method – refers to the object whose method or constructor is running",
+      "encapsulation – keeping instance variables private and giving access through methods",
+      "an accessor method – changes the value of an instance variable",
+      "a static variable – keeping instance variables private and giving access through methods"
+     ],
+     "a": 1,
+     "e": "Encapsulation: keeping instance variables private and giving access through methods."
+    },
+    {
+     "q": "What is this?",
+     "c": [
+      "keeping instance variables private and giving access through methods",
+      "refers to the object whose method or constructor is running",
+      "one of several constructors with different parameter lists",
+      "returns the value of an instance variable without changing it"
+     ],
+     "a": 1,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a mutator method – changes the value of an instance variable",
+      "public – can be used from any other class",
+      "an accessor method – returns the value of an instance variable without changing it",
+      "this – one variable shared by every object of the class"
+     ],
+     "a": 3,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "Which term is described here: one variable shared by every object of the class?",
+     "c": [
+      "private",
+      "this",
+      "an accessor method",
+      "a static variable"
+     ],
+     "a": 3,
+     "e": "A static variable: one variable shared by every object of the class."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "this – refers to the object whose method or constructor is running",
+      "a mutator method – a variable declared inside a method that only exists while the method runs",
+      "a local variable – keeping instance variables private and giving access through methods",
+      "public – returns the value of an instance variable without changing it"
+     ],
+     "a": 0,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "Which term is described here: can be used from any other class?",
+     "c": [
+      "an overloaded constructor",
+      "a mutator method",
+      "public",
+      "a static variable"
+     ],
+     "a": 2,
+     "e": "Public: can be used from any other class."
+    },
+    {
+     "q": "Which term is described here: refers to the object whose method or constructor is running?",
+     "c": [
+      "a local variable",
+      "an accessor method",
+      "private",
+      "this"
+     ],
+     "a": 3,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "What is public?",
+     "c": [
+      "a variable declared inside a method that only exists while the method runs",
+      "returns the value of an instance variable without changing it",
+      "can be used from any other class",
+      "one variable shared by every object of the class"
+     ],
+     "a": 2,
+     "e": "Public: can be used from any other class."
+    },
+    {
+     "q": "Which term is described here: keeping instance variables private and giving access through methods?",
+     "c": [
+      "an accessor method",
+      "an overloaded constructor",
+      "encapsulation",
+      "private"
+     ],
+     "a": 2,
+     "e": "Encapsulation: keeping instance variables private and giving access through methods."
+    },
+    {
+     "q": "What is a mutator method?",
+     "c": [
+      "changes the value of an instance variable",
+      "a variable declared inside a method that only exists while the method runs",
+      "can only be used inside the class itself",
+      "one of several constructors with different parameter lists"
+     ],
+     "a": 0,
+     "e": "A mutator method: changes the value of an instance variable."
+    },
+    {
+     "q": "What is an accessor method?",
+     "c": [
+      "can only be used inside the class itself",
+      "returns the value of an instance variable without changing it",
+      "refers to the object whose method or constructor is running",
+      "keeping instance variables private and giving access through methods"
+     ],
+     "a": 1,
+     "e": "An accessor method: returns the value of an instance variable without changing it."
+    },
+    {
+     "q": "What is an overloaded constructor?",
+     "c": [
+      "can only be used inside the class itself",
+      "one of several constructors with different parameter lists",
+      "one variable shared by every object of the class",
+      "can be used from any other class"
+     ],
+     "a": 1,
+     "e": "An overloaded constructor: one of several constructors with different parameter lists."
+    },
+    {
+     "q": "Which term is described here: a variable declared inside a method that only exists while the method runs?",
+     "c": [
+      "a local variable",
+      "encapsulation",
+      "public",
+      "a mutator method"
+     ],
+     "a": 0,
+     "e": "A local variable: a variable declared inside a method that only exists while the method runs."
+    },
+    {
+     "q": "What is a static variable?",
+     "c": [
+      "returns the value of an instance variable without changing it",
+      "a variable declared inside a method that only exists while the method runs",
+      "one variable shared by every object of the class",
+      "one of several constructors with different parameter lists"
+     ],
+     "a": 2,
+     "e": "A static variable: one variable shared by every object of the class."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about writing classes is true?",
+     "c": [
+      "Instance variables are usually declared private.",
+      "A static variable has a separate copy in every object.",
+      "Private instance variables can be changed from any class.",
+      "A local variable keeps its value after the method ends."
+     ],
+     "a": 0,
+     "e": "Instance variables are usually declared private."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "A mutator method is often void.",
+      "A static method cannot use instance variables directly.",
+      "If no constructor is written, Java provides a default one.",
+      "A static variable has a separate copy in every object."
+     ],
+     "a": 3,
+     "e": "That statement is false. There is only one copy, shared by all objects."
+    },
+    {
+     "q": "Which sentence about writing classes is correct?",
+     "c": [
+      "A local variable keeps its value after the method ends.",
+      "A constructor has the same name as its class.",
+      "this refers to the class, not to an object.",
+      "A static variable has a separate copy in every object."
+     ],
+     "a": 1,
+     "e": "A constructor has the same name as its class."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "A constructor has a return type of void.",
+      "If no constructor is written, Java provides a default one.",
+      "Each object has its own copy of the instance variables.",
+      "A mutator method is often void."
+     ],
+     "a": 0,
+     "e": "That statement is false. Constructors have no return type at all."
+    },
+    {
+     "q": "Which statement about writing classes is true?",
+     "c": [
+      "Private instance variables can be changed from any class.",
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "A local variable keeps its value after the method ends.",
+      "A constructor has a return type of void."
+     ],
+     "a": 1,
+     "e": "this.x = x; sets the instance variable x to the parameter x."
+    },
+    {
+     "q": "Which sentence about writing classes is correct?",
+     "c": [
+      "this refers to the class, not to an object.",
+      "Private instance variables can be changed from any class.",
+      "A static variable has a separate copy in every object.",
+      "Encapsulation lets a class check values before changing its data."
+     ],
+     "a": 3,
+     "e": "Encapsulation lets a class check values before changing its data."
+    },
+    {
+     "q": "Which sentence about writing classes is correct?",
+     "c": [
+      "A static variable has a separate copy in every object.",
+      "Private instance variables can be changed from any class.",
+      "An accessor method always changes the object's state.",
+      "A static method cannot use instance variables directly."
+     ],
+     "a": 3,
+     "e": "A static method cannot use instance variables directly."
+    },
+    {
+     "q": "Which sentence about writing classes is correct?",
+     "c": [
+      "A local variable keeps its value after the method ends.",
+      "A constructor has a return type of void.",
+      "A class can have more than one constructor.",
+      "this refers to the class, not to an object."
+     ],
+     "a": 2,
+     "e": "A class can have more than one constructor."
+    },
+    {
+     "q": "Which statement about writing classes is true?",
+     "c": [
+      "A constructor has a return type of void.",
+      "Private instance variables can be changed from any class.",
+      "Each object has its own copy of the instance variables.",
+      "A static variable has a separate copy in every object."
+     ],
+     "a": 2,
+     "e": "Each object has its own copy of the instance variables."
+    },
+    {
+     "q": "Which statement about writing classes is false?",
+     "c": [
+      "If no constructor is written, Java provides a default one.",
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "Encapsulation lets a class check values before changing its data.",
+      "this refers to the class, not to an object."
+     ],
+     "a": 3,
+     "e": "That statement is false. this refers to the current object."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "If no constructor is written, Java provides a default one.",
+      "Private instance variables can be changed from any class.",
+      "A class can have more than one constructor.",
+      "Instance variables are usually declared private."
+     ],
+     "a": 1,
+     "e": "That statement is false. Only code inside the class can use them."
+    },
+    {
+     "q": "Which statement about writing classes is false?",
+     "c": [
+      "A static method cannot use instance variables directly.",
+      "A constructor has the same name as its class.",
+      "A local variable keeps its value after the method ends.",
+      "Encapsulation lets a class check values before changing its data."
+     ],
+     "a": 2,
+     "e": "That statement is false. It only exists while the method runs."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "Accessor methods usually start with get.",
+      "A mutator method is often void.",
+      "Each object has its own copy of the instance variables.",
+      "A local variable keeps its value after the method ends."
+     ],
+     "a": 3,
+     "e": "That statement is false. It only exists while the method runs."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "this refers to the class, not to an object.",
+      "If no constructor is written, Java provides a default one.",
+      "Each object has its own copy of the instance variables.",
+      "Instance variables are usually declared private."
+     ],
+     "a": 0,
+     "e": "That statement is false. this refers to the current object."
+    },
+    {
+     "q": "Which statement about writing classes is false?",
+     "c": [
+      "If no constructor is written, Java provides a default one.",
+      "A mutator method is often void.",
+      "A constructor has a return type of void.",
+      "A static method cannot use instance variables directly."
+     ],
+     "a": 2,
+     "e": "That statement is false. Constructors have no return type at all."
+    },
+    {
+     "q": "Which sentence about writing classes is correct?",
+     "c": [
+      "A constructor has a return type of void.",
+      "A local variable keeps its value after the method ends.",
+      "Each object has its own copy of the instance variables.",
+      "An accessor method always changes the object's state."
+     ],
+     "a": 2,
+     "e": "Each object has its own copy of the instance variables."
+    },
+    {
+     "q": "Which sentence about writing classes is NOT correct?",
+     "c": [
+      "A static method cannot use instance variables directly.",
+      "An accessor method always changes the object's state.",
+      "Each object has its own copy of the instance variables.",
+      "Encapsulation lets a class check values before changing its data."
+     ],
+     "a": 1,
+     "e": "That statement is false. An accessor only returns a value; a mutator changes it."
+    },
+    {
+     "q": "Which statement about writing classes is false?",
+     "c": [
+      "A static variable has a separate copy in every object.",
+      "Instance variables are usually declared private.",
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "If no constructor is written, Java provides a default one."
+     ],
+     "a": 0,
+     "e": "That statement is false. There is only one copy, shared by all objects."
+    },
+    {
+     "q": "Which statement about writing classes is true?",
+     "c": [
+      "A local variable keeps its value after the method ends.",
+      "Encapsulation lets a class check values before changing its data.",
+      "A constructor has a return type of void.",
+      "Private instance variables can be changed from any class."
+     ],
+     "a": 1,
+     "e": "Encapsulation lets a class check values before changing its data."
+    },
+    {
+     "q": "Which statement about writing classes is true?",
+     "c": [
+      "Accessor methods usually start with get.",
+      "A static variable has a separate copy in every object.",
+      "A local variable keeps its value after the method ends.",
+      "Private instance variables can be changed from any class."
+     ],
+     "a": 0,
+     "e": "Accessor methods usually start with get."
+    }
+   ]
+  },
+  {
+   "title": "Constructors and methods",
+   "items": [
+    {
+     "q": "What is null?",
+     "c": [
+      "the method name and its list of parameter types",
+      "code that runs when an object is created with new and sets its starting state",
+      "a reference that does not point to any object",
+      "a method that does not return a value"
+     ],
+     "a": 2,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "What is an instance variable?",
+     "c": [
+      "a method that does not return a value",
+      "an attribute that each object of a class has its own copy of",
+      "a method that belongs to the class and is called with the class name",
+      "a specific instance of a class"
+     ],
+     "a": 1,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "Which term is described here: an attribute that each object of a class has its own copy of?",
+     "c": [
+      "a constructor",
+      "an instance variable",
+      "a static method",
+      "a method signature"
+     ],
+     "a": 1,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "What is a method signature?",
+     "c": [
+      "a blueprint that defines the attributes and behaviors of objects",
+      "code that runs when an object is created with new and sets its starting state",
+      "the method name and its list of parameter types",
+      "a method that belongs to the class and is called with the class name"
+     ],
+     "a": 2,
+     "e": "A method signature: the method name and its list of parameter types."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "1",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 7."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = new Counter(2);<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "2",
+      "0",
+      "7"
+     ],
+     "a": 1,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 2."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>Counter d = new Counter(7);<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "0",
+      "8",
+      "7",
+      "1"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 7."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = c;<br>d.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "3",
+      "12",
+      "13",
+      "9"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 9 through d changes the count that c sees: 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = c;<br>d.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "10",
+      "11",
+      "6"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 4 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "0",
+      "6",
+      "15",
+      "9"
+     ],
+     "a": 3,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>Counter d = c;<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "9",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 3 through d changes the count that c sees: 8."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an instance variable – a specific instance of a class",
+      "a static method – a method that belongs to the class and is called with the class name",
+      "a class – a blueprint that defines the attributes and behaviors of objects",
+      "a method signature – the method name and its list of parameter types"
+     ],
+     "a": 0,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = c;<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 1 through d changes the count that c sees: 4."
+    },
+    {
+     "q": "Which term is described here: a reference that does not point to any object?",
+     "c": [
+      "null",
+      "a static method",
+      "an object",
+      "a method signature"
+     ],
+     "a": 0,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "Which term is described here: code that runs when an object is created with new and sets its starting state?",
+     "c": [
+      "a constructor",
+      "an instance variable",
+      "a class",
+      "a static method"
+     ],
+     "a": 0,
+     "e": "A constructor: code that runs when an object is created with new and sets its starting state."
+    },
+    {
+     "q": "What is a class?",
+     "c": [
+      "an attribute that each object of a class has its own copy of",
+      "a reference that does not point to any object",
+      "a specific instance of a class",
+      "a blueprint that defines the attributes and behaviors of objects"
+     ],
+     "a": 3,
+     "e": "A class: a blueprint that defines the attributes and behaviors of objects."
+    },
+    {
+     "q": "What is a constructor?",
+     "c": [
+      "the method name and its list of parameter types",
+      "a reference that does not point to any object",
+      "code that runs when an object is created with new and sets its starting state",
+      "documentation that tells you what the classes and methods of a library do"
+     ],
+     "a": 2,
+     "e": "A constructor: code that runs when an object is created with new and sets its starting state."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(6);<br>c.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "15",
+      "9",
+      "19",
+      "18"
+     ],
+     "a": 3,
+     "e": "count starts at 3, then add(6) and add(9) give 18."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(9);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "26",
+      "27",
+      "18",
+      "17"
+     ],
+     "a": 0,
+     "e": "count starts at 9, then add(9) and add(8) give 26."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an instance variable – a method that does not return a value",
+      "a class – a specific instance of a class",
+      "null – a method that does not return a value",
+      "an API – documentation that tells you what the classes and methods of a library do"
+     ],
+     "a": 3,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which sentence about constructors is correct?",
+     "c": [
+      "A static variable has a separate copy in every object.",
+      "A local variable keeps its value after the method ends.",
+      "An accessor method always changes the object's state.",
+      "A class can have more than one constructor."
+     ],
+     "a": 3,
+     "e": "A class can have more than one constructor."
+    },
+    {
+     "q": "Which sentence about constructors is NOT correct?",
+     "c": [
+      "If no constructor is written, Java provides a default one.",
+      "A mutator method is often void.",
+      "this refers to the class, not to an object.",
+      "Each object has its own copy of the instance variables."
+     ],
+     "a": 2,
+     "e": "That statement is false. this refers to the current object."
+    },
+    {
+     "q": "What is a local variable?",
+     "c": [
+      "changes the value of an instance variable",
+      "can only be used inside the class itself",
+      "one variable shared by every object of the class",
+      "a variable declared inside a method that only exists while the method runs"
+     ],
+     "a": 3,
+     "e": "A local variable: a variable declared inside a method that only exists while the method runs."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "14",
+      "5",
+      "8"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "0",
+      "9",
+      "4"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = c;<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "11",
+      "12",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 8 through d changes the count that c sees: 11."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = c;<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "1",
+      "8",
+      "10"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 8 through d changes the count that c sees: 9."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a static variable – one variable shared by every object of the class",
+      "public – can be used from any other class",
+      "an overloaded constructor – one of several constructors with different parameter lists",
+      "this – one of several constructors with different parameter lists"
+     ],
+     "a": 3,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "6",
+      "7",
+      "14"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "1",
+      "0",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "Which statement about constructors is true?",
+     "c": [
+      "A constructor has a return type of void.",
+      "Each object has its own copy of the instance variables.",
+      "Private instance variables can be changed from any class.",
+      "this refers to the class, not to an object."
+     ],
+     "a": 1,
+     "e": "Each object has its own copy of the instance variables."
+    },
+    {
+     "q": "Which statement about constructors is false?",
+     "c": [
+      "Accessor methods usually start with get.",
+      "A local variable keeps its value after the method ends.",
+      "A mutator method is often void.",
+      "Encapsulation lets a class check values before changing its data."
+     ],
+     "a": 1,
+     "e": "That statement is false. It only exists while the method runs."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(9);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "20",
+      "18",
+      "21",
+      "11"
+     ],
+     "a": 0,
+     "e": "count starts at 9, then add(9) and add(2) give 20."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "3",
+      "5",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 8."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "private – can only be used inside the class itself",
+      "public – can be used from any other class",
+      "a static variable – one variable shared by every object of the class",
+      "this – returns the value of an instance variable without changing it"
+     ],
+     "a": 3,
+     "e": "This: refers to the object whose method or constructor is running."
+    },
+    {
+     "q": "Which sentence about constructors is NOT correct?",
+     "c": [
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "Private instance variables can be changed from any class.",
+      "A constructor has the same name as its class.",
+      "If no constructor is written, Java provides a default one."
+     ],
+     "a": 1,
+     "e": "That statement is false. Only code inside the class can use them."
+    },
+    {
+     "q": "Which term is described here: changes the value of an instance variable?",
+     "c": [
+      "encapsulation",
+      "private",
+      "a mutator method",
+      "a static variable"
+     ],
+     "a": 2,
+     "e": "A mutator method: changes the value of an instance variable."
+    },
+    {
+     "q": "Which term is described here: one of several constructors with different parameter lists?",
+     "c": [
+      "encapsulation",
+      "this",
+      "an overloaded constructor",
+      "private"
+     ],
+     "a": 2,
+     "e": "An overloaded constructor: one of several constructors with different parameter lists."
+    },
+    {
+     "q": "Which statement about constructors is false?",
+     "c": [
+      "Instance variables are usually declared private.",
+      "A constructor has a return type of void.",
+      "If no constructor is written, Java provides a default one.",
+      "Accessor methods usually start with get."
+     ],
+     "a": 1,
+     "e": "That statement is false. Constructors have no return type at all."
+    },
+    {
+     "q": "Which sentence about constructors is correct?",
+     "c": [
+      "An accessor method always changes the object's state.",
+      "If no constructor is written, Java provides a default one.",
+      "this refers to the class, not to an object.",
+      "Private instance variables can be changed from any class."
+     ],
+     "a": 1,
+     "e": "If no constructor is written, Java provides a default one."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

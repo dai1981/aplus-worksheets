@@ -1,0 +1,1157 @@
+{
+ "slug": "boolean-expressions-and-conditionals",
+ "title": "Boolean expressions and conditionals",
+ "seo_title": "AP CSP: Boolean expressions and conditionals Practice Questions",
+ "short_title": "Conditionals",
+ "domain": "Algorithms and Programming",
+ "standard_code": "AP CSP 3.5–3.7 (AAP-2.E–AAP-2.I)",
+ "standard_url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles",
+ "standard_text": "Boolean expressions with relational and logical operators; conditionals (selection) and nested conditionals. (summary of the AP Computer Science Principles Course and Exam Description; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free AP Computer Science Principles practice on conditionals: relational operators, AND, OR and NOT, IF and IF–ELSE, and nested conditionals. 100 multiple-choice questions with answers and explanations, plus a printable worksheet.",
+ "key_big": "AND: both. OR: at least one.",
+ "key_sub": "A condition is true or false. IF runs its block only when the condition is true; ELSE runs otherwise.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>Boolean</b> value is true or false. Relational operators (=, ≠, &gt;, &lt;, ≥, ≤) compare values. <b>AND</b> is true only when both sides are true, <b>OR</b> when at least one is, and <b>NOT</b> flips the value. <b>IF (condition) { … } ELSE { … }</b> chooses which block runs; conditionals can be <b>nested</b> inside each other.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>x ← 7. IF (x > 5 AND x < 7) …? Is the condition true?</p><p class='sn-ex-s'>x > 5 is true.</p><p class='sn-ex-s'>x < 7 is false (7 is not less than 7).</p><p class='sn-ex-s'>true AND false is false.</p><p class='sn-ex-a'>Answer: No, it is false</p></div><h2>Common mistakes</h2><ul><li>Treating x &lt; 7 as true when x is 7.</li><li>Thinking OR needs both sides to be true.</li></ul>",
+ "faq": [
+  {
+   "q": "When is A OR B false?",
+   "a": "Only when both A and B are false."
+  },
+  {
+   "q": "What does a nested conditional do?",
+   "a": "It checks a second condition only after the first has been checked, so it can choose between more than two outcomes."
+  }
+ ],
+ "sets": [
+  {
+   "title": "IF and ELSE",
+   "items": [
+    {
+     "q": "<span class='code'>speed ← 15<br>IF (speed &gt; 80)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed &gt; 15)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "15",
+      "high",
+      "medium",
+      "low"
+     ],
+     "a": 3,
+     "e": "speed is 15. Check the conditions from the top: 15 &gt; 80 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>age ← 49<br>IF (age &gt; 70)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 50)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "silver",
+      "bronze",
+      "49",
+      "gold"
+     ],
+     "a": 1,
+     "e": "age is 49. Check the conditions from the top: 49 &gt; 70 is false, so the first true branch prints “bronze”."
+    },
+    {
+     "q": "<span class='code'>temp ← 63<br>IF (temp ≥ 60)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 15)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "high",
+      "63",
+      "low",
+      "medium"
+     ],
+     "a": 0,
+     "e": "temp is 63. Check the conditions from the top: 63 &gt;= 60 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>speed ← 75<br>IF (speed ≥ 75)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 60)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "75",
+      "medium",
+      "high",
+      "low"
+     ],
+     "a": 2,
+     "e": "speed is 75. Check the conditions from the top: 75 &gt;= 75 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>mark ← 60<br>IF (mark ≥ 85)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 60)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "OK",
+      "fast",
+      "60",
+      "slow"
+     ],
+     "a": 0,
+     "e": "mark is 60. Check the conditions from the top: 60 &gt;= 85 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>temp ← 50<br>IF (temp &gt; 50)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp &gt; 30)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "OK",
+      "fast",
+      "slow",
+      "50"
+     ],
+     "a": 0,
+     "e": "temp is 50. Check the conditions from the top: 50 &gt; 50 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>speed ← 60<br>IF (speed ≥ 70)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 60)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "hot",
+      "warm",
+      "cold",
+      "60"
+     ],
+     "a": 1,
+     "e": "speed is 60. Check the conditions from the top: 60 &gt;= 70 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>score ← 55<br>IF (score ≥ 60)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (score ≥ 35)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "fast",
+      "OK",
+      "55",
+      "slow"
+     ],
+     "a": 1,
+     "e": "score is 55. Check the conditions from the top: 55 &gt;= 60 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>mark ← 15<br>IF (mark &gt; 60)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (mark &gt; 10)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "medium",
+      "15",
+      "high",
+      "low"
+     ],
+     "a": 0,
+     "e": "mark is 15. Check the conditions from the top: 15 &gt; 60 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>age ← 86<br>IF (age &gt; 85)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 50)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "slow",
+      "fast",
+      "86",
+      "OK"
+     ],
+     "a": 1,
+     "e": "age is 86. Check the conditions from the top: 86 &gt; 85 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>score ← 40<br>IF (score &gt; 40)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (score &gt; 20)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "low",
+      "40",
+      "high",
+      "medium"
+     ],
+     "a": 3,
+     "e": "score is 40. Check the conditions from the top: 40 &gt; 40 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>temp ← 18<br>IF (temp &gt; 55)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (temp &gt; 20)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "high",
+      "18",
+      "medium",
+      "low"
+     ],
+     "a": 3,
+     "e": "temp is 18. Check the conditions from the top: 18 &gt; 55 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>temp ← 33<br>IF (temp ≥ 60)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 35)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "33",
+      "OK",
+      "fast",
+      "slow"
+     ],
+     "a": 3,
+     "e": "temp is 33. Check the conditions from the top: 33 &gt;= 60 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>temp ← 85<br>IF (temp ≥ 85)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 10)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "85",
+      "gold",
+      "bronze",
+      "silver"
+     ],
+     "a": 1,
+     "e": "temp is 85. Check the conditions from the top: 85 &gt;= 85 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>score ← 38<br>IF (score &gt; 45)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (score &gt; 15)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "low",
+      "high",
+      "medium",
+      "38"
+     ],
+     "a": 2,
+     "e": "score is 38. Check the conditions from the top: 38 &gt; 45 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>mark ← 30<br>IF (mark &gt; 30)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (mark &gt; 25)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "bronze",
+      "30",
+      "silver",
+      "gold"
+     ],
+     "a": 2,
+     "e": "mark is 30. Check the conditions from the top: 30 &gt; 30 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>temp ← 63<br>IF (temp &gt; 70)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (temp &gt; 65)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "gold",
+      "silver",
+      "bronze",
+      "63"
+     ],
+     "a": 2,
+     "e": "temp is 63. Check the conditions from the top: 63 &gt; 70 is false, so the first true branch prints “bronze”."
+    },
+    {
+     "q": "<span class='code'>age ← 48<br>IF (age &gt; 80)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 50)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "medium",
+      "high",
+      "48",
+      "low"
+     ],
+     "a": 3,
+     "e": "age is 48. Check the conditions from the top: 48 &gt; 80 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>temp ← 70<br>IF (temp ≥ 85)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 60)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "OK",
+      "70",
+      "slow",
+      "fast"
+     ],
+     "a": 0,
+     "e": "temp is 70. Check the conditions from the top: 70 &gt;= 85 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>age ← 48<br>IF (age ≥ 45)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (age ≥ 30)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "48",
+      "bronze",
+      "gold",
+      "silver"
+     ],
+     "a": 2,
+     "e": "age is 48. Check the conditions from the top: 48 &gt;= 45 is true, so the first true branch prints “gold”."
+    }
+   ]
+  },
+  {
+   "title": "Boolean expressions",
+   "items": [
+    {
+     "q": "<span class='code'>x ← 16<br>y ← 16<br>DISPLAY(x &gt; 14 OR y &lt; 13)</span>What is displayed when this code runs?",
+     "c": [
+      "16",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 14 is true and y &lt; 13 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 5<br>y ← 8<br>DISPLAY(x &gt; 19 AND y &lt; 19)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "5"
+     ],
+     "a": 1,
+     "e": "x &gt; 19 is false and y &lt; 19 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 13<br>y ← 1<br>DISPLAY(x &gt; 19 AND y &lt; 7)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "13"
+     ],
+     "a": 1,
+     "e": "x &gt; 19 is false and y &lt; 7 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>y ← 3<br>DISPLAY(x &gt; 13 AND y &lt; 18)</span>What is displayed when this code runs?",
+     "c": [
+      "2",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "x &gt; 13 is false and y &lt; 18 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 4<br>y ← 14<br>DISPLAY(x &gt; 15 OR y &lt; 8)</span>What is displayed when this code runs?",
+     "c": [
+      "false",
+      "an error message",
+      "4",
+      "true"
+     ],
+     "a": 0,
+     "e": "x &gt; 15 is false and y &lt; 8 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 17<br>y ← 1<br>DISPLAY(x &gt; 16 AND y &lt; 16)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "17",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 16 is true and y &lt; 16 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 1<br>y ← 13<br>DISPLAY(x &gt; 4 AND y &lt; 11)</span>What is displayed when this code runs?",
+     "c": [
+      "1",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "x &gt; 4 is false and y &lt; 11 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>y ← 20<br>DISPLAY(x &gt; 5 OR y &lt; 10)</span>What is displayed when this code runs?",
+     "c": [
+      "2",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 1,
+     "e": "x &gt; 5 is false and y &lt; 10 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 11<br>y ← 4<br>DISPLAY(x &gt; 20 OR y &lt; 6)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "11",
+      "false",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 20 is false and y &lt; 6 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 8<br>y ← 8<br>DISPLAY(x &gt; 19 OR y &lt; 18)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "false",
+      "true",
+      "8"
+     ],
+     "a": 2,
+     "e": "x &gt; 19 is false and y &lt; 18 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 7<br>y ← 4<br>DISPLAY(x &gt; 5 OR y &lt; 2)</span>What is displayed when this code runs?",
+     "c": [
+      "7",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 5 is true and y &lt; 2 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 12<br>y ← 3<br>DISPLAY(x &gt; 7 OR y &lt; 19)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "12",
+      "false",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 7 is true and y &lt; 19 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 6<br>y ← 19<br>DISPLAY(x &gt; 18 AND y &lt; 14)</span>What is displayed when this code runs?",
+     "c": [
+      "false",
+      "an error message",
+      "6",
+      "true"
+     ],
+     "a": 0,
+     "e": "x &gt; 18 is false and y &lt; 14 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>y ← 15<br>DISPLAY(x &gt; 9 OR y &lt; 10)</span>What is displayed when this code runs?",
+     "c": [
+      "2",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "x &gt; 9 is false and y &lt; 10 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 5<br>y ← 1<br>DISPLAY(x &gt; 6 OR y &lt; 7)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "5",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 6 is false and y &lt; 7 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 6<br>y ← 19<br>DISPLAY(x &gt; 4 AND y &lt; 7)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 1,
+     "e": "x &gt; 4 is true and y &lt; 7 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 13<br>y ← 6<br>DISPLAY(x &gt; 6 OR y &lt; 10)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "13",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 6 is true and y &lt; 10 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 10<br>y ← 10<br>DISPLAY(x &gt; 9 AND y &lt; 14)</span>What is displayed when this code runs?",
+     "c": [
+      "10",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "x &gt; 9 is true and y &lt; 14 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 3<br>y ← 2<br>DISPLAY(x &gt; 9 AND y &lt; 15)</span>What is displayed when this code runs?",
+     "c": [
+      "3",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "x &gt; 9 is false and y &lt; 15 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 10<br>y ← 19<br>DISPLAY(x &gt; 4 OR y &lt; 10)</span>What is displayed when this code runs?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "10"
+     ],
+     "a": 2,
+     "e": "x &gt; 4 is true and y &lt; 10 is false; OR is true only if at least one is true."
+    }
+   ]
+  },
+  {
+   "title": "AND, OR and NOT",
+   "items": [
+    {
+     "q": "x = 9 and y = 3. What is the value of <b>NOT (x &gt; 9 OR y &lt; 15)</b>?",
+     "c": [
+      "9",
+      "FALSE",
+      "TRUE",
+      "an error"
+     ],
+     "a": 1,
+     "e": "x &gt; 9 is FALSE and y &lt; 15 is TRUE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 3 and y = 9. What is the value of <b>x &gt; 18 OR y &lt; 6</b>?",
+     "c": [
+      "3",
+      "an error",
+      "FALSE",
+      "TRUE"
+     ],
+     "a": 2,
+     "e": "x &gt; 18 is FALSE and y &lt; 6 is FALSE; OR gives FALSE."
+    },
+    {
+     "q": "x = 2 and y = 14. What is the value of <b>x &gt; 20 OR y &lt; 20</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "FALSE",
+      "2"
+     ],
+     "a": 0,
+     "e": "x &gt; 20 is FALSE and y &lt; 20 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 20 and y = 17. What is the value of <b>x &gt; 19 OR y &lt; 10</b>?",
+     "c": [
+      "an error",
+      "FALSE",
+      "TRUE",
+      "20"
+     ],
+     "a": 2,
+     "e": "x &gt; 19 is TRUE and y &lt; 10 is FALSE; OR gives TRUE."
+    },
+    {
+     "q": "x = 6 and y = 16. What is the value of <b>x &gt; 5 AND y &lt; 3</b>?",
+     "c": [
+      "TRUE",
+      "6",
+      "an error",
+      "FALSE"
+     ],
+     "a": 3,
+     "e": "x &gt; 5 is TRUE and y &lt; 3 is FALSE; AND gives FALSE."
+    },
+    {
+     "q": "x = 8 and y = 4. What is the value of <b>NOT (x &gt; 16 OR y &lt; 17)</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "8",
+      "FALSE"
+     ],
+     "a": 3,
+     "e": "x &gt; 16 is FALSE and y &lt; 17 is TRUE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 12 and y = 8. What is the value of <b>NOT (x &gt; 11 AND y &lt; 5)</b>?",
+     "c": [
+      "an error",
+      "TRUE",
+      "12",
+      "FALSE"
+     ],
+     "a": 1,
+     "e": "x &gt; 11 is TRUE and y &lt; 5 is FALSE; AND gives FALSE, and NOT flips it to TRUE."
+    },
+    {
+     "q": "x = 18 and y = 11. What is the value of <b>x &gt; 20 OR y &lt; 16</b>?",
+     "c": [
+      "TRUE",
+      "18",
+      "an error",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 20 is FALSE and y &lt; 16 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 6 and y = 4. What is the value of <b>x &gt; 20 OR y &lt; 11</b>?",
+     "c": [
+      "6",
+      "FALSE",
+      "TRUE",
+      "an error"
+     ],
+     "a": 2,
+     "e": "x &gt; 20 is FALSE and y &lt; 11 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 10 and y = 4. What is the value of <b>NOT (x &gt; 19 AND y &lt; 13)</b>?",
+     "c": [
+      "TRUE",
+      "10",
+      "an error",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 19 is FALSE and y &lt; 13 is TRUE; AND gives FALSE, and NOT flips it to TRUE."
+    },
+    {
+     "q": "x = 18 and y = 18. What is the value of <b>NOT (x &gt; 8 OR y &lt; 12)</b>?",
+     "c": [
+      "18",
+      "an error",
+      "FALSE",
+      "TRUE"
+     ],
+     "a": 2,
+     "e": "x &gt; 8 is TRUE and y &lt; 12 is FALSE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 6 and y = 3. What is the value of <b>x &gt; 1 OR y &lt; 11</b>?",
+     "c": [
+      "TRUE",
+      "6",
+      "an error",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 1 is TRUE and y &lt; 11 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 3 and y = 2. What is the value of <b>NOT (x &gt; 2 OR y &lt; 18)</b>?",
+     "c": [
+      "3",
+      "an error",
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 3,
+     "e": "x &gt; 2 is TRUE and y &lt; 18 is TRUE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 17 and y = 20. What is the value of <b>x &gt; 19 OR y &lt; 11</b>?",
+     "c": [
+      "an error",
+      "FALSE",
+      "TRUE",
+      "17"
+     ],
+     "a": 1,
+     "e": "x &gt; 19 is FALSE and y &lt; 11 is FALSE; OR gives FALSE."
+    },
+    {
+     "q": "x = 14 and y = 9. What is the value of <b>NOT (x &gt; 19 OR y &lt; 12)</b>?",
+     "c": [
+      "TRUE",
+      "FALSE",
+      "an error",
+      "14"
+     ],
+     "a": 1,
+     "e": "x &gt; 19 is FALSE and y &lt; 12 is TRUE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 14 and y = 15. What is the value of <b>x &gt; 12 AND y &lt; 11</b>?",
+     "c": [
+      "FALSE",
+      "an error",
+      "TRUE",
+      "14"
+     ],
+     "a": 0,
+     "e": "x &gt; 12 is TRUE and y &lt; 11 is FALSE; AND gives FALSE."
+    },
+    {
+     "q": "x = 12 and y = 2. What is the value of <b>x &gt; 12 OR y &lt; 3</b>?",
+     "c": [
+      "an error",
+      "FALSE",
+      "12",
+      "TRUE"
+     ],
+     "a": 3,
+     "e": "x &gt; 12 is FALSE and y &lt; 3 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 17 and y = 6. What is the value of <b>NOT (x &gt; 10 AND y &lt; 11)</b>?",
+     "c": [
+      "an error",
+      "FALSE",
+      "17",
+      "TRUE"
+     ],
+     "a": 1,
+     "e": "x &gt; 10 is TRUE and y &lt; 11 is TRUE; AND gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "x = 11 and y = 19. What is the value of <b>x &gt; 20 AND y &lt; 7</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "FALSE",
+      "11"
+     ],
+     "a": 2,
+     "e": "x &gt; 20 is FALSE and y &lt; 7 is FALSE; AND gives FALSE."
+    },
+    {
+     "q": "x = 10 and y = 2. What is the value of <b>x &gt; 9 OR y &lt; 14</b>?",
+     "c": [
+      "10",
+      "FALSE",
+      "an error",
+      "TRUE"
+     ],
+     "a": 3,
+     "e": "x &gt; 9 is TRUE and y &lt; 14 is TRUE; OR gives TRUE."
+    }
+   ]
+  },
+  {
+   "title": "Conditions in loops",
+   "items": [
+    {
+     "q": "<span class='code'>speed ← 68<br>IF (speed ≥ 65)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed ≥ 60)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "high",
+      "medium",
+      "low",
+      "68"
+     ],
+     "a": 0,
+     "e": "speed is 68. Check the conditions from the top: 68 &gt;= 65 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>age ← 88<br>IF (age &gt; 85)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 30)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "warm",
+      "hot",
+      "cold",
+      "88"
+     ],
+     "a": 1,
+     "e": "age is 88. Check the conditions from the top: 88 &gt; 85 is true, so the first true branch prints “hot”."
+    },
+    {
+     "q": "myList ← [19, 3, 9, 16]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "47",
+      "1",
+      "16",
+      "31"
+     ],
+     "a": 2,
+     "e": "Add only the even elements (MOD 2 = 0): 16."
+    },
+    {
+     "q": "myList ← [5, 8, 17, 15]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "8",
+      "1",
+      "45",
+      "37"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 8."
+    },
+    {
+     "q": "<span class='code'>speed ← 10<br>IF (speed &gt; 40)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed &gt; 10)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "10",
+      "medium",
+      "low",
+      "high"
+     ],
+     "a": 2,
+     "e": "speed is 10. Check the conditions from the top: 10 &gt; 40 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>mark ← 47<br>IF (mark ≥ 75)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 20)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "fast",
+      "OK",
+      "slow",
+      "47"
+     ],
+     "a": 1,
+     "e": "mark is 47. Check the conditions from the top: 47 &gt;= 75 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>age ← 80<br>IF (age &gt; 85)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 80)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "80",
+      "warm",
+      "hot",
+      "cold"
+     ],
+     "a": 3,
+     "e": "age is 80. Check the conditions from the top: 80 &gt; 85 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "myList ← [17, 19, 14, 19]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "14",
+      "55",
+      "1",
+      "69"
+     ],
+     "a": 0,
+     "e": "Add only the even elements (MOD 2 = 0): 14."
+    },
+    {
+     "q": "<span class='code'>age ← 31<br>IF (age ≥ 85)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (age ≥ 35)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "hot",
+      "31",
+      "cold",
+      "warm"
+     ],
+     "a": 2,
+     "e": "age is 31. Check the conditions from the top: 31 &gt;= 85 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>temp ← 69<br>IF (temp ≥ 65)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 25)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "69",
+      "high",
+      "medium",
+      "low"
+     ],
+     "a": 1,
+     "e": "temp is 69. Check the conditions from the top: 69 &gt;= 65 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "myList ← [11, 4, 6, 17]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "2",
+      "10",
+      "28",
+      "38"
+     ],
+     "a": 1,
+     "e": "Add only the even elements (MOD 2 = 0): 4 + 6."
+    },
+    {
+     "q": "myList ← [11, 10, 13, 19, 2, 2]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "57",
+      "43",
+      "3",
+      "14"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 10 + 2 + 2."
+    },
+    {
+     "q": "<span class='code'>age ← 60<br>IF (age &gt; 70)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (age &gt; 60)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "slow",
+      "fast",
+      "60",
+      "OK"
+     ],
+     "a": 0,
+     "e": "age is 60. Check the conditions from the top: 60 &gt; 70 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>score ← 35<br>IF (score ≥ 50)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (score ≥ 35)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "medium",
+      "low",
+      "35",
+      "high"
+     ],
+     "a": 0,
+     "e": "score is 35. Check the conditions from the top: 35 &gt;= 50 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>age ← 65<br>IF (age ≥ 75)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (age ≥ 65)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "hot",
+      "cold",
+      "warm",
+      "65"
+     ],
+     "a": 2,
+     "e": "age is 65. Check the conditions from the top: 65 &gt;= 75 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "myList ← [18, 15, 13, 12]<span class='code'>total ← 0<br>FOR EACH item IN myList<br>{<br>    IF (item MOD 2 = 0)<br>    {<br>        total ← total + item<br>    }<br>}<br>DISPLAY(total)</span>What is displayed?",
+     "c": [
+      "58",
+      "28",
+      "2",
+      "30"
+     ],
+     "a": 3,
+     "e": "Add only the even elements (MOD 2 = 0): 18 + 12."
+    },
+    {
+     "q": "myList ← [13, 9, 15, 17, 10]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "13",
+      "10",
+      "17",
+      "9"
+     ],
+     "a": 2,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 17."
+    },
+    {
+     "q": "<span class='code'>score ← 16<br>IF (score &gt; 70)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (score &gt; 20)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "16",
+      "fast",
+      "OK",
+      "slow"
+     ],
+     "a": 3,
+     "e": "score is 16. Check the conditions from the top: 16 &gt; 70 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "myList ← [7, 12, 5, 6, 16, 6]<span class='code'>max ← myList[1]<br>FOR EACH item IN myList<br>{<br>    IF (item > max)<br>    {<br>        max ← item<br>    }<br>}<br>DISPLAY(max)</span>What is displayed?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "16"
+     ],
+     "a": 3,
+     "e": "The code keeps the biggest value seen so far, so it displays the maximum, 16."
+    },
+    {
+     "q": "<span class='code'>temp ← 50<br>IF (temp ≥ 75)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (temp ≥ 50)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "fast",
+      "OK",
+      "50",
+      "slow"
+     ],
+     "a": 1,
+     "e": "temp is 50. Check the conditions from the top: 50 &gt;= 75 is false, so the first true branch prints “OK”."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>mark ← 79<br>IF (mark &gt; 80)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (mark &gt; 70)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "gold",
+      "silver",
+      "bronze",
+      "79"
+     ],
+     "a": 1,
+     "e": "mark is 79. Check the conditions from the top: 79 &gt; 80 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>x ← 8<br>y ← 17<br>DISPLAY(x &gt; 8 OR y &lt; 17)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "false",
+      "8",
+      "true"
+     ],
+     "a": 1,
+     "e": "x &gt; 8 is false and y &lt; 17 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 2<br>y ← 17<br>DISPLAY(x &gt; 2 AND y &lt; 3)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "2",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "x &gt; 2 is false and y &lt; 3 is false; AND is true only when both are true."
+    },
+    {
+     "q": "x = 16 and y = 2. What is the value of <b>x &gt; 4 OR y &lt; 4</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "16",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 4 is TRUE and y &lt; 4 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 12 and y = 9. What is the value of <b>NOT (x &gt; 16 OR y &lt; 5)</b>?",
+     "c": [
+      "TRUE",
+      "12",
+      "an error",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 16 is FALSE and y &lt; 5 is FALSE; OR gives FALSE, and NOT flips it to TRUE."
+    },
+    {
+     "q": "<span class='code'>x ← 1<br>y ← 14<br>DISPLAY(x &gt; 16 OR y &lt; 5)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "1",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "x &gt; 16 is false and y &lt; 5 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>x ← 14<br>y ← 17<br>DISPLAY(x &gt; 12 AND y &lt; 3)</span>What is displayed when this code runs?",
+     "c": [
+      "false",
+      "14",
+      "an error message",
+      "true"
+     ],
+     "a": 0,
+     "e": "x &gt; 12 is true and y &lt; 3 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>x ← 1<br>y ← 7<br>DISPLAY(x &gt; 1 AND y &lt; 7)</span>What is displayed when this code runs?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "1"
+     ],
+     "a": 2,
+     "e": "x &gt; 1 is false and y &lt; 7 is false; AND is true only when both are true."
+    },
+    {
+     "q": "x = 7 and y = 8. What is the value of <b>NOT (x &gt; 17 OR y &lt; 19)</b>?",
+     "c": [
+      "TRUE",
+      "FALSE",
+      "an error",
+      "7"
+     ],
+     "a": 1,
+     "e": "x &gt; 17 is FALSE and y &lt; 19 is TRUE; OR gives TRUE, and NOT flips it to FALSE."
+    },
+    {
+     "q": "<span class='code'>mark ← 49<br>IF (mark &gt; 85)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark &gt; 50)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "fast",
+      "slow",
+      "OK",
+      "49"
+     ],
+     "a": 1,
+     "e": "mark is 49. Check the conditions from the top: 49 &gt; 85 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>mark ← 55<br>IF (mark ≥ 55)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 10)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "slow",
+      "55",
+      "fast",
+      "OK"
+     ],
+     "a": 2,
+     "e": "mark is 55. Check the conditions from the top: 55 &gt;= 55 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>speed ← 60<br>IF (speed &gt; 60)<br>{<br>    DISPLAY(\"high\")<br>}<br>ELSE<br>{<br>    IF (speed &gt; 10)<br>    {<br>        DISPLAY(\"medium\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"low\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "medium",
+      "60",
+      "high",
+      "low"
+     ],
+     "a": 0,
+     "e": "speed is 60. Check the conditions from the top: 60 &gt; 60 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>mark ← 71<br>IF (mark ≥ 80)<br>{<br>    DISPLAY(\"fast\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 75)<br>    {<br>        DISPLAY(\"OK\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"slow\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "71",
+      "OK",
+      "slow",
+      "fast"
+     ],
+     "a": 2,
+     "e": "mark is 71. Check the conditions from the top: 71 &gt;= 80 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>x ← 1<br>y ← 3<br>DISPLAY(x &gt; 4 OR y &lt; 11)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "false",
+      "1",
+      "true"
+     ],
+     "a": 3,
+     "e": "x &gt; 4 is false and y &lt; 11 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "x = 12 and y = 14. What is the value of <b>x &gt; 12 OR y &lt; 17</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "12",
+      "FALSE"
+     ],
+     "a": 0,
+     "e": "x &gt; 12 is FALSE and y &lt; 17 is TRUE; OR gives TRUE."
+    },
+    {
+     "q": "x = 13 and y = 13. What is the value of <b>x &gt; 15 AND y &lt; 2</b>?",
+     "c": [
+      "TRUE",
+      "an error",
+      "13",
+      "FALSE"
+     ],
+     "a": 3,
+     "e": "x &gt; 15 is FALSE and y &lt; 2 is FALSE; AND gives FALSE."
+    },
+    {
+     "q": "<span class='code'>x ← 14<br>y ← 17<br>DISPLAY(x &gt; 3 AND y &lt; 15)</span>What is displayed when this code runs?",
+     "c": [
+      "an error message",
+      "14",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "x &gt; 3 is true and y &lt; 15 is false; AND is true only when both are true."
+    },
+    {
+     "q": "x = 19 and y = 8. What is the value of <b>x &gt; 10 OR y &lt; 5</b>?",
+     "c": [
+      "FALSE",
+      "an error",
+      "19",
+      "TRUE"
+     ],
+     "a": 3,
+     "e": "x &gt; 10 is TRUE and y &lt; 5 is FALSE; OR gives TRUE."
+    },
+    {
+     "q": "<span class='code'>temp ← 75<br>IF (temp &gt; 75)<br>{<br>    DISPLAY(\"gold\")<br>}<br>ELSE<br>{<br>    IF (temp &gt; 55)<br>    {<br>        DISPLAY(\"silver\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"bronze\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "bronze",
+      "silver",
+      "gold",
+      "75"
+     ],
+     "a": 1,
+     "e": "temp is 75. Check the conditions from the top: 75 &gt; 75 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>mark ← 20<br>IF (mark ≥ 65)<br>{<br>    DISPLAY(\"hot\")<br>}<br>ELSE<br>{<br>    IF (mark ≥ 20)<br>    {<br>        DISPLAY(\"warm\")<br>    }<br>    ELSE<br>    {<br>        DISPLAY(\"cold\")<br>    }<br>}</span>What is displayed when this code runs?",
+     "c": [
+      "hot",
+      "20",
+      "cold",
+      "warm"
+     ],
+     "a": 3,
+     "e": "mark is 20. Check the conditions from the top: 20 &gt;= 65 is false, so the first true branch prints “warm”."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "us",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}
