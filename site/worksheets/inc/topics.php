@@ -1715,8 +1715,8 @@ function topic_defs($country = null, $subject = null) {
         $d['number-bases'] = array('name' => 'Number Bases', 'in' => '/number-bases|binary-numbers/', 'out' => '/^$/',
             'blurb' => 'Binary numbers and other bases: place values, changing to and from base ten, and adding, subtracting and multiplying in other bases.');
     }
-    if ($country === 'uk') {
-        // A level (Year 12 and 13): calculus, the binomial and normal distributions, partial fractions, mechanics
+    if ($country === 'uk' || $country === 'au') {
+        // A level (Year 12 and 13), and AU senior secondary (Year 11 and 12): calculus, the binomial and normal distributions, partial fractions, mechanics
         $d['calculus']['name'] = 'Calculus';
         $d['calculus']['blurb'] = 'Differentiation, tangents and stationary points, the chain rule, integration techniques, areas under curves, numerical methods and differential equations.';
         $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^integration|numerical-methods|differential-equations/';
