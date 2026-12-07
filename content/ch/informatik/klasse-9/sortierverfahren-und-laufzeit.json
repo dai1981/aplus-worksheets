@@ -1,0 +1,1157 @@
+{
+ "slug": "sortierverfahren-und-laufzeit",
+ "title": "Sortierverfahren und Laufzeit",
+ "seo_title": "Sortierverfahren – Medien und Informatik 9. Klasse: Arbeitsblätter mit Lösungen",
+ "short_title": "Sortierverfahren",
+ "domain": "Algorithmen",
+ "standard_code": "Lehrplan 21 · MI.2.2",
+ "standard_url": "https://www.lehrplan21.ch/",
+ "standard_text": "Die Schülerinnen und Schüler führen Sortierverfahren aus, beschreiben ihre Arbeitsweise und vergleichen ihre Laufzeit. (Zusammenfassung; Lehrplan 21, Modullehrplan Medien und Informatik, MI.2.2 Algorithmen: Die Schülerinnen und Schüler können einfache Problemstellungen analysieren, mögliche Lösungsverfahren beschreiben und in Programmen umsetzen)",
+ "meta_desc": "Übungen zum Thema Sortierverfahren für Medien und Informatik in der 9. Klasse: Bubblesort, Selectionsort und Insertionsort Schritt für Schritt, Mergesort und Quicksort im Überblick, lineare, quadratische und logarithmische Laufzeit. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Doppelt so viele Daten: bei n² viermal so lange",
+ "key_sub": "Die Laufzeit beschreibt, wie die Zahl der Schritte mit der Datenmenge wächst.",
+ "body_html": "<h2>So geht's</h2><p><b>Bubblesort</b>, <b>Selectionsort</b> und <b>Insertionsort</b> brauchen bei n Elementen etwa n² Vergleiche: Sie haben <b>quadratische Laufzeit</b>.</p><p><b>Mergesort</b> teilt die Liste, sortiert die Hälften und fügt sie zusammen. Das ist bei grossen Listen viel schneller.</p><p>Die <b>lineare Suche</b> wächst mit n, die <b>binäre Suche</b> nur mit log n: Bei doppelt so vielen Daten braucht sie einen Schritt mehr.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Bubblesort braucht für 1’000 Zahlen etwa 1 Sekunde. Wie lange etwa für 3’000?</p><p class='sn-ex-s'>3-mal so viele Daten.</p><p class='sn-ex-s'>3² = 9.</p><p class='sn-ex-a'>Lösung: etwa 9 Sekunden</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Bei quadratischer Laufzeit linear rechnen.</td><td>Doppelte Daten bedeuten vierfache Zeit.</td></tr><tr><td>Selectionsort und Insertionsort verwechseln.</td><td>Selectionsort sucht das Minimum, Insertionsort fügt ein.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum lernt man langsame Sortierverfahren?",
+   "a": "Sie sind leicht zu verstehen und zeigen, wie man Algorithmen vergleicht."
+  },
+  {
+   "q": "Was bedeutet O(n)?",
+   "a": "Die Zahl der Schritte wächst im gleichen Verhältnis wie die Datenmenge."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Bubblesort",
+   "items": [
+    {
+     "q": "Wie sieht die Liste [40, 35, 46, 45, 30, 6] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[6, 30, 35, 40, 45, 46]",
+      "[35, 40, 45, 30, 6, 46]",
+      "[35, 46, 45, 30, 6, 40]",
+      "[35, 40, 46, 45, 30, 6]"
+     ],
+     "a": 1,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (46) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [27, 13, 15, 40, 41] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[13, 27, 15, 40, 41]",
+      "[41, 40, 27, 15, 13]",
+      "[13, 15, 40, 41, 27]",
+      "[13, 15, 27, 40, 41]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (41) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [24, 34, 20, 2, 1, 8] (aufsteigend)?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 4 Vertauschungen. Ergebnis: [24, 20, 2, 1, 8, 34]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [5, 3, 23, 18, 6] (aufsteigend)?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [3, 5, 18, 6, 23]."
+    },
+    {
+     "q": "Wie sieht die Liste [11, 12, 41, 15, 24] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[12, 41, 15, 24, 11]",
+      "[41, 24, 15, 12, 11]",
+      "[11, 12, 15, 24, 41]",
+      "[12, 11, 41, 15, 24]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (41) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [23, 6, 15, 12, 32, 47] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[6, 23, 15, 12, 32, 47]",
+      "[6, 15, 12, 23, 32, 47]",
+      "[6, 12, 15, 23, 32, 47]",
+      "[6, 15, 12, 32, 47, 23]"
+     ],
+     "a": 1,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (47) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [36, 6, 38, 20, 23, 30] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[6, 36, 38, 20, 23, 30]",
+      "[6, 38, 20, 23, 30, 36]",
+      "[6, 20, 23, 30, 36, 38]",
+      "[6, 36, 20, 23, 30, 38]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (38) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [16, 39, 4, 14, 17] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[16, 4, 14, 17, 39]",
+      "[4, 14, 16, 17, 39]",
+      "[39, 16, 4, 14, 17]",
+      "[39, 4, 14, 17, 16]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (39) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [18, 19, 8, 37, 33] (aufsteigend)?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 2 Vertauschungen. Ergebnis: [18, 8, 19, 33, 37]."
+    },
+    {
+     "q": "Wie sieht die Liste [12, 45, 17, 25, 1] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[45, 12, 17, 25, 1]",
+      "[1, 12, 17, 25, 45]",
+      "[45, 17, 25, 1, 12]",
+      "[12, 17, 25, 1, 45]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (45) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [45, 38, 46, 2, 24, 23] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[38, 45, 2, 24, 23, 46]",
+      "[38, 45, 46, 2, 24, 23]",
+      "[2, 23, 24, 38, 45, 46]",
+      "[38, 46, 2, 24, 23, 45]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (46) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [37, 44, 6, 22, 43, 48] (aufsteigend)?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [37, 6, 22, 43, 44, 48]."
+    },
+    {
+     "q": "Wie sieht die Liste [24, 44, 42, 46, 13, 9] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[44, 24, 42, 46, 13, 9]",
+      "[44, 42, 46, 13, 9, 24]",
+      "[24, 42, 44, 13, 9, 46]",
+      "[9, 13, 24, 42, 44, 46]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (46) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [8, 46, 43, 41, 2, 31] (aufsteigend)?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 4 Vertauschungen. Ergebnis: [8, 43, 41, 2, 31, 46]."
+    },
+    {
+     "q": "Wie sieht die Liste [1, 40, 6, 15, 21] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[40, 1, 6, 15, 21]",
+      "[40, 21, 15, 6, 1]",
+      "[1, 6, 15, 21, 40]",
+      "[40, 6, 15, 21, 1]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (40) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [13, 21, 49, 3, 48] (aufsteigend)?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 2 Vertauschungen. Ergebnis: [13, 21, 3, 48, 49]."
+    },
+    {
+     "q": "Wie sieht die Liste [41, 40, 47, 37, 31, 11] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[11, 31, 37, 40, 41, 47]",
+      "[40, 41, 47, 37, 31, 11]",
+      "[40, 47, 37, 31, 11, 41]",
+      "[40, 41, 37, 31, 11, 47]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (47) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [40, 35, 43, 18, 5] (aufsteigend)?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [35, 40, 18, 5, 43]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [23, 30, 20, 14, 8] (aufsteigend)?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [23, 20, 14, 8, 30]."
+    },
+    {
+     "q": "Wie sieht die Liste [6, 32, 36, 22, 34, 3] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[3, 6, 22, 32, 34, 36]",
+      "[6, 32, 22, 34, 3, 36]",
+      "[32, 36, 22, 34, 3, 6]",
+      "[32, 6, 36, 22, 34, 3]"
+     ],
+     "a": 1,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (36) am Ende."
+    }
+   ]
+  },
+  {
+   "title": "Selectionsort",
+   "items": [
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [10, 35, 15, 31, 42, 54] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[10, 15, 31, 35, 42, 54]",
+      "[10, 35, 15, 31, 42, 54]",
+      "[10, 15, 35, 31, 42, 54]",
+      "[54, 42, 31, 35, 15, 10]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [10, 15, 35, 31, 42, 54]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [9, 26, 59, 2, 37, 8] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[2, 8, 59, 9, 37, 26]",
+      "[2, 8, 9, 26, 37, 59]",
+      "[9, 26, 59, 2, 37, 8]",
+      "[26, 37, 9, 59, 8, 2]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [2, 8, 59, 9, 37, 26]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [19, 57, 30, 23, 5, 20] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[19, 57, 30, 23, 5, 20]",
+      "[5, 19, 20, 23, 57, 30]",
+      "[19, 23, 30, 57, 5, 20]",
+      "[5, 19, 20, 23, 30, 57]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [5, 19, 20, 23, 57, 30]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [37, 31, 40, 55, 3, 53] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[37, 31, 40, 55, 3, 53]",
+      "[3, 31, 37, 40, 53, 55]",
+      "[31, 37, 40, 55, 3, 53]",
+      "[3, 31, 40, 55, 37, 53]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [3, 31, 40, 55, 37, 53]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [24, 35, 7, 13, 10, 26] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[24, 35, 7, 13, 10, 26]",
+      "[26, 10, 13, 24, 35, 7]",
+      "[7, 35, 24, 13, 10, 26]",
+      "[7, 10, 13, 24, 26, 35]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [7, 35, 24, 13, 10, 26]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [19, 29, 26, 51, 44, 43] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[19, 29, 26, 51, 44, 43]",
+      "[19, 26, 29, 51, 44, 43]",
+      "[19, 26, 29, 43, 44, 51]",
+      "[43, 44, 51, 29, 26, 19]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [19, 26, 29, 51, 44, 43]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [34, 57, 12, 11, 4, 58] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[34, 57, 12, 11, 4, 58]",
+      "[4, 11, 12, 57, 34, 58]",
+      "[4, 11, 12, 34, 57, 58]",
+      "[11, 12, 34, 57, 4, 58]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [4, 11, 12, 57, 34, 58]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [11, 21, 17, 56, 25, 30] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[11, 21, 17, 56, 25, 30]",
+      "[11, 17, 21, 25, 30, 56]",
+      "[11, 17, 21, 56, 25, 30]",
+      "[30, 25, 56, 21, 17, 11]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [11, 17, 21, 56, 25, 30]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [2, 52, 5, 26, 20, 21] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[2, 5, 20, 21, 26, 52]",
+      "[2, 52, 5, 26, 20, 21]",
+      "[2, 5, 26, 52, 20, 21]",
+      "[2, 5, 20, 26, 52, 21]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [2, 5, 20, 26, 52, 21]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [18, 5, 49, 40, 12, 35] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[5, 18, 40, 49, 12, 35]",
+      "[5, 12, 18, 40, 49, 35]",
+      "[5, 12, 18, 35, 40, 49]",
+      "[18, 5, 49, 40, 12, 35]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [5, 12, 18, 40, 49, 35]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [34, 46, 25, 23, 32, 53] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[23, 25, 32, 34, 46, 53]",
+      "[53, 46, 34, 32, 25, 23]",
+      "[23, 25, 34, 46, 32, 53]",
+      "[34, 46, 25, 23, 32, 53]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [23, 25, 32, 34, 46, 53]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [27, 53, 51, 50, 11, 59] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[27, 53, 51, 50, 11, 59]",
+      "[27, 50, 51, 53, 11, 59]",
+      "[11, 27, 50, 51, 53, 59]",
+      "[59, 53, 51, 50, 27, 11]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [11, 27, 50, 51, 53, 59]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [44, 29, 50, 23, 56, 43] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[23, 29, 43, 44, 50, 56]",
+      "[23, 29, 44, 50, 56, 43]",
+      "[44, 29, 50, 23, 56, 43]",
+      "[23, 29, 43, 44, 56, 50]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [23, 29, 43, 44, 56, 50]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [7, 6, 41, 52, 42, 47] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[6, 7, 41, 42, 47, 52]",
+      "[7, 6, 41, 52, 42, 47]",
+      "[6, 7, 41, 52, 42, 47]",
+      "[47, 42, 52, 41, 7, 6]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [6, 7, 41, 52, 42, 47]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [27, 22, 55, 2, 49, 40] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[27, 22, 55, 2, 49, 40]",
+      "[2, 22, 27, 40, 49, 55]",
+      "[22, 27, 55, 2, 49, 40]",
+      "[2, 22, 55, 27, 49, 40]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [2, 22, 55, 27, 49, 40]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [17, 36, 56, 20, 54, 5] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[17, 36, 56, 20, 54, 5]",
+      "[5, 17, 56, 20, 54, 36]",
+      "[5, 17, 20, 36, 54, 56]",
+      "[36, 54, 20, 56, 17, 5]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [5, 17, 56, 20, 54, 36]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [42, 31, 13, 26, 28, 55] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[13, 31, 42, 26, 28, 55]",
+      "[13, 26, 28, 31, 42, 55]",
+      "[31, 42, 13, 26, 28, 55]",
+      "[42, 31, 13, 26, 28, 55]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [13, 31, 42, 26, 28, 55]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [46, 39, 13, 19, 6, 33] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[6, 13, 19, 39, 46, 33]",
+      "[6, 13, 19, 33, 39, 46]",
+      "[13, 19, 39, 46, 6, 33]",
+      "[46, 39, 13, 19, 6, 33]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [6, 13, 19, 39, 46, 33]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [55, 43, 17, 23, 27, 41] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[17, 23, 27, 43, 55, 41]",
+      "[55, 43, 17, 23, 27, 41]",
+      "[17, 23, 27, 41, 43, 55]",
+      "[17, 23, 43, 55, 27, 41]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [17, 23, 27, 43, 55, 41]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [45, 55, 56, 31, 3, 4] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[3, 4, 31, 45, 55, 56]",
+      "[45, 55, 56, 31, 3, 4]",
+      "[4, 45, 31, 56, 55, 3]",
+      "[3, 55, 56, 31, 45, 4]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [3, 55, 56, 31, 45, 4]."
+    }
+   ]
+  },
+  {
+   "title": "Insertionsort",
+   "items": [
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [1, 49, 12, 25, 18, 43] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[1, 12, 18, 25, 49, 43]",
+      "[1, 12, 18, 25, 43, 49]",
+      "[1, 49, 12, 25, 18, 43]",
+      "[1, 12, 25, 49, 18, 43]"
+     ],
+     "a": 3,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [1, 12, 25, 49, 18, 43]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [33, 24, 4, 36, 38, 21] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[4, 24, 33, 36, 38, 21]",
+      "[24, 33, 4, 36, 38, 21]",
+      "[33, 24, 4, 36, 38, 21]",
+      "[4, 21, 24, 33, 36, 38]"
+     ],
+     "a": 0,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [4, 24, 33, 36, 38, 21]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [21, 47, 2, 3, 36, 20] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[2, 3, 21, 47, 36, 20]",
+      "[2, 21, 47, 3, 36, 20]",
+      "[21, 47, 2, 3, 36, 20]",
+      "[2, 3, 20, 21, 36, 47]"
+     ],
+     "a": 1,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [2, 21, 47, 3, 36, 20]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [46, 49, 36, 44, 38, 9] aufsteigend. Wie sieht die Liste aus, wenn die ersten 5 Elemente eingefügt sind?",
+     "c": [
+      "[46, 49, 36, 44, 38, 9]",
+      "[36, 38, 44, 46, 49, 9]",
+      "[36, 44, 46, 49, 38, 9]",
+      "[9, 36, 38, 44, 46, 49]"
+     ],
+     "a": 1,
+     "e": "Die ersten 5 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [36, 38, 44, 46, 49, 9]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [33, 17, 3, 42, 26, 38] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[3, 17, 26, 33, 38, 42]",
+      "[3, 17, 33, 42, 26, 38]",
+      "[3, 17, 26, 33, 42, 38]",
+      "[33, 17, 3, 42, 26, 38]"
+     ],
+     "a": 1,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [3, 17, 33, 42, 26, 38]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [12, 20, 17, 19, 8, 6] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[12, 17, 19, 20, 8, 6]",
+      "[12, 17, 20, 19, 8, 6]",
+      "[6, 8, 12, 17, 19, 20]",
+      "[12, 20, 17, 19, 8, 6]"
+     ],
+     "a": 1,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [12, 17, 20, 19, 8, 6]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [14, 36, 49, 18, 20, 35] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[14, 36, 49, 18, 20, 35]",
+      "[14, 18, 20, 36, 49, 35]",
+      "[14, 18, 20, 35, 36, 49]",
+      "[14, 18, 36, 49, 20, 35]"
+     ],
+     "a": 3,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [14, 18, 36, 49, 20, 35]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [46, 36, 30, 12, 34, 27] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[12, 30, 36, 46, 34, 27]",
+      "[12, 27, 30, 34, 36, 46]",
+      "[12, 30, 34, 36, 46, 27]",
+      "[46, 36, 30, 12, 34, 27]"
+     ],
+     "a": 0,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [12, 30, 36, 46, 34, 27]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [12, 32, 9, 45, 35, 33] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[9, 12, 32, 33, 35, 45]",
+      "[12, 32, 9, 45, 35, 33]",
+      "[9, 12, 32, 45, 35, 33]",
+      "[9, 12, 32, 35, 45, 33]"
+     ],
+     "a": 2,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [9, 12, 32, 45, 35, 33]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [39, 44, 18, 8, 40, 23] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[39, 44, 18, 8, 40, 23]",
+      "[8, 18, 39, 44, 40, 23]",
+      "[18, 39, 44, 8, 40, 23]",
+      "[8, 18, 23, 39, 40, 44]"
+     ],
+     "a": 2,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [18, 39, 44, 8, 40, 23]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [18, 14, 34, 13, 15, 47] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[13, 14, 15, 18, 34, 47]",
+      "[18, 14, 34, 13, 15, 47]",
+      "[13, 14, 18, 34, 15, 47]",
+      "[14, 18, 34, 13, 15, 47]"
+     ],
+     "a": 2,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [13, 14, 18, 34, 15, 47]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [22, 11, 48, 25, 47, 6] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[11, 22, 48, 25, 47, 6]",
+      "[11, 22, 25, 48, 47, 6]",
+      "[22, 11, 48, 25, 47, 6]",
+      "[6, 11, 22, 25, 47, 48]"
+     ],
+     "a": 0,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [11, 22, 48, 25, 47, 6]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [32, 7, 4, 48, 8, 33] aufsteigend. Wie sieht die Liste aus, wenn die ersten 5 Elemente eingefügt sind?",
+     "c": [
+      "[32, 7, 4, 48, 8, 33]",
+      "[4, 7, 32, 48, 8, 33]",
+      "[4, 7, 8, 32, 33, 48]",
+      "[4, 7, 8, 32, 48, 33]"
+     ],
+     "a": 3,
+     "e": "Die ersten 5 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [4, 7, 8, 32, 48, 33]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [41, 26, 8, 7, 21, 6] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[41, 26, 8, 7, 21, 6]",
+      "[6, 7, 8, 21, 26, 41]",
+      "[7, 8, 26, 41, 21, 6]",
+      "[7, 8, 21, 26, 41, 6]"
+     ],
+     "a": 2,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [7, 8, 26, 41, 21, 6]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [18, 49, 42, 36, 38, 33] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[18, 36, 38, 42, 49, 33]",
+      "[18, 36, 42, 49, 38, 33]",
+      "[18, 33, 36, 38, 42, 49]",
+      "[18, 49, 42, 36, 38, 33]"
+     ],
+     "a": 1,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [18, 36, 42, 49, 38, 33]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [36, 20, 43, 34, 10, 30] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[36, 20, 43, 34, 10, 30]",
+      "[10, 20, 30, 34, 36, 43]",
+      "[20, 34, 36, 43, 10, 30]",
+      "[20, 36, 43, 34, 10, 30]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [20, 36, 43, 34, 10, 30]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [39, 22, 8, 11, 42, 47] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[8, 11, 22, 39, 42, 47]",
+      "[22, 39, 8, 11, 42, 47]",
+      "[39, 22, 8, 11, 42, 47]",
+      "[8, 22, 39, 11, 42, 47]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [8, 22, 39, 11, 42, 47]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [35, 24, 10, 17, 20, 41] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[10, 24, 35, 17, 20, 41]",
+      "[10, 17, 20, 24, 35, 41]",
+      "[10, 17, 24, 35, 20, 41]",
+      "[35, 24, 10, 17, 20, 41]"
+     ],
+     "a": 2,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [10, 17, 24, 35, 20, 41]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [37, 44, 7, 1, 12, 26] aufsteigend. Wie sieht die Liste aus, wenn die ersten 5 Elemente eingefügt sind?",
+     "c": [
+      "[1, 7, 12, 37, 44, 26]",
+      "[1, 7, 37, 44, 12, 26]",
+      "[37, 44, 7, 1, 12, 26]",
+      "[1, 7, 12, 26, 37, 44]"
+     ],
+     "a": 0,
+     "e": "Die ersten 5 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [1, 7, 12, 37, 44, 26]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [27, 40, 31, 23, 2, 7] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[27, 31, 40, 23, 2, 7]",
+      "[2, 7, 23, 27, 31, 40]",
+      "[27, 40, 31, 23, 2, 7]",
+      "[23, 27, 31, 40, 2, 7]"
+     ],
+     "a": 0,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [27, 31, 40, 23, 2, 7]."
+    }
+   ]
+  },
+  {
+   "title": "Laufzeit",
+   "items": [
+    {
+     "q": "Was beschreibt Laufzeit?",
+     "c": [
+      "sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils",
+      "doppelt so viele Daten brauchen etwa viermal so viele Schritte",
+      "wie die Zahl der Schritte mit der Datenmenge wächst",
+      "teilt die Liste, sortiert die Hälften und fügt sie zusammen"
+     ],
+     "a": 2,
+     "e": "Laufzeit: wie die Zahl der Schritte mit der Datenmenge wächst."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 4096 Elementen?",
+     "c": [
+      "12",
+      "4096",
+      "2048",
+      "24"
+     ],
+     "a": 0,
+     "e": "2<sup>12</sup> = 4096, also etwa 12 Schritte (log₂ n)."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 3-mal so gross. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "3 -mal so lange",
+      "9 -mal so lange",
+      "6 -mal so lange",
+      "27 -mal so lange"
+     ],
+     "a": 1,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 3² = 9."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Selectionsort – sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils",
+      "Mergesort – doppelt so viele Daten brauchen etwa viermal so viele Schritte",
+      "O(n²) – sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils",
+      "O(log n) – die Schritte wachsen im gleichen Mass wie die Datenmenge"
+     ],
+     "a": 0,
+     "e": "Selectionsort: sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 128 Elementen?",
+     "c": [
+      "14",
+      "7",
+      "64",
+      "128"
+     ],
+     "a": 1,
+     "e": "2<sup>7</sup> = 128, also etwa 7 Schritte (log₂ n)."
+    },
+    {
+     "q": "Was beschreibt O(n²)?",
+     "c": [
+      "doppelt so viele Daten brauchen etwa viermal so viele Schritte",
+      "fügt Element für Element in den sortierten Teil ein",
+      "wie die Zahl der Schritte mit der Datenmenge wächst",
+      "gleiche Werte behalten ihre Reihenfolge"
+     ],
+     "a": 0,
+     "e": "O(n²): doppelt so viele Daten brauchen etwa viermal so viele Schritte."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 1000?",
+     "c": [
+      "1 × 10⁶",
+      "2000",
+      "10’000",
+      "1000"
+     ],
+     "a": 0,
+     "e": "n² = 1000 × 1000 = 1 × 10⁶."
+    },
+    {
+     "q": "Was beschreibt stabiles Sortierverfahren?",
+     "c": [
+      "doppelt so viele Daten brauchen nur einen Schritt mehr",
+      "teilt die Liste mit einem Pivotelement in kleinere und grössere Werte",
+      "gleiche Werte behalten ihre Reihenfolge",
+      "doppelt so viele Daten brauchen etwa viermal so viele Schritte"
+     ],
+     "a": 2,
+     "e": "Stabiles Sortierverfahren: gleiche Werte behalten ihre Reihenfolge."
+    },
+    {
+     "q": "Was beschreibt Selectionsort?",
+     "c": [
+      "wie die Zahl der Schritte mit der Datenmenge wächst",
+      "vertauscht benachbarte Elemente, die falsch herum stehen",
+      "teilt die Liste mit einem Pivotelement in kleinere und grössere Werte",
+      "sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils"
+     ],
+     "a": 3,
+     "e": "Selectionsort: sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils."
+    },
+    {
+     "q": "Was beschreibt O(log n)?",
+     "c": [
+      "vertauscht benachbarte Elemente, die falsch herum stehen",
+      "die Schritte wachsen im gleichen Mass wie die Datenmenge",
+      "gleiche Werte behalten ihre Reihenfolge",
+      "doppelt so viele Daten brauchen nur einen Schritt mehr"
+     ],
+     "a": 3,
+     "e": "O(log n): doppelt so viele Daten brauchen nur einen Schritt mehr."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: fügt Element für Element in den sortierten Teil ein?",
+     "c": [
+      "O(log n)",
+      "Laufzeit",
+      "Selectionsort",
+      "Insertionsort"
+     ],
+     "a": 3,
+     "e": "Insertionsort: fügt Element für Element in den sortierten Teil ein."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 100?",
+     "c": [
+      "10’000",
+      "1000",
+      "100",
+      "200"
+     ],
+     "a": 0,
+     "e": "n² = 100 × 100 = 10’000."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils?",
+     "c": [
+      "Mergesort",
+      "Selectionsort",
+      "Bubblesort",
+      "O(n²)"
+     ],
+     "a": 1,
+     "e": "Selectionsort: sucht das kleinste Element und setzt es an den Anfang des unsortierten Teils."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 64 Elementen?",
+     "c": [
+      "32",
+      "64",
+      "12",
+      "6"
+     ],
+     "a": 3,
+     "e": "2<sup>6</sup> = 64, also etwa 6 Schritte (log₂ n)."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 256 Elementen?",
+     "c": [
+      "16",
+      "256",
+      "8",
+      "128"
+     ],
+     "a": 2,
+     "e": "2<sup>8</sup> = 256, also etwa 8 Schritte (log₂ n)."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Mergesort – teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "Quicksort – doppelt so viele Daten brauchen etwa viermal so viele Schritte",
+      "stabiles Sortierverfahren – gleiche Werte behalten ihre Reihenfolge",
+      "O(n²) – doppelt so viele Daten brauchen etwa viermal so viele Schritte"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Quicksort – teilt die Liste mit einem Pivotelement in kleinere und grössere Werte."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 4-mal so gross. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "4 -mal so lange",
+      "8 -mal so lange",
+      "64 -mal so lange",
+      "16 -mal so lange"
+     ],
+     "a": 3,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 4² = 16."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 32 Elementen?",
+     "c": [
+      "16",
+      "10",
+      "5",
+      "32"
+     ],
+     "a": 2,
+     "e": "2<sup>5</sup> = 32, also etwa 5 Schritte (log₂ n)."
+    },
+    {
+     "q": "Was beschreibt O(n)?",
+     "c": [
+      "vertauscht benachbarte Elemente, die falsch herum stehen",
+      "gleiche Werte behalten ihre Reihenfolge",
+      "die Schritte wachsen im gleichen Mass wie die Datenmenge",
+      "teilt die Liste, sortiert die Hälften und fügt sie zusammen"
+     ],
+     "a": 2,
+     "e": "O(n): die Schritte wachsen im gleichen Mass wie die Datenmenge."
+    },
+    {
+     "q": "Was beschreibt Insertionsort?",
+     "c": [
+      "gleiche Werte behalten ihre Reihenfolge",
+      "fügt Element für Element in den sortierten Teil ein",
+      "vertauscht benachbarte Elemente, die falsch herum stehen",
+      "doppelt so viele Daten brauchen nur einen Schritt mehr"
+     ],
+     "a": 1,
+     "e": "Insertionsort: fügt Element für Element in den sortierten Teil ein."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Wie sieht die Liste [21, 38, 39, 4, 36] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[21, 38, 4, 36, 39]",
+      "[38, 21, 39, 4, 36]",
+      "[38, 39, 4, 36, 21]",
+      "[4, 21, 36, 38, 39]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (39) am Ende."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [16, 24, 31, 42, 11, 30] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[11, 16, 24, 30, 31, 42]",
+      "[16, 24, 31, 42, 11, 30]",
+      "[11, 24, 31, 42, 16, 30]",
+      "[30, 16, 42, 31, 24, 11]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [11, 24, 31, 42, 16, 30]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [19, 18, 31, 39, 6, 4] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[19, 18, 31, 39, 6, 4]",
+      "[4, 6, 18, 39, 31, 19]",
+      "[18, 19, 31, 39, 6, 4]",
+      "[4, 6, 18, 19, 31, 39]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [4, 6, 18, 39, 31, 19]."
+    },
+    {
+     "q": "Wie sieht die Liste [15, 22, 14, 7, 10, 30] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[22, 14, 7, 10, 30, 15]",
+      "[15, 14, 7, 10, 22, 30]",
+      "[7, 10, 14, 15, 22, 30]",
+      "[22, 15, 14, 7, 10, 30]"
+     ],
+     "a": 1,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (30) am Ende."
+    },
+    {
+     "q": "Wie sieht die Liste [27, 19, 16, 12, 26, 48] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[19, 27, 16, 12, 26, 48]",
+      "[19, 16, 12, 26, 48, 27]",
+      "[12, 16, 19, 26, 27, 48]",
+      "[19, 16, 12, 26, 27, 48]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (48) am Ende."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist falsch?",
+     "c": [
+      "Für sehr grosse Listen ist Mergesort schneller als Bubblesort.",
+      "Bei einer bereits sortierten Liste ist Insertionsort schnell.",
+      "Quicksort verwendet ein Pivotelement.",
+      "Binäre Suche hat eine quadratische Laufzeit."
+     ],
+     "a": 3,
+     "e": "Die Aussage «Binäre Suche hat eine quadratische Laufzeit» ist falsch. Sie hat eine logarithmische Laufzeit."
+    },
+    {
+     "q": "Was stimmt nicht über Sortierverfahren?",
+     "c": [
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Binäre Suche hat eine quadratische Laufzeit.",
+      "Bubblesort hat eine quadratische Laufzeit.",
+      "Für sehr grosse Listen ist Mergesort schneller als Bubblesort."
+     ],
+     "a": 1,
+     "e": "Die Aussage «Binäre Suche hat eine quadratische Laufzeit» ist falsch. Sie hat eine logarithmische Laufzeit."
+    },
+    {
+     "q": "Wie sieht die Liste [34, 33, 7, 12, 10] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[34, 33, 12, 10, 7]",
+      "[33, 34, 7, 12, 10]",
+      "[33, 7, 12, 10, 34]",
+      "[7, 10, 12, 33, 34]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das grösste Element (34) am Ende."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [31, 39, 18, 14, 28, 40] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[14, 39, 18, 31, 28, 40]",
+      "[40, 28, 31, 18, 39, 14]",
+      "[14, 18, 28, 31, 39, 40]",
+      "[31, 39, 18, 14, 28, 40]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [14, 39, 18, 31, 28, 40]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [5, 42, 26, 57, 30, 58] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[5, 26, 42, 57, 30, 58]",
+      "[5, 26, 30, 42, 57, 58]",
+      "[5, 42, 26, 57, 30, 58]",
+      "[5, 26, 30, 57, 42, 58]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [5, 26, 30, 57, 42, 58]."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Bei O(n²) verdoppelt sich die Laufzeit, wenn sich n verdoppelt.",
+      "Mergesort vergleicht nur benachbarte Elemente.",
+      "Binäre Suche hat eine quadratische Laufzeit."
+     ],
+     "a": 0,
+     "e": "Lineare Suche hat eine lineare Laufzeit."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Bei O(n²) verdoppelt sich die Laufzeit, wenn sich n verdoppelt.",
+      "Bubblesort ist für sehr grosse Listen das schnellste Verfahren.",
+      "Doppelt so viele Daten verdoppeln bei O(n) die Schritte.",
+      "Binäre Suche hat eine quadratische Laufzeit."
+     ],
+     "a": 2,
+     "e": "Doppelt so viele Daten verdoppeln bei O(n) die Schritte."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Mergesort vergleicht nur benachbarte Elemente.",
+      "Bubblesort ist für sehr grosse Listen das schnellste Verfahren.",
+      "Die Laufzeit hängt nie von der Datenmenge ab.",
+      "Für sehr grosse Listen ist Mergesort schneller als Bubblesort."
+     ],
+     "a": 3,
+     "e": "Für sehr grosse Listen ist Mergesort schneller als Bubblesort."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [23, 36, 38, 28, 25, 35] (aufsteigend)?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [23, 36, 28, 25, 35, 38]."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Mergesort teilt die Liste immer wieder in Hälften.",
+      "Binäre Suche hat eine quadratische Laufzeit.",
+      "Die Laufzeit hängt nie von der Datenmenge ab.",
+      "Mergesort vergleicht nur benachbarte Elemente."
+     ],
+     "a": 0,
+     "e": "Mergesort teilt die Liste immer wieder in Hälften."
+    },
+    {
+     "q": "Was stimmt nicht über Sortierverfahren?",
+     "c": [
+      "Für sehr grosse Listen ist Mergesort schneller als Bubblesort.",
+      "Die Laufzeit hängt nie von der Datenmenge ab.",
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Doppelt so viele Daten verdoppeln bei O(n) die Schritte."
+     ],
+     "a": 1,
+     "e": "Die Aussage «Die Laufzeit hängt nie von der Datenmenge ab» ist falsch. Gerade das beschreibt die Laufzeit."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [54, 28, 9, 12, 46, 27] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[9, 28, 54, 12, 46, 27]",
+      "[28, 54, 9, 12, 46, 27]",
+      "[9, 12, 27, 28, 46, 54]",
+      "[54, 28, 9, 12, 46, 27]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [9, 28, 54, 12, 46, 27]."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist falsch?",
+     "c": [
+      "Quicksort verwendet ein Pivotelement.",
+      "Binäre Suche hat eine logarithmische Laufzeit.",
+      "Mergesort vergleicht nur benachbarte Elemente.",
+      "Mergesort teilt die Liste immer wieder in Hälften."
+     ],
+     "a": 2,
+     "e": "Die Aussage «Mergesort vergleicht nur benachbarte Elemente» ist falsch. Das macht Bubblesort; Mergesort teilt und fügt zusammen."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [30, 59, 18, 25, 51, 39] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[18, 25, 30, 39, 51, 59]",
+      "[18, 25, 30, 59, 51, 39]",
+      "[30, 59, 18, 25, 51, 39]",
+      "[39, 51, 59, 30, 25, 18]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [18, 25, 30, 59, 51, 39]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [28, 30, 1, 4, 12] (aufsteigend)?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke grösser ist: 3 Vertauschungen. Ergebnis: [28, 1, 4, 12, 30]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "ch",
+ "subject": "informatik",
+ "grade": "klasse-9"
+}

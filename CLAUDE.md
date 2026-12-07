@@ -2953,6 +2953,13 @@ TR / Bilişim Teknolojileri ve Yazılım（Türkiye Yüzyılı Maarif Modeli, Bi
 6. Sınıf: yenilikci-bilisim-teknolojileri elektronik-tablolar ses-ve-video-dosyalari internette-arama-ve-iletisim siber-guvenlik-ve-siber-suclar telif-hakki-ve-lisanslar yapay-zeka-araclari-ve-modeller blok-tabanli-yazilim-gelistirme yapay-zeka-destekli-urun-gelistirme ✓
 TR / Bilişim は 5・6. sınıf（20 単元）まで完了。7–8. sınıf（seçmeli: Robotik Kodlama・Yapay Zekâ Uygulamaları DÖP 2026）は必要なら後で
 
+CH / Informatik（Lehrplan 21, Modullehrplan Medien und Informatik（MI.1 Medien, MI.2 Informatik）: 5.–9. Klasse；Gymnasium は Rahmenlehrplan Gymnasiale Maturitätsschulen, EDK 2024, Grundlagenfach Informatik）— country `ch`、subject `informatik`（name「Informatik」、sort 4）、grade `klasse-5`〜`klasse-9`・`gymnasium-1`。
+生成：`python3 tools/ch_inf.py [klasse-7 [Nummer …]]`（seed は 300000 + 1000 × n + Nummer、n は klasse-N が N、gymnasium-1 が 10）。Deutschland の Informatik（de_inf の単元、DE Klasse 5–9 → 5.–9. Klasse、Klasse 10 → Gymnasium 1）を新しい seed で作り、de_inf.write_unit を横取りして ch に書く。
+fix()：SUB で DSGVO → Datenschutzgesetz (DSG)（in der EU → in der Schweiz、unter 16 Jahren → noch nicht urteilsfähig）、personenbezogene Daten → Personendaten、そのあと ß → ss、„…“ → «…»、コードの外だけ 12 000 → 12’000（区切りのない 0/1 の数＝2 進数はそのまま）・· → ×・ch_common.WORDS（Komma・Mathe の行を除く、Kommazahl → Dezimalzahl）、スイスの名前（コードの中も）。LEAKS が残ると止まる。
+standard_code は「Lehrplan 21 · MI.2.2」（domain は Datenstrukturen／Algorithmen／Informatiksysteme／Leben in der Mediengesellschaft、DE の I・A・S・IS・G から）、Gymnasium は「RLP Informatik (Gymnasiale Maturitätsschulen) · Algorithmen」。seo は「Rekursion – Medien und Informatik 9. Klasse: Arbeitsblätter mit Lösungen」。
+トピックは topic_defs_informatik_de（blurb の ß → ss）。de_i*.py・de_inf_gen.py を直したら ch_inf.py も実行する
+CH / Informatik は 5. Klasse〜Gymnasium 1. Klasse（36 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

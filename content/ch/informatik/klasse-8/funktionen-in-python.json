@@ -1,0 +1,1157 @@
+{
+ "slug": "funktionen-in-python",
+ "title": "Funktionen in Python",
+ "seo_title": "Funktionen – Medien und Informatik 8. Klasse: Arbeitsblätter mit Lösungen",
+ "short_title": "Funktionen",
+ "domain": "Algorithmen",
+ "standard_code": "Lehrplan 21 · MI.2.2",
+ "standard_url": "https://www.lehrplan21.ch/",
+ "standard_text": "Die Schülerinnen und Schüler definieren Funktionen mit Parametern und Rückgabewerten, rufen sie auf und zerlegen Probleme in Teilprobleme. (Zusammenfassung; Lehrplan 21, Modullehrplan Medien und Informatik, MI.2.2 Algorithmen: Die Schülerinnen und Schüler können einfache Problemstellungen analysieren, mögliche Lösungsverfahren beschreiben und in Programmen umsetzen)",
+ "meta_desc": "Übungen zum Thema Funktionen für Medien und Informatik in der 8. Klasse: def, Parameter und Argumente, return, Funktionsaufrufe, lokale Variablen und Modularisierung. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "def legt fest, der Aufruf führt aus",
+ "key_sub": "Die Argumente ersetzen die Parameter; return liefert das Ergebnis zurück.",
+ "body_html": "<h2>So geht's</h2><p>Mit <b>def name(parameter):</b> definiert man eine Funktion. Sie läuft erst, wenn man sie <b>aufruft</b>.</p><p>Beim Aufruf <b>flaeche(3, 4)</b> bekommen die Parameter die Werte 3 und 4. Mit <b>return</b> gibt die Funktion ein Ergebnis zurück.</p><p>Funktionen machen Programme übersichtlich: Jede Teilaufgabe bekommt einen eigenen Namen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>def f(x): return 2 * x + 1. Was ist f(f(2))?</p><p class='sn-ex-s'>f(2) = 5.</p><p class='sn-ex-s'>f(5) = 11.</p><p class='sn-ex-a'>Lösung: 11</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>print und return verwechseln.</td><td>return liefert einen Wert, print zeigt nur an.</td></tr><tr><td>Code nach return erwarten.</td><td>return beendet die Funktion.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Was ist der Unterschied zwischen Parameter und Argument?",
+   "a": "Der Parameter ist der Platzhalter in der Definition, das Argument der Wert beim Aufruf."
+  },
+  {
+   "q": "Warum Funktionen?",
+   "a": "Man schreibt Code einmal und kann ihn oft benutzen; Fehler korrigiert man an einer Stelle."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Funktionen aufrufen",
+   "items": [
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 3 + 6<br>print(verdopple_plus(verdopple_plus(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "18",
+      "42",
+      "12",
+      "24"
+     ],
+     "a": 1,
+     "e": "Erst innen: verdopple_plus(2) = 12, dann verdopple_plus(12) = 42."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 5 + 8<br>print(rechne(6) + rechne(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "1254",
+      "63",
+      "71",
+      "43"
+     ],
+     "a": 2,
+     "e": "rechne(6) = 38 und rechne(5) = 33, zusammen 71."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 4 + 2<br>print(rechne(1) + rechne(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "9",
+      "84",
+      "18",
+      "20"
+     ],
+     "a": 3,
+     "e": "rechne(1) = 6 und rechne(3) = 14, zusammen 20."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 5<br>print(verdopple_plus(2))</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "16",
+      "15",
+      "12"
+     ],
+     "a": 2,
+     "e": "verdopple_plus(2) = 2 × 5 + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 4<br>print(f(6) + f(1))</span>Was gibt das Programm aus?",
+     "c": [
+      "29",
+      "36",
+      "224",
+      "32"
+     ],
+     "a": 1,
+     "e": "f(6) = 28 und f(1) = 8, zusammen 36."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 2 + 9<br>print(berechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "21",
+      "12",
+      "17"
+     ],
+     "a": 1,
+     "e": "berechne(6) = 6 × 2 + 9 = 21."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 4<br>print(f(f(4)))</span>Was gibt das Programm aus?",
+     "c": [
+      "40",
+      "36",
+      "20",
+      "84"
+     ],
+     "a": 3,
+     "e": "Erst innen: f(4) = 20, dann f(20) = 84."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 2 + 7<br>print(rechne(rechne(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "29",
+      "11",
+      "15",
+      "22"
+     ],
+     "a": 0,
+     "e": "Erst innen: rechne(2) = 11, dann rechne(11) = 29."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 2 + 8<br>print(rechne(rechne(3)))</span>Was gibt das Programm aus?",
+     "c": [
+      "28",
+      "20",
+      "14",
+      "36"
+     ],
+     "a": 3,
+     "e": "Erst innen: rechne(3) = 14, dann rechne(14) = 36."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 3 + 1<br>print(rechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "19",
+      "18",
+      "10",
+      "20"
+     ],
+     "a": 0,
+     "e": "rechne(6) = 6 × 3 + 1 = 19."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 5 + 7<br>print(rechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "18",
+      "30",
+      "37",
+      "38"
+     ],
+     "a": 2,
+     "e": "rechne(6) = 6 × 5 + 7 = 37."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 4<br>print(f(4) + f(2))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "240",
+      "32",
+      "28"
+     ],
+     "a": 2,
+     "e": "f(4) = 20 und f(2) = 12, zusammen 32."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 3 + 9<br>print(verdopple_plus(3) + verdopple_plus(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "486",
+      "24",
+      "45",
+      "36"
+     ],
+     "a": 2,
+     "e": "verdopple_plus(3) = 18 und verdopple_plus(6) = 27, zusammen 45."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 2<br>print(verdopple_plus(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "23",
+      "20",
+      "11"
+     ],
+     "a": 0,
+     "e": "verdopple_plus(4) = 4 × 5 + 2 = 22."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 4 + 2<br>print(rechne(3) + rechne(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "26",
+      "196",
+      "17",
+      "28"
+     ],
+     "a": 3,
+     "e": "rechne(3) = 14 und rechne(3) = 14, zusammen 28."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 5 + 2<br>print(berechne(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "18",
+      "15",
+      "17"
+     ],
+     "a": 3,
+     "e": "berechne(3) = 3 × 5 + 2 = 17."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 2 + 7<br>print(verdopple_plus(1) + verdopple_plus(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "153",
+      "26",
+      "14",
+      "19"
+     ],
+     "a": 1,
+     "e": "verdopple_plus(1) = 9 und verdopple_plus(5) = 17, zusammen 26."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 5 + 6<br>print(rechne(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "21",
+      "15",
+      "14",
+      "22"
+     ],
+     "a": 0,
+     "e": "rechne(3) = 3 × 5 + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 3 + 1<br>print(berechne(berechne(5)))</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "49",
+      "31",
+      "32"
+     ],
+     "a": 1,
+     "e": "Erst innen: berechne(5) = 16, dann berechne(16) = 49."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 2 + 3<br>print(verdopple_plus(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "11",
+      "8",
+      "9",
+      "12"
+     ],
+     "a": 0,
+     "e": "verdopple_plus(4) = 4 × 2 + 3 = 11."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet return?",
+     "c": [
+      "der Wert, der beim Aufruf übergeben wird",
+      "gilt nur innerhalb einer Funktion",
+      "gibt ein Ergebnis an den Aufrufer zurück",
+      "ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 2,
+     "e": "Return: gibt ein Ergebnis an den Aufrufer zurück."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Parameter – leitet in Python eine Funktionsdefinition ein",
+      "def – ein benannter Programmteil, der eine Aufgabe erledigt",
+      "Argument – gilt nur innerhalb einer Funktion",
+      "return – gibt ein Ergebnis an den Aufrufer zurück"
+     ],
+     "a": 3,
+     "e": "Return: gibt ein Ergebnis an den Aufrufer zurück."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Aufruf – gilt nur innerhalb einer Funktion",
+      "lokale Variable – ein benannter Programmteil, der eine Aufgabe erledigt",
+      "def – leitet in Python eine Funktionsdefinition ein",
+      "return – ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 2,
+     "e": "Def: leitet in Python eine Funktionsdefinition ein."
+    },
+    {
+     "q": "Welcher Begriff passt: Platzhalter in der Definition, der beim Aufruf einen Wert bekommt?",
+     "c": [
+      "Funktion",
+      "Parameter",
+      "Argument",
+      "Modularisierung"
+     ],
+     "a": 1,
+     "e": "Parameter: Platzhalter in der Definition, der beim Aufruf einen Wert bekommt."
+    },
+    {
+     "q": "Welcher Begriff passt: ein benannter Programmteil, der eine Aufgabe erledigt?",
+     "c": [
+      "Argument",
+      "Funktion",
+      "Parameter",
+      "return"
+     ],
+     "a": 1,
+     "e": "Funktion: ein benannter Programmteil, der eine Aufgabe erledigt."
+    },
+    {
+     "q": "Was bedeutet Funktion?",
+     "c": [
+      "ein benannter Programmteil, der eine Aufgabe erledigt",
+      "gibt ein Ergebnis an den Aufrufer zurück",
+      "startet eine Funktion, zum Beispiel doppelt(4)",
+      "leitet in Python eine Funktionsdefinition ein"
+     ],
+     "a": 0,
+     "e": "Funktion: ein benannter Programmteil, der eine Aufgabe erledigt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "lokale Variable – gilt nur innerhalb einer Funktion",
+      "return – leitet in Python eine Funktionsdefinition ein",
+      "Argument – der Wert, der beim Aufruf übergeben wird",
+      "Funktion – ein benannter Programmteil, der eine Aufgabe erledigt"
+     ],
+     "a": 1,
+     "e": "Richtig ist: return – gibt ein Ergebnis an den Aufrufer zurück."
+    },
+    {
+     "q": "Was bedeutet Parameter?",
+     "c": [
+      "Platzhalter in der Definition, der beim Aufruf einen Wert bekommt",
+      "gibt ein Ergebnis an den Aufrufer zurück",
+      "der Wert, der beim Aufruf übergeben wird",
+      "ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 0,
+     "e": "Parameter: Platzhalter in der Definition, der beim Aufruf einen Wert bekommt."
+    },
+    {
+     "q": "Welcher Begriff passt: gilt nur innerhalb einer Funktion?",
+     "c": [
+      "lokale Variable",
+      "return",
+      "Aufruf",
+      "def"
+     ],
+     "a": 0,
+     "e": "Lokale Variable: gilt nur innerhalb einer Funktion."
+    },
+    {
+     "q": "Welcher Begriff passt: der Wert, der beim Aufruf übergeben wird?",
+     "c": [
+      "Modularisierung",
+      "Funktion",
+      "return",
+      "Argument"
+     ],
+     "a": 3,
+     "e": "Argument: der Wert, der beim Aufruf übergeben wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "return – gibt ein Ergebnis an den Aufrufer zurück",
+      "def – leitet in Python eine Funktionsdefinition ein",
+      "Funktion – ein benannter Programmteil, der eine Aufgabe erledigt",
+      "lokale Variable – startet eine Funktion, zum Beispiel doppelt(4)"
+     ],
+     "a": 3,
+     "e": "Richtig ist: lokale Variable – gilt nur innerhalb einer Funktion."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Funktion – der Wert, der beim Aufruf übergeben wird",
+      "Parameter – Platzhalter in der Definition, der beim Aufruf einen Wert bekommt",
+      "Argument – der Wert, der beim Aufruf übergeben wird",
+      "Modularisierung – ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Funktion – ein benannter Programmteil, der eine Aufgabe erledigt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Argument – der Wert, der beim Aufruf übergeben wird",
+      "Aufruf – startet eine Funktion, zum Beispiel doppelt(4)",
+      "return – der Wert, der beim Aufruf übergeben wird",
+      "Modularisierung – ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 2,
+     "e": "Richtig ist: return – gibt ein Ergebnis an den Aufrufer zurück."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "return – gibt ein Ergebnis an den Aufrufer zurück",
+      "Parameter – ein benannter Programmteil, der eine Aufgabe erledigt",
+      "lokale Variable – gilt nur innerhalb einer Funktion",
+      "Funktion – ein benannter Programmteil, der eine Aufgabe erledigt"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Parameter – Platzhalter in der Definition, der beim Aufruf einen Wert bekommt."
+    },
+    {
+     "q": "Was bedeutet Argument?",
+     "c": [
+      "gilt nur innerhalb einer Funktion",
+      "gibt ein Ergebnis an den Aufrufer zurück",
+      "der Wert, der beim Aufruf übergeben wird",
+      "ein benannter Programmteil, der eine Aufgabe erledigt"
+     ],
+     "a": 2,
+     "e": "Argument: der Wert, der beim Aufruf übergeben wird."
+    },
+    {
+     "q": "Welcher Begriff passt: leitet in Python eine Funktionsdefinition ein?",
+     "c": [
+      "Aufruf",
+      "def",
+      "return",
+      "lokale Variable"
+     ],
+     "a": 1,
+     "e": "Def: leitet in Python eine Funktionsdefinition ein."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "lokale Variable – gilt nur innerhalb einer Funktion",
+      "return – gibt ein Ergebnis an den Aufrufer zurück",
+      "Modularisierung – ein Programm in kleine Teile zerlegen",
+      "Parameter – leitet in Python eine Funktionsdefinition ein"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Parameter – Platzhalter in der Definition, der beim Aufruf einen Wert bekommt."
+    },
+    {
+     "q": "Welcher Begriff passt: ein Programm in kleine Teile zerlegen?",
+     "c": [
+      "Aufruf",
+      "return",
+      "Modularisierung",
+      "Parameter"
+     ],
+     "a": 2,
+     "e": "Modularisierung: ein Programm in kleine Teile zerlegen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Funktion – der Wert, der beim Aufruf übergeben wird",
+      "def – ein Programm in kleine Teile zerlegen",
+      "return – Platzhalter in der Definition, der beim Aufruf einen Wert bekommt",
+      "Modularisierung – ein Programm in kleine Teile zerlegen"
+     ],
+     "a": 3,
+     "e": "Modularisierung: ein Programm in kleine Teile zerlegen."
+    },
+    {
+     "q": "Was bedeutet Modularisierung?",
+     "c": [
+      "ein Programm in kleine Teile zerlegen",
+      "leitet in Python eine Funktionsdefinition ein",
+      "gilt nur innerhalb einer Funktion",
+      "startet eine Funktion, zum Beispiel doppelt(4)"
+     ],
+     "a": 0,
+     "e": "Modularisierung: ein Programm in kleine Teile zerlegen."
+    }
+   ]
+  },
+  {
+   "title": "Funktionen verfolgen",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 6<br>print(f(2) + f(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "252",
+      "17",
+      "27",
+      "33"
+     ],
+     "a": 3,
+     "e": "f(2) = 12 und f(5) = 21, zusammen 33."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 2 + 4<br>print(berechne(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "15",
+      "14",
+      "10",
+      "11"
+     ],
+     "a": 1,
+     "e": "berechne(5) = 5 × 2 + 4 = 14."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 4 + 6<br>print(berechne(berechne(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "28",
+      "22",
+      "14",
+      "62"
+     ],
+     "a": 3,
+     "e": "Erst innen: berechne(2) = 14, dann berechne(14) = 62."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 2 + 1<br>print(berechne(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "9",
+      "10",
+      "8",
+      "7"
+     ],
+     "a": 0,
+     "e": "berechne(4) = 4 × 2 + 1 = 9."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 2 + 9<br>print(verdopple_plus(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "14",
+      "15",
+      "16",
+      "6"
+     ],
+     "a": 1,
+     "e": "verdopple_plus(3) = 3 × 2 + 9 = 15."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 4<br>print(verdopple_plus(verdopple_plus(4)))</span>Was gibt das Programm aus?",
+     "c": [
+      "48",
+      "44",
+      "24",
+      "124"
+     ],
+     "a": 3,
+     "e": "Erst innen: verdopple_plus(4) = 24, dann verdopple_plus(24) = 124."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 1<br>print(f(2) + f(1))</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "15"
+     ],
+     "a": 2,
+     "e": "f(2) = 5 und f(1) = 3, zusammen 8."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 2 + 2<br>print(berechne(berechne(6)))</span>Was gibt das Programm aus?",
+     "c": [
+      "28",
+      "14",
+      "30",
+      "26"
+     ],
+     "a": 2,
+     "e": "Erst innen: berechne(6) = 14, dann berechne(14) = 30."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 5 + 7<br>print(f(f(5)))</span>Was gibt das Programm aus?",
+     "c": [
+      "167",
+      "32",
+      "57",
+      "64"
+     ],
+     "a": 0,
+     "e": "Erst innen: f(5) = 32, dann f(32) = 167."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 5 + 1<br>print(f(2))</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "11",
+      "12",
+      "8"
+     ],
+     "a": 1,
+     "e": "f(2) = 2 × 5 + 1 = 11."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 5<br>print(verdopple_plus(6) + verdopple_plus(2))</span>Was gibt das Programm aus?",
+     "c": [
+      "37",
+      "50",
+      "45",
+      "525"
+     ],
+     "a": 1,
+     "e": "verdopple_plus(6) = 35 und verdopple_plus(2) = 15, zusammen 50."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 4 + 9<br>print(rechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "24",
+      "34",
+      "33",
+      "19"
+     ],
+     "a": 2,
+     "e": "rechne(6) = 6 × 4 + 9 = 33."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 3<br>print(f(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "8",
+      "9",
+      "12",
+      "11"
+     ],
+     "a": 3,
+     "e": "f(4) = 4 × 2 + 3 = 11."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 5 + 3<br>print(berechne(1) + berechne(1))</span>Was gibt das Programm aus?",
+     "c": [
+      "9",
+      "64",
+      "16",
+      "13"
+     ],
+     "a": 2,
+     "e": "berechne(1) = 8 und berechne(1) = 8, zusammen 16."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 4 + 7<br>print(berechne(berechne(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "30",
+      "67",
+      "15",
+      "23"
+     ],
+     "a": 1,
+     "e": "Erst innen: berechne(2) = 15, dann berechne(15) = 67."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 2 + 9<br>print(rechne(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "17",
+      "8",
+      "15",
+      "18"
+     ],
+     "a": 0,
+     "e": "rechne(4) = 4 × 2 + 9 = 17."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 2 + 4<br>print(berechne(berechne(1)))</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "8",
+      "12",
+      "6"
+     ],
+     "a": 0,
+     "e": "Erst innen: berechne(1) = 6, dann berechne(6) = 16."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 5<br>print(verdopple_plus(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "25",
+      "20",
+      "14",
+      "26"
+     ],
+     "a": 0,
+     "e": "verdopple_plus(4) = 4 × 5 + 5 = 25."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 3<br>print(f(3) + f(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "17",
+      "216",
+      "27",
+      "30"
+     ],
+     "a": 3,
+     "e": "f(3) = 12 und f(5) = 18, zusammen 30."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 4 + 2<br>print(berechne(6) + berechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "50",
+      "676",
+      "52",
+      "32"
+     ],
+     "a": 2,
+     "e": "berechne(6) = 26 und berechne(6) = 26, zusammen 52."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Funktionen ist falsch?",
+     "c": [
+      "Mit return gibt eine Funktion ein Ergebnis zurück.",
+      "Funktionen helfen, Code nicht doppelt zu schreiben.",
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "Eine Funktion kann mehrere Parameter haben."
+     ],
+     "a": 2,
+     "e": "Die Aussage «Eine Funktion läuft schon, wenn sie mit def definiert wird» ist falsch. Sie läuft erst beim Aufruf."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 4 + 9<br>print(verdopple_plus(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "21",
+      "16",
+      "12",
+      "22"
+     ],
+     "a": 0,
+     "e": "verdopple_plus(3) = 3 × 4 + 9 = 21."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 5 + 3<br>print(rechne(4) + rechne(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "41",
+      "414",
+      "38",
+      "26"
+     ],
+     "a": 0,
+     "e": "rechne(4) = 23 und rechne(3) = 18, zusammen 41."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 3 + 2<br>print(verdopple_plus(verdopple_plus(4)))</span>Was gibt das Programm aus?",
+     "c": [
+      "26",
+      "14",
+      "28",
+      "44"
+     ],
+     "a": 3,
+     "e": "Erst innen: verdopple_plus(4) = 14, dann verdopple_plus(14) = 44."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist richtig?",
+     "c": [
+      "print und return sind dasselbe.",
+      "Eine lokale Variable gilt im ganzen Programm.",
+      "Lokale Variablen sind ausserhalb der Funktion unbekannt.",
+      "Befehle nach return werden noch ausgeführt."
+     ],
+     "a": 2,
+     "e": "Lokale Variablen sind ausserhalb der Funktion unbekannt."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 4 + 9<br>print(verdopple_plus(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "20",
+      "29",
+      "30",
+      "18"
+     ],
+     "a": 1,
+     "e": "verdopple_plus(5) = 5 × 4 + 9 = 29."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 5 + 7<br>print(berechne(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "25",
+      "33",
+      "32",
+      "17"
+     ],
+     "a": 2,
+     "e": "berechne(5) = 5 × 5 + 7 = 32."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist richtig?",
+     "c": [
+      "print und return sind dasselbe.",
+      "Nach return wird die Funktion verlassen.",
+      "Eine lokale Variable gilt im ganzen Programm.",
+      "Eine Funktion braucht immer genau einen Parameter."
+     ],
+     "a": 1,
+     "e": "Nach return wird die Funktion verlassen."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist richtig?",
+     "c": [
+      "Befehle nach return werden noch ausgeführt.",
+      "Funktionen helfen, Code nicht doppelt zu schreiben.",
+      "print und return sind dasselbe.",
+      "Eine Funktion braucht immer genau einen Parameter."
+     ],
+     "a": 1,
+     "e": "Funktionen helfen, Code nicht doppelt zu schreiben."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 5 + 1<br>print(verdopple_plus(verdopple_plus(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "56",
+      "11",
+      "22",
+      "21"
+     ],
+     "a": 0,
+     "e": "Erst innen: verdopple_plus(2) = 11, dann verdopple_plus(11) = 56."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 2 + 3<br>print(verdopple_plus(verdopple_plus(1)))</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "5",
+      "10",
+      "13"
+     ],
+     "a": 3,
+     "e": "Erst innen: verdopple_plus(1) = 5, dann verdopple_plus(5) = 13."
+    },
+    {
+     "q": "Was stimmt über Funktionen?",
+     "c": [
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "Eine Funktion braucht immer genau einen Parameter.",
+      "Befehle nach return werden noch ausgeführt.",
+      "Eine Funktion wird erst beim Aufruf ausgeführt."
+     ],
+     "a": 3,
+     "e": "Eine Funktion wird erst beim Aufruf ausgeführt."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist richtig?",
+     "c": [
+      "Mit return gibt eine Funktion ein Ergebnis zurück.",
+      "print und return sind dasselbe.",
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "Befehle nach return werden noch ausgeführt."
+     ],
+     "a": 0,
+     "e": "Mit return gibt eine Funktion ein Ergebnis zurück."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist richtig?",
+     "c": [
+      "print und return sind dasselbe.",
+      "Eine lokale Variable gilt im ganzen Programm.",
+      "Befehle nach return werden noch ausgeführt.",
+      "Eine Funktion kann mehrere Parameter haben."
+     ],
+     "a": 3,
+     "e": "Eine Funktion kann mehrere Parameter haben."
+    },
+    {
+     "q": "Was stimmt über Funktionen?",
+     "c": [
+      "Funktionen helfen, Code nicht doppelt zu schreiben.",
+      "Eine lokale Variable gilt im ganzen Programm.",
+      "Eine Funktion braucht immer genau einen Parameter.",
+      "Befehle nach return werden noch ausgeführt."
+     ],
+     "a": 0,
+     "e": "Funktionen helfen, Code nicht doppelt zu schreiben."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 4 + 2<br>print(berechne(4) + berechne(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "23",
+      "40",
+      "38",
+      "396"
+     ],
+     "a": 1,
+     "e": "berechne(4) = 18 und berechne(5) = 22, zusammen 40."
+    },
+    {
+     "q": "Welche Aussage über Funktionen ist falsch?",
+     "c": [
+      "Nach return wird die Funktion verlassen.",
+      "Mit return gibt eine Funktion ein Ergebnis zurück.",
+      "Eine Funktion kann mehrere Parameter haben.",
+      "Befehle nach return werden noch ausgeführt."
+     ],
+     "a": 3,
+     "e": "Die Aussage «Befehle nach return werden noch ausgeführt» ist falsch. return beendet die Funktion."
+    },
+    {
+     "q": "Was stimmt über Funktionen?",
+     "c": [
+      "print und return sind dasselbe.",
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "Nach return wird die Funktion verlassen.",
+      "Eine Funktion braucht immer genau einen Parameter."
+     ],
+     "a": 2,
+     "e": "Nach return wird die Funktion verlassen."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 2 + 6<br>print(rechne(rechne(6)))</span>Was gibt das Programm aus?",
+     "c": [
+      "18",
+      "42",
+      "30",
+      "36"
+     ],
+     "a": 1,
+     "e": "Erst innen: rechne(6) = 18, dann rechne(18) = 42."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 3 + 2<br>print(berechne(6) + berechne(1))</span>Was gibt das Programm aus?",
+     "c": [
+      "23",
+      "100",
+      "25",
+      "21"
+     ],
+     "a": 2,
+     "e": "berechne(6) = 20 und berechne(1) = 5, zusammen 25."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "<span class='code'>werte = [14, 7, 15, 2, 12]<br>print(werte[1])</span>Was gibt das Programm aus?",
+     "c": [
+      "14",
+      "1",
+      "7",
+      "15"
+     ],
+     "a": 2,
+     "e": "Die Zählung beginnt bei 0. werte[1] ist das 2. Element: 7."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 8<br>print(f(f(2)))</span>Was gibt das Programm aus?",
+     "c": [
+      "28",
+      "14",
+      "20",
+      "50"
+     ],
+     "a": 3,
+     "e": "Erst innen: f(2) = 14, dann f(14) = 50."
+    },
+    {
+     "q": "<span class='code'>werte = [3, 18, 4, 23, 6, 25]<br>werte.append(18)<br>print(len(werte))</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "6",
+      "18",
+      "8"
+     ],
+     "a": 0,
+     "e": "append hängt ein Element an. Jetzt sind es 7 Elemente."
+    },
+    {
+     "q": "<span class='code'>def rechne(n):<br>    return n * 2 + 8<br>print(rechne(3) + rechne(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "280",
+      "26",
+      "34",
+      "20"
+     ],
+     "a": 2,
+     "e": "rechne(3) = 14 und rechne(6) = 20, zusammen 34."
+    },
+    {
+     "q": "<span class='code'>werte = [21, 23, 14, 2]<br>werte.append(8)<br>print(len(werte))</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "append hängt ein Element an. Jetzt sind es 5 Elemente."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 7<br>print(f(f(1)))</span>Was gibt das Programm aus?",
+     "c": [
+      "11",
+      "9",
+      "25",
+      "18"
+     ],
+     "a": 2,
+     "e": "Erst innen: f(1) = 9, dann f(9) = 25."
+    },
+    {
+     "q": "Was stimmt über Funktionen in Python?",
+     "c": [
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "print und return sind dasselbe.",
+      "Eine Funktion kann mehrere Parameter haben.",
+      "Befehle nach return werden noch ausgeführt."
+     ],
+     "a": 2,
+     "e": "Eine Funktion kann mehrere Parameter haben."
+    },
+    {
+     "q": "<span class='code'>werte = [13, 4, 26, 2, 10, 7]<br>m = werte[0]<br>for w in werte:<br>    if w &gt; m:<br>        m = w<br>print(m)</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "2",
+      "13",
+      "26"
+     ],
+     "a": 3,
+     "e": "m merkt sich den grössten Wert bisher. Am Ende ist m das Maximum: 26."
+    },
+    {
+     "q": "Welche Aussage über Funktionen in Python ist falsch?",
+     "c": [
+      "Eine Funktion wird erst beim Aufruf ausgeführt.",
+      "Nach return wird die Funktion verlassen.",
+      "Eine Funktion kann mehrere Parameter haben.",
+      "print und return sind dasselbe."
+     ],
+     "a": 3,
+     "e": "Die Aussage «print und return sind dasselbe» ist falsch. print zeigt etwas an, return gibt einen Wert zurück."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 5 + 8<br>print(f(f(6)))</span>Was gibt das Programm aus?",
+     "c": [
+      "198",
+      "38",
+      "76",
+      "68"
+     ],
+     "a": 0,
+     "e": "Erst innen: f(6) = 38, dann f(38) = 198."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 3 + 6<br>print(verdopple_plus(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "13",
+      "18",
+      "12",
+      "19"
+     ],
+     "a": 1,
+     "e": "verdopple_plus(4) = 4 × 3 + 6 = 18."
+    },
+    {
+     "q": "Welche Aussage über Funktionen in Python ist richtig?",
+     "c": [
+      "Eine Funktion wird erst beim Aufruf ausgeführt.",
+      "Eine Funktion läuft schon, wenn sie mit def definiert wird.",
+      "Eine lokale Variable gilt im ganzen Programm.",
+      "Eine Funktion braucht immer genau einen Parameter."
+     ],
+     "a": 0,
+     "e": "Eine Funktion wird erst beim Aufruf ausgeführt."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 8<br>print(f(6) + f(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "640",
+      "52",
+      "35",
+      "44"
+     ],
+     "a": 1,
+     "e": "f(6) = 32 und f(3) = 20, zusammen 52."
+    },
+    {
+     "q": "<span class='code'>werte = [26, 12, 4, 17]<br>print(werte[1])</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "12",
+      "26",
+      "4"
+     ],
+     "a": 1,
+     "e": "Die Zählung beginnt bei 0. werte[1] ist das 2. Element: 12."
+    },
+    {
+     "q": "<span class='code'>def verdopple_plus(n):<br>    return n * 3 + 1<br>print(verdopple_plus(verdopple_plus(6)))</span>Was gibt das Programm aus?",
+     "c": [
+      "38",
+      "19",
+      "37",
+      "58"
+     ],
+     "a": 3,
+     "e": "Erst innen: verdopple_plus(6) = 19, dann verdopple_plus(19) = 58."
+    },
+    {
+     "q": "Welche Aussage über Funktionen in Python ist falsch?",
+     "c": [
+      "Nach return wird die Funktion verlassen.",
+      "Lokale Variablen sind ausserhalb der Funktion unbekannt.",
+      "Eine Funktion wird erst beim Aufruf ausgeführt.",
+      "Eine Funktion braucht immer genau einen Parameter."
+     ],
+     "a": 3,
+     "e": "Die Aussage «Eine Funktion braucht immer genau einen Parameter» ist falsch. Es können null, einer oder mehrere sein."
+    },
+    {
+     "q": "<span class='code'>def berechne(n):<br>    return n * 3 + 3<br>print(berechne(1) + berechne(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "21",
+      "18",
+      "90"
+     ],
+     "a": 1,
+     "e": "berechne(1) = 6 und berechne(4) = 15, zusammen 21."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 7<br>print(f(4) + f(2))</span>Was gibt das Programm aus?",
+     "c": [
+      "25",
+      "32",
+      "21",
+      "247"
+     ],
+     "a": 1,
+     "e": "f(4) = 19 und f(2) = 13, zusammen 32."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 1<br>print(f(f(4)))</span>Was gibt das Programm aus?",
+     "c": [
+      "69",
+      "17",
+      "34",
+      "33"
+     ],
+     "a": 0,
+     "e": "Erst innen: f(4) = 17, dann f(17) = 69."
+    },
+    {
+     "q": "Welche Aussage über Funktionen in Python ist falsch?",
+     "c": [
+      "Lokale Variablen sind ausserhalb der Funktion unbekannt.",
+      "Funktionen helfen, Code nicht doppelt zu schreiben.",
+      "Befehle nach return werden noch ausgeführt.",
+      "Nach return wird die Funktion verlassen."
+     ],
+     "a": 2,
+     "e": "Die Aussage «Befehle nach return werden noch ausgeführt» ist falsch. return beendet die Funktion."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "ch",
+ "subject": "informatik",
+ "grade": "klasse-8"
+}

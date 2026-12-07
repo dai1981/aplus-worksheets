@@ -12,6 +12,8 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("ch", "informatik"): {"name": "Informatik", "sort": 4,
+                           "intro": "Informatik-Arbeitsblätter mit Lösungen für Medien und Informatik in der 5. bis 9. Klasse (Lehrplan 21) und für das Gymnasium: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Datenstrukturen, Algorithmen und Programmieren mit Python, Informatiksysteme, Netzwerke, Datenbanken, Verschlüsselung, Datenschutz und das Leben in der Mediengesellschaft."},
     ("de", "informatik"): {"name": "Informatik", "sort": 4,
                            "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
     ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
@@ -106,6 +108,14 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+}
+CHI = {
+    "klasse-5": ("5. Klasse", 5, "Medien und Informatik 5. Klasse: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet."),
+    "klasse-6": ("6. Klasse", 6, "Medien und Informatik 6. Klasse: Schleifen und Verzweigungen, Binärzahlen, Internet und WWW, Tabellenkalkulation, Verschlüsselung, Datenschutz und Urheberrecht."),
+    "klasse-7": ("7. Klasse", 7, "Medien und Informatik 7. Klasse: Variablen und Datentypen in Python, Verzweigungen, Schleifen, Bilder und Töne digital, Hexadezimalzahlen und binäres Rechnen, Netzwerke und Protokolle."),
+    "klasse-8": ("8. Klasse", 8, "Medien und Informatik 8. Klasse: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft."),
+    "klasse-9": ("9. Klasse", 9, "Medien und Informatik 9. Klasse: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz."),
+    "gymnasium-1": ("Gymnasium 1. Klasse", 10, "Informatik am Gymnasium, 1. Klasse (Rahmenlehrplan Gymnasiale Maturitätsschulen): objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung."),
 }
 KR = {
     "grade-5": ("초등 5학년", 5, "초등 5학년 정보(실과 ‘디지털 사회와 인공지능’): 컴퓨터와 소프트웨어, 생활 속 알고리즘, 블록 코딩의 순차·반복·조건, 디지털 예절과 안전. 단원마다 100문제와 정답이 있습니다."),
@@ -213,6 +223,10 @@ def main():
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("in", "computer-science", slug)]
             c["grades"].append({"country": "in", "subject": "computer-science", "slug": slug, "name": "Class %d" % n, "intro": intro, "sort": n})
+    for slug, (name, sort, intro) in CHI.items():
+        if os.path.isdir(os.path.join(base, "ch", "informatik", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ch", "informatik", slug)]
+            c["grades"].append({"country": "ch", "subject": "informatik", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in DE.items():
         slug = "klasse-%d" % n
         if os.path.isdir(os.path.join(base, "de", "informatik", slug)):
