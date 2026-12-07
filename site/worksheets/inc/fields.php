@@ -128,6 +128,8 @@ const MQ_TOPIC_FIELD = array(
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
     'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',
     'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
+    'algoritma-dan-pemrograman' => 'cs-algorithms', 'sistem-komputer-dan-data-digital' => 'cs-systems cs-data', 'jaringan-komputer-dan-internet' => 'cs-networks',
+    'analisis-data' => 'cs-databases cs-data', 'dampak-sosial-dan-keamanan' => 'cs-society',
     'programacion-y-algoritmos' => 'cs-algorithms', 'datos-e-inteligencia-artificial' => 'cs-data cs-databases', 'seguridad-y-privacidad' => 'cs-society', 'ciudadania-digital' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',

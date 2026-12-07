@@ -2935,6 +2935,16 @@ España の法律・機関の表は patch() でアルゼンチンのものに（
 standard_code は「NAP Educación Digital, Programación y Robótica · secundaria, ciclo básico · …」、standard_url は NAP EDPR の PDF。トピックは topic_defs_educacion_digital_ar()（topic_defs_tecnologia_es の写し）。es_i*.py・es_inf_gen.py を直したら ar_inf.py も実行する
 AR / Educación Digital は 1.er〜4.º año（36 単元）まで完了
 
+ID / Informatika（Capaian Pembelajaran Informatika, Kurikulum Merdeka, BSKAP No. 046/H/KR/2025：kelas 7–9 は Fase D、kelas 10 は Fase E。Fase F（kelas 11–12）は選択科目なので作らない）— country `id`、subject `informatika`（name「Informatika」、sort 4）、grade `kelas-7`〜`kelas-10`。問題はすべて自前のインドネシア語、コードは Python。
+生成：`python3 tools/id_inf.py kelas-8 [slug|番号]`（seed は 280000 + 1000 × kelas + sort）。単元は `tools/id_i7.py`（kelas 7・8）・`id_i9.py`（kelas 9・10）の UNITS(grade)、`id_inf.I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)`（dom は CP の elemen：BK・TIK・SK・JKI・AD・AP・DSI・PLB、sets は lambda K（id_sci.K、P の説明は「‘{k}’: {v}」））。
+問題関数は `tools/id_inf_gen.py`（es_inf_gen のインドネシア語版。数は 1.000（点）、小数はコンマ、Python は実行して答えを出す。表計算は =SUM・=COUNTIF(…;…)・=AVERAGE、SQL は Siswa(nama, kelas, nilai)、法律は UU PDP 27/2022・UU ITE・UU Hak Cipta 28/2014・Komdigi・BSSN）。
+id_inf.ok_text は id_sci.ok_text を code・table の外にかける（「 .docx」のような拡張子は可）。standard_code は「Capaian Pembelajaran Informatika · Fase D · Algoritma dan Pemrograman」。トピックは topics.php の `topic_defs_informatika_id()`（単元 slug を ^(…)$ で列挙）、MQ_TOPIC_FIELD にも入れた
+Kelas 7: berpikir-komputasional teknologi-informasi-dan-komunikasi sistem-komputer jaringan-komputer-dan-internet analisis-data algoritma-dan-pemrograman tipe-data-variabel-dan-masukan-keluaran representasi-data-digital dampak-sosial-informatika ✓
+Kelas 8: graf kompresi-dan-media-digital gerbang-logika protokol-dan-alamat-ip pengolahan-data-dan-statistik list-dan-dictionary fungsi-dan-modularisasi debugging pelindungan-data-pribadi ✓
+Kelas 9: pencarian-dan-pengurutan stack-dan-queue pohon-dan-graf rekursi pemodelan-dan-simulasi robotika-dan-sensor komputasi-paralel-dan-terdistribusi cara-kerja-internet literasi-digital-dan-hoaks ✓
+Kelas 10: basis-data-dan-sql keamanan-siber-dan-malware kriptografi kompleksitas-algoritma bilangan-biner-dan-komplemen-dua automata-dan-logika kecerdasan-artifisial hukum-dan-etika-digital proyek-dan-karier-informatika ✓
+ID / Informatika は Kelas 7〜10（36 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

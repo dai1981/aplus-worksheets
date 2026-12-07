@@ -1515,6 +1515,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
     if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
     if ($subject === 'educacion-digital' && $country === 'ar') return topic_defs_educacion_digital_ar();
+    if ($subject === 'informatika' && $country === 'id') return topic_defs_informatika_id();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1928,6 +1929,21 @@ function topic_defs_cultura_digital_mx() {
     $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, derechos ARCO y leyes del entorno digital.';
     $t['ciudadania-digital']['blurb'] = 'Netiqueta y sostenibilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
     return $t;
+}
+
+function topic_defs_informatika_id() {
+    return array(
+        'algoritma-dan-pemrograman' => array('name' => 'Algoritma dan pemrograman', 'in' => '/^(berpikir-komputasional|algoritma-dan-pemrograman|tipe-data-variabel-dan-masukan-keluaran|graf|list-dan-dictionary|fungsi-dan-modularisasi|debugging|pencarian-dan-pengurutan|stack-dan-queue|pohon-dan-graf|rekursi|kompleksitas-algoritma|automata-dan-logika)$/', 'out' => '/^$/',
+            'blurb' => 'Berpikir komputasional, runtutan, percabangan, dan perulangan, tipe data dan variabel, list, dictionary, dan fungsi dalam Python, debugging, pencarian dan pengurutan, stack, queue, pohon, graf, rekursi, dan kompleksitas algoritma.'),
+        'sistem-komputer-dan-data-digital' => array('name' => 'Sistem komputer dan data digital', 'in' => '/^(teknologi-informasi-dan-komunikasi|sistem-komputer|representasi-data-digital|kompresi-dan-media-digital|gerbang-logika|komputasi-paralel-dan-terdistribusi|bilangan-biner-dan-komplemen-dua|robotika-dan-sensor)$/', 'out' => '/^$/',
+            'blurb' => 'File dan aplikasi, perangkat keras dan perangkat lunak, bit dan byte, bilangan biner dan heksadesimal, komplemen dua, kompresi gambar dan audio, gerbang logika, komputasi paralel, robotika, dan sensor.'),
+        'jaringan-komputer-dan-internet' => array('name' => 'Jaringan komputer dan internet', 'in' => '/^(jaringan-komputer-dan-internet|protokol-dan-alamat-ip|cara-kerja-internet)$/', 'out' => '/^$/',
+            'blurb' => 'Paket data, router dan ISP, kecepatan koneksi, protokol TCP/IP, HTTP, HTTPS, dan DNS, alamat IP dan subnet, kabel laut, BTS, dan satelit.'),
+        'analisis-data' => array('name' => 'Analisis data dan basis data', 'in' => '/^(analisis-data|pengolahan-data-dan-statistik|basis-data-dan-sql|kecerdasan-artifisial|pemodelan-dan-simulasi)$/', 'out' => '/^$/',
+            'blurb' => 'Rumus dan fungsi lembar kerja, rata-rata, median, dan modus, basis data dan SQL, pemodelan dan simulasi, serta pembelajaran mesin dan akurasi model AI.'),
+        'dampak-sosial-dan-keamanan' => array('name' => 'Dampak sosial dan keamanan digital', 'in' => '/^(dampak-sosial-informatika|pelindungan-data-pribadi|literasi-digital-dan-hoaks|keamanan-siber-dan-malware|kriptografi|hukum-dan-etika-digital|proyek-dan-karier-informatika)$/', 'out' => '/^$/',
+            'blurb' => 'Netiket dan jejak digital, data pribadi dan UU PDP, kata sandi dan malware, sandi Caesar dan kriptografi, hoaks dan literasi digital, UU ITE dan hak cipta, serta proyek dan profesi di bidang informatika.'),
+    );
 }
 
 function topic_defs_educacion_digital_ar() {
