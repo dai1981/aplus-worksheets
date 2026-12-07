@@ -3038,6 +3038,11 @@ US-TX / Computer Science（Technology Applications TEKS, 19 TAC Chapter 126, ado
 Fundamentals は「TEKS §127.788 (Algorithms and Programming)」と自前の要約（HS_SUM）、AP は「TEKS §127.772; AP CSP 3.12–3.14 (…)」。standard_url は TEA の ch126a.pdf・ch126b.pdf・ch127o.pdf。core.php の subject_standard()・grade_standard() に us-tx/computer-science。us_cs・us_cs_hs・us_cs_csp・us_cs_csa を直したら tx_cs.py も実行する
 US-TX / Computer Science は Kindergarten〜AP Computer Science A（124 単元）まで完了
 
+CA-BC / Computer Science（BC's Curriculum：Grade 6–9 は ADST の Computational Thinking・Computers and Communications Devices・Digital Literacy、Computer Studies 10（ADST）、Computer Science 11・12（Mathematics））— country `ca-bc`、subject `computer-science`（name「Computer Science」、sort 3）、grade `grade-6`〜`grade-9`・`computer-studies-10`・`computer-science-11`・`computer-science-12`（unit.php で年齢）。
+生成：`python3 tools/cabc_cs.py grade-7 [slug|番号]`（seed は 420000 + 1000 × 学年 + sort）。UK の単元（KS2・KS3、GCSE・A level の Python 版）を cabc_cs.ROWS で並べ、ca_cs.fix でカナダ式（-ize、cellphone、postal code、OCR の疑似コード → Python）、FIX で CEOP → Cybertip.ca、London Underground → SkyTrain。Grade 6 はブロック、7 から Python。法律は自前の law_unit（Criminal Code、B.C. の PIPA・FIPPA、Copyright Act と fair dealing、CASL、Accessible British Columbia Act）。
+standard_code は「ADST 7: Computational Thinking」「Computer Science 12: Data and Algorithms」、standard_url は curriculum.gov.bc.ca の ADST・Computer Studies 10・Computer Science 11／12。leak に Ontario・AODA・PIPEDA（British Columbia は除く）。core.php の subject_standard()・grade_standard() に ca-bc/computer-science
+CA-BC / Computer Science は Grade 6〜Computer Science 12（60 単元）まで完了。Computer Programming 11・12 は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

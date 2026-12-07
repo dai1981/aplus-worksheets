@@ -1,0 +1,1157 @@
+{
+ "slug": "stacks-queues-and-data-structures",
+ "title": "Stacks, queues and data structures",
+ "seo_title": "Computer Science 12: Stacks, queues and data structures Worksheets (BC Curriculum)",
+ "short_title": "Data structures",
+ "domain": "Data Structures and Object-Oriented Design",
+ "standard_code": "Computer Science 12: Data Structures and Object-Oriented Design",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/mathematics/12/computer-science",
+ "standard_text": "Describe how data structures such as lists, queues, stacks, dictionaries and maps are organized in memory. (summary of BC’s Curriculum, Computer Science 12)",
+ "meta_desc": "Free B.C. Computer Science 12 computer science worksheets on data structures: arrays, records, lists and tuples, stacks, queues and circular queues, and how to push, pop, enqueue and dequeue. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Stack: LIFO. Queue: FIFO.",
+ "key_sub": "A stack adds and removes at the top; a queue adds at the rear and removes from the front; a circular queue wraps round.",
+ "body_html": "<h2>How to think about it</h2><p>Data structures include <b>arrays</b>, <b>records</b>, <b>lists</b> and <b>tuples</b>. A <b>stack</b> is last in, first out: <b>push</b> adds to the top and <b>pop</b> removes from it. A <b>queue</b> is first in, first out: <b>enqueue</b> at the rear and <b>dequeue</b> from the front. A <b>circular queue</b> reuses spaces by wrapping the pointers round.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>push(A), push(B), pop(), push(C). What is on top?</p><p class='sn-ex-s'>B is removed by pop().</p><p class='sn-ex-s'>C was pushed last.</p><p class='sn-ex-a'>Answer: C</p></div><h2>Common mistakes</h2><ul><li>Taking from the bottom of a stack.</li><li>Forgetting that a circular queue pointer wraps back to 0.</li></ul>",
+ "faq": [
+  {
+   "q": "Where are stacks used?",
+   "a": "To store return addresses for subroutine calls, for undo features and to evaluate reverse Polish expressions."
+  },
+  {
+   "q": "What is the difference between a static and a dynamic structure?",
+   "a": "A static structure has a fixed size; a dynamic one can grow and shrink while the program runs."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Stacks",
+   "items": [
+    {
+     "q": "An empty stack has these operations in order: push(P), push(X), pop(), push(E), push(C), push(B), pop(). Which item did the last pop() return?",
+     "c": [
+      "C",
+      "P",
+      "B",
+      "X"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned B."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), push(H), push(X), pop(), push(B), push(C), pop(), push(D), pop(). How many items are now on the stack?",
+     "c": [
+      "6",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 6 − 3 = 3."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), push(R), push(G), push(M), push(E), pop(), pop(), push(Q). How many items are now on the stack?",
+     "c": [
+      "8",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "Count pushes minus pops: 6 − 2 = 4."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(E), push(H), push(K), push(D), pop(), push(Q), pop(), push(D), pop(). Which item is at the top of the stack?",
+     "c": [
+      "K",
+      "H",
+      "E",
+      "D"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [E, H, K] from bottom to top, so K is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(H), pop(), push(E), push(F), pop(), push(S), push(C), push(M). Which item did the last pop() return?",
+     "c": [
+      "H",
+      "F",
+      "M",
+      "E"
+     ],
+     "a": 1,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned F."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), pop(), push(H), push(D), push(K), pop(), pop(). Which item did the last pop() return?",
+     "c": [
+      "P",
+      "H",
+      "nothing",
+      "D"
+     ],
+     "a": 3,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned D."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(K), pop(), push(B), pop(), push(B), pop(), push(H), push(Q). Which item is at the top of the stack?",
+     "c": [
+      "H",
+      "B",
+      "the stack is empty",
+      "Q"
+     ],
+     "a": 3,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [H, Q] from bottom to top, so Q is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(G), pop(), push(M), push(P), push(H), push(G), pop(), pop(), push(D). How many items are now on the stack?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 6 − 3 = 3."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(K), push(F), pop(), push(G), push(B), pop(), push(F), push(T). Which item did the last pop() return?",
+     "c": [
+      "K",
+      "B",
+      "F",
+      "T"
+     ],
+     "a": 1,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned B."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(G), pop(), push(T), push(C), push(G), pop(). Which item is at the top of the stack?",
+     "c": [
+      "C",
+      "the stack is empty",
+      "T",
+      "G"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [T, C] from bottom to top, so C is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(H), pop(), push(T), push(A), pop(), pop(), push(B), push(K). Which item did the last pop() return?",
+     "c": [
+      "B",
+      "H",
+      "T",
+      "K"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned T."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(Q), push(A), push(F), push(P), pop(), pop(). Which item is at the top of the stack?",
+     "c": [
+      "F",
+      "Q",
+      "A",
+      "the stack is empty"
+     ],
+     "a": 2,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [Q, A] from bottom to top, so A is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(C), push(G), push(A), push(T), push(X), pop(). Which item did the last pop() return?",
+     "c": [
+      "X",
+      "T",
+      "C",
+      "nothing"
+     ],
+     "a": 0,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned X."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(E), push(S), push(X), push(R), push(C), push(T), pop(), pop(). How many items are now on the stack?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 0,
+     "e": "Count pushes minus pops: 6 − 2 = 4."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), pop(), push(G), push(R), push(B), push(K), pop(), pop(), push(F). Which item did the last pop() return?",
+     "c": [
+      "F",
+      "B",
+      "R",
+      "G"
+     ],
+     "a": 1,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned B."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(F), pop(), push(M), push(D), pop(), push(E). How many items are now on the stack?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Count pushes minus pops: 4 − 2 = 2."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), pop(), push(T), push(H), pop(), push(G). Which item is at the top of the stack?",
+     "c": [
+      "G",
+      "T",
+      "H",
+      "the stack is empty"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [T, G] from bottom to top, so G is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(R), push(M), pop(), push(F), push(B), push(E). How many items are now on the stack?",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Count pushes minus pops: 5 − 1 = 4."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(M), pop(), push(K), push(X), push(H), pop(), pop(). Which item did the last pop() return?",
+     "c": [
+      "nothing",
+      "K",
+      "X",
+      "M"
+     ],
+     "a": 2,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned X."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), push(M), push(A), push(S), push(Q), pop(), push(G). Which item is at the top of the stack?",
+     "c": [
+      "Q",
+      "S",
+      "P",
+      "G"
+     ],
+     "a": 3,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [P, M, A, S, G] from bottom to top, so G is on top."
+    }
+   ]
+  },
+  {
+   "title": "Queues",
+   "items": [
+    {
+     "q": "An empty queue has these operations in order: enqueue(G), enqueue(R), enqueue(E), enqueue(K), enqueue(Q), enqueue(P). Which item is at the front of the queue?",
+     "c": [
+      "R",
+      "P",
+      "G",
+      "the queue is empty"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [G, R, E, K, Q, P] from front to back, so G is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(P), dequeue(), enqueue(R), dequeue(), enqueue(S), enqueue(F). Which item did the last dequeue() return?",
+     "c": [
+      "S",
+      "R",
+      "F",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned R."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), enqueue(Q), enqueue(G), enqueue(P), dequeue(), enqueue(E), enqueue(B). Which item is at the front of the queue?",
+     "c": [
+      "the queue is empty",
+      "B",
+      "Q",
+      "D"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [Q, G, P, E, B] from front to back, so Q is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(Q), dequeue(), enqueue(D), enqueue(B), dequeue(), enqueue(T), dequeue(), enqueue(E), enqueue(K). Which item is at the front of the queue?",
+     "c": [
+      "K",
+      "T",
+      "B",
+      "the queue is empty"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [T, E, K] from front to back, so T is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), dequeue(), enqueue(T), dequeue(), enqueue(K), enqueue(C), enqueue(R), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "C",
+      "K",
+      "the queue is empty",
+      "R"
+     ],
+     "a": 0,
+     "e": "A queue is first in, first out (FIFO). It now holds [C, R] from front to back, so C is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(A), dequeue(), enqueue(G), enqueue(C), dequeue(), enqueue(K). Which item did the last dequeue() return?",
+     "c": [
+      "K",
+      "nothing",
+      "C",
+      "G"
+     ],
+     "a": 3,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned G."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(C), enqueue(M), enqueue(F), enqueue(Q), dequeue(), enqueue(S), enqueue(H), enqueue(D), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "the queue is empty",
+      "F",
+      "M",
+      "D"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [F, Q, S, H, D] from front to back, so F is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(A), enqueue(M), dequeue(), dequeue(), enqueue(E), enqueue(F), enqueue(G). Which item is at the front of the queue?",
+     "c": [
+      "E",
+      "M",
+      "the queue is empty",
+      "G"
+     ],
+     "a": 0,
+     "e": "A queue is first in, first out (FIFO). It now holds [E, F, G] from front to back, so E is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(E), enqueue(C), enqueue(T), enqueue(Q), dequeue(), enqueue(M), enqueue(G), enqueue(X). Which item did the last dequeue() return?",
+     "c": [
+      "C",
+      "nothing",
+      "X",
+      "E"
+     ],
+     "a": 3,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned E."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(M), enqueue(T), dequeue(), dequeue(), enqueue(R), enqueue(X). Which item did the last dequeue() return?",
+     "c": [
+      "X",
+      "R",
+      "nothing",
+      "T"
+     ],
+     "a": 3,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned T."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), dequeue(), enqueue(F), enqueue(P), enqueue(B), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "F",
+      "B",
+      "P",
+      "the queue is empty"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [P, B] from front to back, so P is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(T), dequeue(), enqueue(R), dequeue(), enqueue(S), enqueue(B), enqueue(E), enqueue(F). Which item is at the front of the queue?",
+     "c": [
+      "R",
+      "S",
+      "F",
+      "the queue is empty"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [S, B, E, F] from front to back, so S is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(P), dequeue(), enqueue(T), dequeue(), enqueue(K), dequeue(), enqueue(A), enqueue(G), enqueue(S). Which item is at the front of the queue?",
+     "c": [
+      "K",
+      "A",
+      "the queue is empty",
+      "S"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [A, G, S] from front to back, so A is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(P), dequeue(), enqueue(B), enqueue(K), dequeue(), enqueue(H), enqueue(G), enqueue(M), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "H",
+      "K",
+      "the queue is empty",
+      "M"
+     ],
+     "a": 0,
+     "e": "A queue is first in, first out (FIFO). It now holds [H, G, M] from front to back, so H is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), enqueue(T), dequeue(), enqueue(S), dequeue(), enqueue(A), enqueue(B). Which item is at the front of the queue?",
+     "c": [
+      "S",
+      "the queue is empty",
+      "T",
+      "B"
+     ],
+     "a": 0,
+     "e": "A queue is first in, first out (FIFO). It now holds [S, A, B] from front to back, so S is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(F), enqueue(C), enqueue(D), enqueue(E), dequeue(), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "nothing",
+      "D",
+      "E",
+      "C"
+     ],
+     "a": 3,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned C."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(F), enqueue(C), dequeue(), enqueue(S), dequeue(), enqueue(K), dequeue(), dequeue(), enqueue(R). Which item did the last dequeue() return?",
+     "c": [
+      "F",
+      "nothing",
+      "R",
+      "K"
+     ],
+     "a": 3,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned K."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), enqueue(S), enqueue(T), enqueue(B), enqueue(E), enqueue(P), dequeue(), enqueue(A), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "S",
+      "T",
+      "nothing",
+      "A"
+     ],
+     "a": 0,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned S."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(K), enqueue(R), enqueue(G), enqueue(T), dequeue(), enqueue(P), enqueue(X), dequeue(), enqueue(H). Which item did the last dequeue() return?",
+     "c": [
+      "G",
+      "nothing",
+      "R",
+      "H"
+     ],
+     "a": 2,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned R."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(H), enqueue(M), enqueue(D), enqueue(B), enqueue(T), dequeue(), enqueue(X). Which item did the last dequeue() return?",
+     "c": [
+      "M",
+      "X",
+      "H",
+      "nothing"
+     ],
+     "a": 2,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned H."
+    }
+   ]
+  },
+  {
+   "title": "Circular queues",
+   "items": [
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 7. The front pointer is 2 and the rear pointer is 6. 3 more items are added. What is the new rear pointer?",
+     "c": [
+      "1",
+      "9",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 7 to 0: (6 + 3) % 8 = 1."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 7. The front pointer is 2 and the rear pointer is 7. 2 more items are added. What is the new rear pointer?",
+     "c": [
+      "4",
+      "2",
+      "9",
+      "1"
+     ],
+     "a": 3,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 7 to 0: (7 + 2) % 8 = 1."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(A), enqueue(Q), enqueue(M), enqueue(F), enqueue(S), dequeue(), dequeue(), enqueue(D). Which item is at the front of the queue?",
+     "c": [
+      "D",
+      "M",
+      "Q",
+      "the queue is empty"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [M, F, S, D] from front to back, so M is at the front."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 7. The front pointer is 6 and the rear pointer is 7. 5 more items are added. What is the new rear pointer?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "12"
+     ],
+     "a": 1,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 7 to 0: (7 + 5) % 8 = 4."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(G), dequeue(), enqueue(A), dequeue(), enqueue(T), enqueue(H). Which item is at the front of the queue?",
+     "c": [
+      "H",
+      "A",
+      "T",
+      "the queue is empty"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [T, H] from front to back, so T is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(G), enqueue(R), enqueue(M), enqueue(D), enqueue(P), enqueue(F). Which item is at the front of the queue?",
+     "c": [
+      "F",
+      "the queue is empty",
+      "R",
+      "G"
+     ],
+     "a": 3,
+     "e": "A queue is first in, first out (FIFO). It now holds [G, R, M, D, P, F] from front to back, so G is at the front."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 5. The front pointer is 3 and the rear pointer is 0. 2 more items are added. What is the new rear pointer?",
+     "c": [
+      "2",
+      "3",
+      "0",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 5 to 0: (0 + 2) % 6 = 2."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(C), enqueue(R), enqueue(F), enqueue(E), enqueue(H), enqueue(G), dequeue(), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "F",
+      "R",
+      "G",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned R."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(B), dequeue(), enqueue(P), enqueue(R), dequeue(), enqueue(M). Which item is at the front of the queue?",
+     "c": [
+      "M",
+      "the queue is empty",
+      "P",
+      "R"
+     ],
+     "a": 3,
+     "e": "A queue is first in, first out (FIFO). It now holds [R, M] from front to back, so R is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(R), enqueue(F), dequeue(), enqueue(S), enqueue(T), dequeue(), enqueue(G). Which item is at the front of the queue?",
+     "c": [
+      "the queue is empty",
+      "F",
+      "S",
+      "G"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [S, T, G] from front to back, so S is at the front."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 4. The front pointer is 3 and the rear pointer is 4. 3 more items are added. What is the new rear pointer?",
+     "c": [
+      "7",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 4 to 0: (4 + 3) % 5 = 2."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(M), enqueue(B), enqueue(E), enqueue(G), dequeue(), enqueue(A), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "B",
+      "E",
+      "A",
+      "nothing"
+     ],
+     "a": 0,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned B."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 5. The front pointer is 3 and the rear pointer is 4. 2 more items are added. What is the new rear pointer?",
+     "c": [
+      "1",
+      "0",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 5 to 0: (4 + 2) % 6 = 0."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 5. The front pointer is 5 and the rear pointer is 2. 1 more item is added. What is the new rear pointer?",
+     "c": [
+      "0",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 5 to 0: (2 + 1) % 6 = 3."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(R), dequeue(), enqueue(A), enqueue(Q), enqueue(C), enqueue(S), dequeue(), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "Q",
+      "the queue is empty",
+      "C",
+      "S"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [C, S] from front to back, so C is at the front."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 4. The front pointer is 0 and the rear pointer is 2. 1 more item is added. What is the new rear pointer?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 4 to 0: (2 + 1) % 5 = 3."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(E), enqueue(F), dequeue(), enqueue(T), enqueue(K), enqueue(D). Which item is at the front of the queue?",
+     "c": [
+      "the queue is empty",
+      "E",
+      "F",
+      "D"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [F, T, K, D] from front to back, so F is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(A), dequeue(), enqueue(X), enqueue(H), enqueue(B), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "X",
+      "nothing",
+      "B",
+      "H"
+     ],
+     "a": 0,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned X."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 7. The front pointer is 1 and the rear pointer is 6. 1 more item is added. What is the new rear pointer?",
+     "c": [
+      "7",
+      "2",
+      "0",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 7 to 0: (6 + 1) % 8 = 7."
+    },
+    {
+     "q": "A circular queue is stored in an array with indexes 0 to 7. The front pointer is 2 and the rear pointer is 3. 5 more items are added. What is the new rear pointer?",
+     "c": [
+      "7",
+      "1",
+      "0",
+      "8"
+     ],
+     "a": 2,
+     "e": "Each item moves the rear pointer on by one and it wraps round from 7 to 0: (3 + 5) % 8 = 0."
+    }
+   ]
+  },
+  {
+   "title": "Data structures",
+   "items": [
+    {
+     "q": "Which is described here: an ordered set of items that can change size?",
+     "c": [
+      "a tuple",
+      "a graph",
+      "a list",
+      "a hash table"
+     ],
+     "a": 2,
+     "e": "A list: an ordered set of items that can change size."
+    },
+    {
+     "q": "Which is the best description of a queue?",
+     "c": [
+      "a tree where each left child is smaller and each right child is larger",
+      "a fixed-size, ordered set of items of the same type",
+      "an ordered set of items that cannot be changed once created",
+      "a first in, first out (FIFO) structure"
+     ],
+     "a": 3,
+     "e": "A queue: a first in, first out (FIFO) structure."
+    },
+    {
+     "q": "Which is described here: a tree where each left child is smaller and each right child is larger?",
+     "c": [
+      "a queue",
+      "a binary search tree",
+      "a list",
+      "a tree"
+     ],
+     "a": 1,
+     "e": "A binary search tree: a tree where each left child is smaller and each right child is larger."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an array – an ordered set of items that can change size",
+      "a stack – a last in, first out (LIFO) structure",
+      "a graph – a set of nodes connected by edges",
+      "a tuple – an ordered set of items that cannot be changed once created"
+     ],
+     "a": 0,
+     "e": "An array: a fixed-size, ordered set of items of the same type."
+    },
+    {
+     "q": "Which sentence about data structures is correct?",
+     "c": [
+      "A queue is last in, first out.",
+      "A static data structure has a fixed size.",
+      "Adding to a full static array always works.",
+      "A linked list stores its items next to each other in memory."
+     ],
+     "a": 1,
+     "e": "A static data structure has a fixed size."
+    },
+    {
+     "q": "Which is the best description of an array?",
+     "c": [
+      "a connected graph with a root and no cycles",
+      "a tree where each left child is smaller and each right child is larger",
+      "a set of nodes connected by edges",
+      "a fixed-size, ordered set of items of the same type"
+     ],
+     "a": 3,
+     "e": "An array: a fixed-size, ordered set of items of the same type."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a queue – a first in, first out (FIFO) structure",
+      "a hash table – stores items at positions worked out by a hash function",
+      "an array – a fixed-size, ordered set of items of the same type",
+      "a stack – a connected graph with a root and no cycles"
+     ],
+     "a": 3,
+     "e": "A stack: a last in, first out (LIFO) structure."
+    },
+    {
+     "q": "Which sentence about data structures is correct?",
+     "c": [
+      "A queue is used to hold print jobs.",
+      "Adding to a full static array always works.",
+      "A linked list stores its items next to each other in memory.",
+      "A queue is last in, first out."
+     ],
+     "a": 0,
+     "e": "A queue is used to hold print jobs."
+    },
+    {
+     "q": "Which statement about data structures is true?",
+     "c": [
+      "A tree can contain cycles.",
+      "A linked list stores its items next to each other in memory.",
+      "A stack is used to store return addresses when subroutines are called.",
+      "A queue is last in, first out."
+     ],
+     "a": 2,
+     "e": "A stack is used to store return addresses when subroutines are called."
+    },
+    {
+     "q": "Which is the best description of a list?",
+     "c": [
+      "a last in, first out (LIFO) structure",
+      "items that each hold a pointer to the next item",
+      "an ordered set of items that can change size",
+      "an ordered set of items that cannot be changed once created"
+     ],
+     "a": 2,
+     "e": "A list: an ordered set of items that can change size."
+    },
+    {
+     "q": "Which statement about data structures is true?",
+     "c": [
+      "A queue is last in, first out.",
+      "A static data structure has a fixed size.",
+      "A linked list stores its items next to each other in memory.",
+      "Adding to a full static array always works."
+     ],
+     "a": 1,
+     "e": "A static data structure has a fixed size."
+    },
+    {
+     "q": "Which is described here: a fixed-size, ordered set of items of the same type?",
+     "c": [
+      "an array",
+      "a stack",
+      "a binary search tree",
+      "a tree"
+     ],
+     "a": 0,
+     "e": "An array: a fixed-size, ordered set of items of the same type."
+    },
+    {
+     "q": "Which statement about data structures is false?",
+     "c": [
+      "A stack is used to store return addresses when subroutines are called.",
+      "A queue is used to hold print jobs.",
+      "A linked list stores its items next to each other in memory.",
+      "A collision happens when two keys hash to the same position."
+     ],
+     "a": 2,
+     "e": "That statement is false. Items can be anywhere; pointers link them."
+    },
+    {
+     "q": "Which sentence about data structures is NOT correct?",
+     "c": [
+      "A collision happens when two keys hash to the same position.",
+      "A queue is used to hold print jobs.",
+      "A linked list stores its items next to each other in memory.",
+      "A static data structure has a fixed size."
+     ],
+     "a": 2,
+     "e": "That statement is false. Items can be anywhere; pointers link them."
+    },
+    {
+     "q": "Which is the best description of a tree?",
+     "c": [
+      "a connected graph with a root and no cycles",
+      "a tree where each left child is smaller and each right child is larger",
+      "an ordered set of items that can change size",
+      "a first in, first out (FIFO) structure"
+     ],
+     "a": 0,
+     "e": "A tree: a connected graph with a root and no cycles."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a graph – a set of nodes connected by edges",
+      "a linked list – a last in, first out (LIFO) structure",
+      "a stack – a first in, first out (FIFO) structure",
+      "a tree – a set of nodes connected by edges"
+     ],
+     "a": 0,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "Which is the best description of a linked list?",
+     "c": [
+      "an ordered set of items that can change size",
+      "a tree where each left child is smaller and each right child is larger",
+      "a last in, first out (LIFO) structure",
+      "items that each hold a pointer to the next item"
+     ],
+     "a": 3,
+     "e": "A linked list: items that each hold a pointer to the next item."
+    },
+    {
+     "q": "Which statement about data structures is true?",
+     "c": [
+      "Adding to a full static array always works.",
+      "A collision happens when two keys hash to the same position.",
+      "A tree can contain cycles.",
+      "A queue is last in, first out."
+     ],
+     "a": 1,
+     "e": "A collision happens when two keys hash to the same position."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a binary search tree – a tree where each left child is smaller and each right child is larger",
+      "a stack – stores items at positions worked out by a hash function",
+      "an array – a fixed-size, ordered set of items of the same type",
+      "a tree – a connected graph with a root and no cycles"
+     ],
+     "a": 1,
+     "e": "A stack: a last in, first out (LIFO) structure."
+    },
+    {
+     "q": "Which statement about data structures is false?",
+     "c": [
+      "A stack is used to store return addresses when subroutines are called.",
+      "A static data structure has a fixed size.",
+      "A collision happens when two keys hash to the same position.",
+      "A queue is last in, first out."
+     ],
+     "a": 3,
+     "e": "That statement is false. A queue is first in, first out; a stack is last in, first out."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "An empty queue has these operations in order: enqueue(X), enqueue(Q), enqueue(A), enqueue(T), enqueue(R), enqueue(K), enqueue(E), enqueue(H). Which item is at the front of the queue?",
+     "c": [
+      "H",
+      "Q",
+      "X",
+      "the queue is empty"
+     ],
+     "a": 2,
+     "e": "A queue is first in, first out (FIFO). It now holds [X, Q, A, T, R, K, E, H] from front to back, so X is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(D), enqueue(T), enqueue(A), enqueue(M), enqueue(R), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "T",
+      "R",
+      "D",
+      "nothing"
+     ],
+     "a": 2,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned D."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(F), push(C), pop(), push(H), push(B), pop(), push(B), push(M). Which item is at the top of the stack?",
+     "c": [
+      "B",
+      "M",
+      "the stack is empty",
+      "F"
+     ],
+     "a": 1,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [F, H, B, M] from bottom to top, so M is on top."
+    },
+    {
+     "q": "Which is the best description of a graph?",
+     "c": [
+      "a set of nodes connected by edges",
+      "stores items at positions worked out by a hash function",
+      "items that each hold a pointer to the next item",
+      "a fixed-size, ordered set of items of the same type"
+     ],
+     "a": 0,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(B), push(K), push(E), pop(), pop(), push(K), push(G). Which item is at the top of the stack?",
+     "c": [
+      "G",
+      "the stack is empty",
+      "B",
+      "K"
+     ],
+     "a": 0,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [B, K, G] from bottom to top, so G is on top."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(P), pop(), push(H), pop(), push(B), pop(), push(Q). Which item did the last pop() return?",
+     "c": [
+      "P",
+      "B",
+      "Q",
+      "nothing"
+     ],
+     "a": 1,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned B."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a graph – a set of nodes connected by edges",
+      "a hash table – stores items at positions worked out by a hash function",
+      "a queue – a first in, first out (FIFO) structure",
+      "a binary search tree – a connected graph with a root and no cycles"
+     ],
+     "a": 3,
+     "e": "A binary search tree: a tree where each left child is smaller and each right child is larger."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(P), enqueue(M), enqueue(B), enqueue(E), enqueue(R), dequeue(), enqueue(Q), enqueue(T), enqueue(H). Which item is at the front of the queue?",
+     "c": [
+      "P",
+      "H",
+      "the queue is empty",
+      "M"
+     ],
+     "a": 3,
+     "e": "A queue is first in, first out (FIFO). It now holds [M, B, E, R, Q, T, H] from front to back, so M is at the front."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(F), enqueue(R), enqueue(B), dequeue(), enqueue(A), enqueue(G), enqueue(C), enqueue(Q), dequeue(). Which item did the last dequeue() return?",
+     "c": [
+      "B",
+      "R",
+      "nothing",
+      "Q"
+     ],
+     "a": 1,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned R."
+    },
+    {
+     "q": "Which is described here: a last in, first out (LIFO) structure?",
+     "c": [
+      "a hash table",
+      "a list",
+      "a queue",
+      "a stack"
+     ],
+     "a": 3,
+     "e": "A stack: a last in, first out (LIFO) structure."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(G), dequeue(), enqueue(E), enqueue(P), enqueue(S), dequeue(), dequeue(), enqueue(B). Which item is at the front of the queue?",
+     "c": [
+      "S",
+      "the queue is empty",
+      "P",
+      "B"
+     ],
+     "a": 0,
+     "e": "A queue is first in, first out (FIFO). It now holds [S, B] from front to back, so S is at the front."
+    },
+    {
+     "q": "Which is described here: a set of nodes connected by edges?",
+     "c": [
+      "a graph",
+      "a tuple",
+      "a binary search tree",
+      "a linked list"
+     ],
+     "a": 0,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(C), push(F), push(P), pop(), push(D), push(B). How many items are now on the stack?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Count pushes minus pops: 5 − 1 = 4."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(E), enqueue(Q), enqueue(C), enqueue(M), dequeue(), enqueue(X), enqueue(T), dequeue(), enqueue(S). Which item did the last dequeue() return?",
+     "c": [
+      "S",
+      "C",
+      "Q",
+      "nothing"
+     ],
+     "a": 2,
+     "e": "dequeue() removes the item at the front (FIFO). The last dequeue() returned Q."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(X), push(G), push(H), push(D), pop(), push(B), push(P), pop(), push(S). Which item did the last pop() return?",
+     "c": [
+      "D",
+      "S",
+      "X",
+      "P"
+     ],
+     "a": 3,
+     "e": "pop() always removes the item on top (LIFO). The last pop() returned P."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(B), pop(), push(P), pop(), push(E), push(S), push(R). Which item is at the top of the stack?",
+     "c": [
+      "S",
+      "E",
+      "P",
+      "R"
+     ],
+     "a": 3,
+     "e": "A stack is last in, first out (LIFO). After the operations the stack is [E, S, R] from bottom to top, so R is on top."
+    },
+    {
+     "q": "Which is the best description of a hash table?",
+     "c": [
+      "items that each hold a pointer to the next item",
+      "a first in, first out (FIFO) structure",
+      "stores items at positions worked out by a hash function",
+      "a tree where each left child is smaller and each right child is larger"
+     ],
+     "a": 2,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    },
+    {
+     "q": "Which is described here: stores items at positions worked out by a hash function?",
+     "c": [
+      "a queue",
+      "a hash table",
+      "a list",
+      "a tuple"
+     ],
+     "a": 1,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    },
+    {
+     "q": "An empty stack has these operations in order: push(S), push(T), push(K), push(H), push(A), pop(), push(X). How many items are now on the stack?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "7"
+     ],
+     "a": 2,
+     "e": "Count pushes minus pops: 6 − 1 = 5."
+    },
+    {
+     "q": "An empty queue has these operations in order: enqueue(P), dequeue(), enqueue(T), enqueue(S), enqueue(C), dequeue(). Which item is at the front of the queue?",
+     "c": [
+      "T",
+      "S",
+      "C",
+      "the queue is empty"
+     ],
+     "a": 1,
+     "e": "A queue is first in, first out (FIFO). It now holds [S, C] from front to back, so S is at the front."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-science-12"
+}

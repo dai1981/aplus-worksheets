@@ -334,6 +334,12 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'us' && isset(array('intro-to-computer-science' => 1, 'ap-computer-science-principles' => 1, 'ap-computer-science-a' => 1)[$grade['slug']])) {
     $lr['typicalAgeRange'] = array('intro-to-computer-science' => '14-16', 'ap-computer-science-principles' => '15-18', 'ap-computer-science-a' => '16-18')[$grade['slug']];
     $lr['educationalLevel'] = array($grade['name'], 'High school');
+} elseif ($country['code'] === 'us-tx' && isset(array('fundamentals-of-computer-science' => 1, 'ap-computer-science-principles' => 1, 'ap-computer-science-a' => 1)[$grade['slug']])) {
+    $lr['typicalAgeRange'] = array('fundamentals-of-computer-science' => '14-16', 'ap-computer-science-principles' => '15-18', 'ap-computer-science-a' => '16-18')[$grade['slug']];
+    $lr['educationalLevel'] = array($grade['name'], 'High school');
+} elseif ($country['code'] === 'ca-bc' && preg_match('/^computer-(?:studies|science)-(\d+)$/', $grade['slug'], $gm)) {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // B.C.: Computer Science 11 = Grade 11, age 16-17
+    $lr['educationalLevel'] = array($grade['name'], 'Grade ' . $gm[1], 'Secondary school');
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'uk') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 4) . '-' . ((int)$gm[1] + 5);   // England: Year 4 = age 8-9
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'au') {
