@@ -10,7 +10,7 @@
 function subject_group($s) {
     if ($s === 'science') return 'science';
     if (preg_match('/^(mat|toan$|rekenen$|wiskunde$)/', $s)) return 'math';
-    if (preg_match('/^(computing|computer-science|informati[a-z]*|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
+    if (preg_match('/^(computing|computer-science|informati[a-z]*|computacao|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
     return '';
 }
 
@@ -124,6 +124,8 @@ const MQ_TOPIC_FIELD = array(
     'web-et-donnees' => 'cs-databases cs-networks', 'informatique-et-societe' => 'cs-society',
     'algoritmi-e-programmazione' => 'cs-algorithms', 'codifica-e-architettura' => 'cs-data cs-systems', 'reti-e-internet' => 'cs-networks',
     'basi-di-dati-e-fogli-di-calcolo' => 'cs-databases', 'calcolo-e-computazione' => 'cs-algorithms cs-systems', 'sicurezza' => 'cs-society',
+    'algoritmos-e-programacao' => 'cs-algorithms', 'dados-e-representacao' => 'cs-data cs-databases', 'redes-e-internet' => 'cs-networks cs-systems',
+    'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',

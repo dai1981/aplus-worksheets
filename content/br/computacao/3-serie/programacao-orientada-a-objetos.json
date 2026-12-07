@@ -1,0 +1,1157 @@
+{
+ "slug": "programacao-orientada-a-objetos",
+ "title": "Programação orientada a objetos",
+ "seo_title": "Orientação a objetos – Computação 3ª série: atividades com gabarito",
+ "short_title": "Orientação a objetos",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EM13CO02",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Refinar soluções em níveis de abstração, modelando problemas com classes, objetos, atributos e métodos. (síntese das habilidades da BNCC Computação, Ensino Médio, eixo Pensamento computacional)",
+ "meta_desc": "Orientação a objetos em computação (3ª série, BNCC Computação): classes e objetos, atributos e métodos, construtor, herança e sobrescrita, encapsulamento, pilhas e filas como classes. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Classe é o molde, objeto é a peça",
+ "key_sub": "Uma classe descreve atributos e métodos; cada objeto criado a partir dela tem os próprios valores.",
+ "body_html": "<h2>Como pensar</h2><p>Uma <b>classe</b> é um molde que descreve <b>atributos</b> (dados) e <b>métodos</b> (ações). Cada <b>objeto</b> é criado a partir da classe.</p><p>O <b>construtor</b> __init__ dá os valores iniciais. Cada objeto guarda os próprios atributos: mudar um não muda o outro.</p><p>Na <b>herança</b>, uma classe filha aproveita a classe mãe e pode <b>sobrescrever</b> métodos. O <b>encapsulamento</b> esconde os detalhes internos.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>c = Conta(50); c.deposita(20). Quanto vale c.saldo?</p><p class='sn-ex-s'>O construtor põe o saldo em 50.</p><p class='sn-ex-s'>deposita soma 20.</p><p class='sn-ex-a'>Resposta: 70</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Confundir classe com objeto.</td><td>A classe é o molde; o objeto é cada exemplar criado.</td></tr><tr><td>Esquecer o self nos métodos.</td><td>self indica o próprio objeto.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Para que serve a herança?",
+   "a": "Para reusar o código de uma classe e acrescentar ou mudar só o que é diferente."
+  },
+  {
+   "q": "O que é encapsulamento?",
+   "a": "É esconder os detalhes internos do objeto e oferecer métodos para usá-lo."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Classes e objetos",
+   "items": [
+    {
+     "q": "<span class='code'>class Animal:<br>  def patas(self):<br>    return 4<br>class Ave(Animal):<br>  def patas(self):<br>    return 2<br>a = Animal()<br>v = Ave()<br>print(a.patas() * 3 + v.patas())</span>O que este programa mostra na tela?",
+     "c": [
+      "14",
+      "8",
+      "6",
+      "16"
+     ],
+     "a": 0,
+     "e": "Ave herda de Animal mas redefine o método patas (sobrescrita)."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(50)<br>c.deposita(30)<br>c.deposita(30)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "80",
+      "60",
+      "110",
+      "50"
+     ],
+     "a": 2,
+     "e": "O construtor põe o saldo em 50; cada depósito soma 30."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(42)<br>c.deposita(28)<br>c.deposita(28)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "56",
+      "42",
+      "70",
+      "98"
+     ],
+     "a": 3,
+     "e": "O construtor põe o saldo em 42; cada depósito soma 28."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(61, 3)<br>q = Ponto(3, 61)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "69",
+      "64",
+      "66"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(85, 15)<br>q = Ponto(15, 85)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "90",
+      "105",
+      "20",
+      "100"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(40)<br>c.deposita(10)<br>c.deposita(10)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "60",
+      "40",
+      "20",
+      "50"
+     ],
+     "a": 0,
+     "e": "O construtor põe o saldo em 40; cada depósito soma 10."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(84, 18)<br>q = Ponto(18, 84)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "89",
+      "23",
+      "102",
+      "107"
+     ],
+     "a": 3,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(75, 15)<br>q = Ponto(15, 75)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "80",
+      "90",
+      "95",
+      "20"
+     ],
+     "a": 2,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(18)<br>c.deposita(23)<br>c.deposita(23)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "41",
+      "46",
+      "64",
+      "18"
+     ],
+     "a": 2,
+     "e": "O construtor põe o saldo em 18; cada depósito soma 23."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(37)<br>c.deposita(2)<br>c.deposita(2)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "39",
+      "41",
+      "37",
+      "4"
+     ],
+     "a": 1,
+     "e": "O construtor põe o saldo em 37; cada depósito soma 2."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(34, 12)<br>q = Ponto(12, 34)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "17",
+      "39",
+      "46",
+      "51"
+     ],
+     "a": 3,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(26, 27)<br>q = Ponto(27, 26)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "53",
+      "58",
+      "31",
+      "32"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(85, 13)<br>q = Ponto(13, 85)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "103",
+      "18",
+      "98",
+      "90"
+     ],
+     "a": 0,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(30)<br>c.deposita(13)<br>c.deposita(13)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "56",
+      "26",
+      "30",
+      "43"
+     ],
+     "a": 0,
+     "e": "O construtor põe o saldo em 30; cada depósito soma 13."
+    },
+    {
+     "q": "<span class='code'>class Animal:<br>  def patas(self):<br>    return 4<br>class Ave(Animal):<br>  def patas(self):<br>    return 2<br>a = Animal()<br>v = Ave()<br>print(a.patas() * 5 + v.patas())</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "6",
+      "22",
+      "24"
+     ],
+     "a": 2,
+     "e": "Ave herda de Animal mas redefine o método patas (sobrescrita)."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(19)<br>c.deposita(4)<br>c.deposita(4)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "23",
+      "27",
+      "19"
+     ],
+     "a": 2,
+     "e": "O construtor põe o saldo em 19; cada depósito soma 4."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(87, 14)<br>q = Ponto(14, 87)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "19",
+      "101",
+      "92",
+      "106"
+     ],
+     "a": 3,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(32)<br>c.deposita(1)<br>c.deposita(1)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "34",
+      "32",
+      "33",
+      "2"
+     ],
+     "a": 0,
+     "e": "O construtor põe o saldo em 32; cada depósito soma 1."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(87, 6)<br>q = Ponto(6, 87)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "92",
+      "11",
+      "93",
+      "98"
+     ],
+     "a": 3,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Conta:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def deposita(self, x):<br>    self.saldo = self.saldo + x<br>c = Conta(70)<br>c.deposita(13)<br>c.deposita(13)<br>print(c.saldo)</span>O que este programa mostra na tela?",
+     "c": [
+      "26",
+      "96",
+      "70",
+      "83"
+     ],
+     "a": 1,
+     "e": "O construtor põe o saldo em 70; cada depósito soma 13."
+    }
+   ]
+  },
+  {
+   "title": "Pilhas e filas",
+   "items": [
+    {
+     "q": "Uma fila vazia recebe: insere(97), insere(90), remove, insere(49), insere(61), insere(52), insere(26). Qual elemento sai na próxima remoção?",
+     "c": [
+      "26",
+      "90",
+      "97",
+      "5"
+     ],
+     "a": 1,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(12), empilha(98), desempilha, desempilha, empilha(24), empilha(25), empilha(49), empilha(2). Qual foi o último elemento removido?",
+     "c": [
+      "2",
+      "49",
+      "98",
+      "12"
+     ],
+     "a": 3,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(5), empilha(36), empilha(34), empilha(50), desempilha, desempilha. Qual elemento sai na próxima remoção?",
+     "c": [
+      "34",
+      "50",
+      "5",
+      "36"
+     ],
+     "a": 3,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(82), empilha(39), empilha(12), desempilha, desempilha, empilha(78). Qual foi o último elemento removido?",
+     "c": [
+      "78",
+      "39",
+      "82",
+      "12"
+     ],
+     "a": 1,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(82), empilha(54), empilha(98), desempilha, desempilha, empilha(66). Qual foi o último elemento removido?",
+     "c": [
+      "66",
+      "82",
+      "54",
+      "98"
+     ],
+     "a": 2,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(3), remove, insere(77), insere(18), remove, insere(23), remove. Qual foi o último elemento removido?",
+     "c": [
+      "18",
+      "3",
+      "23",
+      "77"
+     ],
+     "a": 0,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(57), insere(77), remove, insere(36), remove, insere(94). Qual elemento sai na próxima remoção?",
+     "c": [
+      "36",
+      "57",
+      "94",
+      "77"
+     ],
+     "a": 0,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(65), desempilha, empilha(16), desempilha, empilha(76), empilha(38), empilha(88). Qual elemento sai na próxima remoção?",
+     "c": [
+      "65",
+      "76",
+      "88",
+      "16"
+     ],
+     "a": 2,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(19), remove, insere(85), remove, insere(23), insere(60), remove, insere(97). Qual elemento sai na próxima remoção?",
+     "c": [
+      "85",
+      "97",
+      "60",
+      "23"
+     ],
+     "a": 2,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(47), desempilha, empilha(45), empilha(81), desempilha, empilha(86), empilha(6), empilha(61). Qual elemento sai na próxima remoção?",
+     "c": [
+      "81",
+      "47",
+      "45",
+      "61"
+     ],
+     "a": 3,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(51), insere(8), insere(22), remove, remove, insere(44), insere(93). Qual foi o último elemento removido?",
+     "c": [
+      "93",
+      "8",
+      "44",
+      "51"
+     ],
+     "a": 1,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(9), empilha(49), empilha(65), desempilha, desempilha, desempilha, empilha(96). Qual elemento sai na próxima remoção?",
+     "c": [
+      "1",
+      "96",
+      "9",
+      "49"
+     ],
+     "a": 1,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(27), remove, insere(79), remove, insere(74). Qual elemento sai na próxima remoção?",
+     "c": [
+      "27",
+      "79",
+      "74",
+      "1"
+     ],
+     "a": 2,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(46), insere(96), insere(89), insere(78), remove, remove. Qual foi o último elemento removido?",
+     "c": [
+      "78",
+      "96",
+      "89",
+      "46"
+     ],
+     "a": 1,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(86), insere(55), insere(31), insere(93), remove, remove. Qual foi o último elemento removido?",
+     "c": [
+      "31",
+      "93",
+      "55",
+      "86"
+     ],
+     "a": 2,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(5), insere(74), remove, insere(59), remove, insere(89), remove, insere(16). Qual foi o último elemento removido?",
+     "c": [
+      "59",
+      "89",
+      "16",
+      "5"
+     ],
+     "a": 0,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(77), empilha(27), desempilha, desempilha, empilha(83), empilha(50). Qual foi o último elemento removido?",
+     "c": [
+      "83",
+      "27",
+      "50",
+      "77"
+     ],
+     "a": 3,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(26), insere(7), insere(76), remove, insere(46). Qual elemento sai na próxima remoção?",
+     "c": [
+      "7",
+      "46",
+      "26",
+      "3"
+     ],
+     "a": 0,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(48), empilha(64), desempilha, desempilha, empilha(2), empilha(34). Qual elemento sai na próxima remoção?",
+     "c": [
+      "34",
+      "2",
+      "64",
+      "48"
+     ],
+     "a": 0,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(38), empilha(23), desempilha, empilha(82), desempilha, empilha(94), empilha(51), empilha(21). Qual foi o último elemento removido?",
+     "c": [
+      "21",
+      "51",
+      "23",
+      "82"
+     ],
+     "a": 3,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    }
+   ]
+  },
+  {
+   "title": "Funções e registros",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Rafael&#39;: 5, &#39;Davi&#39;: 8, &#39;Clara&#39;: 10}<br>print(d[&#39;Davi&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "5",
+      "Davi",
+      "8"
+     ],
+     "a": 3,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Davi&#39;: 6, &#39;Ana&#39;: 4, &#39;Pedro&#39;: 5}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "15",
+      "Davi",
+      "6"
+     ],
+     "a": 1,
+     "e": "O laço percorre as chaves; d[c] dá o valor de cada uma."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Pedro&#39;: 6, &#39;Lucas&#39;: 7, &#39;Clara&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "22",
+      "Pedro",
+      "8",
+      "21"
+     ],
+     "a": 3,
+     "e": "O laço percorre as chaves; d[c] dá o valor de cada uma."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Pedro&#39;: 9, &#39;Júlia&#39;: 6, &#39;Davi&#39;: 5}<br>print(&#39;Pedro&#39; in d)</span>O que este programa mostra na tela?",
+     "c": [
+      "True",
+      "KeyError",
+      "None",
+      "False"
+     ],
+     "a": 0,
+     "e": "in verifica se a chave existe no dicionário."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 1<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "37",
+      "42",
+      "43",
+      "7"
+     ],
+     "a": 2,
+     "e": "f(1) = 7; depois f(7) = 43."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "25",
+      "15",
+      "6",
+      "10"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Lucas&#39;: 9, &#39;Rafael&#39;: 7, &#39;Clara&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "Lucas",
+      "9",
+      "24",
+      "25"
+     ],
+     "a": 2,
+     "e": "O laço percorre as chaves; d[c] dá o valor de cada uma."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "21",
+      "36",
+      "7",
+      "15"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 6) + area(6, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "54",
+      "62",
+      "66",
+      "30"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 54 + 12 = 66."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Júlia&#39;: 7, &#39;Rafael&#39;: 6, &#39;Bia&#39;: 5}<br>print(d[&#39;Rafael&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "Rafael",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 6<br>print(g(15) + g(9))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "21",
+      "16",
+      "15"
+     ],
+     "a": 1,
+     "e": "g(15) = 6 e g(9) = 15."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "49",
+      "21",
+      "8"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Júlia&#39;: 4, &#39;Ana&#39;: 10, &#39;Lucas&#39;: 9}<br>print(d[&#39;Ana&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "4",
+      "10",
+      "Ana"
+     ],
+     "a": 2,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 2<br>print(g(9) + g(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "10",
+      "9",
+      "11"
+     ],
+     "a": 3,
+     "e": "g(9) = 2 e g(7) = 9."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Rafael&#39;: 8, &#39;Davi&#39;: 4, &#39;Júlia&#39;: 6}<br>print(d[&#39;Davi&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "4",
+      "Davi",
+      "8"
+     ],
+     "a": 1,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 7<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "67",
+      "12",
+      "32",
+      "60"
+     ],
+     "a": 0,
+     "e": "f(1) = 12; depois f(12) = 67."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Davi&#39;: 8, &#39;Lucas&#39;: 4, &#39;Ana&#39;: 5}<br>print(&#39;Davi&#39; in d)</span>O que este programa mostra na tela?",
+     "c": [
+      "KeyError",
+      "False",
+      "None",
+      "True"
+     ],
+     "a": 3,
+     "e": "in verifica se a chave existe no dicionário."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Ana&#39;: 5, &#39;Rafael&#39;: 7, &#39;Clara&#39;: 8}<br>print(d[&#39;Rafael&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "Rafael",
+      "7",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 5<br>print(g(12) + g(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "13",
+      "17",
+      "10"
+     ],
+     "a": 2,
+     "e": "g(12) = 5 e g(7) = 12."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 3<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "18",
+      "12",
+      "6",
+      "21"
+     ],
+     "a": 3,
+     "e": "f(1) = 6; depois f(6) = 21."
+    }
+   ]
+  },
+  {
+   "title": "Recursão",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "5.040",
+      "720",
+      "120",
+      "21"
+     ],
+     "a": 1,
+     "e": "f calcula o fatorial: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "4",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "p calcula a potência: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5808))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "21",
+      "85",
+      "4"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 5808."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "2",
+      "6",
+      "24"
+     ],
+     "a": 2,
+     "e": "f calcula o fatorial: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(3) faz 5 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "120",
+      "10",
+      "6"
+     ],
+     "a": 0,
+     "e": "f calcula o fatorial: 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1037))</span>O que este programa mostra na tela?",
+     "c": [
+      "11",
+      "1",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 1037."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3325))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "13",
+      "5",
+      "33"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 3325."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2084))</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "4",
+      "15",
+      "14"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 2084."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5815))</span>O que este programa mostra na tela?",
+     "c": [
+      "19",
+      "5",
+      "4",
+      "85"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 5815."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6855))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "86",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 6855."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>O que este programa mostra na tela?",
+     "c": [
+      "32",
+      "25",
+      "16",
+      "10"
+     ],
+     "a": 0,
+     "e": "p calcula a potência: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "16"
+     ],
+     "a": 1,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(4) faz 9 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "720",
+      "24",
+      "15",
+      "120"
+     ],
+     "a": 3,
+     "e": "f calcula o fatorial: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9273))</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "21",
+      "4",
+      "29"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 9273."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 6))</span>O que este programa mostra na tela?",
+     "c": [
+      "243",
+      "18",
+      "729",
+      "216"
+     ],
+     "a": 2,
+     "e": "p calcula a potência: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(784))</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "4",
+      "19",
+      "87"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 784."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1014))</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "1",
+      "6",
+      "4"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 1014."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3210))</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "4",
+      "23",
+      "6"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 3210."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "720",
+      "40.320",
+      "5.040",
+      "28"
+     ],
+     "a": 2,
+     "e": "f calcula o fatorial: 7! = 5040."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "Uma pilha vazia recebe: empilha(29), empilha(68), desempilha, empilha(16), empilha(9), empilha(44), desempilha. Qual foi o último elemento removido?",
+     "c": [
+      "68",
+      "9",
+      "44",
+      "16"
+     ],
+     "a": 2,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "<span class='code'>class Animal:<br>  def patas(self):<br>    return 4<br>class Ave(Animal):<br>  def patas(self):<br>    return 2<br>a = Animal()<br>v = Ave()<br>print(a.patas() * 4 + v.patas())</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "10",
+      "6",
+      "18"
+     ],
+     "a": 3,
+     "e": "Ave herda de Animal mas redefine o método patas (sobrescrita)."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(95), empilha(29), empilha(34), empilha(80), empilha(11), desempilha, desempilha. Qual foi o último elemento removido?",
+     "c": [
+      "80",
+      "34",
+      "29",
+      "11"
+     ],
+     "a": 0,
+     "e": "Seguem-se as operações uma a uma (LIFO)."
+    },
+    {
+     "q": "<span class='code'>t = [39, 8, 3, 31, 13, 41, 7]<br>t.append(58)<br>print(len(t))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "9",
+      "7",
+      "58"
+     ],
+     "a": 0,
+     "e": "append acrescenta um elemento no fim: o tamanho aumenta 1."
+    },
+    {
+     "q": "<span class='code'>t = [14, 1, 7, 39, 48, 31]<br>print(t[4])</span>O que este programa mostra na tela?",
+     "c": [
+      "31",
+      "39",
+      "4",
+      "48"
+     ],
+     "a": 3,
+     "e": "Os índices começam em 0: t[4] é o 5º elemento."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(34, 24)<br>q = Ponto(24, 34)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "63",
+      "39",
+      "29",
+      "58"
+     ],
+     "a": 0,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(35, 7)<br>q = Ponto(7, 35)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "47",
+      "40",
+      "42"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(53, 2)<br>q = Ponto(2, 53)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "58",
+      "55",
+      "60",
+      "7"
+     ],
+     "a": 2,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(62), remove, insere(75), insere(34), insere(41), insere(13), remove, insere(47). Qual elemento sai na próxima remoção?",
+     "c": [
+      "62",
+      "47",
+      "34",
+      "75"
+     ],
+     "a": 2,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "<span class='code'>t = [7, 6, 45, 33, 49]<br>print(t[-1] + t[0])</span>O que este programa mostra na tela?",
+     "c": [
+      "55",
+      "40",
+      "7",
+      "56"
+     ],
+     "a": 3,
+     "e": "t[-1] é o último elemento e t[0] é o primeiro."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(58, 22)<br>q = Ponto(22, 58)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "27",
+      "85",
+      "80",
+      "63"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(22, 27)<br>q = Ponto(27, 22)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "49",
+      "54",
+      "27",
+      "32"
+     ],
+     "a": 1,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(57), insere(71), insere(38), remove, remove, insere(15). Qual foi o último elemento removido?",
+     "c": [
+      "15",
+      "57",
+      "71",
+      "38"
+     ],
+     "a": 2,
+     "e": "Seguem-se as operações uma a uma (FIFO)."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(87, 24)<br>q = Ponto(24, 87)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "116",
+      "29",
+      "92",
+      "111"
+     ],
+     "a": 0,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "Uma fila vazia recebe: insere(92), insere(22), insere(97), insere(10), remove, insere(79). Qual elemento sai na próxima remoção?",
+     "c": [
+      "4",
+      "22",
+      "92",
+      "79"
+     ],
+     "a": 1,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "<span class='code'>t = [31, 25, 19, 48, 22, 47, 44]<br>t.append(98)<br>print(len(t))</span>O que este programa mostra na tela?",
+     "c": [
+      "98",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "append acrescenta um elemento no fim: o tamanho aumenta 1."
+    },
+    {
+     "q": "<span class='code'>class Ponto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def move(self, dx):<br>    self.x = self.x + dx<br>p = Ponto(62, 3)<br>q = Ponto(3, 62)<br>p.move(5)<br>print(p.x + q.x)</span>O que este programa mostra na tela?",
+     "c": [
+      "70",
+      "8",
+      "67",
+      "65"
+     ],
+     "a": 0,
+     "e": "Cada objeto tem seus próprios atributos: só p se move."
+    },
+    {
+     "q": "<span class='code'>t = [39, 27, 4, 21, 6]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "97",
+      "4",
+      "39"
+     ],
+     "a": 3,
+     "e": "É o algoritmo do maior valor: m guarda o maior valor visto até agora."
+    },
+    {
+     "q": "Uma pilha vazia recebe: empilha(73), empilha(28), desempilha, empilha(41), empilha(97), desempilha. Qual elemento sai na próxima remoção?",
+     "c": [
+      "73",
+      "28",
+      "41",
+      "97"
+     ],
+     "a": 2,
+     "e": "A pilha é LIFO (o último a entrar é o primeiro a sair); a fila é FIFO (o primeiro a entrar é o primeiro a sair)."
+    },
+    {
+     "q": "<span class='code'>t = [5, 11, 48, 36, 46, 43, 20]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "209",
+      "5",
+      "48"
+     ],
+     "a": 3,
+     "e": "É o algoritmo do maior valor: m guarda o maior valor visto até agora."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "3-serie"
+}

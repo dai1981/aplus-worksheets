@@ -1,0 +1,1157 @@
+{
+ "slug": "reuso-e-funcoes",
+ "title": "Reúso de código e funções",
+ "seo_title": "Reúso e funções – Computação 7º ano: atividades com gabarito",
+ "short_title": "Reúso e funções",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EF07CO05",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Decompor problemas e reusar partes de algoritmos, automatizando as soluções com funções. (síntese das habilidades da BNCC Computação, 7º ano do Ensino Fundamental, eixo Pensamento computacional)",
+ "meta_desc": "Reúso e funções em computação (7º ano, BNCC Computação): funções, parâmetros e argumentos, return, variáveis locais, bibliotecas e reúso de código. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Escreva uma vez, use muitas vezes",
+ "key_sub": "Uma função testada pode ser reusada em outras partes do programa e em outros programas.",
+ "body_html": "<h2>Como pensar</h2><p>Uma <b>função</b> agrupa passos com um nome. Ela recebe valores pelos <b>parâmetros</b> e devolve o resultado com <b>return</b>.</p><p><b>Reusar</b> uma função já testada evita repetir código e diminui os erros.</p><p>As <b>bibliotecas</b> trazem funções prontas: com import math usamos math.sqrt(16), que dá 4.0.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>def f(x): return 3 * x. Quanto vale f(2) + f(5)?</p><p class='sn-ex-s'>f(2) = 6.</p><p class='sn-ex-s'>f(5) = 15.</p><p class='sn-ex-a'>Resposta: 21</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Usar print em vez de return.</td><td>Quem chamou a função não recebe o valor.</td></tr><tr><td>Usar fora da função uma variável criada dentro dela.</td><td>Variáveis locais só existem dentro da função.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Por que reusar código?",
+   "a": "Economiza tempo, reduz erros e deixa o programa mais organizado."
+  },
+  {
+   "q": "Posso reusar código de outras pessoas?",
+   "a": "Sim, quando a licença permitir e dando o devido crédito."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Funções",
+   "items": [
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(7, 4) + area(4, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "34",
+      "28",
+      "22",
+      "36"
+     ],
+     "a": 3,
+     "e": "A mesma função serve para retângulos diferentes: 28 + 8 = 36."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "21",
+      "28",
+      "49"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 7) + area(7, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "63",
+      "77",
+      "72",
+      "32"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 63 + 14 = 77."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 3:<br>    return x - 3<br>  return x + 6<br>print(g(9) + g(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "9",
+      "12",
+      "10"
+     ],
+     "a": 0,
+     "e": "g(9) = 6 e g(3) = 9."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 3) + area(3, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "32",
+      "27",
+      "33",
+      "24"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 27 + 6 = 33."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 3) + area(3, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "15",
+      "20",
+      "21"
+     ],
+     "a": 3,
+     "e": "A mesma função serve para retângulos diferentes: 15 + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(6, 9) + area(9, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "30",
+      "65",
+      "72",
+      "54"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 54 + 18 = 72."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 1<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "31",
+      "30",
+      "26",
+      "6"
+     ],
+     "a": 0,
+     "e": "f(1) = 6; depois f(6) = 31."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(4))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "6",
+      "16",
+      "5"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 8<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "33",
+      "11",
+      "17",
+      "41"
+     ],
+     "a": 3,
+     "e": "f(1) = 11; depois f(11) = 41."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(2, 3) + area(3, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "12",
+      "10",
+      "11"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 6 + 6 = 12."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "45",
+      "52",
+      "55"
+     ],
+     "a": 3,
+     "e": "A mesma função serve para retângulos diferentes: 45 + 10 = 55."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 6<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "33",
+      "9",
+      "27"
+     ],
+     "a": 1,
+     "e": "f(1) = 9; depois f(9) = 33."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 7<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "11",
+      "44",
+      "51",
+      "23"
+     ],
+     "a": 2,
+     "e": "f(1) = 11; depois f(11) = 51."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "21",
+      "7",
+      "36"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 8<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "12",
+      "56",
+      "48"
+     ],
+     "a": 2,
+     "e": "f(1) = 12; depois f(12) = 56."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 8) + area(8, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "88",
+      "72",
+      "82",
+      "34"
+     ],
+     "a": 0,
+     "e": "A mesma função serve para retângulos diferentes: 72 + 16 = 88."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 1<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "3",
+      "5",
+      "7"
+     ],
+     "a": 3,
+     "e": "f(1) = 3; depois f(3) = 7."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 3<br>print(g(11) + g(8))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "14",
+      "6",
+      "11"
+     ],
+     "a": 1,
+     "e": "g(11) = 3 e g(8) = 11."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulário",
+   "items": [
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "parâmetro – a variável que recebe um valor quando a função é chamada",
+      "argumento – o valor passado para a função na chamada",
+      "variável local – uma variável que só existe dentro da função",
+      "função – dividir um programa em partes independentes"
+     ],
+     "a": 3,
+     "e": "O par correto é: função – um bloco de código com nome que resolve uma parte do problema."
+    },
+    {
+     "q": "O que significa “biblioteca”?",
+     "c": [
+      "dividir um programa em partes independentes",
+      "um conjunto de funções prontas, como math",
+      "um bloco de código com nome que resolve uma parte do problema",
+      "devolve um valor e termina a função"
+     ],
+     "a": 1,
+     "e": "“biblioteca”: um conjunto de funções prontas, como math."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma variável que só existe dentro da função?",
+     "c": [
+      "variável local",
+      "import",
+      "parâmetro",
+      "reúso"
+     ],
+     "a": 0,
+     "e": "“variável local”: uma variável que só existe dentro da função."
+    },
+    {
+     "q": "O que significa “len()”?",
+     "c": [
+      "um conjunto de funções prontas, como math",
+      "devolve um valor e termina a função",
+      "um bloco de código com nome que resolve uma parte do problema",
+      "a função pronta que conta os caracteres de um texto"
+     ],
+     "a": 3,
+     "e": "“len()”: a função pronta que conta os caracteres de um texto."
+    },
+    {
+     "q": "O que significa “modularização”?",
+     "c": [
+      "dividir um programa em partes independentes",
+      "uma variável que só existe dentro da função",
+      "o valor passado para a função na chamada",
+      "a variável que recebe um valor quando a função é chamada"
+     ],
+     "a": 0,
+     "e": "“modularização”: dividir um programa em partes independentes."
+    },
+    {
+     "q": "O que significa “reúso”?",
+     "c": [
+      "usar de novo uma parte de código que já funciona",
+      "a instrução que traz uma biblioteca para o programa",
+      "uma variável que só existe dentro da função",
+      "um bloco de código com nome que resolve uma parte do problema"
+     ],
+     "a": 0,
+     "e": "“reúso”: usar de novo uma parte de código que já funciona."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "import – a instrução que traz uma biblioteca para o programa",
+      "biblioteca – um conjunto de funções prontas, como math",
+      "return – devolve um valor e termina a função",
+      "parâmetro – a instrução que traz uma biblioteca para o programa"
+     ],
+     "a": 3,
+     "e": "O par correto é: parâmetro – a variável que recebe um valor quando a função é chamada."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a instrução que traz uma biblioteca para o programa?",
+     "c": [
+      "import",
+      "parâmetro",
+      "return",
+      "variável local"
+     ],
+     "a": 0,
+     "e": "“import”: a instrução que traz uma biblioteca para o programa."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: dividir um programa em partes independentes?",
+     "c": [
+      "variável local",
+      "modularização",
+      "return",
+      "biblioteca"
+     ],
+     "a": 1,
+     "e": "“modularização”: dividir um programa em partes independentes."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: devolve um valor e termina a função?",
+     "c": [
+      "parâmetro",
+      "reúso",
+      "variável local",
+      "return"
+     ],
+     "a": 3,
+     "e": "“return”: devolve um valor e termina a função."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um bloco de código com nome que resolve uma parte do problema?",
+     "c": [
+      "parâmetro",
+      "reúso",
+      "função",
+      "return"
+     ],
+     "a": 2,
+     "e": "“função”: um bloco de código com nome que resolve uma parte do problema."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a função pronta que conta os caracteres de um texto?",
+     "c": [
+      "função",
+      "biblioteca",
+      "modularização",
+      "len()"
+     ],
+     "a": 3,
+     "e": "“len()”: a função pronta que conta os caracteres de um texto."
+    },
+    {
+     "q": "O que significa “função”?",
+     "c": [
+      "a função pronta que conta os caracteres de um texto",
+      "um bloco de código com nome que resolve uma parte do problema",
+      "usar de novo uma parte de código que já funciona",
+      "devolve um valor e termina a função"
+     ],
+     "a": 1,
+     "e": "“função”: um bloco de código com nome que resolve uma parte do problema."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "modularização – devolve um valor e termina a função",
+      "biblioteca – devolve um valor e termina a função",
+      "parâmetro – a variável que recebe um valor quando a função é chamada",
+      "import – a função pronta que conta os caracteres de um texto"
+     ],
+     "a": 2,
+     "e": "“parâmetro”: a variável que recebe um valor quando a função é chamada."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a variável que recebe um valor quando a função é chamada?",
+     "c": [
+      "parâmetro",
+      "biblioteca",
+      "variável local",
+      "return"
+     ],
+     "a": 0,
+     "e": "“parâmetro”: a variável que recebe um valor quando a função é chamada."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um conjunto de funções prontas, como math?",
+     "c": [
+      "import",
+      "argumento",
+      "biblioteca",
+      "reúso"
+     ],
+     "a": 2,
+     "e": "“biblioteca”: um conjunto de funções prontas, como math."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o valor passado para a função na chamada?",
+     "c": [
+      "parâmetro",
+      "argumento",
+      "biblioteca",
+      "len()"
+     ],
+     "a": 1,
+     "e": "“argumento”: o valor passado para a função na chamada."
+    },
+    {
+     "q": "O que significa “parâmetro”?",
+     "c": [
+      "devolve um valor e termina a função",
+      "a variável que recebe um valor quando a função é chamada",
+      "a instrução que traz uma biblioteca para o programa",
+      "o valor passado para a função na chamada"
+     ],
+     "a": 1,
+     "e": "“parâmetro”: a variável que recebe um valor quando a função é chamada."
+    },
+    {
+     "q": "O que significa “import”?",
+     "c": [
+      "usar de novo uma parte de código que já funciona",
+      "a variável que recebe um valor quando a função é chamada",
+      "a instrução que traz uma biblioteca para o programa",
+      "um conjunto de funções prontas, como math"
+     ],
+     "a": 2,
+     "e": "“import”: a instrução que traz uma biblioteca para o programa."
+    },
+    {
+     "q": "O que significa “variável local”?",
+     "c": [
+      "o valor passado para a função na chamada",
+      "a instrução que traz uma biblioteca para o programa",
+      "uma variável que só existe dentro da função",
+      "um conjunto de funções prontas, como math"
+     ],
+     "a": 2,
+     "e": "“variável local”: uma variável que só existe dentro da função."
+    }
+   ]
+  },
+  {
+   "title": "Funções e textos",
+   "items": [
+    {
+     "q": "<span class='code'>s = &#39;variavel&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "8",
+      "l",
+      "7"
+     ],
+     "a": 1,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variavel&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;a&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Conta-se quantas vezes aparece “a”: 2."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variavel&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "var",
+      "ari",
+      "aria",
+      "ri"
+     ],
+     "a": 1,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>print(s[::-1])</span>O que este programa mostra na tela?",
+     "c": [
+      "omtirogla",
+      "lgoritmo",
+      "mtirogla",
+      "algoritmo"
+     ],
+     "a": 0,
+     "e": "A fatia [::-1] inverte o texto."
+    },
+    {
+     "q": "<span class='code'>s = &#39;internet&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "t",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;teclado&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;c&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "Conta-se quantas vezes aparece “c”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;dados&#39;<br>print(s[::-1])</span>O que este programa mostra na tela?",
+     "c": [
+      "dados",
+      "odad",
+      "ados",
+      "sodad"
+     ],
+     "a": 3,
+     "e": "A fatia [::-1] inverte o texto."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;t&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "2",
+      "10",
+      "1"
+     ],
+     "a": 3,
+     "e": "Conta-se quantas vezes aparece “t”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "11",
+      "9",
+      "r"
+     ],
+     "a": 0,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "10",
+      "o",
+      "9"
+     ],
+     "a": 3,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;dados&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "s",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;dados&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;a&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "5"
+     ],
+     "a": 0,
+     "e": "Conta-se quantas vezes aparece “a”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programa&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "a",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programa&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "pro",
+      "og",
+      "rog",
+      "rogr"
+     ],
+     "a": 2,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variavel&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;e&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "2",
+      "1",
+      "8"
+     ],
+     "a": 2,
+     "e": "Conta-se quantas vezes aparece “e”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;dados&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;s&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Conta-se quantas vezes aparece “s”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;a&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "0",
+      "2",
+      "9",
+      "1"
+     ],
+     "a": 3,
+     "e": "Conta-se quantas vezes aparece “a”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;internet&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "te",
+      "int",
+      "nte",
+      "nter"
+     ],
+     "a": 2,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;d&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "10"
+     ],
+     "a": 0,
+     "e": "Conta-se quantas vezes aparece “d”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "omp",
+      "com",
+      "ompu",
+      "mp"
+     ],
+     "a": 0,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual frase sobre as funções está errada?",
+     "c": [
+      "Reaproveitar código testado economiza tempo.",
+      "Com import math podemos usar math.sqrt.",
+      "return termina a função.",
+      "Uma função só pode ter um parâmetro."
+     ],
+     "a": 3,
+     "e": "A frase “Uma função só pode ter um parâmetro” é falsa. Pode ter vários ou nenhum."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso de código é verdadeira?",
+     "c": [
+      "Reaproveitar código testado economiza tempo.",
+      "Reusar código é sempre proibido.",
+      "print e return fazem a mesma coisa.",
+      "Uma função só pode ter um parâmetro."
+     ],
+     "a": 0,
+     "e": "Reaproveitar código testado economiza tempo."
+    },
+    {
+     "q": "Qual frase sobre o reúso de código está errada?",
+     "c": [
+      "Uma variável local não existe fora da sua função.",
+      "Reusar código é sempre proibido.",
+      "Reaproveitar código testado economiza tempo.",
+      "return termina a função."
+     ],
+     "a": 1,
+     "e": "A frase “Reusar código é sempre proibido” é falsa. Reusar é uma boa prática, respeitando licenças e autoria."
+    },
+    {
+     "q": "Qual afirmação sobre as funções é verdadeira?",
+     "c": [
+      "Com import math podemos usar math.sqrt.",
+      "Uma função só pode ter um parâmetro.",
+      "print e return fazem a mesma coisa.",
+      "Reusar código é sempre proibido."
+     ],
+     "a": 0,
+     "e": "Com import math podemos usar math.sqrt."
+    },
+    {
+     "q": "Qual afirmação sobre as funções é falsa?",
+     "c": [
+      "Com import math podemos usar math.sqrt.",
+      "Reaproveitar código testado economiza tempo.",
+      "Reusar código é sempre proibido.",
+      "Uma variável local não existe fora da sua função."
+     ],
+     "a": 2,
+     "e": "A frase “Reusar código é sempre proibido” é falsa. Reusar é uma boa prática, respeitando licenças e autoria."
+    },
+    {
+     "q": "Qual frase sobre as funções está errada?",
+     "c": [
+      "Com import math podemos usar math.sqrt.",
+      "Reusar código é sempre proibido.",
+      "return termina a função.",
+      "Uma variável local não existe fora da sua função."
+     ],
+     "a": 1,
+     "e": "A frase “Reusar código é sempre proibido” é falsa. Reusar é uma boa prática, respeitando licenças e autoria."
+    },
+    {
+     "q": "Qual frase sobre as funções está correta?",
+     "c": [
+      "Reaproveitar código testado economiza tempo.",
+      "As linhas depois do return também são executadas.",
+      "print e return fazem a mesma coisa.",
+      "Reusar código é sempre proibido."
+     ],
+     "a": 0,
+     "e": "Reaproveitar código testado economiza tempo."
+    },
+    {
+     "q": "Qual afirmação sobre as funções é falsa?",
+     "c": [
+      "Uma função só pode ter um parâmetro.",
+      "Com import math podemos usar math.sqrt.",
+      "return termina a função.",
+      "Reaproveitar código testado economiza tempo."
+     ],
+     "a": 0,
+     "e": "A frase “Uma função só pode ter um parâmetro” é falsa. Pode ter vários ou nenhum."
+    },
+    {
+     "q": "Qual afirmação sobre as funções é verdadeira?",
+     "c": [
+      "As linhas depois do return também são executadas.",
+      "return termina a função.",
+      "Uma função só pode ter um parâmetro.",
+      "print e return fazem a mesma coisa."
+     ],
+     "a": 1,
+     "e": "return termina a função."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso de código é verdadeira?",
+     "c": [
+      "print e return fazem a mesma coisa.",
+      "As linhas depois do return também são executadas.",
+      "Uma função só pode ter um parâmetro.",
+      "Com import math podemos usar math.sqrt."
+     ],
+     "a": 3,
+     "e": "Com import math podemos usar math.sqrt."
+    },
+    {
+     "q": "Qual frase sobre o reúso de código está errada?",
+     "c": [
+      "return termina a função.",
+      "Com import math podemos usar math.sqrt.",
+      "Reaproveitar código testado economiza tempo.",
+      "Uma função só pode ter um parâmetro."
+     ],
+     "a": 3,
+     "e": "A frase “Uma função só pode ter um parâmetro” é falsa. Pode ter vários ou nenhum."
+    },
+    {
+     "q": "Qual frase sobre as funções está errada?",
+     "c": [
+      "Reaproveitar código testado economiza tempo.",
+      "Uma função pode ser usada em programas diferentes.",
+      "As linhas depois do return também são executadas.",
+      "Com import math podemos usar math.sqrt."
+     ],
+     "a": 2,
+     "e": "A frase “As linhas depois do return também são executadas” é falsa. return termina a função na hora."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso de código é falsa?",
+     "c": [
+      "return termina a função.",
+      "Uma função pode ser usada em programas diferentes.",
+      "Uma variável local não existe fora da sua função.",
+      "As linhas depois do return também são executadas."
+     ],
+     "a": 3,
+     "e": "A frase “As linhas depois do return também são executadas” é falsa. return termina a função na hora."
+    },
+    {
+     "q": "Qual frase sobre o reúso de código está errada?",
+     "c": [
+      "Reaproveitar código testado economiza tempo.",
+      "Com import math podemos usar math.sqrt.",
+      "return termina a função.",
+      "As linhas depois do return também são executadas."
+     ],
+     "a": 3,
+     "e": "A frase “As linhas depois do return também são executadas” é falsa. return termina a função na hora."
+    },
+    {
+     "q": "Qual frase sobre o reúso de código está errada?",
+     "c": [
+      "Uma variável local não existe fora da sua função.",
+      "print e return fazem a mesma coisa.",
+      "Com import math podemos usar math.sqrt.",
+      "Reaproveitar código testado economiza tempo."
+     ],
+     "a": 1,
+     "e": "A frase “print e return fazem a mesma coisa” é falsa. print mostra na tela; return devolve o valor para quem chamou."
+    },
+    {
+     "q": "Qual afirmação sobre as funções é falsa?",
+     "c": [
+      "Com import math podemos usar math.sqrt.",
+      "return termina a função.",
+      "print e return fazem a mesma coisa.",
+      "Reaproveitar código testado economiza tempo."
+     ],
+     "a": 2,
+     "e": "A frase “print e return fazem a mesma coisa” é falsa. print mostra na tela; return devolve o valor para quem chamou."
+    },
+    {
+     "q": "Qual frase sobre as funções está correta?",
+     "c": [
+      "Reusar código é sempre proibido.",
+      "Uma função só pode ter um parâmetro.",
+      "Uma função pode ser usada em programas diferentes.",
+      "As linhas depois do return também são executadas."
+     ],
+     "a": 2,
+     "e": "Uma função pode ser usada em programas diferentes."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso de código é falsa?",
+     "c": [
+      "return termina a função.",
+      "Uma função só pode ter um parâmetro.",
+      "Uma função pode ser usada em programas diferentes.",
+      "Uma variável local não existe fora da sua função."
+     ],
+     "a": 1,
+     "e": "A frase “Uma função só pode ter um parâmetro” é falsa. Pode ter vários ou nenhum."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso de código é falsa?",
+     "c": [
+      "Reusar código é sempre proibido.",
+      "Com import math podemos usar math.sqrt.",
+      "Uma variável local não existe fora da sua função.",
+      "return termina a função."
+     ],
+     "a": 0,
+     "e": "A frase “Reusar código é sempre proibido” é falsa. Reusar é uma boa prática, respeitando licenças e autoria."
+    },
+    {
+     "q": "Qual frase sobre as funções está correta?",
+     "c": [
+      "print e return fazem a mesma coisa.",
+      "Reusar código é sempre proibido.",
+      "return termina a função.",
+      "As linhas depois do return também são executadas."
+     ],
+     "a": 2,
+     "e": "return termina a função."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 2<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "48",
+      "50",
+      "38"
+     ],
+     "a": 2,
+     "e": "f(1) = 8; depois f(8) = 50."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 9) + area(9, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "56",
+      "28",
+      "63",
+      "45"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 45 + 18 = 63."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 3<br>print(g(4) + g(1))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "7"
+     ],
+     "a": 3,
+     "e": "g(4) = 3 e g(1) = 4."
+    },
+    {
+     "q": "<span class='code'>s = &#39;teclado&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "ecl",
+      "cl",
+      "ecla",
+      "tec"
+     ],
+     "a": 0,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 6<br>print(g(7) + g(1))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "7",
+      "8",
+      "13"
+     ],
+     "a": 3,
+     "e": "g(7) = 6 e g(1) = 7."
+    },
+    {
+     "q": "<span class='code'>s = &#39;teclado&#39;<br>print(s[::-1])</span>O que este programa mostra na tela?",
+     "c": [
+      "odalcet",
+      "dalcet",
+      "teclado",
+      "eclado"
+     ],
+     "a": 0,
+     "e": "A fatia [::-1] inverte o texto."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(len(s))</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "n"
+     ],
+     "a": 2,
+     "e": "len dá o número de caracteres."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;a&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "10",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Conta-se quantas vezes aparece “a”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(s[1:4])</span>O que este programa mostra na tela?",
+     "c": [
+      "yth",
+      "th",
+      "pyt",
+      "ytho"
+     ],
+     "a": 0,
+     "e": "A fatia s[1:4] pega os índices 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;u&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "10"
+     ],
+     "a": 1,
+     "e": "Conta-se quantas vezes aparece “u”: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(s[::-1])</span>O que este programa mostra na tela?",
+     "c": [
+      "python",
+      "nohtyp",
+      "ython",
+      "ohtyp"
+     ],
+     "a": 1,
+     "e": "A fatia [::-1] inverte o texto."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(4, 7) + area(7, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "37",
+      "22",
+      "42",
+      "28"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 28 + 14 = 42."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(7, 8) + area(8, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "56",
+      "72",
+      "30",
+      "66"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 56 + 16 = 72."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 2<br>print(g(8) + g(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "10",
+      "4",
+      "9"
+     ],
+     "a": 1,
+     "e": "g(8) = 2 e g(6) = 8."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computador&#39;<br>print(s[::-1])</span>O que este programa mostra na tela?",
+     "c": [
+      "omputador",
+      "computador",
+      "odatupmoc",
+      "rodatupmoc"
+     ],
+     "a": 3,
+     "e": "A fatia [::-1] inverte o texto."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programa&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;o&#39;:<br>    n = n + 1<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "1",
+      "8",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "Conta-se quantas vezes aparece “o”: 1."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 6) + area(6, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "30",
+      "22",
+      "42",
+      "38"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 30 + 12 = 42."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "32",
+      "25",
+      "35"
+     ],
+     "a": 3,
+     "e": "A mesma função serve para retângulos diferentes: 25 + 10 = 35."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "15",
+      "25",
+      "6"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 4<br>print(g(11) + g(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "8",
+      "12",
+      "11"
+     ],
+     "a": 0,
+     "e": "g(11) = 4 e g(7) = 11."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "7-ano"
+}

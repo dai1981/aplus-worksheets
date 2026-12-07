@@ -22,6 +22,17 @@ SUBJ = {
                             "intro": "Schede di informatica per il liceo scientifico, opzione scienze applicate, con soluzioni: per ogni argomento una lezione breve, 100 esercizi corretti online e una scheda da stampare (A4). Architettura del computer, codifica dei dati, algoritmi e programmazione in Python, foglio elettronico, Internet e reti, basi di dati e SQL, calcolo numerico, teoria della computazione e sicurezza."},
     ("ca-on", "computer-science"): {"name": "Computer Studies", "sort": 3,
                                     "intro": "Ontario computer studies worksheets with answers for Grades 10 to 12 (ICD2O, ICS3U and ICS4U): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, Python programming, data representation, computer hardware and software, networks, algorithms and data structures, and the law and ethics of digital technology."},
+    ("br", "computacao"): {"name": "Computação", "sort": 4,
+                           "intro": "Atividades de computação com gabarito do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio, de acordo com a BNCC Computação: para cada conteúdo, uma aula curta, 100 exercícios corrigidos na hora e uma atividade para imprimir (A4). Pensamento computacional e programação em Python, dados e algoritmos, redes e internet, segurança e criptografia, inteligência artificial e cultura digital."},
+}
+BR = {
+    "6-ano": ("6º ano", 6, "Computação no 6º ano: tipos de dados, entradas e saídas, algoritmos com sequência, seleção e repetição, decomposição e generalização, armazenamento e compressão de dados, transmissão em pacotes, ética e sustentabilidade digital."),
+    "7-ano": ("7º ano", 7, "Computação no 7º ano: registros e vetores, depuração de programas, grafos, reúso e funções, protocolos de rede, cidadania nas redes sociais, lixo eletrônico e produção digital."),
+    "8-ano": ("8º ano", 8, "Computação no 8º ano: recursão, busca e ordenação, estruturas de dados, paralelismo e sistemas distribuídos, como funciona a internet, dados pessoais e segurança, uso crítico das mídias digitais."),
+    "9-ano": ("9º ano", 9, "Computação no 9º ano: árvores e grafos, autômatos, segurança cibernética e malware, criptografia, tecnologia digital e sociedade, autoria e qualidade da informação."),
+    "1-serie": ("1ª série", 10, "Computação na 1ª série do Ensino Médio: reúso e abstração, eficiência de algoritmos, metaprogramação e limites da computação, avaliação de software, ciência de dados e bancos de dados."),
+    "2-serie": ("2ª série", 11, "Computação na 2ª série do Ensino Médio: redes de computadores, segurança e privacidade, inteligência artificial, modelagem e simulação, robótica, tecnologias digitais e mundo do trabalho."),
+    "3-serie": ("3ª série", 12, "Computação na 3ª série do Ensino Médio: programação orientada a objetos, confiabilidade da informação, experiência do usuário, projetos colaborativos e comunicação digital, comunidades on-line e saúde digital, direito digital."),
 }
 CAON = {
     "grade-10": ("Grade 10", 10, "Grade 10 computer studies (ICD2O): computational thinking, Python basics, data types and strings, trace tables, the CPU, memory and storage, operating systems, binary and hexadecimal, network security, and law, ethics and the environment."),
@@ -113,6 +124,10 @@ def main():
         if os.path.isdir(os.path.join(base, "it", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("it", "informatica", slug)]
             c["grades"].append({"country": "it", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in BR.items():
+        if os.path.isdir(os.path.join(base, "br", "computacao", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("br", "computacao", slug)]
+            c["grades"].append({"country": "br", "subject": "computacao", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in IN.items():
         slug = "class-%d" % n
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
@@ -125,7 +140,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao")), "computing grades")
 
 
 if __name__ == "__main__":

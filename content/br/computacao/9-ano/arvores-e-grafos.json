@@ -1,0 +1,1157 @@
+{
+ "slug": "arvores-e-grafos",
+ "title": "Árvores e grafos",
+ "seo_title": "Árvores e grafos – Computação 9º ano: atividades com gabarito",
+ "short_title": "Árvores e grafos",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EF09CO01, EF09CO02",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Criar soluções de problemas que usam árvores e grafos e automatizá-las numa linguagem de programação. (síntese das habilidades da BNCC Computação, 9º ano do Ensino Fundamental, eixo Pensamento computacional)",
+ "meta_desc": "Árvores e grafos em computação (9º ano, BNCC Computação): árvores, raiz, folhas e altura, árvores binárias de busca, percursos, grafos, grau, caminhos e busca em largura. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Árvore: grafo sem ciclos com raiz",
+ "key_sub": "Numa árvore binária de busca, os menores ficam à esquerda e os maiores à direita.",
+ "body_html": "<h2>Como pensar</h2><p>Uma <b>árvore</b> tem uma <b>raiz</b> no topo, nós ligados sem ciclos e <b>folhas</b> sem filhos. As pastas do computador formam uma árvore.</p><p>Numa <b>árvore binária de busca</b>, cada valor menor vai para a esquerda e cada valor maior, para a direita. O percurso <b>em ordem</b> dá os valores ordenados.</p><p>Em <b>grafos</b>, a <b>busca em largura</b> visita os vértices por camadas e encontra o caminho com menos arestas.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>Inserir 30, 20, 40, 25 numa árvore binária de busca. Onde fica o 25?</p><p class='sn-ex-s'>30 é a raiz.</p><p class='sn-ex-s'>20 é menor: vai à esquerda de 30.</p><p class='sn-ex-s'>25 é menor que 30 e maior que 20.</p><p class='sn-ex-a'>Resposta: à direita do 20</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Pôr um valor maior à esquerda.</td><td>Na árvore de busca, maiores vão para a direita.</td></tr><tr><td>Contar a altura pelas arestas e não pelos nós.</td><td>Aqui a altura conta os nós do caminho mais longo.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Para que serve uma árvore binária de busca?",
+   "a": "Para encontrar, inserir e ordenar valores rapidamente."
+  },
+  {
+   "q": "Qual é a diferença entre árvore e grafo?",
+   "a": "Toda árvore é um grafo, mas sem ciclos e com uma raiz."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Árvores binárias de busca",
+   "items": [
+    {
+     "q": "Inserem-se, nesta ordem, os valores [58, 37, 59, 7, 10, 40, 43] numa árvore binária de busca vazia. Qual é a altura da árvore (uma árvore só com a raiz tem altura 1)?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "A altura é o número de nós no caminho mais longo da raiz até uma folha: 4."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [30, 53, 55, 23, 32, 59, 56] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "30 53 55 23 32 59 56",
+      "30 23 53 32 55 59 56",
+      "23 30 32 53 55 56 59",
+      "59 56 55 53 32 30 23"
+     ],
+     "a": 2,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [55, 9, 16, 23, 21, 10, 11] numa árvore binária de busca vazia. Qual é o percurso em pré-ordem (raiz, esquerda, direita)?",
+     "c": [
+      "9 10 11 16 21 23 55",
+      "55 9 16 10 11 23 21",
+      "11 10 21 23 16 9 55",
+      "55 23 21 16 11 10 9"
+     ],
+     "a": 1,
+     "e": "Pré-ordem: primeiro a raiz, depois a subárvore esquerda e por fim a direita."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [35, 52, 29, 37, 22, 7] numa árvore binária de busca vazia. Qual é o percurso em pré-ordem (raiz, esquerda, direita)?",
+     "c": [
+      "52 37 35 29 22 7",
+      "35 29 22 7 52 37",
+      "7 22 29 35 37 52",
+      "7 22 37 29 52 35"
+     ],
+     "a": 1,
+     "e": "Pré-ordem: primeiro a raiz, depois a subárvore esquerda e por fim a direita."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [56, 37, 58, 55, 59, 50, 46] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 2."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [34, 40, 13, 53, 33, 46, 6] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "6 13 33 34 40 46 53",
+      "34 40 13 53 33 46 6",
+      "34 13 6 33 40 53 46",
+      "53 46 40 34 33 13 6"
+     ],
+     "a": 0,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [31, 43, 4, 20, 49, 35, 29] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "2",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 3."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [37, 12, 26, 16, 35, 27, 28] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 2."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [47, 58, 4, 11, 18, 24, 27, 51] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 2."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [26, 52, 55, 7, 11, 9, 40] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "26 52 55 7 11 9 40",
+      "55 52 40 26 11 9 7",
+      "7 9 11 26 40 52 55",
+      "26 7 11 9 52 40 55"
+     ],
+     "a": 2,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [39, 28, 27, 47, 5, 25, 15] numa árvore binária de busca vazia. Qual é a altura da árvore (uma árvore só com a raiz tem altura 1)?",
+     "c": [
+      "6",
+      "3",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "A altura é o número de nós no caminho mais longo da raiz até uma folha: 6."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [35, 13, 46, 21, 3, 7, 17] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "7",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 3."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [6, 17, 47, 51, 1, 33, 53] numa árvore binária de busca vazia. Qual é a altura da árvore (uma árvore só com a raiz tem altura 1)?",
+     "c": [
+      "4",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "A altura é o número de nós no caminho mais longo da raiz até uma folha: 5."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [50, 39, 54, 43, 57, 36, 58, 26] numa árvore binária de busca vazia. Qual é a altura da árvore (uma árvore só com a raiz tem altura 1)?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "A altura é o número de nós no caminho mais longo da raiz até uma folha: 4."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [41, 12, 7, 48, 3, 37, 11, 32] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 4."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [35, 50, 32, 43, 38, 48, 30] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "35 32 30 50 43 38 48",
+      "50 48 43 38 35 32 30",
+      "30 32 35 38 43 48 50",
+      "35 50 32 43 38 48 30"
+     ],
+     "a": 2,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [58, 25, 31, 59, 52, 15] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 3."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [52, 45, 33, 48, 41, 11, 55, 58] numa árvore binária de busca vazia. Qual é o percurso em pré-ordem (raiz, esquerda, direita)?",
+     "c": [
+      "58 55 52 48 45 41 33 11",
+      "58 55 11 41 48 33 45 52",
+      "11 33 41 45 48 52 55 58",
+      "52 45 33 11 41 48 55 58"
+     ],
+     "a": 3,
+     "e": "Pré-ordem: primeiro a raiz, depois a subárvore esquerda e por fim a direita."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [21, 56, 41, 27, 40, 6] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "21 56 41 27 40 6",
+      "6 21 27 40 41 56",
+      "56 41 40 27 21 6",
+      "21 6 56 41 27 40"
+     ],
+     "a": 1,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [41, 25, 4, 36, 1, 7] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "41 36 25 7 4 1",
+      "41 25 4 1 7 36",
+      "41 25 4 36 1 7",
+      "1 4 7 25 36 41"
+     ],
+     "a": 3,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    }
+   ]
+  },
+  {
+   "title": "Grafos",
+   "items": [
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–E, B–D, C–D, D–F, E–F. Quantas arestas ele tem?",
+     "c": [
+      "7",
+      "8",
+      "14",
+      "6"
+     ],
+     "a": 0,
+     "e": "Contam-se os pares listados: 7."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, B–E, B–F, C–F, D–E. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "15",
+      "14",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 7 = 14."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, B–C, B–D, C–E. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 4 = 8."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–E, A–F, B–D, B–E. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "6",
+      "12",
+      "7",
+      "13"
+     ],
+     "a": 1,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 6 = 12."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–D, B–C, B–F, C–E, D–E, D–F. Qual é o menor número de arestas num caminho de A até <b>B</b>?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a B em 1 aresta."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–C, C–D, D–E. Qual é o menor número de arestas num caminho de A até <b>C</b>?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a C em 1 aresta."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–F, B–C, C–D, C–E. Qual é o grau do vértice <b>A</b>?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "A está ligado a B, F."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, C–D, D–E. Quantas arestas ele tem?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "10"
+     ],
+     "a": 0,
+     "e": "Contam-se os pares listados: 5."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, B–E, C–F, D–E. Qual é o grau do vértice <b>C</b>?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "C está ligado a A, F."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, A–F, B–C, D–E, E–F. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "7",
+      "15",
+      "14",
+      "6"
+     ],
+     "a": 2,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 7 = 14."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–D, A–E, B–C, B–D, B–E, B–F, D–E. Qual é o menor número de arestas num caminho de A até <b>E</b>?",
+     "c": [
+      "1",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a E em 1 aresta."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–C, A–D, B–D, C–D, C–E. Qual é o menor número de arestas num caminho de A até <b>C</b>?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a C em 1 aresta."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–D, A–E, B–C, B–D, C–D, D–F. Quantas arestas ele tem?",
+     "c": [
+      "8",
+      "14",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "Contam-se os pares listados: 7."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, B–E. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "4",
+      "8",
+      "5",
+      "9"
+     ],
+     "a": 1,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 4 = 8."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–F, B–C, B–D, B–E, C–E. Qual é o grau do vértice <b>D</b>?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "D está ligado a B."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, A–E, B–C, D–F. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "7",
+      "13",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 6 = 12."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, B–C, C–D, D–E. Quantas arestas ele tem?",
+     "c": [
+      "8",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Contam-se os pares listados: 4."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, B–C, B–D, C–D, C–E. Quantas arestas ele tem?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "Contam-se os pares listados: 5."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–E, A–F, B–C, B–E, B–F, C–D. Quantas arestas ele tem?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "14"
+     ],
+     "a": 2,
+     "e": "Contam-se os pares listados: 7."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, A–E, B–C. Qual é o grau do vértice <b>B</b>?",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "B está ligado a A, C."
+    }
+   ]
+  },
+  {
+   "title": "Conceitos",
+   "items": [
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "altura – o número de nós no caminho mais longo da raiz até uma folha",
+      "busca em largura – visitar os vértices por camadas, usando uma fila",
+      "árvore – uma estrutura de nós ligados sem ciclos, com uma raiz no topo",
+      "raiz – uma árvore em que cada nó tem no máximo dois filhos"
+     ],
+     "a": 3,
+     "e": "O par correto é: raiz – o nó do topo da árvore."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma árvore binária com os menores à esquerda e os maiores à direita?",
+     "c": [
+      "árvore",
+      "percurso em ordem",
+      "busca em largura",
+      "árvore binária de busca"
+     ],
+     "a": 3,
+     "e": "“árvore binária de busca”: uma árvore binária com os menores à esquerda e os maiores à direita."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: visitar a subárvore esquerda, a raiz e depois a subárvore direita?",
+     "c": [
+      "raiz",
+      "árvore binária",
+      "folha",
+      "percurso em ordem"
+     ],
+     "a": 3,
+     "e": "“percurso em ordem”: visitar a subárvore esquerda, a raiz e depois a subárvore direita."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "árvore binária de busca – o nó logo acima de outro na árvore",
+      "altura – o número de nós no caminho mais longo da raiz até uma folha",
+      "árvore – uma estrutura de nós ligados sem ciclos, com uma raiz no topo",
+      "percurso em ordem – visitar a subárvore esquerda, a raiz e depois a subárvore direita"
+     ],
+     "a": 0,
+     "e": "O par correto é: árvore binária de busca – uma árvore binária com os menores à esquerda e os maiores à direita."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o nó logo acima de outro na árvore?",
+     "c": [
+      "árvore",
+      "nó pai",
+      "subárvore",
+      "folha"
+     ],
+     "a": 1,
+     "e": "“nó pai”: o nó logo acima de outro na árvore."
+    },
+    {
+     "q": "O que significa “busca em largura”?",
+     "c": [
+      "visitar os vértices por camadas, usando uma fila",
+      "visitar a subárvore esquerda, a raiz e depois a subárvore direita",
+      "uma estrutura de nós ligados sem ciclos, com uma raiz no topo",
+      "o nó do topo da árvore"
+     ],
+     "a": 0,
+     "e": "“busca em largura”: visitar os vértices por camadas, usando uma fila."
+    },
+    {
+     "q": "O que significa “percurso em ordem”?",
+     "c": [
+      "visitar os vértices por camadas, usando uma fila",
+      "um nó com todos os seus descendentes",
+      "visitar a subárvore esquerda, a raiz e depois a subárvore direita",
+      "o nó logo acima de outro na árvore"
+     ],
+     "a": 2,
+     "e": "“percurso em ordem”: visitar a subárvore esquerda, a raiz e depois a subárvore direita."
+    },
+    {
+     "q": "O que significa “folha”?",
+     "c": [
+      "o número de nós no caminho mais longo da raiz até uma folha",
+      "visitar os vértices por camadas, usando uma fila",
+      "um nó com todos os seus descendentes",
+      "um nó que não tem filhos"
+     ],
+     "a": 3,
+     "e": "“folha”: um nó que não tem filhos."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "folha – um nó que não tem filhos",
+      "árvore binária de busca – o número de nós no caminho mais longo da raiz até uma folha",
+      "raiz – um nó que não tem filhos",
+      "árvore – o nó logo acima de outro na árvore"
+     ],
+     "a": 0,
+     "e": "“folha”: um nó que não tem filhos."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "folha – um nó que não tem filhos",
+      "raiz – o nó do topo da árvore",
+      "árvore binária – o nó logo acima de outro na árvore",
+      "percurso em ordem – visitar a subárvore esquerda, a raiz e depois a subárvore direita"
+     ],
+     "a": 2,
+     "e": "O par correto é: árvore binária – uma árvore em que cada nó tem no máximo dois filhos."
+    },
+    {
+     "q": "O que significa “árvore”?",
+     "c": [
+      "um nó que não tem filhos",
+      "uma estrutura de nós ligados sem ciclos, com uma raiz no topo",
+      "visitar a subárvore esquerda, a raiz e depois a subárvore direita",
+      "uma árvore binária com os menores à esquerda e os maiores à direita"
+     ],
+     "a": 1,
+     "e": "“árvore”: uma estrutura de nós ligados sem ciclos, com uma raiz no topo."
+    },
+    {
+     "q": "O que significa “árvore binária”?",
+     "c": [
+      "visitar a subárvore esquerda, a raiz e depois a subárvore direita",
+      "visitar os vértices por camadas, usando uma fila",
+      "um nó com todos os seus descendentes",
+      "uma árvore em que cada nó tem no máximo dois filhos"
+     ],
+     "a": 3,
+     "e": "“árvore binária”: uma árvore em que cada nó tem no máximo dois filhos."
+    },
+    {
+     "q": "O que significa “altura”?",
+     "c": [
+      "uma árvore binária com os menores à esquerda e os maiores à direita",
+      "o número de nós no caminho mais longo da raiz até uma folha",
+      "um nó com todos os seus descendentes",
+      "visitar os vértices por camadas, usando uma fila"
+     ],
+     "a": 1,
+     "e": "“altura”: o número de nós no caminho mais longo da raiz até uma folha."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um nó que não tem filhos?",
+     "c": [
+      "árvore binária de busca",
+      "nó pai",
+      "folha",
+      "árvore"
+     ],
+     "a": 2,
+     "e": "“folha”: um nó que não tem filhos."
+    },
+    {
+     "q": "O que significa “árvore binária de busca”?",
+     "c": [
+      "uma estrutura de nós ligados sem ciclos, com uma raiz no topo",
+      "uma árvore binária com os menores à esquerda e os maiores à direita",
+      "um nó com todos os seus descendentes",
+      "o nó logo acima de outro na árvore"
+     ],
+     "a": 1,
+     "e": "“árvore binária de busca”: uma árvore binária com os menores à esquerda e os maiores à direita."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma estrutura de nós ligados sem ciclos, com uma raiz no topo?",
+     "c": [
+      "árvore",
+      "nó pai",
+      "busca em largura",
+      "folha"
+     ],
+     "a": 0,
+     "e": "“árvore”: uma estrutura de nós ligados sem ciclos, com uma raiz no topo."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o número de nós no caminho mais longo da raiz até uma folha?",
+     "c": [
+      "árvore binária",
+      "nó pai",
+      "altura",
+      "folha"
+     ],
+     "a": 2,
+     "e": "“altura”: o número de nós no caminho mais longo da raiz até uma folha."
+    },
+    {
+     "q": "O que significa “nó pai”?",
+     "c": [
+      "o nó logo acima de outro na árvore",
+      "um nó que não tem filhos",
+      "uma árvore em que cada nó tem no máximo dois filhos",
+      "uma árvore binária com os menores à esquerda e os maiores à direita"
+     ],
+     "a": 0,
+     "e": "“nó pai”: o nó logo acima de outro na árvore."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: visitar os vértices por camadas, usando uma fila?",
+     "c": [
+      "raiz",
+      "percurso em ordem",
+      "busca em largura",
+      "subárvore"
+     ],
+     "a": 2,
+     "e": "“busca em largura”: visitar os vértices por camadas, usando uma fila."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "nó pai – o nó logo acima de outro na árvore",
+      "subárvore – o nó logo acima de outro na árvore",
+      "altura – o número de nós no caminho mais longo da raiz até uma folha",
+      "árvore binária de busca – uma árvore binária com os menores à esquerda e os maiores à direita"
+     ],
+     "a": 1,
+     "e": "O par correto é: subárvore – um nó com todos os seus descendentes."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual afirmação sobre os grafos e as árvores é verdadeira?",
+     "c": [
+      "Uma folha é um nó com dois filhos.",
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "A busca em largura usa uma pilha."
+     ],
+     "a": 1,
+     "e": "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente."
+    },
+    {
+     "q": "Qual afirmação sobre as árvores é verdadeira?",
+     "c": [
+      "Uma folha é um nó com dois filhos.",
+      "A busca em largura usa uma pilha.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "Uma folha não tem filhos."
+     ],
+     "a": 3,
+     "e": "Uma folha não tem filhos."
+    },
+    {
+     "q": "Qual afirmação sobre as árvores é verdadeira?",
+     "c": [
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "A busca em largura usa uma pilha.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "Uma folha é um nó com dois filhos."
+     ],
+     "a": 0,
+     "e": "Numa árvore binária de busca, os valores menores ficam à esquerda."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está errada?",
+     "c": [
+      "Uma folha não tem filhos.",
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "As pastas de um computador formam uma árvore.",
+      "Numa árvore binária, um nó pode ter cinco filhos."
+     ],
+     "a": 3,
+     "e": "A frase “Numa árvore binária, um nó pode ter cinco filhos” é falsa. Tem no máximo dois."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está correta?",
+     "c": [
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "Uma folha é um nó com dois filhos.",
+      "Uma árvore não tem ciclos."
+     ],
+     "a": 3,
+     "e": "Uma árvore não tem ciclos."
+    },
+    {
+     "q": "Qual afirmação sobre os grafos e as árvores é falsa?",
+     "c": [
+      "A busca em largura usa uma pilha.",
+      "Uma árvore não tem ciclos.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "As pastas de um computador formam uma árvore."
+     ],
+     "a": 0,
+     "e": "A frase “A busca em largura usa uma pilha” é falsa. Ela usa uma fila."
+    },
+    {
+     "q": "Qual afirmação sobre os grafos e as árvores é falsa?",
+     "c": [
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "Uma folha é um nó com dois filhos.",
+      "Uma folha não tem filhos.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda."
+     ],
+     "a": 1,
+     "e": "A frase “Uma folha é um nó com dois filhos” é falsa. Uma folha não tem filhos."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está correta?",
+     "c": [
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "Uma folha é um nó com dois filhos.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda."
+     ],
+     "a": 3,
+     "e": "Numa árvore binária de busca, os valores menores ficam à esquerda."
+    },
+    {
+     "q": "Qual frase sobre as árvores está correta?",
+     "c": [
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "Uma folha é um nó com dois filhos.",
+      "Numa árvore binária, um nó pode ter cinco filhos."
+     ],
+     "a": 1,
+     "e": "Numa árvore binária de busca, os valores menores ficam à esquerda."
+    },
+    {
+     "q": "Qual afirmação sobre as árvores é falsa?",
+     "c": [
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "As pastas de um computador formam uma árvore.",
+      "Uma folha não tem filhos.",
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente."
+     ],
+     "a": 0,
+     "e": "A frase “A raiz de uma árvore é um nó sem pai que fica no fim da estrutura” é falsa. A raiz fica no topo."
+    },
+    {
+     "q": "Qual frase sobre as árvores está correta?",
+     "c": [
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "A busca em largura usa uma pilha."
+     ],
+     "a": 1,
+     "e": "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está errada?",
+     "c": [
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "As pastas de um computador formam uma árvore.",
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura."
+     ],
+     "a": 3,
+     "e": "A frase “A raiz de uma árvore é um nó sem pai que fica no fim da estrutura” é falsa. A raiz fica no topo."
+    },
+    {
+     "q": "Qual afirmação sobre os grafos e as árvores é falsa?",
+     "c": [
+      "Uma folha não tem filhos.",
+      "As pastas de um computador formam uma árvore.",
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "Uma árvore não tem ciclos."
+     ],
+     "a": 2,
+     "e": "A frase “A raiz de uma árvore é um nó sem pai que fica no fim da estrutura” é falsa. A raiz fica no topo."
+    },
+    {
+     "q": "Qual frase sobre as árvores está errada?",
+     "c": [
+      "As pastas de um computador formam uma árvore.",
+      "Uma árvore não tem ciclos.",
+      "A busca em largura usa uma pilha.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda."
+     ],
+     "a": 2,
+     "e": "A frase “A busca em largura usa uma pilha” é falsa. Ela usa uma fila."
+    },
+    {
+     "q": "Qual frase sobre as árvores está correta?",
+     "c": [
+      "Uma folha é um nó com dois filhos.",
+      "Uma folha não tem filhos.",
+      "Numa árvore binária, um nó pode ter cinco filhos.",
+      "A busca em largura usa uma pilha."
+     ],
+     "a": 1,
+     "e": "Uma folha não tem filhos."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está errada?",
+     "c": [
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "Uma folha não tem filhos.",
+      "Uma folha é um nó com dois filhos.",
+      "Uma árvore não tem ciclos."
+     ],
+     "a": 2,
+     "e": "A frase “Uma folha é um nó com dois filhos” é falsa. Uma folha não tem filhos."
+    },
+    {
+     "q": "Qual frase sobre as árvores está errada?",
+     "c": [
+      "Uma folha é um nó com dois filhos.",
+      "Uma árvore não tem ciclos.",
+      "As pastas de um computador formam uma árvore.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda."
+     ],
+     "a": 0,
+     "e": "A frase “Uma folha é um nó com dois filhos” é falsa. Uma folha não tem filhos."
+    },
+    {
+     "q": "Qual frase sobre os grafos e as árvores está errada?",
+     "c": [
+      "Uma árvore não tem ciclos.",
+      "As pastas de um computador formam uma árvore.",
+      "A busca em largura usa uma pilha.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda."
+     ],
+     "a": 2,
+     "e": "A frase “A busca em largura usa uma pilha” é falsa. Ela usa uma fila."
+    },
+    {
+     "q": "Qual afirmação sobre as árvores é verdadeira?",
+     "c": [
+      "Uma árvore não tem ciclos.",
+      "A busca em largura usa uma pilha.",
+      "A raiz de uma árvore é um nó sem pai que fica no fim da estrutura.",
+      "Numa árvore binária, um nó pode ter cinco filhos."
+     ],
+     "a": 0,
+     "e": "Uma árvore não tem ciclos."
+    },
+    {
+     "q": "Qual afirmação sobre as árvores é falsa?",
+     "c": [
+      "O percurso em ordem de uma árvore binária de busca dá os valores em ordem crescente.",
+      "Numa árvore binária de busca, os valores menores ficam à esquerda.",
+      "Uma folha é um nó com dois filhos.",
+      "Uma folha não tem filhos."
+     ],
+     "a": 2,
+     "e": "A frase “Uma folha é um nó com dois filhos” é falsa. Uma folha não tem filhos."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "Inserem-se, nesta ordem, os valores [26, 16, 21, 4, 7, 6] numa árvore binária de busca vazia. Qual é o percurso em pré-ordem (raiz, esquerda, direita)?",
+     "c": [
+      "26 16 4 7 6 21",
+      "26 21 16 7 6 4",
+      "6 7 4 21 16 26",
+      "4 6 7 16 21 26"
+     ],
+     "a": 0,
+     "e": "Pré-ordem: primeiro a raiz, depois a subárvore esquerda e por fim a direita."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, B–C, B–E, C–D, D–E, E–F. Qual é o menor número de arestas num caminho de A até <b>B</b>?",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a B em 1 aresta."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–C, A–D, B–C, D–E. Qual é o menor número de arestas num caminho de A até <b>B</b>?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a B em 1 aresta."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, B–E, C–E, E–F. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "13",
+      "7",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 6 = 12."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [58, 48, 46, 6, 4, 59, 55, 11] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "58 48 46 6 4 11 55 59",
+      "58 48 46 6 4 59 55 11",
+      "4 6 11 46 48 55 58 59",
+      "59 58 55 48 46 11 6 4"
+     ],
+     "a": 2,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, B–C, B–D, B–E, D–E, E–F. Quantas arestas ele tem?",
+     "c": [
+      "8",
+      "6",
+      "14",
+      "7"
+     ],
+     "a": 3,
+     "e": "Contam-se os pares listados: 7."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–E, B–C, B–D, D–E. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "10",
+      "11",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 5 = 10."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [5, 44, 53, 30, 33, 27] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "5 44 30 27 33 53",
+      "5 27 30 33 44 53",
+      "5 44 53 30 33 27",
+      "53 44 33 30 27 5"
+     ],
+     "a": 1,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [2, 16, 55, 49, 27, 31, 13] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "1"
+     ],
+     "a": 0,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 2."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–C, A–D, B–D, C–D, D–E, E–F. Qual é o grau do vértice <b>D</b>?",
+     "c": [
+      "3",
+      "4",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "D está ligado a A, B, C, E."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [29, 30, 34, 6, 55, 47] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "55 47 34 30 29 6",
+      "29 6 30 34 55 47",
+      "29 30 34 6 55 47",
+      "6 29 30 34 47 55"
+     ],
+     "a": 3,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [56, 7, 19, 33, 37, 3] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "3 7 19 33 37 56",
+      "56 7 19 33 37 3",
+      "56 37 33 19 7 3",
+      "56 7 3 19 33 37"
+     ],
+     "a": 0,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, B–C, B–D, C–E, C–F. Qual é o grau do vértice <b>E</b>?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "E está ligado a C."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–D, A–E, B–C, C–D, D–E. Quantas arestas ele tem?",
+     "c": [
+      "12",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Contam-se os pares listados: 6."
+    },
+    {
+     "q": "Um grafo não direcionado tem as arestas: A–B, A–F, B–C, B–D, C–D, D–E, E–F. Qual é a soma dos graus de todos os vértices?",
+     "c": [
+      "14",
+      "6",
+      "7",
+      "15"
+     ],
+     "a": 0,
+     "e": "Cada aresta conta duas vezes, uma em cada ponta: 2 × 7 = 14."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [50, 58, 16, 28, 37, 5, 34] numa árvore binária de busca vazia. Quantas folhas (nós sem filhos) tem a árvore?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "7"
+     ],
+     "a": 2,
+     "e": "Contam-se os nós sem filho à esquerda nem à direita: 3."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [16, 41, 34, 10, 59, 5, 49] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "59 49 41 34 16 10 5",
+      "16 41 34 10 59 5 49",
+      "5 10 16 34 41 49 59",
+      "16 10 5 41 34 59 49"
+     ],
+     "a": 2,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [39, 6, 3, 24, 1, 53] numa árvore binária de busca vazia. Qual é a altura da árvore (uma árvore só com a raiz tem altura 1)?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "A altura é o número de nós no caminho mais longo da raiz até uma folha: 4."
+    },
+    {
+     "q": "Inserem-se, nesta ordem, os valores [19, 41, 54, 21, 59, 43, 9] numa árvore binária de busca vazia. Qual é o percurso em ordem (esquerda, raiz, direita)?",
+     "c": [
+      "59 54 43 41 21 19 9",
+      "19 9 41 21 54 43 59",
+      "19 41 54 21 59 43 9",
+      "9 19 21 41 43 54 59"
+     ],
+     "a": 3,
+     "e": "Numa árvore binária de busca, o percurso em ordem dá os valores em ordem crescente."
+    },
+    {
+     "q": "Grafo com as arestas: A–B, A–C, A–D, A–E, C–D, D–E. Qual é o menor número de arestas num caminho de A até <b>D</b>?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "Partindo de A e avançando por camadas de vizinhos, chega-se a D em 1 aresta."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "9-ano"
+}

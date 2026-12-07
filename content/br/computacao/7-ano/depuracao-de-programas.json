@@ -1,0 +1,1157 @@
+{
+ "slug": "depuracao-de-programas",
+ "title": "Depuração de programas",
+ "seo_title": "Depuração – Computação 7º ano: atividades com gabarito",
+ "short_title": "Depuração",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EF07CO02",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Analisar programas para encontrar e corrigir erros, usando a depuração. (síntese das habilidades da BNCC Computação, 7º ano do Ensino Fundamental, eixo Pensamento computacional)",
+ "meta_desc": "Depuração em computação (7º ano, BNCC Computação): erros de sintaxe, de execução e de lógica, mensagens de erro, rastreamento de variáveis e casos de teste. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Encontrar o bug, entender, corrigir",
+ "key_sub": "Leia a mensagem de erro, acompanhe as variáveis linha por linha e teste com dados de resultado conhecido.",
+ "body_html": "<h2>Como pensar</h2><p>Um <b>erro de sintaxe</b> é uma falha na escrita (falta de dois-pontos, parêntese aberto): o programa nem começa.</p><p>Um <b>erro de execução</b> aparece com o programa rodando, como usar t[5] numa lista de 3 elementos. Um <b>erro de lógica</b> não trava nada, mas dá resultado errado.</p><p>Para <b>depurar</b>, rastreamos o valor das variáveis linha por linha e testamos com <b>casos de teste</b> cuja resposta já conhecemos.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>O programa n = int(input()) e print(n * 2) recebe “abc”. O que acontece?</p><p class='sn-ex-s'>int tenta transformar o texto em número.</p><p class='sn-ex-s'>“abc” não é número.</p><p class='sn-ex-a'>Resposta: um erro de execução</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Achar que o programa está certo porque rodou.</td><td>Teste com casos de resultado conhecido.</td></tr><tr><td>Usar = no lugar de == num if.</td><td>== compara; = atribui um valor.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "O que é rastrear um programa?",
+   "a": "É anotar numa tabela o valor de cada variável depois de cada linha."
+  },
+  {
+   "q": "Por que testar com casos-limite?",
+   "a": "Valores como 0, listas vazias e números negativos costumam revelar erros escondidos."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Onde está o erro?",
+   "items": [
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 9)<br>  s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 1",
+      "linha 4",
+      "linha 3"
+     ],
+     "a": 0,
+     "e": "O erro está na linha 2: falta o dois-pontos no fim do for."
+    },
+    {
+     "q": "<span class='code'>n = 4<br>if n = 4:<br>  print(&#39;igual&#39;)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 1",
+      "linha 3",
+      "nenhuma linha"
+     ],
+     "a": 0,
+     "e": "O erro está na linha 2: para comparar usa-se ==, não =."
+    },
+    {
+     "q": "<span class='code'>x = 8<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 2",
+      "linha 4",
+      "linha 1"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 4: x = x - 1 está fora do laço (sem recuo): o laço nunca termina."
+    },
+    {
+     "q": "<span class='code'>n = 8<br>if n = 8:<br>  print(&#39;igual&#39;)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "nenhuma linha",
+      "linha 1",
+      "linha 2",
+      "linha 3"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 2: para comparar usa-se ==, não =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6)<br>  s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 2",
+      "linha 1",
+      "linha 4"
+     ],
+     "a": 1,
+     "e": "O erro está na linha 2: falta o dois-pontos no fim do for."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 4):<br>  s = s + i<br>print(&#39;soma:&#39;, s</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 1",
+      "linha 2",
+      "linha 4",
+      "linha 3"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 4: falta fechar o parêntese."
+    },
+    {
+     "q": "<span class='code'>n = 5<br>if n = 5:<br>  print(&#39;igual&#39;)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 1",
+      "nenhuma linha",
+      "linha 3"
+     ],
+     "a": 0,
+     "e": "O erro está na linha 2: para comparar usa-se ==, não =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6):<br>  s = s + i<br>print(&#39;soma:&#39;, s</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 1",
+      "linha 2",
+      "linha 4"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 4: falta fechar o parêntese."
+    },
+    {
+     "q": "<span class='code'>n = 3<br>if n = 3:<br>  print(&#39;igual&#39;)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 1",
+      "linha 2",
+      "nenhuma linha",
+      "linha 3"
+     ],
+     "a": 1,
+     "e": "O erro está na linha 2: para comparar usa-se ==, não =."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 2",
+      "linha 4",
+      "linha 1"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 4: x = x - 1 está fora do laço (sem recuo): o laço nunca termina."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 8):<br>s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 4",
+      "linha 1",
+      "linha 3"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 3: a linha do laço precisa de recuo (indentação)."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 5):<br>s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 4",
+      "linha 1",
+      "linha 3"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 3: a linha do laço precisa de recuo (indentação)."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 7):<br>s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 1",
+      "linha 2",
+      "linha 4"
+     ],
+     "a": 0,
+     "e": "O erro está na linha 3: a linha do laço precisa de recuo (indentação)."
+    },
+    {
+     "q": "<span class='code'>x = 5<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 2",
+      "linha 4",
+      "linha 1"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 4: x = x - 1 está fora do laço (sem recuo): o laço nunca termina."
+    },
+    {
+     "q": "<span class='code'>x = 7<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 4",
+      "linha 2",
+      "linha 1"
+     ],
+     "a": 1,
+     "e": "O erro está na linha 4: x = x - 1 está fora do laço (sem recuo): o laço nunca termina."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 7)<br>  s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 1",
+      "linha 3",
+      "linha 4"
+     ],
+     "a": 0,
+     "e": "O erro está na linha 2: falta o dois-pontos no fim do for."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 4)<br>  s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 1",
+      "linha 4",
+      "linha 2"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 2: falta o dois-pontos no fim do for."
+    },
+    {
+     "q": "<span class='code'>n = 6<br>if n = 6:<br>  print(&#39;igual&#39;)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 3",
+      "linha 2",
+      "linha 1",
+      "nenhuma linha"
+     ],
+     "a": 1,
+     "e": "O erro está na linha 2: para comparar usa-se ==, não =."
+    },
+    {
+     "q": "<span class='code'>idade = input(&#39;Idade: &#39;)<br>ano = 2026 - idade<br>print(ano)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 1",
+      "linha 2",
+      "nenhuma linha",
+      "linha 3"
+     ],
+     "a": 1,
+     "e": "O erro está na linha 2: input devolve texto: é preciso converter com int(idade)."
+    },
+    {
+     "q": "<span class='code'>x = 6<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 2",
+      "linha 1",
+      "linha 3",
+      "linha 4"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 4: x = x - 1 está fora do laço (sem recuo): o laço nunca termina."
+    }
+   ]
+  },
+  {
+   "title": "Rastreie o programa",
+   "items": [
+    {
+     "q": "<span class='code'>print(3 ** 2 + 4 / 2)</span>O que este programa mostra na tela?",
+     "c": [
+      "12.0",
+      "11",
+      "8",
+      "11.0"
+     ],
+     "a": 3,
+     "e": "** é a potência e / sempre dá um número decimal (float)."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "8",
+      "16",
+      "15"
+     ],
+     "a": 3,
+     "e": "Laços aninhados: 3 × 5 = 15."
+    },
+    {
+     "q": "<span class='code'>n = 38<br>print(n // 5, n % 5)</span>O que este programa mostra na tela?",
+     "c": [
+      "3 7",
+      "7.6 3",
+      "8 3",
+      "7 3"
+     ],
+     "a": 3,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>n = 42<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "8",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Divide-se 42 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>t = [7, 12, 18, 20, 4, 24]<br>c = 0<br>for x in t:<br>  if x &gt; 15:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Contam-se os elementos maiores que 15."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(4):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "9",
+      "20",
+      "21"
+     ],
+     "a": 2,
+     "e": "Laços aninhados: 4 × 5 = 20."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>print(n // 3, n % 3)</span>O que este programa mostra na tela?",
+     "c": [
+      "0 5",
+      "5.0 0",
+      "6 0",
+      "5 0"
+     ],
+     "a": 3,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>n = 56<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "11",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "Divide-se 56 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>print(8 ** 2 + 12 / 2)</span>O que este programa mostra na tela?",
+     "c": [
+      "71.0",
+      "70.0",
+      "70",
+      "22"
+     ],
+     "a": 1,
+     "e": "** é a potência e / sempre dá um número decimal (float)."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>n = n * 2<br>n = n - 8<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "22",
+      "14",
+      "7",
+      "30"
+     ],
+     "a": 0,
+     "e": "n vale 15, depois 30, depois 22."
+    },
+    {
+     "q": "<span class='code'>n = 47<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "1",
+      "2",
+      "23"
+     ],
+     "a": 0,
+     "e": "Divide-se 47 por 2 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>n = n * 2<br>n = n - 5<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "25",
+      "10",
+      "30"
+     ],
+     "a": 1,
+     "e": "n vale 15, depois 30, depois 25."
+    },
+    {
+     "q": "<span class='code'>x = 12<br>y = 9<br>x = x + y<br>y = x - y<br>print(x, y)</span>O que este programa mostra na tela?",
+     "c": [
+      "21 12",
+      "21 9",
+      "12 9",
+      "9 12"
+     ],
+     "a": 0,
+     "e": "Seguem-se as atribuições linha por linha."
+    },
+    {
+     "q": "<span class='code'>t = [21, 7, 13, 9, 12, 15]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 18."
+    },
+    {
+     "q": "<span class='code'>x = 11<br>y = 2<br>x = x + y<br>y = x - y<br>print(x, y)</span>O que este programa mostra na tela?",
+     "c": [
+      "13 2",
+      "2 11",
+      "13 11",
+      "11 2"
+     ],
+     "a": 2,
+     "e": "Seguem-se as atribuições linha por linha."
+    },
+    {
+     "q": "<span class='code'>n = 21<br>print(n // 3, n % 3)</span>O que este programa mostra na tela?",
+     "c": [
+      "7 0",
+      "7.0 0",
+      "8 0",
+      "0 7"
+     ],
+     "a": 0,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>t = [28, 4, 14, 16, 23, 10]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 10."
+    },
+    {
+     "q": "<span class='code'>n = 79<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "3",
+      "15",
+      "1"
+     ],
+     "a": 1,
+     "e": "Divide-se 79 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(6):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "25",
+      "24",
+      "6",
+      "10"
+     ],
+     "a": 1,
+     "e": "Laços aninhados: 6 × 4 = 24."
+    },
+    {
+     "q": "<span class='code'>n = 41<br>print(n // 2, n % 2)</span>O que este programa mostra na tela?",
+     "c": [
+      "21 1",
+      "20 1",
+      "20.5 1",
+      "1 20"
+     ],
+     "a": 1,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    }
+   ]
+  },
+  {
+   "title": "Vocabulário",
+   "items": [
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "bug – um erro num programa",
+      "teste – executar o programa com dados cujo resultado já sabemos",
+      "erro de execução – um erro que aparece só quando o programa está rodando",
+      "erro de lógica – o trabalho de encontrar e corrigir erros"
+     ],
+     "a": 3,
+     "e": "O par correto é: erro de lógica – o programa roda, mas dá um resultado errado."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "erro de sintaxe – executar o programa com dados cujo resultado já sabemos",
+      "caso de teste – um exemplo de entrada com a saída esperada",
+      "teste – executar o programa com dados cujo resultado já sabemos",
+      "mensagem de erro – o aviso do Python que diz o tipo e a linha do erro"
+     ],
+     "a": 0,
+     "e": "O par correto é: erro de sintaxe – um erro na escrita do código, como esquecer os dois-pontos."
+    },
+    {
+     "q": "O que significa “rastreamento”?",
+     "c": [
+      "o programa roda, mas dá um resultado errado",
+      "acompanhar à mão o valor das variáveis linha por linha",
+      "um erro num programa",
+      "o trabalho de encontrar e corrigir erros"
+     ],
+     "a": 1,
+     "e": "“rastreamento”: acompanhar à mão o valor das variáveis linha por linha."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "erro de lógica – um exemplo de entrada com a saída esperada",
+      "erro de execução – um erro que aparece só quando o programa está rodando",
+      "caso de teste – um exemplo de entrada com a saída esperada",
+      "indentação – o recuo que mostra quais linhas pertencem a um bloco"
+     ],
+     "a": 0,
+     "e": "O par correto é: erro de lógica – o programa roda, mas dá um resultado errado."
+    },
+    {
+     "q": "O que significa “bug”?",
+     "c": [
+      "um erro na escrita do código, como esquecer os dois-pontos",
+      "um erro num programa",
+      "um exemplo de entrada com a saída esperada",
+      "executar o programa com dados cujo resultado já sabemos"
+     ],
+     "a": 1,
+     "e": "“bug”: um erro num programa."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um erro num programa?",
+     "c": [
+      "erro de execução",
+      "caso de teste",
+      "bug",
+      "erro de sintaxe"
+     ],
+     "a": 2,
+     "e": "“bug”: um erro num programa."
+    },
+    {
+     "q": "O que significa “erro de execução”?",
+     "c": [
+      "acompanhar à mão o valor das variáveis linha por linha",
+      "o programa roda, mas dá um resultado errado",
+      "um erro que aparece só quando o programa está rodando",
+      "executar o programa com dados cujo resultado já sabemos"
+     ],
+     "a": 2,
+     "e": "“erro de execução”: um erro que aparece só quando o programa está rodando."
+    },
+    {
+     "q": "O que significa “indentação”?",
+     "c": [
+      "o trabalho de encontrar e corrigir erros",
+      "executar o programa com dados cujo resultado já sabemos",
+      "um erro num programa",
+      "o recuo que mostra quais linhas pertencem a um bloco"
+     ],
+     "a": 3,
+     "e": "“indentação”: o recuo que mostra quais linhas pertencem a um bloco."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o aviso do Python que diz o tipo e a linha do erro?",
+     "c": [
+      "mensagem de erro",
+      "rastreamento",
+      "caso de teste",
+      "erro de lógica"
+     ],
+     "a": 0,
+     "e": "“mensagem de erro”: o aviso do Python que diz o tipo e a linha do erro."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "erro de execução – o programa roda, mas dá um resultado errado",
+      "rastreamento – acompanhar à mão o valor das variáveis linha por linha",
+      "teste – um erro num programa",
+      "bug – acompanhar à mão o valor das variáveis linha por linha"
+     ],
+     "a": 1,
+     "e": "“rastreamento”: acompanhar à mão o valor das variáveis linha por linha."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: acompanhar à mão o valor das variáveis linha por linha?",
+     "c": [
+      "teste",
+      "erro de sintaxe",
+      "caso de teste",
+      "rastreamento"
+     ],
+     "a": 3,
+     "e": "“rastreamento”: acompanhar à mão o valor das variáveis linha por linha."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "teste – executar o programa com dados cujo resultado já sabemos",
+      "depuração – o trabalho de encontrar e corrigir erros",
+      "caso de teste – executar o programa com dados cujo resultado já sabemos",
+      "erro de lógica – o programa roda, mas dá um resultado errado"
+     ],
+     "a": 2,
+     "e": "O par correto é: caso de teste – um exemplo de entrada com a saída esperada."
+    },
+    {
+     "q": "O que significa “depuração”?",
+     "c": [
+      "um erro que aparece só quando o programa está rodando",
+      "o aviso do Python que diz o tipo e a linha do erro",
+      "o trabalho de encontrar e corrigir erros",
+      "um exemplo de entrada com a saída esperada"
+     ],
+     "a": 2,
+     "e": "“depuração”: o trabalho de encontrar e corrigir erros."
+    },
+    {
+     "q": "O que significa “teste”?",
+     "c": [
+      "um erro que aparece só quando o programa está rodando",
+      "o trabalho de encontrar e corrigir erros",
+      "executar o programa com dados cujo resultado já sabemos",
+      "um exemplo de entrada com a saída esperada"
+     ],
+     "a": 2,
+     "e": "“teste”: executar o programa com dados cujo resultado já sabemos."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "erro de execução – um erro que aparece só quando o programa está rodando",
+      "mensagem de erro – o programa roda, mas dá um resultado errado",
+      "rastreamento – acompanhar à mão o valor das variáveis linha por linha",
+      "erro de sintaxe – um erro na escrita do código, como esquecer os dois-pontos"
+     ],
+     "a": 1,
+     "e": "O par correto é: mensagem de erro – o aviso do Python que diz o tipo e a linha do erro."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o programa roda, mas dá um resultado errado?",
+     "c": [
+      "indentação",
+      "erro de lógica",
+      "depuração",
+      "caso de teste"
+     ],
+     "a": 1,
+     "e": "“erro de lógica”: o programa roda, mas dá um resultado errado."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: executar o programa com dados cujo resultado já sabemos?",
+     "c": [
+      "teste",
+      "bug",
+      "rastreamento",
+      "erro de lógica"
+     ],
+     "a": 0,
+     "e": "“teste”: executar o programa com dados cujo resultado já sabemos."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o trabalho de encontrar e corrigir erros?",
+     "c": [
+      "depuração",
+      "erro de execução",
+      "erro de lógica",
+      "teste"
+     ],
+     "a": 0,
+     "e": "“depuração”: o trabalho de encontrar e corrigir erros."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "indentação – o recuo que mostra quais linhas pertencem a um bloco",
+      "erro de sintaxe – um erro na escrita do código, como esquecer os dois-pontos",
+      "rastreamento – acompanhar à mão o valor das variáveis linha por linha",
+      "depuração – acompanhar à mão o valor das variáveis linha por linha"
+     ],
+     "a": 3,
+     "e": "O par correto é: depuração – o trabalho de encontrar e corrigir erros."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "bug – um erro na escrita do código, como esquecer os dois-pontos",
+      "teste – o programa roda, mas dá um resultado errado",
+      "indentação – o programa roda, mas dá um resultado errado",
+      "caso de teste – um exemplo de entrada com a saída esperada"
+     ],
+     "a": 3,
+     "e": "“caso de teste”: um exemplo de entrada com a saída esperada."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual frase sobre a depuração está errada?",
+     "c": [
+      "A mensagem de erro do Python indica a linha do problema.",
+      "Se o programa roda, ele está certo.",
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "No Python, a indentação faz parte da linguagem."
+     ],
+     "a": 1,
+     "e": "A frase “Se o programa roda, ele está certo” é falsa. Pode ter um erro de lógica."
+    },
+    {
+     "q": "Qual afirmação sobre a depuração é verdadeira?",
+     "c": [
+      "Se o programa roda, ele está certo.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "No Python, tanto faz usar = ou == num if.",
+      "A mensagem de erro do Python indica a linha do problema."
+     ],
+     "a": 3,
+     "e": "A mensagem de erro do Python indica a linha do problema."
+    },
+    {
+     "q": "Qual afirmação sobre os erros é falsa?",
+     "c": [
+      "Um erro de lógica não impede o programa de rodar.",
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "Esquecer os dois-pontos depois do if é um erro de sintaxe.",
+      "Um erro de sintaxe só aparece no fim do programa."
+     ],
+     "a": 3,
+     "e": "A frase “Um erro de sintaxe só aparece no fim do programa” é falsa. O Python nem começa a rodar o programa."
+    },
+    {
+     "q": "Qual afirmação sobre a depuração é verdadeira?",
+     "c": [
+      "Se o programa roda, ele está certo.",
+      "Depurar é apagar o programa e começar de novo.",
+      "Um erro de lógica não impede o programa de rodar.",
+      "Um erro de sintaxe só aparece no fim do programa."
+     ],
+     "a": 2,
+     "e": "Um erro de lógica não impede o programa de rodar."
+    },
+    {
+     "q": "Qual frase sobre a depuração está correta?",
+     "c": [
+      "Depurar é apagar o programa e começar de novo.",
+      "Um erro de lógica não impede o programa de rodar.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Se o programa roda, ele está certo."
+     ],
+     "a": 1,
+     "e": "Um erro de lógica não impede o programa de rodar."
+    },
+    {
+     "q": "Qual frase sobre os erros está correta?",
+     "c": [
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Depurar é apagar o programa e começar de novo.",
+      "No Python, tanto faz usar = ou == num if."
+     ],
+     "a": 0,
+     "e": "Usar t[5] numa lista de 3 elementos causa um erro de execução."
+    },
+    {
+     "q": "Qual afirmação sobre os erros é verdadeira?",
+     "c": [
+      "Testar com vários dados ajuda a encontrar bugs.",
+      "Depurar é apagar o programa e começar de novo.",
+      "No Python, tanto faz usar = ou == num if.",
+      "Se o programa roda, ele está certo."
+     ],
+     "a": 0,
+     "e": "Testar com vários dados ajuda a encontrar bugs."
+    },
+    {
+     "q": "Qual frase sobre os erros está errada?",
+     "c": [
+      "Se o programa roda, ele está certo.",
+      "A mensagem de erro do Python indica a linha do problema.",
+      "Testar com vários dados ajuda a encontrar bugs.",
+      "Um erro de lógica não impede o programa de rodar."
+     ],
+     "a": 0,
+     "e": "A frase “Se o programa roda, ele está certo” é falsa. Pode ter um erro de lógica."
+    },
+    {
+     "q": "Qual afirmação sobre a depuração é verdadeira?",
+     "c": [
+      "No Python, tanto faz usar = ou == num if.",
+      "No Python, a indentação faz parte da linguagem.",
+      "Se o programa roda, ele está certo.",
+      "Um erro de sintaxe só aparece no fim do programa."
+     ],
+     "a": 1,
+     "e": "No Python, a indentação faz parte da linguagem."
+    },
+    {
+     "q": "Qual frase sobre a depuração está errada?",
+     "c": [
+      "A mensagem de erro do Python indica a linha do problema.",
+      "Um erro de lógica não impede o programa de rodar.",
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "Um erro de sintaxe só aparece no fim do programa."
+     ],
+     "a": 3,
+     "e": "A frase “Um erro de sintaxe só aparece no fim do programa” é falsa. O Python nem começa a rodar o programa."
+    },
+    {
+     "q": "Qual frase sobre os erros está correta?",
+     "c": [
+      "Se o programa roda, ele está certo.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Um erro de lógica não impede o programa de rodar.",
+      "Depurar é apagar o programa e começar de novo."
+     ],
+     "a": 2,
+     "e": "Um erro de lógica não impede o programa de rodar."
+    },
+    {
+     "q": "Qual afirmação sobre a depuração é falsa?",
+     "c": [
+      "A mensagem de erro do Python indica a linha do problema.",
+      "No Python, tanto faz usar = ou == num if.",
+      "No Python, a indentação faz parte da linguagem.",
+      "Um erro de lógica não impede o programa de rodar."
+     ],
+     "a": 1,
+     "e": "A frase “No Python, tanto faz usar = ou == num if” é falsa. == compara; = atribui."
+    },
+    {
+     "q": "Qual frase sobre os erros está correta?",
+     "c": [
+      "Depurar é apagar o programa e começar de novo.",
+      "Se o programa roda, ele está certo.",
+      "No Python, a indentação faz parte da linguagem.",
+      "No Python, tanto faz usar = ou == num if."
+     ],
+     "a": 2,
+     "e": "No Python, a indentação faz parte da linguagem."
+    },
+    {
+     "q": "Qual afirmação sobre a depuração é verdadeira?",
+     "c": [
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Se o programa roda, ele está certo.",
+      "Depurar é apagar o programa e começar de novo.",
+      "Esquecer os dois-pontos depois do if é um erro de sintaxe."
+     ],
+     "a": 3,
+     "e": "Esquecer os dois-pontos depois do if é um erro de sintaxe."
+    },
+    {
+     "q": "Qual afirmação sobre os erros é falsa?",
+     "c": [
+      "Se o programa roda, ele está certo.",
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "Esquecer os dois-pontos depois do if é um erro de sintaxe.",
+      "Testar com vários dados ajuda a encontrar bugs."
+     ],
+     "a": 0,
+     "e": "A frase “Se o programa roda, ele está certo” é falsa. Pode ter um erro de lógica."
+    },
+    {
+     "q": "Qual frase sobre os erros está correta?",
+     "c": [
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Se o programa roda, ele está certo.",
+      "No Python, tanto faz usar = ou == num if.",
+      "A mensagem de erro do Python indica a linha do problema."
+     ],
+     "a": 3,
+     "e": "A mensagem de erro do Python indica a linha do problema."
+    },
+    {
+     "q": "Qual frase sobre a depuração está correta?",
+     "c": [
+      "Testar com vários dados ajuda a encontrar bugs.",
+      "No Python, tanto faz usar = ou == num if.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "Se o programa roda, ele está certo."
+     ],
+     "a": 0,
+     "e": "Testar com vários dados ajuda a encontrar bugs."
+    },
+    {
+     "q": "Qual afirmação sobre os erros é verdadeira?",
+     "c": [
+      "Depurar é apagar o programa e começar de novo.",
+      "Usar t[5] numa lista de 3 elementos causa um erro de execução.",
+      "Um erro de sintaxe só aparece no fim do programa.",
+      "No Python, tanto faz usar = ou == num if."
+     ],
+     "a": 1,
+     "e": "Usar t[5] numa lista de 3 elementos causa um erro de execução."
+    },
+    {
+     "q": "Qual frase sobre os erros está correta?",
+     "c": [
+      "No Python, tanto faz usar = ou == num if.",
+      "Se o programa roda, ele está certo.",
+      "Testar com vários dados ajuda a encontrar bugs.",
+      "Um erro de sintaxe só aparece no fim do programa."
+     ],
+     "a": 2,
+     "e": "Testar com vários dados ajuda a encontrar bugs."
+    },
+    {
+     "q": "Qual frase sobre a depuração está errada?",
+     "c": [
+      "Testar com vários dados ajuda a encontrar bugs.",
+      "Um erro de lógica não impede o programa de rodar.",
+      "Depurar é apagar o programa e começar de novo.",
+      "A mensagem de erro do Python indica a linha do problema."
+     ],
+     "a": 2,
+     "e": "A frase “Depurar é apagar o programa e começar de novo” é falsa. É encontrar e corrigir os erros."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 5):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "7",
+      "15",
+      "14"
+     ],
+     "a": 0,
+     "e": "range(2, 5) vai de 2 a 4 (o último valor não entra): s = 9."
+    },
+    {
+     "q": "<span class='code'>n = 16<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "médio",
+      "pequeno",
+      "grande",
+      "negativo"
+     ],
+     "a": 0,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 8):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "36",
+      "25",
+      "27",
+      "35"
+     ],
+     "a": 2,
+     "e": "range(2, 8) vai de 2 a 7 (o último valor não entra): s = 27."
+    },
+    {
+     "q": "<span class='code'>n = 45<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "1",
+      "3",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "Divide-se 45 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(3, 9):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "43",
+      "33",
+      "30",
+      "42"
+     ],
+     "a": 1,
+     "e": "range(3, 9) vai de 3 a 8 (o último valor não entra): s = 33."
+    },
+    {
+     "q": "<span class='code'>n = -1<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "grande",
+      "médio",
+      "pequeno",
+      "negativo"
+     ],
+     "a": 3,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>n = 13<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "negativo",
+      "grande",
+      "pequeno",
+      "médio"
+     ],
+     "a": 3,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>t = [1, 2, 26, 3, 22, 6]<br>c = 0<br>for x in t:<br>  if x &gt; 12:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Contam-se os elementos maiores que 12."
+    },
+    {
+     "q": "<span class='code'>n = 3<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "pequeno",
+      "médio",
+      "grande",
+      "negativo"
+     ],
+     "a": 0,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 7):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "21",
+      "22",
+      "29"
+     ],
+     "a": 1,
+     "e": "range(0, 7) vai de 0 a 6 (o último valor não entra): s = 21."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "5",
+      "21",
+      "20"
+     ],
+     "a": 3,
+     "e": "Laços aninhados: 5 × 4 = 20."
+    },
+    {
+     "q": "<span class='code'>n = 14<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "pequeno",
+      "médio",
+      "grande",
+      "negativo"
+     ],
+     "a": 1,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>n = -2<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "grande",
+      "pequeno",
+      "médio",
+      "negativo"
+     ],
+     "a": 3,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>n = -3<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "negativo",
+      "médio",
+      "grande",
+      "pequeno"
+     ],
+     "a": 0,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>n = 42<br>c = 0<br>while n &gt; 0:<br>  n = n // 3<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "1",
+      "4",
+      "14"
+     ],
+     "a": 2,
+     "e": "Divide-se 42 por 3 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>t = [11, 12, 16, 27, 24, 1]<br>c = 0<br>for x in t:<br>  if x &gt; 12:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 12."
+    },
+    {
+     "q": "<span class='code'>n = 18<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "pequeno",
+      "negativo",
+      "médio",
+      "grande"
+     ],
+     "a": 2,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>if n &lt; 0:<br>  print(&#39;negativo&#39;)<br>elif n &lt; 10:<br>  print(&#39;pequeno&#39;)<br>elif n &lt; 20:<br>  print(&#39;médio&#39;)<br>else:<br>  print(&#39;grande&#39;)</span>O que este programa mostra na tela?",
+     "c": [
+      "médio",
+      "negativo",
+      "pequeno",
+      "grande"
+     ],
+     "a": 0,
+     "e": "O Python testa as condições em ordem e executa só o primeiro bloco verdadeiro."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 4):<br>s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 4",
+      "linha 2",
+      "linha 1",
+      "linha 3"
+     ],
+     "a": 3,
+     "e": "O erro está na linha 3: a linha do laço precisa de recuo (indentação)."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6):<br>s = s + i<br>print(&#39;soma:&#39;, s)</span>Este programa tem um erro. Em qual linha ele está?",
+     "c": [
+      "linha 4",
+      "linha 2",
+      "linha 3",
+      "linha 1"
+     ],
+     "a": 2,
+     "e": "O erro está na linha 3: a linha do laço precisa de recuo (indentação)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "7-ano"
+}

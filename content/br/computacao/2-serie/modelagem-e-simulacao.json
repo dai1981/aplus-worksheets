@@ -1,0 +1,1157 @@
+{
+ "slug": "modelagem-e-simulacao",
+ "title": "Modelagem e simulação",
+ "seo_title": "Modelagem e simulação – Computação 2ª série: atividades com gabarito",
+ "short_title": "Modelagem e simulação",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EM13CO11",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Construir e usar modelos computacionais simples para simular e fazer previsões, reconhecendo seu papel no desenvolvimento científico. (síntese das habilidades da BNCC Computação, Ensino Médio, eixo Pensamento computacional)",
+ "meta_desc": "Modelagem e simulação em computação (2ª série, BNCC Computação): modelos computacionais, variáveis de estado e parâmetros, passos de tempo, crescimento exponencial, simulações aleatórias, previsão e validação. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Modelo + tempo = simulação",
+ "key_sub": "A cada passo de tempo o programa atualiza as variáveis de estado; comparando com dados reais, validamos o modelo.",
+ "body_html": "<h2>Como pensar</h2><p>Um <b>modelo computacional</b> representa um sistema real de forma simplificada, com <b>variáveis de estado</b> (população, água) e <b>parâmetros</b> (taxas).</p><p>Na <b>simulação</b>, um laço repete os cálculos a cada <b>passo de tempo</b>. Assim fazemos <b>previsões</b> e testamos <b>hipóteses</b>.</p><p>Um bom modelo é <b>validado</b> com dados reais. Simulações são usadas em clima, epidemias, trânsito e engenharia.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>Uma população de 100 dobra a cada ano. Quanto haverá depois de 3 anos?</p><p class='sn-ex-s'>Ano 1: 200.</p><p class='sn-ex-s'>Ano 2: 400.</p><p class='sn-ex-s'>Ano 3: 800.</p><p class='sn-ex-a'>Resposta: 800</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Esquecer que o modelo simplifica a realidade.</td><td>Toda previsão tem incertezas.</td></tr><tr><td>Errar o número de passos do laço.</td><td>range(n) repete n vezes.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Por que simular em vez de experimentar?",
+   "a": "Algumas experiências são caras, lentas ou perigosas; a simulação permite testar antes."
+  },
+  {
+   "q": "O que é uma simulação aleatória?",
+   "a": "Uma simulação que sorteia números para imitar eventos incertos, como lançar dados milhares de vezes."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Simulações em Python",
+   "items": [
+    {
+     "q": "<span class='code'>agua = 5000<br>dia = 0<br>while agua &gt; 4750:<br>  agua = agua - 50<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "4",
+      "100",
+      "6"
+     ],
+     "a": 0,
+     "e": "A caixa perde 50 por dia até chegar a 4750: 5 dias."
+    },
+    {
+     "q": "<span class='code'>pop = 500<br>for ano in range(2):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "506",
+      "3.000",
+      "1.500",
+      "4.500"
+     ],
+     "a": 3,
+     "e": "A população é multiplicada por 3 a cada ano, 2 vezes: 500 × 3^2."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 5<br>for t in range(6):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "45",
+      "11",
+      "50",
+      "30"
+     ],
+     "a": 0,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 5 + 6 + 7 + 8 + 9 + 10."
+    },
+    {
+     "q": "<span class='code'>pop = 100<br>for ano in range(3):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "900",
+      "109",
+      "2.700",
+      "8.100"
+     ],
+     "a": 2,
+     "e": "A população é multiplicada por 3 a cada ano, 3 vezes: 100 × 3^3."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 5<br>for t in range(5):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "25",
+      "35",
+      "40",
+      "10"
+     ],
+     "a": 1,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 5 + 6 + 7 + 8 + 9."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 3<br>for t in range(5):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "25",
+      "15",
+      "28",
+      "8"
+     ],
+     "a": 0,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 3 + 4 + 5 + 6 + 7."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 4<br>for t in range(5):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "34",
+      "9",
+      "30"
+     ],
+     "a": 3,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 4 + 5 + 6 + 7 + 8."
+    },
+    {
+     "q": "<span class='code'>agua = 1000<br>dia = 0<br>while agua &gt; 920:<br>  agua = agua - 20<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "3",
+      "50",
+      "4"
+     ],
+     "a": 3,
+     "e": "A caixa perde 20 por dia até chegar a 920: 4 dias."
+    },
+    {
+     "q": "<span class='code'>agua = 1000<br>dia = 0<br>while agua &gt; 850:<br>  agua = agua - 50<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "A caixa perde 50 por dia até chegar a 850: 3 dias."
+    },
+    {
+     "q": "<span class='code'>pop = 200<br>for ano in range(3):<br>  pop = pop * 2<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "206",
+      "1.600",
+      "1.200",
+      "800"
+     ],
+     "a": 1,
+     "e": "A população é multiplicada por 2 a cada ano, 3 vezes: 200 × 2^3."
+    },
+    {
+     "q": "<span class='code'>agua = 5000<br>dia = 0<br>while agua &gt; 4950:<br>  agua = agua - 10<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "500",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "A caixa perde 10 por dia até chegar a 4950: 5 dias."
+    },
+    {
+     "q": "<span class='code'>pop = 200<br>for ano in range(2):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "600",
+      "1.800",
+      "206",
+      "1.200"
+     ],
+     "a": 1,
+     "e": "A população é multiplicada por 3 a cada ano, 2 vezes: 200 × 3^2."
+    },
+    {
+     "q": "<span class='code'>pop = 100<br>for ano in range(4):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "2.700",
+      "8.100",
+      "112",
+      "1.200"
+     ],
+     "a": 1,
+     "e": "A população é multiplicada por 3 a cada ano, 4 vezes: 100 × 3^4."
+    },
+    {
+     "q": "<span class='code'>agua = 2000<br>dia = 0<br>while agua &gt; 1920:<br>  agua = agua - 20<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "5",
+      "100",
+      "3"
+     ],
+     "a": 0,
+     "e": "A caixa perde 20 por dia até chegar a 1920: 4 dias."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 4<br>for t in range(6):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "43",
+      "10",
+      "39"
+     ],
+     "a": 3,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 4 + 5 + 6 + 7 + 8 + 9."
+    },
+    {
+     "q": "<span class='code'>agua = 5000<br>dia = 0<br>while agua &gt; 4880:<br>  agua = agua - 20<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "250",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "A caixa perde 20 por dia até chegar a 4880: 6 dias."
+    },
+    {
+     "q": "<span class='code'>agua = 2000<br>dia = 0<br>while agua &gt; 1940:<br>  agua = agua - 20<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "100",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "A caixa perde 20 por dia até chegar a 1940: 3 dias."
+    },
+    {
+     "q": "<span class='code'>pop = 100<br>for ano in range(2):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "900",
+      "106",
+      "300",
+      "600"
+     ],
+     "a": 0,
+     "e": "A população é multiplicada por 3 a cada ano, 2 vezes: 100 × 3^2."
+    },
+    {
+     "q": "<span class='code'>agua = 1000<br>dia = 0<br>while agua &gt; 800:<br>  agua = agua - 50<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "20"
+     ],
+     "a": 2,
+     "e": "A caixa perde 50 por dia até chegar a 800: 4 dias."
+    },
+    {
+     "q": "<span class='code'>agua = 5000<br>dia = 0<br>while agua &gt; 4960:<br>  agua = agua - 10<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "5",
+      "500",
+      "4"
+     ],
+     "a": 3,
+     "e": "A caixa perde 10 por dia até chegar a 4960: 4 dias."
+    }
+   ]
+  },
+  {
+   "title": "Conceitos",
+   "items": [
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "crescimento exponencial – uma simulação que usa números sorteados",
+      "modelo computacional – uma representação simplificada de um sistema real feita no computador",
+      "previsão – uma estimativa do que vai acontecer, feita com o modelo",
+      "hipótese – uma suposição que o modelo permite testar"
+     ],
+     "a": 0,
+     "e": "O par correto é: crescimento exponencial – quando um valor é multiplicado pelo mesmo número a cada passo."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um valor que descreve o sistema num momento, como a população?",
+     "c": [
+      "variável de estado",
+      "hipótese",
+      "simulação",
+      "previsão"
+     ],
+     "a": 0,
+     "e": "“variável de estado”: um valor que descreve o sistema num momento, como a população."
+    },
+    {
+     "q": "O que significa “validação”?",
+     "c": [
+      "comparar os resultados do modelo com dados reais",
+      "uma suposição que o modelo permite testar",
+      "um valor fixo do modelo, como a taxa de crescimento",
+      "quando um valor é multiplicado pelo mesmo número a cada passo"
+     ],
+     "a": 0,
+     "e": "“validação”: comparar os resultados do modelo com dados reais."
+    },
+    {
+     "q": "O que significa “simulação aleatória”?",
+     "c": [
+      "o intervalo entre dois cálculos da simulação",
+      "comparar os resultados do modelo com dados reais",
+      "uma simulação que usa números sorteados",
+      "uma estimativa do que vai acontecer, feita com o modelo"
+     ],
+     "a": 2,
+     "e": "“simulação aleatória”: uma simulação que usa números sorteados."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "simulação – executar um modelo para ver como o sistema se comporta",
+      "simulação aleatória – uma suposição que o modelo permite testar",
+      "crescimento exponencial – quando um valor é multiplicado pelo mesmo número a cada passo",
+      "previsão – uma estimativa do que vai acontecer, feita com o modelo"
+     ],
+     "a": 1,
+     "e": "O par correto é: simulação aleatória – uma simulação que usa números sorteados."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: comparar os resultados do modelo com dados reais?",
+     "c": [
+      "validação",
+      "simulação aleatória",
+      "simulação",
+      "crescimento exponencial"
+     ],
+     "a": 0,
+     "e": "“validação”: comparar os resultados do modelo com dados reais."
+    },
+    {
+     "q": "O que significa “previsão”?",
+     "c": [
+      "comparar os resultados do modelo com dados reais",
+      "executar um modelo para ver como o sistema se comporta",
+      "uma estimativa do que vai acontecer, feita com o modelo",
+      "uma representação simplificada de um sistema real feita no computador"
+     ],
+     "a": 2,
+     "e": "“previsão”: uma estimativa do que vai acontecer, feita com o modelo."
+    },
+    {
+     "q": "O que significa “variável de estado”?",
+     "c": [
+      "comparar os resultados do modelo com dados reais",
+      "um valor que descreve o sistema num momento, como a população",
+      "o intervalo entre dois cálculos da simulação",
+      "quando um valor é multiplicado pelo mesmo número a cada passo"
+     ],
+     "a": 1,
+     "e": "“variável de estado”: um valor que descreve o sistema num momento, como a população."
+    },
+    {
+     "q": "O que significa “parâmetro”?",
+     "c": [
+      "uma estimativa do que vai acontecer, feita com o modelo",
+      "comparar os resultados do modelo com dados reais",
+      "um valor fixo do modelo, como a taxa de crescimento",
+      "o intervalo entre dois cálculos da simulação"
+     ],
+     "a": 2,
+     "e": "“parâmetro”: um valor fixo do modelo, como a taxa de crescimento."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "modelo computacional – uma representação simplificada de um sistema real feita no computador",
+      "passo de tempo – o intervalo entre dois cálculos da simulação",
+      "simulação – uma simulação que usa números sorteados",
+      "parâmetro – um valor fixo do modelo, como a taxa de crescimento"
+     ],
+     "a": 2,
+     "e": "O par correto é: simulação – executar um modelo para ver como o sistema se comporta."
+    },
+    {
+     "q": "O que significa “simulação”?",
+     "c": [
+      "executar um modelo para ver como o sistema se comporta",
+      "o intervalo entre dois cálculos da simulação",
+      "uma representação simplificada de um sistema real feita no computador",
+      "quando um valor é multiplicado pelo mesmo número a cada passo"
+     ],
+     "a": 0,
+     "e": "“simulação”: executar um modelo para ver como o sistema se comporta."
+    },
+    {
+     "q": "O que significa “modelo computacional”?",
+     "c": [
+      "um valor que descreve o sistema num momento, como a população",
+      "uma representação simplificada de um sistema real feita no computador",
+      "quando um valor é multiplicado pelo mesmo número a cada passo",
+      "executar um modelo para ver como o sistema se comporta"
+     ],
+     "a": 1,
+     "e": "“modelo computacional”: uma representação simplificada de um sistema real feita no computador."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "validação – comparar os resultados do modelo com dados reais",
+      "simulação – executar um modelo para ver como o sistema se comporta",
+      "crescimento exponencial – quando um valor é multiplicado pelo mesmo número a cada passo",
+      "previsão – uma representação simplificada de um sistema real feita no computador"
+     ],
+     "a": 3,
+     "e": "O par correto é: previsão – uma estimativa do que vai acontecer, feita com o modelo."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma simulação que usa números sorteados?",
+     "c": [
+      "hipótese",
+      "parâmetro",
+      "simulação",
+      "simulação aleatória"
+     ],
+     "a": 3,
+     "e": "“simulação aleatória”: uma simulação que usa números sorteados."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "modelo computacional – um valor que descreve o sistema num momento, como a população",
+      "variável de estado – uma representação simplificada de um sistema real feita no computador",
+      "passo de tempo – o intervalo entre dois cálculos da simulação",
+      "crescimento exponencial – uma simulação que usa números sorteados"
+     ],
+     "a": 2,
+     "e": "“passo de tempo”: o intervalo entre dois cálculos da simulação."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "variável de estado – um valor que descreve o sistema num momento, como a população",
+      "parâmetro – um valor fixo do modelo, como a taxa de crescimento",
+      "passo de tempo – o intervalo entre dois cálculos da simulação",
+      "modelo computacional – um valor fixo do modelo, como a taxa de crescimento"
+     ],
+     "a": 3,
+     "e": "O par correto é: modelo computacional – uma representação simplificada de um sistema real feita no computador."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma estimativa do que vai acontecer, feita com o modelo?",
+     "c": [
+      "passo de tempo",
+      "hipótese",
+      "simulação aleatória",
+      "previsão"
+     ],
+     "a": 3,
+     "e": "“previsão”: uma estimativa do que vai acontecer, feita com o modelo."
+    },
+    {
+     "q": "O que significa “hipótese”?",
+     "c": [
+      "o intervalo entre dois cálculos da simulação",
+      "uma simulação que usa números sorteados",
+      "quando um valor é multiplicado pelo mesmo número a cada passo",
+      "uma suposição que o modelo permite testar"
+     ],
+     "a": 3,
+     "e": "“hipótese”: uma suposição que o modelo permite testar."
+    },
+    {
+     "q": "O que significa “passo de tempo”?",
+     "c": [
+      "uma representação simplificada de um sistema real feita no computador",
+      "o intervalo entre dois cálculos da simulação",
+      "uma suposição que o modelo permite testar",
+      "comparar os resultados do modelo com dados reais"
+     ],
+     "a": 1,
+     "e": "“passo de tempo”: o intervalo entre dois cálculos da simulação."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "parâmetro – um valor fixo do modelo, como a taxa de crescimento",
+      "crescimento exponencial – uma representação simplificada de um sistema real feita no computador",
+      "passo de tempo – o intervalo entre dois cálculos da simulação",
+      "simulação aleatória – uma simulação que usa números sorteados"
+     ],
+     "a": 1,
+     "e": "O par correto é: crescimento exponencial – quando um valor é multiplicado pelo mesmo número a cada passo."
+    }
+   ]
+  },
+  {
+   "title": "Laços e variáveis",
+   "items": [
+    {
+     "q": "<span class='code'>x = 4<br>y = 3<br>x = x + y<br>y = x - y<br>print(x, y)</span>O que este programa mostra na tela?",
+     "c": [
+      "3 4",
+      "7 4",
+      "4 3",
+      "7 3"
+     ],
+     "a": 1,
+     "e": "Seguem-se as atribuições linha por linha."
+    },
+    {
+     "q": "<span class='code'>n = 15<br>print(n // 3, n % 3)</span>O que este programa mostra na tela?",
+     "c": [
+      "5.0 0",
+      "5 0",
+      "0 5",
+      "6 0"
+     ],
+     "a": 1,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 5):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "15",
+      "7",
+      "14"
+     ],
+     "a": 0,
+     "e": "range(2, 5) vai de 2 a 4 (o último valor não entra): s = 9."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 9):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "44",
+      "33",
+      "45",
+      "35"
+     ],
+     "a": 3,
+     "e": "range(2, 9) vai de 2 a 8 (o último valor não entra): s = 35."
+    },
+    {
+     "q": "<span class='code'>n = 40<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "6",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "Divide-se 40 por 2 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>n = 46<br>print(n // 4, n % 4)</span>O que este programa mostra na tela?",
+     "c": [
+      "12 2",
+      "11.5 2",
+      "2 11",
+      "11 2"
+     ],
+     "a": 3,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 9):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "35",
+      "45",
+      "36",
+      "46"
+     ],
+     "a": 2,
+     "e": "range(1, 9) vai de 1 a 8 (o último valor não entra): s = 36."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(4):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "13",
+      "4",
+      "12"
+     ],
+     "a": 3,
+     "e": "Laços aninhados: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(6):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "31",
+      "11",
+      "30",
+      "6"
+     ],
+     "a": 2,
+     "e": "Laços aninhados: 6 × 5 = 30."
+    },
+    {
+     "q": "<span class='code'>n = 46<br>print(n // 7, n % 7)</span>O que este programa mostra na tela?",
+     "c": [
+      "6.571428571428571 4",
+      "7 4",
+      "6 4",
+      "4 6"
+     ],
+     "a": 2,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>n = 41<br>print(n // 5, n % 5)</span>O que este programa mostra na tela?",
+     "c": [
+      "8 1",
+      "9 1",
+      "1 8",
+      "8.2 1"
+     ],
+     "a": 0,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>print(6 ** 2 + 28 / 2)</span>O que este programa mostra na tela?",
+     "c": [
+      "51.0",
+      "50.0",
+      "50",
+      "26"
+     ],
+     "a": 1,
+     "e": "** é a potência e / sempre dá um número decimal (float)."
+    },
+    {
+     "q": "<span class='code'>t = [27, 26, 9, 28, 6, 8]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 10."
+    },
+    {
+     "q": "<span class='code'>print(6 ** 2 + 16 / 2)</span>O que este programa mostra na tela?",
+     "c": [
+      "44.0",
+      "20",
+      "44",
+      "45.0"
+     ],
+     "a": 0,
+     "e": "** é a potência e / sempre dá um número decimal (float)."
+    },
+    {
+     "q": "<span class='code'>n = 22<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Divide-se 22 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 5):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "15",
+      "16",
+      "11"
+     ],
+     "a": 0,
+     "e": "range(0, 5) vai de 0 a 4 (o último valor não entra): s = 10."
+    },
+    {
+     "q": "<span class='code'>t = [13, 21, 27, 12, 11, 1]<br>c = 0<br>for x in t:<br>  if x &gt; 12:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 12."
+    },
+    {
+     "q": "<span class='code'>n = 39<br>print(n // 6, n % 6)</span>O que este programa mostra na tela?",
+     "c": [
+      "6.5 3",
+      "6 3",
+      "3 6",
+      "7 3"
+     ],
+     "a": 1,
+     "e": "// dá o quociente inteiro e % dá o resto da divisão."
+    },
+    {
+     "q": "<span class='code'>x = 14<br>y = 8<br>x = x + y<br>y = x - y<br>print(x, y)</span>O que este programa mostra na tela?",
+     "c": [
+      "14 8",
+      "8 14",
+      "22 8",
+      "22 14"
+     ],
+     "a": 3,
+     "e": "Seguem-se as atribuições linha por linha."
+    },
+    {
+     "q": "<span class='code'>n = 6<br>n = n * 2<br>n = n - 3<br>print(n)</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "6",
+      "3",
+      "12"
+     ],
+     "a": 0,
+     "e": "n vale 6, depois 12, depois 9."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual frase sobre os modelos está correta?",
+     "c": [
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações não têm uso na ciência.",
+      "Simulações permitem testar situações perigosas sem riscos.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 2,
+     "e": "Simulações permitem testar situações perigosas sem riscos."
+    },
+    {
+     "q": "Qual afirmação sobre as simulações é verdadeira?",
+     "c": [
+      "Simulações não têm uso na ciência.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações ajudam a prever o tempo e o clima."
+     ],
+     "a": 3,
+     "e": "Simulações ajudam a prever o tempo e o clima."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é falsa?",
+     "c": [
+      "Todo modelo é uma simplificação da realidade.",
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações permitem testar situações perigosas sem riscos.",
+      "Mudar um parâmetro pode mudar muito o resultado da simulação."
+     ],
+     "a": 1,
+     "e": "A frase “Passos de tempo menores deixam a simulação menos precisa” é falsa. Em geral, passos menores deixam o cálculo mais preciso."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é verdadeira?",
+     "c": [
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Um modelo representa a realidade com perfeição.",
+      "Simulações não têm uso na ciência."
+     ],
+     "a": 0,
+     "e": "Mudar um parâmetro pode mudar muito o resultado da simulação."
+    },
+    {
+     "q": "Qual frase sobre as simulações está errada?",
+     "c": [
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Todo modelo é uma simplificação da realidade.",
+      "Validar um modelo é comparar o resultado com dados reais."
+     ],
+     "a": 1,
+     "e": "A frase “Uma simulação aleatória dá sempre o mesmo resultado” é falsa. Os números sorteados mudam o resultado."
+    },
+    {
+     "q": "Qual afirmação sobre as simulações é verdadeira?",
+     "c": [
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Um modelo representa a realidade com perfeição.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 0,
+     "e": "Mudar um parâmetro pode mudar muito o resultado da simulação."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é verdadeira?",
+     "c": [
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Um modelo representa a realidade com perfeição.",
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Passos de tempo menores deixam a simulação menos precisa."
+     ],
+     "a": 2,
+     "e": "Simulações ajudam a prever o tempo e o clima."
+    },
+    {
+     "q": "Qual frase sobre as simulações está errada?",
+     "c": [
+      "Validar um modelo é comparar o resultado com dados reais.",
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Todo modelo é uma simplificação da realidade.",
+      "Um modelo representa a realidade com perfeição."
+     ],
+     "a": 3,
+     "e": "A frase “Um modelo representa a realidade com perfeição” é falsa. Ele simplifica e sempre deixa detalhes de fora."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é verdadeira?",
+     "c": [
+      "Todo modelo é uma simplificação da realidade.",
+      "Um modelo representa a realidade com perfeição.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Simulações não têm uso na ciência."
+     ],
+     "a": 0,
+     "e": "Todo modelo é uma simplificação da realidade."
+    },
+    {
+     "q": "Qual frase sobre as simulações está correta?",
+     "c": [
+      "Validar um modelo é comparar o resultado com dados reais.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Simulações não têm uso na ciência.",
+      "Um modelo representa a realidade com perfeição."
+     ],
+     "a": 0,
+     "e": "Validar um modelo é comparar o resultado com dados reais."
+    },
+    {
+     "q": "Qual afirmação sobre as simulações é falsa?",
+     "c": [
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Todo modelo é uma simplificação da realidade.",
+      "Simulações não têm uso na ciência.",
+      "Validar um modelo é comparar o resultado com dados reais."
+     ],
+     "a": 2,
+     "e": "A frase “Simulações não têm uso na ciência” é falsa. São usadas em clima, epidemias, engenharia e muito mais."
+    },
+    {
+     "q": "Qual frase sobre os modelos está correta?",
+     "c": [
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Um modelo representa a realidade com perfeição.",
+      "Simulações não têm uso na ciência.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 0,
+     "e": "Simulações ajudam a prever o tempo e o clima."
+    },
+    {
+     "q": "Qual frase sobre as simulações está correta?",
+     "c": [
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações não têm uso na ciência.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Mudar um parâmetro pode mudar muito o resultado da simulação."
+     ],
+     "a": 3,
+     "e": "Mudar um parâmetro pode mudar muito o resultado da simulação."
+    },
+    {
+     "q": "Qual frase sobre as simulações está errada?",
+     "c": [
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Simulações permitem testar situações perigosas sem riscos.",
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Validar um modelo é comparar o resultado com dados reais."
+     ],
+     "a": 2,
+     "e": "A frase “Passos de tempo menores deixam a simulação menos precisa” é falsa. Em geral, passos menores deixam o cálculo mais preciso."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é verdadeira?",
+     "c": [
+      "Um modelo representa a realidade com perfeição.",
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Validar um modelo é comparar o resultado com dados reais.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 2,
+     "e": "Validar um modelo é comparar o resultado com dados reais."
+    },
+    {
+     "q": "Qual frase sobre as simulações está correta?",
+     "c": [
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações permitem testar situações perigosas sem riscos.",
+      "Um modelo representa a realidade com perfeição.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 1,
+     "e": "Simulações permitem testar situações perigosas sem riscos."
+    },
+    {
+     "q": "Qual frase sobre os modelos está errada?",
+     "c": [
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Um modelo representa a realidade com perfeição.",
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Todo modelo é uma simplificação da realidade."
+     ],
+     "a": 1,
+     "e": "A frase “Um modelo representa a realidade com perfeição” é falsa. Ele simplifica e sempre deixa detalhes de fora."
+    },
+    {
+     "q": "Qual afirmação sobre as simulações é falsa?",
+     "c": [
+      "Todo modelo é uma simplificação da realidade.",
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Simulações ajudam a prever o tempo e o clima.",
+      "Uma simulação aleatória dá sempre o mesmo resultado."
+     ],
+     "a": 3,
+     "e": "A frase “Uma simulação aleatória dá sempre o mesmo resultado” é falsa. Os números sorteados mudam o resultado."
+    },
+    {
+     "q": "Qual frase sobre os modelos está correta?",
+     "c": [
+      "Passos de tempo menores deixam a simulação menos precisa.",
+      "Simulações não têm uso na ciência.",
+      "Uma simulação aleatória dá sempre o mesmo resultado.",
+      "Todo modelo é uma simplificação da realidade."
+     ],
+     "a": 3,
+     "e": "Todo modelo é uma simplificação da realidade."
+    },
+    {
+     "q": "Qual afirmação sobre os modelos é falsa?",
+     "c": [
+      "Mudar um parâmetro pode mudar muito o resultado da simulação.",
+      "Simulações não têm uso na ciência.",
+      "Validar um modelo é comparar o resultado com dados reais.",
+      "Simulações ajudam a prever o tempo e o clima."
+     ],
+     "a": 1,
+     "e": "A frase “Simulações não têm uso na ciência” é falsa. São usadas em clima, epidemias, engenharia e muito mais."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "<span class='code'>pop = 200<br>for ano in range(3):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "1.800",
+      "16.200",
+      "5.400",
+      "209"
+     ],
+     "a": 2,
+     "e": "A população é multiplicada por 3 a cada ano, 3 vezes: 200 × 3^3."
+    },
+    {
+     "q": "<span class='code'>agua = 1000<br>dia = 0<br>while agua &gt; 940:<br>  agua = agua - 10<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "100",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "A caixa perde 10 por dia até chegar a 940: 6 dias."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 5<br>for t in range(4):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "26",
+      "20",
+      "31",
+      "9"
+     ],
+     "a": 0,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 5 + 6 + 7 + 8."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: executar um modelo para ver como o sistema se comporta?",
+     "c": [
+      "variável de estado",
+      "simulação",
+      "hipótese",
+      "previsão"
+     ],
+     "a": 1,
+     "e": "“simulação”: executar um modelo para ver como o sistema se comporta."
+    },
+    {
+     "q": "<span class='code'>pop = 500<br>for ano in range(3):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "13.500",
+      "4.500",
+      "40.500",
+      "509"
+     ],
+     "a": 0,
+     "e": "A população é multiplicada por 3 a cada ano, 3 vezes: 500 × 3^3."
+    },
+    {
+     "q": "<span class='code'>agua = 5000<br>dia = 0<br>while agua &gt; 4900:<br>  agua = agua - 20<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "250",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "A caixa perde 20 por dia até chegar a 4900: 5 dias."
+    },
+    {
+     "q": "<span class='code'>pop = 200<br>for ano in range(4):<br>  pop = pop * 3<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "16.200",
+      "5.400",
+      "212",
+      "2.400"
+     ],
+     "a": 0,
+     "e": "A população é multiplicada por 3 a cada ano, 4 vezes: 200 × 3^4."
+    },
+    {
+     "q": "<span class='code'>pop = 200<br>for ano in range(2):<br>  pop = pop * 2<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "204",
+      "1.600",
+      "800",
+      "400"
+     ],
+     "a": 2,
+     "e": "A população é multiplicada por 2 a cada ano, 2 vezes: 200 × 2^2."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "simulação aleatória – o intervalo entre dois cálculos da simulação",
+      "simulação – executar um modelo para ver como o sistema se comporta",
+      "validação – comparar os resultados do modelo com dados reais",
+      "crescimento exponencial – quando um valor é multiplicado pelo mesmo número a cada passo"
+     ],
+     "a": 0,
+     "e": "O par correto é: simulação aleatória – uma simulação que usa números sorteados."
+    },
+    {
+     "q": "<span class='code'>pop = 500<br>for ano in range(2):<br>  pop = pop * 2<br>print(pop)</span>O que este programa mostra na tela?",
+     "c": [
+      "504",
+      "4.000",
+      "1.000",
+      "2.000"
+     ],
+     "a": 3,
+     "e": "A população é multiplicada por 2 a cada ano, 2 vezes: 500 × 2^2."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 2<br>for t in range(6):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "29",
+      "12",
+      "27",
+      "8"
+     ],
+     "a": 2,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 2 + 3 + 4 + 5 + 6 + 7."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "simulação – executar um modelo para ver como o sistema se comporta",
+      "parâmetro – um valor fixo do modelo, como a taxa de crescimento",
+      "validação – comparar os resultados do modelo com dados reais",
+      "previsão – comparar os resultados do modelo com dados reais"
+     ],
+     "a": 3,
+     "e": "O par correto é: previsão – uma estimativa do que vai acontecer, feita com o modelo."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 5<br>for t in range(3):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "18",
+      "8",
+      "15",
+      "23"
+     ],
+     "a": 0,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 5 + 6 + 7."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "passo de tempo – quando um valor é multiplicado pelo mesmo número a cada passo",
+      "parâmetro – uma simulação que usa números sorteados",
+      "crescimento exponencial – um valor que descreve o sistema num momento, como a população",
+      "previsão – uma estimativa do que vai acontecer, feita com o modelo"
+     ],
+     "a": 3,
+     "e": "“previsão”: uma estimativa do que vai acontecer, feita com o modelo."
+    },
+    {
+     "q": "<span class='code'>agua = 2000<br>dia = 0<br>while agua &gt; 1700:<br>  agua = agua - 50<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "7",
+      "40",
+      "6"
+     ],
+     "a": 3,
+     "e": "A caixa perde 50 por dia até chegar a 1700: 6 dias."
+    },
+    {
+     "q": "O que significa “crescimento exponencial”?",
+     "c": [
+      "o intervalo entre dois cálculos da simulação",
+      "quando um valor é multiplicado pelo mesmo número a cada passo",
+      "um valor fixo do modelo, como a taxa de crescimento",
+      "comparar os resultados do modelo com dados reais"
+     ],
+     "a": 1,
+     "e": "“crescimento exponencial”: quando um valor é multiplicado pelo mesmo número a cada passo."
+    },
+    {
+     "q": "<span class='code'>agua = 2000<br>dia = 0<br>while agua &gt; 1960:<br>  agua = agua - 10<br>  dia = dia + 1<br>print(dia)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "4",
+      "200",
+      "3"
+     ],
+     "a": 1,
+     "e": "A caixa perde 10 por dia até chegar a 1960: 4 dias."
+    },
+    {
+     "q": "<span class='code'>x = 0<br>v = 2<br>for t in range(5):<br>  x = x + v<br>  v = v + 1<br>print(x)</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "10",
+      "20",
+      "22"
+     ],
+     "a": 2,
+     "e": "A cada passo soma-se a velocidade e ela aumenta 1: 2 + 3 + 4 + 5 + 6."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma suposição que o modelo permite testar?",
+     "c": [
+      "parâmetro",
+      "hipótese",
+      "previsão",
+      "simulação"
+     ],
+     "a": 1,
+     "e": "“hipótese”: uma suposição que o modelo permite testar."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: quando um valor é multiplicado pelo mesmo número a cada passo?",
+     "c": [
+      "previsão",
+      "hipótese",
+      "crescimento exponencial",
+      "passo de tempo"
+     ],
+     "a": 2,
+     "e": "“crescimento exponencial”: quando um valor é multiplicado pelo mesmo número a cada passo."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "2-serie"
+}

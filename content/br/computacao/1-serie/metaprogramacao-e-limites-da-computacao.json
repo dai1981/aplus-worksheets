@@ -1,0 +1,1157 @@
+{
+ "slug": "metaprogramacao-e-limites-da-computacao",
+ "title": "Metaprogramação e limites da computação",
+ "seo_title": "Limites da computação – Computação 1ª série: atividades com gabarito",
+ "short_title": "Limites da computação",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EM13CO04, EM13CO05",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Entender a metaprogramação, em que algoritmos recebem ou produzem outros algoritmos, e reconhecer os limites da computação. (síntese das habilidades da BNCC Computação, Ensino Médio, eixo Pensamento computacional)",
+ "meta_desc": "Limites da computação em computação (1ª série, BNCC Computação): funções de ordem superior, map, filter e lambda, compiladores e interpretadores, máquina de Turing, problema da parada e problemas indecidíveis. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Programas que manipulam programas",
+ "key_sub": "Funções podem receber funções; compiladores leem programas. Mas há problemas que nenhum algoritmo resolve.",
+ "body_html": "<h2>Como pensar</h2><p>Na <b>metaprogramação</b>, programas tratam outros programas como dados: <b>compiladores</b> e <b>interpretadores</b> recebem código como entrada.</p><p>Em Python, <b>funções de ordem superior</b> recebem funções: <b>map</b> aplica uma função a cada elemento e <b>filter</b> escolhe elementos.</p><p>Existem <b>limites</b>: o <b>problema da parada</b> (saber se qualquer programa termina) não pode ser resolvido por nenhum algoritmo.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>O que mostra list(map(lambda x: x + 1, [1, 2, 3]))?</p><p class='sn-ex-s'>A função soma 1.</p><p class='sn-ex-s'>map aplica a cada elemento.</p><p class='sn-ex-a'>Resposta: [2, 3, 4]</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Confundir map com filter.</td><td>map transforma; filter seleciona.</td></tr><tr><td>Achar que tudo pode ser automatizado com computadores mais rápidos.</td><td>Alguns problemas são impossíveis para qualquer algoritmo.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "O que é a máquina de Turing?",
+   "a": "É um modelo teórico de computador, com uma fita e regras, que ajuda a estudar o que pode ser calculado."
+  },
+  {
+   "q": "Qual é a diferença entre compilador e interpretador?",
+   "a": "O compilador traduz o programa todo antes; o interpretador executa linha por linha."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Funções de ordem superior",
+   "items": [
+    {
+     "q": "<span class='code'>t = [8, 2, 14, 18, 5]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[16, 4, 28, 36, 10]",
+      "[8, 2, 14, 18]",
+      "[5]",
+      "[8, 2, 14, 18, 5]"
+     ],
+     "a": 2,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [14, 8, 11, 6, 10]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[42, 24, 33]",
+      "[14, 8, 11, 6, 10]",
+      "[17, 11, 14, 9, 13]",
+      "[42, 24, 33, 18, 30]"
+     ],
+     "a": 3,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [6, 2, 12, 10, 18]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[18, 6, 36, 30, 54]",
+      "[9, 5, 15, 13, 21]",
+      "[6, 2, 12, 10, 18]",
+      "[18, 6, 36]"
+     ],
+     "a": 0,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>def aplica(f, x):<br>  return f(f(x))<br>def dobro(n):<br>  return 2 * n<br>print(aplica(dobro, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "6",
+      "16",
+      "4"
+     ],
+     "a": 0,
+     "e": "A função aplica recebe outra função como argumento: dobro(dobro(2)) = 8."
+    },
+    {
+     "q": "<span class='code'>t = [9, 13, 11, 16, 6]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[18, 26, 22, 32, 12]",
+      "[9, 13, 11, 16, 6]",
+      "[16, 6]",
+      "[9, 13, 11]"
+     ],
+     "a": 3,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [9, 13, 7, 4, 11]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[9, 13, 7, 11]",
+      "[4]",
+      "[9, 13, 7, 4, 11]",
+      "[18, 26, 14, 8, 22]"
+     ],
+     "a": 0,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [7, 3, 17, 13, 1]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[21, 9, 51, 39, 3]",
+      "[10, 6, 20, 16, 4]",
+      "[21, 9, 51]",
+      "[7, 3, 17, 13, 1]"
+     ],
+     "a": 0,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [2, 3, 11, 9, 6]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[6, 9, 11, 3, 2]",
+      "[2, 3, 6, 9, 11]",
+      "[11, 9, 6, 3, 2]",
+      "[2, 3, 11, 9, 6]"
+     ],
+     "a": 2,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [10, 15, 13, 16, 11]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[11, 16, 13, 15, 10]",
+      "[10, 11, 13, 15, 16]",
+      "[10, 15, 13, 16, 11]",
+      "[16, 15, 13, 11, 10]"
+     ],
+     "a": 3,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [9, 16, 15, 19, 6]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[18, 32, 30, 38, 12]",
+      "[16, 6]",
+      "[9, 15, 19]",
+      "[9, 16, 15, 19, 6]"
+     ],
+     "a": 2,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [1, 2, 7, 6, 4]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[2, 4, 14, 12, 8]",
+      "[1, 2, 7, 6, 4]",
+      "[2, 6, 4]",
+      "[1, 7]"
+     ],
+     "a": 3,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>def aplica(f, x):<br>  return f(f(x))<br>def dobro(n):<br>  return 2 * n<br>print(aplica(dobro, 5))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "25",
+      "20",
+      "10"
+     ],
+     "a": 2,
+     "e": "A função aplica recebe outra função como argumento: dobro(dobro(5)) = 20."
+    },
+    {
+     "q": "<span class='code'>t = [1, 17, 2, 12, 10]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[1, 2, 10, 12, 17]",
+      "[1, 17, 2, 12, 10]",
+      "[10, 12, 2, 17, 1]",
+      "[17, 12, 10, 2, 1]"
+     ],
+     "a": 3,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>def aplica(f, x):<br>  return f(f(x))<br>def dobro(n):<br>  return 2 * n<br>print(aplica(dobro, 3))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "12",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "A função aplica recebe outra função como argumento: dobro(dobro(3)) = 12."
+    },
+    {
+     "q": "<span class='code'>t = [14, 16, 15, 9, 2]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[14, 16, 15, 9, 2]",
+      "[42, 48, 45, 27, 6]",
+      "[42, 48, 45]",
+      "[17, 19, 18, 12, 5]"
+     ],
+     "a": 1,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [4, 12, 11, 17, 7]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[4, 7, 11, 12, 17]",
+      "[4, 12, 11, 17, 7]",
+      "[17, 12, 11, 7, 4]",
+      "[7, 17, 11, 12, 4]"
+     ],
+     "a": 2,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [5, 2, 13, 3, 11]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[15, 6, 39, 9, 33]",
+      "[8, 5, 16, 6, 14]",
+      "[15, 6, 39]",
+      "[5, 2, 13, 3, 11]"
+     ],
+     "a": 0,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [15, 17, 9, 4, 1]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[1, 4, 9, 17, 15]",
+      "[17, 15, 9, 4, 1]",
+      "[15, 17, 9, 4, 1]",
+      "[1, 4, 9, 15, 17]"
+     ],
+     "a": 1,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [10, 19, 7, 15, 6]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[10, 19, 7, 15, 6]",
+      "[30, 57, 21, 45, 18]",
+      "[30, 57, 21]",
+      "[13, 22, 10, 18, 9]"
+     ],
+     "a": 1,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [4, 6, 11, 15, 8]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[4, 6, 8, 11, 15]",
+      "[15, 11, 8, 6, 4]",
+      "[8, 15, 11, 6, 4]",
+      "[4, 6, 11, 15, 8]"
+     ],
+     "a": 1,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    }
+   ]
+  },
+  {
+   "title": "Conceitos",
+   "items": [
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "problema da parada – o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "compilador – um programa que traduz outro programa para linguagem de máquina",
+      "filter – mantém só os elementos que satisfazem uma condição",
+      "máquina de Turing – programas que recebem, criam ou modificam outros programas"
+     ],
+     "a": 3,
+     "e": "O par correto é: máquina de Turing – um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "máquina de Turing – um modelo teórico simples que representa qualquer computador",
+      "compilador – uma função que recebe ou devolve outra função",
+      "problema indecidível – mantém só os elementos que satisfazem uma condição",
+      "lambda – uma função que recebe ou devolve outra função"
+     ],
+     "a": 0,
+     "e": "“máquina de Turing”: um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "problema da parada – um programa que traduz outro programa para linguagem de máquina",
+      "lambda – uma função curta e sem nome escrita numa linha",
+      "map – mantém só os elementos que satisfazem uma condição",
+      "interpretador – uma função que recebe ou devolve outra função"
+     ],
+     "a": 1,
+     "e": "“lambda”: uma função curta e sem nome escrita numa linha."
+    },
+    {
+     "q": "O que significa “problema da parada”?",
+     "c": [
+      "aplica uma função a cada elemento de uma lista",
+      "uma função curta e sem nome escrita numa linha",
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "programas que recebem, criam ou modificam outros programas"
+     ],
+     "a": 2,
+     "e": "“problema da parada”: o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve."
+    },
+    {
+     "q": "O que significa “compilador”?",
+     "c": [
+      "aplica uma função a cada elemento de uma lista",
+      "um programa que traduz outro programa para linguagem de máquina",
+      "um programa que lê e executa outro programa linha por linha",
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve"
+     ],
+     "a": 1,
+     "e": "“compilador”: um programa que traduz outro programa para linguagem de máquina."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um programa que lê e executa outro programa linha por linha?",
+     "c": [
+      "interpretador",
+      "máquina de Turing",
+      "lambda",
+      "map"
+     ],
+     "a": 0,
+     "e": "“interpretador”: um programa que lê e executa outro programa linha por linha."
+    },
+    {
+     "q": "O que significa “lambda”?",
+     "c": [
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "uma função curta e sem nome escrita numa linha",
+      "um modelo teórico simples que representa qualquer computador",
+      "mantém só os elementos que satisfazem uma condição"
+     ],
+     "a": 1,
+     "e": "“lambda”: uma função curta e sem nome escrita numa linha."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve?",
+     "c": [
+      "problema da parada",
+      "problema indecidível",
+      "função de ordem superior",
+      "metaprogramação"
+     ],
+     "a": 0,
+     "e": "“problema da parada”: o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um programa que traduz outro programa para linguagem de máquina?",
+     "c": [
+      "lambda",
+      "filter",
+      "map",
+      "compilador"
+     ],
+     "a": 3,
+     "e": "“compilador”: um programa que traduz outro programa para linguagem de máquina."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "metaprogramação – programas que recebem, criam ou modificam outros programas",
+      "máquina de Turing – um modelo teórico simples que representa qualquer computador",
+      "filter – aplica uma função a cada elemento de uma lista",
+      "map – aplica uma função a cada elemento de uma lista"
+     ],
+     "a": 2,
+     "e": "O par correto é: filter – mantém só os elementos que satisfazem uma condição."
+    },
+    {
+     "q": "O que significa “função de ordem superior”?",
+     "c": [
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "uma função que recebe ou devolve outra função",
+      "um problema que nenhum algoritmo resolve para todos os casos",
+      "uma função curta e sem nome escrita numa linha"
+     ],
+     "a": 1,
+     "e": "“função de ordem superior”: uma função que recebe ou devolve outra função."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: mantém só os elementos que satisfazem uma condição?",
+     "c": [
+      "função de ordem superior",
+      "filter",
+      "problema indecidível",
+      "map"
+     ],
+     "a": 1,
+     "e": "“filter”: mantém só os elementos que satisfazem uma condição."
+    },
+    {
+     "q": "O que significa “map”?",
+     "c": [
+      "aplica uma função a cada elemento de uma lista",
+      "programas que recebem, criam ou modificam outros programas",
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "um programa que traduz outro programa para linguagem de máquina"
+     ],
+     "a": 0,
+     "e": "“map”: aplica uma função a cada elemento de uma lista."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: uma função curta e sem nome escrita numa linha?",
+     "c": [
+      "interpretador",
+      "map",
+      "compilador",
+      "lambda"
+     ],
+     "a": 3,
+     "e": "“lambda”: uma função curta e sem nome escrita numa linha."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: aplica uma função a cada elemento de uma lista?",
+     "c": [
+      "problema da parada",
+      "função de ordem superior",
+      "interpretador",
+      "map"
+     ],
+     "a": 3,
+     "e": "“map”: aplica uma função a cada elemento de uma lista."
+    },
+    {
+     "q": "O que significa “interpretador”?",
+     "c": [
+      "um programa que traduz outro programa para linguagem de máquina",
+      "o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "um programa que lê e executa outro programa linha por linha",
+      "uma função curta e sem nome escrita numa linha"
+     ],
+     "a": 2,
+     "e": "“interpretador”: um programa que lê e executa outro programa linha por linha."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um modelo teórico simples que representa qualquer computador?",
+     "c": [
+      "máquina de Turing",
+      "metaprogramação",
+      "map",
+      "problema da parada"
+     ],
+     "a": 0,
+     "e": "“máquina de Turing”: um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "função de ordem superior – uma função que recebe ou devolve outra função",
+      "interpretador – um programa que lê e executa outro programa linha por linha",
+      "filter – mantém só os elementos que satisfazem uma condição",
+      "lambda – o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve"
+     ],
+     "a": 3,
+     "e": "O par correto é: lambda – uma função curta e sem nome escrita numa linha."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "compilador – um programa que traduz outro programa para linguagem de máquina",
+      "filter – mantém só os elementos que satisfazem uma condição",
+      "máquina de Turing – uma função que recebe ou devolve outra função",
+      "função de ordem superior – uma função que recebe ou devolve outra função"
+     ],
+     "a": 2,
+     "e": "O par correto é: máquina de Turing – um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "O que significa “problema indecidível”?",
+     "c": [
+      "um modelo teórico simples que representa qualquer computador",
+      "mantém só os elementos que satisfazem uma condição",
+      "um problema que nenhum algoritmo resolve para todos os casos",
+      "um programa que lê e executa outro programa linha por linha"
+     ],
+     "a": 2,
+     "e": "“problema indecidível”: um problema que nenhum algoritmo resolve para todos os casos."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual afirmação sobre os limites da computação é verdadeira?",
+     "c": [
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Uma função pode receber outra função como parâmetro.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "filter muda o valor de cada elemento."
+     ],
+     "a": 1,
+     "e": "Uma função pode receber outra função como parâmetro."
+    },
+    {
+     "q": "Qual afirmação sobre a metaprogramação é falsa?",
+     "c": [
+      "O problema da parada não tem solução geral por algoritmo.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Existem problemas que nenhum computador consegue resolver.",
+      "Um compilador é um programa que recebe outro programa como entrada."
+     ],
+     "a": 1,
+     "e": "A frase “A máquina de Turing é um computador moderno de alto desempenho” é falsa. É um modelo teórico simples."
+    },
+    {
+     "q": "Qual frase sobre os limites da computação está correta?",
+     "c": [
+      "filter muda o valor de cada elemento.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "Com computadores rápidos, qualquer problema pode ser resolvido.",
+      "Um compilador é um programa que recebe outro programa como entrada."
+     ],
+     "a": 3,
+     "e": "Um compilador é um programa que recebe outro programa como entrada."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é verdadeira?",
+     "c": [
+      "filter muda o valor de cada elemento.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "map aplica uma função a todos os elementos de uma lista."
+     ],
+     "a": 3,
+     "e": "map aplica uma função a todos os elementos de uma lista."
+    },
+    {
+     "q": "Qual frase sobre os limites da computação está correta?",
+     "c": [
+      "Um programa nunca pode receber outro programa como entrada.",
+      "filter muda o valor de cada elemento.",
+      "Existem problemas que nenhum computador consegue resolver.",
+      "A máquina de Turing é um computador moderno de alto desempenho."
+     ],
+     "a": 2,
+     "e": "Existem problemas que nenhum computador consegue resolver."
+    },
+    {
+     "q": "Qual frase sobre a metaprogramação está errada?",
+     "c": [
+      "Com computadores rápidos, qualquer problema pode ser resolvido.",
+      "Existem problemas que nenhum computador consegue resolver.",
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "map aplica uma função a todos os elementos de uma lista."
+     ],
+     "a": 0,
+     "e": "A frase “Com computadores rápidos, qualquer problema pode ser resolvido” é falsa. Alguns problemas são indecidíveis, por mais rápido que seja o computador."
+    },
+    {
+     "q": "Qual frase sobre os limites da computação está correta?",
+     "c": [
+      "Um programa nunca pode receber outro programa como entrada.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "filter muda o valor de cada elemento.",
+      "map aplica uma função a todos os elementos de uma lista."
+     ],
+     "a": 3,
+     "e": "map aplica uma função a todos os elementos de uma lista."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é falsa?",
+     "c": [
+      "O problema da parada não tem solução geral por algoritmo.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "map aplica uma função a todos os elementos de uma lista."
+     ],
+     "a": 1,
+     "e": "A frase “A máquina de Turing é um computador moderno de alto desempenho” é falsa. É um modelo teórico simples."
+    },
+    {
+     "q": "Qual afirmação sobre a metaprogramação é falsa?",
+     "c": [
+      "filter muda o valor de cada elemento.",
+      "Uma função pode receber outra função como parâmetro.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Existem problemas que nenhum computador consegue resolver."
+     ],
+     "a": 0,
+     "e": "A frase “filter muda o valor de cada elemento” é falsa. filter só escolhe quais elementos ficam."
+    },
+    {
+     "q": "Qual afirmação sobre a metaprogramação é verdadeira?",
+     "c": [
+      "map aplica uma função a todos os elementos de uma lista.",
+      "filter muda o valor de cada elemento.",
+      "Com computadores rápidos, qualquer problema pode ser resolvido.",
+      "Um programa nunca pode receber outro programa como entrada."
+     ],
+     "a": 0,
+     "e": "map aplica uma função a todos os elementos de uma lista."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é verdadeira?",
+     "c": [
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "filter muda o valor de cada elemento.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Um programa nunca pode receber outro programa como entrada."
+     ],
+     "a": 2,
+     "e": "O problema da parada não tem solução geral por algoritmo."
+    },
+    {
+     "q": "Qual afirmação sobre a metaprogramação é falsa?",
+     "c": [
+      "Com computadores rápidos, qualquer problema pode ser resolvido.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "Uma função pode receber outra função como parâmetro."
+     ],
+     "a": 0,
+     "e": "A frase “Com computadores rápidos, qualquer problema pode ser resolvido” é falsa. Alguns problemas são indecidíveis, por mais rápido que seja o computador."
+    },
+    {
+     "q": "Qual frase sobre a metaprogramação está errada?",
+     "c": [
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "map aplica uma função a todos os elementos de uma lista.",
+      "Uma função pode receber outra função como parâmetro."
+     ],
+     "a": 1,
+     "e": "A frase “Um programa nunca pode receber outro programa como entrada” é falsa. Compiladores e interpretadores fazem isso."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é verdadeira?",
+     "c": [
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "Com computadores rápidos, qualquer problema pode ser resolvido.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Um programa nunca pode receber outro programa como entrada."
+     ],
+     "a": 0,
+     "e": "Um compilador é um programa que recebe outro programa como entrada."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é verdadeira?",
+     "c": [
+      "Um programa nunca pode receber outro programa como entrada.",
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Existem problemas que nenhum computador consegue resolver.",
+      "filter muda o valor de cada elemento."
+     ],
+     "a": 2,
+     "e": "Existem problemas que nenhum computador consegue resolver."
+    },
+    {
+     "q": "Qual frase sobre os limites da computação está correta?",
+     "c": [
+      "filter muda o valor de cada elemento.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "A máquina de Turing é um computador moderno de alto desempenho."
+     ],
+     "a": 2,
+     "e": "O problema da parada não tem solução geral por algoritmo."
+    },
+    {
+     "q": "Qual afirmação sobre os limites da computação é falsa?",
+     "c": [
+      "Existem problemas que nenhum computador consegue resolver.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "Um programa nunca pode receber outro programa como entrada."
+     ],
+     "a": 3,
+     "e": "A frase “Um programa nunca pode receber outro programa como entrada” é falsa. Compiladores e interpretadores fazem isso."
+    },
+    {
+     "q": "Qual afirmação sobre a metaprogramação é verdadeira?",
+     "c": [
+      "filter muda o valor de cada elemento.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "Com computadores rápidos, qualquer problema pode ser resolvido."
+     ],
+     "a": 1,
+     "e": "O problema da parada não tem solução geral por algoritmo."
+    },
+    {
+     "q": "Qual frase sobre a metaprogramação está correta?",
+     "c": [
+      "A máquina de Turing é um computador moderno de alto desempenho.",
+      "Um programa nunca pode receber outro programa como entrada.",
+      "map aplica uma função a todos os elementos de uma lista.",
+      "filter muda o valor de cada elemento."
+     ],
+     "a": 2,
+     "e": "map aplica uma função a todos os elementos de uma lista."
+    },
+    {
+     "q": "Qual frase sobre os limites da computação está errada?",
+     "c": [
+      "Um compilador é um programa que recebe outro programa como entrada.",
+      "O problema da parada não tem solução geral por algoritmo.",
+      "Uma função pode receber outra função como parâmetro.",
+      "A máquina de Turing é um computador moderno de alto desempenho."
+     ],
+     "a": 3,
+     "e": "A frase “A máquina de Turing é um computador moderno de alto desempenho” é falsa. É um modelo teórico simples."
+    }
+   ]
+  },
+  {
+   "title": "Funções e programas",
+   "items": [
+    {
+     "q": "<span class='code'>t = [18, 15, 6, 5, 12]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[54, 45, 18]",
+      "[21, 18, 9, 8, 15]",
+      "[18, 15, 6, 5, 12]",
+      "[54, 45, 18, 15, 36]"
+     ],
+     "a": 3,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(4))</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "6",
+      "10",
+      "5"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 7) + area(7, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "35",
+      "49",
+      "24",
+      "44"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 35 + 14 = 49."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>t = [18, 5, 11, 9, 6]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[18, 6]",
+      "[5, 11, 9]",
+      "[36, 10, 22, 18, 12]",
+      "[18, 5, 11, 9, 6]"
+     ],
+     "a": 1,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(4, 8) + area(8, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "48",
+      "42",
+      "24",
+      "32"
+     ],
+     "a": 0,
+     "e": "A mesma função serve para retângulos diferentes: 32 + 16 = 48."
+    },
+    {
+     "q": "<span class='code'>t = [11, 5, 4, 7, 1]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[33, 15, 12, 21, 3]",
+      "[11, 5, 4, 7, 1]",
+      "[33, 15, 12]",
+      "[14, 8, 7, 10, 4]"
+     ],
+     "a": 0,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [2, 6, 12, 15, 1]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[15, 1]",
+      "[2, 6, 12, 15, 1]",
+      "[2, 6, 12]",
+      "[4, 12, 24, 30, 2]"
+     ],
+     "a": 0,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 5<br>print(g(11) + g(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "11",
+      "12",
+      "10",
+      "16"
+     ],
+     "a": 3,
+     "e": "g(11) = 5 e g(6) = 11."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(6, 4) + area(4, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "32",
+      "24",
+      "30"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 24 + 8 = 32."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "7",
+      "21",
+      "36"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>t = [7, 13, 12, 19, 14]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[10, 16, 15, 22, 17]",
+      "[21, 39, 36]",
+      "[21, 39, 36, 57, 42]",
+      "[7, 13, 12, 19, 14]"
+     ],
+     "a": 2,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [2, 16, 3, 5, 4]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[5, 19, 6, 8, 7]",
+      "[6, 48, 9, 15, 12]",
+      "[6, 48, 9]",
+      "[2, 16, 3, 5, 4]"
+     ],
+     "a": 1,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 4<br>print(g(10) + g(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "8",
+      "11",
+      "14"
+     ],
+     "a": 3,
+     "e": "g(10) = 4 e g(6) = 10."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "10",
+      "25",
+      "6"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "21",
+      "49",
+      "28",
+      "8"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>t = [8, 13, 19, 7, 11]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[11, 16, 22, 10, 14]",
+      "[8, 13, 19, 7, 11]",
+      "[24, 39, 57, 21, 33]",
+      "[24, 39, 57]"
+     ],
+     "a": 2,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [15, 9, 19, 6, 2]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[30, 18, 38, 12, 4]",
+      "[15, 9, 19, 6, 2]",
+      "[6, 2]",
+      "[15, 9, 19]"
+     ],
+     "a": 3,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [17, 14, 2, 11, 9]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[51, 42, 6, 33, 27]",
+      "[51, 42, 6]",
+      "[17, 14, 2, 11, 9]",
+      "[20, 17, 5, 14, 12]"
+     ],
+     "a": 0,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [1, 5, 13, 8, 17]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[2, 10, 26, 16, 34]",
+      "[1, 5, 13, 8, 17]",
+      "[8]",
+      "[1, 5, 13, 17]"
+     ],
+     "a": 3,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "O que significa “máquina de Turing”?",
+     "c": [
+      "um programa que traduz outro programa para linguagem de máquina",
+      "um modelo teórico simples que representa qualquer computador",
+      "uma função curta e sem nome escrita numa linha",
+      "programas que recebem, criam ou modificam outros programas"
+     ],
+     "a": 1,
+     "e": "“máquina de Turing”: um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "função de ordem superior – programas que recebem, criam ou modificam outros programas",
+      "filter – mantém só os elementos que satisfazem uma condição",
+      "interpretador – um programa que lê e executa outro programa linha por linha",
+      "compilador – um programa que traduz outro programa para linguagem de máquina"
+     ],
+     "a": 0,
+     "e": "O par correto é: função de ordem superior – uma função que recebe ou devolve outra função."
+    },
+    {
+     "q": "<span class='code'>t = [8, 2, 12, 5, 9]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[5, 9]",
+      "[8, 2, 12]",
+      "[16, 4, 24, 10, 18]",
+      "[8, 2, 12, 5, 9]"
+     ],
+     "a": 0,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [10, 7, 13, 16, 8]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[7, 8, 10, 13, 16]",
+      "[10, 7, 13, 16, 8]",
+      "[8, 16, 13, 7, 10]",
+      "[16, 13, 10, 8, 7]"
+     ],
+     "a": 3,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "problema da parada – uma função que recebe ou devolve outra função",
+      "metaprogramação – programas que recebem, criam ou modificam outros programas",
+      "função de ordem superior – uma função que recebe ou devolve outra função",
+      "filter – mantém só os elementos que satisfazem uma condição"
+     ],
+     "a": 0,
+     "e": "O par correto é: problema da parada – o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve."
+    },
+    {
+     "q": "<span class='code'>t = [9, 12, 11, 13, 2]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[9, 12, 11, 13, 2]",
+      "[12, 2]",
+      "[9, 11, 13]",
+      "[18, 24, 22, 26, 4]"
+     ],
+     "a": 2,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [6, 19, 5, 1, 14]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[14, 1, 5, 19, 6]",
+      "[19, 14, 6, 5, 1]",
+      "[1, 5, 6, 14, 19]",
+      "[6, 19, 5, 1, 14]"
+     ],
+     "a": 1,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [10, 9, 18, 11, 5]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[10, 9, 18, 11, 5]",
+      "[10, 18]",
+      "[9, 11, 5]",
+      "[20, 18, 36, 22, 10]"
+     ],
+     "a": 2,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [16, 4, 5, 18, 11]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[48, 12, 15]",
+      "[16, 4, 5, 18, 11]",
+      "[19, 7, 8, 21, 14]",
+      "[48, 12, 15, 54, 33]"
+     ],
+     "a": 3,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "map – programas que recebem, criam ou modificam outros programas",
+      "interpretador – o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve",
+      "compilador – programas que recebem, criam ou modificam outros programas",
+      "problema indecidível – um problema que nenhum algoritmo resolve para todos os casos"
+     ],
+     "a": 3,
+     "e": "“problema indecidível”: um problema que nenhum algoritmo resolve para todos os casos."
+    },
+    {
+     "q": "<span class='code'>t = [15, 1, 3, 18, 9]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[18, 15, 9, 3, 1]",
+      "[15, 1, 3, 18, 9]",
+      "[1, 3, 9, 15, 18]",
+      "[9, 18, 3, 1, 15]"
+     ],
+     "a": 0,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [17, 11, 10, 9, 8]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[17, 11, 9]",
+      "[17, 11, 10, 9, 8]",
+      "[10, 8]",
+      "[34, 22, 20, 18, 16]"
+     ],
+     "a": 0,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "<span class='code'>t = [16, 5, 13, 19, 4]<br>print(list(filter(lambda x: x % 2 == 1, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[32, 10, 26, 38, 8]",
+      "[5, 13, 19]",
+      "[16, 4]",
+      "[16, 5, 13, 19, 4]"
+     ],
+     "a": 1,
+     "e": "filter mantém os elementos para os quais a função devolve True (aqui, os ímpares)."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "map – aplica uma função a cada elemento de uma lista",
+      "máquina de Turing – mantém só os elementos que satisfazem uma condição",
+      "lambda – uma função curta e sem nome escrita numa linha",
+      "problema da parada – o problema de decidir se qualquer programa termina, que nenhum algoritmo resolve"
+     ],
+     "a": 1,
+     "e": "O par correto é: máquina de Turing – um modelo teórico simples que representa qualquer computador."
+    },
+    {
+     "q": "O que significa “filter”?",
+     "c": [
+      "aplica uma função a cada elemento de uma lista",
+      "uma função curta e sem nome escrita numa linha",
+      "um programa que traduz outro programa para linguagem de máquina",
+      "mantém só os elementos que satisfazem uma condição"
+     ],
+     "a": 3,
+     "e": "“filter”: mantém só os elementos que satisfazem uma condição."
+    },
+    {
+     "q": "<span class='code'>t = [8, 4, 6, 11, 19]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[19, 11, 6, 4, 8]",
+      "[19, 11, 8, 6, 4]",
+      "[4, 6, 8, 11, 19]",
+      "[8, 4, 6, 11, 19]"
+     ],
+     "a": 1,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "<span class='code'>t = [8, 1, 17, 11, 14]<br>print(list(map(lambda x: x * 3, t)))</span>O que este programa mostra na tela?",
+     "c": [
+      "[11, 4, 20, 14, 17]",
+      "[24, 3, 51]",
+      "[24, 3, 51, 33, 42]",
+      "[8, 1, 17, 11, 14]"
+     ],
+     "a": 2,
+     "e": "map aplica a função a cada elemento da lista."
+    },
+    {
+     "q": "<span class='code'>t = [2, 3, 7, 5, 1]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[1, 5, 7, 3, 2]",
+      "[1, 2, 3, 5, 7]",
+      "[7, 5, 3, 2, 1]",
+      "[2, 3, 7, 5, 1]"
+     ],
+     "a": 2,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "compilador – um programa que traduz outro programa para linguagem de máquina",
+      "filter – mantém só os elementos que satisfazem uma condição",
+      "interpretador – um programa que lê e executa outro programa linha por linha",
+      "problema indecidível – mantém só os elementos que satisfazem uma condição"
+     ],
+     "a": 3,
+     "e": "O par correto é: problema indecidível – um problema que nenhum algoritmo resolve para todos os casos."
+    },
+    {
+     "q": "<span class='code'>t = [3, 15, 6, 2, 13]<br>print(sorted(t, key=lambda x: -x))</span>O que este programa mostra na tela?",
+     "c": [
+      "[2, 3, 6, 13, 15]",
+      "[13, 2, 6, 15, 3]",
+      "[15, 13, 6, 3, 2]",
+      "[3, 15, 6, 2, 13]"
+     ],
+     "a": 2,
+     "e": "A função key decide a ordem: com −x a lista fica em ordem decrescente."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "1-serie"
+}

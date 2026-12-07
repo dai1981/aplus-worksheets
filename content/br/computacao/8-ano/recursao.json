@@ -1,0 +1,1157 @@
+{
+ "slug": "recursao",
+ "title": "Recursão",
+ "seo_title": "Recursão – Computação 8º ano: atividades com gabarito",
+ "short_title": "Recursão",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EF08CO01",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Construir soluções de problemas usando a técnica de recursão e automatizá-las numa linguagem de programação. (síntese das habilidades da BNCC Computação, 8º ano do Ensino Fundamental, eixo Pensamento computacional)",
+ "meta_desc": "Recursão em computação (8º ano, BNCC Computação): funções recursivas, caso base e passo recursivo, fatorial, potência, soma de algarismos, sequência de Fibonacci e pilha de chamadas. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Caso base + passo recursivo",
+ "key_sub": "A função chama a si mesma com um problema menor, até chegar a um caso simples que ela resolve direto.",
+ "body_html": "<h2>Como pensar</h2><p>Uma função <b>recursiva</b> chama a si mesma. Para funcionar, ela precisa de um <b>caso base</b>, que resolve o caso mais simples sem nova chamada.</p><p>No <b>passo recursivo</b>, a função chama a si mesma com um problema <b>menor</b>, chegando cada vez mais perto do caso base.</p><p>Exemplo: o fatorial n! = n × (n − 1)!, com 0! = 1. Sem caso base, as chamadas não param e acontece um <b>estouro de pilha</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>Quanto vale f(4) se f(n) = n × f(n − 1) e f(0) = 1?</p><p class='sn-ex-s'>f(4) = 4 × f(3).</p><p class='sn-ex-s'>f(3) = 3 × f(2) = 3 × 2 × f(1).</p><p class='sn-ex-s'>f(1) = 1 × f(0) = 1.</p><p class='sn-ex-a'>Resposta: 24</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Esquecer o caso base.</td><td>As chamadas nunca param.</td></tr><tr><td>Chamar a função com um problema que não diminui.</td><td>A cada chamada o problema deve ficar menor.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Onde a recursão aparece?",
+   "a": "Em pastas dentro de pastas, em fractais, em buscas em árvores e em muitos algoritmos de ordenação."
+  },
+  {
+   "q": "Recursão é melhor que laço?",
+   "a": "Depende: para estruturas como árvores ela é natural; para contagens simples, um laço costuma ser mais simples e econômico."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Funções recursivas",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1638))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "8",
+      "61",
+      "18"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 1638."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "8",
+      "9",
+      "6"
+     ],
+     "a": 1,
+     "e": "p calcula a potência: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6013))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "3",
+      "10",
+      "4"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 6013."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "6",
+      "24",
+      "25",
+      "64"
+     ],
+     "a": 2,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(6) faz 25 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2260))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "22",
+      "11",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 2260."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "10",
+      "120",
+      "6"
+     ],
+     "a": 0,
+     "e": "f calcula o fatorial: 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9529))</span>O que este programa mostra na tela?",
+     "c": [
+      "59",
+      "4",
+      "25",
+      "9"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 9529."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6449))</span>O que este programa mostra na tela?",
+     "c": [
+      "46",
+      "9",
+      "4",
+      "23"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 6449."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 4))</span>O que este programa mostra na tela?",
+     "c": [
+      "64",
+      "81",
+      "27",
+      "12"
+     ],
+     "a": 1,
+     "e": "p calcula a potência: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6042))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "12",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 6042."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "9",
+      "2",
+      "6"
+     ],
+     "a": 3,
+     "e": "f calcula o fatorial: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "14",
+      "5",
+      "15",
+      "32"
+     ],
+     "a": 2,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(5) faz 15 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "9",
+      "4",
+      "8",
+      "16"
+     ],
+     "a": 0,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(4) faz 9 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "720",
+      "15",
+      "24",
+      "120"
+     ],
+     "a": 3,
+     "e": "f calcula o fatorial: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>O que este programa mostra na tela?",
+     "c": [
+      "32",
+      "10",
+      "16",
+      "25"
+     ],
+     "a": 0,
+     "e": "p calcula a potência: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7909))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "97",
+      "9",
+      "25"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 7909."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "5",
+      "4",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(3) faz 5 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "21",
+      "720",
+      "5.040",
+      "120"
+     ],
+     "a": 1,
+     "e": "f calcula o fatorial: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6866))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "86",
+      "26",
+      "4"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 6866."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 5))</span>O que este programa mostra na tela?",
+     "c": [
+      "125",
+      "243",
+      "81",
+      "15"
+     ],
+     "a": 1,
+     "e": "p calcula a potência: 3^5 = 243."
+    }
+   ]
+  },
+  {
+   "title": "Conceitos",
+   "items": [
+    {
+     "q": "O que significa “pilha de chamadas”?",
+     "c": [
+      "a situação em que a função recursiva para de chamar a si mesma",
+      "a lista das chamadas de função que ainda não terminaram",
+      "o erro de chamadas recursivas demais, sem chegar ao caso base",
+      "a sequência em que cada termo é a soma dos dois anteriores"
+     ],
+     "a": 1,
+     "e": "“pilha de chamadas”: a lista das chamadas de função que ainda não terminaram."
+    },
+    {
+     "q": "O que significa “caso base”?",
+     "c": [
+      "quando uma parte de algo tem a mesma forma do todo",
+      "a situação em que a função recursiva para de chamar a si mesma",
+      "resolver partes menores do problema e juntar os resultados",
+      "o erro de chamadas recursivas demais, sem chegar ao caso base"
+     ],
+     "a": 1,
+     "e": "“caso base”: a situação em que a função recursiva para de chamar a si mesma."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a situação em que a função recursiva para de chamar a si mesma?",
+     "c": [
+      "caso base",
+      "pilha de chamadas",
+      "iteração",
+      "fatorial"
+     ],
+     "a": 0,
+     "e": "“caso base”: a situação em que a função recursiva para de chamar a si mesma."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a parte em que a função chama a si mesma com um problema menor?",
+     "c": [
+      "autossimilaridade",
+      "fatorial",
+      "passo recursivo",
+      "dividir para conquistar"
+     ],
+     "a": 2,
+     "e": "“passo recursivo”: a parte em que a função chama a si mesma com um problema menor."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "recursão – quando uma função chama a si mesma",
+      "passo recursivo – repetir passos com um laço, sem recursão",
+      "autossimilaridade – quando uma parte de algo tem a mesma forma do todo",
+      "fatorial – o produto 1 × 2 × 3 × … × n"
+     ],
+     "a": 1,
+     "e": "O par correto é: passo recursivo – a parte em que a função chama a si mesma com um problema menor."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "dividir para conquistar – resolver partes menores do problema e juntar os resultados",
+      "recursão – quando uma função chama a si mesma",
+      "fatorial – a parte em que a função chama a si mesma com um problema menor",
+      "autossimilaridade – quando uma parte de algo tem a mesma forma do todo"
+     ],
+     "a": 2,
+     "e": "O par correto é: fatorial – o produto 1 × 2 × 3 × … × n."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: quando uma função chama a si mesma?",
+     "c": [
+      "passo recursivo",
+      "iteração",
+      "caso base",
+      "recursão"
+     ],
+     "a": 3,
+     "e": "“recursão”: quando uma função chama a si mesma."
+    },
+    {
+     "q": "O que significa “sequência de Fibonacci”?",
+     "c": [
+      "quando uma função chama a si mesma",
+      "resolver partes menores do problema e juntar os resultados",
+      "a sequência em que cada termo é a soma dos dois anteriores",
+      "quando uma parte de algo tem a mesma forma do todo"
+     ],
+     "a": 2,
+     "e": "“sequência de Fibonacci”: a sequência em que cada termo é a soma dos dois anteriores."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "fatorial – quando uma função chama a si mesma",
+      "autossimilaridade – a sequência em que cada termo é a soma dos dois anteriores",
+      "iteração – repetir passos com um laço, sem recursão",
+      "estouro de pilha – a lista das chamadas de função que ainda não terminaram"
+     ],
+     "a": 2,
+     "e": "“iteração”: repetir passos com um laço, sem recursão."
+    },
+    {
+     "q": "O que significa “dividir para conquistar”?",
+     "c": [
+      "quando uma função chama a si mesma",
+      "a sequência em que cada termo é a soma dos dois anteriores",
+      "a situação em que a função recursiva para de chamar a si mesma",
+      "resolver partes menores do problema e juntar os resultados"
+     ],
+     "a": 3,
+     "e": "“dividir para conquistar”: resolver partes menores do problema e juntar os resultados."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "estouro de pilha – o produto 1 × 2 × 3 × … × n",
+      "iteração – repetir passos com um laço, sem recursão",
+      "recursão – quando uma função chama a si mesma",
+      "pilha de chamadas – a lista das chamadas de função que ainda não terminaram"
+     ],
+     "a": 0,
+     "e": "O par correto é: estouro de pilha – o erro de chamadas recursivas demais, sem chegar ao caso base."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a sequência em que cada termo é a soma dos dois anteriores?",
+     "c": [
+      "autossimilaridade",
+      "estouro de pilha",
+      "sequência de Fibonacci",
+      "fatorial"
+     ],
+     "a": 2,
+     "e": "“sequência de Fibonacci”: a sequência em que cada termo é a soma dos dois anteriores."
+    },
+    {
+     "q": "O que significa “fatorial”?",
+     "c": [
+      "a situação em que a função recursiva para de chamar a si mesma",
+      "quando uma função chama a si mesma",
+      "o erro de chamadas recursivas demais, sem chegar ao caso base",
+      "o produto 1 × 2 × 3 × … × n"
+     ],
+     "a": 3,
+     "e": "“fatorial”: o produto 1 × 2 × 3 × … × n."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: repetir passos com um laço, sem recursão?",
+     "c": [
+      "iteração",
+      "estouro de pilha",
+      "fatorial",
+      "caso base"
+     ],
+     "a": 0,
+     "e": "“iteração”: repetir passos com um laço, sem recursão."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "iteração – quando uma função chama a si mesma",
+      "caso base – a situação em que a função recursiva para de chamar a si mesma",
+      "fatorial – quando uma função chama a si mesma",
+      "estouro de pilha – resolver partes menores do problema e juntar os resultados"
+     ],
+     "a": 1,
+     "e": "“caso base”: a situação em que a função recursiva para de chamar a si mesma."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "sequência de Fibonacci – a lista das chamadas de função que ainda não terminaram",
+      "fatorial – o produto 1 × 2 × 3 × … × n",
+      "pilha de chamadas – a lista das chamadas de função que ainda não terminaram",
+      "passo recursivo – a parte em que a função chama a si mesma com um problema menor"
+     ],
+     "a": 0,
+     "e": "O par correto é: sequência de Fibonacci – a sequência em que cada termo é a soma dos dois anteriores."
+    },
+    {
+     "q": "O que significa “estouro de pilha”?",
+     "c": [
+      "a sequência em que cada termo é a soma dos dois anteriores",
+      "resolver partes menores do problema e juntar os resultados",
+      "quando uma parte de algo tem a mesma forma do todo",
+      "o erro de chamadas recursivas demais, sem chegar ao caso base"
+     ],
+     "a": 3,
+     "e": "“estouro de pilha”: o erro de chamadas recursivas demais, sem chegar ao caso base."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o produto 1 × 2 × 3 × … × n?",
+     "c": [
+      "sequência de Fibonacci",
+      "fatorial",
+      "estouro de pilha",
+      "dividir para conquistar"
+     ],
+     "a": 1,
+     "e": "“fatorial”: o produto 1 × 2 × 3 × … × n."
+    },
+    {
+     "q": "O que significa “passo recursivo”?",
+     "c": [
+      "a parte em que a função chama a si mesma com um problema menor",
+      "resolver partes menores do problema e juntar os resultados",
+      "a sequência em que cada termo é a soma dos dois anteriores",
+      "repetir passos com um laço, sem recursão"
+     ],
+     "a": 0,
+     "e": "“passo recursivo”: a parte em que a função chama a si mesma com um problema menor."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "fatorial – o produto 1 × 2 × 3 × … × n",
+      "caso base – a situação em que a função recursiva para de chamar a si mesma",
+      "passo recursivo – a parte em que a função chama a si mesma com um problema menor",
+      "autossimilaridade – quando uma função chama a si mesma"
+     ],
+     "a": 3,
+     "e": "O par correto é: autossimilaridade – quando uma parte de algo tem a mesma forma do todo."
+    }
+   ]
+  },
+  {
+   "title": "Recursão e laços",
+   "items": [
+    {
+     "q": "<span class='code'>n = 46<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "9",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Divide-se 46 por 5 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 6))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "32",
+      "64",
+      "36"
+     ],
+     "a": 2,
+     "e": "p calcula a potência: 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "21",
+      "14",
+      "15",
+      "22"
+     ],
+     "a": 2,
+     "e": "range(1, 6) vai de 1 a 5 (o último valor não entra): s = 15."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 6))</span>O que este programa mostra na tela?",
+     "c": [
+      "243",
+      "216",
+      "18",
+      "729"
+     ],
+     "a": 3,
+     "e": "p calcula a potência: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>n = 42<br>c = 0<br>while n &gt; 0:<br>  n = n // 2<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "21",
+      "6",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "Divide-se 42 por 2 até chegar a 0, contando os passos."
+    },
+    {
+     "q": "<span class='code'>t = [18, 23, 17, 22, 1, 11]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "1",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Contam-se os elementos maiores que 10."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2684))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "20",
+      "62",
+      "21"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 2684."
+    },
+    {
+     "q": "<span class='code'>t = [26, 15, 10, 20, 14, 23]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "1",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Contam-se os elementos maiores que 10."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9271))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "1",
+      "29",
+      "19"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 9271."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 7):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "18",
+      "28",
+      "20",
+      "27"
+     ],
+     "a": 2,
+     "e": "range(2, 7) vai de 2 a 6 (o último valor não entra): s = 20."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "5.040",
+      "720",
+      "40.320"
+     ],
+     "a": 1,
+     "e": "f calcula o fatorial: 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8530))</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "58",
+      "4",
+      "17"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 8530."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(0, 9):<br>  s = s + i<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "45",
+      "36",
+      "37",
+      "46"
+     ],
+     "a": 1,
+     "e": "range(0, 9) vai de 0 a 8 (o último valor não entra): s = 36."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6248))</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "8",
+      "26",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 6248."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(3):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "16",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Laços aninhados: 5 × 3 = 15."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "9",
+      "21",
+      "20"
+     ],
+     "a": 3,
+     "e": "Laços aninhados: 5 × 4 = 20."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(552))</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "55",
+      "12",
+      "2"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 552."
+    },
+    {
+     "q": "<span class='code'>t = [5, 24, 26, 16, 22, 28]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Contam-se os elementos maiores que 18."
+    },
+    {
+     "q": "<span class='code'>t = [1, 17, 27, 28, 3, 19]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Contam-se os elementos maiores que 18."
+    },
+    {
+     "q": "<span class='code'>n = 81<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>O que este programa mostra na tela?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "16"
+     ],
+     "a": 1,
+     "e": "Divide-se 81 por 5 até chegar a 0, contando os passos."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual frase sobre a recursão está errada?",
+     "c": [
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "Toda função recursiva precisa de um caso base.",
+      "A recursão é sempre mais rápida que um laço.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços."
+     ],
+     "a": 2,
+     "e": "A frase “A recursão é sempre mais rápida que um laço” é falsa. Muitas vezes gasta mais memória e tempo."
+    },
+    {
+     "q": "Qual afirmação sobre a recursão é falsa?",
+     "c": [
+      "O fatorial de 0 é 0.",
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "Sem caso base, a recursão não termina."
+     ],
+     "a": 0,
+     "e": "A frase “O fatorial de 0 é 0” é falsa. Por definição, 0! = 1."
+    },
+    {
+     "q": "Qual frase sobre a recursão está errada?",
+     "c": [
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "Toda função recursiva precisa de um caso base.",
+      "O fatorial de 4 é 24.",
+      "O caso base é a chamada mais demorada."
+     ],
+     "a": 3,
+     "e": "A frase “O caso base é a chamada mais demorada” é falsa. É o caso simples em que a recursão para."
+    },
+    {
+     "q": "Qual frase sobre as funções recursivas está errada?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "O fatorial de 4 é 24.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "Sem caso base, a recursão não termina."
+     ],
+     "a": 0,
+     "e": "A frase “O caso base é a chamada mais demorada” é falsa. É o caso simples em que a recursão para."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é verdadeira?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "O fatorial de 4 é 24.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "A recursão é sempre mais rápida que um laço."
+     ],
+     "a": 1,
+     "e": "O fatorial de 4 é 24."
+    },
+    {
+     "q": "Qual afirmação sobre a recursão é falsa?",
+     "c": [
+      "Toda função recursiva precisa de um caso base.",
+      "O caso base é a chamada mais demorada.",
+      "Sem caso base, a recursão não termina.",
+      "O fatorial de 4 é 24."
+     ],
+     "a": 1,
+     "e": "A frase “O caso base é a chamada mais demorada” é falsa. É o caso simples em que a recursão para."
+    },
+    {
+     "q": "Qual frase sobre a recursão está errada?",
+     "c": [
+      "O fatorial de 4 é 24.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "A cada chamada recursiva o problema deve ficar menor."
+     ],
+     "a": 2,
+     "e": "A frase “Uma função recursiva nunca chama a si mesma” é falsa. Recursão é justamente a função chamar a si mesma."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é verdadeira?",
+     "c": [
+      "Sem caso base, a recursão não termina.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "A recursão é sempre mais rápida que um laço.",
+      "O fatorial de 0 é 0."
+     ],
+     "a": 0,
+     "e": "Sem caso base, a recursão não termina."
+    },
+    {
+     "q": "Qual frase sobre as funções recursivas está correta?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "O fatorial de 0 é 0.",
+      "A recursão é sempre mais rápida que um laço.",
+      "A cada chamada recursiva o problema deve ficar menor."
+     ],
+     "a": 3,
+     "e": "A cada chamada recursiva o problema deve ficar menor."
+    },
+    {
+     "q": "Qual frase sobre as funções recursivas está errada?",
+     "c": [
+      "A recursão é sempre mais rápida que um laço.",
+      "Sem caso base, a recursão não termina.",
+      "O fatorial de 4 é 24.",
+      "A cada chamada recursiva o problema deve ficar menor."
+     ],
+     "a": 0,
+     "e": "A frase “A recursão é sempre mais rápida que um laço” é falsa. Muitas vezes gasta mais memória e tempo."
+    },
+    {
+     "q": "Qual frase sobre a recursão está correta?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "A recursão é sempre mais rápida que um laço."
+     ],
+     "a": 1,
+     "e": "A cada chamada recursiva o problema deve ficar menor."
+    },
+    {
+     "q": "Qual afirmação sobre a recursão é verdadeira?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "A recursão é sempre mais rápida que um laço.",
+      "Sem caso base, a recursão não termina.",
+      "Uma função recursiva nunca chama a si mesma."
+     ],
+     "a": 2,
+     "e": "Sem caso base, a recursão não termina."
+    },
+    {
+     "q": "Qual afirmação sobre a recursão é verdadeira?",
+     "c": [
+      "O fatorial de 0 é 0.",
+      "O caso base é a chamada mais demorada.",
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "A recursão é sempre mais rápida que um laço."
+     ],
+     "a": 2,
+     "e": "A cada chamada recursiva o problema deve ficar menor."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é falsa?",
+     "c": [
+      "Sem caso base, a recursão não termina.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "Toda função recursiva precisa de um caso base."
+     ],
+     "a": 2,
+     "e": "A frase “Uma função recursiva nunca chama a si mesma” é falsa. Recursão é justamente a função chamar a si mesma."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é falsa?",
+     "c": [
+      "A recursão é sempre mais rápida que um laço.",
+      "O fatorial de 4 é 24.",
+      "Toda função recursiva precisa de um caso base.",
+      "Sem caso base, a recursão não termina."
+     ],
+     "a": 0,
+     "e": "A frase “A recursão é sempre mais rápida que um laço” é falsa. Muitas vezes gasta mais memória e tempo."
+    },
+    {
+     "q": "Qual afirmação sobre a recursão é falsa?",
+     "c": [
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "O fatorial de 4 é 24.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços."
+     ],
+     "a": 1,
+     "e": "A frase “Uma função recursiva nunca chama a si mesma” é falsa. Recursão é justamente a função chamar a si mesma."
+    },
+    {
+     "q": "Qual frase sobre a recursão está correta?",
+     "c": [
+      "O fatorial de 0 é 0.",
+      "Uma função recursiva nunca chama a si mesma.",
+      "O caso base é a chamada mais demorada.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços."
+     ],
+     "a": 3,
+     "e": "Muitos problemas recursivos também podem ser resolvidos com laços."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é verdadeira?",
+     "c": [
+      "Uma função recursiva nunca chama a si mesma.",
+      "A recursão é sempre mais rápida que um laço.",
+      "O caso base é a chamada mais demorada.",
+      "Toda função recursiva precisa de um caso base."
+     ],
+     "a": 3,
+     "e": "Toda função recursiva precisa de um caso base."
+    },
+    {
+     "q": "Qual frase sobre as funções recursivas está correta?",
+     "c": [
+      "O caso base é a chamada mais demorada.",
+      "O fatorial de 4 é 24.",
+      "O fatorial de 0 é 0.",
+      "Uma função recursiva nunca chama a si mesma."
+     ],
+     "a": 1,
+     "e": "O fatorial de 4 é 24."
+    },
+    {
+     "q": "Qual afirmação sobre as funções recursivas é falsa?",
+     "c": [
+      "Sem caso base, a recursão não termina.",
+      "A cada chamada recursiva o problema deve ficar menor.",
+      "Muitos problemas recursivos também podem ser resolvidos com laços.",
+      "O caso base é a chamada mais demorada."
+     ],
+     "a": 3,
+     "e": "A frase “O caso base é a chamada mais demorada” é falsa. É o caso simples em que a recursão para."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "O que significa “autossimilaridade”?",
+     "c": [
+      "a sequência em que cada termo é a soma dos dois anteriores",
+      "o erro de chamadas recursivas demais, sem chegar ao caso base",
+      "resolver partes menores do problema e juntar os resultados",
+      "quando uma parte de algo tem a mesma forma do todo"
+     ],
+     "a": 3,
+     "e": "“autossimilaridade”: quando uma parte de algo tem a mesma forma do todo."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "iteração – a parte em que a função chama a si mesma com um problema menor",
+      "autossimilaridade – quando uma parte de algo tem a mesma forma do todo",
+      "pilha de chamadas – a lista das chamadas de função que ainda não terminaram",
+      "fatorial – o produto 1 × 2 × 3 × … × n"
+     ],
+     "a": 0,
+     "e": "O par correto é: iteração – repetir passos com um laço, sem recursão."
+    },
+    {
+     "q": "O que significa “iteração”?",
+     "c": [
+      "a parte em que a função chama a si mesma com um problema menor",
+      "quando uma parte de algo tem a mesma forma do todo",
+      "repetir passos com um laço, sem recursão",
+      "a sequência em que cada termo é a soma dos dois anteriores"
+     ],
+     "a": 2,
+     "e": "“iteração”: repetir passos com um laço, sem recursão."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "pilha de chamadas – a lista das chamadas de função que ainda não terminaram",
+      "iteração – resolver partes menores do problema e juntar os resultados",
+      "dividir para conquistar – resolver partes menores do problema e juntar os resultados",
+      "caso base – a situação em que a função recursiva para de chamar a si mesma"
+     ],
+     "a": 1,
+     "e": "O par correto é: iteração – repetir passos com um laço, sem recursão."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4924))</span>O que este programa mostra na tela?",
+     "c": [
+      "94",
+      "19",
+      "4",
+      "20"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 4924."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2850))</span>O que este programa mostra na tela?",
+     "c": [
+      "82",
+      "15",
+      "4",
+      "16"
+     ],
+     "a": 1,
+     "e": "s soma os algarismos de 2850."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(507))</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "5",
+      "12",
+      "3"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 507."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: quando uma parte de algo tem a mesma forma do todo?",
+     "c": [
+      "dividir para conquistar",
+      "pilha de chamadas",
+      "recursão",
+      "autossimilaridade"
+     ],
+     "a": 3,
+     "e": "“autossimilaridade”: quando uma parte de algo tem a mesma forma do todo."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "fatorial – o erro de chamadas recursivas demais, sem chegar ao caso base",
+      "passo recursivo – a parte em que a função chama a si mesma com um problema menor",
+      "iteração – a situação em que a função recursiva para de chamar a si mesma",
+      "dividir para conquistar – a lista das chamadas de função que ainda não terminaram"
+     ],
+     "a": 1,
+     "e": "“passo recursivo”: a parte em que a função chama a si mesma com um problema menor."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8252))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "2",
+      "17",
+      "28"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 8252."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8949))</span>O que este programa mostra na tela?",
+     "c": [
+      "30",
+      "98",
+      "9",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 8949."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "dividir para conquistar – resolver partes menores do problema e juntar os resultados",
+      "autossimilaridade – quando uma parte de algo tem a mesma forma do todo",
+      "sequência de Fibonacci – a sequência em que cada termo é a soma dos dois anteriores",
+      "fatorial – quando uma função chama a si mesma"
+     ],
+     "a": 3,
+     "e": "O par correto é: fatorial – o produto 1 × 2 × 3 × … × n."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7621))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "1",
+      "67",
+      "16"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 7621."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1002))</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 1002."
+    },
+    {
+     "q": "O que significa “recursão”?",
+     "c": [
+      "quando uma parte de algo tem a mesma forma do todo",
+      "quando uma função chama a si mesma",
+      "a lista das chamadas de função que ainda não terminaram",
+      "a sequência em que cada termo é a soma dos dois anteriores"
+     ],
+     "a": 1,
+     "e": "“recursão”: quando uma função chama a si mesma."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(778))</span>O que este programa mostra na tela?",
+     "c": [
+      "3",
+      "8",
+      "22",
+      "77"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 778."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o erro de chamadas recursivas demais, sem chegar ao caso base?",
+     "c": [
+      "estouro de pilha",
+      "passo recursivo",
+      "fatorial",
+      "autossimilaridade"
+     ],
+     "a": 0,
+     "e": "“estouro de pilha”: o erro de chamadas recursivas demais, sem chegar ao caso base."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "estouro de pilha – o erro de chamadas recursivas demais, sem chegar ao caso base",
+      "fatorial – o produto 1 × 2 × 3 × … × n",
+      "pilha de chamadas – a situação em que a função recursiva para de chamar a si mesma",
+      "sequência de Fibonacci – a sequência em que cada termo é a soma dos dois anteriores"
+     ],
+     "a": 2,
+     "e": "O par correto é: pilha de chamadas – a lista das chamadas de função que ainda não terminaram."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a lista das chamadas de função que ainda não terminaram?",
+     "c": [
+      "pilha de chamadas",
+      "passo recursivo",
+      "estouro de pilha",
+      "recursão"
+     ],
+     "a": 0,
+     "e": "“pilha de chamadas”: a lista das chamadas de função que ainda não terminaram."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "dividir para conquistar – resolver partes menores do problema e juntar os resultados",
+      "pilha de chamadas – a lista das chamadas de função que ainda não terminaram",
+      "iteração – repetir passos com um laço, sem recursão",
+      "recursão – a situação em que a função recursiva para de chamar a si mesma"
+     ],
+     "a": 3,
+     "e": "O par correto é: recursão – quando uma função chama a si mesma."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "8-ano"
+}

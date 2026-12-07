@@ -1511,6 +1511,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
+    if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1868,6 +1869,21 @@ function topic_defs_informatique_fr() {
             'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
         'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
             'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+    );
+}
+
+function topic_defs_computacao_br() {
+    return array(
+        'algoritmos-e-programacao' => array('name' => 'Algoritmos e programação', 'in' => '/(algoritmos|decomposicao|registros|depuracao|grafos|reuso|recursao|estruturas-de-dados|arvores|automatos|eficiencia|metaprogramacao|avaliacao-de-software|orientada-a-objetos|modelagem)/', 'out' => '/^$/',
+            'blurb' => 'Sequência, seleção e repetição em Python, decomposição e funções, listas e registros, depuração, recursão, busca e ordenação, grafos, árvores, autômatos, eficiência e orientação a objetos.'),
+        'dados-e-representacao' => array('name' => 'Dados e representação', 'in' => '/(tipos-de-dados|armazenamento|ciencia-de-dados|inteligencia-artificial)/', 'out' => '/^$/',
+            'blurb' => 'Tipos de dados, bits e bytes, compressão, bancos de dados e SQL, planilhas, estatística e inteligência artificial.'),
+        'redes-e-internet' => array('name' => 'Redes e internet', 'in' => '/(pacotes|protocolos|internet|redes-de-computadores|paralelismo|robotica)/', 'out' => '/^$/',
+            'blurb' => 'Transmissão em pacotes, protocolos, endereços IP, como funciona a internet, redes de computadores, sistemas distribuídos e robótica.'),
+        'seguranca-e-criptografia' => array('name' => 'Segurança e criptografia', 'in' => '/(seguranca|criptografia|dados-pessoais|direito-digital)/', 'out' => '/^$/',
+            'blurb' => 'Senhas e autenticação, malware e golpes, cifra de César e XOR, dados pessoais e LGPD, direito digital.'),
+        'cultura-digital' => array('name' => 'Cultura digital', 'in' => '/(etica|cidadania|lixo|midias|sociedade|autoria|confiabilidade|trabalho|experiencia|colaborativos|comunidades|direito-digital)/', 'out' => '/^$/',
+            'blurb' => 'Ética e cidadania nas redes, notícias falsas, direitos autorais, impactos sociais e ambientais, mundo do trabalho, experiência do usuário e saúde digital.'),
     );
 }
 

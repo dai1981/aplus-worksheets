@@ -2890,8 +2890,14 @@ CA-ON / Computer Studies（The Ontario Curriculum：Grade 10 は ICD2O Digital T
 ca_cs.fix：カナダ式（-ize、program、math、students、decimal、postal code、garbage）と、cs_gen5 の OCR 疑似コード（function … endfunction、class … endclass、private、new、MOD、DIV）を code span の中で Python に直す（erl_py）。standard_code は「ICS3U, Strand A: Programming Concepts and Skills」、domain は strand 名。トピックは topic_defs_computing
 CA-ON / Computer Studies は Grade 10〜12（34 単元）まで完了
 
+BR / Computação（BNCC Computação：complemento à BNCC, Parecer CNE/CEB nº 2/2022, Resolução CNE/CEB nº 1/2022。EF06CO01〜EF09CO10 と EM13CO01〜EM13CO26。EM は学年に分かれていないので一般的な順で 1ª〜3ª série に分ける）— country `br`、subject `computacao`（name「Computação」、sort 4）、grade `6-ano`〜`9-ano`・`1-serie`〜`3-serie`。問題はすべて自前のポルトガル語、コードは Python。
+生成：`python3 tools/br_inf.py 8-ano [slug|番号]`（seed は 220000 + 1000 × n + 番号、n は 6〜12）。単元は `tools/br_i6.py`（6º・7º）・`br_i8.py`（8º・9º）・`br_iem.py`（1ª〜3ª série）の UNITS(grade)、`br_inf.I(dom, slug, codes, title, short, std, what, kb, ks, think, ex, mist, faq, sets)`（dom は eixo：PC Pensamento computacional／MD Mundo digital／CD Cultura digital、codes は BNCC のコード、sets は lambda K（br_sci.K、P の説明は「“{k}”: {v}」））。表だけの単元は br_iem.std(K, 表, グループ, 正誤, topic1, topic2)。
+問題関数は `tools/br_inf_gen.py`（Python は実行して答えを出す：bases・soma_bin・texto・imagem・unidades・rle・complemento2・booleano・porta・atribui・tipos・laco・selecao・lista・registro・funcao・texto_py・depura（どの行が誤りか）・insercao・selecao_ord・bolha・busca・complexidade・recursao・pilha_fila・grafo・arvore・automato・ip・velocidade・pacotes・planilha（=SOMA、=CONT.SE）・sql・estatistica・cesar・xor・senha・paralelo・robo・sensor・acuracia・vizinho・simula・ordem_superior・objetos・merge）。数は 1.000（4 けたから点）、100 万以上の整数も正確に（nq）。
+standard_code は「BNCC Computação · EF08CO01」、standard_url は gov.br の BNCC Computação 付属文書 PDF。br_sci.ok_text を code・table の外にかけるので、文に「 !」「 :」や二重の空白を書かない（コードの字下げはノーブレークスペース）。トピックは topics.php の `topic_defs_computacao_br()`、MQ_TOPIC_FIELD にも入れた
+BR / Computação は 6º ano〜3ª série（43 単元）まで完了。1º〜5º ano（EF01CO〜EF05CO）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
-新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
+新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
 ## 英語（外国語としての英語、subject `english`）
 

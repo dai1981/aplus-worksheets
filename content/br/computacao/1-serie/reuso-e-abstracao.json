@@ -1,0 +1,1157 @@
+{
+ "slug": "reuso-e-abstracao",
+ "title": "Reúso e níveis de abstração",
+ "seo_title": "Reúso e abstração – Computação 1ª série: atividades com gabarito",
+ "short_title": "Reúso e abstração",
+ "domain": "Pensamento computacional",
+ "standard_code": "BNCC Computação · EM13CO01, EM13CO02",
+ "standard_url": "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf",
+ "standard_text": "Resolver problemas reusando partes de soluções existentes e refinando as soluções em diferentes níveis de abstração, da especificação à implementação. (síntese das habilidades da BNCC Computação, Ensino Médio, eixo Pensamento computacional)",
+ "meta_desc": "Reúso e abstração em computação (1ª série, BNCC Computação): reúso de funções e bibliotecas, parâmetros e generalização, APIs e módulos, refinamento passo a passo e documentação. 100 exercícios corrigidos na hora, com explicações, e uma folha para imprimir com gabarito.",
+ "key_big": "Não reinvente a roda",
+ "key_sub": "Uma solução testada, com parâmetros e bem documentada, pode ser reusada em muitos problemas.",
+ "body_html": "<h2>Como pensar</h2><p><b>Reusar</b> é aproveitar funções, módulos e bibliotecas que já funcionam. Isso economiza tempo e reduz erros.</p><p>Uma solução começa abstrata (o que fazer) e vai sendo <b>refinada</b> até virar código (como fazer): da <b>especificação</b> à <b>implementação</b>.</p><p>Uma <b>API</b> ou uma função bem <b>documentada</b> pode ser usada sem conhecer os detalhes internos: esse é o poder da <b>abstração</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Exemplo</span><p class='sn-ex-q'>Como reusar o cálculo de área em vários programas?</p><p class='sn-ex-s'>Escreva uma função area(base, altura).</p><p class='sn-ex-s'>Guarde-a num módulo.</p><p class='sn-ex-s'>Importe o módulo onde precisar.</p><p class='sn-ex-a'>Resposta: com uma função num módulo importável</p></div><h2>Erros comuns</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erro comum</th><th>Lembre-se</th></tr></thead><tbody><tr><td>Copiar e colar o mesmo trecho várias vezes.</td><td>Transforme o trecho numa função.</td></tr><tr><td>Usar código de terceiros sem ver a licença.</td><td>Confira a licença e dê crédito.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "O que é refinamento passo a passo?",
+   "a": "É detalhar uma solução aos poucos: primeiro os grandes passos, depois cada passo em mais detalhe."
+  },
+  {
+   "q": "O que é uma API?",
+   "a": "É um conjunto de funções que um sistema oferece para outros programas usarem, sem mostrar como funciona por dentro."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Funções",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 7<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "37",
+      "30",
+      "10"
+     ],
+     "a": 1,
+     "e": "f(1) = 10; depois f(10) = 37."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(9, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "52",
+      "55",
+      "28",
+      "45"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 45 + 10 = 55."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 9<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "79",
+      "70",
+      "34",
+      "14"
+     ],
+     "a": 0,
+     "e": "f(1) = 14; depois f(14) = 79."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(7, 4) + area(4, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "34",
+      "36",
+      "22"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 28 + 8 = 36."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 4<br>print(g(5) + g(1))</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "6",
+      "9",
+      "8"
+     ],
+     "a": 2,
+     "e": "g(5) = 4 e g(1) = 5."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(2, 3) + area(3, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "11",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "A mesma função serve para retângulos diferentes: 6 + 6 = 12."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(7, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "35",
+      "42",
+      "45",
+      "24"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 35 + 10 = 45."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 9<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "22",
+      "13",
+      "31",
+      "11"
+     ],
+     "a": 2,
+     "e": "f(1) = 11; depois f(11) = 31."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(2, 7) + area(7, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "14",
+      "28",
+      "18",
+      "23"
+     ],
+     "a": 1,
+     "e": "A mesma função serve para retângulos diferentes: 14 + 14 = 28."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 5<br>print(g(11) + g(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "16",
+      "10",
+      "11",
+      "12"
+     ],
+     "a": 0,
+     "e": "g(11) = 5 e g(6) = 11."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 6<br>print(g(14) + g(8))</span>O que este programa mostra na tela?",
+     "c": [
+      "20",
+      "15",
+      "14",
+      "12"
+     ],
+     "a": 0,
+     "e": "g(14) = 6 e g(8) = 14."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(2, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "17",
+      "10",
+      "20",
+      "14"
+     ],
+     "a": 2,
+     "e": "A mesma função serve para retângulos diferentes: 10 + 10 = 20."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(5, 5) + area(5, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "35",
+      "20",
+      "25",
+      "32"
+     ],
+     "a": 0,
+     "e": "A mesma função serve para retângulos diferentes: 25 + 10 = 35."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "7",
+      "21",
+      "15",
+      "36"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 7<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "32",
+      "60",
+      "67"
+     ],
+     "a": 3,
+     "e": "f(1) = 12; depois f(12) = 67."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "15",
+      "6",
+      "25"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 6<br>print(g(7) + g(1))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "7",
+      "8",
+      "13"
+     ],
+     "a": 3,
+     "e": "g(7) = 6 e g(1) = 7."
+    },
+    {
+     "q": "<span class='code'>def soma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(soma(4))</span>O que este programa mostra na tela?",
+     "c": [
+      "6",
+      "5",
+      "16",
+      "10"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(4, 4) + area(4, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "22",
+      "16",
+      "32",
+      "24"
+     ],
+     "a": 3,
+     "e": "A mesma função serve para retângulos diferentes: 16 + 8 = 24."
+    }
+   ]
+  },
+  {
+   "title": "Conceitos",
+   "items": [
+    {
+     "q": "O que significa “documentação”?",
+     "c": [
+      "o valor que adapta uma solução geral a cada caso",
+      "código que pode ser lido, estudado e modificado por qualquer pessoa",
+      "o texto que explica o que o código faz e como usá-lo",
+      "transformar uma solução particular numa solução para muitos casos"
+     ],
+     "a": 2,
+     "e": "“documentação”: o texto que explica o que o código faz e como usá-lo."
+    },
+    {
+     "q": "O que significa “API”?",
+     "c": [
+      "um conjunto de funções que um sistema oferece para outros programas usarem",
+      "transformar uma solução particular numa solução para muitos casos",
+      "um arquivo de código que pode ser importado em outros programas",
+      "a forma de usar uma parte do código sem conhecer seus detalhes"
+     ],
+     "a": 0,
+     "e": "“API”: um conjunto de funções que um sistema oferece para outros programas usarem."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: um bloco de código com nome, parâmetros e resultado?",
+     "c": [
+      "função",
+      "reúso",
+      "interface",
+      "biblioteca"
+     ],
+     "a": 0,
+     "e": "“função”: um bloco de código com nome, parâmetros e resultado."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "biblioteca – um conjunto de funções e classes prontas para reusar",
+      "módulo – um arquivo de código que pode ser importado em outros programas",
+      "interface – um conjunto de funções que um sistema oferece para outros programas usarem",
+      "parâmetro – o valor que adapta uma solução geral a cada caso"
+     ],
+     "a": 2,
+     "e": "O par correto é: interface – a forma de usar uma parte do código sem conhecer seus detalhes."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o texto que explica o que o código faz e como usá-lo?",
+     "c": [
+      "módulo",
+      "API",
+      "documentação",
+      "biblioteca"
+     ],
+     "a": 2,
+     "e": "“documentação”: o texto que explica o que o código faz e como usá-lo."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: a forma de usar uma parte do código sem conhecer seus detalhes?",
+     "c": [
+      "interface",
+      "parâmetro",
+      "função",
+      "reúso"
+     ],
+     "a": 0,
+     "e": "“interface”: a forma de usar uma parte do código sem conhecer seus detalhes."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "módulo – o valor que adapta uma solução geral a cada caso",
+      "parâmetro – um conjunto de funções que um sistema oferece para outros programas usarem",
+      "biblioteca – um conjunto de funções e classes prontas para reusar",
+      "interface – código que pode ser lido, estudado e modificado por qualquer pessoa"
+     ],
+     "a": 2,
+     "e": "“biblioteca”: um conjunto de funções e classes prontas para reusar."
+    },
+    {
+     "q": "O que significa “biblioteca”?",
+     "c": [
+      "um conjunto de funções que um sistema oferece para outros programas usarem",
+      "o texto que explica o que o código faz e como usá-lo",
+      "um conjunto de funções e classes prontas para reusar",
+      "um arquivo de código que pode ser importado em outros programas"
+     ],
+     "a": 2,
+     "e": "“biblioteca”: um conjunto de funções e classes prontas para reusar."
+    },
+    {
+     "q": "O que significa “parâmetro”?",
+     "c": [
+      "o valor que adapta uma solução geral a cada caso",
+      "um conjunto de funções que um sistema oferece para outros programas usarem",
+      "um bloco de código com nome, parâmetros e resultado",
+      "código que pode ser lido, estudado e modificado por qualquer pessoa"
+     ],
+     "a": 0,
+     "e": "“parâmetro”: o valor que adapta uma solução geral a cada caso."
+    },
+    {
+     "q": "O que significa “reúso”?",
+     "c": [
+      "um arquivo de código que pode ser importado em outros programas",
+      "aproveitar uma solução já pronta e testada em outro problema",
+      "a forma de usar uma parte do código sem conhecer seus detalhes",
+      "um conjunto de funções que um sistema oferece para outros programas usarem"
+     ],
+     "a": 1,
+     "e": "“reúso”: aproveitar uma solução já pronta e testada em outro problema."
+    },
+    {
+     "q": "O que significa “interface”?",
+     "c": [
+      "um arquivo de código que pode ser importado em outros programas",
+      "aproveitar uma solução já pronta e testada em outro problema",
+      "um conjunto de funções e classes prontas para reusar",
+      "a forma de usar uma parte do código sem conhecer seus detalhes"
+     ],
+     "a": 3,
+     "e": "“interface”: a forma de usar uma parte do código sem conhecer seus detalhes."
+    },
+    {
+     "q": "O que significa “código aberto”?",
+     "c": [
+      "o valor que adapta uma solução geral a cada caso",
+      "código que pode ser lido, estudado e modificado por qualquer pessoa",
+      "aproveitar uma solução já pronta e testada em outro problema",
+      "um bloco de código com nome, parâmetros e resultado"
+     ],
+     "a": 1,
+     "e": "“código aberto”: código que pode ser lido, estudado e modificado por qualquer pessoa."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "reúso – transformar uma solução particular numa solução para muitos casos",
+      "generalização – transformar uma solução particular numa solução para muitos casos",
+      "biblioteca – aproveitar uma solução já pronta e testada em outro problema",
+      "documentação – código que pode ser lido, estudado e modificado por qualquer pessoa"
+     ],
+     "a": 1,
+     "e": "“generalização”: transformar uma solução particular numa solução para muitos casos."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "interface – aproveitar uma solução já pronta e testada em outro problema",
+      "módulo – um arquivo de código que pode ser importado em outros programas",
+      "reúso – aproveitar uma solução já pronta e testada em outro problema",
+      "parâmetro – o valor que adapta uma solução geral a cada caso"
+     ],
+     "a": 0,
+     "e": "O par correto é: interface – a forma de usar uma parte do código sem conhecer seus detalhes."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "parâmetro – um arquivo de código que pode ser importado em outros programas",
+      "interface – o texto que explica o que o código faz e como usá-lo",
+      "função – um conjunto de funções que um sistema oferece para outros programas usarem",
+      "documentação – o texto que explica o que o código faz e como usá-lo"
+     ],
+     "a": 3,
+     "e": "“documentação”: o texto que explica o que o código faz e como usá-lo."
+    },
+    {
+     "q": "Qual par está correto?",
+     "c": [
+      "módulo – o texto que explica o que o código faz e como usá-lo",
+      "função – um bloco de código com nome, parâmetros e resultado",
+      "API – o texto que explica o que o código faz e como usá-lo",
+      "biblioteca – código que pode ser lido, estudado e modificado por qualquer pessoa"
+     ],
+     "a": 1,
+     "e": "“função”: um bloco de código com nome, parâmetros e resultado."
+    },
+    {
+     "q": "Qual par está errado?",
+     "c": [
+      "documentação – o texto que explica o que o código faz e como usá-lo",
+      "parâmetro – transformar uma solução particular numa solução para muitos casos",
+      "generalização – transformar uma solução particular numa solução para muitos casos",
+      "API – um conjunto de funções que um sistema oferece para outros programas usarem"
+     ],
+     "a": 1,
+     "e": "O par correto é: parâmetro – o valor que adapta uma solução geral a cada caso."
+    },
+    {
+     "q": "O que significa “função”?",
+     "c": [
+      "um arquivo de código que pode ser importado em outros programas",
+      "código que pode ser lido, estudado e modificado por qualquer pessoa",
+      "aproveitar uma solução já pronta e testada em outro problema",
+      "um bloco de código com nome, parâmetros e resultado"
+     ],
+     "a": 3,
+     "e": "“função”: um bloco de código com nome, parâmetros e resultado."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: o valor que adapta uma solução geral a cada caso?",
+     "c": [
+      "documentação",
+      "módulo",
+      "reúso",
+      "parâmetro"
+     ],
+     "a": 3,
+     "e": "“parâmetro”: o valor que adapta uma solução geral a cada caso."
+    },
+    {
+     "q": "Qual termo corresponde a esta descrição: aproveitar uma solução já pronta e testada em outro problema?",
+     "c": [
+      "API",
+      "módulo",
+      "biblioteca",
+      "reúso"
+     ],
+     "a": 3,
+     "e": "“reúso”: aproveitar uma solução já pronta e testada em outro problema."
+    }
+   ]
+  },
+  {
+   "title": "Reúso com registros e listas",
+   "items": [
+    {
+     "q": "<span class='code'>t = [26, 48, 41, 10, 25, 30, 5]<br>print(t[3:5])</span>O que este programa mostra na tela?",
+     "c": [
+      "[25, 30]",
+      "[10, 25]",
+      "[41, 10]",
+      "[10, 25, 30]"
+     ],
+     "a": 1,
+     "e": "A fatia t[3:5] para antes do índice 5."
+    },
+    {
+     "q": "<span class='code'>t = [32, 15, 33, 5, 18, 44]<br>print(t[5])</span>O que este programa mostra na tela?",
+     "c": [
+      "32",
+      "18",
+      "5",
+      "44"
+     ],
+     "a": 3,
+     "e": "Os índices começam em 0: t[5] é o 6º elemento."
+    },
+    {
+     "q": "<span class='code'>t = [15, 9, 24, 27, 6]<br>print(t[-1] + t[0])</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "12",
+      "42",
+      "21"
+     ],
+     "a": 3,
+     "e": "t[-1] é o último elemento e t[0] é o primeiro."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Rafael&#39;: 6, &#39;Ana&#39;: 10, &#39;Lucas&#39;: 8}<br>print(&#39;Enzo&#39; in d)</span>O que este programa mostra na tela?",
+     "c": [
+      "True",
+      "False",
+      "KeyError",
+      "None"
+     ],
+     "a": 1,
+     "e": "in verifica se a chave existe no dicionário."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Davi&#39;: 5, &#39;Bia&#39;: 8, &#39;Ana&#39;: 10}<br>print(d[&#39;Bia&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "Bia",
+      "8",
+      "5",
+      "10"
+     ],
+     "a": 1,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Clara&#39;: 7, &#39;Ana&#39;: 8, &#39;Rafael&#39;: 5}<br>print(d[&#39;Ana&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "8",
+      "7",
+      "Ana",
+      "5"
+     ],
+     "a": 0,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>aluno = {&#39;nome&#39;: &#39;Rafael&#39;, &#39;idade&#39;: 11, &#39;nota&#39;: 9}<br>print(aluno[&#39;nota&#39;] + aluno[&#39;idade&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "11",
+      "13",
+      "20",
+      "9"
+     ],
+     "a": 2,
+     "e": "Um registro guarda vários campos com nome: soma-se a nota com a idade."
+    },
+    {
+     "q": "<span class='code'>t = [8, 5, 26, 23, 18]<br>print(t[2])</span>O que este programa mostra na tela?",
+     "c": [
+      "23",
+      "2",
+      "5",
+      "26"
+     ],
+     "a": 3,
+     "e": "Os índices começam em 0: t[2] é o 3º elemento."
+    },
+    {
+     "q": "<span class='code'>aluno = {&#39;nome&#39;: &#39;Bia&#39;, &#39;idade&#39;: 11, &#39;nota&#39;: 10}<br>print(aluno[&#39;nota&#39;] + aluno[&#39;idade&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "11",
+      "21",
+      "14"
+     ],
+     "a": 2,
+     "e": "Um registro guarda vários campos com nome: soma-se a nota com a idade."
+    },
+    {
+     "q": "<span class='code'>t = [45, 7, 47, 27, 21, 49]<br>print(t[2])</span>O que este programa mostra na tela?",
+     "c": [
+      "47",
+      "7",
+      "27",
+      "2"
+     ],
+     "a": 0,
+     "e": "Os índices começam em 0: t[2] é o 3º elemento."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Pedro&#39;: 4, &#39;Rafael&#39;: 6, &#39;Clara&#39;: 7}<br>d[&#39;Enzo&#39;] = 9<br>print(len(d))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "Uma chave nova acrescenta um par: agora são 4."
+    },
+    {
+     "q": "<span class='code'>t = [27, 6, 9, 46, 7, 29, 23]<br>print(t[-1] + t[0])</span>O que este programa mostra na tela?",
+     "c": [
+      "56",
+      "29",
+      "27",
+      "50"
+     ],
+     "a": 3,
+     "e": "t[-1] é o último elemento e t[0] é o primeiro."
+    },
+    {
+     "q": "<span class='code'>t = [14, 49, 26, 27, 32]<br>print(t[-1] + t[0])</span>O que este programa mostra na tela?",
+     "c": [
+      "81",
+      "14",
+      "46",
+      "41"
+     ],
+     "a": 2,
+     "e": "t[-1] é o último elemento e t[0] é o primeiro."
+    },
+    {
+     "q": "<span class='code'>t = [44, 9, 19, 15, 20, 13]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>O que este programa mostra na tela?",
+     "c": [
+      "120",
+      "13",
+      "44",
+      "9"
+     ],
+     "a": 2,
+     "e": "É o algoritmo do maior valor: m guarda o maior valor visto até agora."
+    },
+    {
+     "q": "<span class='code'>t = [40, 43, 23, 19, 42, 1, 35]<br>print(t[3:5])</span>O que este programa mostra na tela?",
+     "c": [
+      "[23, 19]",
+      "[19, 42]",
+      "[42, 1]",
+      "[19, 42, 1]"
+     ],
+     "a": 1,
+     "e": "A fatia t[3:5] para antes do índice 5."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Bia&#39;: 8, &#39;Júlia&#39;: 6, &#39;Ana&#39;: 4}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "18",
+      "19",
+      "Bia",
+      "8"
+     ],
+     "a": 0,
+     "e": "O laço percorre as chaves; d[c] dá o valor de cada uma."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Lucas&#39;: 4, &#39;Clara&#39;: 9, &#39;Bia&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>O que este programa mostra na tela?",
+     "c": [
+      "22",
+      "21",
+      "Lucas",
+      "9"
+     ],
+     "a": 1,
+     "e": "O laço percorre as chaves; d[c] dá o valor de cada uma."
+    },
+    {
+     "q": "<span class='code'>t = [44, 19, 3, 26, 37, 10, 39]<br>print(t[3:5])</span>O que este programa mostra na tela?",
+     "c": [
+      "[26, 37]",
+      "[26, 37, 10]",
+      "[37, 10]",
+      "[3, 26]"
+     ],
+     "a": 0,
+     "e": "A fatia t[3:5] para antes do índice 5."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Pedro&#39;: 4, &#39;Júlia&#39;: 5, &#39;Bia&#39;: 6}<br>print(d[&#39;Júlia&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "Júlia",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Acessa-se um valor pela sua chave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Pedro&#39;: 9, &#39;Júlia&#39;: 10, &#39;Bia&#39;: 4}<br>print(d[&#39;Júlia&#39;])</span>O que este programa mostra na tela?",
+     "c": [
+      "Júlia",
+      "9",
+      "4",
+      "10"
+     ],
+     "a": 3,
+     "e": "Acessa-se um valor pela sua chave."
+    }
+   ]
+  },
+  {
+   "title": "Verdadeiro ou falso?",
+   "items": [
+    {
+     "q": "Qual afirmação sobre as bibliotecas é falsa?",
+     "c": [
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Uma biblioteca reúne funções prontas.",
+      "Uma boa documentação facilita o reúso.",
+      "Parâmetros tornam uma função útil para vários casos."
+     ],
+     "a": 0,
+     "e": "A frase “Uma função só funciona com os valores do primeiro teste” é falsa. Com parâmetros, ela serve para muitos valores."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso é verdadeira?",
+     "c": [
+      "Parâmetros tornam uma função útil para vários casos.",
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Código aberto não pode ser modificado.",
+      "Uma função só funciona com os valores do primeiro teste."
+     ],
+     "a": 0,
+     "e": "Parâmetros tornam uma função útil para vários casos."
+    },
+    {
+     "q": "Qual frase sobre as bibliotecas está correta?",
+     "c": [
+      "Reusar código testado diminui o número de erros.",
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Código aberto não pode ser modificado."
+     ],
+     "a": 0,
+     "e": "Reusar código testado diminui o número de erros."
+    },
+    {
+     "q": "Qual frase sobre o reúso está errada?",
+     "c": [
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Uma API permite que programas diferentes conversem entre si.",
+      "Uma biblioteca reúne funções prontas.",
+      "Parâmetros tornam uma função útil para vários casos."
+     ],
+     "a": 0,
+     "e": "A frase “Uma função só funciona com os valores do primeiro teste” é falsa. Com parâmetros, ela serve para muitos valores."
+    },
+    {
+     "q": "Qual frase sobre as bibliotecas está errada?",
+     "c": [
+      "Reusar código testado diminui o número de erros.",
+      "Uma biblioteca reúne funções prontas.",
+      "Código aberto não pode ser modificado.",
+      "Uma API permite que programas diferentes conversem entre si."
+     ],
+     "a": 2,
+     "e": "A frase “Código aberto não pode ser modificado” é falsa. Ele pode ser estudado e modificado, conforme a licença."
+    },
+    {
+     "q": "Qual afirmação sobre as bibliotecas é falsa?",
+     "c": [
+      "Uma biblioteca reúne funções prontas.",
+      "Reusar código testado diminui o número de erros.",
+      "Uma API permite que programas diferentes conversem entre si.",
+      "Código aberto não pode ser modificado."
+     ],
+     "a": 3,
+     "e": "A frase “Código aberto não pode ser modificado” é falsa. Ele pode ser estudado e modificado, conforme a licença."
+    },
+    {
+     "q": "Qual afirmação sobre as bibliotecas é falsa?",
+     "c": [
+      "Uma biblioteca reúne funções prontas.",
+      "Para reusar uma função é preciso reescrevê-la do zero.",
+      "Reusar código testado diminui o número de erros.",
+      "Parâmetros tornam uma função útil para vários casos."
+     ],
+     "a": 1,
+     "e": "A frase “Para reusar uma função é preciso reescrevê-la do zero” é falsa. Basta chamá-la ou importá-la."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso é verdadeira?",
+     "c": [
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Uma biblioteca reúne funções prontas.",
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Código aberto não pode ser modificado."
+     ],
+     "a": 1,
+     "e": "Uma biblioteca reúne funções prontas."
+    },
+    {
+     "q": "Qual frase sobre o reúso está correta?",
+     "c": [
+      "Código aberto não pode ser modificado.",
+      "Uma biblioteca reúne funções prontas.",
+      "Para reusar uma função é preciso reescrevê-la do zero.",
+      "Usar uma API exige conhecer todo o código interno do sistema."
+     ],
+     "a": 1,
+     "e": "Uma biblioteca reúne funções prontas."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso é verdadeira?",
+     "c": [
+      "Código aberto não pode ser modificado.",
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Uma boa documentação facilita o reúso.",
+      "Para reusar uma função é preciso reescrevê-la do zero."
+     ],
+     "a": 2,
+     "e": "Uma boa documentação facilita o reúso."
+    },
+    {
+     "q": "Qual afirmação sobre as bibliotecas é falsa?",
+     "c": [
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Uma boa documentação facilita o reúso.",
+      "Reusar código testado diminui o número de erros.",
+      "Uma biblioteca reúne funções prontas."
+     ],
+     "a": 0,
+     "e": "A frase “Usar uma API exige conhecer todo o código interno do sistema” é falsa. A API esconde os detalhes internos."
+    },
+    {
+     "q": "Qual frase sobre o reúso está errada?",
+     "c": [
+      "Reusar código testado diminui o número de erros.",
+      "Uma biblioteca reúne funções prontas.",
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Parâmetros tornam uma função útil para vários casos."
+     ],
+     "a": 2,
+     "e": "A frase “Usar uma API exige conhecer todo o código interno do sistema” é falsa. A API esconde os detalhes internos."
+    },
+    {
+     "q": "Qual frase sobre as bibliotecas está correta?",
+     "c": [
+      "Para reusar uma função é preciso reescrevê-la do zero.",
+      "Uma biblioteca reúne funções prontas.",
+      "Código aberto não pode ser modificado.",
+      "Usar uma API exige conhecer todo o código interno do sistema."
+     ],
+     "a": 1,
+     "e": "Uma biblioteca reúne funções prontas."
+    },
+    {
+     "q": "Qual frase sobre o reúso está correta?",
+     "c": [
+      "Para reusar uma função é preciso reescrevê-la do zero.",
+      "Código aberto não pode ser modificado.",
+      "Reusar código testado diminui o número de erros.",
+      "Usar uma API exige conhecer todo o código interno do sistema."
+     ],
+     "a": 2,
+     "e": "Reusar código testado diminui o número de erros."
+    },
+    {
+     "q": "Qual frase sobre o reúso está errada?",
+     "c": [
+      "Uma biblioteca reúne funções prontas.",
+      "Uma API permite que programas diferentes conversem entre si.",
+      "Parâmetros tornam uma função útil para vários casos.",
+      "Para reusar uma função é preciso reescrevê-la do zero."
+     ],
+     "a": 3,
+     "e": "A frase “Para reusar uma função é preciso reescrevê-la do zero” é falsa. Basta chamá-la ou importá-la."
+    },
+    {
+     "q": "Qual frase sobre o reúso está correta?",
+     "c": [
+      "Código aberto não pode ser modificado.",
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Parâmetros tornam uma função útil para vários casos."
+     ],
+     "a": 3,
+     "e": "Parâmetros tornam uma função útil para vários casos."
+    },
+    {
+     "q": "Qual afirmação sobre as bibliotecas é verdadeira?",
+     "c": [
+      "Usar uma API exige conhecer todo o código interno do sistema.",
+      "Código aberto não pode ser modificado.",
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Uma biblioteca reúne funções prontas."
+     ],
+     "a": 3,
+     "e": "Uma biblioteca reúne funções prontas."
+    },
+    {
+     "q": "Qual frase sobre as bibliotecas está errada?",
+     "c": [
+      "Uma boa documentação facilita o reúso.",
+      "Reusar código testado diminui o número de erros.",
+      "Parâmetros tornam uma função útil para vários casos.",
+      "Uma função só funciona com os valores do primeiro teste."
+     ],
+     "a": 3,
+     "e": "A frase “Uma função só funciona com os valores do primeiro teste” é falsa. Com parâmetros, ela serve para muitos valores."
+    },
+    {
+     "q": "Qual afirmação sobre o reúso é verdadeira?",
+     "c": [
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Reusar código testado diminui o número de erros.",
+      "Código aberto não pode ser modificado.",
+      "Usar uma API exige conhecer todo o código interno do sistema."
+     ],
+     "a": 1,
+     "e": "Reusar código testado diminui o número de erros."
+    },
+    {
+     "q": "Qual afirmação sobre as bibliotecas é verdadeira?",
+     "c": [
+      "Código aberto não pode ser modificado.",
+      "Uma função só funciona com os valores do primeiro teste.",
+      "Reusar código testado diminui o número de erros.",
+      "Usar uma API exige conhecer todo o código interno do sistema."
+     ],
+     "a": 2,
+     "e": "Reusar código testado diminui o número de erros."
+    }
+   ]
+  },
+  {
+   "title": "Exercícios variados",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 1<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "20",
+      "21",
+      "17"
+     ],
+     "a": 2,
+     "e": "f(1) = 5; depois f(5) = 21."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "24",
+      "6",
+      "9",
+      "2"
+     ],
+     "a": 1,
+     "e": "f calcula o fatorial: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>O que este programa mostra na tela?",
+     "c": [
+      "15",
+      "24",
+      "120",
+      "720"
+     ],
+     "a": 2,
+     "e": "f calcula o fatorial: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 3<br>print(g(11) + g(8))</span>O que este programa mostra na tela?",
+     "c": [
+      "12",
+      "14",
+      "11",
+      "6"
+     ],
+     "a": 1,
+     "e": "g(11) = 3 e g(8) = 11."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 5<br>print(g(14) + g(9))</span>O que este programa mostra na tela?",
+     "c": [
+      "19",
+      "14",
+      "10",
+      "15"
+     ],
+     "a": 0,
+     "e": "g(14) = 5 e g(9) = 14."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 2<br>print(g(8) + g(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "4",
+      "8",
+      "9"
+     ],
+     "a": 0,
+     "e": "g(8) = 2 e g(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 5<br>print(g(6) + g(1))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "6",
+      "7",
+      "11"
+     ],
+     "a": 3,
+     "e": "g(6) = 5 e g(1) = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 3<br>print(f(f(1)))</span>O que este programa mostra na tela?",
+     "c": [
+      "5",
+      "7",
+      "13",
+      "10"
+     ],
+     "a": 2,
+     "e": "f(1) = 5; depois f(5) = 13."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1659))</span>O que este programa mostra na tela?",
+     "c": [
+      "4",
+      "61",
+      "21",
+      "9"
+     ],
+     "a": 2,
+     "e": "s soma os algarismos de 1659."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "28",
+      "720",
+      "5.040",
+      "40.320"
+     ],
+     "a": 2,
+     "e": "f calcula o fatorial: 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "3",
+      "8",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(3) faz 5 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 3:<br>    return x - 3<br>  return x + 5<br>print(g(8) + g(3))</span>O que este programa mostra na tela?",
+     "c": [
+      "9",
+      "13",
+      "8",
+      "10"
+     ],
+     "a": 1,
+     "e": "g(8) = 5 e g(3) = 8."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "25",
+      "64",
+      "24",
+      "6"
+     ],
+     "a": 0,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(6) faz 25 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Quantas vezes a função f é chamada no total (contando a primeira chamada)?",
+     "c": [
+      "5",
+      "32",
+      "14",
+      "15"
+     ],
+     "a": 3,
+     "e": "Cada chamada com n ≥ 2 gera mais duas: f(5) faz 15 chamadas no total."
+    },
+    {
+     "q": "<span class='code'>def area(base, altura):<br>  return base * altura<br>print(area(8, 3) + area(3, 2))</span>O que este programa mostra na tela?",
+     "c": [
+      "30",
+      "24",
+      "22",
+      "29"
+     ],
+     "a": 0,
+     "e": "A mesma função serve para retângulos diferentes: 24 + 6 = 30."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7640))</span>O que este programa mostra na tela?",
+     "c": [
+      "17",
+      "67",
+      "18",
+      "4"
+     ],
+     "a": 0,
+     "e": "s soma os algarismos de 7640."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>O que este programa mostra na tela?",
+     "c": [
+      "120",
+      "5.040",
+      "21",
+      "720"
+     ],
+     "a": 3,
+     "e": "f calcula o fatorial: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 3<br>print(g(10) + g(7))</span>O que este programa mostra na tela?",
+     "c": [
+      "10",
+      "13",
+      "6",
+      "11"
+     ],
+     "a": 1,
+     "e": "g(10) = 3 e g(7) = 10."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4806))</span>O que este programa mostra na tela?",
+     "c": [
+      "84",
+      "4",
+      "6",
+      "18"
+     ],
+     "a": 3,
+     "e": "s soma os algarismos de 4806."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 2<br>print(g(10) + g(8))</span>O que este programa mostra na tela?",
+     "c": [
+      "11",
+      "12",
+      "4",
+      "10"
+     ],
+     "a": 1,
+     "e": "g(10) = 2 e g(8) = 10."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "br",
+ "subject": "computacao",
+ "grade": "1-serie"
+}
