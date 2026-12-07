@@ -48,7 +48,6 @@ site_header(array());
   <li><?= subject_icon('free') ?><span><?= h($X['f'][0]) ?></span></li>
   <li><?= subject_icon('quiz') ?><span><?= h($X['f'][1]) ?></span></li>
   <li><?= subject_icon('print') ?><span><?= h($X['f'][2]) ?></span></li>
-  <li><?= subject_icon('lesson') ?><span><?= h($X['f'][3]) ?></span></li>
 </ul>
 
 <?php if (count($feat) > 1) { ?>
