@@ -3033,6 +3033,11 @@ CN / 信息科技（义务教育信息科技课程标准（2022年版）第四�
 tw_i*.py・tw_inf_gen.py を直したら cn_inf.py も実行する。トピックは topics.php の `topic_defs_informatics_cn()`（tw を簡体字にしたもの、キーは同じ）。core.php の subject_standard()・grade_standard() に cn/informatics。`python3 tools/build_cjk_font.py`
 CN / 信息科技 は七年级〜高中（36 単元）まで完了。三〜六年级（第二・三学段：信息交流与分享、在线学习与生活、数据与编码、身边的算法、过程与控制）は必要なら後で
 
+US-TX / Computer Science（Technology Applications TEKS, 19 TAC Chapter 126, adopted 2022（K–8：§126.1・126.2・126.3・126.8・126.9・126.10・126.17・126.18・126.19）、高校は Chapter 127 Subchapter O：Fundamentals of Computer Science §127.788、AP Computer Science Principles §127.772、AP Computer Science A §127.771）— country `us-tx`、subject `computer-science`（name「Computer Science」、sort 3）、grade `kindergarten`〜`grade-8`・`fundamentals-of-computer-science`（sort 9）・`ap-computer-science-principles`（10）・`ap-computer-science-a`（11）。
+生成：`python3 tools/tx_cs.py grade-4 [slug|番号]`（seed は 175000 + 1000 × GRADES の順番 + sort）。US の情報（us_cs.units、Fundamentals は us の intro-to-computer-science）を新しい seed で作り、K–8 は CSTA の分野から TEKS の strand（CT Computational Thinking 1・2、CI Creativity and Innovation 4、DL Data Literacy 5〜7、DE・DS Digital Citizenship 8・9／10、PT Practical Technology Concepts 11・12）に割り当て、standard_code は「4.1, 4.2」、standard_text は strand の要約＋「(summary of the Texas Essential Knowledge and Skills for Technology Applications, Grade 4, 19 TAC §126.9, adopted 2022)」。
+Fundamentals は「TEKS §127.788 (Algorithms and Programming)」と自前の要約（HS_SUM）、AP は「TEKS §127.772; AP CSP 3.12–3.14 (…)」。standard_url は TEA の ch126a.pdf・ch126b.pdf・ch127o.pdf。core.php の subject_standard()・grade_standard() に us-tx/computer-science。us_cs・us_cs_hs・us_cs_csp・us_cs_csa を直したら tx_cs.py も実行する
+US-TX / Computer Science は Kindergarten〜AP Computer Science A（124 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

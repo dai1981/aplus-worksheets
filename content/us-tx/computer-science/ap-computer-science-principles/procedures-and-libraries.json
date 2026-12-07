@@ -1,0 +1,1157 @@
+{
+ "slug": "procedures-and-libraries",
+ "title": "Procedures and libraries",
+ "seo_title": "Texas AP CSP: Procedures and libraries Practice Questions",
+ "short_title": "Procedures",
+ "domain": "Algorithms and Programming",
+ "standard_code": "TEKS §127.772; AP CSP 3.12–3.14 (AAP-3.A–AAP-3.D)",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Calling and developing procedures with parameters and return values; procedural abstraction and modularity; libraries and APIs. (summary of the Texas Essential Knowledge and Skills for AP Computer Science Principles, 19 TAC §127.772, and the College Board course framework; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free Texas AP Computer Science Principles practice on procedures: calling and writing procedures with parameters and RETURN, procedural abstraction, libraries and APIs. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.772).",
+ "key_big": "Parameters in, RETURN out",
+ "key_sub": "A procedure takes arguments through its parameters and can RETURN a value to the place it was called.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>procedure</b> is a named group of instructions. <b>PROCEDURE name(p1, p2) { … }</b> defines it; calling name(3, 5) passes <b>arguments</b> to the <b>parameters</b>. <b>RETURN(expression)</b> ends the procedure and sends a value back. <b>Procedural abstraction</b> means using a procedure by knowing what it does, not how. <b>Libraries</b> are collections of procedures, and an <b>API</b> explains how to use them.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>PROCEDURE f(n) { RETURN(n * 2 + 1) }. What is f(f(2))?</p><p class='sn-ex-s'>f(2) = 5.</p><p class='sn-ex-s'>f(5) = 11.</p><p class='sn-ex-a'>Answer: 11</p></div><h2>Common mistakes</h2><ul><li>Mixing up parameters (in the definition) and arguments (in the call).</li><li>Thinking code after RETURN still runs.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use procedures?",
+   "a": "They remove repeated code, make programs easier to read and test, and let you change how something works in one place."
+  },
+  {
+   "q": "What is an API?",
+   "a": "A specification that tells programmers what each procedure in a library does and how to call it."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Trace the procedure",
+   "items": [
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 3 + 2)<br>}<br>DISPLAY(process(3) + process(1))</span>What is displayed when this code runs?",
+     "c": [
+      "17",
+      "12",
+      "14",
+      "16"
+     ],
+     "a": 3,
+     "e": "process(3) = 11 and process(1) = 5, so the sum is 16."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 2 + 4)<br>}<br>DISPLAY(f(6) + f(3))</span>What is displayed when this code runs?",
+     "c": [
+      "27",
+      "22",
+      "26",
+      "18"
+     ],
+     "a": 2,
+     "e": "f(6) = 16 and f(3) = 10, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE score(n)<br>{<br>    RETURN(n * 4 + 4)<br>}<br>DISPLAY(score(score(4)))</span>What is displayed when this code runs?",
+     "c": [
+      "84",
+      "20",
+      "68",
+      "88"
+     ],
+     "a": 0,
+     "e": "score(4) = 4 × 4 + 4 = 20, then score(20) = 84."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 2 + 5)<br>}<br>DISPLAY(calc(calc(6)))</span>What is displayed when this code runs?",
+     "c": [
+      "17",
+      "29",
+      "44",
+      "39"
+     ],
+     "a": 3,
+     "e": "calc(6) = 6 × 2 + 5 = 17, then calc(17) = 39."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 3 + 1)<br>}<br>DISPLAY(process(6) + process(1))</span>What is displayed when this code runs?",
+     "c": [
+      "22",
+      "21",
+      "23",
+      "24"
+     ],
+     "a": 2,
+     "e": "process(6) = 19 and process(1) = 4, so the sum is 23."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE update(n)<br>{<br>    RETURN(n * 2 + 2)<br>}<br>DISPLAY(update(update(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "4",
+      "6",
+      "10",
+      "12"
+     ],
+     "a": 2,
+     "e": "update(1) = 1 × 2 + 2 = 4, then update(4) = 10."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE update(n)<br>{<br>    RETURN(n * 4 + 9)<br>}<br>DISPLAY(update(update(6)))</span>What is displayed when this code runs?",
+     "c": [
+      "33",
+      "141",
+      "150",
+      "105"
+     ],
+     "a": 1,
+     "e": "update(6) = 6 × 4 + 9 = 33, then update(33) = 141."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 4 + 4)<br>}<br>DISPLAY(process(6) + process(3))</span>What is displayed when this code runs?",
+     "c": [
+      "40",
+      "44",
+      "36",
+      "45"
+     ],
+     "a": 1,
+     "e": "process(6) = 28 and process(3) = 16, so the sum is 44."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 4 + 7)<br>}<br>DISPLAY(calc(1) + calc(3))</span>What is displayed when this code runs?",
+     "c": [
+      "30",
+      "16",
+      "31",
+      "23"
+     ],
+     "a": 0,
+     "e": "calc(1) = 11 and calc(3) = 19, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 2 + 8)<br>}<br>DISPLAY(process(process(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "28",
+      "10",
+      "12",
+      "36"
+     ],
+     "a": 0,
+     "e": "process(1) = 1 × 2 + 8 = 10, then process(10) = 28."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 2 + 7)<br>}<br>DISPLAY(f(f(6)))</span>What is displayed when this code runs?",
+     "c": [
+      "19",
+      "45",
+      "52",
+      "31"
+     ],
+     "a": 1,
+     "e": "f(6) = 6 × 2 + 7 = 19, then f(19) = 45."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE change(n)<br>{<br>    RETURN(n * 4 + 3)<br>}<br>DISPLAY(change(change(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "7",
+      "34",
+      "19",
+      "31"
+     ],
+     "a": 3,
+     "e": "change(1) = 1 × 4 + 3 = 7, then change(7) = 31."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 3 + 4)<br>}<br>DISPLAY(calc(calc(2)))</span>What is displayed when this code runs?",
+     "c": [
+      "22",
+      "34",
+      "10",
+      "38"
+     ],
+     "a": 1,
+     "e": "calc(2) = 2 × 3 + 4 = 10, then calc(10) = 34."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE score(n)<br>{<br>    RETURN(n * 4 + 5)<br>}<br>DISPLAY(score(2) + score(5))</span>What is displayed when this code runs?",
+     "c": [
+      "39",
+      "33",
+      "28",
+      "38"
+     ],
+     "a": 3,
+     "e": "score(2) = 13 and score(5) = 25, so the sum is 38."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 4 + 1)<br>}<br>DISPLAY(calc(3) + calc(5))</span>What is displayed when this code runs?",
+     "c": [
+      "34",
+      "35",
+      "32",
+      "33"
+     ],
+     "a": 0,
+     "e": "calc(3) = 13 and calc(5) = 21, so the sum is 34."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 2 + 6)<br>}<br>DISPLAY(process(6) + process(3))</span>What is displayed when this code runs?",
+     "c": [
+      "31",
+      "18",
+      "24",
+      "30"
+     ],
+     "a": 3,
+     "e": "process(6) = 18 and process(3) = 12, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 4 + 4)<br>}<br>DISPLAY(f(f(3)))</span>What is displayed when this code runs?",
+     "c": [
+      "16",
+      "52",
+      "68",
+      "72"
+     ],
+     "a": 2,
+     "e": "f(3) = 3 × 4 + 4 = 16, then f(16) = 68."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 3 + 9)<br>}<br>DISPLAY(calc(1) + calc(3))</span>What is displayed when this code runs?",
+     "c": [
+      "21",
+      "31",
+      "30",
+      "12"
+     ],
+     "a": 2,
+     "e": "calc(1) = 12 and calc(3) = 18, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE change(n)<br>{<br>    RETURN(n * 2 + 2)<br>}<br>DISPLAY(change(change(2)))</span>What is displayed when this code runs?",
+     "c": [
+      "14",
+      "16",
+      "10",
+      "6"
+     ],
+     "a": 0,
+     "e": "change(2) = 2 × 2 + 2 = 6, then change(6) = 14."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE change(n)<br>{<br>    RETURN(n * 2 + 9)<br>}<br>DISPLAY(change(1) + change(3))</span>What is displayed when this code runs?",
+     "c": [
+      "27",
+      "26",
+      "17",
+      "8"
+     ],
+     "a": 1,
+     "e": "change(1) = 11 and change(3) = 15, so the sum is 26."
+    }
+   ]
+  },
+  {
+   "title": "Key words",
+   "items": [
+    {
+     "q": "Which term is described here: using a procedure by knowing what it does, without needing to know how it does it?",
+     "c": [
+      "a parameter",
+      "RETURN",
+      "modularity",
+      "procedural abstraction"
+     ],
+     "a": 3,
+     "e": "Procedural abstraction: using a procedure by knowing what it does, without needing to know how it does it."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a software library – a collection of procedures that can be used to create new programs",
+      "modularity – dividing a program into separate parts, such as procedures",
+      "an API – using a procedure by knowing what it does, without needing to know how it does it",
+      "a procedure – a named group of programming instructions that may have parameters and return values"
+     ],
+     "a": 2,
+     "e": "An API: describes how the procedures in a library behave and can be used."
+    },
+    {
+     "q": "What is RETURN?",
+     "c": [
+      "giving a collection of data a name, such as a list, without the details of how it is stored",
+      "dividing a program into separate parts, such as procedures",
+      "ends the procedure and sends a value back to where it was called",
+      "the value passed to a parameter when a procedure is called"
+     ],
+     "a": 2,
+     "e": "RETURN: ends the procedure and sends a value back to where it was called."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a parameter – an input variable of a procedure",
+      "an API – describes how the procedures in a library behave and can be used",
+      "procedural abstraction – using a procedure by knowing what it does, without needing to know how it does it",
+      "a software library – dividing a program into separate parts, such as procedures"
+     ],
+     "a": 3,
+     "e": "A software library: a collection of procedures that can be used to create new programs."
+    },
+    {
+     "q": "What is a software library?",
+     "c": [
+      "dividing a program into separate parts, such as procedures",
+      "a collection of procedures that can be used to create new programs",
+      "describes how the procedures in a library behave and can be used",
+      "ends the procedure and sends a value back to where it was called"
+     ],
+     "a": 1,
+     "e": "A software library: a collection of procedures that can be used to create new programs."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a parameter – a named group of programming instructions that may have parameters and return values",
+      "modularity – dividing a program into separate parts, such as procedures",
+      "procedural abstraction – using a procedure by knowing what it does, without needing to know how it does it",
+      "data abstraction – giving a collection of data a name, such as a list, without the details of how it is stored"
+     ],
+     "a": 0,
+     "e": "A parameter: an input variable of a procedure."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "procedural abstraction – using a procedure by knowing what it does, without needing to know how it does it",
+      "data abstraction – giving a collection of data a name, such as a list, without the details of how it is stored",
+      "modularity – dividing a program into separate parts, such as procedures",
+      "a procedure – ends the procedure and sends a value back to where it was called"
+     ],
+     "a": 3,
+     "e": "A procedure: a named group of programming instructions that may have parameters and return values."
+    },
+    {
+     "q": "What is a procedure?",
+     "c": [
+      "using a procedure by knowing what it does, without needing to know how it does it",
+      "a named group of programming instructions that may have parameters and return values",
+      "dividing a program into separate parts, such as procedures",
+      "describes how the procedures in a library behave and can be used"
+     ],
+     "a": 1,
+     "e": "A procedure: a named group of programming instructions that may have parameters and return values."
+    },
+    {
+     "q": "What is modularity?",
+     "c": [
+      "using a procedure by knowing what it does, without needing to know how it does it",
+      "describes how the procedures in a library behave and can be used",
+      "dividing a program into separate parts, such as procedures",
+      "the value passed to a parameter when a procedure is called"
+     ],
+     "a": 2,
+     "e": "Modularity: dividing a program into separate parts, such as procedures."
+    },
+    {
+     "q": "Which term is described here: a named group of programming instructions that may have parameters and return values?",
+     "c": [
+      "a procedure",
+      "an argument",
+      "modularity",
+      "procedural abstraction"
+     ],
+     "a": 0,
+     "e": "A procedure: a named group of programming instructions that may have parameters and return values."
+    },
+    {
+     "q": "Which term is described here: ends the procedure and sends a value back to where it was called?",
+     "c": [
+      "an argument",
+      "procedural abstraction",
+      "RETURN",
+      "modularity"
+     ],
+     "a": 2,
+     "e": "RETURN: ends the procedure and sends a value back to where it was called."
+    },
+    {
+     "q": "Which term is described here: an input variable of a procedure?",
+     "c": [
+      "an API",
+      "procedural abstraction",
+      "a procedure",
+      "a parameter"
+     ],
+     "a": 3,
+     "e": "A parameter: an input variable of a procedure."
+    },
+    {
+     "q": "What is data abstraction?",
+     "c": [
+      "dividing a program into separate parts, such as procedures",
+      "a collection of procedures that can be used to create new programs",
+      "giving a collection of data a name, such as a list, without the details of how it is stored",
+      "an input variable of a procedure"
+     ],
+     "a": 2,
+     "e": "Data abstraction: giving a collection of data a name, such as a list, without the details of how it is stored."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "procedural abstraction – dividing a program into separate parts, such as procedures",
+      "a software library – a collection of procedures that can be used to create new programs",
+      "an argument – the value passed to a parameter when a procedure is called",
+      "a procedure – a named group of programming instructions that may have parameters and return values"
+     ],
+     "a": 0,
+     "e": "Procedural abstraction: using a procedure by knowing what it does, without needing to know how it does it."
+    },
+    {
+     "q": "What is a parameter?",
+     "c": [
+      "using a procedure by knowing what it does, without needing to know how it does it",
+      "the value passed to a parameter when a procedure is called",
+      "giving a collection of data a name, such as a list, without the details of how it is stored",
+      "an input variable of a procedure"
+     ],
+     "a": 3,
+     "e": "A parameter: an input variable of a procedure."
+    },
+    {
+     "q": "What is an API?",
+     "c": [
+      "describes how the procedures in a library behave and can be used",
+      "using a procedure by knowing what it does, without needing to know how it does it",
+      "the value passed to a parameter when a procedure is called",
+      "dividing a program into separate parts, such as procedures"
+     ],
+     "a": 0,
+     "e": "An API: describes how the procedures in a library behave and can be used."
+    },
+    {
+     "q": "Which term is described here: giving a collection of data a name, such as a list, without the details of how it is stored?",
+     "c": [
+      "a procedure",
+      "data abstraction",
+      "a parameter",
+      "a software library"
+     ],
+     "a": 1,
+     "e": "Data abstraction: giving a collection of data a name, such as a list, without the details of how it is stored."
+    },
+    {
+     "q": "Which term is described here: the value passed to a parameter when a procedure is called?",
+     "c": [
+      "a parameter",
+      "an argument",
+      "data abstraction",
+      "procedural abstraction"
+     ],
+     "a": 1,
+     "e": "An argument: the value passed to a parameter when a procedure is called."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an API – describes how the procedures in a library behave and can be used",
+      "modularity – a collection of procedures that can be used to create new programs",
+      "a parameter – using a procedure by knowing what it does, without needing to know how it does it",
+      "RETURN – a collection of procedures that can be used to create new programs"
+     ],
+     "a": 0,
+     "e": "An API: describes how the procedures in a library behave and can be used."
+    },
+    {
+     "q": "Which term is described here: describes how the procedures in a library behave and can be used?",
+     "c": [
+      "modularity",
+      "an API",
+      "an argument",
+      "data abstraction"
+     ],
+     "a": 1,
+     "e": "An API: describes how the procedures in a library behave and can be used."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which sentence about procedures is NOT correct?",
+     "c": [
+      "Using a list instead of many separate variables is a form of data abstraction.",
+      "A library and its API let programmers use code without writing it themselves.",
+      "You must read every line of a library before you can use it.",
+      "The same procedure can return different values for different arguments."
+     ],
+     "a": 2,
+     "e": "That statement is false. The API tells you what each procedure does."
+    },
+    {
+     "q": "Which statement about procedures is false?",
+     "c": [
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "A library and its API let programmers use code without writing it themselves.",
+      "Procedures make programs longer and harder to read.",
+      "Procedures with parameters can be reused for different values."
+     ],
+     "a": 2,
+     "e": "That statement is false. They remove repeated code and give parts clear names."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "A procedure can only be called once.",
+      "Procedures make programs longer and harder to read.",
+      "Changing how a procedure works always means changing every place it is called.",
+      "A procedure can call another procedure."
+     ],
+     "a": 3,
+     "e": "A procedure can call another procedure."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "A procedure can only be called once.",
+      "Procedures with parameters can be reused for different values.",
+      "Procedures make programs longer and harder to read."
+     ],
+     "a": 2,
+     "e": "Procedures with parameters can be reused for different values."
+    },
+    {
+     "q": "Which sentence about procedures is correct?",
+     "c": [
+      "Changing how a procedure works always means changing every place it is called.",
+      "The same procedure can return different values for different arguments.",
+      "Parameters and arguments mean exactly the same thing.",
+      "A procedure can only be called once."
+     ],
+     "a": 1,
+     "e": "The same procedure can return different values for different arguments."
+    },
+    {
+     "q": "Which sentence about procedures is correct?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "Procedures make programs longer and harder to read.",
+      "A procedure can only be called once.",
+      "RETURN sends a value back to the place the procedure was called."
+     ],
+     "a": 3,
+     "e": "RETURN sends a value back to the place the procedure was called."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "Procedures make programs longer and harder to read.",
+      "Procedures make a program easier to test, because each one can be tested on its own.",
+      "You must read every line of a library before you can use it.",
+      "Code after RETURN in the same procedure still runs."
+     ],
+     "a": 1,
+     "e": "Procedures make a program easier to test, because each one can be tested on its own."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "A procedure can only be called once.",
+      "Procedures make programs longer and harder to read.",
+      "Parameters and arguments mean exactly the same thing."
+     ],
+     "a": 0,
+     "e": "Procedural abstraction lets you change how a procedure works without changing the code that calls it."
+    },
+    {
+     "q": "Which sentence about procedures is NOT correct?",
+     "c": [
+      "Changing how a procedure works always means changing every place it is called.",
+      "A procedure can call another procedure.",
+      "A procedure does not have to return a value.",
+      "Procedures with parameters can be reused for different values."
+     ],
+     "a": 0,
+     "e": "That statement is false. If what it does stays the same, the calls do not change."
+    },
+    {
+     "q": "Which sentence about procedures is NOT correct?",
+     "c": [
+      "Code after RETURN in the same procedure still runs.",
+      "A procedure does not have to return a value.",
+      "Procedures with parameters can be reused for different values.",
+      "The same procedure can return different values for different arguments."
+     ],
+     "a": 0,
+     "e": "That statement is false. RETURN ends the procedure straight away."
+    },
+    {
+     "q": "Which statement about procedures is false?",
+     "c": [
+      "Procedures make a program easier to test, because each one can be tested on its own.",
+      "You must read every line of a library before you can use it.",
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "A procedure does not have to return a value."
+     ],
+     "a": 1,
+     "e": "That statement is false. The API tells you what each procedure does."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "Procedures make programs longer and harder to read.",
+      "Code after RETURN in the same procedure still runs.",
+      "You must read every line of a library before you can use it.",
+      "The same procedure can return different values for different arguments."
+     ],
+     "a": 3,
+     "e": "The same procedure can return different values for different arguments."
+    },
+    {
+     "q": "Which statement about procedures is false?",
+     "c": [
+      "The same procedure can return different values for different arguments.",
+      "Code after RETURN in the same procedure still runs.",
+      "A procedure does not have to return a value.",
+      "A library and its API let programmers use code without writing it themselves."
+     ],
+     "a": 1,
+     "e": "That statement is false. RETURN ends the procedure straight away."
+    },
+    {
+     "q": "Which sentence about procedures is NOT correct?",
+     "c": [
+      "Procedures make programs longer and harder to read.",
+      "A procedure does not have to return a value.",
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "Using a list instead of many separate variables is a form of data abstraction."
+     ],
+     "a": 0,
+     "e": "That statement is false. They remove repeated code and give parts clear names."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "Changing how a procedure works always means changing every place it is called.",
+      "Code after RETURN in the same procedure still runs.",
+      "A procedure does not have to return a value."
+     ],
+     "a": 3,
+     "e": "A procedure does not have to return a value."
+    },
+    {
+     "q": "Which sentence about procedures is NOT correct?",
+     "c": [
+      "A procedure can only be called once.",
+      "The same procedure can return different values for different arguments.",
+      "Procedures with parameters can be reused for different values.",
+      "RETURN sends a value back to the place the procedure was called."
+     ],
+     "a": 0,
+     "e": "That statement is false. A procedure can be called as many times as needed."
+    },
+    {
+     "q": "Which sentence about procedures is correct?",
+     "c": [
+      "Code after RETURN in the same procedure still runs.",
+      "Procedures with parameters can be reused for different values.",
+      "Changing how a procedure works always means changing every place it is called.",
+      "You must read every line of a library before you can use it."
+     ],
+     "a": 1,
+     "e": "Procedures with parameters can be reused for different values."
+    },
+    {
+     "q": "Which sentence about procedures is correct?",
+     "c": [
+      "Parameters and arguments mean exactly the same thing.",
+      "Changing how a procedure works always means changing every place it is called.",
+      "A procedure can call another procedure.",
+      "A procedure can only be called once."
+     ],
+     "a": 2,
+     "e": "A procedure can call another procedure."
+    },
+    {
+     "q": "Which sentence about procedures is correct?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "Procedures make programs longer and harder to read.",
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "Changing how a procedure works always means changing every place it is called."
+     ],
+     "a": 2,
+     "e": "Procedural abstraction lets you change how a procedure works without changing the code that calls it."
+    },
+    {
+     "q": "Which statement about procedures is true?",
+     "c": [
+      "Changing how a procedure works always means changing every place it is called.",
+      "Parameters and arguments mean exactly the same thing.",
+      "You must read every line of a library before you can use it.",
+      "RETURN sends a value back to the place the procedure was called."
+     ],
+     "a": 3,
+     "e": "RETURN sends a value back to the place the procedure was called."
+    }
+   ]
+  },
+  {
+   "title": "Procedures and loops",
+   "items": [
+    {
+     "q": "<span class='code'>total ← 1<br>i ← 1<br>REPEAT 5 TIMES<br>{<br>    total ← total * 2<br>    i ← i + 1<br>}<br>DISPLAY(total)</span>What is displayed when this code runs?",
+     "c": [
+      "64",
+      "32",
+      "10",
+      "16"
+     ],
+     "a": 1,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 2 + 6)<br>}<br>DISPLAY(f(4) + f(1))</span>What is displayed when this code runs?",
+     "c": [
+      "16",
+      "22",
+      "10",
+      "23"
+     ],
+     "a": 1,
+     "e": "f(4) = 14 and f(1) = 8, so the sum is 22."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 4 + 1)<br>}<br>DISPLAY(process(6) + process(1))</span>What is displayed when this code runs?",
+     "c": [
+      "29",
+      "31",
+      "30",
+      "28"
+     ],
+     "a": 2,
+     "e": "process(6) = 25 and process(1) = 5, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>total ← 1<br>i ← 1<br>REPEAT 3 TIMES<br>{<br>    total ← total * 2<br>    i ← i + 1<br>}<br>DISPLAY(total)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "4",
+      "8",
+      "16"
+     ],
+     "a": 2,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE update(n)<br>{<br>    RETURN(n * 2 + 1)<br>}<br>DISPLAY(update(update(3)))</span>What is displayed when this code runs?",
+     "c": [
+      "16",
+      "15",
+      "13",
+      "7"
+     ],
+     "a": 1,
+     "e": "update(3) = 3 × 2 + 1 = 7, then update(7) = 15."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 3 + 5)<br>}<br>DISPLAY(calc(3) + calc(4))</span>What is displayed when this code runs?",
+     "c": [
+      "26",
+      "21",
+      "32",
+      "31"
+     ],
+     "a": 3,
+     "e": "calc(3) = 14 and calc(4) = 17, so the sum is 31."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 3 + 5)<br>}<br>DISPLAY(process(5) + process(3))</span>What is displayed when this code runs?",
+     "c": [
+      "24",
+      "35",
+      "34",
+      "29"
+     ],
+     "a": 2,
+     "e": "process(5) = 20 and process(3) = 14, so the sum is 34."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE score(n)<br>{<br>    RETURN(n * 2 + 7)<br>}<br>DISPLAY(score(3) + score(4))</span>What is displayed when this code runs?",
+     "c": [
+      "21",
+      "14",
+      "29",
+      "28"
+     ],
+     "a": 3,
+     "e": "score(3) = 13 and score(4) = 15, so the sum is 28."
+    },
+    {
+     "q": "<span class='code'>sum ← 0<br>i ← 0<br>REPEAT 5 TIMES<br>{<br>    sum ← sum + i<br>    i ← i + 1<br>}<br>DISPLAY(sum)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "5",
+      "10",
+      "15"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 1, 2, 3, 4, so the total is 10."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 3 + 1)<br>}<br>DISPLAY(calc(1) + calc(1))</span>What is displayed when this code runs?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "9"
+     ],
+     "a": 1,
+     "e": "calc(1) = 4 and calc(1) = 4, so the sum is 8."
+    },
+    {
+     "q": "<span class='code'>s ← 0<br>i ← 1<br>REPEAT 6 TIMES<br>{<br>    s ← s + 4<br>    i ← i + 1<br>}<br>DISPLAY(s)</span>What is displayed when this code runs?",
+     "c": [
+      "10",
+      "24",
+      "20",
+      "28"
+     ],
+     "a": 1,
+     "e": "The loop runs 6 times and adds 4 each time: 6 × 4 = 24."
+    },
+    {
+     "q": "<span class='code'>s ← 0<br>i ← 1<br>REPEAT 5 TIMES<br>{<br>    s ← s + 4<br>    i ← i + 1<br>}<br>DISPLAY(s)</span>What is displayed when this code runs?",
+     "c": [
+      "20",
+      "9",
+      "24",
+      "16"
+     ],
+     "a": 0,
+     "e": "The loop runs 5 times and adds 4 each time: 5 × 4 = 20."
+    },
+    {
+     "q": "<span class='code'>sum ← 1<br>i ← 1<br>REPEAT 5 TIMES<br>{<br>    sum ← sum * 2<br>    i ← i + 1<br>}<br>DISPLAY(sum)</span>What is displayed when this code runs?",
+     "c": [
+      "32",
+      "10",
+      "64",
+      "16"
+     ],
+     "a": 0,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>total ← 1<br>i ← 1<br>REPEAT 4 TIMES<br>{<br>    total ← total * 2<br>    i ← i + 1<br>}<br>DISPLAY(total)</span>What is displayed when this code runs?",
+     "c": [
+      "6",
+      "32",
+      "8",
+      "16"
+     ],
+     "a": 3,
+     "e": "Doubling 4 times from 1: 2 × 2 × 2 × 2 = 16."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE process(n)<br>{<br>    RETURN(n * 4 + 3)<br>}<br>DISPLAY(process(process(4)))</span>What is displayed when this code runs?",
+     "c": [
+      "19",
+      "67",
+      "82",
+      "79"
+     ],
+     "a": 3,
+     "e": "process(4) = 4 × 4 + 3 = 19, then process(19) = 79."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE update(n)<br>{<br>    RETURN(n * 3 + 1)<br>}<br>DISPLAY(update(update(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "13",
+      "4",
+      "14",
+      "10"
+     ],
+     "a": 0,
+     "e": "update(1) = 1 × 3 + 1 = 4, then update(4) = 13."
+    },
+    {
+     "q": "<span class='code'>sum ← 0<br>i ← 0<br>REPEAT 6 TIMES<br>{<br>    sum ← sum + i<br>    i ← i + 1<br>}<br>DISPLAY(sum)</span>What is displayed when this code runs?",
+     "c": [
+      "21",
+      "10",
+      "15",
+      "6"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 1, 2, 3, 4, 5, so the total is 15."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE change(n)<br>{<br>    RETURN(n * 4 + 6)<br>}<br>DISPLAY(change(2) + change(1))</span>What is displayed when this code runs?",
+     "c": [
+      "24",
+      "25",
+      "12",
+      "18"
+     ],
+     "a": 0,
+     "e": "change(2) = 14 and change(1) = 10, so the sum is 24."
+    },
+    {
+     "q": "<span class='code'>s ← 0<br>i ← 0<br>REPEAT 9 TIMES<br>{<br>    s ← s + i<br>    i ← i + 1<br>}<br>DISPLAY(s)</span>What is displayed when this code runs?",
+     "c": [
+      "9",
+      "28",
+      "45",
+      "36"
+     ],
+     "a": 3,
+     "e": "i takes the values 0, 1, 2, 3, 4, 5, 6, 7, 8, so the total is 36."
+    },
+    {
+     "q": "<span class='code'>total ← 0<br>i ← 1<br>REPEAT 6 TIMES<br>{<br>    total ← total + 4<br>    i ← i + 1<br>}<br>DISPLAY(total)</span>What is displayed when this code runs?",
+     "c": [
+      "24",
+      "10",
+      "28",
+      "20"
+     ],
+     "a": 0,
+     "e": "The loop runs 6 times and adds 4 each time: 6 × 4 = 24."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 4 + 7)<br>}<br>DISPLAY(calc(calc(3)))</span>What is displayed when this code runs?",
+     "c": [
+      "90",
+      "55",
+      "83",
+      "19"
+     ],
+     "a": 2,
+     "e": "calc(3) = 3 × 4 + 7 = 19, then calc(19) = 83."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 2 + 7)<br>}<br>DISPLAY(f(5) + f(2))</span>What is displayed when this code runs?",
+     "c": [
+      "28",
+      "29",
+      "21",
+      "14"
+     ],
+     "a": 0,
+     "e": "f(5) = 17 and f(2) = 11, so the sum is 28."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 4 + 5)<br>}<br>DISPLAY(f(f(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "46",
+      "41",
+      "21",
+      "9"
+     ],
+     "a": 1,
+     "e": "f(1) = 1 × 4 + 5 = 9, then f(9) = 41."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 3 + 4)<br>}<br>DISPLAY(f(2) + f(1))</span>What is displayed when this code runs?",
+     "c": [
+      "9",
+      "18",
+      "13",
+      "17"
+     ],
+     "a": 3,
+     "e": "f(2) = 10 and f(1) = 7, so the sum is 17."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 3 + 5)<br>}<br>DISPLAY(f(f(1)))</span>What is displayed when this code runs?",
+     "c": [
+      "34",
+      "14",
+      "29",
+      "8"
+     ],
+     "a": 2,
+     "e": "f(1) = 1 × 3 + 5 = 8, then f(8) = 29."
+    },
+    {
+     "q": "Which statement about libraries is true?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "Parameters and arguments mean exactly the same thing.",
+      "A procedure does not have to return a value.",
+      "Code after RETURN in the same procedure still runs."
+     ],
+     "a": 2,
+     "e": "A procedure does not have to return a value."
+    },
+    {
+     "q": "Which statement about libraries is false?",
+     "c": [
+      "RETURN sends a value back to the place the procedure was called.",
+      "A procedure does not have to return a value.",
+      "Procedures make a program easier to test, because each one can be tested on its own.",
+      "Changing how a procedure works always means changing every place it is called."
+     ],
+     "a": 3,
+     "e": "That statement is false. If what it does stays the same, the calls do not change."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a software library – a collection of procedures that can be used to create new programs",
+      "an argument – a named group of programming instructions that may have parameters and return values",
+      "data abstraction – using a procedure by knowing what it does, without needing to know how it does it",
+      "RETURN – a collection of procedures that can be used to create new programs"
+     ],
+     "a": 0,
+     "e": "A software library: a collection of procedures that can be used to create new programs."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE score(n)<br>{<br>    RETURN(n * 2 + 8)<br>}<br>DISPLAY(score(2) + score(4))</span>What is displayed when this code runs?",
+     "c": [
+      "28",
+      "29",
+      "12",
+      "20"
+     ],
+     "a": 0,
+     "e": "score(2) = 12 and score(4) = 16, so the sum is 28."
+    },
+    {
+     "q": "Which sentence about libraries is correct?",
+     "c": [
+      "RETURN sends a value back to the place the procedure was called.",
+      "Code after RETURN in the same procedure still runs.",
+      "Parameters and arguments mean exactly the same thing.",
+      "You must read every line of a library before you can use it."
+     ],
+     "a": 0,
+     "e": "RETURN sends a value back to the place the procedure was called."
+    },
+    {
+     "q": "Which sentence about libraries is correct?",
+     "c": [
+      "You must read every line of a library before you can use it.",
+      "Procedures with parameters can be reused for different values.",
+      "Code after RETURN in the same procedure still runs.",
+      "Parameters and arguments mean exactly the same thing."
+     ],
+     "a": 1,
+     "e": "Procedures with parameters can be reused for different values."
+    },
+    {
+     "q": "What is procedural abstraction?",
+     "c": [
+      "the value passed to a parameter when a procedure is called",
+      "an input variable of a procedure",
+      "ends the procedure and sends a value back to where it was called",
+      "using a procedure by knowing what it does, without needing to know how it does it"
+     ],
+     "a": 3,
+     "e": "Procedural abstraction: using a procedure by knowing what it does, without needing to know how it does it."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE calc(n)<br>{<br>    RETURN(n * 4 + 3)<br>}<br>DISPLAY(calc(calc(4)))</span>What is displayed when this code runs?",
+     "c": [
+      "67",
+      "19",
+      "79",
+      "82"
+     ],
+     "a": 2,
+     "e": "calc(4) = 4 × 4 + 3 = 19, then calc(19) = 79."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE f(n)<br>{<br>    RETURN(n * 3 + 1)<br>}<br>DISPLAY(f(f(3)))</span>What is displayed when this code runs?",
+     "c": [
+      "31",
+      "28",
+      "32",
+      "10"
+     ],
+     "a": 0,
+     "e": "f(3) = 3 × 3 + 1 = 10, then f(10) = 31."
+    },
+    {
+     "q": "<span class='code'>PROCEDURE update(n)<br>{<br>    RETURN(n * 3 + 9)<br>}<br>DISPLAY(update(update(2)))</span>What is displayed when this code runs?",
+     "c": [
+      "27",
+      "63",
+      "54",
+      "15"
+     ],
+     "a": 2,
+     "e": "update(2) = 2 × 3 + 9 = 15, then update(15) = 54."
+    },
+    {
+     "q": "Which statement about libraries is false?",
+     "c": [
+      "Procedures make a program easier to test, because each one can be tested on its own.",
+      "You must read every line of a library before you can use it.",
+      "Using a list instead of many separate variables is a form of data abstraction.",
+      "A procedure can call another procedure."
+     ],
+     "a": 1,
+     "e": "That statement is false. The API tells you what each procedure does."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "data abstraction – giving a collection of data a name, such as a list, without the details of how it is stored",
+      "a parameter – an input variable of a procedure",
+      "a procedure – a named group of programming instructions that may have parameters and return values",
+      "modularity – the value passed to a parameter when a procedure is called"
+     ],
+     "a": 3,
+     "e": "Modularity: dividing a program into separate parts, such as procedures."
+    },
+    {
+     "q": "Which statement about libraries is false?",
+     "c": [
+      "The same procedure can return different values for different arguments.",
+      "Procedures make programs longer and harder to read.",
+      "A procedure does not have to return a value.",
+      "Procedures with parameters can be reused for different values."
+     ],
+     "a": 1,
+     "e": "That statement is false. They remove repeated code and give parts clear names."
+    },
+    {
+     "q": "Which statement about libraries is true?",
+     "c": [
+      "Code after RETURN in the same procedure still runs.",
+      "Using a list instead of many separate variables is a form of data abstraction.",
+      "Procedures make programs longer and harder to read.",
+      "Parameters and arguments mean exactly the same thing."
+     ],
+     "a": 1,
+     "e": "Using a list instead of many separate variables is a form of data abstraction."
+    },
+    {
+     "q": "Which sentence about libraries is NOT correct?",
+     "c": [
+      "Using a list instead of many separate variables is a form of data abstraction.",
+      "Procedural abstraction lets you change how a procedure works without changing the code that calls it.",
+      "A procedure does not have to return a value.",
+      "Parameters and arguments mean exactly the same thing."
+     ],
+     "a": 3,
+     "e": "That statement is false. A parameter is the variable in the definition; an argument is the value passed in."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 11,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

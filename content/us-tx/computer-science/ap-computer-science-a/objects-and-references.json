@@ -1,0 +1,1157 @@
+{
+ "slug": "objects-and-references",
+ "title": "Objects, constructors and references",
+ "seo_title": "Texas AP CSA: Objects, constructors and references Practice Questions",
+ "short_title": "Objects",
+ "domain": "Using Objects and Methods",
+ "standard_code": "TEKS §127.771; AP CSA 1.12–1.14",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Objects as instances of classes; creating and storing objects with constructors; calling instance methods; reference variables, null and aliasing. (summary of the Texas Essential Knowledge and Skills for AP Computer Science A, 19 TAC §127.771, and the College Board course framework; code is in Java)",
+ "meta_desc": "Free Texas AP Computer Science A practice on objects: classes and objects, creating objects with new, calling instance methods, reference variables, null and aliasing. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.771).",
+ "key_big": "A variable holds a reference to an object",
+ "key_sub": "new creates an object. Copying a reference variable makes two names for the same object.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>class</b> is a blueprint and an <b>object</b> is one instance of it, created with <b>new</b>, which calls a <b>constructor</b>. A variable of a class type holds a <b>reference</b> to the object, not the object itself. After b = a; both variables refer to the <b>same object</b> (aliasing), so a change through one is seen through the other. A reference that points to no object is <b>null</b>; calling a method on it throws a NullPointerException.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Counter c = new Counter(5); Counter d = c; d.add(2); c.getCount()?</p><p class='sn-ex-s'>d and c are the same object.</p><p class='sn-ex-s'>Its count becomes 7.</p><p class='sn-ex-a'>Answer: 7</p></div><h2>Common mistakes</h2><ul><li>Thinking b = a makes a copy of the object.</li><li>Calling a method on a variable that is still null.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between a primitive and a reference variable?",
+   "a": "A primitive variable stores the value itself; a reference variable stores where an object is."
+  },
+  {
+   "q": "What does void mean in a method header?",
+   "a": "The method does not return a value."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Objects and methods",
+   "items": [
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>c.add(6);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "12",
+      "8",
+      "10"
+     ],
+     "a": 1,
+     "e": "count starts at 4, then add(6) and add(2) give 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>c.add(8);<br>c.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "15",
+      "16",
+      "12",
+      "11"
+     ],
+     "a": 0,
+     "e": "count starts at 4, then add(8) and add(3) give 15."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = c;<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "3",
+      "12",
+      "9"
+     ],
+     "a": 2,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 3 through d changes the count that c sees: 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "12",
+      "13",
+      "4"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 8 through d changes the count that c sees: 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(1);<br>c.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "14",
+      "10",
+      "13",
+      "4"
+     ],
+     "a": 2,
+     "e": "count starts at 3, then add(1) and add(9) give 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>c.add(2);<br>c.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "11",
+      "4",
+      "14",
+      "13"
+     ],
+     "a": 3,
+     "e": "count starts at 2, then add(2) and add(9) give 13."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "14",
+      "6",
+      "8",
+      "15"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 14."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>c.add(1);<br>c.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "17",
+      "18",
+      "10",
+      "8"
+     ],
+     "a": 0,
+     "e": "count starts at 7, then add(1) and add(9) give 17."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>c.add(5);<br>c.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "17",
+      "13",
+      "16",
+      "8"
+     ],
+     "a": 2,
+     "e": "count starts at 8, then add(5) and add(3) give 16."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = c;<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "6",
+      "10",
+      "3"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 3 through d changes the count that c sees: 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>Counter d = new Counter(5);<br>d.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "14",
+      "5",
+      "9",
+      "0"
+     ],
+     "a": 1,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 5."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>c.add(8);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "10",
+      "14",
+      "17",
+      "16"
+     ],
+     "a": 3,
+     "e": "count starts at 6, then add(8) and add(2) give 16."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>c.add(3);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "5",
+      "10",
+      "7",
+      "9"
+     ],
+     "a": 3,
+     "e": "count starts at 4, then add(3) and add(2) give 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "10",
+      "1",
+      "0",
+      "9"
+     ],
+     "a": 3,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = c;<br>d.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "6",
+      "9",
+      "16",
+      "15"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 9 through d changes the count that c sees: 15."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "0",
+      "9",
+      "4"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "11",
+      "10",
+      "6"
+     ],
+     "a": 2,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = c;<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 3 through d changes the count that c sees: 5."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>c.add(6);<br>c.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "12",
+      "13",
+      "10"
+     ],
+     "a": 1,
+     "e": "count starts at 2, then add(6) and add(4) give 12."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>Counter d = new Counter(5);<br>d.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "5",
+      "0",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 5."
+    }
+   ]
+  },
+  {
+   "title": "Key words",
+   "items": [
+    {
+     "q": "What is an API?",
+     "c": [
+      "a blueprint that defines the attributes and behaviors of objects",
+      "code that runs when an object is created with new and sets its starting state",
+      "documentation that tells you what the classes and methods of a library do",
+      "a reference that does not point to any object"
+     ],
+     "a": 2,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an object – a specific instance of a class",
+      "an instance variable – the method name and its list of parameter types",
+      "null – a reference that does not point to any object",
+      "a void method – a method that does not return a value"
+     ],
+     "a": 1,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "Which term is described here: documentation that tells you what the classes and methods of a library do?",
+     "c": [
+      "a static method",
+      "an instance variable",
+      "an API",
+      "a class"
+     ],
+     "a": 2,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "Which term is described here: the method name and its list of parameter types?",
+     "c": [
+      "a method signature",
+      "a class",
+      "null",
+      "an API"
+     ],
+     "a": 0,
+     "e": "A method signature: the method name and its list of parameter types."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a class – a blueprint that defines the attributes and behaviors of objects",
+      "null – a method that belongs to the class and is called with the class name",
+      "an object – a specific instance of a class",
+      "a void method – a method that does not return a value"
+     ],
+     "a": 1,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "What is a static method?",
+     "c": [
+      "a reference that does not point to any object",
+      "documentation that tells you what the classes and methods of a library do",
+      "a method that belongs to the class and is called with the class name",
+      "the method name and its list of parameter types"
+     ],
+     "a": 2,
+     "e": "A static method: a method that belongs to the class and is called with the class name."
+    },
+    {
+     "q": "Which term is described here: a method that does not return a value?",
+     "c": [
+      "an API",
+      "a constructor",
+      "a void method",
+      "a static method"
+     ],
+     "a": 2,
+     "e": "A void method: a method that does not return a value."
+    },
+    {
+     "q": "What is null?",
+     "c": [
+      "a reference that does not point to any object",
+      "a method that belongs to the class and is called with the class name",
+      "a blueprint that defines the attributes and behaviors of objects",
+      "an attribute that each object of a class has its own copy of"
+     ],
+     "a": 0,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "Which term is described here: code that runs when an object is created with new and sets its starting state?",
+     "c": [
+      "an API",
+      "an instance variable",
+      "a void method",
+      "a constructor"
+     ],
+     "a": 3,
+     "e": "A constructor: code that runs when an object is created with new and sets its starting state."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a static method – code that runs when an object is created with new and sets its starting state",
+      "null – a reference that does not point to any object",
+      "an instance variable – an attribute that each object of a class has its own copy of",
+      "an API – documentation that tells you what the classes and methods of a library do"
+     ],
+     "a": 0,
+     "e": "A static method: a method that belongs to the class and is called with the class name."
+    },
+    {
+     "q": "Which term is described here: a reference that does not point to any object?",
+     "c": [
+      "a constructor",
+      "an API",
+      "null",
+      "a void method"
+     ],
+     "a": 2,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "Which term is described here: a method that belongs to the class and is called with the class name?",
+     "c": [
+      "a constructor",
+      "null",
+      "a void method",
+      "a static method"
+     ],
+     "a": 3,
+     "e": "A static method: a method that belongs to the class and is called with the class name."
+    },
+    {
+     "q": "What is a class?",
+     "c": [
+      "a blueprint that defines the attributes and behaviors of objects",
+      "a reference that does not point to any object",
+      "a method that belongs to the class and is called with the class name",
+      "documentation that tells you what the classes and methods of a library do"
+     ],
+     "a": 0,
+     "e": "A class: a blueprint that defines the attributes and behaviors of objects."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an API – an attribute that each object of a class has its own copy of",
+      "a constructor – a specific instance of a class",
+      "a method signature – a specific instance of a class",
+      "a static method – a method that belongs to the class and is called with the class name"
+     ],
+     "a": 3,
+     "e": "A static method: a method that belongs to the class and is called with the class name."
+    },
+    {
+     "q": "What is a constructor?",
+     "c": [
+      "an attribute that each object of a class has its own copy of",
+      "code that runs when an object is created with new and sets its starting state",
+      "documentation that tells you what the classes and methods of a library do",
+      "the method name and its list of parameter types"
+     ],
+     "a": 1,
+     "e": "A constructor: code that runs when an object is created with new and sets its starting state."
+    },
+    {
+     "q": "What is an object?",
+     "c": [
+      "a specific instance of a class",
+      "a method that belongs to the class and is called with the class name",
+      "an attribute that each object of a class has its own copy of",
+      "a reference that does not point to any object"
+     ],
+     "a": 0,
+     "e": "An object: a specific instance of a class."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a class – a blueprint that defines the attributes and behaviors of objects",
+      "a static method – a reference that does not point to any object",
+      "an API – documentation that tells you what the classes and methods of a library do",
+      "an instance variable – an attribute that each object of a class has its own copy of"
+     ],
+     "a": 1,
+     "e": "A static method: a method that belongs to the class and is called with the class name."
+    },
+    {
+     "q": "Which term is described here: a blueprint that defines the attributes and behaviors of objects?",
+     "c": [
+      "a constructor",
+      "a void method",
+      "a method signature",
+      "a class"
+     ],
+     "a": 3,
+     "e": "A class: a blueprint that defines the attributes and behaviors of objects."
+    },
+    {
+     "q": "What is a method signature?",
+     "c": [
+      "a method that belongs to the class and is called with the class name",
+      "code that runs when an object is created with new and sets its starting state",
+      "a method that does not return a value",
+      "the method name and its list of parameter types"
+     ],
+     "a": 3,
+     "e": "A method signature: the method name and its list of parameter types."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an instance variable – an attribute that each object of a class has its own copy of",
+      "a method signature – a method that does not return a value",
+      "null – a reference that does not point to any object",
+      "a constructor – code that runs when an object is created with new and sets its starting state"
+     ],
+     "a": 1,
+     "e": "A method signature: the method name and its list of parameter types."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about objects and methods is true?",
+     "c": [
+      "Two methods in the same class can have the same name if their parameter lists are different.",
+      "A void method returns 0 when it ends.",
+      "A primitive int variable can hold null.",
+      "You must create a Math object before using Math.abs."
+     ],
+     "a": 0,
+     "e": "Two methods in the same class can have the same name if their parameter lists are different."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "b = a; makes a new copy of the object a refers to.",
+      "Two methods in the same class can have the same name if their parameter lists are different.",
+      "new creates an object and calls a constructor.",
+      "A class can be used to create many objects."
+     ],
+     "a": 0,
+     "e": "That statement is false. It copies the reference, so both names refer to the same object."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "A primitive int variable can hold null.",
+      "You must create a Math object before using Math.abs.",
+      "new creates an object and calls a constructor.",
+      "Strings can be changed in place."
+     ],
+     "a": 2,
+     "e": "new creates an object and calls a constructor."
+    },
+    {
+     "q": "Which sentence about objects and methods is NOT correct?",
+     "c": [
+      "Strings can be created without new, by writing the text in quotes.",
+      "Calling a method on a null reference throws a NullPointerException.",
+      "new creates an object and calls a constructor.",
+      "A primitive int variable can hold null."
+     ],
+     "a": 3,
+     "e": "That statement is false. Only reference variables can be null."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "Strings can be changed in place.",
+      "The same method can return different values for different objects.",
+      "A class can be used to create many objects.",
+      "Strings can be created without new, by writing the text in quotes."
+     ],
+     "a": 0,
+     "e": "That statement is false. String objects are immutable; methods such as substring return a new String."
+    },
+    {
+     "q": "Which statement about objects and methods is true?",
+     "c": [
+      "You must create a Math object before using Math.abs.",
+      "Strings can be changed in place.",
+      "An object's methods can change its instance variables.",
+      "A primitive int variable can hold null."
+     ],
+     "a": 2,
+     "e": "An object's methods can change its instance variables."
+    },
+    {
+     "q": "Which statement about objects and methods is true?",
+     "c": [
+      "You must create a Math object before using Math.abs.",
+      "b = a; makes a new copy of the object a refers to.",
+      "A method signature includes the return type.",
+      "A String is an object, but an int is a primitive value."
+     ],
+     "a": 3,
+     "e": "A String is an object, but an int is a primitive value."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "You must create a Math object before using Math.abs.",
+      "Strings can be created without new, by writing the text in quotes.",
+      "Strings can be changed in place.",
+      "A method signature includes the return type."
+     ],
+     "a": 1,
+     "e": "Strings can be created without new, by writing the text in quotes."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "An object's methods can change its instance variables.",
+      "Math methods are static, so they are called with the class name, as in Math.sqrt(9).",
+      "A class can be used to create many objects.",
+      "A primitive int variable can hold null."
+     ],
+     "a": 3,
+     "e": "That statement is false. Only reference variables can be null."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "A method signature includes the return type.",
+      "A void method does not return a value.",
+      "Strings can be changed in place.",
+      "A primitive int variable can hold null."
+     ],
+     "a": 1,
+     "e": "A void method does not return a value."
+    },
+    {
+     "q": "Which sentence about objects and methods is NOT correct?",
+     "c": [
+      "b = a; makes a new copy of the object a refers to.",
+      "Math methods are static, so they are called with the class name, as in Math.sqrt(9).",
+      "A String is an object, but an int is a primitive value.",
+      "Calling a method on a null reference throws a NullPointerException."
+     ],
+     "a": 0,
+     "e": "That statement is false. It copies the reference, so both names refer to the same object."
+    },
+    {
+     "q": "Which sentence about objects and methods is NOT correct?",
+     "c": [
+      "A String is an object, but an int is a primitive value.",
+      "You must create a Math object before using Math.abs.",
+      "An object's methods can change its instance variables.",
+      "Calling a method on a null reference throws a NullPointerException."
+     ],
+     "a": 1,
+     "e": "That statement is false. Math methods are static."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "Strings can be created without new, by writing the text in quotes.",
+      "A void method does not return a value.",
+      "A void method returns 0 when it ends.",
+      "An object's methods can change its instance variables."
+     ],
+     "a": 2,
+     "e": "That statement is false. A void method returns nothing."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "You must create a Math object before using Math.abs.",
+      "A primitive int variable can hold null.",
+      "A String is an object, but an int is a primitive value.",
+      "A method signature includes the return type."
+     ],
+     "a": 2,
+     "e": "A String is an object, but an int is a primitive value."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "Strings can be changed in place.",
+      "A primitive int variable can hold null.",
+      "A void method returns 0 when it ends.",
+      "A class can be used to create many objects."
+     ],
+     "a": 3,
+     "e": "A class can be used to create many objects."
+    },
+    {
+     "q": "Which statement about objects and methods is true?",
+     "c": [
+      "You must create a Math object before using Math.abs.",
+      "b = a; makes a new copy of the object a refers to.",
+      "A primitive int variable can hold null.",
+      "The same method can return different values for different objects."
+     ],
+     "a": 3,
+     "e": "The same method can return different values for different objects."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "The same method can return different values for different objects.",
+      "A method signature includes the return type.",
+      "new creates an object and calls a constructor.",
+      "Calling a method on a null reference throws a NullPointerException."
+     ],
+     "a": 1,
+     "e": "That statement is false. In Java the signature is the name and the parameter types."
+    },
+    {
+     "q": "Which statement about objects and methods is true?",
+     "c": [
+      "Math methods are static, so they are called with the class name, as in Math.sqrt(9).",
+      "b = a; makes a new copy of the object a refers to.",
+      "A primitive int variable can hold null.",
+      "A method signature includes the return type."
+     ],
+     "a": 0,
+     "e": "Math methods are static, so they are called with the class name, as in Math.sqrt(9)."
+    },
+    {
+     "q": "Which sentence about objects and methods is correct?",
+     "c": [
+      "Strings can be changed in place.",
+      "A method signature includes the return type.",
+      "The same method can return different values for different objects.",
+      "You must create a Math object before using Math.abs."
+     ],
+     "a": 2,
+     "e": "The same method can return different values for different objects."
+    },
+    {
+     "q": "Which statement about objects and methods is false?",
+     "c": [
+      "Strings can be created without new, by writing the text in quotes.",
+      "You must create a Math object before using Math.abs.",
+      "Calling a method on a null reference throws a NullPointerException.",
+      "An object's methods can change its instance variables."
+     ],
+     "a": 1,
+     "e": "That statement is false. Math methods are static."
+    }
+   ]
+  },
+  {
+   "title": "References",
+   "items": [
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "an error message",
+      "array"
+     ],
+     "a": 1,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "an error message",
+      "code",
+      "true",
+      "false"
+     ],
+     "a": 2,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>c.add(9);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "21",
+      "13",
+      "22",
+      "17"
+     ],
+     "a": 0,
+     "e": "count starts at 4, then add(9) and add(8) give 21."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>c.add(4);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "6",
+      "15",
+      "12",
+      "14"
+     ],
+     "a": 3,
+     "e": "count starts at 2, then add(4) and add(8) give 14."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "7",
+      "0",
+      "16"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(4);<br>c.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "13",
+      "17",
+      "16",
+      "7"
+     ],
+     "a": 2,
+     "e": "count starts at 9, then add(4) and add(3) give 16."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"hello\");<br>String b = new String(\"hello\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "hello",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "array"
+     ],
+     "a": 0,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"class\");<br>String b = new String(\"class\");<br>System.out.println(a.equals(b));</span>What is printed?",
+     "c": [
+      "class",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 3,
+     "e": "equals compares the characters, which are the same."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"array\");<br>String b = new String(\"array\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "array",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>b = a;<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "code",
+      "an error message",
+      "true",
+      "false"
+     ],
+     "a": 2,
+     "e": "After b = a, both variables refer to the same object, so == is true."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "16",
+      "6",
+      "15",
+      "9"
+     ],
+     "a": 2,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 15."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"java\");<br>String b = new String(\"java\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "java",
+      "an error message",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>c.add(1);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "2",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "count starts at 1, then add(1) and add(8) give 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "12",
+      "11",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 11."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = new Counter(2);<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "2",
+      "5",
+      "0",
+      "3"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 2."
+    },
+    {
+     "q": "<span class='code'>String a = new String(\"code\");<br>String b = new String(\"code\");<br>System.out.println(a == b);</span>What is printed?",
+     "c": [
+      "code",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "== compares references. a and b are two different objects, so == is false even though the text is the same. Use equals to compare text."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = c;<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "2",
+      "10",
+      "8",
+      "11"
+     ],
+     "a": 1,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 8 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = new Counter(4);<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "0",
+      "12",
+      "4"
+     ],
+     "a": 3,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 4."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = new Counter(1);<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "a": 1,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 1."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = new Counter(4);<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "0",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 3,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 4."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>c.add(9);<br>c.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "25",
+      "26",
+      "18",
+      "16"
+     ],
+     "a": 0,
+     "e": "count starts at 7, then add(9) and add(9) give 25."
+    },
+    {
+     "q": "Which sentence about references is correct?",
+     "c": [
+      "A primitive int variable can hold null.",
+      "new creates an object and calls a constructor.",
+      "A void method returns 0 when it ends.",
+      "b = a; makes a new copy of the object a refers to."
+     ],
+     "a": 1,
+     "e": "new creates an object and calls a constructor."
+    },
+    {
+     "q": "Which statement about references is false?",
+     "c": [
+      "Strings can be changed in place.",
+      "Math methods are static, so they are called with the class name, as in Math.sqrt(9).",
+      "A String is an object, but an int is a primitive value.",
+      "Calling a method on a null reference throws a NullPointerException."
+     ],
+     "a": 0,
+     "e": "That statement is false. String objects are immutable; methods such as substring return a new String."
+    },
+    {
+     "q": "Which term is described here: a specific instance of a class?",
+     "c": [
+      "null",
+      "a method signature",
+      "a class",
+      "an object"
+     ],
+     "a": 3,
+     "e": "An object: a specific instance of a class."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>c.add(1);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "count starts at 5, then add(1) and add(2) give 8."
+    },
+    {
+     "q": "Which statement about references is false?",
+     "c": [
+      "A String is an object, but an int is a primitive value.",
+      "b = a; makes a new copy of the object a refers to.",
+      "A class can be used to create many objects.",
+      "A void method does not return a value."
+     ],
+     "a": 1,
+     "e": "That statement is false. It copies the reference, so both names refer to the same object."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(5);<br>c.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "18",
+      "19",
+      "9",
+      "14"
+     ],
+     "a": 0,
+     "e": "count starts at 9, then add(5) and add(4) give 18."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = new Counter(1);<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 1."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "5",
+      "10",
+      "9"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 9."
+    },
+    {
+     "q": "Which sentence about references is NOT correct?",
+     "c": [
+      "A String is an object, but an int is a primitive value.",
+      "A method signature includes the return type.",
+      "An object's methods can change its instance variables.",
+      "Strings can be created without new, by writing the text in quotes."
+     ],
+     "a": 1,
+     "e": "That statement is false. In Java the signature is the name and the parameter types."
+    },
+    {
+     "q": "Which statement about references is true?",
+     "c": [
+      "A primitive int variable can hold null.",
+      "A void method returns 0 when it ends.",
+      "Two methods in the same class can have the same name if their parameter lists are different.",
+      "b = a; makes a new copy of the object a refers to."
+     ],
+     "a": 2,
+     "e": "Two methods in the same class can have the same name if their parameter lists are different."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an object – a reference that does not point to any object",
+      "an API – documentation that tells you what the classes and methods of a library do",
+      "a class – code that runs when an object is created with new and sets its starting state",
+      "a constructor – a specific instance of a class"
+     ],
+     "a": 1,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an instance variable – a method that does not return a value",
+      "a void method – an attribute that each object of a class has its own copy of",
+      "null – a reference that does not point to any object",
+      "an object – a reference that does not point to any object"
+     ],
+     "a": 2,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an instance variable – a specific instance of a class",
+      "an object – the method name and its list of parameter types",
+      "a void method – a method that does not return a value",
+      "null – the method name and its list of parameter types"
+     ],
+     "a": 2,
+     "e": "A void method: a method that does not return a value."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(7);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "10",
+      "9",
+      "12",
+      "13"
+     ],
+     "a": 2,
+     "e": "count starts at 3, then add(7) and add(2) give 12."
+    },
+    {
+     "q": "Which statement about references is false?",
+     "c": [
+      "A void method returns 0 when it ends.",
+      "new creates an object and calls a constructor.",
+      "An object's methods can change its instance variables.",
+      "The same method can return different values for different objects."
+     ],
+     "a": 0,
+     "e": "That statement is false. A void method returns nothing."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = c;<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "2",
+      "6",
+      "8"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 2 through d changes the count that c sees: 8."
+    },
+    {
+     "q": "Which sentence about references is NOT correct?",
+     "c": [
+      "The same method can return different values for different objects.",
+      "A primitive int variable can hold null.",
+      "An object's methods can change its instance variables.",
+      "Two methods in the same class can have the same name if their parameter lists are different."
+     ],
+     "a": 1,
+     "e": "That statement is false. Only reference variables can be null."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = c;<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "1",
+      "10",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 8 through d changes the count that c sees: 9."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

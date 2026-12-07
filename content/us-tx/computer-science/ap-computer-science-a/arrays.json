@@ -1,0 +1,1157 @@
+{
+ "slug": "arrays",
+ "title": "Arrays",
+ "seo_title": "Texas AP CSA: Arrays Practice Questions",
+ "short_title": "Arrays",
+ "domain": "Data Collections",
+ "standard_code": "TEKS §127.771; AP CSA 4.3–4.5",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Array creation and access; default values; traversing arrays with for and enhanced for loops; developing algorithms using arrays. (summary of the Texas Essential Knowledge and Skills for AP Computer Science A, 19 TAC §127.771, and the College Board course framework; code is in Java)",
+ "meta_desc": "Free Texas AP Computer Science A practice on arrays: creating arrays, default values, length, index out of bounds, traversing with for and enhanced for loops, and array algorithms. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.771).",
+ "key_big": "Indexes run from 0 to length − 1",
+ "key_sub": "arr.length has no brackets. Index arr.length is out of bounds. An enhanced for loop cannot change the array.",
+ "body_html": "<h2>How to think about it</h2><p>An <b>array</b> stores a fixed number of values of one type. int[] nums = new int[5]; fills it with default values (0, 0.0, false or null); int[] nums = {4, 7, 1}; lists the values. Indexes run from 0 to <b>nums.length − 1</b>; using any other index throws an <b>ArrayIndexOutOfBoundsException</b>. Traverse with a for loop over the indexes or an <b>enhanced for</b> loop, for (int v : nums), whose variable is a copy of each element. Standard algorithms find sums, averages, minimums, maximums and counts, and shift or reverse elements.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>int[] a = {5, 2, 9}; a[a.length - 1]?</p><p class='sn-ex-s'>length is 3.</p><p class='sn-ex-s'>Index 2 is the last element.</p><p class='sn-ex-a'>Answer: 9</p></div><h2>Common mistakes</h2><ul><li>Using index length, which is one past the end.</li><li>Changing the loop variable in an enhanced for loop and expecting the array to change.</li></ul>",
+ "faq": [
+  {
+   "q": "What are the default values in a new array?",
+   "a": "0 for int, 0.0 for double, false for boolean and null for objects."
+  },
+  {
+   "q": "When should you use a regular for loop instead of an enhanced for loop?",
+   "a": "When you need the index or want to change the elements."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Indexes and length",
+   "items": [
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[5];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "null",
+      "0",
+      "0.0",
+      "false"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 24, 21, 24, 6, 17};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "5",
+      "17",
+      "7"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {10, 3, 8, 27, 6, 2, 26};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "8",
+      "7",
+      "6",
+      "26"
+     ],
+     "a": 1,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {13, 15, 25, 30};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "60",
+      "26",
+      "13",
+      "0"
+     ],
+     "a": 2,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 13."
+    },
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[4];<br>System.out.println(a[3]);</span>What is printed?",
+     "c": [
+      "0.0",
+      "0",
+      "false",
+      "null"
+     ],
+     "a": 2,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[4];<br>System.out.println(a[2]);</span>What is printed?",
+     "c": [
+      "null",
+      "false",
+      "0",
+      "0.0"
+     ],
+     "a": 1,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[4];<br>System.out.println(a[1]);</span>What is printed?",
+     "c": [
+      "null",
+      "0.0",
+      "false",
+      "0"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {20, 15, 29, 20, 2, 18};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "29"
+     ],
+     "a": 0,
+     "e": "m keeps the index of the largest element so far. The largest is 29, at index 2."
+    },
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[3];<br>System.out.println(a[2]);</span>What is printed?",
+     "c": [
+      "0.0",
+      "0",
+      "null",
+      "false"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {26, 14, 8, 24};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "48",
+      "26",
+      "52",
+      "0"
+     ],
+     "a": 1,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 26."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {11, 18, 6, 25, 17, 15};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "25",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "m keeps the index of the largest element so far. The largest is 25, at index 3."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {27, 4, 7, 8};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "8",
+      "4",
+      "27",
+      "7"
+     ],
+     "a": 2,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 27, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>String[] a = new String[8];<br>System.out.println(a[1]);</span>What is printed?",
+     "c": [
+      "null",
+      "0",
+      "0.0",
+      "false"
+     ],
+     "a": 0,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {1, 25, 3, 28, 6, 13, 20};<br>System.out.println(nums[2]);</span>What is printed?",
+     "c": [
+      "25",
+      "3",
+      "2",
+      "28"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so nums[2] is the element in position 3: 3."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {30, 26, 1, 5, 22};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "22",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[4];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "false",
+      "null",
+      "0.0",
+      "0"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {24, 29, 25, 5, 29};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "29",
+      "4"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 30, 29, 18, 28, 27, 3};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "3",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {8, 3, 7, 11, 14, 10};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "8",
+      "14",
+      "10",
+      "3"
+     ],
+     "a": 0,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 8, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[8];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "false",
+      "0.0",
+      "0",
+      "null"
+     ],
+     "a": 2,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    }
+   ]
+  },
+  {
+   "title": "Traversing arrays",
+   "items": [
+    {
+     "q": "<span class='code'>int[] scores = {15, 13, 2, 8, 12, 21};<br>int c = 0;<br>for (int v : scores) {<br>    if (v &gt; 13) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 13: 15, 21."
+    },
+    {
+     "q": "<span class='code'>int[] data = {19, 14, 20, 37};<br>System.out.println(data[1]);</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "20",
+      "1",
+      "19"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 14."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {5, 27, 36, 15, 14, 19};<br>System.out.println(nums[4]);</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "4",
+      "19",
+      "15"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so nums[4] is the 5th item: 14."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {22, 8, 30, 20};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "30",
+      "80",
+      "58",
+      "60"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 22 + 8 + 30 + 20 = 80."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {38, 32, 10, 27, 26};<br>System.out.println(scores[1]);</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "10",
+      "38",
+      "1"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 32."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {19, 39, 11, 21, 13};<br>int c = 0;<br>for (int v : scores) {<br>    if (v &gt; 21) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 21: 39."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {11, 17, 6, 33, 18, 23};<br>int t = 0;<br>for (int v : nums) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "97",
+      "85",
+      "33",
+      "108"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 11 + 17 + 6 + 33 + 18 + 23 = 108."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {36, 23, 25, 5, 22};<br>int m = nums[0];<br>for (int v : nums) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "5",
+      "111",
+      "22"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {2, 13, 38, 24, 31};<br>int m = scores[0];<br>for (int v : scores) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "108",
+      "2",
+      "31",
+      "38"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {26, 29, 12, 33};<br>int m = nums[0];<br>for (int v : nums) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "33",
+      "100",
+      "12"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 33."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {27, 17, 37, 2, 20};<br>int t = 0;<br>for (int v : nums) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "76",
+      "103",
+      "37",
+      "83"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 27 + 17 + 37 + 2 + 20 = 103."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {6, 14, 35, 17};<br>int c = 0;<br>for (int v : scores) {<br>    if (v &gt; 17) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 17: 35."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {15, 22, 37, 16, 20, 30};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "110",
+      "37",
+      "125",
+      "140"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 15 + 22 + 37 + 16 + 20 + 30 = 140."
+    },
+    {
+     "q": "<span class='code'>int[] data = {7, 14, 38, 36, 13};<br>int c = 0;<br>for (int v : data) {<br>    if (v &gt; 13) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 13: 14, 38, 36."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {30, 11, 9, 4, 7, 28};<br>int m = scores[0];<br>for (int v : scores) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "89",
+      "28",
+      "30",
+      "4"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 30."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {4, 36, 20, 14};<br>int c = 0;<br>for (int v : nums) {<br>    if (v &gt; 20) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 20: 36."
+    },
+    {
+     "q": "<span class='code'>int[] data = {39, 30, 3, 33};<br>System.out.println(data[1]);</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "39",
+      "1",
+      "30"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 30."
+    },
+    {
+     "q": "<span class='code'>int[] data = {37, 7, 27, 35, 20, 39};<br>System.out.println(data[1]);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "37",
+      "7",
+      "27"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 7."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {23, 37, 34, 3};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "94",
+      "37",
+      "97",
+      "74"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 23 + 37 + 34 + 3 = 97."
+    },
+    {
+     "q": "<span class='code'>int[] data = {24, 18, 16, 13};<br>System.out.println(data[1]);</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "1",
+      "18",
+      "24"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 18."
+    }
+   ]
+  },
+  {
+   "title": "Array algorithms",
+   "items": [
+    {
+     "q": "<span class='code'>int[] nums = {3, 23, 30, 14, 21};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "14",
+      "23",
+      "21",
+      "3"
+     ],
+     "a": 3,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 3, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {26, 23, 13, 23, 19, 20, 7};<br>System.out.println(nums[3]);</span>What is printed?",
+     "c": [
+      "3",
+      "13",
+      "19",
+      "23"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so nums[3] is the element in position 4: 23."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {2, 9, 30, 1, 17};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "30",
+      "4"
+     ],
+     "a": 1,
+     "e": "m keeps the index of the largest element so far. The largest is 30, at index 2."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {8, 30, 16, 26, 17, 16, 4};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "0 is printed",
+      "4 is printed",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "null is printed"
+     ],
+     "a": 2,
+     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {11, 13, 11, 24, 9, 20};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "20",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {13, 27, 6, 23};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "23",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 4. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {6, 17, 11, 1, 6, 8, 11};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "11"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {19, 15, 22, 16, 12, 21, 26};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "15",
+      "19",
+      "21",
+      "26"
+     ],
+     "a": 1,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 19, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {24, 23, 3, 23};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "1",
+      "3",
+      "24",
+      "0"
+     ],
+     "a": 3,
+     "e": "m keeps the index of the largest element so far. The largest is 24, at index 0."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {27, 9, 21, 14, 5, 27};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "0 is printed",
+      "null is printed",
+      "27 is printed",
+      "An ArrayIndexOutOfBoundsException is thrown"
+     ],
+     "a": 3,
+     "e": "The last index is nums.length − 1 = 5, so index 6 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 12, 1, 7, 27};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "27",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {5, 10, 27, 18, 15, 17, 12};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "12",
+      "6"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {16, 16, 15, 16, 26, 14, 26};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "26",
+      "6"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {19, 12, 7, 1};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "3",
+      "19",
+      "0",
+      "1"
+     ],
+     "a": 2,
+     "e": "m keeps the index of the largest element so far. The largest is 19, at index 0."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 22, 15, 16, 18};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "18"
+     ],
+     "a": 1,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {30, 6, 26, 18, 27, 1};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "1",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {27, 6, 14, 17};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "17"
+     ],
+     "a": 2,
+     "e": "length is the number of elements: 4. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {23, 5, 25, 13, 2, 23};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "3",
+      "25",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "m keeps the index of the largest element so far. The largest is 25, at index 2."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {14, 17, 10, 28, 1, 12};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "24",
+      "28",
+      "14",
+      "0"
+     ],
+     "a": 2,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 14."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {4, 28, 2, 12, 14, 25, 3};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "25",
+      "4",
+      "28",
+      "3"
+     ],
+     "a": 1,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 4, spreads to every position."
+    }
+   ]
+  },
+  {
+   "title": "Arrays and loops",
+   "items": [
+    {
+     "q": "<span class='code'>int[] scores = {25, 32, 30, 35, 39};<br>System.out.println(scores[3]);</span>What is printed when this code runs?",
+     "c": [
+      "30",
+      "35",
+      "3",
+      "39"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so scores[3] is the 4th item: 35."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {19, 23, 17, 38, 31};<br>int m = nums[0];<br>for (int v : nums) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "19",
+      "38",
+      "31"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>int[] data = {2, 14, 9, 24};<br>int c = 0;<br>for (int v : data) {<br>    if (v &gt; 14) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 14: 24."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {28, 11, 24, 20, 16, 38};<br>int m = scores[0];<br>for (int v : scores) {<br>    if (v &gt; m) {<br>        m = v;<br>    }<br>}<br>System.out.println(m);</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "137",
+      "11",
+      "28"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {9, 27, 38, 14, 3, 30};<br>int c = 0;<br>for (int v : nums) {<br>    if (v &gt; 27) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 27: 38, 30."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {7, 4, 13, 18, 15};<br>int c = 0;<br>for (int v : scores) {<br>    if (v &gt; 15) {<br>        c = c + 1;<br>    }<br>}<br>System.out.println(c);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 15: 18."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 22, 21, 29};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "1",
+      "29",
+      "0",
+      "3"
+     ],
+     "a": 2,
+     "e": "m keeps the index of the largest element so far. The largest is 29, at index 0."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {3, 6, 21, 27};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "27 is printed",
+      "null is printed",
+      "0 is printed"
+     ],
+     "a": 0,
+     "e": "The last index is nums.length − 1 = 3, so index 4 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {37, 8, 31, 18};<br>int t = 0;<br>for (int v : nums) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "76",
+      "57",
+      "94",
+      "37"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 37 + 8 + 31 + 18 = 94."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {12, 22, 35, 36, 5, 18};<br>System.out.println(scores[2]);</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "36",
+      "35",
+      "22"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 35."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 18, 7, 2, 22, 15, 29};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "29",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {6, 22, 30, 2, 7, 16, 12};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "0 is printed",
+      "12 is printed",
+      "null is printed"
+     ],
+     "a": 0,
+     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {16, 12, 15, 14};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "41",
+      "57",
+      "43",
+      "16"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 16 + 12 + 15 + 14 = 57."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {30, 29, 9, 18};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "18 is printed",
+      "0 is printed",
+      "null is printed"
+     ],
+     "a": 0,
+     "e": "The last index is nums.length − 1 = 3, so index 4 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {14, 12, 10, 7, 14, 6, 23};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "null is printed",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "0 is printed",
+      "23 is printed"
+     ],
+     "a": 1,
+     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {32, 27, 24, 10, 8, 22};<br>int t = 0;<br>for (int v : nums) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "101",
+      "123",
+      "32",
+      "91"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 32 + 27 + 24 + 10 + 8 + 22 = 123."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {12, 7, 15, 30, 5, 6};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "12",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 12, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 7, 10, 2, 19};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "null is printed",
+      "0 is printed",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "19 is printed"
+     ],
+     "a": 2,
+     "e": "The last index is nums.length − 1 = 4, so index 5 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {25, 12, 12, 19, 19, 26, 24};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "12",
+      "24",
+      "26",
+      "25"
+     ],
+     "a": 3,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 25, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {12, 5, 19, 8, 10};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "0",
+      "24",
+      "20",
+      "12"
+     ],
+     "a": 3,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 12."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>double[] a = new double[3];<br>System.out.println(a[2]);</span>What is printed?",
+     "c": [
+      "0",
+      "null",
+      "0.0",
+      "false"
+     ],
+     "a": 2,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {27, 22, 29, 1, 17};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
+     "c": [
+      "22",
+      "27",
+      "17",
+      "1"
+     ],
+     "a": 1,
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 27, spreads to every position."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {13, 23, 30, 18, 25, 22, 12};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "8",
+      "12",
+      "7"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 7. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[8];<br>System.out.println(a[7]);</span>What is printed?",
+     "c": [
+      "0",
+      "null",
+      "0.0",
+      "false"
+     ],
+     "a": 0,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {2, 30, 1, 21, 17, 3};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "30"
+     ],
+     "a": 2,
+     "e": "m keeps the index of the largest element so far. The largest is 30, at index 1."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {39, 6, 35, 31, 26, 36};<br>System.out.println(scores[3]);</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "26",
+      "3",
+      "35"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[3] is the 4th item: 31."
+    },
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[7];<br>System.out.println(a[2]);</span>What is printed?",
+     "c": [
+      "0",
+      "false",
+      "null",
+      "0.0"
+     ],
+     "a": 1,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {28, 23, 6, 23};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "1",
+      "28",
+      "3",
+      "0"
+     ],
+     "a": 3,
+     "e": "m keeps the index of the largest element so far. The largest is 28, at index 0."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {11, 4, 2, 20, 2, 19, 18};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "0",
+      "22",
+      "36",
+      "11"
+     ],
+     "a": 3,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 11."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {12, 26, 33, 16, 27};<br>System.out.println(scores[1]);</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "33",
+      "1",
+      "26"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 26."
+    },
+    {
+     "q": "<span class='code'>int[] scores = {39, 20, 24, 9, 23, 38};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "114",
+      "39",
+      "153",
+      "115"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 39 + 20 + 24 + 9 + 23 + 38 = 153."
+    },
+    {
+     "q": "<span class='code'>int[] data = {9, 35, 38, 31};<br>int t = 0;<br>for (int v : data) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "113",
+      "82",
+      "104"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 9 + 35 + 38 + 31 = 113."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {29, 25, 11, 8, 9};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "4",
+      "9",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] scores = {14, 21, 7, 19, 37};<br>int t = 0;<br>for (int v : scores) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "61",
+      "98",
+      "84"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 14 + 21 + 7 + 19 + 37 = 98."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {8, 2, 39, 21};<br>System.out.println(nums[1]);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "39",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so nums[1] is the 2nd item: 2."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {25, 2, 3, 15, 29, 37};<br>int t = 0;<br>for (int v : nums) {<br>    t = t + v;<br>}<br>System.out.println(t);</span>What is printed when this code runs?",
+     "c": [
+      "111",
+      "74",
+      "37",
+      "86"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 25 + 2 + 3 + 15 + 29 + 37 = 111."
+    },
+    {
+     "q": "<span class='code'>int[] data = {33, 39, 35, 18};<br>System.out.println(data[1]);</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "39",
+      "33",
+      "1"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 39."
+    },
+    {
+     "q": "<span class='code'>String[] a = new String[6];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "0.0",
+      "null",
+      "0",
+      "false"
+     ],
+     "a": 1,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {11, 2, 9, 5, 16};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "5",
+      "16",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 5. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {24, 22, 2, 4, 23, 27};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "27"
+     ],
+     "a": 0,
+     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 12,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

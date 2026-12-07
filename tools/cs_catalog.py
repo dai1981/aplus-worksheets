@@ -12,6 +12,8 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("us-tx", "computer-science"): {"name": "Computer Science", "sort": 3,
+                                    "intro": "Texas computer science and technology applications worksheets with answers from Kindergarten to high school, aligned to the Technology Applications TEKS (K–8, adopted 2022) and the high school computer science TEKS (Fundamentals of Computer Science, AP Computer Science Principles and AP Computer Science A): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, block coding and Python, data and binary, computers and networks, digital citizenship and cybersecurity."},
     ("tw", "informatics"): {"name": "資訊科技", "sort": 4,
                             "intro": "國中七年級到高中的資訊科技練習題（附答案）：每個單元有簡短講解、100 題線上練習（立即批改、附詳解）和 A4 可列印的學習單。依十二年國教課綱（108 課綱）科技領域「資訊科技」的學習內容編排：運算思維與演算法、Python 程式設計、資料表示與處理、電腦系統與網路、資訊安全、個資與著作權，以及人工智慧。"},
     ("cn", "informatics"): {"name": "信息科技", "sort": 4,
@@ -204,6 +206,20 @@ TWI = {
     "grade-9": ("國中九年級", 9, "國中九年級資訊科技：搜尋與排序、堆疊與佇列、樹與圖、遞迴、模型與模擬、機器人與感測器、平行運算、網際網路的運作、假訊息與媒體素養。"),
     "grade-10": ("高中", 10, "高中資訊科技：資料庫與 SQL、資訊安全、密碼學、演算法的效率、2 的補數、有限狀態機與邏輯、人工智慧、資訊法律與倫理、專題製作與資訊職涯。"),
 }
+TXC = {
+    "kindergarten": ("Kindergarten", 0, "Kindergarten technology applications: steps in order, moving a robot with arrows, parts of a computer, technology around us and staying safe online."),
+    "grade-1": ("Grade 1", 1, "Grade 1 technology applications: algorithms in everyday life, programming a robot, finding bugs, using a computer, technology around us, sorting data and being safe and kind online."),
+    "grade-2": ("Grade 2", 2, "Grade 2 technology applications: sequences of instructions, repeat loops, debugging, inputs, outputs and storage, yes/no branching data and strong passwords."),
+    "grade-3": ("Grade 3", 3, "Grade 3 technology applications: loops, if … then … else, the internet and the web, search strategies, data in tables and being responsible online."),
+    "grade-4": ("Grade 4", 4, "Grade 4 technology applications: variables, conditions, flowcharts, spreadsheet formulas, how search engines work, networks and packets, and your digital footprint."),
+    "grade-5": ("Grade 5", 5, "Grade 5 technology applications: variables and loops, selection, binary numbers, how the internet works, HTML web pages, databases, inside a computer and online safety."),
+    "grade-6": ("Grade 6", 6, "Grade 6 technology applications: computational thinking, algorithms and flowcharts, Python variables and selection, binary numbers, hardware and software, spreadsheet models, networks and digital citizenship."),
+    "grade-7": ("Grade 7", 7, "Grade 7 technology applications: Python loops and lists, searching and sorting algorithms, binary addition and hexadecimal, images and sound, Boolean logic, HTML and CSS, and cybersecurity."),
+    "grade-8": ("Grade 8", 8, "Grade 8 technology applications: Python functions and strings, text and compression, the CPU and memory, networks and protocols, databases and SQL, encryption, and computer law and ethics."),
+    "fundamentals-of-computer-science": ("Fundamentals of Computer Science", 9, "Fundamentals of Computer Science (TEKS §127.788): algorithms and Python programming, trace tables, data representation, computing systems, networks, cybersecurity and impacts of computing."),
+    "ap-computer-science-principles": ("AP Computer Science Principles", 10, "AP Computer Science Principles (TEKS §127.772) practice in the exam's pseudocode: creative development, data, algorithms and programming, computer systems and networks, and the impact of computing."),
+    "ap-computer-science-a": ("AP Computer Science A", 11, "AP Computer Science A (TEKS §127.771) practice in Java: primitive types, the Math class, objects and String methods, if statements, loops, writing classes, arrays, ArrayList, 2D arrays, searching and sorting, recursion and text files."),
+}
 CNI = {
     "grade-7": ("七年级", 7, "七年级信息科技：计算思维、文件与应用软件、计算机硬件与软件、网络与互联网、二进制与数据编码、数字媒体与压缩、电子表格、算法与流程图、网络素养与信息伦理。"),
     "grade-8": ("八年级", 8, "八年级信息科技：Python 的变量与数据类型、条件判断与循环、列表与字典、函数与模块、程序调试、逻辑门、通信协议与 IP 地址、个人信息保护、数据分析。"),
@@ -372,6 +388,10 @@ def main():
         if os.path.isdir(os.path.join(base, "tw", "informatics", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("tw", "informatics", slug)]
             c["grades"].append({"country": "tw", "subject": "informatics", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in TXC.items():
+        if os.path.isdir(os.path.join(base, "us-tx", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("us-tx", "computer-science", slug)]
+            c["grades"].append({"country": "us-tx", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in CNI.items():
         if os.path.isdir(os.path.join(base, "cn", "informatics", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("cn", "informatics", slug)]

@@ -1,0 +1,1157 @@
+{
+ "slug": "parallel-and-distributed-computing",
+ "title": "Parallel and distributed computing",
+ "seo_title": "Texas AP CSP: Parallel and distributed computing Practice Questions",
+ "short_title": "Parallel computing",
+ "domain": "Computer Systems and Networks",
+ "standard_code": "TEKS §127.772; AP CSP 4.3 (CSN-2.A, CSN-2.B)",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Sequential, parallel and distributed computing; comparing the time taken and the speedup of parallel solutions; benefits and limits of parallel and distributed computing. (summary of the Texas Essential Knowledge and Skills for AP Computer Science Principles, 19 TAC §127.772, and the College Board course framework; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free Texas AP Computer Science Principles practice on parallel computing: sequential, parallel and distributed computing, the time a set of tasks takes, and speedup. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.772).",
+ "key_big": "Parallel time = the slowest processor",
+ "key_sub": "Sequential time adds every task. Parallel time is how long the busiest processor takes. Speedup = sequential ÷ parallel.",
+ "body_html": "<h2>How to think about it</h2><p><b>Sequential computing</b> runs operations one at a time, so its time is the sum of all the tasks. <b>Parallel computing</b> runs some operations at the same time; its time is set by the processor that finishes last. <b>Speedup</b> = sequential time ÷ parallel time. <b>Distributed computing</b> uses many computers to solve problems too large for one. Adding processors helps less and less when some tasks must wait for others.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Tasks of 30, 20 and 10 seconds on two processors. Shortest time?</p><p class='sn-ex-s'>Put 30 on one processor.</p><p class='sn-ex-s'>Put 20 + 10 on the other.</p><p class='sn-ex-s'>Both finish at 30.</p><p class='sn-ex-a'>Answer: 30 seconds</p></div><h2>Common mistakes</h2><ul><li>Dividing the sequential time by the number of processors without checking the tasks can be split evenly.</li><li>Calculating speedup as parallel ÷ sequential.</li></ul>",
+ "faq": [
+  {
+   "q": "Why can't more processors always make a program faster?",
+   "a": "Some parts must run in order, and a task cannot be split between processors."
+  },
+  {
+   "q": "What is an example of distributed computing?",
+   "a": "Searching the web, where many servers each handle part of the work, or a citizen science project that uses volunteers' computers."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Sequential and parallel time",
+   "items": [
+    {
+     "q": "A program has 3 independent tasks that take 50, 50, 60 seconds. Two processors finish all the tasks in 100 seconds at best. What is the speedup?",
+     "c": [
+      "60",
+      "0.62",
+      "2",
+      "1.6"
+     ],
+     "a": 3,
+     "e": "Speedup = sequential time ÷ parallel time = 160 ÷ 100 = 1.6."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 50, 10, 25, 40 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "50 seconds",
+      "65 seconds",
+      "125 seconds",
+      "62 seconds"
+     ],
+     "a": 2,
+     "e": "Sequentially the tasks run one after another: 50 + 10 + 25 + 40 = 125 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 50, 15, 15, 15 seconds. Two processors finish all the tasks in 50 seconds at best. What is the speedup?",
+     "c": [
+      "45",
+      "2",
+      "1.9",
+      "0.53"
+     ],
+     "a": 2,
+     "e": "Speedup = sequential time ÷ parallel time = 95 ÷ 50 = 1.9."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 40, 15, 40, 40, 20 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "40 seconds",
+      "80 seconds",
+      "155 seconds",
+      "77 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 80 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 30, 45, 30 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "45 seconds",
+      "60 seconds",
+      "120 seconds",
+      "65 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 60 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 15, 10, 25, 15, 50 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "115 seconds",
+      "60 seconds",
+      "50 seconds",
+      "57 seconds"
+     ],
+     "a": 0,
+     "e": "Sequentially the tasks run one after another: 15 + 10 + 25 + 15 + 50 = 115 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 30, 40, 30, 60 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "160 seconds",
+      "80 seconds",
+      "60 seconds",
+      "90 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 90 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 25, 30, 45 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "45 seconds",
+      "115 seconds",
+      "60 seconds",
+      "57 seconds"
+     ],
+     "a": 1,
+     "e": "Sequentially the tasks run one after another: 15 + 25 + 30 + 45 = 115 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 40, 10, 60, 60 seconds. Two processors finish all the tasks in 100 seconds at best. What is the speedup?",
+     "c": [
+      "1.7",
+      "70",
+      "0.59",
+      "2"
+     ],
+     "a": 0,
+     "e": "Speedup = sequential time ÷ parallel time = 170 ÷ 100 = 1.7."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 40, 45, 25, 60, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "195 seconds",
+      "97 seconds",
+      "60 seconds",
+      "100 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 100 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 60, 15, 25, 40, 15 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "77 seconds",
+      "80 seconds",
+      "60 seconds",
+      "155 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 80 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 50, 25, 50, 10, 20 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "155 seconds",
+      "50 seconds",
+      "80 seconds",
+      "77 seconds"
+     ],
+     "a": 0,
+     "e": "Sequentially the tasks run one after another: 50 + 25 + 50 + 10 + 20 = 155 seconds."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 45, 45, 30 seconds. Two processors finish all the tasks in 75 seconds at best. What is the speedup?",
+     "c": [
+      "1.6",
+      "2",
+      "45",
+      "0.62"
+     ],
+     "a": 0,
+     "e": "Speedup = sequential time ÷ parallel time = 120 ÷ 75 = 1.6."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 50, 50, 50, 20, 20 seconds. Two processors finish all the tasks in 100 seconds at best. What is the speedup?",
+     "c": [
+      "2",
+      "90",
+      "1.9",
+      "0.53"
+     ],
+     "a": 2,
+     "e": "Speedup = sequential time ÷ parallel time = 190 ÷ 100 = 1.9."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 40, 15, 30, 30 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "40 seconds",
+      "60 seconds",
+      "57 seconds",
+      "115 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 60 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 25, 30, 50 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "55 seconds",
+      "52 seconds",
+      "50 seconds",
+      "105 seconds"
+     ],
+     "a": 3,
+     "e": "Sequentially the tasks run one after another: 25 + 30 + 50 = 105 seconds."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 25, 15, 30 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "35 seconds",
+      "30 seconds",
+      "40 seconds",
+      "70 seconds"
+     ],
+     "a": 3,
+     "e": "Sequentially the tasks run one after another: 25 + 15 + 30 = 70 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 30, 40, 10 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "47 seconds",
+      "40 seconds",
+      "50 seconds",
+      "95 seconds"
+     ],
+     "a": 2,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 50 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 45, 10, 40, 25 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "120 seconds",
+      "60 seconds",
+      "65 seconds",
+      "45 seconds"
+     ],
+     "a": 0,
+     "e": "Sequentially the tasks run one after another: 45 + 10 + 40 + 25 = 120 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 30, 25, 25, 10 seconds. Two processors finish all the tasks in 50 seconds at best. What is the speedup?",
+     "c": [
+      "0.56",
+      "40",
+      "1.8",
+      "2"
+     ],
+     "a": 2,
+     "e": "Speedup = sequential time ÷ parallel time = 90 ÷ 50 = 1.8."
+    }
+   ]
+  },
+  {
+   "title": "Speedup",
+   "items": [
+    {
+     "q": "A program has 3 independent tasks that take 40, 30, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "40 seconds",
+      "95 seconds",
+      "47 seconds",
+      "55 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 55 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 30, 25, 20, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "55 seconds",
+      "100 seconds",
+      "30 seconds",
+      "50 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 50 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 10, 30, 45, 40 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "125 seconds",
+      "45 seconds",
+      "62 seconds",
+      "70 seconds"
+     ],
+     "a": 0,
+     "e": "Sequentially the tasks run one after another: 10 + 30 + 45 + 40 = 125 seconds."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 50, 20, 25 seconds. Two processors finish all the tasks in 50 seconds at best. What is the speedup?",
+     "c": [
+      "45",
+      "2",
+      "1.9",
+      "0.53"
+     ],
+     "a": 2,
+     "e": "Speedup = sequential time ÷ parallel time = 95 ÷ 50 = 1.9."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 50, 50, 30 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "65 seconds",
+      "50 seconds",
+      "80 seconds",
+      "130 seconds"
+     ],
+     "a": 2,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 80 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 30, 60, 60, 45 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "195 seconds",
+      "97 seconds",
+      "60 seconds",
+      "105 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 105 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 40, 45, 20, 30 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "70 seconds",
+      "67 seconds",
+      "45 seconds",
+      "135 seconds"
+     ],
+     "a": 0,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 70 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 45, 25, 50 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "135 seconds",
+      "70 seconds",
+      "50 seconds",
+      "67 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 70 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 15, 40, 50 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "55 seconds",
+      "52 seconds",
+      "105 seconds",
+      "50 seconds"
+     ],
+     "a": 2,
+     "e": "Sequentially the tasks run one after another: 15 + 40 + 50 = 105 seconds."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 60, 60, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "145 seconds",
+      "85 seconds",
+      "72 seconds",
+      "60 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 85 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 30, 15, 60, 50, 60 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "215 seconds",
+      "60 seconds",
+      "110 seconds",
+      "107 seconds"
+     ],
+     "a": 0,
+     "e": "Sequentially the tasks run one after another: 30 + 15 + 60 + 50 + 60 = 215 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 60, 40, 60, 10 seconds. Two processors finish all the tasks in 100 seconds at best. What is the speedup?",
+     "c": [
+      "2",
+      "1.7",
+      "70",
+      "0.59"
+     ],
+     "a": 1,
+     "e": "Speedup = sequential time ÷ parallel time = 170 ÷ 100 = 1.7."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 20, 45, 45, 45 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "77 seconds",
+      "155 seconds",
+      "45 seconds",
+      "90 seconds"
+     ],
+     "a": 1,
+     "e": "Sequentially the tasks run one after another: 20 + 45 + 45 + 45 = 155 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 30, 45, 20, 50 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "50 seconds",
+      "72 seconds",
+      "75 seconds",
+      "145 seconds"
+     ],
+     "a": 2,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 75 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 30, 25, 15 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "45 seconds",
+      "30 seconds",
+      "42 seconds",
+      "85 seconds"
+     ],
+     "a": 0,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 45 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 50, 45, 10 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "55 seconds",
+      "105 seconds",
+      "50 seconds",
+      "52 seconds"
+     ],
+     "a": 0,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 55 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 60, 45, 60 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "60 seconds",
+      "165 seconds",
+      "82 seconds",
+      "105 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 105 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 60, 30, 60, 20 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "170 seconds",
+      "60 seconds",
+      "90 seconds",
+      "85 seconds"
+     ],
+     "a": 2,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 90 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 50, 30, 45 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "75 seconds",
+      "62 seconds",
+      "50 seconds",
+      "125 seconds"
+     ],
+     "a": 3,
+     "e": "Sequentially the tasks run one after another: 50 + 30 + 45 = 125 seconds."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 40, 60, 10, 10, 50 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "90 seconds",
+      "170 seconds",
+      "85 seconds",
+      "60 seconds"
+     ],
+     "a": 1,
+     "e": "Sequentially the tasks run one after another: 40 + 60 + 10 + 10 + 50 = 170 seconds."
+    }
+   ]
+  },
+  {
+   "title": "Key words",
+   "items": [
+    {
+     "q": "Which statement about parallel computing is true?",
+     "c": [
+      "The time a parallel solution takes depends on the slowest processor.",
+      "A task can always be split between two processors.",
+      "Parallel computing runs every operation one after another.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 0,
+     "e": "The time a parallel solution takes depends on the slowest processor."
+    },
+    {
+     "q": "Which statement about parallel computing is true?",
+     "c": [
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Parallel computing makes every program finish instantly.",
+      "A task can always be split between two processors.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 0,
+     "e": "Distributed computing lets problems be solved that are too big for one computer."
+    },
+    {
+     "q": "Which statement about parallel computing is true?",
+     "c": [
+      "Parallel computing makes every program finish instantly.",
+      "Distributed computing only uses one computer.",
+      "Adding more processors does not always make a program faster.",
+      "Doubling the processors always halves the running time."
+     ],
+     "a": 2,
+     "e": "Adding more processors does not always make a program faster."
+    },
+    {
+     "q": "Which term is described here: the part of a program whose tasks can run at the same time?",
+     "c": [
+      "redundancy",
+      "the parallel portion",
+      "the sequential portion",
+      "distributed computing"
+     ],
+     "a": 1,
+     "e": "The parallel portion: the part of a program whose tasks can run at the same time."
+    },
+    {
+     "q": "Which statement about parallel computing is true?",
+     "c": [
+      "Distributed computing only uses one computer.",
+      "Splitting work evenly between processors gives a shorter parallel time.",
+      "Parallel computing makes every program finish instantly.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 1,
+     "e": "Splitting work evenly between processors gives a shorter parallel time."
+    },
+    {
+     "q": "Which sentence about parallel computing is correct?",
+     "c": [
+      "Distributed computing only uses one computer.",
+      "Speedup is the parallel time divided by the sequential time.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 2,
+     "e": "A speedup of 2 means the parallel solution is twice as fast."
+    },
+    {
+     "q": "Which statement about parallel computing is true?",
+     "c": [
+      "Distributed computing only uses one computer.",
+      "Parallel computing can be limited by the parts of a program that must run in order.",
+      "A task can always be split between two processors.",
+      "Parallel computing makes every program finish instantly."
+     ],
+     "a": 1,
+     "e": "Parallel computing can be limited by the parts of a program that must run in order."
+    },
+    {
+     "q": "What is a processor?",
+     "c": [
+      "including extra components so that a system keeps working if one fails",
+      "a program is split into smaller operations, some of which run at the same time",
+      "the part of a computer that carries out instructions",
+      "the part of a program whose steps must run one after another"
+     ],
+     "a": 2,
+     "e": "A processor: the part of a computer that carries out instructions."
+    },
+    {
+     "q": "Which sentence about parallel computing is correct?",
+     "c": [
+      "Parallel computing makes every program finish instantly.",
+      "Parallel computing runs every operation one after another.",
+      "A task can always be split between two processors.",
+      "Sequential time is the sum of the times of all the tasks."
+     ],
+     "a": 3,
+     "e": "Sequential time is the sum of the times of all the tasks."
+    },
+    {
+     "q": "Which term is described here: the time to finish a task sequentially divided by the time to finish it in parallel?",
+     "c": [
+      "a processor",
+      "the parallel portion",
+      "parallel computing",
+      "speedup"
+     ],
+     "a": 3,
+     "e": "Speedup: the time to finish a task sequentially divided by the time to finish it in parallel."
+    },
+    {
+     "q": "Which term is described here: operations are carried out in order, one at a time?",
+     "c": [
+      "sequential computing",
+      "distributed computing",
+      "the sequential portion",
+      "the parallel portion"
+     ],
+     "a": 0,
+     "e": "Sequential computing: operations are carried out in order, one at a time."
+    },
+    {
+     "q": "What is sequential computing?",
+     "c": [
+      "operations are carried out in order, one at a time",
+      "a program is split into smaller operations, some of which run at the same time",
+      "a system's ability to keep working when some of its parts fail",
+      "a program runs on several computers that work together"
+     ],
+     "a": 0,
+     "e": "Sequential computing: operations are carried out in order, one at a time."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "the sequential portion – the part of a program whose steps must run one after another",
+      "redundancy – including extra components so that a system keeps working if one fails",
+      "parallel computing – the part of a program whose tasks can run at the same time",
+      "the parallel portion – the part of a program whose tasks can run at the same time"
+     ],
+     "a": 2,
+     "e": "Parallel computing: a program is split into smaller operations, some of which run at the same time."
+    },
+    {
+     "q": "Which sentence about parallel computing is NOT correct?",
+     "c": [
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Doubling the processors always halves the running time.",
+      "Distributed computing lets problems be solved that are too big for one computer."
+     ],
+     "a": 2,
+     "e": "That statement is false. Some tasks must still wait for others."
+    },
+    {
+     "q": "Which sentence about parallel computing is NOT correct?",
+     "c": [
+      "Sequential time is the sum of the times of all the tasks.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 3,
+     "e": "That statement is false. It uses many computers working together."
+    },
+    {
+     "q": "Which term is described here: the part of a program whose steps must run one after another?",
+     "c": [
+      "sequential computing",
+      "the sequential portion",
+      "the parallel portion",
+      "parallel computing"
+     ],
+     "a": 1,
+     "e": "The sequential portion: the part of a program whose steps must run one after another."
+    },
+    {
+     "q": "What is the parallel portion?",
+     "c": [
+      "a program runs on several computers that work together",
+      "a system's ability to keep working when some of its parts fail",
+      "the time to finish a task sequentially divided by the time to finish it in parallel",
+      "the part of a program whose tasks can run at the same time"
+     ],
+     "a": 3,
+     "e": "The parallel portion: the part of a program whose tasks can run at the same time."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "speedup – the time to finish a task sequentially divided by the time to finish it in parallel",
+      "distributed computing – the part of a program whose steps must run one after another",
+      "the parallel portion – the part of a program whose tasks can run at the same time",
+      "the sequential portion – the part of a program whose steps must run one after another"
+     ],
+     "a": 1,
+     "e": "Distributed computing: a program runs on several computers that work together."
+    },
+    {
+     "q": "Which statement about parallel computing is false?",
+     "c": [
+      "Speedup is the parallel time divided by the sequential time.",
+      "Distributed computing can use the computers of volunteers around the world.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Distributed computing lets problems be solved that are too big for one computer."
+     ],
+     "a": 0,
+     "e": "That statement is false. Speedup is sequential time ÷ parallel time."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "speedup – the time to finish a task sequentially divided by the time to finish it in parallel",
+      "parallel computing – a program is split into smaller operations, some of which run at the same time",
+      "the sequential portion – the part of a program whose steps must run one after another",
+      "redundancy – a system's ability to keep working when some of its parts fail"
+     ],
+     "a": 3,
+     "e": "Redundancy: including extra components so that a system keeps working if one fails."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which sentence about parallel and distributed computing is correct?",
+     "c": [
+      "A task can always be split between two processors.",
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Parallel computing runs every operation one after another.",
+      "Parallel computing makes every program finish instantly."
+     ],
+     "a": 1,
+     "e": "Distributed computing lets problems be solved that are too big for one computer."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is false?",
+     "c": [
+      "Adding more processors does not always make a program faster.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 3,
+     "e": "That statement is false. It uses many computers working together."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is true?",
+     "c": [
+      "Speedup is the parallel time divided by the sequential time.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Parallel computing runs every operation one after another.",
+      "Parallel computing makes every program finish instantly."
+     ],
+     "a": 1,
+     "e": "A speedup of 2 means the parallel solution is twice as fast."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is true?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Parallel computing makes every program finish instantly.",
+      "Distributed computing only uses one computer.",
+      "Distributed computing lets problems be solved that are too big for one computer."
+     ],
+     "a": 3,
+     "e": "Distributed computing lets problems be solved that are too big for one computer."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is correct?",
+     "c": [
+      "Parallel computing makes every program finish instantly.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "A task can always be split between two processors.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 1,
+     "e": "A speedup of 2 means the parallel solution is twice as fast."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is NOT correct?",
+     "c": [
+      "Parallel computing can be limited by the parts of a program that must run in order.",
+      "Parallel computing makes every program finish instantly.",
+      "Speedup compares sequential time with parallel time.",
+      "Distributed computing lets problems be solved that are too big for one computer."
+     ],
+     "a": 1,
+     "e": "That statement is false. It can only run independent tasks at the same time."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is NOT correct?",
+     "c": [
+      "Speedup compares sequential time with parallel time.",
+      "Adding more processors does not always make a program faster.",
+      "Sequential time is the sum of the times of all the tasks.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 3,
+     "e": "That statement is false. That describes sequential computing."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is correct?",
+     "c": [
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Distributed computing only uses one computer.",
+      "Speedup is the parallel time divided by the sequential time.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 0,
+     "e": "Distributed computing can use the computers of volunteers around the world."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is false?",
+     "c": [
+      "Parallel computing can be limited by the parts of a program that must run in order.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Speedup is the parallel time divided by the sequential time.",
+      "Speedup compares sequential time with parallel time."
+     ],
+     "a": 2,
+     "e": "That statement is false. Speedup is sequential time ÷ parallel time."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is NOT correct?",
+     "c": [
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Sequential time is the sum of the times of all the tasks.",
+      "Speedup is the parallel time divided by the sequential time."
+     ],
+     "a": 3,
+     "e": "That statement is false. Speedup is sequential time ÷ parallel time."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is NOT correct?",
+     "c": [
+      "Distributed computing only uses one computer.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Adding more processors does not always make a program faster."
+     ],
+     "a": 0,
+     "e": "That statement is false. It uses many computers working together."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is false?",
+     "c": [
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Parallel computing can be limited by the parts of a program that must run in order.",
+      "A task can always be split between two processors.",
+      "Sequential time is the sum of the times of all the tasks."
+     ],
+     "a": 2,
+     "e": "That statement is false. Some tasks cannot be split."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is correct?",
+     "c": [
+      "Sequential time is the sum of the times of all the tasks.",
+      "A task can always be split between two processors.",
+      "Parallel computing makes every program finish instantly.",
+      "Speedup is the parallel time divided by the sequential time."
+     ],
+     "a": 0,
+     "e": "Sequential time is the sum of the times of all the tasks."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is false?",
+     "c": [
+      "A speedup of 2 means the parallel solution is twice as fast.",
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Doubling the processors always halves the running time."
+     ],
+     "a": 3,
+     "e": "That statement is false. Some tasks must still wait for others."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is false?",
+     "c": [
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Parallel computing makes every program finish instantly.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Splitting work evenly between processors gives a shorter parallel time."
+     ],
+     "a": 1,
+     "e": "That statement is false. It can only run independent tasks at the same time."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is correct?",
+     "c": [
+      "Distributed computing only uses one computer.",
+      "Doubling the processors always halves the running time.",
+      "Parallel computing can be limited by the parts of a program that must run in order.",
+      "Speedup is the parallel time divided by the sequential time."
+     ],
+     "a": 2,
+     "e": "Parallel computing can be limited by the parts of a program that must run in order."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is true?",
+     "c": [
+      "Splitting work evenly between processors gives a shorter parallel time.",
+      "Distributed computing only uses one computer.",
+      "Doubling the processors always halves the running time.",
+      "Parallel computing makes every program finish instantly."
+     ],
+     "a": 0,
+     "e": "Splitting work evenly between processors gives a shorter parallel time."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is true?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "A task can always be split between two processors.",
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 2,
+     "e": "Distributed computing can use the computers of volunteers around the world."
+    },
+    {
+     "q": "Which sentence about parallel and distributed computing is NOT correct?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Adding more processors does not always make a program faster.",
+      "Distributed computing lets problems be solved that are too big for one computer."
+     ],
+     "a": 0,
+     "e": "That statement is false. Some tasks must still wait for others."
+    },
+    {
+     "q": "Which statement about parallel and distributed computing is true?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Distributed computing only uses one computer.",
+      "Sequential time is the sum of the times of all the tasks.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 2,
+     "e": "Sequential time is the sum of the times of all the tasks."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "A program has 5 independent tasks that take 50, 20, 50, 10, 40 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "90 seconds",
+      "170 seconds",
+      "50 seconds",
+      "85 seconds"
+     ],
+     "a": 0,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 90 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "Which sentence about speedup is correct?",
+     "c": [
+      "A task can always be split between two processors.",
+      "Parallel computing makes every program finish instantly.",
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Distributed computing only uses one computer."
+     ],
+     "a": 2,
+     "e": "The time a parallel solution takes depends on the slowest processor."
+    },
+    {
+     "q": "Which statement about speedup is false?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Adding more processors does not always make a program faster.",
+      "Distributed computing can use the computers of volunteers around the world.",
+      "Sequential time is the sum of the times of all the tasks."
+     ],
+     "a": 0,
+     "e": "That statement is false. Some tasks must still wait for others."
+    },
+    {
+     "q": "Which statement about speedup is true?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Parallel computing makes every program finish instantly.",
+      "Sequential time is the sum of the times of all the tasks.",
+      "A task can always be split between two processors."
+     ],
+     "a": 2,
+     "e": "Sequential time is the sum of the times of all the tasks."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 10, 45, 60, 45 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "80 seconds",
+      "90 seconds",
+      "60 seconds",
+      "160 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 90 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 20, 15, 10, 60, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "130 seconds",
+      "70 seconds",
+      "65 seconds",
+      "60 seconds"
+     ],
+     "a": 1,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 70 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 25, 20, 40 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "40 seconds",
+      "45 seconds",
+      "85 seconds",
+      "42 seconds"
+     ],
+     "a": 2,
+     "e": "Sequentially the tasks run one after another: 25 + 20 + 40 = 85 seconds."
+    },
+    {
+     "q": "Which sentence about speedup is correct?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Distributed computing lets problems be solved that are too big for one computer.",
+      "Distributed computing only uses one computer.",
+      "Parallel computing runs every operation one after another."
+     ],
+     "a": 1,
+     "e": "Distributed computing lets problems be solved that are too big for one computer."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 40, 60, 60 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "100 seconds",
+      "160 seconds",
+      "80 seconds",
+      "60 seconds"
+     ],
+     "a": 1,
+     "e": "Sequentially the tasks run one after another: 40 + 60 + 60 = 160 seconds."
+    },
+    {
+     "q": "Which sentence about speedup is NOT correct?",
+     "c": [
+      "Doubling the processors always halves the running time.",
+      "Sequential time is the sum of the times of all the tasks.",
+      "Splitting work evenly between processors gives a shorter parallel time.",
+      "Speedup compares sequential time with parallel time."
+     ],
+     "a": 0,
+     "e": "That statement is false. Some tasks must still wait for others."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 15, 50, 30, 20, 30 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "72 seconds",
+      "75 seconds",
+      "145 seconds",
+      "50 seconds"
+     ],
+     "a": 2,
+     "e": "Sequentially the tasks run one after another: 15 + 50 + 30 + 20 + 30 = 145 seconds."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 45, 60, 60 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "105 seconds",
+      "82 seconds",
+      "165 seconds",
+      "60 seconds"
+     ],
+     "a": 0,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 105 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "Which statement about speedup is true?",
+     "c": [
+      "A task can always be split between two processors.",
+      "Parallel computing runs every operation one after another.",
+      "Distributed computing only uses one computer.",
+      "Adding more processors does not always make a program faster."
+     ],
+     "a": 3,
+     "e": "Adding more processors does not always make a program faster."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 60, 30, 50, 15, 20 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "90 seconds",
+      "60 seconds",
+      "87 seconds",
+      "175 seconds"
+     ],
+     "a": 3,
+     "e": "Sequentially the tasks run one after another: 60 + 30 + 50 + 15 + 20 = 175 seconds."
+    },
+    {
+     "q": "Which statement about speedup is true?",
+     "c": [
+      "Speedup is the parallel time divided by the sequential time.",
+      "Doubling the processors always halves the running time.",
+      "A task can always be split between two processors.",
+      "A speedup of 2 means the parallel solution is twice as fast."
+     ],
+     "a": 3,
+     "e": "A speedup of 2 means the parallel solution is twice as fast."
+    },
+    {
+     "q": "Which statement about speedup is true?",
+     "c": [
+      "The time a parallel solution takes depends on the slowest processor.",
+      "Parallel computing makes every program finish instantly.",
+      "A task can always be split between two processors.",
+      "Speedup is the parallel time divided by the sequential time."
+     ],
+     "a": 0,
+     "e": "The time a parallel solution takes depends on the slowest processor."
+    },
+    {
+     "q": "A program has 5 independent tasks that take 50, 25, 45, 45, 25 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "50 seconds",
+      "100 seconds",
+      "190 seconds",
+      "95 seconds"
+     ],
+     "a": 3,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 95 seconds. Parallel time is set by the slowest processor."
+    },
+    {
+     "q": "Which sentence about speedup is correct?",
+     "c": [
+      "Parallel computing makes every program finish instantly.",
+      "Distributed computing only uses one computer.",
+      "A task can always be split between two processors.",
+      "Sequential time is the sum of the times of all the tasks."
+     ],
+     "a": 3,
+     "e": "Sequential time is the sum of the times of all the tasks."
+    },
+    {
+     "q": "A program has 3 independent tasks that take 25, 25, 25 seconds. How long does it take on <b>one</b> processor (sequential computing)?",
+     "c": [
+      "37 seconds",
+      "75 seconds",
+      "25 seconds",
+      "50 seconds"
+     ],
+     "a": 1,
+     "e": "Sequentially the tasks run one after another: 25 + 25 + 25 = 75 seconds."
+    },
+    {
+     "q": "A program has 4 independent tasks that take 15, 30, 40, 20 seconds. Two processors run tasks at the same time. What is the shortest time to finish all the tasks?",
+     "c": [
+      "40 seconds",
+      "52 seconds",
+      "55 seconds",
+      "105 seconds"
+     ],
+     "a": 2,
+     "e": "Split the tasks between the two processors as evenly as possible; the busier processor needs 55 seconds. Parallel time is set by the slowest processor."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 16,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

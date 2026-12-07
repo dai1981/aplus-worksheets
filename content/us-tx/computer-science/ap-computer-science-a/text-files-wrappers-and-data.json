@@ -1,0 +1,1157 @@
+{
+ "slug": "text-files-wrappers-and-data",
+ "title": "Text files, wrapper classes and data",
+ "seo_title": "Texas AP CSA: Text files, wrapper classes and data Practice Questions",
+ "short_title": "Files and data",
+ "domain": "Data Collections",
+ "standard_code": "TEKS §127.771; AP CSA 4.1, 4.2, 4.6, 4.7",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Ethical and social issues around data collection; introduction to data sets; using text files with Scanner and File; wrapper classes Integer and Double with autoboxing and unboxing. (summary of the Texas Essential Knowledge and Skills for AP Computer Science A, 19 TAC §127.771, and the College Board course framework; code is in Java)",
+ "meta_desc": "Free Texas AP Computer Science A practice on files and data: reading text files with Scanner, Integer and Double, autoboxing, data sets, and the ethics of collecting and using data. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.771).",
+ "key_big": "hasNext() before next()",
+ "key_sub": "A Scanner reads a file one item at a time while hasNext() (or hasNextInt()) is true.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>Scanner</b> can read a text file: Scanner in = new Scanner(new File(\"data.txt\"));. Use <b>hasNext()</b> or <b>hasNextInt()</b> to check there is more input, and <b>next()</b>, <b>nextInt()</b>, <b>nextDouble()</b> or <b>nextLine()</b> to read it. <b>Integer</b> and <b>Double</b> are wrapper classes; Java converts between int and Integer automatically (autoboxing and unboxing). Programs that collect and use data must respect privacy and watch for bias.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>The file holds 3 8 5. The loop adds nextInt() while hasNextInt(). Total?</p><p class='sn-ex-s'>3 + 8 + 5.</p><p class='sn-ex-a'>Answer: 16</p></div><h2>Common mistakes</h2><ul><li>Calling next() without checking hasNext(), which fails at the end of the file.</li><li>Thinking an ArrayList can store int values without Integer.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between next() and nextLine()?",
+   "a": "next() reads one word (up to a space); nextLine() reads the rest of the line."
+  },
+  {
+   "q": "Why should programs care about data ethics?",
+   "a": "Data may be personal or biased, so programs should keep it secure, use it only with consent and check their results for unfairness."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Reading a file",
+   "items": [
+    {
+     "q": "The file <b>data.txt</b> contains: 14 8 14 13<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "4",
+      "49",
+      "36",
+      "13"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 14 + 8 + 14 + 13 = 49."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 12 9 6 10 13<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "37",
+      "5",
+      "13",
+      "50"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 12 + 9 + 6 + 10 + 13 = 50."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 9 11 19 11<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "50",
+      "11",
+      "4",
+      "39"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 9 + 11 + 19 + 11 = 50."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: garden pen map dog<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: garden."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 19 9 12 13 12 20<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "20",
+      "6",
+      "65",
+      "85"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 19 + 9 + 12 + 13 + 12 + 20 = 85."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 7 17 3 14 6<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "47",
+      "41"
+     ],
+     "a": 2,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 7 + 17 + 3 + 14 + 6 = 47."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 9 1 11 18 5 1<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "45",
+      "1",
+      "6",
+      "44"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 9 + 1 + 11 + 18 + 5 + 1 = 45."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 15 18 16 12<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "49",
+      "61",
+      "4",
+      "12"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 15 + 18 + 16 + 12 = 61."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: dog sun garden window tree<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: garden, window, tree."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 18 6 18<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "18",
+      "24",
+      "42",
+      "3"
+     ],
+     "a": 2,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 18 + 6 + 18 = 42."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: dog sky map sun garden tree<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: garden, tree."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: planet pen garden dog window<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: planet, garden, window."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 18 14 20 12 12<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "76",
+      "5",
+      "64",
+      "12"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 18 + 14 + 20 + 12 + 12 = 76."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 15 17 13<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "32",
+      "45",
+      "13",
+      "3"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 15 + 17 + 13 = 45."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 6 5 18<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "18",
+      "29",
+      "11",
+      "3"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 6 + 5 + 18 = 29."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 18 15 12 17<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "17",
+      "62",
+      "45",
+      "4"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 18 + 15 + 12 + 17 = 62."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 18 6 15 11<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "50",
+      "11",
+      "39",
+      "4"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 18 + 6 + 15 + 11 = 50."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 15 9 9 3<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "4",
+      "3",
+      "33",
+      "36"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 15 + 9 + 9 + 3 = 36."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: sun dog music pen map<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: music."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 8 11 9 16 17<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "5",
+      "17",
+      "44",
+      "61"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 8 + 11 + 9 + 16 + 17 = 61."
+    }
+   ]
+  },
+  {
+   "title": "Data words",
+   "items": [
+    {
+     "q": "What is hasNext()?",
+     "c": [
+      "returns true while there is more input to read",
+      "the automatic conversion of an int to an Integer",
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "the largest value an int can hold"
+     ],
+     "a": 0,
+     "e": "HasNext(): returns true while there is more input to read."
+    },
+    {
+     "q": "Which term is described here: a fixed-size list of elements of one type?",
+     "c": [
+      "a data set",
+      "hasNext()",
+      "an ArrayList",
+      "an array"
+     ],
+     "a": 3,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "What is a wrapper class?",
+     "c": [
+      "a fixed-size list of elements of one type",
+      "an object that reads input, such as the words and numbers in a text file",
+      "the automatic conversion of an Integer to an int",
+      "a class such as Integer or Double that stores a primitive value as an object"
+     ],
+     "a": 3,
+     "e": "A wrapper class: a class such as Integer or Double that stores a primitive value as an object."
+    },
+    {
+     "q": "What is an ArrayList?",
+     "c": [
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "the largest value an int can hold",
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "an object that reads input, such as the words and numbers in a text file"
+     ],
+     "a": 2,
+     "e": "An ArrayList: a list that can grow and shrink, which holds objects such as Integer."
+    },
+    {
+     "q": "Which term is described here: an object that reads input, such as the words and numbers in a text file?",
+     "c": [
+      "unboxing",
+      "an array",
+      "a Scanner",
+      "Integer.MAX_VALUE"
+     ],
+     "a": 2,
+     "e": "A Scanner: an object that reads input, such as the words and numbers in a text file."
+    },
+    {
+     "q": "Which term is described here: the automatic conversion of an int to an Integer?",
+     "c": [
+      "a wrapper class",
+      "autoboxing",
+      "an ArrayList",
+      "Integer.MAX_VALUE"
+     ],
+     "a": 1,
+     "e": "Autoboxing: the automatic conversion of an int to an Integer."
+    },
+    {
+     "q": "What is Integer.MAX_VALUE?",
+     "c": [
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "the largest value an int can hold",
+      "a collection of related data, often stored in a file or an array"
+     ],
+     "a": 2,
+     "e": "Integer.MAX_VALUE: the largest value an int can hold."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a wrapper class – returns true while there is more input to read",
+      "unboxing – a collection of related data, often stored in a file or an array",
+      "an array – a fixed-size list of elements of one type",
+      "a data set – an object that reads input, such as the words and numbers in a text file"
+     ],
+     "a": 2,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "Which term is described here: the automatic conversion of an Integer to an int?",
+     "c": [
+      "an ArrayList",
+      "unboxing",
+      "hasNext()",
+      "Integer.MAX_VALUE"
+     ],
+     "a": 1,
+     "e": "Unboxing: the automatic conversion of an Integer to an int."
+    },
+    {
+     "q": "Which term is described here: returns true while there is more input to read?",
+     "c": [
+      "hasNext()",
+      "an ArrayList",
+      "a data set",
+      "Integer.MAX_VALUE"
+     ],
+     "a": 0,
+     "e": "HasNext(): returns true while there is more input to read."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an array – a fixed-size list of elements of one type",
+      "a data set – the largest value an int can hold",
+      "an ArrayList – a list that can grow and shrink, which holds objects such as Integer",
+      "Integer.MAX_VALUE – the largest value an int can hold"
+     ],
+     "a": 1,
+     "e": "A data set: a collection of related data, often stored in a file or an array."
+    },
+    {
+     "q": "What is autoboxing?",
+     "c": [
+      "a collection of related data, often stored in a file or an array",
+      "the automatic conversion of an Integer to an int",
+      "the largest value an int can hold",
+      "the automatic conversion of an int to an Integer"
+     ],
+     "a": 3,
+     "e": "Autoboxing: the automatic conversion of an int to an Integer."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "hasNext() – returns true while there is more input to read",
+      "an ArrayList – a list that can grow and shrink, which holds objects such as Integer",
+      "a Scanner – an object that reads input, such as the words and numbers in a text file",
+      "a wrapper class – a list that can grow and shrink, which holds objects such as Integer"
+     ],
+     "a": 3,
+     "e": "A wrapper class: a class such as Integer or Double that stores a primitive value as an object."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a data set – a collection of related data, often stored in a file or an array",
+      "hasNext() – a class such as Integer or Double that stores a primitive value as an object",
+      "unboxing – the automatic conversion of an Integer to an int",
+      "autoboxing – the automatic conversion of an int to an Integer"
+     ],
+     "a": 1,
+     "e": "HasNext(): returns true while there is more input to read."
+    },
+    {
+     "q": "Which term is described here: a collection of related data, often stored in a file or an array?",
+     "c": [
+      "a data set",
+      "a Scanner",
+      "a wrapper class",
+      "unboxing"
+     ],
+     "a": 0,
+     "e": "A data set: a collection of related data, often stored in a file or an array."
+    },
+    {
+     "q": "What is a Scanner?",
+     "c": [
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "a fixed-size list of elements of one type",
+      "a collection of related data, often stored in a file or an array",
+      "an object that reads input, such as the words and numbers in a text file"
+     ],
+     "a": 3,
+     "e": "A Scanner: an object that reads input, such as the words and numbers in a text file."
+    },
+    {
+     "q": "What is an array?",
+     "c": [
+      "a fixed-size list of elements of one type",
+      "the largest value an int can hold",
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "a collection of related data, often stored in a file or an array"
+     ],
+     "a": 0,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "Which term is described here: a list that can grow and shrink, which holds objects such as Integer?",
+     "c": [
+      "a data set",
+      "unboxing",
+      "an ArrayList",
+      "hasNext()"
+     ],
+     "a": 2,
+     "e": "An ArrayList: a list that can grow and shrink, which holds objects such as Integer."
+    },
+    {
+     "q": "What is a data set?",
+     "c": [
+      "a collection of related data, often stored in a file or an array",
+      "the automatic conversion of an int to an Integer",
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "a class such as Integer or Double that stores a primitive value as an object"
+     ],
+     "a": 0,
+     "e": "A data set: a collection of related data, often stored in a file or an array."
+    },
+    {
+     "q": "Which term is described here: a class such as Integer or Double that stores a primitive value as an object?",
+     "c": [
+      "autoboxing",
+      "a wrapper class",
+      "an array",
+      "unboxing"
+     ],
+     "a": 1,
+     "e": "A wrapper class: a class such as Integer or Double that stores a primitive value as an object."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "Collecting data never raises ethical questions.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "list.length gives the size of an ArrayList.",
+      "An array's length cannot change after it is created."
+     ],
+     "a": 3,
+     "e": "An array's length cannot change after it is created."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "Collecting data never raises ethical questions.",
+      "An ArrayList's size is fixed when it is created.",
+      "Data from a file is read in order, one item at a time.",
+      "remove(i) leaves a gap in an ArrayList."
+     ],
+     "a": 2,
+     "e": "Data from a file is read in order, one item at a time."
+    },
+    {
+     "q": "Which sentence about data in Java is NOT correct?",
+     "c": [
+      "An array's length cannot change after it is created.",
+      "An ArrayList cannot hold primitive int values directly; it holds Integer objects.",
+      "list.length gives the size of an ArrayList.",
+      "Biased data can make an algorithm produce unfair results."
+     ],
+     "a": 2,
+     "e": "That statement is false. Use list.size()."
+    },
+    {
+     "q": "Which statement about data in Java is false?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "Data from a file is read in order, one item at a time.",
+      "Collecting data never raises ethical questions.",
+      "Biased data can make an algorithm produce unfair results."
+     ],
+     "a": 2,
+     "e": "That statement is false. Privacy, consent and bias all matter."
+    },
+    {
+     "q": "Which sentence about data in Java is NOT correct?",
+     "c": [
+      "list.size() gives the number of elements in an ArrayList.",
+      "Collecting data never raises ethical questions.",
+      "Data from a file is read in order, one item at a time.",
+      "Integer.MIN_VALUE is the smallest value an int can hold."
+     ],
+     "a": 1,
+     "e": "That statement is false. Privacy, consent and bias all matter."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "arr.length() gives the length of an array.",
+      "list.length gives the size of an ArrayList.",
+      "An ArrayList's size is fixed when it is created.",
+      "ArrayList indexes start at 0, like array indexes."
+     ],
+     "a": 3,
+     "e": "ArrayList indexes start at 0, like array indexes."
+    },
+    {
+     "q": "Which statement about data in Java is false?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "An array's length cannot change after it is created.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "Data from sensors and surveys can be stored in arrays and ArrayLists."
+     ],
+     "a": 2,
+     "e": "That statement is false. The loop variable is a copy, so assignments to it do not change the array."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "Integer.MIN_VALUE is the smallest value an int can hold.",
+      "An ArrayList's size is fixed when it is created.",
+      "list.length gives the size of an ArrayList.",
+      "arr.length() gives the length of an array."
+     ],
+     "a": 0,
+     "e": "Integer.MIN_VALUE is the smallest value an int can hold."
+    },
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "remove(i) leaves a gap in an ArrayList.",
+      "ArrayList indexes start at 0, like array indexes.",
+      "An ArrayList's size is fixed when it is created.",
+      "list.length gives the size of an ArrayList."
+     ],
+     "a": 1,
+     "e": "ArrayList indexes start at 0, like array indexes."
+    },
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "Biased data can make an algorithm produce unfair results.",
+      "arr.length() gives the length of an array.",
+      "An ArrayList's size is fixed when it is created.",
+      "An enhanced for loop can be used to change the values stored in an array."
+     ],
+     "a": 0,
+     "e": "Biased data can make an algorithm produce unfair results."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "arr.length() gives the length of an array.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "Data from sensors and surveys can be stored in arrays and ArrayLists.",
+      "Collecting data never raises ethical questions."
+     ],
+     "a": 2,
+     "e": "Data from sensors and surveys can be stored in arrays and ArrayLists."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "list.length gives the size of an ArrayList.",
+      "arr.length() gives the length of an array.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "An array's length cannot change after it is created."
+     ],
+     "a": 3,
+     "e": "An array's length cannot change after it is created."
+    },
+    {
+     "q": "Which sentence about data in Java is NOT correct?",
+     "c": [
+      "An ArrayList cannot hold primitive int values directly; it holds Integer objects.",
+      "arr.length() gives the length of an array.",
+      "An array's length cannot change after it is created.",
+      "Data from a file is read in order, one item at a time."
+     ],
+     "a": 1,
+     "e": "That statement is false. For arrays, length has no brackets: arr.length."
+    },
+    {
+     "q": "Which sentence about data in Java is NOT correct?",
+     "c": [
+      "ArrayList indexes start at 0, like array indexes.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "list.size() gives the number of elements in an ArrayList.",
+      "Biased data can make an algorithm produce unfair results."
+     ],
+     "a": 1,
+     "e": "That statement is false. The loop variable is a copy, so assignments to it do not change the array."
+    },
+    {
+     "q": "Which statement about data in Java is false?",
+     "c": [
+      "list.length gives the size of an ArrayList.",
+      "list.size() gives the number of elements in an ArrayList.",
+      "ArrayList indexes start at 0, like array indexes.",
+      "Data from sensors and surveys can be stored in arrays and ArrayLists."
+     ],
+     "a": 0,
+     "e": "That statement is false. Use list.size()."
+    },
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "Data from a file is read in order, one item at a time.",
+      "arr.length() gives the length of an array.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "Collecting data never raises ethical questions."
+     ],
+     "a": 0,
+     "e": "Data from a file is read in order, one item at a time."
+    },
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "list.length gives the size of an ArrayList.",
+      "An ArrayList's size is fixed when it is created.",
+      "remove(i) leaves a gap in an ArrayList."
+     ],
+     "a": 0,
+     "e": "Programs that use personal data should keep it secure and private."
+    },
+    {
+     "q": "Which sentence about data in Java is NOT correct?",
+     "c": [
+      "ArrayList indexes start at 0, like array indexes.",
+      "Biased data can make an algorithm produce unfair results.",
+      "Data from a file is read in order, one item at a time.",
+      "An ArrayList's size is fixed when it is created."
+     ],
+     "a": 3,
+     "e": "That statement is false. An ArrayList grows and shrinks as elements are added and removed."
+    },
+    {
+     "q": "Which sentence about data in Java is correct?",
+     "c": [
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "arr.length() gives the length of an array.",
+      "list.size() gives the number of elements in an ArrayList."
+     ],
+     "a": 3,
+     "e": "list.size() gives the number of elements in an ArrayList."
+    },
+    {
+     "q": "Which statement about data in Java is true?",
+     "c": [
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "An ArrayList cannot hold primitive int values directly; it holds Integer objects.",
+      "Collecting data never raises ethical questions.",
+      "arr.length() gives the length of an array."
+     ],
+     "a": 1,
+     "e": "An ArrayList cannot hold primitive int values directly; it holds Integer objects."
+    }
+   ]
+  },
+  {
+   "title": "Files and loops",
+   "items": [
+    {
+     "q": "The file <b>data.txt</b> contains: planet cat window garden music sun<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: planet, window, garden, music."
+    },
+    {
+     "q": "<span class='code'>int n = 112;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "5",
+      "3",
+      "211",
+      "4"
+     ],
+     "a": 3,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 112: 1 + 1 + 2 = 4."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 18 2 8<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "28",
+      "20",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 18 + 2 + 8 = 28."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 14 8 11 19 11<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "5",
+      "63",
+      "52",
+      "11"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 14 + 8 + 11 + 19 + 11 = 63."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 6 3 3 20<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "20",
+      "4",
+      "12",
+      "32"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 6 + 3 + 3 + 20 = 32."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>while (x &lt; 72)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "324",
+      "36",
+      "108",
+      "72"
+     ],
+     "a": 2,
+     "e": "x goes 4, 12, 36, 108 and stops at the first value that is not less than 72."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 78)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "405",
+      "45",
+      "78",
+      "135"
+     ],
+     "a": 3,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 78."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 10 10 19<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "20",
+      "19",
+      "39",
+      "3"
+     ],
+     "a": 2,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 10 + 10 + 19 = 39."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 60)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "60",
+      "405",
+      "45",
+      "135"
+     ],
+     "a": 3,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 60."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: sky river window pen tree<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: river, window, tree."
+    },
+    {
+     "q": "<span class='code'>int n = 112;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "56",
+      "7"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 6 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 115;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "57",
+      "5"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 6 steps."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>while (x &lt; 117)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "972",
+      "324",
+      "117",
+      "108"
+     ],
+     "a": 1,
+     "e": "x goes 4, 12, 36, 108, 324 and stops at the first value that is not less than 117."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 19 18 15 2 14 12<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "68",
+      "12",
+      "80",
+      "6"
+     ],
+     "a": 2,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 19 + 18 + 15 + 2 + 14 + 12 = 80."
+    },
+    {
+     "q": "<span class='code'>int n = 39;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "5",
+      "19",
+      "4"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 5 steps."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 4 5 15<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "24",
+      "15",
+      "9",
+      "3"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 4 + 5 + 15 = 24."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>while (x &lt; 121)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "121",
+      "81",
+      "243",
+      "729"
+     ],
+     "a": 2,
+     "e": "x goes 3, 9, 27, 81, 243 and stops at the first value that is not less than 121."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: cat map pen river dog sun<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "6",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: river."
+    },
+    {
+     "q": "<span class='code'>int n = 186;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "15",
+      "16",
+      "3",
+      "681"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 186: 1 + 8 + 6 = 15."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 13 12 10 2<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "37",
+      "4",
+      "35",
+      "2"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 13 + 12 + 10 + 2 = 37."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which statement about data collections is false?",
+     "c": [
+      "Data from a file is read in order, one item at a time.",
+      "arr.length() gives the length of an array.",
+      "Integer.MIN_VALUE is the smallest value an int can hold.",
+      "An array's length cannot change after it is created."
+     ],
+     "a": 1,
+     "e": "That statement is false. For arrays, length has no brackets: arr.length."
+    },
+    {
+     "q": "Which sentence about data collections is correct?",
+     "c": [
+      "remove(i) leaves a gap in an ArrayList.",
+      "Collecting data never raises ethical questions.",
+      "An ArrayList cannot hold primitive int values directly; it holds Integer objects.",
+      "An ArrayList's size is fixed when it is created."
+     ],
+     "a": 2,
+     "e": "An ArrayList cannot hold primitive int values directly; it holds Integer objects."
+    },
+    {
+     "q": "Which sentence about data collections is correct?",
+     "c": [
+      "arr.length() gives the length of an array.",
+      "Collecting data never raises ethical questions.",
+      "ArrayList indexes start at 0, like array indexes.",
+      "An ArrayList's size is fixed when it is created."
+     ],
+     "a": 2,
+     "e": "ArrayList indexes start at 0, like array indexes."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "autoboxing – the automatic conversion of an int to an Integer",
+      "an ArrayList – a list that can grow and shrink, which holds objects such as Integer",
+      "hasNext() – returns true while there is more input to read",
+      "unboxing – a class such as Integer or Double that stores a primitive value as an object"
+     ],
+     "a": 3,
+     "e": "Unboxing: the automatic conversion of an Integer to an int."
+    },
+    {
+     "q": "Which statement about data collections is true?",
+     "c": [
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "list.length gives the size of an ArrayList.",
+      "ArrayList indexes start at 0, like array indexes.",
+      "remove(i) leaves a gap in an ArrayList."
+     ],
+     "a": 2,
+     "e": "ArrayList indexes start at 0, like array indexes."
+    },
+    {
+     "q": "Which statement about data collections is true?",
+     "c": [
+      "Biased data can make an algorithm produce unfair results.",
+      "Collecting data never raises ethical questions.",
+      "list.length gives the size of an ArrayList.",
+      "arr.length() gives the length of an array."
+     ],
+     "a": 0,
+     "e": "Biased data can make an algorithm produce unfair results."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "unboxing – returns true while there is more input to read",
+      "a Scanner – an object that reads input, such as the words and numbers in a text file",
+      "a wrapper class – the largest value an int can hold",
+      "an ArrayList – a collection of related data, often stored in a file or an array"
+     ],
+     "a": 1,
+     "e": "A Scanner: an object that reads input, such as the words and numbers in a text file."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: cat dog window sun<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: window."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 13 11 20<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "44",
+      "24",
+      "20",
+      "3"
+     ],
+     "a": 0,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 13 + 11 + 20 = 44."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: sky dog window map<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: window."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: cat map planet pen<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int count = 0;<br>while (in.hasNext())<br>{<br>    String w = in.next();<br>    if (w.length() &gt; 3)<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "next() reads one word at a time. The words longer than 3 letters are: planet."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 17 19 17 1 17 7<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "71",
+      "6",
+      "7",
+      "78"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 17 + 19 + 17 + 1 + 17 + 7 = 78."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 15 5 20 17 15 17<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "72",
+      "6",
+      "89",
+      "17"
+     ],
+     "a": 2,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 15 + 5 + 20 + 17 + 15 + 17 = 89."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 16 9 10 6<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "4",
+      "35",
+      "6",
+      "41"
+     ],
+     "a": 3,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 16 + 9 + 10 + 6 = 41."
+    },
+    {
+     "q": "What is unboxing?",
+     "c": [
+      "the largest value an int can hold",
+      "the automatic conversion of an Integer to an int",
+      "a fixed-size list of elements of one type",
+      "a collection of related data, often stored in a file or an array"
+     ],
+     "a": 1,
+     "e": "Unboxing: the automatic conversion of an Integer to an int."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a data set – a list that can grow and shrink, which holds objects such as Integer",
+      "a wrapper class – a class such as Integer or Double that stores a primitive value as an object",
+      "an array – a fixed-size list of elements of one type",
+      "unboxing – the automatic conversion of an Integer to an int"
+     ],
+     "a": 0,
+     "e": "A data set: a collection of related data, often stored in a file or an array."
+    },
+    {
+     "q": "Which sentence about data collections is NOT correct?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "Biased data can make an algorithm produce unfair results.",
+      "ArrayList indexes start at 0, like array indexes."
+     ],
+     "a": 1,
+     "e": "That statement is false. The later elements shift left to fill it."
+    },
+    {
+     "q": "Which statement about data collections is false?",
+     "c": [
+      "list.size() gives the number of elements in an ArrayList.",
+      "Data from sensors and surveys can be stored in arrays and ArrayLists.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "Integer.MIN_VALUE is the smallest value an int can hold."
+     ],
+     "a": 2,
+     "e": "That statement is false. The loop variable is a copy, so assignments to it do not change the array."
+    },
+    {
+     "q": "The file <b>data.txt</b> contains: 7 17 2 8 10 2<span class='code'>Scanner in = new Scanner(new File(\"data.txt\"));<br>int total = 0;<br>while (in.hasNextInt())<br>{<br>    total += in.nextInt();<br>}<br>in.close();<br>System.out.println(total);</span>What is printed?",
+     "c": [
+      "44",
+      "46",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "nextInt reads each number in turn while hasNextInt is true: 7 + 17 + 2 + 8 + 10 + 2 = 46."
+    },
+    {
+     "q": "Which sentence about data collections is correct?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "An ArrayList's size is fixed when it is created.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "list.length gives the size of an ArrayList."
+     ],
+     "a": 0,
+     "e": "Programs that use personal data should keep it secure and private."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 17,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-a"
+}

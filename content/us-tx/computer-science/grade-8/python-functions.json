@@ -1,0 +1,1157 @@
+{
+ "slug": "python-functions",
+ "title": "Python: functions",
+ "seo_title": "Grade 8 Technology Applications (TEKS): Python: functions Worksheets",
+ "short_title": "Python functions",
+ "domain": "Computational Thinking",
+ "standard_code": "8.1, 8.2",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch126b.pdf",
+ "standard_text": "Students break problems into smaller parts, find patterns, use abstraction, and design, follow and debug algorithms and programs with sequences, loops, conditionals and variables. (summary of the Texas Essential Knowledge and Skills for Technology Applications, Grade 8, 19 TAC §126.19, adopted 2022)",
+ "meta_desc": "Free Texas Grade 8 technology applications and computer science worksheets on python functions: defining and calling functions, parameters and return values, and tracing code that calls functions. 100 practice questions with answers and a printable worksheet (TEKS 8.1).",
+ "key_big": "A function returns a value to where it was called",
+ "key_sub": "def makes a function; calling it runs its code with the values you pass in, and return sends a result back.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>function</b> is a named block of code. <b>Parameters</b> receive the values passed in, and <b>return</b> sends a value back. Functions make programs <b>modular</b>: easier to read, test and reuse.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>def f(n): return n * 3 + 1. What is f(f(2))?</p><p class='sn-ex-s'>f(2) = 7.</p><p class='sn-ex-s'>f(7) = 22.</p><p class='sn-ex-a'>Answer: 22</p></div><h2>Common mistakes</h2><ul><li>Forgetting to use the value a function returns.</li><li>Working out the outer call before the inner one.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between a function and a procedure?",
+   "a": "A function returns a value; a procedure carries out steps but does not return a value."
+  },
+  {
+   "q": "Why use functions?",
+   "a": "To avoid repeating code, to split a big problem into parts (decomposition) and to test each part on its own."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Trace the function",
+   "items": [
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 7<br>print(update(6) + update(2))</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "23",
+      "16",
+      "30"
+     ],
+     "a": 3,
+     "e": "update(6) = 19 and update(2) = 11, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 3 + 2<br>print(process(5) + process(5))</span>What is printed when this code runs?",
+     "c": [
+      "30",
+      "32",
+      "34",
+      "35"
+     ],
+     "a": 2,
+     "e": "process(5) = 17 and process(5) = 17, so the sum is 34."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 3 + 7<br>print(calc(calc(1)))</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "16",
+      "44",
+      "10"
+     ],
+     "a": 0,
+     "e": "calc(1) = 1 × 3 + 7 = 10, then calc(10) = 37."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 7<br>print(process(process(5)))</span>What is printed when this code runs?",
+     "c": [
+      "122",
+      "27",
+      "115",
+      "87"
+     ],
+     "a": 2,
+     "e": "process(5) = 5 × 4 + 7 = 27, then process(27) = 115."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 9<br>print(change(5) + change(3))</span>What is printed when this code runs?",
+     "c": [
+      "43",
+      "24",
+      "33",
+      "42"
+     ],
+     "a": 3,
+     "e": "change(5) = 24 and change(3) = 18, so the sum is 42."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 3<br>print(update(1) + update(4))</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "17",
+      "16",
+      "10"
+     ],
+     "a": 2,
+     "e": "update(1) = 5 and update(4) = 11, so the sum is 16."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 3<br>print(f(f(4)))</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "67",
+      "82",
+      "79"
+     ],
+     "a": 3,
+     "e": "f(4) = 4 × 4 + 3 = 19, then f(19) = 79."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 7<br>print(score(score(3)))</span>What is printed when this code runs?",
+     "c": [
+      "83",
+      "90",
+      "19",
+      "55"
+     ],
+     "a": 0,
+     "e": "score(3) = 3 × 4 + 7 = 19, then score(19) = 83."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 6<br>print(score(score(4)))</span>What is printed when this code runs?",
+     "c": [
+      "34",
+      "22",
+      "40",
+      "14"
+     ],
+     "a": 0,
+     "e": "score(4) = 4 × 2 + 6 = 14, then score(14) = 34."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 8<br>print(f(1) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "29",
+      "21",
+      "38"
+     ],
+     "a": 0,
+     "e": "f(1) = 11 and f(6) = 26, so the sum is 37."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 7<br>print(f(4) + f(5))</span>What is printed when this code runs?",
+     "c": [
+      "43",
+      "36",
+      "51",
+      "50"
+     ],
+     "a": 3,
+     "e": "f(4) = 23 and f(5) = 27, so the sum is 50."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 7<br>print(change(1) + change(4))</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "17",
+      "24",
+      "25"
+     ],
+     "a": 2,
+     "e": "change(1) = 9 and change(4) = 15, so the sum is 24."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 4 + 6<br>print(change(change(4)))</span>What is printed when this code runs?",
+     "c": [
+      "70",
+      "94",
+      "100",
+      "22"
+     ],
+     "a": 1,
+     "e": "change(4) = 4 × 4 + 6 = 22, then change(22) = 94."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 7<br>print(change(change(1)))</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "10",
+      "44",
+      "37"
+     ],
+     "a": 3,
+     "e": "change(1) = 1 × 3 + 7 = 10, then change(10) = 37."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 2 + 7<br>print(process(process(1)))</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "9",
+      "25",
+      "32"
+     ],
+     "a": 2,
+     "e": "process(1) = 1 × 2 + 7 = 9, then process(9) = 25."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 2<br>print(score(1) + score(6))</span>What is printed when this code runs?",
+     "c": [
+      "30",
+      "32",
+      "28",
+      "33"
+     ],
+     "a": 1,
+     "e": "score(1) = 6 and score(6) = 26, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 4<br>print(f(f(5)))</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "100",
+      "84",
+      "104"
+     ],
+     "a": 1,
+     "e": "f(5) = 5 × 4 + 4 = 24, then f(24) = 100."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 1<br>print(update(4) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "32",
+      "30",
+      "31"
+     ],
+     "a": 1,
+     "e": "update(4) = 13 and update(6) = 19, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 2 + 9<br>print(calc(calc(6)))</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "51",
+      "60",
+      "21"
+     ],
+     "a": 1,
+     "e": "calc(6) = 6 × 2 + 9 = 21, then calc(21) = 51."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 5<br>print(f(f(4)))</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "13",
+      "36",
+      "21"
+     ],
+     "a": 0,
+     "e": "f(4) = 4 × 2 + 5 = 13, then f(13) = 31."
+    }
+   ]
+  },
+  {
+   "title": "Functions and loops",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 1<br>print(f(4) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "31",
+      "32",
+      "30"
+     ],
+     "a": 2,
+     "e": "f(4) = 13 and f(6) = 19, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "15",
+      "10",
+      "5"
+     ],
+     "a": 1,
+     "e": "i takes the values 1, 2, 3, 4, 5, so the total is 15. range(1, 6) stops before 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 5<br>print(f(5) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "44",
+      "49",
+      "54",
+      "55"
+     ],
+     "a": 2,
+     "e": "f(5) = 25 and f(6) = 29, so the sum is 54."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 9<br>print(update(update(1)))</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "54",
+      "18",
+      "45"
+     ],
+     "a": 3,
+     "e": "update(1) = 1 × 3 + 9 = 12, then update(12) = 45."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 3 + 6<br>print(calc(4) + calc(1))</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "15",
+      "28",
+      "27"
+     ],
+     "a": 3,
+     "e": "calc(4) = 18 and calc(1) = 9, so the sum is 27."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 3 + 9<br>print(calc(4) + calc(3))</span>What is printed when this code runs?",
+     "c": [
+      "40",
+      "39",
+      "30",
+      "21"
+     ],
+     "a": 1,
+     "e": "calc(4) = 21 and calc(3) = 18, so the sum is 39."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 2<br>print(update(1) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "26",
+      "25",
+      "23"
+     ],
+     "a": 2,
+     "e": "update(1) = 5 and update(6) = 20, so the sum is 25."
+    },
+    {
+     "q": "<span class='code'>total = 0<br>for i in range(2, 6):<br>    total = total + i<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "20",
+      "9",
+      "14"
+     ],
+     "a": 3,
+     "e": "i takes the values 2, 3, 4, 5, so the total is 14. range(2, 6) stops before 6."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 2<br>print(score(score(1)))</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "17",
+      "11",
+      "5"
+     ],
+     "a": 1,
+     "e": "score(1) = 1 × 3 + 2 = 5, then score(5) = 17."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 5):<br>    s = s + 2<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "4",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "The loop runs 4 times and adds 2 each time: 4 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 2<br>print(score(2) + score(4))</span>What is printed when this code runs?",
+     "c": [
+      "28",
+      "29",
+      "24",
+      "26"
+     ],
+     "a": 0,
+     "e": "score(2) = 10 and score(4) = 18, so the sum is 28."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 6<br>print(score(score(5)))</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "69",
+      "51",
+      "75"
+     ],
+     "a": 1,
+     "e": "score(5) = 5 × 3 + 6 = 21, then score(21) = 69."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 5):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "14",
+      "9",
+      "3"
+     ],
+     "a": 2,
+     "e": "i takes the values 2, 3, 4, so the total is 9. range(2, 5) stops before 5."
+    },
+    {
+     "q": "<span class='code'>total = 0<br>for i in range(3, 5):<br>    total = total + i<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "12",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "i takes the values 3, 4, so the total is 7. range(3, 5) stops before 5."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(2, 5):<br>    sum = sum + i<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "5",
+      "9",
+      "3"
+     ],
+     "a": 2,
+     "e": "i takes the values 2, 3, 4, so the total is 9. range(2, 5) stops before 5."
+    },
+    {
+     "q": "<span class='code'>sum = 1<br>for i in range(1, 4):<br>    sum = sum * 2<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "16",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(1, 8):<br>    sum = sum + 3<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "24",
+      "18",
+      "10"
+     ],
+     "a": 0,
+     "e": "The loop runs 7 times and adds 3 each time: 7 × 3 = 21."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 2<br>print(change(change(6)))</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "14",
+      "32",
+      "30"
+     ],
+     "a": 3,
+     "e": "change(6) = 6 × 2 + 2 = 14, then change(14) = 30."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(2, 8):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "20",
+      "6",
+      "35",
+      "27"
+     ],
+     "a": 3,
+     "e": "i takes the values 2, 3, 4, 5, 6, 7, so the total is 27. range(2, 8) stops before 8."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 3<br>print(update(update(5)))</span>What is printed when this code runs?",
+     "c": [
+      "83",
+      "95",
+      "98",
+      "23"
+     ],
+     "a": 1,
+     "e": "update(5) = 5 × 4 + 3 = 23, then update(23) = 95."
+    }
+   ]
+  },
+  {
+   "title": "Errors",
+   "items": [
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 4<br>print(score(3) + score(6))</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "18",
+      "22",
+      "27"
+     ],
+     "a": 0,
+     "e": "score(3) = 10 and score(6) = 16, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 5<br>print(update(update(4)))</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "41",
+      "61",
+      "56"
+     ],
+     "a": 3,
+     "e": "update(4) = 4 × 3 + 5 = 17, then update(17) = 56."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>pritn(score)</span>",
+     "c": [
+      "a logic error",
+      "no error",
+      "a syntax error",
+      "a runtime error"
+     ],
+     "a": 2,
+     "e": "A syntax error: the keyword print is misspelt."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>print(names[10])  # the list has 3 items</span>",
+     "c": [
+      "no error",
+      "a syntax error",
+      "a logic error",
+      "a runtime error"
+     ],
+     "a": 3,
+     "e": "A runtime error: the index is out of range."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 4<br>print(update(2) + update(3))</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "18",
+      "19",
+      "10"
+     ],
+     "a": 1,
+     "e": "update(2) = 8 and update(3) = 10, so the sum is 18."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 4<br>print(update(4) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "48",
+      "40",
+      "49",
+      "44"
+     ],
+     "a": 0,
+     "e": "update(4) = 20 and update(6) = 28, so the sum is 48."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 4 + 2<br>print(change(change(4)))</span>What is printed when this code runs?",
+     "c": [
+      "76",
+      "18",
+      "74",
+      "66"
+     ],
+     "a": 2,
+     "e": "change(4) = 4 × 4 + 2 = 18, then change(18) = 74."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 2 + 3<br>print(process(5) + process(1))</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "12",
+      "18",
+      "19"
+     ],
+     "a": 2,
+     "e": "process(5) = 13 and process(1) = 5, so the sum is 18."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>total = total + 1  # total was never given a value</span>",
+     "c": [
+      "no error",
+      "a runtime error",
+      "a logic error",
+      "a syntax error"
+     ],
+     "a": 1,
+     "e": "A runtime error: the variable has no value yet."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>name = input(\"Name?\"</span>",
+     "c": [
+      "a syntax error",
+      "a logic error",
+      "no error",
+      "a runtime error"
+     ],
+     "a": 0,
+     "e": "A syntax error: a bracket is not closed."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>if x = 5:</span>",
+     "c": [
+      "a logic error",
+      "a syntax error",
+      "no error",
+      "a runtime error"
+     ],
+     "a": 1,
+     "e": "A syntax error: a comparison needs ==, not =."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 3<br>print(score(score(3)))</span>What is printed when this code runs?",
+     "c": [
+      "51",
+      "15",
+      "63",
+      "66"
+     ],
+     "a": 2,
+     "e": "score(3) = 3 × 4 + 3 = 15, then score(15) = 63."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 1<br>print(change(change(5)))</span>What is printed when this code runs?",
+     "c": [
+      "23",
+      "21",
+      "24",
+      "11"
+     ],
+     "a": 0,
+     "e": "change(5) = 5 × 2 + 1 = 11, then change(11) = 23."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 2 + 2<br>print(calc(calc(2)))</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "16",
+      "6",
+      "14"
+     ],
+     "a": 3,
+     "e": "calc(2) = 2 × 2 + 2 = 6, then calc(6) = 14."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>area = length + width</span>",
+     "c": [
+      "no error",
+      "a runtime error",
+      "a syntax error",
+      "a logic error"
+     ],
+     "a": 3,
+     "e": "A logic error: the area should be length × width."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 3<br>print(change(change(5)))</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "13",
+      "23",
+      "32"
+     ],
+     "a": 0,
+     "e": "change(5) = 5 × 2 + 3 = 13, then change(13) = 29."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>print(\"Hello\"</span>",
+     "c": [
+      "a logic error",
+      "a syntax error",
+      "a runtime error",
+      "no error"
+     ],
+     "a": 1,
+     "e": "A syntax error: a closing bracket is missing."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 4 + 2<br>print(change(5) + change(2))</span>What is printed when this code runs?",
+     "c": [
+      "28",
+      "30",
+      "33",
+      "32"
+     ],
+     "a": 3,
+     "e": "change(5) = 22 and change(2) = 10, so the sum is 32."
+    },
+    {
+     "q": "What kind of error is in this Python line?<span class='code'>for i in range(1, 10):  # meant to print 1 to 10</span>",
+     "c": [
+      "a runtime error",
+      "a logic error",
+      "no error",
+      "a syntax error"
+     ],
+     "a": 1,
+     "e": "A logic error: range(1, 10) stops at 9."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 4<br>print(update(2) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "20",
+      "24",
+      "25"
+     ],
+     "a": 2,
+     "e": "update(2) = 8 and update(6) = 16, so the sum is 24."
+    }
+   ]
+  },
+  {
+   "title": "Lists",
+   "items": [
+    {
+     "q": "<span class='code'>data = [4, 16, 33, 11, 32]<br>c = 0<br>for v in data:<br>    if v &gt; 11:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 11: 16, 33, 32."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 9, 35, 13]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "93",
+      "9",
+      "13",
+      "36"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "<span class='code'>data = [38, 21, 29, 2]<br>print(data[1])</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "29",
+      "21",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 21."
+    },
+    {
+     "q": "<span class='code'>data = [30, 21, 11, 19]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "30",
+      "19",
+      "81"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 30."
+    },
+    {
+     "q": "<span class='code'>nums = [5, 33, 25, 12, 39, 32]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "39",
+      "146",
+      "32"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>scores = [22, 39, 30, 16]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "107",
+      "91",
+      "39",
+      "85"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 22 + 39 + 30 + 16 = 107."
+    },
+    {
+     "q": "<span class='code'>data = [8, 34, 9, 16]<br>print(data[1])</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "34",
+      "8",
+      "9"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 34."
+    },
+    {
+     "q": "<span class='code'>scores = [35, 29, 15, 26, 16, 11]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "35",
+      "29",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 29."
+    },
+    {
+     "q": "<span class='code'>nums = [10, 20, 33, 17, 32]<br>c = 0<br>for v in nums:<br>    if v &gt; 17:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 17: 20, 33, 32."
+    },
+    {
+     "q": "<span class='code'>data = [15, 37, 2, 20]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "74",
+      "37",
+      "59",
+      "54"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 15 + 37 + 2 + 20 = 74."
+    },
+    {
+     "q": "<span class='code'>scores = [5, 34, 24, 18, 23]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "2",
+      "18",
+      "34"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 24."
+    },
+    {
+     "q": "<span class='code'>scores = [23, 37, 28, 22]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "37",
+      "28",
+      "22"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 28."
+    },
+    {
+     "q": "<span class='code'>nums = [16, 8, 23, 36, 29]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "96",
+      "83",
+      "112",
+      "36"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 16 + 8 + 23 + 36 + 29 = 112."
+    },
+    {
+     "q": "<span class='code'>scores = [28, 9, 2, 15]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "54",
+      "15",
+      "28"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 28."
+    },
+    {
+     "q": "<span class='code'>scores = [23, 31, 15, 25]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "31",
+      "1",
+      "23"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 31."
+    },
+    {
+     "q": "<span class='code'>scores = [2, 25, 28, 15, 14]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "28",
+      "2",
+      "15"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 28."
+    },
+    {
+     "q": "<span class='code'>data = [39, 17, 27, 23, 10, 16]<br>c = 0<br>for v in data:<br>    if v &gt; 27:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 27: 39."
+    },
+    {
+     "q": "<span class='code'>nums = [21, 36, 11, 25]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "72",
+      "68",
+      "93",
+      "36"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 21 + 36 + 11 + 25 = 93."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 19, 32, 6, 21]<br>c = 0<br>for v in scores:<br>    if v &gt; 32:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 32: 36."
+    },
+    {
+     "q": "<span class='code'>scores = [32, 6, 39, 19, 17]<br>print(scores[3])</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "3",
+      "17",
+      "19"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[3] is the 4th item: 19."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>n = 39<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>nums = [4, 3, 22, 10]<br>c = 0<br>for v in nums:<br>    if v &gt; 10:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 10: 22."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>steps = 0<br>while x &lt; 60:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "7",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>n = 81<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 3 + 6<br>print(calc(calc(3)))</span>What is printed when this code runs?",
+     "c": [
+      "51",
+      "57",
+      "15",
+      "33"
+     ],
+     "a": 0,
+     "e": "calc(3) = 3 × 3 + 6 = 15, then calc(15) = 51."
+    },
+    {
+     "q": "<span class='code'>nums = [11, 32, 15, 6, 18]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "64",
+      "71",
+      "82"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 11 + 32 + 15 + 6 + 18 = 82."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>steps = 0<br>while x &lt; 65:<br>    x = x * 2<br>    steps = steps + 1<br>print(steps)</span>What is printed when this code runs?",
+     "c": [
+      "9",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 7."
+    },
+    {
+     "q": "<span class='code'>data = [9, 16, 31, 37]<br>c = 0<br>for v in data:<br>    if v &gt; 31:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 31: 37."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 3 + 5<br>print(process(process(2)))</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "43",
+      "23",
+      "11"
+     ],
+     "a": 0,
+     "e": "process(2) = 2 × 3 + 5 = 11, then process(11) = 38."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 2<br>print(score(score(4)))</span>What is printed when this code runs?",
+     "c": [
+      "76",
+      "18",
+      "74",
+      "66"
+     ],
+     "a": 2,
+     "e": "score(4) = 4 × 4 + 2 = 18, then score(18) = 74."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 1<br>print(update(2) + update(1))</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "9",
+      "10",
+      "12"
+     ],
+     "a": 0,
+     "e": "update(2) = 7 and update(1) = 4, so the sum is 11."
+    },
+    {
+     "q": "<span class='code'>data = [13, 8, 4, 9]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "9",
+      "2",
+      "8"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 4."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 2 + 7<br>print(score(score(2)))</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "29",
+      "15",
+      "36"
+     ],
+     "a": 1,
+     "e": "score(2) = 2 × 2 + 7 = 11, then score(11) = 29."
+    },
+    {
+     "q": "<span class='code'>scores = [33, 14, 4, 35]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "86",
+      "35",
+      "33"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>data = [22, 25, 37, 9, 17, 34]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "144",
+      "37",
+      "110",
+      "122"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 22 + 25 + 37 + 9 + 17 + 34 = 144."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 2 + 4<br>print(process(process(1)))</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "16",
+      "20",
+      "6"
+     ],
+     "a": 1,
+     "e": "process(1) = 1 × 2 + 4 = 6, then process(6) = 16."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 9<br>print(f(f(2)))</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "44",
+      "35",
+      "17"
+     ],
+     "a": 2,
+     "e": "f(2) = 2 × 2 + 9 = 13, then f(13) = 35."
+    },
+    {
+     "q": "<span class='code'>n = 83<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 2<br>print(change(change(2)))</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "28",
+      "20",
+      "26"
+     ],
+     "a": 3,
+     "e": "change(2) = 2 × 3 + 2 = 8, then change(8) = 26."
+    },
+    {
+     "q": "<span class='code'>n = 13<br>digits = 0<br>while n &gt; 0:<br>    n = n // 10<br>    digits = digits + 1<br>print(digits)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "grade-8"
+}

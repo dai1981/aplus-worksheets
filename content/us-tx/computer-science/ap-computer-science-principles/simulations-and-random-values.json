@@ -1,0 +1,1157 @@
+{
+ "slug": "simulations-and-random-values",
+ "title": "Simulations and random values",
+ "seo_title": "Texas AP CSP: Simulations and random values Practice Questions",
+ "short_title": "Simulations",
+ "domain": "Algorithms and Programming",
+ "standard_code": "TEKS §127.772; AP CSP 3.15–3.16 (AAP-3.E, AAP-3.F)",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch127o.pdf",
+ "standard_text": "Random values with RANDOM(a, b); simulations as abstractions used to make predictions, with their benefits and limitations. (summary of the Texas Essential Knowledge and Skills for AP Computer Science Principles, 19 TAC §127.772, and the College Board course framework; code uses the AP CSP exam reference sheet)",
+ "meta_desc": "Free Texas AP Computer Science Principles practice on simulations: RANDOM(a, b), the chance of an outcome, and using simulations as abstractions to make predictions. 100 questions with answers and explanations, plus a printable worksheet (TEKS §127.772).",
+ "key_big": "RANDOM(a, b) includes a and b",
+ "key_sub": "RANDOM(a, b) gives any whole number from a to b with equal chance. Simulations use it to model chance.",
+ "body_html": "<h2>How to think about it</h2><p><b>RANDOM(a, b)</b> returns a random whole number from a to b, including both a and b, each equally likely. A <b>simulation</b> is an abstraction of a real process that is used to make predictions. It leaves out details, so it can be less accurate, but it can test ideas that are too dangerous, slow or expensive to try for real.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>IF (RANDOM(1, 4) = 1) … What is the chance the condition is true?</p><p class='sn-ex-s'>There are 4 equally likely values.</p><p class='sn-ex-s'>1 of them is 1.</p><p class='sn-ex-a'>Answer: 25%</p></div><h2>Common mistakes</h2><ul><li>Thinking RANDOM(1, 6) cannot give 6.</li><li>Thinking a simulation gives exactly the real result.</li></ul>",
+ "faq": [
+  {
+   "q": "Why run a simulation many times?",
+   "a": "Random results vary, so many runs give a clearer picture of what usually happens."
+  },
+  {
+   "q": "What is a downside of simulations?",
+   "a": "They simplify the real world, so missing details or wrong assumptions can lead to biased results."
+  }
+ ],
+ "sets": [
+  {
+   "title": "RANDOM(a, b)",
+   "items": [
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 10) ≤ 1)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "0%",
+      "90%",
+      "10%",
+      "20%"
+     ],
+     "a": 2,
+     "e": "1 of the 10 equally likely values (1 to 10) are ≤ 1, so the chance is 1/10 = 10%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(2, 5) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "10",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 2 to 5 multiplied by 2, so it is always a multiple of 2. 7 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 6) + RANDOM(1, 6) + RANDOM(1, 6))</span>What is the smallest value that could be displayed?",
+     "c": [
+      "1",
+      "0",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Each RANDOM(1, 6) is at least 1, so the smallest total is 3."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(3, 15) * 3)</span>Which value could NOT be displayed?",
+     "c": [
+      "40",
+      "30",
+      "18",
+      "36"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 3 to 15 multiplied by 3, so it is always a multiple of 3. 40 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 5) ≤ 1)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "0%",
+      "20%",
+      "40%",
+      "80%"
+     ],
+     "a": 1,
+     "e": "1 of the 5 equally likely values (1 to 5) are ≤ 1, so the chance is 1/5 = 20%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 6) + RANDOM(1, 6))</span>What is the largest value that could be displayed?",
+     "c": [
+      "12",
+      "13",
+      "11",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each RANDOM(1, 6) can be 6, so the largest total is 2 × 6 = 12."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 6) + RANDOM(1, 6))</span>What is the smallest value that could be displayed?",
+     "c": [
+      "0",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "Each RANDOM(1, 6) is at least 1, so the smallest total is 2."
+    },
+    {
+     "q": "x ← RANDOM(3, 7)<br>How many different values could x have?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 7 − 3 + 1 = 5 values."
+    },
+    {
+     "q": "x ← RANDOM(5, 8)<br>How many different values could x have?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 8 − 5 + 1 = 4 values."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 12) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "24",
+      "20",
+      "50",
+      "10"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 1 to 12 multiplied by 5, so it is always a multiple of 5. 24 is not."
+    },
+    {
+     "q": "x ← RANDOM(3, 15)<br>How many different values could x have?",
+     "c": [
+      "12",
+      "14",
+      "15",
+      "13"
+     ],
+     "a": 3,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 15 − 3 + 1 = 13 values."
+    },
+    {
+     "q": "x ← RANDOM(5, 16)<br>How many different values could x have?",
+     "c": [
+      "13",
+      "12",
+      "16",
+      "11"
+     ],
+     "a": 1,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 16 − 5 + 1 = 12 values."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(0, 7) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "5",
+      "13",
+      "35",
+      "10"
+     ],
+     "a": 1,
+     "e": "The result is a whole number from 0 to 7 multiplied by 5, so it is always a multiple of 5. 13 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(3, 7) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "12",
+      "14",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 3 to 7 multiplied by 2, so it is always a multiple of 2. 9 is not."
+    },
+    {
+     "q": "x ← RANDOM(3, 11)<br>How many different values could x have?",
+     "c": [
+      "11",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 1,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 11 − 3 + 1 = 9 values."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 9) * 3)</span>Which value could NOT be displayed?",
+     "c": [
+      "15",
+      "24",
+      "5",
+      "12"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 1 to 9 multiplied by 3, so it is always a multiple of 3. 5 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(2, 6) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "12",
+      "6",
+      "4",
+      "9"
+     ],
+     "a": 3,
+     "e": "The result is a whole number from 2 to 6 multiplied by 2, so it is always a multiple of 2. 9 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 10) ≤ 4)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "50%",
+      "60%",
+      "30%",
+      "40%"
+     ],
+     "a": 3,
+     "e": "4 of the 10 equally likely values (1 to 10) are ≤ 4, so the chance is 4/10 = 40%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(5, 8) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "14",
+      "12",
+      "10",
+      "13"
+     ],
+     "a": 3,
+     "e": "The result is a whole number from 5 to 8 multiplied by 2, so it is always a multiple of 2. 13 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 1)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "0%",
+      "10%",
+      "95%",
+      "5%"
+     ],
+     "a": 3,
+     "e": "1 of the 20 equally likely values (1 to 20) are ≤ 1, so the chance is 1/20 = 5%."
+    }
+   ]
+  },
+  {
+   "title": "Simulation words",
+   "items": [
+    {
+     "q": "Which statement about simulations is false?",
+     "c": [
+      "Simulations leave out some details, which can make results less accurate.",
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "Running a simulation many times gives a better picture of likely results.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 3,
+     "e": "That statement is false. It can be run many times, giving different results."
+    },
+    {
+     "q": "Which term is described here: an abstraction of a more complex object or event that is used to make predictions?",
+     "c": [
+      "a trial",
+      "a simulation",
+      "a bias in a simulation",
+      "a variable in a model"
+     ],
+     "a": 1,
+     "e": "A simulation: an abstraction of a more complex object or event that is used to make predictions."
+    },
+    {
+     "q": "Which term is described here: one run of a simulation?",
+     "c": [
+      "a random number generator",
+      "a trial",
+      "an assumption",
+      "a simulation"
+     ],
+     "a": 1,
+     "e": "A trial: one run of a simulation."
+    },
+    {
+     "q": "Which sentence about simulations is NOT correct?",
+     "c": [
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "Simulations must include every detail of the real world.",
+      "Weather forecasts are made with computer simulations.",
+      "Running a simulation many times gives a better picture of likely results."
+     ],
+     "a": 1,
+     "e": "That statement is false. They keep only the details that matter."
+    },
+    {
+     "q": "What is a simulation?",
+     "c": [
+      "one run of a simulation",
+      "something a simulation treats as true to keep the model simple",
+      "an abstraction of a more complex object or event that is used to make predictions",
+      "produces values that cannot be predicted, used to model chance in a simulation"
+     ],
+     "a": 2,
+     "e": "A simulation: an abstraction of a more complex object or event that is used to make predictions."
+    },
+    {
+     "q": "Which term is described here: an error caused by details that were left out or assumptions that were wrong?",
+     "c": [
+      "a trial",
+      "a variable in a model",
+      "a random number generator",
+      "a bias in a simulation"
+     ],
+     "a": 3,
+     "e": "A bias in a simulation: an error caused by details that were left out or assumptions that were wrong."
+    },
+    {
+     "q": "Which statement about simulations is true?",
+     "c": [
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations must include every detail of the real world.",
+      "A simulation always gives exactly the same result as the real world.",
+      "RANDOM(1, 6) can display 0."
+     ],
+     "a": 0,
+     "e": "RANDOM(a, b) can be used to model chance events such as rolling a die."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a variable in a model – a quantity, such as the number of cars, that the simulation changes and tracks",
+      "an assumption – something a simulation treats as true to keep the model simple",
+      "a simulation – a simplified representation of something real, keeping only the details that matter",
+      "a bias in a simulation – an error caused by details that were left out or assumptions that were wrong"
+     ],
+     "a": 2,
+     "e": "A simulation: an abstraction of a more complex object or event that is used to make predictions."
+    },
+    {
+     "q": "Which sentence about simulations is NOT correct?",
+     "c": [
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "Changing the assumptions of a simulation can change its results.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 3,
+     "e": "That statement is false. It can be run many times, giving different results."
+    },
+    {
+     "q": "Which sentence about simulations is NOT correct?",
+     "c": [
+      "A simulation always gives exactly the same result as the real world.",
+      "Weather forecasts are made with computer simulations.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "Simulations leave out some details, which can make results less accurate."
+     ],
+     "a": 0,
+     "e": "That statement is false. It is an abstraction, so results can differ."
+    },
+    {
+     "q": "Which sentence about simulations is NOT correct?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "Weather forecasts are made with computer simulations.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations leave out some details, which can make results less accurate."
+     ],
+     "a": 0,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    },
+    {
+     "q": "Which statement about simulations is true?",
+     "c": [
+      "Running a simulation many times gives a better picture of likely results.",
+      "Simulations cannot use random numbers.",
+      "A simulation that uses random numbers can only be run once.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 0,
+     "e": "Running a simulation many times gives a better picture of likely results."
+    },
+    {
+     "q": "Which statement about simulations is false?",
+     "c": [
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Changing the assumptions of a simulation can change its results.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 3,
+     "e": "That statement is false. It is an abstraction, so results can differ."
+    },
+    {
+     "q": "Which statement about simulations is true?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "RANDOM(1, 6) can display 0.",
+      "Simulations cannot use random numbers.",
+      "Weather forecasts are made with computer simulations."
+     ],
+     "a": 3,
+     "e": "Weather forecasts are made with computer simulations."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a random number generator – produces values that cannot be predicted, used to model chance in a simulation",
+      "a simulation – produces values that cannot be predicted, used to model chance in a simulation",
+      "a model – a simplified representation of something real, keeping only the details that matter",
+      "a variable in a model – a quantity, such as the number of cars, that the simulation changes and tracks"
+     ],
+     "a": 1,
+     "e": "A simulation: an abstraction of a more complex object or event that is used to make predictions."
+    },
+    {
+     "q": "Which sentence about simulations is correct?",
+     "c": [
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation always gives exactly the same result as the real world.",
+      "RANDOM(1, 6) can display 0.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 0,
+     "e": "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life."
+    },
+    {
+     "q": "Which sentence about simulations is correct?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "RANDOM(1, 6) can display 0.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations must include every detail of the real world."
+     ],
+     "a": 2,
+     "e": "A simulation can be changed and run again much more easily than a real experiment."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a model – a simplified representation of something real, keeping only the details that matter",
+      "a random number generator – produces values that cannot be predicted, used to model chance in a simulation",
+      "a bias in a simulation – an abstraction of a more complex object or event that is used to make predictions",
+      "a variable in a model – a quantity, such as the number of cars, that the simulation changes and tracks"
+     ],
+     "a": 2,
+     "e": "A bias in a simulation: an error caused by details that were left out or assumptions that were wrong."
+    },
+    {
+     "q": "Which statement about simulations is false?",
+     "c": [
+      "Weather forecasts are made with computer simulations.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations cannot use random numbers.",
+      "A simulation can be changed and run again much more easily than a real experiment."
+     ],
+     "a": 2,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    },
+    {
+     "q": "What is a trial?",
+     "c": [
+      "something a simulation treats as true to keep the model simple",
+      "one run of a simulation",
+      "a quantity, such as the number of cars, that the simulation changes and tracks",
+      "an abstraction of a more complex object or event that is used to make predictions"
+     ],
+     "a": 1,
+     "e": "A trial: one run of a simulation."
+    }
+   ]
+  },
+  {
+   "title": "Chance in code",
+   "items": [
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 18)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "95%",
+      "10%",
+      "85%",
+      "90%"
+     ],
+     "a": 3,
+     "e": "18 of the 20 equally likely values (1 to 20) are ≤ 18, so the chance is 18/20 = 90%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(4, 12) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "50",
+      "20",
+      "36",
+      "35"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 4 to 12 multiplied by 5, so it is always a multiple of 5. 36 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 12) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "10",
+      "4",
+      "18",
+      "17"
+     ],
+     "a": 3,
+     "e": "The result is a whole number from 1 to 12 multiplied by 2, so it is always a multiple of 2. 17 is not."
+    },
+    {
+     "q": "x ← RANDOM(5, 12)<br>How many different values could x have?",
+     "c": [
+      "8",
+      "7",
+      "9",
+      "12"
+     ],
+     "a": 0,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 12 − 5 + 1 = 8 values."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 15)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "70%",
+      "75%",
+      "25%",
+      "80%"
+     ],
+     "a": 1,
+     "e": "15 of the 20 equally likely values (1 to 20) are ≤ 15, so the chance is 15/20 = 75%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(0, 8) * 4)</span>Which value could NOT be displayed?",
+     "c": [
+      "28",
+      "4",
+      "6",
+      "12"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 0 to 8 multiplied by 4, so it is always a multiple of 4. 6 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(3, 13) * 4)</span>Which value could NOT be displayed?",
+     "c": [
+      "22",
+      "12",
+      "36",
+      "28"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 3 to 13 multiplied by 4, so it is always a multiple of 4. 22 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(4, 12) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "17",
+      "20",
+      "14",
+      "16"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 4 to 12 multiplied by 2, so it is always a multiple of 2. 17 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 6)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "30%",
+      "25%",
+      "70%",
+      "35%"
+     ],
+     "a": 0,
+     "e": "6 of the 20 equally likely values (1 to 20) are ≤ 6, so the chance is 6/20 = 30%."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 19)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "5%",
+      "90%",
+      "100%",
+      "95%"
+     ],
+     "a": 3,
+     "e": "19 of the 20 equally likely values (1 to 20) are ≤ 19, so the chance is 19/20 = 95%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(4, 9) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "8",
+      "15",
+      "14",
+      "10"
+     ],
+     "a": 1,
+     "e": "The result is a whole number from 4 to 9 multiplied by 2, so it is always a multiple of 2. 15 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 12)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "60%",
+      "65%",
+      "55%",
+      "40%"
+     ],
+     "a": 0,
+     "e": "12 of the 20 equally likely values (1 to 20) are ≤ 12, so the chance is 12/20 = 60%."
+    },
+    {
+     "q": "x ← RANDOM(4, 9)<br>How many different values could x have?",
+     "c": [
+      "5",
+      "6",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 9 − 4 + 1 = 6 values."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(0, 10) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "2",
+      "14",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 0 to 10 multiplied by 2, so it is always a multiple of 2. 1 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(3, 13) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "40",
+      "39",
+      "50",
+      "65"
+     ],
+     "a": 1,
+     "e": "The result is a whole number from 3 to 13 multiplied by 5, so it is always a multiple of 5. 39 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(1, 13) * 4)</span>Which value could NOT be displayed?",
+     "c": [
+      "40",
+      "44",
+      "18",
+      "28"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 1 to 13 multiplied by 4, so it is always a multiple of 4. 18 is not."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(2, 10) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "20",
+      "45",
+      "40",
+      "38"
+     ],
+     "a": 3,
+     "e": "The result is a whole number from 2 to 10 multiplied by 5, so it is always a multiple of 5. 38 is not."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 5) ≤ 4)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "20%",
+      "60%",
+      "100%",
+      "80%"
+     ],
+     "a": 3,
+     "e": "4 of the 5 equally likely values (1 to 5) are ≤ 4, so the chance is 4/5 = 80%."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 4) ≤ 1)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "75%",
+      "50%",
+      "25%",
+      "0%"
+     ],
+     "a": 2,
+     "e": "1 of the 4 equally likely values (1 to 4) are ≤ 1, so the chance is 1/4 = 25%."
+    },
+    {
+     "q": "x ← RANDOM(4, 8)<br>How many different values could x have?",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 8 − 4 + 1 = 5 values."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "A simulation that uses random numbers can only be run once.",
+      "Simulations cannot use random numbers.",
+      "Running a simulation many times gives a better picture of likely results.",
+      "Simulations must include every detail of the real world."
+     ],
+     "a": 2,
+     "e": "Running a simulation many times gives a better picture of likely results."
+    },
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "RANDOM(1, 6) can display 0.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations must include every detail of the real world."
+     ],
+     "a": 2,
+     "e": "A simulation can be changed and run again much more easily than a real experiment."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "Simulations can model events that would take years, such as the spread of a forest.",
+      "Simulations cannot use random numbers.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 1,
+     "e": "Simulations can model events that would take years, such as the spread of a forest."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "A simulation that uses random numbers can only be run once.",
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "A simulation always gives exactly the same result as the real world.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 1,
+     "e": "A simulation of rolling a die can use RANDOM(1, 6)."
+    },
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "Weather forecasts are made with computer simulations.",
+      "A simulation that uses random numbers can only be run once.",
+      "Simulations cannot use random numbers.",
+      "RANDOM(1, 6) can display 0."
+     ],
+     "a": 0,
+     "e": "Weather forecasts are made with computer simulations."
+    },
+    {
+     "q": "Which statement about simulation models is false?",
+     "c": [
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "RANDOM(1, 6) can display 0.",
+      "Simulations leave out some details, which can make results less accurate.",
+      "A simulation can be changed and run again much more easily than a real experiment."
+     ],
+     "a": 1,
+     "e": "That statement is false. It gives a whole number from 1 to 6."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "Simulations must include every detail of the real world.",
+      "A simulation that uses random numbers can only be run once.",
+      "Running a simulation many times gives a better picture of likely results."
+     ],
+     "a": 3,
+     "e": "Running a simulation many times gives a better picture of likely results."
+    },
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation always gives exactly the same result as the real world.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 1,
+     "e": "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life."
+    },
+    {
+     "q": "Which statement about simulation models is false?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life."
+     ],
+     "a": 0,
+     "e": "That statement is false. They keep only the details that matter."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "A simulation always gives exactly the same result as the real world.",
+      "RANDOM(1, 6) can display 0.",
+      "Simulations must include every detail of the real world."
+     ],
+     "a": 0,
+     "e": "A simulation can be changed and run again much more easily than a real experiment."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "A simulation that uses random numbers can only be run once.",
+      "A simulation always gives exactly the same result as the real world.",
+      "Simulations must include every detail of the real world.",
+      "Changing the assumptions of a simulation can change its results."
+     ],
+     "a": 3,
+     "e": "Changing the assumptions of a simulation can change its results."
+    },
+    {
+     "q": "Which statement about simulation models is false?",
+     "c": [
+      "Weather forecasts are made with computer simulations.",
+      "Simulations can model events that would take years, such as the spread of a forest.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 3,
+     "e": "That statement is false. It is an abstraction, so results can differ."
+    },
+    {
+     "q": "Which sentence about simulation models is NOT correct?",
+     "c": [
+      "RANDOM(1, 6) can display 0.",
+      "Changing the assumptions of a simulation can change its results.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "Running a simulation many times gives a better picture of likely results."
+     ],
+     "a": 0,
+     "e": "That statement is false. It gives a whole number from 1 to 6."
+    },
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "A simulation that uses random numbers can only be run once.",
+      "RANDOM(1, 6) can display 0.",
+      "Changing the assumptions of a simulation can change its results.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 2,
+     "e": "Changing the assumptions of a simulation can change its results."
+    },
+    {
+     "q": "Which statement about simulation models is false?",
+     "c": [
+      "Simulations can model events that would take years, such as the spread of a forest.",
+      "A simulation that uses random numbers can only be run once.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "Changing the assumptions of a simulation can change its results."
+     ],
+     "a": 1,
+     "e": "That statement is false. It can be run many times, giving different results."
+    },
+    {
+     "q": "Which sentence about simulation models is NOT correct?",
+     "c": [
+      "Weather forecasts are made with computer simulations.",
+      "Changing the assumptions of a simulation can change its results.",
+      "Simulations must include every detail of the real world.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life."
+     ],
+     "a": 2,
+     "e": "That statement is false. They keep only the details that matter."
+    },
+    {
+     "q": "Which statement about simulation models is true?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "A simulation always gives exactly the same result as the real world.",
+      "RANDOM(1, 6) can display 0.",
+      "Simulations can model events that would take years, such as the spread of a forest."
+     ],
+     "a": 3,
+     "e": "Simulations can model events that would take years, such as the spread of a forest."
+    },
+    {
+     "q": "Which sentence about simulation models is NOT correct?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation of rolling a die can use RANDOM(1, 6)."
+     ],
+     "a": 0,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    },
+    {
+     "q": "Which sentence about simulation models is correct?",
+     "c": [
+      "Simulations cannot use random numbers.",
+      "A simulation that uses random numbers can only be run once.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 2,
+     "e": "RANDOM(a, b) can be used to model chance events such as rolling a die."
+    },
+    {
+     "q": "Which statement about simulation models is false?",
+     "c": [
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "Weather forecasts are made with computer simulations.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 3,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "Which statement about random values is false?",
+     "c": [
+      "Simulations can model events that would take years, such as the spread of a forest.",
+      "Simulations cannot use random numbers.",
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die."
+     ],
+     "a": 1,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    },
+    {
+     "q": "Which sentence about random values is NOT correct?",
+     "c": [
+      "Weather forecasts are made with computer simulations.",
+      "Running a simulation many times gives a better picture of likely results.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 3,
+     "e": "That statement is false. Random numbers are often used to model chance."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 10) ≤ 8)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "70%",
+      "20%",
+      "80%",
+      "90%"
+     ],
+     "a": 2,
+     "e": "8 of the 10 equally likely values (1 to 10) are ≤ 8, so the chance is 8/10 = 80%."
+    },
+    {
+     "q": "Which sentence about random values is correct?",
+     "c": [
+      "RANDOM(1, 6) can display 0.",
+      "Weather forecasts are made with computer simulations.",
+      "Simulations cannot use random numbers.",
+      "Simulations must include every detail of the real world."
+     ],
+     "a": 1,
+     "e": "Weather forecasts are made with computer simulations."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(5, 10) * 3)</span>Which value could NOT be displayed?",
+     "c": [
+      "17",
+      "15",
+      "18",
+      "27"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 5 to 10 multiplied by 3, so it is always a multiple of 3. 17 is not."
+    },
+    {
+     "q": "Which sentence about random values is correct?",
+     "c": [
+      "A simulation that uses random numbers can only be run once.",
+      "Running a simulation many times gives a better picture of likely results.",
+      "RANDOM(1, 6) can display 0.",
+      "A simulation always gives exactly the same result as the real world."
+     ],
+     "a": 1,
+     "e": "Running a simulation many times gives a better picture of likely results."
+    },
+    {
+     "q": "Which sentence about random values is correct?",
+     "c": [
+      "RANDOM(1, 6) can display 0.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation always gives exactly the same result as the real world.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 1,
+     "e": "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 20) ≤ 5)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "20%",
+      "30%",
+      "75%",
+      "25%"
+     ],
+     "a": 3,
+     "e": "5 of the 20 equally likely values (1 to 20) are ≤ 5, so the chance is 5/20 = 25%."
+    },
+    {
+     "q": "Which statement about random values is true?",
+     "c": [
+      "RANDOM(a, b) can be used to model chance events such as rolling a die.",
+      "Simulations must include every detail of the real world.",
+      "RANDOM(1, 6) can display 0.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 0,
+     "e": "RANDOM(a, b) can be used to model chance events such as rolling a die."
+    },
+    {
+     "q": "Which statement about random values is false?",
+     "c": [
+      "Changing the assumptions of a simulation can change its results.",
+      "Simulations leave out some details, which can make results less accurate.",
+      "Running a simulation many times gives a better picture of likely results.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 3,
+     "e": "That statement is false. It can be run many times, giving different results."
+    },
+    {
+     "q": "<span class='code'>IF (RANDOM(1, 10) ≤ 3)<br>{<br>    DISPLAY(\"rain\")<br>}<br>ELSE<br>{<br>    DISPLAY(\"sun\")<br>}</span>What is the probability that “rain” is displayed?",
+     "c": [
+      "20%",
+      "70%",
+      "30%",
+      "40%"
+     ],
+     "a": 2,
+     "e": "3 of the 10 equally likely values (1 to 10) are ≤ 3, so the chance is 3/10 = 30%."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(2, 5) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "12",
+      "15",
+      "20",
+      "10"
+     ],
+     "a": 0,
+     "e": "The result is a whole number from 2 to 5 multiplied by 5, so it is always a multiple of 5. 12 is not."
+    },
+    {
+     "q": "Which sentence about random values is NOT correct?",
+     "c": [
+      "A simulation always gives exactly the same result as the real world.",
+      "A simulation of rolling a die can use RANDOM(1, 6).",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "RANDOM(a, b) can be used to model chance events such as rolling a die."
+     ],
+     "a": 0,
+     "e": "That statement is false. It is an abstraction, so results can differ."
+    },
+    {
+     "q": "Which sentence about random values is NOT correct?",
+     "c": [
+      "RANDOM(1, 6) can display 0.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations leave out some details, which can make results less accurate."
+     ],
+     "a": 0,
+     "e": "That statement is false. It gives a whole number from 1 to 6."
+    },
+    {
+     "q": "x ← RANDOM(3, 8)<br>How many different values could x have?",
+     "c": [
+      "7",
+      "8",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 8 − 3 + 1 = 6 values."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(2, 8) * 2)</span>Which value could NOT be displayed?",
+     "c": [
+      "8",
+      "12",
+      "11",
+      "6"
+     ],
+     "a": 2,
+     "e": "The result is a whole number from 2 to 8 multiplied by 2, so it is always a multiple of 2. 11 is not."
+    },
+    {
+     "q": "Which sentence about random values is NOT correct?",
+     "c": [
+      "Simulations can model events that would take years, such as the spread of a forest.",
+      "Running a simulation many times gives a better picture of likely results.",
+      "Simulations can test ideas that would be too dangerous, slow or expensive to test in real life.",
+      "A simulation that uses random numbers can only be run once."
+     ],
+     "a": 3,
+     "e": "That statement is false. It can be run many times, giving different results."
+    },
+    {
+     "q": "<span class='code'>DISPLAY(RANDOM(0, 9) * 5)</span>Which value could NOT be displayed?",
+     "c": [
+      "30",
+      "22",
+      "20",
+      "10"
+     ],
+     "a": 1,
+     "e": "The result is a whole number from 0 to 9 multiplied by 5, so it is always a multiple of 5. 22 is not."
+    },
+    {
+     "q": "Which sentence about random values is correct?",
+     "c": [
+      "Simulations must include every detail of the real world.",
+      "A simulation that uses random numbers can only be run once.",
+      "A simulation can be changed and run again much more easily than a real experiment.",
+      "Simulations cannot use random numbers."
+     ],
+     "a": 2,
+     "e": "A simulation can be changed and run again much more easily than a real experiment."
+    },
+    {
+     "q": "x ← RANDOM(4, 12)<br>How many different values could x have?",
+     "c": [
+      "12",
+      "10",
+      "9",
+      "8"
+     ],
+     "a": 2,
+     "e": "RANDOM(a, b) gives a whole number from a to b, including both ends: 12 − 4 + 1 = 9 values."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 13,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "ap-computer-science-principles"
+}

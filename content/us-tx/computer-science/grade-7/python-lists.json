@@ -1,0 +1,1157 @@
+{
+ "slug": "python-lists",
+ "title": "Python: lists",
+ "seo_title": "Grade 7 Technology Applications (TEKS): Python: lists Worksheets",
+ "short_title": "Python lists",
+ "domain": "Computational Thinking",
+ "standard_code": "7.1, 7.2",
+ "standard_url": "https://tea.texas.gov/about-tea/laws-and-rules/sboe-rules-tac/sboe-tac-currently-in-effect/ch126b.pdf",
+ "standard_text": "Students break problems into smaller parts, find patterns, use abstraction, and design, follow and debug algorithms and programs with sequences, loops, conditionals and variables. (summary of the Texas Essential Knowledge and Skills for Technology Applications, Grade 7, 19 TAC §126.18, adopted 2022)",
+ "meta_desc": "Free Texas Grade 7 technology applications and computer science worksheets on python lists: list indexes from 0, len, looping through a list, totals, counts and finding the largest item. 100 practice questions with answers and a printable worksheet (TEKS 7.1).",
+ "key_big": "The first item is index 0",
+ "key_sub": "nums[0] is the first item. A for loop can visit every item to add them up, count them or find the biggest.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>list</b> stores several values under one name: nums = [4, 9, 2]. Items are numbered from <b>index 0</b>, so nums[1] is 9. <b>len(nums)</b> gives the number of items. “for v in nums:” visits each item in turn.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>nums = [5, 8, 3, 6]. What is nums[2]?</p><p class='sn-ex-s'>Index 0 is 5, index 1 is 8.</p><p class='sn-ex-s'>Index 2 is 3.</p><p class='sn-ex-a'>Answer: 3</p></div><h2>Common mistakes</h2><ul><li>Counting indexes from 1.</li><li>Asking for nums[len(nums)], which is one past the end.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use a list instead of many variables?",
+   "a": "One list can hold any number of values, and a loop can process them all with a few lines."
+  },
+  {
+   "q": "What is an array?",
+   "a": "A data structure like a list with a fixed size and one data type; Java and many other languages use arrays."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Index and length",
+   "items": [
+    {
+     "q": "<span class='code'>nums = [19, 10, 27, 25, 35, 22]<br>print(nums[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "27",
+      "25",
+      "10"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so nums[2] is the 3rd item: 27."
+    },
+    {
+     "q": "<span class='code'>nums = [9, 38, 20, 37, 23, 13]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "140",
+      "9",
+      "13",
+      "38"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>scores = [35, 4, 31, 2, 21, 8]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "1",
+      "4",
+      "35"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 4."
+    },
+    {
+     "q": "<span class='code'>data = [6, 26, 29, 23, 31, 30]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "145",
+      "31",
+      "30",
+      "6"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 31."
+    },
+    {
+     "q": "<span class='code'>scores = [22, 27, 10, 13, 20]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "20",
+      "27",
+      "22",
+      "10"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 27."
+    },
+    {
+     "q": "<span class='code'>scores = [39, 22, 33, 34]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "33",
+      "22",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 22."
+    },
+    {
+     "q": "<span class='code'>scores = [19, 14, 13, 4, 30, 21]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "30",
+      "21",
+      "4"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 30."
+    },
+    {
+     "q": "<span class='code'>scores = [10, 21, 18, 27]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "49",
+      "76",
+      "66"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 10 + 21 + 18 + 27 = 76."
+    },
+    {
+     "q": "<span class='code'>scores = [34, 30, 18, 15, 7]<br>c = 0<br>for v in scores:<br>    if v &gt; 15:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 15: 34, 30, 18."
+    },
+    {
+     "q": "<span class='code'>scores = [37, 33, 13, 16]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "16",
+      "33",
+      "13"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 13."
+    },
+    {
+     "q": "<span class='code'>data = [32, 25, 13, 34, 38]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "13",
+      "142",
+      "38"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>scores = [29, 2, 27, 12, 34]<br>c = 0<br>for v in scores:<br>    if v &gt; 29:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 29: 34."
+    },
+    {
+     "q": "<span class='code'>data = [10, 2, 24, 36, 3, 16]<br>c = 0<br>for v in data:<br>    if v &gt; 3:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 3: 10, 24, 36, 16."
+    },
+    {
+     "q": "<span class='code'>data = [33, 37, 23, 2, 13, 34]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "2",
+      "34",
+      "33"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>nums = [36, 22, 34, 25, 14, 17]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "148",
+      "17",
+      "14",
+      "36"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "<span class='code'>scores = [19, 36, 11, 23, 33, 2]<br>c = 0<br>for v in scores:<br>    if v &gt; 33:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 33: 36."
+    },
+    {
+     "q": "<span class='code'>scores = [2, 10, 20, 23]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "1",
+      "2",
+      "20"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 10."
+    },
+    {
+     "q": "<span class='code'>nums = [14, 23, 36, 29]<br>print(nums[2])</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "29",
+      "23",
+      "2"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so nums[2] is the 3rd item: 36."
+    },
+    {
+     "q": "<span class='code'>scores = [2, 4, 6, 22, 32, 20]<br>c = 0<br>for v in scores:<br>    if v &gt; 22:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 22: 32."
+    },
+    {
+     "q": "<span class='code'>scores = [33, 15, 19, 14, 27]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "108",
+      "75",
+      "81",
+      "33"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 33 + 15 + 19 + 14 + 27 = 108."
+    }
+   ]
+  },
+  {
+   "title": "Loop through a list",
+   "items": [
+    {
+     "q": "<span class='code'>scores = [23, 27, 29, 30, 37]<br>c = 0<br>for v in scores:<br>    if v &gt; 27:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 27: 29, 30, 37."
+    },
+    {
+     "q": "<span class='code'>scores = [35, 13, 17, 27, 15]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "15",
+      "35",
+      "107"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>scores = [8, 31, 34, 39, 35, 27]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "1",
+      "31",
+      "34"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 31."
+    },
+    {
+     "q": "<span class='code'>scores = [37, 32, 14, 17, 31, 36]<br>c = 0<br>for v in scores:<br>    if v &gt; 36:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 36: 37."
+    },
+    {
+     "q": "<span class='code'>data = [25, 27, 7, 23, 38, 11]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "106",
+      "120",
+      "131",
+      "38"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 25 + 27 + 7 + 23 + 38 + 11 = 131."
+    },
+    {
+     "q": "<span class='code'>scores = [29, 17, 11, 18, 14, 26]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "115",
+      "89",
+      "86",
+      "29"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 29 + 17 + 11 + 18 + 14 + 26 = 115."
+    },
+    {
+     "q": "<span class='code'>data = [27, 20, 33, 19, 15]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "114",
+      "15",
+      "27",
+      "33"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 33."
+    },
+    {
+     "q": "<span class='code'>scores = [24, 38, 32, 4, 25]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "99",
+      "123",
+      "98",
+      "38"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 24 + 38 + 32 + 4 + 25 = 123."
+    },
+    {
+     "q": "<span class='code'>scores = [23, 27, 5, 11, 7, 35]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "5",
+      "108",
+      "23"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>nums = [14, 28, 16, 29, 24, 5]<br>c = 0<br>for v in nums:<br>    if v &gt; 28:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 28: 29."
+    },
+    {
+     "q": "<span class='code'>scores = [9, 6, 3, 14, 17]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "49",
+      "40",
+      "17"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 9 + 6 + 3 + 14 + 17 = 49."
+    },
+    {
+     "q": "<span class='code'>data = [23, 34, 32, 17, 33]<br>c = 0<br>for v in data:<br>    if v &gt; 23:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 23: 34, 32, 33."
+    },
+    {
+     "q": "<span class='code'>data = [10, 37, 12, 11, 8, 19]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "97",
+      "87",
+      "78",
+      "37"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 10 + 37 + 12 + 11 + 8 + 19 = 97."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 34, 28, 29, 12]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "127",
+      "103",
+      "139"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 36 + 34 + 28 + 29 + 12 = 139."
+    },
+    {
+     "q": "<span class='code'>data = [4, 2, 21, 33]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "60",
+      "27",
+      "56"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 4 + 2 + 21 + 33 = 60."
+    },
+    {
+     "q": "<span class='code'>scores = [21, 15, 4, 39, 28]<br>print(scores[3])</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "4",
+      "28",
+      "3"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[3] is the 4th item: 39."
+    },
+    {
+     "q": "<span class='code'>data = [24, 19, 30, 39, 16]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "112",
+      "104",
+      "128"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 24 + 19 + 30 + 39 + 16 = 128."
+    },
+    {
+     "q": "<span class='code'>scores = [21, 38, 24, 28, 36]<br>c = 0<br>for v in scores:<br>    if v &gt; 36:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 36: 38."
+    },
+    {
+     "q": "<span class='code'>nums = [22, 8, 31, 27]<br>c = 0<br>for v in nums:<br>    if v &gt; 27:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 27: 31."
+    },
+    {
+     "q": "<span class='code'>nums = [22, 31, 9, 3]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "65",
+      "22",
+      "31"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 31."
+    }
+   ]
+  },
+  {
+   "title": "Totals and counts",
+   "items": [
+    {
+     "q": "<span class='code'>scores = [29, 35, 24, 8]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "8",
+      "2",
+      "35"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 24."
+    },
+    {
+     "q": "<span class='code'>data = [13, 10, 19, 39, 16]<br>c = 0<br>for v in data:<br>    if v &gt; 19:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 19: 39."
+    },
+    {
+     "q": "<span class='code'>data = [15, 18, 28, 32, 11]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "104",
+      "89",
+      "93"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 15 + 18 + 28 + 32 + 11 = 104."
+    },
+    {
+     "q": "<span class='code'>scores = [27, 4, 10, 29, 11, 17]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "29",
+      "10",
+      "4"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 10."
+    },
+    {
+     "q": "<span class='code'>scores = [16, 6, 23, 4, 13]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "49",
+      "46",
+      "23",
+      "62"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 16 + 6 + 23 + 4 + 13 = 62."
+    },
+    {
+     "q": "<span class='code'>data = [8, 4, 24, 17, 22]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "24",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 24."
+    },
+    {
+     "q": "<span class='code'>scores = [17, 24, 22, 21, 35, 4]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "4",
+      "35",
+      "123"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>scores = [16, 30, 24, 14, 2]<br>c = 0<br>for v in scores:<br>    if v &gt; 14:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 14: 16, 30, 24."
+    },
+    {
+     "q": "<span class='code'>scores = [30, 37, 28, 21, 39, 24]<br>c = 0<br>for v in scores:<br>    if v &gt; 30:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 30: 37, 39."
+    },
+    {
+     "q": "<span class='code'>scores = [10, 13, 18, 31, 2, 5]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "69",
+      "79",
+      "31",
+      "74"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 10 + 13 + 18 + 31 + 2 + 5 = 79."
+    },
+    {
+     "q": "<span class='code'>data = [28, 30, 17, 24]<br>c = 0<br>for v in data:<br>    if v &gt; 28:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 28: 30."
+    },
+    {
+     "q": "<span class='code'>scores = [35, 16, 27, 6, 4, 8]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "27",
+      "16",
+      "35"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 16."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 38, 22, 34, 4]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "36",
+      "22",
+      "1"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 38."
+    },
+    {
+     "q": "<span class='code'>scores = [33, 17, 24, 15, 26]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "89",
+      "82",
+      "33",
+      "115"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 33 + 17 + 24 + 15 + 26 = 115."
+    },
+    {
+     "q": "<span class='code'>scores = [23, 21, 32, 9, 22, 29]<br>c = 0<br>for v in scores:<br>    if v &gt; 29:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 29: 32."
+    },
+    {
+     "q": "<span class='code'>scores = [36, 28, 31, 32]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "2",
+      "31",
+      "28"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 31."
+    },
+    {
+     "q": "<span class='code'>scores = [7, 39, 23, 18, 6]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "87",
+      "39",
+      "86",
+      "93"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 7 + 39 + 23 + 18 + 6 = 93."
+    },
+    {
+     "q": "<span class='code'>scores = [13, 3, 37, 18]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "53",
+      "37",
+      "71",
+      "58"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 13 + 3 + 37 + 18 = 71."
+    },
+    {
+     "q": "<span class='code'>scores = [38, 2, 12, 18]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "4",
+      "2",
+      "12"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 12."
+    },
+    {
+     "q": "<span class='code'>nums = [39, 12, 10, 9, 35]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "105",
+      "66",
+      "70"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 39 + 12 + 10 + 9 + 35 = 105."
+    }
+   ]
+  },
+  {
+   "title": "Loops",
+   "items": [
+    {
+     "q": "<span class='code'>for i in range(1, 4):<br>    for j in range(1, 6):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "5",
+      "8",
+      "15",
+      "18"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 5 times for each of the 3 outer loops: 3 × 5 = 15."
+    },
+    {
+     "q": "<span class='code'>total = 1<br>for i in range(1, 4):<br>    total = total * 2<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "4",
+      "6",
+      "16"
+     ],
+     "a": 0,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>while x &lt; 100:<br>    print(x)<br>    x = x * 2</span>How many numbers are printed?",
+     "c": [
+      "5",
+      "50",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "x takes the values 2, 4, 8, 16, 32, 64; the next value is 128, which is not less than 100, so the loop stops after 6 prints."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(3, 9):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "42",
+      "6",
+      "25"
+     ],
+     "a": 0,
+     "e": "i takes the values 3, 4, 5, 6, 7, 8, so the total is 33. range(3, 9) stops before 9."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 3):<br>    for j in range(1, 4):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "8",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 3 times for each of the 2 outer loops: 2 × 3 = 6."
+    },
+    {
+     "q": "<span class='code'>for i in range(12):<br>    print(i)</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "11",
+      "13",
+      "12"
+     ],
+     "a": 3,
+     "e": "From 0 to 11 inclusive is 11 − 0 + 1 = 12 values."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(3, 6):<br>    sum = sum + i<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "18",
+      "3",
+      "12"
+     ],
+     "a": 3,
+     "e": "i takes the values 3, 4, 5, so the total is 12. range(3, 6) stops before 6."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(3, 6):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "12",
+      "18",
+      "7"
+     ],
+     "a": 1,
+     "e": "i takes the values 3, 4, 5, so the total is 12. range(3, 6) stops before 6."
+    },
+    {
+     "q": "<span class='code'>s = 1<br>for i in range(1, 4):<br>    s = s * 2<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "6",
+      "8",
+      "4"
+     ],
+     "a": 2,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>x = 2<br>while x &lt; 30:<br>    print(x)<br>    x = x * 3</span>How many numbers are printed?",
+     "c": [
+      "3",
+      "10",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "x takes the values 2, 6, 18; the next value is 54, which is not less than 30, so the loop stops after 3 prints."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(1, 9):<br>    sum = sum + 5<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "40",
+      "45",
+      "35"
+     ],
+     "a": 1,
+     "e": "The loop runs 8 times and adds 5 each time: 8 × 5 = 40."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 5):<br>    for j in range(1, 4):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "12",
+      "16",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 3 times for each of the 4 outer loops: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>while x &lt; 50:<br>    print(x)<br>    x = x * 3</span>How many numbers are printed?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "16"
+     ],
+     "a": 1,
+     "e": "x takes the values 1, 3, 9, 27; the next value is 81, which is not less than 50, so the loop stops after 4 prints."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(1, 5):<br>    sum = sum + 3<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "7",
+      "15",
+      "9"
+     ],
+     "a": 0,
+     "e": "The loop runs 4 times and adds 3 each time: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>x = 1<br>while x &lt; 100:<br>    print(x)<br>    x = x * 3</span>How many numbers are printed?",
+     "c": [
+      "6",
+      "4",
+      "33",
+      "5"
+     ],
+     "a": 3,
+     "e": "x takes the values 1, 3, 9, 27, 81; the next value is 243, which is not less than 100, so the loop stops after 5 prints."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 5):<br>    for j in range(1, 3):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "12",
+      "4",
+      "8",
+      "6"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 2 times for each of the 4 outer loops: 4 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(1, 6):<br>    sum = sum + 2<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "7",
+      "10",
+      "8"
+     ],
+     "a": 2,
+     "e": "The loop runs 5 times and adds 2 each time: 5 × 2 = 10."
+    },
+    {
+     "q": "<span class='code'>s = 1<br>for i in range(1, 6):<br>    s = s * 2<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "10",
+      "64",
+      "32"
+     ],
+     "a": 3,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 4):<br>    for j in range(1, 5):<br>        print(i * j)</span>How many numbers are printed?",
+     "c": [
+      "4",
+      "15",
+      "7",
+      "12"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 4 times for each of the 3 outer loops: 3 × 4 = 12."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 8):<br>    s = s + 3<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "21",
+      "10",
+      "18"
+     ],
+     "a": 1,
+     "e": "The loop runs 7 times and adds 3 each time: 7 × 3 = 21."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>scores = [22, 9, 2, 21]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "54",
+      "33",
+      "22",
+      "32"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 22 + 9 + 2 + 21 = 54."
+    },
+    {
+     "q": "<span class='code'>scores = [13, 6, 29, 22]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "22",
+      "29",
+      "2"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 29."
+    },
+    {
+     "q": "<span class='code'>nums = [39, 25, 34, 32]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "91",
+      "130",
+      "98",
+      "39"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 39 + 25 + 34 + 32 = 130."
+    },
+    {
+     "q": "<span class='code'>scores = [14, 30, 24, 23]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "91",
+      "23",
+      "30",
+      "14"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 30."
+    },
+    {
+     "q": "<span class='code'>for i in range(4, 11, 2):<br>    print(i * 2)</span>What is the last number printed?",
+     "c": [
+      "18",
+      "8",
+      "20",
+      "22"
+     ],
+     "a": 2,
+     "e": "The values printed are 8, 12, 16, 20; the last is 20."
+    },
+    {
+     "q": "<span class='code'>scores = [24, 32, 15, 4, 33]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "4",
+      "2",
+      "15"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 15."
+    },
+    {
+     "q": "<span class='code'>data = [9, 27, 36, 35, 28, 17]<br>c = 0<br>for v in data:<br>    if v &gt; 17:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 17: 27, 36, 35, 28."
+    },
+    {
+     "q": "<span class='code'>for i in range(2, 16, 2):<br>    print(i * 2)</span>What is the last number printed?",
+     "c": [
+      "30",
+      "28",
+      "32",
+      "26"
+     ],
+     "a": 1,
+     "e": "The values printed are 4, 8, 12, 16, 20, 24, 28; the last is 28."
+    },
+    {
+     "q": "<span class='code'>scores = [39, 27, 22, 7, 26]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "95",
+      "121",
+      "39",
+      "82"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 39 + 27 + 22 + 7 + 26 = 121."
+    },
+    {
+     "q": "<span class='code'>scores = [37, 3, 13, 10]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "3",
+      "10",
+      "63"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>scores = [25, 30, 14, 34]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "1",
+      "14",
+      "30"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 30."
+    },
+    {
+     "q": "<span class='code'>scores = [29, 12, 26, 10, 5]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "77",
+      "53",
+      "82"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 29 + 12 + 26 + 10 + 5 = 82."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 9, 3):<br>    print(i * 2)</span>What is the last number printed?",
+     "c": [
+      "18",
+      "12",
+      "16",
+      "14"
+     ],
+     "a": 3,
+     "e": "The values printed are 2, 8, 14; the last is 14."
+    },
+    {
+     "q": "<span class='code'>for i in range(3, 7, 2):<br>    print(i * 4)</span>What is the last number printed?",
+     "c": [
+      "20",
+      "28",
+      "24",
+      "16"
+     ],
+     "a": 0,
+     "e": "The values printed are 12, 20; the last is 20."
+    },
+    {
+     "q": "<span class='code'>data = [39, 37, 11, 31]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "118",
+      "39",
+      "11",
+      "31"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>for i in range(1, 9, 2):<br>    print(i * 2)</span>What is the last number printed?",
+     "c": [
+      "16",
+      "12",
+      "18",
+      "14"
+     ],
+     "a": 3,
+     "e": "The values printed are 2, 6, 10, 14; the last is 14."
+    },
+    {
+     "q": "<span class='code'>data = [18, 32, 7, 14, 9, 23]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "103",
+      "80",
+      "32",
+      "85"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 18 + 32 + 7 + 14 + 9 + 23 = 103."
+    },
+    {
+     "q": "<span class='code'>scores = [26, 34, 20, 31, 11]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "96",
+      "122",
+      "111",
+      "34"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 26 + 34 + 20 + 31 + 11 = 122."
+    },
+    {
+     "q": "<span class='code'>scores = [10, 26, 8, 2, 25]<br>c = 0<br>for v in scores:<br>    if v &gt; 8:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 8: 10, 26, 25."
+    },
+    {
+     "q": "<span class='code'>for i in range(2, 12):<br>    print(i * 3)</span>What is the last number printed?",
+     "c": [
+      "33",
+      "30",
+      "36",
+      "6"
+     ],
+     "a": 0,
+     "e": "The values printed are 6, 9, 12, 15, 18, 21, 24, 27, 30, 33; the last is 33."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "us-tx",
+ "subject": "computer-science",
+ "grade": "grade-7"
+}
