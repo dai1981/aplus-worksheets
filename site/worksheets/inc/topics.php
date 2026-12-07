@@ -1512,6 +1512,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
+    if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1900,6 +1901,21 @@ function topic_defs_computacao_br() {
             'blurb' => 'Senhas e autenticação, malware e golpes, cifra de César e XOR, dados pessoais e LGPD, direito digital.'),
         'cultura-digital' => array('name' => 'Cultura digital', 'in' => '/(etica|cidadania|lixo|midias|sociedade|autoria|confiabilidade|trabalho|experiencia|colaborativos|comunidades|direito-digital)/', 'out' => '/^$/',
             'blurb' => 'Ética e cidadania nas redes, notícias falsas, direitos autorais, impactos sociais e ambientais, mundo do trabalho, experiência do usuário e saúde digital.'),
+    );
+}
+
+function topic_defs_tecnologia_es() {
+    return array(
+        'programacion-y-algoritmos' => array('name' => 'Programación y algoritmos', 'in' => '/^(algoritmos-secuencia-seleccion-y-repeticion|descomposicion-y-generalizacion|listas-y-diccionarios|depuracion-de-programas|grafos|funciones-y-reutilizacion|recursividad|busqueda-y-ordenacion|estructuras-de-datos|arboles-y-grafos|modelizacion-y-simulacion|robotica)$/', 'out' => '/^$/',
+            'blurb' => 'Secuencia, selección y repetición en Python, funciones, listas y diccionarios, depuración, recursividad, búsqueda y ordenación, grafos y árboles, simulación y robótica.'),
+        'datos-e-inteligencia-artificial' => array('name' => 'Datos e inteligencia artificial', 'in' => '/^(tipos-de-datos-entradas-y-salidas|almacenamiento-y-compresion-de-datos|bases-de-datos-y-hojas-de-calculo|inteligencia-artificial)$/', 'out' => '/^$/',
+            'blurb' => 'Tipos de datos, bits y bytes, compresión, bases de datos y SQL, hojas de cálculo, estadística e inteligencia artificial.'),
+        'redes-e-internet' => array('name' => 'Redes e internet', 'in' => '/^(transmision-de-datos-en-paquetes|protocolos-de-red|paralelismo-y-sistemas-distribuidos|como-funciona-internet|redes-de-ordenadores)$/', 'out' => '/^$/',
+            'blurb' => 'Paquetes de datos, protocolos, direcciones IP, cómo funciona internet, redes de ordenadores y sistemas distribuidos.'),
+        'seguridad-y-privacidad' => array('name' => 'Seguridad y privacidad', 'in' => '/^(datos-personales-y-seguridad|ciberseguridad-y-malware|criptografia|seguridad-y-privacidad|derechos-digitales-y-legislacion)$/', 'out' => '/^$/',
+            'blurb' => 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, RGPD y derechos digitales.'),
+        'ciudadania-digital' => array('name' => 'Ciudadanía digital', 'in' => '/^(etica-y-sostenibilidad-digital|ciudadania-en-las-redes-sociales|residuos-electronicos-y-creacion-digital|uso-critico-de-los-medios-digitales|experiencia-de-usuario|autoria-y-calidad-de-la-informacion|proyectos-colaborativos-y-comunicacion-digital|bienestar-digital-y-comunidades-en-linea|tecnologia-digital-y-sociedad|tecnologias-digitales-y-mundo-laboral)$/', 'out' => '/^$/',
+            'blurb' => 'Netiqueta y sostenibilidad, bulos y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.'),
     );
 }
 

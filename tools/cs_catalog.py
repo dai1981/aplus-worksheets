@@ -28,7 +28,13 @@ SUBJ = {
                             "intro": "초등 5·6학년 실과의 소프트웨어·인공지능 교육부터 중학교 정보, 고등학교 정보까지 무료 학습지: 단원마다 개념 정리, 100문제 온라인 연습, 정답이 있는 A4 인쇄용 학습지가 있습니다. 2022 개정 정보과 교육과정에 맞추어 컴퓨팅 시스템, 데이터, 알고리즘과 프로그래밍(블록 코딩과 파이썬), 인공지능, 디지털 문화를 다룹니다."},
     ("au", "digital-technologies"): {"name": "Digital Technologies", "sort": 3,
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
+    ("es", "tecnologia-y-digitalizacion"): {"name": "Tecnología y Digitalización", "sort": 4,
+                                           "intro": "Fichas de Tecnología y Digitalización de 1.º a 3.º de ESO y de Digitalización de 4.º de ESO con soluciones, según la LOMLOE (Real Decreto 217/2022): para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una ficha para imprimir (A4). Pensamiento computacional y programación en Python, datos y algoritmos, redes e internet, robótica, seguridad y criptografía, inteligencia artificial y ciudadanía digital."},
 }
+ES = {"1-eso": ("1.º de ESO", 7, "Tecnología y Digitalización de 1.º de ESO: tipos de datos, algoritmos con secuencia, selección y repetición, descomposición y funciones, almacenamiento y compresión, paquetes de datos y sostenibilidad digital."),
+      "2-eso": ("2.º de ESO", 8, "Tecnología y Digitalización de 2.º de ESO: listas y diccionarios en Python, depuración, grafos, funciones, protocolos de red, ciudadanía en las redes sociales y creación digital."),
+      "3-eso": ("3.º de ESO", 9, "Tecnología y Digitalización de 3.º de ESO: recursividad, búsqueda y ordenación, estructuras de datos, árboles y grafos, simulación, robótica, internet, datos personales y uso crítico de los medios."),
+      "4-eso": ("4.º de ESO", 10, "Digitalización de 4.º de ESO: redes, experiencia de usuario, bases de datos y hojas de cálculo, ciberseguridad, criptografía, bienestar digital, inteligencia artificial y derechos digitales.")}
 AU = {
     "foundation": ("Foundation", 0, "Foundation Digital Technologies: the parts of a computer, technology around us, sorting data into groups and keeping personal information safe."),
     "year-1": ("Year 1", 1, "Year 1 Digital Technologies: following instructions in order, moving a floor robot, finding bugs, using a computer and being safe and kind online."),
@@ -161,6 +167,10 @@ def main():
         if os.path.isdir(os.path.join(base, "br", "computacao", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("br", "computacao", slug)]
             c["grades"].append({"country": "br", "subject": "computacao", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in ES.items():
+        if os.path.isdir(os.path.join(base, "es", "tecnologia-y-digitalizacion", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("es", "tecnologia-y-digitalizacion", slug)]
+            c["grades"].append({"country": "es", "subject": "tecnologia-y-digitalizacion", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in IN.items():
         slug = "class-%d" % n
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
@@ -173,7 +183,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion")), "computing grades")
 
 
 if __name__ == "__main__":

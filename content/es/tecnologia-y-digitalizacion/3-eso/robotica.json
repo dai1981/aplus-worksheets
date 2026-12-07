@@ -1,0 +1,1157 @@
+{
+ "slug": "robotica",
+ "title": "Robótica",
+ "seo_title": "Robótica – Tecnología y Digitalización 3.º de ESO: fichas con soluciones",
+ "short_title": "Robótica",
+ "domain": "Pensamiento computacional, programación y robótica",
+ "standard_code": "LOMLOE ESO · Tecnología y Digitalización · Pensamiento computacional, programación y robótica",
+ "standard_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975",
+ "standard_text": "Diseñar, programar y probar robots sencillos con sensores y actuadores, con dispositivos físicos o simuladores. (síntesis de los saberes básicos de Tecnología y Digitalización, 3.º de ESO, Real Decreto 217/2022, bloque «Pensamiento computacional, programación y robótica»)",
+ "meta_desc": "Robótica en Tecnología y Digitalización (3.º de ESO, LOMLOE): sensores, actuadores y controladores, programación de robots, decisiones a partir de lecturas, simuladores y fases de un proyecto de robótica. 100 ejercicios corregidos al momento, con explicaciones, y una ficha para imprimir con soluciones.",
+ "key_big": "Sensor → controlador → actuador",
+ "key_sub": "El robot lee el entorno con sensores, decide con el programa del controlador y actúa con los actuadores.",
+ "body_html": "<h2>Cómo se piensa</h2><p>Un <b>robot</b> percibe su entorno con <b>sensores</b> (luz, distancia, temperatura) y actúa con <b>actuadores</b> (motores, LED, pinzas).</p><p>El <b>controlador</b>, como una placa Arduino, ejecuta el programa: lee los sensores, decide con if y da órdenes a los actuadores.</p><p>En un <b>proyecto</b>: define el problema, monta o simula el circuito, prográmalo, pruébalo en el <b>simulador</b>, ajústalo y documéntalo.</p><div class='sn-ex'><span class='sn-ex-t'>Ejemplo</span><p class='sn-ex-q'>El robot debe pararse a menos de 20 cm de un obstáculo. ¿Qué condición se usa?</p><p class='sn-ex-s'>El sensor de ultrasonidos mide la distancia.</p><p class='sn-ex-s'>Si la distancia es menor que 20, el robot se para.</p><p class='sn-ex-a'>Respuesta: if distancia &lt; 20: parar</p></div><h2>Errores frecuentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Error frecuente</th><th>Lo que hay que recordar</th></tr></thead><tbody><tr><td>Confundir un sensor con un actuador.</td><td>El sensor mide; el actuador actúa.</td></tr><tr><td>Probar directamente en el robot sin simular.</td><td>Simular evita estropear piezas.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "¿Qué es la realimentación?",
+   "a": "Es usar las lecturas de los sensores para corregir continuamente la acción del robot."
+  },
+  {
+   "q": "¿Hace falta un robot de verdad para aprender?",
+   "a": "No: los simuladores permiten programar y probar robots virtuales."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Movimientos del robot",
+   "items": [
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, derecha, derecha, avanza, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(-3, 0)",
+      "(1, -3)",
+      "(0, -3)",
+      "(0, -4)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, avanza, avanza, avanza, derecha, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "este",
+      "norte",
+      "oeste",
+      "sur"
+     ],
+     "a": 0,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(0, 3)",
+      "(4, 0)",
+      "(3, 0)",
+      "(3, -1)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, avanza, derecha, derecha. ¿Hacia dónde mira al final?",
+     "c": [
+      "norte",
+      "este",
+      "oeste",
+      "sur"
+     ],
+     "a": 1,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, avanza, derecha, avanza. ¿En qué punto termina?",
+     "c": [
+      "(1, 3)",
+      "(2, 3)",
+      "(1, 2)",
+      "(3, 1)"
+     ],
+     "a": 0,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, izquierda, avanza, izquierda. ¿En qué punto termina?",
+     "c": [
+      "(1, -1)",
+      "(-1, 0)",
+      "(-1, 1)",
+      "(0, 1)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, derecha, derecha, avanza, derecha. ¿En qué punto termina?",
+     "c": [
+      "(0, 0)",
+      "(-1, -1)",
+      "(0, -1)",
+      "(-1, 0)"
+     ],
+     "a": 3,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, derecha, avanza, derecha, izquierda, izquierda, avanza. ¿En qué punto termina?",
+     "c": [
+      "(1, -1)",
+      "(-1, 1)",
+      "(-1, 0)",
+      "(0, 1)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, izquierda, avanza, izquierda, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(-2, -1)",
+      "(-1, -2)",
+      "(-1, -3)",
+      "(0, -2)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, avanza, derecha, izquierda. ¿Hacia dónde mira al final?",
+     "c": [
+      "sur",
+      "oeste",
+      "norte",
+      "este"
+     ],
+     "a": 3,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, derecha, avanza, izquierda, derecha, izquierda, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "sur",
+      "este",
+      "norte",
+      "oeste"
+     ],
+     "a": 1,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, izquierda, avanza, avanza, avanza, derecha, izquierda. ¿En qué punto termina?",
+     "c": [
+      "(-3, 0)",
+      "(0, -3)",
+      "(1, -3)",
+      "(0, -4)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, avanza, avanza, avanza, derecha, izquierda. ¿En qué punto termina?",
+     "c": [
+      "(3, 0)",
+      "(4, 0)",
+      "(0, 3)",
+      "(3, -1)"
+     ],
+     "a": 0,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, izquierda, derecha. ¿En qué punto termina?",
+     "c": [
+      "(2, 0)",
+      "(1, 2)",
+      "(0, 1)",
+      "(0, 2)"
+     ],
+     "a": 3,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, derecha, avanza, izquierda, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "oeste",
+      "sur",
+      "este",
+      "norte"
+     ],
+     "a": 3,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(0, 4)",
+      "(1, 5)",
+      "(0, 5)",
+      "(5, 0)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, izquierda, avanza, derecha, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "norte",
+      "este",
+      "oeste",
+      "sur"
+     ],
+     "a": 0,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, derecha, izquierda, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "norte",
+      "sur",
+      "oeste",
+      "este"
+     ],
+     "a": 0,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, derecha, avanza, avanza, izquierda, derecha. ¿Hacia dónde mira al final?",
+     "c": [
+      "sur",
+      "norte",
+      "oeste",
+      "este"
+     ],
+     "a": 3,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, avanza, avanza, avanza, derecha, izquierda, avanza. ¿En qué punto termina?",
+     "c": [
+      "(0, 4)",
+      "(5, 0)",
+      "(4, 0)",
+      "(4, -1)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    }
+   ]
+  },
+  {
+   "title": "Sensores y decisiones",
+   "items": [
+    {
+     "q": "<span class='code'>luz = 78<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "enciende el faro",
+      "media luz",
+      "faro apagado",
+      "error"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (78) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 34<br>if distancia &lt; 50:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "gira",
+      "avanza",
+      "para"
+     ],
+     "a": 3,
+     "e": "El sensor mide 34 cm; el límite es 50 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 30<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "faro apagado",
+      "enciende el faro",
+      "media luz"
+     ],
+     "a": 3,
+     "e": "El programa compara la lectura del sensor de luz (30) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 25<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "faro apagado",
+      "enciende el faro",
+      "media luz",
+      "error"
+     ],
+     "a": 1,
+     "e": "El programa compara la lectura del sensor de luz (25) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 89<br>if distancia &lt; 20:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "gira",
+      "error",
+      "para",
+      "avanza"
+     ],
+     "a": 3,
+     "e": "El sensor mide 89 cm; el límite es 20 cm."
+    },
+    {
+     "q": "<span class='code'>distancia = 84<br>if distancia &lt; 50:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "avanza",
+      "para",
+      "error",
+      "gira"
+     ],
+     "a": 0,
+     "e": "El sensor mide 84 cm; el límite es 50 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 91<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "media luz",
+      "enciende el faro",
+      "faro apagado"
+     ],
+     "a": 3,
+     "e": "El programa compara la lectura del sensor de luz (91) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 76<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "media luz",
+      "error",
+      "faro apagado",
+      "enciende el faro"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (76) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 72<br>if distancia &lt; 50:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "para",
+      "avanza",
+      "gira"
+     ],
+     "a": 2,
+     "e": "El sensor mide 72 cm; el límite es 50 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 33<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "faro apagado",
+      "enciende el faro",
+      "error",
+      "media luz"
+     ],
+     "a": 3,
+     "e": "El programa compara la lectura del sensor de luz (33) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 11<br>if distancia &lt; 50:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "gira",
+      "para",
+      "error",
+      "avanza"
+     ],
+     "a": 1,
+     "e": "El sensor mide 11 cm; el límite es 50 cm."
+    },
+    {
+     "q": "<span class='code'>distancia = 11<br>if distancia &lt; 30:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "gira",
+      "para",
+      "error",
+      "avanza"
+     ],
+     "a": 1,
+     "e": "El sensor mide 11 cm; el límite es 30 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 1<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "enciende el faro",
+      "media luz",
+      "error",
+      "faro apagado"
+     ],
+     "a": 0,
+     "e": "El programa compara la lectura del sensor de luz (1) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 24<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "faro apagado",
+      "enciende el faro",
+      "media luz",
+      "error"
+     ],
+     "a": 1,
+     "e": "El programa compara la lectura del sensor de luz (24) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 19<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "media luz",
+      "enciende el faro",
+      "error",
+      "faro apagado"
+     ],
+     "a": 1,
+     "e": "El programa compara la lectura del sensor de luz (19) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 74<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "faro apagado",
+      "media luz",
+      "enciende el faro",
+      "error"
+     ],
+     "a": 0,
+     "e": "El programa compara la lectura del sensor de luz (74) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 56<br>if distancia &lt; 40:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "avanza",
+      "error",
+      "para",
+      "gira"
+     ],
+     "a": 0,
+     "e": "El sensor mide 56 cm; el límite es 40 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 94<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "enciende el faro",
+      "media luz",
+      "faro apagado",
+      "error"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (94) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>luz = 85<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "enciende el faro",
+      "faro apagado",
+      "media luz"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (85) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 53<br>if distancia &lt; 30:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "avanza",
+      "para",
+      "error",
+      "gira"
+     ],
+     "a": 0,
+     "e": "El sensor mide 53 cm; el límite es 30 cm."
+    }
+   ]
+  },
+  {
+   "title": "Sensores y actuadores",
+   "items": [
+    {
+     "q": "¿Cuál pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "sensor de temperatura",
+      "sensor de humedad",
+      "probar en el simulador",
+      "pinza"
+     ],
+     "a": 2,
+     "e": "«probar en el simulador» pertenece a las fases de un proyecto de robótica."
+    },
+    {
+     "q": "¿Cuál no pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "sensor de temperatura",
+      "programar el controlador",
+      "probar en el simulador",
+      "definir el problema"
+     ],
+     "a": 0,
+     "e": "«sensor de temperatura» pertenece a los sensores."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una pequeña luz que se usa como salida?",
+     "c": [
+      "sensor",
+      "controlador",
+      "servomotor",
+      "LED"
+     ],
+     "a": 3,
+     "e": "«LED»: una pequeña luz que se usa como salida."
+    },
+    {
+     "q": "¿Qué significa «LED»?",
+     "c": [
+      "la pieza que hace actuar al robot, como un motor",
+      "una pequeña luz que se usa como salida",
+      "un sensor que mide distancias con ondas sonoras",
+      "la pieza que mide algo del entorno, como la luz o la distancia"
+     ],
+     "a": 1,
+     "e": "«LED»: una pequeña luz que se usa como salida."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: el ordenador que lee los sensores y da órdenes a los actuadores?",
+     "c": [
+      "realimentación",
+      "sensor de ultrasonidos",
+      "servomotor",
+      "controlador"
+     ],
+     "a": 3,
+     "e": "«controlador»: el ordenador que lee los sensores y da órdenes a los actuadores."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: la pieza que hace actuar al robot, como un motor?",
+     "c": [
+      "LED",
+      "controlador",
+      "actuador",
+      "Arduino"
+     ],
+     "a": 2,
+     "e": "«actuador»: la pieza que hace actuar al robot, como un motor."
+    },
+    {
+     "q": "¿Cuál no pertenece a los actuadores?",
+     "c": [
+      "LED",
+      "bomba de agua",
+      "sensor de ultrasonidos",
+      "pinza"
+     ],
+     "a": 2,
+     "e": "«sensor de ultrasonidos» pertenece a los sensores."
+    },
+    {
+     "q": "¿Cuál pertenece a los sensores?",
+     "c": [
+      "zumbador",
+      "motor",
+      "sensor de humedad",
+      "servomotor"
+     ],
+     "a": 2,
+     "e": "«sensor de humedad» pertenece a los sensores."
+    },
+    {
+     "q": "¿Cuál pertenece a los actuadores?",
+     "c": [
+      "LED",
+      "diseñar el circuito",
+      "giroscopio",
+      "sensor de luz"
+     ],
+     "a": 0,
+     "e": "«LED» pertenece a los actuadores."
+    },
+    {
+     "q": "¿Qué significa «Arduino»?",
+     "c": [
+      "una máquina que percibe su entorno y actúa sobre él",
+      "una pequeña luz que se usa como salida",
+      "una placa de control muy usada en proyectos de robótica",
+      "la pieza que mide algo del entorno, como la luz o la distancia"
+     ],
+     "a": 2,
+     "e": "«Arduino»: una placa de control muy usada en proyectos de robótica."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "controlador – el ordenador que lee los sensores y da órdenes a los actuadores",
+      "realimentación – usar la lectura del sensor para corregir la acción del robot",
+      "Arduino – una placa de control muy usada en proyectos de robótica",
+      "robot – un programa que imita un robot en la pantalla"
+     ],
+     "a": 3,
+     "e": "La pareja correcta es: robot – una máquina que percibe su entorno y actúa sobre él."
+    },
+    {
+     "q": "¿Cuál pertenece a los actuadores?",
+     "c": [
+      "servomotor",
+      "sensor de luz",
+      "programar el controlador",
+      "ajustar y documentar"
+     ],
+     "a": 0,
+     "e": "«servomotor» pertenece a los actuadores."
+    },
+    {
+     "q": "¿Qué significa «simulador»?",
+     "c": [
+      "un programa que imita un robot en la pantalla",
+      "una placa de control muy usada en proyectos de robótica",
+      "una máquina que percibe su entorno y actúa sobre él",
+      "una pequeña luz que se usa como salida"
+     ],
+     "a": 0,
+     "e": "«simulador»: un programa que imita un robot en la pantalla."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "realimentación – usar la lectura del sensor para corregir la acción del robot",
+      "servomotor – un motor que gira hasta un ángulo determinado",
+      "LED – una pequeña luz que se usa como salida",
+      "controlador – una máquina que percibe su entorno y actúa sobre él"
+     ],
+     "a": 3,
+     "e": "La pareja correcta es: controlador – el ordenador que lee los sensores y da órdenes a los actuadores."
+    },
+    {
+     "q": "¿Cuál no pertenece a los actuadores?",
+     "c": [
+      "servomotor",
+      "LED",
+      "motor",
+      "sensor de humedad"
+     ],
+     "a": 3,
+     "e": "«sensor de humedad» pertenece a los sensores."
+    },
+    {
+     "q": "¿Cuál pertenece a los sensores?",
+     "c": [
+      "diseñar el circuito",
+      "giroscopio",
+      "definir el problema",
+      "motor"
+     ],
+     "a": 1,
+     "e": "«giroscopio» pertenece a los sensores."
+    },
+    {
+     "q": "¿Cuál no pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "diseñar el circuito",
+      "sensor de humedad",
+      "definir el problema",
+      "ajustar y documentar"
+     ],
+     "a": 1,
+     "e": "«sensor de humedad» pertenece a los sensores."
+    },
+    {
+     "q": "¿Cuál no pertenece a los sensores?",
+     "c": [
+      "sensor de luz",
+      "definir el problema",
+      "giroscopio",
+      "pulsador"
+     ],
+     "a": 1,
+     "e": "«definir el problema» pertenece a las fases de un proyecto de robótica."
+    },
+    {
+     "q": "¿Cuál pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "diseñar el circuito",
+      "sensor de humedad",
+      "LED",
+      "pinza"
+     ],
+     "a": 0,
+     "e": "«diseñar el circuito» pertenece a las fases de un proyecto de robótica."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: una máquina que percibe su entorno y actúa sobre él?",
+     "c": [
+      "sensor",
+      "robot",
+      "servomotor",
+      "Arduino"
+     ],
+     "a": 1,
+     "e": "«robot»: una máquina que percibe su entorno y actúa sobre él."
+    }
+   ]
+  },
+  {
+   "title": "¿Verdadero o falso?",
+   "items": [
+    {
+     "q": "¿Qué afirmación sobre la robótica es falsa?",
+     "c": [
+      "Un robot funciona sin programación.",
+      "Un sensor de ultrasonidos mide distancias.",
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "El motor es un actuador."
+     ],
+     "a": 0,
+     "e": "La frase «Un robot funciona sin programación» es falsa. El controlador necesita un programa."
+    },
+    {
+     "q": "¿Qué afirmación sobre la robótica es verdadera?",
+     "c": [
+      "El LED es un sensor de luz.",
+      "Un robot funciona sin programación.",
+      "El sensor hace que el robot se mueva.",
+      "El motor es un actuador."
+     ],
+     "a": 3,
+     "e": "El motor es un actuador."
+    },
+    {
+     "q": "¿Qué frase sobre la robótica es correcta?",
+     "c": [
+      "Un robot funciona sin programación.",
+      "El LED es un sensor de luz.",
+      "El sensor hace que el robot se mueva.",
+      "Con realimentación, el robot corrige su propio movimiento."
+     ],
+     "a": 3,
+     "e": "Con realimentación, el robot corrige su propio movimiento."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es falsa?",
+     "c": [
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "El motor es un actuador.",
+      "Un robot funciona sin programación."
+     ],
+     "a": 3,
+     "e": "La frase «Un robot funciona sin programación» es falsa. El controlador necesita un programa."
+    },
+    {
+     "q": "¿Qué afirmación sobre la robótica es verdadera?",
+     "c": [
+      "Un sensor de ultrasonidos mide distancias.",
+      "El LED es un sensor de luz.",
+      "Un robot funciona sin programación.",
+      "Los robots solo existen en las fábricas."
+     ],
+     "a": 0,
+     "e": "Un sensor de ultrasonidos mide distancias."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es falsa?",
+     "c": [
+      "El sensor hace que el robot se mueva.",
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "Un sensor de ultrasonidos mide distancias.",
+      "El motor es un actuador."
+     ],
+     "a": 0,
+     "e": "La frase «El sensor hace que el robot se mueva» es falsa. Los que mueven el robot son los actuadores."
+    },
+    {
+     "q": "¿Qué frase sobre la robótica es incorrecta?",
+     "c": [
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "El motor es un actuador.",
+      "El LED es un sensor de luz."
+     ],
+     "a": 3,
+     "e": "La frase «El LED es un sensor de luz» es falsa. El LED es una salida que se enciende."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es verdadera?",
+     "c": [
+      "Un sensor de ultrasonidos mide distancias.",
+      "El LED es un sensor de luz.",
+      "El sensor hace que el robot se mueva.",
+      "Un robot funciona sin programación."
+     ],
+     "a": 0,
+     "e": "Un sensor de ultrasonidos mide distancias."
+    },
+    {
+     "q": "¿Qué afirmación sobre la robótica es falsa?",
+     "c": [
+      "El motor es un actuador.",
+      "El LED es un sensor de luz.",
+      "Probar en el simulador evita estropear piezas.",
+      "Con realimentación, el robot corrige su propio movimiento."
+     ],
+     "a": 1,
+     "e": "La frase «El LED es un sensor de luz» es falsa. El LED es una salida que se enciende."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es verdadera?",
+     "c": [
+      "El LED es un sensor de luz.",
+      "Probar en el simulador evita estropear piezas.",
+      "El sensor hace que el robot se mueva.",
+      "Los robots solo existen en las fábricas."
+     ],
+     "a": 1,
+     "e": "Probar en el simulador evita estropear piezas."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es falsa?",
+     "c": [
+      "El motor es un actuador.",
+      "Los robots solo existen en las fábricas.",
+      "Un sensor de ultrasonidos mide distancias.",
+      "El controlador decide qué hacer con las lecturas de los sensores."
+     ],
+     "a": 1,
+     "e": "La frase «Los robots solo existen en las fábricas» es falsa. Hay robots en casas, hospitales, la agricultura y los centros educativos."
+    },
+    {
+     "q": "¿Qué frase sobre la robótica es correcta?",
+     "c": [
+      "Los robots solo existen en las fábricas.",
+      "El LED es un sensor de luz.",
+      "El motor es un actuador.",
+      "El sensor hace que el robot se mueva."
+     ],
+     "a": 2,
+     "e": "El motor es un actuador."
+    },
+    {
+     "q": "¿Qué afirmación sobre los sensores y los actuadores es verdadera?",
+     "c": [
+      "Un robot funciona sin programación.",
+      "El LED es un sensor de luz.",
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "El sensor hace que el robot se mueva."
+     ],
+     "a": 2,
+     "e": "El controlador decide qué hacer con las lecturas de los sensores."
+    },
+    {
+     "q": "¿Qué frase sobre los sensores y los actuadores es correcta?",
+     "c": [
+      "El LED es un sensor de luz.",
+      "Un robot funciona sin programación.",
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "Los robots solo existen en las fábricas."
+     ],
+     "a": 2,
+     "e": "El controlador decide qué hacer con las lecturas de los sensores."
+    },
+    {
+     "q": "¿Qué afirmación sobre la robótica es verdadera?",
+     "c": [
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "El LED es un sensor de luz.",
+      "El sensor hace que el robot se mueva.",
+      "Los robots solo existen en las fábricas."
+     ],
+     "a": 0,
+     "e": "Con realimentación, el robot corrige su propio movimiento."
+    },
+    {
+     "q": "¿Qué frase sobre la robótica es correcta?",
+     "c": [
+      "El sensor hace que el robot se mueva.",
+      "El LED es un sensor de luz.",
+      "Los robots solo existen en las fábricas.",
+      "El controlador decide qué hacer con las lecturas de los sensores."
+     ],
+     "a": 3,
+     "e": "El controlador decide qué hacer con las lecturas de los sensores."
+    },
+    {
+     "q": "¿Qué frase sobre los sensores y los actuadores es correcta?",
+     "c": [
+      "El sensor hace que el robot se mueva.",
+      "El motor es un actuador.",
+      "Los robots solo existen en las fábricas.",
+      "Un robot funciona sin programación."
+     ],
+     "a": 1,
+     "e": "El motor es un actuador."
+    },
+    {
+     "q": "¿Qué frase sobre los sensores y los actuadores es correcta?",
+     "c": [
+      "Los robots solo existen en las fábricas.",
+      "El LED es un sensor de luz.",
+      "Probar en el simulador evita estropear piezas.",
+      "Un robot funciona sin programación."
+     ],
+     "a": 2,
+     "e": "Probar en el simulador evita estropear piezas."
+    },
+    {
+     "q": "¿Qué frase sobre los sensores y los actuadores es incorrecta?",
+     "c": [
+      "El controlador decide qué hacer con las lecturas de los sensores.",
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "Un robot funciona sin programación.",
+      "Probar en el simulador evita estropear piezas."
+     ],
+     "a": 2,
+     "e": "La frase «Un robot funciona sin programación» es falsa. El controlador necesita un programa."
+    },
+    {
+     "q": "¿Qué frase sobre los sensores y los actuadores es incorrecta?",
+     "c": [
+      "Con realimentación, el robot corrige su propio movimiento.",
+      "Los robots solo existen en las fábricas.",
+      "Un sensor de ultrasonidos mide distancias.",
+      "El controlador decide qué hacer con las lecturas de los sensores."
+     ],
+     "a": 1,
+     "e": "La frase «Los robots solo existen en las fábricas» es falsa. Hay robots en casas, hospitales, la agricultura y los centros educativos."
+    }
+   ]
+  },
+  {
+   "title": "Ejercicios variados",
+   "items": [
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, izquierda, avanza, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(-4, 0)",
+      "(0, -4)",
+      "(0, -5)",
+      "(1, -4)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, avanza, avanza, izquierda, avanza, derecha, avanza. ¿En qué punto termina?",
+     "c": [
+      "(-2, -1)",
+      "(-3, -1)",
+      "(-3, -2)",
+      "(-1, -3)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, derecha, avanza, avanza, avanza, derecha, derecha. ¿En qué punto termina?",
+     "c": [
+      "(1, -3)",
+      "(-3, 0)",
+      "(0, -4)",
+      "(0, -3)"
+     ],
+     "a": 3,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "<span class='code'>distancia = 34<br>if distancia &lt; 40:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "gira",
+      "error",
+      "para",
+      "avanza"
+     ],
+     "a": 2,
+     "e": "El sensor mide 34 cm; el límite es 40 cm."
+    },
+    {
+     "q": "<span class='code'>luz = 66<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "enciende el faro",
+      "faro apagado",
+      "media luz"
+     ],
+     "a": 3,
+     "e": "El programa compara la lectura del sensor de luz (66) con los límites 30 y 70."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, avanza, avanza, avanza, avanza, avanza. ¿En qué punto termina?",
+     "c": [
+      "(0, 5)",
+      "(1, 6)",
+      "(0, 6)",
+      "(6, 0)"
+     ],
+     "a": 2,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "<span class='code'>distancia = 70<br>if distancia &lt; 30:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "para",
+      "gira",
+      "error",
+      "avanza"
+     ],
+     "a": 3,
+     "e": "El sensor mide 70 cm; el límite es 30 cm."
+    },
+    {
+     "q": "¿Cuál pertenece a los actuadores?",
+     "c": [
+      "sensor de humedad",
+      "diseñar el circuito",
+      "probar en el simulador",
+      "zumbador"
+     ],
+     "a": 3,
+     "e": "«zumbador» pertenece a los actuadores."
+    },
+    {
+     "q": "<span class='code'>luz = 88<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "enciende el faro",
+      "faro apagado",
+      "media luz"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (88) con los límites 30 y 70."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: derecha, derecha, avanza, avanza, derecha. ¿En qué punto termina?",
+     "c": [
+      "(0, -3)",
+      "(0, -2)",
+      "(-2, 0)",
+      "(1, -2)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "¿Cuál no pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "giroscopio",
+      "probar en el simulador",
+      "diseñar el circuito",
+      "ajustar y documentar"
+     ],
+     "a": 0,
+     "e": "«giroscopio» pertenece a los sensores."
+    },
+    {
+     "q": "<span class='code'>luz = 60<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "faro apagado",
+      "enciende el faro",
+      "media luz"
+     ],
+     "a": 3,
+     "e": "El programa compara la lectura del sensor de luz (60) con los límites 30 y 70."
+    },
+    {
+     "q": "<span class='code'>distancia = 8<br>if distancia &lt; 20:<br>  print(&#39;para&#39;)<br>else:<br>  print(&#39;avanza&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "para",
+      "gira",
+      "error",
+      "avanza"
+     ],
+     "a": 0,
+     "e": "El sensor mide 8 cm; el límite es 20 cm."
+    },
+    {
+     "q": "¿Cuál no pertenece a los actuadores?",
+     "c": [
+      "ajustar y documentar",
+      "pinza",
+      "servomotor",
+      "LED"
+     ],
+     "a": 0,
+     "e": "«ajustar y documentar» pertenece a las fases de un proyecto de robótica."
+    },
+    {
+     "q": "¿Cuál no pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "bomba de agua",
+      "diseñar el circuito",
+      "probar en el simulador",
+      "programar el controlador"
+     ],
+     "a": 0,
+     "e": "«bomba de agua» pertenece a los actuadores."
+    },
+    {
+     "q": "<span class='code'>luz = 98<br>if luz &lt; 30:<br>  print(&#39;enciende el faro&#39;)<br>elif luz &lt; 70:<br>  print(&#39;media luz&#39;)<br>else:<br>  print(&#39;faro apagado&#39;)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "error",
+      "enciende el faro",
+      "faro apagado",
+      "media luz"
+     ],
+     "a": 2,
+     "e": "El programa compara la lectura del sensor de luz (98) con los límites 30 y 70."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, avanza, avanza, izquierda. ¿Hacia dónde mira al final?",
+     "c": [
+      "sur",
+      "este",
+      "oeste",
+      "norte"
+     ],
+     "a": 0,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: izquierda, avanza, derecha, izquierda, izquierda, avanza. ¿Hacia dónde mira al final?",
+     "c": [
+      "norte",
+      "oeste",
+      "sur",
+      "este"
+     ],
+     "a": 2,
+     "e": "Cada giro a la derecha avanza un punto cardinal en el sentido de las agujas del reloj; a la izquierda, en sentido contrario."
+    },
+    {
+     "q": "Un robot empieza en el punto (0, 0) mirando al <b>norte</b>. «avanza» mueve una casilla; «derecha» e «izquierda» giran 90° sin moverse. Órdenes: avanza, derecha, derecha, avanza, avanza, izquierda. ¿En qué punto termina?",
+     "c": [
+      "(1, -1)",
+      "(0, -1)",
+      "(-1, 0)",
+      "(0, -2)"
+     ],
+     "a": 1,
+     "e": "Se siguen las órdenes una a una, recordando hacia dónde mira el robot."
+    },
+    {
+     "q": "¿Cuál no pertenece a las fases de un proyecto de robótica?",
+     "c": [
+      "definir el problema",
+      "motor",
+      "ajustar y documentar",
+      "probar en el simulador"
+     ],
+     "a": 1,
+     "e": "«motor» pertenece a los actuadores."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "es",
+ "subject": "tecnologia-y-digitalizacion",
+ "grade": "3-eso"
+}

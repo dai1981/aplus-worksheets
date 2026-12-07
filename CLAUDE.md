@@ -2907,6 +2907,17 @@ kr_inf.fix がコードと表の外だけ kr_common.tidy・kr_sci.fix_josa を�
 トピックは topics.php の `topic_defs_informatics_kr()`（algorithms-and-programs・computing-systems・data-and-information・artificial-intelligence・digital-culture。単元 slug を ^(…)$ で列挙）、MQ_TOPIC_FIELD にも入れた。学年を足したら `python3 tools/cs_catalog.py`、`python3 tools/build_cjk_font.py`
 KR / 정보 は초등 5학년〜고등학교（45 単元）まで完了。고등학교 ‘인공지능 기초’・‘데이터 과학’ などの選択科目は必要なら後で
 
+ES / Tecnología y Digitalización（LOMLOE, Real Decreto 217/2022：1.º〜3.º ESO は Tecnología y Digitalización の情報の部分（saberes básicos A〜E）、4.º ESO は Digitalización（bloques A〜D））— country `es`、subject `tecnologia-y-digitalizacion`（name「Tecnología y Digitalización」、sort 4）、grade `1-eso`〜`4-eso`。問題はすべて自前のスペイン語、コードは Python。
+生成：`python3 tools/es_inf.py 3-eso [slug|番号]`（seed は 250000 + 1000 × curso + sort）。単元は `tools/es_i1.py`（1.º・2.º）・`es_i3.py`（3.º）・`es_i4.py`（4.º）の UNITS(grade)、`es_inf.I(dom, slug, …, sets)`（dom は C・D・E・B（1.º〜3.º）と DA・DB・DC・DD（4.º）、sets は lambda K、K は es_sci.K（P の説明は「«{k}»: {v}」））。表だけの単元は es_i4.std(K, 表, グループ, 正誤, topic1, topic2)。
+問題関数は `tools/es_inf_gen.py`（br_inf_gen のスペイン語版。Python は実行して答えを出す。数は 4 けたはそのまま・5 けた以上はノーブレークスペース（mil）、割り算は「 : 」、表計算は =SUMA・=MAX・=CONTAR.SI(…;…)、SQL は Alumno(nombre, grupo, nota)、お金・法律はスペイン（DNI、RGPD・LOPDGDD、AEPD、INCIBE の 017、punto limpio、14 歳の consentimiento digital））。
+es_inf.ok_text は es_sci.ok_text を code・table の外にかけ、factorial の「6!」は数えない。standard_code は「LOMLOE ESO · Digitalización · Seguridad y bienestar digital」、standard_url は BOE-A-2022-4975。
+トピックは topics.php の `topic_defs_tecnologia_es()`（programacion-y-algoritmos・datos-e-inteligencia-artificial・redes-e-internet・seguridad-y-privacidad・ciudadania-digital、単元 slug を ^(…)$ で列挙）、MQ_TOPIC_FIELD にも入れた
+1.º ESO: tipos-de-datos-entradas-y-salidas algoritmos-secuencia-seleccion-y-repeticion descomposicion-y-generalizacion almacenamiento-y-compresion-de-datos transmision-de-datos-en-paquetes etica-y-sostenibilidad-digital ✓
+2.º ESO: listas-y-diccionarios depuracion-de-programas grafos funciones-y-reutilizacion protocolos-de-red ciudadania-en-las-redes-sociales residuos-electronicos-y-creacion-digital ✓
+3.º ESO: recursividad busqueda-y-ordenacion estructuras-de-datos arboles-y-grafos modelizacion-y-simulacion robotica paralelismo-y-sistemas-distribuidos como-funciona-internet datos-personales-y-seguridad uso-critico-de-los-medios-digitales ✓
+4.º ESO（Digitalización）: redes-de-ordenadores experiencia-de-usuario bases-de-datos-y-hojas-de-calculo autoria-y-calidad-de-la-informacion proyectos-colaborativos-y-comunicacion-digital ciberseguridad-y-malware criptografia seguridad-y-privacidad bienestar-digital-y-comunidades-en-linea inteligencia-artificial tecnologia-digital-y-sociedad derechos-digitales-y-legislacion tecnologias-digitales-y-mundo-laboral ✓
+ES / Tecnología y Digitalización は 1.º〜4.º ESO（36 単元）まで完了。Bachillerato（Tecnología e Ingeniería）は情報ではないので作らない。es_inf_gen の問題関数は ar（Argentina）の情報にも使える
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

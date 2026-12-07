@@ -10,7 +10,7 @@
 function subject_group($s) {
     if ($s === 'science') return 'science';
     if (preg_match('/^(mat|toan$|rekenen$|wiskunde$)/', $s)) return 'math';
-    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|computacao|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
+    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|computacao|tecnologia-y-digitalizacion|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
     return '';
 }
 
@@ -128,6 +128,7 @@ const MQ_TOPIC_FIELD = array(
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
     'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',
     'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
+    'programacion-y-algoritmos' => 'cs-algorithms', 'datos-e-inteligencia-artificial' => 'cs-data cs-databases', 'seguridad-y-privacidad' => 'cs-society', 'ciudadania-digital' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',
