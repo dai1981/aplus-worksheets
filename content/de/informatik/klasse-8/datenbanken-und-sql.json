@@ -1,0 +1,1157 @@
+{
+ "slug": "datenbanken-und-sql",
+ "title": "Datenbanken und SQL",
+ "seo_title": "Datenbanken – Informatik Klasse 8: Arbeitsblätter mit Lösungen",
+ "short_title": "Datenbanken",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler beschreiben den Aufbau von Datenbanktabellen und formulieren einfache SQL-Abfragen mit SELECT, FROM, WHERE und ORDER BY. (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Datenbanken für Informatik in Klasse 8: Tabellen, Datensätze und Attribute, Primärschlüssel, Redundanz, SQL-Abfragen mit SELECT, FROM, WHERE, ORDER BY und COUNT. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "SELECT Spalten FROM Tabelle WHERE Bedingung",
+ "key_sub": "SELECT wählt Spalten, FROM nennt die Tabelle, WHERE filtert die Zeilen.",
+ "body_html": "<h2>So geht's</h2><p>Eine <b>Datenbank</b> speichert Daten in <b>Tabellen</b>. Eine Zeile ist ein <b>Datensatz</b>, eine Spalte ein <b>Attribut</b>.</p><p>Der <b>Primärschlüssel</b> kennzeichnet jeden Datensatz eindeutig, zum Beispiel eine Schülernummer.</p><p>Mit <b>SQL</b> fragt man ab: <b>SELECT Name FROM Schueler WHERE Alter &gt; 12 ORDER BY Name</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>SELECT COUNT(*) FROM Schueler WHERE Klasse = &#39;7a&#39; — was liefert diese Abfrage?</p><p class='sn-ex-s'>WHERE filtert die 7a.</p><p class='sn-ex-s'>COUNT(*) zählt die Zeilen.</p><p class='sn-ex-a'>Lösung: Die Anzahl der Schüler der 7a</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>WHERE und SELECT verwechseln.</td><td>SELECT wählt Spalten, WHERE filtert Zeilen.</td></tr><tr><td>Einen Namen als Primärschlüssel nehmen.</td><td>Namen können doppelt vorkommen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum vermeidet man Redundanz?",
+   "a": "Doppelt gespeicherte Daten können sich widersprechen, wenn man nur eine Stelle ändert."
+  },
+  {
+   "q": "Wo werden Datenbanken genutzt?",
+   "a": "In Online-Shops, Schulverwaltungen, Bibliotheken und fast jeder App."
+  }
+ ],
+ "sets": [
+  {
+   "title": "SQL-Abfragen",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Emma, Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 12</span>",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Leon, Emma."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Ben, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Lena, Hanna, Ben."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;7b&#39;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Jonas, Hanna."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "0",
+      "2",
+      "1",
+      "7"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: keine."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Jonas, Noah, Paul."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Leon, Emma, Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 12</span>",
+     "c": [
+      "6",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Jonas, Mia, Ben, Paul, Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 13</span>",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Sofia, Ben, Paul, Noah."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9a&#39;</span>",
+     "c": [
+      "7",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8b&#39;</span>",
+     "c": [
+      "1",
+      "7",
+      "2",
+      "8"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;</span>",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Hanna, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 12</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Sofia, Ben, Hanna, Leon, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9b&#39;</span>",
+     "c": [
+      "7",
+      "8",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Noah."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 12</span>",
+     "c": [
+      "7",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Lena, Ben, Hanna."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9a&#39;</span>",
+     "c": [
+      "1",
+      "6",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Ben, Hanna."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Leon, Emma."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9a&#39;</span>",
+     "c": [
+      "7",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Leon."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet Primärschlüssel?",
+     "c": [
+      "eine Spalte einer Tabelle, zum Beispiel Name",
+      "nennt die Tabelle",
+      "eine Zeile einer Tabelle",
+      "ein Attribut, das jeden Datensatz eindeutig kennzeichnet"
+     ],
+     "a": 3,
+     "e": "Primärschlüssel: ein Attribut, das jeden Datensatz eindeutig kennzeichnet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: sortiert das Ergebnis?",
+     "c": [
+      "Datensatz",
+      "WHERE",
+      "SELECT",
+      "ORDER BY"
+     ],
+     "a": 3,
+     "e": "ORDER BY: sortiert das Ergebnis."
+    },
+    {
+     "q": "Was bedeutet Attribut?",
+     "c": [
+      "eine Spalte einer Tabelle, zum Beispiel Name",
+      "legt fest, welche Spalten angezeigt werden",
+      "eine Zeile einer Tabelle",
+      "dieselben Daten sind mehrfach gespeichert"
+     ],
+     "a": 0,
+     "e": "Attribut: eine Spalte einer Tabelle, zum Beispiel Name."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: zählt die Datensätze?",
+     "c": [
+      "FROM",
+      "COUNT(*)",
+      "ORDER BY",
+      "Redundanz"
+     ],
+     "a": 1,
+     "e": "COUNT(*): zählt die Datensätze."
+    },
+    {
+     "q": "Was bedeutet Redundanz?",
+     "c": [
+      "dieselben Daten sind mehrfach gespeichert",
+      "filtert Datensätze nach einer Bedingung",
+      "legt fest, welche Spalten angezeigt werden",
+      "ein Attribut, das jeden Datensatz eindeutig kennzeichnet"
+     ],
+     "a": 0,
+     "e": "Redundanz: dieselben Daten sind mehrfach gespeichert."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "ORDER BY – zählt die Datensätze",
+      "WHERE – filtert Datensätze nach einer Bedingung",
+      "Attribut – eine Spalte einer Tabelle, zum Beispiel Name",
+      "SELECT – legt fest, welche Spalten angezeigt werden"
+     ],
+     "a": 0,
+     "e": "Richtig ist: ORDER BY – sortiert das Ergebnis."
+    },
+    {
+     "q": "Was bedeutet COUNT(*)?",
+     "c": [
+      "eine geordnete Sammlung von Daten in Tabellen",
+      "zählt die Datensätze",
+      "nennt die Tabelle",
+      "eine Spalte einer Tabelle, zum Beispiel Name"
+     ],
+     "a": 1,
+     "e": "COUNT(*): zählt die Datensätze."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "FROM – nennt die Tabelle",
+      "COUNT(*) – zählt die Datensätze",
+      "ORDER BY – sortiert das Ergebnis",
+      "SELECT – eine geordnete Sammlung von Daten in Tabellen"
+     ],
+     "a": 3,
+     "e": "Richtig ist: SELECT – legt fest, welche Spalten angezeigt werden."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: ein Attribut, das jeden Datensatz eindeutig kennzeichnet?",
+     "c": [
+      "WHERE",
+      "Primärschlüssel",
+      "Redundanz",
+      "ORDER BY"
+     ],
+     "a": 1,
+     "e": "Primärschlüssel: ein Attribut, das jeden Datensatz eindeutig kennzeichnet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: eine Spalte einer Tabelle, zum Beispiel Name?",
+     "c": [
+      "Primärschlüssel",
+      "FROM",
+      "Attribut",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "Attribut: eine Spalte einer Tabelle, zum Beispiel Name."
+    },
+    {
+     "q": "Was bedeutet ORDER BY?",
+     "c": [
+      "zählt die Datensätze",
+      "sortiert das Ergebnis",
+      "eine Spalte einer Tabelle, zum Beispiel Name",
+      "filtert Datensätze nach einer Bedingung"
+     ],
+     "a": 1,
+     "e": "ORDER BY: sortiert das Ergebnis."
+    },
+    {
+     "q": "Was bedeutet FROM?",
+     "c": [
+      "sortiert das Ergebnis",
+      "eine Spalte einer Tabelle, zum Beispiel Name",
+      "nennt die Tabelle",
+      "legt fest, welche Spalten angezeigt werden"
+     ],
+     "a": 2,
+     "e": "FROM: nennt die Tabelle."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Datenbank – eine geordnete Sammlung von Daten in Tabellen",
+      "Datensatz – eine Zeile einer Tabelle",
+      "Redundanz – eine geordnete Sammlung von Daten in Tabellen",
+      "COUNT(*) – zählt die Datensätze"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Redundanz – dieselben Daten sind mehrfach gespeichert."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "SELECT – ein Attribut, das jeden Datensatz eindeutig kennzeichnet",
+      "WHERE – zählt die Datensätze",
+      "Primärschlüssel – ein Attribut, das jeden Datensatz eindeutig kennzeichnet",
+      "Datensatz – sortiert das Ergebnis"
+     ],
+     "a": 2,
+     "e": "Primärschlüssel: ein Attribut, das jeden Datensatz eindeutig kennzeichnet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: filtert Datensätze nach einer Bedingung?",
+     "c": [
+      "Attribut",
+      "SELECT",
+      "WHERE",
+      "Datenbank"
+     ],
+     "a": 2,
+     "e": "WHERE: filtert Datensätze nach einer Bedingung."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "COUNT(*) – eine Spalte einer Tabelle, zum Beispiel Name",
+      "FROM – nennt die Tabelle",
+      "Datensatz – eine Zeile einer Tabelle",
+      "Redundanz – dieselben Daten sind mehrfach gespeichert"
+     ],
+     "a": 0,
+     "e": "Richtig ist: COUNT(*) – zählt die Datensätze."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Datensatz – eine Zeile einer Tabelle",
+      "WHERE – filtert Datensätze nach einer Bedingung",
+      "Attribut – eine Spalte einer Tabelle, zum Beispiel Name",
+      "SELECT – nennt die Tabelle"
+     ],
+     "a": 3,
+     "e": "Richtig ist: SELECT – legt fest, welche Spalten angezeigt werden."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Redundanz – dieselben Daten sind mehrfach gespeichert",
+      "COUNT(*) – sortiert das Ergebnis",
+      "Datensatz – sortiert das Ergebnis",
+      "FROM – eine geordnete Sammlung von Daten in Tabellen"
+     ],
+     "a": 0,
+     "e": "Redundanz: dieselben Daten sind mehrfach gespeichert."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "SELECT – legt fest, welche Spalten angezeigt werden",
+      "Primärschlüssel – ein Attribut, das jeden Datensatz eindeutig kennzeichnet",
+      "Datensatz – eine Zeile einer Tabelle",
+      "Datenbank – nennt die Tabelle"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Datenbank – eine geordnete Sammlung von Daten in Tabellen."
+    },
+    {
+     "q": "Was bedeutet SELECT?",
+     "c": [
+      "eine geordnete Sammlung von Daten in Tabellen",
+      "legt fest, welche Spalten angezeigt werden",
+      "eine Spalte einer Tabelle, zum Beispiel Name",
+      "nennt die Tabelle"
+     ],
+     "a": 1,
+     "e": "SELECT: legt fest, welche Spalten angezeigt werden."
+    }
+   ]
+  },
+  {
+   "title": "Die richtige Abfrage",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 12</span>",
+     "c": [
+      "7",
+      "8",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 12</span>",
+     "c": [
+      "7",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Sofia, Leon, Hanna, Mia, Noah, Jonas."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen aller Schülerinnen und Schüler aus Köln aus der Tabelle Schueler?",
+     "c": [
+      "SELECT Ort FROM Schueler WHERE Name = &#39;Köln&#39;",
+      "SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;",
+      "SELECT Name WHERE Ort = &#39;Köln&#39; FROM Schueler",
+      "SELECT * FROM Köln WHERE Name"
+     ],
+     "a": 1,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8b&#39;</span>",
+     "c": [
+      "1",
+      "8",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 14</span>",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Ben, Noah."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert alle Spalten der Datensätze mit einem Alter über 13 aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * WHERE Alter &gt; 13",
+      "SELECT * FROM Schueler WHERE Alter &lt; 13",
+      "SELECT * FROM Schueler WHERE Alter &gt; 13",
+      "SELECT Alter FROM Schueler WHERE * &gt; 13"
+     ],
+     "a": 2,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Hanna, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "7"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Ben, Mia, Lena."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen aller Schülerinnen und Schüler aus Bonn aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * FROM Bonn WHERE Name",
+      "SELECT Ort FROM Schueler WHERE Name = &#39;Bonn&#39;",
+      "SELECT Name WHERE Ort = &#39;Bonn&#39; FROM Schueler",
+      "SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;"
+     ],
+     "a": 3,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Anzahl der Datensätze aus Bonn aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * FROM Schueler WHERE COUNT = &#39;Bonn&#39;",
+      "SELECT COUNT(*) FROM Schueler WHERE Ort = &#39;Bonn&#39;",
+      "SELECT COUNT(Ort) FROM Bonn",
+      "SELECT SUM(*) FROM Schueler WHERE Ort = &#39;Bonn&#39;"
+     ],
+     "a": 1,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Sofia, Emma, Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;7b&#39;</span>",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Hanna, Jonas."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 12</span>",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Leon, Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 13</span>",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Noah, Paul, Ben, Leon."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen, alphabetisch sortiert aus der Tabelle Schueler?",
+     "c": [
+      "SELECT Name FROM Schueler SORT Name",
+      "SELECT Name FROM Schueler WHERE Name = &#39;A&#39;",
+      "SELECT Name FROM Schueler ORDER BY Name",
+      "SELECT ORDER BY Name FROM Schueler"
+     ],
+     "a": 2,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "1"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Paul, Noah."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Anzahl der Datensätze aus Aachen aus der Tabelle Schueler?",
+     "c": [
+      "SELECT COUNT(Ort) FROM Aachen",
+      "SELECT COUNT(*) FROM Schueler WHERE Ort = &#39;Aachen&#39;",
+      "SELECT * FROM Schueler WHERE COUNT = &#39;Aachen&#39;",
+      "SELECT SUM(*) FROM Schueler WHERE Ort = &#39;Aachen&#39;"
+     ],
+     "a": 1,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert alle Spalten der Datensätze mit einem Alter über 14 aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * FROM Schueler WHERE Alter &gt; 14",
+      "SELECT * WHERE Alter &gt; 14",
+      "SELECT Alter FROM Schueler WHERE * &gt; 14",
+      "SELECT * FROM Schueler WHERE Alter &lt; 14"
+     ],
+     "a": 0,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9a&#39;</span>",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Emma, Sofia, Leon."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Texte stehen in SQL in Anführungszeichen.",
+      "ORDER BY filtert die Daten.",
+      "WHERE filtert Zeilen.",
+      "SQL ist eine Abfragesprache."
+     ],
+     "a": 1,
+     "e": "Die Aussage „ORDER BY filtert die Daten“ ist falsch. ORDER BY sortiert nur."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Ein Primärschlüssel darf nicht doppelt vorkommen.",
+      "Eine Zeile heißt Datensatz.",
+      "WHERE wählt Spalten aus.",
+      "ORDER BY Alter DESC sortiert absteigend."
+     ],
+     "a": 2,
+     "e": "Die Aussage „WHERE wählt Spalten aus“ ist falsch. Spalten wählt SELECT, WHERE filtert Zeilen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist falsch?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Primärschlüssel darf nicht doppelt vorkommen.",
+      "SELECT * zeigt alle Spalten.",
+      "Eine Zeile heißt Datensatz."
+     ],
+     "a": 0,
+     "e": "Die Aussage „WHERE wählt Spalten aus“ ist falsch. Spalten wählt SELECT, WHERE filtert Zeilen."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "SQL ist eine Abfragesprache.",
+      "ORDER BY filtert die Daten."
+     ],
+     "a": 2,
+     "e": "SQL ist eine Abfragesprache."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "ORDER BY Alter DESC sortiert absteigend.",
+      "Eine Spalte heißt Datensatz.",
+      "Ein Name eignet sich immer als Primärschlüssel."
+     ],
+     "a": 1,
+     "e": "ORDER BY Alter DESC sortiert absteigend."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "WHERE filtert Zeilen.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "WHERE wählt Spalten aus.",
+      "Eine Spalte heißt Datensatz."
+     ],
+     "a": 0,
+     "e": "WHERE filtert Zeilen."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Texte stehen in SQL in Anführungszeichen.",
+      "SELECT * zeigt alle Spalten.",
+      "SQL ist eine Abfragesprache.",
+      "Ein Primärschlüssel darf doppelt vorkommen."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Primärschlüssel darf doppelt vorkommen“ ist falsch. Er muss eindeutig sein."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist falsch?",
+     "c": [
+      "WHERE filtert Zeilen.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "SQL ist eine Abfragesprache.",
+      "Ein Primärschlüssel darf nicht doppelt vorkommen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Name eignet sich immer als Primärschlüssel“ ist falsch. Namen können doppelt vorkommen; besser ist eine Nummer."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist falsch?",
+     "c": [
+      "Eine Zeile heißt Datensatz.",
+      "Eine Spalte heißt Datensatz.",
+      "SELECT * zeigt alle Spalten.",
+      "ORDER BY Alter DESC sortiert absteigend."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Spalte heißt Datensatz“ ist falsch. Eine Spalte heißt Attribut, eine Zeile Datensatz."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "Eine Zeile heißt Datensatz.",
+      "ORDER BY filtert die Daten.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "WHERE wählt Spalten aus."
+     ],
+     "a": 0,
+     "e": "Eine Zeile heißt Datensatz."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "SQL ist eine Abfragesprache.",
+      "Eine Spalte heißt Datensatz."
+     ],
+     "a": 2,
+     "e": "SQL ist eine Abfragesprache."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Redundanz kann zu Widersprüchen führen.",
+      "Texte stehen in SQL in Anführungszeichen.",
+      "SELECT * zeigt alle Spalten."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Name eignet sich immer als Primärschlüssel“ ist falsch. Namen können doppelt vorkommen; besser ist eine Nummer."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Eine Spalte heißt Datensatz.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Ein Primärschlüssel darf nicht doppelt vorkommen."
+     ],
+     "a": 3,
+     "e": "Ein Primärschlüssel darf nicht doppelt vorkommen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist falsch?",
+     "c": [
+      "WHERE filtert Zeilen.",
+      "ORDER BY Alter DESC sortiert absteigend.",
+      "Texte stehen in SQL in Anführungszeichen.",
+      "ORDER BY filtert die Daten."
+     ],
+     "a": 3,
+     "e": "Die Aussage „ORDER BY filtert die Daten“ ist falsch. ORDER BY sortiert nur."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Eine Spalte heißt Datensatz.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "Redundanz kann zu Widersprüchen führen."
+     ],
+     "a": 3,
+     "e": "Redundanz kann zu Widersprüchen führen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "ORDER BY filtert die Daten.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "Redundanz kann zu Widersprüchen führen."
+     ],
+     "a": 3,
+     "e": "Redundanz kann zu Widersprüchen führen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "ORDER BY Alter DESC sortiert absteigend.",
+      "Eine Spalte heißt Datensatz.",
+      "ORDER BY filtert die Daten.",
+      "WHERE wählt Spalten aus."
+     ],
+     "a": 0,
+     "e": "ORDER BY Alter DESC sortiert absteigend."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Ein Primärschlüssel darf nicht doppelt vorkommen.",
+      "Ein Primärschlüssel darf doppelt vorkommen."
+     ],
+     "a": 2,
+     "e": "Ein Primärschlüssel darf nicht doppelt vorkommen."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Ein Primärschlüssel darf nicht doppelt vorkommen.",
+      "SELECT * zeigt alle Spalten.",
+      "Eine Spalte heißt Datensatz.",
+      "SQL ist eine Abfragesprache."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Eine Spalte heißt Datensatz“ ist falsch. Eine Spalte heißt Attribut, eine Zeile Datensatz."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "Eine Spalte heißt Datensatz.",
+      "Texte stehen in SQL in Anführungszeichen.",
+      "WHERE wählt Spalten aus.",
+      "Ein Name eignet sich immer als Primärschlüssel."
+     ],
+     "a": 1,
+     "e": "Texte stehen in SQL in Anführungszeichen."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Was stimmt nicht über SQL?",
+     "c": [
+      "ORDER BY filtert die Daten.",
+      "SQL ist eine Abfragesprache.",
+      "ORDER BY Alter DESC sortiert absteigend.",
+      "SELECT * zeigt alle Spalten."
+     ],
+     "a": 0,
+     "e": "Die Aussage „ORDER BY filtert die Daten“ ist falsch. ORDER BY sortiert nur."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8a&#39;</span>",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Mia, Paul."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "Eine Zeile heißt Datensatz.",
+      "WHERE wählt Spalten aus.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Ein Primärschlüssel darf doppelt vorkommen."
+     ],
+     "a": 0,
+     "e": "Eine Zeile heißt Datensatz."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8b&#39;</span>",
+     "c": [
+      "2",
+      "6",
+      "7",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Paul, Jonas."
+    },
+    {
+     "q": "Welche Aussage über SQL ist richtig?",
+     "c": [
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "ORDER BY filtert die Daten.",
+      "WHERE filtert Zeilen.",
+      "WHERE wählt Spalten aus."
+     ],
+     "a": 2,
+     "e": "WHERE filtert Zeilen."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Leon, Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Sofia, Leon."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "ORDER BY filtert die Daten.",
+      "SELECT * zeigt alle Spalten.",
+      "Eine Spalte heißt Datensatz.",
+      "Ein Name eignet sich immer als Primärschlüssel."
+     ],
+     "a": 1,
+     "e": "SELECT * zeigt alle Spalten."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Sofia, Leon."
+    },
+    {
+     "q": "Welche Aussage über SQL ist falsch?",
+     "c": [
+      "WHERE filtert Zeilen.",
+      "Eine Spalte heißt Datensatz.",
+      "Ein Primärschlüssel darf nicht doppelt vorkommen.",
+      "ORDER BY Alter DESC sortiert absteigend."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Spalte heißt Datensatz“ ist falsch. Eine Spalte heißt Attribut, eine Zeile Datensatz."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 13</span>",
+     "c": [
+      "1",
+      "8",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "SQL ist eine Abfragesprache.",
+      "ORDER BY filtert die Daten."
+     ],
+     "a": 2,
+     "e": "SQL ist eine Abfragesprache."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8a&#39;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Mia, Paul."
+    },
+    {
+     "q": "Welche Aussage über SQL ist richtig?",
+     "c": [
+      "Texte stehen in SQL in Anführungszeichen.",
+      "WHERE wählt Spalten aus.",
+      "ORDER BY filtert die Daten.",
+      "Ein Name eignet sich immer als Primärschlüssel."
+     ],
+     "a": 0,
+     "e": "Texte stehen in SQL in Anführungszeichen."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;</span>",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Paul, Noah, Jonas."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "WHERE wählt Spalten aus.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "ORDER BY Alter DESC sortiert absteigend.",
+      "Ein Primärschlüssel darf doppelt vorkommen."
+     ],
+     "a": 2,
+     "e": "ORDER BY Alter DESC sortiert absteigend."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 14</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Ben, Noah."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "Ein Name eignet sich immer als Primärschlüssel.",
+      "Eine Spalte heißt Datensatz.",
+      "Redundanz kann zu Widersprüchen führen."
+     ],
+     "a": 3,
+     "e": "Redundanz kann zu Widersprüchen führen."
+    },
+    {
+     "q": "Was stimmt nicht über SQL?",
+     "c": [
+      "Ein Primärschlüssel darf doppelt vorkommen.",
+      "Texte stehen in SQL in Anführungszeichen.",
+      "Redundanz kann zu Widersprüchen führen.",
+      "ORDER BY Alter DESC sortiert absteigend."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Primärschlüssel darf doppelt vorkommen“ ist falsch. Er muss eindeutig sein."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-8"
+}

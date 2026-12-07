@@ -1,0 +1,1157 @@
+{
+ "slug": "algorithmen-und-komplexitaet",
+ "title": "Algorithmen und Komplexität",
+ "seo_title": "Komplexität – Informatik Klasse 10: Arbeitsblätter mit Lösungen",
+ "short_title": "Komplexität",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler beurteilen Algorithmen nach Korrektheit, Terminierung und Effizienz und ordnen Laufzeiten ein. (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Komplexität für Informatik in Klasse 10: Korrektheit, Terminierung und Effizienz, Laufzeitklassen von O(1) bis O(2ⁿ), Suchen und Sortieren im Vergleich. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Wie wächst der Aufwand?",
+ "key_sub": "Entscheidend ist, wie die Zahl der Schritte mit der Datenmenge wächst: konstant, logarithmisch, linear, quadratisch oder exponentiell.",
+ "body_html": "<h2>So geht's</h2><p>Ein guter Algorithmus ist <b>korrekt</b> (richtiges Ergebnis), <b>terminiert</b> (hält an) und ist <b>effizient</b>.</p><p>Laufzeitklassen: <b>O(1)</b> konstant, <b>O(log n)</b> logarithmisch, <b>O(n)</b> linear, <b>O(n log n)</b>, <b>O(n²)</b> quadratisch, <b>O(2ⁿ)</b> exponentiell.</p><p>Bei großen Datenmengen ist die Laufzeitklasse wichtiger als ein schneller Rechner.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Ein O(n²)-Algorithmus braucht für 100 Elemente 1 Sekunde. Wie lange etwa für 1 000?</p><p class='sn-ex-s'>10-mal so viele Daten.</p><p class='sn-ex-s'>10² = 100.</p><p class='sn-ex-a'>Lösung: etwa 100 Sekunden</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Bei O(n²) linear hochrechnen.</td><td>Der Faktor wird quadriert.</td></tr><tr><td>O(log n) für langsam halten.</td><td>O(log n) wächst am langsamsten nach O(1).</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum ist exponentielle Laufzeit so schlimm?",
+   "a": "Jedes zusätzliche Element verdoppelt die Zeit; schon bei 60 Elementen wären es Jahrhunderte."
+  },
+  {
+   "q": "Was bedeutet Terminierung?",
+   "a": "Der Algorithmus kommt für jede Eingabe nach endlich vielen Schritten zum Ende."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Laufzeit abschätzen",
+   "items": [
+    {
+     "q": "Was passt zu dieser Beschreibung: logarithmische Laufzeit, etwa binäre Suche?",
+     "c": [
+      "O(log n)",
+      "Terminierung",
+      "Korrektheit",
+      "O(1)"
+     ],
+     "a": 0,
+     "e": "O(log n): logarithmische Laufzeit, etwa binäre Suche."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: der Algorithmus liefert für jede Eingabe das richtige Ergebnis?",
+     "c": [
+      "O(1)",
+      "Terminierung",
+      "Korrektheit",
+      "O(2ⁿ)"
+     ],
+     "a": 2,
+     "e": "Korrektheit: der Algorithmus liefert für jede Eingabe das richtige Ergebnis."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 256 Elementen?",
+     "c": [
+      "16",
+      "128",
+      "256",
+      "8"
+     ],
+     "a": 3,
+     "e": "2<sup>8</sup> = 256, also etwa 8 Schritte (log₂ n)."
+    },
+    {
+     "q": "Was beschreibt O(n²)?",
+     "c": [
+      "Laufzeit guter Sortierverfahren wie Mergesort",
+      "der Algorithmus hält nach endlich vielen Schritten an",
+      "quadratische Laufzeit, etwa Bubblesort",
+      "der Algorithmus liefert für jede Eingabe das richtige Ergebnis"
+     ],
+     "a": 2,
+     "e": "O(n²): quadratische Laufzeit, etwa Bubblesort."
+    },
+    {
+     "q": "Was beschreibt O(1)?",
+     "c": [
+      "lineare Laufzeit, etwa lineare Suche",
+      "konstante Laufzeit, unabhängig von der Datenmenge",
+      "logarithmische Laufzeit, etwa binäre Suche",
+      "Laufzeit guter Sortierverfahren wie Mergesort"
+     ],
+     "a": 1,
+     "e": "O(1): konstante Laufzeit, unabhängig von der Datenmenge."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "O(log n) – logarithmische Laufzeit, etwa binäre Suche",
+      "O(n log n) – Laufzeit guter Sortierverfahren wie Mergesort",
+      "O(n) – lineare Laufzeit, etwa lineare Suche",
+      "Korrektheit – wie sparsam ein Algorithmus mit Zeit und Speicher umgeht"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Korrektheit – der Algorithmus liefert für jede Eingabe das richtige Ergebnis."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 1000?",
+     "c": [
+      "1 · 10⁶",
+      "10 000",
+      "1000",
+      "2000"
+     ],
+     "a": 0,
+     "e": "n² = 1000 · 1000 = 1 · 10⁶."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 4-mal so groß. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "8 -mal so lange",
+      "64 -mal so lange",
+      "16 -mal so lange",
+      "4 -mal so lange"
+     ],
+     "a": 2,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 4² = 16."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: der Algorithmus hält nach endlich vielen Schritten an?",
+     "c": [
+      "O(1)",
+      "Terminierung",
+      "Effizienz",
+      "O(2ⁿ)"
+     ],
+     "a": 1,
+     "e": "Terminierung: der Algorithmus hält nach endlich vielen Schritten an."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 100?",
+     "c": [
+      "200",
+      "10 000",
+      "1000",
+      "100"
+     ],
+     "a": 1,
+     "e": "n² = 100 · 100 = 10 000."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: lineare Laufzeit, etwa lineare Suche?",
+     "c": [
+      "Effizienz",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+     ],
+     "a": 1,
+     "e": "O(n): lineare Laufzeit, etwa lineare Suche."
+    },
+    {
+     "q": "Was beschreibt Effizienz?",
+     "c": [
+      "exponentielle Laufzeit, schon bei kleinem n kaum lösbar",
+      "quadratische Laufzeit, etwa Bubblesort",
+      "wie sparsam ein Algorithmus mit Zeit und Speicher umgeht",
+      "Laufzeit guter Sortierverfahren wie Mergesort"
+     ],
+     "a": 2,
+     "e": "Effizienz: wie sparsam ein Algorithmus mit Zeit und Speicher umgeht."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 1024 Elementen?",
+     "c": [
+      "20",
+      "1024",
+      "512",
+      "10"
+     ],
+     "a": 3,
+     "e": "2<sup>10</sup> = 1024, also etwa 10 Schritte (log₂ n)."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Laufzeit guter Sortierverfahren wie Mergesort?",
+     "c": [
+      "O(n log n)",
+      "O(log n)",
+      "O(n²)",
+      "Korrektheit"
+     ],
+     "a": 0,
+     "e": "O(n log n): Laufzeit guter Sortierverfahren wie Mergesort."
+    },
+    {
+     "q": "Was beschreibt O(n log n)?",
+     "c": [
+      "Laufzeit guter Sortierverfahren wie Mergesort",
+      "exponentielle Laufzeit, schon bei kleinem n kaum lösbar",
+      "wie sparsam ein Algorithmus mit Zeit und Speicher umgeht",
+      "der Algorithmus liefert für jede Eingabe das richtige Ergebnis"
+     ],
+     "a": 0,
+     "e": "O(n log n): Laufzeit guter Sortierverfahren wie Mergesort."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 10-mal so groß. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "10 -mal so lange",
+      "20 -mal so lange",
+      "100 -mal so lange",
+      "1000 -mal so lange"
+     ],
+     "a": 2,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 10² = 100."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 64 Elementen?",
+     "c": [
+      "64",
+      "12",
+      "32",
+      "6"
+     ],
+     "a": 3,
+     "e": "2<sup>6</sup> = 64, also etwa 6 Schritte (log₂ n)."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 128 Elementen?",
+     "c": [
+      "14",
+      "7",
+      "64",
+      "128"
+     ],
+     "a": 1,
+     "e": "2<sup>7</sup> = 128, also etwa 7 Schritte (log₂ n)."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: exponentielle Laufzeit, schon bei kleinem n kaum lösbar?",
+     "c": [
+      "O(n)",
+      "Terminierung",
+      "O(n log n)",
+      "O(2ⁿ)"
+     ],
+     "a": 3,
+     "e": "O(2ⁿ): exponentielle Laufzeit, schon bei kleinem n kaum lösbar."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: quadratische Laufzeit, etwa Bubblesort?",
+     "c": [
+      "O(n²)",
+      "O(log n)",
+      "Effizienz",
+      "O(n)"
+     ],
+     "a": 0,
+     "e": "O(n²): quadratische Laufzeit, etwa Bubblesort."
+    }
+   ]
+  },
+  {
+   "title": "Binäre Suche",
+   "items": [
+    {
+     "q": "Die lineare Suche sucht <b>94</b> in [4, 12, 46, 68, 77, 85, 94]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "7",
+      "6",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 94 an Stelle 7 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>22</b> in [22, 36, 44, 48, 62, 79, 84, 92, 96]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 62, 36, 22."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>54</b> in [2, 4, 13, 18, 23, 30, 52, 54, 71, 82]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "7",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 3,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 54 an Stelle 8 gefunden ist."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>98</b> in [13, 39, 49, 56, 60, 73, 76, 80, 89, 94, 97, 98]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "12",
+      "13",
+      "4",
+      "11"
+     ],
+     "a": 0,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 98 an Stelle 12 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>47</b> in [1, 10, 33, 36, 37, 47, 95]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Verglichen werden 36, 47."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>43</b> in [12, 25, 27, 34, 43, 50, 60, 69, 71, 73, 87]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "6",
+      "11",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 43 an Stelle 5 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>68</b> in [14, 50, 52, 56, 62, 64, 65, 68, 85, 93]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "2",
+      "8",
+      "1"
+     ],
+     "a": 1,
+     "e": "Verglichen werden 62, 68."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>40</b> in [1, 20, 25, 30, 33, 40, 49, 81, 93, 94, 97, 98]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "6",
+      "12",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 40 an Stelle 6 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>62</b> in [7, 19, 30, 33, 46, 54, 62, 79, 98]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "Verglichen werden 46, 62."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>71</b> in [8, 12, 20, 27, 71, 72, 89, 93, 94]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "4",
+      "6",
+      "9",
+      "5"
+     ],
+     "a": 3,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 71 an Stelle 5 gefunden ist."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>41</b> in [3, 10, 21, 39, 41, 72, 77, 94]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "6",
+      "4",
+      "8",
+      "5"
+     ],
+     "a": 3,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 41 an Stelle 5 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>73</b> in [2, 3, 36, 37, 41, 69, 70, 73, 74, 77, 96, 98]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 69, 74, 70, 73."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>64</b> in [9, 29, 34, 38, 46, 57, 64, 72, 75, 89]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "4",
+      "7",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Verglichen werden 46, 72, 57, 64."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>3</b> in [3, 24, 45, 53, 67, 80, 81]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 53, 24, 3."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>72</b> in [12, 20, 24, 28, 59, 72, 97]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Verglichen werden 28, 72."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>27</b> in [6, 26, 27, 28, 30, 62, 71, 79, 83]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "2",
+      "9",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 30, 26, 27."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>22</b> in [9, 14, 16, 19, 22, 23, 35, 75, 85, 94, 97]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "4",
+      "11",
+      "5"
+     ],
+     "a": 1,
+     "e": "Verglichen werden 23, 16, 19, 22."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>1</b> in [1, 10, 13, 29, 34, 37, 39, 86]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 29, 10, 1."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>15</b> in [15, 34, 53, 64, 71, 73, 82, 84, 90]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "4",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 1,
+     "e": "Verglichen werden 71, 34, 15."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>31</b> in [24, 31, 35, 48, 71, 74, 75, 78, 92]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "9",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 31 an Stelle 2 gefunden ist."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "O(log n) ist langsamer als O(n).",
+      "Bubblesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 0,
+     "e": "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein schneller Rechner macht jede Laufzeit unwichtig“ ist falsch. Bei exponentieller Laufzeit hilft auch ein schneller Rechner kaum."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 1,
+     "e": "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bei O(n²) braucht die doppelte Datenmenge doppelt so lange“ ist falsch. Es dauert etwa viermal so lange."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 2,
+     "e": "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "O(log n) ist langsamer als O(n).",
+      "Bubblesort hat die Laufzeit O(n log n).",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig."
+     ],
+     "a": 0,
+     "e": "Exponentielle Laufzeit wird schon bei kleinen n riesig."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Mergesort hat die Laufzeit O(n log n).",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Bubblesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bubblesort hat die Laufzeit O(n log n)“ ist falsch. Bubblesort hat O(n²)."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Ein korrekter Algorithmus kann trotzdem sehr langsam sein.",
+      "O(log n) ist langsamer als O(n).",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Mergesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 1,
+     "e": "Die Aussage „O(log n) ist langsamer als O(n)“ ist falsch. O(log n) wächst viel langsamer, ist also schneller."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Mergesort hat die Laufzeit O(n log n).",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 2,
+     "e": "Mergesort hat die Laufzeit O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Mergesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Bei O(n²) braucht die doppelte Datenmenge doppelt so lange“ ist falsch. Es dauert etwa viermal so lange."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein schneller Rechner macht jede Laufzeit unwichtig“ ist falsch. Bei exponentieller Laufzeit hilft auch ein schneller Rechner kaum."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Jeder Algorithmus terminiert automatisch.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Jeder Algorithmus terminiert automatisch“ ist falsch. Eine Endlosschleife terminiert nie."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Ein korrekter Algorithmus kann trotzdem sehr langsam sein.",
+      "Jeder Algorithmus terminiert automatisch.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Bubblesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 0,
+     "e": "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Jeder Algorithmus terminiert automatisch.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange."
+     ],
+     "a": 0,
+     "e": "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Mergesort hat die Laufzeit O(n log n).",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 3,
+     "e": "Die Aussage „O(log n) ist langsamer als O(n)“ ist falsch. O(log n) wächst viel langsamer, ist also schneller."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist.",
+      "Bubblesort hat die Laufzeit O(n log n)."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bubblesort hat die Laufzeit O(n log n)“ ist falsch. Bubblesort hat O(n²)."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Bubblesort hat die Laufzeit O(n log n).",
+      "Mergesort hat die Laufzeit O(n log n).",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange."
+     ],
+     "a": 1,
+     "e": "Mergesort hat die Laufzeit O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Jeder Algorithmus terminiert automatisch.",
+      "O(log n) ist langsamer als O(n).",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig."
+     ],
+     "a": 0,
+     "e": "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 1,
+     "e": "Exponentielle Laufzeit wird schon bei kleinen n riesig."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "O(log n) ist langsamer als O(n).",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+     ],
+     "a": 3,
+     "e": "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+    }
+   ]
+  },
+  {
+   "title": "Sortieren im Vergleich",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Sortieren?",
+     "c": [
+      "Die Laufzeit hängt nie von der Datenmenge ab.",
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Binäre Suche hat eine logarithmische Laufzeit.",
+      "Für sehr große Listen ist Mergesort schneller als Bubblesort."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Die Laufzeit hängt nie von der Datenmenge ab“ ist falsch. Gerade das beschreibt die Laufzeit."
+    },
+    {
+     "q": "Wie sieht die Liste [8, 5, 43, 6, 36, 28] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[5, 8, 6, 36, 28, 43]",
+      "[5, 8, 43, 6, 36, 28]",
+      "[5, 6, 8, 28, 36, 43]",
+      "[5, 43, 6, 36, 28, 8]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (43) am Ende."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [22, 10, 49, 24, 11, 3] aufsteigend. Wie sieht die Liste aus, wenn die ersten 5 Elemente eingefügt sind?",
+     "c": [
+      "[3, 10, 11, 22, 24, 49]",
+      "[10, 22, 24, 49, 11, 3]",
+      "[10, 11, 22, 24, 49, 3]",
+      "[22, 10, 49, 24, 11, 3]"
+     ],
+     "a": 2,
+     "e": "Die ersten 5 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [10, 11, 22, 24, 49, 3]."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist falsch?",
+     "c": [
+      "Bei einer bereits sortierten Liste ist Insertionsort schnell.",
+      "Binäre Suche hat eine quadratische Laufzeit.",
+      "Quicksort verwendet ein Pivotelement.",
+      "Lineare Suche hat eine lineare Laufzeit."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Binäre Suche hat eine quadratische Laufzeit“ ist falsch. Sie hat eine logarithmische Laufzeit."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist richtig?",
+     "c": [
+      "Mergesort vergleicht nur benachbarte Elemente.",
+      "Bubblesort ist für sehr große Listen das schnellste Verfahren.",
+      "Für sehr große Listen ist Mergesort schneller als Bubblesort.",
+      "Die Laufzeit hängt nie von der Datenmenge ab."
+     ],
+     "a": 2,
+     "e": "Für sehr große Listen ist Mergesort schneller als Bubblesort."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist falsch?",
+     "c": [
+      "Bubblesort hat eine quadratische Laufzeit.",
+      "Bubblesort ist für sehr große Listen das schnellste Verfahren.",
+      "Für sehr große Listen ist Mergesort schneller als Bubblesort.",
+      "Binäre Suche hat eine logarithmische Laufzeit."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Bubblesort ist für sehr große Listen das schnellste Verfahren“ ist falsch. Es braucht etwa n² Schritte; Mergesort ist viel schneller."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [47, 1, 35, 49, 37, 12] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[1, 12, 35, 37, 47, 49]",
+      "[1, 35, 47, 49, 37, 12]",
+      "[1, 47, 35, 49, 37, 12]",
+      "[47, 1, 35, 49, 37, 12]"
+     ],
+     "a": 1,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [1, 35, 47, 49, 37, 12]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [41, 20, 37, 14, 34, 6] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[6, 14, 20, 34, 37, 41]",
+      "[41, 20, 37, 14, 34, 6]",
+      "[14, 20, 37, 41, 34, 6]",
+      "[20, 37, 41, 14, 34, 6]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [20, 37, 41, 14, 34, 6]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [12, 16, 40, 36, 48, 43] (aufsteigend)?",
+     "c": [
+      "5",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke größer ist: 2 Vertauschungen. Ergebnis: [12, 16, 36, 40, 43, 48]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [48, 2, 28, 44, 39, 32] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[2, 28, 48, 44, 39, 32]",
+      "[2, 28, 44, 48, 39, 32]",
+      "[48, 2, 28, 44, 39, 32]",
+      "[2, 28, 32, 39, 44, 48]"
+     ],
+     "a": 0,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [2, 28, 48, 44, 39, 32]."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist falsch?",
+     "c": [
+      "Quicksort verwendet ein Pivotelement.",
+      "Mergesort teilt die Liste immer wieder in Hälften.",
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Die Laufzeit hängt nie von der Datenmenge ab."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Die Laufzeit hängt nie von der Datenmenge ab“ ist falsch. Gerade das beschreibt die Laufzeit."
+    },
+    {
+     "q": "Wie sieht die Liste [23, 32, 47, 30, 16, 25] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[32, 47, 30, 16, 25, 23]",
+      "[32, 23, 47, 30, 16, 25]",
+      "[23, 32, 30, 16, 25, 47]",
+      "[16, 23, 25, 30, 32, 47]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (47) am Ende."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [6, 2, 46, 32, 47, 5] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[2, 6, 32, 46, 47, 5]",
+      "[2, 5, 6, 32, 46, 47]",
+      "[6, 2, 46, 32, 47, 5]",
+      "[2, 6, 46, 32, 47, 5]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [2, 6, 46, 32, 47, 5]."
+    },
+    {
+     "q": "Wie sieht die Liste [26, 46, 38, 32, 21, 41] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[46, 26, 38, 32, 21, 41]",
+      "[21, 26, 32, 38, 41, 46]",
+      "[46, 38, 32, 21, 41, 26]",
+      "[26, 38, 32, 21, 41, 46]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (46) am Ende."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [31, 38, 24, 1, 19, 34] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[1, 24, 31, 38, 19, 34]",
+      "[31, 38, 24, 1, 19, 34]",
+      "[24, 31, 38, 1, 19, 34]",
+      "[1, 19, 24, 31, 34, 38]"
+     ],
+     "a": 2,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [24, 31, 38, 1, 19, 34]."
+    },
+    {
+     "q": "Wie sieht die Liste [40, 48, 7, 19, 37, 14] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[7, 14, 19, 37, 40, 48]",
+      "[48, 40, 7, 19, 37, 14]",
+      "[48, 7, 19, 37, 14, 40]",
+      "[40, 7, 19, 37, 14, 48]"
+     ],
+     "a": 3,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (48) am Ende."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist falsch?",
+     "c": [
+      "Lineare Suche hat eine lineare Laufzeit.",
+      "Bei O(n²) verdoppelt sich die Laufzeit, wenn sich n verdoppelt.",
+      "Für sehr große Listen ist Mergesort schneller als Bubblesort.",
+      "Quicksort verwendet ein Pivotelement."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Bei O(n²) verdoppelt sich die Laufzeit, wenn sich n verdoppelt“ ist falsch. Sie vervierfacht sich."
+    },
+    {
+     "q": "Was stimmt über Sortieren?",
+     "c": [
+      "Bei O(n²) verdoppelt sich die Laufzeit, wenn sich n verdoppelt.",
+      "Binäre Suche hat eine logarithmische Laufzeit.",
+      "Binäre Suche hat eine quadratische Laufzeit.",
+      "Mergesort vergleicht nur benachbarte Elemente."
+     ],
+     "a": 1,
+     "e": "Binäre Suche hat eine logarithmische Laufzeit."
+    },
+    {
+     "q": "Wie sieht die Liste [43, 26, 1, 21, 19] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[26, 1, 21, 19, 43]",
+      "[1, 19, 21, 26, 43]",
+      "[26, 43, 1, 21, 19]",
+      "[43, 26, 21, 19, 1]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (43) am Ende."
+    },
+    {
+     "q": "Welche Aussage über Sortieren ist richtig?",
+     "c": [
+      "Bei einer bereits sortierten Liste ist Insertionsort schnell.",
+      "Binäre Suche hat eine quadratische Laufzeit.",
+      "Bubblesort ist für sehr große Listen das schnellste Verfahren.",
+      "Mergesort vergleicht nur benachbarte Elemente."
+     ],
+     "a": 0,
+     "e": "Bei einer bereits sortierten Liste ist Insertionsort schnell."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Was bedeutet O(2ⁿ)?",
+     "c": [
+      "exponentielle Laufzeit, schon bei kleinem n kaum lösbar",
+      "wie sparsam ein Algorithmus mit Zeit und Speicher umgeht",
+      "Laufzeit guter Sortierverfahren wie Mergesort",
+      "lineare Laufzeit, etwa lineare Suche"
+     ],
+     "a": 0,
+     "e": "O(2ⁿ): exponentielle Laufzeit, schon bei kleinem n kaum lösbar."
+    },
+    {
+     "q": "Was stimmt über Algorithmen?",
+     "c": [
+      "O(log n) ist langsamer als O(n).",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange.",
+      "Jeder Algorithmus terminiert automatisch."
+     ],
+     "a": 1,
+     "e": "Exponentielle Laufzeit wird schon bei kleinen n riesig."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Terminierung – der Algorithmus hält nach endlich vielen Schritten an",
+      "O(n²) – quadratische Laufzeit, etwa Bubblesort",
+      "Effizienz – wie sparsam ein Algorithmus mit Zeit und Speicher umgeht",
+      "O(log n) – exponentielle Laufzeit, schon bei kleinem n kaum lösbar"
+     ],
+     "a": 3,
+     "e": "Richtig ist: O(log n) – logarithmische Laufzeit, etwa binäre Suche."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>47</b> in [4, 17, 21, 27, 28, 30, 47, 56, 71, 82, 91]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "4",
+      "7",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 30, 71, 47."
+    },
+    {
+     "q": "Was stimmt über Algorithmen?",
+     "c": [
+      "Bubblesort hat die Laufzeit O(n log n).",
+      "Ein korrekter Algorithmus kann trotzdem sehr langsam sein.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "O(log n) ist langsamer als O(n)."
+     ],
+     "a": 1,
+     "e": "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+    },
+    {
+     "q": "Welche Aussage über Algorithmen ist richtig?",
+     "c": [
+      "O(log n) ist langsamer als O(n).",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bubblesort hat die Laufzeit O(n log n).",
+      "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+     ],
+     "a": 3,
+     "e": "Ein korrekter Algorithmus kann trotzdem sehr langsam sein."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>25</b> in [8, 17, 20, 22, 25, 26, 34, 54, 57, 97]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "Verglichen werden 25."
+    },
+    {
+     "q": "Was stimmt über Algorithmen?",
+     "c": [
+      "Jeder Algorithmus terminiert automatisch.",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange.",
+      "Bei O(n²) braucht die doppelte Datenmenge doppelt so lange."
+     ],
+     "a": 2,
+     "e": "Bei O(n²) braucht die zehnfache Datenmenge etwa hundertmal so lange."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "O(log n) – logarithmische Laufzeit, etwa binäre Suche",
+      "O(2ⁿ) – exponentielle Laufzeit, schon bei kleinem n kaum lösbar",
+      "O(n) – der Algorithmus liefert für jede Eingabe das richtige Ergebnis",
+      "Effizienz – wie sparsam ein Algorithmus mit Zeit und Speicher umgeht"
+     ],
+     "a": 2,
+     "e": "Richtig ist: O(n) – lineare Laufzeit, etwa lineare Suche."
+    },
+    {
+     "q": "Welche Aussage über Algorithmen ist falsch?",
+     "c": [
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Mergesort hat die Laufzeit O(n log n).",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig.",
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein schneller Rechner macht jede Laufzeit unwichtig“ ist falsch. Bei exponentieller Laufzeit hilft auch ein schneller Rechner kaum."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>64</b> in [17, 40, 55, 61, 64, 69, 96]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Verglichen werden 61, 69, 64."
+    },
+    {
+     "q": "Was bedeutet O(1)?",
+     "c": [
+      "konstante Laufzeit, unabhängig von der Datenmenge",
+      "der Algorithmus liefert für jede Eingabe das richtige Ergebnis",
+      "quadratische Laufzeit, etwa Bubblesort",
+      "exponentielle Laufzeit, schon bei kleinem n kaum lösbar"
+     ],
+     "a": 0,
+     "e": "O(1): konstante Laufzeit, unabhängig von der Datenmenge."
+    },
+    {
+     "q": "Was bedeutet O(n log n)?",
+     "c": [
+      "konstante Laufzeit, unabhängig von der Datenmenge",
+      "quadratische Laufzeit, etwa Bubblesort",
+      "Laufzeit guter Sortierverfahren wie Mergesort",
+      "lineare Laufzeit, etwa lineare Suche"
+     ],
+     "a": 2,
+     "e": "O(n log n): Laufzeit guter Sortierverfahren wie Mergesort."
+    },
+    {
+     "q": "Die lineare Suche sucht <b>80</b> in [33, 53, 70, 71, 80, 87, 92, 98]. Wie viele Elemente werden verglichen?",
+     "c": [
+      "4",
+      "6",
+      "8",
+      "5"
+     ],
+     "a": 3,
+     "e": "Die lineare Suche prüft von vorne jedes Element, bis 80 an Stelle 5 gefunden ist."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>21</b> in [9, 20, 21, 26, 34, 42, 49, 53, 70, 75, 87]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "11",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Verglichen werden 42, 21."
+    },
+    {
+     "q": "Was stimmt nicht über Algorithmen?",
+     "c": [
+      "Mergesort hat die Laufzeit O(n log n).",
+      "Ein schneller Rechner macht jede Laufzeit unwichtig.",
+      "Ein Zugriff auf liste[5] dauert gleich lange, egal wie lang die Liste ist.",
+      "Exponentielle Laufzeit wird schon bei kleinen n riesig."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein schneller Rechner macht jede Laufzeit unwichtig“ ist falsch. Bei exponentieller Laufzeit hilft auch ein schneller Rechner kaum."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Effizienz – wie sparsam ein Algorithmus mit Zeit und Speicher umgeht",
+      "Korrektheit – der Algorithmus liefert für jede Eingabe das richtige Ergebnis",
+      "O(2ⁿ) – exponentielle Laufzeit, schon bei kleinem n kaum lösbar",
+      "O(1) – der Algorithmus liefert für jede Eingabe das richtige Ergebnis"
+     ],
+     "a": 3,
+     "e": "Richtig ist: O(1) – konstante Laufzeit, unabhängig von der Datenmenge."
+    },
+    {
+     "q": "Die binäre Suche sucht <b>61</b> in [5, 12, 26, 28, 32, 40, 56, 61, 81, 83, 97]. Wie viele Elemente werden verglichen? (Mitte: (links + rechts) // 2)",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "Verglichen werden 40, 81, 56, 61."
+    },
+    {
+     "q": "Was bedeutet Terminierung?",
+     "c": [
+      "logarithmische Laufzeit, etwa binäre Suche",
+      "der Algorithmus hält nach endlich vielen Schritten an",
+      "der Algorithmus liefert für jede Eingabe das richtige Ergebnis",
+      "lineare Laufzeit, etwa lineare Suche"
+     ],
+     "a": 1,
+     "e": "Terminierung: der Algorithmus hält nach endlich vielen Schritten an."
+    },
+    {
+     "q": "Welche Aussage über Algorithmen ist richtig?",
+     "c": [
+      "Bubblesort hat die Laufzeit O(n log n).",
+      "Jeder Algorithmus terminiert automatisch.",
+      "O(log n) ist langsamer als O(n).",
+      "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist."
+     ],
+     "a": 3,
+     "e": "Binäre Suche ist schneller als lineare Suche, wenn die Liste groß und sortiert ist."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-10"
+}

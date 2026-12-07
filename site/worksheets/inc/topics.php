@@ -1508,6 +1508,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'computing' || $subject === 'computer-science') return topic_defs_computing();
+    if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1853,6 +1854,23 @@ function topic_lc($name) {
 }
 
 /* Computing (UK) and Computer Science (US): one set of topics, matched on the unit slug */
+function topic_defs_informatik_de() {
+    return array(
+        'algorithmen-und-programmieren' => array('name' => 'Algorithmen und Programmieren', 'in' => '/(algorithmen|roboter|schleifen|verzweigungen|variablen|python|listen|funktionen|suchen|sortier|stapel|rekursion|objektorient|komplexitaet)/', 'out' => '/^$/',
+            'blurb' => 'Algorithmen im Alltag, Roboter und Blockprogramme, Variablen, Verzweigungen, Schleifen, Listen und Funktionen in Python, Suchen und Sortieren, Rekursion, Datenstrukturen und Objektorientierung.'),
+        'daten-und-codierung' => array('name' => 'Daten und Codierung', 'in' => '/(bits|binaer|hexadezimal|bilder-und-toene|zweierkomplement|verschluesselung|kryptologie)/', 'out' => '/^$/',
+            'blurb' => 'Bits und Bytes, Binär- und Hexadezimalzahlen, binäres Rechnen und Zweierkomplement, Bilder und Töne digital, Kompression und Verschlüsselung.'),
+        'informatiksysteme' => array('name' => 'Informatiksysteme', 'in' => '/(eva-prinzip|dateien|logik|automaten)/', 'out' => '/^$/',
+            'blurb' => 'Das EVA-Prinzip, Hardware und Software, Dateien und Ordner, logische Gatter und Schaltungen sowie endliche Automaten.'),
+        'netze-und-internet' => array('name' => 'Netze und Internet', 'in' => '/(internet-und-www|netzwerke|schichtenmodell)/', 'out' => '/^$/',
+            'blurb' => 'Internet und WWW, IP-Adressen, DNS und Datenpakete, Protokolle wie HTTP und TCP und das Schichtenmodell.'),
+        'tabellen-und-datenbanken' => array('name' => 'Tabellen und Datenbanken', 'in' => '/(tabellenkalkulation|datenbank)/', 'out' => '/^$/',
+            'blurb' => 'Zellen, Formeln und Funktionen in der Tabellenkalkulation, Tabellen und Schlüssel, SQL-Abfragen und Datenbankentwurf.'),
+        'informatik-und-gesellschaft' => array('name' => 'Informatik und Gesellschaft', 'in' => '/(sicher-im-internet|datenschutz|gesellschaft|kuenstliche|recht-und)/', 'out' => '/^$/',
+            'blurb' => 'Sichere Passwörter und Datenschutz, Urheberrecht, soziale Netzwerke und Fake News, künstliche Intelligenz sowie Recht, Nachhaltigkeit und Verantwortung.'),
+    );
+}
+
 function topic_defs_computing() {
     return array(
         'algorithms-and-programming' => array('name' => 'Algorithms and programming', 'in' => '/(algorithm|instruction|robot|sequence|repetition|loop|debug|bug|selection|conditional|variable|flowchart|python|programming|subprogram|function|string|array|iteration|computational|trace|recursion|object|class|java|procedure|robust|testing|abstraction|decomposition|searching-and-sorting|sorting-algorithm|searching-algorithm|big-o|graph-algorithm|data-structure|stack|queue|linked-list|hash|tree|paradigm|casting|methods-scope|text-files|program-design|correcting-errors|(^|-)lists(-|$)|simulation|graphs-and-shortest|reverse-polish)/', 'out' => '/(search-engine|searching-the-web|database|sql|network|internet)/',

@@ -1,0 +1,1157 @@
+{
+ "slug": "endliche-automaten-und-formale-sprachen",
+ "title": "Endliche Automaten und formale Sprachen",
+ "seo_title": "Automaten – Informatik Klasse 9: Arbeitsblätter mit Lösungen",
+ "short_title": "Automaten",
+ "domain": "Sprachen und Automaten",
+ "standard_code": "Bildungsstandards Informatik (GI) · Sprachen und Automaten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler beschreiben endliche Automaten mit Zuständen und Übergängen und prüfen, ob ein Wort angenommen wird. (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Automaten für Informatik in Klasse 9: Zustände, Start- und Endzustände, Übergänge, Alphabet und Wörter, formale Sprachen, Syntax und Grammatik. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Am Ende im Endzustand? Dann angenommen",
+ "key_sub": "Verfolge Zeichen für Zeichen den Übergang. Nur der Zustand nach dem letzten Zeichen zählt.",
+ "body_html": "<h2>So geht's</h2><p>Ein <b>endlicher Automat</b> hat <b>Zustände</b>, einen <b>Startzustand</b> und einen oder mehrere <b>Endzustände</b>.</p><p>Für jedes gelesene Zeichen folgt er einem <b>Übergang</b>. Steht er nach dem letzten Zeichen in einem Endzustand, wird das <b>Wort angenommen</b>.</p><p>Alle angenommenen Wörter bilden eine <b>formale Sprache</b>. Auch Programmiersprachen haben feste Regeln, die <b>Syntax</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Ein Automat nimmt genau die Wörter aus 0 und 1 an, die auf 1 enden. Wird 1010 angenommen?</p><p class='sn-ex-s'>Das letzte Zeichen ist 0.</p><p class='sn-ex-a'>Lösung: Nein</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Ein Wort annehmen, weil es unterwegs einen Endzustand berührt.</td><td>Es zählt nur der Zustand am Ende.</td></tr><tr><td>Mehrere Startzustände annehmen.</td><td>Es gibt genau einen Startzustand.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wo gibt es Automaten im Alltag?",
+   "a": "Getränkeautomaten, Ampeln, Aufzüge und Türschlösser mit Code lassen sich als Automaten beschreiben."
+  },
+  {
+   "q": "Was haben Automaten mit Programmiersprachen zu tun?",
+   "a": "Ein Compiler prüft mit ähnlichen Modellen, ob ein Programm die Syntax einhält."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Wird das Wort angenommen?",
+   "items": [
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aaa",
+      "baabba",
+      "bab",
+      "babbaa"
+     ],
+     "a": 2,
+     "e": "„bab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbaa",
+      "abbba",
+      "aaa",
+      "babbab"
+     ],
+     "a": 3,
+     "e": "„babbab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abaa",
+      "bba",
+      "bbbba",
+      "ba"
+     ],
+     "a": 0,
+     "e": "„abaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bab",
+      "bbba",
+      "bb",
+      "bbabaa"
+     ],
+     "a": 2,
+     "e": "„bb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbba",
+      "aaab",
+      "bbaba",
+      "bbaaa"
+     ],
+     "a": 1,
+     "e": "„aaab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bb",
+      "bbaaa",
+      "bbaaab",
+      "abbaa"
+     ],
+     "a": 3,
+     "e": "„abbaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "abbba",
+      "aa",
+      "aab",
+      "baaabb"
+     ],
+     "a": 3,
+     "e": "„baaabb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "ba",
+      "babaa",
+      "bbaba",
+      "abb"
+     ],
+     "a": 3,
+     "e": "„abb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "baaa",
+      "aaaab",
+      "baba",
+      "bbaba"
+     ],
+     "a": 0,
+     "e": "„baaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baaba",
+      "aabaa",
+      "ba",
+      "abbbb"
+     ],
+     "a": 1,
+     "e": "„aabaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abbbba",
+      "aa",
+      "baaaaa",
+      "ba"
+     ],
+     "a": 0,
+     "e": "„abbbba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaaaaa",
+      "ababa",
+      "aaaab",
+      "ababaa"
+     ],
+     "a": 1,
+     "e": "„ababa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "ba",
+      "aabbb",
+      "aab",
+      "bbbbbb"
+     ],
+     "a": 0,
+     "e": "„ba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbaaba",
+      "baa",
+      "aabab",
+      "bbbab"
+     ],
+     "a": 2,
+     "e": "„aabab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abba",
+      "bba",
+      "bbab",
+      "bbabbb"
+     ],
+     "a": 0,
+     "e": "„abba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaaaaa",
+      "bbbabb",
+      "bbb",
+      "abbbab"
+     ],
+     "a": 1,
+     "e": "„bbbabb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "abbaaa",
+      "bbbaa",
+      "bab",
+      "aba"
+     ],
+     "a": 2,
+     "e": "„bab“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbba",
+      "abbb",
+      "bbba",
+      "bbaa"
+     ],
+     "a": 1,
+     "e": "„abbb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baa",
+      "bbba",
+      "babb",
+      "ab"
+     ],
+     "a": 3,
+     "e": "„ab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aa",
+      "ababaa",
+      "babaab",
+      "aaaaba"
+     ],
+     "a": 2,
+     "e": "„babaab“ erfüllt die Bedingung nicht."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet Übergang?",
+     "c": [
+      "der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen",
+      "die Menge der erlaubten Zeichen",
+      "eine Folge von Zeichen aus dem Alphabet"
+     ],
+     "a": 0,
+     "e": "Übergang: der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "formale Sprache – eine Menge von Wörtern über einem Alphabet",
+      "Syntax – die Regeln für den korrekten Aufbau eines Programms",
+      "Übergang – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "Startzustand – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Startzustand – der Zustand, in dem der Automat beginnt."
+    },
+    {
+     "q": "Was bedeutet Zustand?",
+     "c": [
+      "die Situation, in der sich der Automat gerade befindet",
+      "die Regeln für den korrekten Aufbau eines Programms",
+      "der Zustand, in dem der Automat beginnt",
+      "eine Folge von Zeichen aus dem Alphabet"
+     ],
+     "a": 0,
+     "e": "Zustand: die Situation, in der sich der Automat gerade befindet."
+    },
+    {
+     "q": "Welcher Begriff passt: eine Menge von Wörtern über einem Alphabet?",
+     "c": [
+      "Grammatik",
+      "Endzustand",
+      "formale Sprache",
+      "Syntax"
+     ],
+     "a": 2,
+     "e": "Formale Sprache: eine Menge von Wörtern über einem Alphabet."
+    },
+    {
+     "q": "Was bedeutet Startzustand?",
+     "c": [
+      "der Zustand, in dem der Automat beginnt",
+      "eine Folge von Zeichen aus dem Alphabet",
+      "die Situation, in der sich der Automat gerade befindet",
+      "Regeln, mit denen man die Wörter einer Sprache erzeugt"
+     ],
+     "a": 0,
+     "e": "Startzustand: der Zustand, in dem der Automat beginnt."
+    },
+    {
+     "q": "Was bedeutet Endzustand?",
+     "c": [
+      "der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "Regeln, mit denen man die Wörter einer Sprache erzeugt",
+      "ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen",
+      "eine Menge von Wörtern über einem Alphabet"
+     ],
+     "a": 2,
+     "e": "Endzustand: ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Alphabet – die Menge der erlaubten Zeichen",
+      "Zustand – die Situation, in der sich der Automat gerade befindet",
+      "Übergang – eine Folge von Zeichen aus dem Alphabet",
+      "endlicher Automat – ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Übergang – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens."
+    },
+    {
+     "q": "Was bedeutet endlicher Automat?",
+     "c": [
+      "der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen",
+      "die Regeln für den korrekten Aufbau eines Programms",
+      "ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet"
+     ],
+     "a": 3,
+     "e": "Endlicher Automat: ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet."
+    },
+    {
+     "q": "Welcher Begriff passt: die Menge der erlaubten Zeichen?",
+     "c": [
+      "Startzustand",
+      "Zustand",
+      "Grammatik",
+      "Alphabet"
+     ],
+     "a": 3,
+     "e": "Alphabet: die Menge der erlaubten Zeichen."
+    },
+    {
+     "q": "Was bedeutet Wort?",
+     "c": [
+      "eine Folge von Zeichen aus dem Alphabet",
+      "der Zustand, in dem der Automat beginnt",
+      "die Regeln für den korrekten Aufbau eines Programms",
+      "ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen"
+     ],
+     "a": 0,
+     "e": "Wort: eine Folge von Zeichen aus dem Alphabet."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Zustand – Regeln, mit denen man die Wörter einer Sprache erzeugt",
+      "endlicher Automat – ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet",
+      "Wort – der Zustand, in dem der Automat beginnt",
+      "Startzustand – ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet"
+     ],
+     "a": 1,
+     "e": "Endlicher Automat: ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet."
+    },
+    {
+     "q": "Welcher Begriff passt: der Zustand, in dem der Automat beginnt?",
+     "c": [
+      "Grammatik",
+      "Startzustand",
+      "Zustand",
+      "Alphabet"
+     ],
+     "a": 1,
+     "e": "Startzustand: der Zustand, in dem der Automat beginnt."
+    },
+    {
+     "q": "Welcher Begriff passt: die Situation, in der sich der Automat gerade befindet?",
+     "c": [
+      "Alphabet",
+      "Zustand",
+      "Syntax",
+      "Grammatik"
+     ],
+     "a": 1,
+     "e": "Zustand: die Situation, in der sich der Automat gerade befindet."
+    },
+    {
+     "q": "Was bedeutet Syntax?",
+     "c": [
+      "der Zustand, in dem der Automat beginnt",
+      "die Regeln für den korrekten Aufbau eines Programms",
+      "Regeln, mit denen man die Wörter einer Sprache erzeugt",
+      "ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen"
+     ],
+     "a": 1,
+     "e": "Syntax: die Regeln für den korrekten Aufbau eines Programms."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "formale Sprache – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "endlicher Automat – die Regeln für den korrekten Aufbau eines Programms",
+      "Wort – eine Folge von Zeichen aus dem Alphabet",
+      "Startzustand – eine Menge von Wörtern über einem Alphabet"
+     ],
+     "a": 2,
+     "e": "Wort: eine Folge von Zeichen aus dem Alphabet."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "formale Sprache – eine Menge von Wörtern über einem Alphabet",
+      "Übergang – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "Endzustand – ein akzeptierender Zustand: endet die Eingabe dort, wird sie angenommen",
+      "Wort – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Wort – eine Folge von Zeichen aus dem Alphabet."
+    },
+    {
+     "q": "Welcher Begriff passt: ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet?",
+     "c": [
+      "Alphabet",
+      "Übergang",
+      "endlicher Automat",
+      "Syntax"
+     ],
+     "a": 2,
+     "e": "Endlicher Automat: ein Modell mit Zuständen und Übergängen, das Eingaben verarbeitet."
+    },
+    {
+     "q": "Was bedeutet Alphabet?",
+     "c": [
+      "eine Folge von Zeichen aus dem Alphabet",
+      "die Menge der erlaubten Zeichen",
+      "der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "eine Menge von Wörtern über einem Alphabet"
+     ],
+     "a": 1,
+     "e": "Alphabet: die Menge der erlaubten Zeichen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Endzustand – eine Menge von Wörtern über einem Alphabet",
+      "Syntax – die Situation, in der sich der Automat gerade befindet",
+      "Wort – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens",
+      "formale Sprache – eine Menge von Wörtern über einem Alphabet"
+     ],
+     "a": 3,
+     "e": "Formale Sprache: eine Menge von Wörtern über einem Alphabet."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Übergang – die Regeln für den korrekten Aufbau eines Programms",
+      "Startzustand – der Zustand, in dem der Automat beginnt",
+      "Syntax – die Regeln für den korrekten Aufbau eines Programms",
+      "Wort – eine Folge von Zeichen aus dem Alphabet"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Übergang – der Wechsel von einem Zustand in einen anderen beim Lesen eines Zeichens."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Automat hat genau einen Startzustand.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Syntax und Bedeutung sind dasselbe."
+     ],
+     "a": 0,
+     "e": "Ein Automat hat genau einen Startzustand."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein Automat hat genau einen Startzustand.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Syntax und Bedeutung sind dasselbe."
+     ],
+     "a": 0,
+     "e": "Ein Automat hat genau einen Startzustand."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Wort wird angenommen, sobald es einen Endzustand berührt“ ist falsch. Entscheidend ist der Zustand nach dem letzten Zeichen."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein."
+     ],
+     "a": 1,
+     "e": "Ein Automat kann mehrere Endzustände haben."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein Automat hat genau einen Startzustand.",
+      "Eine Ampel kann man mit Zuständen beschreiben.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Syntax und Bedeutung sind dasselbe“ ist falsch. Syntax ist der Aufbau, Semantik die Bedeutung."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein Automat hat genau einen Startzustand.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann mehrere Endzustände haben."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Wort wird angenommen, sobald es einen Endzustand berührt“ ist falsch. Entscheidend ist der Zustand nach dem letzten Zeichen."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Automat hat genau einen Startzustand."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Automat hat immer genau einen Endzustand“ ist falsch. Er kann mehrere haben."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Eine Ampel kann man mit Zuständen beschreiben."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Das Alphabet eines Automaten muss das ABC sein“ ist falsch. Es kann jede Zeichenmenge sein, etwa {0, 1}."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein."
+     ],
+     "a": 0,
+     "e": "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Eine Ampel kann man mit Zuständen beschreiben."
+     ],
+     "a": 3,
+     "e": "Eine Ampel kann man mit Zuständen beschreiben."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Eine Ampel kann man mit Zuständen beschreiben.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Das Alphabet eines Automaten muss das ABC sein."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Das Alphabet eines Automaten muss das ABC sein“ ist falsch. Es kann jede Zeichenmenge sein, etwa {0, 1}."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Automat hat immer genau einen Endzustand."
+     ],
+     "a": 1,
+     "e": "Ein Getränkeautomat lässt sich als Automat modellieren."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt."
+     ],
+     "a": 1,
+     "e": "Ein Syntaxfehler verletzt die Regeln der Programmiersprache."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren."
+     ],
+     "a": 3,
+     "e": "Ein Getränkeautomat lässt sich als Automat modellieren."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Automat kann gleichzeitig in zwei Zuständen sein“ ist falsch. Ein endlicher Automat ist immer in genau einem Zustand."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Eine Ampel kann man mit Zuständen beschreiben.",
+      "Syntax und Bedeutung sind dasselbe."
+     ],
+     "a": 2,
+     "e": "Eine Ampel kann man mit Zuständen beschreiben."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Automat hat genau einen Startzustand.",
+      "Eine Ampel kann man mit Zuständen beschreiben.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren.",
+      "Ein Automat hat immer genau einen Endzustand."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Automat hat immer genau einen Endzustand“ ist falsch. Er kann mehrere haben."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache."
+     ],
+     "a": 3,
+     "e": "Ein Syntaxfehler verletzt die Regeln der Programmiersprache."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Syntax und Bedeutung sind dasselbe."
+     ],
+     "a": 0,
+     "e": "Ein Automat kann mehrere Endzustände haben."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Eine Ampel kann man mit Zuständen beschreiben."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Automat kann gleichzeitig in zwei Zuständen sein“ ist falsch. Ein endlicher Automat ist immer in genau einem Zustand."
+    }
+   ]
+  },
+  {
+   "title": "Automaten verfolgen",
+   "items": [
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abaab",
+      "aaaba",
+      "ba",
+      "bbba"
+     ],
+     "a": 1,
+     "e": "„aaaba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbabaa",
+      "aaba",
+      "aaab",
+      "baaaa"
+     ],
+     "a": 3,
+     "e": "„baaaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbaaaa",
+      "babba",
+      "abb",
+      "aaabab"
+     ],
+     "a": 0,
+     "e": "„bbaaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bba",
+      "baabb",
+      "baab",
+      "aba"
+     ],
+     "a": 3,
+     "e": "„aba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aa",
+      "aabab",
+      "baab",
+      "aaabba"
+     ],
+     "a": 2,
+     "e": "„baab“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaaba",
+      "aaab",
+      "bbbbbb",
+      "ab"
+     ],
+     "a": 2,
+     "e": "„bbbbbb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaaaab",
+      "aababa",
+      "baaabb",
+      "aaabab"
+     ],
+     "a": 1,
+     "e": "„aababa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aaabb",
+      "baaba",
+      "ba",
+      "baaa"
+     ],
+     "a": 0,
+     "e": "„aaabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bab",
+      "bbb",
+      "bba",
+      "ababb"
+     ],
+     "a": 3,
+     "e": "„ababb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aabb",
+      "abbaa",
+      "bbb",
+      "bbaa"
+     ],
+     "a": 1,
+     "e": "„abbaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aa",
+      "bbb",
+      "abbaaa",
+      "bbbaa"
+     ],
+     "a": 2,
+     "e": "„abbaaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aababb",
+      "aaba",
+      "ba",
+      "aaabab"
+     ],
+     "a": 2,
+     "e": "„ba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aab",
+      "abbaba",
+      "abb",
+      "babb"
+     ],
+     "a": 1,
+     "e": "„abbaba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "baa",
+      "baab",
+      "abbaaa",
+      "aaa"
+     ],
+     "a": 3,
+     "e": "„aaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbaa",
+      "abab",
+      "ababa",
+      "aab"
+     ],
+     "a": 0,
+     "e": "„bbaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaa",
+      "aabaaa",
+      "abaa",
+      "babbb"
+     ],
+     "a": 0,
+     "e": "„aaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbb",
+      "baba",
+      "abab",
+      "bbab"
+     ],
+     "a": 0,
+     "e": "„bbb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbaa",
+      "baa",
+      "bba",
+      "aabab"
+     ],
+     "a": 3,
+     "e": "„aabab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaabaa",
+      "baaa",
+      "ab",
+      "aaabbb"
+     ],
+     "a": 1,
+     "e": "„baaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbaa",
+      "aa",
+      "abbbab",
+      "baa"
+     ],
+     "a": 2,
+     "e": "„abbbab“ erfüllt die Bedingung, die anderen nicht."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbaaa",
+      "babb",
+      "bab",
+      "aab"
+     ],
+     "a": 0,
+     "e": "„bbaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbba",
+      "baabb",
+      "baa",
+      "ba"
+     ],
+     "a": 1,
+     "e": "„baabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aaa",
+      "bbbaa",
+      "bbbb",
+      "aaba"
+     ],
+     "a": 3,
+     "e": "„aaba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Das Alphabet eines Automaten muss das ABC sein."
+     ],
+     "a": 2,
+     "e": "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bba",
+      "baabb",
+      "abbbaa",
+      "baaa"
+     ],
+     "a": 1,
+     "e": "„baabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbba",
+      "ababab",
+      "bb",
+      "baaba"
+     ],
+     "a": 1,
+     "e": "„ababab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Was stimmt nicht über formale Sprachen?",
+     "c": [
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Syntax und Bedeutung sind dasselbe“ ist falsch. Syntax ist der Aufbau, Semantik die Bedeutung."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "abb",
+      "aaaaaa",
+      "aab",
+      "baabab"
+     ],
+     "a": 1,
+     "e": "„aaaaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist falsch?",
+     "c": [
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Automat kann mehrere Endzustände haben."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Automat kann gleichzeitig in zwei Zuständen sein“ ist falsch. Ein endlicher Automat ist immer in genau einem Zustand."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Getränkeautomat lässt sich als Automat modellieren."
+     ],
+     "a": 3,
+     "e": "Ein Getränkeautomat lässt sich als Automat modellieren."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbbbb",
+      "bbaaa",
+      "babbaa",
+      "aaa"
+     ],
+     "a": 3,
+     "e": "„aaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt."
+     ],
+     "a": 2,
+     "e": "Ein Automat kann mehrere Endzustände haben."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baaaab",
+      "bbba",
+      "baba",
+      "abbb"
+     ],
+     "a": 3,
+     "e": "„abbb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Ein Automat kann mehrere Endzustände haben.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein."
+     ],
+     "a": 2,
+     "e": "Ein Automat kann mehrere Endzustände haben."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Wort wird angenommen, sobald es einen Endzustand berührt.",
+      "Ein Automat kann gleichzeitig in zwei Zuständen sein.",
+      "Syntax und Bedeutung sind dasselbe."
+     ],
+     "a": 0,
+     "e": "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baaaba",
+      "aabba",
+      "aaba",
+      "bbaaab"
+     ],
+     "a": 3,
+     "e": "„bbaaab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbab",
+      "abba",
+      "bbbbbb",
+      "baab"
+     ],
+     "a": 0,
+     "e": "„bbab“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Was stimmt nicht über formale Sprachen?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat danach in einem Endzustand ist.",
+      "Ein Automat hat immer genau einen Endzustand.",
+      "Ein Syntaxfehler verletzt die Regeln der Programmiersprache.",
+      "Eine Ampel kann man mit Zuständen beschreiben."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Automat hat immer genau einen Endzustand“ ist falsch. Er kann mehrere haben."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bab",
+      "aaabbb",
+      "abba",
+      "aabba"
+     ],
+     "a": 2,
+     "e": "„abba“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Eine Ampel kann man mit Zuständen beschreiben.",
+      "Das Alphabet eines Automaten muss das ABC sein.",
+      "Syntax und Bedeutung sind dasselbe.",
+      "Ein Automat hat immer genau einen Endzustand."
+     ],
+     "a": 0,
+     "e": "Eine Ampel kann man mit Zuständen beschreiben."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-9"
+}

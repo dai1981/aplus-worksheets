@@ -2862,6 +2862,12 @@ US / Computer Science（CSTA K–12 Computer Science Standards 2017、AP CSP・A
 Intro は `tools/us_cs_hs.py`（GCSE の単元を uk_cs_gcse._y10("py")・_y11("py") で Python にし、OVR で文を Python 向けに）。AP CSP は `tools/us_cs_csp.py`＋`tools/cs_csp.py`（参照シートの疑似コード、リストは 1 から、ロボット・RANDOM・fault tolerance・speedup）、AP CSA は `tools/us_cs_csa.py`＋`tools/cs_csa.py`（Java、2025 CED の 4 単元：継承なし、テキストファイルあり）。コードの字下げはノーブレークスペース（NB = "\u00a0"）
 US / Computer Science は Kindergarten〜AP CSA（124 単元）まで完了。次は他の国の情報
 
+DE / Informatik（Grundsätze und Standards für die Informatik in der Schule, Gesellschaft für Informatik, Sekundarstufe I 2008）— country `de`、subject `informatik`（name「Informatik」、sort 4）、grade `klasse-5`〜`klasse-10`。問題はすべて自前のドイツ語、コードは Python（7 年から）とブロック（5・6 年）。
+生成：`python3 tools/de_inf.py klasse-7 [slug|番号]`（seed は 150000 + 100 × Klasse + 番号）。単元は `tools/de_i5.py`（Klasse 5・6）・`de_i7.py`（7・8）・`de_i9.py`（9・10）の UNITS(grade)、`de_inf.I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)`、sets は lambda K（de_sci.K の P・G・TF・F）。問題関数は `tools/de_inf_gen.py`（roboter・reihenfolge(_vor)・block_wenn・bin2dez・dez2bin・hex_q・bin_add・caesar・rle・py_*・logik・bubble・selection・insertion・binaer_suche・sql・stapel・rekursion・zweierkomplement・laufzeit・automat・tabellenkalk）。
+domain は I Information und Daten／A Algorithmen／S Sprachen und Automaten／IS Informatiksysteme／G Informatik, Mensch und Gesellschaft、standard_code は「Bildungsstandards Informatik (GI) · Algorithmen」。de_inf.ok_text は英語の語（<b> と „…“ の中は除く）・二重の空白・まっすぐな引用符を止める。
+プールが小さい問題関数（wahrheitstabelle 8・laufzeit 11・sql_wahl 11・bildgroesse 13・rekursion 22）は単元の合計で数を超えない。学年を足したら `python3 tools/cs_catalog.py`。トピックは topics.php の `topic_defs_informatik_de()`
+DE / Informatik は Klasse 5〜10（36 単元）まで完了。Oberstufe（EPA Informatik）は必要なら後で
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。

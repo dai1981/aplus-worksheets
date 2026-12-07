@@ -12,6 +12,16 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("de", "informatik"): {"name": "Informatik", "sort": 4,
+                           "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
+}
+DE = {
+    5: "Informatik Klasse 5: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet.",
+    6: "Informatik Klasse 6: Schleifen und Verzweigungen, Binärzahlen, Internet und WWW, Tabellenkalkulation, Verschlüsselung, Datenschutz und Urheberrecht.",
+    7: "Informatik Klasse 7: Variablen und Datentypen in Python, Verzweigungen, Schleifen, Bilder und Töne digital, Hexadezimalzahlen und binäres Rechnen, Netzwerke und Protokolle.",
+    8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
+    9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
+    10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
 }
 UK = {
     1: "Year 1 computing: following instructions in order, moving a floor robot with arrows, naming the parts of a computer, technology around us and staying safe online.",
@@ -62,9 +72,14 @@ def main():
         if os.path.isdir(os.path.join(base, "us", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("us", "computer-science", slug)]
             c["grades"].append({"country": "us", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for n, intro in DE.items():
+        slug = "klasse-%d" % n
+        if os.path.isdir(os.path.join(base, "de", "informatik", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("de", "informatik", slug)]
+            c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik")), "computing grades")
 
 
 if __name__ == "__main__":

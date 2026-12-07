@@ -1,0 +1,1157 @@
+{
+ "slug": "kryptologie",
+ "title": "Kryptologie",
+ "seo_title": "Kryptologie – Informatik Klasse 10: Arbeitsblätter mit Lösungen",
+ "short_title": "Kryptologie",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler vergleichen symmetrische und asymmetrische Verschlüsselung, erklären digitale Signaturen und Hashwerte und knacken einfache Verfahren. (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Kryptologie für Informatik in Klasse 10: Caesar und Vigenère, Brute-Force und Häufigkeitsanalyse, symmetrische und asymmetrische Verschlüsselung, öffentlicher und privater Schlüssel, Signaturen, Hashfunktionen und HTTPS. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Öffentlich verschlüsseln, privat entschlüsseln",
+ "key_sub": "Bei asymmetrischer Verschlüsselung darf jeder den öffentlichen Schlüssel kennen; nur der private Schlüssel entschlüsselt.",
+ "body_html": "<h2>So geht's</h2><p><b>Symmetrische Verfahren</b> nutzen einen gemeinsamen Schlüssel. Das Problem: Er muss sicher übergeben werden.</p><p><b>Asymmetrische Verfahren</b> nutzen ein Schlüsselpaar: Mit dem <b>öffentlichen Schlüssel</b> verschlüsselt jeder, nur der <b>private Schlüssel</b> entschlüsselt.</p><p>Eine <b>Hashfunktion</b> erzeugt einen Fingerabdruck der Daten. Mit einer <b>digitalen Signatur</b> zeigt der Absender, dass die Nachricht echt und unverändert ist.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Lena will Tom eine geheime Nachricht schicken. Mit welchem Schlüssel verschlüsselt sie?</p><p class='sn-ex-s'>Nur Tom soll entschlüsseln können.</p><p class='sn-ex-a'>Lösung: Mit Toms öffentlichem Schlüssel</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Mit dem eigenen privaten Schlüssel für andere verschlüsseln.</td><td>Man verschlüsselt mit dem öffentlichen Schlüssel des Empfängers.</td></tr><tr><td>Hashwerte zurückrechnen wollen.</td><td>Hashfunktionen sind Einwegfunktionen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum speichern Webseiten Passwörter als Hash?",
+   "a": "Wird die Datenbank gestohlen, stehen dort keine Passwörter im Klartext."
+  },
+  {
+   "q": "Wie funktioniert HTTPS?",
+   "a": "Mit einem Zertifikat wird der Server geprüft und ein gemeinsamer Schlüssel ausgehandelt; danach wird symmetrisch verschlüsselt."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet öffentlicher Schlüssel?",
+     "c": [
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "berechnet aus Daten einen kurzen Fingerabdruck",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel"
+     ],
+     "a": 1,
+     "e": "Öffentlicher Schlüssel: darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer."
+    },
+    {
+     "q": "Was bedeutet Hashfunktion?",
+     "c": [
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "berechnet aus Daten einen kurzen Fingerabdruck",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel"
+     ],
+     "a": 1,
+     "e": "Hashfunktion: berechnet aus Daten einen kurzen Fingerabdruck."
+    },
+    {
+     "q": "Welcher Begriff passt: nur Sender und Empfänger können die Nachricht lesen?",
+     "c": [
+      "Ende-zu-Ende-Verschlüsselung",
+      "privater Schlüssel",
+      "Zertifikat",
+      "asymmetrische Verschlüsselung"
+     ],
+     "a": 0,
+     "e": "Ende-zu-Ende-Verschlüsselung: nur Sender und Empfänger können die Nachricht lesen."
+    },
+    {
+     "q": "Was bedeutet privater Schlüssel?",
+     "c": [
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 3,
+     "e": "Privater Schlüssel: bleibt geheim; damit entschlüsselt der Besitzer."
+    },
+    {
+     "q": "Welcher Begriff passt: darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer?",
+     "c": [
+      "öffentlicher Schlüssel",
+      "privater Schlüssel",
+      "symmetrische Verschlüsselung",
+      "Ende-zu-Ende-Verschlüsselung"
+     ],
+     "a": 0,
+     "e": "Öffentlicher Schlüssel: darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Hashfunktion – Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "symmetrische Verschlüsselung – Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "digitale Signatur – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "privater Schlüssel – bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Hashfunktion – berechnet aus Daten einen kurzen Fingerabdruck."
+    },
+    {
+     "q": "Was bedeutet Brute-Force-Angriff?",
+     "c": [
+      "alle möglichen Schlüssel ausprobieren",
+      "berechnet aus Daten einen kurzen Fingerabdruck",
+      "bleibt geheim; damit entschlüsselt der Besitzer",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel"
+     ],
+     "a": 0,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Welcher Begriff passt: bleibt geheim; damit entschlüsselt der Besitzer?",
+     "c": [
+      "Brute-Force-Angriff",
+      "Vigenère-Verfahren",
+      "öffentlicher Schlüssel",
+      "privater Schlüssel"
+     ],
+     "a": 3,
+     "e": "Privater Schlüssel: bleibt geheim; damit entschlüsselt der Besitzer."
+    },
+    {
+     "q": "Welcher Begriff passt: berechnet aus Daten einen kurzen Fingerabdruck?",
+     "c": [
+      "asymmetrische Verschlüsselung",
+      "Hashfunktion",
+      "Vigenère-Verfahren",
+      "privater Schlüssel"
+     ],
+     "a": 1,
+     "e": "Hashfunktion: berechnet aus Daten einen kurzen Fingerabdruck."
+    },
+    {
+     "q": "Was bedeutet Ende-zu-Ende-Verschlüsselung?",
+     "c": [
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "nur Sender und Empfänger können die Nachricht lesen"
+     ],
+     "a": 3,
+     "e": "Ende-zu-Ende-Verschlüsselung: nur Sender und Empfänger können die Nachricht lesen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Hashfunktion – berechnet aus Daten einen kurzen Fingerabdruck",
+      "digitale Signatur – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "privater Schlüssel – bleibt geheim; damit entschlüsselt der Besitzer",
+      "Brute-Force-Angriff – bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "asymmetrische Verschlüsselung – es gibt einen öffentlichen und einen privaten Schlüssel",
+      "Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren",
+      "symmetrische Verschlüsselung – berechnet aus Daten einen kurzen Fingerabdruck",
+      "digitale Signatur – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist"
+     ],
+     "a": 2,
+     "e": "Richtig ist: symmetrische Verschlüsselung – Sender und Empfänger benutzen denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Was bedeutet Zertifikat?",
+     "c": [
+      "zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "nur Sender und Empfänger können die Nachricht lesen"
+     ],
+     "a": 2,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört."
+    },
+    {
+     "q": "Was bedeutet symmetrische Verschlüsselung?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "nur Sender und Empfänger können die Nachricht lesen"
+     ],
+     "a": 2,
+     "e": "Symmetrische Verschlüsselung: Sender und Empfänger benutzen denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "privater Schlüssel – Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "Ende-zu-Ende-Verschlüsselung – bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "Hashfunktion – bleibt geheim; damit entschlüsselt der Besitzer",
+      "symmetrische Verschlüsselung – Sender und Empfänger benutzen denselben geheimen Schlüssel"
+     ],
+     "a": 3,
+     "e": "Symmetrische Verschlüsselung: Sender und Empfänger benutzen denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Welcher Begriff passt: Sender und Empfänger benutzen denselben geheimen Schlüssel?",
+     "c": [
+      "asymmetrische Verschlüsselung",
+      "Hashfunktion",
+      "symmetrische Verschlüsselung",
+      "öffentlicher Schlüssel"
+     ],
+     "a": 2,
+     "e": "Symmetrische Verschlüsselung: Sender und Empfänger benutzen denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Welcher Begriff passt: zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist?",
+     "c": [
+      "symmetrische Verschlüsselung",
+      "digitale Signatur",
+      "asymmetrische Verschlüsselung",
+      "Vigenère-Verfahren"
+     ],
+     "a": 1,
+     "e": "Digitale Signatur: zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist."
+    },
+    {
+     "q": "Was bedeutet Vigenère-Verfahren?",
+     "c": [
+      "berechnet aus Daten einen kurzen Fingerabdruck",
+      "verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Vigenère-Verfahren: verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Vigenère-Verfahren – verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit",
+      "Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "Brute-Force-Angriff – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "symmetrische Verschlüsselung – Sender und Empfänger benutzen denselben geheimen Schlüssel"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Welcher Begriff passt: verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit?",
+     "c": [
+      "Vigenère-Verfahren",
+      "Zertifikat",
+      "Brute-Force-Angriff",
+      "öffentlicher Schlüssel"
+     ],
+     "a": 0,
+     "e": "Vigenère-Verfahren: verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit."
+    }
+   ]
+  },
+  {
+   "title": "Caesar knacken",
+   "items": [
+    {
+     "q": "Verschlüssle <b>NETZ</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "ZTEN",
+      "QHWC",
+      "PGVB",
+      "LCRX"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: PGVB."
+    },
+    {
+     "q": "Verschlüssle <b>PIXEL</b> mit der Caesar-Verschiebung um 4 nach rechts (A → E).",
+     "c": [
+      "UNCJQ",
+      "TMBIP",
+      "LETAH",
+      "LEXIP"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 4 Stellen im Alphabet weiter: TMBIP."
+    },
+    {
+     "q": "Verschlüssle <b>PIXEL</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "SLAHO",
+      "LEXIP",
+      "RKZGN",
+      "NGVCJ"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: RKZGN."
+    },
+    {
+     "q": "Der Geheimtext <b>SJYE</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "XODJ",
+      "EYJS",
+      "TKZF",
+      "NETZ"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: NETZ."
+    },
+    {
+     "q": "Verschlüssle <b>PIXEL</b> mit der Caesar-Verschiebung um 1 nach rechts (A → B).",
+     "c": [
+      "OHWDK",
+      "QJYFM",
+      "LEXIP",
+      "RKZGN"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 1 Stellen im Alphabet weiter: QJYFM."
+    },
+    {
+     "q": "Verschlüssle <b>HALLO</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "OLLAH",
+      "FYJJM",
+      "JCNNQ",
+      "KDOOR"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: JCNNQ."
+    },
+    {
+     "q": "Der Geheimtext <b>XHMZQJ</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "CMREVO",
+      "JQZMHX",
+      "YINARK",
+      "SCHULE"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: SCHULE."
+    },
+    {
+     "q": "Verschlüssle <b>ROBOTER</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "TQDQVGT",
+      "RETOBOR",
+      "PMZMRCP",
+      "URERWHU"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: TQDQVGT."
+    },
+    {
+     "q": "Verschlüssle <b>BYTE</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "YVQB",
+      "FCXI",
+      "ETYB",
+      "EBWH"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: EBWH."
+    },
+    {
+     "q": "Verschlüssle <b>DATEN</b> mit der Caesar-Verschiebung um 4 nach rechts (A → E).",
+     "c": [
+      "HEXIR",
+      "ZWPAJ",
+      "NETAD",
+      "IFYJS"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 4 Stellen im Alphabet weiter: HEXIR."
+    },
+    {
+     "q": "Der Geheimtext <b>IFYJS</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "NKDOX",
+      "JGZKT",
+      "DATEN",
+      "SJYFI"
+     ],
+     "a": 2,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: DATEN."
+    },
+    {
+     "q": "Der Geheimtext <b>RKZGN</b> wurde mit einer Caesar-Verschiebung um 2 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "PIXEL",
+      "NGZKR",
+      "TMBIP",
+      "SLAHO"
+     ],
+     "a": 0,
+     "e": "Zum Entschlüsseln gehst du 2 Stellen zurück: PIXEL."
+    },
+    {
+     "q": "Verschlüssle <b>HALLO</b> mit der Caesar-Verschiebung um 4 nach rechts (A → E).",
+     "c": [
+      "LEPPS",
+      "MFQQT",
+      "OLLAH",
+      "DWHHK"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 4 Stellen im Alphabet weiter: LEPPS."
+    },
+    {
+     "q": "Der Geheimtext <b>HTRUZYJW</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "COMPUTER",
+      "MYWZEDOB",
+      "IUSVAZKX",
+      "WJYZURTH"
+     ],
+     "a": 0,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: COMPUTER."
+    },
+    {
+     "q": "Verschlüssle <b>SCHULE</b> mit der Caesar-Verschiebung um 5 nach rechts (A → F).",
+     "c": [
+      "ELUHCS",
+      "XHMZQJ",
+      "YINARK",
+      "NXCPGZ"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 5 Stellen im Alphabet weiter: XHMZQJ."
+    },
+    {
+     "q": "Der Geheimtext <b>MFQQT</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "NGRRU",
+      "RKVVY",
+      "TQQFM",
+      "HALLO"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: HALLO."
+    },
+    {
+     "q": "Verschlüssle <b>COMPUTER</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "RETUPMOC",
+      "EQORWVGT",
+      "AMKNSRCP",
+      "FRPSXWHU"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: EQORWVGT."
+    },
+    {
+     "q": "Der Geheimtext <b>KPHQTOCVKM</b> wurde mit einer Caesar-Verschiebung um 2 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "MRJSVQEXMO",
+      "LQIRUPDWLN",
+      "INFORMATIK",
+      "MKVCOTQHPK"
+     ],
+     "a": 2,
+     "e": "Zum Entschlüsseln gehst du 2 Stellen zurück: INFORMATIK."
+    },
+    {
+     "q": "Verschlüssle <b>ROBOTER</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "VSFSXIV",
+      "RETOBOR",
+      "OLYLQBO",
+      "URERWHU"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: URERWHU."
+    },
+    {
+     "q": "Der Geheimtext <b>WGLYPI</b> wurde mit einer Caesar-Verschiebung um 4 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "AKPCTM",
+      "SCHULE",
+      "IPYLGW",
+      "XHMZQJ"
+     ],
+     "a": 1,
+     "e": "Zum Entschlüsseln gehst du 4 Stellen zurück: SCHULE."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Kryptologie?",
+     "c": [
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Eine digitale Signatur verschlüsselt die Nachricht."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Eine digitale Signatur verschlüsselt die Nachricht“ ist falsch. Sie beweist Herkunft und Unverändertheit."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 3,
+     "e": "HTTPS nutzt Zertifikate."
+    },
+    {
+     "q": "Was stimmt nicht über Kryptologie?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel“ ist falsch. Es gibt nur einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist richtig?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark."
+     ],
+     "a": 3,
+     "e": "Eine kleine Änderung der Daten ändert den Hashwert stark."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Den privaten Schlüssel gibt man an alle weiter."
+     ],
+     "a": 2,
+     "e": "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Den privaten Schlüssel gibt man an alle weiter."
+     ],
+     "a": 2,
+     "e": "Eine kleine Änderung der Daten ändert den Hashwert stark."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist richtig?",
+     "c": [
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel."
+     ],
+     "a": 1,
+     "e": "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist falsch?",
+     "c": [
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Eine digitale Signatur verschlüsselt die Nachricht“ ist falsch. Sie beweist Herkunft und Unverändertheit."
+    },
+    {
+     "q": "Was stimmt nicht über Kryptologie?",
+     "c": [
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Den privaten Schlüssel gibt man an alle weiter“ ist falsch. Der private Schlüssel bleibt geheim."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist richtig?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel."
+     ],
+     "a": 0,
+     "e": "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist falsch?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Caesar ist heute ein sicheres Verfahren“ ist falsch. Es hat nur 25 Schlüssel."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+     ],
+     "a": 3,
+     "e": "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist falsch?",
+     "c": [
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Den privaten Schlüssel gibt man an alle weiter“ ist falsch. Der private Schlüssel bleibt geheim."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist falsch?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "HTTPS nutzt Zertifikate.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel“ ist falsch. Es gibt nur einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Was stimmt nicht über Kryptologie?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Caesar ist heute ein sicheres Verfahren“ ist falsch. Es hat nur 25 Schlüssel."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen."
+     ],
+     "a": 1,
+     "e": "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist richtig?",
+     "c": [
+      "HTTPS nutzt Zertifikate.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Caesar ist heute ein sicheres Verfahren."
+     ],
+     "a": 0,
+     "e": "HTTPS nutzt Zertifikate."
+    },
+    {
+     "q": "Was stimmt über Kryptologie?",
+     "c": [
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Passwörter werden als Hashwerte gespeichert."
+     ],
+     "a": 3,
+     "e": "Passwörter werden als Hashwerte gespeichert."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist falsch?",
+     "c": [
+      "HTTPS nutzt Zertifikate.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Daten leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Welche Aussage über Kryptologie ist richtig?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel."
+     ],
+     "a": 1,
+     "e": "Passwörter werden als Hashwerte gespeichert."
+    }
+   ]
+  },
+  {
+   "title": "Schlüssel und Signaturen",
+   "items": [
+    {
+     "q": "Was beschreibt der Begriff digitale Signatur?",
+     "c": [
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 1,
+     "e": "Digitale Signatur: zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Ende-zu-Ende-Verschlüsselung – nur Sender und Empfänger können die Nachricht lesen",
+      "Vigenère-Verfahren – alle möglichen Schlüssel ausprobieren",
+      "öffentlicher Schlüssel – darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Vigenère-Verfahren – verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit."
+    },
+    {
+     "q": "Was beschreibt der Begriff privater Schlüssel?",
+     "c": [
+      "alle möglichen Schlüssel ausprobieren",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 3,
+     "e": "Privater Schlüssel: bleibt geheim; damit entschlüsselt der Besitzer."
+    },
+    {
+     "q": "Was beschreibt der Begriff Zertifikat?",
+     "c": [
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "asymmetrische Verschlüsselung – es gibt einen öffentlichen und einen privaten Schlüssel",
+      "Ende-zu-Ende-Verschlüsselung – nur Sender und Empfänger können die Nachricht lesen",
+      "privater Schlüssel – bleibt geheim; damit entschlüsselt der Besitzer",
+      "Zertifikat – es gibt einen öffentlichen und einen privaten Schlüssel"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört."
+    },
+    {
+     "q": "Was beschreibt der Begriff symmetrische Verschlüsselung?",
+     "c": [
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "bleibt geheim; damit entschlüsselt der Besitzer",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Symmetrische Verschlüsselung: Sender und Empfänger benutzen denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Was stimmt über asymmetrische Verschlüsselung?",
+     "c": [
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht."
+     ],
+     "a": 0,
+     "e": "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+    },
+    {
+     "q": "Was beschreibt der Begriff Brute-Force-Angriff?",
+     "c": [
+      "berechnet aus Daten einen kurzen Fingerabdruck",
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 3,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Was beschreibt der Begriff Ende-zu-Ende-Verschlüsselung?",
+     "c": [
+      "bleibt geheim; damit entschlüsselt der Besitzer",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "berechnet aus Daten einen kurzen Fingerabdruck"
+     ],
+     "a": 2,
+     "e": "Ende-zu-Ende-Verschlüsselung: nur Sender und Empfänger können die Nachricht lesen."
+    },
+    {
+     "q": "Welche Aussage über asymmetrische Verschlüsselung ist richtig?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 3,
+     "e": "HTTPS nutzt Zertifikate."
+    },
+    {
+     "q": "Welche Aussage über asymmetrische Verschlüsselung ist falsch?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "HTTPS nutzt Zertifikate.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Passwörter werden als Hashwerte gespeichert."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Eine digitale Signatur verschlüsselt die Nachricht“ ist falsch. Sie beweist Herkunft und Unverändertheit."
+    },
+    {
+     "q": "Was beschreibt der Begriff öffentlicher Schlüssel?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "nur Sender und Empfänger können die Nachricht lesen"
+     ],
+     "a": 1,
+     "e": "Öffentlicher Schlüssel: darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer."
+    },
+    {
+     "q": "Was stimmt nicht über asymmetrische Verschlüsselung?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Daten leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Was stimmt über asymmetrische Verschlüsselung?",
+     "c": [
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+     ],
+     "a": 3,
+     "e": "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+    },
+    {
+     "q": "Was stimmt nicht über asymmetrische Verschlüsselung?",
+     "c": [
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel“ ist falsch. Es gibt nur einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Vigenère-Verfahren – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "privater Schlüssel – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren",
+      "Hashfunktion – bleibt geheim; damit entschlüsselt der Besitzer"
+     ],
+     "a": 2,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Welche Aussage über asymmetrische Verschlüsselung ist richtig?",
+     "c": [
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Den privaten Schlüssel gibt man an alle weiter."
+     ],
+     "a": 2,
+     "e": "Eine kleine Änderung der Daten ändert den Hashwert stark."
+    },
+    {
+     "q": "Was stimmt über asymmetrische Verschlüsselung?",
+     "c": [
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Eine digitale Signatur verschlüsselt die Nachricht."
+     ],
+     "a": 0,
+     "e": "Passwörter werden als Hashwerte gespeichert."
+    },
+    {
+     "q": "Was stimmt über asymmetrische Verschlüsselung?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen."
+     ],
+     "a": 0,
+     "e": "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden."
+    },
+    {
+     "q": "Welche Aussage über asymmetrische Verschlüsselung ist falsch?",
+     "c": [
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Passwörter werden als Hashwerte gespeichert."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Caesar ist heute ein sicheres Verfahren“ ist falsch. Es hat nur 25 Schlüssel."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Verschlüssle <b>TASTE</b> mit der Caesar-Verschiebung um 1 nach rechts (A → B).",
+     "c": [
+      "ETSAT",
+      "VCUVG",
+      "UBTUF",
+      "SZRSD"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 1 Stellen im Alphabet weiter: UBTUF."
+    },
+    {
+     "q": "Was stimmt über sichere Kommunikation?",
+     "c": [
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel."
+     ],
+     "a": 0,
+     "e": "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen."
+    },
+    {
+     "q": "Der Geheimtext <b>RFZX</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "SGAY",
+      "WKEC",
+      "XZFR",
+      "MAUS"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: MAUS."
+    },
+    {
+     "q": "Verschlüssle <b>NETZ</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "QHWC",
+      "KBQW",
+      "RIXD",
+      "ZTEN"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: QHWC."
+    },
+    {
+     "q": "Verschlüssle <b>COMPUTER</b> mit der Caesar-Verschiebung um 5 nach rechts (A → F).",
+     "c": [
+      "RETUPMOC",
+      "HTRUZYJW",
+      "XJHKPOZM",
+      "IUSVAZKX"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 5 Stellen im Alphabet weiter: HTRUZYJW."
+    },
+    {
+     "q": "Verschlüssle <b>BYTE</b> mit der Caesar-Verschiebung um 2 nach rechts (A → C).",
+     "c": [
+      "ZWRC",
+      "ETYB",
+      "DAVG",
+      "EBWH"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 2 Stellen im Alphabet weiter: DAVG."
+    },
+    {
+     "q": "Der Geheimtext <b>DKPCGT</b> wurde mit einer Caesar-Verschiebung um 2 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "FMREIV",
+      "TGCPKD",
+      "ELQDHU",
+      "BINAER"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 2 Stellen zurück: BINAER."
+    },
+    {
+     "q": "Der Geheimtext <b>GDWHQ</b> wurde mit einer Caesar-Verschiebung um 3 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "JGZKT",
+      "QHWDG",
+      "HEXIR",
+      "DATEN"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 3 Stellen zurück: DATEN."
+    },
+    {
+     "q": "Wofür steht digitale Signatur?",
+     "c": [
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "nur Sender und Empfänger können die Nachricht lesen"
+     ],
+     "a": 1,
+     "e": "Digitale Signatur: zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist."
+    },
+    {
+     "q": "Wofür steht Vigenère-Verfahren?",
+     "c": [
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "bleibt geheim; damit entschlüsselt der Besitzer",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit"
+     ],
+     "a": 3,
+     "e": "Vigenère-Verfahren: verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit."
+    },
+    {
+     "q": "Was stimmt nicht über sichere Kommunikation?",
+     "c": [
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Daten leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Welche Aussage über sichere Kommunikation ist falsch?",
+     "c": [
+      "Bei asymmetrischer Verschlüsselung darf der öffentliche Schlüssel jeder kennen.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Ein längerer Schlüssel erschwert Brute-Force-Angriffe."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel“ ist falsch. Es gibt nur einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Was stimmt über sichere Kommunikation?",
+     "c": [
+      "Caesar ist heute ein sicheres Verfahren.",
+      "Passwörter werden als Hashwerte gespeichert.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen.",
+      "Eine digitale Signatur verschlüsselt die Nachricht."
+     ],
+     "a": 1,
+     "e": "Passwörter werden als Hashwerte gespeichert."
+    },
+    {
+     "q": "Wofür steht asymmetrische Verschlüsselung?",
+     "c": [
+      "alle möglichen Schlüssel ausprobieren",
+      "Sender und Empfänger benutzen denselben geheimen Schlüssel",
+      "es gibt einen öffentlichen und einen privaten Schlüssel",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört"
+     ],
+     "a": 2,
+     "e": "Asymmetrische Verschlüsselung: es gibt einen öffentlichen und einen privaten Schlüssel."
+    },
+    {
+     "q": "Was stimmt über sichere Kommunikation?",
+     "c": [
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Bei symmetrischer Verschlüsselung gibt es zwei verschiedene Schlüssel.",
+      "Aus einem Hashwert kann man die Daten leicht zurückrechnen."
+     ],
+     "a": 0,
+     "e": "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden."
+    },
+    {
+     "q": "Wofür steht privater Schlüssel?",
+     "c": [
+      "darf jeder kennen; damit verschlüsselt man Nachrichten an den Besitzer",
+      "bleibt geheim; damit entschlüsselt der Besitzer",
+      "nur Sender und Empfänger können die Nachricht lesen",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Privater Schlüssel: bleibt geheim; damit entschlüsselt der Besitzer."
+    },
+    {
+     "q": "Der Geheimtext <b>FMREIV</b> wurde mit einer Caesar-Verschiebung um 4 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "VIERMF",
+      "GNSFJW",
+      "JQVIMZ",
+      "BINAER"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 4 Stellen zurück: BINAER."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Ende-zu-Ende-Verschlüsselung – nur Sender und Empfänger können die Nachricht lesen",
+      "privater Schlüssel – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "Vigenère-Verfahren – verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit",
+      "asymmetrische Verschlüsselung – es gibt einen öffentlichen und einen privaten Schlüssel"
+     ],
+     "a": 1,
+     "e": "Richtig ist: privater Schlüssel – bleibt geheim; damit entschlüsselt der Besitzer."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Ende-zu-Ende-Verschlüsselung – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "digitale Signatur – zeigt, dass eine Nachricht wirklich vom Absender stammt und unverändert ist",
+      "Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Webseite gehört",
+      "Vigenère-Verfahren – verschiebt Buchstaben mit einem Schlüsselwort unterschiedlich weit"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Ende-zu-Ende-Verschlüsselung – nur Sender und Empfänger können die Nachricht lesen."
+    },
+    {
+     "q": "Welche Aussage über sichere Kommunikation ist falsch?",
+     "c": [
+      "Den privaten Schlüssel gibt man an alle weiter.",
+      "Eine kleine Änderung der Daten ändert den Hashwert stark.",
+      "Bei symmetrischer Verschlüsselung muss der Schlüssel sicher übergeben werden.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Den privaten Schlüssel gibt man an alle weiter“ ist falsch. Der private Schlüssel bleibt geheim."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-10"
+}
