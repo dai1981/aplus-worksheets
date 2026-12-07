@@ -919,6 +919,10 @@ SG / Maths / Secondary 4（O-Level の学年）
 1. sets-and-venn-diagrams ✓ 2. matrices ✓ 3. vectors ✓ 4. vector-geometry ✓ 5. problems-in-three-dimensions ✓
 6. cumulative-frequency-and-box-plots ✓ 7. standard-deviation ✓ 8. probability-of-combined-events ✓
 
+SG / Maths / JC 1–2（Singapore-Cambridge GCE A-Level H2 Mathematics 9758）— grade `jc-1`・`jc-2`（name「JC 1」、sort 11・12、unit.php で 17〜19 歳と Junior college）。`python3 tools/sg_jc.py [1|2|slug …]`（seed は 97000 + 100 × JC + sort、名前の置き換えで選択肢が重なったら +1000 でやり直す）。UK A level の単元を uk_alevel.unit で作り、xport.Country で SG の名前・$・数の書き方に。standard_code「H2 Mathematics (9758): 5.3 Integration techniques」、domain は Pure Mathematics／Probability and Statistics。complex numbers・Maclaurin series はまだない
+JC 1: functions-and-modulus graphs-and-transformations equations-and-inequalities sequences-and-series binomial-expansion trigonometric-functions-and-formulae vectors-in-3d differentiation differentiation-techniques probability conditional-probability ✓
+JC 2: integration integration-techniques partial-fractions parametric-and-differential-equations binomial-distribution-and-hypothesis-testing normal-distribution statistical-sampling-and-data hypothesis-testing-normal-and-correlation ✓
+
 US / Math / Grade 7（Common Core）— 1,000 以上はカンマ付き。負の数は「−」（U+2212）。共通部品は `tools/ws_common.py`
 1. adding-and-subtracting-integers ✓
 2. multiplying-and-dividing-integers ✓

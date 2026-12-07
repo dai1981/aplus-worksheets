@@ -358,6 +358,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Singapore: Primary 4 = age 9-10
 } elseif (preg_match('/^secondary-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'sg') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 11) . '-' . ((int)$gm[1] + 12);   // Singapore: Secondary 1 = age 12-13
+} elseif (preg_match('/^jc-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'sg') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 16) . '-' . ((int)$gm[1] + 17);   // Singapore: JC 1 = age 17-18
+    $lr['educationalLevel'] = array($grade['name'], 'Junior college (pre-university)');
 }
 if ($u['standard_code']) {
     $al = array('@type' => 'AlignmentObject', 'alignmentType' => 'teaches',
