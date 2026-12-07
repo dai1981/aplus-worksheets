@@ -1,38 +1,77 @@
 <?php
-/* /worksheets/sitemap.xml : every page, built from the database */
+/* /worksheets/sitemap.xml : sitemap index -> sitemap-pages.xml (home, ranking) and one sitemap per country (sitemap-us.xml …)
+   One file per country lets Search Console show how many pages of each country are indexed.
+   Every page has a lastmod: the newest unit under it. Japan (noindex) is left out.
+   The root /sitemap.php (site/top/sitemap.php) copies the entries of this index into its own index. */
 header('Content-Type: application/xml; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
-
-$urls = array(array('', null));
-foreach (qa('SELECT code FROM ws_country ORDER BY sort') as $c) $urls[] = array($c['code'] . '/', null);
-foreach (qa('SELECT country, slug FROM ws_subject ORDER BY sort') as $s) $urls[] = array($s['country'] . '/' . $s['slug'] . '/', null);
-foreach (qa('SELECT g.country, g.subject, g.slug, (SELECT MAX(u.updated) FROM ws_unit u WHERE u.country=g.country AND u.subject=g.subject AND u.grade=g.slug) AS up FROM ws_grade g ORDER BY g.sort') as $g) {
-    if ($g['up'] === null) continue;            // no units yet
-    $urls[] = array($g['country'] . '/' . $g['subject'] . '/' . $g['slug'] . '/', $g['up']);
-}
 require_once __DIR__ . '/../inc/topics.php';
-foreach (qa('SELECT country, slug FROM ws_subject ORDER BY sort') as $s) {
-    $tp = topics_for($s['country'], $s['slug']);
-    if (!$tp) continue;
-    $urls[] = array($s['country'] . '/' . $s['slug'] . '/topics/', null);
-    foreach ($tp as $k => $list) {
-        $up = null;
-        foreach ($list as $x) { if ($up === null || $x['updated'] > $up) $up = $x['updated']; }
-        $urls[] = array($s['country'] . '/' . $s['slug'] . '/topics/' . $k . '/', $up);
+require_once __DIR__ . '/../inc/rank_text.php';
+
+// newest unit per country / subject / grade
+$UP = array();
+foreach (qa('SELECT country, subject, grade, MAX(updated) AS up FROM ws_unit GROUP BY country, subject, grade') as $r) {
+    foreach (array($r['country'], $r['country'] . '/' . $r['subject'], $r['country'] . '/' . $r['subject'] . '/' . $r['grade']) as $k)
+        if (!isset($UP[$k]) || $r['up'] > $UP[$k]) $UP[$k] = $r['up'];
+}
+$ALL = $UP ? max($UP) : null;
+$countries = array();
+foreach (qa('SELECT code FROM ws_country ORDER BY sort') as $c)
+    if (isset($UP[$c['code']]) && !is_noindex_path($c['code'] . '/')) $countries[] = $c['code'];
+
+function sm_urlset($urls) {
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+    foreach ($urls as $x) {
+        echo '<url><loc>' . h(abs_url($x[0])) . '</loc>' . (!empty($x[1]) ? '<lastmod>' . h($x[1]) . '</lastmod>' : '');
+        if (!empty($x[3])) foreach ($x[3] as $hl => $ap) echo '<xhtml:link rel="alternate" hreflang="' . h($hl) . '" href="' . h(abs_url($ap)) . '"/>';
+        if (!empty($x[2])) echo '<image:image><image:loc>' . h(abs_url($x[2])) . '</image:loc></image:image>';
+        echo "</url>\n";
+    }
+    echo "</urlset>\n";
+}
+
+if ($SM === '') {                                   // index
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    echo '<sitemap><loc>' . h(abs_url('sitemap-pages.xml')) . '</loc>' . ($ALL ? '<lastmod>' . h($ALL) . '</lastmod>' : '') . "</sitemap>\n";
+    foreach ($countries as $c) echo '<sitemap><loc>' . h(abs_url('sitemap-' . $c . '.xml')) . '</loc><lastmod>' . h($UP[$c]) . "</lastmod></sitemap>\n";
+    echo "</sitemapindex>\n";
+    return;
+}
+
+if ($SM === 'pages') {                              // home and the ranking in every language (linked to each other by hreflang)
+    $urls = array(array('', $ALL));
+    $alt = rank_alternates();
+    foreach ($alt as $hl => $ap) if ($hl !== 'x-default') $urls[] = array($ap, null, null, $alt);
+    sm_urlset($urls);
+    return;
+}
+
+if (!in_array($SM, $countries, true)) { http_response_code(404); echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'; return; }
+
+$cc = $SM;
+$urls = array(array($cc . '/', $UP[$cc]));
+foreach (qa('SELECT slug FROM ws_subject WHERE country=? ORDER BY sort', array($cc)) as $s) {
+    $k = $cc . '/' . $s['slug'];
+    if (!isset($UP[$k])) continue;
+    $urls[] = array($k . '/', $UP[$k]);
+    $tp = topics_for($cc, $s['slug']);
+    if ($tp) {
+        $urls[] = array($k . '/topics/', $UP[$k]);
+        foreach ($tp as $t => $list) {
+            $up = null;
+            foreach ($list as $x) if ($up === null || $x['updated'] > $up) $up = $x['updated'];
+            $urls[] = array($k . '/topics/' . $t . '/', $up);
+        }
     }
 }
-foreach (qa('SELECT country, subject, grade, slug, updated FROM ws_unit ORDER BY country, subject, grade, sort') as $u) {
-    $p = $u['country'] . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
+foreach (qa('SELECT subject, slug FROM ws_grade WHERE country=? ORDER BY subject, sort', array($cc)) as $g) {
+    $k = $cc . '/' . $g['subject'] . '/' . $g['slug'];
+    if (isset($UP[$k])) $urls[] = array($k . '/', $UP[$k]);
+}
+foreach (qa('SELECT subject, grade, slug, updated FROM ws_unit WHERE country=? ORDER BY subject, grade, sort', array($cc)) as $u) {
+    $p = $cc . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
     $urls[] = array($p, $u['updated'], preview_path($p));
-    // print pages are not listed: they are reached from each lesson page, and listing them would
-    // double the number of pages Google has to read before it reaches the lessons
+    // print pages are not listed: they are reached from each lesson page
 }
-
-$urls = array_values(array_filter($urls, function ($x) { return !is_noindex_path($x[0]); }));   // Japan: not in search
-echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
-foreach ($urls as $x) {
-    echo '<url><loc>' . h(abs_url($x[0])) . '</loc>' . ($x[1] ? '<lastmod>' . h($x[1]) . '</lastmod>' : '')
-       . (!empty($x[2]) ? '<image:image><image:loc>' . h(abs_url($x[2])) . '</image:loc></image:image>' : '') . "</url>\n";
-}
-echo "</urlset>\n";
+sm_urlset($urls);

@@ -159,3 +159,10 @@ function rank_text($lang) {
     );
     return isset($X[$lang]) ? $X[$lang] : $X['en'];
 }
+/* every language version of this page (hreflang links here and in sitemap-pages.xml) */
+function rank_alternates() {
+    $a = array('x-default' => 'ranking/');
+    foreach (array('en', 'de', 'fr', 'it', 'es', 'es-MX', 'es-AR', 'pt-BR', 'ko', 'zh-CN', 'zh-TW', 'id', 'tr', 'sv', 'pl', 'nl', 'vi') as $l)
+        $a[$l] = 'ranking/' . ($l === 'en' ? '' : '?lang=' . $l);
+    return $a;
+}

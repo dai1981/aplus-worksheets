@@ -55,12 +55,14 @@ $lang = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
 if ($lang === 'es-MX' || $lang === 'es-AR') $tx = $RK['es'];
 elseif (isset($RK[$lang])) $tx = $RK[$lang];
 else { $lang = 'en'; $tx = $RK['en']; }
+require_once __DIR__ . '/../inc/rank_text.php';
 T(array(($lang === 'es-MX' || $lang === 'es-AR') ? 'es' : $lang));                 // header and footer words
 page_head(array(
     'lang' => $lang,
     'title' => $tx[0] . ' | ' . SITE_NAME,
     'desc' => $tx[1],
     'canonical' => 'ranking/' . ($lang === 'en' ? '' : '?lang=' . $lang),
+    'alternates' => rank_alternates(),
 ));
 site_header(array());
 // subjects for the ranking: math (every math slug) and science, with the grade names for the grade menu

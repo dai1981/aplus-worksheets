@@ -109,7 +109,7 @@ jobs:
           rm -f /tmp/jd.lftp
 
       # トップ・About・会社紹介（site/top/ → /aplus/ の 同じ場所）。変わったファイルだけを put（上書きのみ・削除なし）。
-      # /aplus/ には ほかの フォルダ・ファイルが あるので mirror は使わない。送るのは .html だけ。
+      # /aplus/ には ほかの フォルダ・ファイルが あるので mirror は使わない。送るのは .html と sitemap.php だけ。
       - name: トップページなどを FTP アップロード（変わったものだけ・削除なし）
         env:
           FTP_SERVER:   ${{ secrets.FTP_SERVER }}
@@ -123,7 +123,7 @@ jobs:
           else
             git diff --name-only --diff-filter=AM HEAD~1 HEAD -- site/top > /tmp/top_files.txt
           fi
-          grep -E '^site/top/([a-z0-9-]+/)*[a-z0-9_-]+\.html$' /tmp/top_files.txt > /tmp/top_ok.txt || true
+          grep -E '^site/top/(([a-z0-9-]+/)*[a-z0-9_-]+\.html|sitemap\.php)$' /tmp/top_files.txt > /tmp/top_ok.txt || true
           if [ ! -s /tmp/top_ok.txt ]; then echo "no top files changed"; exit 0; fi
           python3 - <<'PY' > /tmp/top.lftp
           import json, os

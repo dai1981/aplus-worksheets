@@ -10,7 +10,7 @@
    /worksheets/us/math/topics/fractions/      -> every skill on one topic (inc/topics.php)
    /worksheets/us/math/grade-3/area/preview.png -> preview picture (also grade and topic pages)
    /worksheets/us/math/grade-3/area/pin.png     -> tall picture for Pinterest (also grade and topic pages)
-   /worksheets/sitemap.xml                    -> sitemap
+   /worksheets/sitemap.xml                    -> sitemap index (sitemap-pages.xml + sitemap-{country}.xml)
    /worksheets/join/                          -> Quiz together: enter a room code
    /worksheets/ranking/                       -> Quiz together: class accuracy by country and state
    /worksheets/class/                         -> Quiz together: class results for teachers (noindex)
@@ -20,7 +20,8 @@ require __DIR__ . '/inc/core.php';
 $p = isset($_GET['p']) ? (string)$_GET['p'] : '';
 $p = trim($p, '/');
 
-if ($p === 'sitemap.xml') {
+if (preg_match('#^sitemap(?:-([a-z][a-z-]{0,9}))?\.xml$#', $p, $SM)) {   // sitemap.xml (index), sitemap-us.xml, sitemap-pages.xml
+    $SM = isset($SM[1]) ? $SM[1] : '';
     ob_start();
     register_shutdown_function('etag_finish');
     try { require __DIR__ . '/views/sitemap.php'; }

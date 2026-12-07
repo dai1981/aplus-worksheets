@@ -1580,7 +1580,7 @@ function is_noindex_path($p) {
     return in_array($c, NOINDEX_COUNTRIES, true);
 }
 function page_head($o) {
-    // $o: lang, title, desc, canonical(path), og_type, hreflang, body_class, noindex, image(path)
+    // $o: lang, title, desc, canonical(path), og_type, hreflang, alternates(hreflang => path), body_class, noindex, image(path)
     $lang = isset($o['lang']) ? $o['lang'] : 'en';
     if (is_noindex_path($o['canonical'])) { $o['noindex'] = true; $o['hreflang'] = ''; }
     $can = abs_url($o['canonical']);
@@ -1594,6 +1594,9 @@ function page_head($o) {
     echo '<link rel="canonical" href="' . h($can) . "\">\n";
     if (!empty($o['hreflang'])) {
         echo '<link rel="alternate" hreflang="' . h($o['hreflang']) . '" href="' . h($can) . "\">\n";
+    }
+    if (empty($o['noindex']) && !empty($o['alternates'])) {   // language versions of one page: array(hreflang => path)
+        foreach ($o['alternates'] as $hl => $ap) echo '<link rel="alternate" hreflang="' . h($hl) . '" href="' . h(abs_url($ap)) . "\">\n";
     }
     echo '<meta property="og:type" content="' . h(isset($o['og_type']) ? $o['og_type'] : 'website') . "\">\n";
     echo '<meta property="og:site_name" content="' . h(SITE_NAME) . "\">\n";

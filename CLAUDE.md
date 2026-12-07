@@ -3139,8 +3139,15 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 新しい言語は LANGS・NEW・HREFLANG・SEL・LOCALE・CC・T・A と build_pp.py の P・ORDER に足す（top_data.py の末尾の sv を参照）
 - 2026-11-30 に nl・pl・th（トップ・About・プライバシーポリシー）と、算数の vn・nl・be-vl・be-fr・pl・ar・th を足した（top_data.py の末尾。31 の教育課程・28 の国）。vi・fr・es のページにもその国（vn、be-fr、ar）が出る。th は日本語辞書の検索あり（DICT_J）。ポーランド語の単元数は cards.tl で 1 temat・2–4 tematy・5+ tematów。us・uk・au・ca・sg は patch_en.py で言語メニューだけ更新
 
+## サイトマップ（Search Console には https://www.apu2.com/sitemap.php だけを登録）
+
+- `site/top/sitemap.php` → /aplus/sitemap.php（push で put）。ルート直下の .html・各フォルダを集め、6 時間ごとに裏で作り直す（cache/sitemap/）。?refresh= のキーはサーバーの sitemap-key.php にだけ置く（リポジトリは公開なので書かない）
+- /worksheets/ はたどらない。`/worksheets/sitemap.xml`（views/sitemap.php）はインデックスで、sitemap-pages.xml（ホーム・ランキング 17 言語を hreflang でつなぐ）と国ごとの sitemap-{国}.xml（国・教科・トピック・学年・単元、画像つき、lastmod は中の単元の最新日）。ルートの sitemap.php が子サイトマップを展開して自分のインデックスに入れる
+- 日本語辞書は /japanese/sitemap-{言語}.xml。jp（noindex）は載せない
+- 言語版がある PHP のページは page_head の alternates（hreflang => パス）で hreflang を出す
+
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）
 - DB は ws_ で始まる4テーブルと jd_word 以外を変更しない（`api/sync.php` は ws_ の4つ、`api/jd_sync.php` は jd_word だけを書く）
-- `/aplus/` の他のフォルダ、`/aplus/sitemap.php`（このリポジトリの外）
+- `/aplus/` の他のフォルダ（sitemap.php は site/top/ で管理する）
