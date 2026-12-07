@@ -2997,6 +2997,13 @@ SG / Computing（SEAB GCE O-Level Computing, Syllabus 7155：Module 1 Data and I
 standard_code は「O-Level Computing (7155): 1.1 Data Management」、domain は Module 名、standard_url は SEAB の 7155 シラバス PDF。トピックは topic_defs_computing（computer-architecture・error-detection を正規表現に足した）
 SG / Computing は Secondary 3（11）・Secondary 4（9）の 20 単元まで完了
 
+TH / วิทยาการคำนวณ（หลักสูตรแกนกลางฯ 2551 ฉบับปรับปรุง 2560、สาระที่ 4 เทคโนโลยี มาตรฐาน ว 4.2。単元は สสวท. の教科書の内容）— country `th`、subject `computing`（name「วิทยาการคำนวณ」、sort 4）、grade `prathom-4`〜`prathom-6`・`matthayom-1`〜`matthayom-4`。問題はすべて自前のタイ語、コードはブロック（ป.、`[ทำซ้ำ 3 ครั้ง]` の形）と Python（ม.）。
+生成：`python3 tools/th_inf.py matthayom-2 [slug|番号]`（seed は 360000 + 1000 × n + 番号、ป.N は n = N、ม.N は 6 + N）。単元は `tools/th_i4.py`（ป.4–6）・`th_i7.py`（ม.1–4）の UNITS(grade)、表と正誤の文は同じファイル、問題関数は `tools/th_inf_gen.py`（robot・block_loop・block_if・block_debug・seq_order・flow（文で書いたผังงาน）、bases・texto・imagen・unidades・rle、booleano・gate、asigna・tipos・bucle・seleccion・grade_if（4/3/2/1/0）・lista・registro・funcion・texto_py・depura、insertion・selection・bubble・search、ip・speed・packet、sheet・stats・chart、caesar・password、sensor・accuracy・knn・simulate）。
+th_inf.std_sets(K, 表1, 表2, 3つ目, tf1, tf2, mix, セット名) で 5 セット（3つ目はリストでもよい）。K は th_sci.K。同じ G の表を 2 回使うときは pos・neg の文を変える（同じ文は重複扱い）。意味の重なる行は P の行に tag を付けて誤答を絞る（BUG 表）。
+standard_code は「มาตรฐาน ว 4.2 วิทยาการคำนวณ · ม.2 · การเขียนโปรแกรม」（domain は A แนวคิดเชิงคำนวณและอัลกอริทึม／P การเขียนโปรแกรม／D ข้อมูลและสารสนเทศ／I อินเทอร์เน็ตและการค้นหาข้อมูล／C ระบบคอมพิวเตอร์และเครือข่าย／S การใช้เทคโนโลยีสารสนเทศอย่างปลอดภัยและรับผิดชอบ）、standard_url は th_common.STD_URL。法律は พ.ร.บ.คอมพิวเตอร์・PDPA。th_common.commas は使わない（2 進数に付くため、数は th_inf_gen.mil）。
+トピックは topics.php の `topic_defs_computing_th()`（キーは tw と同じ programming-and-algorithms・data-and-ai・systems-and-networks・spreadsheets-and-databases・security-and-society なので MQ_TOPIC_FIELD はそのまま）
+TH / วิทยาการคำนวณ は ป.4〜ม.4（36 単元）まで完了。ม.5–6 は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

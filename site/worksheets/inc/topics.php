@@ -1507,6 +1507,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();
     if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
+    if ($subject === 'computing' && $country === 'th') return topic_defs_computing_th();
     if ($subject === 'computing' || $subject === 'computer-science' || $subject === 'digital-technologies') return topic_defs_computing();
     if ($subject === 'informatik' && $country === 'ch') { $d = topic_defs_informatik_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'informatik') return topic_defs_informatik_de();
@@ -1895,6 +1896,21 @@ function topic_defs_informatics_tw() {
             'blurb' => '試算表的公式與函數、平均數、中位數和眾數、資料表與主鍵，以及 SQL 查詢。'),
         'security-and-society' => array('name' => '資訊安全與社會', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers)$/', 'out' => '/^$/',
             'blurb' => '網路禮儀與數位足跡、個資法與帳號安全、假訊息與深度偽造、惡意程式、密碼學、著作權與授權，以及資訊職涯。'),
+    );
+}
+
+function topic_defs_computing_th() {
+    return array(
+        'programming-and-algorithms' => array('name' => 'อัลกอริทึมและการเขียนโปรแกรม', 'in' => '/^(step-by-step-problem-solving|block-programming-sequence-and-loops|logical-reasoning|block-programming-with-conditions|computational-thinking|programming-with-variables|abstraction-and-problem-solving|algorithms-and-flowcharts|python-variables-and-data-types|python-conditions|python-loops-and-lists|searching-and-sorting|functions-and-program-development|debugging-and-testing|modeling-and-simulation)$/', 'out' => '/^$/',
+            'blurb' => 'แนวคิดเชิงคำนวณ อัลกอริทึมและผังงาน โปรแกรมบล็อกที่มีการทำซ้ำและเงื่อนไข Python ตัวแปร เงื่อนไข การวนซ้ำ ลิสต์และฟังก์ชัน การค้นหาและการเรียงลำดับ การดีบัก และการจำลอง'),
+        'data-and-ai' => array('name' => 'การแทนข้อมูลและปัญญาประดิษฐ์', 'in' => '/^(binary-and-data-representation|artificial-intelligence-and-machine-learning|data-science-and-big-data)$/', 'out' => '/^$/',
+            'blurb' => 'บิตและไบต์ เลขฐานสองและฐานสิบหก ตัวอักษรและภาพดิจิทัล การบีบอัด วิทยาการข้อมูล และการเรียนรู้ของเครื่อง'),
+        'systems-and-networks' => array('name' => 'ระบบคอมพิวเตอร์ เครือข่าย และอินเทอร์เน็ต', 'in' => '/^(searching-the-internet|internet-and-effective-search|computer-systems-and-networks|internet-of-things-and-sensors|networks-and-ip-addresses)$/', 'out' => '/^$/',
+            'blurb' => 'การค้นหาข้อมูลบนอินเทอร์เน็ต ฮาร์ดแวร์และซอฟต์แวร์ แพ็กเก็ตและเกตตรรกะ IoT และเซนเซอร์ ที่อยู่ไอพี DNS และโพรโทคอล'),
+        'spreadsheets-and-databases' => array('name' => 'ข้อมูล สถิติ และตารางทำงาน', 'in' => '/^(collecting-and-presenting-data|processing-data-with-software|spreadsheets-and-data|data-processing-and-statistics|data-analysis-with-spreadsheets)$/', 'out' => '/^$/',
+            'blurb' => 'การรวบรวมและนำเสนอข้อมูล แผนภูมิ สูตรและฟังก์ชันในตารางทำงาน ค่าเฉลี่ย มัธยฐาน ฐานนิยม และพิสัย'),
+        'security-and-society' => array('name' => 'ความปลอดภัยและสังคมดิจิทัล', 'in' => '/^(using-technology-safely|evaluating-information-online|copyright-and-digital-footprint|online-safety-and-passwords|copyright-and-computer-law|evaluating-information-and-media-literacy|cybersecurity-and-encryption|digital-technology-and-society)$/', 'out' => '/^$/',
+            'blurb' => 'รหัสผ่านและข้อมูลส่วนตัว ข่าวปลอม ลิขสิทธิ์และรอยเท้าดิจิทัล พ.ร.บ.คอมพิวเตอร์และ PDPA ความปลอดภัยไซเบอร์ การเข้ารหัสลับ และเทคโนโลยีกับสังคม'),
     );
 }
 
