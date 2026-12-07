@@ -1,0 +1,1157 @@
+{
+ "slug": "programmazione-a-oggetti",
+ "title": "Programmazione orientata agli oggetti",
+ "seo_title": "Programmazione a oggetti – Informatica quarta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Programmazione a oggetti",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Progettare classi con attributi e metodi, creare oggetti e usare ereditarietà e polimorfismo in Python. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Programmazione a oggetti in informatica (quarta liceo, liceo scientifico scienze applicate): classi e oggetti, attributi e metodi, costruttore e self, incapsulamento, ereditarietà, overriding e polimorfismo. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Classe = modello, oggetto = istanza",
+ "key_sub": "Una classe descrive attributi e metodi; ogni oggetto creato ha i propri valori.",
+ "body_html": "<h2>Come si ragiona</h2><p>Una <b>classe</b> descrive un tipo di oggetto: <b>attributi</b> (i dati) e <b>metodi</b> (le funzioni). Il costruttore <b>__init__</b> imposta gli attributi.</p><p>Ogni <b>oggetto</b> è un’istanza con i propri valori; dentro i metodi si usa <b>self</b> per riferirsi all’oggetto.</p><p>Con l’<b>ereditarietà</b> una sottoclasse riceve tutto dalla classe madre e può <b>ridefinire</b> i metodi (overriding): è il <b>polimorfismo</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>c = Conto(100); c.versa(50). Quanto vale c.saldo?</p><p class='sn-ex-s'>Il costruttore imposta saldo = 100.</p><p class='sn-ex-s'>versa aggiunge 50.</p><p class='sn-ex-a'>Risposta: 150</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Dimenticare self nei metodi.</td><td>Senza self il metodo non può usare gli attributi dell’oggetto.</td></tr><tr><td>Confondere classe e oggetto.</td><td>Dalla classe si creano tanti oggetti diversi.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Che cos’è l’incapsulamento?",
+   "a": "Nascondere i dettagli interni e far usare l’oggetto solo attraverso i suoi metodi."
+  },
+  {
+   "q": "A che cosa serve l’ereditarietà?",
+   "a": "A riusare il codice: le parti comuni stanno nella classe madre."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Seguire gli oggetti",
+   "items": [
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(77, 7)<br>q = Punto(7, 77)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "89",
+      "82",
+      "84",
+      "12"
+     ],
+     "a": 0,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(20)<br>c.versa(28)<br>c.versa(28)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "48",
+      "56",
+      "20",
+      "76"
+     ],
+     "a": 3,
+     "e": "Il costruttore imposta il saldo a 20; ogni versa aggiunge 28."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(72, 18)<br>q = Punto(18, 72)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "77",
+      "23",
+      "95",
+      "90"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(71)<br>c.versa(18)<br>c.versa(18)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "71",
+      "89",
+      "107",
+      "36"
+     ],
+     "a": 2,
+     "e": "Il costruttore imposta il saldo a 71; ogni versa aggiunge 18."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(34)<br>c.versa(8)<br>c.versa(8)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "50",
+      "34",
+      "42",
+      "16"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 34; ogni versa aggiunge 8."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(33)<br>c.versa(10)<br>c.versa(10)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "33",
+      "43",
+      "20",
+      "53"
+     ],
+     "a": 3,
+     "e": "Il costruttore imposta il saldo a 33; ogni versa aggiunge 10."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(45)<br>c.versa(13)<br>c.versa(13)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "26",
+      "71",
+      "58",
+      "45"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 45; ogni versa aggiunge 13."
+    },
+    {
+     "q": "<span class='code'>class Animale:<br>  def zampe(self):<br>    return 4<br>class Uccello(Animale):<br>  def zampe(self):<br>    return 2<br>a = Animale()<br>u = Uccello()<br>print(a.zampe() * 5 + u.zampe())</span>Che cosa stampa questo programma?",
+     "c": [
+      "12",
+      "6",
+      "22",
+      "24"
+     ],
+     "a": 2,
+     "e": "Uccello eredita da Animale ma ridefinisce il metodo zampe (overriding)."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(83, 8)<br>q = Punto(8, 83)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "13",
+      "91",
+      "96",
+      "88"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(89)<br>c.versa(30)<br>c.versa(30)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "60",
+      "119",
+      "89",
+      "149"
+     ],
+     "a": 3,
+     "e": "Il costruttore imposta il saldo a 89; ogni versa aggiunge 30."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(16)<br>c.versa(14)<br>c.versa(14)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "44",
+      "30",
+      "28",
+      "16"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 16; ogni versa aggiunge 14."
+    },
+    {
+     "q": "<span class='code'>class Animale:<br>  def zampe(self):<br>    return 4<br>class Uccello(Animale):<br>  def zampe(self):<br>    return 2<br>a = Animale()<br>u = Uccello()<br>print(a.zampe() * 4 + u.zampe())</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "18",
+      "20",
+      "10"
+     ],
+     "a": 1,
+     "e": "Uccello eredita da Animale ma ridefinisce il metodo zampe (overriding)."
+    },
+    {
+     "q": "<span class='code'>class Animale:<br>  def zampe(self):<br>    return 4<br>class Uccello(Animale):<br>  def zampe(self):<br>    return 2<br>a = Animale()<br>u = Uccello()<br>print(a.zampe() * 2 + u.zampe())</span>Che cosa stampa questo programma?",
+     "c": [
+      "12",
+      "10",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "Uccello eredita da Animale ma ridefinisce il metodo zampe (overriding)."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(28, 22)<br>q = Punto(22, 28)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "27",
+      "33",
+      "50",
+      "55"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(29, 12)<br>q = Punto(12, 29)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "17",
+      "41",
+      "46",
+      "34"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(66, 3)<br>q = Punto(3, 66)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "69",
+      "74",
+      "71",
+      "8"
+     ],
+     "a": 1,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Animale:<br>  def zampe(self):<br>    return 4<br>class Uccello(Animale):<br>  def zampe(self):<br>    return 2<br>a = Animale()<br>u = Uccello()<br>print(a.zampe() * 3 + u.zampe())</span>Che cosa stampa questo programma?",
+     "c": [
+      "14",
+      "16",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "Uccello eredita da Animale ma ridefinisce il metodo zampe (overriding)."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(80)<br>c.versa(8)<br>c.versa(8)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "96",
+      "88",
+      "16",
+      "80"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 80; ogni versa aggiunge 8."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(51, 11)<br>q = Punto(11, 51)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "62",
+      "16",
+      "56",
+      "67"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(12)<br>c.versa(19)<br>c.versa(19)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "31",
+      "50",
+      "12",
+      "38"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 12; ogni versa aggiunge 19."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Che cosa indica «self»?",
+     "c": [
+      "lo stesso metodo che si comporta in modo diverso in classi diverse",
+      "il riferimento all’oggetto su cui si chiama il metodo",
+      "un’istanza concreta di una classe",
+      "il modello che descrive attributi e metodi di un tipo di oggetto"
+     ],
+     "a": 1,
+     "e": "Self: il riferimento all’oggetto su cui si chiama il metodo."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "oggetto – un’istanza concreta di una classe",
+      "ereditarietà – una variabile che appartiene a un oggetto",
+      "overriding – ridefinire in una sottoclasse un metodo della classe madre",
+      "costruttore – il metodo __init__ che inizializza l’oggetto"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: ereditarietà – una classe figlia che riceve attributi e metodi da una classe madre."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: il metodo __init__ che inizializza l’oggetto?",
+     "c": [
+      "costruttore",
+      "metodo",
+      "ereditarietà",
+      "classe"
+     ],
+     "a": 0,
+     "e": "Costruttore: il metodo __init__ che inizializza l’oggetto."
+    },
+    {
+     "q": "Che cosa indica «costruttore»?",
+     "c": [
+      "ridefinire in una sottoclasse un metodo della classe madre",
+      "lo stesso metodo che si comporta in modo diverso in classi diverse",
+      "nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "il metodo __init__ che inizializza l’oggetto"
+     ],
+     "a": 3,
+     "e": "Costruttore: il metodo __init__ che inizializza l’oggetto."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una variabile che appartiene a un oggetto?",
+     "c": [
+      "metodo",
+      "self",
+      "overriding",
+      "attributo"
+     ],
+     "a": 3,
+     "e": "Attributo: una variabile che appartiene a un oggetto."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: ridefinire in una sottoclasse un metodo della classe madre?",
+     "c": [
+      "metodo",
+      "oggetto",
+      "overriding",
+      "attributo"
+     ],
+     "a": 2,
+     "e": "Overriding: ridefinire in una sottoclasse un metodo della classe madre."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "classe – ridefinire in una sottoclasse un metodo della classe madre",
+      "ereditarietà – il metodo __init__ che inizializza l’oggetto",
+      "incapsulamento – nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "overriding – nascondere i dettagli interni e offrire metodi per usare l’oggetto"
+     ],
+     "a": 2,
+     "e": "Incapsulamento: nascondere i dettagli interni e offrire metodi per usare l’oggetto."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una funzione definita dentro una classe?",
+     "c": [
+      "incapsulamento",
+      "metodo",
+      "oggetto",
+      "overriding"
+     ],
+     "a": 1,
+     "e": "Metodo: una funzione definita dentro una classe."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "self – ridefinire in una sottoclasse un metodo della classe madre",
+      "incapsulamento – nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "attributo – una variabile che appartiene a un oggetto",
+      "oggetto – un’istanza concreta di una classe"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: self – il riferimento all’oggetto su cui si chiama il metodo."
+    },
+    {
+     "q": "Che cosa indica «attributo»?",
+     "c": [
+      "il metodo __init__ che inizializza l’oggetto",
+      "un’istanza concreta di una classe",
+      "ridefinire in una sottoclasse un metodo della classe madre",
+      "una variabile che appartiene a un oggetto"
+     ],
+     "a": 3,
+     "e": "Attributo: una variabile che appartiene a un oggetto."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "incapsulamento – nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "self – il riferimento all’oggetto su cui si chiama il metodo",
+      "ereditarietà – una classe figlia che riceve attributi e metodi da una classe madre",
+      "costruttore – una funzione definita dentro una classe"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: costruttore – il metodo __init__ che inizializza l’oggetto."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "overriding – ridefinire in una sottoclasse un metodo della classe madre",
+      "self – il modello che descrive attributi e metodi di un tipo di oggetto",
+      "oggetto – nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "incapsulamento – una classe figlia che riceve attributi e metodi da una classe madre"
+     ],
+     "a": 0,
+     "e": "Overriding: ridefinire in una sottoclasse un metodo della classe madre."
+    },
+    {
+     "q": "Che cosa indica «polimorfismo»?",
+     "c": [
+      "il riferimento all’oggetto su cui si chiama il metodo",
+      "una variabile che appartiene a un oggetto",
+      "lo stesso metodo che si comporta in modo diverso in classi diverse",
+      "il modello che descrive attributi e metodi di un tipo di oggetto"
+     ],
+     "a": 2,
+     "e": "Polimorfismo: lo stesso metodo che si comporta in modo diverso in classi diverse."
+    },
+    {
+     "q": "Che cosa indica «metodo»?",
+     "c": [
+      "una funzione definita dentro una classe",
+      "il modello che descrive attributi e metodi di un tipo di oggetto",
+      "lo stesso metodo che si comporta in modo diverso in classi diverse",
+      "nascondere i dettagli interni e offrire metodi per usare l’oggetto"
+     ],
+     "a": 0,
+     "e": "Metodo: una funzione definita dentro una classe."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "self – il modello che descrive attributi e metodi di un tipo di oggetto",
+      "metodo – una funzione definita dentro una classe",
+      "costruttore – nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "attributo – una funzione definita dentro una classe"
+     ],
+     "a": 1,
+     "e": "Metodo: una funzione definita dentro una classe."
+    },
+    {
+     "q": "Che cosa indica «incapsulamento»?",
+     "c": [
+      "nascondere i dettagli interni e offrire metodi per usare l’oggetto",
+      "una variabile che appartiene a un oggetto",
+      "ridefinire in una sottoclasse un metodo della classe madre",
+      "una classe figlia che riceve attributi e metodi da una classe madre"
+     ],
+     "a": 0,
+     "e": "Incapsulamento: nascondere i dettagli interni e offrire metodi per usare l’oggetto."
+    },
+    {
+     "q": "Che cosa indica «ereditarietà»?",
+     "c": [
+      "una funzione definita dentro una classe",
+      "il riferimento all’oggetto su cui si chiama il metodo",
+      "una classe figlia che riceve attributi e metodi da una classe madre",
+      "lo stesso metodo che si comporta in modo diverso in classi diverse"
+     ],
+     "a": 2,
+     "e": "Ereditarietà: una classe figlia che riceve attributi e metodi da una classe madre."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: nascondere i dettagli interni e offrire metodi per usare l’oggetto?",
+     "c": [
+      "overriding",
+      "classe",
+      "incapsulamento",
+      "attributo"
+     ],
+     "a": 2,
+     "e": "Incapsulamento: nascondere i dettagli interni e offrire metodi per usare l’oggetto."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "self – una funzione definita dentro una classe",
+      "ereditarietà – una classe figlia che riceve attributi e metodi da una classe madre",
+      "metodo – una variabile che appartiene a un oggetto",
+      "polimorfismo – una variabile che appartiene a un oggetto"
+     ],
+     "a": 1,
+     "e": "Ereditarietà: una classe figlia che riceve attributi e metodi da una classe madre."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un’istanza concreta di una classe?",
+     "c": [
+      "overriding",
+      "costruttore",
+      "incapsulamento",
+      "oggetto"
+     ],
+     "a": 3,
+     "e": "Oggetto: un’istanza concreta di una classe."
+    }
+   ]
+  },
+  {
+   "title": "Classi e metodi",
+   "items": [
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(84)<br>c.versa(25)<br>c.versa(25)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "134",
+      "84",
+      "109",
+      "50"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 84; ogni versa aggiunge 25."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(62, 14)<br>q = Punto(14, 62)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "81",
+      "67",
+      "76",
+      "19"
+     ],
+     "a": 0,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(16)<br>c.versa(23)<br>c.versa(23)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "16",
+      "46",
+      "62",
+      "39"
+     ],
+     "a": 2,
+     "e": "Il costruttore imposta il saldo a 16; ogni versa aggiunge 23."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(52, 7)<br>q = Punto(7, 52)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "57",
+      "12",
+      "59",
+      "64"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(42, 2)<br>q = Punto(2, 42)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "44",
+      "47",
+      "49",
+      "7"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(67, 3)<br>q = Punto(3, 67)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "75",
+      "8",
+      "72",
+      "70"
+     ],
+     "a": 0,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(83, 12)<br>q = Punto(12, 83)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "88",
+      "17",
+      "100",
+      "95"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(77, 21)<br>q = Punto(21, 77)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "82",
+      "98",
+      "103",
+      "26"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(33)<br>c.versa(16)<br>c.versa(16)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "49",
+      "65",
+      "33",
+      "32"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 33; ogni versa aggiunge 16."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(55)<br>c.versa(29)<br>c.versa(29)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "55",
+      "113",
+      "84",
+      "58"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 55; ogni versa aggiunge 29."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(84, 4)<br>q = Punto(4, 84)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "88",
+      "9",
+      "89",
+      "93"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(15)<br>c.versa(4)<br>c.versa(4)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "15",
+      "23",
+      "19"
+     ],
+     "a": 2,
+     "e": "Il costruttore imposta il saldo a 15; ogni versa aggiunge 4."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(22, 25)<br>q = Punto(25, 22)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "30",
+      "52",
+      "27",
+      "47"
+     ],
+     "a": 1,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(25)<br>c.versa(21)<br>c.versa(21)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "67",
+      "46",
+      "25",
+      "42"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 25; ogni versa aggiunge 21."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(51, 14)<br>q = Punto(14, 51)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "19",
+      "56",
+      "65",
+      "70"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(39, 9)<br>q = Punto(9, 39)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "44",
+      "53",
+      "14",
+      "48"
+     ],
+     "a": 1,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(89)<br>c.versa(5)<br>c.versa(5)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "89",
+      "99",
+      "10",
+      "94"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 89; ogni versa aggiunge 5."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(87, 24)<br>q = Punto(24, 87)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "92",
+      "111",
+      "29",
+      "116"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(18, 26)<br>q = Punto(26, 18)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "23",
+      "44",
+      "31",
+      "49"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(64, 9)<br>q = Punto(9, 64)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "78",
+      "69",
+      "14",
+      "73"
+     ],
+     "a": 0,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale affermazione sulle classi è vera?",
+     "c": [
+      "Una sottoclasse non può ridefinire i metodi.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Una classe è un oggetto in esecuzione."
+     ],
+     "a": 1,
+     "e": "Ogni oggetto ha i propri valori degli attributi."
+    },
+    {
+     "q": "Quale frase sugli oggetti è sbagliata?",
+     "c": [
+      "Il costruttore in Python si chiama __init__.",
+      "Da una classe si possono creare molti oggetti.",
+      "Il primo parametro di un metodo è di solito self.",
+      "Una sottoclasse non può ridefinire i metodi."
+     ],
+     "a": 3,
+     "e": "La frase «Una sottoclasse non può ridefinire i metodi» è falsa. Può ridefinirli: è l’overriding."
+    },
+    {
+     "q": "Quale affermazione sugli oggetti è vera?",
+     "c": [
+      "Una sottoclasse eredita i metodi della classe madre.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Una sottoclasse non può ridefinire i metodi."
+     ],
+     "a": 0,
+     "e": "Una sottoclasse eredita i metodi della classe madre."
+    },
+    {
+     "q": "Quale affermazione sugli oggetti è falsa?",
+     "c": [
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Da una classe si possono creare molti oggetti.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Il primo parametro di un metodo è di solito self."
+     ],
+     "a": 0,
+     "e": "La frase «Il costruttore va chiamato a mano dopo aver creato l’oggetto» è falsa. Viene chiamato automaticamente."
+    },
+    {
+     "q": "Quale frase sulle classi è corretta?",
+     "c": [
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Una sottoclasse non può ridefinire i metodi.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Da una classe si possono creare molti oggetti."
+     ],
+     "a": 3,
+     "e": "Da una classe si possono creare molti oggetti."
+    },
+    {
+     "q": "Quale frase sulle classi è corretta?",
+     "c": [
+      "Una sottoclasse eredita i metodi della classe madre.",
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Una classe è un oggetto in esecuzione."
+     ],
+     "a": 0,
+     "e": "Una sottoclasse eredita i metodi della classe madre."
+    },
+    {
+     "q": "Quale affermazione sulle classi è falsa?",
+     "c": [
+      "Una sottoclasse non può ridefinire i metodi.",
+      "Una sottoclasse eredita i metodi della classe madre.",
+      "Da una classe si possono creare molti oggetti.",
+      "Il primo parametro di un metodo è di solito self."
+     ],
+     "a": 0,
+     "e": "La frase «Una sottoclasse non può ridefinire i metodi» è falsa. Può ridefinirli: è l’overriding."
+    },
+    {
+     "q": "Quale frase sugli oggetti è sbagliata?",
+     "c": [
+      "Il costruttore in Python si chiama __init__.",
+      "Da una classe si possono creare molti oggetti.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Il primo parametro di un metodo è di solito self."
+     ],
+     "a": 2,
+     "e": "La frase «Modificare un attributo di un oggetto lo modifica in tutti gli oggetti» è falsa. Ogni oggetto ha i propri attributi."
+    },
+    {
+     "q": "Quale affermazione sugli oggetti è falsa?",
+     "c": [
+      "Da una classe si possono creare molti oggetti.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Il primo parametro di un metodo è di solito self.",
+      "Una sottoclasse eredita i metodi della classe madre."
+     ],
+     "a": 1,
+     "e": "La frase «Modificare un attributo di un oggetto lo modifica in tutti gli oggetti» è falsa. Ogni oggetto ha i propri attributi."
+    },
+    {
+     "q": "Quale affermazione sulle classi è vera?",
+     "c": [
+      "Una classe è un oggetto in esecuzione.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Una sottoclasse non può ridefinire i metodi.",
+      "Da una classe si possono creare molti oggetti."
+     ],
+     "a": 3,
+     "e": "Da una classe si possono creare molti oggetti."
+    },
+    {
+     "q": "Quale affermazione sulle classi è vera?",
+     "c": [
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Il costruttore in Python si chiama __init__.",
+      "Una classe è un oggetto in esecuzione."
+     ],
+     "a": 2,
+     "e": "Il costruttore in Python si chiama __init__."
+    },
+    {
+     "q": "Quale frase sulle classi è sbagliata?",
+     "c": [
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Il primo parametro di un metodo è di solito self.",
+      "Il costruttore in Python si chiama __init__.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti."
+     ],
+     "a": 3,
+     "e": "La frase «Modificare un attributo di un oggetto lo modifica in tutti gli oggetti» è falsa. Ogni oggetto ha i propri attributi."
+    },
+    {
+     "q": "Quale frase sugli oggetti è sbagliata?",
+     "c": [
+      "Il primo parametro di un metodo è di solito self.",
+      "Il costruttore in Python si chiama __init__.",
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Una sottoclasse eredita i metodi della classe madre."
+     ],
+     "a": 2,
+     "e": "La frase «Il costruttore va chiamato a mano dopo aver creato l’oggetto» è falsa. Viene chiamato automaticamente."
+    },
+    {
+     "q": "Quale frase sulle classi è sbagliata?",
+     "c": [
+      "Il costruttore in Python si chiama __init__.",
+      "Il primo parametro di un metodo è di solito self.",
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Da una classe si possono creare molti oggetti."
+     ],
+     "a": 2,
+     "e": "La frase «Il costruttore va chiamato a mano dopo aver creato l’oggetto» è falsa. Viene chiamato automaticamente."
+    },
+    {
+     "q": "Quale frase sugli oggetti è corretta?",
+     "c": [
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Una sottoclasse eredita i metodi della classe madre.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Una classe è un oggetto in esecuzione."
+     ],
+     "a": 1,
+     "e": "Una sottoclasse eredita i metodi della classe madre."
+    },
+    {
+     "q": "Quale frase sulle classi è sbagliata?",
+     "c": [
+      "Il primo parametro di un metodo è di solito self.",
+      "Una classe è un oggetto in esecuzione.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Da una classe si possono creare molti oggetti."
+     ],
+     "a": 1,
+     "e": "La frase «Una classe è un oggetto in esecuzione» è falsa. La classe è il modello, l’oggetto è l’istanza."
+    },
+    {
+     "q": "Quale affermazione sugli oggetti è falsa?",
+     "c": [
+      "Da una classe si possono creare molti oggetti.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Una sottoclasse eredita i metodi della classe madre.",
+      "Una classe è un oggetto in esecuzione."
+     ],
+     "a": 3,
+     "e": "La frase «Una classe è un oggetto in esecuzione» è falsa. La classe è il modello, l’oggetto è l’istanza."
+    },
+    {
+     "q": "Quale frase sugli oggetti è corretta?",
+     "c": [
+      "Il costruttore in Python si chiama __init__.",
+      "Modificare un attributo di un oggetto lo modifica in tutti gli oggetti.",
+      "Una classe è un oggetto in esecuzione.",
+      "Una sottoclasse non può ridefinire i metodi."
+     ],
+     "a": 0,
+     "e": "Il costruttore in Python si chiama __init__."
+    },
+    {
+     "q": "Quale affermazione sugli oggetti è vera?",
+     "c": [
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Una classe è un oggetto in esecuzione.",
+      "Una sottoclasse non può ridefinire i metodi."
+     ],
+     "a": 1,
+     "e": "Ogni oggetto ha i propri valori degli attributi."
+    },
+    {
+     "q": "Quale frase sugli oggetti è corretta?",
+     "c": [
+      "Una classe è un oggetto in esecuzione.",
+      "Una sottoclasse non può ridefinire i metodi.",
+      "Ogni oggetto ha i propri valori degli attributi.",
+      "Il costruttore va chiamato a mano dopo aver creato l’oggetto."
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri valori degli attributi."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 9<br>print(f(f(1)))</span>Che cosa stampa questo programma?",
+     "c": [
+      "45",
+      "36",
+      "12",
+      "18"
+     ],
+     "a": 0,
+     "e": "f(1) = 12, poi f(12) = 45."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 6<br>print(g(7) + g(1))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "12",
+      "13",
+      "7"
+     ],
+     "a": 2,
+     "e": "g(7) = 6 e g(1) = 7."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(60)<br>c.versa(5)<br>c.versa(5)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "10",
+      "65",
+      "60",
+      "70"
+     ],
+     "a": 3,
+     "e": "Il costruttore imposta il saldo a 60; ogni versa aggiunge 5."
+    },
+    {
+     "q": "<span class='code'>def somma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somma(4))</span>Che cosa stampa questo programma?",
+     "c": [
+      "16",
+      "10",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(17, 30)<br>q = Punto(30, 17)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "52",
+      "35",
+      "22",
+      "47"
+     ],
+     "a": 0,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>def somma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somma(6))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "15",
+      "36",
+      "21"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 7<br>print(f(f(1)))</span>Che cosa stampa questo programma?",
+     "c": [
+      "13",
+      "43",
+      "85",
+      "78"
+     ],
+     "a": 2,
+     "e": "f(1) = 13, poi f(13) = 85."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(78, 17)<br>q = Punto(17, 78)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "22",
+      "95",
+      "83",
+      "100"
+     ],
+     "a": 3,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 8<br>print(f(f(1)))</span>Che cosa stampa questo programma?",
+     "c": [
+      "12",
+      "24",
+      "56",
+      "48"
+     ],
+     "a": 2,
+     "e": "f(1) = 12, poi f(12) = 56."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(81)<br>c.versa(24)<br>c.versa(24)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "129",
+      "81",
+      "105",
+      "48"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 81; ogni versa aggiunge 24."
+    },
+    {
+     "q": "<span class='code'>def somma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somma(3))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "6",
+      "9",
+      "3"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(34)<br>c.versa(17)<br>c.versa(17)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "68",
+      "85",
+      "34",
+      "51"
+     ],
+     "a": 0,
+     "e": "Il costruttore imposta il saldo a 34; ogni versa aggiunge 17."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(74)<br>c.versa(21)<br>c.versa(21)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "42",
+      "116",
+      "95",
+      "74"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 74; ogni versa aggiunge 21."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(56)<br>c.versa(11)<br>c.versa(11)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "56",
+      "78",
+      "67",
+      "22"
+     ],
+     "a": 1,
+     "e": "Il costruttore imposta il saldo a 56; ogni versa aggiunge 11."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 3<br>print(f(f(1)))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "13",
+      "10",
+      "5"
+     ],
+     "a": 1,
+     "e": "f(1) = 5, poi f(5) = 13."
+    },
+    {
+     "q": "<span class='code'>def somma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somma(5))</span>Che cosa stampa questo programma?",
+     "c": [
+      "15",
+      "25",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>class Punto:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def sposta(self, dx):<br>    self.x = self.x + dx<br>p = Punto(62, 26)<br>q = Punto(26, 62)<br>p.sposta(5)<br>print(p.x + q.x)</span>Che cosa stampa questo programma?",
+     "c": [
+      "31",
+      "88",
+      "93",
+      "67"
+     ],
+     "a": 2,
+     "e": "Ogni oggetto ha i propri attributi: solo p viene spostato."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(68)<br>c.versa(11)<br>c.versa(11)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "68",
+      "79",
+      "90",
+      "22"
+     ],
+     "a": 2,
+     "e": "Il costruttore imposta il saldo a 68; ogni versa aggiunge 11."
+    },
+    {
+     "q": "<span class='code'>def somma(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(somma(7))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "49",
+      "21",
+      "28"
+     ],
+     "a": 3,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>class Conto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def versa(self, x):<br>    self.saldo = self.saldo + x<br>c = Conto(51)<br>c.versa(2)<br>c.versa(2)<br>print(c.saldo)</span>Che cosa stampa questo programma?",
+     "c": [
+      "51",
+      "4",
+      "53",
+      "55"
+     ],
+     "a": 3,
+     "e": "Il costruttore imposta il saldo a 51; ogni versa aggiunge 2."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quarta-liceo"
+}

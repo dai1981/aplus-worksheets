@@ -1,0 +1,1157 @@
+{
+ "slug": "linguaggio-sql",
+ "title": "Il linguaggio SQL",
+ "seo_title": "SQL – Informatica quarta liceo: schede ed esercizi con soluzioni",
+ "short_title": "SQL",
+ "domain": "Basi di dati",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Basi di dati",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Interrogare una base di dati con il linguaggio SQL: selezioni, filtri, ordinamenti, funzioni di aggregazione e raggruppamenti. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "SQL in informatica (quarta liceo, liceo scientifico scienze applicate): SELECT, FROM e WHERE, ORDER BY, DISTINCT, funzioni COUNT, SUM, AVG, MAX e MIN, GROUP BY, JOIN e comandi INSERT, UPDATE e DELETE. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "SELECT campi FROM tabella WHERE condizione",
+ "key_sub": "WHERE filtra le righe, GROUP BY le raggruppa, ORDER BY le ordina.",
+ "body_html": "<h2>Come si ragiona</h2><p>Una query ha la forma <b>SELECT</b> campi <b>FROM</b> tabella <b>WHERE</b> condizione; <b>ORDER BY</b> ordina il risultato.</p><p>Le funzioni di aggregazione <b>COUNT</b>, <b>SUM</b>, <b>AVG</b>, <b>MAX</b> e <b>MIN</b> riassumono molte righe; con <b>GROUP BY</b> si calcolano per gruppo.</p><p><b>JOIN</b> unisce due tabelle collegate da chiave esterna e chiave primaria; INSERT, UPDATE e DELETE modificano i dati.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Come si contano gli studenti della 3A?</p><p class='sn-ex-s'>Si conta con COUNT(*).</p><p class='sn-ex-s'>Si filtra con WHERE classe = &#39;3A&#39;.</p><p class='sn-ex-a'>Risposta: SELECT COUNT(*) FROM Studente WHERE classe = &#39;3A&#39;;</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Usare WHERE per una condizione su COUNT.</td><td>Le condizioni sui gruppi si scrivono con HAVING.</td></tr><tr><td>Dimenticare WHERE in UPDATE o DELETE.</td><td>Si modificano tutte le righe.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Che differenza c’è tra WHERE e HAVING?",
+   "a": "WHERE filtra le righe prima del raggruppamento, HAVING filtra i gruppi dopo."
+  },
+  {
+   "q": "Che cos’è una SQL injection?",
+   "a": "Un attacco che inserisce codice SQL nei dati: si evita usando query parametrizzate."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Query su una tabella",
+   "items": [
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 7;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Si tengono i voti maggiori o uguali a 7."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3A&#39;;</span>",
+     "c": [
+      "2",
+      "7",
+      "8",
+      "15"
+     ],
+     "a": 2,
+     "e": "Il voto più alto della 3A è 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Giulia",
+      "Luca",
+      "Matteo",
+      "Andrea"
+     ],
+     "a": 1,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "4",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3A&#39;;</span>",
+     "c": [
+      "16",
+      "9",
+      "2",
+      "7"
+     ],
+     "a": 1,
+     "e": "Il voto più alto della 3A è 9."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3B&#39;;</span>",
+     "c": [
+      "2",
+      "7",
+      "17",
+      "10"
+     ],
+     "a": 3,
+     "e": "Il voto più alto della 3B è 10."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3B&#39;;</span>",
+     "c": [
+      "23",
+      "10",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Il voto più alto della 3B è 10."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "4",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    }
+   ]
+  },
+  {
+   "title": "Le parole di SQL",
+   "items": [
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "GROUP BY – filtra le righe con una condizione",
+      "UPDATE – elimina i valori ripetuti dal risultato",
+      "INSERT INTO – ordina le righe del risultato",
+      "JOIN – unisce le righe di due tabelle collegate"
+     ],
+     "a": 3,
+     "e": "JOIN: unisce le righe di due tabelle collegate."
+    },
+    {
+     "q": "A che cosa serve «GROUP BY»?",
+     "c": [
+      "raggruppa le righe con lo stesso valore",
+      "modifica i valori di righe esistenti",
+      "conta le righe",
+      "sceglie i campi da mostrare"
+     ],
+     "a": 0,
+     "e": "GROUP BY: raggruppa le righe con lo stesso valore."
+    },
+    {
+     "q": "Quale comando o clausola SQL unisce le righe di due tabelle collegate?",
+     "c": [
+      "JOIN",
+      "WHERE",
+      "SELECT",
+      "INSERT INTO"
+     ],
+     "a": 0,
+     "e": "JOIN: unisce le righe di due tabelle collegate."
+    },
+    {
+     "q": "Quale comando o clausola SQL filtra le righe con una condizione?",
+     "c": [
+      "SELECT",
+      "WHERE",
+      "AVG",
+      "JOIN"
+     ],
+     "a": 1,
+     "e": "WHERE: filtra le righe con una condizione."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "COUNT(*) – conta le righe",
+      "DISTINCT – elimina i valori ripetuti dal risultato",
+      "INSERT INTO – aggiunge una nuova riga",
+      "GROUP BY – unisce le righe di due tabelle collegate"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: GROUP BY – raggruppa le righe con lo stesso valore."
+    },
+    {
+     "q": "A che cosa serve «COUNT(*)»?",
+     "c": [
+      "calcola la media di un campo",
+      "conta le righe",
+      "elimina i valori ripetuti dal risultato",
+      "unisce le righe di due tabelle collegate"
+     ],
+     "a": 1,
+     "e": "COUNT(*): conta le righe."
+    },
+    {
+     "q": "Quale comando o clausola SQL cancella delle righe?",
+     "c": [
+      "FROM",
+      "JOIN",
+      "DELETE FROM",
+      "INSERT INTO"
+     ],
+     "a": 2,
+     "e": "DELETE FROM: cancella delle righe."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "COUNT(*) – conta le righe",
+      "WHERE – filtra le righe con una condizione",
+      "JOIN – calcola la media di un campo",
+      "UPDATE – modifica i valori di righe esistenti"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: JOIN – unisce le righe di due tabelle collegate."
+    },
+    {
+     "q": "Quale comando o clausola SQL sceglie i campi da mostrare?",
+     "c": [
+      "SELECT",
+      "ORDER BY",
+      "GROUP BY",
+      "INSERT INTO"
+     ],
+     "a": 0,
+     "e": "SELECT: sceglie i campi da mostrare."
+    },
+    {
+     "q": "Quale comando o clausola SQL raggruppa le righe con lo stesso valore?",
+     "c": [
+      "GROUP BY",
+      "WHERE",
+      "FROM",
+      "COUNT(*)"
+     ],
+     "a": 0,
+     "e": "GROUP BY: raggruppa le righe con lo stesso valore."
+    },
+    {
+     "q": "A che cosa serve «AVG»?",
+     "c": [
+      "cancella delle righe",
+      "unisce le righe di due tabelle collegate",
+      "elimina i valori ripetuti dal risultato",
+      "calcola la media di un campo"
+     ],
+     "a": 3,
+     "e": "AVG: calcola la media di un campo."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "FROM – indica la tabella da cui leggere",
+      "WHERE – indica la tabella da cui leggere",
+      "JOIN – unisce le righe di due tabelle collegate",
+      "DELETE FROM – cancella delle righe"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: WHERE – filtra le righe con una condizione."
+    },
+    {
+     "q": "Quale comando o clausola SQL aggiunge una nuova riga?",
+     "c": [
+      "INSERT INTO",
+      "JOIN",
+      "GROUP BY",
+      "SELECT"
+     ],
+     "a": 0,
+     "e": "INSERT INTO: aggiunge una nuova riga."
+    },
+    {
+     "q": "A che cosa serve «SELECT»?",
+     "c": [
+      "aggiunge una nuova riga",
+      "sceglie i campi da mostrare",
+      "modifica i valori di righe esistenti",
+      "elimina i valori ripetuti dal risultato"
+     ],
+     "a": 1,
+     "e": "SELECT: sceglie i campi da mostrare."
+    },
+    {
+     "q": "A che cosa serve «FROM»?",
+     "c": [
+      "filtra le righe con una condizione",
+      "cancella delle righe",
+      "unisce le righe di due tabelle collegate",
+      "indica la tabella da cui leggere"
+     ],
+     "a": 3,
+     "e": "FROM: indica la tabella da cui leggere."
+    },
+    {
+     "q": "A che cosa serve «INSERT INTO»?",
+     "c": [
+      "unisce le righe di due tabelle collegate",
+      "sceglie i campi da mostrare",
+      "filtra le righe con una condizione",
+      "aggiunge una nuova riga"
+     ],
+     "a": 3,
+     "e": "INSERT INTO: aggiunge una nuova riga."
+    },
+    {
+     "q": "Quale comando o clausola SQL indica la tabella da cui leggere?",
+     "c": [
+      "WHERE",
+      "FROM",
+      "ORDER BY",
+      "UPDATE"
+     ],
+     "a": 1,
+     "e": "FROM: indica la tabella da cui leggere."
+    },
+    {
+     "q": "Quale comando o clausola SQL ordina le righe del risultato?",
+     "c": [
+      "COUNT(*)",
+      "SELECT",
+      "ORDER BY",
+      "GROUP BY"
+     ],
+     "a": 2,
+     "e": "ORDER BY: ordina le righe del risultato."
+    },
+    {
+     "q": "A che cosa serve «UPDATE»?",
+     "c": [
+      "unisce le righe di due tabelle collegate",
+      "cancella delle righe",
+      "modifica i valori di righe esistenti",
+      "filtra le righe con una condizione"
+     ],
+     "a": 2,
+     "e": "UPDATE: modifica i valori di righe esistenti."
+    },
+    {
+     "q": "A che cosa serve «DELETE FROM»?",
+     "c": [
+      "ordina le righe del risultato",
+      "indica la tabella da cui leggere",
+      "cancella delle righe",
+      "aggiunge una nuova riga"
+     ],
+     "a": 2,
+     "e": "DELETE FROM: cancella delle righe."
+    }
+   ]
+  },
+  {
+   "title": "Aggregazioni e raggruppamenti",
+   "items": [
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 7;</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Si tengono i voti maggiori o uguali a 7."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3B&#39;;</span>",
+     "c": [
+      "2",
+      "16",
+      "10",
+      "6"
+     ],
+     "a": 2,
+     "e": "Il voto più alto della 3B è 10."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Luca",
+      "Andrea",
+      "Aurora",
+      "Matteo"
+     ],
+     "a": 0,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Luca",
+      "Aurora",
+      "Marco",
+      "Andrea"
+     ],
+     "a": 0,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 7;</span>",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Si tengono i voti maggiori o uguali a 7."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 6;</span>",
+     "c": [
+      "1",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Si tengono i voti maggiori o uguali a 6."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Marco",
+      "Giulia",
+      "Andrea",
+      "Luca"
+     ],
+     "a": 3,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale affermazione su SQL è vera?",
+     "c": [
+      "WHERE ordina le righe.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "GROUP BY ordina il risultato in modo decrescente.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria."
+     ],
+     "a": 3,
+     "e": "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria."
+    },
+    {
+     "q": "Quale frase sulle query è corretta?",
+     "c": [
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "WHERE ordina le righe.",
+      "GROUP BY ordina il risultato in modo decrescente.",
+      "SELECT * mostra tutti i campi."
+     ],
+     "a": 3,
+     "e": "SELECT * mostra tutti i campi."
+    },
+    {
+     "q": "Quale affermazione su SQL è falsa?",
+     "c": [
+      "COUNT(*) conta le righe del risultato.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "ORDER BY ordina in modo crescente se non si scrive DESC.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria."
+     ],
+     "a": 1,
+     "e": "La frase «SQL distingue la tabella dal campo con le virgolette doppie» è falsa. Nelle query si scrivono semplicemente i nomi."
+    },
+    {
+     "q": "Quale affermazione su SQL è falsa?",
+     "c": [
+      "WHERE ordina le righe.",
+      "SELECT * mostra tutti i campi.",
+      "ORDER BY ordina in modo crescente se non si scrive DESC.",
+      "WHERE filtra le righe prima del raggruppamento."
+     ],
+     "a": 0,
+     "e": "La frase «WHERE ordina le righe» è falsa. WHERE filtra; si ordina con ORDER BY."
+    },
+    {
+     "q": "Quale frase su SQL è sbagliata?",
+     "c": [
+      "COUNT(*) conta le righe del risultato.",
+      "SELECT * mostra tutti i campi.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria.",
+      "WHERE ordina le righe."
+     ],
+     "a": 3,
+     "e": "La frase «WHERE ordina le righe» è falsa. WHERE filtra; si ordina con ORDER BY."
+    },
+    {
+     "q": "Quale affermazione sulle query è falsa?",
+     "c": [
+      "WHERE filtra le righe prima del raggruppamento.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "COUNT(*) conta le righe del risultato."
+     ],
+     "a": 2,
+     "e": "La frase «SQL distingue la tabella dal campo con le virgolette doppie» è falsa. Nelle query si scrivono semplicemente i nomi."
+    },
+    {
+     "q": "Quale affermazione sulle query è vera?",
+     "c": [
+      "WHERE filtra le righe prima del raggruppamento.",
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "WHERE ordina le righe.",
+      "GROUP BY ordina il risultato in modo decrescente."
+     ],
+     "a": 0,
+     "e": "WHERE filtra le righe prima del raggruppamento."
+    },
+    {
+     "q": "Quale affermazione su SQL è vera?",
+     "c": [
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "WHERE ordina le righe.",
+      "SELECT * mostra tutti i campi."
+     ],
+     "a": 3,
+     "e": "SELECT * mostra tutti i campi."
+    },
+    {
+     "q": "Quale frase su SQL è sbagliata?",
+     "c": [
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "ORDER BY ordina in modo crescente se non si scrive DESC.",
+      "SELECT * mostra tutti i campi.",
+      "WHERE filtra le righe prima del raggruppamento."
+     ],
+     "a": 0,
+     "e": "La frase «SQL distingue la tabella dal campo con le virgolette doppie» è falsa. Nelle query si scrivono semplicemente i nomi."
+    },
+    {
+     "q": "Quale affermazione su SQL è falsa?",
+     "c": [
+      "GROUP BY ordina il risultato in modo decrescente.",
+      "SELECT * mostra tutti i campi.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria.",
+      "COUNT(*) conta le righe del risultato."
+     ],
+     "a": 0,
+     "e": "La frase «GROUP BY ordina il risultato in modo decrescente» è falsa. Raggruppa le righe; l’ordine si decide con ORDER BY."
+    },
+    {
+     "q": "Quale frase su SQL è corretta?",
+     "c": [
+      "GROUP BY ordina il risultato in modo decrescente.",
+      "COUNT(*) conta le righe del risultato.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "DELETE FROM senza WHERE cancella una sola riga."
+     ],
+     "a": 1,
+     "e": "COUNT(*) conta le righe del risultato."
+    },
+    {
+     "q": "Quale frase sulle query è sbagliata?",
+     "c": [
+      "WHERE filtra le righe prima del raggruppamento.",
+      "GROUP BY ordina il risultato in modo decrescente.",
+      "COUNT(*) conta le righe del risultato.",
+      "SELECT * mostra tutti i campi."
+     ],
+     "a": 1,
+     "e": "La frase «GROUP BY ordina il risultato in modo decrescente» è falsa. Raggruppa le righe; l’ordine si decide con ORDER BY."
+    },
+    {
+     "q": "Quale frase su SQL è corretta?",
+     "c": [
+      "WHERE ordina le righe.",
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "ORDER BY ordina in modo crescente se non si scrive DESC.",
+      "SQL distingue la tabella dal campo con le virgolette doppie."
+     ],
+     "a": 2,
+     "e": "ORDER BY ordina in modo crescente se non si scrive DESC."
+    },
+    {
+     "q": "Quale affermazione su SQL è vera?",
+     "c": [
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "WHERE ordina le righe.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "COUNT(*) conta le righe del risultato."
+     ],
+     "a": 3,
+     "e": "COUNT(*) conta le righe del risultato."
+    },
+    {
+     "q": "Quale frase sulle query è sbagliata?",
+     "c": [
+      "ORDER BY ordina in modo crescente se non si scrive DESC.",
+      "WHERE filtra le righe prima del raggruppamento.",
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "SELECT * mostra tutti i campi."
+     ],
+     "a": 2,
+     "e": "La frase «DELETE FROM senza WHERE cancella una sola riga» è falsa. Cancella tutte le righe della tabella."
+    },
+    {
+     "q": "Quale affermazione sulle query è falsa?",
+     "c": [
+      "SELECT * mostra tutti i campi.",
+      "COUNT(*) conta le righe del risultato.",
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "Un JOIN collega le tabelle tramite chiave esterna e chiave primaria."
+     ],
+     "a": 2,
+     "e": "La frase «DELETE FROM senza WHERE cancella una sola riga» è falsa. Cancella tutte le righe della tabella."
+    },
+    {
+     "q": "Quale frase sulle query è sbagliata?",
+     "c": [
+      "SELECT * mostra tutti i campi.",
+      "COUNT(*) conta le righe del risultato.",
+      "SQL distingue la tabella dal campo con le virgolette doppie.",
+      "WHERE filtra le righe prima del raggruppamento."
+     ],
+     "a": 2,
+     "e": "La frase «SQL distingue la tabella dal campo con le virgolette doppie» è falsa. Nelle query si scrivono semplicemente i nomi."
+    },
+    {
+     "q": "Quale affermazione sulle query è falsa?",
+     "c": [
+      "SELECT * mostra tutti i campi.",
+      "WHERE ordina le righe.",
+      "WHERE filtra le righe prima del raggruppamento.",
+      "COUNT(*) conta le righe del risultato."
+     ],
+     "a": 1,
+     "e": "La frase «WHERE ordina le righe» è falsa. WHERE filtra; si ordina con ORDER BY."
+    },
+    {
+     "q": "Quale frase su SQL è sbagliata?",
+     "c": [
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "WHERE filtra le righe prima del raggruppamento.",
+      "COUNT(*) conta le righe del risultato.",
+      "ORDER BY ordina in modo crescente se non si scrive DESC."
+     ],
+     "a": 0,
+     "e": "La frase «DELETE FROM senza WHERE cancella una sola riga» è falsa. Cancella tutte le righe della tabella."
+    },
+    {
+     "q": "Quale affermazione su SQL è vera?",
+     "c": [
+      "DELETE FROM senza WHERE cancella una sola riga.",
+      "WHERE filtra le righe prima del raggruppamento.",
+      "WHERE ordina le righe.",
+      "GROUP BY ordina il risultato in modo decrescente."
+     ],
+     "a": 1,
+     "e": "WHERE filtra le righe prima del raggruppamento."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Marco",
+      "Luca",
+      "Andrea",
+      "Chiara"
+     ],
+     "a": 1,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Quale nome compare nella prima riga?<span class='code'>SELECT nome FROM Studente ORDER BY voto;</span>",
+     "c": [
+      "Marco",
+      "Andrea",
+      "Luca",
+      "Matteo"
+     ],
+     "a": 2,
+     "e": "ORDER BY ordina in modo crescente per impostazione predefinita."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "Quale comando o clausola SQL calcola la media di un campo?",
+     "c": [
+      "AVG",
+      "WHERE",
+      "JOIN",
+      "ORDER BY"
+     ],
+     "a": 0,
+     "e": "AVG: calcola la media di un campo."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 7;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Si tengono i voti maggiori o uguali a 7."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT COUNT(DISTINCT classe) FROM Studente;</span>",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT conta ogni classe una sola volta."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 6;</span>",
+     "c": [
+      "6",
+      "1",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si tengono i voti maggiori o uguali a 6."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "A che cosa serve «DISTINCT»?",
+     "c": [
+      "elimina i valori ripetuti dal risultato",
+      "conta le righe",
+      "indica la tabella da cui leggere",
+      "modifica i valori di righe esistenti"
+     ],
+     "a": 0,
+     "e": "DISTINCT: elimina i valori ripetuti dal risultato."
+    },
+    {
+     "q": "Quale comando o clausola SQL elimina i valori ripetuti dal risultato?",
+     "c": [
+      "JOIN",
+      "GROUP BY",
+      "FROM",
+      "DISTINCT"
+     ],
+     "a": 3,
+     "e": "DISTINCT: elimina i valori ripetuti dal risultato."
+    },
+    {
+     "q": "A che cosa serve «WHERE»?",
+     "c": [
+      "ordina le righe del risultato",
+      "sceglie i campi da mostrare",
+      "filtra le righe con una condizione",
+      "modifica i valori di righe esistenti"
+     ],
+     "a": 2,
+     "e": "WHERE: filtra le righe con una condizione."
+    },
+    {
+     "q": "Quale comando o clausola SQL conta le righe?",
+     "c": [
+      "GROUP BY",
+      "DELETE FROM",
+      "WHERE",
+      "COUNT(*)"
+     ],
+     "a": 3,
+     "e": "COUNT(*): conta le righe."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "GROUP BY – raggruppa le righe con lo stesso valore",
+      "JOIN – unisce le righe di due tabelle collegate",
+      "SELECT – sceglie i campi da mostrare",
+      "DELETE FROM – unisce le righe di due tabelle collegate"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: DELETE FROM – cancella delle righe."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3A&#39;;</span>",
+     "c": [
+      "15",
+      "7",
+      "2",
+      "8"
+     ],
+     "a": 3,
+     "e": "Il voto più alto della 3A è 8."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Andrea</td><td>3B</td><td>10</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT classe, COUNT(*) FROM Studente GROUP BY classe;</span>",
+     "c": [
+      "1",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY crea una riga per ogni classe diversa."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Sofia</td><td>3A</td><td>9</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr></table>Quante righe restituisce la query?<span class='code'>SELECT nome FROM Studente WHERE voto &gt;= 8;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "Si tengono i voti maggiori o uguali a 8."
+    },
+    {
+     "q": "A che cosa serve «ORDER BY»?",
+     "c": [
+      "elimina i valori ripetuti dal risultato",
+      "cancella delle righe",
+      "filtra le righe con una condizione",
+      "ordina le righe del risultato"
+     ],
+     "a": 3,
+     "e": "ORDER BY: ordina le righe del risultato."
+    },
+    {
+     "q": "<b>Studente</b><table class='sn-table'><tr><th>nome</th><th>classe</th><th>voto</th></tr><tr><td>Luca</td><td>3C</td><td>5</td></tr><tr><td>Matteo</td><td>3C</td><td>6</td></tr><tr><td>Aurora</td><td>3B</td><td>7</td></tr><tr><td>Giulia</td><td>3A</td><td>8</td></tr><tr><td>Chiara</td><td>3A</td><td>7</td></tr><tr><td>Marco</td><td>3B</td><td>6</td></tr></table>Che cosa restituisce la query?<span class='code'>SELECT MAX(voto) FROM Studente WHERE classe = &#39;3C&#39;;</span>",
+     "c": [
+      "11",
+      "6",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Il voto più alto della 3C è 6."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quarta-liceo"
+}

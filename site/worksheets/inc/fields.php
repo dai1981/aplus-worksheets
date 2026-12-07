@@ -122,6 +122,8 @@ const MQ_TOPIC_FIELD = array(
     'safety-and-impacts' => 'cs-society', 'informatik-und-gesellschaft' => 'cs-society',
     'algorithmique-et-programmation' => 'cs-algorithms', 'representation-des-donnees' => 'cs-data', 'architecture-et-reseaux' => 'cs-networks cs-systems',
     'web-et-donnees' => 'cs-databases cs-networks', 'informatique-et-societe' => 'cs-society',
+    'algoritmi-e-programmazione' => 'cs-algorithms', 'codifica-e-architettura' => 'cs-data cs-systems', 'reti-e-internet' => 'cs-networks',
+    'basi-di-dati-e-fogli-di-calcolo' => 'cs-databases', 'calcolo-e-computazione' => 'cs-algorithms cs-systems', 'sicurezza' => 'cs-society',
     // word problems
     'word-problems' => 'word-problems', 'bai-toan-co-loi-van' => 'word-problems', 'sachaufgaben' => 'word-problems', 'problemes' => 'word-problems', 'problemi' => 'word-problems',
     'problemas' => 'word-problems', 'soal-cerita' => 'word-problems', 'problemlosning' => 'word-problems',

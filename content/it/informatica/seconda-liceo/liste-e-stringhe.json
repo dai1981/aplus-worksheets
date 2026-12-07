@@ -1,0 +1,1157 @@
+{
+ "slug": "liste-e-stringhe",
+ "title": "Liste e stringhe in Python",
+ "seo_title": "Liste e stringhe – Informatica seconda liceo: schede ed esercizi con soluzioni",
+ "short_title": "Liste e stringhe",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Usare liste e stringhe: indici, slicing, metodi principali e scansione con un ciclo. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, primo biennio, DM 211/2010)",
+ "meta_desc": "Liste e stringhe in informatica (seconda liceo, liceo scientifico scienze applicate): liste, indici e indici negativi, len, append, slicing, liste per comprensione, stringhe e loro scansione, ricerca del massimo. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Gli indici partono da 0",
+ "key_sub": "t[0] è il primo elemento, t[-1] l’ultimo; t[a:b] si ferma prima dell’indice b.",
+ "body_html": "<h2>Come si ragiona</h2><p>Una <b>lista</b> è una sequenza modificabile: t = [4, 7, 1]. Il primo elemento è <b>t[0]</b>, l’ultimo <b>t[-1]</b>.</p><p>Lo <b>slicing</b> t[a:b] prende gli elementi da a a b − 1. len(t) dà il numero di elementi, append aggiunge in fondo.</p><p>Una <b>stringa</b> è una sequenza di caratteri <b>non modificabile</b>: si può scorrere con for e tagliare con lo slicing.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>t = [5, 8, 2, 9]. Che cosa vale t[1:3]?</p><p class='sn-ex-s'>Si parte dall’indice 1: 8.</p><p class='sn-ex-s'>Ci si ferma prima dell’indice 3: 8 e 2.</p><p class='sn-ex-a'>Risposta: [8, 2]</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Usare t[len(t)] per l’ultimo elemento.</td><td>L’ultimo è t[len(t) − 1] oppure t[-1].</td></tr><tr><td>Pensare che lo slicing includa l’estremo finale.</td><td>t[a:b] si ferma a b − 1.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Che cosa fa s[::-1]?",
+   "a": "Restituisce la stringa letta al contrario."
+  },
+  {
+   "q": "Liste e stringhe si comportano allo stesso modo?",
+   "a": "Si scorrono allo stesso modo, ma solo le liste si possono modificare."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Liste",
+   "items": [
+    {
+     "q": "<span class='code'>t = [49, 23, 22, 5, 30, 45]<br>print(t[5])</span>Che cosa stampa questo programma?",
+     "c": [
+      "30",
+      "49",
+      "5",
+      "45"
+     ],
+     "a": 3,
+     "e": "Gli indici partono da 0: t[5] è il 6° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [29, 11, 33, 43, 26]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "72",
+      "37",
+      "29",
+      "55"
+     ],
+     "a": 3,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [15, 17, 38, 35, 16]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "33",
+      "31",
+      "50",
+      "15"
+     ],
+     "a": 1,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [5, 23, 2, 15, 20]<br>print(t[1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "2",
+      "23",
+      "5",
+      "1"
+     ],
+     "a": 1,
+     "e": "Gli indici partono da 0: t[1] è il 2° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [21, 26, 6, 13, 45, 34]<br>t.append(91)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "7",
+      "91",
+      "8"
+     ],
+     "a": 1,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [16, 10, 17, 28, 2, 41]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "16",
+      "51",
+      "57",
+      "18"
+     ],
+     "a": 2,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [28, 40, 49, 3, 10, 44]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "84",
+      "38",
+      "72",
+      "28"
+     ],
+     "a": 2,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [42, 3, 4, 40, 30, 22]<br>t.append(59)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "59",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [36, 37, 20, 28, 9, 6, 45]<br>t.append(81)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "9",
+      "81",
+      "7"
+     ],
+     "a": 0,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [30, 24, 33, 21, 13]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "33",
+      "13",
+      "30",
+      "121"
+     ],
+     "a": 0,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>t = [35, 4, 17, 29, 6, 8]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "43",
+      "35",
+      "12",
+      "41"
+     ],
+     "a": 0,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [27, 33, 36, 42, 37]<br>print(t[2:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[36, 42, 37]",
+      "[33, 36]",
+      "[42, 37]",
+      "[36, 42]"
+     ],
+     "a": 3,
+     "e": "La fetta t[2:4] si ferma prima dell’indice 4."
+    },
+    {
+     "q": "<span class='code'>t = [13, 48, 42, 1, 3, 22]<br>print(t[2])</span>Che cosa stampa questo programma?",
+     "c": [
+      "48",
+      "1",
+      "42",
+      "2"
+     ],
+     "a": 2,
+     "e": "Gli indici partono da 0: t[2] è il 3° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [30, 23, 14, 18, 11]<br>t.append(76)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "6",
+      "76",
+      "5"
+     ],
+     "a": 1,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [29, 46, 11, 5, 23, 16, 13]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "13",
+      "46",
+      "29",
+      "5"
+     ],
+     "a": 1,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>t = [48, 38, 8, 5, 36, 15, 34]<br>print(t[1:3])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[48, 38]",
+      "[8, 5]",
+      "[38, 8]",
+      "[38, 8, 5]"
+     ],
+     "a": 2,
+     "e": "La fetta t[1:3] si ferma prima dell’indice 3."
+    },
+    {
+     "q": "<span class='code'>t = [29, 19, 48, 9, 32, 30, 43]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "72",
+      "59",
+      "29",
+      "62"
+     ],
+     "a": 0,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [21, 5, 30, 43, 28, 24]<br>t.append(60)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "60"
+     ],
+     "a": 0,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [26, 10, 1, 15, 33, 17, 16]<br>print(t[4:6])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[17, 16]",
+      "[15, 33]",
+      "[33, 17, 16]",
+      "[33, 17]"
+     ],
+     "a": 3,
+     "e": "La fetta t[4:6] si ferma prima dell’indice 6."
+    },
+    {
+     "q": "<span class='code'>t = [38, 29, 32, 12, 33]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "50",
+      "62",
+      "38",
+      "71"
+     ],
+     "a": 3,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    }
+   ]
+  },
+  {
+   "title": "Stringhe",
+   "items": [
+    {
+     "q": "<span class='code'>s = &#39;tastiera&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "st",
+      "ast",
+      "asti",
+      "tas"
+     ],
+     "a": 1,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "ari",
+      "aria",
+      "ri",
+      "var"
+     ],
+     "a": 0,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computer&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "r",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "go",
+      "lgor",
+      "alg",
+      "lgo"
+     ],
+     "a": 3,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "fo",
+      "nfo",
+      "inf",
+      "nfor"
+     ],
+     "a": 1,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programma&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;g&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si contano le «g»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;tastiera&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "areitsat",
+      "astiera",
+      "reitsat",
+      "tastiera"
+     ],
+     "a": 0,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "nohtyp",
+      "python",
+      "ython",
+      "ohtyp"
+     ],
+     "a": 0,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computer&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "etupmoc",
+      "computer",
+      "retupmoc",
+      "omputer"
+     ],
+     "a": 2,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;t&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "1",
+      "6",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "Si contano le «t»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "nformatica",
+      "acitamrofni",
+      "informatica",
+      "citamrofni"
+     ],
+     "a": 1,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "e",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;tastiera&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "7",
+      "9",
+      "a"
+     ],
+     "a": 0,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computer&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "ompu",
+      "mp",
+      "com",
+      "omp"
+     ],
+     "a": 3,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "n",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;l&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "2",
+      "0",
+      "1",
+      "9"
+     ],
+     "a": 2,
+     "e": "Si contano le «l»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programma&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "9",
+      "a",
+      "10"
+     ],
+     "a": 1,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "ariabile",
+      "libairav",
+      "variabile",
+      "elibairav"
+     ],
+     "a": 3,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;computer&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;c&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "2",
+      "1",
+      "0",
+      "8"
+     ],
+     "a": 1,
+     "e": "Si contano le «c»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;p&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si contano le «p»: 1."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Che cosa indica «lista»?",
+     "c": [
+      "la posizione di un elemento, a partire da 0",
+      "una sequenza modificabile di elementi, scritta tra parentesi quadre",
+      "crea una lista con la notazione [espressione for x in t]",
+      "restituisce il numero di elementi"
+     ],
+     "a": 1,
+     "e": "Lista: una sequenza modificabile di elementi, scritta tra parentesi quadre."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: l’estrazione di una parte con la notazione t[a:b]?",
+     "c": [
+      "upper()",
+      "t[-1]",
+      "slicing",
+      "lista per comprensione"
+     ],
+     "a": 2,
+     "e": "Slicing: l’estrazione di una parte con la notazione t[a:b]."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: l’ultimo elemento della lista?",
+     "c": [
+      "t[-1]",
+      "slicing",
+      "lista per comprensione",
+      "in"
+     ],
+     "a": 0,
+     "e": "T[-1]: l’ultimo elemento della lista."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: restituisce la stringa in lettere maiuscole?",
+     "c": [
+      "append()",
+      "lista per comprensione",
+      "upper()",
+      "lista"
+     ],
+     "a": 2,
+     "e": "Upper(): restituisce la stringa in lettere maiuscole."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "stringa – l’estrazione di una parte con la notazione t[a:b]",
+      "in – verifica se un elemento è contenuto",
+      "upper() – restituisce la stringa in lettere maiuscole",
+      "lista – una sequenza modificabile di elementi, scritta tra parentesi quadre"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: stringa – una sequenza di caratteri non modificabile."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la posizione di un elemento, a partire da 0?",
+     "c": [
+      "t[-1]",
+      "indice",
+      "len()",
+      "stringa"
+     ],
+     "a": 1,
+     "e": "Indice: la posizione di un elemento, a partire da 0."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: restituisce il numero di elementi?",
+     "c": [
+      "lista per comprensione",
+      "len()",
+      "lista",
+      "stringa"
+     ],
+     "a": 1,
+     "e": "Len(): restituisce il numero di elementi."
+    },
+    {
+     "q": "Che cosa indica «in»?",
+     "c": [
+      "verifica se un elemento è contenuto",
+      "aggiunge un elemento in fondo alla lista",
+      "una sequenza modificabile di elementi, scritta tra parentesi quadre",
+      "restituisce la stringa in lettere maiuscole"
+     ],
+     "a": 0,
+     "e": "In: verifica se un elemento è contenuto."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: verifica se un elemento è contenuto?",
+     "c": [
+      "t[-1]",
+      "append()",
+      "in",
+      "indice"
+     ],
+     "a": 2,
+     "e": "In: verifica se un elemento è contenuto."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "in – verifica se un elemento è contenuto",
+      "indice – la posizione di un elemento, a partire da 0",
+      "lista – una sequenza modificabile di elementi, scritta tra parentesi quadre",
+      "lista per comprensione – una sequenza modificabile di elementi, scritta tra parentesi quadre"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: lista per comprensione – crea una lista con la notazione [espressione for x in t]."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "lista – una sequenza modificabile di elementi, scritta tra parentesi quadre",
+      "indice – la posizione di un elemento, a partire da 0",
+      "len() – restituisce il numero di elementi",
+      "t[-1] – una sequenza di caratteri non modificabile"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: t[-1] – l’ultimo elemento della lista."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "lista – una sequenza modificabile di elementi, scritta tra parentesi quadre",
+      "slicing – la posizione di un elemento, a partire da 0",
+      "len() – restituisce il numero di elementi",
+      "indice – la posizione di un elemento, a partire da 0"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: slicing – l’estrazione di una parte con la notazione t[a:b]."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: aggiunge un elemento in fondo alla lista?",
+     "c": [
+      "append()",
+      "upper()",
+      "len()",
+      "lista"
+     ],
+     "a": 0,
+     "e": "Append(): aggiunge un elemento in fondo alla lista."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una sequenza di caratteri non modificabile?",
+     "c": [
+      "lista per comprensione",
+      "slicing",
+      "append()",
+      "stringa"
+     ],
+     "a": 3,
+     "e": "Stringa: una sequenza di caratteri non modificabile."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "lista per comprensione – crea una lista con la notazione [espressione for x in t]",
+      "lista – verifica se un elemento è contenuto",
+      "stringa – l’ultimo elemento della lista",
+      "len() – l’ultimo elemento della lista"
+     ],
+     "a": 0,
+     "e": "Lista per comprensione: crea una lista con la notazione [espressione for x in t]."
+    },
+    {
+     "q": "Che cosa indica «upper()»?",
+     "c": [
+      "restituisce il numero di elementi",
+      "l’ultimo elemento della lista",
+      "l’estrazione di una parte con la notazione t[a:b]",
+      "restituisce la stringa in lettere maiuscole"
+     ],
+     "a": 3,
+     "e": "Upper(): restituisce la stringa in lettere maiuscole."
+    },
+    {
+     "q": "Che cosa indica «indice»?",
+     "c": [
+      "verifica se un elemento è contenuto",
+      "una sequenza di caratteri non modificabile",
+      "aggiunge un elemento in fondo alla lista",
+      "la posizione di un elemento, a partire da 0"
+     ],
+     "a": 3,
+     "e": "Indice: la posizione di un elemento, a partire da 0."
+    },
+    {
+     "q": "Che cosa indica «slicing»?",
+     "c": [
+      "verifica se un elemento è contenuto",
+      "una sequenza di caratteri non modificabile",
+      "l’estrazione di una parte con la notazione t[a:b]",
+      "aggiunge un elemento in fondo alla lista"
+     ],
+     "a": 2,
+     "e": "Slicing: l’estrazione di una parte con la notazione t[a:b]."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "len() – restituisce il numero di elementi",
+      "lista per comprensione – la posizione di un elemento, a partire da 0",
+      "stringa – una sequenza di caratteri non modificabile",
+      "indice – la posizione di un elemento, a partire da 0"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: lista per comprensione – crea una lista con la notazione [espressione for x in t]."
+    },
+    {
+     "q": "Che cosa indica «stringa»?",
+     "c": [
+      "restituisce la stringa in lettere maiuscole",
+      "verifica se un elemento è contenuto",
+      "una sequenza di caratteri non modificabile",
+      "l’ultimo elemento della lista"
+     ],
+     "a": 2,
+     "e": "Stringa: una sequenza di caratteri non modificabile."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale frase sulle liste è sbagliata?",
+     "c": [
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "Il primo elemento di una lista ha indice 1.",
+      "Il primo elemento di una lista ha indice 0.",
+      "len(&#39;ciao&#39;) vale 4."
+     ],
+     "a": 1,
+     "e": "La frase «Il primo elemento di una lista ha indice 1» è falsa. Ha indice 0."
+    },
+    {
+     "q": "Quale affermazione sulle liste è vera?",
+     "c": [
+      "append aggiunge in fondo alla lista.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "t[1:3] contiene tre elementi.",
+      "Il primo elemento di una lista ha indice 1."
+     ],
+     "a": 0,
+     "e": "append aggiunge in fondo alla lista."
+    },
+    {
+     "q": "Quale affermazione sulle liste è falsa?",
+     "c": [
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "len(&#39;ciao&#39;) vale 4.",
+      "t[1:3] contiene gli elementi di indice 1 e 2."
+     ],
+     "a": 1,
+     "e": "La frase «Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s» è falsa. Le stringhe sono immutabili: si ottiene un errore."
+    },
+    {
+     "q": "Quale frase sulle liste è sbagliata?",
+     "c": [
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "append aggiunge in fondo alla lista.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "len(&#39;ciao&#39;) vale 4."
+     ],
+     "a": 2,
+     "e": "La frase «Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s» è falsa. Le stringhe sono immutabili: si ottiene un errore."
+    },
+    {
+     "q": "Quale frase sulle stringhe è sbagliata?",
+     "c": [
+      "Il primo elemento di una lista ha indice 0.",
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "append aggiunge in fondo alla lista.",
+      "Il primo elemento di una lista ha indice 1."
+     ],
+     "a": 3,
+     "e": "La frase «Il primo elemento di una lista ha indice 1» è falsa. Ha indice 0."
+    },
+    {
+     "q": "Quale affermazione sulle liste è vera?",
+     "c": [
+      "len(t) è l’indice dell’ultimo elemento.",
+      "t[1:3] contiene gli elementi di indice 1 e 2.",
+      "Il primo elemento di una lista ha indice 1.",
+      "t[1:3] contiene tre elementi."
+     ],
+     "a": 1,
+     "e": "t[1:3] contiene gli elementi di indice 1 e 2."
+    },
+    {
+     "q": "Quale frase sulle liste è corretta?",
+     "c": [
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "len(t) è l’indice dell’ultimo elemento.",
+      "Il primo elemento di una lista ha indice 1.",
+      "append aggiunge in fondo alla lista."
+     ],
+     "a": 3,
+     "e": "append aggiunge in fondo alla lista."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è falsa?",
+     "c": [
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "len(&#39;ciao&#39;) vale 4.",
+      "append aggiunge in fondo alla lista.",
+      "t[1:3] contiene gli elementi di indice 1 e 2."
+     ],
+     "a": 0,
+     "e": "La frase «Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s» è falsa. Le stringhe sono immutabili: si ottiene un errore."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è vera?",
+     "c": [
+      "Il primo elemento di una lista ha indice 1.",
+      "t[1:3] contiene tre elementi.",
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s."
+     ],
+     "a": 2,
+     "e": "Le stringhe non si possono modificare carattere per carattere."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è vera?",
+     "c": [
+      "append aggiunge in fondo alla lista.",
+      "len(t) è l’indice dell’ultimo elemento.",
+      "Il primo elemento di una lista ha indice 1.",
+      "t[1:3] contiene tre elementi."
+     ],
+     "a": 0,
+     "e": "append aggiunge in fondo alla lista."
+    },
+    {
+     "q": "Quale frase sulle stringhe è corretta?",
+     "c": [
+      "Il primo elemento di una lista ha indice 1.",
+      "Il primo elemento di una lista ha indice 0.",
+      "t[1:3] contiene tre elementi.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s."
+     ],
+     "a": 1,
+     "e": "Il primo elemento di una lista ha indice 0."
+    },
+    {
+     "q": "Quale frase sulle liste è corretta?",
+     "c": [
+      "len(t) è l’indice dell’ultimo elemento.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "len(&#39;ciao&#39;) vale 4.",
+      "t[1:3] contiene tre elementi."
+     ],
+     "a": 2,
+     "e": "len(&#39;ciao&#39;) vale 4."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è vera?",
+     "c": [
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "Il primo elemento di una lista ha indice 1.",
+      "Il primo elemento di una lista ha indice 0.",
+      "t[1:3] contiene tre elementi."
+     ],
+     "a": 2,
+     "e": "Il primo elemento di una lista ha indice 0."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è vera?",
+     "c": [
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "Il primo elemento di una lista ha indice 1.",
+      "t[1:3] contiene gli elementi di indice 1 e 2.",
+      "t[1:3] contiene tre elementi."
+     ],
+     "a": 2,
+     "e": "t[1:3] contiene gli elementi di indice 1 e 2."
+    },
+    {
+     "q": "Quale affermazione sulle liste è vera?",
+     "c": [
+      "t[1:3] contiene tre elementi.",
+      "Il primo elemento di una lista ha indice 1.",
+      "Con s[0] = &#39;C&#39; si cambia la prima lettera della stringa s.",
+      "Le stringhe non si possono modificare carattere per carattere."
+     ],
+     "a": 3,
+     "e": "Le stringhe non si possono modificare carattere per carattere."
+    },
+    {
+     "q": "Quale affermazione sulle liste è falsa?",
+     "c": [
+      "t[1:3] contiene gli elementi di indice 1 e 2.",
+      "Il primo elemento di una lista ha indice 0.",
+      "len(&#39;ciao&#39;) vale 4.",
+      "Il primo elemento di una lista ha indice 1."
+     ],
+     "a": 3,
+     "e": "La frase «Il primo elemento di una lista ha indice 1» è falsa. Ha indice 0."
+    },
+    {
+     "q": "Quale affermazione sulle stringhe è falsa?",
+     "c": [
+      "append aggiunge in fondo alla lista.",
+      "Il primo elemento di una lista ha indice 1.",
+      "len(&#39;ciao&#39;) vale 4.",
+      "Il primo elemento di una lista ha indice 0."
+     ],
+     "a": 1,
+     "e": "La frase «Il primo elemento di una lista ha indice 1» è falsa. Ha indice 0."
+    },
+    {
+     "q": "Quale frase sulle liste è corretta?",
+     "c": [
+      "len(t) è l’indice dell’ultimo elemento.",
+      "t[1:3] contiene tre elementi.",
+      "Il primo elemento di una lista ha indice 1.",
+      "t[1:3] contiene gli elementi di indice 1 e 2."
+     ],
+     "a": 3,
+     "e": "t[1:3] contiene gli elementi di indice 1 e 2."
+    },
+    {
+     "q": "Quale frase sulle stringhe è sbagliata?",
+     "c": [
+      "len(t) è l’indice dell’ultimo elemento.",
+      "append aggiunge in fondo alla lista.",
+      "t[1:3] contiene gli elementi di indice 1 e 2.",
+      "Le stringhe non si possono modificare carattere per carattere."
+     ],
+     "a": 0,
+     "e": "La frase «len(t) è l’indice dell’ultimo elemento» è falsa. L’ultimo indice è len(t) − 1."
+    },
+    {
+     "q": "Quale frase sulle stringhe è corretta?",
+     "c": [
+      "Le stringhe non si possono modificare carattere per carattere.",
+      "t[1:3] contiene tre elementi.",
+      "Il primo elemento di una lista ha indice 1.",
+      "len(t) è l’indice dell’ultimo elemento."
+     ],
+     "a": 0,
+     "e": "Le stringhe non si possono modificare carattere per carattere."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "<span class='code'>t = [43, 42, 3, 1, 25, 31]<br>t.append(60)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "60",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [17, 34, 13, 25, 28]<br>print(t[2])</span>Che cosa stampa questo programma?",
+     "c": [
+      "13",
+      "2",
+      "34",
+      "25"
+     ],
+     "a": 0,
+     "e": "Gli indici partono da 0: t[2] è il 3° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [25, 46, 11, 49, 36, 2]<br>t.append(83)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "83"
+     ],
+     "a": 0,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [7, 2, 38, 14, 25, 1, 5]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "1",
+      "38",
+      "5"
+     ],
+     "a": 2,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>t = [19, 6, 25, 13, 39]<br>t.append(96)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "96"
+     ],
+     "a": 1,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [12, 15, 10, 20, 24, 16, 11]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "26",
+      "28",
+      "23",
+      "12"
+     ],
+     "a": 2,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [3, 10, 25, 21, 32, 30]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "35",
+      "40",
+      "3",
+      "33"
+     ],
+     "a": 3,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;o&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "11",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si contano le «o»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;r&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "1",
+      "2",
+      "0"
+     ],
+     "a": 1,
+     "e": "Si contano le «r»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;monitor&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "r",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "o",
+      "8",
+      "10",
+      "9"
+     ],
+     "a": 3,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>t = [12, 21, 2, 9, 17, 1]<br>t.append(83)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "83",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [43, 38, 20, 33, 12]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "55",
+      "76",
+      "43",
+      "50"
+     ],
+     "a": 0,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [44, 22, 25, 3, 40]<br>t.append(70)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "70"
+     ],
+     "a": 1,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programma&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "og",
+      "rogr",
+      "pro",
+      "rog"
+     ],
+     "a": 3,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "12",
+      "11",
+      "a",
+      "10"
+     ],
+     "a": 1,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>t = [21, 44, 33, 3, 40]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "24",
+      "61",
+      "84",
+      "21"
+     ],
+     "a": 1,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [14, 2, 9, 12, 33, 35]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "37",
+      "47",
+      "14",
+      "49"
+     ],
+     "a": 3,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    },
+    {
+     "q": "<span class='code'>t = [26, 10, 38, 36, 19]<br>t.append(70)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "7",
+      "70",
+      "5"
+     ],
+     "a": 0,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [9, 40, 7, 20, 23]<br>print(t[-1] + t[0])</span>Che cosa stampa questo programma?",
+     "c": [
+      "32",
+      "9",
+      "29",
+      "63"
+     ],
+     "a": 0,
+     "e": "t[-1] è l’ultimo elemento e t[0] il primo."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "seconda-liceo"
+}

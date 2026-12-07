@@ -2878,6 +2878,13 @@ FR / Informatique（SNT : programme de seconde, BO spécial n° 1 du 22 janvier 
 TF は 1 つの topic で 20 問作ると足りないので 10 + 10 に分ける。standard_code は「Programme de SNT · Internet」「Spécialité NSI de première · Algorithmique」。トピックは topics.php の `topic_defs_informatique_fr()`、MQ_TOPIC_FIELD にも入れた
 FR / Informatique は seconde（SNT 8）・première（NSI 14）・terminale（NSI 12）の 34 単元まで完了。collège（algorithmique et programmation、Scratch）は必要なら後で
 
+IT / Informatica（Indicazioni nazionali per i licei, DM 211/2010：liceo scientifico, opzione scienze applicate, Informatica）— country `it`、subject `informatica`（name「Informatica」、sort 4）、grade `prima-liceo`〜`quinta-liceo`。問題はすべて自前のイタリア語、コードは Python。
+生成：`python3 tools/it_inf.py terza-liceo [slug|番号]`（seed は 200000 + 1000 × n + 番号、n は prima-liceo 9 … quinta-liceo 13）。単元は `tools/it_i1.py`（prima・seconda）・`it_i3.py`（terza・quarta）・`it_i5.py`（quinta）の UNITS(grade)、`it_inf.I(dom, slug, …, sets)`（sets は lambda K、K は it_sci.K）。
+it_inf.esc は <span class='code'> の外だけ it_sci.esc（前置詞＋冠詞の縮約）をかけ、' と " は &#39; &quot; に。問題関数は `tools/it_inf_gen.py`（Python は実行して答えを出す：basi・somma_bin・complemento2・testo・immagine・unita・rle・booleano・porta・assegna・ciclo・selezione・lista・dizionario・funzione・stringa・ord_insertion・ord_selection・bubble・ricerca_bin・complessita・foglio・ip・velocita・pila_coda・ricorsione・oggetti・sql・cesare・xor・merge・turing・bisezione・passi_bisezione・errori・trapezi）。
+プールが小さい問題関数（passi_bisezione 9・immagine 16・porta 24・complessita 22・selezione 31・trapezi 34・bisezione 36・testo 45）は単元の合計で数を超えない。domain は DM 211 の 8 分野（AC Architettura dei computer／SO Sistemi operativi／AL Algoritmi e linguaggi di programmazione／DE Elaborazione digitale dei documenti／RC Reti di computer／IS Struttura di Internet e servizi／CS Computazione, calcolo numerico e simulazione／BD Basi di dati）、standard_code は「Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Basi di dati」。
+トピックは topics.php の `topic_defs_informatica_it()`、MQ_TOPIC_FIELD にも入れた。学年を足したら `python3 tools/cs_catalog.py`
+IT / Informatica は prima〜quinta liceo（31 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

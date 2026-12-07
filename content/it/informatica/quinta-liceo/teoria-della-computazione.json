@@ -1,0 +1,1157 @@
+{
+ "slug": "teoria-della-computazione",
+ "title": "Teoria della computazione e macchina di Turing",
+ "seo_title": "Teoria della computazione – Informatica quinta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Teoria della computazione",
+ "domain": "Computazione, calcolo numerico e simulazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Computazione, calcolo numerico e simulazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Conoscere i modelli di calcolo, la macchina di Turing e i limiti di ciò che un algoritmo può calcolare. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, quinto anno, DM 211/2010)",
+ "meta_desc": "Teoria della computazione in informatica (quinta liceo, liceo scientifico scienze applicate): automi a stati finiti, macchina di Turing, tesi di Church-Turing, macchina universale, problemi decidibili e indecidibili, problema della fermata. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Non tutto è calcolabile",
+ "key_sub": "Il problema della fermata non può essere risolto da nessun algoritmo.",
+ "body_html": "<h2>Come si ragiona</h2><p>Un <b>automa a stati finiti</b> legge una sequenza di simboli e cambia stato; accetta se termina in uno stato finale.</p><p>La <b>macchina di Turing</b> ha un nastro, una testina e una tabella di regole: legge, scrive, si sposta e cambia stato. Secondo la <b>tesi di Church-Turing</b> calcola tutto ciò che è calcolabile.</p><p>Esistono problemi <b>indecidibili</b>: il <b>problema della fermata</b> (stabilire se un programma qualsiasi termina) non ha soluzione algoritmica.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Una macchina inverte ogni bit del nastro 1011. Che cosa resta?</p><p class='sn-ex-s'>1 → 0, 0 → 1.</p><p class='sn-ex-s'>Si procede da sinistra verso destra.</p><p class='sn-ex-a'>Risposta: 0100</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Pensare che la macchina di Turing sia un computer fisico.</td><td>È un modello matematico.</td></tr><tr><td>Confondere indecidibile con lento.</td><td>Indecidibile vuol dire che nessun algoritmo può risolverlo.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Perché la macchina di Turing è importante?",
+   "a": "Definisce che cosa vuol dire calcolare e permette di dimostrare i limiti degli algoritmi."
+  },
+  {
+   "q": "Che cosa dimostrò Turing nel 1936?",
+   "a": "Che il problema della fermata è indecidibile."
+  }
+ ],
+ "sets": [
+  {
+   "title": "La macchina di Turing",
+   "items": [
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>110101</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "101011",
+      "010100",
+      "001010",
+      "110101"
+     ],
+     "a": 2,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>011111</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "011111",
+      "100000",
+      "111110",
+      "000001"
+     ],
+     "a": 1,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>0000111</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0001111",
+      "0000111",
+      "1111000",
+      "1110000"
+     ],
+     "a": 2,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1001011</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0110100",
+      "1101001",
+      "1001011",
+      "0010110"
+     ],
+     "a": 0,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>0110</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 2 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1101101</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0010010",
+      "1101101",
+      "0100100",
+      "1011011"
+     ],
+     "a": 0,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>0000100</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0000100",
+      "1101111",
+      "0010000",
+      "1111011"
+     ],
+     "a": 3,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1101</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0100",
+      "1101",
+      "1011",
+      "0010"
+     ],
+     "a": 3,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>10010</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "10110",
+      "10010",
+      "01101",
+      "01001"
+     ],
+     "a": 2,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>001001</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Cambia stato a ogni 1 letto: 2 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1110</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0111",
+      "1000",
+      "0001",
+      "1110"
+     ],
+     "a": 2,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>10110</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>0100111</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0100111",
+      "1011000",
+      "0001101",
+      "1110010"
+     ],
+     "a": 1,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>110011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 4 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>11011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 4 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>001100</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "Cambia stato a ogni 1 letto: 2 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>0000</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "0",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 0 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>11000</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "00111",
+      "11100",
+      "11000",
+      "00011"
+     ],
+     "a": 0,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>101001</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1111110</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "1000000",
+      "1111110",
+      "0111111",
+      "0000001"
+     ],
+     "a": 3,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Che cosa indica «problema decidibile»?",
+     "c": [
+      "un modello con un numero finito di stati e transizioni",
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing"
+     ],
+     "a": 1,
+     "e": "Problema decidibile: un problema per cui esiste un algoritmo che risponde sempre sì o no."
+    },
+    {
+     "q": "Che cosa indica «problema della fermata»?",
+     "c": [
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "stabilire se un programma qualsiasi termina: è indecidibile",
+      "i problemi risolvibili in tempo polinomiale",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing"
+     ],
+     "a": 1,
+     "e": "Problema della fermata: stabilire se un programma qualsiasi termina: è indecidibile."
+    },
+    {
+     "q": "Che cosa indica «classe P»?",
+     "c": [
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "i problemi risolvibili in tempo polinomiale",
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "lo stato in cui l’automa accetta la sequenza letta"
+     ],
+     "a": 1,
+     "e": "Classe P: i problemi risolvibili in tempo polinomiale."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un modello di calcolo con un nastro, una testina e una tabella di stati?",
+     "c": [
+      "macchina di Turing",
+      "stato finale",
+      "classe P",
+      "problema della fermata"
+     ],
+     "a": 0,
+     "e": "Macchina di Turing: un modello di calcolo con un nastro, una testina e una tabella di stati."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "classe NP – i problemi le cui soluzioni si verificano in tempo polinomiale",
+      "macchina di Turing – un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "macchina di Turing universale – un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "classe P – i problemi risolvibili in tempo polinomiale"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: macchina di Turing universale – una macchina che simula qualsiasi altra macchina di Turing."
+    },
+    {
+     "q": "Che cosa indica «problema intrattabile»?",
+     "c": [
+      "un modello con un numero finito di stati e transizioni",
+      "un problema per cui si conoscono solo algoritmi esponenziali",
+      "i problemi risolvibili in tempo polinomiale",
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no"
+     ],
+     "a": 1,
+     "e": "Problema intrattabile: un problema per cui si conoscono solo algoritmi esponenziali."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: i problemi risolvibili in tempo polinomiale?",
+     "c": [
+      "stato finale",
+      "classe NP",
+      "classe P",
+      "problema della fermata"
+     ],
+     "a": 2,
+     "e": "Classe P: i problemi risolvibili in tempo polinomiale."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: stabilire se un programma qualsiasi termina: è indecidibile?",
+     "c": [
+      "automa a stati finiti",
+      "problema intrattabile",
+      "macchina di Turing universale",
+      "problema della fermata"
+     ],
+     "a": 3,
+     "e": "Problema della fermata: stabilire se un programma qualsiasi termina: è indecidibile."
+    },
+    {
+     "q": "Che cosa indica «classe NP»?",
+     "c": [
+      "i problemi le cui soluzioni si verificano in tempo polinomiale",
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "un modello con un numero finito di stati e transizioni",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing"
+     ],
+     "a": 0,
+     "e": "Classe NP: i problemi le cui soluzioni si verificano in tempo polinomiale."
+    },
+    {
+     "q": "Che cosa indica «stato finale»?",
+     "c": [
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "stabilire se un programma qualsiasi termina: è indecidibile",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing",
+      "lo stato in cui l’automa accetta la sequenza letta"
+     ],
+     "a": 3,
+     "e": "Stato finale: lo stato in cui l’automa accetta la sequenza letta."
+    },
+    {
+     "q": "Che cosa indica «tesi di Church-Turing»?",
+     "c": [
+      "una macchina che simula qualsiasi altra macchina di Turing",
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing",
+      "un modello di calcolo con un nastro, una testina e una tabella di stati"
+     ],
+     "a": 2,
+     "e": "Tesi di Church-Turing: ogni procedimento calcolabile può essere eseguito da una macchina di Turing."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "classe NP – i problemi le cui soluzioni si verificano in tempo polinomiale",
+      "stato finale – lo stato in cui l’automa accetta la sequenza letta",
+      "tesi di Church-Turing – i problemi le cui soluzioni si verificano in tempo polinomiale",
+      "classe P – i problemi risolvibili in tempo polinomiale"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: tesi di Church-Turing – ogni procedimento calcolabile può essere eseguito da una macchina di Turing."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: i problemi le cui soluzioni si verificano in tempo polinomiale?",
+     "c": [
+      "classe NP",
+      "problema della fermata",
+      "classe P",
+      "automa a stati finiti"
+     ],
+     "a": 0,
+     "e": "Classe NP: i problemi le cui soluzioni si verificano in tempo polinomiale."
+    },
+    {
+     "q": "Che cosa indica «macchina di Turing»?",
+     "c": [
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "stabilire se un programma qualsiasi termina: è indecidibile",
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing"
+     ],
+     "a": 0,
+     "e": "Macchina di Turing: un modello di calcolo con un nastro, una testina e una tabella di stati."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un modello con un numero finito di stati e transizioni?",
+     "c": [
+      "stato finale",
+      "problema intrattabile",
+      "automa a stati finiti",
+      "macchina di Turing"
+     ],
+     "a": 2,
+     "e": "Automa a stati finiti: un modello con un numero finito di stati e transizioni."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "tesi di Church-Turing – ogni procedimento calcolabile può essere eseguito da una macchina di Turing",
+      "problema intrattabile – un problema per cui si conoscono solo algoritmi esponenziali",
+      "stato finale – lo stato in cui l’automa accetta la sequenza letta",
+      "classe P – lo stato in cui l’automa accetta la sequenza letta"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: classe P – i problemi risolvibili in tempo polinomiale."
+    },
+    {
+     "q": "Che cosa indica «macchina di Turing universale»?",
+     "c": [
+      "un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "un modello di calcolo con un nastro, una testina e una tabella di stati",
+      "lo stato in cui l’automa accetta la sequenza letta",
+      "una macchina che simula qualsiasi altra macchina di Turing"
+     ],
+     "a": 3,
+     "e": "Macchina di Turing universale: una macchina che simula qualsiasi altra macchina di Turing."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un problema per cui esiste un algoritmo che risponde sempre sì o no?",
+     "c": [
+      "macchina di Turing universale",
+      "stato finale",
+      "classe P",
+      "problema decidibile"
+     ],
+     "a": 3,
+     "e": "Problema decidibile: un problema per cui esiste un algoritmo che risponde sempre sì o no."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "problema decidibile – un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "problema intrattabile – ogni procedimento calcolabile può essere eseguito da una macchina di Turing",
+      "problema della fermata – stabilire se un programma qualsiasi termina: è indecidibile",
+      "classe P – i problemi risolvibili in tempo polinomiale"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: problema intrattabile – un problema per cui si conoscono solo algoritmi esponenziali."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un problema per cui si conoscono solo algoritmi esponenziali?",
+     "c": [
+      "problema intrattabile",
+      "problema decidibile",
+      "tesi di Church-Turing",
+      "macchina di Turing universale"
+     ],
+     "a": 0,
+     "e": "Problema intrattabile: un problema per cui si conoscono solo algoritmi esponenziali."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale frase sulla macchina di Turing è sbagliata?",
+     "c": [
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande.",
+      "Un automa a stati finiti ha una memoria limitata.",
+      "Un automa a stati finiti ha infiniti stati."
+     ],
+     "a": 3,
+     "e": "La frase «Un automa a stati finiti ha infiniti stati» è falsa. Ha un numero finito di stati."
+    },
+    {
+     "q": "Quale frase sulla calcolabilità è sbagliata?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Un automa a stati finiti ha una memoria limitata.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande.",
+      "Una macchina di Turing ha un nastro potenzialmente infinito."
+     ],
+     "a": 0,
+     "e": "La frase «La macchina di Turing è un computer reale costruito da Turing» è falsa. È un modello matematico di calcolo."
+    },
+    {
+     "q": "Quale frase sulla calcolabilità è sbagliata?",
+     "c": [
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande.",
+      "Un automa a stati finiti ha infiniti stati.",
+      "Il problema della fermata è indecidibile.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing."
+     ],
+     "a": 1,
+     "e": "La frase «Un automa a stati finiti ha infiniti stati» è falsa. Ha un numero finito di stati."
+    },
+    {
+     "q": "Quale frase sulla macchina di Turing è corretta?",
+     "c": [
+      "Un automa a stati finiti ha infiniti stati.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Una macchina di Turing ha un nastro potenzialmente infinito."
+     ],
+     "a": 3,
+     "e": "Una macchina di Turing ha un nastro potenzialmente infinito."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è vera?",
+     "c": [
+      "Esistono problemi che nessun algoritmo può risolvere.",
+      "Un automa a stati finiti ha infiniti stati.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce."
+     ],
+     "a": 0,
+     "e": "Esistono problemi che nessun algoritmo può risolvere."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è vera?",
+     "c": [
+      "Un automa a stati finiti ha infiniti stati.",
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande."
+     ],
+     "a": 3,
+     "e": "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è vera?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce."
+     ],
+     "a": 2,
+     "e": "Un computer moderno non calcola più funzioni di una macchina di Turing."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è vera?",
+     "c": [
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Un automa a stati finiti ha una memoria limitata.",
+      "Un automa a stati finiti ha infiniti stati."
+     ],
+     "a": 2,
+     "e": "Un automa a stati finiti ha una memoria limitata."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è vera?",
+     "c": [
+      "Un automa a stati finiti ha infiniti stati.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "La macchina di Turing è un computer reale costruito da Turing."
+     ],
+     "a": 1,
+     "e": "Un computer moderno non calcola più funzioni di una macchina di Turing."
+    },
+    {
+     "q": "Quale frase sulla calcolabilità è sbagliata?",
+     "c": [
+      "È stato dimostrato che P è diverso da NP.",
+      "Il problema della fermata è indecidibile.",
+      "Una macchina di Turing ha un nastro potenzialmente infinito.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing."
+     ],
+     "a": 0,
+     "e": "La frase «È stato dimostrato che P è diverso da NP» è falsa. È ancora un problema aperto."
+    },
+    {
+     "q": "Quale frase sulla macchina di Turing è corretta?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce."
+     ],
+     "a": 2,
+     "e": "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è vera?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Una macchina di Turing ha un nastro potenzialmente infinito."
+     ],
+     "a": 3,
+     "e": "Una macchina di Turing ha un nastro potenzialmente infinito."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è falsa?",
+     "c": [
+      "Il problema della fermata è indecidibile.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Esistono problemi che nessun algoritmo può risolvere."
+     ],
+     "a": 2,
+     "e": "La frase «È stato dimostrato che P è diverso da NP» è falsa. È ancora un problema aperto."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è falsa?",
+     "c": [
+      "Esistono problemi che nessun algoritmo può risolvere.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Una macchina di Turing ha un nastro potenzialmente infinito."
+     ],
+     "a": 1,
+     "e": "La frase «Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce» è falsa. Esistono problemi indecidibili, come quello della fermata."
+    },
+    {
+     "q": "Quale frase sulla macchina di Turing è sbagliata?",
+     "c": [
+      "Una macchina di Turing ha un nastro potenzialmente infinito.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande.",
+      "È stato dimostrato che P è diverso da NP.",
+      "Esistono problemi che nessun algoritmo può risolvere."
+     ],
+     "a": 2,
+     "e": "La frase «È stato dimostrato che P è diverso da NP» è falsa. È ancora un problema aperto."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è vera?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Il problema della fermata è indecidibile.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "Un automa a stati finiti ha infiniti stati."
+     ],
+     "a": 1,
+     "e": "Il problema della fermata è indecidibile."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è falsa?",
+     "c": [
+      "Una macchina di Turing ha un nastro potenzialmente infinito.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Esistono problemi che nessun algoritmo può risolvere.",
+      "La macchina di Turing è un computer reale costruito da Turing."
+     ],
+     "a": 3,
+     "e": "La frase «La macchina di Turing è un computer reale costruito da Turing» è falsa. È un modello matematico di calcolo."
+    },
+    {
+     "q": "Quale affermazione sulla calcolabilità è vera?",
+     "c": [
+      "Una macchina di Turing ha un nastro potenzialmente infinito.",
+      "Un automa a stati finiti ha infiniti stati.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce.",
+      "La macchina di Turing è un computer reale costruito da Turing."
+     ],
+     "a": 0,
+     "e": "Una macchina di Turing ha un nastro potenzialmente infinito."
+    },
+    {
+     "q": "Quale frase sulla macchina di Turing è corretta?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Esistono problemi che nessun algoritmo può risolvere.",
+      "Un automa a stati finiti ha infiniti stati.",
+      "Ogni problema si può risolvere con un algoritmo, basta un computer abbastanza veloce."
+     ],
+     "a": 1,
+     "e": "Esistono problemi che nessun algoritmo può risolvere."
+    },
+    {
+     "q": "Quale affermazione sulla macchina di Turing è falsa?",
+     "c": [
+      "La macchina di Turing è un computer reale costruito da Turing.",
+      "Il problema della fermata è indecidibile.",
+      "Un computer moderno non calcola più funzioni di una macchina di Turing.",
+      "Un algoritmo O(2ⁿ) diventa inutilizzabile per n grande."
+     ],
+     "a": 0,
+     "e": "La frase «La macchina di Turing è un computer reale costruito da Turing» è falsa. È un modello matematico di calcolo."
+    }
+   ]
+  },
+  {
+   "title": "Logica e codifica",
+   "items": [
+    {
+     "q": "Come si scrive <b>186</b> in binario?",
+     "c": [
+      "10111001",
+      "10111010",
+      "1011101",
+      "10111011"
+     ],
+     "a": 1,
+     "e": "Divisioni successive per 2, leggendo i resti dal basso verso l’alto: 186 = 10111010₂."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>11101110</b>₂?",
+     "c": [
+      "239",
+      "119",
+      "238",
+      "237"
+     ],
+     "a": 2,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 128 + 64 + 32 + 8 + 4 + 2 = 238."
+    },
+    {
+     "q": "Nella tabella di verità della porta <b>NOR</b> a due ingressi, quante righe danno uscita 1?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si provano le 4 combinazioni: 1 danno 1."
+    },
+    {
+     "q": "Qual è l’uscita della porta <b>OR</b> con ingressi A = 1 e B = 0?",
+     "c": [
+      "1",
+      "Non si può dire",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "Tabella di verità di OR: per (1, 0) l’uscita è 1."
+    },
+    {
+     "q": "Nella tabella di verità della porta <b>AND</b> a due ingressi, quante righe danno uscita 1?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si provano le 4 combinazioni: 1 danno 1."
+    },
+    {
+     "q": "Qual è l’uscita della porta <b>AND</b> con ingressi A = 1 e B = 1?",
+     "c": [
+      "2",
+      "Non si può dire",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "Tabella di verità di AND: per (1, 1) l’uscita è 1."
+    },
+    {
+     "q": "Qual è il numero naturale più grande rappresentabile con <b>10 bit</b>?",
+     "c": [
+      "1023",
+      "512",
+      "1024",
+      "20"
+     ],
+     "a": 0,
+     "e": "Con 10 bit si hanno 2^10 = 1024 combinazioni, da 0 a 1023."
+    },
+    {
+     "q": "Come si scrive <b>251</b> in esadecimale?",
+     "c": [
+      "BF",
+      "FC",
+      "FB",
+      "FA"
+     ],
+     "a": 2,
+     "e": "251 = 15 × 16 + 11, cioè FB₁₆."
+    },
+    {
+     "q": "Come si scrive <b>92</b> in esadecimale?",
+     "c": [
+      "5B",
+      "C5",
+      "5D",
+      "5C"
+     ],
+     "a": 3,
+     "e": "92 = 5 × 16 + 12, cioè 5C₁₆."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>34</b>₁₆?",
+     "c": [
+      "34",
+      "36",
+      "53",
+      "52"
+     ],
+     "a": 3,
+     "e": "34₁₆ = 3 × 16 + 4 = 52."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>A2</b>₁₆?",
+     "c": [
+      "146",
+      "162",
+      "163",
+      "178"
+     ],
+     "a": 1,
+     "e": "A2₁₆ = 10 × 16 + 2 = 162."
+    },
+    {
+     "q": "Come si scrive <b>01001010</b>₂ in esadecimale?",
+     "c": [
+      "5A",
+      "4A",
+      "4B",
+      "A4"
+     ],
+     "a": 1,
+     "e": "Si raggruppano i bit a gruppi di 4: 0100 1010 → 4A."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>10100</b>₂?",
+     "c": [
+      "5",
+      "20",
+      "19",
+      "21"
+     ],
+     "a": 1,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 16 + 4 = 20."
+    },
+    {
+     "q": "Nella tabella di verità della porta <b>NAND</b> a due ingressi, quante righe danno uscita 1?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Si provano le 4 combinazioni: 3 danno 1."
+    },
+    {
+     "q": "Qual è l’uscita della porta <b>XOR</b> con ingressi A = 0 e B = 1?",
+     "c": [
+      "0",
+      "1",
+      "Non si può dire",
+      "2"
+     ],
+     "a": 1,
+     "e": "Tabella di verità di XOR: per (0, 1) l’uscita è 1."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>1001</b>₂?",
+     "c": [
+      "9",
+      "8",
+      "10",
+      "18"
+     ],
+     "a": 0,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 8 + 1 = 9."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>11010</b>₂?",
+     "c": [
+      "27",
+      "11",
+      "25",
+      "26"
+     ],
+     "a": 3,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 16 + 8 + 2 = 26."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>18</b>₁₆?",
+     "c": [
+      "24",
+      "25",
+      "8",
+      "18"
+     ],
+     "a": 0,
+     "e": "18₁₆ = 1 × 16 + 8 = 24."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>1011</b>₂?",
+     "c": [
+      "11",
+      "10",
+      "12",
+      "13"
+     ],
+     "a": 0,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 8 + 2 + 1 = 11."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>76</b>₁₆?",
+     "c": [
+      "119",
+      "102",
+      "76",
+      "118"
+     ],
+     "a": 3,
+     "e": "76₁₆ = 7 × 16 + 6 = 118."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>111011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "1",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Cambia stato a ogni 1 letto: 5 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>0011011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "7",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 4 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>10111</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "1"
+     ],
+     "a": 2,
+     "e": "Cambia stato a ogni 1 letto: 4 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>0011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 2 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una macchina che simula qualsiasi altra macchina di Turing?",
+     "c": [
+      "tesi di Church-Turing",
+      "problema intrattabile",
+      "classe NP",
+      "macchina di Turing universale"
+     ],
+     "a": 3,
+     "e": "Macchina di Turing universale: una macchina che simula qualsiasi altra macchina di Turing."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>1110</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>1010111</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "7",
+      "5",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 5 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "problema della fermata – un problema per cui esiste un algoritmo che risponde sempre sì o no",
+      "macchina di Turing – stabilire se un programma qualsiasi termina: è indecidibile",
+      "automa a stati finiti – un modello con un numero finito di stati e transizioni",
+      "problema decidibile – stabilire se un programma qualsiasi termina: è indecidibile"
+     ],
+     "a": 2,
+     "e": "Automa a stati finiti: un modello con un numero finito di stati e transizioni."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>1000</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "0001",
+      "0111",
+      "1110",
+      "1000"
+     ],
+     "a": 1,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>111001</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "000110",
+      "111001",
+      "100111",
+      "011000"
+     ],
+     "a": 0,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>110100</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "classe NP – i problemi le cui soluzioni si verificano in tempo polinomiale",
+      "macchina di Turing universale – i problemi risolvibili in tempo polinomiale",
+      "classe P – ogni procedimento calcolabile può essere eseguito da una macchina di Turing",
+      "tesi di Church-Turing – lo stato in cui l’automa accetta la sequenza letta"
+     ],
+     "a": 0,
+     "e": "Classe NP: i problemi le cui soluzioni si verificano in tempo polinomiale."
+    },
+    {
+     "q": "Che cosa indica «automa a stati finiti»?",
+     "c": [
+      "un modello con un numero finito di stati e transizioni",
+      "stabilire se un programma qualsiasi termina: è indecidibile",
+      "i problemi risolvibili in tempo polinomiale",
+      "ogni procedimento calcolabile può essere eseguito da una macchina di Turing"
+     ],
+     "a": 0,
+     "e": "Automa a stati finiti: un modello con un numero finito di stati e transizioni."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>01010</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "1"
+     ],
+     "a": 0,
+     "e": "Cambia stato a ogni 1 letto: 2 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>01011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>10011</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>001110</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Cambia stato a ogni 1 letto: 3 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "problema decidibile – una macchina che simula qualsiasi altra macchina di Turing",
+      "macchina di Turing – stabilire se un programma qualsiasi termina: è indecidibile",
+      "problema intrattabile – un problema per cui si conoscono solo algoritmi esponenziali",
+      "stato finale – stabilire se un programma qualsiasi termina: è indecidibile"
+     ],
+     "a": 2,
+     "e": "Problema intrattabile: un problema per cui si conoscono solo algoritmi esponenziali."
+    },
+    {
+     "q": "Una macchina di Turing scorre il nastro <b>0100</b> da sinistra a destra contando gli 1 (stato q0 → q1 a ogni 1 letto e viceversa). Quanti cambi di stato fa?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Cambia stato a ogni 1 letto: 1 volte. Alla fine lo stato dice se il numero di 1 è pari o dispari."
+    },
+    {
+     "q": "Una macchina di Turing parte dal primo simbolo del nastro <b>000101</b>. Regola: in q0, se legge 0 scrive 1, se legge 1 scrive 0, e si sposta a destra; sul blank si ferma. Che cosa c’è sul nastro alla fine?",
+     "c": [
+      "010111",
+      "101000",
+      "111010",
+      "000101"
+     ],
+     "a": 2,
+     "e": "La macchina inverte ogni bit e si ferma alla prima cella vuota."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quinta-liceo"
+}

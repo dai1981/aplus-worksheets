@@ -1,0 +1,1157 @@
+{
+ "slug": "merge-sort-e-divide-et-impera",
+ "title": "Merge sort e divide et impera",
+ "seo_title": "Merge sort – Informatica quarta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Merge sort",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Applicare la strategia divide et impera e seguire il funzionamento del merge sort. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Merge sort in informatica (quarta liceo, liceo scientifico scienze applicate): strategia divide et impera, fusione di liste ordinate, merge sort, numero di livelli e complessità O(n log n). 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Dividi, risolvi, fondi",
+ "key_sub": "Il merge sort divide la lista a metà, ordina le due parti e le fonde: O(n log n).",
+ "body_html": "<h2>Come si ragiona</h2><p>La strategia <b>divide et impera</b> divide il problema in sottoproblemi più piccoli, li risolve e combina le soluzioni.</p><p>Il <b>merge sort</b> divide la lista a metà fino a liste di un elemento, poi le <b>fonde</b> confrontando le teste delle due liste.</p><p>Ci sono log₂ n livelli e a ogni livello si fanno circa n confronti: la complessità è <b>O(n log n)</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Fondi [2, 7] e [3, 5].</p><p class='sn-ex-s'>2 &lt; 3: prima il 2.</p><p class='sn-ex-s'>3 &lt; 7: poi il 3, poi il 5.</p><p class='sn-ex-s'>Resta il 7.</p><p class='sn-ex-a'>Risposta: [2, 3, 5, 7]</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Concatenare le liste invece di fonderle.</td><td>Bisogna confrontare le teste a ogni passo.</td></tr><tr><td>Pensare che merge sort sia O(n²).</td><td>È O(n log n).</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Quali altri algoritmi sono divide et impera?",
+   "a": "La ricerca binaria e il quicksort."
+  },
+  {
+   "q": "Il merge sort usa memoria in più?",
+   "a": "Sì: la fusione usa una lista di appoggio."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Fusione e livelli",
+   "items": [
+    {
+     "q": "Si fondono le liste ordinate [19, 20, 30, 43] e [2, 9, 14, 26]. Qual è il risultato?",
+     "c": [
+      "[2, 9, 14, 26, 19, 20, 30, 43]",
+      "[19, 20, 30, 43, 2, 9, 14, 26]",
+      "[43, 30, 26, 20, 19, 14, 9, 2]",
+      "[2, 9, 14, 19, 20, 26, 30, 43]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Quanti livelli di divisione fa il merge sort su una lista di <b>8</b> elementi (fino a liste di un elemento)?",
+     "c": [
+      "7",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "A ogni livello si divide a metà: log₂(8) = 3 livelli."
+    },
+    {
+     "q": "Si fondono le liste ordinate [12, 17, 19, 37] e [3, 21, 31, 39]. Qual è il risultato?",
+     "c": [
+      "[3, 21, 31, 39, 12, 17, 19, 37]",
+      "[3, 12, 17, 19, 21, 31, 37, 39]",
+      "[12, 17, 19, 37, 3, 21, 31, 39]",
+      "[39, 37, 31, 21, 19, 17, 12, 3]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [3, 8, 27, 34] e [9, 13, 32, 38]. Qual è il risultato?",
+     "c": [
+      "[38, 34, 32, 27, 13, 9, 8, 3]",
+      "[3, 8, 27, 34, 9, 13, 32, 38]",
+      "[3, 8, 9, 13, 27, 32, 34, 38]",
+      "[9, 13, 32, 38, 3, 8, 27, 34]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [28, 33, 42, 43] e [9, 35, 40, 46]. Qual è il risultato?",
+     "c": [
+      "[9, 35, 40, 46, 28, 33, 42, 43]",
+      "[28, 33, 42, 43, 9, 35, 40, 46]",
+      "[9, 28, 33, 35, 40, 42, 43, 46]",
+      "[46, 43, 42, 40, 35, 33, 28, 9]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [10, 31, 35, 41] e [5, 15, 17, 33]. Qual è il risultato?",
+     "c": [
+      "[5, 10, 15, 17, 31, 33, 35, 41]",
+      "[10, 31, 35, 41, 5, 15, 17, 33]",
+      "[5, 15, 17, 33, 10, 31, 35, 41]",
+      "[41, 35, 33, 31, 17, 15, 10, 5]"
+     ],
+     "a": 0,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Quanti livelli di divisione fa il merge sort su una lista di <b>1024</b> elementi (fino a liste di un elemento)?",
+     "c": [
+      "10",
+      "512",
+      "11",
+      "1024"
+     ],
+     "a": 0,
+     "e": "A ogni livello si divide a metà: log₂(1024) = 10 livelli."
+    },
+    {
+     "q": "Si fondono le liste ordinate [4, 10, 14, 37] e [20, 25, 33, 48]. Qual è il risultato?",
+     "c": [
+      "[4, 10, 14, 37, 20, 25, 33, 48]",
+      "[48, 37, 33, 25, 20, 14, 10, 4]",
+      "[4, 10, 14, 20, 25, 33, 37, 48]",
+      "[20, 25, 33, 48, 4, 10, 14, 37]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [4, 9, 20, 42] e [11, 30, 32, 35]. Qual è il risultato?",
+     "c": [
+      "[4, 9, 11, 20, 30, 32, 35, 42]",
+      "[4, 9, 20, 42, 11, 30, 32, 35]",
+      "[42, 35, 32, 30, 20, 11, 9, 4]",
+      "[11, 30, 32, 35, 4, 9, 20, 42]"
+     ],
+     "a": 0,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [12, 16, 27, 35] e [1, 14, 33, 42]. Qual è il risultato?",
+     "c": [
+      "[1, 12, 14, 16, 27, 33, 35, 42]",
+      "[42, 35, 33, 27, 16, 14, 12, 1]",
+      "[12, 16, 27, 35, 1, 14, 33, 42]",
+      "[1, 14, 33, 42, 12, 16, 27, 35]"
+     ],
+     "a": 0,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [10, 23, 24, 34] e [6, 7, 19, 45]. Qual è il risultato?",
+     "c": [
+      "[10, 23, 24, 34, 6, 7, 19, 45]",
+      "[6, 7, 10, 19, 23, 24, 34, 45]",
+      "[45, 34, 24, 23, 19, 10, 7, 6]",
+      "[6, 7, 19, 45, 10, 23, 24, 34]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Quanti livelli di divisione fa il merge sort su una lista di <b>16</b> elementi (fino a liste di un elemento)?",
+     "c": [
+      "8",
+      "16",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "A ogni livello si divide a metà: log₂(16) = 4 livelli."
+    },
+    {
+     "q": "Si fondono le liste ordinate [17, 32, 40, 45] e [11, 23, 29, 46]. Qual è il risultato?",
+     "c": [
+      "[11, 23, 29, 46, 17, 32, 40, 45]",
+      "[11, 17, 23, 29, 32, 40, 45, 46]",
+      "[17, 32, 40, 45, 11, 23, 29, 46]",
+      "[46, 45, 40, 32, 29, 23, 17, 11]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [7, 24, 32, 49] e [9, 11, 29, 40]. Qual è il risultato?",
+     "c": [
+      "[49, 40, 32, 29, 24, 11, 9, 7]",
+      "[7, 24, 32, 49, 9, 11, 29, 40]",
+      "[7, 9, 11, 24, 29, 32, 40, 49]",
+      "[9, 11, 29, 40, 7, 24, 32, 49]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [7, 12, 25, 45] e [13, 19, 24, 31]. Qual è il risultato?",
+     "c": [
+      "[45, 31, 25, 24, 19, 13, 12, 7]",
+      "[13, 19, 24, 31, 7, 12, 25, 45]",
+      "[7, 12, 25, 45, 13, 19, 24, 31]",
+      "[7, 12, 13, 19, 24, 25, 31, 45]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Quanti livelli di divisione fa il merge sort su una lista di <b>32</b> elementi (fino a liste di un elemento)?",
+     "c": [
+      "16",
+      "6",
+      "5",
+      "32"
+     ],
+     "a": 2,
+     "e": "A ogni livello si divide a metà: log₂(32) = 5 livelli."
+    },
+    {
+     "q": "Quanti livelli di divisione fa il merge sort su una lista di <b>64</b> elementi (fino a liste di un elemento)?",
+     "c": [
+      "64",
+      "6",
+      "7",
+      "32"
+     ],
+     "a": 1,
+     "e": "A ogni livello si divide a metà: log₂(64) = 6 livelli."
+    },
+    {
+     "q": "Si fondono le liste ordinate [4, 28, 33, 34] e [11, 24, 35, 37]. Qual è il risultato?",
+     "c": [
+      "[11, 24, 35, 37, 4, 28, 33, 34]",
+      "[4, 28, 33, 34, 11, 24, 35, 37]",
+      "[37, 35, 34, 33, 28, 24, 11, 4]",
+      "[4, 11, 24, 28, 33, 34, 35, 37]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [9, 14, 25, 29] e [10, 18, 32, 41]. Qual è il risultato?",
+     "c": [
+      "[41, 32, 29, 25, 18, 14, 10, 9]",
+      "[9, 14, 25, 29, 10, 18, 32, 41]",
+      "[10, 18, 32, 41, 9, 14, 25, 29]",
+      "[9, 10, 14, 18, 25, 29, 32, 41]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [5, 10, 27, 35] e [23, 26, 45, 47]. Qual è il risultato?",
+     "c": [
+      "[5, 10, 23, 26, 27, 35, 45, 47]",
+      "[47, 45, 35, 27, 26, 23, 10, 5]",
+      "[5, 10, 27, 35, 23, 26, 45, 47]",
+      "[23, 26, 45, 47, 5, 10, 27, 35]"
+     ],
+     "a": 0,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    }
+   ]
+  },
+  {
+   "title": "Ricorsione",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>Che cosa stampa questo programma?",
+     "c": [
+      "28",
+      "40 320",
+      "720",
+      "5040"
+     ],
+     "a": 3,
+     "e": "f calcola il fattoriale: 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 3))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "6",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "p calcola la potenza: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 6))</span>Che cosa stampa questo programma?",
+     "c": [
+      "18",
+      "216",
+      "243",
+      "729"
+     ],
+     "a": 3,
+     "e": "p calcola la potenza: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 4))</span>Che cosa stampa questo programma?",
+     "c": [
+      "64",
+      "12",
+      "81",
+      "27"
+     ],
+     "a": 2,
+     "e": "p calcola la potenza: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3557))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "20",
+      "53",
+      "7"
+     ],
+     "a": 1,
+     "e": "s somma le cifre di 3557."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1574))</span>Che cosa stampa questo programma?",
+     "c": [
+      "17",
+      "18",
+      "51",
+      "4"
+     ],
+     "a": 0,
+     "e": "s somma le cifre di 1574."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6484))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "23",
+      "22",
+      "46"
+     ],
+     "a": 2,
+     "e": "s somma le cifre di 6484."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Che cosa stampa questo programma?",
+     "c": [
+      "6",
+      "2",
+      "24",
+      "9"
+     ],
+     "a": 0,
+     "e": "f calcola il fattoriale: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Che cosa stampa questo programma?",
+     "c": [
+      "21",
+      "120",
+      "720",
+      "5040"
+     ],
+     "a": 2,
+     "e": "f calcola il fattoriale: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5269))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "22",
+      "25",
+      "9"
+     ],
+     "a": 1,
+     "e": "s somma le cifre di 5269."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(3, 5))</span>Che cosa stampa questo programma?",
+     "c": [
+      "81",
+      "125",
+      "15",
+      "243"
+     ],
+     "a": 3,
+     "e": "p calcola la potenza: 3^5 = 243."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Che cosa stampa questo programma?",
+     "c": [
+      "120",
+      "720",
+      "15",
+      "24"
+     ],
+     "a": 0,
+     "e": "f calcola il fattoriale: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2733))</span>Che cosa stampa questo programma?",
+     "c": [
+      "72",
+      "3",
+      "15",
+      "4"
+     ],
+     "a": 2,
+     "e": "s somma le cifre di 2733."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2824))</span>Che cosa stampa questo programma?",
+     "c": [
+      "17",
+      "16",
+      "4",
+      "82"
+     ],
+     "a": 1,
+     "e": "s somma le cifre di 2824."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 6))</span>Che cosa stampa questo programma?",
+     "c": [
+      "12",
+      "64",
+      "32",
+      "36"
+     ],
+     "a": 1,
+     "e": "p calcola la potenza: 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3785))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "73",
+      "5",
+      "23"
+     ],
+     "a": 3,
+     "e": "s somma le cifre di 3785."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8208))</span>Che cosa stampa questo programma?",
+     "c": [
+      "28",
+      "4",
+      "18",
+      "8"
+     ],
+     "a": 2,
+     "e": "s somma le cifre di 8208."
+    },
+    {
+     "q": "<span class='code'>def p(a, n):<br>  if n == 0:<br>    return 1<br>  return a * p(a, n - 1)<br>print(p(2, 5))</span>Che cosa stampa questo programma?",
+     "c": [
+      "32",
+      "16",
+      "25",
+      "10"
+     ],
+     "a": 0,
+     "e": "p calcola la potenza: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3132))</span>Che cosa stampa questo programma?",
+     "c": [
+      "2",
+      "9",
+      "13",
+      "4"
+     ],
+     "a": 1,
+     "e": "s somma le cifre di 3132."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7841))</span>Che cosa stampa questo programma?",
+     "c": [
+      "87",
+      "4",
+      "1",
+      "20"
+     ],
+     "a": 3,
+     "e": "s somma le cifre di 7841."
+    }
+   ]
+  },
+  {
+   "title": "Complessità",
+   "items": [
+    {
+     "q": "Un algoritmo di complessità O(n²) impiega 1 secondo con n = 2000. Quanti secondi circa con n = 6000?",
+     "c": [
+      "6 s",
+      "3 s",
+      "27 s",
+      "9 s"
+     ],
+     "a": 3,
+     "e": "Se n diventa 3 volte più grande, il tempo cresce di 3² = 9 volte."
+    },
+    {
+     "q": "Qual è la complessità temporale di: <b>for i in range(n): s = s + i</b>?",
+     "c": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "a": 2,
+     "e": "Si conta come cresce il numero di operazioni con n: O(n)."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n) impiega 2 secondi con n = 10 000. Quanti secondi circa con n = 30 000?",
+     "c": [
+      "18 s",
+      "6 s",
+      "5 s",
+      "3 s"
+     ],
+     "a": 1,
+     "e": "Con complessità lineare il tempo cresce come n: 3 × 2 = 6 s."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n²) impiega 1 secondo con n = 1000. Quanti secondi circa con n = 2000?",
+     "c": [
+      "2 s",
+      "3 s",
+      "4 s",
+      "8 s"
+     ],
+     "a": 2,
+     "e": "Se n diventa 2 volte più grande, il tempo cresce di 2² = 4 volte."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "Il merge sort ha complessità O(n log n).",
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo."
+     ],
+     "a": 2,
+     "e": "La frase «Tutti gli algoritmi di ordinamento hanno la stessa velocità» è falsa. Merge sort è O(n log n), selezione e inserimento O(n²)."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n) impiega 2 secondi con n = 10 000. Quanti secondi circa con n = 100 000?",
+     "c": [
+      "20 s",
+      "12 s",
+      "10 s",
+      "200 s"
+     ],
+     "a": 0,
+     "e": "Con complessità lineare il tempo cresce come n: 10 × 2 = 20 s."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo."
+     ],
+     "a": 1,
+     "e": "La frase «Il bubble sort confronta il primo e l’ultimo elemento» è falsa. Confronta coppie di elementi vicini."
+    },
+    {
+     "q": "Qual è la complessità temporale di: <b>ricerca binaria in un array ordinato</b>?",
+     "c": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+     ],
+     "a": 0,
+     "e": "Si conta come cresce il numero di operazioni con n: O(log n)."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "t.sort() restituisce la lista ordinata.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo."
+     ],
+     "a": 1,
+     "e": "La frase «t.sort() restituisce la lista ordinata» è falsa. t.sort() ordina la lista sul posto e restituisce None."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato.",
+      "t.sort() restituisce la lista ordinata."
+     ],
+     "a": 3,
+     "e": "La frase «t.sort() restituisce la lista ordinata» è falsa. t.sort() ordina la lista sul posto e restituisce None."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n) impiega 2 secondi con n = 2000. Quanti secondi circa con n = 20 000?",
+     "c": [
+      "10 s",
+      "12 s",
+      "200 s",
+      "20 s"
+     ],
+     "a": 3,
+     "e": "Con complessità lineare il tempo cresce come n: 10 × 2 = 20 s."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "Il merge sort ha complessità O(n log n)."
+     ],
+     "a": 1,
+     "e": "La frase «Il bubble sort confronta il primo e l’ultimo elemento» è falsa. Confronta coppie di elementi vicini."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n) impiega 2 secondi con n = 2000. Quanti secondi circa con n = 6000?",
+     "c": [
+      "18 s",
+      "5 s",
+      "3 s",
+      "6 s"
+     ],
+     "a": 3,
+     "e": "Con complessità lineare il tempo cresce come n: 3 × 2 = 6 s."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è vera?",
+     "c": [
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "t.sort() restituisce la lista ordinata.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato."
+     ],
+     "a": 3,
+     "e": "L’ordinamento per inserimento è veloce su un array quasi ordinato."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio.",
+      "Il merge sort ha complessità O(n log n).",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato."
+     ],
+     "a": 1,
+     "e": "La frase «L’ordinamento per selezione cerca il massimo e lo mette all’inizio» è falsa. In ordine crescente cerca il minimo."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n) impiega 2 secondi con n = 1000. Quanti secondi circa con n = 3000?",
+     "c": [
+      "18 s",
+      "5 s",
+      "6 s",
+      "3 s"
+     ],
+     "a": 2,
+     "e": "Con complessità lineare il tempo cresce come n: 3 × 2 = 6 s."
+    },
+    {
+     "q": "Qual è la complessità temporale di: <b>x = t[0] + t[-1]</b>?",
+     "c": [
+      "O(1)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "a": 0,
+     "e": "Si conta come cresce il numero di operazioni con n: O(1)."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è corretta?",
+     "c": [
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio."
+     ],
+     "a": 2,
+     "e": "Dopo la prima passata del bubble sort crescente il massimo è in fondo."
+    },
+    {
+     "q": "Un algoritmo di complessità O(n²) impiega 1 secondo con n = 1000. Quanti secondi circa con n = 3000?",
+     "c": [
+      "9 s",
+      "6 s",
+      "3 s",
+      "27 s"
+     ],
+     "a": 0,
+     "e": "Se n diventa 3 volte più grande, il tempo cresce di 3² = 9 volte."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti."
+     ],
+     "a": 0,
+     "e": "La frase «Tutti gli algoritmi di ordinamento hanno la stessa velocità» è falsa. Merge sort è O(n log n), selezione e inserimento O(n²)."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "ordinamento per inserimento – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "bubble sort – inserisce ogni elemento al suo posto nella parte già ordinata",
+      "merge sort – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "quicksort – sceglie un pivot e divide gli elementi in minori e maggiori"
+     ],
+     "a": 3,
+     "e": "Quicksort: sceglie un pivot e divide gli elementi in minori e maggiori."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "passata – una scansione completa dell’array nel bubble sort",
+      "quicksort – un ordinamento che lascia nello stesso ordine gli elementi uguali",
+      "ordinamento per selezione – cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "ordinamento per inserimento – inserisce ogni elemento al suo posto nella parte già ordinata"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: quicksort – sceglie un pivot e divide gli elementi in minori e maggiori."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "merge sort – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "ordinamento per selezione – cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "ordinamento in loco – un ordinamento che lascia nello stesso ordine gli elementi uguali",
+      "passata – un ordinamento che lascia nello stesso ordine gli elementi uguali"
+     ],
+     "a": 1,
+     "e": "Ordinamento per selezione: cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Che cosa indica «pila delle chiamate»?",
+     "c": [
+      "una funzione che richiama sé stessa",
+      "dividere il problema in sottoproblemi più piccoli dello stesso tipo",
+      "n! = n × (n − 1) × … × 1",
+      "la struttura in cui il computer tiene le chiamate in sospeso"
+     ],
+     "a": 3,
+     "e": "Pila delle chiamate: la struttura in cui il computer tiene le chiamate in sospeso."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "passata – una scansione completa dell’array nel bubble sort",
+      "merge sort – una scansione completa dell’array nel bubble sort",
+      "scambio – l’operazione che inverte di posto due elementi",
+      "ordinamento per inserimento – inserisce ogni elemento al suo posto nella parte già ordinata"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: merge sort – divide l’array a metà, ordina le due parti e le fonde."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "RecursionError – una funzione che richiama sé stessa",
+      "divide et impera – dividere il problema in sottoproblemi più piccoli dello stesso tipo",
+      "passo ricorsivo – la chiamata della funzione su un problema più piccolo",
+      "caso base – il caso semplice in cui la funzione risponde senza richiamarsi"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: RecursionError – l’errore che si ha quando le chiamate sono troppe."
+    },
+    {
+     "q": "Che cosa indica «fattoriale»?",
+     "c": [
+      "una funzione che richiama sé stessa",
+      "l’errore che si ha quando le chiamate sono troppe",
+      "la struttura in cui il computer tiene le chiamate in sospeso",
+      "n! = n × (n − 1) × … × 1"
+     ],
+     "a": 3,
+     "e": "Fattoriale: n! = n × (n − 1) × … × 1."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: sceglie un pivot e divide gli elementi in minori e maggiori?",
+     "c": [
+      "merge sort",
+      "bubble sort",
+      "ordinamento per inserimento",
+      "quicksort"
+     ],
+     "a": 3,
+     "e": "Quicksort: sceglie un pivot e divide gli elementi in minori e maggiori."
+    },
+    {
+     "q": "Che cosa indica «ordinamento in loco»?",
+     "c": [
+      "inserisce ogni elemento al suo posto nella parte già ordinata",
+      "un ordinamento che lascia nello stesso ordine gli elementi uguali",
+      "un ordinamento che non usa un secondo array",
+      "sceglie un pivot e divide gli elementi in minori e maggiori"
+     ],
+     "a": 2,
+     "e": "Ordinamento in loco: un ordinamento che non usa un secondo array."
+    },
+    {
+     "q": "Che cosa indica «merge sort»?",
+     "c": [
+      "cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "divide l’array a metà, ordina le due parti e le fonde",
+      "sceglie un pivot e divide gli elementi in minori e maggiori",
+      "confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato"
+     ],
+     "a": 1,
+     "e": "Merge sort: divide l’array a metà, ordina le due parti e le fonde."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: n! = n × (n − 1) × … × 1?",
+     "c": [
+      "divide et impera",
+      "fattoriale",
+      "ricorsione",
+      "pila delle chiamate"
+     ],
+     "a": 1,
+     "e": "Fattoriale: n! = n × (n − 1) × … × 1."
+    },
+    {
+     "q": "Che cosa indica «ricorsione»?",
+     "c": [
+      "una funzione che richiama sé stessa",
+      "dividere il problema in sottoproblemi più piccoli dello stesso tipo",
+      "l’errore che si ha quando le chiamate sono troppe",
+      "ogni termine è la somma dei due precedenti"
+     ],
+     "a": 0,
+     "e": "Ricorsione: una funzione che richiama sé stessa."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato?",
+     "c": [
+      "bubble sort",
+      "ordinamento per selezione",
+      "ordinamento in loco",
+      "merge sort"
+     ],
+     "a": 0,
+     "e": "Bubble sort: confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato."
+    },
+    {
+     "q": "Che cosa indica «divide et impera»?",
+     "c": [
+      "l’errore che si ha quando le chiamate sono troppe",
+      "la chiamata della funzione su un problema più piccolo",
+      "dividere il problema in sottoproblemi più piccoli dello stesso tipo",
+      "il caso semplice in cui la funzione risponde senza richiamarsi"
+     ],
+     "a": 2,
+     "e": "Divide et impera: dividere il problema in sottoproblemi più piccoli dello stesso tipo."
+    },
+    {
+     "q": "Che cosa indica «scambio»?",
+     "c": [
+      "una scansione completa dell’array nel bubble sort",
+      "un ordinamento che non usa un secondo array",
+      "l’operazione che inverte di posto due elementi",
+      "sceglie un pivot e divide gli elementi in minori e maggiori"
+     ],
+     "a": 2,
+     "e": "Scambio: l’operazione che inverte di posto due elementi."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "divide et impera – il caso semplice in cui la funzione risponde senza richiamarsi",
+      "caso base – il caso semplice in cui la funzione risponde senza richiamarsi",
+      "fattoriale – n! = n × (n − 1) × … × 1",
+      "pila delle chiamate – la struttura in cui il computer tiene le chiamate in sospeso"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: divide et impera – dividere il problema in sottoproblemi più piccoli dello stesso tipo."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "successione di Fibonacci – dividere il problema in sottoproblemi più piccoli dello stesso tipo",
+      "caso base – il caso semplice in cui la funzione risponde senza richiamarsi",
+      "passo ricorsivo – la chiamata della funzione su un problema più piccolo",
+      "divide et impera – dividere il problema in sottoproblemi più piccoli dello stesso tipo"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: successione di Fibonacci – ogni termine è la somma dei due precedenti."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un ordinamento che lascia nello stesso ordine gli elementi uguali?",
+     "c": [
+      "passata",
+      "quicksort",
+      "ordinamento per selezione",
+      "ordinamento stabile"
+     ],
+     "a": 3,
+     "e": "Ordinamento stabile: un ordinamento che lascia nello stesso ordine gli elementi uguali."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una funzione che richiama sé stessa?",
+     "c": [
+      "divide et impera",
+      "RecursionError",
+      "ricorsione",
+      "successione di Fibonacci"
+     ],
+     "a": 2,
+     "e": "Ricorsione: una funzione che richiama sé stessa."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "fattoriale – n! = n × (n − 1) × … × 1",
+      "caso base – il caso semplice in cui la funzione risponde senza richiamarsi",
+      "successione di Fibonacci – n! = n × (n − 1) × … × 1",
+      "ricorsione – una funzione che richiama sé stessa"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: successione di Fibonacci – ogni termine è la somma dei due precedenti."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Si cerca <b>95</b> con la ricerca binaria in [19, 35, 48, 68, 71, 74, 86, 95, 96] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 95?",
+     "c": [
+      "8",
+      "3",
+      "9",
+      "4"
+     ],
+     "a": 1,
+     "e": "Valori confrontati: 71, 86, 95."
+    },
+    {
+     "q": "In un array ordinato di <b>100</b> elementi, quanti confronti servono al massimo per una ricerca binaria?",
+     "c": [
+      "7",
+      "50",
+      "100",
+      "14"
+     ],
+     "a": 0,
+     "e": "A ogni passo la zona si dimezza: circa log₂(n) + 1 = 7 confronti."
+    },
+    {
+     "q": "Si fondono le liste ordinate [16, 21, 25, 37] e [14, 38, 44, 46]. Qual è il risultato?",
+     "c": [
+      "[46, 44, 38, 37, 25, 21, 16, 14]",
+      "[14, 16, 21, 25, 37, 38, 44, 46]",
+      "[14, 38, 44, 46, 16, 21, 25, 37]",
+      "[16, 21, 25, 37, 14, 38, 44, 46]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [5, 20, 38, 45] e [11, 19, 33, 34]. Qual è il risultato?",
+     "c": [
+      "[5, 20, 38, 45, 11, 19, 33, 34]",
+      "[5, 11, 19, 20, 33, 34, 38, 45]",
+      "[45, 38, 34, 33, 20, 19, 11, 5]",
+      "[11, 19, 33, 34, 5, 20, 38, 45]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [16, 17, 35, 45] e [10, 27, 31, 40]. Qual è il risultato?",
+     "c": [
+      "[10, 27, 31, 40, 16, 17, 35, 45]",
+      "[10, 16, 17, 27, 31, 35, 40, 45]",
+      "[16, 17, 35, 45, 10, 27, 31, 40]",
+      "[45, 40, 35, 31, 27, 17, 16, 10]"
+     ],
+     "a": 1,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [1, 7, 21, 40] e [14, 26, 47, 48]. Qual è il risultato?",
+     "c": [
+      "[14, 26, 47, 48, 1, 7, 21, 40]",
+      "[48, 47, 40, 26, 21, 14, 7, 1]",
+      "[1, 7, 14, 21, 26, 40, 47, 48]",
+      "[1, 7, 21, 40, 14, 26, 47, 48]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si cerca <b>92</b> con la ricerca binaria in [3, 30, 33, 44, 45, 88, 90, 92, 94] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 92?",
+     "c": [
+      "3",
+      "9",
+      "4",
+      "8"
+     ],
+     "a": 0,
+     "e": "Valori confrontati: 45, 90, 92."
+    },
+    {
+     "q": "Si cerca <b>40</b> con la ricerca binaria in [6, 31, 40, 43, 48, 58, 63, 64, 67] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 40?",
+     "c": [
+      "9",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valori confrontati: 48, 31, 40."
+    },
+    {
+     "q": "Si fondono le liste ordinate [14, 26, 31, 34] e [15, 20, 29, 35]. Qual è il risultato?",
+     "c": [
+      "[15, 20, 29, 35, 14, 26, 31, 34]",
+      "[14, 26, 31, 34, 15, 20, 29, 35]",
+      "[35, 34, 31, 29, 26, 20, 15, 14]",
+      "[14, 15, 20, 26, 29, 31, 34, 35]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si cerca <b>73</b> con la ricerca binaria in [12, 20, 25, 39, 45, 73, 74, 81, 87] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 73?",
+     "c": [
+      "9",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "Valori confrontati: 45, 74, 73."
+    },
+    {
+     "q": "In un array ordinato di <b>15</b> elementi, quanti confronti servono al massimo per una ricerca binaria?",
+     "c": [
+      "7",
+      "4",
+      "15",
+      "8"
+     ],
+     "a": 1,
+     "e": "A ogni passo la zona si dimezza: circa log₂(n) + 1 = 4 confronti."
+    },
+    {
+     "q": "Si cerca <b>57</b> con la ricerca binaria in [38, 49, 57, 68, 69, 83, 84, 95, 97] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 57?",
+     "c": [
+      "9",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Valori confrontati: 69, 49, 57."
+    },
+    {
+     "q": "Si fondono le liste ordinate [7, 11, 36, 37] e [5, 21, 23, 35]. Qual è il risultato?",
+     "c": [
+      "[37, 36, 35, 23, 21, 11, 7, 5]",
+      "[5, 21, 23, 35, 7, 11, 36, 37]",
+      "[7, 11, 36, 37, 5, 21, 23, 35]",
+      "[5, 7, 11, 21, 23, 35, 36, 37]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si cerca <b>2</b> con la ricerca binaria in [2, 15, 19, 22, 25, 50, 55, 63, 84] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 2?",
+     "c": [
+      "3",
+      "4",
+      "9",
+      "1"
+     ],
+     "a": 0,
+     "e": "Valori confrontati: 25, 15, 2."
+    },
+    {
+     "q": "Si fondono le liste ordinate [19, 34, 40, 49] e [6, 7, 10, 43]. Qual è il risultato?",
+     "c": [
+      "[49, 43, 40, 34, 19, 10, 7, 6]",
+      "[19, 34, 40, 49, 6, 7, 10, 43]",
+      "[6, 7, 10, 43, 19, 34, 40, 49]",
+      "[6, 7, 10, 19, 34, 40, 43, 49]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si cerca <b>73</b> con la ricerca binaria in [4, 7, 23, 46, 54, 55, 56, 69, 73] (medio = (inizio + fine) // 2). Quanti valori vengono confrontati con 73?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valori confrontati: 54, 56, 69, 73."
+    },
+    {
+     "q": "Si fondono le liste ordinate [18, 21, 32, 44] e [8, 15, 26, 39]. Qual è il risultato?",
+     "c": [
+      "[44, 39, 32, 26, 21, 18, 15, 8]",
+      "[8, 15, 26, 39, 18, 21, 32, 44]",
+      "[18, 21, 32, 44, 8, 15, 26, 39]",
+      "[8, 15, 18, 21, 26, 32, 39, 44]"
+     ],
+     "a": 3,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "Si fondono le liste ordinate [4, 10, 15, 16] e [7, 28, 39, 49]. Qual è il risultato?",
+     "c": [
+      "[4, 10, 15, 16, 7, 28, 39, 49]",
+      "[7, 28, 39, 49, 4, 10, 15, 16]",
+      "[4, 7, 10, 15, 16, 28, 39, 49]",
+      "[49, 39, 28, 16, 15, 10, 7, 4]"
+     ],
+     "a": 2,
+     "e": "La fusione confronta le teste delle due liste e prende ogni volta la più piccola."
+    },
+    {
+     "q": "In un array ordinato di <b>1000</b> elementi, quanti confronti servono al massimo per una ricerca binaria?",
+     "c": [
+      "10",
+      "20",
+      "500",
+      "1000"
+     ],
+     "a": 0,
+     "e": "A ogni passo la zona si dimezza: circa log₂(n) + 1 = 10 confronti."
+    },
+    {
+     "q": "In un array ordinato di <b>1 000 000</b> elementi, quanti confronti servono al massimo per una ricerca binaria?",
+     "c": [
+      "500 000",
+      "40",
+      "20",
+      "1 × 10⁶"
+     ],
+     "a": 2,
+     "e": "A ogni passo la zona si dimezza: circa log₂(n) + 1 = 20 confronti."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quarta-liceo"
+}

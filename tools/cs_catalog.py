@@ -18,6 +18,15 @@ SUBJ = {
                                  "intro": "CBSE Computer Science (083) worksheets for Class 11 and Class 12 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Python programming, Boolean logic, number systems, files, stacks, computer networks, SQL and Python–MySQL connectivity."},
     ("fr", "informatique"): {"name": "Informatique", "sort": 4,
                              "intro": "Fiches d’informatique pour le lycée avec corrigés : SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
+    ("it", "informatica"): {"name": "Informatica", "sort": 4,
+                            "intro": "Schede di informatica per il liceo scientifico, opzione scienze applicate, con soluzioni: per ogni argomento una lezione breve, 100 esercizi corretti online e una scheda da stampare (A4). Architettura del computer, codifica dei dati, algoritmi e programmazione in Python, foglio elettronico, Internet e reti, basi di dati e SQL, calcolo numerico, teoria della computazione e sicurezza."},
+}
+IT = {
+    "prima-liceo": ("Prima liceo", 9, "Informatica in prima liceo: architettura del computer, sistema operativo e file, sistema binario ed esadecimale, codifica di testo, immagini e suoni, foglio elettronico, algoritmi e diagrammi di flusso, primi programmi in Python."),
+    "seconda-liceo": ("Seconda liceo", 10, "Informatica in seconda liceo: cicli for e while, liste e stringhe, funzioni, logica booleana e porte logiche, Internet e il Web, risolvere problemi con Python."),
+    "terza-liceo": ("Terza liceo", 11, "Informatica in terza liceo: algoritmi di ordinamento, ricerca e complessità, dizionari, tuple e matrici, ricorsione, reti e protocolli, numeri con segno e in virgola mobile."),
+    "quarta-liceo": ("Quarta liceo", 12, "Informatica in quarta liceo: programmazione a oggetti, pile, code e alberi, basi di dati e modello E-R, linguaggio SQL, sicurezza e crittografia, merge sort e divide et impera."),
+    "quinta-liceo": ("Quinta liceo", 13, "Informatica in quinta liceo: calcolo numerico, integrazione numerica e simulazione, complessità computazionale, teoria della computazione e macchina di Turing, servizi di rete, sicurezza delle reti."),
 }
 FR = {
     "seconde": ("Seconde", 10, "SNT en seconde : Internet, le Web, les réseaux sociaux, les données structurées, la localisation et la cartographie, les objets connectés, la photographie numérique et la programmation en Python."),
@@ -89,6 +98,10 @@ def main():
         if os.path.isdir(os.path.join(base, "fr", "informatique", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("fr", "informatique", slug)]
             c["grades"].append({"country": "fr", "subject": "informatique", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in IT.items():
+        if os.path.isdir(os.path.join(base, "it", "informatica", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("it", "informatica", slug)]
+            c["grades"].append({"country": "it", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for n, intro in IN.items():
         slug = "class-%d" % n
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
@@ -101,7 +114,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica")), "computing grades")
 
 
 if __name__ == "__main__":

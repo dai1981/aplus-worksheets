@@ -1,0 +1,1157 @@
+{
+ "slug": "servizi-di-rete",
+ "title": "Servizi di rete e Internet",
+ "seo_title": "Servizi di rete – Informatica quinta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Servizi di rete",
+ "domain": "Reti di computer",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Reti di computer",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Conoscere i principali servizi e protocolli di rete e progettare l’indirizzamento di una piccola rete. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, quinto anno, DM 211/2010)",
+ "meta_desc": "Servizi di rete in informatica (quinta liceo, liceo scientifico scienze applicate): modello client-server, DHCP, DNS, NAT, porte e protocolli applicativi, posta elettronica, firewall, proxy, VPN e cloud computing. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Ogni servizio ha il suo protocollo e la sua porta",
+ "key_sub": "Il DHCP assegna gli indirizzi, il DNS trova i server, il NAT fa uscire la LAN su Internet.",
+ "body_html": "<h2>Come si ragiona</h2><p>Nel modello <b>client-server</b> il client chiede e il server risponde; il servizio è individuato dall’indirizzo IP e dalla <b>porta</b> (80 per HTTP, 443 per HTTPS).</p><p><b>DHCP</b> assegna gli indirizzi, <b>DNS</b> traduce i nomi, <b>NAT</b> permette a una LAN con indirizzi privati di uscire su Internet con un indirizzo pubblico.</p><p>Il <b>firewall</b> filtra il traffico, la <b>VPN</b> crea un canale cifrato, il <b>cloud</b> offre servizi su server remoti.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Un PC appena acceso in una LAN: come ottiene l’indirizzo IP?</p><p class='sn-ex-s'>Invia una richiesta in broadcast.</p><p class='sn-ex-s'>Il server DHCP risponde con un indirizzo libero.</p><p class='sn-ex-a'>Risposta: con il DHCP</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Confondere DNS e DHCP.</td><td>DNS traduce nomi, DHCP assegna indirizzi.</td></tr><tr><td>Pensare che un indirizzo 192.168.x.x sia raggiungibile da fuori.</td><td>È privato: serve il NAT.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Che cos’è IPv6?",
+   "a": "La versione di IP con indirizzi a 128 bit, che rende il NAT meno necessario."
+  },
+  {
+   "q": "Perché si usano le porte?",
+   "a": "Su uno stesso server girano più servizi: la porta dice a quale va il pacchetto."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Indirizzi e reti",
+   "items": [
+    {
+     "q": "Quanti host si possono indirizzare in una rete <b>/24</b>?",
+     "c": [
+      "256",
+      "254",
+      "255",
+      "1,68 × 10⁷"
+     ],
+     "a": 1,
+     "e": "Restano 8 bit per gli host: 2^8 − 2 = 254 (si tolgono l’indirizzo di rete e quello di broadcast)."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.122.13.224/16</b>?",
+     "c": [
+      "172.122.13.0",
+      "172.122.0.0",
+      "172.122.13.255",
+      "172.0.0.0"
+     ],
+     "a": 1,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>172.184.237.26</b> e <b>172.184.238.26</b> hanno maschera /8. Sono nella stessa rete?",
+     "c": [
+      "solo con un router",
+      "no",
+      "non si può sapere",
+      "sì"
+     ],
+     "a": 3,
+     "e": "Si confrontano i primi 1 byte dei due indirizzi."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.131.77.239/24</b>?",
+     "c": [
+      "10.0.0.0",
+      "10.131.0.0",
+      "10.131.77.255",
+      "10.131.77.0"
+     ],
+     "a": 3,
+     "e": "La maschera /24 tiene i primi 24 bit (3 byte) e azzera gli altri."
+    },
+    {
+     "q": "Quanti host si possono indirizzare in una rete <b>/16</b>?",
+     "c": [
+      "65 534",
+      "65 535",
+      "65 536",
+      "16"
+     ],
+     "a": 0,
+     "e": "Restano 16 bit per gli host: 2^16 − 2 = 65 534 (si tolgono l’indirizzo di rete e quello di broadcast)."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.189.30.243/24</b>?",
+     "c": [
+      "172.0.0.0",
+      "172.189.30.255",
+      "172.189.30.0",
+      "172.189.0.0"
+     ],
+     "a": 2,
+     "e": "La maschera /24 tiene i primi 24 bit (3 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>10.221.73.249</b> e <b>10.221.73.6</b> hanno maschera /16. Sono nella stessa rete?",
+     "c": [
+      "sì",
+      "no",
+      "non si può sapere",
+      "solo con un router"
+     ],
+     "a": 0,
+     "e": "Si confrontano i primi 2 byte dei due indirizzi."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.28.195.237/16</b>?",
+     "c": [
+      "10.28.0.0",
+      "10.0.0.0",
+      "10.28.195.255",
+      "10.28.195.0"
+     ],
+     "a": 0,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>10.82.241.46</b> e <b>10.82.241.62</b> hanno maschera /8. Sono nella stessa rete?",
+     "c": [
+      "no",
+      "non si può sapere",
+      "sì",
+      "solo con un router"
+     ],
+     "a": 2,
+     "e": "Si confrontano i primi 1 byte dei due indirizzi."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.179.122/16</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.179.0",
+      "192.168.179.255",
+      "192.0.0.0"
+     ],
+     "a": 0,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.146.6.241/8</b>?",
+     "c": [
+      "172.146.0.0",
+      "172.146.6.0",
+      "172.0.0.0",
+      "172.146.6.255"
+     ],
+     "a": 2,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>10.162.89.47</b> e <b>10.162.89.140</b> hanno maschera /8. Sono nella stessa rete?",
+     "c": [
+      "non si può sapere",
+      "sì",
+      "solo con un router",
+      "no"
+     ],
+     "a": 1,
+     "e": "Si confrontano i primi 1 byte dei due indirizzi."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.225.137.133/16</b>?",
+     "c": [
+      "10.225.137.0",
+      "10.225.137.255",
+      "10.0.0.0",
+      "10.225.0.0"
+     ],
+     "a": 3,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.206.153.219/16</b>?",
+     "c": [
+      "172.0.0.0",
+      "172.206.0.0",
+      "172.206.153.255",
+      "172.206.153.0"
+     ],
+     "a": 1,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.101.33.183/8</b>?",
+     "c": [
+      "172.101.33.255",
+      "172.101.33.0",
+      "172.0.0.0",
+      "172.101.0.0"
+     ],
+     "a": 2,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>192.168.15.208</b> e <b>192.168.16.208</b> hanno maschera /16. Sono nella stessa rete?",
+     "c": [
+      "non si può sapere",
+      "solo con un router",
+      "sì",
+      "no"
+     ],
+     "a": 2,
+     "e": "Si confrontano i primi 2 byte dei due indirizzi."
+    },
+    {
+     "q": "Gli host <b>10.71.239.124</b> e <b>10.71.240.124</b> hanno maschera /24. Sono nella stessa rete?",
+     "c": [
+      "solo con un router",
+      "sì",
+      "non si può sapere",
+      "no"
+     ],
+     "a": 3,
+     "e": "Si confrontano i primi 3 byte dei due indirizzi."
+    },
+    {
+     "q": "Gli host <b>172.170.248.101</b> e <b>172.170.249.101</b> hanno maschera /16. Sono nella stessa rete?",
+     "c": [
+      "non si può sapere",
+      "sì",
+      "no",
+      "solo con un router"
+     ],
+     "a": 1,
+     "e": "Si confrontano i primi 2 byte dei due indirizzi."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.187.197/8</b>?",
+     "c": [
+      "192.168.187.255",
+      "192.168.0.0",
+      "192.168.187.0",
+      "192.0.0.0"
+     ],
+     "a": 3,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.59.162.204/8</b>?",
+     "c": [
+      "10.0.0.0",
+      "10.59.162.255",
+      "10.59.162.0",
+      "10.59.0.0"
+     ],
+     "a": 0,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Quale termine corrisponde a questa descrizione: traduce i nomi di dominio in indirizzi IP?",
+     "c": [
+      "cloud computing",
+      "DNS",
+      "NAT",
+      "SMTP"
+     ],
+     "a": 1,
+     "e": "DNS: traduce i nomi di dominio in indirizzi IP."
+    },
+    {
+     "q": "Che cosa indica «IMAP»?",
+     "c": [
+      "il protocollo per leggere la posta lasciandola sul server",
+      "il protocollo per inviare la posta elettronica",
+      "il numero che identifica un servizio su un computer, come 443",
+      "un indirizzo usato solo nella rete locale, come 192.168.1.10"
+     ],
+     "a": 0,
+     "e": "IMAP: il protocollo per leggere la posta lasciandola sul server."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: filtra il traffico di rete secondo delle regole?",
+     "c": [
+      "cloud computing",
+      "firewall",
+      "proxy",
+      "SMTP"
+     ],
+     "a": 1,
+     "e": "Firewall: filtra il traffico di rete secondo delle regole."
+    },
+    {
+     "q": "Che cosa indica «DHCP»?",
+     "c": [
+      "una rete privata virtuale che cifra il traffico",
+      "assegna automaticamente un indirizzo IP ai dispositivi",
+      "filtra il traffico di rete secondo delle regole",
+      "traduce i nomi di dominio in indirizzi IP"
+     ],
+     "a": 1,
+     "e": "DHCP: assegna automaticamente un indirizzo IP ai dispositivi."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un server intermediario tra il client e Internet?",
+     "c": [
+      "IMAP",
+      "DHCP",
+      "proxy",
+      "cloud computing"
+     ],
+     "a": 2,
+     "e": "Proxy: un server intermediario tra il client e Internet."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: assegna automaticamente un indirizzo IP ai dispositivi?",
+     "c": [
+      "NAT",
+      "VPN",
+      "DHCP",
+      "firewall"
+     ],
+     "a": 2,
+     "e": "DHCP: assegna automaticamente un indirizzo IP ai dispositivi."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "indirizzo IP privato – il computer che offre un servizio ai client",
+      "NAT – fa usare a più dispositivi un solo indirizzo IP pubblico",
+      "IMAP – il protocollo per leggere la posta lasciandola sul server",
+      "porta – il numero che identifica un servizio su un computer, come 443"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: indirizzo IP privato – un indirizzo usato solo nella rete locale, come 192.168.1.10."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: fa usare a più dispositivi un solo indirizzo IP pubblico?",
+     "c": [
+      "NAT",
+      "firewall",
+      "indirizzo IP privato",
+      "porta"
+     ],
+     "a": 0,
+     "e": "NAT: fa usare a più dispositivi un solo indirizzo IP pubblico."
+    },
+    {
+     "q": "Che cosa indica «NAT»?",
+     "c": [
+      "l’uso di risorse e servizi forniti da server remoti",
+      "traduce i nomi di dominio in indirizzi IP",
+      "fa usare a più dispositivi un solo indirizzo IP pubblico",
+      "un indirizzo usato solo nella rete locale, come 192.168.1.10"
+     ],
+     "a": 2,
+     "e": "NAT: fa usare a più dispositivi un solo indirizzo IP pubblico."
+    },
+    {
+     "q": "Che cosa indica «firewall»?",
+     "c": [
+      "filtra il traffico di rete secondo delle regole",
+      "il protocollo per leggere la posta lasciandola sul server",
+      "traduce i nomi di dominio in indirizzi IP",
+      "il numero che identifica un servizio su un computer, come 443"
+     ],
+     "a": 0,
+     "e": "Firewall: filtra il traffico di rete secondo delle regole."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "DNS – il protocollo per leggere la posta lasciandola sul server",
+      "DHCP – assegna automaticamente un indirizzo IP ai dispositivi",
+      "porta – il numero che identifica un servizio su un computer, come 443",
+      "SMTP – il protocollo per inviare la posta elettronica"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: DNS – traduce i nomi di dominio in indirizzi IP."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "indirizzo IP privato – un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "DNS – traduce i nomi di dominio in indirizzi IP",
+      "firewall – filtra il traffico di rete secondo delle regole",
+      "cloud computing – il protocollo per inviare la posta elettronica"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: cloud computing – l’uso di risorse e servizi forniti da server remoti."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: il protocollo per leggere la posta lasciandola sul server?",
+     "c": [
+      "porta",
+      "proxy",
+      "SMTP",
+      "IMAP"
+     ],
+     "a": 3,
+     "e": "IMAP: il protocollo per leggere la posta lasciandola sul server."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: il numero che identifica un servizio su un computer, come 443?",
+     "c": [
+      "NAT",
+      "DNS",
+      "porta",
+      "VPN"
+     ],
+     "a": 2,
+     "e": "Porta: il numero che identifica un servizio su un computer, come 443."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "SMTP – assegna automaticamente un indirizzo IP ai dispositivi",
+      "proxy – l’uso di risorse e servizi forniti da server remoti",
+      "porta – filtra il traffico di rete secondo delle regole",
+      "VPN – una rete privata virtuale che cifra il traffico"
+     ],
+     "a": 3,
+     "e": "VPN: una rete privata virtuale che cifra il traffico."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "DHCP – assegna automaticamente un indirizzo IP ai dispositivi",
+      "NAT – il computer che offre un servizio ai client",
+      "DNS – traduce i nomi di dominio in indirizzi IP",
+      "indirizzo IP privato – un indirizzo usato solo nella rete locale, come 192.168.1.10"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: NAT – fa usare a più dispositivi un solo indirizzo IP pubblico."
+    },
+    {
+     "q": "Che cosa indica «indirizzo IP privato»?",
+     "c": [
+      "il computer che offre un servizio ai client",
+      "un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "filtra il traffico di rete secondo delle regole",
+      "traduce i nomi di dominio in indirizzi IP"
+     ],
+     "a": 1,
+     "e": "Indirizzo IP privato: un indirizzo usato solo nella rete locale, come 192.168.1.10."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: il computer che offre un servizio ai client?",
+     "c": [
+      "proxy",
+      "IMAP",
+      "VPN",
+      "server"
+     ],
+     "a": 3,
+     "e": "Server: il computer che offre un servizio ai client."
+    },
+    {
+     "q": "Che cosa indica «DNS»?",
+     "c": [
+      "il computer che offre un servizio ai client",
+      "filtra il traffico di rete secondo delle regole",
+      "traduce i nomi di dominio in indirizzi IP",
+      "un server intermediario tra il client e Internet"
+     ],
+     "a": 2,
+     "e": "DNS: traduce i nomi di dominio in indirizzi IP."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "indirizzo IP privato – una rete privata virtuale che cifra il traffico",
+      "cloud computing – un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "IMAP – l’uso di risorse e servizi forniti da server remoti",
+      "proxy – un server intermediario tra il client e Internet"
+     ],
+     "a": 3,
+     "e": "Proxy: un server intermediario tra il client e Internet."
+    }
+   ]
+  },
+  {
+   "title": "Servizi e protocolli",
+   "items": [
+    {
+     "q": "Quale appartiene ai servizi di gestione della rete?",
+     "c": [
+      "POP3",
+      "SMTP",
+      "IMAP",
+      "DNS"
+     ],
+     "a": 3,
+     "e": "«DNS» appartiene ai servizi di gestione della rete."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>100 MB</b> con una velocità di <b>20 Mbit/s</b>?",
+     "c": [
+      "320 s",
+      "2000 s",
+      "40 s",
+      "5 s"
+     ],
+     "a": 2,
+     "e": "100 MB = 800 Mbit; 800 : 20 = 40 s."
+    },
+    {
+     "q": "Quale appartiene ai servizi di gestione della rete?",
+     "c": [
+      "HTTPS sulla porta 443",
+      "IMAP",
+      "NAT",
+      "HTTP sulla porta 80"
+     ],
+     "a": 2,
+     "e": "«NAT» appartiene ai servizi di gestione della rete."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>20 MB</b> con una velocità di <b>8 Mbit/s</b>?",
+     "c": [
+      "21 s",
+      "160 s",
+      "20 s",
+      "10 s"
+     ],
+     "a": 2,
+     "e": "20 MB = 160 Mbit; 160 : 8 = 20 s."
+    },
+    {
+     "q": "Quale appartiene ai servizi web?",
+     "c": [
+      "HTTP sulla porta 80",
+      "NAT",
+      "DNS",
+      "SMTP"
+     ],
+     "a": 0,
+     "e": "«HTTP sulla porta 80» appartiene ai servizi web."
+    },
+    {
+     "q": "Quale non appartiene ai servizi di gestione della rete?",
+     "c": [
+      "IMAP",
+      "DNS",
+      "DHCP",
+      "ICMP"
+     ],
+     "a": 0,
+     "e": "«IMAP» appartiene ai servizi di posta."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>200 MB</b> con una velocità di <b>40 Mbit/s</b>?",
+     "c": [
+      "40 s",
+      "8000 s",
+      "320 s",
+      "5 s"
+     ],
+     "a": 0,
+     "e": "200 MB = 1600 Mbit; 1600 : 40 = 40 s."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>40 MB</b> con una velocità di <b>20 Mbit/s</b>?",
+     "c": [
+      "128 s",
+      "16 s",
+      "2 s",
+      "800 s"
+     ],
+     "a": 1,
+     "e": "40 MB = 320 Mbit; 320 : 20 = 16 s."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>20 MB</b> con una velocità di <b>20 Mbit/s</b>?",
+     "c": [
+      "400 s",
+      "1 s",
+      "64 s",
+      "8 s"
+     ],
+     "a": 3,
+     "e": "20 MB = 160 Mbit; 160 : 20 = 8 s."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>50 MB</b> con una velocità di <b>10 Mbit/s</b>?",
+     "c": [
+      "5 s",
+      "40 s",
+      "500 s",
+      "320 s"
+     ],
+     "a": 1,
+     "e": "50 MB = 400 Mbit; 400 : 10 = 40 s."
+    },
+    {
+     "q": "Quale appartiene ai servizi di posta?",
+     "c": [
+      "HTTPS sulla porta 443",
+      "DNS",
+      "NAT",
+      "IMAP"
+     ],
+     "a": 3,
+     "e": "«IMAP» appartiene ai servizi di posta."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>40 MB</b> con una velocità di <b>10 Mbit/s</b>?",
+     "c": [
+      "256 s",
+      "32 s",
+      "4 s",
+      "400 s"
+     ],
+     "a": 1,
+     "e": "40 MB = 320 Mbit; 320 : 10 = 32 s."
+    },
+    {
+     "q": "Quale non appartiene ai servizi di posta?",
+     "c": [
+      "NAT",
+      "POP3",
+      "IMAP",
+      "SMTP"
+     ],
+     "a": 0,
+     "e": "«NAT» appartiene ai servizi di gestione della rete."
+    },
+    {
+     "q": "Quale non appartiene ai servizi di posta?",
+     "c": [
+      "POP3",
+      "HTTP sulla porta 80",
+      "IMAP",
+      "SMTP"
+     ],
+     "a": 1,
+     "e": "«HTTP sulla porta 80» appartiene ai servizi web."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>200 MB</b> con una velocità di <b>10 Mbit/s</b>?",
+     "c": [
+      "20 s",
+      "2000 s",
+      "1280 s",
+      "160 s"
+     ],
+     "a": 3,
+     "e": "200 MB = 1600 Mbit; 1600 : 10 = 160 s."
+    },
+    {
+     "q": "Quale appartiene ai servizi web?",
+     "c": [
+      "ICMP",
+      "HTTPS sulla porta 443",
+      "POP3",
+      "IMAP"
+     ],
+     "a": 1,
+     "e": "«HTTPS sulla porta 443» appartiene ai servizi web."
+    },
+    {
+     "q": "Quale non appartiene ai servizi di gestione della rete?",
+     "c": [
+      "ICMP",
+      "DHCP",
+      "SMTP",
+      "NAT"
+     ],
+     "a": 2,
+     "e": "«SMTP» appartiene ai servizi di posta."
+    },
+    {
+     "q": "Quale appartiene ai servizi di posta?",
+     "c": [
+      "HTTP sulla porta 80",
+      "ICMP",
+      "SMTP",
+      "DHCP"
+     ],
+     "a": 2,
+     "e": "«SMTP» appartiene ai servizi di posta."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>200 MB</b> con una velocità di <b>8 Mbit/s</b>?",
+     "c": [
+      "1600 s",
+      "25 s",
+      "100 s",
+      "200 s"
+     ],
+     "a": 3,
+     "e": "200 MB = 1600 Mbit; 1600 : 8 = 200 s."
+    },
+    {
+     "q": "Quanti secondi servono per trasferire un file di <b>40 MB</b> con una velocità di <b>40 Mbit/s</b>?",
+     "c": [
+      "8 s",
+      "64 s",
+      "1600 s",
+      "1 s"
+     ],
+     "a": 0,
+     "e": "40 MB = 320 Mbit; 320 : 40 = 8 s."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale frase su Internet è sbagliata?",
+     "c": [
+      "SMTP serve a leggere la posta.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "HTTPS usa di solito la porta 443.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN."
+     ],
+     "a": 0,
+     "e": "La frase «SMTP serve a leggere la posta» è falsa. SMTP invia; IMAP e POP3 servono a leggere."
+    },
+    {
+     "q": "Quale frase su Internet è sbagliata?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "Un firewall può bloccare il traffico su certe porte."
+     ],
+     "a": 0,
+     "e": "La frase «Il DNS assegna gli indirizzi IP ai dispositivi della LAN» è falsa. Lo fa il DHCP; il DNS traduce i nomi."
+    },
+    {
+     "q": "Quale affermazione su Internet è vera?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "SMTP serve a leggere la posta.",
+      "Il cloud significa che i dati non stanno su nessun computer."
+     ],
+     "a": 1,
+     "e": "Il DHCP assegna gli indirizzi IP automaticamente."
+    },
+    {
+     "q": "Quale affermazione su Internet è vera?",
+     "c": [
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Un indirizzo privato è raggiungibile da tutta Internet.",
+      "Gli indirizzi 192.168.x.x sono privati.",
+      "SMTP serve a leggere la posta."
+     ],
+     "a": 2,
+     "e": "Gli indirizzi 192.168.x.x sono privati."
+    },
+    {
+     "q": "Quale frase sui servizi di rete è sbagliata?",
+     "c": [
+      "Gli indirizzi 192.168.x.x sono privati.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "HTTPS usa di solito la porta 443.",
+      "SMTP serve a leggere la posta."
+     ],
+     "a": 3,
+     "e": "La frase «SMTP serve a leggere la posta» è falsa. SMTP invia; IMAP e POP3 servono a leggere."
+    },
+    {
+     "q": "Quale affermazione su Internet è falsa?",
+     "c": [
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Gli indirizzi 192.168.x.x sono privati.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "Il DHCP assegna gli indirizzi IP automaticamente."
+     ],
+     "a": 0,
+     "e": "La frase «Il cloud significa che i dati non stanno su nessun computer» è falsa. Stanno su server remoti."
+    },
+    {
+     "q": "Quale frase su Internet è corretta?",
+     "c": [
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "HTTPS usa di solito la porta 443.",
+      "Un indirizzo privato è raggiungibile da tutta Internet."
+     ],
+     "a": 2,
+     "e": "HTTPS usa di solito la porta 443."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è falsa?",
+     "c": [
+      "Un firewall può bloccare il traffico su certe porte.",
+      "SMTP serve a leggere la posta.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "HTTPS usa di solito la porta 443."
+     ],
+     "a": 1,
+     "e": "La frase «SMTP serve a leggere la posta» è falsa. SMTP invia; IMAP e POP3 servono a leggere."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è vera?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "SMTP serve a leggere la posta.",
+      "Un indirizzo privato è raggiungibile da tutta Internet."
+     ],
+     "a": 1,
+     "e": "Il DHCP assegna gli indirizzi IP automaticamente."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è vera?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Un firewall può bloccare il traffico su certe porte.",
+      "Un indirizzo privato è raggiungibile da tutta Internet.",
+      "SMTP serve a leggere la posta."
+     ],
+     "a": 1,
+     "e": "Un firewall può bloccare il traffico su certe porte."
+    },
+    {
+     "q": "Quale affermazione su Internet è falsa?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "HTTPS usa di solito la porta 443.",
+      "Gli indirizzi 192.168.x.x sono privati."
+     ],
+     "a": 0,
+     "e": "La frase «Il DNS assegna gli indirizzi IP ai dispositivi della LAN» è falsa. Lo fa il DHCP; il DNS traduce i nomi."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è falsa?",
+     "c": [
+      "Il DHCP assegna gli indirizzi IP automaticamente.",
+      "Un firewall può bloccare il traffico su certe porte.",
+      "HTTPS usa di solito la porta 443.",
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN."
+     ],
+     "a": 3,
+     "e": "La frase «Il DNS assegna gli indirizzi IP ai dispositivi della LAN» è falsa. Lo fa il DHCP; il DNS traduce i nomi."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è vera?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "SMTP serve a leggere la posta.",
+      "Un indirizzo privato è raggiungibile da tutta Internet.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN."
+     ],
+     "a": 3,
+     "e": "Una VPN cifra il traffico tra il dispositivo e il server VPN."
+    },
+    {
+     "q": "Quale affermazione sui servizi di rete è vera?",
+     "c": [
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "HTTPS usa di solito la porta 443.",
+      "Un indirizzo privato è raggiungibile da tutta Internet."
+     ],
+     "a": 2,
+     "e": "HTTPS usa di solito la porta 443."
+    },
+    {
+     "q": "Quale affermazione su Internet è vera?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "HTTPS usa di solito la porta 443.",
+      "SMTP serve a leggere la posta."
+     ],
+     "a": 2,
+     "e": "HTTPS usa di solito la porta 443."
+    },
+    {
+     "q": "Quale frase su Internet è corretta?",
+     "c": [
+      "SMTP serve a leggere la posta.",
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Il DHCP assegna gli indirizzi IP automaticamente."
+     ],
+     "a": 3,
+     "e": "Il DHCP assegna gli indirizzi IP automaticamente."
+    },
+    {
+     "q": "Quale frase sui servizi di rete è corretta?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Un indirizzo privato è raggiungibile da tutta Internet.",
+      "Il DHCP assegna gli indirizzi IP automaticamente."
+     ],
+     "a": 3,
+     "e": "Il DHCP assegna gli indirizzi IP automaticamente."
+    },
+    {
+     "q": "Quale frase sui servizi di rete è sbagliata?",
+     "c": [
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "Gli indirizzi 192.168.x.x sono privati.",
+      "Un firewall può bloccare il traffico su certe porte."
+     ],
+     "a": 0,
+     "e": "La frase «Il DNS assegna gli indirizzi IP ai dispositivi della LAN» è falsa. Lo fa il DHCP; il DNS traduce i nomi."
+    },
+    {
+     "q": "Quale frase sui servizi di rete è sbagliata?",
+     "c": [
+      "Gli indirizzi 192.168.x.x sono privati.",
+      "Un indirizzo privato è raggiungibile da tutta Internet.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "Il DHCP assegna gli indirizzi IP automaticamente."
+     ],
+     "a": 1,
+     "e": "La frase «Un indirizzo privato è raggiungibile da tutta Internet» è falsa. Si usa solo nella rete locale."
+    },
+    {
+     "q": "Quale frase sui servizi di rete è corretta?",
+     "c": [
+      "Il cloud significa che i dati non stanno su nessun computer.",
+      "Il DNS assegna gli indirizzi IP ai dispositivi della LAN.",
+      "Una VPN cifra il traffico tra il dispositivo e il server VPN.",
+      "Un indirizzo privato è raggiungibile da tutta Internet."
+     ],
+     "a": 2,
+     "e": "Una VPN cifra il traffico tra il dispositivo e il server VPN."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.185.115.53/24</b>?",
+     "c": [
+      "172.185.115.255",
+      "172.0.0.0",
+      "172.185.0.0",
+      "172.185.115.0"
+     ],
+     "a": 3,
+     "e": "La maschera /24 tiene i primi 24 bit (3 byte) e azzera gli altri."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "NAT – fa usare a più dispositivi un solo indirizzo IP pubblico",
+      "VPN – una rete privata virtuale che cifra il traffico",
+      "indirizzo IP privato – un server intermediario tra il client e Internet",
+      "server – il computer che offre un servizio ai client"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: indirizzo IP privato – un indirizzo usato solo nella rete locale, come 192.168.1.10."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.131.186.36/16</b>?",
+     "c": [
+      "172.131.0.0",
+      "172.0.0.0",
+      "172.131.186.0",
+      "172.131.186.255"
+     ],
+     "a": 0,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.150.242/16</b>?",
+     "c": [
+      "192.168.150.0",
+      "192.168.0.0",
+      "192.168.150.255",
+      "192.0.0.0"
+     ],
+     "a": 1,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Gli host <b>10.0.6.80</b> e <b>10.0.7.80</b> hanno maschera /16. Sono nella stessa rete?",
+     "c": [
+      "no",
+      "non si può sapere",
+      "solo con un router",
+      "sì"
+     ],
+     "a": 3,
+     "e": "Si confrontano i primi 2 byte dei due indirizzi."
+    },
+    {
+     "q": "Gli host <b>10.64.118.123</b> e <b>10.64.118.105</b> hanno maschera /24. Sono nella stessa rete?",
+     "c": [
+      "sì",
+      "non si può sapere",
+      "solo con un router",
+      "no"
+     ],
+     "a": 0,
+     "e": "Si confrontano i primi 3 byte dei due indirizzi."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "cloud computing – l’uso di risorse e servizi forniti da server remoti",
+      "firewall – un server intermediario tra il client e Internet",
+      "VPN – una rete privata virtuale che cifra il traffico",
+      "porta – il numero che identifica un servizio su un computer, come 443"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: firewall – filtra il traffico di rete secondo delle regole."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: il protocollo per inviare la posta elettronica?",
+     "c": [
+      "SMTP",
+      "cloud computing",
+      "DHCP",
+      "firewall"
+     ],
+     "a": 0,
+     "e": "SMTP: il protocollo per inviare la posta elettronica."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.112.3.151/8</b>?",
+     "c": [
+      "10.112.3.0",
+      "10.0.0.0",
+      "10.112.0.0",
+      "10.112.3.255"
+     ],
+     "a": 1,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.200.104/8</b>?",
+     "c": [
+      "192.168.200.255",
+      "192.168.0.0",
+      "192.0.0.0",
+      "192.168.200.0"
+     ],
+     "a": 2,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.244.208/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.244.255",
+      "192.168.244.0",
+      "192.0.0.0"
+     ],
+     "a": 2,
+     "e": "La maschera /24 tiene i primi 24 bit (3 byte) e azzera gli altri."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un indirizzo usato solo nella rete locale, come 192.168.1.10?",
+     "c": [
+      "indirizzo IP privato",
+      "VPN",
+      "server",
+      "cloud computing"
+     ],
+     "a": 0,
+     "e": "Indirizzo IP privato: un indirizzo usato solo nella rete locale, come 192.168.1.10."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "server – il computer che offre un servizio ai client",
+      "firewall – filtra il traffico di rete secondo delle regole",
+      "IMAP – il protocollo per leggere la posta lasciandola sul server",
+      "cloud computing – fa usare a più dispositivi un solo indirizzo IP pubblico"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: cloud computing – l’uso di risorse e servizi forniti da server remoti."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>192.168.25.7/8</b>?",
+     "c": [
+      "192.0.0.0",
+      "192.168.0.0",
+      "192.168.25.0",
+      "192.168.25.255"
+     ],
+     "a": 0,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>10.41.235.9/8</b>?",
+     "c": [
+      "10.41.0.0",
+      "10.41.235.255",
+      "10.41.235.0",
+      "10.0.0.0"
+     ],
+     "a": 3,
+     "e": "La maschera /8 tiene i primi 8 bit (1 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.193.239.33/16</b>?",
+     "c": [
+      "172.193.239.255",
+      "172.193.0.0",
+      "172.193.239.0",
+      "172.0.0.0"
+     ],
+     "a": 1,
+     "e": "La maschera /16 tiene i primi 16 bit (2 byte) e azzera gli altri."
+    },
+    {
+     "q": "Qual è l’indirizzo di rete dell’host <b>172.16.155.156/24</b>?",
+     "c": [
+      "172.0.0.0",
+      "172.16.155.0",
+      "172.16.0.0",
+      "172.16.155.255"
+     ],
+     "a": 1,
+     "e": "La maschera /24 tiene i primi 24 bit (3 byte) e azzera gli altri."
+    },
+    {
+     "q": "Che cosa indica «cloud computing»?",
+     "c": [
+      "fa usare a più dispositivi un solo indirizzo IP pubblico",
+      "una rete privata virtuale che cifra il traffico",
+      "un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "l’uso di risorse e servizi forniti da server remoti"
+     ],
+     "a": 3,
+     "e": "Cloud computing: l’uso di risorse e servizi forniti da server remoti."
+    },
+    {
+     "q": "Che cosa indica «SMTP»?",
+     "c": [
+      "un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "il protocollo per leggere la posta lasciandola sul server",
+      "il protocollo per inviare la posta elettronica",
+      "una rete privata virtuale che cifra il traffico"
+     ],
+     "a": 2,
+     "e": "SMTP: il protocollo per inviare la posta elettronica."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "SMTP – un indirizzo usato solo nella rete locale, come 192.168.1.10",
+      "cloud computing – un server intermediario tra il client e Internet",
+      "server – il computer che offre un servizio ai client",
+      "porta – assegna automaticamente un indirizzo IP ai dispositivi"
+     ],
+     "a": 2,
+     "e": "Server: il computer che offre un servizio ai client."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quinta-liceo"
+}

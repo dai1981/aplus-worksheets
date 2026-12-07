@@ -1,0 +1,1157 @@
+{
+ "slug": "calcolo-numerico",
+ "title": "Calcolo numerico: errori e metodi iterativi",
+ "seo_title": "Calcolo numerico – Informatica quinta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Calcolo numerico",
+ "domain": "Computazione, calcolo numerico e simulazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Computazione, calcolo numerico e simulazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Valutare gli errori di approssimazione e applicare metodi iterativi per trovare le radici di un’equazione. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, quinto anno, DM 211/2010)",
+ "meta_desc": "Calcolo numerico in informatica (quinta liceo, liceo scientifico scienze applicate): errore assoluto e relativo, troncamento e arrotondamento, metodo di bisezione, metodo di Newton, condizione di arresto e tolleranza. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Bisezione: l’intervallo si dimezza a ogni passo",
+ "key_sub": "Dopo n passi l’ampiezza è (b − a) / 2ⁿ: così si sa in anticipo quanti passi servono.",
+ "body_html": "<h2>Come si ragiona</h2><p>Il computer lavora con un numero finito di cifre: ogni calcolo ha un <b>errore</b>. Errore assoluto = |esatto − approssimato|, errore relativo = errore assoluto : esatto.</p><p>Il <b>metodo di bisezione</b> parte da [a; b] dove f cambia segno, calcola il punto medio e tiene la metà dove il segno cambia ancora.</p><p>Il <b>metodo di Newton</b> usa la tangente: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Converge in fretta se si parte vicino alla radice.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Bisezione per x² − 2 in [1; 2]: qual è l’intervallo dopo un passo?</p><p class='sn-ex-s'>Il punto medio è 1,5.</p><p class='sn-ex-s'>1,5² − 2 = 0,25 è positivo.</p><p class='sn-ex-s'>Il segno cambia tra 1 e 1,5.</p><p class='sn-ex-a'>Risposta: [1; 1,5]</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Tenere la metà sbagliata dell’intervallo.</td><td>Si tiene la metà in cui f ha segni opposti agli estremi.</td></tr><tr><td>Confondere errore assoluto e relativo.</td><td>L’errore relativo si divide per il valore esatto.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Quando ci si ferma?",
+   "a": "Quando l’ampiezza dell’intervallo o la differenza tra due approssimazioni è minore della tolleranza scelta."
+  },
+  {
+   "q": "Perché Newton è più veloce della bisezione?",
+   "a": "Vicino alla radice il numero di cifre corrette circa raddoppia a ogni passo."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Errori di approssimazione",
+   "items": [
+    {
+     "q": "Che cosa si ottiene <b>troncando</b> 2,346 alla seconda cifra decimale?",
+     "c": [
+      "2,35",
+      "2,36",
+      "2,346",
+      "2,34"
+     ],
+     "a": 3,
+     "e": "Il troncamento elimina le cifre successive senza guardarle: 2,34."
+    },
+    {
+     "q": "Una misura vale 200 e l’errore assoluto è 4. Qual è l’errore relativo percentuale?",
+     "c": [
+      "50 %",
+      "2,04 %",
+      "4 %",
+      "2 %"
+     ],
+     "a": 3,
+     "e": "Errore relativo = errore assoluto : valore = 4 : 200; in percentuale 2%."
+    },
+    {
+     "q": "Una misura vale 120 e l’errore assoluto è 4. Qual è l’errore relativo percentuale?",
+     "c": [
+      "3,33 %",
+      "3,45 %",
+      "4 %",
+      "30 %"
+     ],
+     "a": 0,
+     "e": "Errore relativo = errore assoluto : valore = 4 : 120; in percentuale 3,33%."
+    },
+    {
+     "q": "Una misura vale 400 e l’errore assoluto è 4. Qual è l’errore relativo percentuale?",
+     "c": [
+      "1 %",
+      "100 %",
+      "1,01 %",
+      "4 %"
+     ],
+     "a": 0,
+     "e": "Errore relativo = errore assoluto : valore = 4 : 400; in percentuale 1%."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 5,0549 alla prima cifra decimale?",
+     "c": [
+      "5,2",
+      "5,1",
+      "5",
+      "5,05"
+     ],
+     "a": 1,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 5,1."
+    },
+    {
+     "q": "Una misura vale 50 e l’errore assoluto è 5. Qual è l’errore relativo percentuale?",
+     "c": [
+      "10 %",
+      "100 %",
+      "5 %",
+      "11,1 %"
+     ],
+     "a": 0,
+     "e": "Errore relativo = errore assoluto : valore = 5 : 50; in percentuale 10%."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 3,149 alla seconda cifra decimale?",
+     "c": [
+      "3,149",
+      "3,14",
+      "3,15",
+      "3,16"
+     ],
+     "a": 2,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 3,15."
+    },
+    {
+     "q": "Una misura vale 80 e l’errore assoluto è 4. Qual è l’errore relativo percentuale?",
+     "c": [
+      "20 %",
+      "4 %",
+      "5 %",
+      "5,26 %"
+     ],
+     "a": 2,
+     "e": "Errore relativo = errore assoluto : valore = 4 : 80; in percentuale 5%."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 0,6178 alla seconda cifra decimale?",
+     "c": [
+      "0,63",
+      "0,62",
+      "0,61",
+      "0,618"
+     ],
+     "a": 1,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 0,62."
+    },
+    {
+     "q": "Una misura vale 400 e l’errore assoluto è 2. Qual è l’errore relativo percentuale?",
+     "c": [
+      "0,5 %",
+      "0,503 %",
+      "2 %",
+      "200 %"
+     ],
+     "a": 0,
+     "e": "Errore relativo = errore assoluto : valore = 2 : 400; in percentuale 0,5%."
+    },
+    {
+     "q": "Che cosa si ottiene <b>troncando</b> 12,775 alla seconda cifra decimale?",
+     "c": [
+      "12,775",
+      "12,79",
+      "12,77",
+      "12,78"
+     ],
+     "a": 2,
+     "e": "Il troncamento elimina le cifre successive senza guardarle: 12,77."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 2,346 alla seconda cifra decimale?",
+     "c": [
+      "2,346",
+      "2,35",
+      "2,36",
+      "2,34"
+     ],
+     "a": 1,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 2,35."
+    },
+    {
+     "q": "Il valore esatto è 1,41421 e la sua approssimazione è 1,41. Qual è l’errore assoluto (arrotondato a 4 cifre decimali)?",
+     "c": [
+      "0,003",
+      "2,82",
+      "0,0421",
+      "0,0042"
+     ],
+     "a": 3,
+     "e": "Errore assoluto = |valore esatto − approssimazione| = 0,0042."
+    },
+    {
+     "q": "Una misura vale 120 e l’errore assoluto è 2. Qual è l’errore relativo percentuale?",
+     "c": [
+      "60 %",
+      "1,69 %",
+      "1,67 %",
+      "2 %"
+     ],
+     "a": 2,
+     "e": "Errore relativo = errore assoluto : valore = 2 : 120; in percentuale 1,67%."
+    },
+    {
+     "q": "Una misura vale 100 e l’errore assoluto è 5. Qual è l’errore relativo percentuale?",
+     "c": [
+      "20 %",
+      "5,26 %",
+      "50 %",
+      "5 %"
+     ],
+     "a": 3,
+     "e": "Errore relativo = errore assoluto : valore = 5 : 100; in percentuale 5%."
+    },
+    {
+     "q": "Una misura vale 250 e l’errore assoluto è 5. Qual è l’errore relativo percentuale?",
+     "c": [
+      "2,04 %",
+      "2 %",
+      "5 %",
+      "50 %"
+     ],
+     "a": 1,
+     "e": "Errore relativo = errore assoluto : valore = 5 : 250; in percentuale 2%."
+    },
+    {
+     "q": "Una misura vale 500 e l’errore assoluto è 2. Qual è l’errore relativo percentuale?",
+     "c": [
+      "0,4 %",
+      "0,402 %",
+      "250 %",
+      "2 %"
+     ],
+     "a": 0,
+     "e": "Errore relativo = errore assoluto : valore = 2 : 500; in percentuale 0,4%."
+    },
+    {
+     "q": "Una misura vale 500 e l’errore assoluto è 5. Qual è l’errore relativo percentuale?",
+     "c": [
+      "1,01 %",
+      "1 %",
+      "5 %",
+      "100 %"
+     ],
+     "a": 1,
+     "e": "Errore relativo = errore assoluto : valore = 5 : 500; in percentuale 1%."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 12,775 alla prima cifra decimale?",
+     "c": [
+      "12,7",
+      "12,78",
+      "12,9",
+      "12,8"
+     ],
+     "a": 3,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 12,8."
+    },
+    {
+     "q": "Una misura vale 250 e l’errore assoluto è 4. Qual è l’errore relativo percentuale?",
+     "c": [
+      "1,63 %",
+      "4 %",
+      "1,6 %",
+      "62,5 %"
+     ],
+     "a": 2,
+     "e": "Errore relativo = errore assoluto : valore = 4 : 250; in percentuale 1,6%."
+    }
+   ]
+  },
+  {
+   "title": "Metodo di bisezione",
+   "items": [
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 4. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,1?",
+     "c": [
+      "40",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "Dopo n passi l’ampiezza è 4 / 2ⁿ: serve 2ⁿ ≥ 40, cioè n = 6."
+    },
+    {
+     "q": "Si cerca √6 con il metodo di bisezione per x² − 6 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 3 passi?",
+     "c": [
+      "[2,375; 2,5]",
+      "[2,25; 2,375]",
+      "[2,25; 2,5]",
+      "[1; 3]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 6 cambia segno. Dopo 3 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si cerca √5 con il metodo di bisezione per x² − 5 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 3 passi?",
+     "c": [
+      "[2; 2,25]",
+      "[2,125; 2,25]",
+      "[2; 2,125]",
+      "[1; 3]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 5 cambia segno. Dopo 3 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si cerca √5 con il metodo di bisezione per x² − 5 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[2,21875; 2,25]",
+      "[2,1875; 2,25]",
+      "[2,1875; 2,21875]",
+      "[2; 3]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 5 cambia segno. Dopo 4 passi l’ampiezza è 0,0625."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 4. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,01?",
+     "c": [
+      "10",
+      "8",
+      "9",
+      "400"
+     ],
+     "a": 2,
+     "e": "Dopo n passi l’ampiezza è 4 / 2ⁿ: serve 2ⁿ ≥ 400, cioè n = 9."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 1. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,1?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "10"
+     ],
+     "a": 1,
+     "e": "Dopo n passi l’ampiezza è 1 / 2ⁿ: serve 2ⁿ ≥ 10, cioè n = 4."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 4. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,001?",
+     "c": [
+      "13",
+      "11",
+      "4000",
+      "12"
+     ],
+     "a": 3,
+     "e": "Dopo n passi l’ampiezza è 4 / 2ⁿ: serve 2ⁿ ≥ 4000, cioè n = 12."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 2. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,001?",
+     "c": [
+      "11",
+      "12",
+      "2000",
+      "10"
+     ],
+     "a": 0,
+     "e": "Dopo n passi l’ampiezza è 2 / 2ⁿ: serve 2ⁿ ≥ 2000, cioè n = 11."
+    },
+    {
+     "q": "Si cerca √2 con il metodo di bisezione per x² − 2 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 3 passi?",
+     "c": [
+      "[1; 3]",
+      "[1,25; 1,5]",
+      "[1,375; 1,5]",
+      "[1,25; 1,375]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 2 cambia segno. Dopo 3 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 2. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,01?",
+     "c": [
+      "8",
+      "200",
+      "7",
+      "9"
+     ],
+     "a": 0,
+     "e": "Dopo n passi l’ampiezza è 2 / 2ⁿ: serve 2ⁿ ≥ 200, cioè n = 8."
+    },
+    {
+     "q": "Si cerca √7 con il metodo di bisezione per x² − 7 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[2; 3]",
+      "[2,5; 2,625]",
+      "[2,5; 2,75]",
+      "[2,625; 2,75]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 7 cambia segno. Dopo 2 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si cerca √6 con il metodo di bisezione per x² − 6 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[2,25; 2,5]",
+      "[2; 3]",
+      "[2,25; 2,375]",
+      "[2,375; 2,5]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 6 cambia segno. Dopo 2 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si cerca √3 con il metodo di bisezione per x² − 3 = 0, partendo dall’intervallo [1; 2]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[1,5; 1,625]",
+      "[1,5; 1,75]",
+      "[1,625; 1,75]",
+      "[1; 2]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 3 cambia segno. Dopo 2 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si cerca √7 con il metodo di bisezione per x² − 7 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[2,625; 2,65625]",
+      "[2,65625; 2,6875]",
+      "[2; 3]",
+      "[2,625; 2,6875]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 7 cambia segno. Dopo 4 passi l’ampiezza è 0,0625."
+    },
+    {
+     "q": "Si cerca √6 con il metodo di bisezione per x² − 6 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[2,46875; 2,5]",
+      "[2; 3]",
+      "[2,4375; 2,5]",
+      "[2,4375; 2,46875]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 6 cambia segno. Dopo 4 passi l’ampiezza è 0,0625."
+    },
+    {
+     "q": "Si cerca √5 con il metodo di bisezione per x² − 5 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[2; 2,5]",
+      "[1; 3]",
+      "[2,25; 2,5]",
+      "[2; 2,25]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 5 cambia segno. Dopo 2 passi l’ampiezza è 0,5."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 1. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,01?",
+     "c": [
+      "100",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Dopo n passi l’ampiezza è 1 / 2ⁿ: serve 2ⁿ ≥ 100, cioè n = 7."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 1. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,001?",
+     "c": [
+      "9",
+      "11",
+      "1000",
+      "10"
+     ],
+     "a": 3,
+     "e": "Dopo n passi l’ampiezza è 1 / 2ⁿ: serve 2ⁿ ≥ 1000, cioè n = 10."
+    },
+    {
+     "q": "Con il metodo di bisezione si parte da un intervallo di ampiezza 2. Quanti passi servono almeno perché l’ampiezza sia minore o uguale a 0,1?",
+     "c": [
+      "20",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Dopo n passi l’ampiezza è 2 / 2ⁿ: serve 2ⁿ ≥ 20, cioè n = 5."
+    },
+    {
+     "q": "Si cerca √3 con il metodo di bisezione per x² − 3 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[1; 3]",
+      "[1,75; 2]",
+      "[1,5; 1,75]",
+      "[1,5; 2]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 3 cambia segno. Dopo 2 passi l’ampiezza è 0,5."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "metodo dei rettangoli – usa la retta tangente per avvicinarsi alla radice",
+      "metodo di bisezione – l’errore massimo accettato per fermare il calcolo",
+      "tolleranza – l’errore massimo accettato per fermare il calcolo",
+      "iterazione – scegliere il numero più vicino con le cifre stabilite"
+     ],
+     "a": 2,
+     "e": "Tolleranza: l’errore massimo accettato per fermare il calcolo."
+    },
+    {
+     "q": "Che cosa indica «iterazione»?",
+     "c": [
+      "l’errore massimo accettato per fermare il calcolo",
+      "la ripetizione di un passo che migliora l’approssimazione",
+      "l’avvicinarsi delle approssimazioni al valore esatto",
+      "dimezza a ogni passo un intervallo in cui la funzione cambia segno"
+     ],
+     "a": 1,
+     "e": "Iterazione: la ripetizione di un passo che migliora l’approssimazione."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "arrotondamento – se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo",
+      "tolleranza – l’errore massimo accettato per fermare il calcolo",
+      "metodo dei trapezi – approssima l’area sotto una curva con trapezi",
+      "errore relativo – l’errore assoluto diviso per il valore esatto"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: arrotondamento – scegliere il numero più vicino con le cifre stabilite."
+    },
+    {
+     "q": "Che cosa indica «tolleranza»?",
+     "c": [
+      "la ripetizione di un passo che migliora l’approssimazione",
+      "se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo",
+      "scegliere il numero più vicino con le cifre stabilite",
+      "l’errore massimo accettato per fermare il calcolo"
+     ],
+     "a": 3,
+     "e": "Tolleranza: l’errore massimo accettato per fermare il calcolo."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "convergenza – l’avvicinarsi delle approssimazioni al valore esatto",
+      "arrotondamento – scegliere il numero più vicino con le cifre stabilite",
+      "metodo dei trapezi – approssima l’area sotto una curva con trapezi",
+      "teorema degli zeri – l’errore assoluto diviso per il valore esatto"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: teorema degli zeri – se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo?",
+     "c": [
+      "arrotondamento",
+      "metodo di Newton",
+      "teorema degli zeri",
+      "errore relativo"
+     ],
+     "a": 2,
+     "e": "Teorema degli zeri: se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: usa la retta tangente per avvicinarsi alla radice?",
+     "c": [
+      "errore relativo",
+      "metodo di Newton",
+      "metodo di bisezione",
+      "arrotondamento"
+     ],
+     "a": 1,
+     "e": "Metodo di Newton: usa la retta tangente per avvicinarsi alla radice."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: approssima l’area sotto una curva con trapezi?",
+     "c": [
+      "metodo dei trapezi",
+      "metodo di Newton",
+      "tolleranza",
+      "errore relativo"
+     ],
+     "a": 0,
+     "e": "Metodo dei trapezi: approssima l’area sotto una curva con trapezi."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "convergenza – approssima l’area sotto una curva con rettangoli",
+      "errore relativo – l’errore assoluto diviso per il valore esatto",
+      "metodo dei rettangoli – dimezza a ogni passo un intervallo in cui la funzione cambia segno",
+      "metodo di bisezione – l’errore massimo accettato per fermare il calcolo"
+     ],
+     "a": 1,
+     "e": "Errore relativo: l’errore assoluto diviso per il valore esatto."
+    },
+    {
+     "q": "Che cosa indica «metodo dei rettangoli»?",
+     "c": [
+      "l’errore assoluto diviso per il valore esatto",
+      "approssima l’area sotto una curva con trapezi",
+      "approssima l’area sotto una curva con rettangoli",
+      "scegliere il numero più vicino con le cifre stabilite"
+     ],
+     "a": 2,
+     "e": "Metodo dei rettangoli: approssima l’area sotto una curva con rettangoli."
+    },
+    {
+     "q": "Che cosa indica «errore relativo»?",
+     "c": [
+      "il valore assoluto della differenza tra valore esatto e approssimato",
+      "se f è continua e cambia segno in [a; b], ha almeno uno zero nell’intervallo",
+      "usa la retta tangente per avvicinarsi alla radice",
+      "l’errore assoluto diviso per il valore esatto"
+     ],
+     "a": 3,
+     "e": "Errore relativo: l’errore assoluto diviso per il valore esatto."
+    },
+    {
+     "q": "Che cosa indica «metodo di bisezione»?",
+     "c": [
+      "l’errore massimo accettato per fermare il calcolo",
+      "dimezza a ogni passo un intervallo in cui la funzione cambia segno",
+      "approssima l’area sotto una curva con rettangoli",
+      "eliminare le cifre oltre una certa posizione senza arrotondare"
+     ],
+     "a": 1,
+     "e": "Metodo di bisezione: dimezza a ogni passo un intervallo in cui la funzione cambia segno."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "troncamento – eliminare le cifre oltre una certa posizione senza arrotondare",
+      "convergenza – il valore assoluto della differenza tra valore esatto e approssimato",
+      "iterazione – la ripetizione di un passo che migliora l’approssimazione",
+      "arrotondamento – scegliere il numero più vicino con le cifre stabilite"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: convergenza – l’avvicinarsi delle approssimazioni al valore esatto."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "iterazione – usa la retta tangente per avvicinarsi alla radice",
+      "metodo dei rettangoli – approssima l’area sotto una curva con rettangoli",
+      "errore relativo – l’errore assoluto diviso per il valore esatto",
+      "troncamento – eliminare le cifre oltre una certa posizione senza arrotondare"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: iterazione – la ripetizione di un passo che migliora l’approssimazione."
+    },
+    {
+     "q": "Che cosa indica «errore assoluto»?",
+     "c": [
+      "la ripetizione di un passo che migliora l’approssimazione",
+      "usa la retta tangente per avvicinarsi alla radice",
+      "il valore assoluto della differenza tra valore esatto e approssimato",
+      "approssima l’area sotto una curva con trapezi"
+     ],
+     "a": 2,
+     "e": "Errore assoluto: il valore assoluto della differenza tra valore esatto e approssimato."
+    },
+    {
+     "q": "Che cosa indica «troncamento»?",
+     "c": [
+      "eliminare le cifre oltre una certa posizione senza arrotondare",
+      "approssima l’area sotto una curva con trapezi",
+      "il valore assoluto della differenza tra valore esatto e approssimato",
+      "la ripetizione di un passo che migliora l’approssimazione"
+     ],
+     "a": 0,
+     "e": "Troncamento: eliminare le cifre oltre una certa posizione senza arrotondare."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: l’errore assoluto diviso per il valore esatto?",
+     "c": [
+      "arrotondamento",
+      "errore assoluto",
+      "errore relativo",
+      "metodo dei rettangoli"
+     ],
+     "a": 2,
+     "e": "Errore relativo: l’errore assoluto diviso per il valore esatto."
+    },
+    {
+     "q": "Che cosa indica «arrotondamento»?",
+     "c": [
+      "l’avvicinarsi delle approssimazioni al valore esatto",
+      "eliminare le cifre oltre una certa posizione senza arrotondare",
+      "usa la retta tangente per avvicinarsi alla radice",
+      "scegliere il numero più vicino con le cifre stabilite"
+     ],
+     "a": 3,
+     "e": "Arrotondamento: scegliere il numero più vicino con le cifre stabilite."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "metodo di bisezione – dimezza a ogni passo un intervallo in cui la funzione cambia segno",
+      "troncamento – eliminare le cifre oltre una certa posizione senza arrotondare",
+      "metodo dei rettangoli – approssima l’area sotto una curva con rettangoli",
+      "errore relativo – approssima l’area sotto una curva con rettangoli"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: errore relativo – l’errore assoluto diviso per il valore esatto."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "convergenza – l’avvicinarsi delle approssimazioni al valore esatto",
+      "metodo dei trapezi – la ripetizione di un passo che migliora l’approssimazione",
+      "errore assoluto – l’errore massimo accettato per fermare il calcolo",
+      "errore relativo – usa la retta tangente per avvicinarsi alla radice"
+     ],
+     "a": 0,
+     "e": "Convergenza: l’avvicinarsi delle approssimazioni al valore esatto."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale affermazione sui metodi iterativi è falsa?",
+     "c": [
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso."
+     ],
+     "a": 0,
+     "e": "La frase «Troncare e arrotondare danno sempre lo stesso risultato» è falsa. Danno risultati diversi quando la cifra eliminata è 5 o più."
+    },
+    {
+     "q": "Quale affermazione sui metodi iterativi è falsa?",
+     "c": [
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso."
+     ],
+     "a": 0,
+     "e": "La frase «Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione» è falsa. Dà solo un’approssimazione."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è sbagliata?",
+     "c": [
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso."
+     ],
+     "a": 1,
+     "e": "La frase «Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione» è falsa. Dà solo un’approssimazione."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è corretta?",
+     "c": [
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza."
+     ],
+     "a": 0,
+     "e": "Il metodo di bisezione richiede che la funzione cambi segno agli estremi."
+    },
+    {
+     "q": "Quale affermazione sul calcolo numerico è falsa?",
+     "c": [
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza.",
+      "L’errore relativo non ha unità di misura.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione."
+     ],
+     "a": 3,
+     "e": "La frase «Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione» è falsa. Dà solo un’approssimazione."
+    },
+    {
+     "q": "Quale affermazione sul calcolo numerico è vera?",
+     "c": [
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza.",
+      "Il metodo di bisezione trova la radice esatta in un passo.",
+      "L’errore assoluto può essere negativo."
+     ],
+     "a": 1,
+     "e": "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza."
+    },
+    {
+     "q": "Quale frase sui metodi iterativi è sbagliata?",
+     "c": [
+      "L’errore relativo non ha unità di misura.",
+      "L’errore assoluto può essere negativo.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso.",
+      "Il metodo di Newton usa la derivata della funzione."
+     ],
+     "a": 1,
+     "e": "La frase «L’errore assoluto può essere negativo» è falsa. È un valore assoluto: è sempre maggiore o uguale a zero."
+    },
+    {
+     "q": "Quale frase sui metodi iterativi è sbagliata?",
+     "c": [
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza."
+     ],
+     "a": 1,
+     "e": "La frase «Troncare e arrotondare danno sempre lo stesso risultato» è falsa. Danno risultati diversi quando la cifra eliminata è 5 o più."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è corretta?",
+     "c": [
+      "L’errore assoluto può essere negativo.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza.",
+      "Il metodo di bisezione trova la radice esatta in un passo."
+     ],
+     "a": 1,
+     "e": "Con più intervalli il metodo dei trapezi di solito è più preciso."
+    },
+    {
+     "q": "Quale affermazione sui metodi iterativi è falsa?",
+     "c": [
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Il metodo di bisezione trova la radice esatta in un passo."
+     ],
+     "a": 3,
+     "e": "La frase «Il metodo di bisezione trova la radice esatta in un passo» è falsa. Dimezza l’intervallo a ogni passo e si ferma con una certa tolleranza."
+    },
+    {
+     "q": "Quale affermazione sul calcolo numerico è vera?",
+     "c": [
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione."
+     ],
+     "a": 2,
+     "e": "Il metodo di Newton usa la derivata della funzione."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è corretta?",
+     "c": [
+      "L’errore assoluto può essere negativo.",
+      "Il metodo di bisezione trova la radice esatta in un passo.",
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza."
+     ],
+     "a": 2,
+     "e": "Il computer rappresenta i numeri reali con un numero finito di cifre."
+    },
+    {
+     "q": "Quale affermazione sui metodi iterativi è vera?",
+     "c": [
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza.",
+      "L’errore assoluto può essere negativo."
+     ],
+     "a": 2,
+     "e": "A ogni passo di bisezione l’ampiezza dell’intervallo si dimezza."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è sbagliata?",
+     "c": [
+      "L’errore assoluto può essere negativo.",
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso."
+     ],
+     "a": 0,
+     "e": "La frase «L’errore assoluto può essere negativo» è falsa. È un valore assoluto: è sempre maggiore o uguale a zero."
+    },
+    {
+     "q": "Quale affermazione sui metodi iterativi è vera?",
+     "c": [
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza.",
+      "L’errore assoluto può essere negativo.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione."
+     ],
+     "a": 2,
+     "e": "Il metodo di Newton usa la derivata della funzione."
+    },
+    {
+     "q": "Quale frase sui metodi iterativi è corretta?",
+     "c": [
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza."
+     ],
+     "a": 0,
+     "e": "Il computer rappresenta i numeri reali con un numero finito di cifre."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è corretta?",
+     "c": [
+      "Troncare e arrotondare danno sempre lo stesso risultato.",
+      "Il metodo dei rettangoli calcola l’integrale esatto di qualsiasi funzione.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza.",
+      "L’errore relativo non ha unità di misura."
+     ],
+     "a": 3,
+     "e": "L’errore relativo non ha unità di misura."
+    },
+    {
+     "q": "Quale frase sul calcolo numerico è sbagliata?",
+     "c": [
+      "L’errore relativo non ha unità di misura.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso.",
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Il metodo di bisezione trova la radice esatta in un passo."
+     ],
+     "a": 3,
+     "e": "La frase «Il metodo di bisezione trova la radice esatta in un passo» è falsa. Dimezza l’intervallo a ogni passo e si ferma con una certa tolleranza."
+    },
+    {
+     "q": "Quale affermazione sul calcolo numerico è falsa?",
+     "c": [
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo di bisezione richiede che la funzione cambi segno agli estremi.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza.",
+      "Il metodo di Newton usa la derivata della funzione."
+     ],
+     "a": 2,
+     "e": "La frase «Il metodo di Newton converge sempre, da qualsiasi punto di partenza» è falsa. Può non convergere se il punto iniziale è lontano o la derivata è nulla."
+    },
+    {
+     "q": "Quale frase sui metodi iterativi è sbagliata?",
+     "c": [
+      "Il metodo di Newton usa la derivata della funzione.",
+      "Con più intervalli il metodo dei trapezi di solito è più preciso.",
+      "Il computer rappresenta i numeri reali con un numero finito di cifre.",
+      "Il metodo di Newton converge sempre, da qualsiasi punto di partenza."
+     ],
+     "a": 3,
+     "e": "La frase «Il metodo di Newton converge sempre, da qualsiasi punto di partenza» è falsa. Può non convergere se il punto iniziale è lontano o la derivata è nulla."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Si cerca √3 con il metodo di bisezione per x² − 3 = 0, partendo dall’intervallo [1; 2]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[1,6875; 1,75]",
+      "[1; 2]",
+      "[1,71875; 1,75]",
+      "[1,6875; 1,71875]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 3 cambia segno. Dopo 4 passi l’ampiezza è 0,0625."
+    },
+    {
+     "q": "Con il metodo di Newton per f(x) = x² − 10, partendo da x₀ = 3, quanto vale x₁ = x₀ − f(x₀)/f′(x₀)?",
+     "c": [
+      "3,1667",
+      "3,3333",
+      "4",
+      "2,8333"
+     ],
+     "a": 0,
+     "e": "f′(x) = 2x; x₁ = 3 − (9 − 10)/6 = 3,1667."
+    },
+    {
+     "q": "Si approssima l’integrale di f(x) = x² tra 0 e 2 con il metodo dei trapezi con 2 intervalli. Che valore si ottiene?",
+     "c": [
+      "3",
+      "2,667",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "h = 1; somma = h · (f(x₀)/2 + … + f(xₙ)/2) = 3. Il valore esatto è 2,667."
+    },
+    {
+     "q": "Si approssima l’integrale di f(x) = x² tra 0 e 2 con il metodo dei trapezi con 4 intervalli. Che valore si ottiene?",
+     "c": [
+      "1,75",
+      "5,5",
+      "2,667",
+      "2,75"
+     ],
+     "a": 3,
+     "e": "h = 0,5; somma = h · (f(x₀)/2 + … + f(xₙ)/2) = 2,75. Il valore esatto è 2,667."
+    },
+    {
+     "q": "Con il metodo di Newton per f(x) = x² − 10, partendo da x₀ = 1, quanto vale x₁ = x₀ − f(x₀)/f′(x₀)?",
+     "c": [
+      "-3,5",
+      "10",
+      "5,5",
+      "3,6591"
+     ],
+     "a": 2,
+     "e": "f′(x) = 2x; x₁ = 1 − (1 − 10)/2 = 5,5."
+    },
+    {
+     "q": "Con il metodo di Newton per f(x) = x² − 7, partendo da x₀ = 3, quanto vale x₁ = x₀ − f(x₀)/f′(x₀)?",
+     "c": [
+      "2,3333",
+      "2,6667",
+      "1",
+      "3,3333"
+     ],
+     "a": 1,
+     "e": "f′(x) = 2x; x₁ = 3 − (9 − 7)/6 = 2,6667."
+    },
+    {
+     "q": "Il valore esatto è 2,71828 e la sua approssimazione è 2,72. Qual è l’errore assoluto (arrotondato a 4 cifre decimali)?",
+     "c": [
+      "0,0006",
+      "5,44",
+      "0,0017",
+      "0,0172"
+     ],
+     "a": 2,
+     "e": "Errore assoluto = |valore esatto − approssimazione| = 0,0017."
+    },
+    {
+     "q": "Si approssima l’integrale di f(x) = x² tra 0 e 4 con il metodo dei trapezi con 4 intervalli. Che valore si ottiene?",
+     "c": [
+      "21,333",
+      "44",
+      "22",
+      "14"
+     ],
+     "a": 2,
+     "e": "h = 1; somma = h · (f(x₀)/2 + … + f(xₙ)/2) = 22. Il valore esatto è 21,333."
+    },
+    {
+     "q": "Si cerca √6 con il metodo di bisezione per x² − 6 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[2,375; 2,4375]",
+      "[2,375; 2,5]",
+      "[2,4375; 2,5]",
+      "[1; 3]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 6 cambia segno. Dopo 4 passi l’ampiezza è 0,125."
+    },
+    {
+     "q": "Il valore esatto è 1,73205 e la sua approssimazione è 1,73. Qual è l’errore assoluto (arrotondato a 4 cifre decimali)?",
+     "c": [
+      "0,0012",
+      "0,0021",
+      "0,0205",
+      "3,46"
+     ],
+     "a": 1,
+     "e": "Errore assoluto = |valore esatto − approssimazione| = 0,0021."
+    },
+    {
+     "q": "Con il metodo di Newton per f(x) = x² − 5, partendo da x₀ = 2, quanto vale x₁ = x₀ − f(x₀)/f′(x₀)?",
+     "c": [
+      "1,75",
+      "2,25",
+      "2,5",
+      "3"
+     ],
+     "a": 1,
+     "e": "f′(x) = 2x; x₁ = 2 − (4 − 5)/4 = 2,25."
+    },
+    {
+     "q": "Una misura vale 400 e l’errore assoluto è 1. Qual è l’errore relativo percentuale?",
+     "c": [
+      "1 %",
+      "400 %",
+      "0,251 %",
+      "0,25 %"
+     ],
+     "a": 3,
+     "e": "Errore relativo = errore assoluto : valore = 1 : 400; in percentuale 0,25%."
+    },
+    {
+     "q": "Si cerca √3 con il metodo di bisezione per x² − 3 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[1,6875; 1,75]",
+      "[1,625; 1,6875]",
+      "[1,625; 1,75]",
+      "[1; 3]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 3 cambia segno. Dopo 4 passi l’ampiezza è 0,125."
+    },
+    {
+     "q": "Si cerca √2 con il metodo di bisezione per x² − 2 = 0, partendo dall’intervallo [1; 3]. Qual è l’intervallo dopo 4 passi?",
+     "c": [
+      "[1,4375; 1,5]",
+      "[1,375; 1,4375]",
+      "[1; 3]",
+      "[1,375; 1,5]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 2 cambia segno. Dopo 4 passi l’ampiezza è 0,125."
+    },
+    {
+     "q": "Si cerca √5 con il metodo di bisezione per x² − 5 = 0, partendo dall’intervallo [2; 3]. Qual è l’intervallo dopo 2 passi?",
+     "c": [
+      "[2,125; 2,25]",
+      "[2; 3]",
+      "[2; 2,125]",
+      "[2; 2,25]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 5 cambia segno. Dopo 2 passi l’ampiezza è 0,25."
+    },
+    {
+     "q": "Si approssima l’integrale di f(x) = 2x + 1 tra 2 e 8 con il metodo dei rettangoli (estremo sinistro) e 4 intervalli. Che valore si ottiene?",
+     "c": [
+      "57",
+      "66",
+      "75",
+      "114"
+     ],
+     "a": 0,
+     "e": "h = 1,5; si sommano le aree dei rettangoli h · f(x) negli estremi sinistri: 57."
+    },
+    {
+     "q": "Si approssima l’integrale di f(x) = 2x + 1 tra 1 e 5 con il metodo dei rettangoli (estremo sinistro) e 4 intervalli. Che valore si ottiene?",
+     "c": [
+      "24",
+      "28",
+      "48",
+      "32"
+     ],
+     "a": 0,
+     "e": "h = 1; si sommano le aree dei rettangoli h · f(x) negli estremi sinistri: 24."
+    },
+    {
+     "q": "Si cerca √3 con il metodo di bisezione per x² − 3 = 0, partendo dall’intervallo [1; 2]. Qual è l’intervallo dopo 3 passi?",
+     "c": [
+      "[1,625; 1,6875]",
+      "[1,625; 1,75]",
+      "[1; 2]",
+      "[1,6875; 1,75]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si prende il punto medio e si tiene la metà in cui x² − 3 cambia segno. Dopo 3 passi l’ampiezza è 0,125."
+    },
+    {
+     "q": "Che cosa si ottiene <b>arrotondando</b> 12,775 alla seconda cifra decimale?",
+     "c": [
+      "12,775",
+      "12,79",
+      "12,77",
+      "12,78"
+     ],
+     "a": 3,
+     "e": "Si guarda la cifra successiva: se è 5 o più si aumenta di 1. Risultato: 12,78."
+    },
+    {
+     "q": "Il valore esatto è 0,33333 e la sua approssimazione è 0,33. Qual è l’errore assoluto (arrotondato a 4 cifre decimali)?",
+     "c": [
+      "0,66",
+      "0,0333",
+      "0,0033",
+      "0,01"
+     ],
+     "a": 2,
+     "e": "Errore assoluto = |valore esatto − approssimazione| = 0,0033."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quinta-liceo"
+}

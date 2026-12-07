@@ -1,0 +1,1157 @@
+{
+ "slug": "algoritmi-di-ordinamento",
+ "title": "Algoritmi di ordinamento",
+ "seo_title": "Ordinamento – Informatica terza liceo: schede ed esercizi con soluzioni",
+ "short_title": "Ordinamento",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Conoscere e applicare gli algoritmi di ordinamento per selezione, per inserimento e a bolle, e confrontarne l’efficienza. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Ordinamento in informatica (terza liceo, liceo scientifico scienze applicate): ordinamento per selezione, per inserimento e bubble sort, numero di confronti e scambi, cenni a merge sort e quicksort. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Selezione, inserimento, bolle: O(n²)",
+ "key_sub": "Si segue l’array passo per passo: ogni algoritmo mette a posto un elemento alla volta.",
+ "body_html": "<h2>Come si ragiona</h2><p>L’<b>ordinamento per selezione</b> cerca il minimo della parte non ordinata e lo porta in testa.</p><p>L’<b>ordinamento per inserimento</b> prende un elemento alla volta e lo inserisce al suo posto nella parte già ordinata.</p><p>Il <b>bubble sort</b> confronta coppie vicine e le scambia: dopo ogni passata il massimo finisce in fondo. Questi tre algoritmi sono <b>O(n²)</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Selezione su [5, 2, 8, 1]: com’è l’array dopo il primo passo?</p><p class='sn-ex-s'>Il minimo è 1.</p><p class='sn-ex-s'>Si scambia 1 con il primo elemento 5.</p><p class='sn-ex-a'>Risposta: [1, 2, 8, 5]</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Confondere selezione e inserimento.</td><td>La selezione cerca il minimo; l’inserimento sposta l’elemento corrente nella parte ordinata.</td></tr><tr><td>Pensare che una passata di bubble sort ordini tutto.</td><td>Una passata porta in fondo solo il massimo.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Quale ordinamento conviene?",
+   "a": "Per pochi dati vanno bene tutti; per molti dati si usano algoritmi O(n log n) come merge sort."
+  },
+  {
+   "q": "Come ordina Python?",
+   "a": "sorted() e sort() usano Timsort, un algoritmo O(n log n) stabile."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Selezione",
+   "items": [
+    {
+     "q": "Si applica l’ordinamento per selezione a [16, 36, 1, 31, 13, 3]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[1, 3, 13, 16, 31, 36]",
+      "[1, 16, 36, 31, 13, 3]",
+      "[16, 36, 1, 31, 13, 3]",
+      "[1, 36, 16, 31, 13, 3]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [3, 34, 27, 33, 30, 16]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[3, 34, 27, 33, 30, 16]",
+      "[3, 16, 27, 33, 30, 34]",
+      "[3, 27, 33, 34, 30, 16]",
+      "[3, 16, 27, 30, 33, 34]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [39, 8, 28, 20, 6, 21]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[8, 20, 28, 39, 6, 21]",
+      "[6, 8, 20, 21, 28, 39]",
+      "[39, 8, 28, 20, 6, 21]",
+      "[6, 8, 20, 28, 39, 21]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [7, 36, 35, 25, 8, 39]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[7, 35, 36, 25, 8, 39]",
+      "[7, 36, 35, 25, 8, 39]",
+      "[7, 8, 25, 35, 36, 39]",
+      "[7, 8, 35, 25, 36, 39]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [15, 18, 2, 1, 26, 20]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[15, 18, 2, 1, 26, 20]",
+      "[2, 15, 18, 1, 26, 20]",
+      "[1, 2, 18, 15, 26, 20]",
+      "[1, 2, 15, 18, 20, 26]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [10, 29, 33, 18, 16, 6]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[6, 10, 16, 18, 29, 33]",
+      "[10, 18, 29, 33, 16, 6]",
+      "[6, 10, 16, 18, 33, 29]",
+      "[10, 29, 33, 18, 16, 6]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [28, 27, 19, 17, 1, 2]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[1, 2, 19, 17, 28, 27]",
+      "[1, 2, 17, 19, 27, 28]",
+      "[19, 27, 28, 17, 1, 2]",
+      "[28, 27, 19, 17, 1, 2]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [7, 34, 5, 16, 2, 23]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[7, 34, 5, 16, 2, 23]",
+      "[5, 7, 16, 34, 2, 23]",
+      "[2, 5, 7, 16, 34, 23]",
+      "[2, 5, 7, 16, 23, 34]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [27, 34, 24, 20, 8, 17]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[27, 34, 24, 20, 8, 17]",
+      "[24, 27, 34, 20, 8, 17]",
+      "[8, 17, 20, 24, 27, 34]",
+      "[8, 17, 24, 20, 27, 34]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [33, 35, 27, 29, 32, 5]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[5, 27, 29, 35, 32, 33]",
+      "[5, 27, 29, 32, 33, 35]",
+      "[27, 29, 33, 35, 32, 5]",
+      "[33, 35, 27, 29, 32, 5]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [27, 24, 20, 6, 15, 18]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[6, 15, 18, 20, 24, 27]",
+      "[6, 15, 18, 27, 24, 20]",
+      "[27, 24, 20, 6, 15, 18]",
+      "[6, 20, 24, 27, 15, 18]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [6, 25, 27, 30, 1, 29]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[6, 25, 27, 30, 1, 29]",
+      "[1, 6, 25, 27, 29, 30]",
+      "[1, 6, 25, 27, 30, 29]",
+      "[1, 25, 27, 30, 6, 29]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [32, 36, 37, 29, 27, 5]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[5, 32, 36, 37, 29, 27]",
+      "[32, 36, 37, 29, 27, 5]",
+      "[5, 36, 37, 29, 27, 32]",
+      "[5, 27, 29, 32, 36, 37]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [37, 23, 25, 38, 11, 27]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[37, 23, 25, 38, 11, 27]",
+      "[23, 37, 25, 38, 11, 27]",
+      "[11, 23, 25, 38, 37, 27]",
+      "[11, 23, 25, 27, 37, 38]"
+     ],
+     "a": 2,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [30, 38, 2, 20, 10, 8]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[30, 38, 2, 20, 10, 8]",
+      "[2, 38, 30, 20, 10, 8]",
+      "[2, 30, 38, 20, 10, 8]",
+      "[2, 8, 10, 20, 30, 38]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [19, 39, 2, 12, 10, 20]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[2, 10, 12, 19, 39, 20]",
+      "[2, 10, 12, 19, 20, 39]",
+      "[19, 39, 2, 12, 10, 20]",
+      "[2, 12, 19, 39, 10, 20]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [20, 8, 27, 17, 1, 33]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[20, 8, 27, 17, 1, 33]",
+      "[1, 8, 27, 17, 20, 33]",
+      "[8, 20, 27, 17, 1, 33]",
+      "[1, 8, 17, 20, 27, 33]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [21, 3, 10, 11, 32, 4]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[3, 4, 10, 11, 32, 21]",
+      "[21, 3, 10, 11, 32, 4]",
+      "[3, 10, 11, 21, 32, 4]",
+      "[3, 4, 10, 11, 21, 32]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [14, 12, 3, 35, 17, 18]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[3, 12, 14, 35, 17, 18]",
+      "[3, 12, 14, 17, 18, 35]",
+      "[12, 14, 3, 35, 17, 18]",
+      "[14, 12, 3, 35, 17, 18]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [34, 24, 38, 13, 10, 12]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[34, 24, 38, 13, 10, 12]",
+      "[10, 12, 38, 13, 34, 24]",
+      "[10, 12, 13, 24, 34, 38]",
+      "[24, 34, 38, 13, 10, 12]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    }
+   ]
+  },
+  {
+   "title": "Inserimento",
+   "items": [
+    {
+     "q": "Si applica l’ordinamento per inserimento a [31, 28, 15, 35, 38, 37]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[15, 28, 31, 35, 37, 38]",
+      "[31, 28, 15, 35, 38, 37]",
+      "[15, 28, 31, 35, 38, 37]",
+      "[28, 31, 15, 35, 38, 37]"
+     ],
+     "a": 2,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [20, 22, 8, 31, 7, 4]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[4, 7, 8, 20, 22, 31]",
+      "[8, 20, 22, 31, 7, 4]",
+      "[7, 8, 20, 22, 31, 4]",
+      "[20, 22, 8, 31, 7, 4]"
+     ],
+     "a": 2,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [32, 6, 19, 18, 37, 5]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[5, 6, 18, 19, 32, 37]",
+      "[6, 18, 19, 32, 37, 5]",
+      "[6, 19, 32, 18, 37, 5]",
+      "[32, 6, 19, 18, 37, 5]"
+     ],
+     "a": 2,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [23, 1, 34, 13, 16, 2]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[1, 13, 23, 34, 16, 2]",
+      "[1, 2, 13, 16, 23, 34]",
+      "[1, 13, 16, 23, 34, 2]",
+      "[23, 1, 34, 13, 16, 2]"
+     ],
+     "a": 2,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [14, 4, 39, 13, 33, 25]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[4, 13, 14, 25, 33, 39]",
+      "[4, 13, 14, 39, 33, 25]",
+      "[14, 4, 39, 13, 33, 25]",
+      "[4, 13, 14, 33, 39, 25]"
+     ],
+     "a": 1,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [21, 15, 29, 8, 30, 13]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[8, 15, 21, 29, 30, 13]",
+      "[8, 13, 15, 21, 29, 30]",
+      "[21, 15, 29, 8, 30, 13]",
+      "[15, 21, 29, 8, 30, 13]"
+     ],
+     "a": 3,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [1, 35, 6, 10, 9, 5]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[1, 5, 6, 9, 10, 35]",
+      "[1, 6, 9, 10, 35, 5]",
+      "[1, 35, 6, 10, 9, 5]",
+      "[1, 6, 10, 35, 9, 5]"
+     ],
+     "a": 3,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [38, 12, 28, 24, 5, 22]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[5, 12, 22, 24, 28, 38]",
+      "[5, 12, 24, 28, 38, 22]",
+      "[12, 24, 28, 38, 5, 22]",
+      "[38, 12, 28, 24, 5, 22]"
+     ],
+     "a": 1,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [38, 12, 31, 16, 35, 6]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[12, 16, 31, 38, 35, 6]",
+      "[12, 16, 31, 35, 38, 6]",
+      "[6, 12, 16, 31, 35, 38]",
+      "[38, 12, 31, 16, 35, 6]"
+     ],
+     "a": 0,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [35, 27, 22, 10, 19, 24]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[10, 22, 27, 35, 19, 24]",
+      "[35, 27, 22, 10, 19, 24]",
+      "[10, 19, 22, 27, 35, 24]",
+      "[10, 19, 22, 24, 27, 35]"
+     ],
+     "a": 0,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [37, 7, 13, 5, 12, 23]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[5, 7, 13, 37, 12, 23]",
+      "[5, 7, 12, 13, 37, 23]",
+      "[37, 7, 13, 5, 12, 23]",
+      "[5, 7, 12, 13, 23, 37]"
+     ],
+     "a": 1,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [17, 34, 29, 32, 21, 22]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[17, 29, 32, 34, 21, 22]",
+      "[17, 21, 22, 29, 32, 34]",
+      "[17, 34, 29, 32, 21, 22]",
+      "[17, 29, 34, 32, 21, 22]"
+     ],
+     "a": 3,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [24, 35, 34, 32, 13, 16]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[24, 32, 34, 35, 13, 16]",
+      "[24, 35, 34, 32, 13, 16]",
+      "[13, 16, 24, 32, 34, 35]",
+      "[13, 24, 32, 34, 35, 16]"
+     ],
+     "a": 0,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [29, 16, 34, 20, 15, 3]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[16, 20, 29, 34, 15, 3]",
+      "[3, 15, 16, 20, 29, 34]",
+      "[29, 16, 34, 20, 15, 3]",
+      "[15, 16, 20, 29, 34, 3]"
+     ],
+     "a": 3,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [29, 21, 14, 5, 16, 28]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[29, 21, 14, 5, 16, 28]",
+      "[5, 14, 16, 21, 28, 29]",
+      "[5, 14, 21, 29, 16, 28]",
+      "[5, 14, 16, 21, 29, 28]"
+     ],
+     "a": 2,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [36, 15, 35, 7, 26, 20]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[36, 15, 35, 7, 26, 20]",
+      "[15, 35, 36, 7, 26, 20]",
+      "[7, 15, 20, 26, 35, 36]",
+      "[7, 15, 35, 36, 26, 20]"
+     ],
+     "a": 1,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [28, 14, 21, 23, 13, 15]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[13, 14, 15, 21, 23, 28]",
+      "[28, 14, 21, 23, 13, 15]",
+      "[14, 21, 23, 28, 13, 15]",
+      "[13, 14, 21, 23, 28, 15]"
+     ],
+     "a": 3,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [16, 13, 20, 2, 7, 11]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[2, 7, 13, 16, 20, 11]",
+      "[2, 13, 16, 20, 7, 11]",
+      "[2, 7, 11, 13, 16, 20]",
+      "[16, 13, 20, 2, 7, 11]"
+     ],
+     "a": 0,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [27, 9, 18, 2, 19, 5]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[27, 9, 18, 2, 19, 5]",
+      "[2, 9, 18, 27, 19, 5]",
+      "[2, 5, 9, 18, 19, 27]",
+      "[2, 9, 18, 19, 27, 5]"
+     ],
+     "a": 1,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [34, 32, 3, 26, 13, 16]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[3, 32, 34, 26, 13, 16]",
+      "[3, 26, 32, 34, 13, 16]",
+      "[3, 13, 16, 26, 32, 34]",
+      "[34, 32, 3, 26, 13, 16]"
+     ],
+     "a": 0,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    }
+   ]
+  },
+  {
+   "title": "Bubble sort",
+   "items": [
+    {
+     "q": "Bubble sort crescente su [28, 36, 29, 16, 27, 25]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[28, 36, 29, 16, 27, 25]",
+      "[16, 25, 27, 28, 29, 36]",
+      "[36, 29, 16, 27, 25, 28]",
+      "[28, 29, 16, 27, 25, 36]"
+     ],
+     "a": 3,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [18, 34, 14, 37, 9, 19]: quanti scambi fa la prima passata?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Si contano le coppie vicine scambiate: 3."
+    },
+    {
+     "q": "Bubble sort crescente su [2, 39, 30, 35, 20, 32]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[2, 30, 35, 20, 32, 39]",
+      "[2, 39, 30, 35, 20, 32]",
+      "[2, 20, 30, 32, 35, 39]",
+      "[39, 30, 35, 20, 32, 2]"
+     ],
+     "a": 0,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [39, 27, 29, 22, 26, 36]: quanti scambi fa la prima passata?",
+     "c": [
+      "5",
+      "4",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "Si contano le coppie vicine scambiate: 5."
+    },
+    {
+     "q": "Bubble sort crescente su [11, 35, 18, 12, 2, 23]: quanti scambi fa la prima passata?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    },
+    {
+     "q": "Bubble sort crescente su [22, 7, 5, 29, 3, 28]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[7, 5, 22, 3, 28, 29]",
+      "[22, 7, 5, 29, 3, 28]",
+      "[7, 5, 29, 3, 28, 22]",
+      "[3, 5, 7, 22, 28, 29]"
+     ],
+     "a": 0,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [25, 11, 13, 38, 33, 17]: quanti scambi fa la prima passata?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    },
+    {
+     "q": "Bubble sort crescente su [19, 28, 29, 21, 10, 8]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[19, 28, 29, 21, 10, 8]",
+      "[19, 28, 21, 10, 8, 29]",
+      "[8, 10, 19, 21, 28, 29]",
+      "[28, 29, 21, 10, 8, 19]"
+     ],
+     "a": 1,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [15, 24, 16, 4, 3, 35]: quanti scambi fa la prima passata?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Si contano le coppie vicine scambiate: 3."
+    },
+    {
+     "q": "Bubble sort crescente su [28, 22, 29, 11, 19, 17]: quanti scambi fa la prima passata?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    },
+    {
+     "q": "Bubble sort crescente su [3, 16, 5, 12, 17, 29]: quanti scambi fa la prima passata?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Si contano le coppie vicine scambiate: 2."
+    },
+    {
+     "q": "Bubble sort crescente su [34, 8, 19, 11, 29, 5]: quanti scambi fa la prima passata?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Si contano le coppie vicine scambiate: 5."
+    },
+    {
+     "q": "Bubble sort crescente su [19, 27, 32, 31, 38, 14]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[14, 19, 27, 31, 32, 38]",
+      "[19, 27, 32, 31, 38, 14]",
+      "[19, 27, 31, 32, 14, 38]",
+      "[27, 32, 31, 38, 14, 19]"
+     ],
+     "a": 2,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [1, 18, 4, 23, 39, 14]: quanti scambi fa la prima passata?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Si contano le coppie vicine scambiate: 2."
+    },
+    {
+     "q": "Bubble sort crescente su [19, 12, 23, 14, 29, 10]: quanti scambi fa la prima passata?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Si contano le coppie vicine scambiate: 3."
+    },
+    {
+     "q": "Bubble sort crescente su [11, 28, 16, 27, 5, 18]: quanti scambi fa la prima passata?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    },
+    {
+     "q": "Bubble sort crescente su [36, 34, 11, 12, 17, 10]: quanti scambi fa la prima passata?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Si contano le coppie vicine scambiate: 5."
+    },
+    {
+     "q": "Bubble sort crescente su [38, 19, 39, 35, 9, 18]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[19, 39, 35, 9, 18, 38]",
+      "[9, 18, 19, 35, 38, 39]",
+      "[38, 19, 39, 35, 9, 18]",
+      "[19, 38, 35, 9, 18, 39]"
+     ],
+     "a": 3,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [30, 10, 34, 17, 23, 38]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[10, 34, 17, 23, 38, 30]",
+      "[30, 10, 34, 17, 23, 38]",
+      "[10, 30, 17, 23, 34, 38]",
+      "[10, 17, 23, 30, 34, 38]"
+     ],
+     "a": 2,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [15, 36, 26, 29, 13, 5]: quanti scambi fa la prima passata?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario e vero o falso",
+   "items": [
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "passata – una scansione completa dell’array nel bubble sort",
+      "scambio – una scansione completa dell’array nel bubble sort",
+      "quicksort – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "ordinamento per inserimento – inserisce ogni elemento al suo posto nella parte già ordinata"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: scambio – l’operazione che inverte di posto due elementi."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: inserisce ogni elemento al suo posto nella parte già ordinata?",
+     "c": [
+      "ordinamento per selezione",
+      "ordinamento in loco",
+      "ordinamento per inserimento",
+      "bubble sort"
+     ],
+     "a": 2,
+     "e": "Ordinamento per inserimento: inserisce ogni elemento al suo posto nella parte già ordinata."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "ordinamento per selezione – cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "quicksort – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "ordinamento stabile – cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "ordinamento per inserimento – inserisce ogni elemento al suo posto nella parte già ordinata"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: ordinamento stabile – un ordinamento che lascia nello stesso ordine gli elementi uguali."
+    },
+    {
+     "q": "Che cosa indica «ordinamento per inserimento»?",
+     "c": [
+      "inserisce ogni elemento al suo posto nella parte già ordinata",
+      "divide l’array a metà, ordina le due parti e le fonde",
+      "confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato",
+      "l’operazione che inverte di posto due elementi"
+     ],
+     "a": 0,
+     "e": "Ordinamento per inserimento: inserisce ogni elemento al suo posto nella parte già ordinata."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: sceglie un pivot e divide gli elementi in minori e maggiori?",
+     "c": [
+      "passata",
+      "ordinamento in loco",
+      "ordinamento stabile",
+      "quicksort"
+     ],
+     "a": 3,
+     "e": "Quicksort: sceglie un pivot e divide gli elementi in minori e maggiori."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: l’operazione che inverte di posto due elementi?",
+     "c": [
+      "scambio",
+      "ordinamento stabile",
+      "ordinamento in loco",
+      "ordinamento per selezione"
+     ],
+     "a": 0,
+     "e": "Scambio: l’operazione che inverte di posto due elementi."
+    },
+    {
+     "q": "Che cosa indica «bubble sort»?",
+     "c": [
+      "una scansione completa dell’array nel bubble sort",
+      "confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato",
+      "inserisce ogni elemento al suo posto nella parte già ordinata",
+      "cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte"
+     ],
+     "a": 1,
+     "e": "Bubble sort: confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato.",
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità."
+     ],
+     "a": 3,
+     "e": "La frase «Tutti gli algoritmi di ordinamento hanno la stessa velocità» è falsa. Merge sort è O(n log n), selezione e inserimento O(n²)."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "quicksort – una scansione completa dell’array nel bubble sort",
+      "bubble sort – confronta coppie di elementi vicini e li scambia se sono in ordine sbagliato",
+      "ordinamento stabile – un ordinamento che lascia nello stesso ordine gli elementi uguali",
+      "ordinamento per inserimento – inserisce ogni elemento al suo posto nella parte già ordinata"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: quicksort – sceglie un pivot e divide gli elementi in minori e maggiori."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio.",
+      "Il merge sort ha complessità O(n log n).",
+      "In Python sorted(t) restituisce una nuova lista ordinata."
+     ],
+     "a": 1,
+     "e": "La frase «L’ordinamento per selezione cerca il massimo e lo mette all’inizio» è falsa. In ordine crescente cerca il minimo."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è vera?",
+     "c": [
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio.",
+      "t.sort() restituisce la lista ordinata."
+     ],
+     "a": 0,
+     "e": "L’ordinamento per selezione fa sempre circa n²/2 confronti."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "passata – cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte",
+      "scambio – l’operazione che inverte di posto due elementi",
+      "quicksort – sceglie un pivot e divide gli elementi in minori e maggiori",
+      "merge sort – divide l’array a metà, ordina le due parti e le fonde"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: passata – una scansione completa dell’array nel bubble sort."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato."
+     ],
+     "a": 1,
+     "e": "La frase «Il bubble sort confronta il primo e l’ultimo elemento» è falsa. Confronta coppie di elementi vicini."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un ordinamento che lascia nello stesso ordine gli elementi uguali?",
+     "c": [
+      "bubble sort",
+      "ordinamento stabile",
+      "passata",
+      "merge sort"
+     ],
+     "a": 1,
+     "e": "Ordinamento stabile: un ordinamento che lascia nello stesso ordine gli elementi uguali."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è corretta?",
+     "c": [
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio.",
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "Il merge sort ha complessità O(n log n)."
+     ],
+     "a": 3,
+     "e": "Il merge sort ha complessità O(n log n)."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è vera?",
+     "c": [
+      "Il bubble sort confronta il primo e l’ultimo elemento.",
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "t.sort() restituisce la lista ordinata."
+     ],
+     "a": 2,
+     "e": "Dopo la prima passata del bubble sort crescente il massimo è in fondo."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è sbagliata?",
+     "c": [
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "L’ordinamento per selezione fa sempre circa n²/2 confronti.",
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "Il bubble sort confronta il primo e l’ultimo elemento."
+     ],
+     "a": 3,
+     "e": "La frase «Il bubble sort confronta il primo e l’ultimo elemento» è falsa. Confronta coppie di elementi vicini."
+    },
+    {
+     "q": "Quale affermazione sugli ordinamenti è falsa?",
+     "c": [
+      "Dopo la prima passata del bubble sort crescente il massimo è in fondo.",
+      "In Python sorted(t) restituisce una nuova lista ordinata.",
+      "Il merge sort ha complessità O(n log n).",
+      "t.sort() restituisce la lista ordinata."
+     ],
+     "a": 3,
+     "e": "La frase «t.sort() restituisce la lista ordinata» è falsa. t.sort() ordina la lista sul posto e restituisce None."
+    },
+    {
+     "q": "Che cosa indica «merge sort»?",
+     "c": [
+      "una scansione completa dell’array nel bubble sort",
+      "un ordinamento che lascia nello stesso ordine gli elementi uguali",
+      "divide l’array a metà, ordina le due parti e le fonde",
+      "sceglie un pivot e divide gli elementi in minori e maggiori"
+     ],
+     "a": 2,
+     "e": "Merge sort: divide l’array a metà, ordina le due parti e le fonde."
+    },
+    {
+     "q": "Quale frase sugli ordinamenti è corretta?",
+     "c": [
+      "t.sort() restituisce la lista ordinata.",
+      "L’ordinamento per selezione cerca il massimo e lo mette all’inizio.",
+      "L’ordinamento per inserimento è veloce su un array quasi ordinato.",
+      "Tutti gli algoritmi di ordinamento hanno la stessa velocità."
+     ],
+     "a": 2,
+     "e": "L’ordinamento per inserimento è veloce su un array quasi ordinato."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Bubble sort crescente su [23, 38, 9, 17, 4, 31]: quanti scambi fa la prima passata?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Si contano le coppie vicine scambiate: 4."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [32, 29, 31, 1, 20, 35]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[1, 29, 31, 32, 20, 35]",
+      "[29, 32, 31, 1, 20, 35]",
+      "[1, 20, 29, 31, 32, 35]",
+      "[32, 29, 31, 1, 20, 35]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [32, 4, 10, 15, 9, 2]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[32, 4, 10, 15, 9, 2]",
+      "[4, 10, 15, 32, 9, 2]",
+      "[2, 4, 9, 10, 15, 32]",
+      "[2, 4, 9, 15, 10, 32]"
+     ],
+     "a": 3,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [17, 30, 31, 11, 7, 26]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[17, 30, 31, 11, 7, 26]",
+      "[11, 17, 30, 31, 7, 26]",
+      "[7, 11, 17, 26, 30, 31]",
+      "[7, 11, 17, 30, 31, 26]"
+     ],
+     "a": 3,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [8, 36, 12, 39, 29, 25]. Com’è l’array dopo 3 passi?",
+     "c": [
+      "[8, 36, 12, 39, 29, 25]",
+      "[8, 12, 25, 39, 29, 36]",
+      "[8, 12, 25, 29, 36, 39]",
+      "[8, 12, 36, 39, 29, 25]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [21, 25, 1, 5, 28, 16]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[21, 25, 1, 5, 28, 16]",
+      "[1, 21, 25, 5, 28, 16]",
+      "[1, 5, 16, 21, 25, 28]",
+      "[1, 5, 21, 25, 28, 16]"
+     ],
+     "a": 3,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [23, 39, 13, 32, 20, 14]. Com’è l’array dopo 2 passi?",
+     "c": [
+      "[13, 23, 39, 32, 20, 14]",
+      "[13, 14, 23, 32, 20, 39]",
+      "[23, 39, 13, 32, 20, 14]",
+      "[13, 14, 20, 23, 32, 39]"
+     ],
+     "a": 1,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Bubble sort crescente su [17, 31, 24, 21, 25, 35]: quanti scambi fa la prima passata?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Si contano le coppie vicine scambiate: 3."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [10, 2, 3, 14, 11, 5]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[2, 3, 10, 14, 11, 5]",
+      "[10, 2, 3, 14, 11, 5]",
+      "[2, 3, 10, 11, 14, 5]",
+      "[2, 3, 5, 10, 11, 14]"
+     ],
+     "a": 0,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [28, 17, 4, 29, 33, 7]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[28, 17, 4, 29, 33, 7]",
+      "[4, 17, 28, 29, 33, 7]",
+      "[4, 7, 17, 28, 29, 33]",
+      "[17, 28, 4, 29, 33, 7]"
+     ],
+     "a": 1,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Bubble sort crescente su [5, 26, 17, 9, 23, 14]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[26, 17, 9, 23, 14, 5]",
+      "[5, 9, 14, 17, 23, 26]",
+      "[5, 26, 17, 9, 23, 14]",
+      "[5, 17, 9, 23, 14, 26]"
+     ],
+     "a": 3,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [23, 39, 37, 34, 19, 13]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[13, 19, 23, 34, 37, 39]",
+      "[23, 39, 37, 34, 19, 13]",
+      "[23, 37, 39, 34, 19, 13]",
+      "[23, 34, 37, 39, 19, 13]"
+     ],
+     "a": 2,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per selezione a [27, 28, 9, 24, 2, 34]. Com’è l’array dopo 1 passo?",
+     "c": [
+      "[2, 28, 9, 24, 27, 34]",
+      "[2, 9, 24, 27, 28, 34]",
+      "[2, 27, 28, 9, 24, 34]",
+      "[27, 28, 9, 24, 2, 34]"
+     ],
+     "a": 0,
+     "e": "A ogni passo si cerca il minimo della parte non ordinata e lo si scambia con il primo elemento di quella parte."
+    },
+    {
+     "q": "Bubble sort crescente su [5, 23, 22, 2, 29, 10]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[2, 5, 10, 22, 23, 29]",
+      "[5, 22, 2, 23, 10, 29]",
+      "[5, 23, 22, 2, 29, 10]",
+      "[23, 22, 2, 29, 10, 5]"
+     ],
+     "a": 1,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [24, 10, 37, 23, 7, 17]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 4?",
+     "c": [
+      "[7, 10, 17, 23, 24, 37]",
+      "[7, 10, 23, 24, 37, 17]",
+      "[10, 23, 24, 37, 7, 17]",
+      "[24, 10, 37, 23, 7, 17]"
+     ],
+     "a": 1,
+     "e": "Dopo 4 passi i primi 5 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Bubble sort crescente su [12, 15, 38, 16, 20, 34]: quanti scambi fa la prima passata?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Si contano le coppie vicine scambiate: 3."
+    },
+    {
+     "q": "Bubble sort crescente su [6, 25, 23, 31, 16, 27]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[25, 23, 31, 16, 27, 6]",
+      "[6, 16, 23, 25, 27, 31]",
+      "[6, 23, 25, 16, 27, 31]",
+      "[6, 25, 23, 31, 16, 27]"
+     ],
+     "a": 2,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Bubble sort crescente su [1, 22, 36, 23, 15, 29]: com’è l’array dopo la prima passata?",
+     "c": [
+      "[22, 36, 23, 15, 29, 1]",
+      "[1, 15, 22, 23, 29, 36]",
+      "[1, 22, 23, 15, 29, 36]",
+      "[1, 22, 36, 23, 15, 29]"
+     ],
+     "a": 2,
+     "e": "Si confrontano le coppie vicine e si scambiano se sono in ordine sbagliato: alla fine il massimo è in fondo."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [37, 32, 5, 30, 3, 28]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 3?",
+     "c": [
+      "[5, 30, 32, 37, 3, 28]",
+      "[3, 5, 30, 32, 37, 28]",
+      "[3, 5, 28, 30, 32, 37]",
+      "[37, 32, 5, 30, 3, 28]"
+     ],
+     "a": 0,
+     "e": "Dopo 3 passi i primi 4 elementi sono ordinati tra loro."
+    },
+    {
+     "q": "Si applica l’ordinamento per inserimento a [15, 1, 12, 31, 39, 34]. Com’è l’array dopo aver inserito gli elementi di indice da 1 a 2?",
+     "c": [
+      "[15, 1, 12, 31, 39, 34]",
+      "[1, 12, 15, 31, 34, 39]",
+      "[1, 12, 15, 31, 39, 34]",
+      "[1, 15, 12, 31, 39, 34]"
+     ],
+     "a": 2,
+     "e": "Dopo 2 passi i primi 3 elementi sono ordinati tra loro."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "terza-liceo"
+}

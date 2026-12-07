@@ -1510,6 +1510,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'computing' || $subject === 'computer-science') return topic_defs_computing();
     if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'informatique') return topic_defs_informatique_fr();
+    if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1867,6 +1868,23 @@ function topic_defs_informatique_fr() {
             'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
         'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
             'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+    );
+}
+
+function topic_defs_informatica_it() {
+    return array(
+        'algoritmi-e-programmazione' => array('name' => 'Algoritmi e programmazione', 'in' => '/(algoritmi|python|cicli|liste|funzioni|problemi|ordinamento|ricerca|dizionari|ricorsione|oggetti|pile|merge)/', 'out' => '/^$/',
+            'blurb' => 'Algoritmi e diagrammi di flusso, Python con variabili, cicli, liste, funzioni e dizionari, ricerca e ordinamento, ricorsione, programmazione a oggetti e strutture dati.'),
+        'codifica-e-architettura' => array('name' => 'Codifica e architettura', 'in' => '/(architettura|sistema-operativo|binario|codifica|logica|numeri-con-segno)/', 'out' => '/^$/',
+            'blurb' => 'Architettura del computer e sistema operativo, sistemi binario ed esadecimale, complemento a 2 e virgola mobile, codifica di testo, immagini e suoni, logica booleana e porte logiche.'),
+        'reti-e-internet' => array('name' => 'Reti e Internet', 'in' => '/(internet|reti|servizi-di-rete)/', 'out' => '/^$/',
+            'blurb' => 'Internet e il Web, HTML, indirizzi IP, protocolli TCP/IP, servizi di rete come DHCP, DNS e NAT.'),
+        'basi-di-dati-e-fogli-di-calcolo' => array('name' => 'Basi di dati e foglio elettronico', 'in' => '/(foglio|basi-di-dati|sql)/', 'out' => '/^$/',
+            'blurb' => 'Formule e funzioni del foglio elettronico, modello E-R, tabelle e chiavi, interrogazioni in SQL.'),
+        'calcolo-e-computazione' => array('name' => 'Calcolo numerico e teoria della computazione', 'in' => '/(calcolo-numerico|integrazione|complessita-computazionale|teoria-della)/', 'out' => '/^$/',
+            'blurb' => 'Errori di approssimazione, bisezione e metodo di Newton, rettangoli e trapezi, simulazione, complessità, macchina di Turing e problemi indecidibili.'),
+        'sicurezza' => array('name' => 'Sicurezza informatica', 'in' => '/(sicurezza)/', 'out' => '/^$/',
+            'blurb' => 'Cifrario di Cesare e cifratura XOR, crittografia simmetrica e asimmetrica, firma digitale, minacce e difese.'),
     );
 }
 

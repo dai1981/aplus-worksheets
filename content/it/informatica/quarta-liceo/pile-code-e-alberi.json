@@ -1,0 +1,1157 @@
+{
+ "slug": "pile-code-e-alberi",
+ "title": "Strutture dati: pile, code e alberi",
+ "seo_title": "Pile, code e alberi – Informatica quarta liceo: schede ed esercizi con soluzioni",
+ "short_title": "Pile, code e alberi",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Usare pile e code, riconoscere i loro impieghi e conoscere liste concatenate, alberi e grafi. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Pile, code e alberi in informatica (quarta liceo, liceo scientifico scienze applicate): pila LIFO, coda FIFO, operazioni push, pop, enqueue e dequeue, liste concatenate, alberi binari e grafi. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "Pila LIFO, coda FIFO",
+ "key_sub": "Nella pila esce l’ultimo entrato, nella coda il primo entrato.",
+ "body_html": "<h2>Come si ragiona</h2><p>Una <b>pila</b> (LIFO) ha un’estremità sola: <b>push</b> inserisce in cima, <b>pop</b> estrae dalla cima.</p><p>Una <b>coda</b> (FIFO) inserisce in fondo (<b>enqueue</b>) ed estrae dall’inizio (<b>dequeue</b>).</p><p>Una <b>lista concatenata</b> collega nodi; un <b>albero</b> ha una radice e figli; un <b>grafo</b> ha nodi e archi qualsiasi.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Pila vuota: push(3), push(5), pop, push(8). Che cosa esce con il prossimo pop?</p><p class='sn-ex-s'>Dopo pop resta 3.</p><p class='sn-ex-s'>push(8) mette 8 in cima.</p><p class='sn-ex-a'>Risposta: 8</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Confondere LIFO e FIFO.</td><td>LIFO: Last In First Out (pila); FIFO: First In First Out (coda).</td></tr><tr><td>Fare pop su una pila vuota.</td><td>È un errore: prima si controlla che non sia vuota.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Come si fa una pila in Python?",
+   "a": "Con una lista: append per push e pop() per pop."
+  },
+  {
+   "q": "Come si fa una coda efficiente?",
+   "a": "Con collections.deque: append e popleft."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Pile e code",
+   "items": [
+    {
+     "q": "Una coda vuota subisce: enqueue(10), enqueue(34), dequeue, enqueue(56), enqueue(56), dequeue, enqueue(41), dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "2",
+      "56",
+      "41",
+      "34"
+     ],
+     "a": 1,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(70), pop, push(52), push(49), push(6), pop. Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "70",
+      "52",
+      "6",
+      "49"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(59), dequeue, enqueue(30), enqueue(65), dequeue, enqueue(76), enqueue(41), enqueue(48). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "30",
+      "59",
+      "65",
+      "48"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(49), enqueue(42), enqueue(94), enqueue(91), dequeue, enqueue(97), dequeue, dequeue. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "49",
+      "97",
+      "94",
+      "91"
+     ],
+     "a": 2,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(19), pop, push(82), push(9), push(36), pop, push(69), push(35). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "35",
+      "36",
+      "19",
+      "69"
+     ],
+     "a": 1,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(40), enqueue(85), enqueue(87), enqueue(81), enqueue(76), enqueue(62), dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "62",
+      "40",
+      "5",
+      "85"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(57), pop, push(30), push(69), push(96), push(71), pop. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "96",
+      "57",
+      "69",
+      "71"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(73), pop, push(31), push(22), push(95). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "31",
+      "3",
+      "73",
+      "95"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(46), pop, push(51), push(13), pop. Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "51",
+      "13",
+      "46",
+      "1"
+     ],
+     "a": 0,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(78), push(81), push(25), pop, push(74), push(88), push(24), pop. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "24",
+      "74",
+      "88",
+      "25"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(40), pop, push(59), pop, push(8), push(77). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "59",
+      "40",
+      "77",
+      "8"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(23), dequeue, enqueue(46), enqueue(12), enqueue(99), dequeue, enqueue(90), dequeue. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "23",
+      "12",
+      "90",
+      "99"
+     ],
+     "a": 1,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(19), dequeue, enqueue(17), dequeue, enqueue(98), dequeue, enqueue(48), enqueue(69). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "17",
+      "98",
+      "48",
+      "69"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(24), push(91), push(74), pop, pop. Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "24",
+      "1",
+      "74",
+      "91"
+     ],
+     "a": 0,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(73), push(63), push(58), pop, pop, push(45). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "63",
+      "58",
+      "73",
+      "45"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(85), pop, push(92), pop, push(20), push(6). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "20",
+      "6",
+      "85",
+      "92"
+     ],
+     "a": 1,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(66), enqueue(59), dequeue, enqueue(84), dequeue, enqueue(12), dequeue. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "59",
+      "66",
+      "84",
+      "12"
+     ],
+     "a": 2,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(74), enqueue(67), enqueue(39), enqueue(17), dequeue, enqueue(73). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "67",
+      "4",
+      "74",
+      "73"
+     ],
+     "a": 0,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(69), pop, push(82), pop, push(37). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "69",
+      "82",
+      "1",
+      "37"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(72), dequeue, enqueue(56), enqueue(54), dequeue, enqueue(48). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "72",
+      "56",
+      "48",
+      "54"
+     ],
+     "a": 1,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "radice – il nodo da cui parte un albero",
+      "pop – estrae l’elemento in cima alla pila",
+      "enqueue – inserisce un elemento in cima alla pila",
+      "push – inserisce un elemento in cima alla pila"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: enqueue – inserisce un elemento in fondo alla coda."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: inserisce un elemento in fondo alla coda?",
+     "c": [
+      "lista concatenata",
+      "albero binario",
+      "coda",
+      "enqueue"
+     ],
+     "a": 3,
+     "e": "Enqueue: inserisce un elemento in fondo alla coda."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una struttura in cui ogni nodo ha al più due figli?",
+     "c": [
+      "albero binario",
+      "push",
+      "enqueue",
+      "pila"
+     ],
+     "a": 0,
+     "e": "Albero binario: una struttura in cui ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "push – inserisce un elemento in cima alla pila",
+      "coda – una struttura FIFO: il primo elemento inserito è il primo a uscire",
+      "albero binario – un insieme di nodi collegati da archi",
+      "enqueue – inserisce un elemento in fondo alla coda"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: albero binario – una struttura in cui ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Che cosa indica «push»?",
+     "c": [
+      "estrae l’elemento in cima alla pila",
+      "una struttura FIFO: il primo elemento inserito è il primo a uscire",
+      "inserisce un elemento in cima alla pila",
+      "una sequenza di nodi in cui ogni nodo indica il successivo"
+     ],
+     "a": 2,
+     "e": "Push: inserisce un elemento in cima alla pila."
+    },
+    {
+     "q": "Che cosa indica «pop»?",
+     "c": [
+      "una struttura in cui ogni nodo ha al più due figli",
+      "inserisce un elemento in cima alla pila",
+      "inserisce un elemento in fondo alla coda",
+      "estrae l’elemento in cima alla pila"
+     ],
+     "a": 3,
+     "e": "Pop: estrae l’elemento in cima alla pila."
+    },
+    {
+     "q": "Che cosa indica «lista concatenata»?",
+     "c": [
+      "estrae l’elemento in cima alla pila",
+      "una struttura in cui ogni nodo ha al più due figli",
+      "inserisce un elemento in fondo alla coda",
+      "una sequenza di nodi in cui ogni nodo indica il successivo"
+     ],
+     "a": 3,
+     "e": "Lista concatenata: una sequenza di nodi in cui ogni nodo indica il successivo."
+    },
+    {
+     "q": "Che cosa indica «albero binario»?",
+     "c": [
+      "inserisce un elemento in cima alla pila",
+      "una struttura in cui ogni nodo ha al più due figli",
+      "un insieme di nodi collegati da archi",
+      "il nodo da cui parte un albero"
+     ],
+     "a": 1,
+     "e": "Albero binario: una struttura in cui ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Che cosa indica «dequeue»?",
+     "c": [
+      "inserisce un elemento in fondo alla coda",
+      "una struttura LIFO: l’ultimo elemento inserito è il primo a uscire",
+      "una struttura in cui ogni nodo ha al più due figli",
+      "estrae l’elemento all’inizio della coda"
+     ],
+     "a": 3,
+     "e": "Dequeue: estrae l’elemento all’inizio della coda."
+    },
+    {
+     "q": "Che cosa indica «radice»?",
+     "c": [
+      "estrae l’elemento all’inizio della coda",
+      "il nodo da cui parte un albero",
+      "estrae l’elemento in cima alla pila",
+      "una struttura LIFO: l’ultimo elemento inserito è il primo a uscire"
+     ],
+     "a": 1,
+     "e": "Radice: il nodo da cui parte un albero."
+    },
+    {
+     "q": "Che cosa indica «enqueue»?",
+     "c": [
+      "inserisce un elemento in fondo alla coda",
+      "una struttura in cui ogni nodo ha al più due figli",
+      "una sequenza di nodi in cui ogni nodo indica il successivo",
+      "una struttura LIFO: l’ultimo elemento inserito è il primo a uscire"
+     ],
+     "a": 0,
+     "e": "Enqueue: inserisce un elemento in fondo alla coda."
+    },
+    {
+     "q": "Che cosa indica «coda»?",
+     "c": [
+      "una struttura LIFO: l’ultimo elemento inserito è il primo a uscire",
+      "una struttura FIFO: il primo elemento inserito è il primo a uscire",
+      "inserisce un elemento in cima alla pila",
+      "un insieme di nodi collegati da archi"
+     ],
+     "a": 1,
+     "e": "Coda: una struttura FIFO: il primo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "dequeue – estrae l’elemento all’inizio della coda",
+      "enqueue – una struttura in cui ogni nodo ha al più due figli",
+      "coda – una struttura FIFO: il primo elemento inserito è il primo a uscire",
+      "lista concatenata – una sequenza di nodi in cui ogni nodo indica il successivo"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: enqueue – inserisce un elemento in fondo alla coda."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una sequenza di nodi in cui ogni nodo indica il successivo?",
+     "c": [
+      "lista concatenata",
+      "enqueue",
+      "pop",
+      "grafo"
+     ],
+     "a": 0,
+     "e": "Lista concatenata: una sequenza di nodi in cui ogni nodo indica il successivo."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "pila – una struttura LIFO: l’ultimo elemento inserito è il primo a uscire",
+      "grafo – estrae l’elemento in cima alla pila",
+      "push – inserisce un elemento in cima alla pila",
+      "lista concatenata – una sequenza di nodi in cui ogni nodo indica il successivo"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: grafo – un insieme di nodi collegati da archi."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una struttura LIFO: l’ultimo elemento inserito è il primo a uscire?",
+     "c": [
+      "radice",
+      "albero binario",
+      "pila",
+      "push"
+     ],
+     "a": 2,
+     "e": "Pila: una struttura LIFO: l’ultimo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una struttura FIFO: il primo elemento inserito è il primo a uscire?",
+     "c": [
+      "grafo",
+      "pop",
+      "coda",
+      "radice"
+     ],
+     "a": 2,
+     "e": "Coda: una struttura FIFO: il primo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "dequeue – una sequenza di nodi in cui ogni nodo indica il successivo",
+      "push – una sequenza di nodi in cui ogni nodo indica il successivo",
+      "grafo – una sequenza di nodi in cui ogni nodo indica il successivo",
+      "pila – una struttura LIFO: l’ultimo elemento inserito è il primo a uscire"
+     ],
+     "a": 3,
+     "e": "Pila: una struttura LIFO: l’ultimo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: inserisce un elemento in cima alla pila?",
+     "c": [
+      "push",
+      "albero binario",
+      "radice",
+      "lista concatenata"
+     ],
+     "a": 0,
+     "e": "Push: inserisce un elemento in cima alla pila."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: estrae l’elemento in cima alla pila?",
+     "c": [
+      "pop",
+      "dequeue",
+      "grafo",
+      "lista concatenata"
+     ],
+     "a": 0,
+     "e": "Pop: estrae l’elemento in cima alla pila."
+    }
+   ]
+  },
+  {
+   "title": "A che cosa servono",
+   "items": [
+    {
+     "q": "Una pila vuota subisce: push(19), push(62), push(12), push(37), pop, push(62), pop, push(43). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "43",
+      "19",
+      "37",
+      "62"
+     ],
+     "a": 0,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Quale non appartiene agli usi della coda?",
+     "c": [
+      "la visita in ampiezza di un grafo",
+      "la gestione delle richieste a un server",
+      "la coda di stampa",
+      "il tasto Annulla"
+     ],
+     "a": 3,
+     "e": "«il tasto Annulla» appartiene agli usi della pila."
+    },
+    {
+     "q": "Quale non appartiene agli usi della pila?",
+     "c": [
+      "il pulsante Indietro del browser",
+      "il controllo delle parentesi",
+      "la fila alla cassa",
+      "la pila delle chiamate"
+     ],
+     "a": 2,
+     "e": "«la fila alla cassa» appartiene agli usi della coda."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(1), enqueue(17), enqueue(86), dequeue, dequeue, enqueue(23), enqueue(37), dequeue. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "86",
+      "23",
+      "37",
+      "1"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Quale non appartiene agli usi della pila?",
+     "c": [
+      "il pulsante Indietro del browser",
+      "la coda di stampa",
+      "la pila delle chiamate",
+      "il controllo delle parentesi"
+     ],
+     "a": 1,
+     "e": "«la coda di stampa» appartiene agli usi della coda."
+    },
+    {
+     "q": "Quale appartiene agli usi della coda?",
+     "c": [
+      "il tasto Annulla",
+      "la fila alla cassa",
+      "il pulsante Indietro del browser",
+      "il controllo delle parentesi"
+     ],
+     "a": 1,
+     "e": "«la fila alla cassa» appartiene agli usi della coda."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(99), enqueue(87), enqueue(36), dequeue, enqueue(95), dequeue, enqueue(41), enqueue(15). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "15",
+      "99",
+      "41",
+      "87"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Quale appartiene agli usi della pila?",
+     "c": [
+      "il controllo delle parentesi",
+      "la coda di stampa",
+      "la gestione delle richieste a un server",
+      "la fila alla cassa"
+     ],
+     "a": 0,
+     "e": "«il controllo delle parentesi» appartiene agli usi della pila."
+    },
+    {
+     "q": "Quale non appartiene agli usi della coda?",
+     "c": [
+      "la fila alla cassa",
+      "la pila delle chiamate",
+      "la gestione delle richieste a un server",
+      "la coda di stampa"
+     ],
+     "a": 1,
+     "e": "«la pila delle chiamate» appartiene agli usi della pila."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(97), dequeue, enqueue(14), enqueue(70), enqueue(69), enqueue(72). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "4",
+      "14",
+      "72",
+      "97"
+     ],
+     "a": 1,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(88), enqueue(31), dequeue, enqueue(53), dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "88",
+      "1",
+      "53",
+      "31"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Quale non appartiene agli usi della pila?",
+     "c": [
+      "il tasto Annulla",
+      "il pulsante Indietro del browser",
+      "il controllo delle parentesi",
+      "la visita in ampiezza di un grafo"
+     ],
+     "a": 3,
+     "e": "«la visita in ampiezza di un grafo» appartiene agli usi della coda."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(4), dequeue, enqueue(3), enqueue(10), dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "4",
+      "3",
+      "10",
+      "1"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Quale appartiene agli usi della pila?",
+     "c": [
+      "la fila alla cassa",
+      "il pulsante Indietro del browser",
+      "la gestione delle richieste a un server",
+      "la visita in ampiezza di un grafo"
+     ],
+     "a": 1,
+     "e": "«il pulsante Indietro del browser» appartiene agli usi della pila."
+    },
+    {
+     "q": "Una pila vuota subisce: push(61), pop, push(33), pop, push(6). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "61",
+      "1",
+      "6",
+      "33"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Quale appartiene agli usi della coda?",
+     "c": [
+      "la visita in ampiezza di un grafo",
+      "il pulsante Indietro del browser",
+      "la pila delle chiamate",
+      "il tasto Annulla"
+     ],
+     "a": 0,
+     "e": "«la visita in ampiezza di un grafo» appartiene agli usi della coda."
+    },
+    {
+     "q": "Una pila vuota subisce: push(37), pop, push(47), pop, push(97), push(72), push(75). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "75",
+      "72",
+      "37",
+      "47"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Quale appartiene agli usi della pila?",
+     "c": [
+      "la gestione delle richieste a un server",
+      "la visita in ampiezza di un grafo",
+      "il tasto Annulla",
+      "la coda di stampa"
+     ],
+     "a": 2,
+     "e": "«il tasto Annulla» appartiene agli usi della pila."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(43), enqueue(23), dequeue, enqueue(65), enqueue(61), dequeue, dequeue, enqueue(53). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "65",
+      "61",
+      "53",
+      "43"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(89), push(63), pop, push(9), push(90), pop, push(23). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "63",
+      "23",
+      "9",
+      "90"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale affermazione sulle strutture dati è falsa?",
+     "c": [
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "La coda di stampa è una struttura FIFO.",
+      "Il tasto Annulla di un editor usa una pila.",
+      "In una pila si inserisce e si estrae dalla stessa estremità."
+     ],
+     "a": 0,
+     "e": "La frase «Un albero binario ha sempre due figli per ogni nodo» è falsa. Ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Quale frase sulle strutture dati è sbagliata?",
+     "c": [
+      "In Python una lista può fare da pila con append e pop.",
+      "La coda di stampa è una struttura FIFO.",
+      "Un grafo non può avere cicli.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+     ],
+     "a": 2,
+     "e": "La frase «Un grafo non può avere cicli» è falsa. Un grafo può avere cicli; un albero no."
+    },
+    {
+     "q": "Quale affermazione sulle pile è vera?",
+     "c": [
+      "In una pila si estrae l’elemento più vecchio.",
+      "Un grafo non può avere cicli.",
+      "In una coda esce per primo l’ultimo elemento inserito.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+     ],
+     "a": 3,
+     "e": "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+    },
+    {
+     "q": "Quale frase sulle pile è sbagliata?",
+     "c": [
+      "Un grafo non può avere cicli.",
+      "In Python una lista può fare da pila con append e pop.",
+      "La coda di stampa è una struttura FIFO.",
+      "In una pila si inserisce e si estrae dalla stessa estremità."
+     ],
+     "a": 0,
+     "e": "La frase «Un grafo non può avere cicli» è falsa. Un grafo può avere cicli; un albero no."
+    },
+    {
+     "q": "Quale frase sulle strutture dati è corretta?",
+     "c": [
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "Un grafo non può avere cicli.",
+      "In una pila si estrae l’elemento più vecchio."
+     ],
+     "a": 0,
+     "e": "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+    },
+    {
+     "q": "Quale affermazione sulle pile è falsa?",
+     "c": [
+      "La coda di stampa è una struttura FIFO.",
+      "In Python una lista può fare da pila con append e pop.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "In una coda esce per primo l’ultimo elemento inserito."
+     ],
+     "a": 3,
+     "e": "La frase «In una coda esce per primo l’ultimo elemento inserito» è falsa. In una coda esce il primo inserito."
+    },
+    {
+     "q": "Quale affermazione sulle strutture dati è falsa?",
+     "c": [
+      "Il tasto Annulla di un editor usa una pila.",
+      "Un grafo non può avere cicli.",
+      "La coda di stampa è una struttura FIFO.",
+      "In una pila si inserisce e si estrae dalla stessa estremità."
+     ],
+     "a": 1,
+     "e": "La frase «Un grafo non può avere cicli» è falsa. Un grafo può avere cicli; un albero no."
+    },
+    {
+     "q": "Quale affermazione sulle pile è falsa?",
+     "c": [
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "La coda di stampa è una struttura FIFO."
+     ],
+     "a": 1,
+     "e": "La frase «Un albero binario ha sempre due figli per ogni nodo» è falsa. Ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Quale affermazione sulle pile è falsa?",
+     "c": [
+      "La coda di stampa è una struttura FIFO.",
+      "Il tasto Annulla di un editor usa una pila.",
+      "In una pila si estrae l’elemento più vecchio.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+     ],
+     "a": 2,
+     "e": "La frase «In una pila si estrae l’elemento più vecchio» è falsa. Si estrae quello inserito per ultimo."
+    },
+    {
+     "q": "Quale affermazione sulle strutture dati è falsa?",
+     "c": [
+      "Il tasto Annulla di un editor usa una pila.",
+      "In una coda esce per primo l’ultimo elemento inserito.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "In Python una lista può fare da pila con append e pop."
+     ],
+     "a": 1,
+     "e": "La frase «In una coda esce per primo l’ultimo elemento inserito» è falsa. In una coda esce il primo inserito."
+    },
+    {
+     "q": "Quale frase sulle pile è corretta?",
+     "c": [
+      "In Python una lista può fare da pila con append e pop.",
+      "In una coda esce per primo l’ultimo elemento inserito.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "In una pila si estrae l’elemento più vecchio."
+     ],
+     "a": 0,
+     "e": "In Python una lista può fare da pila con append e pop."
+    },
+    {
+     "q": "Quale frase sulle strutture dati è corretta?",
+     "c": [
+      "In Python una lista può fare da pila con append e pop.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "In una pila si estrae l’elemento più vecchio.",
+      "In una coda esce per primo l’ultimo elemento inserito."
+     ],
+     "a": 0,
+     "e": "In Python una lista può fare da pila con append e pop."
+    },
+    {
+     "q": "Quale affermazione sulle strutture dati è falsa?",
+     "c": [
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "In una pila si estrae l’elemento più vecchio.",
+      "Il tasto Annulla di un editor usa una pila.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice."
+     ],
+     "a": 1,
+     "e": "La frase «In una pila si estrae l’elemento più vecchio» è falsa. Si estrae quello inserito per ultimo."
+    },
+    {
+     "q": "Quale affermazione sulle strutture dati è vera?",
+     "c": [
+      "In una coda esce per primo l’ultimo elemento inserito.",
+      "Un grafo non può avere cicli.",
+      "In una pila si estrae l’elemento più vecchio.",
+      "Il tasto Annulla di un editor usa una pila."
+     ],
+     "a": 3,
+     "e": "Il tasto Annulla di un editor usa una pila."
+    },
+    {
+     "q": "Quale affermazione sulle pile è vera?",
+     "c": [
+      "Un grafo non può avere cicli.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "In una pila si estrae l’elemento più vecchio.",
+      "In una pila si inserisce e si estrae dalla stessa estremità."
+     ],
+     "a": 3,
+     "e": "In una pila si inserisce e si estrae dalla stessa estremità."
+    },
+    {
+     "q": "Quale frase sulle pile è sbagliata?",
+     "c": [
+      "Il tasto Annulla di un editor usa una pila.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "In Python una lista può fare da pila con append e pop.",
+      "In una pila si estrae l’elemento più vecchio."
+     ],
+     "a": 3,
+     "e": "La frase «In una pila si estrae l’elemento più vecchio» è falsa. Si estrae quello inserito per ultimo."
+    },
+    {
+     "q": "Quale frase sulle strutture dati è sbagliata?",
+     "c": [
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "Un albero binario di ricerca tiene a sinistra i valori minori della radice.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "La coda di stampa è una struttura FIFO."
+     ],
+     "a": 2,
+     "e": "La frase «Un albero binario ha sempre due figli per ogni nodo» è falsa. Ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Quale frase sulle strutture dati è sbagliata?",
+     "c": [
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "La coda di stampa è una struttura FIFO.",
+      "In una coda esce per primo l’ultimo elemento inserito.",
+      "In Python una lista può fare da pila con append e pop."
+     ],
+     "a": 2,
+     "e": "La frase «In una coda esce per primo l’ultimo elemento inserito» è falsa. In una coda esce il primo inserito."
+    },
+    {
+     "q": "Quale frase sulle pile è sbagliata?",
+     "c": [
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "La coda di stampa è una struttura FIFO.",
+      "Il tasto Annulla di un editor usa una pila."
+     ],
+     "a": 1,
+     "e": "La frase «Un albero binario ha sempre due figli per ogni nodo» è falsa. Ogni nodo ha al più due figli."
+    },
+    {
+     "q": "Quale frase sulle pile è corretta?",
+     "c": [
+      "In una pila si estrae l’elemento più vecchio.",
+      "Un albero binario ha sempre due figli per ogni nodo.",
+      "In una pila si inserisce e si estrae dalla stessa estremità.",
+      "In una coda esce per primo l’ultimo elemento inserito."
+     ],
+     "a": 2,
+     "e": "In una pila si inserisce e si estrae dalla stessa estremità."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "Una pila vuota subisce: push(64), push(68), push(39), pop, push(44), pop, push(28), push(13). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "44",
+      "13",
+      "64",
+      "39"
+     ],
+     "a": 1,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(38), enqueue(88), dequeue, enqueue(61), dequeue, enqueue(18), enqueue(15). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "61",
+      "88",
+      "38",
+      "15"
+     ],
+     "a": 0,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(27), enqueue(52), enqueue(24), enqueue(67), enqueue(16), enqueue(98), dequeue, dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "52",
+      "98",
+      "24",
+      "27"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "albero binario – una struttura in cui ogni nodo ha al più due figli",
+      "grafo – un insieme di nodi collegati da archi",
+      "coda – una struttura FIFO: il primo elemento inserito è il primo a uscire",
+      "pila – inserisce un elemento in fondo alla coda"
+     ],
+     "a": 3,
+     "e": "La coppia corretta è: pila – una struttura LIFO: l’ultimo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(99), enqueue(33), enqueue(65), dequeue, enqueue(33), enqueue(32), enqueue(67), enqueue(1). Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "99",
+      "1",
+      "33",
+      "6"
+     ],
+     "a": 2,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(82), push(43), push(90), pop, pop, pop, push(84), push(42). Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "82",
+      "42",
+      "84",
+      "43"
+     ],
+     "a": 1,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(7), enqueue(52), enqueue(62), enqueue(33), enqueue(48), enqueue(51), dequeue, dequeue. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "7",
+      "51",
+      "52",
+      "48"
+     ],
+     "a": 2,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(45), pop, push(58), push(35), push(94), pop, pop, push(53). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "58",
+      "45",
+      "35",
+      "53"
+     ],
+     "a": 2,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(61), push(92), push(26), push(71), push(90), pop, pop, push(54). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "54",
+      "90",
+      "26",
+      "71"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(1), pop, push(14), push(59), pop, push(71), push(2), push(8). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "1",
+      "8",
+      "2",
+      "59"
+     ],
+     "a": 3,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "enqueue – inserisce un elemento in fondo alla coda",
+      "radice – il nodo da cui parte un albero",
+      "pop – il nodo da cui parte un albero",
+      "albero binario – una struttura in cui ogni nodo ha al più due figli"
+     ],
+     "a": 2,
+     "e": "La coppia corretta è: pop – estrae l’elemento in cima alla pila."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "enqueue – inserisce un elemento in fondo alla coda",
+      "dequeue – un insieme di nodi collegati da archi",
+      "albero binario – un insieme di nodi collegati da archi",
+      "pop – inserisce un elemento in cima alla pila"
+     ],
+     "a": 0,
+     "e": "Enqueue: inserisce un elemento in fondo alla coda."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "push – inserisce un elemento in cima alla pila",
+      "pop – un insieme di nodi collegati da archi",
+      "lista concatenata – una struttura LIFO: l’ultimo elemento inserito è il primo a uscire",
+      "dequeue – una struttura in cui ogni nodo ha al più due figli"
+     ],
+     "a": 0,
+     "e": "Push: inserisce un elemento in cima alla pila."
+    },
+    {
+     "q": "Che cosa indica «pila»?",
+     "c": [
+      "inserisce un elemento in cima alla pila",
+      "una struttura LIFO: l’ultimo elemento inserito è il primo a uscire",
+      "inserisce un elemento in fondo alla coda",
+      "una sequenza di nodi in cui ogni nodo indica il successivo"
+     ],
+     "a": 1,
+     "e": "Pila: una struttura LIFO: l’ultimo elemento inserito è il primo a uscire."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(45), dequeue, enqueue(25), enqueue(29), dequeue, dequeue, enqueue(60). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "45",
+      "29",
+      "60",
+      "25"
+     ],
+     "a": 1,
+     "e": "Si seguono le operazioni una per una (FIFO)."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: estrae l’elemento all’inizio della coda?",
+     "c": [
+      "grafo",
+      "dequeue",
+      "pila",
+      "radice"
+     ],
+     "a": 1,
+     "e": "Dequeue: estrae l’elemento all’inizio della coda."
+    },
+    {
+     "q": "Una pila vuota subisce: push(2), push(60), push(33), push(69), push(61), pop, pop. Quale elemento verrà estratto alla prossima operazione pop?",
+     "c": [
+      "69",
+      "61",
+      "2",
+      "33"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(39), push(20), push(33), pop, pop, push(71), push(14), pop. Qual è l’ultimo elemento estratto?",
+     "c": [
+      "14",
+      "39",
+      "33",
+      "71"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    },
+    {
+     "q": "Una coda vuota subisce: enqueue(21), enqueue(67), dequeue, enqueue(6), enqueue(59), enqueue(12), dequeue. Quale elemento verrà estratto alla prossima operazione dequeue?",
+     "c": [
+      "21",
+      "12",
+      "67",
+      "6"
+     ],
+     "a": 3,
+     "e": "La pila è LIFO (ultimo entrato, primo uscito); la coda è FIFO (primo entrato, primo uscito)."
+    },
+    {
+     "q": "Una pila vuota subisce: push(45), push(69), pop, push(70), pop, push(80), push(26), push(61). Qual è l’ultimo elemento estratto?",
+     "c": [
+      "70",
+      "69",
+      "26",
+      "61"
+     ],
+     "a": 0,
+     "e": "Si seguono le operazioni una per una (LIFO)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "quarta-liceo"
+}

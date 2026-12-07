@@ -1,0 +1,1157 @@
+{
+ "slug": "numeri-con-segno-e-virgola-mobile",
+ "title": "Numeri con segno e in virgola mobile",
+ "seo_title": "Complemento a 2 e virgola mobile – Informatica terza liceo: schede ed esercizi con soluzioni",
+ "short_title": "Complemento a 2 e virgola mobile",
+ "domain": "Architettura dei computer",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Architettura dei computer",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Rappresentare gli interi con segno in complemento a 2 e capire i limiti della rappresentazione in virgola mobile. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Complemento a 2 e virgola mobile in informatica (terza liceo, liceo scientifico scienze applicate): modulo e segno, complemento a 2, intervalli rappresentabili, overflow, somma binaria con segno, virgola mobile e errori di arrotondamento. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "−x: inverti i bit e aggiungi 1",
+ "key_sub": "Su n bit in complemento a 2 si va da −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1.",
+ "body_html": "<h2>Come si ragiona</h2><p>In <b>complemento a 2</b> il bit più significativo indica il segno. Per scrivere −x si scrive x in binario, si <b>invertono i bit</b> e si <b>aggiunge 1</b>.</p><p>Su 8 bit si rappresentano i numeri da −128 a 127; se un risultato esce dall’intervallo si ha <b>overflow</b>.</p><p>I numeri reali usano la <b>virgola mobile</b> (IEEE 754): segno, mantissa ed esponente. Molti valori, come 0,1, sono solo approssimati.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>Scrivi −6 in complemento a 2 su 8 bit.</p><p class='sn-ex-s'>6 = 00000110.</p><p class='sn-ex-s'>Inverti i bit: 11111001.</p><p class='sn-ex-s'>Aggiungi 1.</p><p class='sn-ex-a'>Risposta: 11111010</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Invertire i bit senza aggiungere 1.</td><td>Si ottiene il complemento a 1.</td></tr><tr><td>Confrontare due float con ==.</td><td>Si confronta la differenza con una piccola tolleranza.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Perché si usa il complemento a 2?",
+   "a": "La somma binaria funziona uguale per positivi e negativi e lo zero ha una sola rappresentazione."
+  },
+  {
+   "q": "Che cosa succede con 127 + 1 su 8 bit?",
+   "a": "Si ha overflow: il risultato diventa −128."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Complemento a 2",
+   "items": [
+    {
+     "q": "La parola di 8 bit <b>10000100</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "124",
+      "−124",
+      "−4",
+      "132"
+     ],
+     "a": 1,
+     "e": "Il bit più significativo è 1: il numero è negativo. 132 − 256 = -124."
+    },
+    {
+     "q": "La parola di 8 bit <b>10111100</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−60",
+      "−68",
+      "68",
+      "188"
+     ],
+     "a": 1,
+     "e": "Il bit più significativo è 1: il numero è negativo. 188 − 256 = -68."
+    },
+    {
+     "q": "La parola di 8 bit <b>11010010</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−82",
+      "−46",
+      "46",
+      "210"
+     ],
+     "a": 1,
+     "e": "Il bit più significativo è 1: il numero è negativo. 210 − 256 = -46."
+    },
+    {
+     "q": "La parola di 8 bit <b>10001101</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−115",
+      "141",
+      "−13",
+      "115"
+     ],
+     "a": 0,
+     "e": "Il bit più significativo è 1: il numero è negativo. 141 − 256 = -115."
+    },
+    {
+     "q": "La parola di 8 bit <b>11010001</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−47",
+      "209",
+      "−81",
+      "47"
+     ],
+     "a": 0,
+     "e": "Il bit più significativo è 1: il numero è negativo. 209 − 256 = -47."
+    },
+    {
+     "q": "In complemento a 2 su <b>16 bit</b>, qual è il numero più grande rappresentabile?",
+     "c": [
+      "32 769",
+      "65 535",
+      "32 767",
+      "32 768"
+     ],
+     "a": 2,
+     "e": "Su 16 bit si va da −32 768 a 32 767."
+    },
+    {
+     "q": "Come si rappresenta <b>−80</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "10101111",
+      "01010000",
+      "11010000",
+      "10110000"
+     ],
+     "a": 3,
+     "e": "Si scrive 80 = 01010000, si invertono i bit (10101111) e si aggiunge 1: 10110000."
+    },
+    {
+     "q": "In complemento a 2 su <b>8 bit</b>, qual è il numero più piccolo rappresentabile?",
+     "c": [
+      "−256",
+      "−255",
+      "−127",
+      "−128"
+     ],
+     "a": 3,
+     "e": "Su 8 bit si va da −128 a 127."
+    },
+    {
+     "q": "In complemento a 2 su <b>4 bit</b>, qual è il numero più piccolo rappresentabile?",
+     "c": [
+      "−7",
+      "−15",
+      "−8",
+      "−16"
+     ],
+     "a": 2,
+     "e": "Su 4 bit si va da −8 a 7."
+    },
+    {
+     "q": "In complemento a 2 su <b>8 bit</b>, qual è il numero più grande rappresentabile?",
+     "c": [
+      "255",
+      "129",
+      "128",
+      "127"
+     ],
+     "a": 3,
+     "e": "Su 8 bit si va da −128 a 127."
+    },
+    {
+     "q": "La parola di 8 bit <b>10001111</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−113",
+      "−15",
+      "143",
+      "113"
+     ],
+     "a": 0,
+     "e": "Il bit più significativo è 1: il numero è negativo. 143 − 256 = -113."
+    },
+    {
+     "q": "La parola di 8 bit <b>10000011</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "131",
+      "−3",
+      "−125",
+      "125"
+     ],
+     "a": 2,
+     "e": "Il bit più significativo è 1: il numero è negativo. 131 − 256 = -125."
+    },
+    {
+     "q": "Come si rappresenta <b>−3</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "00000011",
+      "11111100",
+      "11111101",
+      "10000011"
+     ],
+     "a": 2,
+     "e": "Si scrive 3 = 00000011, si invertono i bit (11111100) e si aggiunge 1: 11111101."
+    },
+    {
+     "q": "Come si rappresenta <b>−117</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "11110101",
+      "01110101",
+      "10001010",
+      "10001011"
+     ],
+     "a": 3,
+     "e": "Si scrive 117 = 01110101, si invertono i bit (10001010) e si aggiunge 1: 10001011."
+    },
+    {
+     "q": "Come si rappresenta <b>−1</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "11111110",
+      "11111111",
+      "00000001",
+      "10000001"
+     ],
+     "a": 1,
+     "e": "Si scrive 1 = 00000001, si invertono i bit (11111110) e si aggiunge 1: 11111111."
+    },
+    {
+     "q": "Come si rappresenta <b>−84</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "11010100",
+      "01010100",
+      "10101011",
+      "10101100"
+     ],
+     "a": 3,
+     "e": "Si scrive 84 = 01010100, si invertono i bit (10101011) e si aggiunge 1: 10101100."
+    },
+    {
+     "q": "In complemento a 2 su <b>4 bit</b>, qual è il numero più grande rappresentabile?",
+     "c": [
+      "7",
+      "8",
+      "15",
+      "9"
+     ],
+     "a": 0,
+     "e": "Su 4 bit si va da −8 a 7."
+    },
+    {
+     "q": "Come si rappresenta <b>−124</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "10000011",
+      "10000100",
+      "01111100",
+      "11111100"
+     ],
+     "a": 1,
+     "e": "Si scrive 124 = 01111100, si invertono i bit (10000011) e si aggiunge 1: 10000100."
+    },
+    {
+     "q": "Come si rappresenta <b>−88</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "10100111",
+      "11011000",
+      "10101000",
+      "01011000"
+     ],
+     "a": 2,
+     "e": "Si scrive 88 = 01011000, si invertono i bit (10100111) e si aggiunge 1: 10101000."
+    },
+    {
+     "q": "In complemento a 2 su <b>16 bit</b>, qual è il numero più piccolo rappresentabile?",
+     "c": [
+      "−32 768",
+      "−32 767",
+      "−65 535",
+      "−65 536"
+     ],
+     "a": 0,
+     "e": "Su 16 bit si va da −32 768 a 32 767."
+    }
+   ]
+  },
+  {
+   "title": "Somma binaria",
+   "items": [
+    {
+     "q": "Calcola in binario: <b>01010111 + 01110001</b>",
+     "c": [
+      "11001001",
+      "00100110",
+      "11001000",
+      "01110111"
+     ],
+     "a": 2,
+     "e": "87 + 113 = 200, cioè 11001000 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01011010 + 00011000</b>",
+     "c": [
+      "01000010",
+      "01110011",
+      "01011010",
+      "01110010"
+     ],
+     "a": 3,
+     "e": "90 + 24 = 114, cioè 01110010 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00001011 + 01011111</b>",
+     "c": [
+      "01010100",
+      "01101011",
+      "01101010",
+      "01011111"
+     ],
+     "a": 2,
+     "e": "11 + 95 = 106, cioè 01101010 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01101011 + 01110010</b>",
+     "c": [
+      "11011101",
+      "00011001",
+      "01111011",
+      "11011110"
+     ],
+     "a": 0,
+     "e": "107 + 114 = 221, cioè 11011101 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01101110 + 00110011</b>",
+     "c": [
+      "10100010",
+      "10100001",
+      "01111111",
+      "01011101"
+     ],
+     "a": 1,
+     "e": "110 + 51 = 161, cioè 10100001 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00001000 + 00111001</b>",
+     "c": [
+      "00111001",
+      "01000001",
+      "01000010",
+      "00110001"
+     ],
+     "a": 1,
+     "e": "8 + 57 = 65, cioè 01000001 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01000010 + 00100110</b>",
+     "c": [
+      "01101000",
+      "01100100",
+      "01100110",
+      "01101001"
+     ],
+     "a": 0,
+     "e": "66 + 38 = 104, cioè 01101000 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00100101 + 01111101</b>",
+     "c": [
+      "10100010",
+      "01111101",
+      "01011000",
+      "10100011"
+     ],
+     "a": 0,
+     "e": "37 + 125 = 162, cioè 10100010 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01100101 + 01111000</b>",
+     "c": [
+      "11011101",
+      "00011101",
+      "01111101",
+      "11011110"
+     ],
+     "a": 0,
+     "e": "101 + 120 = 221, cioè 11011101 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00001000 + 01001100</b>",
+     "c": [
+      "01010101",
+      "01001100",
+      "01010100",
+      "01000100"
+     ],
+     "a": 2,
+     "e": "8 + 76 = 84, cioè 01010100 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00011011 + 01011011</b>",
+     "c": [
+      "01000000",
+      "01110110",
+      "01011011",
+      "01110111"
+     ],
+     "a": 1,
+     "e": "27 + 91 = 118, cioè 01110110 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00100111 + 00011110</b>",
+     "c": [
+      "00111001",
+      "00111111",
+      "01000110",
+      "01000101"
+     ],
+     "a": 3,
+     "e": "39 + 30 = 69, cioè 01000101 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00101010 + 00101111</b>",
+     "c": [
+      "01011001",
+      "00000101",
+      "00101111",
+      "01011010"
+     ],
+     "a": 0,
+     "e": "42 + 47 = 89, cioè 01011001 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01101011 + 01111101</b>",
+     "c": [
+      "01111111",
+      "00010110",
+      "11101000",
+      "11101001"
+     ],
+     "a": 2,
+     "e": "107 + 125 = 232, cioè 11101000 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00011010 + 00010110</b>",
+     "c": [
+      "00110001",
+      "00001100",
+      "00011110",
+      "00110000"
+     ],
+     "a": 3,
+     "e": "26 + 22 = 48, cioè 00110000 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00011111 + 00011110</b>",
+     "c": [
+      "00111110",
+      "00011111",
+      "00000001",
+      "00111101"
+     ],
+     "a": 3,
+     "e": "31 + 30 = 61, cioè 00111101 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01111001 + 00011101</b>",
+     "c": [
+      "01100100",
+      "10010111",
+      "01111101",
+      "10010110"
+     ],
+     "a": 3,
+     "e": "121 + 29 = 150, cioè 10010110 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01000101 + 01001101</b>",
+     "c": [
+      "10010011",
+      "10010010",
+      "00001000",
+      "01001101"
+     ],
+     "a": 1,
+     "e": "69 + 77 = 146, cioè 10010010 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>00101111 + 01011000</b>",
+     "c": [
+      "01111111",
+      "10001000",
+      "10000111",
+      "01110111"
+     ],
+     "a": 2,
+     "e": "47 + 88 = 135, cioè 10000111 in binario (con i riporti)."
+    },
+    {
+     "q": "Calcola in binario: <b>01101101 + 00100101</b>",
+     "c": [
+      "01001000",
+      "10010010",
+      "10010011",
+      "01101101"
+     ],
+     "a": 1,
+     "e": "109 + 37 = 146, cioè 10010010 in binario (con i riporti)."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la differenza dovuta alle cifre che non si possono memorizzare?",
+     "c": [
+      "overflow",
+      "bit di segno",
+      "errore di arrotondamento",
+      "complemento a 2"
+     ],
+     "a": 2,
+     "e": "Errore di arrotondamento: la differenza dovuta alle cifre che non si possono memorizzare."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "IEEE 754 – un risultato che esce dall’intervallo rappresentabile",
+      "overflow – la differenza dovuta alle cifre che non si possono memorizzare",
+      "virgola mobile – la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "esponente – la parte che indica la posizione della virgola"
+     ],
+     "a": 3,
+     "e": "Esponente: la parte che indica la posizione della virgola."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "virgola mobile – un risultato che esce dall’intervallo rappresentabile",
+      "errore di arrotondamento – la differenza dovuta alle cifre che non si possono memorizzare",
+      "esponente – la parte che indica la posizione della virgola",
+      "bit di segno – il bit più significativo, che vale 1 per i numeri negativi"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: virgola mobile – la rappresentazione con segno, mantissa ed esponente."
+    },
+    {
+     "q": "Che cosa indica «overflow»?",
+     "c": [
+      "lo standard dei numeri in virgola mobile usato dai computer",
+      "un risultato che esce dall’intervallo rappresentabile",
+      "la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "la differenza dovuta alle cifre che non si possono memorizzare"
+     ],
+     "a": 1,
+     "e": "Overflow: un risultato che esce dall’intervallo rappresentabile."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una rappresentazione con un bit di segno e il valore assoluto?",
+     "c": [
+      "modulo e segno",
+      "virgola mobile",
+      "complemento a 2",
+      "mantissa"
+     ],
+     "a": 0,
+     "e": "Modulo e segno: una rappresentazione con un bit di segno e il valore assoluto."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "mantissa – la rappresentazione con segno, mantissa ed esponente",
+      "virgola mobile – un risultato che esce dall’intervallo rappresentabile",
+      "IEEE 754 – lo standard dei numeri in virgola mobile usato dai computer",
+      "bit di segno – la differenza dovuta alle cifre che non si possono memorizzare"
+     ],
+     "a": 2,
+     "e": "IEEE 754: lo standard dei numeri in virgola mobile usato dai computer."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "errore di arrotondamento – il bit più significativo, che vale 1 per i numeri negativi",
+      "modulo e segno – la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "bit di segno – il bit più significativo, che vale 1 per i numeri negativi",
+      "IEEE 754 – la rappresentazione con segno, mantissa ed esponente"
+     ],
+     "a": 2,
+     "e": "Bit di segno: il bit più significativo, che vale 1 per i numeri negativi."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la rappresentazione con segno, mantissa ed esponente?",
+     "c": [
+      "virgola mobile",
+      "esponente",
+      "IEEE 754",
+      "modulo e segno"
+     ],
+     "a": 0,
+     "e": "Virgola mobile: la rappresentazione con segno, mantissa ed esponente."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la parte che indica la posizione della virgola?",
+     "c": [
+      "modulo e segno",
+      "esponente",
+      "virgola mobile",
+      "IEEE 754"
+     ],
+     "a": 1,
+     "e": "Esponente: la parte che indica la posizione della virgola."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un risultato che esce dall’intervallo rappresentabile?",
+     "c": [
+      "virgola mobile",
+      "complemento a 2",
+      "modulo e segno",
+      "overflow"
+     ],
+     "a": 3,
+     "e": "Overflow: un risultato che esce dall’intervallo rappresentabile."
+    },
+    {
+     "q": "Che cosa indica «virgola mobile»?",
+     "c": [
+      "la differenza dovuta alle cifre che non si possono memorizzare",
+      "la rappresentazione con segno, mantissa ed esponente",
+      "la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "lo standard dei numeri in virgola mobile usato dai computer"
+     ],
+     "a": 1,
+     "e": "Virgola mobile: la rappresentazione con segno, mantissa ed esponente."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1?",
+     "c": [
+      "modulo e segno",
+      "complemento a 2",
+      "virgola mobile",
+      "errore di arrotondamento"
+     ],
+     "a": 1,
+     "e": "Complemento a 2: la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1."
+    },
+    {
+     "q": "Che cosa indica «bit di segno»?",
+     "c": [
+      "la parte che contiene le cifre significative di un numero in virgola mobile",
+      "la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "il bit più significativo, che vale 1 per i numeri negativi",
+      "la rappresentazione con segno, mantissa ed esponente"
+     ],
+     "a": 2,
+     "e": "Bit di segno: il bit più significativo, che vale 1 per i numeri negativi."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "IEEE 754 – la parte che contiene le cifre significative di un numero in virgola mobile",
+      "bit di segno – la parte che contiene le cifre significative di un numero in virgola mobile",
+      "virgola mobile – la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1",
+      "overflow – un risultato che esce dall’intervallo rappresentabile"
+     ],
+     "a": 3,
+     "e": "Overflow: un risultato che esce dall’intervallo rappresentabile."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "mantissa – la parte che contiene le cifre significative di un numero in virgola mobile",
+      "complemento a 2 – la parte che indica la posizione della virgola",
+      "virgola mobile – la rappresentazione con segno, mantissa ed esponente",
+      "bit di segno – il bit più significativo, che vale 1 per i numeri negativi"
+     ],
+     "a": 1,
+     "e": "La coppia corretta è: complemento a 2 – la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "virgola mobile – lo standard dei numeri in virgola mobile usato dai computer",
+      "IEEE 754 – lo standard dei numeri in virgola mobile usato dai computer",
+      "modulo e segno – una rappresentazione con un bit di segno e il valore assoluto",
+      "overflow – un risultato che esce dall’intervallo rappresentabile"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: virgola mobile – la rappresentazione con segno, mantissa ed esponente."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: la parte che contiene le cifre significative di un numero in virgola mobile?",
+     "c": [
+      "esponente",
+      "complemento a 2",
+      "mantissa",
+      "bit di segno"
+     ],
+     "a": 2,
+     "e": "Mantissa: la parte che contiene le cifre significative di un numero in virgola mobile."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: lo standard dei numeri in virgola mobile usato dai computer?",
+     "c": [
+      "modulo e segno",
+      "esponente",
+      "complemento a 2",
+      "IEEE 754"
+     ],
+     "a": 3,
+     "e": "IEEE 754: lo standard dei numeri in virgola mobile usato dai computer."
+    },
+    {
+     "q": "Che cosa indica «modulo e segno»?",
+     "c": [
+      "una rappresentazione con un bit di segno e il valore assoluto",
+      "il bit più significativo, che vale 1 per i numeri negativi",
+      "lo standard dei numeri in virgola mobile usato dai computer",
+      "la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1"
+     ],
+     "a": 0,
+     "e": "Modulo e segno: una rappresentazione con un bit di segno e il valore assoluto."
+    },
+    {
+     "q": "Che cosa indica «complemento a 2»?",
+     "c": [
+      "la differenza dovuta alle cifre che non si possono memorizzare",
+      "lo standard dei numeri in virgola mobile usato dai computer",
+      "la parte che indica la posizione della virgola",
+      "la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1"
+     ],
+     "a": 3,
+     "e": "Complemento a 2: la rappresentazione degli interi con segno in cui −x si ottiene invertendo i bit di x e aggiungendo 1."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale affermazione sulla virgola mobile è vera?",
+     "c": [
+      "Per ottenere −x basta invertire i bit di x.",
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "I numeri in virgola mobile sono sempre esatti.",
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli."
+     ],
+     "a": 3,
+     "e": "In virgola mobile si rappresentano numeri molto grandi e molto piccoli."
+    },
+    {
+     "q": "Quale affermazione sulla virgola mobile è falsa?",
+     "c": [
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "Il bit di segno di un numero negativo vale 1."
+     ],
+     "a": 0,
+     "e": "La frase «In modulo e segno lo zero ha una sola rappresentazione» è falsa. Ha due rappresentazioni: +0 e −0."
+    },
+    {
+     "q": "Quale affermazione sul complemento a 2 è falsa?",
+     "c": [
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "In complemento a 2 lo zero ha una sola rappresentazione.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 3,
+     "e": "La frase «In modulo e segno lo zero ha una sola rappresentazione» è falsa. Ha due rappresentazioni: +0 e −0."
+    },
+    {
+     "q": "Quale frase sulla virgola mobile è corretta?",
+     "c": [
+      "Per ottenere −x basta invertire i bit di x.",
+      "I numeri in virgola mobile sono sempre esatti.",
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "In complemento a 2 su 8 bit si va da −127 a 127."
+     ],
+     "a": 2,
+     "e": "0.1 + 0.2 == 0.3 dà False in Python."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è corretta?",
+     "c": [
+      "I numeri in virgola mobile sono sempre esatti.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "Per ottenere −x basta invertire i bit di x."
+     ],
+     "a": 1,
+     "e": "In complemento a 2 su 8 bit si va da −128 a 127."
+    },
+    {
+     "q": "Quale affermazione sul complemento a 2 è falsa?",
+     "c": [
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "Per ottenere −x basta invertire i bit di x.",
+      "Il bit di segno di un numero negativo vale 1."
+     ],
+     "a": 2,
+     "e": "La frase «Per ottenere −x basta invertire i bit di x» è falsa. Si deve anche aggiungere 1."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è corretta?",
+     "c": [
+      "Per ottenere −x basta invertire i bit di x.",
+      "I numeri in virgola mobile sono sempre esatti.",
+      "Il bit di segno di un numero negativo vale 1.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 2,
+     "e": "Il bit di segno di un numero negativo vale 1."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è sbagliata?",
+     "c": [
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "In complemento a 2 lo zero ha una sola rappresentazione.",
+      "In complemento a 2 su 8 bit si va da −127 a 127."
+     ],
+     "a": 3,
+     "e": "La frase «In complemento a 2 su 8 bit si va da −127 a 127» è falsa. Si va da −128 a 127."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è corretta?",
+     "c": [
+      "Per ottenere −x basta invertire i bit di x.",
+      "In complemento a 2 lo zero ha una sola rappresentazione.",
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 1,
+     "e": "In complemento a 2 lo zero ha una sola rappresentazione."
+    },
+    {
+     "q": "Quale affermazione sulla virgola mobile è vera?",
+     "c": [
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "Per ottenere −x basta invertire i bit di x.",
+      "0.1 + 0.2 == 0.3 dà False in Python."
+     ],
+     "a": 3,
+     "e": "0.1 + 0.2 == 0.3 dà False in Python."
+    },
+    {
+     "q": "Quale affermazione sul complemento a 2 è vera?",
+     "c": [
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "I numeri in virgola mobile sono sempre esatti.",
+      "Per ottenere −x basta invertire i bit di x.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 0,
+     "e": "0.1 + 0.2 == 0.3 dà False in Python."
+    },
+    {
+     "q": "Quale frase sulla virgola mobile è corretta?",
+     "c": [
+      "I numeri in virgola mobile sono sempre esatti.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "Per ottenere −x basta invertire i bit di x.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 1,
+     "e": "In complemento a 2 su 8 bit si va da −128 a 127."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è sbagliata?",
+     "c": [
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli.",
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "Per ottenere −x basta invertire i bit di x.",
+      "In complemento a 2 lo zero ha una sola rappresentazione."
+     ],
+     "a": 2,
+     "e": "La frase «Per ottenere −x basta invertire i bit di x» è falsa. Si deve anche aggiungere 1."
+    },
+    {
+     "q": "Quale affermazione sulla virgola mobile è falsa?",
+     "c": [
+      "I numeri in virgola mobile sono sempre esatti.",
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli.",
+      "Il bit di segno di un numero negativo vale 1.",
+      "0.1 + 0.2 == 0.3 dà False in Python."
+     ],
+     "a": 0,
+     "e": "La frase «I numeri in virgola mobile sono sempre esatti» è falsa. Molti valori, come 0,1, sono solo approssimati."
+    },
+    {
+     "q": "Quale affermazione sulla virgola mobile è vera?",
+     "c": [
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "I numeri in virgola mobile sono sempre esatti."
+     ],
+     "a": 2,
+     "e": "In complemento a 2 su 8 bit si va da −128 a 127."
+    },
+    {
+     "q": "Quale affermazione sul complemento a 2 è vera?",
+     "c": [
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "Il bit di segno di un numero negativo vale 1.",
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "I numeri in virgola mobile sono sempre esatti."
+     ],
+     "a": 1,
+     "e": "Il bit di segno di un numero negativo vale 1."
+    },
+    {
+     "q": "Quale frase sulla virgola mobile è sbagliata?",
+     "c": [
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "Il bit di segno di un numero negativo vale 1."
+     ],
+     "a": 1,
+     "e": "La frase «In modulo e segno lo zero ha una sola rappresentazione» è falsa. Ha due rappresentazioni: +0 e −0."
+    },
+    {
+     "q": "Quale affermazione sul complemento a 2 è vera?",
+     "c": [
+      "In complemento a 2 lo zero ha una sola rappresentazione.",
+      "In modulo e segno lo zero ha una sola rappresentazione.",
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "Per ottenere −x basta invertire i bit di x."
+     ],
+     "a": 0,
+     "e": "In complemento a 2 lo zero ha una sola rappresentazione."
+    },
+    {
+     "q": "Quale frase sul complemento a 2 è sbagliata?",
+     "c": [
+      "Il bit di segno di un numero negativo vale 1.",
+      "In complemento a 2 lo zero ha una sola rappresentazione.",
+      "In virgola mobile si rappresentano numeri molto grandi e molto piccoli.",
+      "In modulo e segno lo zero ha una sola rappresentazione."
+     ],
+     "a": 3,
+     "e": "La frase «In modulo e segno lo zero ha una sola rappresentazione» è falsa. Ha due rappresentazioni: +0 e −0."
+    },
+    {
+     "q": "Quale affermazione sulla virgola mobile è falsa?",
+     "c": [
+      "In complemento a 2 su 8 bit si va da −127 a 127.",
+      "In complemento a 2 su 8 bit si va da −128 a 127.",
+      "0.1 + 0.2 == 0.3 dà False in Python.",
+      "In complemento a 2 lo zero ha una sola rappresentazione."
+     ],
+     "a": 0,
+     "e": "La frase «In complemento a 2 su 8 bit si va da −127 a 127» è falsa. Si va da −128 a 127."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "La parola di 8 bit <b>11111010</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−6",
+      "6",
+      "−122",
+      "250"
+     ],
+     "a": 0,
+     "e": "Il bit più significativo è 1: il numero è negativo. 250 − 256 = -6."
+    },
+    {
+     "q": "Qual è il numero naturale più grande rappresentabile con <b>6 bit</b>?",
+     "c": [
+      "32",
+      "12",
+      "63",
+      "64"
+     ],
+     "a": 2,
+     "e": "Con 6 bit si hanno 2^6 = 64 combinazioni, da 0 a 63."
+    },
+    {
+     "q": "Qual è il numero naturale più grande rappresentabile con <b>10 bit</b>?",
+     "c": [
+      "20",
+      "512",
+      "1023",
+      "1024"
+     ],
+     "a": 2,
+     "e": "Con 10 bit si hanno 2^10 = 1024 combinazioni, da 0 a 1023."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>EB</b>₁₆?",
+     "c": [
+      "236",
+      "235",
+      "251",
+      "219"
+     ],
+     "a": 1,
+     "e": "EB₁₆ = 14 × 16 + 11 = 235."
+    },
+    {
+     "q": "Come si rappresenta <b>−109</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "01101101",
+      "11101101",
+      "10010010",
+      "10010011"
+     ],
+     "a": 3,
+     "e": "Si scrive 109 = 01101101, si invertono i bit (10010010) e si aggiunge 1: 10010011."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>101011</b>₂?",
+     "c": [
+      "42",
+      "53",
+      "43",
+      "44"
+     ],
+     "a": 2,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 32 + 8 + 2 + 1 = 43."
+    },
+    {
+     "q": "Come si rappresenta <b>−45</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "00101101",
+      "11010011",
+      "11010010",
+      "10101101"
+     ],
+     "a": 1,
+     "e": "Si scrive 45 = 00101101, si invertono i bit (11010010) e si aggiunge 1: 11010011."
+    },
+    {
+     "q": "Come si scrive <b>01010101</b>₂ in esadecimale?",
+     "c": [
+      "56",
+      "45",
+      "54",
+      "55"
+     ],
+     "a": 3,
+     "e": "Si raggruppano i bit a gruppi di 4: 0101 0101 → 55."
+    },
+    {
+     "q": "La parola di 8 bit <b>10011110</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "98",
+      "158",
+      "−30",
+      "−98"
+     ],
+     "a": 3,
+     "e": "Il bit più significativo è 1: il numero è negativo. 158 − 256 = -98."
+    },
+    {
+     "q": "Qual è il valore decimale del numero binario <b>11</b>₂?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Si sommano le potenze di 2 dove c’è un 1: 2 + 1 = 3."
+    },
+    {
+     "q": "Come si scrive <b>153</b> in esadecimale?",
+     "c": [
+      "153",
+      "98",
+      "99",
+      "9A"
+     ],
+     "a": 2,
+     "e": "153 = 9 × 16 + 9, cioè 99₁₆."
+    },
+    {
+     "q": "Come si rappresenta <b>−36</b> in complemento a 2 su 8 bit?",
+     "c": [
+      "11011100",
+      "10100100",
+      "00100100",
+      "11011011"
+     ],
+     "a": 0,
+     "e": "Si scrive 36 = 00100100, si invertono i bit (11011011) e si aggiunge 1: 11011100."
+    },
+    {
+     "q": "Come si scrive <b>10111001</b>₂ in esadecimale?",
+     "c": [
+      "BA",
+      "B8",
+      "B9",
+      "9B"
+     ],
+     "a": 2,
+     "e": "Si raggruppano i bit a gruppi di 4: 1011 1001 → B9."
+    },
+    {
+     "q": "Come si scrive <b>102</b> in esadecimale?",
+     "c": [
+      "102",
+      "66",
+      "65",
+      "67"
+     ],
+     "a": 1,
+     "e": "102 = 6 × 16 + 6, cioè 66₁₆."
+    },
+    {
+     "q": "Qual è il numero naturale più grande rappresentabile con <b>16 bit</b>?",
+     "c": [
+      "65 535",
+      "32 768",
+      "65 536",
+      "32"
+     ],
+     "a": 0,
+     "e": "Con 16 bit si hanno 2^16 = 65 536 combinazioni, da 0 a 65 535."
+    },
+    {
+     "q": "Qual è il valore decimale di <b>32</b>₁₆?",
+     "c": [
+      "32",
+      "50",
+      "51",
+      "34"
+     ],
+     "a": 1,
+     "e": "32₁₆ = 3 × 16 + 2 = 50."
+    },
+    {
+     "q": "La parola di 8 bit <b>10101011</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−43",
+      "−85",
+      "171",
+      "85"
+     ],
+     "a": 1,
+     "e": "Il bit più significativo è 1: il numero è negativo. 171 − 256 = -85."
+    },
+    {
+     "q": "Come si scrive <b>11111111</b>₂ in esadecimale?",
+     "c": [
+      "FE",
+      "EF",
+      "100",
+      "FF"
+     ],
+     "a": 3,
+     "e": "Si raggruppano i bit a gruppi di 4: 1111 1111 → FF."
+    },
+    {
+     "q": "La parola di 8 bit <b>11000000</b> rappresenta un intero in complemento a 2. Quanto vale?",
+     "c": [
+      "−63",
+      "192",
+      "64",
+      "−64"
+     ],
+     "a": 3,
+     "e": "Il bit più significativo è 1: il numero è negativo. 192 − 256 = -64."
+    },
+    {
+     "q": "Come si scrive <b>145</b> in esadecimale?",
+     "c": [
+      "91",
+      "92",
+      "90",
+      "19"
+     ],
+     "a": 0,
+     "e": "145 = 9 × 16 + 1, cioè 91₁₆."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "terza-liceo"
+}

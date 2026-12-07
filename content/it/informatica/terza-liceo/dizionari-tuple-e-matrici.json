@@ -1,0 +1,1157 @@
+{
+ "slug": "dizionari-tuple-e-matrici",
+ "title": "Dizionari, tuple e matrici in Python",
+ "seo_title": "Dizionari e tuple – Informatica terza liceo: schede ed esercizi con soluzioni",
+ "short_title": "Dizionari e tuple",
+ "domain": "Algoritmi e linguaggi di programmazione",
+ "standard_code": "Indicazioni nazionali per i licei · Informatica (opzione scienze applicate) · Algoritmi e linguaggi di programmazione",
+ "standard_url": "https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg",
+ "standard_text": "Usare dizionari, tuple, insiemi e liste di liste per rappresentare dati strutturati. (sintesi degli obiettivi specifici di apprendimento di informatica del liceo scientifico, opzione scienze applicate, secondo biennio, DM 211/2010)",
+ "meta_desc": "Dizionari e tuple in informatica (terza liceo, liceo scientifico scienze applicate): dizionari e loro metodi, chiavi uniche, tuple immutabili, insiemi, matrici come liste di liste e scansione con cicli annidati. 100 esercizi corretti online con spiegazioni e una scheda da stampare con le soluzioni.",
+ "key_big": "d[chiave] → valore",
+ "key_sub": "Il dizionario trova un valore dalla chiave, senza scorrere tutta la struttura.",
+ "body_html": "<h2>Come si ragiona</h2><p>Un <b>dizionario</b> associa <b>chiavi</b> uniche a valori: d = {&#39;Anna&#39;: 8}. Si legge con d[&#39;Anna&#39;], si aggiunge con d[&#39;Luca&#39;] = 7.</p><p>Una <b>tupla</b> è come una lista ma <b>immutabile</b>; un <b>set</b> non ha ripetizioni.</p><p>Una <b>matrice</b> è una lista di liste: m[i][j] è l’elemento di riga i e colonna j, e si scorre con due cicli annidati.</p><div class='sn-ex'><span class='sn-ex-t'>Esempio</span><p class='sn-ex-q'>d = {&#39;a&#39;: 3, &#39;b&#39;: 5}. Che cosa stampa print(d.get(&#39;c&#39;, 0) + d[&#39;b&#39;])?</p><p class='sn-ex-s'>d.get(&#39;c&#39;, 0) dà 0 perché la chiave manca.</p><p class='sn-ex-s'>d[&#39;b&#39;] vale 5.</p><p class='sn-ex-a'>Risposta: 5</p></div><h2>Errori frequenti</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Errore frequente</th><th>Da ricordare</th></tr></thead><tbody><tr><td>Cercare una chiave che non c’è con d[k].</td><td>Si ottiene KeyError: usare d.get(k, valore).</td></tr><tr><td>Usare una lista come chiave.</td><td>Le chiavi devono essere immutabili.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Perché il dizionario è veloce?",
+   "a": "Usa una tabella hash: trova un valore in tempo quasi costante."
+  },
+  {
+   "q": "Come si conta quante volte compare una parola?",
+   "a": "Con un dizionario: conta[p] = conta.get(p, 0) + 1."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Dizionari",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Matteo&#39;: 4, &#39;Luca&#39;: 9, &#39;Sofia&#39;: 8}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "3",
+      "9",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 4, &#39;Andrea&#39;: 5, &#39;Luca&#39;: 7}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chiara&#39;: 9, &#39;Andrea&#39;: 5, &#39;Matteo&#39;: 6}<br>print(d[&#39;Andrea&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "Andrea",
+      "6",
+      "5",
+      "9"
+     ],
+     "a": 2,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Giulia&#39;: 6, &#39;Sofia&#39;: 7, &#39;Luca&#39;: 10}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "9"
+     ],
+     "a": 0,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Luca&#39;: 6, &#39;Sofia&#39;: 9, &#39;Chiara&#39;: 5}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "20",
+      "9",
+      "Luca",
+      "21"
+     ],
+     "a": 0,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Giulia&#39;: 6, &#39;Matteo&#39;: 10, &#39;Chiara&#39;: 9}<br>print(&#39;Giulia&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "None",
+      "KeyError",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 10, &#39;Aurora&#39;: 5, &#39;Luca&#39;: 9}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "25",
+      "Marco",
+      "24",
+      "10"
+     ],
+     "a": 2,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 8, &#39;Sofia&#39;: 10, &#39;Andrea&#39;: 5}<br>print(d[&#39;Sofia&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "10",
+      "5",
+      "Sofia"
+     ],
+     "a": 1,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chiara&#39;: 7, &#39;Aurora&#39;: 4, &#39;Matteo&#39;: 10}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "22",
+      "Chiara",
+      "10",
+      "21"
+     ],
+     "a": 3,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 10, &#39;Sofia&#39;: 7, &#39;Giulia&#39;: 5}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "22",
+      "10",
+      "23",
+      "Andrea"
+     ],
+     "a": 0,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 6, &#39;Chiara&#39;: 8, &#39;Giulia&#39;: 9}<br>print(d[&#39;Chiara&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "6",
+      "Chiara",
+      "9"
+     ],
+     "a": 0,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 6, &#39;Luca&#39;: 5, &#39;Giulia&#39;: 10}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "22",
+      "10",
+      "Andrea",
+      "21"
+     ],
+     "a": 3,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 7, &#39;Matteo&#39;: 4, &#39;Aurora&#39;: 9}<br>print(&#39;Marco&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "False",
+      "KeyError",
+      "None",
+      "True"
+     ],
+     "a": 3,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 10, &#39;Chiara&#39;: 9, &#39;Luca&#39;: 5}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "3",
+      "4",
+      "9",
+      "5"
+     ],
+     "a": 1,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 9, &#39;Giulia&#39;: 10, &#39;Matteo&#39;: 6}<br>print(d[&#39;Giulia&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "10",
+      "9",
+      "Giulia",
+      "6"
+     ],
+     "a": 0,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 6, &#39;Andrea&#39;: 10, &#39;Sofia&#39;: 8}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "Aurora",
+      "24",
+      "10",
+      "25"
+     ],
+     "a": 1,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Matteo&#39;: 5, &#39;Chiara&#39;: 9, &#39;Andrea&#39;: 10}<br>print(d[&#39;Chiara&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "10",
+      "5",
+      "9",
+      "Chiara"
+     ],
+     "a": 2,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 8, &#39;Matteo&#39;: 6, &#39;Chiara&#39;: 10}<br>print(&#39;Chiara&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "False",
+      "None",
+      "KeyError",
+      "True"
+     ],
+     "a": 3,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 6, &#39;Giulia&#39;: 5, &#39;Sofia&#39;: 9}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "3",
+      "4",
+      "9",
+      "5"
+     ],
+     "a": 1,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 8, &#39;Marco&#39;: 7, &#39;Chiara&#39;: 9}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "9"
+     ],
+     "a": 2,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    }
+   ]
+  },
+  {
+   "title": "Vocabolario",
+   "items": [
+    {
+     "q": "Che cosa indica «chiave»?",
+     "c": [
+      "il valore unico che permette di trovare un elemento del dizionario",
+      "restituisce le coppie chiave e valore",
+      "una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe"
+     ],
+     "a": 0,
+     "e": "Chiave: il valore unico che permette di trovare un elemento del dizionario."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: restituisce il valore di k oppure 0 se la chiave non c’è?",
+     "c": [
+      "insieme (set)",
+      "d.get(k, 0)",
+      "d.keys()",
+      "KeyError"
+     ],
+     "a": 1,
+     "e": "D.get(k, 0): restituisce il valore di k oppure 0 se la chiave non c’è."
+    },
+    {
+     "q": "Che cosa indica «matrice»?",
+     "c": [
+      "restituisce i valori del dizionario",
+      "una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "restituisce il valore di k oppure 0 se la chiave non c’è",
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe"
+     ],
+     "a": 1,
+     "e": "Matrice: una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: restituisce i valori del dizionario?",
+     "c": [
+      "matrice",
+      "d.keys()",
+      "KeyError",
+      "d.values()"
+     ],
+     "a": 3,
+     "e": "D.values(): restituisce i valori del dizionario."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: restituisce le coppie chiave e valore?",
+     "c": [
+      "d.get(k, 0)",
+      "d.items()",
+      "tupla",
+      "matrice"
+     ],
+     "a": 1,
+     "e": "D.items(): restituisce le coppie chiave e valore."
+    },
+    {
+     "q": "Che cosa indica «d.items()»?",
+     "c": [
+      "una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "restituisce il valore di k oppure 0 se la chiave non c’è",
+      "restituisce le coppie chiave e valore",
+      "l’errore che compare quando si cerca una chiave inesistente"
+     ],
+     "a": 2,
+     "e": "D.items(): restituisce le coppie chiave e valore."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "d.items() – l’errore che compare quando si cerca una chiave inesistente",
+      "chiave – il valore unico che permette di trovare un elemento del dizionario",
+      "tupla – una sequenza non modificabile, scritta tra parentesi tonde",
+      "d.keys() – restituisce le chiavi del dizionario"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: d.items() – restituisce le coppie chiave e valore."
+    },
+    {
+     "q": "Che cosa indica «d.keys()»?",
+     "c": [
+      "restituisce il valore di k oppure 0 se la chiave non c’è",
+      "il valore unico che permette di trovare un elemento del dizionario",
+      "l’errore che compare quando si cerca una chiave inesistente",
+      "restituisce le chiavi del dizionario"
+     ],
+     "a": 3,
+     "e": "D.keys(): restituisce le chiavi del dizionario."
+    },
+    {
+     "q": "Quale coppia è sbagliata?",
+     "c": [
+      "dizionario – l’errore che compare quando si cerca una chiave inesistente",
+      "d.items() – restituisce le coppie chiave e valore",
+      "d.get(k, 0) – restituisce il valore di k oppure 0 se la chiave non c’è",
+      "d.keys() – restituisce le chiavi del dizionario"
+     ],
+     "a": 0,
+     "e": "La coppia corretta è: dizionario – un insieme di coppie chiave: valore, scritto tra parentesi graffe."
+    },
+    {
+     "q": "Che cosa indica «dizionario»?",
+     "c": [
+      "restituisce le coppie chiave e valore",
+      "l’errore che compare quando si cerca una chiave inesistente",
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe",
+      "restituisce le chiavi del dizionario"
+     ],
+     "a": 2,
+     "e": "Dizionario: un insieme di coppie chiave: valore, scritto tra parentesi graffe."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una sequenza non modificabile, scritta tra parentesi tonde?",
+     "c": [
+      "dizionario",
+      "chiave",
+      "d.items()",
+      "tupla"
+     ],
+     "a": 3,
+     "e": "Tupla: una sequenza non modificabile, scritta tra parentesi tonde."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "d.values() – una raccolta senza ripetizioni e senza ordine",
+      "d.get(k, 0) – restituisce le chiavi del dizionario",
+      "chiave – restituisce i valori del dizionario",
+      "d.items() – restituisce le coppie chiave e valore"
+     ],
+     "a": 3,
+     "e": "D.items(): restituisce le coppie chiave e valore."
+    },
+    {
+     "q": "Quale coppia è corretta?",
+     "c": [
+      "d.get(k, 0) – restituisce il valore di k oppure 0 se la chiave non c’è",
+      "d.values() – l’errore che compare quando si cerca una chiave inesistente",
+      "dizionario – una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "d.keys() – restituisce le coppie chiave e valore"
+     ],
+     "a": 0,
+     "e": "D.get(k, 0): restituisce il valore di k oppure 0 se la chiave non c’è."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: una raccolta senza ripetizioni e senza ordine?",
+     "c": [
+      "dizionario",
+      "chiave",
+      "insieme (set)",
+      "KeyError"
+     ],
+     "a": 2,
+     "e": "Insieme (set): una raccolta senza ripetizioni e senza ordine."
+    },
+    {
+     "q": "Che cosa indica «KeyError»?",
+     "c": [
+      "restituisce i valori del dizionario",
+      "restituisce le coppie chiave e valore",
+      "il valore unico che permette di trovare un elemento del dizionario",
+      "l’errore che compare quando si cerca una chiave inesistente"
+     ],
+     "a": 3,
+     "e": "KeyError: l’errore che compare quando si cerca una chiave inesistente."
+    },
+    {
+     "q": "Quale termine corrisponde a questa descrizione: un insieme di coppie chiave: valore, scritto tra parentesi graffe?",
+     "c": [
+      "d.get(k, 0)",
+      "dizionario",
+      "chiave",
+      "d.values()"
+     ],
+     "a": 1,
+     "e": "Dizionario: un insieme di coppie chiave: valore, scritto tra parentesi graffe."
+    },
+    {
+     "q": "Che cosa indica «d.get(k, 0)»?",
+     "c": [
+      "una raccolta senza ripetizioni e senza ordine",
+      "una sequenza non modificabile, scritta tra parentesi tonde",
+      "restituisce il valore di k oppure 0 se la chiave non c’è",
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe"
+     ],
+     "a": 2,
+     "e": "D.get(k, 0): restituisce il valore di k oppure 0 se la chiave non c’è."
+    },
+    {
+     "q": "Che cosa indica «d.values()»?",
+     "c": [
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe",
+      "restituisce i valori del dizionario",
+      "l’errore che compare quando si cerca una chiave inesistente",
+      "restituisce le chiavi del dizionario"
+     ],
+     "a": 1,
+     "e": "D.values(): restituisce i valori del dizionario."
+    },
+    {
+     "q": "Che cosa indica «insieme (set)»?",
+     "c": [
+      "una sequenza non modificabile, scritta tra parentesi tonde",
+      "una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "una raccolta senza ripetizioni e senza ordine",
+      "l’errore che compare quando si cerca una chiave inesistente"
+     ],
+     "a": 2,
+     "e": "Insieme (set): una raccolta senza ripetizioni e senza ordine."
+    },
+    {
+     "q": "Che cosa indica «tupla»?",
+     "c": [
+      "una sequenza non modificabile, scritta tra parentesi tonde",
+      "un insieme di coppie chiave: valore, scritto tra parentesi graffe",
+      "una lista di liste, dove m[i][j] è l’elemento di riga i e colonna j",
+      "restituisce le coppie chiave e valore"
+     ],
+     "a": 0,
+     "e": "Tupla: una sequenza non modificabile, scritta tra parentesi tonde."
+    }
+   ]
+  },
+  {
+   "title": "Liste e dizionari",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 9, &#39;Giulia&#39;: 8, &#39;Aurora&#39;: 10}<br>print(d[&#39;Giulia&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "9",
+      "10",
+      "Giulia"
+     ],
+     "a": 0,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>t = [2, 43, 15, 27, 16]<br>print(t[1:3])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[43, 15, 27]",
+      "[2, 43]",
+      "[15, 27]",
+      "[43, 15]"
+     ],
+     "a": 3,
+     "e": "La fetta t[1:3] si ferma prima dell’indice 3."
+    },
+    {
+     "q": "<span class='code'>t = [16, 23, 25, 17, 35, 29]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "29",
+      "35",
+      "16",
+      "145"
+     ],
+     "a": 1,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>t = [5, 40, 31, 23, 12]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "111",
+      "5",
+      "40",
+      "12"
+     ],
+     "a": 2,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>t = [27, 42, 21, 34, 24]<br>print(t[1:3])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[42, 21, 34]",
+      "[42, 21]",
+      "[21, 34]",
+      "[27, 42]"
+     ],
+     "a": 1,
+     "e": "La fetta t[1:3] si ferma prima dell’indice 3."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Luca&#39;: 7, &#39;Sofia&#39;: 5, &#39;Marco&#39;: 9}<br>print(&#39;Marco&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "False",
+      "None",
+      "KeyError",
+      "True"
+     ],
+     "a": 3,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>t = [17, 35, 19, 5, 36, 38]<br>print(t[3])</span>Che cosa stampa questo programma?",
+     "c": [
+      "19",
+      "3",
+      "5",
+      "36"
+     ],
+     "a": 2,
+     "e": "Gli indici partono da 0: t[3] è il 4° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [46, 6, 40, 11, 28, 10, 35]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "35",
+      "46",
+      "176",
+      "6"
+     ],
+     "a": 1,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 8, &#39;Matteo&#39;: 5, &#39;Aurora&#39;: 6}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "Andrea",
+      "20",
+      "19",
+      "8"
+     ],
+     "a": 2,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>t = [31, 6, 23, 44, 47, 15, 22]<br>t.append(99)<br>print(len(t))</span>Che cosa stampa questo programma?",
+     "c": [
+      "99",
+      "7",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "append aggiunge un elemento in fondo: la lunghezza aumenta di 1."
+    },
+    {
+     "q": "<span class='code'>t = [42, 41, 1, 34, 26, 21]<br>print(t[5])</span>Che cosa stampa questo programma?",
+     "c": [
+      "21",
+      "5",
+      "42",
+      "26"
+     ],
+     "a": 0,
+     "e": "Gli indici partono da 0: t[5] è il 6° elemento."
+    },
+    {
+     "q": "<span class='code'>t = [24, 48, 31, 4, 30, 37]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "37",
+      "24",
+      "48"
+     ],
+     "a": 3,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Matteo&#39;: 5, &#39;Aurora&#39;: 9, &#39;Giulia&#39;: 4}<br>print(&#39;Elena&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "None",
+      "KeyError",
+      "True",
+      "False"
+     ],
+     "a": 3,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>t = [48, 6, 29, 26, 34, 41, 10]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>Che cosa stampa questo programma?",
+     "c": [
+      "48",
+      "6",
+      "10",
+      "194"
+     ],
+     "a": 0,
+     "e": "È l’algoritmo del massimo: m conserva il valore più grande."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 6, &#39;Matteo&#39;: 10, &#39;Giulia&#39;: 5}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 9, &#39;Marco&#39;: 7, &#39;Luca&#39;: 5}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "21",
+      "22",
+      "Aurora",
+      "9"
+     ],
+     "a": 0,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>t = [19, 11, 28, 23, 20, 6, 26]<br>print(t[2:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "[28, 23]",
+      "[23, 20]",
+      "[28, 23, 20]",
+      "[11, 28]"
+     ],
+     "a": 0,
+     "e": "La fetta t[2:4] si ferma prima dell’indice 4."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 6, &#39;Chiara&#39;: 8, &#39;Matteo&#39;: 9}<br>print(d[&#39;Chiara&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "8",
+      "Chiara",
+      "6"
+     ],
+     "a": 1,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 6, &#39;Marco&#39;: 10, &#39;Matteo&#39;: 5}<br>print(&#39;Andrea&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "False",
+      "KeyError",
+      "True",
+      "None"
+     ],
+     "a": 2,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Sofia&#39;: 5, &#39;Aurora&#39;: 10, &#39;Andrea&#39;: 9}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "25",
+      "Sofia",
+      "10",
+      "24"
+     ],
+     "a": 3,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    }
+   ]
+  },
+  {
+   "title": "Vero o falso?",
+   "items": [
+    {
+     "q": "Quale frase sulle tuple è corretta?",
+     "c": [
+      "Un dizionario può avere due chiavi uguali.",
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Una tupla si modifica con p[0] = 1.",
+      "len(d) dà il numero di coppie del dizionario."
+     ],
+     "a": 3,
+     "e": "len(d) dà il numero di coppie del dizionario."
+    },
+    {
+     "q": "Quale frase sui dizionari è sbagliata?",
+     "c": [
+      "Le chiavi di un dizionario sono uniche.",
+      "len(d) dà il numero di coppie del dizionario.",
+      "Un dizionario può avere due chiavi uguali.",
+      "Un set non contiene elementi ripetuti."
+     ],
+     "a": 2,
+     "e": "La frase «Un dizionario può avere due chiavi uguali» è falsa. Le chiavi sono uniche."
+    },
+    {
+     "q": "Quale frase sui dizionari è sbagliata?",
+     "c": [
+      "Una lista può essere chiave di un dizionario.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Un set non contiene elementi ripetuti.",
+      "len(d) dà il numero di coppie del dizionario."
+     ],
+     "a": 0,
+     "e": "La frase «Una lista può essere chiave di un dizionario» è falsa. Le chiavi devono essere immutabili, come stringhe, numeri o tuple."
+    },
+    {
+     "q": "Quale affermazione sui dizionari è vera?",
+     "c": [
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Un dizionario può avere due chiavi uguali.",
+      "Una lista può essere chiave di un dizionario."
+     ],
+     "a": 1,
+     "e": "Con for k in d si scorrono le chiavi del dizionario."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è falsa?",
+     "c": [
+      "Le chiavi di un dizionario sono uniche.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Una tupla si modifica con p[0] = 1.",
+      "Un set non contiene elementi ripetuti."
+     ],
+     "a": 2,
+     "e": "La frase «Una tupla si modifica con p[0] = 1» è falsa. Le tuple sono immutabili."
+    },
+    {
+     "q": "Quale affermazione sui dizionari è falsa?",
+     "c": [
+      "len(d) dà il numero di coppie del dizionario.",
+      "Una lista può essere chiave di un dizionario.",
+      "Le chiavi di un dizionario sono uniche.",
+      "Un set non contiene elementi ripetuti."
+     ],
+     "a": 1,
+     "e": "La frase «Una lista può essere chiave di un dizionario» è falsa. Le chiavi devono essere immutabili, come stringhe, numeri o tuple."
+    },
+    {
+     "q": "Quale frase sulle tuple è sbagliata?",
+     "c": [
+      "len(d) dà il numero di coppie del dizionario.",
+      "Una tupla non si può modificare.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Una lista può essere chiave di un dizionario."
+     ],
+     "a": 3,
+     "e": "La frase «Una lista può essere chiave di un dizionario» è falsa. Le chiavi devono essere immutabili, come stringhe, numeri o tuple."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è vera?",
+     "c": [
+      "Una tupla non si può modificare.",
+      "Una tupla si modifica con p[0] = 1.",
+      "Un dizionario può avere due chiavi uguali.",
+      "Una lista può essere chiave di un dizionario."
+     ],
+     "a": 0,
+     "e": "Una tupla non si può modificare."
+    },
+    {
+     "q": "Quale frase sulle tuple è sbagliata?",
+     "c": [
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Le chiavi di un dizionario sono uniche.",
+      "len(d) dà il numero di coppie del dizionario."
+     ],
+     "a": 0,
+     "e": "La frase «d[&#39;x&#39;] con una chiave inesistente restituisce 0» è falsa. Dà KeyError; con d.get(&#39;x&#39;, 0) si ottiene 0."
+    },
+    {
+     "q": "Quale frase sulle tuple è corretta?",
+     "c": [
+      "Una tupla si modifica con p[0] = 1.",
+      "Una tupla non si può modificare.",
+      "Un dizionario può avere due chiavi uguali.",
+      "Una lista può essere chiave di un dizionario."
+     ],
+     "a": 1,
+     "e": "Una tupla non si può modificare."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è vera?",
+     "c": [
+      "Una tupla si modifica con p[0] = 1.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Una lista può essere chiave di un dizionario.",
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0."
+     ],
+     "a": 1,
+     "e": "Con for k in d si scorrono le chiavi del dizionario."
+    },
+    {
+     "q": "Quale frase sui dizionari è corretta?",
+     "c": [
+      "Una lista può essere chiave di un dizionario.",
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Una tupla si modifica con p[0] = 1.",
+      "Le chiavi di un dizionario sono uniche."
+     ],
+     "a": 3,
+     "e": "Le chiavi di un dizionario sono uniche."
+    },
+    {
+     "q": "Quale frase sulle tuple è corretta?",
+     "c": [
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Una tupla si modifica con p[0] = 1.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Una lista può essere chiave di un dizionario."
+     ],
+     "a": 2,
+     "e": "Con for k in d si scorrono le chiavi del dizionario."
+    },
+    {
+     "q": "Quale frase sui dizionari è sbagliata?",
+     "c": [
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "len(d) dà il numero di coppie del dizionario.",
+      "Una tupla non si può modificare."
+     ],
+     "a": 0,
+     "e": "La frase «d[&#39;x&#39;] con una chiave inesistente restituisce 0» è falsa. Dà KeyError; con d.get(&#39;x&#39;, 0) si ottiene 0."
+    },
+    {
+     "q": "Quale frase sui dizionari è corretta?",
+     "c": [
+      "Una tupla si modifica con p[0] = 1.",
+      "Un dizionario può avere due chiavi uguali.",
+      "Un set non contiene elementi ripetuti.",
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0."
+     ],
+     "a": 2,
+     "e": "Un set non contiene elementi ripetuti."
+    },
+    {
+     "q": "Quale frase sulle tuple è sbagliata?",
+     "c": [
+      "Un set non contiene elementi ripetuti.",
+      "Una tupla si modifica con p[0] = 1.",
+      "Una tupla non si può modificare.",
+      "Con for k in d si scorrono le chiavi del dizionario."
+     ],
+     "a": 1,
+     "e": "La frase «Una tupla si modifica con p[0] = 1» è falsa. Le tuple sono immutabili."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è vera?",
+     "c": [
+      "Le chiavi di un dizionario sono uniche.",
+      "d[&#39;x&#39;] con una chiave inesistente restituisce 0.",
+      "Una lista può essere chiave di un dizionario.",
+      "Una tupla si modifica con p[0] = 1."
+     ],
+     "a": 0,
+     "e": "Le chiavi di un dizionario sono uniche."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è falsa?",
+     "c": [
+      "Un set non contiene elementi ripetuti.",
+      "Le chiavi di un dizionario sono uniche.",
+      "Con for k in d si scorrono le chiavi del dizionario.",
+      "Un dizionario può avere due chiavi uguali."
+     ],
+     "a": 3,
+     "e": "La frase «Un dizionario può avere due chiavi uguali» è falsa. Le chiavi sono uniche."
+    },
+    {
+     "q": "Quale affermazione sulle tuple è vera?",
+     "c": [
+      "Una tupla si modifica con p[0] = 1.",
+      "Una lista può essere chiave di un dizionario.",
+      "Un set non contiene elementi ripetuti.",
+      "Un dizionario può avere due chiavi uguali."
+     ],
+     "a": 2,
+     "e": "Un set non contiene elementi ripetuti."
+    },
+    {
+     "q": "Quale affermazione sui dizionari è falsa?",
+     "c": [
+      "len(d) dà il numero di coppie del dizionario.",
+      "Un set non contiene elementi ripetuti.",
+      "Una tupla non si può modificare.",
+      "Una tupla si modifica con p[0] = 1."
+     ],
+     "a": 3,
+     "e": "La frase «Una tupla si modifica con p[0] = 1» è falsa. Le tuple sono immutabili."
+    }
+   ]
+  },
+  {
+   "title": "Esercizi misti",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;Luca&#39;: 6, &#39;Andrea&#39;: 5, &#39;Giulia&#39;: 8}<br>print(&#39;Elena&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "KeyError",
+      "False",
+      "None",
+      "True"
+     ],
+     "a": 1,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 4, &#39;Matteo&#39;: 9, &#39;Marco&#39;: 6}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "19",
+      "20",
+      "Aurora"
+     ],
+     "a": 1,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "e",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "var",
+      "ari",
+      "aria",
+      "ri"
+     ],
+     "a": 1,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;n&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Si contano le «n»: 1."
+    },
+    {
+     "q": "<span class='code'>s = &#39;algoritmo&#39;<br>print(s[::-1])</span>Che cosa stampa questo programma?",
+     "c": [
+      "lgoritmo",
+      "mtirogla",
+      "omtirogla",
+      "algoritmo"
+     ],
+     "a": 2,
+     "e": "La fetta [::-1] inverte la stringa."
+    },
+    {
+     "q": "<span class='code'>s = &#39;programma&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "a",
+      "8",
+      "10",
+      "9"
+     ],
+     "a": 3,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Luca&#39;: 4, &#39;Sofia&#39;: 9, &#39;Marco&#39;: 8}<br>print(&#39;Luca&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "True",
+      "KeyError",
+      "None",
+      "False"
+     ],
+     "a": 0,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "nfo",
+      "fo",
+      "nfor",
+      "inf"
+     ],
+     "a": 0,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Giulia&#39;: 9, &#39;Marco&#39;: 5, &#39;Matteo&#39;: 7}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "4",
+      "3",
+      "9",
+      "5"
+     ],
+     "a": 0,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Andrea&#39;: 4, &#39;Giulia&#39;: 6, &#39;Matteo&#39;: 10}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "20",
+      "21",
+      "10",
+      "Andrea"
+     ],
+     "a": 0,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Aurora&#39;: 10, &#39;Marco&#39;: 9, &#39;Luca&#39;: 8}<br>print(d[&#39;Marco&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "10",
+      "Marco",
+      "9"
+     ],
+     "a": 3,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Sofia&#39;: 5, &#39;Andrea&#39;: 10, &#39;Marco&#39;: 8}<br>print(d[&#39;Andrea&#39;])</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "10",
+      "5",
+      "Andrea"
+     ],
+     "a": 1,
+     "e": "Si accede a un valore tramite la sua chiave."
+    },
+    {
+     "q": "<span class='code'>s = &#39;monitor&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "8",
+      "6",
+      "r",
+      "7"
+     ],
+     "a": 3,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>s = &#39;python&#39;<br>print(s[1:4])</span>Che cosa stampa questo programma?",
+     "c": [
+      "pyt",
+      "ytho",
+      "yth",
+      "th"
+     ],
+     "a": 2,
+     "e": "La fetta s[1:4] prende gli indici 1, 2 e 3."
+    },
+    {
+     "q": "<span class='code'>s = &#39;informatica&#39;<br>print(len(s))</span>Che cosa stampa questo programma?",
+     "c": [
+      "a",
+      "12",
+      "10",
+      "11"
+     ],
+     "a": 3,
+     "e": "len restituisce il numero di caratteri."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Chiara&#39;: 5, &#39;Andrea&#39;: 4, &#39;Matteo&#39;: 10}<br>d[&#39;Elena&#39;] = 9<br>print(len(d))</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Aggiungere una nuova chiave aggiunge una coppia: 4 elementi."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Matteo&#39;: 7, &#39;Marco&#39;: 8, &#39;Giulia&#39;: 6}<br>s = 0<br>for c in d:<br>  s = s + d[c]<br>print(s)</span>Che cosa stampa questo programma?",
+     "c": [
+      "21",
+      "Matteo",
+      "8",
+      "22"
+     ],
+     "a": 0,
+     "e": "Il ciclo scorre le chiavi; d[c] dà il valore."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;Marco&#39;: 8, &#39;Luca&#39;: 7, &#39;Andrea&#39;: 6}<br>print(&#39;Marco&#39; in d)</span>Che cosa stampa questo programma?",
+     "c": [
+      "None",
+      "True",
+      "False",
+      "KeyError"
+     ],
+     "a": 1,
+     "e": "in verifica la presenza di una chiave."
+    },
+    {
+     "q": "<span class='code'>s = &#39;variabile&#39;<br>n = 0<br>for c in s:<br>  if c == &#39;l&#39;:<br>    n = n + 1<br>print(n)</span>Che cosa stampa questo programma?",
+     "c": [
+      "9",
+      "7",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Si contano le «l»: 1."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "it",
+ "subject": "informatica",
+ "grade": "terza-liceo"
+}
