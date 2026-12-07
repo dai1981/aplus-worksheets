@@ -2973,6 +2973,12 @@ pl_sci.ok_text は英語の and を止めるので、Python の and・or・not �
 **fields.php の subject_group() の正規表現に informatyka を足した**（informati[a-z]* では informatyka に当たらない）。トピックは topics.php の `topic_defs_informatyka_pl()`、MQ_TOPIC_FIELD にも入れた
 PL / Informatyka は klasa 6〜liceum klasa 1（36 単元）まで完了。klasy 4–5 と liceum の klasy 2–3 は必要なら後で
 
+TW / 資訊科技（十二年國民基本教育課程綱要 科技領域：資訊科技。國中 7〜9 年級は部定課程、高中は部定必修「資訊科技」）— country `tw`、subject `informatics`（name「資訊科技」、sort 4）、grade `grade-7`〜`grade-9`・`grade-10`（name「高中」）。問題はすべて自前の繁體中文（台灣の用語：程式、資料、演算法、串列、字典、堆疊、佇列、遞迴、位元組、試算表、伺服器、網路）、コードは Python。
+生成：`python3 tools/tw_inf.py grade-8 [slug|番号]`（seed は 330000 + 1000 × 学年 + 番号）。単元は `tools/tw_i7.py`（grade-7・8）・`tw_i9.py`（grade-9・10）の UNITS(grade)、`tw_inf.I(dom, slug, …, sets)`（dom は課綱の學習內容 A 演算法／P 程式設計／S 系統平台／D 資料表示、處理及分析／T 資訊科技應用／H 資訊科技與人類社會）。K は tw_inf.K（cn_sci.K の繁體版：P・G・TF・B・F）。
+問題関数は `tools/tw_inf_gen.py`（pl_inf_gen の繁體中文版。数は tw_common.num（10,000 から区切り）、表計算は =SUM・=AVERAGE・=COUNTIF(…,…)、SQL は Student(name, class, score)、法律は個資法・著作權法（死後 50 年）・刑法の妨害電腦使用罪、相談は 165・TWCERT/CC・iWIN）。
+tw_inf.ok_text は OpenCC s2tw で 1 文字ずつ簡體字を検出する（台・干・里・占・布・只・才・祕 は許可）。title・kb ≤ 40、ks ≤ 80。**tw の単元を足したら `python3 tools/build_cjk_font.py`**。トピックは topics.php の `topic_defs_informatics_tw()`（programming-and-algorithms など）、MQ_TOPIC_FIELD にも入れた
+TW / 資訊科技 は國中七年級〜高中（36 単元）まで完了。高中の加深加廣選修（進階程式設計など）は必要なら後で
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

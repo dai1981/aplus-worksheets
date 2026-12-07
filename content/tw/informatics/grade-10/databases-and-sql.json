@@ -1,0 +1,1157 @@
+{
+ "slug": "databases-and-sql",
+ "title": "資料庫與 SQL",
+ "seo_title": "資料庫與 SQL｜高中資訊科技練習題（附答案）",
+ "short_title": "資料庫與 SQL",
+ "domain": "資料表示、處理及分析",
+ "standard_code": "十二年國教課綱 資訊科技 · 第五學習階段（高中） · 資料表示、處理及分析",
+ "standard_url": "https://www.naer.edu.tw/upload/1/16/doc/816/十二年國民基本教育課程綱要國民中學暨普通型高級中等學校-科技領域.pdf",
+ "standard_text": "能設計簡單的關聯式資料庫，並用 SQL 查詢資料。（十二年國民基本教育課程綱要 科技領域：資訊科技，第五學習階段（高中），學習內容「資料表示、處理及分析」摘要）",
+ "meta_desc": "高中資訊科技練習：資料庫與 SQL——資料表、紀錄與欄位、主鍵與外來鍵、關聯和 SELECT、WHERE、ORDER BY、COUNT 查詢。線上 100 題附詳解，另有可列印的 A4 學習單與答案。",
+ "key_big": "查詢只取出需要的資料",
+ "key_sub": "SELECT 選欄位，WHERE 篩選，ORDER BY 排序。",
+ "body_html": "<h2>怎麼想</h2><p>資料庫由<b>資料表</b>組成，每一列是一筆<b>紀錄</b>，每一欄是一個<b>欄位</b>。<b>主鍵</b>唯一識別每筆紀錄。</p><p><b>SELECT</b> name FROM Student <b>WHERE</b> score &gt; 80 會取出 80 分以上學生的姓名。</p><p><b>ORDER BY</b> 排序結果，<b>COUNT(*)</b> 計算筆數。</p><div class='sn-ex'><span class='sn-ex-t'>例題</span><p class='sn-ex-q'>Student 有 5 筆資料，其中 2 筆是 701 班。SELECT COUNT(*) FROM Student WHERE class = &#39;701&#39; 的結果是？</p><p class='sn-ex-s'>WHERE 只留下 701 班。</p><p class='sn-ex-a'>答：2</p></div><h2>常見錯誤</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>常見錯誤</th><th>正確的想法</th></tr></thead><tbody><tr><td>把 WHERE 和 ORDER BY 搞混。</td><td>WHERE 篩選，ORDER BY 排序。</td></tr><tr><td>主鍵重複。</td><td>主鍵不能重複。</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "哪裡會用到資料庫？",
+   "a": "校務系統、網路商店和銀行。"
+  },
+  {
+   "q": "什麼是外來鍵？",
+   "a": "指向另一個資料表主鍵、用來連結資料表的欄位。"
+  }
+ ],
+ "sets": [
+  {
+   "title": "名詞",
+   "items": [
+    {
+     "q": "下面哪一個名詞符合這個說明：對資料庫提出的要求？",
+     "c": [
+      "關聯",
+      "查詢",
+      "COUNT",
+      "紀錄"
+     ],
+     "a": 1,
+     "e": "「查詢」：對資料庫提出的要求。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：計算筆數的 SQL 函數？",
+     "c": [
+      "紀錄",
+      "ORDER BY",
+      "SELECT",
+      "COUNT"
+     ],
+     "a": 3,
+     "e": "「COUNT」：計算筆數的 SQL 函數。"
+    },
+    {
+     "q": "下面哪一組配對是正確的？",
+     "c": [
+      "資料庫——設定條件的 SQL 子句",
+      "外來鍵——取出資料的 SQL 指令",
+      "主鍵——能唯一識別每筆紀錄的欄位",
+      "關聯——用資料表有系統地存放資料"
+     ],
+     "a": 2,
+     "e": "「主鍵」：能唯一識別每筆紀錄的欄位。"
+    },
+    {
+     "q": "「欄位」是什麼意思？",
+     "c": [
+      "資料表中的一欄",
+      "設定條件的 SQL 子句",
+      "計算筆數的 SQL 函數",
+      "排序結果的 SQL 子句"
+     ],
+     "a": 0,
+     "e": "「欄位」：資料表中的一欄。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：資料表中的一列？",
+     "c": [
+      "資料表",
+      "ORDER BY",
+      "紀錄",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "「紀錄」：資料表中的一列。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "ORDER BY——排序結果的 SQL 子句",
+      "欄位——資料表中的一欄",
+      "查詢——對資料庫提出的要求",
+      "資料庫——取出資料的 SQL 指令"
+     ],
+     "a": 3,
+     "e": "「資料庫」應該是：用資料表有系統地存放資料。"
+    },
+    {
+     "q": "「WHERE」是什麼意思？",
+     "c": [
+      "設定條件的 SQL 子句",
+      "資料表中的一列",
+      "用資料表有系統地存放資料",
+      "指向另一個資料表主鍵的欄位"
+     ],
+     "a": 0,
+     "e": "「WHERE」：設定條件的 SQL 子句。"
+    },
+    {
+     "q": "「查詢」是什麼意思？",
+     "c": [
+      "資料表中的一列",
+      "計算筆數的 SQL 函數",
+      "對資料庫提出的要求",
+      "指向另一個資料表主鍵的欄位"
+     ],
+     "a": 2,
+     "e": "「查詢」：對資料庫提出的要求。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "COUNT——計算筆數的 SQL 函數",
+      "紀錄——資料表中的一列",
+      "資料表——由列和欄組成的資料",
+      "主鍵——資料表中的一欄"
+     ],
+     "a": 3,
+     "e": "「主鍵」應該是：能唯一識別每筆紀錄的欄位。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：排序結果的 SQL 子句？",
+     "c": [
+      "資料庫",
+      "資料表",
+      "ORDER BY",
+      "COUNT"
+     ],
+     "a": 2,
+     "e": "「ORDER BY」：排序結果的 SQL 子句。"
+    },
+    {
+     "q": "「關聯」是什麼意思？",
+     "c": [
+      "計算筆數的 SQL 函數",
+      "排序結果的 SQL 子句",
+      "資料表之間的連結",
+      "資料表中的一列"
+     ],
+     "a": 2,
+     "e": "「關聯」：資料表之間的連結。"
+    },
+    {
+     "q": "下面哪一組配對是正確的？",
+     "c": [
+      "SELECT——取出資料的 SQL 指令",
+      "關聯——對資料庫提出的要求",
+      "資料庫——資料表中的一列",
+      "紀錄——對資料庫提出的要求"
+     ],
+     "a": 0,
+     "e": "「SELECT」：取出資料的 SQL 指令。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "主鍵——由列和欄組成的資料",
+      "資料庫——用資料表有系統地存放資料",
+      "COUNT——計算筆數的 SQL 函數",
+      "資料表——由列和欄組成的資料"
+     ],
+     "a": 0,
+     "e": "「主鍵」應該是：能唯一識別每筆紀錄的欄位。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "查詢——對資料庫提出的要求",
+      "資料表——由列和欄組成的資料",
+      "欄位——資料表中的一欄",
+      "紀錄——對資料庫提出的要求"
+     ],
+     "a": 3,
+     "e": "「紀錄」應該是：資料表中的一列。"
+    },
+    {
+     "q": "「資料庫」是什麼意思？",
+     "c": [
+      "取出資料的 SQL 指令",
+      "用資料表有系統地存放資料",
+      "資料表之間的連結",
+      "資料表中的一列"
+     ],
+     "a": 1,
+     "e": "「資料庫」：用資料表有系統地存放資料。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：用資料表有系統地存放資料？",
+     "c": [
+      "資料表",
+      "資料庫",
+      "WHERE",
+      "SELECT"
+     ],
+     "a": 1,
+     "e": "「資料庫」：用資料表有系統地存放資料。"
+    },
+    {
+     "q": "「主鍵」是什麼意思？",
+     "c": [
+      "排序結果的 SQL 子句",
+      "取出資料的 SQL 指令",
+      "資料表中的一欄",
+      "能唯一識別每筆紀錄的欄位"
+     ],
+     "a": 3,
+     "e": "「主鍵」：能唯一識別每筆紀錄的欄位。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：資料表之間的連結？",
+     "c": [
+      "欄位",
+      "關聯",
+      "外來鍵",
+      "COUNT"
+     ],
+     "a": 1,
+     "e": "「關聯」：資料表之間的連結。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "外來鍵——指向另一個資料表主鍵的欄位",
+      "SELECT——資料表中的一列",
+      "關聯——資料表之間的連結",
+      "資料庫——用資料表有系統地存放資料"
+     ],
+     "a": 1,
+     "e": "「SELECT」應該是：取出資料的 SQL 指令。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：設定條件的 SQL 子句？",
+     "c": [
+      "WHERE",
+      "關聯",
+      "資料庫",
+      "外來鍵"
+     ],
+     "a": 0,
+     "e": "「WHERE」：設定條件的 SQL 子句。"
+    }
+   ]
+  },
+  {
+   "title": "SQL 查詢",
+   "items": [
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "家豪",
+      "心怡",
+      "小美",
+      "雅婷"
+     ],
+     "a": 2,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "怡君",
+      "心怡",
+      "柏翰",
+      "小美"
+     ],
+     "a": 0,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "家豪",
+      "雅婷",
+      "怡君",
+      "小美"
+     ],
+     "a": 2,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "4",
+      "3",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 85;</span>",
+     "c": [
+      "5",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "只留下分數在 85 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;701&#39;;</span>",
+     "c": [
+      "173",
+      "81",
+      "2",
+      "92"
+     ],
+     "a": 3,
+     "e": "701 班的最高分是 92。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "4",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "小美",
+      "柏翰",
+      "怡君",
+      "心怡"
+     ],
+     "a": 2,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "家豪",
+      "心怡",
+      "雅婷",
+      "小美"
+     ],
+     "a": 3,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "冠宇",
+      "怡君",
+      "心怡",
+      "小美"
+     ],
+     "a": 1,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 80;</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "只留下分數在 80 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;703&#39;;</span>",
+     "c": [
+      "139",
+      "65",
+      "74",
+      "2"
+     ],
+     "a": 2,
+     "e": "703 班的最高分是 74。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 85;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "只留下分數在 85 以上的資料。"
+    }
+   ]
+  },
+  {
+   "title": "有條件的查詢",
+   "items": [
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 80;</span>",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "只留下分數在 80 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 80;</span>",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "只留下分數在 80 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 75;</span>",
+     "c": [
+      "4",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "只留下分數在 75 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 80;</span>",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "只留下分數在 80 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "家豪",
+      "小美",
+      "怡君",
+      "心怡"
+     ],
+     "a": 2,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "小美",
+      "怡君",
+      "心怡",
+      "柏翰"
+     ],
+     "a": 1,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 75;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "只留下分數在 75 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "冠宇",
+      "雅婷",
+      "心怡",
+      "小明"
+     ],
+     "a": 1,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "冠宇",
+      "小美",
+      "心怡",
+      "怡君"
+     ],
+     "a": 3,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;701&#39;;</span>",
+     "c": [
+      "3",
+      "92",
+      "258",
+      "81"
+     ],
+     "a": 1,
+     "e": "701 班的最高分是 92。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "冠宇",
+      "怡君",
+      "小明",
+      "小美"
+     ],
+     "a": 1,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;701&#39;;</span>",
+     "c": [
+      "3",
+      "258",
+      "92",
+      "81"
+     ],
+     "a": 2,
+     "e": "701 班的最高分是 92。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 75;</span>",
+     "c": [
+      "4",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "只留下分數在 75 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "心怡",
+      "小美",
+      "雅婷",
+      "怡君"
+     ],
+     "a": 3,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;703&#39;;</span>",
+     "c": [
+      "65",
+      "139",
+      "74",
+      "2"
+     ],
+     "a": 2,
+     "e": "703 班的最高分是 74。"
+    }
+   ]
+  },
+  {
+   "title": "是非判斷",
+   "items": [
+    {
+     "q": "關於資料庫，下面哪一個說法是錯誤的？",
+     "c": [
+      "WHERE 依條件篩選紀錄。",
+      "WHERE 用來排序結果。",
+      "每筆紀錄的主鍵都不能重複。",
+      "學號可以當作學生資料表的主鍵。"
+     ],
+     "a": 1,
+     "e": "「WHERE 用來排序結果」是錯的。排序用 ORDER BY；WHERE 是篩選。"
+    },
+    {
+     "q": "下面關於資料庫的說法，哪一個是錯的？",
+     "c": [
+      "SELECT 用來取出資料。",
+      "每筆紀錄的主鍵都不能重複。",
+      "兩筆紀錄可以有相同的主鍵。",
+      "ORDER BY 會排序查詢結果。"
+     ],
+     "a": 2,
+     "e": "「兩筆紀錄可以有相同的主鍵」是錯的。主鍵不能重複。"
+    },
+    {
+     "q": "關於資料庫，下面哪一個說法是錯誤的？",
+     "c": [
+      "SELECT 會刪除資料。",
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "WHERE 依條件篩選紀錄。",
+      "ORDER BY 會排序查詢結果。"
+     ],
+     "a": 0,
+     "e": "「SELECT 會刪除資料」是錯的。SELECT 只會取出資料。"
+    },
+    {
+     "q": "下面關於 SQL 的說法，哪一個是對的？",
+     "c": [
+      "SELECT 會刪除資料。",
+      "兩筆紀錄可以有相同的主鍵。",
+      "WHERE 用來排序結果。",
+      "SELECT 用來取出資料。"
+     ],
+     "a": 3,
+     "e": "SELECT 用來取出資料。"
+    },
+    {
+     "q": "關於資料庫，下面哪一個說法是正確的？",
+     "c": [
+      "資料表的一欄叫做紀錄。",
+      "學號可以當作學生資料表的主鍵。",
+      "兩筆紀錄可以有相同的主鍵。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 1,
+     "e": "學號可以當作學生資料表的主鍵。"
+    },
+    {
+     "q": "關於 SQL ，下面哪一個說法是錯誤的？",
+     "c": [
+      "SELECT 會刪除資料。",
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "ORDER BY 會排序查詢結果。",
+      "WHERE 依條件篩選紀錄。"
+     ],
+     "a": 0,
+     "e": "「SELECT 會刪除資料」是錯的。SELECT 只會取出資料。"
+    },
+    {
+     "q": "關於資料庫，下面哪一個說法是正確的？",
+     "c": [
+      "資料表的一欄叫做紀錄。",
+      "兩筆紀錄可以有相同的主鍵。",
+      "每筆紀錄的主鍵都不能重複。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 2,
+     "e": "每筆紀錄的主鍵都不能重複。"
+    },
+    {
+     "q": "下面關於 SQL 的說法，哪一個是對的？",
+     "c": [
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "資料表的一欄叫做紀錄。",
+      "SELECT 會刪除資料。",
+      "WHERE 用來排序結果。"
+     ],
+     "a": 0,
+     "e": "COUNT(*) 會傳回紀錄的筆數。"
+    },
+    {
+     "q": "關於 SQL ，下面哪一個說法是正確的？",
+     "c": [
+      "兩筆紀錄可以有相同的主鍵。",
+      "資料表的一欄叫做紀錄。",
+      "ORDER BY 會排序查詢結果。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 2,
+     "e": "ORDER BY 會排序查詢結果。"
+    },
+    {
+     "q": "下面關於 SQL 的說法，哪一個是錯的？",
+     "c": [
+      "ORDER BY 會排序查詢結果。",
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "SELECT 會刪除資料。",
+      "SELECT 用來取出資料。"
+     ],
+     "a": 2,
+     "e": "「SELECT 會刪除資料」是錯的。SELECT 只會取出資料。"
+    },
+    {
+     "q": "下面關於資料庫的說法，哪一個是錯的？",
+     "c": [
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "ORDER BY 會排序查詢結果。",
+      "SELECT 用來取出資料。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 3,
+     "e": "「SELECT 會刪除資料」是錯的。SELECT 只會取出資料。"
+    },
+    {
+     "q": "下面關於資料庫的說法，哪一個是錯的？",
+     "c": [
+      "WHERE 依條件篩選紀錄。",
+      "SELECT 用來取出資料。",
+      "每筆紀錄的主鍵都不能重複。",
+      "資料表的一欄叫做紀錄。"
+     ],
+     "a": 3,
+     "e": "「資料表的一欄叫做紀錄」是錯的。一列是紀錄，一欄是欄位。"
+    },
+    {
+     "q": "關於資料庫，下面哪一個說法是正確的？",
+     "c": [
+      "WHERE 依條件篩選紀錄。",
+      "資料表的一欄叫做紀錄。",
+      "WHERE 用來排序結果。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 0,
+     "e": "WHERE 依條件篩選紀錄。"
+    },
+    {
+     "q": "下面關於資料庫的說法，哪一個是對的？",
+     "c": [
+      "SELECT 用來取出資料。",
+      "資料表的一欄叫做紀錄。",
+      "WHERE 用來排序結果。",
+      "兩筆紀錄可以有相同的主鍵。"
+     ],
+     "a": 0,
+     "e": "SELECT 用來取出資料。"
+    },
+    {
+     "q": "下面關於 SQL 的說法，哪一個是對的？",
+     "c": [
+      "SELECT 會刪除資料。",
+      "WHERE 用來排序結果。",
+      "學號可以當作學生資料表的主鍵。",
+      "兩筆紀錄可以有相同的主鍵。"
+     ],
+     "a": 2,
+     "e": "學號可以當作學生資料表的主鍵。"
+    },
+    {
+     "q": "關於資料庫，下面哪一個說法是正確的？",
+     "c": [
+      "WHERE 用來排序結果。",
+      "ORDER BY 會排序查詢結果。",
+      "資料表的一欄叫做紀錄。",
+      "兩筆紀錄可以有相同的主鍵。"
+     ],
+     "a": 1,
+     "e": "ORDER BY 會排序查詢結果。"
+    },
+    {
+     "q": "下面關於 SQL 的說法，哪一個是錯的？",
+     "c": [
+      "COUNT(*) 會傳回紀錄的筆數。",
+      "WHERE 用來排序結果。",
+      "WHERE 依條件篩選紀錄。",
+      "SELECT 用來取出資料。"
+     ],
+     "a": 1,
+     "e": "「WHERE 用來排序結果」是錯的。排序用 ORDER BY；WHERE 是篩選。"
+    },
+    {
+     "q": "關於 SQL ，下面哪一個說法是正確的？",
+     "c": [
+      "兩筆紀錄可以有相同的主鍵。",
+      "WHERE 依條件篩選紀錄。",
+      "資料表的一欄叫做紀錄。",
+      "SELECT 會刪除資料。"
+     ],
+     "a": 1,
+     "e": "WHERE 依條件篩選紀錄。"
+    },
+    {
+     "q": "關於 SQL ，下面哪一個說法是正確的？",
+     "c": [
+      "WHERE 用來排序結果。",
+      "資料表的一欄叫做紀錄。",
+      "SELECT 會刪除資料。",
+      "COUNT(*) 會傳回紀錄的筆數。"
+     ],
+     "a": 3,
+     "e": "COUNT(*) 會傳回紀錄的筆數。"
+    },
+    {
+     "q": "關於 SQL ，下面哪一個說法是正確的？",
+     "c": [
+      "SELECT 會刪除資料。",
+      "資料表的一欄叫做紀錄。",
+      "兩筆紀錄可以有相同的主鍵。",
+      "學號可以當作學生資料表的主鍵。"
+     ],
+     "a": 3,
+     "e": "學號可以當作學生資料表的主鍵。"
+    }
+   ]
+  },
+  {
+   "title": "綜合練習",
+   "items": [
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr></table>結果的第一列是誰的名字？<span class='code'>SELECT name FROM Student ORDER BY score;</span>",
+     "c": [
+      "雅婷",
+      "怡君",
+      "小美",
+      "心怡"
+     ],
+     "a": 1,
+     "e": "ORDER BY 沒有指定時是由小到大（遞增）排序。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "「COUNT」是什麼意思？",
+     "c": [
+      "資料表中的一列",
+      "計算筆數的 SQL 函數",
+      "資料表之間的連結",
+      "設定條件的 SQL 子句"
+     ],
+     "a": 1,
+     "e": "「COUNT」：計算筆數的 SQL 函數。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT COUNT(DISTINCT class) FROM Student;</span>",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "DISTINCT 讓每個班級只算一次。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：由列和欄組成的資料？",
+     "c": [
+      "資料表",
+      "WHERE",
+      "主鍵",
+      "ORDER BY"
+     ],
+     "a": 0,
+     "e": "「資料表」：由列和欄組成的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;701&#39;;</span>",
+     "c": [
+      "81",
+      "258",
+      "3",
+      "92"
+     ],
+     "a": 3,
+     "e": "701 班的最高分是 92。"
+    },
+    {
+     "q": "「ORDER BY」是什麼意思？",
+     "c": [
+      "對資料庫提出的要求",
+      "取出資料的 SQL 指令",
+      "計算筆數的 SQL 函數",
+      "排序結果的 SQL 子句"
+     ],
+     "a": 3,
+     "e": "「ORDER BY」：排序結果的 SQL 子句。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 70;</span>",
+     "c": [
+      "5",
+      "1",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "只留下分數在 70 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>怡君</td><td>703</td><td>65</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT name FROM Student WHERE score &gt;= 85;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "只留下分數在 85 以上的資料。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>心怡</td><td>702</td><td>96</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr></table>這個查詢會傳回幾筆資料？<span class='code'>SELECT class, COUNT(*) FROM Student GROUP BY class;</span>",
+     "c": [
+      "4",
+      "3",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "GROUP BY 會為每個不同的班級產生一列。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "COUNT——計算筆數的 SQL 函數",
+      "主鍵——能唯一識別每筆紀錄的欄位",
+      "SELECT——排序結果的 SQL 子句",
+      "關聯——資料表之間的連結"
+     ],
+     "a": 2,
+     "e": "「SELECT」應該是：取出資料的 SQL 指令。"
+    },
+    {
+     "q": "<b>Student</b><table class='sn-table'><tr><th>name</th><th>class</th><th>score</th></tr><tr><td>冠宇</td><td>702</td><td>78</td></tr><tr><td>家豪</td><td>701</td><td>92</td></tr><tr><td>小明</td><td>701</td><td>85</td></tr><tr><td>雅婷</td><td>703</td><td>74</td></tr><tr><td>小美</td><td>702</td><td>70</td></tr><tr><td>柏翰</td><td>701</td><td>81</td></tr></table>這個查詢的結果是什麼？<span class='code'>SELECT MAX(score) FROM Student WHERE class = &#39;702&#39;;</span>",
+     "c": [
+      "78",
+      "70",
+      "148",
+      "2"
+     ],
+     "a": 0,
+     "e": "702 班的最高分是 78。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "WHERE——資料表中的一欄",
+      "主鍵——能唯一識別每筆紀錄的欄位",
+      "關聯——資料表之間的連結",
+      "資料庫——用資料表有系統地存放資料"
+     ],
+     "a": 0,
+     "e": "「WHERE」應該是：設定條件的 SQL 子句。"
+    },
+    {
+     "q": "下面哪一個名詞符合這個說明：指向另一個資料表主鍵的欄位？",
+     "c": [
+      "主鍵",
+      "關聯",
+      "外來鍵",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "「外來鍵」：指向另一個資料表主鍵的欄位。"
+    },
+    {
+     "q": "「SELECT」是什麼意思？",
+     "c": [
+      "取出資料的 SQL 指令",
+      "計算筆數的 SQL 函數",
+      "資料表之間的連結",
+      "指向另一個資料表主鍵的欄位"
+     ],
+     "a": 0,
+     "e": "「SELECT」：取出資料的 SQL 指令。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "ORDER BY——排序結果的 SQL 子句",
+      "資料庫——用資料表有系統地存放資料",
+      "欄位——資料表中的一欄",
+      "資料表——指向另一個資料表主鍵的欄位"
+     ],
+     "a": 3,
+     "e": "「資料表」應該是：由列和欄組成的資料。"
+    },
+    {
+     "q": "下面哪一組配對是錯誤的？",
+     "c": [
+      "資料庫——用資料表有系統地存放資料",
+      "COUNT——計算筆數的 SQL 函數",
+      "查詢——能唯一識別每筆紀錄的欄位",
+      "ORDER BY——排序結果的 SQL 子句"
+     ],
+     "a": 2,
+     "e": "「查詢」應該是：對資料庫提出的要求。"
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "tw",
+ "subject": "informatics",
+ "grade": "grade-10"
+}

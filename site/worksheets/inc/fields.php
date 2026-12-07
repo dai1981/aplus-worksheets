@@ -128,6 +128,8 @@ const MQ_TOPIC_FIELD = array(
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
     'programmeren-en-algoritmen' => 'cs-algorithms', 'data-en-representatie' => 'cs-data', 'digitale-systemen-en-netwerken' => 'cs-systems cs-networks',
     'spreadsheets-en-databases' => 'cs-databases', 'veiligheid-en-samenleving' => 'cs-society',
+    'programming-and-algorithms' => 'cs-algorithms', 'data-and-ai' => 'cs-data', 'systems-and-networks' => 'cs-systems cs-networks',
+    'spreadsheets-and-databases' => 'cs-databases', 'security-and-society' => 'cs-society',
     'programowanie-i-algorytmy' => 'cs-algorithms', 'dane-i-reprezentacja' => 'cs-data', 'sprzet-i-sieci' => 'cs-systems cs-networks',
     'arkusze-i-bazy-danych' => 'cs-databases', 'bezpieczenstwo-i-spoleczenstwo' => 'cs-society',
     'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',

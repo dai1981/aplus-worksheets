@@ -1521,6 +1521,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatika' && $country === 'id') return topic_defs_informatika_id();
     if ($subject === 'bilisim' && $country === 'tr') return topic_defs_bilisim_tr();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
+    if ($subject === 'informatics' && $country === 'tw') return topic_defs_informatics_tw();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
@@ -1878,6 +1879,21 @@ function topic_defs_informatique_fr() {
             'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
         'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
             'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+    );
+}
+
+function topic_defs_informatics_tw() {
+    return array(
+        'programming-and-algorithms' => array('name' => '演算法與程式設計', 'in' => '/^(computational-thinking|algorithms-and-flowcharts|python-variables-and-data-types|conditions-and-loops|lists-and-dictionaries|functions-and-modules|debugging|searching-and-sorting|stacks-and-queues|trees-and-graphs|recursion|modeling-and-simulation|robotics-and-sensors|algorithm-complexity|automata-and-logic)$/', 'out' => '/^$/',
+            'blurb' => '運算思維、流程圖、Python 的變數、條件、迴圈、串列和函式、除錯、搜尋與排序、堆疊、佇列、樹與圖、遞迴、模擬、機器人、演算法效率與有限狀態機。'),
+        'data-and-ai' => array('name' => '資料表示與人工智慧', 'in' => '/^(data-representation|digital-media-and-compression|twos-complement|artificial-intelligence)$/', 'out' => '/^$/',
+            'blurb' => '位元與位元組、二進位與十六進位、文字和影像的數位化、壓縮、2 的補數，以及從資料學習的人工智慧。'),
+        'systems-and-networks' => array('name' => '系統平台與網路', 'in' => '/^(files-and-applications|hardware-and-software|networks-and-the-internet|logic-gates|protocols-and-ip-addresses|parallel-and-distributed-computing|how-the-web-works)$/', 'out' => '/^$/',
+            'blurb' => '檔案與應用軟體、電腦硬體與軟體、邏輯閘、網路與封包、通訊協定與 IP 位址、平行運算和網際網路的運作。'),
+        'spreadsheets-and-databases' => array('name' => '試算表與資料庫', 'in' => '/^(spreadsheets|data-analysis|databases-and-sql)$/', 'out' => '/^$/',
+            'blurb' => '試算表的公式與函數、平均數、中位數和眾數、資料表與主鍵，以及 SQL 查詢。'),
+        'security-and-society' => array('name' => '資訊安全與社會', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers)$/', 'out' => '/^$/',
+            'blurb' => '網路禮儀與數位足跡、個資法與帳號安全、假訊息與深度偽造、惡意程式、密碼學、著作權與授權，以及資訊職涯。'),
     );
 }
 

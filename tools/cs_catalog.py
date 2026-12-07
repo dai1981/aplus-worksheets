@@ -12,6 +12,8 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("tw", "informatics"): {"name": "資訊科技", "sort": 4,
+                            "intro": "國中七年級到高中的資訊科技練習題（附答案）：每個單元有簡短講解、100 題線上練習（立即批改、附詳解）和 A4 可列印的學習單。依十二年國教課綱（108 課綱）科技領域「資訊科技」的學習內容編排：運算思維與演算法、Python 程式設計、資料表示與處理、電腦系統與網路、資訊安全、個資與著作權，以及人工智慧。"},
     ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
                             "intro": "Karty pracy z informatyki z odpowiedziami dla klas 6–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
@@ -118,6 +120,12 @@ NLI = {
     "klas-2": ("Klas 2", 10, "Informatica klas 2: grafen, compressie en media, logische poorten, protocollen en IP-adressen, data en statistiek, lijsten en dictionaries, functies, debuggen en privacy."),
     "klas-3": ("Klas 3", 11, "Informatica klas 3: zoeken en sorteren, stacks en queues, bomen en grafen, recursie, simulaties, robotica en sensoren, parallel rekenen, hoe internet werkt en nepnieuws."),
     "klas-4": ("Klas 4 (havo/vwo)", 12, "Informatica klas 4 havo/vwo (examenprogramma informatica): databases en SQL, cyberveiligheid, cryptografie, complexiteit, two’s complement, automaten, kunstmatige intelligentie, recht en ethiek en projecten."),
+}
+TWI = {
+    "grade-7": ("國中七年級", 7, "國中七年級資訊科技：運算思維、檔案與應用軟體、電腦硬體與軟體、網路、二進位與資料表示、數位媒體與壓縮、試算表、演算法與流程圖、資訊倫理。"),
+    "grade-8": ("國中八年級", 8, "國中八年級資訊科技：Python 的變數與資料型態、條件判斷與迴圈、串列與字典、函式、除錯、邏輯閘、通訊協定與 IP 位址、個資保護、資料分析。"),
+    "grade-9": ("國中九年級", 9, "國中九年級資訊科技：搜尋與排序、堆疊與佇列、樹與圖、遞迴、模型與模擬、機器人與感測器、平行運算、網際網路的運作、假訊息與媒體素養。"),
+    "grade-10": ("高中", 10, "高中資訊科技：資料庫與 SQL、資訊安全、密碼學、演算法的效率、2 的補數、有限狀態機與邏輯、人工智慧、資訊法律與倫理、專題製作與資訊職涯。"),
 }
 PLI = {
     "klasa-6": ("Klasa 6", 6, "Informatyka w klasie 6: myślenie komputacyjne, pliki i aplikacje, sprzęt i oprogramowanie, sieci, arkusz kalkulacyjny, algorytmy i programowanie w Pythonie, typy danych, bity i bajty oraz odpowiedzialność w sieci."),
@@ -243,6 +251,10 @@ def main():
         if os.path.isdir(os.path.join(base, "nl", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("nl", "informatica", slug)]
             c["grades"].append({"country": "nl", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in TWI.items():
+        if os.path.isdir(os.path.join(base, "tw", "informatics", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("tw", "informatics", slug)]
+            c["grades"].append({"country": "tw", "subject": "informatics", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in PLI.items():
         if os.path.isdir(os.path.join(base, "pl", "informatyka", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("pl", "informatyka", slug)]
