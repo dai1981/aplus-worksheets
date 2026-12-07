@@ -20,6 +20,8 @@ SUBJ = {
                                "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
     ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
                                 "intro": "Fiches d’informatique avec corrigés pour la 4e, la 5e et la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
+    ("sg", "computer-science"): {"name": "Computing", "sort": 4,
+                                 "intro": "Singapore O-Level Computing (syllabus 7155) worksheets for Secondary 3 and Secondary 4 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Binary and hexadecimal, spreadsheets and lookups, computer architecture and logic gates, networks, parity and check digits, algorithms, trace tables and Python programming, testing and validation, and ethics and Singapore law."},
     ("se", "programmering"): {"name": "Programmering", "sort": 4,
                               "intro": "Arbetsblad i programmering med facit för årskurs 7–9 (Lgr22, algoritmer och programmering i matematik och teknik) och för gymnasiets Programmering nivå 1 (Gy25): till varje område en kort genomgång, 100 övningsfrågor med direkt rättning och ett arbetsblad att skriva ut (A4). Datalogiskt tänkande och programmering i Python, binära tal, datorer och nätverk, kalkylblad, integritet och källkritik, algoritmer och datastrukturer, klasser och objekt och undantagshantering."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
@@ -120,6 +122,10 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+}
+SGC = {
+    "secondary-3": ("Secondary 3", 9, "Secondary 3 Computing (O-Level 7155): binary and hexadecimal, characters, images and sound, spreadsheet functions, lookups and cell references, computer architecture, logic gates, problem analysis, trace tables, Python programming, data types and strings, and ethics and Singapore law."),
+    "secondary-4": ("Secondary 4", 10, "Secondary 4 Computing (O-Level 7155): memory and storage, networks and topologies, parity, checksums and check digits, network security, functions, lists, searching and sorting, validation and testing, and translators and errors."),
 }
 SEP = {
     "arskurs-7": ("Årskurs 7", 7, "Programmering i årskurs 7: datalogiskt tänkande, filer och program, hårdvara och mjukvara, nätverk och internet, data i kalkylblad, algoritmer och programmering i Python, datatyper och variabler, binära tal och du i den digitala världen."),
@@ -270,6 +276,10 @@ def main():
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("in", "computer-science", slug)]
             c["grades"].append({"country": "in", "subject": "computer-science", "slug": slug, "name": "Class %d" % n, "intro": intro, "sort": n})
+    for slug, (name, sort, intro) in SGC.items():
+        if os.path.isdir(os.path.join(base, "sg", "computer-science", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("sg", "computer-science", slug)]
+            c["grades"].append({"country": "sg", "subject": "computer-science", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in SEP.items():
         if os.path.isdir(os.path.join(base, "se", "programmering", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("se", "programmering", slug)]

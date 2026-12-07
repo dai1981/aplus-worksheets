@@ -2991,6 +2991,12 @@ se_sci.ok_text は二重の空白・まっすぐな引用符・同じ語の繰�
 トピックは topics.php の `topic_defs_programmering_se()`（programmering-och-algoritmer・data-och-representation・digitala-system-och-natverk・kalkylblad-och-data・sakerhet-och-samhalle）、MQ_TOPIC_FIELD にも入れた
 SE / Programmering は årskurs 7〜9 と Programmering nivå 1（38 単元）まで完了。Programmering nivå 2 は必要なら後で
 
+SG / Computing（SEAB GCE O-Level Computing, Syllabus 7155：Module 1 Data and Information、2 Systems and Communications、3 Abstraction and Algorithms、4 Programming（Python））— country `sg`、subject `computer-science`（name「Computing」、sort 4）、grade `secondary-3`・`secondary-4`。
+生成：`python3 tools/sg_cs.py secondary-3 [slug|番号]`（seed は 350000 + 1000 × level + sort）。Ontario と同じく GCSE の単元を Python で使い（us_cs_hs.OVR、OCR の疑似コードは ca_cs.erl_py）、イギリス式のまま（denary も 7155 の語）。
+自前の問題と表は `tools/sg_cs_gen.py`：表計算（sh_func：ROUND・INT・MOD・SQRT・SUM・AVERAGE・MAX・MIN、sh_if：IF・AND・OR、sh_countif、sh_vlookup、sh_hlookup、sh_copy：相対・絶対参照）、computer architecture（ARCH、bus_width）、parity・checksum（mod 256）・check digit（ISBN-13、modulo 11）、Singapore law（PDPA、Computer Misuse Act、Copyright Act 2021 と fair use、Cybersecurity Act 2018、Do Not Call Registry、Spam Control Act、POFMA）と freeware・shareware・open courseware。
+standard_code は「O-Level Computing (7155): 1.1 Data Management」、domain は Module 名、standard_url は SEAB の 7155 シラバス PDF。トピックは topic_defs_computing（computer-architecture・error-detection を正規表現に足した）
+SG / Computing は Secondary 3（11）・Secondary 4（9）の 20 単元まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
