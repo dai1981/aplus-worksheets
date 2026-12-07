@@ -1,0 +1,1157 @@
+{
+ "slug": "producing-robust-programs",
+ "title": "Producing robust programs",
+ "seo_title": "Year 11 GCSE Computer Science: Producing robust programs Worksheets",
+ "short_title": "Robust programs",
+ "domain": "Algorithms and programming",
+ "standard_code": "GCSE 2.3 Producing robust programs",
+ "standard_url": "https://www.gov.uk/government/publications/gcse-computer-science",
+ "standard_text": "DfE GCSE computer science subject content: defensive design considerations; the purpose and types of testing; identifying syntax and logic errors; selecting and using suitable test data. (summary of the DfE GCSE computer science subject content; examples use OCR exam reference language and Python)",
+ "meta_desc": "Free Year 11 GCSE Computer Science worksheets on robust programs: defensive design, validation and authentication, maintainability, testing, test data and syntax and logic errors. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Normal, boundary, invalid, erroneous",
+ "key_sub": "Test with normal data, data on the boundary, invalid data outside the range and erroneous data of the wrong type.",
+ "body_html": "<h2>How to think about it</h2><p><b>Defensive design</b> anticipates misuse, uses <b>input validation</b> and <b>authentication</b>, and keeps code <b>maintainable</b> (comments, indentation, meaningful names, subprograms). <b>Testing</b> is iterative or final, using <b>normal</b>, <b>boundary</b>, <b>invalid</b> and <b>erroneous</b> test data, and finds <b>syntax</b> and <b>logic</b> errors.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Valid ages are 11 to 18. What type of test data is 18?</p><p class='sn-ex-s'>18 is allowed.</p><p class='sn-ex-s'>It is the edge of the range.</p><p class='sn-ex-a'>Answer: Boundary</p></div><h2>Common mistakes</h2><ul><li>Calling 25 erroneous data when it is a number: it is invalid (wrong range).</li><li>Thinking a program that runs has no errors: it may have logic errors.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between invalid and erroneous data?",
+   "a": "Invalid data is the right type but outside the allowed range; erroneous data is the wrong type, such as text where a number is expected."
+  },
+  {
+   "q": "Why test throughout development?",
+   "a": "Iterative testing finds errors early, when they are easier and cheaper to fix."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Test data",
+   "items": [
+    {
+     "q": "A program accepts a mark from 1 to 31 inclusive. What type of test data is <b>\"7.5kg\"</b>?",
+     "c": [
+      "normal",
+      "invalid",
+      "erroneous",
+      "boundary"
+     ],
+     "a": 2,
+     "e": "\"7.5kg\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts a quantity from 5 to 50 inclusive. What type of test data is <b>36</b>?",
+     "c": [
+      "erroneous",
+      "boundary",
+      "normal",
+      "invalid"
+     ],
+     "a": 2,
+     "e": "36 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 0 to 255 inclusive. What type of test data is <b>-3</b>?",
+     "c": [
+      "erroneous",
+      "normal",
+      "boundary",
+      "invalid"
+     ],
+     "a": 3,
+     "e": "-3 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "A program accepts a mark from 1 to 12 inclusive. What type of test data is <b>6</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "invalid",
+      "boundary"
+     ],
+     "a": 0,
+     "e": "6 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a value from 13 to 19 inclusive. What type of test data is <b>13</b>?",
+     "c": [
+      "normal",
+      "boundary",
+      "erroneous",
+      "invalid"
+     ],
+     "a": 1,
+     "e": "13 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 1 to 100 inclusive. What type of test data is <b>118</b>?",
+     "c": [
+      "normal",
+      "invalid",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 1,
+     "e": "118 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "A program accepts a value from 0 to 10 inclusive. What type of test data is <b>\"7.5kg\"</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "normal",
+      "boundary"
+     ],
+     "a": 1,
+     "e": "\"7.5kg\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts a value from 1 to 100 inclusive. What type of test data is <b>100</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "normal",
+      "boundary"
+     ],
+     "a": 3,
+     "e": "100 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 13 to 19 inclusive. What type of test data is <b>16</b>?",
+     "c": [
+      "boundary",
+      "invalid",
+      "erroneous",
+      "normal"
+     ],
+     "a": 3,
+     "e": "16 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a value from 0 to 10 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "erroneous",
+      "invalid",
+      "boundary",
+      "normal"
+     ],
+     "a": 2,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 1 to 100 inclusive. What type of test data is <b>\"\"</b>?",
+     "c": [
+      "invalid",
+      "boundary",
+      "normal",
+      "erroneous"
+     ],
+     "a": 3,
+     "e": "\"\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts an age from 1 to 31 inclusive. What type of test data is <b>31</b>?",
+     "c": [
+      "normal",
+      "invalid",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 2,
+     "e": "31 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 1 to 31 inclusive. What type of test data is <b>1</b>?",
+     "c": [
+      "boundary",
+      "invalid",
+      "erroneous",
+      "normal"
+     ],
+     "a": 0,
+     "e": "1 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 1 to 31 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "boundary",
+      "invalid",
+      "erroneous",
+      "normal"
+     ],
+     "a": 1,
+     "e": "0 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "A program accepts an age from 1 to 12 inclusive. What type of test data is <b>1</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "boundary",
+      "normal"
+     ],
+     "a": 2,
+     "e": "1 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 1 to 31 inclusive. What type of test data is <b>\"\"</b>?",
+     "c": [
+      "boundary",
+      "erroneous",
+      "invalid",
+      "normal"
+     ],
+     "a": 1,
+     "e": "\"\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts an age from 0 to 255 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "boundary",
+      "invalid",
+      "normal",
+      "erroneous"
+     ],
+     "a": 0,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts an age from 0 to 10 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "boundary",
+      "erroneous",
+      "invalid",
+      "normal"
+     ],
+     "a": 0,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 1 to 12 inclusive. What type of test data is <b>1</b>?",
+     "c": [
+      "boundary",
+      "invalid",
+      "erroneous",
+      "normal"
+     ],
+     "a": 0,
+     "e": "1 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a value from 0 to 255 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "invalid",
+      "boundary"
+     ],
+     "a": 3,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    }
+   ]
+  },
+  {
+   "title": "Validation",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a length check – the password has at least 8 characters",
+      "a format check – the postcode matches a pattern such as AA9 9AA",
+      "a range check – the number is between 1 and 100",
+      "a lookup check – the password has at least 8 characters"
+     ],
+     "a": 3,
+     "e": "A lookup check: the day entered is one of Monday to Sunday."
+    },
+    {
+     "q": "What does a presence check make sure of?",
+     "c": [
+      "the password has at least 8 characters",
+      "the postcode matches a pattern such as AA9 9AA",
+      "the number is between 1 and 100",
+      "the name box has not been left empty"
+     ],
+     "a": 3,
+     "e": "A presence check: the name box has not been left empty."
+    },
+    {
+     "q": "Which validation check makes sure that the number is between 1 and 100?",
+     "c": [
+      "a lookup check",
+      "a presence check",
+      "a length check",
+      "a range check"
+     ],
+     "a": 3,
+     "e": "A range check: the number is between 1 and 100."
+    },
+    {
+     "q": "What does a format check make sure of?",
+     "c": [
+      "the postcode matches a pattern such as AA9 9AA",
+      "the number is between 1 and 100",
+      "the input is a whole number, not text",
+      "the day entered is one of Monday to Sunday"
+     ],
+     "a": 0,
+     "e": "A format check: the postcode matches a pattern such as AA9 9AA."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a lookup check – the day entered is one of Monday to Sunday",
+      "a presence check – the name box has not been left empty",
+      "a format check – the number is between 1 and 100",
+      "a length check – the password has at least 8 characters"
+     ],
+     "a": 2,
+     "e": "A format check: the postcode matches a pattern such as AA9 9AA."
+    },
+    {
+     "q": "Which validation check makes sure that the password has at least 8 characters?",
+     "c": [
+      "a lookup check",
+      "a range check",
+      "a length check",
+      "a type check"
+     ],
+     "a": 2,
+     "e": "A length check: the password has at least 8 characters."
+    },
+    {
+     "q": "Which validation check makes sure that the name box has not been left empty?",
+     "c": [
+      "a format check",
+      "a presence check",
+      "a range check",
+      "a lookup check"
+     ],
+     "a": 1,
+     "e": "A presence check: the name box has not been left empty."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a presence check – the postcode matches a pattern such as AA9 9AA",
+      "a type check – the input is a whole number, not text",
+      "a length check – the password has at least 8 characters",
+      "a lookup check – the day entered is one of Monday to Sunday"
+     ],
+     "a": 0,
+     "e": "A presence check: the name box has not been left empty."
+    },
+    {
+     "q": "Which validation check makes sure that the postcode matches a pattern such as AA9 9AA?",
+     "c": [
+      "a format check",
+      "a type check",
+      "a length check",
+      "a lookup check"
+     ],
+     "a": 0,
+     "e": "A format check: the postcode matches a pattern such as AA9 9AA."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a type check – the password has at least 8 characters",
+      "a lookup check – the postcode matches a pattern such as AA9 9AA",
+      "a presence check – the number is between 1 and 100",
+      "a length check – the password has at least 8 characters"
+     ],
+     "a": 3,
+     "e": "A length check: the password has at least 8 characters."
+    },
+    {
+     "q": "What does a type check make sure of?",
+     "c": [
+      "the name box has not been left empty",
+      "the postcode matches a pattern such as AA9 9AA",
+      "the input is a whole number, not text",
+      "the number is between 1 and 100"
+     ],
+     "a": 2,
+     "e": "A type check: the input is a whole number, not text."
+    },
+    {
+     "q": "Which validation check makes sure that the day entered is one of Monday to Sunday?",
+     "c": [
+      "a presence check",
+      "a format check",
+      "a lookup check",
+      "a range check"
+     ],
+     "a": 2,
+     "e": "A lookup check: the day entered is one of Monday to Sunday."
+    },
+    {
+     "q": "Which validation check makes sure that the input is a whole number, not text?",
+     "c": [
+      "a lookup check",
+      "a presence check",
+      "a length check",
+      "a type check"
+     ],
+     "a": 3,
+     "e": "A type check: the input is a whole number, not text."
+    },
+    {
+     "q": "What does a length check make sure of?",
+     "c": [
+      "the day entered is one of Monday to Sunday",
+      "the password has at least 8 characters",
+      "the name box has not been left empty",
+      "the postcode matches a pattern such as AA9 9AA"
+     ],
+     "a": 1,
+     "e": "A length check: the password has at least 8 characters."
+    },
+    {
+     "q": "What does a range check make sure of?",
+     "c": [
+      "the number is between 1 and 100",
+      "the name box has not been left empty",
+      "the postcode matches a pattern such as AA9 9AA",
+      "the day entered is one of Monday to Sunday"
+     ],
+     "a": 0,
+     "e": "A range check: the number is between 1 and 100."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a type check – the input is a whole number, not text",
+      "a lookup check – the number is between 1 and 100",
+      "a range check – the number is between 1 and 100",
+      "a length check – the password has at least 8 characters"
+     ],
+     "a": 1,
+     "e": "A lookup check: the day entered is one of Monday to Sunday."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a length check – the password has at least 8 characters",
+      "a type check – the number is between 1 and 100",
+      "a format check – the postcode matches a pattern such as AA9 9AA",
+      "a presence check – the name box has not been left empty"
+     ],
+     "a": 1,
+     "e": "A type check: the input is a whole number, not text."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a type check – the input is a whole number, not text",
+      "a format check – the day entered is one of Monday to Sunday",
+      "a lookup check – the name box has not been left empty",
+      "a length check – the day entered is one of Monday to Sunday"
+     ],
+     "a": 0,
+     "e": "A type check: the input is a whole number, not text."
+    },
+    {
+     "q": "What does a lookup check make sure of?",
+     "c": [
+      "the input is a whole number, not text",
+      "the day entered is one of Monday to Sunday",
+      "the postcode matches a pattern such as AA9 9AA",
+      "the name box has not been left empty"
+     ],
+     "a": 1,
+     "e": "A lookup check: the day entered is one of Monday to Sunday."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a type check – the input is a whole number, not text",
+      "a format check – the postcode matches a pattern such as AA9 9AA",
+      "a lookup check – the input is a whole number, not text",
+      "a range check – the number is between 1 and 100"
+     ],
+     "a": 2,
+     "e": "A lookup check: the day entered is one of Monday to Sunday."
+    }
+   ]
+  },
+  {
+   "title": "Defensive design",
+   "items": [
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "comments – split code into reusable, testable parts",
+      "input sanitisation – planning for what users might do wrong, such as entering text instead of a number",
+      "indentation – explain what parts of the code do",
+      "anticipating misuse – planning for what users might do wrong, such as entering text instead of a number"
+     ],
+     "a": 3,
+     "e": "Anticipating misuse: planning for what users might do wrong, such as entering text instead of a number."
+    },
+    {
+     "q": "What is meaningful variable names?",
+     "c": [
+      "split code into reusable, testable parts",
+      "explain what parts of the code do",
+      "make code easier to read, such as total_cost instead of t",
+      "checks who the user is, for example with a username and password"
+     ],
+     "a": 2,
+     "e": "Meaningful variable names: make code easier to read, such as total_cost instead of t."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "input validation – checks that data entered is sensible before it is used",
+      "authentication – checks who the user is, for example with a username and password",
+      "input sanitisation – removes unwanted characters from input, such as SQL commands",
+      "indentation – split code into reusable, testable parts"
+     ],
+     "a": 3,
+     "e": "Indentation: shows which lines belong inside loops and if statements."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "anticipating misuse – make code easier to read, such as total_cost instead of t",
+      "input validation – checks that data entered is sensible before it is used",
+      "subprograms – split code into reusable, testable parts",
+      "meaningful variable names – make code easier to read, such as total_cost instead of t"
+     ],
+     "a": 0,
+     "e": "Anticipating misuse: planning for what users might do wrong, such as entering text instead of a number."
+    },
+    {
+     "q": "What is input validation?",
+     "c": [
+      "checks that data entered is sensible before it is used",
+      "split code into reusable, testable parts",
+      "planning for what users might do wrong, such as entering text instead of a number",
+      "shows which lines belong inside loops and if statements"
+     ],
+     "a": 0,
+     "e": "Input validation: checks that data entered is sensible before it is used."
+    },
+    {
+     "q": "What is anticipating misuse?",
+     "c": [
+      "planning for what users might do wrong, such as entering text instead of a number",
+      "explain what parts of the code do",
+      "removes unwanted characters from input, such as SQL commands",
+      "checks who the user is, for example with a username and password"
+     ],
+     "a": 0,
+     "e": "Anticipating misuse: planning for what users might do wrong, such as entering text instead of a number."
+    },
+    {
+     "q": "Which is described here: explain what parts of the code do?",
+     "c": [
+      "comments",
+      "input sanitisation",
+      "input validation",
+      "anticipating misuse"
+     ],
+     "a": 0,
+     "e": "Comments: explain what parts of the code do."
+    },
+    {
+     "q": "Which is described here: planning for what users might do wrong, such as entering text instead of a number?",
+     "c": [
+      "subprograms",
+      "input validation",
+      "anticipating misuse",
+      "meaningful variable names"
+     ],
+     "a": 2,
+     "e": "Anticipating misuse: planning for what users might do wrong, such as entering text instead of a number."
+    },
+    {
+     "q": "Which is described here: checks who the user is, for example with a username and password?",
+     "c": [
+      "indentation",
+      "authentication",
+      "subprograms",
+      "comments"
+     ],
+     "a": 1,
+     "e": "Authentication: checks who the user is, for example with a username and password."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "indentation – shows which lines belong inside loops and if statements",
+      "comments – explain what parts of the code do",
+      "authentication – make code easier to read, such as total_cost instead of t",
+      "input sanitisation – removes unwanted characters from input, such as SQL commands"
+     ],
+     "a": 2,
+     "e": "Authentication: checks who the user is, for example with a username and password."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "input sanitisation – explain what parts of the code do",
+      "meaningful variable names – make code easier to read, such as total_cost instead of t",
+      "subprograms – split code into reusable, testable parts",
+      "indentation – shows which lines belong inside loops and if statements"
+     ],
+     "a": 0,
+     "e": "Input sanitisation: removes unwanted characters from input, such as SQL commands."
+    },
+    {
+     "q": "Which is described here: make code easier to read, such as total_cost instead of t?",
+     "c": [
+      "subprograms",
+      "meaningful variable names",
+      "comments",
+      "indentation"
+     ],
+     "a": 1,
+     "e": "Meaningful variable names: make code easier to read, such as total_cost instead of t."
+    },
+    {
+     "q": "Which is described here: shows which lines belong inside loops and if statements?",
+     "c": [
+      "subprograms",
+      "meaningful variable names",
+      "input validation",
+      "indentation"
+     ],
+     "a": 3,
+     "e": "Indentation: shows which lines belong inside loops and if statements."
+    },
+    {
+     "q": "What is subprograms?",
+     "c": [
+      "planning for what users might do wrong, such as entering text instead of a number",
+      "split code into reusable, testable parts",
+      "checks who the user is, for example with a username and password",
+      "explain what parts of the code do"
+     ],
+     "a": 1,
+     "e": "Subprograms: split code into reusable, testable parts."
+    },
+    {
+     "q": "What is input sanitisation?",
+     "c": [
+      "planning for what users might do wrong, such as entering text instead of a number",
+      "make code easier to read, such as total_cost instead of t",
+      "removes unwanted characters from input, such as SQL commands",
+      "checks who the user is, for example with a username and password"
+     ],
+     "a": 2,
+     "e": "Input sanitisation: removes unwanted characters from input, such as SQL commands."
+    },
+    {
+     "q": "What is authentication?",
+     "c": [
+      "shows which lines belong inside loops and if statements",
+      "checks who the user is, for example with a username and password",
+      "split code into reusable, testable parts",
+      "removes unwanted characters from input, such as SQL commands"
+     ],
+     "a": 1,
+     "e": "Authentication: checks who the user is, for example with a username and password."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "authentication – checks who the user is, for example with a username and password",
+      "input validation – split code into reusable, testable parts",
+      "comments – explain what parts of the code do",
+      "subprograms – split code into reusable, testable parts"
+     ],
+     "a": 1,
+     "e": "Input validation: checks that data entered is sensible before it is used."
+    },
+    {
+     "q": "Which is described here: split code into reusable, testable parts?",
+     "c": [
+      "comments",
+      "authentication",
+      "subprograms",
+      "indentation"
+     ],
+     "a": 2,
+     "e": "Subprograms: split code into reusable, testable parts."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "input sanitisation – planning for what users might do wrong, such as entering text instead of a number",
+      "subprograms – shows which lines belong inside loops and if statements",
+      "anticipating misuse – split code into reusable, testable parts",
+      "indentation – shows which lines belong inside loops and if statements"
+     ],
+     "a": 3,
+     "e": "Indentation: shows which lines belong inside loops and if statements."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "input sanitisation – checks who the user is, for example with a username and password",
+      "input validation – planning for what users might do wrong, such as entering text instead of a number",
+      "authentication – split code into reusable, testable parts",
+      "subprograms – split code into reusable, testable parts"
+     ],
+     "a": 3,
+     "e": "Subprograms: split code into reusable, testable parts."
+    }
+   ]
+  },
+  {
+   "title": "Testing and errors",
+   "items": [
+    {
+     "q": "A program accepts a mark from 18 to 65 inclusive. What type of test data is <b>\"7.5kg\"</b>?",
+     "c": [
+      "normal",
+      "boundary",
+      "invalid",
+      "erroneous"
+     ],
+     "a": 3,
+     "e": "\"7.5kg\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts a value from 18 to 65 inclusive. What type of test data is <b>36</b>?",
+     "c": [
+      "invalid",
+      "normal",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 1,
+     "e": "36 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts an age from 13 to 19 inclusive. What type of test data is <b>\"ten\"</b>?",
+     "c": [
+      "invalid",
+      "normal",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 3,
+     "e": "\"ten\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "What is iterative testing?",
+     "c": [
+      "testing each part of a program while it is being developed",
+      "testing the whole program when it is finished",
+      "lets the program run but gives the wrong result",
+      "breaks the rules of the language, so the program will not run"
+     ],
+     "a": 0,
+     "e": "Iterative testing: testing each part of a program while it is being developed."
+    },
+    {
+     "q": "What is a test plan?",
+     "c": [
+      "testing each part of a program while it is being developed",
+      "testing the whole program when it is finished",
+      "lists the tests, the test data and the expected results",
+      "breaks the rules of the language, so the program will not run"
+     ],
+     "a": 2,
+     "e": "A test plan: lists the tests, the test data and the expected results."
+    },
+    {
+     "q": "Which is described here: lists the tests, the test data and the expected results?",
+     "c": [
+      "iterative testing",
+      "a test plan",
+      "final testing",
+      "a logic error"
+     ],
+     "a": 1,
+     "e": "A test plan: lists the tests, the test data and the expected results."
+    },
+    {
+     "q": "A program accepts a value from 0 to 255 inclusive. What type of test data is <b>71</b>?",
+     "c": [
+      "invalid",
+      "boundary",
+      "normal",
+      "erroneous"
+     ],
+     "a": 2,
+     "e": "71 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 0 to 10 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "invalid",
+      "boundary",
+      "normal",
+      "erroneous"
+     ],
+     "a": 1,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "What is a syntax error?",
+     "c": [
+      "testing the whole program when it is finished",
+      "lets the program run but gives the wrong result",
+      "lists the tests, the test data and the expected results",
+      "breaks the rules of the language, so the program will not run"
+     ],
+     "a": 3,
+     "e": "A syntax error: breaks the rules of the language, so the program will not run."
+    },
+    {
+     "q": "Which is described here: testing each part of a program while it is being developed?",
+     "c": [
+      "final testing",
+      "a syntax error",
+      "a logic error",
+      "iterative testing"
+     ],
+     "a": 3,
+     "e": "Iterative testing: testing each part of a program while it is being developed."
+    },
+    {
+     "q": "A program accepts a value from 5 to 50 inclusive. What type of test data is <b>50</b>?",
+     "c": [
+      "boundary",
+      "erroneous",
+      "normal",
+      "invalid"
+     ],
+     "a": 0,
+     "e": "50 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 1 to 100 inclusive. What type of test data is <b>\"abc\"</b>?",
+     "c": [
+      "boundary",
+      "erroneous",
+      "invalid",
+      "normal"
+     ],
+     "a": 1,
+     "e": "\"abc\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "A program accepts a quantity from 0 to 10 inclusive. What type of test data is <b>6</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "boundary",
+      "invalid"
+     ],
+     "a": 0,
+     "e": "6 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "Which is described here: records the values of variables as a program runs, to find errors?",
+     "c": [
+      "a trace table",
+      "a test plan",
+      "iterative testing",
+      "a syntax error"
+     ],
+     "a": 0,
+     "e": "A trace table: records the values of variables as a program runs, to find errors."
+    },
+    {
+     "q": "A program accepts a mark from 5 to 50 inclusive. What type of test data is <b>40</b>?",
+     "c": [
+      "erroneous",
+      "boundary",
+      "normal",
+      "invalid"
+     ],
+     "a": 2,
+     "e": "40 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a value from 1 to 100 inclusive. What type of test data is <b>1</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "normal",
+      "boundary"
+     ],
+     "a": 3,
+     "e": "1 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "What is a logic error?",
+     "c": [
+      "lists the tests, the test data and the expected results",
+      "lets the program run but gives the wrong result",
+      "records the values of variables as a program runs, to find errors",
+      "testing each part of a program while it is being developed"
+     ],
+     "a": 1,
+     "e": "A logic error: lets the program run but gives the wrong result."
+    },
+    {
+     "q": "A program accepts a mark from 18 to 65 inclusive. What type of test data is <b>53</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "invalid",
+      "boundary"
+     ],
+     "a": 0,
+     "e": "53 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "Which is described here: breaks the rules of the language, so the program will not run?",
+     "c": [
+      "a logic error",
+      "a trace table",
+      "a syntax error",
+      "final testing"
+     ],
+     "a": 2,
+     "e": "A syntax error: breaks the rules of the language, so the program will not run."
+    },
+    {
+     "q": "A program accepts a value from 1 to 31 inclusive. What type of test data is <b>1</b>?",
+     "c": [
+      "normal",
+      "invalid",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 2,
+     "e": "1 is right on the edge of the allowed range: boundary data. It should be accepted."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "A program accepts an age from 18 to 65 inclusive. What type of test data is <b>18</b>?",
+     "c": [
+      "erroneous",
+      "boundary",
+      "normal",
+      "invalid"
+     ],
+     "a": 1,
+     "e": "18 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 18 to 65 inclusive. What type of test data is <b>74</b>?",
+     "c": [
+      "erroneous",
+      "boundary",
+      "invalid",
+      "normal"
+     ],
+     "a": 2,
+     "e": "74 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "input sanitisation – removes unwanted characters from input, such as SQL commands",
+      "comments – explain what parts of the code do",
+      "authentication – shows which lines belong inside loops and if statements",
+      "input validation – checks that data entered is sensible before it is used"
+     ],
+     "a": 2,
+     "e": "Authentication: checks who the user is, for example with a username and password."
+    },
+    {
+     "q": "A program accepts a mark from 13 to 19 inclusive. What type of test data is <b>13</b>?",
+     "c": [
+      "invalid",
+      "normal",
+      "erroneous",
+      "boundary"
+     ],
+     "a": 3,
+     "e": "13 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a quantity from 5 to 50 inclusive. What type of test data is <b>34</b>?",
+     "c": [
+      "erroneous",
+      "normal",
+      "invalid",
+      "boundary"
+     ],
+     "a": 1,
+     "e": "34 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a mark from 1 to 100 inclusive. What type of test data is <b>120</b>?",
+     "c": [
+      "invalid",
+      "normal",
+      "boundary",
+      "erroneous"
+     ],
+     "a": 0,
+     "e": "120 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "indentation – shows which lines belong inside loops and if statements",
+      "subprograms – split code into reusable, testable parts",
+      "input sanitisation – shows which lines belong inside loops and if statements",
+      "input validation – checks that data entered is sensible before it is used"
+     ],
+     "a": 2,
+     "e": "Input sanitisation: removes unwanted characters from input, such as SQL commands."
+    },
+    {
+     "q": "A program accepts an age from 13 to 19 inclusive. What type of test data is <b>18</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "invalid",
+      "boundary"
+     ],
+     "a": 0,
+     "e": "18 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "A program accepts a value from 13 to 19 inclusive. What type of test data is <b>15</b>?",
+     "c": [
+      "normal",
+      "erroneous",
+      "invalid",
+      "boundary"
+     ],
+     "a": 0,
+     "e": "15 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a type check – the password has at least 8 characters",
+      "a range check – the number is between 1 and 100",
+      "a format check – the postcode matches a pattern such as AA9 9AA",
+      "a lookup check – the day entered is one of Monday to Sunday"
+     ],
+     "a": 0,
+     "e": "A type check: the input is a whole number, not text."
+    },
+    {
+     "q": "A program accepts a mark from 0 to 255 inclusive. What type of test data is <b>-5</b>?",
+     "c": [
+      "boundary",
+      "erroneous",
+      "invalid",
+      "normal"
+     ],
+     "a": 2,
+     "e": "-5 is the right data type but outside the range: invalid data that should be rejected."
+    },
+    {
+     "q": "A program accepts an age from 1 to 12 inclusive. What type of test data is <b>\"ten\"</b>?",
+     "c": [
+      "invalid",
+      "boundary",
+      "normal",
+      "erroneous"
+     ],
+     "a": 3,
+     "e": "\"ten\" is the wrong data type (not a number): erroneous data that should be rejected."
+    },
+    {
+     "q": "What is indentation?",
+     "c": [
+      "checks who the user is, for example with a username and password",
+      "explain what parts of the code do",
+      "make code easier to read, such as total_cost instead of t",
+      "shows which lines belong inside loops and if statements"
+     ],
+     "a": 3,
+     "e": "Indentation: shows which lines belong inside loops and if statements."
+    },
+    {
+     "q": "A program accepts a mark from 1 to 100 inclusive. What type of test data is <b>87</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "normal",
+      "boundary"
+     ],
+     "a": 2,
+     "e": "87 is inside the range, so it is normal data that should be accepted."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a lookup check – the day entered is one of Monday to Sunday",
+      "a length check – the number is between 1 and 100",
+      "a format check – the postcode matches a pattern such as AA9 9AA",
+      "a range check – the number is between 1 and 100"
+     ],
+     "a": 1,
+     "e": "A length check: the password has at least 8 characters."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "anticipating misuse – explain what parts of the code do",
+      "input validation – checks who the user is, for example with a username and password",
+      "subprograms – removes unwanted characters from input, such as SQL commands",
+      "input sanitisation – removes unwanted characters from input, such as SQL commands"
+     ],
+     "a": 3,
+     "e": "Input sanitisation: removes unwanted characters from input, such as SQL commands."
+    },
+    {
+     "q": "What is comments?",
+     "c": [
+      "split code into reusable, testable parts",
+      "explain what parts of the code do",
+      "make code easier to read, such as total_cost instead of t",
+      "checks that data entered is sensible before it is used"
+     ],
+     "a": 1,
+     "e": "Comments: explain what parts of the code do."
+    },
+    {
+     "q": "A program accepts a quantity from 5 to 50 inclusive. What type of test data is <b>50</b>?",
+     "c": [
+      "invalid",
+      "erroneous",
+      "normal",
+      "boundary"
+     ],
+     "a": 3,
+     "e": "50 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a mark from 0 to 255 inclusive. What type of test data is <b>0</b>?",
+     "c": [
+      "boundary",
+      "normal",
+      "erroneous",
+      "invalid"
+     ],
+     "a": 0,
+     "e": "0 is right on the edge of the allowed range: boundary data. It should be accepted."
+    },
+    {
+     "q": "A program accepts a number from 18 to 65 inclusive. What type of test data is <b>50</b>?",
+     "c": [
+      "boundary",
+      "normal",
+      "invalid",
+      "erroneous"
+     ],
+     "a": 1,
+     "e": "50 is inside the range, so it is normal data that should be accepted."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "uk",
+ "subject": "computing",
+ "grade": "year-11"
+}

@@ -188,7 +188,7 @@ def file_fit(R):
     mb = R.choice([4, 5, 8, 10, 20, 25, 40, 50])
     ans = gb * 1000 // mb
     return nq("A memory card holds %d GB. Each photo is %d MB. How many photos fit on the card? (Use 1 GB = 1,000 MB.)" % (gb, mb), ans,
-              [gb * 1024 // mb, gb // mb if gb // mb else gb * mb, ans * 2, gb * mb], "photos",
+              [gb * 1024 // mb, gb * mb, ans * 2, ans // 10], "photos",
               "%d GB = %s MB, and %s ÷ %d = %s photos." % (gb, num(gb * 1000), num(gb * 1000), mb, num(ans)))
 
 

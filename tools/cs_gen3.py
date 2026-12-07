@@ -219,7 +219,7 @@ def t_list(R, d):
 
 
 def t_func(R, d):
-    f = R.choice(["double", "calc", "change", "f", "addTax", "score"])
+    f = R.choice(["calc", "change", "f", "process", "score", "update"])
     a, c = R.randint(2, 4), R.randint(1, 9)
     x, y = R.randint(1, 6), R.randint(1, 6)
     body = [("return", O("+", O("*", V("n"), a), c))]

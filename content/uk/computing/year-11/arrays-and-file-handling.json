@@ -1,0 +1,1157 @@
+{
+ "slug": "arrays-and-file-handling",
+ "title": "Arrays and file handling",
+ "seo_title": "Year 11 GCSE Computer Science: Arrays and file handling Worksheets",
+ "short_title": "Arrays and files",
+ "domain": "Algorithms and programming",
+ "standard_code": "GCSE 2.2 Arrays and file handling",
+ "standard_url": "https://www.gov.uk/government/publications/gcse-computer-science",
+ "standard_text": "DfE GCSE computer science subject content: the use of arrays (one- and two-dimensional) when solving problems; basic file handling operations. (summary of the DfE GCSE computer science subject content; examples use OCR exam reference language and Python)",
+ "meta_desc": "Free Year 11 GCSE Computer Science worksheets on arrays and files: one- and two-dimensional arrays, looping through arrays, and opening, reading, writing and closing text files. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "array[row, column], counting from 0",
+ "key_sub": "A 2D array is like a table: the first index is the row and the second is the column.",
+ "body_html": "<h2>How to think about it</h2><p>An <b>array</b> stores many values of one data type under one name, counted from index 0. A <b>2D array</b> stores a table: scores[1,2] is row 1, column 2. <b>File handling</b>: open the file, use readLine() or writeLine(), check endOfFile(), and close() it.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>array nums = [4, 7, 1, 9]. nums[2]?</p><p class='sn-ex-s'>Index 0 is 4, index 1 is 7.</p><p class='sn-ex-s'>Index 2 is 1.</p><p class='sn-ex-a'>Answer: 1</p></div><h2>Common mistakes</h2><ul><li>Using index 1 for the first item.</li><li>Forgetting to close a file, so data may not be saved.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use an array instead of separate variables?",
+   "a": "One name can hold many values, and a loop can process them all."
+  },
+  {
+   "q": "Why must a file be closed?",
+   "a": "To make sure all data is written and to free the file for other programs."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Arrays",
+   "items": [
+    {
+     "q": "<span class='code'>array data = [6, 20, 15, 21, 4, 32]<br>m = data[0]<br>for i = 0 to data.length - 1<br>    v = data[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "32",
+      "98",
+      "4"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 32."
+    },
+    {
+     "q": "<span class='code'>array nums = [3, 16, 25, 39]<br>print(nums[1])</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "1",
+      "25",
+      "3"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so nums[1] is the 2nd item: 16."
+    },
+    {
+     "q": "<span class='code'>array scores = [34, 26, 24, 30]<br>t = 0<br>for i = 0 to scores.length - 1<br>    v = scores[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "80",
+      "34",
+      "114",
+      "84"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 34 + 26 + 24 + 30 = 114."
+    },
+    {
+     "q": "<span class='code'>array nums = [9, 35, 25, 4, 2, 7]<br>c = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; 9 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 9: 35, 25."
+    },
+    {
+     "q": "<span class='code'>array scores = [28, 29, 33, 7]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "2",
+      "33",
+      "7"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 33."
+    },
+    {
+     "q": "<span class='code'>array marks = [27, 33, 28, 15, 7, 4]<br>c = 0<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; 27 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 27: 33, 28."
+    },
+    {
+     "q": "<span class='code'>array data = [16, 32, 15, 28, 18]<br>t = 0<br>for i = 0 to data.length - 1<br>    v = data[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "91",
+      "93",
+      "32",
+      "109"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 16 + 32 + 15 + 28 + 18 = 109."
+    },
+    {
+     "q": "<span class='code'>array marks = [11, 25, 16, 4, 13, 23]<br>print(marks[3])</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "3",
+      "4",
+      "13"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so marks[3] is the 4th item: 4."
+    },
+    {
+     "q": "<span class='code'>array nums = [21, 7, 30, 31, 33]<br>m = nums[0]<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "7",
+      "122",
+      "33"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 33."
+    },
+    {
+     "q": "<span class='code'>array marks = [26, 37, 33, 25, 32]<br>print(marks[1])</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "26",
+      "1",
+      "33"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so marks[1] is the 2nd item: 37."
+    },
+    {
+     "q": "<span class='code'>array nums = [39, 31, 38, 18, 2, 20]<br>c = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; 38 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "5",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 38: 39."
+    },
+    {
+     "q": "<span class='code'>array marks = [19, 16, 30, 33, 6]<br>c = 0<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; 16 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 16: 19, 30, 33."
+    },
+    {
+     "q": "<span class='code'>array marks = [11, 13, 20, 26, 39, 8]<br>m = marks[0]<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "39",
+      "8",
+      "117"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>array marks = [29, 16, 11, 37]<br>c = 0<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; 29 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 29: 37."
+    },
+    {
+     "q": "<span class='code'>array scores = [20, 28, 15, 32]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "28",
+      "32",
+      "2"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 15."
+    },
+    {
+     "q": "<span class='code'>array marks = [6, 12, 35, 34, 31, 21]<br>c = 0<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; 34 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 34: 35."
+    },
+    {
+     "q": "<span class='code'>array scores = [25, 11, 39, 9, 28, 38]<br>m = scores[0]<br>for i = 0 to scores.length - 1<br>    v = scores[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "25",
+      "9",
+      "39"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>array marks = [12, 36, 39, 5, 13]<br>m = marks[0]<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "39",
+      "12",
+      "5"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 39."
+    },
+    {
+     "q": "<span class='code'>array nums = [30, 15, 9, 16, 2, 32]<br>print(nums[4])</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "16",
+      "32"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so nums[4] is the 5th item: 2."
+    },
+    {
+     "q": "<span class='code'>array scores = [2, 36, 38, 31, 10, 30]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "31",
+      "38",
+      "36"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 38."
+    }
+   ]
+  },
+  {
+   "title": "2D arrays",
+   "items": [
+    {
+     "q": "<span class='code'>array temps = [[25, 11, 1, 8],<br>               [6, 19, 2, 30]]<br>print(temps[1,3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "6",
+      "1",
+      "30",
+      "8"
+     ],
+     "a": 2,
+     "e": "Row 1 is [6, 19, 2, 30]; position 3 in that row is 30."
+    },
+    {
+     "q": "<span class='code'>array board = [[7, 22, 16],<br>               [6, 18, 23]]<br>print(board[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "18",
+      "6",
+      "7",
+      "22"
+     ],
+     "a": 1,
+     "e": "Row 1 is [6, 18, 23]; position 0 in that row is 6."
+    },
+    {
+     "q": "<span class='code'>array board = [[13, 10, 29, 9],<br>               [14, 11, 25, 4],<br>               [9, 20, 12, 28]]<br>print(board[1,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "12",
+      "20",
+      "25",
+      "4"
+     ],
+     "a": 2,
+     "e": "Row 1 is [14, 11, 25, 4]; position 2 in that row is 25."
+    },
+    {
+     "q": "<span class='code'>array grid = [[15, 14, 21],<br>              [16, 6, 13]]<br>print(grid[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "6",
+      "15",
+      "14",
+      "13"
+     ],
+     "a": 0,
+     "e": "Row 1 is [16, 6, 13]; position 1 in that row is 6."
+    },
+    {
+     "q": "<span class='code'>array board = [[28, 7, 2],<br>               [5, 3, 5]]<br>print(board[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "7",
+      "28",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Row 1 is [5, 3, 5]; position 1 in that row is 3."
+    },
+    {
+     "q": "<span class='code'>array scores = [[14, 13, 4],<br>                [4, 5, 7],<br>                [6, 21, 3],<br>                [30, 10, 25]]<br>print(scores[2,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "3",
+      "21",
+      "10",
+      "7"
+     ],
+     "a": 1,
+     "e": "Row 2 is [6, 21, 3]; position 1 in that row is 21."
+    },
+    {
+     "q": "<span class='code'>array grid = [[8, 8, 3],<br>              [29, 20, 15],<br>              [8, 9, 11],<br>              [22, 9, 7]]<br>print(grid[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "3",
+      "8",
+      "20"
+     ],
+     "a": 0,
+     "e": "Row 1 is [29, 20, 15]; position 0 in that row is 29."
+    },
+    {
+     "q": "<span class='code'>array grid = [[19, 20, 16],<br>              [28, 2, 27],<br>              [28, 14, 14],<br>              [1, 6, 10]]<br>print(grid[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "28",
+      "19",
+      "20",
+      "10"
+     ],
+     "a": 1,
+     "e": "Row 0 is [19, 20, 16]; position 0 in that row is 19."
+    },
+    {
+     "q": "<span class='code'>array board = [[7, 9, 1, 30],<br>               [24, 18, 6, 28],<br>               [11, 3, 27, 12],<br>               [14, 4, 17, 6]]<br>print(board[0,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "18",
+      "1",
+      "24",
+      "9"
+     ],
+     "a": 3,
+     "e": "Row 0 is [7, 9, 1, 30]; position 1 in that row is 9."
+    },
+    {
+     "q": "<span class='code'>array board = [[3, 27, 2],<br>               [14, 27, 20]]<br>print(board[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "3",
+      "27",
+      "20",
+      "14"
+     ],
+     "a": 0,
+     "e": "Row 0 is [3, 27, 2]; position 0 in that row is 3."
+    },
+    {
+     "q": "<span class='code'>array board = [[19, 29, 12],<br>               [25, 17, 14],<br>               [12, 10, 21]]<br>print(board[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "17",
+      "12",
+      "29",
+      "25"
+     ],
+     "a": 3,
+     "e": "Row 1 is [25, 17, 14]; position 0 in that row is 25."
+    },
+    {
+     "q": "<span class='code'>array board = [[12, 24, 12],<br>               [23, 22, 1],<br>               [20, 30, 22],<br>               [9, 2, 22]]<br>print(board[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "24",
+      "23",
+      "22",
+      "12"
+     ],
+     "a": 3,
+     "e": "Row 0 is [12, 24, 12]; position 0 in that row is 12."
+    },
+    {
+     "q": "<span class='code'>array temps = [[23, 19, 13, 2],<br>               [25, 28, 15, 10]]<br>print(temps[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "28",
+      "15",
+      "23",
+      "19"
+     ],
+     "a": 0,
+     "e": "Row 1 is [25, 28, 15, 10]; position 1 in that row is 28."
+    },
+    {
+     "q": "<span class='code'>array board = [[18, 18, 24, 9],<br>               [2, 7, 18, 12]]<br>print(board[0,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "7",
+      "24",
+      "2",
+      "18"
+     ],
+     "a": 3,
+     "e": "Row 0 is [18, 18, 24, 9]; position 1 in that row is 18."
+    },
+    {
+     "q": "<span class='code'>array scores = [[3, 8, 29, 14],<br>                [29, 4, 1, 19],<br>                [18, 12, 5, 2]]<br>print(scores[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "4",
+      "1",
+      "12",
+      "3"
+     ],
+     "a": 0,
+     "e": "Row 1 is [29, 4, 1, 19]; position 1 in that row is 4."
+    },
+    {
+     "q": "<span class='code'>array grid = [[30, 2, 21],<br>              [30, 26, 21],<br>              [27, 7, 6]]<br>print(grid[1,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "6",
+      "7",
+      "21",
+      "30"
+     ],
+     "a": 2,
+     "e": "Row 1 is [30, 26, 21]; position 2 in that row is 21."
+    },
+    {
+     "q": "<span class='code'>array board = [[7, 3, 23, 27],<br>               [3, 20, 20, 5],<br>               [12, 16, 24, 5]]<br>print(board[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "12",
+      "3",
+      "20",
+      "27"
+     ],
+     "a": 1,
+     "e": "Row 1 is [3, 20, 20, 5]; position 0 in that row is 3."
+    },
+    {
+     "q": "<span class='code'>array temps = [[23, 10, 20, 19],<br>               [28, 9, 25, 27],<br>               [7, 19, 13, 26]]<br>print(temps[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "10",
+      "28",
+      "23",
+      "26"
+     ],
+     "a": 2,
+     "e": "Row 0 is [23, 10, 20, 19]; position 0 in that row is 23."
+    },
+    {
+     "q": "<span class='code'>array grid = [[19, 27, 15],<br>              [8, 28, 2],<br>              [15, 12, 26],<br>              [5, 9, 25]]<br>print(grid[3,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "5",
+      "26",
+      "19"
+     ],
+     "a": 1,
+     "e": "Row 3 is [5, 9, 25]; position 0 in that row is 5."
+    },
+    {
+     "q": "<span class='code'>array board = [[23, 18, 20],<br>               [14, 27, 19],<br>               [9, 14, 17]]<br>print(board[0,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "19",
+      "9",
+      "20",
+      "23"
+     ],
+     "a": 2,
+     "e": "Row 0 is [23, 18, 20]; position 2 in that row is 20."
+    }
+   ]
+  },
+  {
+   "title": "File handling",
+   "items": [
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Sam, Ben, Grace, Ava<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "0",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Jack, Noah, Chloe, Olivia, Isla<br><span class='code'>myFile = open(\"team.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Noah",
+      "Jack",
+      "Isla",
+      "Olivia"
+     ],
+     "a": 2,
+     "e": "Each pass overwrites last, so after the final line it holds Isla."
+    },
+    {
+     "q": "The file <b>names.txt</b> contains these lines:<br>Ruby, Chloe, Sam, Isla, Noah<br><span class='code'>myFile = open(\"names.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Ruby",
+      "Noah",
+      "Isla",
+      "Chloe"
+     ],
+     "a": 1,
+     "e": "Each pass overwrites last, so after the final line it holds Noah."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Ben, Jack, Ella, Dev, Grace, Finn<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "5",
+      "0",
+      "6"
+     ],
+     "a": 3,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "What does open() do?",
+     "c": [
+      "writes a line of text to a file",
+      "reads the next line of a text file",
+      "connects the program to a file so it can be read or written",
+      "closes the file when the program has finished with it"
+     ],
+     "a": 2,
+     "e": "Open(): connects the program to a file so it can be read or written."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "close() – connects the program to a file so it can be read or written",
+      "readLine() – reads the next line of a text file",
+      "open() – closes the file when the program has finished with it",
+      "writeLine() – is true when there are no more lines to read"
+     ],
+     "a": 1,
+     "e": "ReadLine(): reads the next line of a text file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Grace, Ben, Ava, Harry<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "Which command writes a line of text to a file?",
+     "c": [
+      "open()",
+      "endOfFile()",
+      "writeLine()",
+      "close()"
+     ],
+     "a": 2,
+     "e": "WriteLine(): writes a line of text to a file."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Ben, Finn, Grace, Zara, Jack, Maya<br><span class='code'>myFile = open(\"register.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "0"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Jack, Ben, Zara, Grace, Chloe, Ruby<br><span class='code'>myFile = open(\"club.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Jack",
+      "Chloe",
+      "Ben",
+      "Ruby"
+     ],
+     "a": 3,
+     "e": "Each pass overwrites last, so after the final line it holds Ruby."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Jack, Isla, Sam, Dev<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "0"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "Which command connects the program to a file so it can be read or written?",
+     "c": [
+      "endOfFile()",
+      "newFile()",
+      "open()",
+      "close()"
+     ],
+     "a": 2,
+     "e": "Open(): connects the program to a file so it can be read or written."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Ruby, Noah, Isla, Grace, Maya, Ella<br><span class='code'>myFile = open(\"register.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Ruby",
+      "Noah",
+      "Maya",
+      "Ella"
+     ],
+     "a": 3,
+     "e": "Each pass overwrites last, so after the final line it holds Ella."
+    },
+    {
+     "q": "What does writeLine() do?",
+     "c": [
+      "reads the next line of a text file",
+      "closes the file when the program has finished with it",
+      "is true when there are no more lines to read",
+      "writes a line of text to a file"
+     ],
+     "a": 3,
+     "e": "WriteLine(): writes a line of text to a file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Harry, Grace, Chloe, Isla<br><span class='code'>myFile = open(\"club.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Isla",
+      "Harry",
+      "Chloe",
+      "Grace"
+     ],
+     "a": 0,
+     "e": "Each pass overwrites last, so after the final line it holds Isla."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Isla, Ava, Ben, Ella, Olivia, Noah<br><span class='code'>myFile = open(\"register.txt\")<br>last = \"\"<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    last = line<br>endwhile<br>myFile.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Noah",
+      "Olivia",
+      "Isla",
+      "Ava"
+     ],
+     "a": 0,
+     "e": "Each pass overwrites last, so after the final line it holds Noah."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Dev, Finn, Jack, Ben, Ava, Ella<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "0",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "newFile() – creates a new, empty file",
+      "writeLine() – creates a new, empty file",
+      "readLine() – reads the next line of a text file",
+      "close() – closes the file when the program has finished with it"
+     ],
+     "a": 1,
+     "e": "WriteLine(): writes a line of text to a file."
+    },
+    {
+     "q": "What does readLine() do?",
+     "c": [
+      "creates a new, empty file",
+      "reads the next line of a text file",
+      "is true when there are no more lines to read",
+      "closes the file when the program has finished with it"
+     ],
+     "a": 1,
+     "e": "ReadLine(): reads the next line of a text file."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Ella, Chloe, Ben, Dev, Isla<br><span class='code'>myFile = open(\"team.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 5 lines until the end of the file."
+    }
+   ]
+  },
+  {
+   "title": "Looping through arrays",
+   "items": [
+    {
+     "q": "<span class='code'>array scores = [22, 26, 15, 29, 31, 25]<br>m = scores[0]<br>for i = 0 to scores.length - 1<br>    v = scores[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "22",
+      "25",
+      "15"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 31."
+    },
+    {
+     "q": "<span class='code'>array nums = [2, 6, 29, 32, 11]<br>t = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "78",
+      "69",
+      "80",
+      "32"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 2 + 6 + 29 + 32 + 11 = 80."
+    },
+    {
+     "q": "<span class='code'>array nums = [24, 29, 28, 10]<br>m = nums[0]<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "24",
+      "91",
+      "10"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 29."
+    },
+    {
+     "q": "<span class='code'>array marks = [30, 28, 14, 31, 37, 3]<br>m = marks[0]<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "143",
+      "37",
+      "30"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 37."
+    },
+    {
+     "q": "<span class='code'>array scores = [[22, 5, 6, 25],<br>                [3, 3, 13, 9]]<br>print(scores[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "22",
+      "5",
+      "3",
+      "9"
+     ],
+     "a": 0,
+     "e": "Row 0 is [22, 5, 6, 25]; position 0 in that row is 22."
+    },
+    {
+     "q": "<span class='code'>array scores = [[4, 28, 18],<br>                [17, 4, 6],<br>                [16, 18, 30]]<br>print(scores[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "16",
+      "17",
+      "4",
+      "28"
+     ],
+     "a": 1,
+     "e": "Row 1 is [17, 4, 6]; position 0 in that row is 17."
+    },
+    {
+     "q": "<span class='code'>array marks = [18, 30, 21, 34]<br>t = 0<br>for i = 0 to marks.length - 1<br>    v = marks[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "34",
+      "103",
+      "85",
+      "69"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 18 + 30 + 21 + 34 = 103."
+    },
+    {
+     "q": "<span class='code'>array grid = [[3, 2, 27],<br>              [20, 2, 2],<br>              [9, 22, 6],<br>              [19, 8, 12]]<br>print(grid[0,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "20",
+      "27",
+      "2",
+      "19"
+     ],
+     "a": 2,
+     "e": "Row 0 is [3, 2, 27]; position 1 in that row is 2."
+    },
+    {
+     "q": "<span class='code'>array grid = [[6, 27, 13, 3],<br>              [2, 14, 12, 29]]<br>print(grid[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "27",
+      "2",
+      "29",
+      "6"
+     ],
+     "a": 3,
+     "e": "Row 0 is [6, 27, 13, 3]; position 0 in that row is 6."
+    },
+    {
+     "q": "<span class='code'>array temps = [[23, 28, 2],<br>               [22, 28, 10],<br>               [23, 1, 22]]<br>print(temps[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "10",
+      "28",
+      "23",
+      "1"
+     ],
+     "a": 1,
+     "e": "Row 1 is [22, 28, 10]; position 1 in that row is 28."
+    },
+    {
+     "q": "<span class='code'>array board = [[14, 27, 2],<br>               [12, 16, 29]]<br>print(board[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "12",
+      "14",
+      "27"
+     ],
+     "a": 2,
+     "e": "Row 0 is [14, 27, 2]; position 0 in that row is 14."
+    },
+    {
+     "q": "<span class='code'>array temps = [[27, 23, 24, 21],<br>               [20, 13, 23, 30],<br>               [11, 13, 20, 12]]<br>print(temps[0,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "27",
+      "12",
+      "20",
+      "23"
+     ],
+     "a": 0,
+     "e": "Row 0 is [27, 23, 24, 21]; position 0 in that row is 27."
+    },
+    {
+     "q": "<span class='code'>array scores = [24, 30, 29, 17, 21, 20]<br>c = 0<br>for i = 0 to scores.length - 1<br>    v = scores[i]<br>    if v &gt; 29 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "6",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 29: 30."
+    },
+    {
+     "q": "<span class='code'>array scores = [[6, 13, 5],<br>                [2, 21, 1],<br>                [22, 12, 14],<br>                [29, 19, 11]]<br>print(scores[3,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "12",
+      "5",
+      "11"
+     ],
+     "a": 3,
+     "e": "Row 3 is [29, 19, 11]; position 2 in that row is 11."
+    },
+    {
+     "q": "<span class='code'>array board = [[18, 29, 2, 12],<br>               [20, 8, 25, 10]]<br>print(board[1,1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "8",
+      "25",
+      "18"
+     ],
+     "a": 1,
+     "e": "Row 1 is [20, 8, 25, 10]; position 1 in that row is 8."
+    },
+    {
+     "q": "<span class='code'>array scores = [8, 29, 16, 17, 19]<br>m = scores[0]<br>for i = 0 to scores.length - 1<br>    v = scores[i]<br>    if v &gt; m then<br>        m = v<br>    endif<br>next i<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "19",
+      "8",
+      "89"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 29."
+    },
+    {
+     "q": "<span class='code'>array nums = [2, 5, 33, 26, 7]<br>c = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; 26 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 26: 33."
+    },
+    {
+     "q": "<span class='code'>array nums = [2, 6, 34, 8]<br>c = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    if v &gt; 8 then<br>        c = c + 1<br>    endif<br>next i<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 8: 34."
+    },
+    {
+     "q": "<span class='code'>array scores = [[20, 6, 19, 21],<br>                [11, 8, 25, 16],<br>                [28, 12, 15, 3],<br>                [30, 27, 30, 28]]<br>print(scores[3,3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "30",
+      "21",
+      "28",
+      "15"
+     ],
+     "a": 2,
+     "e": "Row 3 is [30, 27, 30, 28]; position 3 in that row is 28."
+    },
+    {
+     "q": "<span class='code'>array grid = [[24, 15, 11, 28],<br>              [14, 21, 3, 18],<br>              [1, 3, 20, 6]]<br>print(grid[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "15",
+      "21",
+      "1",
+      "14"
+     ],
+     "a": 3,
+     "e": "Row 1 is [14, 21, 3, 18]; position 0 in that row is 14."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>array board = [[25, 11, 7, 28],<br>               [18, 30, 15, 21]]<br>print(board[0,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "30",
+      "15",
+      "7",
+      "28"
+     ],
+     "a": 2,
+     "e": "Row 0 is [25, 11, 7, 28]; position 2 in that row is 7."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Isla, Jack, Ruby, Leo, Grace<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "4",
+      "0",
+      "6"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 5 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>array grid = [[30, 10, 25, 20],<br>              [5, 30, 15, 10]]<br>print(grid[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "10",
+      "5",
+      "20",
+      "30"
+     ],
+     "a": 1,
+     "e": "Row 1 is [5, 30, 15, 10]; position 0 in that row is 5."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Sam, Chloe, Grace, Ruby, Isla<br><span class='code'>myFile = open(\"team.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    if line.length &gt; 4 then<br>        count = count + 1<br>    endif<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Names with more than 4 letters: Chloe, Grace, so the count is 2."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Ava, Isla, Finn, Dev<br><span class='code'>myFile = open(\"register.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    if line.length &gt; 4 then<br>        count = count + 1<br>    endif<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 0,
+     "e": "Names with more than 4 letters: none, so the count is 0."
+    },
+    {
+     "q": "<span class='code'>array temps = [[28, 11, 4],<br>               [6, 17, 5],<br>               [13, 8, 13],<br>               [15, 26, 17]]<br>print(temps[2,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "15",
+      "13",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "Row 2 is [13, 8, 13]; position 0 in that row is 13."
+    },
+    {
+     "q": "<span class='code'>array temps = [[11, 30, 8, 6],<br>               [29, 4, 27, 3],<br>               [6, 30, 12, 19],<br>               [8, 16, 2, 15]]<br>print(temps[3,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "6",
+      "8",
+      "16",
+      "11"
+     ],
+     "a": 1,
+     "e": "Row 3 is [8, 16, 2, 15]; position 0 in that row is 8."
+    },
+    {
+     "q": "<span class='code'>array nums = [9, 18, 15, 36, 23]<br>t = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "92",
+      "101",
+      "78",
+      "36"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 9 + 18 + 15 + 36 + 23 = 101."
+    },
+    {
+     "q": "<span class='code'>array marks = [8, 16, 36, 2, 32, 13]<br>print(marks[1])</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "1",
+      "8",
+      "36"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so marks[1] is the 2nd item: 16."
+    },
+    {
+     "q": "<span class='code'>array scores = [20, 29, 38, 15]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "1",
+      "38",
+      "20"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 29."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Chloe, Ella, Jack, Zara, Grace, Isla<br><span class='code'>myFile = open(\"register.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "0",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>array nums = [37, 13, 16, 21]<br>t = 0<br>for i = 0 to nums.length - 1<br>    v = nums[i]<br>    t = t + v<br>next i<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "50",
+      "66",
+      "37",
+      "87"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 37 + 13 + 16 + 21 = 87."
+    },
+    {
+     "q": "The file <b>names.txt</b> contains these lines:<br>Finn, Grace, Ella, Chloe<br><span class='code'>myFile = open(\"names.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>array temps = [[27, 7, 24, 11],<br>               [29, 27, 10, 27]]<br>print(temps[0,2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "10",
+      "27",
+      "24",
+      "11"
+     ],
+     "a": 2,
+     "e": "Row 0 is [27, 7, 24, 11]; position 2 in that row is 24."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Grace, Harry, Ben, Ava, Chloe, Isla<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "6",
+      "0",
+      "5"
+     ],
+     "a": 1,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>array scores = [[1, 7, 10, 25],<br>                [24, 11, 19, 21],<br>                [22, 2, 27, 21]]<br>print(scores[1,0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "24",
+      "11",
+      "7",
+      "22"
+     ],
+     "a": 0,
+     "e": "Row 1 is [24, 11, 19, 21]; position 0 in that row is 24."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Ava, Jack, Dev, Maya<br><span class='code'>myFile = open(\"club.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    if line.length &gt; 4 then<br>        count = count + 1<br>    endif<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 2,
+     "e": "Names with more than 4 letters: none, so the count is 0."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Ben, Ruby, Ella, Ava, Olivia<br><span class='code'>myFile = open(\"team.txt\")<br>count = 0<br>while NOT myFile.endOfFile()<br>    line = myFile.readLine()<br>    count = count + 1<br>endwhile<br>myFile.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 5 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>array data = [17, 27, 39, 15]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "2",
+      "27",
+      "39"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 39."
+    },
+    {
+     "q": "<span class='code'>array scores = [38, 31, 16, 29, 10]<br>print(scores[1])</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "38",
+      "16",
+      "31"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so scores[1] is the 2nd item: 31."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "uk",
+ "subject": "computing",
+ "grade": "year-11"
+}
