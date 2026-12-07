@@ -1512,6 +1512,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
+    if ($subject === 'informatica' && $country === 'nl') return topic_defs_informatica_nl();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
     if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
@@ -1970,6 +1971,21 @@ function topic_defs_educacion_digital_ar() {
     $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, Ley 25.326 y leyes del entorno digital.';
     $t['ciudadania-digital']['blurb'] = 'Netiqueta y sustentabilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
     return $t;
+}
+
+function topic_defs_informatica_nl() {
+    return array(
+        'programmeren-en-algoritmen' => array('name' => 'Programmeren en algoritmen', 'in' => '/^(computational-thinking|algoritmen-en-programmeren|datatypen-en-variabelen|grafen|lijsten-en-dictionaries|functies|debuggen|zoeken-en-sorteren|stacks-en-queues|bomen-en-grafen|recursie|modelleren-en-simuleren|robotica-en-sensoren|complexiteit-van-algoritmen|automaten-en-logica)$/', 'out' => '/^$/',
+            'blurb' => 'Computational thinking, programmeren in Python met variabelen, keuzes, herhalingen, lijsten en functies, debuggen, zoeken en sorteren, stacks, queues, bomen en grafen, recursie, simulaties, robotica, complexiteit en automaten.'),
+        'data-en-representatie' => array('name' => 'Data en representatie', 'in' => '/^(digitale-representatie|compressie-en-media|binaire-getallen-en-twos-complement|kunstmatige-intelligentie)$/', 'out' => '/^$/',
+            'blurb' => 'Bits en bytes, binaire en hexadecimale getallen, tekst en beeld in bits, compressie, two’s complement en kunstmatige intelligentie die van data leert.'),
+        'digitale-systemen-en-netwerken' => array('name' => 'Digitale systemen en netwerken', 'in' => '/^(bestanden-en-apps|hardware-en-software|netwerken-en-internet|logica-en-logische-poorten|protocollen-en-ip-adressen|parallel-en-gedistribueerd-rekenen|hoe-werkt-internet)$/', 'out' => '/^$/',
+            'blurb' => 'Bestanden en apps, hardware en software, logische poorten, netwerken, datapakketten, protocollen en IP-adressen, parallel rekenen en hoe internet werkt.'),
+        'spreadsheets-en-databases' => array('name' => 'Spreadsheets en databases', 'in' => '/^(werken-met-data-in-een-spreadsheet|data-en-statistiek|databases-en-sql)$/', 'out' => '/^$/',
+            'blurb' => 'Formules en functies in een spreadsheet, gemiddelde, mediaan en modus, tabellen en sleutels en query’s in SQL.'),
+        'veiligheid-en-samenleving' => array('name' => 'Veiligheid en samenleving', 'in' => '/^(jij-en-de-digitale-wereld|privacy-en-accountbeveiliging|nepnieuws-en-mediawijsheid|cyberveiligheid-en-malware|cryptografie|recht-en-ethiek|projecten-en-beroepen)$/', 'out' => '/^$/',
+            'blurb' => 'Netiquette en je digitale voetafdruk, privacy en de AVG, veilige wachtwoorden, nepnieuws en deepfakes, malware, cryptografie, de Auteurswet en computervredebreuk en beroepen in de informatica.'),
+    );
 }
 
 function topic_defs_informatica_it() {

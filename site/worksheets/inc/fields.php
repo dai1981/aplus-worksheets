@@ -126,6 +126,8 @@ const MQ_TOPIC_FIELD = array(
     'basi-di-dati-e-fogli-di-calcolo' => 'cs-databases', 'calcolo-e-computazione' => 'cs-algorithms cs-systems', 'sicurezza' => 'cs-society',
     'algoritmos-e-programacao' => 'cs-algorithms', 'dados-e-representacao' => 'cs-data cs-databases', 'redes-e-internet' => 'cs-networks cs-systems',
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
+    'programmeren-en-algoritmen' => 'cs-algorithms', 'data-en-representatie' => 'cs-data', 'digitale-systemen-en-netwerken' => 'cs-systems cs-networks',
+    'spreadsheets-en-databases' => 'cs-databases', 'veiligheid-en-samenleving' => 'cs-society',
     'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',
     'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
     'algoritma-dan-pemrograman' => 'cs-algorithms', 'sistem-komputer-dan-data-digital' => 'cs-systems cs-data', 'jaringan-komputer-dan-internet' => 'cs-networks',

@@ -12,6 +12,8 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("nl", "informatica"): {"name": "Informatica", "sort": 4,
+                            "intro": "Werkbladen informatica met antwoorden voor klas 1 tot en met 3 (conceptkerndoelen digitale geletterdheid) en klas 4 havo/vwo (examenprogramma informatica): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om te printen. Computational thinking en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en kunstmatige intelligentie."},
     ("ch", "informatik"): {"name": "Informatik", "sort": 4,
                            "intro": "Informatik-Arbeitsblätter mit Lösungen für Medien und Informatik in der 5. bis 9. Klasse (Lehrplan 21) und für das Gymnasium: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Datenstrukturen, Algorithmen und Programmieren mit Python, Informatiksysteme, Netzwerke, Datenbanken, Verschlüsselung, Datenschutz und das Leben in der Mediengesellschaft."},
     ("de", "informatik"): {"name": "Informatik", "sort": 4,
@@ -108,6 +110,12 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+}
+NLI = {
+    "klas-1": ("Klas 1", 9, "Informatica klas 1: computational thinking, bestanden en apps, hardware en software, netwerken, data in een spreadsheet, algoritmen en programmeren in Python, datatypen, bits en bytes en jij in de digitale wereld."),
+    "klas-2": ("Klas 2", 10, "Informatica klas 2: grafen, compressie en media, logische poorten, protocollen en IP-adressen, data en statistiek, lijsten en dictionaries, functies, debuggen en privacy."),
+    "klas-3": ("Klas 3", 11, "Informatica klas 3: zoeken en sorteren, stacks en queues, bomen en grafen, recursie, simulaties, robotica en sensoren, parallel rekenen, hoe internet werkt en nepnieuws."),
+    "klas-4": ("Klas 4 (havo/vwo)", 12, "Informatica klas 4 havo/vwo (examenprogramma informatica): databases en SQL, cyberveiligheid, cryptografie, complexiteit, two’s complement, automaten, kunstmatige intelligentie, recht en ethiek en projecten."),
 }
 CHI = {
     "klasse-5": ("5. Klasse", 5, "Medien und Informatik 5. Klasse: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet."),
@@ -223,6 +231,10 @@ def main():
         if os.path.isdir(os.path.join(base, "in", "computer-science", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("in", "computer-science", slug)]
             c["grades"].append({"country": "in", "subject": "computer-science", "slug": slug, "name": "Class %d" % n, "intro": intro, "sort": n})
+    for slug, (name, sort, intro) in NLI.items():
+        if os.path.isdir(os.path.join(base, "nl", "informatica", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("nl", "informatica", slug)]
+            c["grades"].append({"country": "nl", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in CHI.items():
         if os.path.isdir(os.path.join(base, "ch", "informatik", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ch", "informatik", slug)]

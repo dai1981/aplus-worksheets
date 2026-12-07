@@ -1,0 +1,1157 @@
+{
+ "slug": "recursie",
+ "title": "Recursie",
+ "seo_title": "Recursie – informatica klas 3: werkbladen met antwoorden",
+ "short_title": "Recursie",
+ "domain": "Programmeren",
+ "standard_code": "Conceptkerndoelen digitale geletterdheid · kerndoel 7 Programmeren",
+ "standard_url": "https://www.slo.nl/publish/pages/22576/functionele_kerndoelen_digitale_geletterdheid_concept_incl_toelichtingsdocument.pdf",
+ "standard_text": "Leerlingen begrijpen en traceren recursieve functies, bepalen het basisgeval en vergelijken recursie met herhaling. (samenvatting van de conceptkerndoelen digitale geletterdheid voor de onderbouw vo, SLO 2025, domein B Ontwerpen en maken, kerndoel 7 Programmeren)",
+ "meta_desc": "Oefenen met recursie voor informatica in klas 3: recursieve functies, basisgeval en recursief geval, faculteit, machten, de rij van Fibonacci en de callstack. 100 oefenvragen online met uitleg en een werkblad om te printen, met antwoorden.",
+ "key_big": "Een kleiner probleem van dezelfde soort",
+ "key_sub": "Een recursieve functie roept zichzelf aan met een kleinere invoer, tot het basisgeval.",
+ "body_html": "<h2>Zo pak je het aan</h2><p>Een <b>recursieve</b> functie roept zichzelf aan. Het <b>basisgeval</b> geeft direct een antwoord, zodat de functie stopt.</p><p>Voorbeeld: f(n) = n × f(n − 1) met f(0) = 1 berekent de <b>faculteit</b> n!.</p><p>Elke aanroep komt op de <b>callstack</b>. Zonder basisgeval groeit die stack tot een fout (stack overflow).</p><div class='sn-ex'><span class='sn-ex-t'>Voorbeeld</span><p class='sn-ex-q'>def f(n): if n == 0: return 1, anders return n * f(n - 1). Wat is f(4)?</p><p class='sn-ex-s'>f(4) = 4 × f(3).</p><p class='sn-ex-s'>= 4 × 3 × 2 × 1 × f(0).</p><p class='sn-ex-a'>Antwoord: 24</p></div><h2>Veelgemaakte fouten</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fout</th><th>Goed</th></tr></thead><tbody><tr><td>Het basisgeval vergeten.</td><td>Dan stopt de functie nooit.</td></tr><tr><td>Bij f(n − 1) de n niet kleiner maken.</td><td>De invoer moet bij elke aanroep kleiner worden.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Waarom zou je recursie gebruiken?",
+   "a": "Sommige problemen, zoals bomen doorlopen, zijn recursief veel korter op te schrijven."
+  },
+  {
+   "q": "Is recursie altijd beter dan een lus?",
+   "a": "Nee, recursie kan meer geheugen gebruiken; vaak werkt een lus net zo goed."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrippen",
+   "items": [
+    {
+     "q": "Wat betekent ‘iteratie’?",
+     "c": [
+      "een probleem oplossen met een herhaling in plaats van recursie",
+      "het product 1 × 2 × … × n, geschreven als n!",
+      "het geval waarin de functie zonder nieuwe aanroep een antwoord geeft",
+      "een functie die zichzelf aanroept"
+     ],
+     "a": 0,
+     "e": "‘iteratie’: een probleem oplossen met een herhaling in plaats van recursie."
+    },
+    {
+     "q": "Wat betekent ‘basisgeval’?",
+     "c": [
+      "het uitvoeren van een functie met bepaalde waarden",
+      "de rij waarin elk getal de som is van de twee getallen ervoor",
+      "een functie die zichzelf aanroept",
+      "het geval waarin de functie zonder nieuwe aanroep een antwoord geeft"
+     ],
+     "a": 3,
+     "e": "‘basisgeval’: het geval waarin de functie zonder nieuwe aanroep een antwoord geeft."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het geval waarin de functie zonder nieuwe aanroep een antwoord geeft?",
+     "c": [
+      "recursief geval",
+      "basisgeval",
+      "callstack",
+      "aanroep"
+     ],
+     "a": 1,
+     "e": "‘basisgeval’: het geval waarin de functie zonder nieuwe aanroep een antwoord geeft."
+    },
+    {
+     "q": "Wat betekent ‘recursie’?",
+     "c": [
+      "een functie die zichzelf aanroept",
+      "de rij waarin elk getal de som is van de twee getallen ervoor",
+      "het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "een probleem oplossen met een herhaling in plaats van recursie"
+     ],
+     "a": 0,
+     "e": "‘recursie’: een functie die zichzelf aanroept."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "verdeel en heers – een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen",
+      "callstack – de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "recursief geval – de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "aanroep – het uitvoeren van een functie met bepaalde waarden"
+     ],
+     "a": 2,
+     "e": "Bij ‘recursief geval’ hoort ‘het geval waarin de functie zichzelf aanroept met een kleiner probleem’."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "aanroep – een functie die zichzelf aanroept",
+      "recursief geval – het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "basisgeval – het product 1 × 2 × … × n, geschreven als n!",
+      "iteratie – de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan"
+     ],
+     "a": 1,
+     "e": "‘recursief geval’: het geval waarin de functie zichzelf aanroept met een kleiner probleem."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het product 1 × 2 × … × n, geschreven als n!?",
+     "c": [
+      "faculteit",
+      "basisgeval",
+      "iteratie",
+      "rij van Fibonacci"
+     ],
+     "a": 0,
+     "e": "‘faculteit’: het product 1 × 2 × … × n, geschreven als n!."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "aanroep – het uitvoeren van een functie met bepaalde waarden",
+      "faculteit – het product 1 × 2 × … × n, geschreven als n!",
+      "iteratie – een probleem oplossen met een herhaling in plaats van recursie",
+      "rij van Fibonacci – de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn"
+     ],
+     "a": 3,
+     "e": "Bij ‘rij van Fibonacci’ hoort ‘de rij waarin elk getal de som is van de twee getallen ervoor’."
+    },
+    {
+     "q": "Wat betekent ‘callstack’?",
+     "c": [
+      "de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen",
+      "het uitvoeren van een functie met bepaalde waarden",
+      "de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn"
+     ],
+     "a": 3,
+     "e": "‘callstack’: de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "iteratie – een probleem oplossen met een herhaling in plaats van recursie",
+      "verdeel en heers – een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen",
+      "basisgeval – een functie die zichzelf aanroept",
+      "recursief geval – het geval waarin de functie zichzelf aanroept met een kleiner probleem"
+     ],
+     "a": 2,
+     "e": "Bij ‘basisgeval’ hoort ‘het geval waarin de functie zonder nieuwe aanroep een antwoord geeft’."
+    },
+    {
+     "q": "Wat betekent ‘verdeel en heers’?",
+     "c": [
+      "een probleem oplossen met een herhaling in plaats van recursie",
+      "een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen",
+      "de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "het geval waarin de functie zichzelf aanroept met een kleiner probleem"
+     ],
+     "a": 1,
+     "e": "‘verdeel en heers’: een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het geval waarin de functie zichzelf aanroept met een kleiner probleem?",
+     "c": [
+      "faculteit",
+      "basisgeval",
+      "recursief geval",
+      "stack overflow"
+     ],
+     "a": 2,
+     "e": "‘recursief geval’: het geval waarin de functie zichzelf aanroept met een kleiner probleem."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "faculteit – het product 1 × 2 × … × n, geschreven als n!",
+      "recursie – de rij waarin elk getal de som is van de twee getallen ervoor",
+      "callstack – de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "aanroep – het uitvoeren van een functie met bepaalde waarden"
+     ],
+     "a": 1,
+     "e": "Bij ‘recursie’ hoort ‘een functie die zichzelf aanroept’."
+    },
+    {
+     "q": "Wat betekent ‘aanroep’?",
+     "c": [
+      "het uitvoeren van een functie met bepaalde waarden",
+      "een probleem oplossen met een herhaling in plaats van recursie",
+      "de rij waarin elk getal de som is van de twee getallen ervoor",
+      "de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn"
+     ],
+     "a": 0,
+     "e": "‘aanroep’: het uitvoeren van een functie met bepaalde waarden."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de rij waarin elk getal de som is van de twee getallen ervoor?",
+     "c": [
+      "recursie",
+      "basisgeval",
+      "stack overflow",
+      "rij van Fibonacci"
+     ],
+     "a": 3,
+     "e": "‘rij van Fibonacci’: de rij waarin elk getal de som is van de twee getallen ervoor."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen?",
+     "c": [
+      "verdeel en heers",
+      "iteratie",
+      "stack overflow",
+      "recursief geval"
+     ],
+     "a": 0,
+     "e": "‘verdeel en heers’: een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "recursief geval – het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "recursie – een functie die zichzelf aanroept",
+      "stack overflow – de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "verdeel en heers – het geval waarin de functie zonder nieuwe aanroep een antwoord geeft"
+     ],
+     "a": 3,
+     "e": "Bij ‘verdeel en heers’ hoort ‘een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen’."
+    },
+    {
+     "q": "Wat betekent ‘recursief geval’?",
+     "c": [
+      "de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "het uitvoeren van een functie met bepaalde waarden",
+      "het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "het geval waarin de functie zonder nieuwe aanroep een antwoord geeft"
+     ],
+     "a": 2,
+     "e": "‘recursief geval’: het geval waarin de functie zichzelf aanroept met een kleiner probleem."
+    },
+    {
+     "q": "Wat betekent ‘faculteit’?",
+     "c": [
+      "het uitvoeren van een functie met bepaalde waarden",
+      "het product 1 × 2 × … × n, geschreven als n!",
+      "de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "het geval waarin de functie zonder nieuwe aanroep een antwoord geeft"
+     ],
+     "a": 1,
+     "e": "‘faculteit’: het product 1 × 2 × … × n, geschreven als n!."
+    },
+    {
+     "q": "Wat betekent ‘stack overflow’?",
+     "c": [
+      "het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "het geval waarin de functie zonder nieuwe aanroep een antwoord geeft",
+      "de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "het uitvoeren van een functie met bepaalde waarden"
+     ],
+     "a": 2,
+     "e": "‘stack overflow’: de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan."
+    }
+   ]
+  },
+  {
+   "title": "Trace de recursieve functie",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7508))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "57",
+      "8",
+      "20",
+      "4"
+     ],
+     "a": 2,
+     "e": "s telt de cijfers van 7508 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9027))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "18",
+      "7",
+      "9"
+     ],
+     "a": 1,
+     "e": "s telt de cijfers van 9027 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Hoe vaak wordt de functie f in totaal aangeroepen (de eerste aanroep meegeteld)?",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "5"
+     ],
+     "a": 3,
+     "e": "Elke aanroep met n ≥ 2 roept f nog twee keer aan: f(3) geeft in totaal 5 aanroepen."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3418))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "16",
+      "43",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "s telt de cijfers van 3418 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "15",
+      "120",
+      "24",
+      "720"
+     ],
+     "a": 1,
+     "e": "f berekent de faculteit: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 6))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "12",
+      "32",
+      "36",
+      "64"
+     ],
+     "a": 3,
+     "e": "p berekent een macht: 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 4))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "12",
+      "81",
+      "27",
+      "64"
+     ],
+     "a": 1,
+     "e": "p berekent een macht: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "2",
+      "24",
+      "9",
+      "6"
+     ],
+     "a": 3,
+     "e": "f berekent de faculteit: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "8",
+      "9",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "p berekent een macht: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1712))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "71",
+      "4",
+      "2",
+      "11"
+     ],
+     "a": 3,
+     "e": "s telt de cijfers van 1712 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2876))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "6",
+      "4",
+      "82",
+      "23"
+     ],
+     "a": 3,
+     "e": "s telt de cijfers van 2876 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7167))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "21",
+      "7",
+      "17",
+      "4"
+     ],
+     "a": 0,
+     "e": "s telt de cijfers van 7167 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Hoe vaak wordt de functie f in totaal aangeroepen (de eerste aanroep meegeteld)?",
+     "c": [
+      "6",
+      "24",
+      "25",
+      "64"
+     ],
+     "a": 2,
+     "e": "Elke aanroep met n ≥ 2 roept f nog twee keer aan: f(6) geeft in totaal 25 aanroepen."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Hoe vaak wordt de functie f in totaal aangeroepen (de eerste aanroep meegeteld)?",
+     "c": [
+      "9",
+      "4",
+      "8",
+      "16"
+     ],
+     "a": 0,
+     "e": "Elke aanroep met n ≥ 2 roept f nog twee keer aan: f(4) geeft in totaal 9 aanroepen."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5186))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "20",
+      "4",
+      "6",
+      "15"
+     ],
+     "a": 0,
+     "e": "s telt de cijfers van 5186 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8067))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "8",
+      "7",
+      "21",
+      "4"
+     ],
+     "a": 2,
+     "e": "s telt de cijfers van 8067 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "120",
+      "21",
+      "720",
+      "5040"
+     ],
+     "a": 2,
+     "e": "f berekent de faculteit: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(748))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "3",
+      "8",
+      "19",
+      "47"
+     ],
+     "a": 2,
+     "e": "s telt de cijfers van 748 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Hoe vaak wordt de functie f in totaal aangeroepen (de eerste aanroep meegeteld)?",
+     "c": [
+      "5",
+      "15",
+      "32",
+      "14"
+     ],
+     "a": 1,
+     "e": "Elke aanroep met n ≥ 2 roept f nog twee keer aan: f(5) geeft in totaal 15 aanroepen."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "28",
+      "5040",
+      "720",
+      "40.320"
+     ],
+     "a": 1,
+     "e": "f berekent de faculteit: 7! = 5040."
+    }
+   ]
+  },
+  {
+   "title": "Functies en lussen",
+   "items": [
+    {
+     "q": "<span class='code'>t = [3, 9, 13, 22, 2, 11]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "Tel de elementen die groter zijn dan 10."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 1<br>print(f(f(1)))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "31",
+      "6",
+      "30",
+      "26"
+     ],
+     "a": 0,
+     "e": "f(1) = 6; daarna f(6) = 31."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 8<br>print(f(f(1)))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "33",
+      "41",
+      "11",
+      "17"
+     ],
+     "a": 1,
+     "e": "f(1) = 11; daarna f(11) = 41."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 6<br>print(g(13) + g(7))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "14",
+      "13",
+      "12",
+      "19"
+     ],
+     "a": 3,
+     "e": "g(13) = 6 en g(7) = 13."
+    },
+    {
+     "q": "<span class='code'>n = 66<br>c = 0<br>while n &gt; 0:<br>  n = n // 3<br>  c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "7",
+      "4",
+      "22",
+      "1"
+     ],
+     "a": 1,
+     "e": "66 wordt steeds door 3 gedeeld tot er 0 overblijft; de stappen worden geteld."
+    },
+    {
+     "q": "<span class='code'>t = [2, 14, 21, 3, 26, 12]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Tel de elementen die groter zijn dan 18."
+    },
+    {
+     "q": "<span class='code'>def opp(l, b):<br>  return l * b<br>print(opp(5, 9) + opp(9, 2))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "28",
+      "45",
+      "63",
+      "56"
+     ],
+     "a": 2,
+     "e": "Dezelfde functie werkt voor verschillende rechthoeken: 45 + 18 = 63."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 4<br>print(g(12) + g(8))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "13",
+      "8",
+      "16",
+      "12"
+     ],
+     "a": 2,
+     "e": "g(12) = 4 en g(8) = 12."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 7<br>print(f(f(1)))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "11",
+      "18",
+      "25",
+      "9"
+     ],
+     "a": 2,
+     "e": "f(1) = 9; daarna f(9) = 25."
+    },
+    {
+     "q": "<span class='code'>t = [13, 9, 25, 1, 20, 6]<br>c = 0<br>for x in t:<br>  if x &gt; 18:<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Tel de elementen die groter zijn dan 18."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(4):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "17",
+      "4",
+      "8",
+      "16"
+     ],
+     "a": 3,
+     "e": "Geneste lussen: 4 × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(3):<br>  for j in range(4):<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "12",
+      "13",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "Geneste lussen: 3 × 4 = 12."
+    },
+    {
+     "q": "<span class='code'>def som(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(som(4))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "10",
+      "5",
+      "16",
+      "6"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(5):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "25",
+      "5",
+      "10",
+      "26"
+     ],
+     "a": 0,
+     "e": "Geneste lussen: 5 × 5 = 25."
+    },
+    {
+     "q": "<span class='code'>def opp(l, b):<br>  return l * b<br>print(opp(2, 4) + opp(4, 2))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "16",
+      "8",
+      "12",
+      "14"
+     ],
+     "a": 0,
+     "e": "Dezelfde functie werkt voor verschillende rechthoeken: 8 + 8 = 16."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 5<br>print(g(14) + g(9))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "10",
+      "15",
+      "19",
+      "14"
+     ],
+     "a": 2,
+     "e": "g(14) = 5 en g(9) = 14."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 9):<br>  s = s + i<br>print(s)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "45",
+      "46",
+      "35",
+      "36"
+     ],
+     "a": 3,
+     "e": "range(1, 9) loopt van 1 tot en met 8 (de laatste waarde doet niet mee): s = 36."
+    },
+    {
+     "q": "<span class='code'>n = 77<br>c = 0<br>while n &gt; 0:<br>  n = n // 5<br>  c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "15",
+      "3",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "77 wordt steeds door 5 gedeeld tot er 0 overblijft; de stappen worden geteld."
+    },
+    {
+     "q": "<span class='code'>c = 0<br>for i in range(6):<br>  for j in range(5):<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "31",
+      "30",
+      "6",
+      "11"
+     ],
+     "a": 1,
+     "e": "Geneste lussen: 6 × 5 = 30."
+    },
+    {
+     "q": "<span class='code'>t = [1, 2, 28, 5, 25, 3]<br>c = 0<br>for x in t:<br>  if x &gt; 10:<br>    c = c + 1<br>print(c)</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Tel de elementen die groter zijn dan 10."
+    }
+   ]
+  },
+  {
+   "title": "Waar of niet waar?",
+   "items": [
+    {
+     "q": "Welke zin over het basisgeval klopt?",
+     "c": [
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Veel recursieve functies kun je ook met een lus schrijven."
+     ],
+     "a": 3,
+     "e": "Veel recursieve functies kun je ook met een lus schrijven."
+    },
+    {
+     "q": "Wat is waar over het basisgeval?",
+     "c": [
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Recursie is altijd sneller dan een lus."
+     ],
+     "a": 0,
+     "e": "Merge sort is een voorbeeld van verdeel en heers."
+    },
+    {
+     "q": "Wat is waar over recursie?",
+     "c": [
+      "De faculteit van 4 is 24.",
+      "Recursie is altijd sneller dan een lus.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1."
+     ],
+     "a": 0,
+     "e": "De faculteit van 4 is 24."
+    },
+    {
+     "q": "Welke zin over het basisgeval klopt?",
+     "c": [
+      "Het basisgeval roept de functie opnieuw aan.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Recursie is altijd sneller dan een lus.",
+      "Een recursieve functie heeft een basisgeval nodig."
+     ],
+     "a": 3,
+     "e": "Een recursieve functie heeft een basisgeval nodig."
+    },
+    {
+     "q": "Welke zin over recursie klopt?",
+     "c": [
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Recursie is altijd sneller dan een lus.",
+      "Bij elke recursieve aanroep moet het probleem kleiner worden."
+     ],
+     "a": 3,
+     "e": "Bij elke recursieve aanroep moet het probleem kleiner worden."
+    },
+    {
+     "q": "Wat is niet waar over recursie?",
+     "c": [
+      "De faculteit van 4 is 24.",
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "Recursie is altijd sneller dan een lus.",
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+     ],
+     "a": 2,
+     "e": "‘Recursie is altijd sneller dan een lus’ klopt niet. Recursie kan ook trager zijn en meer geheugen gebruiken."
+    },
+    {
+     "q": "Wat is niet waar over het basisgeval?",
+     "c": [
+      "De faculteit van 4 is 24.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Een recursieve functie heeft een basisgeval nodig.",
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+     ],
+     "a": 1,
+     "e": "‘Een recursieve functie roept altijd een andere functie aan’ klopt niet. Een recursieve functie roept zichzelf aan."
+    },
+    {
+     "q": "Welke zin over recursie klopt NIET?",
+     "c": [
+      "De faculteit van 4 is 24.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Bij elke recursieve aanroep moet het probleem kleiner worden.",
+      "Een recursieve functie heeft een basisgeval nodig."
+     ],
+     "a": 1,
+     "e": "‘De faculteit van 4 is 4 + 3 + 2 + 1’ klopt niet. 4! = 4 × 3 × 2 × 1 = 24."
+    },
+    {
+     "q": "Welke zin over recursie klopt?",
+     "c": [
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Recursie is altijd sneller dan een lus.",
+      "De faculteit van 4 is 24.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1."
+     ],
+     "a": 2,
+     "e": "De faculteit van 4 is 24."
+    },
+    {
+     "q": "Wat is niet waar over het basisgeval?",
+     "c": [
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "Recursie is altijd sneller dan een lus.",
+      "Een recursieve functie heeft een basisgeval nodig.",
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+     ],
+     "a": 1,
+     "e": "‘Recursie is altijd sneller dan een lus’ klopt niet. Recursie kan ook trager zijn en meer geheugen gebruiken."
+    },
+    {
+     "q": "Welke zin over het basisgeval klopt NIET?",
+     "c": [
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "De faculteit van 4 is 24.",
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "Een recursieve functie heeft een basisgeval nodig."
+     ],
+     "a": 0,
+     "e": "‘De faculteit van 4 is 4 + 3 + 2 + 1’ klopt niet. 4! = 4 × 3 × 2 × 1 = 24."
+    },
+    {
+     "q": "Wat is niet waar over het basisgeval?",
+     "c": [
+      "Een recursieve functie heeft een basisgeval nodig.",
+      "Bij elke recursieve aanroep moet het probleem kleiner worden.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Veel recursieve functies kun je ook met een lus schrijven."
+     ],
+     "a": 2,
+     "e": "‘De faculteit van 4 is 4 + 3 + 2 + 1’ klopt niet. 4! = 4 × 3 × 2 × 1 = 24."
+    },
+    {
+     "q": "Wat is waar over het basisgeval?",
+     "c": [
+      "Een recursieve functie heeft een basisgeval nodig.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Een recursieve functie roept altijd een andere functie aan."
+     ],
+     "a": 0,
+     "e": "Een recursieve functie heeft een basisgeval nodig."
+    },
+    {
+     "q": "Welke zin over recursie klopt?",
+     "c": [
+      "Het basisgeval roept de functie opnieuw aan.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+     ],
+     "a": 3,
+     "e": "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+    },
+    {
+     "q": "Welke zin over recursie klopt NIET?",
+     "c": [
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "De faculteit van 4 is 24.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "Een recursieve functie heeft een basisgeval nodig."
+     ],
+     "a": 2,
+     "e": "‘Een recursieve functie roept altijd een andere functie aan’ klopt niet. Een recursieve functie roept zichzelf aan."
+    },
+    {
+     "q": "Wat is niet waar over recursie?",
+     "c": [
+      "De faculteit van 4 is 24.",
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "Bij elke recursieve aanroep moet het probleem kleiner worden.",
+      "Een recursieve functie roept altijd een andere functie aan."
+     ],
+     "a": 3,
+     "e": "‘Een recursieve functie roept altijd een andere functie aan’ klopt niet. Een recursieve functie roept zichzelf aan."
+    },
+    {
+     "q": "Welke zin over het basisgeval klopt?",
+     "c": [
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Een recursieve functie roept altijd een andere functie aan.",
+      "De faculteit van 4 is 24.",
+      "De faculteit van 4 is 4 + 3 + 2 + 1."
+     ],
+     "a": 2,
+     "e": "De faculteit van 4 is 24."
+    },
+    {
+     "q": "Welke zin over het basisgeval klopt?",
+     "c": [
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf.",
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Recursie is altijd sneller dan een lus.",
+      "Een recursieve functie roept altijd een andere functie aan."
+     ],
+     "a": 0,
+     "e": "Zonder basisgeval stopt een recursieve functie niet vanzelf."
+    },
+    {
+     "q": "Welke zin over het basisgeval klopt NIET?",
+     "c": [
+      "Zonder basisgeval stopt een recursieve functie niet vanzelf.",
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Merge sort is een voorbeeld van verdeel en heers.",
+      "De faculteit van 4 is 24."
+     ],
+     "a": 1,
+     "e": "‘Het basisgeval roept de functie opnieuw aan’ klopt niet. Het basisgeval geeft direct een antwoord."
+    },
+    {
+     "q": "Welke zin over recursie klopt?",
+     "c": [
+      "Het basisgeval roept de functie opnieuw aan.",
+      "Een recursieve functie heeft een basisgeval nodig.",
+      "Recursie is altijd sneller dan een lus.",
+      "Een recursieve functie roept altijd een andere functie aan."
+     ],
+     "a": 1,
+     "e": "Een recursieve functie heeft een basisgeval nodig."
+    }
+   ]
+  },
+  {
+   "title": "Gemengde oefening",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(3676))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "6",
+      "22",
+      "63",
+      "4"
+     ],
+     "a": 1,
+     "e": "s telt de cijfers van 3676 bij elkaar op."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een probleem oplossen met een herhaling in plaats van recursie?",
+     "c": [
+      "iteratie",
+      "basisgeval",
+      "callstack",
+      "recursief geval"
+     ],
+     "a": 0,
+     "e": "‘iteratie’: een probleem oplossen met een herhaling in plaats van recursie."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1202))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "2",
+      "21",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "s telt de cijfers van 1202 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6289))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "9",
+      "26",
+      "25"
+     ],
+     "a": 3,
+     "e": "s telt de cijfers van 6289 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 5))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "81",
+      "15",
+      "243",
+      "125"
+     ],
+     "a": 2,
+     "e": "p berekent een macht: 3^5 = 243."
+    },
+    {
+     "q": "Wat betekent ‘rij van Fibonacci’?",
+     "c": [
+      "de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "de rij waarin elk getal de som is van de twee getallen ervoor",
+      "het product 1 × 2 × … × n, geschreven als n!"
+     ],
+     "a": 2,
+     "e": "‘rij van Fibonacci’: de rij waarin elk getal de som is van de twee getallen ervoor."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "iteratie – het product 1 × 2 × … × n, geschreven als n!",
+      "aanroep – een probleem in kleinere delen splitsen, die oplossen en de oplossingen samenvoegen",
+      "stack overflow – de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan",
+      "recursie – een probleem oplossen met een herhaling in plaats van recursie"
+     ],
+     "a": 2,
+     "e": "‘stack overflow’: de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2213))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "8",
+      "22",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "s telt de cijfers van 2213 bij elkaar op."
+    },
+    {
+     "q": "Welk paar hoort NIET bij elkaar?",
+     "c": [
+      "rij van Fibonacci – de rij waarin elk getal de som is van de twee getallen ervoor",
+      "recursie – het uitvoeren van een functie met bepaalde waarden",
+      "recursief geval – het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "stack overflow – de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan"
+     ],
+     "a": 1,
+     "e": "Bij ‘recursie’ hoort ‘een functie die zichzelf aanroept’."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6811))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "1",
+      "4",
+      "16",
+      "86"
+     ],
+     "a": 2,
+     "e": "s telt de cijfers van 6811 bij elkaar op."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: een functie die zichzelf aanroept?",
+     "c": [
+      "faculteit",
+      "recursief geval",
+      "recursie",
+      "callstack"
+     ],
+     "a": 2,
+     "e": "‘recursie’: een functie die zichzelf aanroept."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6944))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "4",
+      "23",
+      "96",
+      "24"
+     ],
+     "a": 1,
+     "e": "s telt de cijfers van 6944 bij elkaar op."
+    },
+    {
+     "q": "Welk paar hoort bij elkaar?",
+     "c": [
+      "recursie – een functie die zichzelf aanroept",
+      "faculteit – het geval waarin de functie zichzelf aanroept met een kleiner probleem",
+      "recursief geval – de stapel waarop de computer onthoudt welke aanroepen nog bezig zijn",
+      "aanroep – de rij waarin elk getal de som is van de twee getallen ervoor"
+     ],
+     "a": 0,
+     "e": "‘recursie’: een functie die zichzelf aanroept."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan?",
+     "c": [
+      "recursief geval",
+      "stack overflow",
+      "aanroep",
+      "iteratie"
+     ],
+     "a": 1,
+     "e": "‘stack overflow’: de fout die ontstaat als er te veel aanroepen tegelijk op de stack staan."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 6))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "18",
+      "729",
+      "243",
+      "216"
+     ],
+     "a": 1,
+     "e": "p berekent een macht: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1685))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "5",
+      "61",
+      "4",
+      "20"
+     ],
+     "a": 3,
+     "e": "s telt de cijfers van 1685 bij elkaar op."
+    },
+    {
+     "q": "Welk begrip past bij deze omschrijving: het uitvoeren van een functie met bepaalde waarden?",
+     "c": [
+      "basisgeval",
+      "callstack",
+      "stack overflow",
+      "aanroep"
+     ],
+     "a": 3,
+     "e": "‘aanroep’: het uitvoeren van een functie met bepaalde waarden."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "25",
+      "10",
+      "16",
+      "32"
+     ],
+     "a": 3,
+     "e": "p berekent een macht: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6553))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "19",
+      "56",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "s telt de cijfers van 6553 bij elkaar op."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>Wat laat dit programma op het scherm zien?",
+     "c": [
+      "24",
+      "10",
+      "6",
+      "120"
+     ],
+     "a": 0,
+     "e": "f berekent de faculteit: 4! = 24."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "nl",
+ "subject": "informatica",
+ "grade": "klas-3"
+}

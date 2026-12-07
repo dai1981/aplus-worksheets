@@ -2960,6 +2960,12 @@ standard_code は「Lehrplan 21 · MI.2.2」（domain は Datenstrukturen／Algo
 トピックは topic_defs_informatik_de（blurb の ß → ss）。de_i*.py・de_inf_gen.py を直したら ch_inf.py も実行する
 CH / Informatik は 5. Klasse〜Gymnasium 1. Klasse（36 単元）まで完了
 
+NL / Informatica（klas 1–3 は SLO の conceptkerndoelen digitale geletterdheid（onderbouw vo、2025、3 domeinen・9 kerndoelen）、klas 4 は examenprogramma informatica havo/vwo（kern A–F と keuzethema's、Stcrt. 2016, 52085））— country `nl`、subject `informatica`（name「Informatica」、sort 4）、grade `klas-1`〜`klas-4`（klas-4 は「Klas 4 (havo/vwo)」）。問題はすべて自前のオランダ語、コードは Python。
+生成：`python3 tools/nl_inf.py klas-2 [slug|nummer]`（seed は 310000 + 1000 × klas + sort）。単元は `tools/nl_i1.py`（klas 1・2）・`nl_i3.py`（klas 3・4）の UNITS(grade)、問題関数は `tools/nl_inf_gen.py`（id_inf_gen のオランダ語版。数は nl_sci.num（4 けたはそのまま、5 けた以上は 12.345）、表計算は =SOM・=MAX・=GEMIDDELDE・=AANTAL.ALS(…;…)、SQL は Leerling(naam, klas, punten)、法律は AVG・Autoriteit Persoonsgegevens・Auteurswet・computervredebreuk・Digital Services Act、publiek domein は 70 年）。
+nl_sci.ok_text は英語の and を止めるので、Python の and・or・not は <b>…</b> で囲む（nl_inf.ok_text が <b> の中を除く）。domain は kerndoel（Digitale systemen／Digitale media en informatie／Veiligheid en privacy／Data／Programmeren／Creëren met digitale technologie／Digitale technologie, jezelf en de ander）と examenprogramma の domein（A Vaardigheden／B Grondslagen／C Informatie／E Architectuur／F Interactie／H Databases／I Cognitive computing）。
+standard_code は「Conceptkerndoelen digitale geletterdheid · kerndoel 7 Programmeren」「Examenprogramma informatica havo/vwo · B Grondslagen」、seo は「Recursie – informatica klas 3: werkbladen met antwoorden」。トピックは topics.php の `topic_defs_informatica_nl()`（単元 slug を ^(…)$ で列挙）、MQ_TOPIC_FIELD にも入れた
+NL / Informatica は klas 1〜klas 4 havo/vwo（36 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
