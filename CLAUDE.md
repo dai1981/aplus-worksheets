@@ -3010,6 +3010,12 @@ domain は chủ đề A Máy tính và cộng đồng／B Mạng máy tính và
 トピックは topics.php の `topic_defs_tin_hoc_vn()`（キーは tw と同じなので MQ_TOPIC_FIELD はそのまま）
 VN / Tin học は lớp 3〜10（40 単元）まで完了。lớp 11–12（định hướng Tin học ứng dụng / Khoa học máy tính）は必要なら後で
 
+PH / ICT（DepEd Strengthened Senior High School curriculum の TechPro クラスター「ICT Support and Computer Programming Technologies」。新しい SHS には学術の情報科目がないので、Grade 11 は Computer Programming (Java)、Grade 12 は Computer Systems Servicing）— country `ph`、subject `computer-science`（name「ICT」、sort 4）、grade `grade-11`・`grade-12`。US 英語。
+生成：`python3 tools/ph_cs.py grade-11 [slug|番号]`（seed は 380000 + 1000 × grade + sort）。Grade 11 は US AP CSA の 17 単元（us_cs_csa、Java）をそのまま使い、domain を Java Fundamentals and Objects／Selection and Iteration／Classes and Methods／Arrays, Algorithms and Files に。
+Grade 12 は GCSE の単元（systems-architecture・memory-and-storage・systems-software・units-binary-and-hexadecimal・networks-and-topologies・protocols-and-layers・network-security）と自前の単元（`tools/ph_cs_gen.py`：computer-assembly-and-tools（工具・部品・安全・組み立ての順）、network-cabling-and-ip-configuration（T568A/B の色の順、ストレート／クロス、サブネットマスクとホスト数、プライベートアドレス）、network-servers-and-services（DHCP・DNS・ファイル／プリントサーバー、ポート番号、権限）、hardware-troubleshooting-and-maintenance（6 段階のトラブルシューティング、症状と原因、予防／事後保守）、philippine-ict-laws-and-ethics（RA 10173・10175・8293・8792・9995・11313、NPC・DICT・CICC 1326））。
+leak で AP・College Board・exam・GCSE・$・£ などを止める。standard_code は「Strengthened SHS TechPro · Computer Systems Servicing · Setting Up Computer Networks」、standard_url は DepEd の strengthened SHS program ページ。トピックは topic_defs_computing（slug で自動）
+PH / ICT は Grade 11・12（29 単元）まで完了
+
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 

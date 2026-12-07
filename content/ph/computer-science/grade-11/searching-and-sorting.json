@@ -1,0 +1,1157 @@
+{
+ "slug": "searching-and-sorting",
+ "title": "Searching and sorting",
+ "seo_title": "Grade 11 Computer Programming (Java): Searching and sorting Worksheets",
+ "short_title": "Searching and sorting",
+ "domain": "Arrays, Algorithms and Files",
+ "standard_code": "Strengthened SHS TechPro · Computer Programming (Java) · Arrays, Algorithms and Files",
+ "standard_url": "https://www.deped.gov.ph/strengthened-shs-program/",
+ "standard_text": "Searching algorithms (linear and binary search); sorting algorithms (selection, insertion and merge sort). (summary of the Computer Programming (Java) elective, ICT Support and Computer Programming Technologies cluster, DepEd Strengthened Senior High School curriculum)",
+ "meta_desc": "Free Philippine Grade 11 Computer Programming (Java) worksheets (Strengthened SHS, TechPro) on searching and sorting: linear and binary search, selection sort, insertion sort and merge sort. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Binary search halves the range",
+ "key_sub": "Binary search needs a sorted array; mid = (low + high) / 2. Selection sort swaps the smallest into place each pass.",
+ "body_html": "<h2>How to think about it</h2><p><b>Linear search</b> checks each element in turn. <b>Binary search</b> works on a <b>sorted</b> array: compare the target with arr[mid], where mid = (low + high) / 2, and move low or high past mid. <b>Selection sort</b> finds the smallest element in the unsorted part and swaps it into place. <b>Insertion sort</b> inserts each element into the sorted part on its left. <b>Merge sort</b> splits the array, sorts the halves recursively and merges them; it is much faster on large arrays.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Selection sort on {5, 3, 8, 1}: after one pass?</p><p class='sn-ex-s'>The smallest is 1.</p><p class='sn-ex-s'>Swap it with the first element.</p><p class='sn-ex-a'>Answer: {1, 3, 8, 5}</p></div><h2>Common mistakes</h2><ul><li>Using binary search on unsorted data.</li><li>Mixing up selection sort (swap the minimum) and insertion sort (shift elements right).</li></ul>",
+ "faq": [
+  {
+   "q": "Why is merge sort faster than selection sort on large arrays?",
+   "a": "Selection sort makes about n² comparisons; merge sort makes about n log n."
+  },
+  {
+   "q": "What does binary search return if the value is not there?",
+   "a": "Usually −1, after low becomes greater than high."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Binary search",
+   "items": [
+    {
+     "q": "int[] arr = {13, 19, 37, 43, 50, 55, 58, 59, 66, 89, 92}; binary search for 55, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 5."
+    },
+    {
+     "q": "int[] arr = {22, 34, 35, 43, 50, 54, 73, 89, 92}; binary search for 88, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 6, 7",
+      "4, 6",
+      "50, 73, 89",
+      "5, 7, 8"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 8; each step moves low or high past mid. The mids are 4, 6, 7."
+    },
+    {
+     "q": "int[] arr = {5, 10, 12, 18, 36, 37, 54, 69, 84}; binary search for 69, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "5, 7, 8",
+      "36, 54, 69",
+      "4, 6",
+      "4, 6, 7"
+     ],
+     "a": 3,
+     "e": "Start with low = 0 and high = 8; each step moves low or high past mid. The mids are 4, 6, 7."
+    },
+    {
+     "q": "int[] arr = {28, 29, 31, 39, 40, 46, 49, 70, 73, 75, 89, 93}; binary search for 97, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "6, 9, 11, 12",
+      "5, 8, 10",
+      "46, 73, 89, 93",
+      "5, 8, 10, 11"
+     ],
+     "a": 3,
+     "e": "Start with low = 0 and high = 11; each step moves low or high past mid. The mids are 5, 8, 10, 11."
+    },
+    {
+     "q": "int[] arr = {10, 14, 20, 23, 60, 66, 80, 87, 89, 97}; binary search for 23, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 1, 2, 3",
+      "5, 2, 3, 4",
+      "4, 1, 2",
+      "60, 14, 20, 23"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 9; each step moves low or high past mid. The mids are 4, 1, 2, 3."
+    },
+    {
+     "q": "int[] arr = {5, 8, 26, 30, 44, 60, 66, 87, 89, 93}; binary search for 38, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "3",
+      "10",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 4, 1, 2, 3; then low > high, so the search stops: −1."
+    },
+    {
+     "q": "int[] arr = {10, 13, 19, 34, 42, 63, 88}; binary search for 42, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "3, 5",
+      "3, 5, 4",
+      "4, 6, 5",
+      "34, 63, 42"
+     ],
+     "a": 1,
+     "e": "Start with low = 0 and high = 6; each step moves low or high past mid. The mids are 3, 5, 4."
+    },
+    {
+     "q": "int[] arr = {16, 33, 36, 38, 47, 54, 73, 76, 91}; binary search for 47, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 4."
+    },
+    {
+     "q": "int[] arr = {10, 26, 29, 42, 45, 56, 57, 62, 70, 74, 75, 92}; binary search for 45, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "5, 2, 3, 4",
+      "5, 2, 3",
+      "56, 29, 42, 45",
+      "6, 3, 4, 5"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 11; each step moves low or high past mid. The mids are 5, 2, 3, 4."
+    },
+    {
+     "q": "int[] arr = {10, 17, 21, 70, 71, 77, 93, 94}; binary search for 77, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "The indexes checked are 3, 5."
+    },
+    {
+     "q": "int[] arr = {6, 11, 25, 29, 31, 40, 42, 49, 55, 91, 95}; binary search for 49, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "8",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The indexes checked are 5, 8, 6, 7."
+    },
+    {
+     "q": "int[] arr = {36, 42, 52, 53, 58, 64, 68, 70, 73, 86}; binary search for 86, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "4",
+      "5",
+      "10",
+      "3"
+     ],
+     "a": 0,
+     "e": "The indexes checked are 4, 7, 8, 9."
+    },
+    {
+     "q": "int[] arr = {2, 9, 24, 43, 55, 59, 61}; binary search for 43, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 3."
+    },
+    {
+     "q": "int[] arr = {11, 12, 20, 29, 32, 73, 87}; binary search for 73, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "The indexes checked are 3, 5."
+    },
+    {
+     "q": "int[] arr = {4, 6, 13, 41, 67, 68, 74, 84, 98}; binary search for 4, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "The indexes checked are 4, 1, 0."
+    },
+    {
+     "q": "int[] arr = {1, 25, 29, 31, 43, 54, 84, 87, 93, 94, 96}; binary search for 94, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "10",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 5, 8, 9."
+    },
+    {
+     "q": "int[] arr = {10, 19, 32, 36, 39, 76, 96, 97}; binary search for 39, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "The indexes checked are 3, 5, 4."
+    },
+    {
+     "q": "int[] arr = {2, 6, 12, 38, 47, 49, 82}; binary search for 82, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 6, 7",
+      "3, 5, 6",
+      "38, 49, 82",
+      "3, 5"
+     ],
+     "a": 1,
+     "e": "Start with low = 0 and high = 6; each step moves low or high past mid. The mids are 3, 5, 6."
+    },
+    {
+     "q": "int[] arr = {5, 6, 7, 47, 54, 79, 84, 88}; binary search for 84, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 6, 7",
+      "3, 5, 6",
+      "47, 79, 84",
+      "3, 5"
+     ],
+     "a": 1,
+     "e": "Start with low = 0 and high = 7; each step moves low or high past mid. The mids are 3, 5, 6."
+    },
+    {
+     "q": "int[] arr = {20, 27, 46, 54, 60, 62, 72, 73, 82, 98}; binary search for 98, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 7, 8, 9",
+      "5, 8, 9, 10",
+      "4, 7, 8",
+      "60, 73, 82, 98"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 9; each step moves low or high past mid. The mids are 4, 7, 8, 9."
+    }
+   ]
+  },
+  {
+   "title": "Selection sort",
+   "items": [
+    {
+     "q": "A selection sort puts [10, 41, 18, 36, 34, 23] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[10, 41, 18, 36, 34, 23]",
+      "[10, 18, 23, 34, 36, 41]",
+      "[10, 18, 36, 41, 34, 23]",
+      "[10, 18, 23, 36, 34, 41]"
+     ],
+     "a": 3,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [10, 18, 23, 36, 34, 41]."
+    },
+    {
+     "q": "A selection sort puts [25, 45, 50, 31, 9, 52] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[25, 31, 45, 50, 9, 52]",
+      "[9, 25, 31, 45, 50, 52]",
+      "[25, 45, 50, 31, 9, 52]",
+      "[9, 25, 31, 50, 45, 52]"
+     ],
+     "a": 3,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [9, 25, 31, 50, 45, 52]."
+    },
+    {
+     "q": "A selection sort puts [56, 34, 22, 59, 44, 54] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[22, 34, 44, 59, 56, 54]",
+      "[22, 34, 56, 59, 44, 54]",
+      "[22, 34, 44, 54, 56, 59]",
+      "[56, 34, 22, 59, 44, 54]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [22, 34, 44, 59, 56, 54]."
+    },
+    {
+     "q": "A selection sort puts [17, 34, 9, 44, 20, 50] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[9, 17, 20, 44, 34, 50]",
+      "[17, 34, 9, 44, 20, 50]",
+      "[9, 17, 20, 34, 44, 50]",
+      "[9, 17, 34, 44, 20, 50]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [9, 17, 20, 44, 34, 50]."
+    },
+    {
+     "q": "A selection sort puts [52, 41, 51, 9, 39, 57] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[9, 39, 41, 51, 52, 57]",
+      "[9, 39, 41, 52, 51, 57]",
+      "[52, 41, 51, 9, 39, 57]",
+      "[9, 41, 51, 52, 39, 57]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [9, 39, 41, 52, 51, 57]."
+    },
+    {
+     "q": "A selection sort puts [58, 23, 10, 54, 35, 13] into ascending order. What is the array after 1 pass of the outer loop?",
+     "c": [
+      "[58, 23, 10, 54, 35, 13]",
+      "[23, 58, 10, 54, 35, 13]",
+      "[10, 23, 58, 54, 35, 13]",
+      "[10, 13, 23, 35, 54, 58]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [10, 23, 58, 54, 35, 13]."
+    },
+    {
+     "q": "A selection sort puts [55, 5, 54, 19, 13, 57] into ascending order. What is the array after 2 passes of the outer loop?",
+     "c": [
+      "[5, 13, 19, 54, 55, 57]",
+      "[55, 5, 54, 19, 13, 57]",
+      "[5, 54, 55, 19, 13, 57]",
+      "[5, 13, 54, 19, 55, 57]"
+     ],
+     "a": 3,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [5, 13, 54, 19, 55, 57]."
+    },
+    {
+     "q": "A selection sort puts [50, 16, 1, 44, 48, 53] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[50, 16, 1, 44, 48, 53]",
+      "[1, 16, 44, 48, 50, 53]",
+      "[1, 16, 44, 50, 48, 53]",
+      "[53, 48, 50, 44, 16, 1]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [1, 16, 44, 50, 48, 53]."
+    },
+    {
+     "q": "A selection sort puts [21, 2, 59, 52, 38, 30] into ascending order. What is the array after 1 pass of the outer loop?",
+     "c": [
+      "[21, 2, 59, 52, 38, 30]",
+      "[2, 21, 59, 52, 38, 30]",
+      "[30, 38, 52, 59, 21, 2]",
+      "[2, 21, 30, 38, 52, 59]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [2, 21, 59, 52, 38, 30]."
+    },
+    {
+     "q": "A selection sort puts [27, 41, 25, 22, 42, 56] into ascending order. What is the array after 2 passes of the outer loop?",
+     "c": [
+      "[27, 41, 25, 22, 42, 56]",
+      "[22, 25, 27, 41, 42, 56]",
+      "[25, 27, 41, 22, 42, 56]",
+      "[22, 25, 41, 27, 42, 56]"
+     ],
+     "a": 3,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [22, 25, 41, 27, 42, 56]."
+    },
+    {
+     "q": "A selection sort puts [42, 18, 30, 5, 7, 2] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[5, 18, 30, 42, 7, 2]",
+      "[2, 5, 7, 18, 30, 42]",
+      "[42, 30, 18, 7, 5, 2]",
+      "[42, 18, 30, 5, 7, 2]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [2, 5, 7, 18, 30, 42]."
+    },
+    {
+     "q": "A selection sort puts [30, 35, 8, 10, 43, 33] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[33, 43, 35, 30, 10, 8]",
+      "[8, 10, 30, 33, 35, 43]",
+      "[8, 10, 30, 35, 43, 33]",
+      "[30, 35, 8, 10, 43, 33]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [8, 10, 30, 35, 43, 33]."
+    },
+    {
+     "q": "A selection sort puts [8, 38, 14, 5, 7, 54] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[8, 38, 14, 5, 7, 54]",
+      "[5, 7, 8, 14, 38, 54]",
+      "[5, 8, 14, 38, 7, 54]",
+      "[54, 38, 14, 8, 7, 5]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [5, 7, 8, 14, 38, 54]."
+    },
+    {
+     "q": "A selection sort puts [39, 9, 27, 15, 38, 46] into ascending order. What is the array after 1 pass of the outer loop?",
+     "c": [
+      "[9, 39, 27, 15, 38, 46]",
+      "[46, 38, 15, 27, 39, 9]",
+      "[39, 9, 27, 15, 38, 46]",
+      "[9, 15, 27, 38, 39, 46]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [9, 39, 27, 15, 38, 46]."
+    },
+    {
+     "q": "A selection sort puts [33, 45, 41, 28, 25, 1] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[1, 25, 28, 41, 45, 33]",
+      "[1, 25, 28, 33, 41, 45]",
+      "[28, 33, 41, 45, 25, 1]",
+      "[33, 45, 41, 28, 25, 1]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [1, 25, 28, 41, 45, 33]."
+    },
+    {
+     "q": "A selection sort puts [20, 38, 27, 54, 22, 26] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[20, 22, 26, 27, 38, 54]",
+      "[20, 27, 38, 54, 22, 26]",
+      "[20, 22, 26, 54, 38, 27]",
+      "[20, 38, 27, 54, 22, 26]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [20, 22, 26, 54, 38, 27]."
+    },
+    {
+     "q": "A selection sort puts [33, 2, 58, 57, 4, 5] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[2, 4, 5, 57, 33, 58]",
+      "[2, 33, 57, 58, 4, 5]",
+      "[33, 2, 58, 57, 4, 5]",
+      "[2, 4, 5, 33, 57, 58]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [2, 4, 5, 57, 33, 58]."
+    },
+    {
+     "q": "A selection sort puts [55, 27, 51, 49, 47, 29] into ascending order. What is the array after 1 pass of the outer loop?",
+     "c": [
+      "[55, 27, 51, 49, 47, 29]",
+      "[27, 29, 47, 49, 51, 55]",
+      "[27, 55, 51, 49, 47, 29]",
+      "[29, 47, 49, 51, 55, 27]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [27, 55, 51, 49, 47, 29]."
+    },
+    {
+     "q": "A selection sort puts [29, 20, 23, 40, 15, 7] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[7, 15, 20, 23, 29, 40]",
+      "[7, 15, 20, 40, 23, 29]",
+      "[20, 23, 29, 40, 15, 7]",
+      "[29, 20, 23, 40, 15, 7]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [7, 15, 20, 40, 23, 29]."
+    },
+    {
+     "q": "A selection sort puts [33, 1, 43, 51, 7, 28] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[1, 33, 43, 51, 7, 28]",
+      "[1, 7, 28, 33, 43, 51]",
+      "[33, 1, 43, 51, 7, 28]",
+      "[1, 7, 28, 51, 33, 43]"
+     ],
+     "a": 3,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [1, 7, 28, 51, 33, 43]."
+    }
+   ]
+  },
+  {
+   "title": "Insertion and merge sort",
+   "items": [
+    {
+     "q": "An insertion sort puts [25, 7, 28, 8, 24, 16] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[7, 25, 28, 8, 24, 16]",
+      "[7, 8, 16, 24, 25, 28]",
+      "[7, 8, 25, 28, 24, 16]",
+      "[25, 7, 28, 8, 24, 16]"
+     ],
+     "a": 0,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [7, 25, 28, 8, 24, 16]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [22, 30, 58] and [37, 44, 48] are merged. What is the result?",
+     "c": [
+      "[22, 30, 37, 44, 48, 58]",
+      "[58, 30, 22, 37, 44, 48]",
+      "[22, 30, 58, 37, 44, 48]",
+      "[37, 44, 48, 22, 30, 58]"
+     ],
+     "a": 0,
+     "e": "Compare the front items of the two lists and take the smaller each time: [22, 30, 37, 44, 48, 58]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [21, 40, 50] and [43, 57, 59] are merged. What is the result?",
+     "c": [
+      "[21, 40, 50, 43, 57, 59]",
+      "[50, 40, 21, 43, 57, 59]",
+      "[21, 40, 43, 50, 57, 59]",
+      "[43, 57, 59, 21, 40, 50]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [21, 40, 43, 50, 57, 59]."
+    },
+    {
+     "q": "An insertion sort puts [7, 29, 28, 48, 17, 27] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[7, 17, 27, 28, 29, 48]",
+      "[7, 17, 28, 29, 48, 27]",
+      "[7, 28, 29, 48, 17, 27]",
+      "[7, 29, 28, 48, 17, 27]"
+     ],
+     "a": 2,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [7, 28, 29, 48, 17, 27]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [3, 4, 52] and [9, 15, 50] are merged. What is the result?",
+     "c": [
+      "[3, 4, 52, 9, 15, 50]",
+      "[52, 4, 3, 9, 15, 50]",
+      "[9, 15, 50, 3, 4, 52]",
+      "[3, 4, 9, 15, 50, 52]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [3, 4, 9, 15, 50, 52]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [16, 44, 48] and [20, 38, 39] are merged. What is the result?",
+     "c": [
+      "[20, 38, 39, 16, 44, 48]",
+      "[16, 44, 48, 20, 38, 39]",
+      "[48, 44, 16, 20, 38, 39]",
+      "[16, 20, 38, 39, 44, 48]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [16, 20, 38, 39, 44, 48]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [33, 52, 54] and [32, 40, 50] are merged. What is the result?",
+     "c": [
+      "[32, 40, 50, 33, 52, 54]",
+      "[32, 33, 40, 50, 52, 54]",
+      "[33, 52, 54, 32, 40, 50]",
+      "[54, 52, 33, 32, 40, 50]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [32, 33, 40, 50, 52, 54]."
+    },
+    {
+     "q": "An insertion sort puts [44, 25, 10, 14, 17, 23] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[25, 44, 10, 14, 17, 23]",
+      "[10, 14, 25, 44, 17, 23]",
+      "[10, 14, 17, 23, 25, 44]",
+      "[10, 25, 44, 14, 17, 23]"
+     ],
+     "a": 3,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [10, 25, 44, 14, 17, 23]."
+    },
+    {
+     "q": "An insertion sort puts [47, 34, 9, 25, 10, 16] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[9, 10, 25, 34, 47, 16]",
+      "[9, 25, 34, 47, 10, 16]",
+      "[47, 34, 9, 25, 10, 16]",
+      "[9, 10, 16, 25, 34, 47]"
+     ],
+     "a": 0,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [9, 10, 25, 34, 47, 16]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [8, 17, 25] and [4, 35, 58] are merged. What is the result?",
+     "c": [
+      "[4, 35, 58, 8, 17, 25]",
+      "[4, 8, 17, 25, 35, 58]",
+      "[25, 17, 8, 4, 35, 58]",
+      "[8, 17, 25, 4, 35, 58]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [4, 8, 17, 25, 35, 58]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [23, 31, 41] and [46, 51, 58] are merged. What is the result?",
+     "c": [
+      "[23, 31, 41, 58, 51, 46]",
+      "[23, 31, 41, 46, 51, 58]",
+      "[46, 51, 58, 23, 31, 41]",
+      "[41, 31, 23, 46, 51, 58]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [23, 31, 41, 46, 51, 58]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [2, 19, 25] and [3, 40, 43] are merged. What is the result?",
+     "c": [
+      "[25, 19, 2, 3, 40, 43]",
+      "[3, 40, 43, 2, 19, 25]",
+      "[2, 3, 19, 25, 40, 43]",
+      "[2, 19, 25, 3, 40, 43]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [2, 3, 19, 25, 40, 43]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [28, 30, 36] and [7, 23, 32] are merged. What is the result?",
+     "c": [
+      "[36, 30, 28, 7, 23, 32]",
+      "[7, 23, 28, 30, 32, 36]",
+      "[28, 30, 36, 7, 23, 32]",
+      "[7, 23, 32, 28, 30, 36]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [7, 23, 28, 30, 32, 36]."
+    },
+    {
+     "q": "An insertion sort puts [36, 20, 13, 48, 9, 12] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[13, 20, 36, 48, 9, 12]",
+      "[9, 12, 13, 20, 36, 48]",
+      "[36, 20, 13, 48, 9, 12]",
+      "[20, 36, 13, 48, 9, 12]"
+     ],
+     "a": 0,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [13, 20, 36, 48, 9, 12]."
+    },
+    {
+     "q": "An insertion sort puts [27, 21, 12, 34, 9, 1] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[12, 21, 27, 34, 9, 1]",
+      "[1, 9, 12, 21, 27, 34]",
+      "[27, 21, 12, 34, 9, 1]",
+      "[9, 12, 21, 27, 34, 1]"
+     ],
+     "a": 0,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [12, 21, 27, 34, 9, 1]."
+    },
+    {
+     "q": "An insertion sort puts [28, 1, 41, 21, 4, 14] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[1, 4, 14, 21, 28, 41]",
+      "[1, 4, 21, 28, 41, 14]",
+      "[1, 21, 28, 41, 4, 14]",
+      "[1, 28, 41, 21, 4, 14]"
+     ],
+     "a": 2,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [1, 21, 28, 41, 4, 14]."
+    },
+    {
+     "q": "An insertion sort puts [9, 19, 2, 49, 17, 38] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[2, 9, 19, 49, 17, 38]",
+      "[2, 9, 17, 19, 38, 49]",
+      "[9, 19, 2, 49, 17, 38]",
+      "[2, 9, 17, 19, 49, 38]"
+     ],
+     "a": 3,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [2, 9, 17, 19, 49, 38]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [21, 31, 52] and [12, 29, 42] are merged. What is the result?",
+     "c": [
+      "[12, 29, 42, 21, 31, 52]",
+      "[52, 31, 21, 12, 29, 42]",
+      "[12, 21, 29, 31, 42, 52]",
+      "[21, 31, 52, 12, 29, 42]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [12, 21, 29, 31, 42, 52]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [9, 12, 15] and [23, 32, 36] are merged. What is the result?",
+     "c": [
+      "[9, 12, 15, 36, 32, 23]",
+      "[15, 12, 9, 23, 32, 36]",
+      "[23, 32, 36, 9, 12, 15]",
+      "[9, 12, 15, 23, 32, 36]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [9, 12, 15, 23, 32, 36]."
+    },
+    {
+     "q": "An insertion sort puts [24, 33, 49, 40, 1, 47] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[1, 24, 33, 40, 47, 49]",
+      "[24, 33, 40, 49, 1, 47]",
+      "[24, 33, 49, 40, 1, 47]",
+      "[1, 24, 33, 40, 49, 47]"
+     ],
+     "a": 1,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [24, 33, 40, 49, 1, 47]."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays.",
+      "Selection sort is the fastest way to sort a large array.",
+      "Insertion sort only compares the first two elements.",
+      "A recursive method without a base case stops after 100 calls."
+     ],
+     "a": 0,
+     "e": "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Merge sort does not use recursion.",
+      "Selection sort makes the same number of comparisons whatever the order of the data.",
+      "Selection sort is the fastest way to sort a large array.",
+      "Linear search needs the array to be sorted first."
+     ],
+     "a": 1,
+     "e": "Selection sort makes the same number of comparisons whatever the order of the data."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Every recursive method needs a base case.",
+      "Insertion sort only compares the first two elements."
+     ],
+     "a": 2,
+     "e": "Every recursive method needs a base case."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Linear search works on unsorted data.",
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "Every recursive method needs a base case.",
+      "Merge sort does not use recursion."
+     ],
+     "a": 3,
+     "e": "That statement is false. Merge sort is usually written recursively."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Binary search only works on sorted data.",
+      "Linear search needs the array to be sorted first.",
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Selection sort makes the same number of comparisons whatever the order of the data."
+     ],
+     "a": 1,
+     "e": "That statement is false. Linear search works on any array."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Merge sort does not use recursion.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 1,
+     "e": "Merge sort splits the array in half, sorts each half and merges them."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "Selection sort makes the same number of comparisons whatever the order of the data.",
+      "Binary search only works on sorted data.",
+      "Every recursive method needs a base case."
+     ],
+     "a": 0,
+     "e": "That statement is false. Linear search works on any array."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Insertion sort only compares the first two elements.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "Linear search needs the array to be sorted first."
+     ],
+     "a": 2,
+     "e": "Binary search on 1,000 sorted elements needs at most about 10 comparisons."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Linear search works on unsorted data.",
+      "Merge sort does not use recursion.",
+      "Insertion sort only compares the first two elements.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 0,
+     "e": "Linear search works on unsorted data."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Binary search checks every element in turn.",
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Merge sort does not use recursion."
+     ],
+     "a": 1,
+     "e": "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Linear search works on unsorted data.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Insertion sort only compares the first two elements."
+     ],
+     "a": 3,
+     "e": "That statement is false. Each new element is compared with the sorted ones before it."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "Binary search checks every element in turn.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 2,
+     "e": "Merge sort splits the array in half, sorts each half and merges them."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Insertion sort builds a sorted section at the start of the array.",
+      "Binary search checks every element in turn.",
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+     ],
+     "a": 2,
+     "e": "That statement is false. It halves the part left to search each step."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Selection sort is the fastest way to sort a large array.",
+      "Selection sort makes the same number of comparisons whatever the order of the data.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Selection sort swaps the smallest remaining element into the next position."
+     ],
+     "a": 0,
+     "e": "That statement is false. Merge sort is usually much faster on large arrays."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Linear search works on unsorted data."
+     ],
+     "a": 1,
+     "e": "That statement is false. It keeps calling itself until the program runs out of memory."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Selection sort is the fastest way to sort a large array.",
+      "Merge sort does not use recursion.",
+      "Binary search checks every element in turn."
+     ],
+     "a": 0,
+     "e": "Selection sort swaps the smallest remaining element into the next position."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Every recursive method needs a base case.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Insertion sort only compares the first two elements."
+     ],
+     "a": 3,
+     "e": "That statement is false. Each new element is compared with the sorted ones before it."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Insertion sort builds a sorted section at the start of the array.",
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "A recursive method without a base case stops after 100 calls."
+     ],
+     "a": 3,
+     "e": "That statement is false. It keeps calling itself until the program runs out of memory."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "A recursive method without a base case stops after 100 calls.",
+      "Linear search needs the array to be sorted first.",
+      "Insertion sort only compares the first two elements.",
+      "Binary search only works on sorted data."
+     ],
+     "a": 3,
+     "e": "Binary search only works on sorted data."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Linear search works on unsorted data.",
+      "Selection sort is the fastest way to sort a large array.",
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+     ],
+     "a": 2,
+     "e": "That statement is false. Merge sort is usually much faster on large arrays."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "A selection sort puts [1, 41, 25, 57, 12, 9] into ascending order. What is the array after 3 passes of the outer loop?",
+     "c": [
+      "[1, 25, 41, 57, 12, 9]",
+      "[1, 9, 12, 25, 41, 57]",
+      "[1, 9, 12, 57, 25, 41]",
+      "[1, 41, 25, 57, 12, 9]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [1, 9, 12, 57, 25, 41]."
+    },
+    {
+     "q": "An insertion sort puts [25, 36, 13, 40, 12, 16] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[12, 13, 16, 25, 36, 40]",
+      "[12, 13, 25, 36, 40, 16]",
+      "[25, 36, 13, 40, 12, 16]",
+      "[13, 25, 36, 40, 12, 16]"
+     ],
+     "a": 3,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [13, 25, 36, 40, 12, 16]."
+    },
+    {
+     "q": "int[] arr = {21, 35, 36, 46, 51, 60, 70, 84, 88, 97}; binary search for 21, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 1",
+      "4, 1, 0",
+      "51, 35, 21",
+      "5, 2, 1"
+     ],
+     "a": 1,
+     "e": "Start with low = 0 and high = 9; each step moves low or high past mid. The mids are 4, 1, 0."
+    },
+    {
+     "q": "A selection sort puts [44, 46, 21, 32, 27, 59] into ascending order. What is the array after 2 passes of the outer loop?",
+     "c": [
+      "[21, 27, 44, 32, 46, 59]",
+      "[21, 27, 32, 44, 46, 59]",
+      "[21, 44, 46, 32, 27, 59]",
+      "[44, 46, 21, 32, 27, 59]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [21, 27, 44, 32, 46, 59]."
+    },
+    {
+     "q": "An insertion sort puts [36, 44, 2, 34, 31, 23] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[36, 44, 2, 34, 31, 23]",
+      "[2, 23, 31, 34, 36, 44]",
+      "[2, 34, 36, 44, 31, 23]",
+      "[2, 36, 44, 34, 31, 23]"
+     ],
+     "a": 3,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [2, 36, 44, 34, 31, 23]."
+    },
+    {
+     "q": "int[] arr = {7, 8, 17, 21, 24, 29, 35, 37, 42, 63, 65, 86}; binary search for 17, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "6, 3",
+      "5, 2",
+      "29, 17",
+      "5"
+     ],
+     "a": 1,
+     "e": "Start with low = 0 and high = 11; each step moves low or high past mid. The mids are 5, 2."
+    },
+    {
+     "q": "An insertion sort puts [42, 10, 27, 47, 7, 3] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[10, 27, 42, 47, 7, 3]",
+      "[7, 10, 27, 42, 47, 3]",
+      "[3, 7, 10, 27, 42, 47]",
+      "[42, 10, 27, 47, 7, 3]"
+     ],
+     "a": 0,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [10, 27, 42, 47, 7, 3]."
+    },
+    {
+     "q": "A linear search looks for <b>25</b> in [55, 41, 22, 52, 40, 25]. How many items are checked?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 25 in position 6."
+    },
+    {
+     "q": "A selection sort puts [55, 20, 47, 49, 34, 45] into ascending order. What is the array after 1 pass of the outer loop?",
+     "c": [
+      "[20, 55, 47, 49, 34, 45]",
+      "[20, 34, 45, 47, 49, 55]",
+      "[55, 20, 47, 49, 34, 45]",
+      "[45, 34, 49, 47, 55, 20]"
+     ],
+     "a": 0,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [20, 55, 47, 49, 34, 45]."
+    },
+    {
+     "q": "int[] arr = {2, 29, 31, 65, 70, 73, 78, 95}; binary search for 2, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "65, 29, 2",
+      "4, 2, 1",
+      "3, 1, 0",
+      "3, 1"
+     ],
+     "a": 2,
+     "e": "Start with low = 0 and high = 7; each step moves low or high past mid. The mids are 3, 1, 0."
+    },
+    {
+     "q": "A selection sort puts [40, 38, 21, 7, 49, 35] into ascending order. What is the array after 2 passes of the outer loop?",
+     "c": [
+      "[40, 38, 21, 7, 49, 35]",
+      "[7, 21, 35, 38, 40, 49]",
+      "[7, 21, 38, 40, 49, 35]",
+      "[21, 38, 40, 7, 49, 35]"
+     ],
+     "a": 2,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [7, 21, 38, 40, 49, 35]."
+    },
+    {
+     "q": "int[] arr = {3, 9, 26, 46, 47, 55, 65, 85}; binary search for 46, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "The indexes checked are 3."
+    },
+    {
+     "q": "An insertion sort puts [32, 7, 34, 9, 27, 13] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[32, 7, 34, 9, 27, 13]",
+      "[7, 9, 27, 32, 34, 13]",
+      "[7, 9, 32, 34, 27, 13]",
+      "[7, 9, 13, 27, 32, 34]"
+     ],
+     "a": 1,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [7, 9, 27, 32, 34, 13]."
+    },
+    {
+     "q": "A linear search looks for <b>55</b> in [3, 30, 55, 44, 13, 45, 2, 53]. How many items are checked?",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 55 in position 3."
+    },
+    {
+     "q": "int[] arr = {39, 45, 49, 69, 75, 78, 80}; binary search for 28, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "3, 1, 0",
+      "3, 1",
+      "69, 45, 39",
+      "4, 2, 1"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 6; each step moves low or high past mid. The mids are 3, 1, 0."
+    },
+    {
+     "q": "int[] arr = {12, 17, 24, 36, 51, 58, 60, 87}; binary search for 36, with mid = (low + high) / 2. How many times is arr[mid] compared with the target?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The indexes checked are 3."
+    },
+    {
+     "q": "int[] arr = {12, 21, 40, 59, 60, 66, 77, 80, 98}; binary search for 35, with mid = (low + high) / 2. Which values of mid are used, in order?",
+     "c": [
+      "4, 1, 2",
+      "5, 2, 3",
+      "4, 1",
+      "60, 21, 40"
+     ],
+     "a": 0,
+     "e": "Start with low = 0 and high = 8; each step moves low or high past mid. The mids are 4, 1, 2."
+    },
+    {
+     "q": "A linear search looks for <b>9</b> in [51, 56, 10, 49, 18, 41, 9, 23]. How many items are checked?",
+     "c": [
+      "4",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 9 in position 7."
+    },
+    {
+     "q": "A selection sort puts [4, 59, 29, 39, 25, 24] into ascending order. What is the array after 2 passes of the outer loop?",
+     "c": [
+      "[4, 59, 29, 39, 25, 24]",
+      "[4, 24, 29, 39, 25, 59]",
+      "[4, 29, 59, 39, 25, 24]",
+      "[4, 24, 25, 29, 39, 59]"
+     ],
+     "a": 1,
+     "e": "Each pass finds the smallest element in the unsorted part and swaps it into the next position: [4, 24, 29, 39, 25, 59]."
+    },
+    {
+     "q": "A linear search looks for <b>40</b> in [40, 41, 33, 22, 8, 13, 23]. How many items are checked?",
+     "c": [
+      "0",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 40 in position 1."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 15,
+ "updated": "2026-12-07",
+ "country": "ph",
+ "subject": "computer-science",
+ "grade": "grade-11"
+}

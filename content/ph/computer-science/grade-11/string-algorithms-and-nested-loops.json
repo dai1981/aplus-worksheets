@@ -1,0 +1,1157 @@
+{
+ "slug": "string-algorithms-and-nested-loops",
+ "title": "String algorithms and nested loops",
+ "seo_title": "Grade 11 Computer Programming (Java): String algorithms and nested loops Worksheets",
+ "short_title": "Nested loops",
+ "domain": "Selection and Iteration",
+ "standard_code": "Strengthened SHS TechPro · Computer Programming (Java) · Selection and Iteration",
+ "standard_url": "https://www.deped.gov.ph/strengthened-shs-program/",
+ "standard_text": "Implementing String algorithms; nested iteration; informal run-time analysis by counting statement executions. (summary of the Computer Programming (Java) elective, ICT Support and Computer Programming Technologies cluster, DepEd Strengthened Senior High School curriculum)",
+ "meta_desc": "Free Philippine Grade 11 Computer Programming (Java) worksheets (Strengthened SHS, TechPro) on nested loops: looping through a String with substring, counting and reversing, nested loops and counting how many times a statement runs. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Inner loop × outer loop",
+ "key_sub": "A nested loop body runs (outer count) × (inner count) times when the inner loop does not depend on the outer one.",
+ "body_html": "<h2>How to think about it</h2><p>To process a String one character at a time, loop i from 0 to s.length() − 1 and use <b>s.substring(i, i + 1)</b>. This is how you count letters, reverse a String or build a new one. In a <b>nested loop</b> the inner loop runs completely for every repeat of the outer loop. Counting how many times a statement runs is an informal way to compare how efficient algorithms are.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>for (i = 0; i < 4; i++) for (j = 0; j < 3; j++) count++; count?</p><p class='sn-ex-s'>3 for each of 4 outer repeats.</p><p class='sn-ex-a'>Answer: 12</p></div><h2>Common mistakes</h2><ul><li>Using s.substring(i, i + 1) with i up to s.length(), which goes past the end.</li><li>Adding the loop counts instead of multiplying them.</li></ul>",
+ "faq": [
+  {
+   "q": "How do you reverse a String with a loop?",
+   "a": "Start with an empty String and add each character to the front: r = s.substring(i, i + 1) + r."
+  },
+  {
+   "q": "What does a statement execution count tell you?",
+   "a": "How the work grows with the input size, so you can compare the efficiency of two algorithms."
+  }
+ ],
+ "sets": [
+  {
+   "title": "String loops",
+   "items": [
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"P\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "The loop looks at each one-letter substring and counts the “P”s: 3."
+    },
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 3)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "PPR",
+      "PP",
+      "PE",
+      "EE"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 3, 6, …, so the letters at those indexes are joined: “PP”."
+    },
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "EPPERP",
+      "PEPPER",
+      "EPPEPR",
+      "REPPEP"
+     ],
+     "a": 3,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "OKEPR",
+      "BOOKK",
+      "BOKEER",
+      "BOKEE"
+     ],
+     "a": 3,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “BOKEE”."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "SSERDDA",
+      "ADDRESS",
+      "DDRESSA",
+      "SERDDAS"
+     ],
+     "a": 0,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "PPE",
+      "PPER",
+      "EPR",
+      "PEP"
+     ],
+     "a": 0,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “PPE”."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"S\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The loop looks at each one-letter substring and counts the “S”s: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"R\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "3",
+      "10",
+      "2"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “R”s: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"ASSESSMENT\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"M\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "10",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop looks at each one-letter substring and counts the “M”s: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"BALLOON\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "OOLLABN",
+      "ALLOONB",
+      "NOOLLAB",
+      "BALLOON"
+     ],
+     "a": 2,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"D\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "7",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "The loop looks at each one-letter substring and counts the “D”s: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 3)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "DE",
+      "ARS",
+      "ADD",
+      "AR"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 3, 6, …, so the letters at those indexes are joined: “ARS”."
+    },
+    {
+     "q": "<span class='code'>String s = \"ASSESSMENT\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "NEMSSESSAT",
+      "SSESSMENTA",
+      "ASSESSMENT",
+      "TNEMSSESSA"
+     ],
+     "a": 3,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"E\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “E”s: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"BALLOON\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"O\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "1"
+     ],
+     "a": 1,
+     "e": "The loop looks at each one-letter substring and counts the “O”s: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "EPEEKKOOBR",
+      "OOKKEEPERB",
+      "REPEEKKOOB",
+      "BOOKKEEPER"
+     ],
+     "a": 2,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>String s = \"BALLOON\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "ALO",
+      "BLON",
+      "BALL",
+      "BLO"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “BLON”."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMMITTEE\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"O\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "9",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “O”s: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"K\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "10",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "The loop looks at each one-letter substring and counts the “K”s: 2."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"A\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "7",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The loop looks at each one-letter substring and counts the “A”s: 1."
+    }
+   ]
+  },
+  {
+   "title": "Nested loops",
+   "items": [
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 3; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "16",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 3 times for each of the 4 outer repeats: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 21; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "i takes the values 2, 7, 12, 17, so the loop body runs 4 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 28; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "i takes the values 4, 9, 14, 19, 24, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 6; i++)<br>{<br>    for (int j = 0; j &lt; 2; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "18",
+      "8",
+      "5",
+      "12"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 2 times for each of the 6 outer repeats: 6 × 2 = 12."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 19; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "i takes the values 1, 5, 9, 13, 17, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 0; i &lt; 27; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "9"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 4, 8, 12, 16, 20, 24, so the loop body runs 7 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 5; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "20",
+      "12",
+      "24",
+      "9"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 5 times for each of the 4 outer repeats: 4 × 5 = 20."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 15; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "i takes the values 4, 9, 14, so the loop body runs 3 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 7; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "i goes from 3 to 7 inclusive: 7 − 3 + 1 = 5."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 3; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "9",
+      "10",
+      "18",
+      "21"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 6 times for each of the 3 outer repeats: 3 × 6 = 18."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 2; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "5",
+      "8",
+      "14"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 6 times for each of the 2 outer repeats: 2 × 6 = 12."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 5; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "11",
+      "20",
+      "35",
+      "30"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 6 times for each of the 5 outer repeats: 5 × 6 = 30."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 6; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "i goes from 3 to 6 inclusive: 6 − 3 + 1 = 4."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 12; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "10",
+      "9",
+      "8"
+     ],
+     "a": 2,
+     "e": "i goes from 4 to 12 inclusive: 12 − 4 + 1 = 9."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 8; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "8"
+     ],
+     "a": 0,
+     "e": "i goes from 4 to 8 inclusive: 8 − 4 + 1 = 5."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 6; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "25",
+      "12",
+      "42",
+      "36"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 6 times for each of the 6 outer repeats: 6 × 6 = 36."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 12; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "11",
+      "10",
+      "9",
+      "12"
+     ],
+     "a": 1,
+     "e": "i goes from 3 to 12 inclusive: 12 − 3 + 1 = 10."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 3; i++)<br>{<br>    for (int j = 0; j &lt; 2; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "5",
+      "2",
+      "9"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 2 times for each of the 3 outer repeats: 3 × 2 = 6."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 20; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "i takes the values 1, 5, 9, 13, 17, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 3; i++)<br>{<br>    for (int j = 0; j &lt; 3; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "6",
+      "4",
+      "9"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 3 times for each of the 3 outer repeats: 3 × 3 = 9."
+    }
+   ]
+  },
+  {
+   "title": "Count the steps",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 84)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "84",
+      "135",
+      "405",
+      "45"
+     ],
+     "a": 1,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 84."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 6; i++)<br>{<br>    for (int j = 0; j &lt; 4; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "15",
+      "30",
+      "10",
+      "24"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 4 times for each of the 6 outer repeats: 6 × 4 = 24."
+    },
+    {
+     "q": "<span class='code'>int n = 42;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "6",
+      "24",
+      "7",
+      "2"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 42: 4 + 2 = 6."
+    },
+    {
+     "q": "<span class='code'>int n = 144;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "72",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 23; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "i takes the values 2, 7, 12, 17, 22, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>int n = 160;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "80",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 118;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "10",
+      "11",
+      "811",
+      "3"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 118: 1 + 1 + 8 = 10."
+    },
+    {
+     "q": "<span class='code'>int n = 141;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "3",
+      "141"
+     ],
+     "a": 1,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 141: 1 + 4 + 1 = 6."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>while (x &lt; 140)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "162",
+      "54",
+      "140",
+      "486"
+     ],
+     "a": 0,
+     "e": "x goes 2, 6, 18, 54, 162 and stops at the first value that is not less than 140."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 27; i += 2)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "13",
+      "14",
+      "15",
+      "12"
+     ],
+     "a": 0,
+     "e": "i takes the values 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, so the loop body runs 13 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 4; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "8",
+      "20",
+      "16",
+      "9"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 4 times for each of the 4 outer repeats: 4 × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 5; i &lt; 15; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "i takes the values 5, 8, 11, 14, so the loop body runs 4 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 19; i += 2)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "10",
+      "8",
+      "9",
+      "11"
+     ],
+     "a": 2,
+     "e": "i takes the values 2, 4, 6, 8, 10, 12, 14, 16, 18, so the loop body runs 9 times."
+    },
+    {
+     "q": "<span class='code'>int n = 199;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "99"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 29; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "8",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "i takes the values 2, 7, 12, 17, 22, 27, so the loop body runs 6 times."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>while (x &lt; 69)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "69",
+      "486",
+      "162",
+      "54"
+     ],
+     "a": 2,
+     "e": "x goes 2, 6, 18, 54, 162 and stops at the first value that is not less than 69."
+    },
+    {
+     "q": "<span class='code'>int n = 47;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "4",
+      "23",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "n is halved (integer division) until it is 1: that takes 5 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 94;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "13",
+      "14",
+      "2",
+      "49"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 94: 9 + 4 = 13."
+    },
+    {
+     "q": "<span class='code'>int n = 133;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "3",
+      "7",
+      "331",
+      "8"
+     ],
+     "a": 1,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 133: 1 + 3 + 3 = 7."
+    },
+    {
+     "q": "<span class='code'>int n = 25;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "12"
+     ],
+     "a": 2,
+     "e": "n is halved (integer division) until it is 1: that takes 4 steps."
+    }
+   ]
+  },
+  {
+   "title": "Build a String",
+   "items": [
+    {
+     "q": "<span class='code'>System.out.println(\"4\" + 8 + 9);</span>What is printed?",
+     "c": [
+      "417",
+      "489",
+      "21",
+      "4 8 9"
+     ],
+     "a": 1,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>String s = \"MISSISSIPPI\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 3)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "IIII",
+      "MSSP",
+      "MSSPI",
+      "MISS"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 3, 6, …, so the letters at those indexes are joined: “MSSP”."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"P\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "10"
+     ],
+     "a": 1,
+     "e": "The loop looks at each one-letter substring and counts the “P”s: 1."
+    },
+    {
+     "q": "<span class='code'>System.out.println(3 + 6 + \"4\");</span>What is printed?",
+     "c": [
+      "310",
+      "364",
+      "94",
+      "13"
+     ],
+     "a": 2,
+     "e": "Left to right: 3 + 6 = 9 is int addition, then + \"4\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"5\" + (5 + 4));</span>What is printed?",
+     "c": [
+      "554",
+      "14",
+      "104",
+      "59"
+     ],
+     "a": 3,
+     "e": "The brackets are added first (9), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"2\" + 5 + 2);</span>What is printed?",
+     "c": [
+      "9",
+      "27",
+      "252",
+      "2 5 2"
+     ],
+     "a": 2,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>String s = \"BANANA\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "BNNA",
+      "AAA",
+      "BNN",
+      "BAN"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “BNN”."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMMITTEE\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "ETTIMMOCE",
+      "OMMITTEEC",
+      "EETTIMMOC",
+      "COMMITTEE"
+     ],
+     "a": 2,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>System.out.println(2 + 2 + \"4\");</span>What is printed?",
+     "c": [
+      "8",
+      "26",
+      "224",
+      "44"
+     ],
+     "a": 3,
+     "e": "Left to right: 2 + 2 = 4 is int addition, then + \"4\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(7 + 9 + \"4\");</span>What is printed?",
+     "c": [
+      "713",
+      "20",
+      "794",
+      "164"
+     ],
+     "a": 3,
+     "e": "Left to right: 7 + 9 = 16 is int addition, then + \"4\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"5\" + (8 + 1));</span>What is printed?",
+     "c": [
+      "59",
+      "581",
+      "14",
+      "131"
+     ],
+     "a": 0,
+     "e": "The brackets are added first (9), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>System.out.println(1 + 1 + \"8\");</span>What is printed?",
+     "c": [
+      "118",
+      "19",
+      "10",
+      "28"
+     ],
+     "a": 3,
+     "e": "Left to right: 1 + 1 = 2 is int addition, then + \"8\" joins text."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "ADES",
+      "ADDR",
+      "ADE",
+      "DRS"
+     ],
+     "a": 0,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “ADES”."
+    },
+    {
+     "q": "<span class='code'>String s = \"ASSESSMENT\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 3)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "ASSE",
+      "SSE",
+      "AEMT",
+      "AEM"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 3, 6, …, so the letters at those indexes are joined: “AEMT”."
+    },
+    {
+     "q": "<span class='code'>System.out.println(4 + 8 + \"1\");</span>What is printed?",
+     "c": [
+      "49",
+      "121",
+      "13",
+      "481"
+     ],
+     "a": 1,
+     "e": "Left to right: 4 + 8 = 12 is int addition, then + \"1\" joins text."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"5\" + 3 + 4);</span>What is printed?",
+     "c": [
+      "534",
+      "5 3 4",
+      "57",
+      "12"
+     ],
+     "a": 0,
+     "e": "The left operand is a String, so each + joins text."
+    },
+    {
+     "q": "<span class='code'>String s = \"BOOKKEEPER\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 3)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "BKE",
+      "BKER",
+      "OKP",
+      "BOOK"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 3, 6, …, so the letters at those indexes are joined: “BKER”."
+    },
+    {
+     "q": "<span class='code'>String s = \"MISSISSIPPI\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"I\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "5",
+      "11",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “I”s: 4."
+    },
+    {
+     "q": "<span class='code'>System.out.println(\"3\" + (3 + 3));</span>What is printed?",
+     "c": [
+      "36",
+      "63",
+      "9",
+      "333"
+     ],
+     "a": 0,
+     "e": "The brackets are added first (6), then joined to the String."
+    },
+    {
+     "q": "<span class='code'>String s = \"PEPPER\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"R\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop looks at each one-letter substring and counts the “R”s: 1."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 2; i++)<br>{<br>    for (int j = 0; j &lt; 4; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "3",
+      "8",
+      "10"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 4 times for each of the 2 outer repeats: 2 × 4 = 8."
+    },
+    {
+     "q": "<span class='code'>String s = \"MISSISSIPPI\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    r = s.substring(i, i + 1) + r;<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "PPISSISSIMI",
+      "IPPISSISSIM",
+      "ISSISSIPPIM",
+      "MISSISSIPPI"
+     ],
+     "a": 1,
+     "e": "Each letter is added to the front of r, so the string is reversed."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 26; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "6",
+      "9",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "i takes the values 1, 5, 9, 13, 17, 21, 25, so the loop body runs 7 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 0; i &lt; 17; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 4, 8, 12, 16, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"E\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “E”s: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"ADDRESS\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"R\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop looks at each one-letter substring and counts the “R”s: 1."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 2; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "3",
+      "6",
+      "8",
+      "12"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 2 times for each of the 4 outer repeats: 4 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 17; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "i takes the values 1, 4, 7, 10, 13, 16, so the loop body runs 6 times."
+    },
+    {
+     "q": "<span class='code'>String s = \"COMMITTEE\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"I\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "9",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop looks at each one-letter substring and counts the “I”s: 1."
+    },
+    {
+     "q": "<span class='code'>String s = \"BANANA\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"N\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "The loop looks at each one-letter substring and counts the “N”s: 2."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "28",
+      "10",
+      "15",
+      "24"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 6 times for each of the 4 outer repeats: 4 × 6 = 24."
+    },
+    {
+     "q": "<span class='code'>String s = \"BANANA\";<br>int count = 0;<br>for (int i = 0; i &lt; s.length(); i++)<br>{<br>    if (s.substring(i, i + 1).equals(\"A\"))<br>    {<br>        count++;<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "The loop looks at each one-letter substring and counts the “A”s: 3."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 8; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "8"
+     ],
+     "a": 0,
+     "e": "i goes from 3 to 8 inclusive: 8 − 3 + 1 = 6."
+    },
+    {
+     "q": "<span class='code'>String s = \"MISSISSIPPI\";<br>String r = \"\";<br>for (int i = 0; i &lt; s.length(); i += 2)<br>{<br>    r += s.substring(i, i + 1);<br>}<br>System.out.println(r);</span>What is printed?",
+     "c": [
+      "ISSIP",
+      "MSISP",
+      "MISSIS",
+      "MSISPI"
+     ],
+     "a": 3,
+     "e": "i takes the values 0, 2, 4, …, so the letters at those indexes are joined: “MSISPI”."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 25; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "i takes the values 4, 9, 14, 19, 24, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 3; i &lt; 17; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "i takes the values 3, 7, 11, 15, so the loop body runs 4 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 2; i++)<br>{<br>    for (int j = 0; j &lt; 3; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "5",
+      "6",
+      "2",
+      "8"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 3 times for each of the 2 outer repeats: 2 × 3 = 6."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 2; i++)<br>{<br>    for (int j = 0; j &lt; 5; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "4",
+      "10",
+      "7"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 5 times for each of the 2 outer repeats: 2 × 5 = 10."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 5; i++)<br>{<br>    for (int j = 0; j &lt; 2; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "10",
+      "7",
+      "4",
+      "15"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 2 times for each of the 5 outer repeats: 5 × 2 = 10."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 5; i++)<br>{<br>    for (int j = 0; j &lt; 4; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "25",
+      "9",
+      "20"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 4 times for each of the 5 outer repeats: 5 × 4 = 20."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "ph",
+ "subject": "computer-science",
+ "grade": "grade-11"
+}

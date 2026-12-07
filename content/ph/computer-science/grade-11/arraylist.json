@@ -1,0 +1,1157 @@
+{
+ "slug": "arraylist",
+ "title": "ArrayList",
+ "seo_title": "Grade 11 Computer Programming (Java): ArrayList Worksheets",
+ "short_title": "ArrayList",
+ "domain": "Arrays, Algorithms and Files",
+ "standard_code": "Strengthened SHS TechPro · Computer Programming (Java) · Arrays, Algorithms and Files",
+ "standard_url": "https://www.deped.gov.ph/strengthened-shs-program/",
+ "standard_text": "Wrapper classes Integer and Double; ArrayList methods; traversing ArrayLists; developing algorithms using ArrayLists, including removing elements during traversal. (summary of the Computer Programming (Java) elective, ICT Support and Computer Programming Technologies cluster, DepEd Strengthened Senior High School curriculum)",
+ "meta_desc": "Free Philippine Grade 11 Computer Programming (Java) worksheets (Strengthened SHS, TechPro) on arrayList: ArrayList add, add at an index, get, set, remove and size, wrapper classes, and removing elements while traversing. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "remove(i) shifts the rest left",
+ "key_sub": "ArrayLists grow and shrink. After remove(i), the next element moves into index i, so a loop must not skip it.",
+ "body_html": "<h2>How to think about it</h2><p>An <b>ArrayList&lt;Integer&gt;</b> is a list that can change size. Methods: <b>add(v)</b> adds to the end, <b>add(i, v)</b> inserts at index i, <b>get(i)</b>, <b>set(i, v)</b> (returns the old value), <b>remove(i)</b> (returns the removed value) and <b>size()</b>. It stores objects, so int values are <b>autoboxed</b> into Integer objects. When removing elements in a loop, the elements after the removed one shift left, so go backwards or do not increase i after a removal.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>list is [4, 8, 2]. list.add(1, 5); then list?</p><p class='sn-ex-s'>5 goes in at index 1.</p><p class='sn-ex-s'>8 and 2 shift right.</p><p class='sn-ex-a'>Answer: [4, 5, 8, 2]</p></div><h2>Common mistakes</h2><ul><li>Using length or length() instead of size().</li><li>Skipping elements when removing inside a forward loop.</li></ul>",
+ "faq": [
+  {
+   "q": "Why can't an ArrayList hold int directly?",
+   "a": "It holds objects, so Java wraps each int in an Integer (autoboxing)."
+  },
+  {
+   "q": "When should you use an ArrayList instead of an array?",
+   "a": "When the number of elements will change as the program runs."
+  }
+ ],
+ "sets": [
+  {
+   "title": "ArrayList methods",
+   "items": [
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(2);<br>list.add(15);<br>list.add(1);<br>list.add(8);<br>list.remove(1);<br>list.add(1);<br>list.set(3, 15);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[2, 15, 8, 1]",
+      "[15, 8, 1, 2]",
+      "[2, 1, 8, 15]",
+      "[2, 15, 1, 8]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [2, 1, 8, 15]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(27);<br>list.add(3);<br>list.add(3);<br>list.add(0, 2);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[2, 22, 27, 3, 3]",
+      "[22, 2, 27, 3, 3]",
+      "[3, 3, 27, 22, 2]",
+      "[22, 27, 3]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [2, 22, 27, 3, 3]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(3);<br>list.add(2);<br>list.add(8);<br>list.add(3);<br>list.remove(0);<br>list.set(2, 32);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[3, 8, 3]",
+      "[32, 8, 2]",
+      "[3, 2, 8, 3]",
+      "[2, 8, 32]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [2, 8, 32]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(27);<br>list.add(13);<br>list.add(3);<br>list.add(8);<br>list.add(39);<br>list.remove(0);<br>list.set(0, 27);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[27, 13, 3, 8]",
+      "[39, 8, 3, 27]",
+      "[27, 27, 8, 39]",
+      "[27, 3, 8, 39]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [27, 3, 8, 39]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(15);<br>list.add(25);<br>list.add(25);<br>list.set(3, 26);<br>list.add(0, 29);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[26, 25, 15, 22, 29]",
+      "[22, 29, 15, 25, 25]",
+      "[29, 22, 15, 25, 26]",
+      "[22, 15, 25, 25]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [29, 22, 15, 25, 26]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(26);<br>list.add(2);<br>list.add(3);<br>list.set(2, 7);<br>list.add(39);<br>list.add(3, 10);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[26, 2, 3, 39, 10]",
+      "[26, 2, 3]",
+      "[39, 10, 7, 2, 26]",
+      "[26, 2, 7, 10, 39]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [26, 2, 7, 10, 39]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(21);<br>list.add(9);<br>list.add(5);<br>list.add(25);<br>list.set(3, 33);<br>list.add(24);<br>System.out.println(list.get(3));</span>What is printed?",
+     "c": [
+      "33",
+      "25",
+      "24",
+      "5"
+     ],
+     "a": 0,
+     "e": "The list ends as [21, 9, 5, 33, 24]; index 3 holds 33."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(9);<br>list.add(17);<br>list.add(7);<br>list.add(10);<br>list.add(17);<br>list.add(2, 13);<br>list.remove(4);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[17, 7, 13, 17, 9]",
+      "[9, 17, 13, 7, 17]",
+      "[9, 17, 7, 10]",
+      "[9, 17, 7, 13, 10]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [9, 17, 13, 7, 17]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(16);<br>list.add(24);<br>list.add(18);<br>list.add(0, 38);<br>list.add(31);<br>list.add(36);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[38, 22, 16, 24, 18, 31, 36]",
+      "[36, 31, 18, 24, 16, 22, 38]",
+      "[22, 16, 24, 18]",
+      "[22, 38, 16, 24, 18, 31, 36]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [38, 22, 16, 24, 18, 31, 36]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(13);<br>list.add(19);<br>list.add(6);<br>list.add(13);<br>list.add(10);<br>list.set(1, 22);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[13, 19, 22, 13, 10]",
+      "[13, 19, 6, 13]",
+      "[10, 13, 6, 22, 13]",
+      "[13, 22, 6, 13, 10]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [13, 22, 6, 13, 10]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(2);<br>list.add(9);<br>list.add(27);<br>list.add(16);<br>list.set(2, 27);<br>list.add(0, 30);<br>list.add(2, 15);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[30, 2, 15, 9, 27, 16]",
+      "[16, 27, 9, 15, 2, 30]",
+      "[2, 9, 27, 16]",
+      "[2, 30, 9, 15, 27, 27]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [30, 2, 15, 9, 27, 16]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(29);<br>list.add(24);<br>list.add(8);<br>list.add(2, 13);<br>list.add(14);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[29, 24, 8]",
+      "[14, 8, 13, 24, 29]",
+      "[29, 24, 13, 8, 14]",
+      "[29, 24, 8, 13, 14]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [29, 24, 13, 8, 14]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(15);<br>list.add(13);<br>list.add(16);<br>list.add(11);<br>list.set(3, 5);<br>list.add(39);<br>list.add(12);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "4"
+     ],
+     "a": 1,
+     "e": "size() is the number of elements. The list ends as [15, 13, 16, 5, 39, 12]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(13);<br>list.add(21);<br>list.add(30);<br>list.add(21);<br>list.add(2, 23);<br>list.set(3, 34);<br>System.out.println(list.get(2));</span>What is printed?",
+     "c": [
+      "30",
+      "23",
+      "21",
+      "34"
+     ],
+     "a": 1,
+     "e": "The list ends as [13, 21, 23, 34, 21]; index 2 holds 23."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(16);<br>list.add(29);<br>list.add(29);<br>list.add(21);<br>list.remove(1);<br>list.set(1, 12);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[16, 29, 12]",
+      "[16, 12, 21]",
+      "[16, 29, 29, 21]",
+      "[21, 12, 16]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [16, 12, 21]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(30);<br>list.add(26);<br>list.add(3);<br>list.add(1);<br>list.remove(0);<br>list.remove(0);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "30",
+      "0",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "The list ends as [3, 1]; index 0 holds 3."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(17);<br>list.add(18);<br>list.add(14);<br>list.add(10);<br>list.add(2, 11);<br>list.set(0, 30);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[17, 18, 14, 10]",
+      "[30, 18, 11, 14, 10]",
+      "[17, 30, 14, 11, 10]",
+      "[10, 14, 11, 18, 30]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [30, 18, 11, 14, 10]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(28);<br>list.add(19);<br>list.add(8);<br>list.set(1, 19);<br>list.add(7);<br>list.add(1, 11);<br>System.out.println(list.get(3));</span>What is printed?",
+     "c": [
+      "7",
+      "19",
+      "3",
+      "8"
+     ],
+     "a": 3,
+     "e": "The list ends as [28, 11, 19, 8, 7]; index 3 holds 8."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(24);<br>list.add(6);<br>list.add(14);<br>list.remove(0);<br>list.add(8);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "14",
+      "24",
+      "6",
+      "0"
+     ],
+     "a": 2,
+     "e": "The list ends as [6, 14, 8]; index 0 holds 6."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(17);<br>list.add(5);<br>list.add(10);<br>list.add(5);<br>list.add(39);<br>list.add(2, 21);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "5",
+      "21",
+      "17",
+      "1"
+     ],
+     "a": 0,
+     "e": "The list ends as [17, 5, 21, 10, 5, 39]; index 1 holds 5."
+    }
+   ]
+  },
+  {
+   "title": "size and get",
+   "items": [
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(16);<br>list.add(17);<br>list.add(13);<br>list.add(33);<br>list.remove(1);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "16",
+      "13",
+      "33",
+      "17"
+     ],
+     "a": 1,
+     "e": "The list ends as [16, 13, 33]; index 1 holds 13."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(17);<br>list.add(21);<br>list.add(3);<br>list.add(9);<br>list.set(2, 4);<br>list.set(3, 38);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "4",
+      "21",
+      "17",
+      "1"
+     ],
+     "a": 1,
+     "e": "The list ends as [17, 21, 4, 38]; index 1 holds 21."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(1);<br>list.add(11);<br>list.add(21);<br>list.set(0, 19);<br>list.set(0, 31);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "11",
+      "31",
+      "21",
+      "1"
+     ],
+     "a": 0,
+     "e": "The list ends as [31, 11, 21]; index 1 holds 11."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(5);<br>list.add(6);<br>list.add(25);<br>list.add(6);<br>list.remove(1);<br>list.set(0, 12);<br>list.set(1, 20);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[12, 20, 6]",
+      "[5, 12, 20]",
+      "[5, 6, 25, 6]",
+      "[6, 20, 12]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [12, 20, 6]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(20);<br>list.add(14);<br>list.remove(1);<br>list.add(21);<br>list.add(28);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[22, 14, 21, 28]",
+      "[22, 20, 14]",
+      "[28, 21, 14, 22]",
+      "[22, 20, 21, 28]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [22, 14, 21, 28]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(30);<br>list.add(16);<br>list.add(27);<br>list.add(32);<br>list.add(32);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "size() is the number of elements. The list ends as [30, 16, 27, 32, 32]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(4);<br>list.add(15);<br>list.add(28);<br>list.add(0, 20);<br>list.set(1, 31);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[4, 20, 31, 28]",
+      "[28, 15, 31, 20]",
+      "[4, 15, 28]",
+      "[20, 31, 15, 28]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [20, 31, 15, 28]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(12);<br>list.add(16);<br>list.add(13);<br>list.add(10);<br>list.set(3, 25);<br>list.set(1, 8);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "13",
+      "12",
+      "8",
+      "16"
+     ],
+     "a": 2,
+     "e": "The list ends as [12, 8, 13, 25]; index 1 holds 8."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(21);<br>list.add(27);<br>list.add(3);<br>list.remove(2);<br>list.remove(1);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[22, 21]",
+      "[22, 3]",
+      "[22, 21, 27, 3]",
+      "[3, 22]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [22, 3]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(29);<br>list.add(20);<br>list.add(7);<br>list.add(8);<br>list.set(3, 16);<br>list.add(6);<br>System.out.println(list.get(2));</span>What is printed?",
+     "c": [
+      "16",
+      "2",
+      "7",
+      "20"
+     ],
+     "a": 2,
+     "e": "The list ends as [29, 20, 7, 16, 6]; index 2 holds 7."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(22);<br>list.add(14);<br>list.add(29);<br>list.add(19);<br>list.add(3, 40);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 2,
+     "e": "size() is the number of elements. The list ends as [22, 14, 29, 40, 19]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(14);<br>list.add(12);<br>list.add(25);<br>list.add(16);<br>list.remove(1);<br>list.remove(0);<br>list.add(31);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "14",
+      "0",
+      "25",
+      "16"
+     ],
+     "a": 2,
+     "e": "The list ends as [25, 16, 31]; index 0 holds 25."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(14);<br>list.add(28);<br>list.add(5);<br>list.add(31);<br>list.set(1, 18);<br>list.add(1, 14);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "size() is the number of elements. The list ends as [14, 14, 18, 5, 31]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(18);<br>list.add(29);<br>list.add(15);<br>list.add(30);<br>list.set(0, 14);<br>list.add(29);<br>list.add(1, 8);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "size() is the number of elements. The list ends as [14, 8, 29, 15, 30, 29]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(26);<br>list.add(5);<br>list.add(1);<br>list.add(2);<br>list.add(34);<br>list.add(1, 15);<br>list.add(9);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "6",
+      "4",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "size() is the number of elements. The list ends as [26, 15, 5, 1, 2, 34, 9]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(5);<br>list.add(2);<br>list.add(4);<br>list.add(18);<br>list.remove(2);<br>list.remove(1);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "size() is the number of elements. The list ends as [5, 18]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(19);<br>list.add(11);<br>list.add(27);<br>list.add(11);<br>list.add(0, 23);<br>list.add(17);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "4",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "size() is the number of elements. The list ends as [23, 19, 11, 27, 11, 17]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(15);<br>list.add(26);<br>list.add(7);<br>list.add(20);<br>list.add(3, 6);<br>list.add(1, 14);<br>list.remove(4);<br>System.out.println(list.get(3));</span>What is printed?",
+     "c": [
+      "3",
+      "7",
+      "20",
+      "26"
+     ],
+     "a": 1,
+     "e": "The list ends as [15, 14, 26, 7, 20]; index 3 holds 7."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(13);<br>list.add(24);<br>list.add(8);<br>list.add(4);<br>list.add(1, 33);<br>list.remove(3);<br>System.out.println(list.get(3));</span>What is printed?",
+     "c": [
+      "4",
+      "24",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "The list ends as [13, 33, 24, 4]; index 3 holds 4."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(29);<br>list.add(18);<br>list.add(2);<br>list.set(1, 22);<br>list.set(2, 23);<br>list.add(25);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "29",
+      "18",
+      "23",
+      "22"
+     ],
+     "a": 3,
+     "e": "The list ends as [29, 22, 23, 25]; index 1 holds 22."
+    }
+   ]
+  },
+  {
+   "title": "Removing in a loop",
+   "items": [
+    {
+     "q": "<span class='code'>// list contains [3, 8, 8, 2, 5, 5, 3, 8]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 8)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[3, 8, 2, 5, 5, 3]",
+      "[8, 8, 8]",
+      "[3, 8, 8, 2, 5, 5, 3, 8]",
+      "[3, 2, 5, 5, 3]"
+     ],
+     "a": 0,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 8s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [5, 5, 6, 5, 5, 4, 3]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 5)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[5, 5, 5, 5]",
+      "[5, 6, 5, 4, 3]",
+      "[5, 5, 6, 5, 5, 4, 3]",
+      "[6, 4, 3]"
+     ],
+     "a": 1,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 5s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(6);<br>list.add(25);<br>list.add(12);<br>list.add(8);<br>list.remove(0);<br>list.add(39);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "12",
+      "6",
+      "25",
+      "0"
+     ],
+     "a": 2,
+     "e": "The list ends as [25, 12, 8, 39]; index 0 holds 25."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(7);<br>list.add(29);<br>list.add(8);<br>list.set(2, 12);<br>list.add(0, 36);<br>list.add(0, 34);<br>System.out.println(list.get(4));</span>What is printed?",
+     "c": [
+      "29",
+      "8",
+      "4",
+      "12"
+     ],
+     "a": 3,
+     "e": "The list ends as [34, 36, 7, 29, 12]; index 4 holds 12."
+    },
+    {
+     "q": "<span class='code'>// list contains [3, 3, 9, 9, 9, 4, 3, 4]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 9)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[3, 3, 9, 9, 9, 4, 3, 4]",
+      "[9, 9, 9]",
+      "[3, 3, 4, 3, 4]",
+      "[3, 3, 9, 4, 3, 4]"
+     ],
+     "a": 3,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 9s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(25);<br>list.add(16);<br>list.add(12);<br>list.remove(0);<br>list.add(9);<br>list.add(1, 23);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[25, 16, 12]",
+      "[16, 23, 12, 9]",
+      "[9, 12, 23, 16]",
+      "[25, 12, 23, 9]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [16, 23, 12, 9]."
+    },
+    {
+     "q": "<span class='code'>// list contains [9, 5, 5, 7, 1, 8, 7, 5]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 5)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[9, 5, 7, 1, 8, 7]",
+      "[9, 5, 5, 7, 1, 8, 7, 5]",
+      "[9, 7, 1, 8, 7]",
+      "[5, 5, 5]"
+     ],
+     "a": 0,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 5s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(30);<br>list.add(17);<br>list.add(21);<br>list.add(30);<br>list.add(0, 26);<br>list.add(1);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[26, 30, 17, 21, 30, 1]",
+      "[1, 30, 21, 17, 30, 26]",
+      "[30, 17, 21]",
+      "[30, 26, 17, 21, 30, 1]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [26, 30, 17, 21, 30, 1]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(15);<br>list.add(10);<br>list.add(28);<br>list.add(2, 19);<br>list.add(7);<br>System.out.println(list.size());</span>What is printed?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "size() is the number of elements. The list ends as [15, 10, 19, 28, 7]."
+    },
+    {
+     "q": "<span class='code'>// list contains [7, 7, 7, 9, 5]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 7)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[9, 5]",
+      "[7, 7, 7]",
+      "[7, 7, 7, 9, 5]",
+      "[7, 9, 5]"
+     ],
+     "a": 3,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 7s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [3, 3, 2, 7, 1]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 3)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[2, 7, 1]",
+      "[3, 3]",
+      "[3, 2, 7, 1]",
+      "[3, 3, 2, 7, 1]"
+     ],
+     "a": 2,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 3s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [9, 5, 5, 2, 5, 2, 3]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 5)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[5, 5, 5]",
+      "[9, 5, 2, 2, 3]",
+      "[9, 2, 2, 3]",
+      "[9, 5, 5, 2, 5, 2, 3]"
+     ],
+     "a": 1,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 5s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [9, 7, 3, 3, 3, 8]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 3)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[3, 3, 3]",
+      "[9, 7, 8]",
+      "[9, 7, 3, 8]",
+      "[9, 7, 3, 3, 3, 8]"
+     ],
+     "a": 2,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 3s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(16);<br>list.add(29);<br>list.add(19);<br>list.add(29);<br>list.add(2, 23);<br>list.remove(0);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "23",
+      "16",
+      "0",
+      "29"
+     ],
+     "a": 3,
+     "e": "The list ends as [29, 23, 19, 29]; index 0 holds 29."
+    },
+    {
+     "q": "<span class='code'>// list contains [4, 4, 5, 9, 1, 4, 6, 7]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 4)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[4, 5, 9, 1, 6, 7]",
+      "[4, 4, 4]",
+      "[4, 4, 5, 9, 1, 4, 6, 7]",
+      "[5, 9, 1, 6, 7]"
+     ],
+     "a": 0,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 4s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [1, 1, 8, 1, 5, 9, 6, 1]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 1)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[1, 1, 8, 1, 5, 9, 6, 1]",
+      "[1, 1, 1, 1]",
+      "[8, 5, 9, 6]",
+      "[1, 8, 5, 9, 6]"
+     ],
+     "a": 3,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 1s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(10);<br>list.add(18);<br>list.add(19);<br>list.set(1, 21);<br>list.remove(0);<br>System.out.println(list.get(0));</span>What is printed?",
+     "c": [
+      "0",
+      "21",
+      "10",
+      "19"
+     ],
+     "a": 1,
+     "e": "The list ends as [21, 19]; index 0 holds 21."
+    },
+    {
+     "q": "<span class='code'>// list contains [4, 6, 7, 5, 5, 5, 9]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 5)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[4, 6, 7, 5, 5, 5, 9]",
+      "[5, 5, 5]",
+      "[4, 6, 7, 5, 9]",
+      "[4, 6, 7, 9]"
+     ],
+     "a": 2,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 5s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [1, 1, 8, 1, 5, 1, 2]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 1)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[8, 5, 2]",
+      "[1, 1, 8, 1, 5, 1, 2]",
+      "[1, 8, 5, 2]",
+      "[1, 1, 1, 1]"
+     ],
+     "a": 2,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 1s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(10);<br>list.add(20);<br>list.add(15);<br>list.add(17);<br>list.remove(0);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[20, 15, 17]",
+      "[17, 15, 20]",
+      "[10, 15, 17]",
+      "[10, 20, 15]"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [20, 15, 17]."
+    }
+   ]
+  },
+  {
+   "title": "Data words",
+   "items": [
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "Programs that use personal data should keep it secure and private.",
+      "list.length gives the size of an ArrayList.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "An ArrayList's size is fixed when it is created."
+     ],
+     "a": 0,
+     "e": "Programs that use personal data should keep it secure and private."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "arr.length() gives the length of an array.",
+      "An ArrayList's size is fixed when it is created.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "An ArrayList cannot hold primitive int values directly; it holds Integer objects."
+     ],
+     "a": 3,
+     "e": "An ArrayList cannot hold primitive int values directly; it holds Integer objects."
+    },
+    {
+     "q": "Which term is described here: a class such as Integer or Double that stores a primitive value as an object?",
+     "c": [
+      "a data set",
+      "autoboxing",
+      "unboxing",
+      "a wrapper class"
+     ],
+     "a": 3,
+     "e": "A wrapper class: a class such as Integer or Double that stores a primitive value as an object."
+    },
+    {
+     "q": "Which term is described here: the automatic conversion of an Integer to an int?",
+     "c": [
+      "unboxing",
+      "hasNext()",
+      "an ArrayList",
+      "a wrapper class"
+     ],
+     "a": 0,
+     "e": "Unboxing: the automatic conversion of an Integer to an int."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "Data from a file is read in order, one item at a time.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "Collecting data never raises ethical questions.",
+      "An enhanced for loop can be used to change the values stored in an array."
+     ],
+     "a": 0,
+     "e": "Data from a file is read in order, one item at a time."
+    },
+    {
+     "q": "Which statement about ArrayLists and arrays is false?",
+     "c": [
+      "Data from a file is read in order, one item at a time.",
+      "list.size() gives the number of elements in an ArrayList.",
+      "list.length gives the size of an ArrayList.",
+      "ArrayList indexes start at 0, like array indexes."
+     ],
+     "a": 2,
+     "e": "That statement is false. Use list.size()."
+    },
+    {
+     "q": "What is Integer.MAX_VALUE?",
+     "c": [
+      "returns true while there is more input to read",
+      "a fixed-size list of elements of one type",
+      "the largest value an int can hold",
+      "a collection of related data, often stored in a file or an array"
+     ],
+     "a": 2,
+     "e": "Integer.MAX_VALUE: the largest value an int can hold."
+    },
+    {
+     "q": "Which term is described here: a list that can grow and shrink, which holds objects such as Integer?",
+     "c": [
+      "an array",
+      "a data set",
+      "hasNext()",
+      "an ArrayList"
+     ],
+     "a": 3,
+     "e": "An ArrayList: a list that can grow and shrink, which holds objects such as Integer."
+    },
+    {
+     "q": "Which statement about ArrayLists and arrays is true?",
+     "c": [
+      "An ArrayList's size is fixed when it is created.",
+      "Integer.MIN_VALUE is the smallest value an int can hold.",
+      "arr.length() gives the length of an array.",
+      "remove(i) leaves a gap in an ArrayList."
+     ],
+     "a": 1,
+     "e": "Integer.MIN_VALUE is the smallest value an int can hold."
+    },
+    {
+     "q": "What is a wrapper class?",
+     "c": [
+      "a collection of related data, often stored in a file or an array",
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "a fixed-size list of elements of one type",
+      "an object that reads input, such as the words and numbers in a text file"
+     ],
+     "a": 1,
+     "e": "A wrapper class: a class such as Integer or Double that stores a primitive value as an object."
+    },
+    {
+     "q": "Which statement about ArrayLists and arrays is true?",
+     "c": [
+      "list.length gives the size of an ArrayList.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "Programs that use personal data should keep it secure and private.",
+      "remove(i) leaves a gap in an ArrayList."
+     ],
+     "a": 2,
+     "e": "Programs that use personal data should keep it secure and private."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is NOT correct?",
+     "c": [
+      "Data from sensors and surveys can be stored in arrays and ArrayLists.",
+      "An ArrayList's size is fixed when it is created.",
+      "ArrayList indexes start at 0, like array indexes.",
+      "Biased data can make an algorithm produce unfair results."
+     ],
+     "a": 1,
+     "e": "That statement is false. An ArrayList grows and shrinks as elements are added and removed."
+    },
+    {
+     "q": "What is a data set?",
+     "c": [
+      "the automatic conversion of an int to an Integer",
+      "a collection of related data, often stored in a file or an array",
+      "the automatic conversion of an Integer to an int",
+      "a class such as Integer or Double that stores a primitive value as an object"
+     ],
+     "a": 1,
+     "e": "A data set: a collection of related data, often stored in a file or an array."
+    },
+    {
+     "q": "Which term is described here: the largest value an int can hold?",
+     "c": [
+      "a data set",
+      "a wrapper class",
+      "Integer.MAX_VALUE",
+      "hasNext()"
+     ],
+     "a": 2,
+     "e": "Integer.MAX_VALUE: the largest value an int can hold."
+    },
+    {
+     "q": "What is a Scanner?",
+     "c": [
+      "the automatic conversion of an int to an Integer",
+      "an object that reads input, such as the words and numbers in a text file",
+      "the largest value an int can hold",
+      "a class such as Integer or Double that stores a primitive value as an object"
+     ],
+     "a": 1,
+     "e": "A Scanner: an object that reads input, such as the words and numbers in a text file."
+    },
+    {
+     "q": "Which term is described here: an object that reads input, such as the words and numbers in a text file?",
+     "c": [
+      "a Scanner",
+      "a wrapper class",
+      "Integer.MAX_VALUE",
+      "hasNext()"
+     ],
+     "a": 0,
+     "e": "A Scanner: an object that reads input, such as the words and numbers in a text file."
+    },
+    {
+     "q": "What is hasNext()?",
+     "c": [
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "an object that reads input, such as the words and numbers in a text file",
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "returns true while there is more input to read"
+     ],
+     "a": 3,
+     "e": "HasNext(): returns true while there is more input to read."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "ArrayList indexes start at 0, like array indexes.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "Collecting data never raises ethical questions.",
+      "list.length gives the size of an ArrayList."
+     ],
+     "a": 0,
+     "e": "ArrayList indexes start at 0, like array indexes."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "remove(i) leaves a gap in an ArrayList.",
+      "Biased data can make an algorithm produce unfair results.",
+      "arr.length() gives the length of an array."
+     ],
+     "a": 2,
+     "e": "Biased data can make an algorithm produce unfair results."
+    },
+    {
+     "q": "Which sentence about ArrayLists and arrays is correct?",
+     "c": [
+      "arr.length() gives the length of an array.",
+      "Collecting data never raises ethical questions.",
+      "An enhanced for loop can be used to change the values stored in an array.",
+      "Data from sensors and surveys can be stored in arrays and ArrayLists."
+     ],
+     "a": 3,
+     "e": "Data from sensors and surveys can be stored in arrays and ArrayLists."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(17);<br>list.add(16);<br>list.add(7);<br>list.add(1);<br>list.set(0, 7);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[17, 7, 7, 1]",
+      "[17, 16, 7]",
+      "[7, 16, 7, 1]",
+      "[1, 7, 16, 7]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [7, 16, 7, 1]."
+    },
+    {
+     "q": "<span class='code'>// list contains [5, 8, 8, 5, 2, 8, 8]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 8)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[5, 8, 8, 5, 2, 8, 8]",
+      "[5, 5, 2]",
+      "[8, 8, 8, 8]",
+      "[5, 8, 5, 2, 8]"
+     ],
+     "a": 3,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 8s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [2, 2, 2, 8, 7, 8, 9, 3]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 2)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[2, 2, 2, 8, 7, 8, 9, 3]",
+      "[2, 8, 7, 8, 9, 3]",
+      "[8, 7, 8, 9, 3]",
+      "[2, 2, 2]"
+     ],
+     "a": 1,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 2s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(27);<br>list.add(16);<br>list.add(13);<br>list.add(2, 23);<br>list.add(38);<br>System.out.println(list.get(2));</span>What is printed?",
+     "c": [
+      "13",
+      "16",
+      "2",
+      "23"
+     ],
+     "a": 3,
+     "e": "The list ends as [27, 16, 23, 13, 38]; index 2 holds 23."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(24);<br>list.add(16);<br>list.add(18);<br>list.set(2, 33);<br>list.add(24);<br>list.remove(0);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[24, 16, 18]",
+      "[16, 33, 24]",
+      "[24, 18, 24]",
+      "[24, 33, 16]"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [16, 33, 24]."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(6);<br>list.add(8);<br>list.add(3);<br>list.add(2, 38);<br>list.add(1, 22);<br>System.out.println(list.get(2));</span>What is printed?",
+     "c": [
+      "8",
+      "2",
+      "38",
+      "22"
+     ],
+     "a": 0,
+     "e": "The list ends as [6, 22, 8, 38, 3]; index 2 holds 8."
+    },
+    {
+     "q": "<span class='code'>// list contains [2, 2, 9, 4, 2, 1, 3, 4]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 2)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[2, 2, 2]",
+      "[2, 9, 4, 1, 3, 4]",
+      "[2, 2, 9, 4, 2, 1, 3, 4]",
+      "[9, 4, 1, 3, 4]"
+     ],
+     "a": 1,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 2s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(1);<br>list.add(13);<br>list.add(1);<br>list.add(2);<br>list.add(3);<br>list.set(1, 36);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[1, 13, 36, 2, 3]",
+      "[3, 2, 1, 36, 1]",
+      "[1, 36, 1, 2, 3]",
+      "[1, 13, 1, 2]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [1, 36, 1, 2, 3]."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "hasNext() – returns true while there is more input to read",
+      "a Scanner – an object that reads input, such as the words and numbers in a text file",
+      "an ArrayList – a list that can grow and shrink, which holds objects such as Integer",
+      "an array – a collection of related data, often stored in a file or an array"
+     ],
+     "a": 3,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(21);<br>list.add(6);<br>list.add(19);<br>list.add(20);<br>list.remove(2);<br>list.set(1, 3);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[21, 6, 3]",
+      "[20, 3, 21]",
+      "[21, 3, 20]",
+      "[21, 6, 19]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [21, 3, 20]."
+    },
+    {
+     "q": "<span class='code'>// list contains [4, 7, 7, 8, 8, 4, 6, 8]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 8)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[4, 7, 7, 8, 4, 6]",
+      "[4, 7, 7, 8, 8, 4, 6, 8]",
+      "[8, 8, 8]",
+      "[4, 7, 7, 4, 6]"
+     ],
+     "a": 0,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 8s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "<span class='code'>// list contains [7, 6, 2, 7, 5, 5, 5, 9, 2]<br>for (int i = 0; i &lt; list.size(); i++)<br>{<br>    if (list.get(i) == 5)<br>    {<br>        list.remove(i);<br>    }<br>}<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[7, 6, 2, 7, 5, 5, 5, 9, 2]",
+      "[7, 6, 2, 7, 5, 9, 2]",
+      "[5, 5, 5]",
+      "[7, 6, 2, 7, 9, 2]"
+     ],
+     "a": 1,
+     "e": "After remove(i), the next element slides into index i, but i++ skips over it. When two 5s are next to each other, the second one is missed. Loop backwards (or do not increase i after a removal) to fix it."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "autoboxing – returns true while there is more input to read",
+      "a data set – a fixed-size list of elements of one type",
+      "hasNext() – returns true while there is more input to read",
+      "an array – a collection of related data, often stored in a file or an array"
+     ],
+     "a": 2,
+     "e": "HasNext(): returns true while there is more input to read."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(29);<br>list.add(4);<br>list.add(18);<br>list.add(21);<br>list.set(2, 33);<br>list.add(2, 6);<br>list.add(4);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[29, 4, 18, 21]",
+      "[29, 4, 18, 6, 33, 4]",
+      "[4, 21, 33, 6, 4, 29]",
+      "[29, 4, 6, 33, 21, 4]"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [29, 4, 6, 33, 21, 4]."
+    },
+    {
+     "q": "Which term is described here: a fixed-size list of elements of one type?",
+     "c": [
+      "an array",
+      "unboxing",
+      "autoboxing",
+      "an ArrayList"
+     ],
+     "a": 0,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(8);<br>list.add(7);<br>list.add(28);<br>list.set(0, 40);<br>list.add(5);<br>list.set(3, 39);<br>System.out.println(list);</span>What is printed?",
+     "c": [
+      "[39, 28, 7, 40]",
+      "[8, 7, 28]",
+      "[40, 7, 28, 39]",
+      "[8, 40, 28, 5]"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0. add(i, v) inserts at index i and shifts the rest right; remove(i) deletes index i and shifts the rest left. The list ends as [40, 7, 28, 39]."
+    },
+    {
+     "q": "Which term is described here: the automatic conversion of an int to an Integer?",
+     "c": [
+      "autoboxing",
+      "a data set",
+      "a Scanner",
+      "an array"
+     ],
+     "a": 0,
+     "e": "Autoboxing: the automatic conversion of an int to an Integer."
+    },
+    {
+     "q": "<span class='code'>ArrayList&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();<br>list.add(30);<br>list.add(26);<br>list.add(11);<br>list.add(24);<br>list.add(34);<br>list.add(2);<br>list.remove(1);<br>System.out.println(list.get(1));</span>What is printed?",
+     "c": [
+      "11",
+      "30",
+      "26",
+      "24"
+     ],
+     "a": 0,
+     "e": "The list ends as [30, 11, 24, 34, 2]; index 1 holds 11."
+    },
+    {
+     "q": "What is an array?",
+     "c": [
+      "the automatic conversion of an Integer to an int",
+      "a class such as Integer or Double that stores a primitive value as an object",
+      "a collection of related data, often stored in a file or an array",
+      "a fixed-size list of elements of one type"
+     ],
+     "a": 3,
+     "e": "An array: a fixed-size list of elements of one type."
+    },
+    {
+     "q": "What is an ArrayList?",
+     "c": [
+      "returns true while there is more input to read",
+      "a list that can grow and shrink, which holds objects such as Integer",
+      "an object that reads input, such as the words and numbers in a text file",
+      "the largest value an int can hold"
+     ],
+     "a": 1,
+     "e": "An ArrayList: a list that can grow and shrink, which holds objects such as Integer."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 13,
+ "updated": "2026-12-07",
+ "country": "ph",
+ "subject": "computer-science",
+ "grade": "grade-11"
+}
