@@ -1513,6 +1513,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatique') return topic_defs_informatique_fr();
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'informatica' && $country === 'nl') return topic_defs_informatica_nl();
+    if ($subject === 'informatyka' && $country === 'pl') return topic_defs_informatyka_pl();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
     if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
@@ -1971,6 +1972,21 @@ function topic_defs_educacion_digital_ar() {
     $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, Ley 25.326 y leyes del entorno digital.';
     $t['ciudadania-digital']['blurb'] = 'Netiqueta y sustentabilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
     return $t;
+}
+
+function topic_defs_informatyka_pl() {
+    return array(
+        'programowanie-i-algorytmy' => array('name' => 'Programowanie i algorytmy', 'in' => '/^(myslenie-komputacyjne|algorytmy-i-programowanie|typy-danych-i-zmienne|grafy|listy-i-slowniki|funkcje|debugowanie|wyszukiwanie-i-sortowanie|stos-i-kolejka|drzewa-i-grafy|rekurencja|modelowanie-i-symulacje|robotyka-i-czujniki|zlozonosc-obliczeniowa|automaty-i-logika)$/', 'out' => '/^$/',
+            'blurb' => 'Myślenie komputacyjne, programowanie w Pythonie ze zmiennymi, warunkami, pętlami, listami i funkcjami, debugowanie, wyszukiwanie i sortowanie, stos, kolejka, drzewa i grafy, rekurencja, symulacje, robotyka, złożoność obliczeniowa i automaty.'),
+        'dane-i-reprezentacja' => array('name' => 'Dane i ich reprezentacja', 'in' => '/^(reprezentacja-danych|kompresja-i-multimedia|kod-u2-i-arytmetyka-dwojkowa|sztuczna-inteligencja)$/', 'out' => '/^$/',
+            'blurb' => 'Bity i bajty, system dwójkowy i szesnastkowy, tekst i obraz w bitach, kompresja, kod U2 i sztuczna inteligencja, która uczy się na danych.'),
+        'sprzet-i-sieci' => array('name' => 'Sprzęt i sieci komputerowe', 'in' => '/^(pliki-foldery-i-aplikacje|sprzet-i-oprogramowanie|sieci-i-internet|logika-i-bramki-logiczne|protokoly-i-adresy-ip|obliczenia-rownolegle|jak-dziala-internet)$/', 'out' => '/^$/',
+            'blurb' => 'Pliki i aplikacje, sprzęt i oprogramowanie, bramki logiczne, sieci, pakiety danych, protokoły i adresy IP, obliczenia równoległe i działanie internetu.'),
+        'arkusze-i-bazy-danych' => array('name' => 'Arkusze kalkulacyjne i bazy danych', 'in' => '/^(dane-w-arkuszu-kalkulacyjnym|dane-i-statystyka|bazy-danych-i-sql)$/', 'out' => '/^$/',
+            'blurb' => 'Formuły i funkcje arkusza kalkulacyjnego, średnia, mediana i dominanta, tabele i klucze oraz zapytania SQL.'),
+        'bezpieczenstwo-i-spoleczenstwo' => array('name' => 'Bezpieczeństwo i społeczeństwo', 'in' => '/^(bezpiecznie-i-odpowiedzialnie-w-sieci|prywatnosc-i-bezpieczne-konta|falszywe-informacje|cyberbezpieczenstwo|kryptografia|prawo-i-etyka|projekty-i-zawody)$/', 'out' => '/^$/',
+            'blurb' => 'Netykieta i cyfrowy ślad, dane osobowe i RODO, silne hasła, fałszywe informacje i deepfake, złośliwe oprogramowanie, kryptografia, prawo autorskie i zawody informatyczne.'),
+    );
 }
 
 function topic_defs_informatica_nl() {

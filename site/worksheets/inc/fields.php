@@ -10,7 +10,7 @@
 function subject_group($s) {
     if ($s === 'science') return 'science';
     if (preg_match('/^(mat|toan$|rekenen$|wiskunde$)/', $s)) return 'math';
-    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|computacao|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
+    if (preg_match('/^(computing|computer-science|digital-technologies|informati[a-z]*|informatyka|computacao|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|tin-hoc|bilisim|datavetenskap|programmering)$/', $s)) return 'computing';
     return '';
 }
 
@@ -128,6 +128,8 @@ const MQ_TOPIC_FIELD = array(
     'seguranca-e-criptografia' => 'cs-society', 'cultura-digital' => 'cs-society',
     'programmeren-en-algoritmen' => 'cs-algorithms', 'data-en-representatie' => 'cs-data', 'digitale-systemen-en-netwerken' => 'cs-systems cs-networks',
     'spreadsheets-en-databases' => 'cs-databases', 'veiligheid-en-samenleving' => 'cs-society',
+    'programowanie-i-algorytmy' => 'cs-algorithms', 'dane-i-reprezentacja' => 'cs-data', 'sprzet-i-sieci' => 'cs-systems cs-networks',
+    'arkusze-i-bazy-danych' => 'cs-databases', 'bezpieczenstwo-i-spoleczenstwo' => 'cs-society',
     'algorithms-and-programs' => 'cs-algorithms', 'computing-systems' => 'cs-systems cs-networks', 'data-and-information' => 'cs-data cs-databases',
     'artificial-intelligence' => 'cs-data', 'digital-culture' => 'cs-society',
     'algoritma-dan-pemrograman' => 'cs-algorithms', 'sistem-komputer-dan-data-digital' => 'cs-systems cs-data', 'jaringan-komputer-dan-internet' => 'cs-networks',

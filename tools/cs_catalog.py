@@ -12,6 +12,8 @@ SUBJ = {
                           "intro": "Short lessons, 100 practice questions per topic and printable A4 worksheets with answers, following the National Curriculum in England computing programmes of study from Year 1, GCSE Computer Science (Year 10–11) and A level Computer Science (Year 12–13). Algorithms, programming, binary, networks, online safety and more."},
     ("us", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "Short lessons, 100 practice questions per topic and printable worksheets with answer keys, aligned to the CSTA K–12 Computer Science Standards, with AP Computer Science Principles and AP Computer Science A practice for high school."},
+    ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
+                            "intro": "Karty pracy z informatyki z odpowiedziami dla klas 6–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
                             "intro": "Werkbladen informatica met antwoorden voor klas 1 tot en met 3 (conceptkerndoelen digitale geletterdheid) en klas 4 havo/vwo (examenprogramma informatica): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om te printen. Computational thinking en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en kunstmatige intelligentie."},
     ("ch", "informatik"): {"name": "Informatik", "sort": 4,
@@ -116,6 +118,12 @@ NLI = {
     "klas-2": ("Klas 2", 10, "Informatica klas 2: grafen, compressie en media, logische poorten, protocollen en IP-adressen, data en statistiek, lijsten en dictionaries, functies, debuggen en privacy."),
     "klas-3": ("Klas 3", 11, "Informatica klas 3: zoeken en sorteren, stacks en queues, bomen en grafen, recursie, simulaties, robotica en sensoren, parallel rekenen, hoe internet werkt en nepnieuws."),
     "klas-4": ("Klas 4 (havo/vwo)", 12, "Informatica klas 4 havo/vwo (examenprogramma informatica): databases en SQL, cyberveiligheid, cryptografie, complexiteit, two’s complement, automaten, kunstmatige intelligentie, recht en ethiek en projecten."),
+}
+PLI = {
+    "klasa-6": ("Klasa 6", 6, "Informatyka w klasie 6: myślenie komputacyjne, pliki i aplikacje, sprzęt i oprogramowanie, sieci, arkusz kalkulacyjny, algorytmy i programowanie w Pythonie, typy danych, bity i bajty oraz odpowiedzialność w sieci."),
+    "klasa-7": ("Klasa 7", 7, "Informatyka w klasie 7: grafy, kompresja i multimedia, bramki logiczne, protokoły i adresy IP, dane i statystyka, listy i słowniki, funkcje, debugowanie oraz prywatność i bezpieczne konta."),
+    "klasa-8": ("Klasa 8", 8, "Informatyka w klasie 8: wyszukiwanie i sortowanie, stos i kolejka, drzewa i grafy, rekurencja, symulacje, robotyka i czujniki, obliczenia równoległe, jak działa internet i fałszywe informacje."),
+    "liceum-1": ("Liceum, klasa 1", 9, "Informatyka w 1. klasie liceum (zakres podstawowy): bazy danych i SQL, cyberbezpieczeństwo, kryptografia, złożoność obliczeniowa, kod U2, automaty i logika, sztuczna inteligencja, prawo i etyka oraz projekty zespołowe."),
 }
 CHI = {
     "klasse-5": ("5. Klasse", 5, "Medien und Informatik 5. Klasse: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet."),
@@ -235,6 +243,10 @@ def main():
         if os.path.isdir(os.path.join(base, "nl", "informatica", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("nl", "informatica", slug)]
             c["grades"].append({"country": "nl", "subject": "informatica", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in PLI.items():
+        if os.path.isdir(os.path.join(base, "pl", "informatyka", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("pl", "informatyka", slug)]
+            c["grades"].append({"country": "pl", "subject": "informatyka", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in CHI.items():
         if os.path.isdir(os.path.join(base, "ch", "informatik", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("ch", "informatik", slug)]
