@@ -257,6 +257,15 @@ def build_index(L):
             pm = pm.replace('<span>%s</span>' % t["p_my"], '<span>%s</span>' % " · ".join(CC[L][c] for c in OWN[L]))
             if L in WSL:
                 pm = pm.replace('<b>%s</b>' % t["p_m"], '<b>%s</b>' % WSL[L][1])
+    pc = ""
+    if L != "en" and OWN.get(L) and "m" in order:
+        # 情報（computing）の教科があれば、学習帳の となりに ボタン（下の教科タイルへ）
+        _cc = OWN[L][0]
+        for _s in cards.subjects(_cc):
+            if cards.kind(_s["slug"]) == "computing" and cards.count(_cc, _s["slug"]):
+                pc = cards.pbtn("#s-%s-%s" % (_cc, _s["slug"]), "computing", "pk-computing", html.escape(_s["name"]),
+                                cards.tl(L, cards.count(_cc, _s["slug"])), ' data-k="cs"')
+                break
     if L == "ja":
         pk = "".join('<a href="%s"><small>%s</small><b>%s</b><span>%s</span></a>' % (u, "英語漬け.com", b, sub) for b, sub, u in JA_SUBJ[:4])
         h += '</div></div>\n<main class="wrap">\n'
@@ -267,7 +276,7 @@ def build_index(L):
                  "一覧から探す", "".join('<a class="scard" href="%s"><b>%s</b><span>%s</span></a>' % (u, b, sub) for b, sub, u in JA_ALL)))
         order = ""
     else:
-        h += '  <div class="pick" id="pick">%s</div>\n</div></div>\n<main class="wrap">\n' % "".join({"j": pj, "e": pe, "m": pm}[k] for k in order)
+        h += '  <div class="pick" id="pick">%s</div>\n</div></div>\n<main class="wrap">\n' % "".join({"j": pj, "e": pe, "m": pm + pc}[k] for k in order)
     # ---- sections
     sj = '<section class="lang" id="japanese"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s</h2></div>\n  <p class="lead">%s</p>%s<div class="choices">' % (ICO["japanese"], t["j_h"], t["j_lead"],
         lvls([("/japanese/%s/jlpt/n%dindex.html" % (LV_J[L][0], 5 - i), "N%d" % (5 - i), LV_J[L][1][i]) for i in range(5)]) if L in LV_J else "")

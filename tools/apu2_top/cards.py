@@ -87,7 +87,7 @@ import re as _re
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
-    if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|computacao|informatics|digital-technologies)$", slug): return "computing"
+    if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital)$", slug): return "computing"
     return "math"
 
 
@@ -156,7 +156,7 @@ CSS_HERO = ("<style>.hero h1{font-size:clamp(28px,7vw,46px)}"
             ".hchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}"
             ".hchips li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700}"
             ".hchips .wt-ic{width:18px;height:18px;color:#ffd84d}"
-            ".pick{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px;max-width:640px}"
+            ".pick{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px;max-width:780px}"
             ".pick a{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border-radius:14px}"
             ".pick a .pk-i{margin:0}.pick a .pk-t{display:flex;flex-direction:column;min-width:0}"
             ".pick a b{font-size:17px;line-height:1.2}.pick a .pk-t span{font-size:12px;opacity:.85;margin-top:2px}"
