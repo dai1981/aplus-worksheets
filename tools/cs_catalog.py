@@ -30,7 +30,12 @@ SUBJ = {
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
     ("es", "tecnologia-y-digitalizacion"): {"name": "Tecnología y Digitalización", "sort": 4,
                                            "intro": "Fichas de Tecnología y Digitalización de 1.º a 3.º de ESO y de Digitalización de 4.º de ESO con soluciones, según la LOMLOE (Real Decreto 217/2022): para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una ficha para imprimir (A4). Pensamiento computacional y programación en Python, datos y algoritmos, redes e internet, robótica, seguridad y criptografía, inteligencia artificial y ciudadanía digital."},
+    ("mx", "cultura-digital"): {"name": "Cultura Digital", "sort": 4,
+                               "intro": "Ejercicios de Cultura Digital I, II y III para el bachillerato, con respuestas, según las progresiones de aprendizaje del MCCEMS: para cada tema, una explicación breve, 100 ejercicios corregidos al momento y una hoja para imprimir. Ciudadanía digital, seguridad y datos personales, comunicación y colaboración, pensamiento algorítmico y programación en Python, bases de datos, redes, robótica e inteligencia artificial."},
 }
+MX = {"cultura-digital-1": ("Cultura Digital I", 10, "Cultura Digital I (1.er semestre): ciudadanía digital, noticias falsas y ciberacoso, datos personales y seguridad, derechos digitales, bienestar digital, autoría, trabajo colaborativo, almacenamiento de datos e internet."),
+      "cultura-digital-2": ("Cultura Digital II", 11, "Cultura Digital II (2.º semestre): pensamiento algorítmico y programación en Python con tipos de datos, selección, repetición, funciones, listas y diccionarios, depuración, recursividad, búsqueda y ordenación, grafos y árboles."),
+      "cultura-digital-3": ("Cultura Digital III", 12, "Cultura Digital III (3.er semestre): bases de datos y hojas de cálculo, simulación, robótica, inteligencia artificial, redes y protocolos, criptografía, seguridad, experiencia de usuario, creación digital y tecnología en la sociedad y el trabajo.")}
 ES = {"1-eso": ("1.º de ESO", 7, "Tecnología y Digitalización de 1.º de ESO: tipos de datos, algoritmos con secuencia, selección y repetición, descomposición y funciones, almacenamiento y compresión, paquetes de datos y sostenibilidad digital."),
       "2-eso": ("2.º de ESO", 8, "Tecnología y Digitalización de 2.º de ESO: listas y diccionarios en Python, depuración, grafos, funciones, protocolos de red, ciudadanía en las redes sociales y creación digital."),
       "3-eso": ("3.º de ESO", 9, "Tecnología y Digitalización de 3.º de ESO: recursividad, búsqueda y ordenación, estructuras de datos, árboles y grafos, simulación, robótica, internet, datos personales y uso crítico de los medios."),
@@ -167,6 +172,10 @@ def main():
         if os.path.isdir(os.path.join(base, "br", "computacao", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("br", "computacao", slug)]
             c["grades"].append({"country": "br", "subject": "computacao", "slug": slug, "name": name, "intro": intro, "sort": sort})
+    for slug, (name, sort, intro) in MX.items():
+        if os.path.isdir(os.path.join(base, "mx", "cultura-digital", slug)):
+            c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("mx", "cultura-digital", slug)]
+            c["grades"].append({"country": "mx", "subject": "cultura-digital", "slug": slug, "name": name, "intro": intro, "sort": sort})
     for slug, (name, sort, intro) in ES.items():
         if os.path.isdir(os.path.join(base, "es", "tecnologia-y-digitalizacion", slug)):
             c["grades"] = [g for g in c["grades"] if (g["country"], g["subject"], g["slug"]) != ("es", "tecnologia-y-digitalizacion", slug)]
@@ -183,7 +192,7 @@ def main():
             c["grades"].append({"country": "de", "subject": "informatik", "slug": slug, "name": "Klasse %d" % n, "intro": intro, "sort": n})
     with open(P, "w", encoding="utf-8") as f:
         f.write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
-    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion")), "computing grades")
+    print("ok", sum(1 for g in c["grades"] if g["subject"] in ("computing", "computer-science", "informatik", "informatique", "informatica", "computacao", "digital-technologies", "informatics", "tecnologia-y-digitalizacion", "cultura-digital")), "computing grades")
 
 
 if __name__ == "__main__":

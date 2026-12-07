@@ -1513,6 +1513,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'informatica' && $country === 'it') return topic_defs_informatica_it();
     if ($subject === 'computacao' && $country === 'br') return topic_defs_computacao_br();
     if ($subject === 'tecnologia-y-digitalizacion' && $country === 'es') return topic_defs_tecnologia_es();
+    if ($subject === 'cultura-digital' && $country === 'mx') return topic_defs_cultura_digital_mx();
     if ($subject === 'informatics' && $country === 'kr') return topic_defs_informatics_kr();
     if ($subject === 'english') return array();
     if ($subject === 'science' && $country === 'pl') return topic_defs_science_pl();
@@ -1917,6 +1918,15 @@ function topic_defs_tecnologia_es() {
         'ciudadania-digital' => array('name' => 'Ciudadanía digital', 'in' => '/^(etica-y-sostenibilidad-digital|ciudadania-en-las-redes-sociales|residuos-electronicos-y-creacion-digital|uso-critico-de-los-medios-digitales|experiencia-de-usuario|autoria-y-calidad-de-la-informacion|proyectos-colaborativos-y-comunicacion-digital|bienestar-digital-y-comunidades-en-linea|tecnologia-digital-y-sociedad|tecnologias-digitales-y-mundo-laboral)$/', 'out' => '/^$/',
             'blurb' => 'Netiqueta y sostenibilidad, bulos y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.'),
     );
+}
+
+function topic_defs_cultura_digital_mx() {
+    $t = topic_defs_tecnologia_es();
+    $t['redes-e-internet']['in'] = str_replace('redes-de-ordenadores', 'redes-de-computadoras', $t['redes-e-internet']['in']);
+    $t['redes-e-internet']['blurb'] = 'Paquetes de datos, protocolos, direcciones IP, cómo funciona internet, redes de computadoras y sistemas distribuidos.';
+    $t['seguridad-y-privacidad']['blurb'] = 'Contraseñas y verificación en dos pasos, malware y engaños, cifrado César y XOR, datos personales, derechos ARCO y leyes del entorno digital.';
+    $t['ciudadania-digital']['blurb'] = 'Netiqueta y sostenibilidad, noticias falsas y ciberacoso, derechos de autor, experiencia de usuario, trabajo en equipo, bienestar digital, sociedad y mundo laboral.';
+    return $t;
 }
 
 function topic_defs_informatica_it() {

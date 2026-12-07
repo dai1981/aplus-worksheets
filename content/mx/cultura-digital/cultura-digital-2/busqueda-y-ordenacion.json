@@ -1,0 +1,1157 @@
+{
+ "slug": "busqueda-y-ordenacion",
+ "title": "Algoritmos de búsqueda y ordenación",
+ "seo_title": "Búsqueda y ordenación – Cultura Digital II (bachillerato): ejercicios con respuestas",
+ "short_title": "Búsqueda y ordenación",
+ "domain": "Pensamiento algorítmico",
+ "standard_code": "MCCEMS · Cultura Digital II · Pensamiento algorítmico",
+ "standard_url": "https://educacionmediasuperior.sep.gob.mx/work/models/sems/Resource/13634/1/images/Progresiones%20de%20aprendizaje%20-%20Cultura%20Digital.pdf",
+ "standard_text": "Resolver problemas con listas aplicando algoritmos clásicos de búsqueda y ordenación y comparando su eficiencia. (síntesis de las progresiones de aprendizaje de Cultura Digital II, categoría «Pensamiento algorítmico», MCCEMS, SEP 2023)",
+ "meta_desc": "Búsqueda y ordenación en Cultura Digital II (bachillerato, MCCEMS): listas, búsqueda secuencial y binaria, ordenación por burbuja, por selección y por inserción, número de comparaciones y de intercambios. 100 ejercicios corregidos al momento, con explicaciones, y una hoja para imprimir con respuestas.",
+ "key_big": "Buscar y ordenar",
+ "key_sub": "La búsqueda binaria parte la lista por la mitad en cada paso, pero solo funciona si la lista está ordenada.",
+ "body_html": "<h2>Cómo se piensa</h2><p>La <b>búsqueda secuencial</b> mira los elementos uno a uno. La <b>búsqueda binaria</b> compara con el elemento central y descarta la mitad de la lista en cada paso.</p><p>La <b>ordenación por burbuja</b> intercambia vecinos desordenados; la de <b>selección</b> lleva el menor delante; la de <b>inserción</b> coloca cada elemento en la parte ya ordenada.</p><p>En una lista ordenada de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones; la secuencial puede necesitar 1 000.</p><div class='sn-ex'><span class='sn-ex-t'>Ejemplo</span><p class='sn-ex-q'>Búsqueda binaria de 23 en [5, 9, 14, 23, 31, 40, 52]: ¿cuál es el primer elemento comparado?</p><p class='sn-ex-s'>Inicio = 0, fin = 6.</p><p class='sn-ex-s'>Centro = (0 + 6) // 2 = 3.</p><p class='sn-ex-s'>t[3] = 23.</p><p class='sn-ex-a'>Respuesta: 23, encontrado en la primera comparación</p></div><h2>Errores frecuentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Error frecuente</th><th>Lo que hay que recordar</th></tr></thead><tbody><tr><td>Usar la búsqueda binaria en una lista desordenada.</td><td>Ordénala antes o usa la búsqueda secuencial.</td></tr><tr><td>Contar las comparaciones de la burbuja como intercambios.</td><td>Solo hay intercambio cuando los vecinos están desordenados.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "¿Qué ordenación es la más rápida?",
+   "a": "Para listas grandes, algoritmos como la ordenación por mezcla (merge sort) son más rápidos que la burbuja, la selección y la inserción."
+  },
+  {
+   "q": "¿Por qué estudiar algoritmos sencillos?",
+   "a": "Muestran ideas básicas, como comparar e intercambiar, que aparecen en los algoritmos más avanzados."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Búsqueda",
+   "items": [
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>36</b> en [47, 28, 2, 34, 36, 23, 10, 1], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "4",
+      "8",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Se compara un elemento cada vez: 36 está en la posición 5."
+    },
+    {
+     "q": "En una lista ordenada de <b>1000</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "1 000",
+      "10",
+      "500",
+      "20"
+     ],
+     "a": 1,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 10 comparaciones."
+    },
+    {
+     "q": "En una lista ordenada de <b>100</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "7",
+      "14",
+      "50",
+      "100"
+     ],
+     "a": 0,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 7 comparaciones."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>29</b> en [16, 17, 38, 51, 29, 7, 37, 2], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Se compara un elemento cada vez: 29 está en la posición 5."
+    },
+    {
+     "q": "En una lista ordenada de <b>1 000 000</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "500 000",
+      "1 × 10⁶",
+      "20",
+      "40"
+     ],
+     "a": 2,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 20 comparaciones."
+    },
+    {
+     "q": "Se busca <b>19</b> con búsqueda binaria en [3, 12, 19, 26, 33, 40, 49, 74, 81] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 19?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valores comparados: 33, 12, 19."
+    },
+    {
+     "q": "En una lista ordenada de <b>31</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "5",
+      "10",
+      "31",
+      "15"
+     ],
+     "a": 0,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 5 comparaciones."
+    },
+    {
+     "q": "Se busca <b>23</b> con búsqueda binaria en [16, 19, 23, 24, 34, 37, 51, 93, 97] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 23?",
+     "c": [
+      "2",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valores comparados: 34, 19, 23."
+    },
+    {
+     "q": "Se busca <b>3</b> con búsqueda binaria en [3, 17, 33, 48, 56, 74, 81, 87, 93] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 3?",
+     "c": [
+      "4",
+      "9",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valores comparados: 56, 17, 3."
+    },
+    {
+     "q": "Se busca <b>76</b> con búsqueda binaria en [4, 11, 14, 15, 24, 33, 63, 72, 76] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 76?",
+     "c": [
+      "4",
+      "9",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Valores comparados: 24, 63, 72, 76."
+    },
+    {
+     "q": "Se busca <b>76</b> con búsqueda binaria en [2, 10, 17, 19, 25, 48, 73, 76, 77] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 76?",
+     "c": [
+      "4",
+      "8",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valores comparados: 25, 73, 76."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>40</b> en [36, 40, 50, 54, 52, 57, 58, 11], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "2",
+      "3",
+      "8",
+      "1"
+     ],
+     "a": 0,
+     "e": "Se compara un elemento cada vez: 40 está en la posición 2."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>31</b> en [23, 57, 56, 3, 31, 9, 25, 42], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Se compara un elemento cada vez: 31 está en la posición 5."
+    },
+    {
+     "q": "En una lista ordenada de <b>15</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "7",
+      "15",
+      "8",
+      "4"
+     ],
+     "a": 3,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 4 comparaciones."
+    },
+    {
+     "q": "Se busca <b>65</b> con búsqueda binaria en [1, 3, 20, 57, 60, 65, 80, 81, 89] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 65?",
+     "c": [
+      "9",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Valores comparados: 60, 80, 65."
+    },
+    {
+     "q": "Se busca <b>11</b> con búsqueda binaria en [11, 27, 29, 49, 61, 64, 86, 93, 97] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 11?",
+     "c": [
+      "4",
+      "1",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Valores comparados: 61, 27, 11."
+    },
+    {
+     "q": "En una lista ordenada de <b>63</b> elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?",
+     "c": [
+      "31",
+      "6",
+      "63",
+      "12"
+     ],
+     "a": 1,
+     "e": "Cada paso parte la lista por la mitad: unas log₂(n) + 1 = 6 comparaciones."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>35</b> en [39, 21, 35, 9, 6, 48, 31, 19], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "2",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "Se compara un elemento cada vez: 35 está en la posición 3."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>32</b> en [28, 29, 17, 10, 40, 53, 35, 32], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "7",
+      "9",
+      "1",
+      "8"
+     ],
+     "a": 3,
+     "e": "Se compara un elemento cada vez: 32 está en la posición 8."
+    },
+    {
+     "q": "Se busca <b>74</b> con búsqueda binaria en [2, 23, 25, 29, 39, 40, 72, 74, 85] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 74?",
+     "c": [
+      "9",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "Valores comparados: 39, 72, 74."
+    }
+   ]
+  },
+  {
+   "title": "Ordenación",
+   "items": [
+    {
+     "q": "Se aplica la ordenación por selección a [29, 11, 13, 17, 33, 2]. ¿Cómo queda la lista después de 2 pasos?",
+     "c": [
+      "[2, 11, 13, 17, 33, 29]",
+      "[29, 11, 13, 17, 33, 2]",
+      "[11, 13, 29, 17, 33, 2]",
+      "[2, 11, 13, 17, 29, 33]"
+     ],
+     "a": 0,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [30, 25, 18, 26, 33, 16]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Se cuentan los pares de vecinos intercambiados: 4."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [29, 22, 35, 12, 28, 13]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Se cuentan los pares de vecinos intercambiados: 4."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [17, 18, 28, 36, 11, 3]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "5",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Se cuentan los pares de vecinos intercambiados: 2."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [24, 5, 17, 18, 3, 31]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Se cuentan los pares de vecinos intercambiados: 4."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [33, 24, 35, 13, 36, 19]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 3?",
+     "c": [
+      "[13, 19, 24, 33, 35, 36]",
+      "[13, 24, 33, 35, 36, 19]",
+      "[24, 33, 35, 13, 36, 19]",
+      "[33, 24, 35, 13, 36, 19]"
+     ],
+     "a": 1,
+     "e": "Después de 3 pasos, los 4 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Se aplica la ordenación por selección a [38, 24, 10, 2, 18, 28]. ¿Cómo queda la lista después de 3 pasos?",
+     "c": [
+      "[2, 10, 18, 24, 28, 38]",
+      "[2, 10, 18, 38, 24, 28]",
+      "[2, 10, 24, 38, 18, 28]",
+      "[38, 24, 10, 2, 18, 28]"
+     ],
+     "a": 1,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Se aplica la ordenación por selección a [19, 33, 35, 18, 1, 8]. ¿Cómo queda la lista después de 1 paso?",
+     "c": [
+      "[19, 33, 35, 18, 1, 8]",
+      "[1, 8, 18, 19, 33, 35]",
+      "[1, 33, 35, 18, 19, 8]",
+      "[1, 19, 33, 35, 18, 8]"
+     ],
+     "a": 2,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [34, 17, 27, 18, 11, 37]: ¿cómo queda la lista después de la primera pasada?",
+     "c": [
+      "[17, 27, 18, 11, 37, 34]",
+      "[34, 17, 27, 18, 11, 37]",
+      "[17, 27, 18, 11, 34, 37]",
+      "[11, 17, 18, 27, 34, 37]"
+     ],
+     "a": 2,
+     "e": "Se comparan los vecinos y se intercambian los que están desordenados: al final de la pasada el mayor queda al final."
+    },
+    {
+     "q": "Se aplica la ordenación por selección a [9, 14, 38, 32, 25, 10]. ¿Cómo queda la lista después de 3 pasos?",
+     "c": [
+      "[9, 10, 14, 25, 32, 38]",
+      "[9, 14, 32, 38, 25, 10]",
+      "[9, 14, 38, 32, 25, 10]",
+      "[9, 10, 14, 32, 25, 38]"
+     ],
+     "a": 3,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [25, 36, 30, 11, 2, 3]: ¿cómo queda la lista después de la primera pasada?",
+     "c": [
+      "[25, 36, 30, 11, 2, 3]",
+      "[25, 30, 11, 2, 3, 36]",
+      "[2, 3, 11, 25, 30, 36]",
+      "[36, 30, 11, 2, 3, 25]"
+     ],
+     "a": 1,
+     "e": "Se comparan los vecinos y se intercambian los que están desordenados: al final de la pasada el mayor queda al final."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [19, 38, 14, 28, 25, 5]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 2?",
+     "c": [
+      "[14, 19, 38, 28, 25, 5]",
+      "[14, 19, 28, 38, 25, 5]",
+      "[19, 38, 14, 28, 25, 5]",
+      "[5, 14, 19, 25, 28, 38]"
+     ],
+     "a": 0,
+     "e": "Después de 2 pasos, los 3 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [18, 39, 34, 20, 22, 31]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 2?",
+     "c": [
+      "[18, 34, 39, 20, 22, 31]",
+      "[18, 20, 34, 39, 22, 31]",
+      "[18, 39, 34, 20, 22, 31]",
+      "[18, 20, 22, 31, 34, 39]"
+     ],
+     "a": 0,
+     "e": "Después de 2 pasos, los 3 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [21, 32, 12, 26, 13, 35]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 3?",
+     "c": [
+      "[12, 21, 32, 26, 13, 35]",
+      "[21, 32, 12, 26, 13, 35]",
+      "[12, 13, 21, 26, 32, 35]",
+      "[12, 21, 26, 32, 13, 35]"
+     ],
+     "a": 3,
+     "e": "Después de 3 pasos, los 4 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [14, 10, 12, 6, 16, 17]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Se cuentan los pares de vecinos intercambiados: 3."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [38, 16, 1, 13, 28, 9]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 2?",
+     "c": [
+      "[1, 13, 16, 38, 28, 9]",
+      "[1, 9, 13, 16, 28, 38]",
+      "[38, 16, 1, 13, 28, 9]",
+      "[1, 16, 38, 13, 28, 9]"
+     ],
+     "a": 3,
+     "e": "Después de 2 pasos, los 3 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [1, 27, 4, 36, 15, 24]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 4?",
+     "c": [
+      "[1, 4, 15, 27, 36, 24]",
+      "[1, 4, 15, 24, 27, 36]",
+      "[1, 4, 27, 36, 15, 24]",
+      "[1, 27, 4, 36, 15, 24]"
+     ],
+     "a": 0,
+     "e": "Después de 4 pasos, los 5 primeros elementos están ordenados entre sí."
+    },
+    {
+     "q": "Se aplica la ordenación por selección a [33, 26, 10, 5, 2, 35]. ¿Cómo queda la lista después de 2 pasos?",
+     "c": [
+      "[10, 26, 33, 5, 2, 35]",
+      "[2, 5, 33, 26, 10, 35]",
+      "[2, 5, 10, 26, 33, 35]",
+      "[33, 26, 10, 5, 2, 35]"
+     ],
+     "a": 2,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Se aplica la ordenación por selección a [15, 13, 20, 1, 34, 19]. ¿Cómo queda la lista después de 1 paso?",
+     "c": [
+      "[1, 13, 20, 15, 34, 19]",
+      "[15, 13, 20, 1, 34, 19]",
+      "[1, 13, 15, 19, 20, 34]",
+      "[13, 15, 20, 1, 34, 19]"
+     ],
+     "a": 0,
+     "e": "En cada paso se busca el menor valor de la parte sin ordenar y se intercambia con el primero de esa parte."
+    },
+    {
+     "q": "Se aplica la ordenación por inserción a [24, 37, 23, 2, 14, 27]. ¿Cómo queda la lista después de insertar los elementos de índice 1 a 3?",
+     "c": [
+      "[2, 14, 23, 24, 37, 27]",
+      "[2, 14, 23, 24, 27, 37]",
+      "[2, 23, 24, 37, 14, 27]",
+      "[24, 37, 23, 2, 14, 27]"
+     ],
+     "a": 2,
+     "e": "Después de 3 pasos, los 4 primeros elementos están ordenados entre sí."
+    }
+   ]
+  },
+  {
+   "title": "Listas en Python",
+   "items": [
+    {
+     "q": "<span class='code'>t = [33, 12, 21, 22, 44, 47, 49]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "12",
+      "33",
+      "228",
+      "49"
+     ],
+     "a": 3,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [33, 4, 34, 49, 30, 32]<br>t.append(94)<br>print(len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "8",
+      "94",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "append añade un elemento al final: la longitud aumenta en 1."
+    },
+    {
+     "q": "<span class='code'>t = [36, 6, 40, 29, 11, 12]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "40",
+      "36",
+      "6",
+      "12"
+     ],
+     "a": 0,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [37, 15, 32, 40, 38]<br>print(t[1:3])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "[32, 40]",
+      "[15, 32]",
+      "[15, 32, 40]",
+      "[37, 15]"
+     ],
+     "a": 1,
+     "e": "El corte t[1:3] se detiene antes del índice 3."
+    },
+    {
+     "q": "<span class='code'>t = [39, 5, 37, 14, 26]<br>t.append(89)<br>print(len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "89",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "append añade un elemento al final: la longitud aumenta en 1."
+    },
+    {
+     "q": "<span class='code'>t = [42, 4, 21, 34, 12, 1, 36]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "42",
+      "1",
+      "150",
+      "36"
+     ],
+     "a": 0,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [42, 3, 48, 21, 15, 30]<br>print(t[5])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "15",
+      "5",
+      "30",
+      "42"
+     ],
+     "a": 2,
+     "e": "Los índices empiezan en 0: t[5] es el elemento número 6."
+    },
+    {
+     "q": "<span class='code'>t = [26, 35, 16, 41, 7, 5]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "5",
+      "26",
+      "130",
+      "41"
+     ],
+     "a": 3,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [42, 14, 37, 47, 1]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "47",
+      "141",
+      "1",
+      "42"
+     ],
+     "a": 0,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [40, 22, 32, 36, 20, 4, 30]<br>print(t[3])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "3",
+      "36",
+      "32",
+      "20"
+     ],
+     "a": 1,
+     "e": "Los índices empiezan en 0: t[3] es el elemento número 4."
+    },
+    {
+     "q": "<span class='code'>t = [28, 24, 40, 27, 17, 43]<br>m = t[0]<br>for x in t:<br>  if x &gt; m:<br>    m = x<br>print(m)</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "179",
+      "28",
+      "43",
+      "17"
+     ],
+     "a": 2,
+     "e": "Es el algoritmo del máximo: m guarda el mayor valor visto hasta ahora."
+    },
+    {
+     "q": "<span class='code'>t = [33, 12, 25, 37, 47, 49, 3]<br>t.append(63)<br>print(len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "8",
+      "63",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "append añade un elemento al final: la longitud aumenta en 1."
+    },
+    {
+     "q": "<span class='code'>t = [27, 11, 19, 4, 30, 35, 46]<br>print(t[4:6])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "[35, 46]",
+      "[30, 35, 46]",
+      "[4, 30]",
+      "[30, 35]"
+     ],
+     "a": 3,
+     "e": "El corte t[4:6] se detiene antes del índice 6."
+    },
+    {
+     "q": "<span class='code'>t = [30, 36, 41, 8, 31]<br>print(t[-1] + t[0])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "38",
+      "30",
+      "67",
+      "61"
+     ],
+     "a": 3,
+     "e": "t[-1] es el último elemento y t[0] es el primero."
+    },
+    {
+     "q": "<span class='code'>t = [14, 28, 8, 33, 20]<br>print(t[2:4])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "[28, 8]",
+      "[33, 20]",
+      "[8, 33]",
+      "[8, 33, 20]"
+     ],
+     "a": 2,
+     "e": "El corte t[2:4] se detiene antes del índice 4."
+    },
+    {
+     "q": "<span class='code'>t = [20, 2, 21, 24, 49, 33]<br>print(t[-1] + t[0])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "35",
+      "53",
+      "69",
+      "20"
+     ],
+     "a": 1,
+     "e": "t[-1] es el último elemento y t[0] es el primero."
+    },
+    {
+     "q": "<span class='code'>t = [4, 28, 37, 1, 6]<br>t.append(89)<br>print(len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "7",
+      "6",
+      "89",
+      "5"
+     ],
+     "a": 1,
+     "e": "append añade un elemento al final: la longitud aumenta en 1."
+    },
+    {
+     "q": "<span class='code'>t = [17, 11, 22, 40, 47, 13]<br>t.append(50)<br>print(len(t))</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "7",
+      "50",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "append añade un elemento al final: la longitud aumenta en 1."
+    },
+    {
+     "q": "<span class='code'>t = [38, 30, 47, 22, 10]<br>print(t[1:3])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "[47, 22]",
+      "[30, 47, 22]",
+      "[38, 30]",
+      "[30, 47]"
+     ],
+     "a": 3,
+     "e": "El corte t[1:3] se detiene antes del índice 3."
+    },
+    {
+     "q": "<span class='code'>t = [16, 28, 7, 2, 38, 27]<br>print(t[3])</span>¿Qué muestra este programa en pantalla?",
+     "c": [
+      "38",
+      "2",
+      "7",
+      "3"
+     ],
+     "a": 1,
+     "e": "Los índices empiezan en 0: t[3] es el elemento número 4."
+    }
+   ]
+  },
+  {
+   "title": "Conceptos",
+   "items": [
+    {
+     "q": "¿Qué significa «algoritmo clásico»?",
+     "c": [
+      "comprobar si un elemento es mayor, menor o igual que otro",
+      "un algoritmo conocido y muy usado para un tipo de problema",
+      "elegir el menor elemento y colocarlo delante",
+      "la operación de cambiar de posición dos elementos"
+     ],
+     "a": 1,
+     "e": "«algoritmo clásico»: un algoritmo conocido y muy usado para un tipo de problema."
+    },
+    {
+     "q": "¿Qué frase sobre la búsqueda y la ordenación es incorrecta?",
+     "c": [
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "La búsqueda binaria solo funciona en listas ordenadas.",
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso.",
+      "La búsqueda secuencial siempre es más rápida que la binaria."
+     ],
+     "a": 3,
+     "e": "La frase «La búsqueda secuencial siempre es más rápida que la binaria» es falsa. En listas grandes y ordenadas, la binaria es mucho más rápida."
+    },
+    {
+     "q": "¿Qué afirmación sobre la búsqueda y la ordenación es verdadera?",
+     "c": [
+      "La ordenación por burbuja compara elementos lejanos.",
+      "Ordenar una lista borra los valores repetidos.",
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "La búsqueda secuencial funciona aunque la lista esté desordenada."
+     ],
+     "a": 3,
+     "e": "La búsqueda secuencial funciona aunque la lista esté desordenada."
+    },
+    {
+     "q": "¿Qué pareja es incorrecta?",
+     "c": [
+      "lista ordenada – una vuelta completa del algoritmo por la lista",
+      "ordenación por selección – elegir el menor elemento y colocarlo delante",
+      "comparación – comprobar si un elemento es mayor, menor o igual que otro",
+      "algoritmo clásico – un algoritmo conocido y muy usado para un tipo de problema"
+     ],
+     "a": 0,
+     "e": "La pareja correcta es: lista ordenada – una lista con los elementos de menor a mayor o de mayor a menor."
+    },
+    {
+     "q": "¿Qué significa «búsqueda secuencial»?",
+     "c": [
+      "un algoritmo conocido y muy usado para un tipo de problema",
+      "la operación de cambiar de posición dos elementos",
+      "comprobar los elementos uno a uno, del principio al final",
+      "elegir el menor elemento y colocarlo delante"
+     ],
+     "a": 2,
+     "e": "«búsqueda secuencial»: comprobar los elementos uno a uno, del principio al final."
+    },
+    {
+     "q": "¿Qué significa «ordenación por selección»?",
+     "c": [
+      "partir por la mitad una lista ordenada en cada paso",
+      "elegir el menor elemento y colocarlo delante",
+      "una vuelta completa del algoritmo por la lista",
+      "un algoritmo conocido y muy usado para un tipo de problema"
+     ],
+     "a": 1,
+     "e": "«ordenación por selección»: elegir el menor elemento y colocarlo delante."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: insertar cada elemento en su sitio dentro de la parte ya ordenada?",
+     "c": [
+      "ordenación por burbuja",
+      "algoritmo clásico",
+      "intercambio",
+      "ordenación por inserción"
+     ],
+     "a": 3,
+     "e": "«ordenación por inserción»: insertar cada elemento en su sitio dentro de la parte ya ordenada."
+    },
+    {
+     "q": "¿Qué significa «lista ordenada»?",
+     "c": [
+      "una lista con los elementos de menor a mayor o de mayor a menor",
+      "una vuelta completa del algoritmo por la lista",
+      "un algoritmo conocido y muy usado para un tipo de problema",
+      "comprobar si un elemento es mayor, menor o igual que otro"
+     ],
+     "a": 0,
+     "e": "«lista ordenada»: una lista con los elementos de menor a mayor o de mayor a menor."
+    },
+    {
+     "q": "¿Qué significa «comparación»?",
+     "c": [
+      "comprobar si un elemento es mayor, menor o igual que otro",
+      "una vuelta completa del algoritmo por la lista",
+      "una lista con los elementos de menor a mayor o de mayor a menor",
+      "comprobar los elementos uno a uno, del principio al final"
+     ],
+     "a": 0,
+     "e": "«comparación»: comprobar si un elemento es mayor, menor o igual que otro."
+    },
+    {
+     "q": "¿Qué significa «búsqueda binaria»?",
+     "c": [
+      "comprobar los elementos uno a uno, del principio al final",
+      "partir por la mitad una lista ordenada en cada paso",
+      "una vuelta completa del algoritmo por la lista",
+      "intercambiar vecinos desordenados hasta que la lista quede ordenada"
+     ],
+     "a": 1,
+     "e": "«búsqueda binaria»: partir por la mitad una lista ordenada en cada paso."
+    },
+    {
+     "q": "¿Qué frase sobre la búsqueda y la ordenación es correcta?",
+     "c": [
+      "Ordenar una lista borra los valores repetidos.",
+      "La ordenación por burbuja compara elementos lejanos.",
+      "La búsqueda binaria solo funciona en listas ordenadas.",
+      "La búsqueda secuencial siempre es más rápida que la binaria."
+     ],
+     "a": 2,
+     "e": "La búsqueda binaria solo funciona en listas ordenadas."
+    },
+    {
+     "q": "¿Qué frase sobre la búsqueda y la ordenación es incorrecta?",
+     "c": [
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso.",
+      "La búsqueda binaria funciona en cualquier lista.",
+      "La búsqueda secuencial funciona aunque la lista esté desordenada."
+     ],
+     "a": 2,
+     "e": "La frase «La búsqueda binaria funciona en cualquier lista» es falsa. La lista tiene que estar ordenada."
+    },
+    {
+     "q": "¿Qué frase sobre la búsqueda y la ordenación es correcta?",
+     "c": [
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "La ordenación por burbuja compara elementos lejanos.",
+      "Ordenar una lista borra los valores repetidos.",
+      "La búsqueda secuencial funciona aunque la lista esté desordenada."
+     ],
+     "a": 3,
+     "e": "La búsqueda secuencial funciona aunque la lista esté desordenada."
+    },
+    {
+     "q": "¿Qué afirmación sobre la búsqueda y la ordenación es falsa?",
+     "c": [
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "La búsqueda secuencial siempre es más rápida que la binaria."
+     ],
+     "a": 3,
+     "e": "La frase «La búsqueda secuencial siempre es más rápida que la binaria» es falsa. En listas grandes y ordenadas, la binaria es mucho más rápida."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: intercambiar vecinos desordenados hasta que la lista quede ordenada?",
+     "c": [
+      "ordenación por burbuja",
+      "comparación",
+      "búsqueda binaria",
+      "ordenación por selección"
+     ],
+     "a": 0,
+     "e": "«ordenación por burbuja»: intercambiar vecinos desordenados hasta que la lista quede ordenada."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: elegir el menor elemento y colocarlo delante?",
+     "c": [
+      "ordenación por inserción",
+      "ordenación por selección",
+      "lista ordenada",
+      "búsqueda secuencial"
+     ],
+     "a": 1,
+     "e": "«ordenación por selección»: elegir el menor elemento y colocarlo delante."
+    },
+    {
+     "q": "¿Qué pareja es correcta?",
+     "c": [
+      "algoritmo clásico – comprobar si un elemento es mayor, menor o igual que otro",
+      "ordenación por burbuja – elegir el menor elemento y colocarlo delante",
+      "búsqueda binaria – partir por la mitad una lista ordenada en cada paso",
+      "pasada – comprobar los elementos uno a uno, del principio al final"
+     ],
+     "a": 2,
+     "e": "«búsqueda binaria»: partir por la mitad una lista ordenada en cada paso."
+    },
+    {
+     "q": "¿Qué afirmación sobre la búsqueda y la ordenación es verdadera?",
+     "c": [
+      "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista.",
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "La búsqueda binaria funciona en cualquier lista.",
+      "La ordenación por burbuja compara elementos lejanos."
+     ],
+     "a": 0,
+     "e": "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista."
+    },
+    {
+     "q": "¿Qué afirmación sobre la búsqueda y la ordenación es falsa?",
+     "c": [
+      "La búsqueda binaria solo funciona en listas ordenadas.",
+      "Ordenar una lista borra los valores repetidos.",
+      "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones."
+     ],
+     "a": 1,
+     "e": "La frase «Ordenar una lista borra los valores repetidos» es falsa. Los valores repetidos siguen en la lista."
+    },
+    {
+     "q": "¿Qué término corresponde a esta descripción: comprobar si un elemento es mayor, menor o igual que otro?",
+     "c": [
+      "intercambio",
+      "pasada",
+      "comparación",
+      "algoritmo clásico"
+     ],
+     "a": 2,
+     "e": "«comparación»: comprobar si un elemento es mayor, menor o igual que otro."
+    }
+   ]
+  },
+  {
+   "title": "Ejercicios variados",
+   "items": [
+    {
+     "q": "¿Qué frase sobre los algoritmos clásicos es incorrecta?",
+     "c": [
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso.",
+      "Ordenar una lista borra los valores repetidos."
+     ],
+     "a": 3,
+     "e": "La frase «Ordenar una lista borra los valores repetidos» es falsa. Los valores repetidos siguen en la lista."
+    },
+    {
+     "q": "¿Qué afirmación sobre los algoritmos clásicos es verdadera?",
+     "c": [
+      "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista.",
+      "La búsqueda binaria funciona en cualquier lista.",
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "Ordenar una lista borra los valores repetidos."
+     ],
+     "a": 0,
+     "e": "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>47</b> en [10, 21, 40, 17, 47, 22, 41, 42], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "Se compara un elemento cada vez: 47 está en la posición 5."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>56</b> en [44, 56, 8, 26, 41, 33, 29, 25], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "1",
+      "8",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Se compara un elemento cada vez: 56 está en la posición 2."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [1, 29, 13, 35, 15, 33]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Se cuentan los pares de vecinos intercambiados: 3."
+    },
+    {
+     "q": "¿Qué frase sobre los algoritmos clásicos es correcta?",
+     "c": [
+      "La búsqueda binaria funciona en cualquier lista.",
+      "La ordenación por burbuja compara elementos lejanos.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "La búsqueda secuencial siempre es más rápida que la binaria."
+     ],
+     "a": 2,
+     "e": "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [10, 17, 9, 36, 28, 13]: ¿cómo queda la lista después de la primera pasada?",
+     "c": [
+      "[10, 9, 17, 28, 13, 36]",
+      "[17, 9, 36, 28, 13, 10]",
+      "[10, 17, 9, 36, 28, 13]",
+      "[9, 10, 13, 17, 28, 36]"
+     ],
+     "a": 0,
+     "e": "Se comparan los vecinos y se intercambian los que están desordenados: al final de la pasada el mayor queda al final."
+    },
+    {
+     "q": "Se busca <b>82</b> con búsqueda binaria en [7, 12, 35, 65, 78, 80, 82, 87, 94] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 82?",
+     "c": [
+      "7",
+      "2",
+      "9",
+      "3"
+     ],
+     "a": 1,
+     "e": "Valores comparados: 78, 82."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>19</b> en [26, 27, 15, 19, 28, 44, 2, 13], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "Se compara un elemento cada vez: 19 está en la posición 4."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [24, 23, 22, 35, 2, 30]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Se cuentan los pares de vecinos intercambiados: 4."
+    },
+    {
+     "q": "¿Qué afirmación sobre los algoritmos clásicos es verdadera?",
+     "c": [
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "La ordenación por burbuja compara elementos lejanos.",
+      "Ordenar una lista borra los valores repetidos."
+     ],
+     "a": 0,
+     "e": "La búsqueda secuencial funciona aunque la lista esté desordenada."
+    },
+    {
+     "q": "¿Qué frase sobre los algoritmos clásicos es incorrecta?",
+     "c": [
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso.",
+      "Después de la primera pasada de la burbuja, el mayor valor queda al final de la lista.",
+      "La búsqueda secuencial siempre es más rápida que la binaria.",
+      "La búsqueda secuencial funciona aunque la lista esté desordenada."
+     ],
+     "a": 2,
+     "e": "La frase «La búsqueda secuencial siempre es más rápida que la binaria» es falsa. En listas grandes y ordenadas, la binaria es mucho más rápida."
+    },
+    {
+     "q": "En la búsqueda secuencial (lineal) se busca <b>14</b> en [34, 47, 28, 14, 38, 54, 56, 39], del principio al final. ¿Cuántas comparaciones se hacen hasta encontrarlo?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "Se compara un elemento cada vez: 14 está en la posición 4."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [29, 15, 22, 25, 13, 23]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "4",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Se cuentan los pares de vecinos intercambiados: 5."
+    },
+    {
+     "q": "¿Qué afirmación sobre los algoritmos clásicos es falsa?",
+     "c": [
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "La ordenación por burbuja compara elementos lejanos.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "En la ordenación por selección, el menor valor pasa a la primera posición en el primer paso."
+     ],
+     "a": 1,
+     "e": "La frase «La ordenación por burbuja compara elementos lejanos» es falsa. Compara elementos vecinos."
+    },
+    {
+     "q": "¿Qué afirmación sobre los algoritmos clásicos es falsa?",
+     "c": [
+      "La búsqueda secuencial funciona aunque la lista esté desordenada.",
+      "La búsqueda binaria funciona en cualquier lista.",
+      "En una lista de 1000 elementos, la búsqueda binaria necesita como máximo 10 comparaciones.",
+      "La búsqueda binaria solo funciona en listas ordenadas."
+     ],
+     "a": 1,
+     "e": "La frase «La búsqueda binaria funciona en cualquier lista» es falsa. La lista tiene que estar ordenada."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [2, 21, 29, 37, 25, 15]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Se cuentan los pares de vecinos intercambiados: 2."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [22, 17, 7, 23, 2, 28]: ¿cómo queda la lista después de la primera pasada?",
+     "c": [
+      "[2, 7, 17, 22, 23, 28]",
+      "[22, 17, 7, 23, 2, 28]",
+      "[17, 7, 23, 2, 28, 22]",
+      "[17, 7, 22, 2, 23, 28]"
+     ],
+     "a": 3,
+     "e": "Se comparan los vecinos y se intercambian los que están desordenados: al final de la pasada el mayor queda al final."
+    },
+    {
+     "q": "Ordenación por burbuja (de menor a mayor) de [10, 11, 37, 26, 4, 9]: ¿cuántos intercambios hay en la primera pasada?",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Se cuentan los pares de vecinos intercambiados: 3."
+    },
+    {
+     "q": "Se busca <b>43</b> con búsqueda binaria en [2, 29, 41, 43, 52, 66, 74, 93, 94] (centro = (inicio + fin) // 2). ¿Con cuántos valores se compara 43?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "9"
+     ],
+     "a": 0,
+     "e": "Valores comparados: 52, 29, 41, 43."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-07",
+ "country": "mx",
+ "subject": "cultura-digital",
+ "grade": "cultura-digital-2"
+}
