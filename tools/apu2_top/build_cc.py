@@ -134,7 +134,7 @@ def build(c):
             k = cards.kind(sb["slug"])
             picks += cards.pbtn("#s-%s-%s" % (ccs[0], sb["slug"]), k, "pk-" + k, html.escape(sb["name"]), "%d topics" % sum(len(g[2]) for g in gs))
     hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  %s\n  <div class="pick">%s</div>\n</div></div>\n'
-            % (d["h1"], cards.chips(("All free", "Quizzes", "Printable", "Answer keys")), picks))
+            % (d["h1"], cards.chips(("All free", "Quizzes", "Printable")), picks))
     s = re.sub(r'<div class="hero">.*?</div></div>\n', lambda m: hero, s, count=1, flags=re.S)
     i, j = s.index('<main class="wrap">') + len('<main class="wrap">\n'), s.index('  <div class="feats">')
     s = s[:i] + secs + s[j:]
