@@ -3363,4 +3363,6 @@ Grade 2（`tools/ela_g2a.py`（L.2.1・L.2.2）・`ela_g2b.py`（L.2.4・L.2.5�
 トピック：compound-word→vocabulary、main-topic→reading-informational-text
 Grade 1（`tools/ela_g1a.py`（L.1.1・L.1.2。前置詞はボールと机・箱の SVG）・`ela_g1b.py`（RF.1.3・L.1.4・L.1.5・RL.1.3・RI.1.5））: 1. common-and-proper-nouns 2. singular-and-plural-nouns 3. pronouns 4. verb-tenses 5. adjectives 6. conjunctions 7. prepositions 8. articles-and-determiners 9. kinds-of-sentences 10. capital-letters-and-commas 11. short-and-long-vowels 12. consonant-digraphs 13. word-endings 14. word-categories 15. characters-setting-and-events 16. text-features ✓
 トピック：determiner→grammar、categor・word-ending→vocabulary
-次: K・6–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
+Kindergarten（`tools/ela_gka.py`（RF.K：文字・音・韻・音節・短母音・sight words。絵は sci_kids.card・row）・`ela_gkb.py`（L.K・RL.K。位置は ela_g1a.pos_svg、数の絵は k_pics.row_svg））: 1. capital-and-small-letters 2. first-and-last-sounds 3. rhyming-words 4. syllables 5. short-vowel-sounds 6. sight-words 7. plural-nouns 8. question-words 9. position-words 10. capitals-and-periods 11. opposites 12. sorting-into-groups 13. characters-and-setting ✓
+トピック：small-letters・first-and-last-sounds・sight-word→spelling、capitals→capitalization-and-punctuation、opposite・sorting→vocabulary、position-word・question-word→grammar
+次: Grade 6–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏

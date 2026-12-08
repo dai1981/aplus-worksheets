@@ -2139,13 +2139,13 @@ function topic_defs_informatik_de() {
 /* US English Language Arts (Common Core ELA). Unit slugs are English. */
 function topic_defs_ela() {
     return array(
-        'grammar' => array('name' => 'Grammar and usage', 'in' => '/(parts-of-speech|nouns|pronoun|verbs|verb-tense|subject-verb|comparative|conjunction|adjective|adverb|preposition|sentence|clause|modifier|interjection|voice-and-mood|gerund|participle|infinitive|phrase|fragment|run-on|confused|modal|progressive|relative|determiner)/', 'out' => '/(possessive|proverb)/',
+        'grammar' => array('name' => 'Grammar and usage', 'in' => '/(parts-of-speech|nouns|pronoun|verbs|verb-tense|subject-verb|comparative|conjunction|adjective|adverb|preposition|sentence|clause|modifier|interjection|voice-and-mood|gerund|participle|infinitive|phrase|fragment|run-on|confused|modal|progressive|relative|determiner|position-word|question-word)/', 'out' => '/(possessive|proverb)/',
             'blurb' => 'Nouns, pronouns, verbs, adjectives and adverbs, plurals and irregular verbs, verb tenses, subject-verb agreement, comparatives, conjunctions and building simple, compound and complex sentences.'),
-        'capitalization-and-punctuation' => array('name' => 'Capitalization and punctuation', 'in' => '/(capitaliz|comma|quotation|possessive|punctuation|apostrophe|semicolon|colon|dash|hyphen|ellipsis|titles)/', 'out' => '/^$/',
+        'capitalization-and-punctuation' => array('name' => 'Capitalization and punctuation', 'in' => '/(capitaliz|comma|quotation|possessive|punctuation|apostrophe|semicolon|colon|dash|hyphen|ellipsis|titles|capitals)/', 'out' => '/^$/',
             'blurb' => 'Capital letters in names and titles, commas in addresses, dates and letters, quotation marks in dialogue and apostrophes in possessive nouns.'),
-        'spelling' => array('name' => 'Spelling and phonics', 'in' => '/(spelling|phonics|syllable|vowel|blend|digraph|rhym|homophone|decoding)/', 'out' => '/^$/',
+        'spelling' => array('name' => 'Spelling and phonics', 'in' => '/(spelling|phonics|syllable|vowel|blend|digraph|rhym|homophone|decoding|small-letters|first-and-last-sounds|sight-word)/', 'out' => '/^$/',
             'blurb' => 'Spelling rules for adding endings, tricky high-frequency words, syllables and sound patterns.'),
-        'vocabulary' => array('name' => 'Vocabulary and word meaning', 'in' => '/(prefix|suffix|root|context-clue|literal|figurative|idiom|simile|metaphor|shades|synonym|antonym|word-relationship|connotation|dictionary|greek|latin|analog|homograph|compound-word|categor|word-ending)/', 'out' => '/(spelling)/',
+        'vocabulary' => array('name' => 'Vocabulary and word meaning', 'in' => '/(prefix|suffix|root|context-clue|literal|figurative|idiom|simile|metaphor|shades|synonym|antonym|word-relationship|connotation|dictionary|greek|latin|analog|homograph|compound-word|categor|word-ending|opposite|sorting)/', 'out' => '/(spelling)/',
             'blurb' => 'Prefixes, suffixes and root words, context clues, literal and nonliteral language, idioms and similes, and shades of meaning.'),
         'reading-informational-text' => array('name' => 'Reading informational text', 'in' => '/(main-idea|text-feature|cause-and-effect|sequence|text-structure|compare-and-contrast|author|fact-and-opinion|nonfiction|evidence|argument|central-idea|account|inferenc|summar|main-topic)/', 'out' => '/^$/',
             'blurb' => 'Main idea and key details, text features like the table of contents, index and glossary, cause and effect, and sequence in nonfiction texts.'),
