@@ -3445,4 +3445,6 @@ US-TX / ELAR（Texas Essential Knowledge and Skills for English Language Arts an
 `python3 tools/tx_ela.py [grade [slug|番号 …]]`（`--dry`、seed は 740000 + 1000 × 段階 + sort）。US ELA の同じ学年の単元（English I・II = Grades 9–10 の前半・後半、III・IV = Grades 11–12 の前半・後半）を新しい seed と Texas の名前（tx_common）で作り、Common Core の文を TEKS に。
 standard_code は「TEKS §110.5: Composition」（§110.2〜110.7・110.22〜110.24・110.36〜110.39、strand は Developing and sustaining foundational language skills／Comprehension skills／Multiple genres／Author’s purpose and craft／Composition）、standard_url は TEA の ch110a・b・c.pdf、seo は「Grade 3 ELAR: … Worksheets (TEKS)」。トピックは topic_defs_ela。US ELA を直したら tx_ela.py も実行する
 US-TX / ELAR は Kindergarten〜English IV（158 単元）まで完了
+AU / English / Year 11–12（Australian Curriculum: Senior Secondary English、Year 11 = Units 1–2、Year 12 = Units 3–4）— `python3 tools/au_sr_eng.py [year-11|year-12 [slug|番号 …]]`（`--dry`、seed は 750000 + 1000 × 学年 + sort）。US ELA Grades 11–12 の前半・後半を ca_ela.ca → AU3（Geoscience Australia・ABS・National Archives of Australia・First World War・Parliament・Premier・cricket・cyclone・州と都市）→ pro-Canadian → pro-Australian、-mile → -kilometre → -ise。standard_code は「Senior Secondary English: Language／Literature／Literacy」、core.php の grade_standard() に au english year-11/12。US ELA を直したら au_sr_eng.py も実行する
+AU / English は Foundation〜Year 12（119 単元）まで完了
 次: NZ などほかの英語圏の English
