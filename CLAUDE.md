@@ -3429,4 +3429,8 @@ IN / English / Class 11–12（CBSE English Core (301) 2025-26）— `python3 to
 残りは US ELA Grades 9–10・11–12 の単元を新しい seed で作り、ca_ela.ca（米国の地名・単位をなくす）→ IN3（カナダ → インドの地名・機関：Geological Survey of India、National Center for Seismology、ICMR、ISRO、Census of India、Parliament、Chief Minister、district、rupees、cricket、cyclone、the Revolt of 1857）→ -ise に。
 standard_code は「Class 11: Grammar」「Class 12: Language and Usage」「… Creative Writing Skills」「… Reading Skills」「… Literature」「… Vocabulary」、standard_url は CBSE の English_core_SrSec_2025-26.pdf。US ELA を直したら in_core.py も実行する
 IN / English は Class 1〜12（119 単元）まで完了
-次: NZ・ZA・NG・PH などほかの英語圏の English
+PH / English（DepEd MATATAG English Curriculum, Grades 2–10。English は Grade 2 から。Key Stage 1（G2–3）・2（G4–6）・3（G7–10））— country `ph`、subject `english`（name「English」、sort 3）、grade `grade-2`〜`grade-10`、Letter。米国式の綴り（color・meter）。
+`python3 tools/ph_ela.py [grade [slug|番号 …]]`（`--dry` で書かずに漏れを調べる。seed は 690000 + 1000 × 学年 + sort、足りないときは +7）。US ELA の同じ学年の単元（Grade 9・10 は US Grades 9–10 の前半・後半）を作り、ca_ela.PH（米国 → カナダ）→ ca_ela._UNIT（メートル法）→ PH2（カナダ → フィリピン：Mayon Volcano、Pagsanjan Falls、Cagayan River、Emilio Aguinaldo、PHIVOLCS、Philippine Statistics Authority、National Heroes Day、Cebu City・Iloilo・Davao・Baguio、typhoon、peso）→ metre → meter → $ は ×50 の ₱（100 万以上は ₱2 million）。
+standard_code は「Grade 4: Listening and Reading」（MATATAG の subdomain：KS1 は Grammar Awareness and Grammatical Structures／Phonics and Word Study／Vocabulary and Word Knowledge／Comprehending and Analyzing Texts／Creating and Composing Texts、KS2 は Language／Listening and Reading／Speaking and Writing、KS3 は Language／Literary Texts／Informational Texts／Academic Texts）、standard_url は MATATAG English CG の PDF。トピックは topic_defs_ela、US ELA を直したら ph_ela.py も実行する
+PH / English は Grade 2〜10（117 単元）まで完了
+次: ZA・NG・NZ などほかの英語圏の English
