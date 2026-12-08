@@ -2139,7 +2139,7 @@ function topic_defs_informatik_de() {
 /* US English Language Arts (Common Core ELA). Unit slugs are English. */
 function topic_defs_ela() {
     return array(
-        'grammar' => array('name' => 'Grammar and usage', 'in' => '/(parts-of-speech|nouns|pronoun|verbs|verb-tense|subject-verb|comparative|conjunction|adjective|adverb|preposition|sentence|clause|modifier|interjection|voice-and-mood|gerund|participle|infinitive|phrase)/', 'out' => '/(possessive)/',
+        'grammar' => array('name' => 'Grammar and usage', 'in' => '/(parts-of-speech|nouns|pronoun|verbs|verb-tense|subject-verb|comparative|conjunction|adjective|adverb|preposition|sentence|clause|modifier|interjection|voice-and-mood|gerund|participle|infinitive|phrase|fragment|run-on|confused|modal|progressive|relative)/', 'out' => '/(possessive|proverb)/',
             'blurb' => 'Nouns, pronouns, verbs, adjectives and adverbs, plurals and irregular verbs, verb tenses, subject-verb agreement, comparatives, conjunctions and building simple, compound and complex sentences.'),
         'capitalization-and-punctuation' => array('name' => 'Capitalization and punctuation', 'in' => '/(capitaliz|comma|quotation|possessive|punctuation|apostrophe|semicolon|colon|dash|hyphen|ellipsis)/', 'out' => '/^$/',
             'blurb' => 'Capital letters in names and titles, commas in addresses, dates and letters, quotation marks in dialogue and apostrophes in possessive nouns.'),
@@ -2147,7 +2147,7 @@ function topic_defs_ela() {
             'blurb' => 'Spelling rules for adding endings, tricky high-frequency words, syllables and sound patterns.'),
         'vocabulary' => array('name' => 'Vocabulary and word meaning', 'in' => '/(prefix|suffix|root|context-clue|literal|figurative|idiom|simile|metaphor|shades|synonym|antonym|word-relationship|connotation|dictionary|greek|latin|analog)/', 'out' => '/(spelling)/',
             'blurb' => 'Prefixes, suffixes and root words, context clues, literal and nonliteral language, idioms and similes, and shades of meaning.'),
-        'reading-informational-text' => array('name' => 'Reading informational text', 'in' => '/(main-idea|text-feature|cause-and-effect|sequence|text-structure|compare-and-contrast|author|fact-and-opinion|nonfiction|evidence|argument|central-idea)/', 'out' => '/^$/',
+        'reading-informational-text' => array('name' => 'Reading informational text', 'in' => '/(main-idea|text-feature|cause-and-effect|sequence|text-structure|compare-and-contrast|author|fact-and-opinion|nonfiction|evidence|argument|central-idea|account)/', 'out' => '/^$/',
             'blurb' => 'Main idea and key details, text features like the table of contents, index and glossary, cause and effect, and sequence in nonfiction texts.'),
         'reading-literature' => array('name' => 'Reading literature', 'in' => '/(character|point-of-view|theme|moral|plot|setting|story|poem|poetry|drama|narrator|fable)/', 'out' => '/^$/',
             'blurb' => 'Character traits and feelings, point of view and the narrator, story elements, and the central message of fables and stories.'),
