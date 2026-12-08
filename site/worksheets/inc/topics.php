@@ -2144,7 +2144,7 @@ function topic_defs_english_uk() {
             'blurb' => 'Word classes, subject and object, active and passive voice, the subjunctive, relative and subordinate clauses, perfect and progressive tenses, modal verbs and Standard English.'),
         'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital)/', 'out' => '/^$/',
             'blurb' => 'Colons, semi-colons and dashes, commas and brackets for parenthesis, apostrophes, inverted commas for direct speech, hyphens, ellipsis and bullet points.'),
-        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|synonym|antonym|formal-language|word-families)/', 'out' => '/^$/',
+        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|silent-letter|ie-ei|synonym|antonym|formal-language|word-families)/', 'out' => '/^$/',
             'blurb' => 'Suffixes such as -cious, -tial, -able and -ible, homophones, words from the statutory spelling lists, synonyms, antonyms and formal vocabulary.'),
     );
 }
