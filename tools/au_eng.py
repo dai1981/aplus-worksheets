@@ -98,6 +98,7 @@ def au(s):
 
 def std_text(s, area, n):
     s = re.sub(r"\s*\((?:English Appendix|KS\d|GCSE)[^)]*\)", "", s).rstrip(".")
+    s = re.sub(r";? spell words from the Year \d and \d statutory word list", "", s)
     g = "Foundation" if n == 0 else "Year %d" % n
     return au(s) + ". (Summary of the Australian Curriculum v9.0 English, %s: %s strand, %s.)" % (g, STRAND[area], SUB[area])
 
@@ -127,7 +128,7 @@ def build(grade, slug, sort, fn):
     title, short, meta, kb, ks = (au(d[k]) for k in ("title", "short", "meta", "kb", "ks"))
     seo = "%s English: %s Worksheets (Australian Curriculum)" % (g, short)
     body, faq, sets = au(d["body"]), walk(d["faq"]), walk(d["sets"])
-    texts = [title, seo, meta, kb, ks, body] + [x for f in faq for x in f]
+    texts = [title, seo, meta, kb, ks, body, std_text(d["std"], area, n)] + [x for f in faq for x in f]
     for st in sets:
         for it in st["items"]:
             texts += [it["q"], it["e"]] + it["c"]

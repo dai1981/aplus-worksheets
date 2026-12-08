@@ -3415,4 +3415,9 @@ ca() で直す：「(Common Core …)」を消す → PH（米国の地名・州
 standard_code は Ontario 1–8 が「Grade 3: B3 Language Conventions for Reading and Writing」（L.x.1–3 → B3、L.x.4–6・RF → B2、RL・RI → C1、W → D1）、9–12 が「ENG3U: Writing (Applying Knowledge of Conventions)」、BC が「Grade 4: Language features, structures, and conventions」（RL → Story/text、RI・RF → Strategies and processes）。
 トピックは topic_defs_ela を共用、home_text の subject_kind で language・english-language-arts は本のアイコン。US ELA の生成スクリプトを直したら ca_ela.py も実行する
 CA / English は Ontario Grade 1–12（Language・English）と BC Kindergarten–Grade 9（ELA）の 291 単元まで完了
-次: ほかの英語圏（SG English Language・IN English・NZ など）
+SG / English（MOE English Language Syllabus 2020、Primary 1–6・Secondary 1–4）— country `sg`、subject `english`（name「English」、sort 4）、A4。
+`python3 tools/sg_eng.py [学年 [slug|番号 …]]`（seed は 660000 + 1000 × 段階（P1–P6 = 1–6、Sec 1–4 = 7–10）+ sort）。同じ年齢の UK English の単元（Primary N ← UK Year N+1、Secondary N ← UK Year N+7）を作り、au_eng.PH（英国の地名・試験の文を外す）→ SG2（オーストラリアの語をシンガポールに：Bukit Timah Hill、Kallang River、Marina Bay Sands、echidna → pangolin（本文の事実も）、NAPLAN → PSLE）→ Year N を Primary／Secondary に → inverted commas → quotation marks。
+イギリス式の綴り・Standard English・lorry・British はそのまま（シンガポールも同じ）。standard_code は「Primary 4: Grammar」（G・P → Grammar、V → Vocabulary、S・W → Writing and Representing、R → Reading and Viewing、L → Speaking and Representing）、standard_url は MOE の primary syllabus ページと 2020 G2/G3 EL Syllabus PDF。
+トピックは topic_defs_english_uk を共用。UK English・au_eng.PH を直したら sg_eng.py も実行する
+SG / English は Primary 1〜Secondary 4（96 単元）まで完了
+次: IN English・NZ など英語圏

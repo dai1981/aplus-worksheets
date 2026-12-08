@@ -1507,7 +1507,7 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($country === 'jp') return array();   // Japan: no topic pages yet
     if ($subject === 'ela' || (in_array($country, array('ca-on', 'ca-bc'), true) && in_array($subject, array('language', 'english', 'english-language-arts'), true))) return topic_defs_ela();
-    if ($subject === 'english' && ($country === 'uk' || $country === 'au')) return topic_defs_english_uk();
+    if ($subject === 'english' && in_array($country, array('uk', 'au', 'sg'), true)) return topic_defs_english_uk();
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
