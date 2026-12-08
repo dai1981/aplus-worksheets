@@ -19,12 +19,12 @@ from sci_common import Unit
 from ws_common import write_unit
 
 UPDATED = "2026-12-08"
-GRADES = ["primary-%d" % i for i in range(1, 7)] + ["jss-%d" % i for i in range(1, 4)] + ["sss-%d" % i for i in range(1, 4)]
-LV = {g: i + 1 for i, g in enumerate(GRADES)}
-NAME = {g: ("Primary %d" % n if n <= 6 else "JSS %d" % (n - 6) if n <= 9 else "SSS %d" % (n - 9)) for g, n in LV.items()}
+GRADES = ["kindergarten"] + ["primary-%d" % i for i in range(1, 7)] + ["jss-%d" % i for i in range(1, 4)] + ["sss-%d" % i for i in range(1, 4)]
+LV = {g: i for i, g in enumerate(GRADES)}
+NAME = {g: ("Kindergarten" if n == 0 else "Primary %d" % n if n <= 6 else "JSS %d" % (n - 6) if n <= 9 else "SSS %d" % (n - 9)) for g, n in LV.items()}
 URL = "https://nerdc.gov.ng/"
 DROP = au_eng.DROP
-RENAME = {"inverted-commas": "quotation-marks", "spelling-for-gcse": "commonly-misspelt-words"}
+RENAME = {"capitals-and-periods": "capital-letters-and-full-stops", "inverted-commas": "quotation-marks", "spelling-for-gcse": "commonly-misspelt-words"}
 SKILL = {"G": "Grammar", "P": "Grammar", "V": "Vocabulary Development", "S": "Vocabulary Development", "R": "Reading Comprehension and Literature",
          "W": "Writing (Composition)", "L": "Speech Work and Oral English"}
 NG2 = [("Yes. Australian books usually call them quotation marks.", "Yes. Most books in Nigeria call them quotation marks."),
@@ -120,6 +120,16 @@ def za_us(s, g):
     return "".join(out)
 
 
+K_FIX = [(r"Capitals and Period", "Capitals and Full Stop"), (r"\bMom(s?)\b", r"Mum\1"), (r"\bmom(s?)\b", r"mum\1"), (r"\bPeriod(s?)\b", r"Full stop\1"), (r"\bperiod(s?)\b", r"full stop\1"),
+         (r"^Free Kindergarten (reading )?worksheets", lambda m: "Free Kindergarten English %sworksheets" % (m.group(1) or ""))]
+
+
+def k_fix(s):
+    for a, b in K_FIX:
+        s = re.sub(a, b, s)
+    return s
+
+
 def walk(x, f):
     if isinstance(x, str):
         return f(x)
@@ -134,6 +144,8 @@ def walk(x, f):
 
 def units(grade):
     n = LV[grade]
+    if n == 0:
+        return [(RENAME.get(s, s), "us", i + 1, fn) for i, (s, so, fn) in enumerate(ca_ela.whole("kindergarten")())]
     if n <= 11:
         return [(RENAME.get(s, s), "uk", sort, fn) for s, sort, fn in uk_eng.units("year-%d" % n) if s not in DROP]
     return [(s, "us", i + 1, fn) for i, (s, so, fn) in enumerate(ca_ela.whole("grades-11-12")())]
@@ -141,6 +153,8 @@ def units(grade):
 
 def us_skill(code):
     code = code.split(",")[0].strip()
+    if code.startswith("RF"):
+        return "Phonics and Reading Readiness"
     if code.startswith(("RL", "RI")):
         return "Reading Comprehension and Literature"
     if code.startswith("W"):
@@ -166,6 +180,10 @@ def build(grade, slug, src, sort, fn):
         meta = f(d["meta"])
         lex = LEAKS
     else:
+        if n == 0:
+            import ws_common
+            ws_common.GIRLS = ["Ada", "Bola", "Ife", "Kemi", "Tolu", "Nneka", "Funke", "Amaka", "Ngozi", "Halima", "Zainab", "Chioma"]
+            ws_common.BOYS = ["Uche", "Femi", "Bayo", "Sani", "Dayo", "Musa", "Tunde", "Emeka", "Segun", "Yusuf", "Obinna", "Chinedu"]
         for k_ in range(6):
             try:
                 U = C.Unit(seed + 7 * k_)
@@ -176,7 +194,7 @@ def build(grade, slug, src, sort, fn):
             except AssertionError:
                 if k_ == 5:
                     raise
-        f = lambda s: za_us(s, grade)
+        f = (lambda s: za_us(s, grade)) if n else (lambda s: k_fix(za_us(s, grade)) if isinstance(s, str) else s)
         sk = us_skill(d["code"])
         std = re.sub(r"\s*\((?:summary of )?(?:CCSS|Common Core)[^)]*\)", "", f(d["std"])).rstrip(".")
         meta = re.sub(r"\s*\((?:Common Core|the curriculum)[^)]*\)", "", f(d["meta"]))
