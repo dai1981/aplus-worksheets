@@ -38,8 +38,8 @@ site_header($crumbs);
 </div>
 <h2><?= h(T('pick_grade')) ?></h2>
 <ul class="sx-grades">
-<?php foreach ($grades as $g): ?>
-  <li><a href="<?= url($base . $g['slug'] . '/') ?>"><?= h($g['name']) ?><span class="n"><?= h(sprintf(T('skills_count'), $g['n'])) ?></span><span class="lv-tile"<?= rank_attrs($seg[0], $seg[1], $g['slug'], list_units($seg[0], $seg[1], $g['slug']), gs($g['name'], $subject['name']), 'tile') ?>></span></a></li>
+<?php foreach ($grades as $gi => $g): ?>
+  <li><a href="<?= url($base . $g['slug'] . '/') ?>"><span class="gi"><?= grade_icon($gi, count($grades)) ?></span><span class="gn"><?= h($g['name']) ?></span><span class="n"><?= subj_icon('list', 14) ?><?= h(sprintf(T('skills_count'), $g['n'])) ?></span><span class="lv-tile"<?= rank_attrs($seg[0], $seg[1], $g['slug'], list_units($seg[0], $seg[1], $g['slug']), gs($g['name'], $subject['name']), 'tile') ?>></span></a></li>
 <?php endforeach; ?>
 </ul>
 <?php if ($topics): ?>
