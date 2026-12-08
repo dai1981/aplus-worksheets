@@ -28,7 +28,7 @@ function home_text($l) {
     'faq' => array(array('Are the worksheets really free?', 'Yes. Every lesson, quiz and printable worksheet is free to use, print and copy for home and classroom use. No account is needed.'),
                    array('Which curriculum do the worksheets follow?', 'Each country follows its own official curriculum, for example the Common Core State Standards in the United States and the National Curriculum in England. The standard is shown on every page.'),
                    array('What is on the printable worksheet?', 'Four pages: a warm-up, two practice pages and an answer key. It prints on A4 or US Letter paper.'))),
-'de' => array('name' => 'Deutsch', 'feat' => array('de', 'ch'),
+'de' => array('name' => 'Deutsch', 'feat' => array('de', 'ch', 'at'),
     'title' => 'Kostenlose Arbeitsblätter zum Ausdrucken nach Land und Klasse | Aplus',
     'desc' => 'Kostenlose Arbeitsblätter nach dem Lehrplan deines Landes: kurze Erklärung, 100 Übungsaufgaben und ein Arbeitsblatt mit Lösungen zu jedem Thema.',
     'h1' => 'Kostenlose Arbeitsblätter nach Lehrplan',

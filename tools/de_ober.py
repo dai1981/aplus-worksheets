@@ -151,12 +151,12 @@ def G_strings(x):
 SS_SEEN = set()
 
 
-def build(slug):
+def build(slug, seed0=113000):
     for (g, sort, s, spec, dom, komp) in UNITS:
         if s != slug:
             continue
         n = int(g.split("-")[1])
-        seed = 113000 + 1000 * (n - 11) + sort
+        seed = seed0 + 1000 * (n - 11) + sort
         R = random.Random(seed)
         u = spec(R)
         sets_spec = []

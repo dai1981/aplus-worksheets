@@ -1725,7 +1725,7 @@ function country_tag($cc, $sub = '') {
     if ($cc === 'us') return $sub === 'science' ? 'NGSS' : ($sub === 'english' ? 'US' : ($sub === 'computer-science' ? 'CSTA' : 'Common Core'));
     static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'au' => 'Australia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC',
         'sg' => 'Singapore', 'in' => 'CBSE', 'ng' => 'Nigeria', 'ph' => 'Philippines', 'za' => 'South Africa',
-        'de' => 'Deutschland', 'ch' => 'Schweiz', 'es' => 'España', 'ar' => 'Argentina', 'mx' => 'México',
+        'de' => 'Deutschland', 'ch' => 'Schweiz', 'at' => 'Österreich', 'es' => 'España', 'ar' => 'Argentina', 'mx' => 'México',
         'fr' => 'France', 'be-fr' => 'Belgique', 'nl' => 'Nederland', 'be-vl' => 'Vlaanderen');
     return isset($m[$cc]) ? $m[$cc] : '';
 }
@@ -1843,6 +1843,7 @@ function grade_standard($country, $grade) {
     if ($country['code'] === 'tr' && $grade && $grade['slug'] === 'okul-oncesi') return 'Türkiye Yüzyılı Maarif Modeli Okul Öncesi Eğitim Programı';
     if ($country['code'] === 'cn' && $grade && strpos($grade['slug'], 'grade-') !== 0) return '普通高中数学课程标准（2017年版2020年修订）';
     if ($country['code'] === 'ch' && $grade && strpos($grade['slug'], 'gymnasium-') === 0) return 'Rahmenlehrplan Gymnasiale Maturitätsschulen (EDK 2024)';
+    if ($country['code'] === 'at' && $grade && preg_match('/^schulstufe-(\d+)$/', $grade['slug'], $am)) return (int) $am[1] <= 4 ? 'Lehrplan der Volksschule (2023)' : ((int) $am[1] <= 8 ? 'Lehrplan der Mittelschule und der AHS-Unterstufe (2023)' : 'Lehrplan der AHS-Oberstufe und Grundkompetenzen der standardisierten Reifeprüfung');
     if ($country['code'] === 'se' && $grade && strpos($grade['slug'], 'matematik-') === 0) return 'Ämnesplan i matematik för gymnasieskolan (Gy25)';
     if ($country['code'] === 'se' && $grade && $grade['slug'] === 'forskoleklass') return 'Lgr22, förskoleklassen';
     return $country['standard'];
@@ -1892,7 +1893,7 @@ function share_tools($cc, $page_path, $title, $extra = '') {
     );
     $w = isset($W[$L]) ? $W[$L] : (isset($W[substr($L, 0, 2)]) ? $W[substr($L, 0, 2)] : $W['en']);
     $u = abs_url($page_path); $eu = rawurlencode($u); $et = rawurlencode($title);
-    $wa = array('uk', 'in', 'za', 'ng', 'sg', 'de', 'ch', 'fr', 'it', 'es', 'mx', 'ar', 'br', 'id', 'tr');
+    $wa = array('uk', 'in', 'za', 'ng', 'sg', 'de', 'ch', 'at', 'fr', 'it', 'es', 'mx', 'ar', 'br', 'id', 'tr');
     $I = array(   // small line icons (no brand logos)
         'board' => '<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>',
         'team'  => '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.5 5 5.8"/>',

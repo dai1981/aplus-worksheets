@@ -251,6 +251,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif (preg_match('/^klasse-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'ch') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Schweiz (Lehrplan 21): 3. Klasse = age 8-9
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 6 ? 'Primarstufe' : 'Sekundarstufe I');
+} elseif (preg_match('/^schulstufe-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'at') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Österreich: 3. Schulstufe (3. Klasse Volksschule) = age 8-9
+    $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 4 ? 'Volksschule' : ((int)$gm[1] <= 8 ? 'Sekundarstufe I (Mittelschule, AHS-Unterstufe)' : 'AHS-Oberstufe'));
 } elseif (preg_match('/^klasse-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'de') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // Germany: Klasse 3 = age 8-9
     if ((int)$gm[1] >= 11) $lr['educationalLevel'] = array($grade['name'], 'Gymnasiale Oberstufe');

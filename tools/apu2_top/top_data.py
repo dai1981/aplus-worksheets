@@ -1002,6 +1002,13 @@ for _L, _v in {
     _x = _v.split("|")
     assert len(_x) == len(_ALLC), _L
     CC[_L] = dict(zip(_ALLC, _x))
+# Österreich (2026-12-08)
+_ins("ch", ("at", "/worksheets/at/mathematik/", "de", "1. Klasse Volksschule – 8. Klasse AHS · österreichische Lehrpläne"))
+OWN["de"] = ["de", "ch", "at"]
+for _L, _v in {"en": "Austria", "ja": "オーストリア", "vi": "Áo", "id": "Austria", "zh": "奥地利", "tw": "奧地利", "ko": "오스트리아",
+               "de": "Österreich", "fr": "Autriche", "it": "Austria", "es": "Austria", "pt": "Áustria", "tr": "Avusturya", "sv": "Österrike",
+               "nl": "Oostenrijk", "pl": "Austria", "th": "ออสเตรีย"}.items():
+    CC[_L]["at"] = _v
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})

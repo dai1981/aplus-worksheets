@@ -2210,6 +2210,12 @@ JP / 家庭（subject `home`、name「家庭」、sort 5。英語漬け.com の 
 
 その後: …（新しい学年・国は `catalog.json` に追加）
 
+AT / Mathematik（Österreich。Lehrplan der Volksschule 2023（Kompetenzbereiche Zahlen und Daten／Operationen／Größen／Ebene und Raum）、Lehrplan der Sekundarstufe I 2023（Mittelschule・AHS-Unterstufe：Zahlen und Maße／Variablen und Funktionen／Figuren und Körper／Daten und Zufall）、AHS-Oberstufe（Grundkompetenzen der SRP：Algebra und Geometrie／Funktionale Abhängigkeiten／Analysis／Wahrscheinlichkeit und Statistik））— country `at`（name「Österreich」、lang de、hreflang de-at、standard「Österreichische Lehrpläne」）、subject `mathematik`、grade `schulstufe-1`〜`schulstufe-12`（name「3. Klasse Volksschule」「1. Klasse Mittelschule/AHS」「5. Klasse AHS」、unit.php で N+5〜N+6 歳）、A4。
+生成は `python3 tools/at_math.py [schulstufe-N …] [slug …]`（seed は 800000 + 1000 × Schulstufe + 番号）。Deutschland の生成スクリプト（gen_de_mathe_k1〜k10、Oberstufe は de_ober.build(slug, seed0=)）を新しい seed で動かし、de_common.write_unit を横取りして `tools/at_common.py` の at_text で österreichisch に直して書く（数・€・コンマ・ß・Malpunkt はドイツと同じ）。
+並びは at_math.plan()：Schulstufe 1–8 ← DE Klasse 1–8（7 に satz-des-pythagoras）、9 ← DE 9、10 ← DE 10＋Folgen・Reihen、11 ← DE Oberstufe の LGS・gebrochenrationale・Ableitung・Kurvendiskussion・Extremwert・Vektoren・Skalarprodukt・Geraden und Ebenen、12 ← Integral・Kombinatorik・bedingte W.・Binomialverteilung・Statistik（Notendurchschnitt は Noten 1–5 の at_math.noten）。
+at_common：WORDS（Jänner、Volksschule、Weckerl、Marille、Topfen、Karfiol、Kasten、Stiege、Schularbeit、Matura、Krapfen、Mistkübel、Gehsteig、Fleischhauer、Zwetschke、Bundesland の文）、ドイツの都市 → österreichische Städte（CITIES）、「Klasse N」→ österreichische Klasse（Klasse 3b はそのまま）、オーストリアの名前（D.GIRLS・BOYS）。D.mcq を包んで LEAKS（Deutschland、KMK、Abitur、Note 6、19 % Mehrwertsteuer など）の問題を作り直させる。Mehrwertsteuer は 20 %・Lebensmittel 10 %（at_math.PRE の mwst_at）。
+topics.php は de と同じ topic_defs_de()。新しい DE の単元を足したら at_math.py も実行する（plan() は gen_de_mathe_k* を自動で集める）
+
 ## 理科（Science）
 
 教科を増やすときは catalog.json の subjects に（国, slug）を足す。理科は subject `science`（name「Science」）。

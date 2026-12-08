@@ -154,7 +154,7 @@ def others(L):
 FOR_YOU = """<script>
 /* その人の 国の 算数を 先に（ブラウザの ことばの 地域 en-US・de-CH など で えらぶ） */
 (function(){try{
-  var R={us:'us',gb:'uk',uk:'uk',au:'au',ca:'ca-on',sg:'sg','in':'in',za:'za',ph:'ph',de:'de',at:'de',ch:'ch',fr:'fr',be:'fr',it:'it',es:'es',mx:'mx',br:'br',kr:'kr',cn:'cn',tw:'tw',id:'id',tr:'tr',se:'se',ng:'ng',vn:'vn',nl:'nl',pl:'pl',ar:'ar',th:'th'};
+  var R={us:'us',gb:'uk',uk:'uk',au:'au',ca:'ca-on',sg:'sg','in':'in',za:'za',ph:'ph',de:'de',at:'at',ch:'ch',fr:'fr',be:'fr',it:'it',es:'es',mx:'mx',br:'br',kr:'kr',cn:'cn',tw:'tw',id:'id',tr:'tr',se:'se',ng:'ng',vn:'vn',nl:'nl',pl:'pl',ar:'ar',th:'th'};
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
   var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m)c=m[1]==='be'?(L[i].slice(0,2)==='nl'?'be-vl':'be-fr'):R[m[1]];}
   if(!c)return;
@@ -358,7 +358,7 @@ def build_index(L):
     if L == "en":
         h += FOR_YOU % {"mine": json.dumps(t["mine"], ensure_ascii=False), "en": FOR_YOU_EN} + "\n"
     elif len(OWN.get(L, [])) > 1:
-        rg = {"de": "de", "at": "de", "ch": "ch", "es": "es", "mx": "mx", "ar": "ar", "fr": "fr", "nl": "nl", "be": "be-vl" if L == "nl" else "be-fr"}
+        rg = {"de": "de", "at": "at", "ch": "ch", "es": "es", "mx": "mx", "ar": "ar", "fr": "fr", "nl": "nl", "be": "be-vl" if L == "nl" else "be-fr"}
         h += FOR_YOU_L.replace("%(r)s", json.dumps({k: v for k, v in rg.items() if v in OWN[L]}, separators=(",", ":"))) + "\n"
     if L in DICT_J:
         h += TS_JS + "\n"

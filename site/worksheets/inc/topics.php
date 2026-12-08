@@ -1585,7 +1585,7 @@ function topic_defs($country = null, $subject = null) {
     if ($country === 'tw') return topic_defs_tw();
     if ($country === 'cn') return topic_defs_cn();
     if ($country === 'kr') return topic_defs_kr_all();
-    if ($country === 'de') return topic_defs_de();
+    if ($country === 'de' || $country === 'at') return topic_defs_de();
     if ($country === 'ch') return topic_defs_ch();
     if ($country === 'fr' || $country === 'be-fr') return topic_defs_fr();
     if ($country === 'it') return topic_defs_it();
@@ -1915,7 +1915,7 @@ function topic_range($units) {
     if ($units[0]['country'] === 'th') return $first . ' – ' . $last;
     if ($units[0]['country'] === 'vn') return 'từ ' . mb_strtolower($first) . ' đến ' . mb_strtolower($last);
     if ($units[0]['country'] === 'it') return 'dalla ' . strtolower($first) . ' alla ' . strtolower($last);
-    return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch') ? $first . ' bis ' . $last : $first . ' to ' . $last;
+    return ($units[0]['country'] === 'de' || $units[0]['country'] === 'ch' || $units[0]['country'] === 'at') ? $first . ' bis ' . $last : $first . ' to ' . $last;
 }
 
 /* lower case for use inside a sentence, keeping "2D", "3D" */
