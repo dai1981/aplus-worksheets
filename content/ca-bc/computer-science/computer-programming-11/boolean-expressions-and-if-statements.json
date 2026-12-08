@@ -1,0 +1,1157 @@
+{
+ "slug": "boolean-expressions-and-if-statements",
+ "title": "Boolean expressions and if statements",
+ "seo_title": "Computer Programming 11: Boolean expressions and if statements Worksheets (BC Curriculum)",
+ "short_title": "If statements",
+ "domain": "Selection and Iteration",
+ "standard_code": "Computer Programming 11: Selection and Iteration",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/adst/11/computer-programming",
+ "standard_text": "Boolean expressions; if statements and control flow; if-else statements; nested if statements; compound Boolean expressions with logical operators and short-circuit evaluation. (summary of BC’s Curriculum, Computer Programming 11)",
+ "meta_desc": "Free B.C. Computer Programming 11 computer science worksheets on if statements: relational operators, &&, || and !, if, if–else and else if, nested if statements and short-circuit evaluation. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "&& needs both; || needs one",
+ "key_sub": "Java stops evaluating && as soon as one side is false and || as soon as one side is true.",
+ "body_html": "<h2>How to think about it</h2><p>Relational operators (==, !=, &lt;, &gt;, &lt;=, &gt;=) give boolean values. <b>&amp;&amp;</b> is true only if both sides are true, <b>||</b> if at least one is, and <b>!</b> reverses a value. <b>Short-circuit evaluation</b>: if the left side decides the answer, the right side is not evaluated, so x != 0 &amp;&amp; y / x &gt; 1 is safe when x is 0. <b>if</b>, <b>else if</b> and <b>else</b> choose which block runs; only the first true branch of an else-if chain runs.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>int x = 0; x != 0 && 10 / x > 1?</p><p class='sn-ex-s'>x != 0 is false.</p><p class='sn-ex-s'>&& stops: the division never happens.</p><p class='sn-ex-a'>Answer: false</p></div><h2>Common mistakes</h2><ul><li>Thinking every branch of an if–else if chain whose condition is true runs.</li><li>Forgetting short-circuit evaluation and expecting a divide-by-zero error.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between if–else if and separate if statements?",
+   "a": "In an if–else if chain at most one branch runs; with separate ifs, every true condition runs its block."
+  },
+  {
+   "q": "What does ! do?",
+   "a": "It reverses a boolean: !true is false."
+  }
+ ],
+ "sets": [
+  {
+   "title": "if and else",
+   "items": [
+    {
+     "q": "<span class='code'>int age = 37;<br>if (age &gt;= 70) {<br>    System.out.println(\"hot\");<br>} else if (age &gt;= 40) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "hot",
+      "cold",
+      "warm",
+      "37"
+     ],
+     "a": 1,
+     "e": "age is 37. Check the conditions from the top: 37 &gt;= 70 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>int score = 80;<br>if (score &gt; 80) {<br>    System.out.println(\"gold\");<br>} else if (score &gt; 65) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "80",
+      "bronze",
+      "gold",
+      "silver"
+     ],
+     "a": 3,
+     "e": "score is 80. Check the conditions from the top: 80 &gt; 80 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>int mark = 72;<br>if (mark &gt;= 85) {<br>    System.out.println(\"fast\");<br>} else if (mark &gt;= 35) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "OK",
+      "72",
+      "slow",
+      "fast"
+     ],
+     "a": 0,
+     "e": "mark is 72. Check the conditions from the top: 72 &gt;= 85 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>int mark = 25;<br>if (mark &gt; 25) {<br>    System.out.println(\"high\");<br>} else if (mark &gt; 15) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "medium",
+      "low",
+      "25",
+      "high"
+     ],
+     "a": 0,
+     "e": "mark is 25. Check the conditions from the top: 25 &gt; 25 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>int score = 36;<br>if (score &gt;= 35) {<br>    System.out.println(\"fast\");<br>} else if (score &gt;= 20) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "OK",
+      "slow",
+      "36",
+      "fast"
+     ],
+     "a": 3,
+     "e": "score is 36. Check the conditions from the top: 36 &gt;= 35 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>int speed = 86;<br>if (speed &gt; 85) {<br>    System.out.println(\"high\");<br>} else if (speed &gt; 30) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "86",
+      "medium",
+      "high"
+     ],
+     "a": 3,
+     "e": "speed is 86. Check the conditions from the top: 86 &gt; 85 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>int mark = 24;<br>if (mark &gt; 70) {<br>    System.out.println(\"hot\");<br>} else if (mark &gt; 25) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "cold",
+      "24",
+      "warm",
+      "hot"
+     ],
+     "a": 0,
+     "e": "mark is 24. Check the conditions from the top: 24 &gt; 70 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>int age = 29;<br>if (age &gt; 25) {<br>    System.out.println(\"high\");<br>} else if (age &gt; 10) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "low",
+      "high",
+      "medium"
+     ],
+     "a": 2,
+     "e": "age is 29. Check the conditions from the top: 29 &gt; 25 is true, so the first true branch prints “high”."
+    },
+    {
+     "q": "<span class='code'>int speed = 60;<br>if (speed &gt;= 60) {<br>    System.out.println(\"fast\");<br>} else if (speed &gt;= 20) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "OK",
+      "60",
+      "slow"
+     ],
+     "a": 0,
+     "e": "speed is 60. Check the conditions from the top: 60 &gt;= 60 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>int age = 89;<br>if (age &gt; 85) {<br>    System.out.println(\"fast\");<br>} else if (age &gt; 10) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "89",
+      "fast",
+      "OK"
+     ],
+     "a": 2,
+     "e": "age is 89. Check the conditions from the top: 89 &gt; 85 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>int age = 33;<br>if (age &gt; 75) {<br>    System.out.println(\"hot\");<br>} else if (age &gt; 35) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "hot",
+      "33",
+      "cold",
+      "warm"
+     ],
+     "a": 2,
+     "e": "age is 33. Check the conditions from the top: 33 &gt; 75 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>int speed = 60;<br>if (speed &gt;= 75) {<br>    System.out.println(\"hot\");<br>} else if (speed &gt;= 60) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "60",
+      "warm",
+      "hot",
+      "cold"
+     ],
+     "a": 1,
+     "e": "speed is 60. Check the conditions from the top: 60 &gt;= 75 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int temp = 35;<br>if (temp &gt;= 35) {<br>    System.out.println(\"gold\");<br>} else if (temp &gt;= 25) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "gold",
+      "bronze",
+      "silver"
+     ],
+     "a": 1,
+     "e": "temp is 35. Check the conditions from the top: 35 &gt;= 35 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>int temp = 45;<br>if (temp &gt; 45) {<br>    System.out.println(\"fast\");<br>} else if (temp &gt; 20) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "fast",
+      "45",
+      "OK"
+     ],
+     "a": 3,
+     "e": "temp is 45. Check the conditions from the top: 45 &gt; 45 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>int speed = 12;<br>if (speed &gt; 25) {<br>    System.out.println(\"hot\");<br>} else if (speed &gt; 10) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "hot",
+      "cold",
+      "warm"
+     ],
+     "a": 3,
+     "e": "speed is 12. Check the conditions from the top: 12 &gt; 25 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int speed = 35;<br>if (speed &gt;= 75) {<br>    System.out.println(\"gold\");<br>} else if (speed &gt;= 35) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "bronze",
+      "silver",
+      "35",
+      "gold"
+     ],
+     "a": 1,
+     "e": "speed is 35. Check the conditions from the top: 35 &gt;= 75 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>int speed = 35;<br>if (speed &gt; 60) {<br>    System.out.println(\"high\");<br>} else if (speed &gt; 35) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "medium",
+      "high",
+      "low",
+      "35"
+     ],
+     "a": 2,
+     "e": "speed is 35. Check the conditions from the top: 35 &gt; 60 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>int score = 29;<br>if (score &gt;= 40) {<br>    System.out.println(\"high\");<br>} else if (score &gt;= 30) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "low",
+      "29",
+      "high",
+      "medium"
+     ],
+     "a": 0,
+     "e": "score is 29. Check the conditions from the top: 29 &gt;= 40 is false, so the first true branch prints “low”."
+    },
+    {
+     "q": "<span class='code'>int temp = 41;<br>if (temp &gt;= 65) {<br>    System.out.println(\"fast\");<br>} else if (temp &gt;= 45) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "41",
+      "slow",
+      "OK"
+     ],
+     "a": 2,
+     "e": "temp is 41. Check the conditions from the top: 41 &gt;= 65 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>int mark = 33;<br>if (mark &gt; 45) {<br>    System.out.println(\"fast\");<br>} else if (mark &gt; 35) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "slow",
+      "fast",
+      "OK"
+     ],
+     "a": 1,
+     "e": "mark is 33. Check the conditions from the top: 33 &gt; 45 is false, so the first true branch prints “slow”."
+    }
+   ]
+  },
+  {
+   "title": "Boolean expressions",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 12;<br>System.out.println(x &gt; 2 && y &lt; 3);</span>What is printed?",
+     "c": [
+      "false",
+      "11",
+      "an error message",
+      "true"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 11 and y = 12, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 3;<br>System.out.println(!(x &gt;= 4 && y != 3));</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "0",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 0 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 6;<br>System.out.println(x &gt; 5 || y &lt; 6);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "2",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 2 and y = 6, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 7;<br>System.out.println(x &gt; 7 || y &lt; 3);</span>What is printed?",
+     "c": [
+      "an error message",
+      "false",
+      "true",
+      "3"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 3 and y = 7, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 4;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "2"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 2 and y = 4, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 4;<br>System.out.println(x &gt; 3 && y &lt; 8);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "2"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 2 and y = 4, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 1;<br>System.out.println(!(x &gt;= 7 && y != 9));</span>What is printed?",
+     "c": [
+      "7",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 7 and y = 1, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 10;<br>System.out.println(x &gt; 10 || y &lt; 3);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "1"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 1 and y = 10, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 0;<br>System.out.println(x &gt; 11 || y &lt; 6);</span>What is printed?",
+     "c": [
+      "0",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 0 and y = 0, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 0;<br>System.out.println(x &gt; 3 && y &lt; 8);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "0",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 0 and y = 0, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>int y = 7;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "9"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 9 and y = 7, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 3;<br>System.out.println(x &gt; 1 && y &lt; 6);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "0"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 0 and y = 3, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 6;<br>System.out.println(x &gt; 1 || y &lt; 8);</span>What is printed?",
+     "c": [
+      "true",
+      "2",
+      "an error message",
+      "false"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 2 and y = 6, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 3;<br>System.out.println(x &gt; 11 || y &lt; 3);</span>What is printed?",
+     "c": [
+      "3",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 3 and y = 3, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 9;<br>System.out.println(x &gt; 12 && y &lt; 10);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "1",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 1 and y = 9, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>int y = 2;<br>System.out.println(x &gt; 11 && y &lt; 5);</span>What is printed?",
+     "c": [
+      "true",
+      "10",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 10 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 0;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "an error message",
+      "11"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 11 and y = 0, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>int y = 4;<br>System.out.println(x &gt; 1 && y &lt; 7);</span>What is printed?",
+     "c": [
+      "9",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 9 and y = 4, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 3;<br>System.out.println(x &gt; 3 || y &lt; 6);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "6",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 6 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 11;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "12",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 12 and y = 11, then combine them: the result is false."
+    }
+   ]
+  },
+  {
+   "title": "Compound conditions",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 19;<br>System.out.println(x &gt; 18 &amp;&amp; y &lt; 3);</span>What is printed when this code runs?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "12"
+     ],
+     "a": 2,
+     "e": "x &gt; 18 is false and y &lt; 3 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 18;<br>System.out.println(x &gt; 5 &amp;&amp; y &lt; 14);</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "x &gt; 5 is false and y &lt; 14 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 19;<br>int y = 13;<br>System.out.println(x &gt; 3 || y &lt; 20);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "an error message",
+      "false",
+      "19"
+     ],
+     "a": 0,
+     "e": "x &gt; 3 is true and y &lt; 20 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 6;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "1",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 1 and y = 6, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 12;<br>System.out.println(x &gt; 8 && y &lt; 2);</span>What is printed?",
+     "c": [
+      "true",
+      "3",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 3 and y = 12, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 15;<br>int y = 3;<br>System.out.println(x &gt; 11 &amp;&amp; y &lt; 2);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "15"
+     ],
+     "a": 0,
+     "e": "x &gt; 11 is true and y &lt; 2 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 9;<br>System.out.println(x &gt; 1 && y &lt; 1);</span>What is printed?",
+     "c": [
+      "7",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 7 and y = 9, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 5;<br>System.out.println(!(x &gt;= 12 && y != 7));</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "8",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 8 and y = 5, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 20;<br>System.out.println(x &gt; 9 || y &lt; 10);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "8",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "x &gt; 9 is false and y &lt; 10 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 5;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "5",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 5 and y = 5, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 13;<br>int y = 11;<br>System.out.println(x &gt; 10 || y &lt; 16);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "an error message",
+      "true",
+      "13"
+     ],
+     "a": 2,
+     "e": "x &gt; 10 is true and y &lt; 16 is true; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 2;<br>System.out.println(x &gt; 11 || y &lt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "11"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 11 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 20;<br>System.out.println(x &gt; 9 || y &lt; 18);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "5",
+      "true",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 9 is false and y &lt; 18 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 5;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "3",
+      "true",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 3 and y = 5, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 9;<br>System.out.println(x &gt; 11 && y &lt; 5);</span>What is printed?",
+     "c": [
+      "true",
+      "8",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 8 and y = 9, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 20;<br>int y = 14;<br>System.out.println(x &gt; 10 &amp;&amp; y &lt; 12);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "20",
+      "an error message",
+      "true"
+     ],
+     "a": 0,
+     "e": "x &gt; 10 is true and y &lt; 12 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int y = 10;<br>System.out.println(x &gt; 5 &amp;&amp; y &lt; 2);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "4",
+      "an error message",
+      "false"
+     ],
+     "a": 3,
+     "e": "x &gt; 5 is false and y &lt; 2 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 2;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "3",
+      "true",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 3 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>int y = 3;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "10",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 10 and y = 3, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>int y = 10;<br>System.out.println(x &gt; 8 || y &lt; 15);</span>What is printed when this code runs?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "10"
+     ],
+     "a": 0,
+     "e": "x &gt; 8 is true and y &lt; 15 is true; OR is true only if at least one is true."
+    }
+   ]
+  },
+  {
+   "title": "Short-circuit evaluation",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 4;<br>int y = 6;<br>System.out.println(x &gt; 8 && y &lt; 2);</span>What is printed?",
+     "c": [
+      "4",
+      "true",
+      "false",
+      "an error message"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 4 and y = 6, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 8;<br>System.out.println(x &gt; 10 && y &lt; 2);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "0",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 0 and y = 8, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 7;<br>System.out.println(x &gt; 8 && y &lt; 1);</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "2",
+      "an error message"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 2 and y = 7, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int score = 61;<br>if (score &gt; 60) {<br>    System.out.println(\"gold\");<br>} else if (score &gt; 45) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "61",
+      "gold",
+      "bronze",
+      "silver"
+     ],
+     "a": 1,
+     "e": "score is 61. Check the conditions from the top: 61 &gt; 60 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>int speed = 64;<br>if (speed &gt;= 75) {<br>    System.out.println(\"hot\");<br>} else if (speed &gt;= 15) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "warm",
+      "64",
+      "cold",
+      "hot"
+     ],
+     "a": 0,
+     "e": "speed is 64. Check the conditions from the top: 64 &gt;= 75 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 9;<br>System.out.println(!(x &gt;= 4 && y != 12));</span>What is printed?",
+     "c": [
+      "false",
+      "2",
+      "an error message",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 2 and y = 9, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 8;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "6",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 6 and y = 8, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int age = 46;<br>if (age &gt; 85) {<br>    System.out.println(\"hot\");<br>} else if (age &gt; 20) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "warm",
+      "cold",
+      "hot",
+      "46"
+     ],
+     "a": 0,
+     "e": "age is 46. Check the conditions from the top: 46 &gt; 85 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 3;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "an error message",
+      "1",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 1 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int mark = 40;<br>if (mark &gt; 50) {<br>    System.out.println(\"gold\");<br>} else if (mark &gt; 30) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "gold",
+      "bronze",
+      "silver",
+      "40"
+     ],
+     "a": 2,
+     "e": "mark is 40. Check the conditions from the top: 40 &gt; 50 is false, so the first true branch prints “silver”."
+    },
+    {
+     "q": "<span class='code'>int score = 38;<br>if (score &gt; 55) {<br>    System.out.println(\"hot\");<br>} else if (score &gt; 40) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "cold",
+      "38",
+      "hot",
+      "warm"
+     ],
+     "a": 0,
+     "e": "score is 38. Check the conditions from the top: 38 &gt; 55 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 6;<br>System.out.println(x &gt; 10 && y &lt; 7);</span>What is printed?",
+     "c": [
+      "3",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 3 and y = 6, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int age = 83;<br>if (age &gt; 80) {<br>    System.out.println(\"fast\");<br>} else if (age &gt; 50) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "slow",
+      "83",
+      "OK",
+      "fast"
+     ],
+     "a": 3,
+     "e": "age is 83. Check the conditions from the top: 83 &gt; 80 is true, so the first true branch prints “fast”."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>int y = 3;<br>System.out.println(!(x &gt;= 11 && y != 12));</span>What is printed?",
+     "c": [
+      "an error message",
+      "2",
+      "false",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 2 and y = 3, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 0;<br>System.out.println(!(x &gt;= 7 && y != 5));</span>What is printed?",
+     "c": [
+      "true",
+      "false",
+      "an error message",
+      "11"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 11 and y = 0, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int y = 2;<br>System.out.println(x &gt; 11 || y &lt; 4);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "3"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 3 and y = 2, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 7;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "false",
+      "true",
+      "8",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 8 and y = 7, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int y = 2;<br>System.out.println(x &gt; 11 && y &lt; 11);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "false",
+      "7"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 7 and y = 2, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int temp = 39;<br>if (temp &gt; 70) {<br>    System.out.println(\"hot\");<br>} else if (temp &gt; 40) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "warm",
+      "cold",
+      "hot",
+      "39"
+     ],
+     "a": 1,
+     "e": "temp is 39. Check the conditions from the top: 39 &gt; 70 is false, so the first true branch prints “cold”."
+    },
+    {
+     "q": "<span class='code'>int age = 60;<br>if (age &gt; 60) {<br>    System.out.println(\"hot\");<br>} else if (age &gt; 30) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "60",
+      "cold",
+      "hot",
+      "warm"
+     ],
+     "a": 3,
+     "e": "age is 60. Check the conditions from the top: 60 &gt; 60 is false, so the first true branch prints “warm”."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 1;<br>int y = 7;<br>System.out.println(!(x &gt;= 6 && y != 9));</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "1",
+      "false"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 1 and y = 7, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>int y = 4;<br>System.out.println(!(x &gt;= 2 && y != 7));</span>What is printed?",
+     "c": [
+      "10",
+      "false",
+      "an error message",
+      "true"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 10 and y = 4, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int y = 17;<br>System.out.println(x &gt; 19 || y &lt; 15);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "an error message",
+      "false",
+      "true"
+     ],
+     "a": 2,
+     "e": "x &gt; 19 is false and y &lt; 15 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int mark = 80;<br>if (mark &gt; 80) {<br>    System.out.println(\"high\");<br>} else if (mark &gt; 65) {<br>    System.out.println(\"medium\");<br>} else {<br>    System.out.println(\"low\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "80",
+      "low",
+      "medium",
+      "high"
+     ],
+     "a": 2,
+     "e": "mark is 80. Check the conditions from the top: 80 &gt; 80 is false, so the first true branch prints “medium”."
+    },
+    {
+     "q": "<span class='code'>int x = 13;<br>int y = 20;<br>System.out.println(x &gt; 13 &amp;&amp; y &lt; 5);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "true",
+      "an error message",
+      "13"
+     ],
+     "a": 0,
+     "e": "x &gt; 13 is false and y &lt; 5 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 10;<br>System.out.println(x &gt; 9 || y &lt; 8);</span>What is printed?",
+     "c": [
+      "an error message",
+      "true",
+      "12",
+      "false"
+     ],
+     "a": 1,
+     "e": "Evaluate each comparison with x = 12 and y = 10, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>int y = 11;<br>System.out.println(x &gt; 6 || y &lt; 7);</span>What is printed?",
+     "c": [
+      "an error message",
+      "false",
+      "true",
+      "12"
+     ],
+     "a": 2,
+     "e": "Evaluate each comparison with x = 12 and y = 11, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int mark = 12;<br>if (mark &gt;= 20) {<br>    System.out.println(\"fast\");<br>} else if (mark &gt;= 15) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "12",
+      "OK",
+      "slow"
+     ],
+     "a": 3,
+     "e": "mark is 12. Check the conditions from the top: 12 &gt;= 20 is false, so the first true branch prints “slow”."
+    },
+    {
+     "q": "<span class='code'>int score = 65;<br>if (score &gt;= 75) {<br>    System.out.println(\"hot\");<br>} else if (score &gt;= 65) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "65",
+      "cold",
+      "hot",
+      "warm"
+     ],
+     "a": 3,
+     "e": "score is 65. Check the conditions from the top: 65 &gt;= 75 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int score = 60;<br>if (score &gt;= 65) {<br>    System.out.println(\"hot\");<br>} else if (score &gt;= 60) {<br>    System.out.println(\"warm\");<br>} else {<br>    System.out.println(\"cold\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "hot",
+      "warm",
+      "cold",
+      "60"
+     ],
+     "a": 1,
+     "e": "score is 60. Check the conditions from the top: 60 &gt;= 65 is false, so the first true branch prints “warm”."
+    },
+    {
+     "q": "<span class='code'>int x = 16;<br>int y = 15;<br>System.out.println(x &gt; 11 &amp;&amp; y &lt; 3);</span>What is printed when this code runs?",
+     "c": [
+      "false",
+      "true",
+      "16",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "x &gt; 11 is true and y &lt; 3 is false; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int x = 0;<br>int y = 11;<br>System.out.println(x &gt; 2 || y &lt; 12);</span>What is printed?",
+     "c": [
+      "true",
+      "0",
+      "false",
+      "an error message"
+     ],
+     "a": 0,
+     "e": "Evaluate each comparison with x = 0 and y = 11, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 5;<br>System.out.println(x &gt; 14 &amp;&amp; y &lt; 16);</span>What is printed when this code runs?",
+     "c": [
+      "an error message",
+      "false",
+      "true",
+      "5"
+     ],
+     "a": 1,
+     "e": "x &gt; 14 is false and y &lt; 16 is true; AND is true only when both are true."
+    },
+    {
+     "q": "<span class='code'>int score = 45;<br>if (score &gt;= 45) {<br>    System.out.println(\"gold\");<br>} else if (score &gt;= 25) {<br>    System.out.println(\"silver\");<br>} else {<br>    System.out.println(\"bronze\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "silver",
+      "bronze",
+      "gold",
+      "45"
+     ],
+     "a": 2,
+     "e": "score is 45. Check the conditions from the top: 45 &gt;= 45 is true, so the first true branch prints “gold”."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>int y = 12;<br>System.out.println(x &gt; 9 && y &lt; 5);</span>What is printed?",
+     "c": [
+      "true",
+      "an error message",
+      "6",
+      "false"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 6 and y = 12, then combine them: the result is false."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 10;<br>System.out.println(x != 0 && y / x &gt; 1);</span>What is printed?",
+     "c": [
+      "false",
+      "an error message",
+      "5",
+      "true"
+     ],
+     "a": 3,
+     "e": "Evaluate each comparison with x = 5 and y = 10, then combine them: the result is true."
+    },
+    {
+     "q": "<span class='code'>int temp = 47;<br>if (temp &gt; 50) {<br>    System.out.println(\"fast\");<br>} else if (temp &gt; 40) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "fast",
+      "47",
+      "slow",
+      "OK"
+     ],
+     "a": 3,
+     "e": "temp is 47. Check the conditions from the top: 47 &gt; 50 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>int temp = 52;<br>if (temp &gt;= 55) {<br>    System.out.println(\"fast\");<br>} else if (temp &gt;= 50) {<br>    System.out.println(\"OK\");<br>} else {<br>    System.out.println(\"slow\");<br>}</span>What is printed when this code runs?",
+     "c": [
+      "OK",
+      "slow",
+      "fast",
+      "52"
+     ],
+     "a": 0,
+     "e": "temp is 52. Check the conditions from the top: 52 &gt;= 55 is false, so the first true branch prints “OK”."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>int y = 18;<br>System.out.println(x &gt; 2 || y &lt; 17);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "an error message",
+      "true",
+      "false"
+     ],
+     "a": 2,
+     "e": "x &gt; 2 is true and y &lt; 17 is false; OR is true only if at least one is true."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>int y = 16;<br>System.out.println(x &gt; 1 || y &lt; 11);</span>What is printed when this code runs?",
+     "c": [
+      "an error message",
+      "true",
+      "9",
+      "false"
+     ],
+     "a": 1,
+     "e": "x &gt; 1 is true and y &lt; 11 is false; OR is true only if at least one is true."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-programming-11"
+}

@@ -1717,6 +1717,15 @@ function topic_defs($country = null, $subject = null) {
         $d['number-bases'] = array('name' => 'Number Bases', 'in' => '/number-bases|binary-numbers/', 'out' => '/^$/',
             'blurb' => 'Binary numbers and other bases: place values, changing to and from base ten, and adding, subtracting and multiplying in other bases.');
     }
+    if ($country === 'ca-bc') {
+        // B.C. Calculus 12
+        $d['calculus']['name'] = 'Calculus';
+        $d['calculus']['blurb'] = 'Limits and continuity, the definition of the derivative, the rules of differentiation, related rates and optimization, antiderivatives, definite integrals, areas between curves and differential equations.';
+        $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^limits-and-the-derivative$|^continuity-and-differentiability$|^derivatives-tangents|^product-and-quotient-rules$|^applications-of-derivatives$|^antiderivatives|^integration-techniques$|^areas-between-curves$|^differential-equations$/';
+        foreach ($d as $k => $v) if ($k !== 'calculus') $d[$k]['out'] = substr($d[$k]['out'], 0, -1) . '|^areas-between-curves$|^antiderivatives|^applications-of-derivatives$/';
+
+        $d['algebra']['out'] = substr($d['algebra']['out'], 0, -1) . '|^differential-equations$/';
+    }
     if ($country === 'uk' || $country === 'au' || $country === 'sg') {
         // A level (Year 12 and 13), and AU senior secondary (Year 11 and 12): calculus, the binomial and normal distributions, partial fractions, mechanics
         $d['calculus']['name'] = 'Calculus';

@@ -1,0 +1,1157 @@
+{
+ "slug": "the-math-class",
+ "title": "The Math class and random numbers",
+ "seo_title": "Computer Programming 11: The Math class and random numbers Worksheets (BC Curriculum)",
+ "short_title": "Math class",
+ "domain": "Java Fundamentals and Objects",
+ "standard_code": "Computer Programming 11: Java Fundamentals and Objects",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/adst/11/computer-programming",
+ "standard_text": "Application program interfaces and libraries; method signatures; calling class methods; the Math class: abs, pow, sqrt and random, and generating random values in a range. (summary of BC’s Curriculum, Computer Programming 11)",
+ "meta_desc": "Free B.C. Computer Programming 11 computer science worksheets on math class: Math.abs, Math.pow and Math.sqrt, static methods, and Math.random() to make random ints in a range. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "(int) (Math.random() * n) + low",
+ "key_sub": "Math.random() gives 0.0 up to but not including 1.0. Multiply by the number of values, cast and add the smallest value.",
+ "body_html": "<h2>How to think about it</h2><p>The <b>Math</b> class has <b>static</b> methods called with the class name: <b>Math.abs(x)</b> (distance from zero), <b>Math.pow(a, b)</b> (a to the power b, returns a double), <b>Math.sqrt(x)</b> (square root, returns a double) and <b>Math.random()</b>, a double from 0.0 up to but not including 1.0. To get a random int from low to high inclusive: (int) (Math.random() * (high − low + 1)) + low.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Which values can (int) (Math.random() * 6) + 1 give?</p><p class='sn-ex-s'>Math.random() * 6 is from 0 up to 6 (not 6).</p><p class='sn-ex-s'>The cast gives 0 to 5.</p><p class='sn-ex-s'>Add 1.</p><p class='sn-ex-a'>Answer: 1 to 6</p></div><h2>Common mistakes</h2><ul><li>Thinking Math.random() can return 1.0.</li><li>Writing (int) Math.random() * 6, which casts first and always gives 0.</li></ul>",
+ "faq": [
+  {
+   "q": "Why does Math.pow(2, 3) print 8.0?",
+   "a": "Math.pow always returns a double."
+  },
+  {
+   "q": "What is a static method?",
+   "a": "A method that belongs to the class rather than to an object, so it is called with the class name, as in Math.abs(-3)."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Math methods",
+   "items": [
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(5, 4));</span>What is printed?",
+     "c": [
+      "20.0",
+      "625.0",
+      "1024.0",
+      "625"
+     ],
+     "a": 1,
+     "e": "Math.pow returns a double, so 5<sup>4</sup> = 625 is printed as 625.0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 5) + 6;</span>Which values can r take?",
+     "c": [
+      "6 to 11",
+      "6 to 10",
+      "7 to 11",
+      "5 to 10"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 5 gives 0 up to 5 (not including 5); the cast truncates to 0 to 4; then add 6."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 15) + 5;</span>Which values can r take?",
+     "c": [
+      "6 to 20",
+      "5 to 19",
+      "4 to 19",
+      "5 to 20"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 15 gives 0 up to 15 (not including 15); the cast truncates to 0 to 14; then add 5."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 12) + 6;</span>Which values can r take?",
+     "c": [
+      "5 to 17",
+      "7 to 18",
+      "6 to 18",
+      "6 to 17"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 12 gives 0 up to 12 (not including 12); the cast truncates to 0 to 11; then add 6."
+    },
+    {
+     "q": "Which expression gives a random int from 10 to 29, inclusive?",
+     "c": [
+      "(int) Math.random() * 20 + 10",
+      "(int) (Math.random() * 19) + 10",
+      "(int) (Math.random() * 20) + 10",
+      "(int) (Math.random() * 29) + 10"
+     ],
+     "a": 2,
+     "e": "There are 29 − 10 + 1 = 20 possible values, so multiply by 20 and add the smallest value, 10."
+    },
+    {
+     "q": "Which expression gives a random int from 2 to 23, inclusive?",
+     "c": [
+      "(int) (Math.random() * 22) + 2",
+      "(int) Math.random() * 22 + 2",
+      "(int) (Math.random() * 21) + 2",
+      "(int) (Math.random() * 23) + 2"
+     ],
+     "a": 0,
+     "e": "There are 23 − 2 + 1 = 22 possible values, so multiply by 22 and add the smallest value, 2."
+    },
+    {
+     "q": "Which expression gives a random int from 5 to 18, inclusive?",
+     "c": [
+      "(int) (Math.random() * 14) + 5",
+      "(int) (Math.random() * 13) + 5",
+      "(int) (Math.random() * 18) + 5",
+      "(int) Math.random() * 14 + 5"
+     ],
+     "a": 0,
+     "e": "There are 18 − 5 + 1 = 14 possible values, so multiply by 14 and add the smallest value, 5."
+    },
+    {
+     "q": "Which expression gives a random int from 10 to 19, inclusive?",
+     "c": [
+      "(int) Math.random() * 10 + 10",
+      "(int) (Math.random() * 19) + 10",
+      "(int) (Math.random() * 9) + 10",
+      "(int) (Math.random() * 10) + 10"
+     ],
+     "a": 3,
+     "e": "There are 19 − 10 + 1 = 10 possible values, so multiply by 10 and add the smallest value, 10."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(4, 4));</span>What is printed?",
+     "c": [
+      "256.0",
+      "256",
+      "16.0",
+      "257.0"
+     ],
+     "a": 0,
+     "e": "Math.pow returns a double, so 4<sup>4</sup> = 256 is printed as 256.0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 14) + 7;</span>Which values can r take?",
+     "c": [
+      "7 to 21",
+      "6 to 20",
+      "8 to 21",
+      "7 to 20"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 14 gives 0 up to 14 (not including 14); the cast truncates to 0 to 13; then add 7."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 12) + 5;</span>Which values can r take?",
+     "c": [
+      "5 to 17",
+      "4 to 16",
+      "5 to 16",
+      "6 to 17"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 12 gives 0 up to 12 (not including 12); the cast truncates to 0 to 11; then add 5."
+    },
+    {
+     "q": "Which expression gives a random int from 5 to 21, inclusive?",
+     "c": [
+      "(int) (Math.random() * 16) + 5",
+      "(int) Math.random() * 17 + 5",
+      "(int) (Math.random() * 21) + 5",
+      "(int) (Math.random() * 17) + 5"
+     ],
+     "a": 3,
+     "e": "There are 21 − 5 + 1 = 17 possible values, so multiply by 17 and add the smallest value, 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(3, 3));</span>What is printed?",
+     "c": [
+      "27",
+      "27.0",
+      "9.0",
+      "28.0"
+     ],
+     "a": 1,
+     "e": "Math.pow returns a double, so 3<sup>3</sup> = 27 is printed as 27.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(13 - 29));</span>What is printed?",
+     "c": [
+      "42",
+      "16.0",
+      "16",
+      "-16"
+     ],
+     "a": 2,
+     "e": "13 − 29 = -16, and Math.abs gives the distance from zero: 16."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 18) + 4;</span>Which values can r take?",
+     "c": [
+      "4 to 22",
+      "3 to 21",
+      "4 to 21",
+      "5 to 22"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 18 gives 0 up to 18 (not including 18); the cast truncates to 0 to 17; then add 4."
+    },
+    {
+     "q": "Which expression gives a random int from 5 to 17, inclusive?",
+     "c": [
+      "(int) Math.random() * 13 + 5",
+      "(int) (Math.random() * 17) + 5",
+      "(int) (Math.random() * 12) + 5",
+      "(int) (Math.random() * 13) + 5"
+     ],
+     "a": 3,
+     "e": "There are 17 − 5 + 1 = 13 possible values, so multiply by 13 and add the smallest value, 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(12 - 25));</span>What is printed?",
+     "c": [
+      "13",
+      "-13",
+      "13.0",
+      "37"
+     ],
+     "a": 0,
+     "e": "12 − 25 = -13, and Math.abs gives the distance from zero: 13."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(100));</span>What is printed?",
+     "c": [
+      "10.0",
+      "10",
+      "50.0",
+      "11.0"
+     ],
+     "a": 0,
+     "e": "Math.sqrt returns a double: the square root of 100 is 10.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(121));</span>What is printed?",
+     "c": [
+      "60.5",
+      "11.0",
+      "12.0",
+      "11"
+     ],
+     "a": 1,
+     "e": "Math.sqrt returns a double: the square root of 121 is 11.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(5, 3));</span>What is printed?",
+     "c": [
+      "15.0",
+      "125",
+      "125.0",
+      "243.0"
+     ],
+     "a": 2,
+     "e": "Math.pow returns a double, so 5<sup>3</sup> = 125 is printed as 125.0."
+    }
+   ]
+  },
+  {
+   "title": "Random ranges",
+   "items": [
+    {
+     "q": "Which expression gives a random int from 5 to 24, inclusive?",
+     "c": [
+      "(int) (Math.random() * 20) + 5",
+      "(int) Math.random() * 20 + 5",
+      "(int) (Math.random() * 24) + 5",
+      "(int) (Math.random() * 19) + 5"
+     ],
+     "a": 0,
+     "e": "There are 24 − 5 + 1 = 20 possible values, so multiply by 20 and add the smallest value, 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(3, 2));</span>What is printed?",
+     "c": [
+      "9",
+      "8.0",
+      "9.0",
+      "6.0"
+     ],
+     "a": 2,
+     "e": "Math.pow returns a double, so 3<sup>2</sup> = 9 is printed as 9.0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 6);</span>Which values can r take?",
+     "c": [
+      "2 to 5",
+      "0 to 5",
+      "1 to 6",
+      "0 to 6"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 6 gives 0 up to 6 (not including 6); the cast truncates to 0 to 5; then add 0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 10) + 7;</span>Which values can r take?",
+     "c": [
+      "6 to 16",
+      "7 to 16",
+      "7 to 17",
+      "8 to 17"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 10 gives 0 up to 10 (not including 10); the cast truncates to 0 to 9; then add 7."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(2 - 19));</span>What is printed?",
+     "c": [
+      "17",
+      "21",
+      "17.0",
+      "-17"
+     ],
+     "a": 0,
+     "e": "2 − 19 = -17, and Math.abs gives the distance from zero: 17."
+    },
+    {
+     "q": "Which expression gives a random int from 8 to 27, inclusive?",
+     "c": [
+      "(int) (Math.random() * 20) + 8",
+      "(int) Math.random() * 20 + 8",
+      "(int) (Math.random() * 19) + 8",
+      "(int) (Math.random() * 27) + 8"
+     ],
+     "a": 0,
+     "e": "There are 27 − 8 + 1 = 20 possible values, so multiply by 20 and add the smallest value, 8."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(81));</span>What is printed?",
+     "c": [
+      "10.0",
+      "9",
+      "9.0",
+      "40.5"
+     ],
+     "a": 2,
+     "e": "Math.sqrt returns a double: the square root of 81 is 9.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(4, 2));</span>What is printed?",
+     "c": [
+      "8.0",
+      "16",
+      "16.0",
+      "17.0"
+     ],
+     "a": 2,
+     "e": "Math.pow returns a double, so 4<sup>2</sup> = 16 is printed as 16.0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 12) + 8;</span>Which values can r take?",
+     "c": [
+      "7 to 19",
+      "8 to 20",
+      "9 to 20",
+      "8 to 19"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 12 gives 0 up to 12 (not including 12); the cast truncates to 0 to 11; then add 8."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(2 - 5));</span>What is printed?",
+     "c": [
+      "3.0",
+      "3",
+      "-3",
+      "7"
+     ],
+     "a": 1,
+     "e": "2 − 5 = -3, and Math.abs gives the distance from zero: 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(2, 3));</span>What is printed?",
+     "c": [
+      "8.0",
+      "6.0",
+      "8",
+      "9.0"
+     ],
+     "a": 0,
+     "e": "Math.pow returns a double, so 2<sup>3</sup> = 8 is printed as 8.0."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 14) + 5;</span>Which values can r take?",
+     "c": [
+      "5 to 19",
+      "4 to 18",
+      "6 to 19",
+      "5 to 18"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 14 gives 0 up to 14 (not including 14); the cast truncates to 0 to 13; then add 5."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 5) + 10;</span>Which values can r take?",
+     "c": [
+      "11 to 15",
+      "9 to 14",
+      "10 to 14",
+      "10 to 15"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 5 gives 0 up to 5 (not including 5); the cast truncates to 0 to 4; then add 10."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 3);</span>Which values can r take?",
+     "c": [
+      "2 to 2",
+      "0 to 3",
+      "1 to 3",
+      "0 to 2"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 3 gives 0 up to 3 (not including 3); the cast truncates to 0 to 2; then add 0."
+    },
+    {
+     "q": "Which expression gives a random int from 5 to 26, inclusive?",
+     "c": [
+      "(int) Math.random() * 22 + 5",
+      "(int) (Math.random() * 21) + 5",
+      "(int) (Math.random() * 22) + 5",
+      "(int) (Math.random() * 26) + 5"
+     ],
+     "a": 2,
+     "e": "There are 26 − 5 + 1 = 22 possible values, so multiply by 22 and add the smallest value, 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(5, 2));</span>What is printed?",
+     "c": [
+      "10.0",
+      "32.0",
+      "25",
+      "25.0"
+     ],
+     "a": 3,
+     "e": "Math.pow returns a double, so 5<sup>2</sup> = 25 is printed as 25.0."
+    },
+    {
+     "q": "Which expression gives a random int from 10 to 20, inclusive?",
+     "c": [
+      "(int) (Math.random() * 20) + 10",
+      "(int) (Math.random() * 11) + 10",
+      "(int) (Math.random() * 10) + 10",
+      "(int) Math.random() * 11 + 10"
+     ],
+     "a": 1,
+     "e": "There are 20 − 10 + 1 = 11 possible values, so multiply by 11 and add the smallest value, 10."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 6) + 8;</span>Which values can r take?",
+     "c": [
+      "9 to 14",
+      "8 to 13",
+      "7 to 13",
+      "8 to 14"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 6 gives 0 up to 6 (not including 6); the cast truncates to 0 to 5; then add 8."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 7) + 2;</span>Which values can r take?",
+     "c": [
+      "1 to 8",
+      "2 to 9",
+      "3 to 9",
+      "2 to 8"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 7 gives 0 up to 7 (not including 7); the cast truncates to 0 to 6; then add 2."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 17) + 1;</span>Which values can r take?",
+     "c": [
+      "1 to 17",
+      "1 to 18",
+      "0 to 17",
+      "2 to 18"
+     ],
+     "a": 0,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 17 gives 0 up to 17 (not including 17); the cast truncates to 0 to 16; then add 1."
+    }
+   ]
+  },
+  {
+   "title": "Calling methods",
+   "items": [
+    {
+     "q": "Which expression gives a random int from 8 to 25, inclusive?",
+     "c": [
+      "(int) (Math.random() * 25) + 8",
+      "(int) (Math.random() * 17) + 8",
+      "(int) Math.random() * 18 + 8",
+      "(int) (Math.random() * 18) + 8"
+     ],
+     "a": 3,
+     "e": "There are 25 − 8 + 1 = 18 possible values, so multiply by 18 and add the smallest value, 8."
+    },
+    {
+     "q": "Which term is described here: a blueprint that defines the attributes and behaviours of objects?",
+     "c": [
+      "a class",
+      "a method signature",
+      "a static method",
+      "an API"
+     ],
+     "a": 0,
+     "e": "A class: a blueprint that defines the attributes and behaviours of objects."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an object – documentation that tells you what the classes and methods of a library do",
+      "a method signature – documentation that tells you what the classes and methods of a library do",
+      "an API – documentation that tells you what the classes and methods of a library do",
+      "a constructor – a method that belongs to the class and is called with the class name"
+     ],
+     "a": 2,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "Which term is described here: a specific instance of a class?",
+     "c": [
+      "a constructor",
+      "null",
+      "an object",
+      "a void method"
+     ],
+     "a": 2,
+     "e": "An object: a specific instance of a class."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a constructor – the method name and its list of parameter types",
+      "null – a blueprint that defines the attributes and behaviours of objects",
+      "a method signature – documentation that tells you what the classes and methods of a library do",
+      "an instance variable – an attribute that each object of a class has its own copy of"
+     ],
+     "a": 3,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(9));</span>What is printed?",
+     "c": [
+      "4.0",
+      "3.0",
+      "4.5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Math.sqrt returns a double: the square root of 9 is 3.0."
+    },
+    {
+     "q": "Which term is described here: documentation that tells you what the classes and methods of a library do?",
+     "c": [
+      "an instance variable",
+      "a void method",
+      "a static method",
+      "an API"
+     ],
+     "a": 3,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 19) + 8;</span>Which values can r take?",
+     "c": [
+      "8 to 27",
+      "9 to 27",
+      "8 to 26",
+      "7 to 26"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 19 gives 0 up to 19 (not including 19); the cast truncates to 0 to 18; then add 8."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an object – code that runs when an object is created with new and sets its starting state",
+      "a class – a blueprint that defines the attributes and behaviours of objects",
+      "a constructor – code that runs when an object is created with new and sets its starting state",
+      "a static method – a method that belongs to the class and is called with the class name"
+     ],
+     "a": 0,
+     "e": "An object: a specific instance of a class."
+    },
+    {
+     "q": "Which term is described here: an attribute that each object of a class has its own copy of?",
+     "c": [
+      "a static method",
+      "an instance variable",
+      "a class",
+      "a method signature"
+     ],
+     "a": 1,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(7 - 30));</span>What is printed?",
+     "c": [
+      "23.0",
+      "-23",
+      "37",
+      "23"
+     ],
+     "a": 3,
+     "e": "7 − 30 = -23, and Math.abs gives the distance from zero: 23."
+    },
+    {
+     "q": "What is a void method?",
+     "c": [
+      "code that runs when an object is created with new and sets its starting state",
+      "a method that does not return a value",
+      "an attribute that each object of a class has its own copy of",
+      "a blueprint that defines the attributes and behaviours of objects"
+     ],
+     "a": 1,
+     "e": "A void method: a method that does not return a value."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(16));</span>What is printed?",
+     "c": [
+      "4.0",
+      "8.0",
+      "4",
+      "5.0"
+     ],
+     "a": 0,
+     "e": "Math.sqrt returns a double: the square root of 16 is 4.0."
+    },
+    {
+     "q": "Which term is described here: code that runs when an object is created with new and sets its starting state?",
+     "c": [
+      "null",
+      "a void method",
+      "an object",
+      "a constructor"
+     ],
+     "a": 3,
+     "e": "A constructor: code that runs when an object is created with new and sets its starting state."
+    },
+    {
+     "q": "What is null?",
+     "c": [
+      "an attribute that each object of a class has its own copy of",
+      "code that runs when an object is created with new and sets its starting state",
+      "a reference that does not point to any object",
+      "documentation that tells you what the classes and methods of a library do"
+     ],
+     "a": 2,
+     "e": "Null: a reference that does not point to any object."
+    },
+    {
+     "q": "What is an instance variable?",
+     "c": [
+      "an attribute that each object of a class has its own copy of",
+      "code that runs when an object is created with new and sets its starting state",
+      "a reference that does not point to any object",
+      "the method name and its list of parameter types"
+     ],
+     "a": 0,
+     "e": "An instance variable: an attribute that each object of a class has its own copy of."
+    },
+    {
+     "q": "Which expression gives a random int from 9 to 30, inclusive?",
+     "c": [
+      "(int) (Math.random() * 22) + 9",
+      "(int) (Math.random() * 30) + 9",
+      "(int) Math.random() * 22 + 9",
+      "(int) (Math.random() * 21) + 9"
+     ],
+     "a": 0,
+     "e": "There are 30 − 9 + 1 = 22 possible values, so multiply by 22 and add the smallest value, 9."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 18) + 6;</span>Which values can r take?",
+     "c": [
+      "6 to 24",
+      "6 to 23",
+      "7 to 24",
+      "5 to 23"
+     ],
+     "a": 1,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 18 gives 0 up to 18 (not including 18); the cast truncates to 0 to 17; then add 6."
+    },
+    {
+     "q": "What is an API?",
+     "c": [
+      "the method name and its list of parameter types",
+      "documentation that tells you what the classes and methods of a library do",
+      "a method that does not return a value",
+      "a specific instance of a class"
+     ],
+     "a": 1,
+     "e": "An API: documentation that tells you what the classes and methods of a library do."
+    },
+    {
+     "q": "Which term is described here: a method that does not return a value?",
+     "c": [
+      "a constructor",
+      "null",
+      "a void method",
+      "a method signature"
+     ],
+     "a": 2,
+     "e": "A void method: a method that does not return a value."
+    }
+   ]
+  },
+  {
+   "title": "Math and expressions",
+   "items": [
+    {
+     "q": "Which expression gives a random int from 6 to 19, inclusive?",
+     "c": [
+      "(int) (Math.random() * 19) + 6",
+      "(int) Math.random() * 14 + 6",
+      "(int) (Math.random() * 14) + 6",
+      "(int) (Math.random() * 13) + 6"
+     ],
+     "a": 2,
+     "e": "There are 19 − 6 + 1 = 14 possible values, so multiply by 14 and add the smallest value, 6."
+    },
+    {
+     "q": "<span class='code'>System.out.println(21 / 5);</span>What is printed?",
+     "c": [
+      "1",
+      "5",
+      "4",
+      "4.2"
+     ],
+     "a": 2,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 21 / 5 is 4."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 12) + 3;</span>Which values can r take?",
+     "c": [
+      "3 to 15",
+      "2 to 14",
+      "4 to 15",
+      "3 to 14"
+     ],
+     "a": 3,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 12 gives 0 up to 12 (not including 12); the cast truncates to 0 to 11; then add 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println(17 / 5);</span>What is printed?",
+     "c": [
+      "3.4",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 17 / 5 is 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(49));</span>What is printed?",
+     "c": [
+      "7",
+      "24.5",
+      "8.0",
+      "7.0"
+     ],
+     "a": 3,
+     "e": "Math.sqrt returns a double: the square root of 49 is 7.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(29 / 4 * 3);</span>What is printed?",
+     "c": [
+      "24",
+      "21.75",
+      "21",
+      "2"
+     ],
+     "a": 2,
+     "e": "Work left to right with integer division: 29 / 4 = 7, then × 3 = 21."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 30 / 4);</span>What is printed?",
+     "c": [
+      "7.2",
+      "7.5",
+      "7",
+      "7.0"
+     ],
+     "a": 1,
+     "e": "The cast happens first, so 30.0 / 4 is a double division: 7.5."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 4) + 9;</span>Which values can r take?",
+     "c": [
+      "9 to 12",
+      "8 to 12",
+      "9 to 13",
+      "10 to 13"
+     ],
+     "a": 0,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 4 gives 0 up to 4 (not including 4); the cast truncates to 0 to 3; then add 9."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 10) + 10;</span>Which values can r take?",
+     "c": [
+      "9 to 19",
+      "11 to 20",
+      "10 to 19",
+      "10 to 20"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 10 gives 0 up to 10 (not including 10); the cast truncates to 0 to 9; then add 10."
+    },
+    {
+     "q": "<span class='code'>System.out.println(35 / 2 * 3);</span>What is printed?",
+     "c": [
+      "54",
+      "5",
+      "52.5",
+      "51"
+     ],
+     "a": 3,
+     "e": "Work left to right with integer division: 35 / 2 = 17, then × 3 = 51."
+    },
+    {
+     "q": "<span class='code'>System.out.println(35 / 2);</span>What is printed?",
+     "c": [
+      "17.5",
+      "17",
+      "1",
+      "18"
+     ],
+     "a": 1,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 35 / 2 is 17."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(19 - 30));</span>What is printed?",
+     "c": [
+      "11.0",
+      "49",
+      "-11",
+      "11"
+     ],
+     "a": 3,
+     "e": "19 − 30 = -11, and Math.abs gives the distance from zero: 11."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 23 / 8);</span>What is printed?",
+     "c": [
+      "2.0",
+      "2.875",
+      "2",
+      "2.7"
+     ],
+     "a": 1,
+     "e": "The cast happens first, so 23.0 / 8 is a double division: 2.875."
+    },
+    {
+     "q": "<span class='code'>System.out.println(26 / 4);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "2",
+      "6.5"
+     ],
+     "a": 1,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 26 / 4 is 6."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(36));</span>What is printed?",
+     "c": [
+      "6",
+      "6.0",
+      "7.0",
+      "18.0"
+     ],
+     "a": 1,
+     "e": "Math.sqrt returns a double: the square root of 36 is 6.0."
+    },
+    {
+     "q": "<span class='code'>double d = 21.25;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "20",
+      "22",
+      "21",
+      "21.75"
+     ],
+     "a": 2,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 21.25 + 0.5 = 21.75, which truncates to 21."
+    },
+    {
+     "q": "Which expression gives a random int from 5 to 20, inclusive?",
+     "c": [
+      "(int) (Math.random() * 16) + 5",
+      "(int) (Math.random() * 15) + 5",
+      "(int) (Math.random() * 20) + 5",
+      "(int) Math.random() * 16 + 5"
+     ],
+     "a": 0,
+     "e": "There are 20 − 5 + 1 = 16 possible values, so multiply by 16 and add the smallest value, 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) (15 / 4));</span>What is printed?",
+     "c": [
+      "3.0",
+      "3.3",
+      "3",
+      "3.75"
+     ],
+     "a": 0,
+     "e": "The brackets are worked out first with integer division (3), then cast to a double: 3.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(4, 3));</span>What is printed?",
+     "c": [
+      "64.0",
+      "81.0",
+      "64",
+      "12.0"
+     ],
+     "a": 0,
+     "e": "Math.pow returns a double, so 4<sup>3</sup> = 64 is printed as 64.0."
+    },
+    {
+     "q": "<span class='code'>double d = 23.6;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "24",
+      "25",
+      "24.1",
+      "23"
+     ],
+     "a": 0,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 23.6 + 0.5 = 24.1, which truncates to 24."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(22 - 27));</span>What is printed?",
+     "c": [
+      "5",
+      "5.0",
+      "-5",
+      "49"
+     ],
+     "a": 0,
+     "e": "22 − 27 = -5, and Math.abs gives the distance from zero: 5."
+    },
+    {
+     "q": "Which expression gives a random int from 2 to 21, inclusive?",
+     "c": [
+      "(int) (Math.random() * 19) + 2",
+      "(int) Math.random() * 20 + 2",
+      "(int) (Math.random() * 21) + 2",
+      "(int) (Math.random() * 20) + 2"
+     ],
+     "a": 3,
+     "e": "There are 21 − 2 + 1 = 20 possible values, so multiply by 20 and add the smallest value, 2."
+    },
+    {
+     "q": "<span class='code'>int r = (int) (Math.random() * 10) + 5;</span>Which values can r take?",
+     "c": [
+      "5 to 15",
+      "4 to 14",
+      "5 to 14",
+      "6 to 15"
+     ],
+     "a": 2,
+     "e": "Math.random() gives a double from 0.0 up to (but not including) 1.0. Times 10 gives 0 up to 10 (not including 10); the cast truncates to 0 to 9; then add 5."
+    },
+    {
+     "q": "<span class='code'>System.out.println(35 / 2 * 4);</span>What is printed?",
+     "c": [
+      "4",
+      "68",
+      "70.0",
+      "72"
+     ],
+     "a": 1,
+     "e": "Work left to right with integer division: 35 / 2 = 17, then × 4 = 68."
+    },
+    {
+     "q": "<span class='code'>double d = 7.5;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "7",
+      "9",
+      "8",
+      "8.0"
+     ],
+     "a": 2,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 7.5 + 0.5 = 8.0, which truncates to 8."
+    },
+    {
+     "q": "<span class='code'>System.out.println(37 / 5);</span>What is printed?",
+     "c": [
+      "7.4",
+      "8",
+      "2",
+      "7"
+     ],
+     "a": 3,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 37 / 5 is 7."
+    },
+    {
+     "q": "Which expression gives a random int from 3 to 23, inclusive?",
+     "c": [
+      "(int) (Math.random() * 20) + 3",
+      "(int) (Math.random() * 23) + 3",
+      "(int) Math.random() * 21 + 3",
+      "(int) (Math.random() * 21) + 3"
+     ],
+     "a": 3,
+     "e": "There are 23 − 3 + 1 = 21 possible values, so multiply by 21 and add the smallest value, 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 26 / 8);</span>What is printed?",
+     "c": [
+      "3.2",
+      "3",
+      "3.0",
+      "3.25"
+     ],
+     "a": 3,
+     "e": "The cast happens first, so 26.0 / 8 is a double division: 3.25."
+    },
+    {
+     "q": "<span class='code'>System.out.println(11 / 5);</span>What is printed?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "2.2"
+     ],
+     "a": 2,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 11 / 5 is 2."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.pow(3, 4));</span>What is printed?",
+     "c": [
+      "81",
+      "64.0",
+      "81.0",
+      "12.0"
+     ],
+     "a": 2,
+     "e": "Math.pow returns a double, so 3<sup>4</sup> = 81 is printed as 81.0."
+    },
+    {
+     "q": "<span class='code'>double d = 4.4;<br>System.out.println((int) d);</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "4.4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Casting a double to an int truncates: the decimal part is dropped, so 4.4 becomes 4."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(64));</span>What is printed?",
+     "c": [
+      "8",
+      "32.0",
+      "8.0",
+      "9.0"
+     ],
+     "a": 2,
+     "e": "Math.sqrt returns a double: the square root of 64 is 8.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(34 / 5 * 2);</span>What is printed?",
+     "c": [
+      "12",
+      "13.6",
+      "3",
+      "14"
+     ],
+     "a": 0,
+     "e": "Work left to right with integer division: 34 / 5 = 6, then × 2 = 12."
+    },
+    {
+     "q": "Which expression gives a random int from 9 to 12, inclusive?",
+     "c": [
+      "(int) (Math.random() * 3) + 9",
+      "(int) (Math.random() * 4) + 9",
+      "(int) (Math.random() * 12) + 9",
+      "(int) Math.random() * 4 + 9"
+     ],
+     "a": 1,
+     "e": "There are 12 − 9 + 1 = 4 possible values, so multiply by 4 and add the smallest value, 9."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 33 / 8);</span>What is printed?",
+     "c": [
+      "4",
+      "4.125",
+      "4.0",
+      "4.1"
+     ],
+     "a": 1,
+     "e": "The cast happens first, so 33.0 / 8 is a double division: 4.125."
+    },
+    {
+     "q": "<span class='code'>System.out.println(31 % 4);</span>What is printed?",
+     "c": [
+      "3",
+      "1",
+      "7.75",
+      "7"
+     ],
+     "a": 0,
+     "e": "% gives the remainder: 31 = 7 × 4 + 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.sqrt(25));</span>What is printed?",
+     "c": [
+      "12.5",
+      "5",
+      "6.0",
+      "5.0"
+     ],
+     "a": 3,
+     "e": "Math.sqrt returns a double: the square root of 25 is 5.0."
+    },
+    {
+     "q": "<span class='code'>System.out.println(Math.abs(6 - 22));</span>What is printed?",
+     "c": [
+      "28",
+      "16",
+      "16.0",
+      "-16"
+     ],
+     "a": 1,
+     "e": "6 − 22 = -16, and Math.abs gives the distance from zero: 16."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 29 / 2);</span>What is printed?",
+     "c": [
+      "14.5",
+      "14.0",
+      "14",
+      "14.1"
+     ],
+     "a": 0,
+     "e": "The cast happens first, so 29.0 / 2 is a double division: 14.5."
+    },
+    {
+     "q": "Which expression gives a random int from 8 to 17, inclusive?",
+     "c": [
+      "(int) (Math.random() * 10) + 8",
+      "(int) (Math.random() * 9) + 8",
+      "(int) (Math.random() * 17) + 8",
+      "(int) Math.random() * 10 + 8"
+     ],
+     "a": 0,
+     "e": "There are 17 − 8 + 1 = 10 possible values, so multiply by 10 and add the smallest value, 8."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-programming-11"
+}

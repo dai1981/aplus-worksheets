@@ -1,0 +1,1157 @@
+{
+ "slug": "while-and-for-loops",
+ "title": "while and for loops",
+ "seo_title": "Computer Programming 11: while and for loops Worksheets (BC Curriculum)",
+ "short_title": "Loops",
+ "domain": "Selection and Iteration",
+ "standard_code": "Computer Programming 11: Selection and Iteration",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/adst/11/computer-programming",
+ "standard_text": "while loops; for loops; implementing selection and iteration algorithms such as finding sums, counts and digits; off-by-one errors and infinite loops. (summary of BC’s Curriculum, Computer Programming 11)",
+ "meta_desc": "Free B.C. Computer Programming 11 computer science worksheets on loops: while loops, for loops, counting how many times a loop runs, running totals and loops that use % and /. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Count the values the loop variable takes",
+ "key_sub": "A for loop from i = a while i is less than b runs b − a times. A while loop runs while its condition is true.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>while</b> loop repeats while its condition is true and may run zero times. A <b>for</b> loop has three parts: for (initialize; condition; update). for (int i = 0; i &lt; n; i++) runs n times; with &lt;= it runs one more. Loops are used to count, build totals, and take numbers apart with % 10 and / 10. An <b>off-by-one error</b> runs a loop one time too many or too few.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>How many times does for (int i = 2; i <= 8; i += 2) run?</p><p class='sn-ex-s'>i takes 2, 4, 6, 8.</p><p class='sn-ex-a'>Answer: 4 times</p></div><h2>Common mistakes</h2><ul><li>Off-by-one errors: mixing up < and <=.</li><li>Forgetting that the update runs after the body.</li></ul>",
+ "faq": [
+  {
+   "q": "When is a while loop better than a for loop?",
+   "a": "When you do not know in advance how many times it will run, such as halving a number until it reaches 1."
+  },
+  {
+   "q": "What is an infinite loop?",
+   "a": "A loop whose condition never becomes false, so it never stops."
+  }
+ ],
+ "sets": [
+  {
+   "title": "How many times?",
+   "items": [
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 5; i++)<br>{<br>    for (int j = 0; j &lt; 2; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "15",
+      "10",
+      "7",
+      "4"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 2 times for each of the 5 outer repeats: 5 × 2 = 10."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 3; i &lt; 22; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "9",
+      "6"
+     ],
+     "a": 0,
+     "e": "i takes the values 3, 6, 9, 12, 15, 18, 21, so the loop body runs 7 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 5; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "11",
+      "30",
+      "20",
+      "35"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 6 times for each of the 5 outer repeats: 5 × 6 = 30."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 6; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "42",
+      "25",
+      "36"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 6 times for each of the 6 outer repeats: 6 × 6 = 36."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 3; i++)<br>{<br>    for (int j = 0; j &lt; 4; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "7",
+      "15",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 4 times for each of the 3 outer repeats: 3 × 4 = 12."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 3; i++)<br>{<br>    for (int j = 0; j &lt; 6; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "10",
+      "21",
+      "9",
+      "18"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 6 times for each of the 3 outer repeats: 3 × 6 = 18."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 2; i &lt; 12; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "i takes the values 2, 5, 8, 11, so the loop body runs 4 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 4; i++)<br>{<br>    for (int j = 0; j &lt; 5; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "12",
+      "24",
+      "20",
+      "9"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 5 times for each of the 4 outer repeats: 4 × 5 = 20."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 5; i &lt; 30; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "10",
+      "9",
+      "8",
+      "11"
+     ],
+     "a": 1,
+     "e": "i takes the values 5, 8, 11, 14, 17, 20, 23, 26, 29, so the loop body runs 9 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 7; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "7",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "i goes from 4 to 7 inclusive: 7 − 4 + 1 = 4."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 9; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "9"
+     ],
+     "a": 0,
+     "e": "i goes from 4 to 9 inclusive: 9 − 4 + 1 = 6."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 6; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "i goes from 4 to 6 inclusive: 6 − 4 + 1 = 3."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 2; i++)<br>{<br>    for (int j = 0; j &lt; 3; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "2",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 3 times for each of the 2 outer repeats: 2 × 3 = 6."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 5; i &lt; 11; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "i takes the values 5, 10, so the loop body runs 2 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 18; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "i takes the values 4, 7, 10, 13, 16, so the loop body runs 5 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 26; i += 3)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "8",
+      "10",
+      "11",
+      "9"
+     ],
+     "a": 3,
+     "e": "i takes the values 1, 4, 7, 10, 13, 16, 19, 22, 25, so the loop body runs 9 times."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt; 6; i++)<br>{<br>    for (int j = 0; j &lt; 3; j++)<br>    {<br>        System.out.print(\"*\");<br>    }<br>}</span>How many stars are printed?",
+     "c": [
+      "18",
+      "9",
+      "10",
+      "24"
+     ],
+     "a": 0,
+     "e": "The inner loop runs 3 times for each of the 6 outer repeats: 6 × 3 = 18."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 9; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "i goes from 3 to 9 inclusive: 9 − 3 + 1 = 7."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 15; i += 2)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "i takes the values 4, 6, 8, 10, 12, 14, so the loop body runs 6 times."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 1; i &lt; 27; i += 4)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "9",
+      "6",
+      "7",
+      "8"
+     ],
+     "a": 2,
+     "e": "i takes the values 1, 5, 9, 13, 17, 21, 25, so the loop body runs 7 times."
+    }
+   ]
+  },
+  {
+   "title": "Running totals",
+   "items": [
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 3; i &lt;= 6; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "18",
+      "12",
+      "25"
+     ],
+     "a": 1,
+     "e": "i takes the values 3, 4, 5, 6, so the total is 18."
+    },
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 2; i &lt;= 5; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "9",
+      "20",
+      "4"
+     ],
+     "a": 0,
+     "e": "i takes the values 2, 3, 4, 5, so the total is 14."
+    },
+    {
+     "q": "<span class='code'>int sum = 0;<br>for (int i = 1; i &lt;= 8; i++) {<br>    sum = sum + 4;<br>}<br>System.out.println(sum);</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "32",
+      "12",
+      "28"
+     ],
+     "a": 1,
+     "e": "The loop runs 8 times and adds 4 each time: 8 × 4 = 32."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 5; i++) {<br>    for (int j = 1; j &lt;= 4; j++) {<br>        System.out.println(i * j);<br>    }<br>}</span>How many numbers are printed?",
+     "c": [
+      "9",
+      "20",
+      "5",
+      "25"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 4 times for each of the 5 outer loops: 5 × 4 = 20."
+    },
+    {
+     "q": "<span class='code'>int sum = 1;<br>for (int i = 1; i &lt;= 4; i++) {<br>    sum = sum * 2;<br>}<br>System.out.println(sum);</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "32",
+      "6",
+      "8"
+     ],
+     "a": 0,
+     "e": "Doubling 4 times from 1: 2 × 2 × 2 × 2 = 16."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 12; i++) {<br>    System.out.println(i);<br>}</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "8",
+      "12",
+      "9"
+     ],
+     "a": 3,
+     "e": "From 4 to 12 inclusive is 12 − 4 + 1 = 9 values."
+    },
+    {
+     "q": "<span class='code'>int total = 1;<br>for (int i = 1; i &lt;= 5; i++) {<br>    total = total * 2;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "64",
+      "16",
+      "32"
+     ],
+     "a": 3,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 7; i++) {<br>    System.out.println(i);<br>}</span>How many numbers are printed?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "From 4 to 7 inclusive is 7 − 4 + 1 = 4 values."
+    },
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 2; i &lt;= 4; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "3",
+      "14",
+      "9"
+     ],
+     "a": 3,
+     "e": "i takes the values 2, 3, 4, so the total is 9."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>while (x &lt; 100) {<br>    System.out.println(x);<br>    x = x * 2;<br>}</span>How many numbers are printed?",
+     "c": [
+      "8",
+      "7",
+      "6",
+      "50"
+     ],
+     "a": 1,
+     "e": "x takes the values 1, 2, 4, 8, 16, 32, 64; the next value is 128, which is not less than 100, so the loop stops after 7 prints."
+    },
+    {
+     "q": "<span class='code'>int sum = 0;<br>for (int i = 1; i &lt;= 4; i++) {<br>    sum = sum + 4;<br>}<br>System.out.println(sum);</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "12",
+      "20",
+      "8"
+     ],
+     "a": 0,
+     "e": "The loop runs 4 times and adds 4 each time: 4 × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 4; i++) {<br>    for (int j = 1; j &lt;= 4; j++) {<br>        System.out.println(i * j);<br>    }<br>}</span>How many numbers are printed?",
+     "c": [
+      "20",
+      "4",
+      "16",
+      "8"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 4 times for each of the 4 outer loops: 4 × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>int s = 0;<br>for (int i = 0; i &lt;= 7; i++) {<br>    s = s + i;<br>}<br>System.out.println(s);</span>What is printed when this code runs?",
+     "c": [
+      "28",
+      "21",
+      "36",
+      "8"
+     ],
+     "a": 0,
+     "e": "i takes the values 0, 1, 2, 3, 4, 5, 6, 7, so the total is 28."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 4; i++) {<br>    for (int j = 1; j &lt;= 3; j++) {<br>        System.out.println(i * j);<br>    }<br>}</span>How many numbers are printed?",
+     "c": [
+      "7",
+      "4",
+      "16",
+      "12"
+     ],
+     "a": 3,
+     "e": "The inner loop runs 3 times for each of the 4 outer loops: 4 × 3 = 12."
+    },
+    {
+     "q": "<span class='code'>int s = 0;<br>for (int i = 2; i &lt;= 6; i++) {<br>    s = s + i;<br>}<br>System.out.println(s);</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "14",
+      "20",
+      "5"
+     ],
+     "a": 2,
+     "e": "i takes the values 2, 3, 4, 5, 6, so the total is 20."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>while (x &lt; 20) {<br>    System.out.println(x);<br>    x = x * 3;<br>}</span>How many numbers are printed?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "x takes the values 1, 3, 9; the next value is 27, which is not less than 20, so the loop stops after 3 prints."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 2; i++) {<br>    for (int j = 1; j &lt;= 4; j++) {<br>        System.out.println(i * j);<br>    }<br>}</span>How many numbers are printed?",
+     "c": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "a": 2,
+     "e": "The inner loop runs 4 times for each of the 2 outer loops: 2 × 4 = 8."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>while (x &lt; 30) {<br>    System.out.println(x);<br>    x = x * 3;<br>}</span>How many numbers are printed?",
+     "c": [
+      "10",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "x takes the values 2, 6, 18; the next value is 54, which is not less than 30, so the loop stops after 3 prints."
+    },
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 3; i &lt;= 5; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "3",
+      "7",
+      "12"
+     ],
+     "a": 3,
+     "e": "i takes the values 3, 4, 5, so the total is 12."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 4; i++) {<br>    for (int j = 1; j &lt;= 5; j++) {<br>        System.out.println(i * j);<br>    }<br>}</span>How many numbers are printed?",
+     "c": [
+      "24",
+      "20",
+      "9",
+      "5"
+     ],
+     "a": 1,
+     "e": "The inner loop runs 5 times for each of the 4 outer loops: 4 × 5 = 20."
+    }
+   ]
+  },
+  {
+   "title": "while loops",
+   "items": [
+    {
+     "q": "<span class='code'>int n = 182;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "7",
+      "91",
+      "8"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 35;<br>while (n &gt; 0) {<br>    n = n - 3;<br>}<br>System.out.println(n);</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "-1",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int steps = 0;<br>while (x &lt; 44) {<br>    x = x * 2;<br>    steps = steps + 1;<br>}<br>System.out.println(steps);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 4."
+    },
+    {
+     "q": "<span class='code'>int n = 81;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "40",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "n is halved (integer division) until it is 1: that takes 6 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 53;<br>while (n &gt; 0) {<br>    n = n - 6;<br>}<br>System.out.println(n);</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "1",
+      "-1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>int n = 38;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "19",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 5 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 74;<br>int digits = 0;<br>while (n &gt; 0) {<br>    n = n / 10;<br>    digits = digits + 1;<br>}<br>System.out.println(digits);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>while (x &lt; 76)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "27",
+      "243",
+      "76",
+      "81"
+     ],
+     "a": 3,
+     "e": "x goes 1, 3, 9, 27, 81 and stops at the first value that is not less than 76."
+    },
+    {
+     "q": "<span class='code'>int n = 64;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "11",
+      "2",
+      "46",
+      "10"
+     ],
+     "a": 3,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 64: 6 + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>int n = 30;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "15"
+     ],
+     "a": 2,
+     "e": "n is halved (integer division) until it is 1: that takes 4 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 76;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "2",
+      "67",
+      "14",
+      "13"
+     ],
+     "a": 3,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 76: 7 + 6 = 13."
+    },
+    {
+     "q": "<span class='code'>int n = 55;<br>int digits = 0;<br>while (n &gt; 0) {<br>    n = n / 10;<br>    digits = digits + 1;<br>}<br>System.out.println(digits);</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 2."
+    },
+    {
+     "q": "<span class='code'>int n = 197;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "791",
+      "3",
+      "17",
+      "18"
+     ],
+     "a": 2,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 197: 1 + 9 + 7 = 17."
+    },
+    {
+     "q": "<span class='code'>int n = 189;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "7",
+      "94",
+      "8"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 51)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "51",
+      "135",
+      "405",
+      "45"
+     ],
+     "a": 1,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 51."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int steps = 0;<br>while (x &lt; 82) {<br>    x = x * 2;<br>    steps = steps + 1;<br>}<br>System.out.println(steps);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>int n = 55;<br>while (n &gt; 0) {<br>    n = n - 7;<br>}<br>System.out.println(n);</span>What is printed when this code runs?",
+     "c": [
+      "-1",
+      "0",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is -1."
+    },
+    {
+     "q": "<span class='code'>int n = 108;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "9",
+      "10",
+      "801",
+      "3"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 108: 1 + 0 + 8 = 9."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>int steps = 0;<br>while (x &lt; 100) {<br>    x = x * 2;<br>    steps = steps + 1;<br>}<br>System.out.println(steps);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Trace each pass of the loop until the condition becomes false; the value printed is 5."
+    },
+    {
+     "q": "<span class='code'>int n = 147;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "73",
+      "6"
+     ],
+     "a": 0,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    }
+   ]
+  },
+  {
+   "title": "Trace the loop",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 99)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "135",
+      "99",
+      "405",
+      "45"
+     ],
+     "a": 0,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 99."
+    },
+    {
+     "q": "<span class='code'>for (int i = 3; i &lt;= 8; i++) {<br>    System.out.println(i * 4);<br>}</span>What is the last number printed?",
+     "c": [
+      "36",
+      "12",
+      "32",
+      "28"
+     ],
+     "a": 2,
+     "e": "The values printed are 12, 16, 20, 24, 28, 32; the last is 32."
+    },
+    {
+     "q": "<span class='code'>int n = 183;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "8",
+      "91",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>for (int i = 2; i &lt;= 8; i++) {<br>    System.out.println(i * 3);<br>}</span>What is the last number printed?",
+     "c": [
+      "24",
+      "21",
+      "27",
+      "6"
+     ],
+     "a": 0,
+     "e": "The values printed are 6, 9, 12, 15, 18, 21, 24; the last is 24."
+    },
+    {
+     "q": "<span class='code'>int n = 41;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "14",
+      "5"
+     ],
+     "a": 3,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 41: 4 + 1 = 5."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 7; i += 2) {<br>    System.out.println(i * 3);<br>}</span>What is the last number printed?",
+     "c": [
+      "15",
+      "24",
+      "18",
+      "21"
+     ],
+     "a": 2,
+     "e": "The values printed are 12, 18; the last is 18."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 70)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "45",
+      "135",
+      "70",
+      "405"
+     ],
+     "a": 1,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 70."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 8; i++) {<br>    System.out.println(i * 2);<br>}</span>What is the last number printed?",
+     "c": [
+      "16",
+      "2",
+      "14",
+      "18"
+     ],
+     "a": 0,
+     "e": "The values printed are 2, 4, 6, 8, 10, 12, 14, 16; the last is 16."
+    },
+    {
+     "q": "<span class='code'>int n = 95;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "14",
+      "15",
+      "2",
+      "59"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 95: 9 + 5 = 14."
+    },
+    {
+     "q": "<span class='code'>int n = 166;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "83"
+     ],
+     "a": 2,
+     "e": "n is halved (integer division) until it is 1: that takes 7 steps."
+    },
+    {
+     "q": "<span class='code'>int n = 46;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "23"
+     ],
+     "a": 2,
+     "e": "n is halved (integer division) until it is 1: that takes 5 steps."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt;= 12; i++) {<br>    System.out.println(i * 2);<br>}</span>What is the last number printed?",
+     "c": [
+      "26",
+      "24",
+      "22",
+      "0"
+     ],
+     "a": 1,
+     "e": "The values printed are 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24; the last is 24."
+    },
+    {
+     "q": "<span class='code'>for (int i = 2; i &lt;= 7; i += 2) {<br>    System.out.println(i * 3);<br>}</span>What is the last number printed?",
+     "c": [
+      "24",
+      "15",
+      "21",
+      "18"
+     ],
+     "a": 3,
+     "e": "The values printed are 6, 12, 18; the last is 18."
+    },
+    {
+     "q": "<span class='code'>int x = 1;<br>while (x &lt; 67)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "67",
+      "81",
+      "27",
+      "243"
+     ],
+     "a": 1,
+     "e": "x goes 1, 3, 9, 27, 81 and stops at the first value that is not less than 67."
+    },
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 15; i += 3) {<br>    System.out.println(i * 2);<br>}</span>What is the last number printed?",
+     "c": [
+      "30",
+      "26",
+      "32",
+      "24"
+     ],
+     "a": 1,
+     "e": "The values printed are 8, 14, 20, 26; the last is 26."
+    },
+    {
+     "q": "<span class='code'>for (int i = 2; i &lt;= 11; i += 2) {<br>    System.out.println(i * 4);<br>}</span>What is the last number printed?",
+     "c": [
+      "36",
+      "44",
+      "48",
+      "40"
+     ],
+     "a": 3,
+     "e": "The values printed are 8, 16, 24, 32, 40; the last is 40."
+    },
+    {
+     "q": "<span class='code'>int n = 54;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "9",
+      "45",
+      "2",
+      "10"
+     ],
+     "a": 0,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 54: 5 + 4 = 9."
+    },
+    {
+     "q": "<span class='code'>for (int i = 1; i &lt;= 15; i += 2) {<br>    System.out.println(i * 2);<br>}</span>What is the last number printed?",
+     "c": [
+      "32",
+      "30",
+      "2",
+      "28"
+     ],
+     "a": 1,
+     "e": "The values printed are 2, 6, 10, 14, 18, 22, 26, 30; the last is 30."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 44)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "44",
+      "15",
+      "135",
+      "45"
+     ],
+     "a": 3,
+     "e": "x goes 5, 15, 45 and stops at the first value that is not less than 44."
+    },
+    {
+     "q": "<span class='code'>for (int i = 0; i &lt;= 14; i++) {<br>    System.out.println(i * 2);<br>}</span>What is the last number printed?",
+     "c": [
+      "30",
+      "0",
+      "28",
+      "26"
+     ],
+     "a": 2,
+     "e": "The values printed are 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28; the last is 28."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>for (int i = 4; i &lt;= 8; i++)<br>{<br>    System.out.print(\"*\");<br>}</span>How many stars are printed?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 2,
+     "e": "i goes from 4 to 8 inclusive: 8 − 4 + 1 = 5."
+    },
+    {
+     "q": "<span class='code'>int s = 0;<br>for (int i = 1; i &lt;= 8; i++) {<br>    s = s + 4;<br>}<br>System.out.println(s);</span>What is printed when this code runs?",
+     "c": [
+      "12",
+      "28",
+      "36",
+      "32"
+     ],
+     "a": 3,
+     "e": "The loop runs 8 times and adds 4 each time: 8 × 4 = 32."
+    },
+    {
+     "q": "<span class='code'>int n = 68;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "15",
+      "14",
+      "86",
+      "2"
+     ],
+     "a": 1,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 68: 6 + 8 = 14."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 4; i &lt; 23; i += 2)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "10",
+      "11",
+      "12",
+      "9"
+     ],
+     "a": 0,
+     "e": "i takes the values 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, so the loop body runs 10 times."
+    },
+    {
+     "q": "<span class='code'>int n = 103;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "301",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 103: 1 + 0 + 3 = 4."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 100)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "45",
+      "405",
+      "100",
+      "135"
+     ],
+     "a": 3,
+     "e": "x goes 5, 15, 45, 135 and stops at the first value that is not less than 100."
+    },
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 1; i &lt;= 5; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "10",
+      "21",
+      "15"
+     ],
+     "a": 3,
+     "e": "i takes the values 1, 2, 3, 4, 5, so the total is 15."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>while (x &lt; 141)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "324",
+      "108",
+      "141",
+      "972"
+     ],
+     "a": 0,
+     "e": "x goes 4, 12, 36, 108, 324 and stops at the first value that is not less than 141."
+    },
+    {
+     "q": "<span class='code'>int sum = 0;<br>for (int i = 1; i &lt;= 5; i++) {<br>    sum = sum + 5;<br>}<br>System.out.println(sum);</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "10",
+      "20",
+      "30"
+     ],
+     "a": 0,
+     "e": "The loop runs 5 times and adds 5 each time: 5 × 5 = 25."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>while (x &lt; 118)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "486",
+      "54",
+      "162",
+      "118"
+     ],
+     "a": 2,
+     "e": "x goes 2, 6, 18, 54, 162 and stops at the first value that is not less than 118."
+    },
+    {
+     "q": "<span class='code'>int n = 115;<br>int steps = 0;<br>while (n &gt; 1)<br>{<br>    n = n / 2;<br>    steps++;<br>}<br>System.out.println(steps);</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "57"
+     ],
+     "a": 1,
+     "e": "n is halved (integer division) until it is 1: that takes 6 steps."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>while (x &lt; 42)<br>{<br>    x *= 3;<br>}<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "42",
+      "45",
+      "135",
+      "15"
+     ],
+     "a": 1,
+     "e": "x goes 5, 15, 45 and stops at the first value that is not less than 42."
+    },
+    {
+     "q": "<span class='code'>int count = 0;<br>for (int i = 0; i &lt; 19; i += 5)<br>{<br>    count++;<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "i takes the values 0, 5, 10, 15, so the loop body runs 4 times."
+    },
+    {
+     "q": "<span class='code'>int s = 1;<br>for (int i = 1; i &lt;= 3; i++) {<br>    s = s * 2;<br>}<br>System.out.println(s);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "4",
+      "6",
+      "16"
+     ],
+     "a": 0,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>int total = 1;<br>for (int i = 1; i &lt;= 4; i++) {<br>    total = total * 2;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "16",
+      "32",
+      "6"
+     ],
+     "a": 1,
+     "e": "Doubling 4 times from 1: 2 × 2 × 2 × 2 = 16."
+    },
+    {
+     "q": "<span class='code'>int n = 161;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "161",
+      "8",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 161: 1 + 6 + 1 = 8."
+    },
+    {
+     "q": "<span class='code'>int n = 134;<br>int sum = 0;<br>while (n &gt; 0)<br>{<br>    sum += n % 10;<br>    n /= 10;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "9",
+      "431",
+      "8",
+      "3"
+     ],
+     "a": 2,
+     "e": "n % 10 gives the last digit and n /= 10 removes it, so the loop adds the digits of 134: 1 + 3 + 4 = 8."
+    },
+    {
+     "q": "<span class='code'>int total = 0;<br>for (int i = 2; i &lt;= 7; i++) {<br>    total = total + i;<br>}<br>System.out.println(total);</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "6",
+      "20",
+      "35"
+     ],
+     "a": 0,
+     "e": "i takes the values 2, 3, 4, 5, 6, 7, so the total is 27."
+    },
+    {
+     "q": "<span class='code'>int s = 1;<br>for (int i = 1; i &lt;= 5; i++) {<br>    s = s * 2;<br>}<br>System.out.println(s);</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "64",
+      "16",
+      "32"
+     ],
+     "a": 3,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>int sum = 0;<br>for (int i = 0; i &lt;= 4; i++) {<br>    sum = sum + i;<br>}<br>System.out.println(sum);</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "6",
+      "10",
+      "5"
+     ],
+     "a": 2,
+     "e": "i takes the values 0, 1, 2, 3, 4, so the total is 10."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 8,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-programming-11"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "variables-and-primitive-types",
+ "title": "Variables and primitive types",
+ "seo_title": "Computer Programming 11: Variables and primitive types Worksheets (BC Curriculum)",
+ "short_title": "Primitive types",
+ "domain": "Java Fundamentals and Objects",
+ "standard_code": "Computer Programming 11: Java Fundamentals and Objects",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/adst/11/computer-programming",
+ "standard_text": "Variables and data types (int, double, boolean); expressions and output; assignment statements and input; integer division and the remainder operator; compound assignment operators; overflow of int values. (summary of BC’s Curriculum, Computer Programming 11)",
+ "meta_desc": "Free B.C. Computer Programming 11 computer science worksheets on primitive types: int, double and boolean, assignment, arithmetic expressions, integer division and %, and compound assignment operators. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "int / int gives an int",
+ "key_sub": "17 / 5 is 3 because the decimal part is dropped. 17 % 5 is 2. Compound operators such as += update a variable.",
+ "body_html": "<h2>How to think about it</h2><p>Java's <b>primitive types</b> in this course are <b>int</b> (whole numbers), <b>double</b> (decimals) and <b>boolean</b> (true or false). A variable is declared with its type: int count = 0;. When both operands are int, <b>/</b> is <b>integer division</b> and drops the decimal part; <b>%</b> gives the remainder. If either operand is a double, the result is a double. <b>Compound assignment</b> operators (+=, −=, *=, /=, %=) and ++ and −− update a variable in place.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>int x = 7; x *= 3; x %= 4; What is x?</p><p class='sn-ex-s'>7 × 3 = 21.</p><p class='sn-ex-s'>21 % 4 = 1.</p><p class='sn-ex-a'>Answer: 1</p></div><h2>Common mistakes</h2><ul><li>Expecting 7 / 2 to be 3.5 when both are int.</li><li>Forgetting that each line changes x before the next line runs.</li></ul>",
+ "faq": [
+  {
+   "q": "Why does 7 / 2 give 3?",
+   "a": "Both values are int, so Java uses integer division and drops the 0.5."
+  },
+  {
+   "q": "What is the difference between = and ==?",
+   "a": "= stores a value in a variable; == compares two values and gives true or false."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Integer division and %",
+   "items": [
+    {
+     "q": "<span class='code'>int items = 27;<br>System.out.println(items % 5);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "22",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "% gives the remainder: 27 ÷ 5 = 5 remainder 2."
+    },
+    {
+     "q": "<span class='code'>double d = 6.6;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "7.1"
+     ],
+     "a": 0,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 6.6 + 0.5 = 7.1, which truncates to 7."
+    },
+    {
+     "q": "<span class='code'>int x = 19;<br>System.out.println(x % 4);</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "% gives the remainder: 19 ÷ 4 = 4 remainder 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 30 / 8);</span>What is printed?",
+     "c": [
+      "3.6",
+      "3.75",
+      "3",
+      "3.0"
+     ],
+     "a": 1,
+     "e": "The cast happens first, so 30.0 / 8 is a double division: 3.75."
+    },
+    {
+     "q": "<span class='code'>int n = 21;<br>System.out.println(n / 5);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "4",
+      "1",
+      "16"
+     ],
+     "a": 1,
+     "e": "/ gives the whole-number part of the division: 21 ÷ 5 = 4 remainder 1, so 4."
+    },
+    {
+     "q": "<span class='code'>System.out.println(21 / 5 * 4);</span>What is printed?",
+     "c": [
+      "20",
+      "16.8",
+      "1",
+      "16"
+     ],
+     "a": 3,
+     "e": "Work left to right with integer division: 21 / 5 = 4, then × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>double d = 24.25;<br>System.out.println((int) d);</span>What is printed?",
+     "c": [
+      "24",
+      "23",
+      "25",
+      "24.25"
+     ],
+     "a": 0,
+     "e": "Casting a double to an int truncates: the decimal part is dropped, so 24.25 becomes 24."
+    },
+    {
+     "q": "<span class='code'>System.out.println(38 / 8);</span>What is printed?",
+     "c": [
+      "6",
+      "4.75",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 38 / 8 is 4."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) (32 / 5));</span>What is printed?",
+     "c": [
+      "6.4",
+      "6.2",
+      "6.0",
+      "6"
+     ],
+     "a": 2,
+     "e": "The brackets are worked out first with integer division (6), then cast to a double: 6.0."
+    },
+    {
+     "q": "<span class='code'>double d = 5.6;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "5",
+      "6.1",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 5.6 + 0.5 = 6.1, which truncates to 6."
+    },
+    {
+     "q": "<span class='code'>int items = 31;<br>System.out.println(items / 3);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "10",
+      "28",
+      "11"
+     ],
+     "a": 1,
+     "e": "/ gives the whole-number part of the division: 31 ÷ 3 = 10 remainder 1, so 10."
+    },
+    {
+     "q": "<span class='code'>System.out.println(16 % 5);</span>What is printed?",
+     "c": [
+      "3",
+      "3.2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "% gives the remainder: 16 = 3 × 5 + 1."
+    },
+    {
+     "q": "<span class='code'>int total = 23;<br>System.out.println(total % 7);</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "16",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "% gives the remainder: 23 ÷ 7 = 3 remainder 2."
+    },
+    {
+     "q": "<span class='code'>int total = 44;<br>System.out.println(total % 9);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "4",
+      "35",
+      "8"
+     ],
+     "a": 3,
+     "e": "% gives the remainder: 44 ÷ 9 = 4 remainder 8."
+    },
+    {
+     "q": "<span class='code'>int n = 36;<br>System.out.println(n / 7);</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "6",
+      "29",
+      "1"
+     ],
+     "a": 0,
+     "e": "/ gives the whole-number part of the division: 36 ÷ 7 = 5 remainder 1, so 5."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>System.out.println(x % 6);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "% gives the remainder: 10 ÷ 6 = 1 remainder 4."
+    },
+    {
+     "q": "<span class='code'>int n = 27;<br>System.out.println(n % 4);</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "6",
+      "1",
+      "23"
+     ],
+     "a": 0,
+     "e": "% gives the remainder: 27 ÷ 4 = 6 remainder 3."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 11 / 5);</span>What is printed?",
+     "c": [
+      "2.1",
+      "2",
+      "2.2",
+      "2.0"
+     ],
+     "a": 2,
+     "e": "The cast happens first, so 11.0 / 5 is a double division: 2.2."
+    },
+    {
+     "q": "<span class='code'>int x = 25;<br>System.out.println(x % 6);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "1",
+      "19"
+     ],
+     "a": 2,
+     "e": "% gives the remainder: 25 ÷ 6 = 4 remainder 1."
+    },
+    {
+     "q": "<span class='code'>System.out.println(33 % 4);</span>What is printed?",
+     "c": [
+      "8.25",
+      "1",
+      "8",
+      "3"
+     ],
+     "a": 1,
+     "e": "% gives the remainder: 33 = 8 × 4 + 1."
+    }
+   ]
+  },
+  {
+   "title": "Assignment",
+   "items": [
+    {
+     "q": "<span class='code'>int y = 5;<br>int a = 11;<br>y = y + a;<br>a = y * 2;<br>System.out.println(a);</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "22",
+      "10",
+      "16"
+     ],
+     "a": 0,
+     "e": "y becomes 5 + 11 = 16, then a = 16 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>int b = 2;<br>int p = 4;<br>b = b + p;<br>p = b * 2;<br>System.out.println(p);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "4",
+      "8",
+      "12"
+     ],
+     "a": 3,
+     "e": "b becomes 2 + 4 = 6, then p = 6 × 2 = 12."
+    },
+    {
+     "q": "<span class='code'>int q = 5;<br>int b = q * 3 + 10;<br>System.out.println(b);</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "18",
+      "65",
+      "25"
+     ],
+     "a": 3,
+     "e": "Multiplication first: 5 × 3 = 15, then + 10 = 25."
+    },
+    {
+     "q": "<span class='code'>int p = 2;<br>int y = 4;<br>p = p + y;<br>y = p * 2;<br>System.out.println(y);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "6",
+      "12",
+      "4"
+     ],
+     "a": 2,
+     "e": "p becomes 2 + 4 = 6, then y = 6 × 2 = 12."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>x = x + 11;<br>x = x - 3;<br>System.out.println(x);</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "17",
+      "14",
+      "3"
+     ],
+     "a": 2,
+     "e": "6 + 11 = 17, then − 3 = 14."
+    },
+    {
+     "q": "<span class='code'>int b = 11;<br>int p = 3;<br>b = p;<br>p = b;<br>System.out.println(b + p * 10);</span>What is printed when this code runs?",
+     "c": [
+      "113",
+      "33",
+      "121",
+      "41"
+     ],
+     "a": 1,
+     "e": "After b = p, both hold 3, so p = b copies 3 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>int a = 7;<br>a = a + 9;<br>a = a - 3;<br>System.out.println(a);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "16",
+      "6",
+      "13"
+     ],
+     "a": 3,
+     "e": "7 + 9 = 16, then − 3 = 13."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 8;<br>x = x + y;<br>y = x * 2;<br>System.out.println(y);</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "16",
+      "38",
+      "19"
+     ],
+     "a": 2,
+     "e": "x becomes 11 + 8 = 19, then y = 19 × 2 = 38."
+    },
+    {
+     "q": "<span class='code'>int a = 5;<br>int y = 8;<br>a = a + y;<br>y = a * 2;<br>System.out.println(y);</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "16",
+      "13",
+      "10"
+     ],
+     "a": 0,
+     "e": "a becomes 5 + 8 = 13, then y = 13 × 2 = 26."
+    },
+    {
+     "q": "<span class='code'>int y = 12;<br>int a = 11;<br>y = y + a;<br>a = y * 2;<br>System.out.println(a);</span>What is printed when this code runs?",
+     "c": [
+      "46",
+      "23",
+      "22",
+      "24"
+     ],
+     "a": 0,
+     "e": "y becomes 12 + 11 = 23, then a = 23 × 2 = 46."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>int a = x * 2 + 9;<br>System.out.println(a);</span>What is printed when this code runs?",
+     "c": [
+      "20",
+      "29",
+      "110",
+      "21"
+     ],
+     "a": 1,
+     "e": "Multiplication first: 10 × 2 = 20, then + 9 = 29."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>int a = 7;<br>x = x + a;<br>a = x * 2;<br>System.out.println(a);</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "14",
+      "30",
+      "15"
+     ],
+     "a": 2,
+     "e": "x becomes 8 + 7 = 15, then a = 15 × 2 = 30."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int y = 4;<br>x = y;<br>y = x;<br>System.out.println(x + y * 10);</span>What is printed when this code runs?",
+     "c": [
+      "44",
+      "121",
+      "114",
+      "51"
+     ],
+     "a": 0,
+     "e": "After x = y, both hold 4, so y = x copies 4 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>int p = 10;<br>p = p + 8;<br>p = p - 3;<br>System.out.println(p);</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "15",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "10 + 8 = 18, then − 3 = 15."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>int b = 6;<br>x = x + b;<br>b = x * 2;<br>System.out.println(b);</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "12",
+      "34",
+      "22"
+     ],
+     "a": 2,
+     "e": "x becomes 11 + 6 = 17, then b = 17 × 2 = 34."
+    },
+    {
+     "q": "<span class='code'>int q = 4;<br>int b = q * 2 + 3;<br>System.out.println(b);</span>What is printed when this code runs?",
+     "c": [
+      "20",
+      "9",
+      "8",
+      "11"
+     ],
+     "a": 3,
+     "e": "Multiplication first: 4 × 2 = 8, then + 3 = 11."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>int a = 6;<br>x = a;<br>a = x;<br>System.out.println(x + a * 10);</span>What is printed when this code runs?",
+     "c": [
+      "63",
+      "66",
+      "33",
+      "36"
+     ],
+     "a": 1,
+     "e": "After x = a, both hold 6, so a = x copies 6 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>int p = 4;<br>x = p;<br>p = x;<br>System.out.println(x + p * 10);</span>What is printed when this code runs?",
+     "c": [
+      "44",
+      "47",
+      "74",
+      "77"
+     ],
+     "a": 0,
+     "e": "After x = p, both hold 4, so p = x copies 4 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>int p = 2;<br>int x = p * 3 + 3;<br>System.out.println(x);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "12",
+      "8",
+      "9"
+     ],
+     "a": 3,
+     "e": "Multiplication first: 2 × 3 = 6, then + 3 = 9."
+    },
+    {
+     "q": "<span class='code'>int b = 8;<br>int q = b * 4 + 2;<br>System.out.println(q);</span>What is printed when this code runs?",
+     "c": [
+      "48",
+      "34",
+      "14",
+      "32"
+     ],
+     "a": 1,
+     "e": "Multiplication first: 8 × 4 = 32, then + 2 = 34."
+    }
+   ]
+  },
+  {
+   "title": "Compound assignment",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 3;<br>x++;<br>x %= 3;<br>x += 4;<br>x -= 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "6",
+      "1",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Trace x: 3 → 4 → 1 → 5 → 1."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>x += 2;<br>x -= 3;<br>x %= 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "10",
+      "11",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Trace x: 11 → 13 → 10 → 2."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>x %= 5;<br>x += 5;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "8",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "Trace x: 12 → 2 → 7 → 6."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>x += 4;<br>x *= 2;<br>x--;<br>x -= 5;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "25",
+      "30",
+      "29",
+      "24"
+     ],
+     "a": 3,
+     "e": "Trace x: 11 → 15 → 30 → 29 → 24."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>x--;<br>x -= 5;<br>x *= 4;<br>x += 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "25",
+      "20",
+      "21",
+      "24"
+     ],
+     "a": 3,
+     "e": "Trace x: 11 → 10 → 5 → 20 → 24."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>x *= 3;<br>x += 5;<br>x -= 2;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "38",
+      "39",
+      "40",
+      "37"
+     ],
+     "a": 0,
+     "e": "Trace x: 12 → 36 → 41 → 39 → 38."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>x %= 4;<br>x *= 4;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Trace x: 5 → 1 → 4 → 3."
+    },
+    {
+     "q": "<span class='code'>int x = 6;<br>x %= 3;<br>x += 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "0"
+     ],
+     "a": 2,
+     "e": "Trace x: 6 → 0 → 2."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>x *= 2;<br>x %= 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Trace x: 3 → 6 → 2."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>x++;<br>x -= 5;<br>x %= 3;<br>x += 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "Trace x: 9 → 10 → 5 → 2 → 6."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>x %= 5;<br>x *= 3;<br>x += 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "14",
+      "9",
+      "10",
+      "13"
+     ],
+     "a": 3,
+     "e": "Trace x: 8 → 3 → 9 → 13."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>x *= 5;<br>x += 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "45",
+      "47",
+      "46",
+      "48"
+     ],
+     "a": 1,
+     "e": "Trace x: 9 → 45 → 47."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>x += 2;<br>x *= 2;<br>x -= 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "9",
+      "10",
+      "8",
+      "11"
+     ],
+     "a": 2,
+     "e": "Trace x: 3 → 5 → 10 → 8."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>x %= 5;<br>x *= 2;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "8",
+      "6",
+      "9",
+      "7"
+     ],
+     "a": 3,
+     "e": "Trace x: 9 → 4 → 8 → 7."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>x -= 4;<br>x++;<br>x *= 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "17",
+      "5",
+      "4",
+      "16"
+     ],
+     "a": 3,
+     "e": "Trace x: 7 → 3 → 4 → 16."
+    },
+    {
+     "q": "<span class='code'>int x = 4;<br>x %= 2;<br>x += 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "2",
+      "0",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Trace x: 4 → 0 → 2."
+    },
+    {
+     "q": "<span class='code'>int x = 8;<br>x++;<br>x += 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "10",
+      "13",
+      "14",
+      "9"
+     ],
+     "a": 1,
+     "e": "Trace x: 8 → 9 → 13."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>x += 5;<br>x++;<br>x--;<br>x %= 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "0",
+      "1",
+      "13",
+      "12"
+     ],
+     "a": 0,
+     "e": "Trace x: 7 → 12 → 13 → 12 → 0."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>x--;<br>x += 5;<br>x %= 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "0",
+      "1",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "Trace x: 2 → 1 → 6 → 0."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>x++;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "7",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "Trace x: 5 → 6 → 5."
+    }
+   ]
+  },
+  {
+   "title": "Trace the code",
+   "items": [
+    {
+     "q": "<span class='code'>int y = 8;<br>int x = y * 2 + 8;<br>System.out.println(x);</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "16",
+      "80",
+      "24"
+     ],
+     "a": 3,
+     "e": "Multiplication first: 8 × 2 = 16, then + 8 = 24."
+    },
+    {
+     "q": "<span class='code'>int b = 4;<br>int q = b * 3 + 7;<br>System.out.println(q);</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "12",
+      "19",
+      "40"
+     ],
+     "a": 2,
+     "e": "Multiplication first: 4 × 3 = 12, then + 7 = 19."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) 37 / 2);</span>What is printed?",
+     "c": [
+      "18",
+      "18.0",
+      "18.5",
+      "18.1"
+     ],
+     "a": 2,
+     "e": "The cast happens first, so 37.0 / 2 is a double division: 18.5."
+    },
+    {
+     "q": "<span class='code'>int x = 9;<br>x %= 4;<br>x++;<br>x += 2;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Trace x: 9 → 1 → 2 → 4 → 3."
+    },
+    {
+     "q": "<span class='code'>int x = 11;<br>x--;<br>x *= 4;<br>x %= 3;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "1",
+      "40",
+      "2",
+      "41"
+     ],
+     "a": 0,
+     "e": "Trace x: 11 → 10 → 40 → 1."
+    },
+    {
+     "q": "<span class='code'>int y = 7;<br>int x = 11;<br>y = x;<br>x = y;<br>System.out.println(y + x * 10);</span>What is printed when this code runs?",
+     "c": [
+      "117",
+      "121",
+      "81",
+      "77"
+     ],
+     "a": 1,
+     "e": "After y = x, both hold 11, so x = y copies 11 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>x -= 2;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Trace x: 5 → 3 → 2."
+    },
+    {
+     "q": "<span class='code'>double d = 25.4;<br>System.out.println((int) d);</span>What is printed?",
+     "c": [
+      "25.4",
+      "25",
+      "26",
+      "24"
+     ],
+     "a": 1,
+     "e": "Casting a double to an int truncates: the decimal part is dropped, so 25.4 becomes 25."
+    },
+    {
+     "q": "<span class='code'>int b = 2;<br>int y = 3;<br>b = b + y;<br>y = b * 2;<br>System.out.println(y);</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "5",
+      "10",
+      "6"
+     ],
+     "a": 2,
+     "e": "b becomes 2 + 3 = 5, then y = 5 × 2 = 10."
+    },
+    {
+     "q": "<span class='code'>System.out.println(33 / 8 * 4);</span>What is printed?",
+     "c": [
+      "20",
+      "16",
+      "1",
+      "16.5"
+     ],
+     "a": 1,
+     "e": "Work left to right with integer division: 33 / 8 = 4, then × 4 = 16."
+    },
+    {
+     "q": "<span class='code'>int x = 3;<br>x--;<br>x += 3;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "2",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Trace x: 3 → 2 → 5."
+    },
+    {
+     "q": "<span class='code'>int y = 2;<br>int b = 10;<br>y = b;<br>b = y;<br>System.out.println(y + b * 10);</span>What is printed when this code runs?",
+     "c": [
+      "110",
+      "102",
+      "22",
+      "30"
+     ],
+     "a": 0,
+     "e": "After y = b, both hold 10, so b = y copies 10 too (this is not a swap)."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) (23 / 2));</span>What is printed?",
+     "c": [
+      "11.0",
+      "11.1",
+      "11",
+      "11.5"
+     ],
+     "a": 0,
+     "e": "The brackets are worked out first with integer division (11), then cast to a double: 11.0."
+    },
+    {
+     "q": "<span class='code'>int q = 12;<br>q = q + 4;<br>q = q - 3;<br>System.out.println(q);</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "1",
+      "16",
+      "9"
+     ],
+     "a": 0,
+     "e": "12 + 4 = 16, then − 3 = 13."
+    },
+    {
+     "q": "<span class='code'>System.out.println(38 / 4);</span>What is printed?",
+     "c": [
+      "9.5",
+      "2",
+      "10",
+      "9"
+     ],
+     "a": 3,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 38 / 4 is 9."
+    },
+    {
+     "q": "<span class='code'>int a = 7;<br>int q = 12;<br>a = a + q;<br>q = a * 2;<br>System.out.println(q);</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "14",
+      "38",
+      "24"
+     ],
+     "a": 2,
+     "e": "a becomes 7 + 12 = 19, then q = 19 × 2 = 38."
+    },
+    {
+     "q": "<span class='code'>int q = 8;<br>int p = q * 3 + 12;<br>System.out.println(p);</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "120",
+      "36",
+      "23"
+     ],
+     "a": 2,
+     "e": "Multiplication first: 8 × 3 = 24, then + 12 = 36."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>x -= 4;<br>x += 5;<br>x %= 5;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "7",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Trace x: 5 → 1 → 6 → 1."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>x--;<br>x += 3;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "9",
+      "7",
+      "10",
+      "6"
+     ],
+     "a": 0,
+     "e": "Trace x: 7 → 6 → 9."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>x++;<br>x += 5;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "13",
+      "14",
+      "19",
+      "18"
+     ],
+     "a": 3,
+     "e": "Trace x: 12 → 13 → 18."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>int x = 11;<br>x++;<br>x -= 3;<br>x += 2;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "12",
+      "9",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "Trace x: 11 → 12 → 9 → 11 → 10."
+    },
+    {
+     "q": "<span class='code'>System.out.println(25 / 2 * 2);</span>What is printed?",
+     "c": [
+      "6",
+      "24",
+      "26",
+      "25.0"
+     ],
+     "a": 1,
+     "e": "Work left to right with integer division: 25 / 2 = 12, then × 2 = 24."
+    },
+    {
+     "q": "<span class='code'>int n = 45;<br>System.out.println(n % 4);</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "3",
+      "1",
+      "41"
+     ],
+     "a": 2,
+     "e": "% gives the remainder: 45 ÷ 4 = 11 remainder 1."
+    },
+    {
+     "q": "<span class='code'>double d = 11.75;<br>System.out.println((int) (d + 0.5));</span>What is printed?",
+     "c": [
+      "12",
+      "11",
+      "13",
+      "12.25"
+     ],
+     "a": 0,
+     "e": "Adding 0.5 and then truncating rounds to the nearest whole number: 11.75 + 0.5 = 12.25, which truncates to 12."
+    },
+    {
+     "q": "<span class='code'>int x = 7;<br>x--;<br>x++;<br>x *= 5;<br>x -= 3;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "35",
+      "33",
+      "36",
+      "32"
+     ],
+     "a": 3,
+     "e": "Trace x: 7 → 6 → 7 → 35 → 32."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>x += 5;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "13",
+      "16",
+      "14",
+      "15"
+     ],
+     "a": 2,
+     "e": "Trace x: 10 → 15 → 14."
+    },
+    {
+     "q": "<span class='code'>int items = 58;<br>System.out.println(items / 3);</span>What is printed when this code runs?",
+     "c": [
+      "19",
+      "20",
+      "55",
+      "1"
+     ],
+     "a": 0,
+     "e": "/ gives the whole-number part of the division: 58 ÷ 3 = 19 remainder 1, so 19."
+    },
+    {
+     "q": "<span class='code'>int total = 17;<br>System.out.println(total % 8);</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "7",
+      "1",
+      "9"
+     ],
+     "a": 2,
+     "e": "% gives the remainder: 17 ÷ 8 = 2 remainder 1."
+    },
+    {
+     "q": "<span class='code'>int total = 36;<br>System.out.println(total / 5);</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "7",
+      "31",
+      "8"
+     ],
+     "a": 1,
+     "e": "/ gives the whole-number part of the division: 36 ÷ 5 = 7 remainder 1, so 7."
+    },
+    {
+     "q": "<span class='code'>int x = 12;<br>x++;<br>x -= 3;<br>x %= 2;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "0",
+      "10",
+      "11",
+      "1"
+     ],
+     "a": 0,
+     "e": "Trace x: 12 → 13 → 10 → 0."
+    },
+    {
+     "q": "<span class='code'>System.out.println((double) (33 / 2));</span>What is printed?",
+     "c": [
+      "16",
+      "16.0",
+      "16.1",
+      "16.5"
+     ],
+     "a": 1,
+     "e": "The brackets are worked out first with integer division (16), then cast to a double: 16.0."
+    },
+    {
+     "q": "<span class='code'>int x = 58;<br>System.out.println(x / 9);</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "4",
+      "6",
+      "49"
+     ],
+     "a": 2,
+     "e": "/ gives the whole-number part of the division: 58 ÷ 9 = 6 remainder 4, so 6."
+    },
+    {
+     "q": "<span class='code'>int x = 10;<br>x += 4;<br>x--;<br>x -= 4;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "14",
+      "10",
+      "13",
+      "9"
+     ],
+     "a": 3,
+     "e": "Trace x: 10 → 14 → 13 → 9."
+    },
+    {
+     "q": "<span class='code'>int x = 2;<br>x %= 5;<br>x += 4;<br>x--;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Trace x: 2 → 2 → 6 → 5."
+    },
+    {
+     "q": "<span class='code'>int x = 5;<br>x++;<br>x -= 5;<br>x += 3;<br>System.out.println(x);</span>What is printed?",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Trace x: 5 → 6 → 1 → 4."
+    },
+    {
+     "q": "<span class='code'>System.out.println(34 / 5);</span>What is printed?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "6.8"
+     ],
+     "a": 1,
+     "e": "Both operands are int, so this is integer division: the decimal part is dropped and 34 / 5 is 6."
+    },
+    {
+     "q": "<span class='code'>System.out.println(17 / 8 * 3);</span>What is printed?",
+     "c": [
+      "9",
+      "6.375",
+      "0",
+      "6"
+     ],
+     "a": 3,
+     "e": "Work left to right with integer division: 17 / 8 = 2, then × 3 = 6."
+    },
+    {
+     "q": "<span class='code'>int total = 16;<br>System.out.println(total / 5);</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "/ gives the whole-number part of the division: 16 ÷ 5 = 3 remainder 1, so 3."
+    },
+    {
+     "q": "<span class='code'>int items = 25;<br>System.out.println(items / 4);</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "21",
+      "7",
+      "1"
+     ],
+     "a": 0,
+     "e": "/ gives the whole-number part of the division: 25 ÷ 4 = 6 remainder 1, so 6."
+    },
+    {
+     "q": "<span class='code'>System.out.println(39 / 4 * 2);</span>What is printed?",
+     "c": [
+      "18",
+      "4",
+      "20",
+      "19.5"
+     ],
+     "a": 0,
+     "e": "Work left to right with integer division: 39 / 4 = 9, then × 2 = 18."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-programming-11"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "recursion",
+ "title": "Recursion",
+ "seo_title": "Computer Programming 12: Recursion Worksheets (BC Curriculum)",
+ "short_title": "Recursion",
+ "domain": "Arrays, Algorithms and Files",
+ "standard_code": "Computer Programming 12: Arrays, Algorithms and Files",
+ "standard_url": "https://curriculum.gov.bc.ca/curriculum/adst/12/computer-programming",
+ "standard_text": "Recursion: tracing recursive methods, base cases, recursive searching and sorting. (summary of BC’s Curriculum, Computer Programming 12)",
+ "meta_desc": "Free B.C. Computer Programming 12 computer science worksheets on recursion: tracing recursive methods, base cases, the order of output from recursive calls and counting calls. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Every recursive method needs a base case",
+ "key_sub": "Trace each call until the base case, then work back up. Output after the call comes out in reverse order.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>recursive</b> method calls itself on a smaller problem. It needs a <b>base case</b> that stops the calls; without one it never ends (a stack overflow). To trace it, write down each call until the base case, then combine the returned values on the way back. A print <b>before</b> the recursive call happens on the way down; a print <b>after</b> it happens on the way back up, in reverse order.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>f(n) returns 1 if n <= 1, otherwise n * f(n − 1). f(4)?</p><p class='sn-ex-s'>f(4) = 4 × f(3).</p><p class='sn-ex-s'>f(3) = 3 × f(2) = 3 × 2 = 6.</p><p class='sn-ex-s'>4 × 6.</p><p class='sn-ex-a'>Answer: 24</p></div><h2>Common mistakes</h2><ul><li>Forgetting the base case when counting calls.</li><li>Printing in the wrong order when the print comes after the recursive call.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the base case?",
+   "a": "The condition where the method returns without calling itself, so the recursion stops."
+  },
+  {
+   "q": "Can every recursive method be written with a loop?",
+   "a": "Yes, but recursion can be clearer for problems such as merge sort or searching a tree."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Trace the recursion",
+   "items": [
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(3, 3)?",
+     "c": [
+      "4",
+      "5",
+      "27",
+      "3"
+     ],
+     "a": 0,
+     "e": "Calls are made with e = 3, 2, 1, 0: that is 4 calls."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(72)?",
+     "c": [
+      "36",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "n goes 72, 36, 18, 9, 4, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(26)?",
+     "c": [
+      "6",
+      "13",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "n goes 26, 13, 6, 3, 1, adding 1 for each call: 5."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(536)?",
+     "c": [
+      "3",
+      "9",
+      "14",
+      "635"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 5 + 3 + 6 = 14."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(397)?",
+     "c": [
+      "16",
+      "19",
+      "3",
+      "793"
+     ],
+     "a": 1,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 9 + 7 = 19."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(43)?",
+     "c": [
+      "5",
+      "6",
+      "21",
+      "7"
+     ],
+     "a": 1,
+     "e": "n goes 43, 21, 10, 5, 2, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        System.out.print(n);<br>        show(n - 1);<br>    }<br>}</span>What is printed by show(3)?",
+     "c": [
+      "32",
+      "3210",
+      "321",
+      "123"
+     ],
+     "a": 2,
+     "e": "The print happens before the recursive call, so the numbers come out from 3 down to 1."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        System.out.print(n);<br>        show(n - 1);<br>    }<br>}</span>What is printed by show(5)?",
+     "c": [
+      "543210",
+      "12345",
+      "54321",
+      "5432"
+     ],
+     "a": 2,
+     "e": "The print happens before the recursive call, so the numbers come out from 5 down to 1."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return n * f(n - 1);<br>}</span>What is returned by f(4)?",
+     "c": [
+      "16",
+      "12",
+      "6",
+      "24"
+     ],
+     "a": 3,
+     "e": "f(4) = 4 × 3 × 2 × 1 = 24 (this is the factorial)."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 4 * n + sum(n - 1);<br>}</span>What is returned by sum(5)?",
+     "c": [
+      "60",
+      "20",
+      "40",
+      "64"
+     ],
+     "a": 0,
+     "e": "sum(5) = 20 + 16 + 12 + 8 + 4 = 60."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        System.out.print(n);<br>        show(n - 1);<br>    }<br>}</span>What is printed by show(7)?",
+     "c": [
+      "765432",
+      "1234567",
+      "76543210",
+      "7654321"
+     ],
+     "a": 3,
+     "e": "The print happens before the recursive call, so the numbers come out from 7 down to 1."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        show(n - 1);<br>        System.out.print(n);<br>    }<br>}</span>What is printed by show(5)?",
+     "c": [
+      "54321",
+      "12345",
+      "123450",
+      "1234"
+     ],
+     "a": 1,
+     "e": "The print happens after the recursive call, so the numbers come out from 1 up to 5 (as the calls return)."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(372)?",
+     "c": [
+      "3",
+      "9",
+      "273",
+      "12"
+     ],
+     "a": 3,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 7 + 2 = 12."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(41)?",
+     "c": [
+      "6",
+      "7",
+      "20",
+      "5"
+     ],
+     "a": 0,
+     "e": "n goes 41, 20, 10, 5, 2, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 2 * n + sum(n - 1);<br>}</span>What is returned by sum(7)?",
+     "c": [
+      "58",
+      "56",
+      "42",
+      "14"
+     ],
+     "a": 1,
+     "e": "sum(7) = 14 + 12 + 10 + 8 + 6 + 4 + 2 = 56."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(142)?",
+     "c": [
+      "3",
+      "7",
+      "241",
+      "6"
+     ],
+     "a": 1,
+     "e": "Each call takes the last digit and recurses on the rest: 1 + 4 + 2 = 7."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return n * f(n - 1);<br>}</span>What is returned by f(6)?",
+     "c": [
+      "36",
+      "120",
+      "720",
+      "360"
+     ],
+     "a": 2,
+     "e": "f(6) = 6 × 5 × 4 × 3 × 2 × 1 = 720 (this is the factorial)."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(3, 2)?",
+     "c": [
+      "4",
+      "9",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Calls are made with e = 2, 1, 0: that is 3 calls."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(64)?",
+     "c": [
+      "7",
+      "32",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "n goes 64, 32, 16, 8, 4, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        show(n - 1);<br>        System.out.print(n);<br>    }<br>}</span>What is printed by show(7)?",
+     "c": [
+      "1234567",
+      "7654321",
+      "12345670",
+      "123456"
+     ],
+     "a": 0,
+     "e": "The print happens after the recursive call, so the numbers come out from 1 up to 7 (as the calls return)."
+    }
+   ]
+  },
+  {
+   "title": "Return values",
+   "items": [
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        System.out.print(n);<br>        show(n - 1);<br>    }<br>}</span>What is printed by show(6)?",
+     "c": [
+      "65432",
+      "123456",
+      "6543210",
+      "654321"
+     ],
+     "a": 3,
+     "e": "The print happens before the recursive call, so the numbers come out from 6 down to 1."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(82)?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "41"
+     ],
+     "a": 2,
+     "e": "n goes 82, 41, 20, 10, 5, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(160)?",
+     "c": [
+      "3",
+      "61",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 1 + 6 + 0 = 7."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        show(n - 1);<br>        System.out.print(n);<br>    }<br>}</span>What is printed by show(6)?",
+     "c": [
+      "12345",
+      "123456",
+      "654321",
+      "1234560"
+     ],
+     "a": 1,
+     "e": "The print happens after the recursive call, so the numbers come out from 1 up to 6 (as the calls return)."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        show(n - 1);<br>        System.out.print(n);<br>    }<br>}</span>What is printed by show(4)?",
+     "c": [
+      "4321",
+      "123",
+      "12340",
+      "1234"
+     ],
+     "a": 3,
+     "e": "The print happens after the recursive call, so the numbers come out from 1 up to 4 (as the calls return)."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        System.out.print(n);<br>        show(n - 1);<br>    }<br>}</span>What is printed by show(4)?",
+     "c": [
+      "1234",
+      "4321",
+      "43210",
+      "432"
+     ],
+     "a": 1,
+     "e": "The print happens before the recursive call, so the numbers come out from 4 down to 1."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(65)?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "32"
+     ],
+     "a": 0,
+     "e": "n goes 65, 32, 16, 8, 4, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(674)?",
+     "c": [
+      "476",
+      "17",
+      "3",
+      "11"
+     ],
+     "a": 1,
+     "e": "Each call takes the last digit and recurses on the rest: 6 + 7 + 4 = 17."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(136)?",
+     "c": [
+      "10",
+      "631",
+      "9",
+      "3"
+     ],
+     "a": 0,
+     "e": "Each call takes the last digit and recurses on the rest: 1 + 3 + 6 = 10."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 2 * n + sum(n - 1);<br>}</span>What is returned by sum(5)?",
+     "c": [
+      "32",
+      "20",
+      "10",
+      "30"
+     ],
+     "a": 3,
+     "e": "sum(5) = 10 + 8 + 6 + 4 + 2 = 30."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(2, 3)?",
+     "c": [
+      "8",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Calls are made with e = 3, 2, 1, 0: that is 4 calls."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(12)?",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "n goes 12, 6, 3, 1, adding 1 for each call: 4."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(332)?",
+     "c": [
+      "3",
+      "233",
+      "8",
+      "5"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 3 + 2 = 8."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(3, 4)?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "81"
+     ],
+     "a": 2,
+     "e": "Calls are made with e = 4, 3, 2, 1, 0: that is 5 calls."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(2, 4)?",
+     "c": [
+      "6",
+      "16",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Calls are made with e = 4, 3, 2, 1, 0: that is 5 calls."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(2, 5)?",
+     "c": [
+      "6",
+      "32",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "Calls are made with e = 5, 4, 3, 2, 1, 0: that is 6 calls."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(89)?",
+     "c": [
+      "7",
+      "44",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "n goes 89, 44, 22, 11, 5, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return n * f(n - 1);<br>}</span>What is returned by f(3)?",
+     "c": [
+      "6",
+      "9",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "f(3) = 3 × 2 × 1 = 6 (this is the factorial)."
+    },
+    {
+     "q": "<span class='code'>public static void show(int n)<br>{<br>    if (n &gt; 0)<br>    {<br>        show(n - 1);<br>        System.out.print(n);<br>    }<br>}</span>What is printed by show(3)?",
+     "c": [
+      "1230",
+      "123",
+      "12",
+      "321"
+     ],
+     "a": 1,
+     "e": "The print happens after the recursive call, so the numbers come out from 1 up to 3 (as the calls return)."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return n * f(n - 1);<br>}</span>What is returned by f(5)?",
+     "c": [
+      "25",
+      "120",
+      "60",
+      "24"
+     ],
+     "a": 1,
+     "e": "f(5) = 5 × 4 × 3 × 2 × 1 = 120 (this is the factorial)."
+    }
+   ]
+  },
+  {
+   "title": "Order of output",
+   "items": [
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(890)?",
+     "c": [
+      "98",
+      "3",
+      "9",
+      "17"
+     ],
+     "a": 3,
+     "e": "Each call takes the last digit and recurses on the rest: 8 + 9 + 0 = 17."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(838)?",
+     "c": [
+      "3",
+      "838",
+      "19",
+      "11"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 8 + 3 + 8 = 19."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(37)?",
+     "c": [
+      "18",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "n goes 37, 18, 9, 4, 2, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(366)?",
+     "c": [
+      "15",
+      "3",
+      "663",
+      "12"
+     ],
+     "a": 0,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 6 + 6 = 15."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(519)?",
+     "c": [
+      "915",
+      "15",
+      "3",
+      "10"
+     ],
+     "a": 1,
+     "e": "Each call takes the last digit and recurses on the rest: 5 + 1 + 9 = 15."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(371)?",
+     "c": [
+      "8",
+      "173",
+      "3",
+      "11"
+     ],
+     "a": 3,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 7 + 1 = 11."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 4 * n + sum(n - 1);<br>}</span>What is returned by sum(7)?",
+     "c": [
+      "116",
+      "84",
+      "28",
+      "112"
+     ],
+     "a": 3,
+     "e": "sum(7) = 28 + 24 + 20 + 16 + 12 + 8 + 4 = 112."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(17)?",
+     "c": [
+      "6",
+      "5",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "n goes 17, 8, 4, 2, 1, adding 1 for each call: 5."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(35)?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "17"
+     ],
+     "a": 1,
+     "e": "n goes 35, 17, 8, 4, 2, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 4 * n + sum(n - 1);<br>}</span>What is returned by sum(6)?",
+     "c": [
+      "88",
+      "24",
+      "84",
+      "60"
+     ],
+     "a": 2,
+     "e": "sum(6) = 24 + 20 + 16 + 12 + 8 + 4 = 84."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(95)?",
+     "c": [
+      "6",
+      "47",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "n goes 95, 47, 23, 11, 5, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 3 * n + sum(n - 1);<br>}</span>What is returned by sum(6)?",
+     "c": [
+      "45",
+      "63",
+      "18",
+      "66"
+     ],
+     "a": 1,
+     "e": "sum(6) = 18 + 15 + 12 + 9 + 6 + 3 = 63."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(250)?",
+     "c": [
+      "7",
+      "3",
+      "52",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each call takes the last digit and recurses on the rest: 2 + 5 + 0 = 7."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(541)?",
+     "c": [
+      "3",
+      "145",
+      "10",
+      "5"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 5 + 4 + 1 = 10."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(49)?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "24"
+     ],
+     "a": 0,
+     "e": "n goes 49, 24, 12, 6, 3, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(53)?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "26"
+     ],
+     "a": 0,
+     "e": "n goes 53, 26, 13, 6, 3, 1, adding 1 for each call: 6."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 3 * n + sum(n - 1);<br>}</span>What is returned by sum(4)?",
+     "c": [
+      "18",
+      "12",
+      "30",
+      "33"
+     ],
+     "a": 2,
+     "e": "sum(4) = 12 + 9 + 6 + 3 = 30."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(871)?",
+     "c": [
+      "3",
+      "8",
+      "178",
+      "16"
+     ],
+     "a": 3,
+     "e": "Each call takes the last digit and recurses on the rest: 8 + 7 + 1 = 16."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 2 * n + sum(n - 1);<br>}</span>What is returned by sum(4)?",
+     "c": [
+      "20",
+      "22",
+      "12",
+      "8"
+     ],
+     "a": 0,
+     "e": "sum(4) = 8 + 6 + 4 + 2 = 20."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(15)?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "7"
+     ],
+     "a": 1,
+     "e": "n goes 15, 7, 3, 1, adding 1 for each call: 4."
+    }
+   ]
+  },
+  {
+   "title": "Recursion words",
+   "items": [
+    {
+     "q": "Which statement about recursion and sorting is false?",
+     "c": [
+      "Linear search works on unsorted data.",
+      "Every recursive method needs a base case.",
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "A recursive method without a base case stops after 100 calls."
+     ],
+     "a": 3,
+     "e": "That statement is false. It keeps calling itself until the program runs out of memory."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "Binary search checks every element in turn.",
+      "Merge sort does not use recursion.",
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+     ],
+     "a": 3,
+     "e": "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+    },
+    {
+     "q": "Which term is described here: a method calling itself?",
+     "c": [
+      "a stack overflow",
+      "a base case",
+      "a recursive call",
+      "recursion"
+     ],
+     "a": 3,
+     "e": "Recursion: a method calling itself."
+    },
+    {
+     "q": "Which term is described here: the place where the method calls itself with a smaller problem?",
+     "c": [
+      "recursion",
+      "a recursive call",
+      "a base case",
+      "binary search"
+     ],
+     "a": 1,
+     "e": "A recursive call: the place where the method calls itself with a smaller problem."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is NOT correct?",
+     "c": [
+      "Every recursive method needs a base case.",
+      "Merge sort does not use recursion.",
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays.",
+      "Selection sort swaps the smallest remaining element into the next position."
+     ],
+     "a": 1,
+     "e": "That statement is false. Merge sort is usually written recursively."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Linear search needs the array to be sorted first.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "Insertion sort only compares the first two elements."
+     ],
+     "a": 2,
+     "e": "Binary search on 1,000 sorted elements needs at most about 10 comparisons."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Insertion sort only compares the first two elements.",
+      "Selection sort is the fastest way to sort a large array.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Every recursive method needs a base case."
+     ],
+     "a": 3,
+     "e": "Every recursive method needs a base case."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Merge sort does not use recursion.",
+      "Linear search needs the array to be sorted first.",
+      "Merge sort splits the array in half, sorts each half and merges them.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 2,
+     "e": "Merge sort splits the array in half, sorts each half and merges them."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Binary search only works on sorted data.",
+      "Insertion sort only compares the first two elements.",
+      "Binary search checks every element in turn.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 0,
+     "e": "Binary search only works on sorted data."
+    },
+    {
+     "q": "Which statement about recursion and sorting is true?",
+     "c": [
+      "Binary search checks every element in turn.",
+      "Selection sort makes the same number of comparisons whatever the order of the data.",
+      "Insertion sort only compares the first two elements.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 1,
+     "e": "Selection sort makes the same number of comparisons whatever the order of the data."
+    },
+    {
+     "q": "Which statement about recursion and sorting is true?",
+     "c": [
+      "Merge sort usually makes fewer comparisons than selection sort on large arrays.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Insertion sort only compares the first two elements.",
+      "Selection sort is the fastest way to sort a large array."
+     ],
+     "a": 0,
+     "e": "Merge sort usually makes fewer comparisons than selection sort on large arrays."
+    },
+    {
+     "q": "Which sentence about recursion and sorting is correct?",
+     "c": [
+      "Insertion sort only compares the first two elements.",
+      "Selection sort makes the same number of comparisons whatever the order of the data.",
+      "A recursive method without a base case stops after 100 calls.",
+      "Binary search checks every element in turn."
+     ],
+     "a": 1,
+     "e": "Selection sort makes the same number of comparisons whatever the order of the data."
+    },
+    {
+     "q": "Which statement about recursion and sorting is false?",
+     "c": [
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "Insertion sort builds a sorted section at the start of the array.",
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Linear search needs the array to be sorted first."
+     ],
+     "a": 3,
+     "e": "That statement is false. Linear search works on any array."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "binary search – can be written recursively by searching the left or right half",
+      "a recursive call – the place where the method calls itself with a smaller problem",
+      "recursion – the condition where a recursive method stops calling itself",
+      "a base case – the condition where a recursive method stops calling itself"
+     ],
+     "a": 2,
+     "e": "Recursion: a method calling itself."
+    },
+    {
+     "q": "Which statement about recursion and sorting is true?",
+     "c": [
+      "Binary search on 1,000 sorted elements needs at most about 10 comparisons.",
+      "Insertion sort only compares the first two elements.",
+      "Selection sort is the fastest way to sort a large array.",
+      "Binary search checks every element in turn."
+     ],
+     "a": 0,
+     "e": "Binary search on 1,000 sorted elements needs at most about 10 comparisons."
+    },
+    {
+     "q": "What is a recursive call?",
+     "c": [
+      "a method calling itself",
+      "the place where the method calls itself with a smaller problem",
+      "the condition where a recursive method stops calling itself",
+      "can be written recursively by searching the left or right half"
+     ],
+     "a": 1,
+     "e": "A recursive call: the place where the method calls itself with a smaller problem."
+    },
+    {
+     "q": "Which term is described here: the error when recursion never reaches a base case?",
+     "c": [
+      "a recursive call",
+      "a base case",
+      "a stack overflow",
+      "recursion"
+     ],
+     "a": 2,
+     "e": "A stack overflow: the error when recursion never reaches a base case."
+    },
+    {
+     "q": "Which term is described here: can be written recursively by searching the left or right half?",
+     "c": [
+      "binary search",
+      "a stack overflow",
+      "a recursive call",
+      "a base case"
+     ],
+     "a": 0,
+     "e": "Binary search: can be written recursively by searching the left or right half."
+    },
+    {
+     "q": "Which statement about recursion and sorting is false?",
+     "c": [
+      "Selection sort swaps the smallest remaining element into the next position.",
+      "Every recursive method needs a base case.",
+      "Insertion sort only compares the first two elements.",
+      "Insertion sort builds a sorted section at the start of the array."
+     ],
+     "a": 2,
+     "e": "That statement is false. Each new element is compared with the sorted ones before it."
+    },
+    {
+     "q": "What is a base case?",
+     "c": [
+      "the condition where a recursive method stops calling itself",
+      "a method calling itself",
+      "can be written recursively by searching the left or right half",
+      "the place where the method calls itself with a smaller problem"
+     ],
+     "a": 0,
+     "e": "A base case: the condition where a recursive method stops calling itself."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(792)?",
+     "c": [
+      "11",
+      "18",
+      "3",
+      "297"
+     ],
+     "a": 1,
+     "e": "Each call takes the last digit and recurses on the rest: 7 + 9 + 2 = 18."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "binary search – can be written recursively by searching the left or right half",
+      "a base case – the condition where a recursive method stops calling itself",
+      "a stack overflow – can be written recursively by searching the left or right half",
+      "a recursive call – the place where the method calls itself with a smaller problem"
+     ],
+     "a": 2,
+     "e": "A stack overflow: the error when recursion never reaches a base case."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return n * f(n - 1);<br>}</span>What is returned by f(7)?",
+     "c": [
+      "2,520",
+      "720",
+      "49",
+      "5,040"
+     ],
+     "a": 3,
+     "e": "f(7) = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040 (this is the factorial)."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(336)?",
+     "c": [
+      "9",
+      "633",
+      "12",
+      "3"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 3 + 3 + 6 = 12."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a recursive call – the place where the method calls itself with a smaller problem",
+      "recursion – a method calling itself",
+      "a stack overflow – the error when recursion never reaches a base case",
+      "binary search – the place where the method calls itself with a smaller problem"
+     ],
+     "a": 3,
+     "e": "Binary search: can be written recursively by searching the left or right half."
+    },
+    {
+     "q": "Which term is described here: the condition where a recursive method stops calling itself?",
+     "c": [
+      "a base case",
+      "binary search",
+      "a recursive call",
+      "a stack overflow"
+     ],
+     "a": 0,
+     "e": "A base case: the condition where a recursive method stops calling itself."
+    },
+    {
+     "q": "What is recursion?",
+     "c": [
+      "the place where the method calls itself with a smaller problem",
+      "can be written recursively by searching the left or right half",
+      "the condition where a recursive method stops calling itself",
+      "a method calling itself"
+     ],
+     "a": 3,
+     "e": "Recursion: a method calling itself."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(222)?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "222"
+     ],
+     "a": 2,
+     "e": "Each call takes the last digit and recurses on the rest: 2 + 2 + 2 = 6."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 4 * n + sum(n - 1);<br>}</span>What is returned by sum(4)?",
+     "c": [
+      "44",
+      "40",
+      "24",
+      "16"
+     ],
+     "a": 1,
+     "e": "sum(4) = 16 + 12 + 8 + 4 = 40."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 3 * n + sum(n - 1);<br>}</span>What is returned by sum(7)?",
+     "c": [
+      "87",
+      "63",
+      "84",
+      "21"
+     ],
+     "a": 2,
+     "e": "sum(7) = 21 + 18 + 15 + 12 + 9 + 6 + 3 = 84."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(97)?",
+     "c": [
+      "48",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 1,
+     "e": "n goes 97, 48, 24, 12, 6, 3, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "<span class='code'>public static int digits(int n)<br>{<br>    if (n &lt; 10)<br>    {<br>        return n;<br>    }<br>    return n % 10 + digits(n / 10);<br>}</span>What is returned by digits(691)?",
+     "c": [
+      "3",
+      "10",
+      "196",
+      "16"
+     ],
+     "a": 3,
+     "e": "Each call takes the last digit and recurses on the rest: 6 + 9 + 1 = 16."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a stack overflow – the error when recursion never reaches a base case",
+      "recursion – a method calling itself",
+      "a recursive call – can be written recursively by searching the left or right half",
+      "binary search – can be written recursively by searching the left or right half"
+     ],
+     "a": 2,
+     "e": "A recursive call: the place where the method calls itself with a smaller problem."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(19)?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "9"
+     ],
+     "a": 1,
+     "e": "n goes 19, 9, 4, 2, 1, adding 1 for each call: 5."
+    },
+    {
+     "q": "What is binary search?",
+     "c": [
+      "the place where the method calls itself with a smaller problem",
+      "a method calling itself",
+      "the condition where a recursive method stops calling itself",
+      "can be written recursively by searching the left or right half"
+     ],
+     "a": 3,
+     "e": "Binary search: can be written recursively by searching the left or right half."
+    },
+    {
+     "q": "<span class='code'>public static int sum(int n)<br>{<br>    if (n == 0)<br>    {<br>        return 0;<br>    }<br>    return 3 * n + sum(n - 1);<br>}</span>What is returned by sum(5)?",
+     "c": [
+      "45",
+      "48",
+      "15",
+      "30"
+     ],
+     "a": 0,
+     "e": "sum(5) = 15 + 12 + 9 + 6 + 3 = 45."
+    },
+    {
+     "q": "<span class='code'>public static int halve(int n)<br>{<br>    if (n &lt;= 1)<br>    {<br>        return 1;<br>    }<br>    return 1 + halve(n / 2);<br>}</span>What is returned by halve(84)?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "42"
+     ],
+     "a": 1,
+     "e": "n goes 84, 42, 21, 10, 5, 2, 1, adding 1 for each call: 7."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "recursion – the error when recursion never reaches a base case",
+      "a stack overflow – the error when recursion never reaches a base case",
+      "binary search – can be written recursively by searching the left or right half",
+      "a base case – the condition where a recursive method stops calling itself"
+     ],
+     "a": 0,
+     "e": "Recursion: a method calling itself."
+    },
+    {
+     "q": "What is a stack overflow?",
+     "c": [
+      "the error when recursion never reaches a base case",
+      "the place where the method calls itself with a smaller problem",
+      "the condition where a recursive method stops calling itself",
+      "a method calling itself"
+     ],
+     "a": 0,
+     "e": "A stack overflow: the error when recursion never reaches a base case."
+    },
+    {
+     "q": "<span class='code'>public static int power(int b, int e)<br>{<br>    if (e == 0)<br>    {<br>        return 1;<br>    }<br>    return b * power(b, e - 1);<br>}</span>How many times is power called in total (including the first call) for power(3, 5)?",
+     "c": [
+      "6",
+      "5",
+      "243",
+      "7"
+     ],
+     "a": 0,
+     "e": "Calls are made with e = 5, 4, 3, 2, 1, 0: that is 6 calls."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "ca-bc",
+ "subject": "computer-science",
+ "grade": "computer-programming-12"
+}

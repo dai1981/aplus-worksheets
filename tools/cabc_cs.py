@@ -19,15 +19,20 @@ import uk_cs_gcse as GC
 import uk_cs_alevel as AL
 import us_cs_hs as HS
 
-GRADES = ["grade-6", "grade-7", "grade-8", "grade-9", "computer-studies-10", "computer-science-11", "computer-science-12"]
-NAME = {"computer-studies-10": "Computer Studies 10", "computer-science-11": "Computer Science 11", "computer-science-12": "Computer Science 12"}
-NUM = {"grade-6": 6, "grade-7": 7, "grade-8": 8, "grade-9": 9, "computer-studies-10": 10, "computer-science-11": 11, "computer-science-12": 12}
+GRADES = ["grade-6", "grade-7", "grade-8", "grade-9", "computer-studies-10", "computer-science-11", "computer-science-12",
+          "computer-programming-11", "computer-programming-12"]
+NAME = {"computer-studies-10": "Computer Studies 10", "computer-science-11": "Computer Science 11", "computer-science-12": "Computer Science 12",
+        "computer-programming-11": "Computer Programming 11", "computer-programming-12": "Computer Programming 12"}
+NUM = {"grade-6": 6, "grade-7": 7, "grade-8": 8, "grade-9": 9, "computer-studies-10": 10, "computer-science-11": 11, "computer-science-12": 12,
+       "computer-programming-11": 21, "computer-programming-12": 22}
 URL = {6: "https://curriculum.gov.bc.ca/curriculum/adst/6", 7: "https://curriculum.gov.bc.ca/curriculum/adst/7", 8: "https://curriculum.gov.bc.ca/curriculum/adst/8",
        9: "https://curriculum.gov.bc.ca/curriculum/adst/9", 10: "https://curriculum.gov.bc.ca/curriculum/adst/10/computer-studies",
-       11: "https://curriculum.gov.bc.ca/curriculum/mathematics/11/computer-science", 12: "https://curriculum.gov.bc.ca/curriculum/mathematics/12/computer-science"}
+       11: "https://curriculum.gov.bc.ca/curriculum/mathematics/11/computer-science", 12: "https://curriculum.gov.bc.ca/curriculum/mathematics/12/computer-science",
+       21: "https://curriculum.gov.bc.ca/curriculum/adst/11/computer-programming", 22: "https://curriculum.gov.bc.ca/curriculum/adst/12/computer-programming"}
 DOM = {"CT": "Computational Thinking", "CC": "Computers and Communications Devices", "DL": "Digital Literacy",
        "HW": "Computer Hardware, Software and Networks", "PR": "Computer Programming", "SO": "Technology and Society",
-       "PG": "Programming", "DA": "Data and Algorithms", "OO": "Data Structures and Object-Oriented Design"}
+       "PG": "Programming", "U1": "Java Fundamentals and Objects", "U2": "Selection and Iteration", "U3": "Classes and Methods",
+       "U4": "Arrays, Algorithms and Files", "DA": "Data and Algorithms", "OO": "Data Structures and Object-Oriented Design"}
 
 # (source, slug, domain, content summary)
 ROWS = {
@@ -171,8 +176,18 @@ CFG = dict(ca_cs.CFG, country="ca-bc", fix=fix, url=lambda g: URL[NUM[g]], label
            domain=lambda d, g: DOM[d], leak=ca_cs.CFG["leak"].replace("British", "British(?! Columbia)") + r"|Ontario|\bAODA\b|\bPIPEDA\b|\bICS\dU|\bICD2O")
 
 
+CP_UNITS = {21: ("U1", "U2"), 22: ("U3", "U4")}
+
+
 def units(g):
     n = NUM[g]
+    if n in CP_UNITS:
+        import us_cs_csa as CSA
+        out = []
+        for u, _, std, _ in CSA.UNITS("ap-computer-science-a"):
+            if u["dom"] in CP_UNITS[n]:
+                out.append((copy.copy(u), code(g, u["dom"]), std, n))
+        return out
     src = {"Y5": lambda: KS2.UNITS("year-5"), "Y6": lambda: KS2.UNITS("year-6"), "Y7": lambda: KS3.UNITS("year-7"), "Y8": lambda: KS3.UNITS("year-8"),
            "Y9": lambda: KS3.UNITS("year-9"), "G10": lambda: GC._y10("py"), "G11": lambda: GC._y11("py"), "A12": lambda: AL._y12("py"), "A13": lambda: AL._y13("py")}
     cache = {}
@@ -195,9 +210,21 @@ def units(g):
 
 def level(g, y):
     n = NUM[g]
+    if n in CP_UNITS:
+        return Level(d="java", cc="ca", n=12)
     if n <= 9:
         return Level(d="blk" if y <= 6 else "py", cc="ca", n=y)
     return Level(d="py", cc="ca", n=n)
+
+
+def cp_fix(s):
+    parts = re.split(r"(<span class='code'>.*?</span>)", s)
+    return "".join(p if p.startswith("<span class='code'>") else
+                   re.sub(r"\bon the exam\b", "in this course", re.sub(r"\bbehavior", "behaviour", re.sub(r"\bBehavior", "Behaviour", p))) for p in parts)
+
+
+CFG_CP = dict(CFG, us=True, fix=cp_fix, bad=re.compile(r"\b(color|favorite|behavior|center|gray|maths|pupils?|Year \d|denary)\b"),
+              leak=CFG["leak"] + r"|\bAP\b|College Board|\bexam\b|\bU\.S\.|America")
 
 
 def main():
@@ -207,7 +234,7 @@ def main():
         sort = i + 1
         if only and u["slug"] not in only and str(sort) not in only:
             continue
-        build(CFG, g, u, sort, c, std, 420000 + 1000 * NUM[g] + sort, level(g, y))
+        build(CFG_CP if NUM[g] in CP_UNITS else CFG, g, u, sort, c, std, 420000 + 1000 * NUM[g] + sort, level(g, y))
         print("wrote", g, u["slug"])
 
 
