@@ -17,6 +17,9 @@ import de_sci as S
 
 CH = {"klasse-%d" % n: ("klasse-%d" % n, n) for n in range(1, 10)}
 CH.update({"gymnasium-%d" % n: ("klasse-%d" % (9 + n), 9 + n) for n in range(1, 5)})
+CH["kindergarten"] = ("kindergarten", 0)
+S.GRADES["kindergarten"] = 0
+S.MODULE["kindergarten"] = "ch_s0"
 
 NMG = {"NMG.1": ("Körper und Gesundheit", "Identität, Körper, Gesundheit – sich kennen und sich Sorge tragen"),
        "NMG.2": ("Tiere, Pflanzen und Lebensräume", "Tiere, Pflanzen und Lebensräume erkunden und erhalten"),
@@ -33,6 +36,8 @@ NT = {"NT.2": ("Stoffe", "Stoffe untersuchen und gewinnen"),
       "NT.9": ("Ökosysteme", "Ökosysteme erkunden")}
 
 CODE = {
+    # Kindergarten (NMG)
+    "tierkinder": "NMG.2", "wo-tiere-wohnen": "NMG.2", "mein-koerper": "NMG.1", "tag-und-nacht": "NMG.4", "das-wetter": "NMG.4", "schwimmen-oder-sinken": "NMG.3",
     # 1.–6. Klasse (NMG)
     "unser-koerper-und-die-sinne": "NMG.1, NMG.4", "tiere-um-uns-herum": "NMG.2", "pflanzen-und-ihre-teile": "NMG.2", "jahreszeiten-und-wetter": "NMG.4",
     "stoffe-und-ihre-eigenschaften@1": "NMG.3", "haustiere-und-ihre-pflege": "NMG.2", "vom-samen-zur-pflanze": "NMG.2", "wasser-eis-und-dampf": "NMG.3",
@@ -143,6 +148,8 @@ def seed_of(grade, sort):
 
 def label(grade):
     n = CH[grade][1]
+    if n == 0:
+        return "Kindergarten"
     return "%d. Klasse" % n if n <= 9 else "Gymnasium %d. Klasse" % (n - 9)
 
 
@@ -203,6 +210,8 @@ def build(grade, pos):
         seo = "%s – %s %s: Arbeitsblätter mit Lösungen" % (f(u["short"]), dom, lab)
     meta = "Übungen zum Thema %s für %s in der %s: %s. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen." % (
         f(u["short"]), sj if n <= 9 else dom, lab if n <= 9 else lab.replace("Gymnasium ", "") + " des Gymnasiums", f(u["what"]))
+    if n == 0:
+        meta = meta.replace("in der Kindergarten", "im Kindergarten")
     unit = dict(got)
     unit.update({
         "title": f(got["title"]), "seo_title": seo, "short_title": f(got["short_title"]), "domain": dom,

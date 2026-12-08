@@ -96,7 +96,7 @@ const MQ_TOPIC_FIELD = array(
     'angles' => 'geometry', 'shapes' => 'geometry', 'circles' => 'geometry', 'congruence-and-similarity' => 'geometry',
     'symmetry-and-transformations' => 'geometry', 'coordinates-and-position' => 'geometry', 'solids' => 'geometry', 'geometry' => 'geometry',
     'transformations' => 'geometry', 'position-and-movement' => 'geometry', 'geometrie' => 'geometry', 'geometria' => 'geometry', 'geometri' => 'geometry', 'hinh-hoc' => 'geometry', 'meetkunde' => 'geometry',
-    'vektorgeometrie' => 'geometry', 'vectors-and-matrices' => 'geometry', 'vectors-and-complex-numbers' => 'geometry',
+    'vektorgeometrie' => 'geometry', 'vectors-and-matrices' => 'geometry', 'vectors-and-complex-numbers' => 'geometry', 'vectors-and-space' => 'geometry', 'conic-sections' => 'functions',
     // measurement
     'money' => 'measurement', 'time' => 'measurement', 'measurement' => 'measurement', 'area-and-perimeter' => 'measurement', 'volume' => 'measurement',
     'groessen' => 'measurement', 'grandeurs-et-mesures' => 'measurement', 'misure' => 'measurement', 'grandezas-e-medidas' => 'measurement',

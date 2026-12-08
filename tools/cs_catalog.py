@@ -19,9 +19,9 @@ SUBJ = {
     ("tw", "informatics"): {"name": "資訊科技", "sort": 4,
                             "intro": "國中七年級到高中的資訊科技練習題（附答案）：每個單元有簡短講解、100 題線上練習（立即批改、附詳解）和 A4 可列印的學習單。依十二年國教課綱（108 課綱）科技領域「資訊科技」的學習內容編排：運算思維與演算法、Python 程式設計、資料表示與處理、電腦系統與網路、資訊安全、個資與著作權，以及人工智慧。"},
     ("cn", "informatics"): {"name": "信息科技", "sort": 4,
-                            "intro": "七年级到高中的信息科技练习题（附答案）：每个单元有简短讲解、100 道在线练习（即时批改、附详解）和可打印的 A4 练习单。依据义务教育信息科技课程标准（2022年版）第四学段和普通高中信息技术课程标准（必修）编排：计算思维与算法、Python 编程、数据与编码、计算机系统与网络、物联网、信息安全、个人信息保护与著作权，以及人工智能。"},
+                            "intro": "小学三年级到高中的信息科技练习题（附答案）：每个单元有简短讲解、100 道在线练习（即时批改、附详解）和可打印的 A4 练习单。依据义务教育信息科技课程标准（2022年版）第二至第四学段和普通高中信息技术课程标准（必修）编排：计算思维与算法、Python 编程、数据与编码、计算机系统与网络、物联网、信息安全、个人信息保护与著作权，以及人工智能。"},
     ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
-                            "intro": "Karty pracy z informatyki z odpowiedziami dla klas 6–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
+                            "intro": "Karty pracy z informatyki z odpowiedziami dla klas 4–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
     ("be-vl", "informatica"): {"name": "Informatica", "sort": 4,
                                "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
     ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
@@ -55,9 +55,9 @@ SUBJ = {
     ("ca-on", "computer-science"): {"name": "Computer Studies", "sort": 3,
                                     "intro": "Ontario computer studies worksheets with answers for Grades 10 to 12 (ICD2O, ICS3U and ICS4U): a short lesson, 100 practice questions and a printable worksheet for every topic. Computational thinking, Python programming, data representation, computer hardware and software, networks, algorithms and data structures, and the law and ethics of digital technology."},
     ("br", "computacao"): {"name": "Computação", "sort": 4,
-                           "intro": "Atividades de computação com gabarito do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio, de acordo com a BNCC Computação: para cada conteúdo, uma aula curta, 100 exercícios corrigidos na hora e uma atividade para imprimir (A4). Pensamento computacional e programação em Python, dados e algoritmos, redes e internet, segurança e criptografia, inteligência artificial e cultura digital."},
+                           "intro": "Atividades de computação com gabarito do 1º ano do Ensino Fundamental à 3ª série do Ensino Médio, de acordo com a BNCC Computação: para cada conteúdo, uma aula curta, 100 exercícios corrigidos na hora e uma atividade para imprimir (A4). Pensamento computacional e programação em Python, dados e algoritmos, redes e internet, segurança e criptografia, inteligência artificial e cultura digital."},
     ("kr", "informatics"): {"name": "정보", "sort": 4,
-                            "intro": "초등 5·6학년 실과의 소프트웨어·인공지능 교육부터 중학교 정보, 고등학교 정보까지 무료 학습지: 단원마다 개념 정리, 100문제 온라인 연습, 정답이 있는 A4 인쇄용 학습지가 있습니다. 2022 개정 정보과 교육과정에 맞추어 컴퓨팅 시스템, 데이터, 알고리즘과 프로그래밍(블록 코딩과 파이썬), 인공지능, 디지털 문화를 다룹니다."},
+                            "intro": "초등 5·6학년 실과의 소프트웨어·인공지능 교육부터 중학교 정보, 고등학교 정보와 선택 과목(인공지능 기초, 데이터 과학)까지 무료 학습지: 단원마다 개념 정리, 100문제 온라인 연습, 정답이 있는 A4 인쇄용 학습지가 있습니다. 2022 개정 정보과 교육과정에 맞추어 컴퓨팅 시스템, 데이터, 알고리즘과 프로그래밍(블록 코딩과 파이썬), 인공지능, 디지털 문화를 다룹니다."},
     ("au", "digital-technologies"): {"name": "Digital Technologies", "sort": 3,
                                      "intro": "Digital Technologies worksheets with answers from Foundation to Year 10, following the Australian Curriculum v9.0: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Algorithms and visual programming, Python, binary and data representation, digital systems and networks, spreadsheets and databases, cyber security and privacy."},
     ("es", "tecnologia-y-digitalizacion"): {"name": "Tecnología y Digitalización", "sort": 4,
@@ -102,6 +102,11 @@ AU = {
     "year-10": ("Year 10", 10, "Year 10 Digital Technologies: functions, lists and files, searching and sorting, testing and validation, object-oriented programming, SQL, languages and IDEs, protocols, system software, and privacy, law and ethics."),
 }
 BR = {
+    "1-ano": ("1º ano", 1, "Computação no 1º ano: organizar objetos e encontrar padrões, sequências do dia a dia, informação e códigos, tecnologias ao nosso redor, segurança e cuidados com a tecnologia."),
+    "2-ano": ("2º ano", 2, "Computação no 2º ano: modelos e atributos, algoritmos com repetição, instruções de máquina, hardware e software, tecnologia no cotidiano e segurança."),
+    "3-ano": ("3º ano", 3, "Computação no 3º ano: verdadeiro ou falso com negação, repetições com condição, decomposição, dados e informação, dispositivos de entrada e saída, navegadores e busca, dados pessoais na internet."),
+    "4-ano": ("4º ano", 4, "Computação no 4º ano: matrizes e coordenadas, registros, repetições aninhadas, código binário, pixels e cores RGB, criação de conteúdo digital, ética e informação confiável."),
+    "5-ano": ("5º ano", 5, "Computação no 5º ano: listas, grafos, lógica com NÃO, E e OU, algoritmos com seleção, componentes do computador, armazenamento e sistema operacional, direitos autorais, tecnologia, trabalho e sociedade."),
     "6-ano": ("6º ano", 6, "Computação no 6º ano: tipos de dados, entradas e saídas, algoritmos com sequência, seleção e repetição, decomposição e generalização, armazenamento e compressão de dados, transmissão em pacotes, ética e sustentabilidade digital."),
     "7-ano": ("7º ano", 7, "Computação no 7º ano: registros e vetores, depuração de programas, grafos, reúso e funções, protocolos de rede, cidadania nas redes sociais, lixo eletrônico e produção digital."),
     "8-ano": ("8º ano", 8, "Computação no 8º ano: recursão, busca e ordenação, estruturas de dados, paralelismo e sistemas distribuídos, como funciona a internet, dados pessoais e segurança, uso crítico das mídias digitais."),
@@ -232,12 +237,18 @@ BCC = {
     "computer-science-12": ("Computer Science 12", 12, "Computer Science 12: classes and encapsulation, data structures in memory, trees, sorting algorithms, Big-O notation, recursion and signed numbers."),
 }
 CNI = {
+    "grade-3": ("三年级", 3, "三年级信息科技（在线学习与生活）：在线学习平台与文件管理、在网上查找信息、在线交流与分享、网络安全与隐私保护、数字设备的硬件和软件。"),
+    "grade-4": ("四年级", 4, "四年级信息科技（数据与编码）：身边的数据、用表格整理数据、信息的编码、二进制与计算机、图像与像素。"),
+    "grade-5": ("五年级", 5, "五年级信息科技（身边的算法）：认识算法、顺序、分支与循环、用流程图描述算法、用算法解决问题、算法的比较。"),
+    "grade-6": ("六年级", 6, "六年级信息科技（过程与控制）：系统与过程、传感器与执行器、反馈与控制、控制中的循环与条件、小型系统模拟。"),
     "grade-7": ("七年级", 7, "七年级信息科技：计算思维、文件与应用软件、计算机硬件与软件、网络与互联网、二进制与数据编码、数字媒体与压缩、电子表格、算法与流程图、网络素养与信息伦理。"),
     "grade-8": ("八年级", 8, "八年级信息科技：Python 的变量与数据类型、条件判断与循环、列表与字典、函数与模块、程序调试、逻辑门、通信协议与 IP 地址、个人信息保护、数据分析。"),
     "grade-9": ("九年级", 9, "九年级信息科技：查找与排序、栈与队列、树与图、递归、建模与仿真、机器人与传感器、并行计算、互联网的运作、虚假信息与媒介素养。"),
     "grade-10": ("高中", 10, "高中信息技术（必修1 数据与计算、必修2 信息系统与社会）：数据库与 SQL、信息安全、密码学、算法的效率、补码、有限状态机与逻辑、人工智能、信息法律与伦理、项目实践与信息职业。"),
 }
 PLI = {
+    "klasa-4": ("Klasa 4", 4, "Informatyka w klasie 4: bezpieczna praca z komputerem, rysowanie w edytorze grafiki, pisanie w edytorze tekstu, algorytmy na co dzień, pierwsze kroki w Scratchu oraz internet i wyszukiwanie informacji."),
+    "klasa-5": ("Klasa 5", 5, "Informatyka w klasie 5: pętle, warunki i zmienne w Scratchu, prezentacje multimedialne, tekst z tabelami i obrazami oraz prawo autorskie i netykieta."),
     "klasa-6": ("Klasa 6", 6, "Informatyka w klasie 6: myślenie komputacyjne, pliki i aplikacje, sprzęt i oprogramowanie, sieci, arkusz kalkulacyjny, algorytmy i programowanie w Pythonie, typy danych, bity i bajty oraz odpowiedzialność w sieci."),
     "klasa-7": ("Klasa 7", 7, "Informatyka w klasie 7: grafy, kompresja i multimedia, bramki logiczne, protokoły i adresy IP, dane i statystyka, listy i słowniki, funkcje, debugowanie oraz prywatność i bezpieczne konta."),
     "klasa-8": ("Klasa 8", 8, "Informatyka w klasie 8: wyszukiwanie i sortowanie, stos i kolejka, drzewa i grafy, rekurencja, symulacje, robotyka i czujniki, obliczenia równoległe, jak działa internet i fałszywe informacje."),
@@ -257,6 +268,8 @@ KR = {
     "grade-7": ("중학교 1학년", 7, "중학교 정보(2022 개정): 컴퓨팅 시스템의 구성, 운영체제, 이진수와 디지털 데이터, 이미지와 소리의 표현, 추상화, 알고리즘과 순서도, 디지털 시민과 저작권. 단원마다 100문제와 정답이 있습니다."),
     "grade-8": ("중학교 2학년", 8, "중학교 정보(2022 개정): 파이썬의 변수와 연산, 선택 구조, 반복 구조, 리스트, 데이터 수집과 분석, 네트워크와 인터넷, 개인정보 보호와 보안. 단원마다 100문제와 정답이 있습니다."),
     "grade-9": ("중학교 3학년", 9, "중학교 정보(2022 개정): 함수, 탐색과 정렬, 피지컬 컴퓨팅, 인공지능의 이해, 기계학습으로 분류와 예측, 인공지능과 윤리, 디지털 사회와 진로. 단원마다 100문제와 정답이 있습니다."),
+    "ai-basics": ("인공지능 기초", 11, "고등학교 인공지능 기초(2022 개정 진로 선택 과목): 지능 에이전트, 탐색, 지식 표현과 추론, 기계학습, 모델의 성능 평가, 인공 신경망과 딥러닝, 인공지능 윤리. 단원마다 100문제와 정답이 있습니다."),
+    "data-science": ("데이터 과학", 12, "고등학교 데이터 과학(2022 개정 선택 과목): 데이터 수집과 종류, 데이터 정제, 기술 통계, 데이터 시각화, 상관관계와 회귀 분석, 표와 스프레드시트로 분석하기, 데이터 윤리와 개인정보. 단원마다 100문제와 정답이 있습니다."),
     "high-school": ("고등학교", 10, "고등학교 정보(2022 개정 정보과 교육과정): 네트워크와 사물인터넷, 데이터 압축과 암호화, 빅데이터 분석, 문제 분해와 모델링, 정렬과 탐색 알고리즘, 자료형과 입출력, 다차원 데이터 구조, 제어 구조, 클래스와 인스턴스, 지능 에이전트와 기계학습, 정보 보호와 보안, 디지털 사회와 진로. 단원마다 100문제와 정답이 있습니다."),
 }
 UK = {

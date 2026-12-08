@@ -53,6 +53,10 @@ function topic_defs_kr() {
             'blurb' => '합의 법칙과 곱의 법칙, 순열과 조합, 중복순열과 중복조합, 이항정리로 경우의 수를 셉니다.'),
         'probability-and-statistics' => array('name' => '확률과 통계', 'in' => '/^$/', 'out' => '/^$/',
             'blurb' => '확률의 덧셈정리와 곱셈정리, 조건부확률, 이산확률변수와 이항분포, 정규분포, 표본평균과 통계적 추정을 다룹니다.'),
+        'conic-sections' => array('name' => '이차곡선', 'in' => '/^$/', 'out' => '/^$/',
+            'blurb' => '포물선, 타원, 쌍곡선의 뜻과 방정식, 초점과 준선, 점근선, 이차곡선의 접선의 방정식을 구합니다.'),
+        'vectors-and-space' => array('name' => '벡터와 공간도형', 'in' => '/^$/', 'out' => '/^$/',
+            'blurb' => '공간에서 직선과 평면의 위치 관계, 삼수선의 정리와 정사영, 공간좌표와 구의 방정식, 벡터의 연산과 내적, 직선과 원의 벡터방정식을 다룹니다.'),
     );
 }
 
@@ -78,6 +82,14 @@ function topic_hs_kr() {
         'counting-principles' => 'counting', 'permutations' => 'counting', 'combinations' => 'counting', 'permutations-with-repetition' => 'counting', 'combinations-with-repetition' => 'counting', 'binomial-theorem' => 'counting',
         'probability-and-addition-rule' => 'probability-and-statistics', 'conditional-probability' => 'probability-and-statistics', 'independence-and-multiplication-rule' => 'probability-and-statistics',
         'discrete-random-variables' => 'probability-and-statistics', 'binomial-distribution' => 'probability-and-statistics', 'normal-distribution' => 'probability-and-statistics', 'sampling-and-estimation' => 'probability-and-statistics',
+        // 미적분Ⅱ
+        'limits-of-sequences' => 'sequences', 'series' => 'sequences',
+        'derivatives-of-exponential-and-logarithmic-functions' => 'calculus', 'derivatives-of-trigonometric-functions' => 'calculus', 'differentiation-techniques' => 'calculus',
+        'applications-of-derivatives' => 'calculus', 'integration-techniques' => 'calculus', 'applications-of-integrals' => 'calculus',
+        // 기하
+        'parabolas' => 'conic-sections', 'ellipses' => 'conic-sections', 'hyperbolas' => 'conic-sections', 'tangents-to-conic-sections' => 'conic-sections',
+        'lines-and-planes-in-space' => 'vectors-and-space', 'coordinates-in-space' => 'vectors-and-space',
+        'vector-operations' => 'vectors-and-space', 'dot-product' => 'vectors-and-space', 'vector-equations-of-lines-and-circles' => 'vectors-and-space',
     );
 }
 
@@ -721,7 +733,7 @@ function topic_defs_science($country = null) {
             'blurb' => 'How plants and animals get what they need to grow, food chains and food webs, decomposers, and how matter and energy move through an ecosystem.'),
         'earth-and-space' => array('name' => 'Earth and Space', 'in' => '/^tides$|^space-exploration-and-extreme-environments$|^space-exploration$|sun|star|moon|shadow|day-and-night|sky|planet|solar-system|constellation|season|big-bang|kepler|orbit|universe|day-length|^space$|gravity-and-space|beyond-earth|time-with-the-skies|rhythms-of-nature/', 'out' => '/food|energy|sunlight|reflection|our-home-earth|light-and-shadows/',
             'blurb' => 'The sun, moon and stars, shadows, day and night, seasonal patterns in the sky, and how distance changes how bright a star looks.'),
-        'earths-systems' => array('name' => 'Earth’s Systems and Resources', 'in' => '/^how-soil-forms$|^relative-and-radiometric-dating$|^uniqueness-of-the-philippines$|^the-non-living-environment$|^volcanoes$|^continents-and-crustal-features$|^typhoons$|^the-hydrosphere$|^the-lithosphere-and-mining$|^surface-processes$|^gases-and-atmospheric-chemistry$|^soils-and-the-environment$|^biogeochemical-cycles$|^managing-environmental-impacts$|earth|water|weather|climate|rock|erosion|landform|hazard|resource|ocean|plate|tecton|human-impact|geologic|fossils-are|^soils$|four-seasons|atmosphere|natures-treasures|cyclone|charge-of-waste|different-lands|journey-of-a-river|mans-impact|air-quality|^the-carbon-cycle$|seasonal-changes/', 'out' => '/^elements-compounds-and-the-properties-of-water$|^testing-forces-with-ramps-and-rockets$|earth-and-the-sky|earth-and-space|earth-sun|beyond-earth|food-resources|population|earth-moon|sunlight-warms|nutrients-and-water|resistance|water-moves|our-shared-home/',
+        'earths-systems' => array('name' => 'Earth’s Systems and Resources', 'in' => '/^how-soil-forms$|^relative-and-radiometric-dating$|^uniqueness-of-the-philippines$|^the-non-living-environment$|^volcanoes$|^continents-and-crustal-features$|^typhoons$|^the-hydrosphere$|^the-lithosphere-and-mining$|^surface-processes$|^gases-and-atmospheric-chemistry$|^soils-and-the-environment$|^biogeochemical-cycles$|^managing-environmental-impacts$|earth|water|weather|climate|rock|erosion|landform|hazard|resource|ocean|plate|tecton|human-impact|geologic|fossils-are|^soils?$|four-seasons|atmosphere|natures-treasures|cyclone|charge-of-waste|different-lands|journey-of-a-river|mans-impact|air-quality|^the-carbon-cycle$|seasonal-changes/', 'out' => '/^elements-compounds-and-the-properties-of-water$|^testing-forces-with-ramps-and-rockets$|earth-and-the-sky|earth-and-space|earth-sun|beyond-earth|food-resources|population|earth-moon|sunlight-warms|nutrients-and-water|resistance|water-moves|our-shared-home/',
             'blurb' => 'The geosphere, hydrosphere, atmosphere and biosphere, where Earth’s water is, weather and climate, and how people protect Earth’s resources.'),
         'engineering-design' => array('name' => 'Engineering Design', 'in' => '/^everyday-structures$|^strong-and-stable-structures$|^form-and-function$|^forces-acting-on-structures$|engineer|design/', 'out' => '/genetic-engineering/',
             'blurb' => 'Define a problem with criteria and constraints, compare possible solutions, and plan fair tests to improve a design.'),
@@ -842,6 +854,9 @@ function topic_defs_science_tr() {
 function topic_defs_science_ch() {
     $d = topic_defs_science_de();
     foreach ($d as $k => $v) { foreach (array('name', 'blurb') as $f) if (isset($v[$f])) $d[$k][$f] = str_replace(array('ß', 'Klasse 1–4', 'Klasse 5'), array('ss', '1.–6. Klasse', '7. Klasse'), $v[$f]); }
+    // Kindergarten (NMG)
+    $kg = array('living-things-and-ecosystems' => 'tierkinder|wo-tiere-wohnen|mein-koerper', 'earth-and-space' => 'tag-und-nacht', 'earths-systems' => 'das-wetter', 'forces-and-motion' => 'schwimmen-oder-sinken');
+    foreach ($kg as $k => $re) if (isset($d[$k])) $d[$k]['in'] = substr($d[$k]['in'], 0, -1) . '|^(' . $re . ')$/';
     return $d;
 }
 function topic_defs_science_de() {
@@ -1717,6 +1732,13 @@ function topic_defs($country = null, $subject = null) {
         $d['number-bases'] = array('name' => 'Number Bases', 'in' => '/number-bases|binary-numbers/', 'out' => '/^$/',
             'blurb' => 'Binary numbers and other bases: place values, changing to and from base ten, and adding, subtracting and multiplying in other bases.');
     }
+    if ($country === 'ca-on') {
+        // Ontario MCV4U Calculus and Vectors: the calculus strands
+        $d['calculus']['name'] = 'Calculus';
+        $d['calculus']['blurb'] = 'Rates of change and limits, the definition of the derivative, the power, product, quotient and chain rules, derivatives of exponential and trigonometric functions, curve sketching and optimization.';
+        $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^rates-of-change-and-limits$|^the-derivative-and-the-power-rule$|^product-quotient-and-chain-rules$|^derivatives-of-exponential-and-trigonometric-functions$|^curve-sketching-and-optimization$/';
+        foreach ($d as $k => $v) if ($k !== 'calculus') $d[$k]['out'] = substr($d[$k]['out'], 0, -1) . '|^rates-of-change-and-limits$|^the-derivative-and-the-power-rule$|^product-quotient-and-chain-rules$|^derivatives-of-exponential-and-trigonometric-functions$|^curve-sketching-and-optimization$/';
+    }
     if ($country === 'ca-bc') {
         // B.C. Calculus 12
         $d['calculus']['name'] = 'Calculus';
@@ -1733,7 +1755,7 @@ function topic_defs($country = null, $subject = null) {
         // A level (Year 12 and 13), and AU senior secondary (Year 11 and 12): calculus, the binomial and normal distributions, partial fractions, mechanics
         $d['calculus']['name'] = 'Calculus';
         $d['calculus']['blurb'] = 'Differentiation, tangents and stationary points, the chain rule, integration techniques, areas under curves, numerical methods and differential equations.';
-        $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^integration|numerical-methods|differential-equations/';
+        $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^integration|numerical-methods|differential-equations|maclaurin/';
         $d['probability']['in'] = substr($d['probability']['in'], 0, -1) . '|binomial-distribution|normal-distribution/';
         $d['data-and-graphs']['out'] = substr($d['data-and-graphs']['out'], 0, -1) . '|binomial-distribution|normal-distribution/';
         $d['fractions']['out'] = substr($d['fractions']['out'], 0, -1) . '|partial-fractions/';
@@ -1934,15 +1956,15 @@ function topic_defs_informatics_tw() {
 
 function topic_defs_informatics_cn() {
     return array(
-        'programming-and-algorithms' => array('name' => '算法与编程', 'in' => '/^(computational-thinking|algorithms-and-flowcharts|python-variables-and-data-types|conditions-and-loops|lists-and-dictionaries|functions-and-modules|debugging|searching-and-sorting|stacks-and-queues|trees-and-graphs|recursion|modeling-and-simulation|robotics-and-sensors|algorithm-complexity|automata-and-logic)$/', 'out' => '/^$/',
+        'programming-and-algorithms' => array('name' => '算法与编程', 'in' => '/^(computational-thinking|algorithms-and-flowcharts|python-variables-and-data-types|conditions-and-loops|lists-and-dictionaries|functions-and-modules|debugging|searching-and-sorting|stacks-and-queues|trees-and-graphs|recursion|modeling-and-simulation|robotics-and-sensors|algorithm-complexity|automata-and-logic|what-is-an-algorithm|sequence-branch-and-loop|describing-algorithms-with-flowcharts|solving-problems-with-algorithms|comparing-algorithms|loops-and-conditions-in-control)$/', 'out' => '/^$/',
             'blurb' => '计算思维、流程图、Python 的变量、条件、循环、列表和函数、调试、查找与排序、栈、队列、树与图、递归、仿真、机器人、算法效率与有限状态机。'),
-        'data-and-ai' => array('name' => '数据表示与人工智能', 'in' => '/^(data-representation|digital-media-and-compression|twos-complement|artificial-intelligence)$/', 'out' => '/^$/',
+        'data-and-ai' => array('name' => '数据表示与人工智能', 'in' => '/^(data-representation|digital-media-and-compression|twos-complement|artificial-intelligence|data-around-us|coding-information|binary-numbers|images-and-pixels)$/', 'out' => '/^$/',
             'blurb' => '位与字节、二进制与十六进制、文本和图像的数字化、压缩、补码，以及从数据学习的人工智能。'),
-        'systems-and-networks' => array('name' => '系统平台与网络', 'in' => '/^(files-and-applications|hardware-and-software|networks-and-the-internet|logic-gates|protocols-and-ip-addresses|parallel-and-distributed-computing|how-the-web-works)$/', 'out' => '/^$/',
+        'systems-and-networks' => array('name' => '系统平台与网络', 'in' => '/^(files-and-applications|hardware-and-software|networks-and-the-internet|logic-gates|protocols-and-ip-addresses|parallel-and-distributed-computing|how-the-web-works|online-learning-and-life|searching-for-information-online|digital-devices-and-files|systems-and-processes|sensors-and-actuators|feedback-and-control|small-system-simulation)$/', 'out' => '/^$/',
             'blurb' => '文件与应用软件、电脑硬件与软件、逻辑门、网络与数据包、通信协议与 IP 地址、并行计算和互联网的运作。'),
-        'spreadsheets-and-databases' => array('name' => '电子表格与数据库', 'in' => '/^(spreadsheets|data-analysis|databases-and-sql)$/', 'out' => '/^$/',
+        'spreadsheets-and-databases' => array('name' => '电子表格与数据库', 'in' => '/^(spreadsheets|data-analysis|databases-and-sql|organizing-data-in-tables)$/', 'out' => '/^$/',
             'blurb' => '电子表格的公式与函数、平均数、中位数和众数、数据表与主键，以及 SQL 查询。'),
-        'security-and-society' => array('name' => '信息安全与社会', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers)$/', 'out' => '/^$/',
+        'security-and-society' => array('name' => '信息安全与社会', 'in' => '/^(digital-citizenship|privacy-and-account-security|misinformation-and-media-literacy|cybersecurity-and-malware|cryptography|law-and-ethics|projects-and-careers|online-safety-and-privacy|online-communication-and-sharing)$/', 'out' => '/^$/',
             'blurb' => '网络礼仪与数字足迹、个人信息保护法与账号安全、虚假信息与深度伪造、恶意程序、密码学、著作权与授权，以及信息职业。'),
     );
 }
@@ -1979,30 +2001,30 @@ function topic_defs_tin_hoc_vn() {
 
 function topic_defs_informatics_kr() {
     return array(
-        'algorithms-and-programs' => array('name' => '알고리즘과 프로그래밍', 'in' => '/^(algorithms-and-flowcharts|algorithms-in-daily-life|block-coding-conditions|block-coding-sequence-and-loops|classes-and-instances|control-structures|data-types-and-input-output|functions|lists|loop-structures|multidimensional-data-structures|problem-decomposition-and-modeling|problem-solving-and-abstraction|problem-solving-with-programming|search-algorithms|searching-and-sorting|selection-structures|sorting-algorithms|variables-and-operators)$/', 'out' => '/^$/',
+        'algorithms-and-programs' => array('name' => '알고리즘과 프로그래밍', 'in' => '/^(search-and-problem-solving|knowledge-representation-and-reasoning|algorithms-and-flowcharts|algorithms-in-daily-life|block-coding-conditions|block-coding-sequence-and-loops|classes-and-instances|control-structures|data-types-and-input-output|functions|lists|loop-structures|multidimensional-data-structures|problem-decomposition-and-modeling|problem-solving-and-abstraction|problem-solving-with-programming|search-algorithms|searching-and-sorting|selection-structures|sorting-algorithms|variables-and-operators)$/', 'out' => '/^$/',
             'blurb' => '생활 속 알고리즘과 순서도, 블록 코딩의 순차·반복·선택, 파이썬의 변수·조건문·반복문·리스트·함수, 탐색과 정렬, 다차원 데이터 구조, 클래스와 인스턴스.'),
         'computing-systems' => array('name' => '컴퓨팅 시스템', 'in' => '/^(computers-and-software|computing-system-components|operating-systems-and-software|physical-computing|physical-computing-with-sensors|networks-and-the-internet|networks-and-iot)$/', 'out' => '/^$/',
             'blurb' => '입력·처리·출력·저장 장치, CPU와 메모리, 운영체제와 소프트웨어, 네트워크와 IP 주소, 센서로 만드는 피지컬 컴퓨팅과 사물인터넷.'),
-        'data-and-information' => array('name' => '데이터', 'in' => '/^(binary-and-digital-data|images-sound-and-compression|collecting-and-organizing-data|data-collection-and-analysis|big-data-analysis|data-compression|data-encryption)$/', 'out' => '/^$/',
+        'data-and-information' => array('name' => '데이터', 'in' => '/^(binary-and-digital-data|images-sound-and-compression|collecting-and-organizing-data|data-collection-and-analysis|big-data-analysis|data-compression|data-encryption|data-collection-and-types|data-cleaning|descriptive-statistics|data-visualization|correlation-and-regression|data-analysis-with-tables)$/', 'out' => '/^$/',
             'blurb' => '이진수와 십육진수, 문자·이미지·소리의 디지털 표현, 압축과 암호화, 데이터 수집과 분석, 스프레드시트와 빅데이터 시각화.'),
-        'artificial-intelligence' => array('name' => '인공지능', 'in' => '/^(artificial-intelligence-around-us|understanding-artificial-intelligence|machine-learning-practice|ai-ethics|intelligent-agents-and-machine-learning)$/', 'out' => '/^$/',
+        'artificial-intelligence' => array('name' => '인공지능', 'in' => '/^(artificial-intelligence-around-us|understanding-artificial-intelligence|machine-learning-practice|ai-ethics|intelligent-agents-and-machine-learning|ai-and-intelligent-agents|machine-learning-basics|model-evaluation|neural-networks-and-deep-learning|ai-ethics-and-society)$/', 'out' => '/^$/',
             'blurb' => '생활 속 인공지능, 지도·비지도·강화 학습, k-최근접 이웃과 정확도, 지능 에이전트, 데이터 편향과 인공지능 윤리.'),
-        'digital-culture' => array('name' => '디지털 문화', 'in' => '/^(digital-etiquette-and-safety|personal-information-and-copyright|digital-citizenship-and-copyright|personal-information-and-security|digital-society-and-careers|information-protection-and-security)$/', 'out' => '/^$/',
+        'digital-culture' => array('name' => '디지털 문화', 'in' => '/^(digital-etiquette-and-safety|personal-information-and-copyright|digital-citizenship-and-copyright|personal-information-and-security|digital-society-and-careers|information-protection-and-security|data-ethics-and-privacy)$/', 'out' => '/^$/',
             'blurb' => '디지털 예절과 안전, 개인정보와 저작권, 안전한 비밀번호와 정보 보안, 디지털 사회의 변화와 진로.'),
     );
 }
 
 function topic_defs_computacao_br() {
     return array(
-        'algoritmos-e-programacao' => array('name' => 'Algoritmos e programação', 'in' => '/(algoritmos|decomposicao|registros|depuracao|grafos|reuso|recursao|estruturas-de-dados|arvores|automatos|eficiencia|metaprogramacao|avaliacao-de-software|orientada-a-objetos|modelagem)/', 'out' => '/^$/',
+        'algoritmos-e-programacao' => array('name' => 'Algoritmos e programação', 'in' => '/(algoritmos|decomposicao|registros|depuracao|grafos|reuso|recursao|estruturas-de-dados|arvores|automatos|eficiencia|metaprogramacao|avaliacao-de-software|orientada-a-objetos|modelagem|sequencias|repeticao|repeticoes|organizar-objetos|verdadeiro|logica-nao|listas|matrizes|instrucoes|modelos-e)/', 'out' => '/^$/',
             'blurb' => 'Sequência, seleção e repetição em Python, decomposição e funções, listas e registros, depuração, recursão, busca e ordenação, grafos, árvores, autômatos, eficiência e orientação a objetos.'),
-        'dados-e-representacao' => array('name' => 'Dados e representação', 'in' => '/(tipos-de-dados|armazenamento|ciencia-de-dados|inteligencia-artificial)/', 'out' => '/^$/',
+        'dados-e-representacao' => array('name' => 'Dados e representação', 'in' => '/(tipos-de-dados|armazenamento|ciencia-de-dados|inteligencia-artificial|informacao-e-codigos|codigo-binario|pixels|dados-e-informacao)/', 'out' => '/^$/',
             'blurb' => 'Tipos de dados, bits e bytes, compressão, bancos de dados e SQL, planilhas, estatística e inteligência artificial.'),
-        'redes-e-internet' => array('name' => 'Redes e internet', 'in' => '/(pacotes|protocolos|internet|redes-de-computadores|paralelismo|robotica)/', 'out' => '/^$/',
+        'redes-e-internet' => array('name' => 'Redes e internet', 'in' => '/(pacotes|protocolos|internet|redes-de-computadores|paralelismo|robotica|navegadores|tecnologias-ao-nosso|hardware|dispositivos|componentes)/', 'out' => '/^$/',
             'blurb' => 'Transmissão em pacotes, protocolos, endereços IP, como funciona a internet, redes de computadores, sistemas distribuídos e robótica.'),
         'seguranca-e-criptografia' => array('name' => 'Segurança e criptografia', 'in' => '/(seguranca|criptografia|dados-pessoais|direito-digital)/', 'out' => '/^$/',
             'blurb' => 'Senhas e autenticação, malware e golpes, cifra de César e XOR, dados pessoais e LGPD, direito digital.'),
-        'cultura-digital' => array('name' => 'Cultura digital', 'in' => '/(etica|cidadania|lixo|midias|sociedade|autoria|confiabilidade|trabalho|experiencia|colaborativos|comunidades|direito-digital)/', 'out' => '/^$/',
+        'cultura-digital' => array('name' => 'Cultura digital', 'in' => '/(etica|cidadania|lixo|midias|sociedade|autoria|confiabilidade|trabalho|experiencia|colaborativos|comunidades|direito-digital|confiavel|direitos-autorais|criando-conteudo)/', 'out' => '/^$/',
             'blurb' => 'Ética e cidadania nas redes, notícias falsas, direitos autorais, impactos sociais e ambientais, mundo do trabalho, experiência do usuário e saúde digital.'),
     );
 }
@@ -2072,15 +2094,15 @@ function topic_defs_educacion_digital_ar() {
 
 function topic_defs_informatyka_pl() {
     return array(
-        'programowanie-i-algorytmy' => array('name' => 'Programowanie i algorytmy', 'in' => '/^(myslenie-komputacyjne|algorytmy-i-programowanie|typy-danych-i-zmienne|grafy|listy-i-slowniki|funkcje|debugowanie|wyszukiwanie-i-sortowanie|stos-i-kolejka|drzewa-i-grafy|rekurencja|modelowanie-i-symulacje|robotyka-i-czujniki|zlozonosc-obliczeniowa|automaty-i-logika)$/', 'out' => '/^$/',
+        'programowanie-i-algorytmy' => array('name' => 'Programowanie i algorytmy', 'in' => '/^(myslenie-komputacyjne|algorytmy-i-programowanie|typy-danych-i-zmienne|grafy|listy-i-slowniki|funkcje|debugowanie|wyszukiwanie-i-sortowanie|stos-i-kolejka|drzewa-i-grafy|rekurencja|modelowanie-i-symulacje|robotyka-i-czujniki|zlozonosc-obliczeniowa|automaty-i-logika|algorytmy-na-co-dzien|pierwsze-kroki-w-scratchu|petle-w-scratchu|warunki-i-zdarzenia|zmienne-w-scratchu)$/', 'out' => '/^$/',
             'blurb' => 'Myślenie komputacyjne, programowanie w Pythonie ze zmiennymi, warunkami, pętlami, listami i funkcjami, debugowanie, wyszukiwanie i sortowanie, stos, kolejka, drzewa i grafy, rekurencja, symulacje, robotyka, złożoność obliczeniowa i automaty.'),
         'dane-i-reprezentacja' => array('name' => 'Dane i ich reprezentacja', 'in' => '/^(reprezentacja-danych|kompresja-i-multimedia|kod-u2-i-arytmetyka-dwojkowa|sztuczna-inteligencja)$/', 'out' => '/^$/',
             'blurb' => 'Bity i bajty, system dwójkowy i szesnastkowy, tekst i obraz w bitach, kompresja, kod U2 i sztuczna inteligencja, która uczy się na danych.'),
-        'sprzet-i-sieci' => array('name' => 'Sprzęt i sieci komputerowe', 'in' => '/^(pliki-foldery-i-aplikacje|sprzet-i-oprogramowanie|sieci-i-internet|logika-i-bramki-logiczne|protokoly-i-adresy-ip|obliczenia-rownolegle|jak-dziala-internet)$/', 'out' => '/^$/',
+        'sprzet-i-sieci' => array('name' => 'Sprzęt i sieci komputerowe', 'in' => '/^(pliki-foldery-i-aplikacje|sprzet-i-oprogramowanie|sieci-i-internet|logika-i-bramki-logiczne|protokoly-i-adresy-ip|obliczenia-rownolegle|jak-dziala-internet|internet-i-wyszukiwanie-informacji|rysowanie-w-edytorze-grafiki|pisanie-w-edytorze-tekstu|prezentacje-multimedialne|tekst-z-tabelami-i-obrazami)$/', 'out' => '/^$/',
             'blurb' => 'Pliki i aplikacje, sprzęt i oprogramowanie, bramki logiczne, sieci, pakiety danych, protokoły i adresy IP, obliczenia równoległe i działanie internetu.'),
         'arkusze-i-bazy-danych' => array('name' => 'Arkusze kalkulacyjne i bazy danych', 'in' => '/^(dane-w-arkuszu-kalkulacyjnym|dane-i-statystyka|bazy-danych-i-sql)$/', 'out' => '/^$/',
             'blurb' => 'Formuły i funkcje arkusza kalkulacyjnego, średnia, mediana i dominanta, tabele i klucze oraz zapytania SQL.'),
-        'bezpieczenstwo-i-spoleczenstwo' => array('name' => 'Bezpieczeństwo i społeczeństwo', 'in' => '/^(bezpiecznie-i-odpowiedzialnie-w-sieci|prywatnosc-i-bezpieczne-konta|falszywe-informacje|cyberbezpieczenstwo|kryptografia|prawo-i-etyka|projekty-i-zawody)$/', 'out' => '/^$/',
+        'bezpieczenstwo-i-spoleczenstwo' => array('name' => 'Bezpieczeństwo i społeczeństwo', 'in' => '/^(bezpiecznie-i-odpowiedzialnie-w-sieci|prywatnosc-i-bezpieczne-konta|falszywe-informacje|cyberbezpieczenstwo|kryptografia|prawo-i-etyka|projekty-i-zawody|bezpieczna-praca-z-komputerem|prawo-autorskie-i-netykieta)$/', 'out' => '/^$/',
             'blurb' => 'Netykieta i cyfrowy ślad, dane osobowe i RODO, silne hasła, fałszywe informacje i deepfake, złośliwe oprogramowanie, kryptografia, prawo autorskie i zawody informatyczne.'),
     );
 }

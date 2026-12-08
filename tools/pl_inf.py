@@ -22,7 +22,7 @@ class K(_K):
 
 
 UPDATED = "2026-12-07"
-GR = {"klasa-6": (6, "pl_i6"), "klasa-7": (7, "pl_i6"), "klasa-8": (8, "pl_i8"), "liceum-1": (11, "pl_i8")}
+GR = {"klasa-4": (4, "pl_i4"), "klasa-5": (5, "pl_i4"), "klasa-6": (6, "pl_i6"), "klasa-7": (7, "pl_i6"), "klasa-8": (8, "pl_i8"), "liceum-1": (11, "pl_i8")}
 DOM = {"I": "Rozumienie, analizowanie i rozwiązywanie problemów",
        "II": "Programowanie i rozwiązywanie problemów z wykorzystaniem komputera i innych urządzeń cyfrowych",
        "III": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi",

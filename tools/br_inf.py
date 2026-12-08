@@ -21,7 +21,8 @@ class K(_K):
         return _K.P(self, rows, fwd, back, fe=fe, **kw)
 
 UPDATED = "2026-12-07"
-GR = {"6-ano": (6, "6º ano", "br_i6"), "7-ano": (7, "7º ano", "br_i6"), "8-ano": (8, "8º ano", "br_i8"), "9-ano": (9, "9º ano", "br_i8"),
+GR = {"1-ano": (1, "1º ano", "br_i1"), "2-ano": (2, "2º ano", "br_i1"), "3-ano": (3, "3º ano", "br_i1"), "4-ano": (4, "4º ano", "br_i1"), "5-ano": (5, "5º ano", "br_i1"),
+      "6-ano": (6, "6º ano", "br_i6"), "7-ano": (7, "7º ano", "br_i6"), "8-ano": (8, "8º ano", "br_i8"), "9-ano": (9, "9º ano", "br_i8"),
       "1-serie": (10, "1ª série", "br_iem"), "2-serie": (11, "2ª série", "br_iem"), "3-serie": (12, "3ª série", "br_iem")}
 DOM = {"PC": "Pensamento computacional", "MD": "Mundo digital", "CD": "Cultura digital"}
 STD_URL = "https://www.gov.br/mec/pt-br/escolas-conectadas/AnexoaoParecerCNECEBn22022BNCCComputao.pdf"
@@ -30,7 +31,7 @@ CODE_RE = re.compile(r"(<span class='code'>.*?</span>)", re.S)
 
 def I(dom, slug, codes, title, short, std, what, kb, ks, think, ex, mist, faq, sets):
     assert dom in DOM, slug
-    assert codes and all(re.match(r"^(EF0[6-9]CO(0[1-9]|1[01])|EM13CO([01]\d|2[0-6]))$", c) for c in codes), (slug, codes)
+    assert codes and all(re.match(r"^(EF0[1-9]CO(0[1-9]|1[01])|EM13CO([01]\d|2[0-6]))$", c) for c in codes), (slug, codes)
     return dict(dom=dom, slug=slug, codes=codes, title=title, short=short, std=std, what=what, kb=kb, ks=ks, think=think, ex=ex, mist=mist, faq=faq, sets=sets)
 
 

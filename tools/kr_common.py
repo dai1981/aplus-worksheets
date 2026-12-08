@@ -21,7 +21,7 @@ DOMAIN = {"01": "수와 연산", "02": "변화와 관계", "03": "도형과 측�
 GRADE_NAME = {"grade-1": "초등 1학년", "grade-2": "초등 2학년", "grade-3": "초등 3학년", "grade-4": "초등 4학년",
               "grade-5": "초등 5학년", "grade-6": "초등 6학년", "grade-7": "중학교 1학년", "grade-8": "중학교 2학년",
               "grade-9": "중학교 3학년", "common-math-1": "공통수학1", "common-math-2": "공통수학2", "algebra": "대수",
-              "calculus-1": "미적분Ⅰ", "probability-and-statistics": "확률과 통계", "kindergarten": "유치원"}
+              "calculus-1": "미적분Ⅰ", "probability-and-statistics": "확률과 통계", "calculus-2": "미적분Ⅱ", "geometry": "기하", "kindergarten": "유치원"}
 # 유치원（2019 개정 누리과정、만 5세）：성취기준 코드がないので「자연탐구」の内容を standard_code に、domain は引数で渡す
 STD_URL_NURI = "https://www.goe.go.kr/resource/old/BBSMSTR_000000030067/BBS_202302201143570171.pdf"
 # 고등학교：영역は成就基準コードの頭（[10공수1-02-01] → 10공수1-02）で決める
@@ -29,7 +29,9 @@ DOMAIN_HS = {"10공수1-01": "다항식", "10공수1-02": "방정식과 부등�
              "10공수2-01": "도형의 방정식", "10공수2-02": "집합과 명제", "10공수2-03": "함수와 그래프",
              "12대수01": "지수함수와 로그함수", "12대수02": "삼각함수", "12대수03": "수열",
              "12미적Ⅰ-01": "함수의 극한과 연속", "12미적Ⅰ-02": "미분", "12미적Ⅰ-03": "적분",
-             "12확통01": "경우의 수", "12확통02": "확률", "12확통03": "통계"}
+             "12확통01": "경우의 수", "12확통02": "확률", "12확통03": "통계",
+             "12미적Ⅱ-01": "수열의 극한", "12미적Ⅱ-02": "미분법", "12미적Ⅱ-03": "적분법",
+             "12기하01": "이차곡선", "12기하02": "공간도형과 공간좌표", "12기하03": "벡터"}
 
 
 def num(n):
@@ -227,7 +229,7 @@ def unit(grade, slug, sort, code, std, title, short, meta, key_big, key_sub, thi
     title, short, meta, key_big, key_sub = map(plain_text, (title, short, meta, key_big, key_sub))
     assert len(title) <= 40 and len(key_big) <= 30 and len(key_sub) <= 50, (title, key_big, key_sub)
     gname = GRADE_NAME[grade]
-    hs = re.search(r"\[(10공수[12]-\d\d|12대수\d\d|12미적Ⅰ-\d\d|12확통\d\d)", code)
+    hs = re.search(r"\[(10공수[12]-\d\d|12대수\d\d|12미적[ⅠⅡ]-\d\d|12확통\d\d|12기하\d\d)", code)
     if grade == "kindergarten":
         dom = domain
         seo = "%s | 유치원(만 5세) 수학 학습지 (정답 포함)" % title

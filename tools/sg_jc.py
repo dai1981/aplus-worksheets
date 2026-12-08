@@ -39,6 +39,9 @@ UNITS = [
     (2, 6, "normal-distribution", 13, "S", "6.3 Normal distribution"),
     (2, 7, "statistical-sampling-and-data", 12, "S", "6.4 Sampling"),
     (2, 8, "hypothesis-testing-normal-and-correlation", 13, "S", "6.5 Hypothesis testing"),
+    (1, 12, "maclaurin-series", None, "P", "5.2 Maclaurin series"),
+    (2, 9, "complex-numbers", None, "P", "4.1 Complex numbers expressed in cartesian form"),
+    (2, 10, "complex-numbers-in-polar-form", None, "P", "4.2 Complex numbers expressed in polar form"),
 ]
 CFG = xport.Country("sg", sg_sec.GIRLS, sg_sec.BOYS, sg_sec.PLACES, sg_sec.sgd, sg_sec.comma,
                     [("pupils", "students"), ("Pupils", "Students"), ("suvat equations", "kinematics formulae"), ("suvat", "kinematics")],
@@ -57,10 +60,18 @@ def build(slug, off=0):
     for (jc, sort, s, uky, sec, topic) in UNITS:
         if s != slug:
             continue
-        u = find(uky, s)
         got = {}
         uk_alevel.write_unit = lambda c, sub, g, d: got.update(d)
-        uk_alevel.unit(uky, s, sort, u["strand"], u["title"], u["short"], u["std"], u["meta"], u["kb"], u["ks"], u["think"], u["ex"], u["mist"],
+        if uky is None:
+            import sg_jc_own
+            o = sg_jc_own.UNITS[s]
+            u = {"std": o["std"]}
+            uk_alevel.unit(13, s, sort, "P", o["title"], o["short"], o["std"], o["meta"].replace("JC %d H2 Maths" % jc, "Year 13 A level maths"), o["kb"], o["ks"],
+                           "".join("<p>%s</p>" % t for t in o["think"]), o["ex"], ["%s %s" % (a, b) for a, b in o["mist"]], o["faq"], o["spec"], 97000 + 100 * jc + sort + off)
+        else:
+            u = find(uky, s)
+        if uky is not None:
+          uk_alevel.unit(uky, s, sort, u["strand"], u["title"], u["short"], u["std"], u["meta"], u["kb"], u["ks"], u["think"], u["ex"], u["mist"],
                        u["faq"], u["spec"], 97000 + 100 * jc + sort + off)
         rep = [("Year 13", "JC %d" % jc), ("Year 12", "JC %d" % jc)]
         A = lambda t: CFG.text(t, rep)

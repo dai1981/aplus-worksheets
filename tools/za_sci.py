@@ -216,7 +216,10 @@ def num(s, fet=False):
 
 
 def label(grade):
-    return "Grade %d" % grade
+    return "Grade R" if grade == 0 else "Grade %d" % grade
+
+
+URL_LIFE = "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFoundation.aspx"
 
 
 def build(mod, grade, slug):
@@ -245,7 +248,9 @@ def build(mod, grade, slug):
     body = num(lesson(u["think"], u["ex"], u["mist"]), fet and subj != "Biology")
     faq = [(num(q), num(a, fet and subj != "Biology")) for q, a in u["faq"]]
     gl = label(grade)
-    if grade <= 6:
+    if grade <= 3:
+        subject, url = "Life Skills", URL_LIFE
+    elif grade <= 6:
         subject, url = "Natural Sciences and Technology", URL_NST
     elif grade <= 9:
         subject, url = "Natural Sciences", URL_NS
@@ -262,6 +267,10 @@ def build(mod, grade, slug):
         u[k] = re.sub(r"<sub>([^<]*)</sub>", r"\1", u[k])
     code = "%s %s: %s" % (gl, subject, u["topic"])
     std = "%s (summary of CAPS %s, %s, %s: %s)" % (u["std"], subject, gl, area.replace("Physical Sciences: ", ""), u["topic"])
+    if grade <= 3:
+        code = "%s Life Skills (Beginning Knowledge): %s" % (gl, u["topic"])
+        std = "%s (summary of CAPS Life Skills, Foundation Phase, %s, Beginning Knowledge: %s)" % (u["std"], gl, u["topic"])
+        seo = "%s Life Skills: %s Worksheets (CAPS)" % (gl, u["title"])
     blob = json.dumps([u["title"], seo, u["short"], u["meta"], u["kb"], u["ks"], body, faq, sets, std], ensure_ascii=False)
     bad = sorted(_bad(blob) - set(u["allow"]) - {"northern seasons"})
     for st in sets:
@@ -276,5 +285,5 @@ def build(mod, grade, slug):
     m = au_sci._NAME_RE.search(txt)
     assert not m, "Foreign name left: %s [%s]" % (m.group(1), txt[max(0, m.start() - 100):m.end() + 40])
     assert "\\" not in blob
-    sci_common.make("grade-%d" % grade, slug, sort, code, std, u["title"], seo, u["short"], u["meta"], u["kb"], u["ks"], body,
+    sci_common.make("grade-r" if grade == 0 else "grade-%d" % grade, slug, sort, code, std, u["title"], seo, u["short"], u["meta"], u["kb"], u["ks"], body,
                     faq, sets, domain=area, country="za", url=url)

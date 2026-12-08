@@ -21,7 +21,7 @@ from kr_sci import K
 UPDATED = "2026-12-07"
 GR = {"grade-5": (5, "초등 5학년", "kr_i5"), "grade-6": (6, "초등 6학년", "kr_i5"),
       "grade-7": (7, "중학교 1학년", "kr_i7"), "grade-8": (8, "중학교 2학년", "kr_i7"), "grade-9": (9, "중학교 3학년", "kr_i7"),
-      "high-school": (10, "고등학교", "kr_ih")}
+      "high-school": (10, "고등학교", "kr_ih"), "ai-basics": (11, "인공지능 기초", "kr_ihx"), "data-science": (12, "데이터 과학", "kr_ihx")}
 DOM = {"CS": "컴퓨팅 시스템", "DA": "데이터", "AL": "알고리즘과 프로그래밍", "AI": "인공지능", "DC": "디지털 문화"}
 STD_URL = "https://www.ncic.re.kr/"
 CODE_RE = re.compile(r"(<span class='code'>.*?</span>|<table.*?</table>)", re.S)
@@ -68,12 +68,14 @@ def build(grade, u, sort):
         code, band, subj = "초등학교 실과 · 디지털 사회와 인공지능 · %s" % dom, "초등학교 5~6학년군 실과", "실과(정보)"
     elif n <= 9:
         code, band, subj = "중학교 정보 · %s" % dom, "중학교 정보", "정보"
-    else:
+    elif n == 10:
         code, band, subj = "고등학교 정보 · %s" % dom, "고등학교 정보", "정보"
-    seo = "%s | %s %s 학습지 (정답 포함)" % (u["title"], gname, "정보" if n <= 9 else "정보")
+    else:
+        code, band, subj = "고등학교 %s · %s" % (gname, dom), "고등학교 %s" % gname, gname
+    seo = ("%s | %s 정보 학습지 (정답 포함)" % (u["title"], gname)) if n <= 10 else ("%s | 고등학교 %s 학습지 (정답 포함)" % (u["title"], gname))
     write_unit("kr", "informatics", grade, {
         "slug": u["slug"], "title": u["title"], "seo_title": seo, "short_title": u["short"], "domain": dom, "standard_code": code,
-        "standard_url": STD_URL, "standard_text": u["std"] + " (2022 개정 %s 교육과정 성취기준 요약, %s 영역)" % ("실과" if n <= 6 else "정보과", dom),
+        "standard_url": STD_URL, "standard_text": u["std"] + (" (2022 개정 %s 교육과정 성취기준 요약, %s 영역)" % ("실과" if n <= 6 else "정보과", dom) if n <= 10 else " (2022 개정 정보과 교육과정 ‘%s’ 성취기준 요약, %s 영역)" % (gname, dom)),
         "meta_desc": "%s %s ‘%s’ 학습지: %s. 100문제 온라인 연습과 정답·해설이 있는 인쇄용 학습지." % (gname, subj, u["title"], u["what"]),
         "key_big": u["kb"], "key_sub": u["ks"], "body_html": body, "faq": [{"q": q, "a": a} for q, a in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,
     })

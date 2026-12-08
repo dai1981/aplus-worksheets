@@ -15,7 +15,7 @@ import tw_inf
 from sci_common import Unit
 from ws_common import write_unit
 
-GNAME = {"grade-7": "七年级", "grade-8": "八年级", "grade-9": "九年级", "grade-10": "高中"}
+GNAME = {"grade-3": "三年级", "grade-4": "四年级", "grade-5": "五年级", "grade-6": "六年级", "grade-7": "七年级", "grade-8": "八年级", "grade-9": "九年级", "grade-10": "高中"}
 STD_URL = "http://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html"
 STD_URL_HS = "http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"
 _T2S = opencc.OpenCC("tw2sp")
@@ -23,6 +23,11 @@ _S2T = opencc.OpenCC("t2s")
 
 # slug → 逻辑主线（义务教育）／必修模块（高中）
 LINE = {
+    "online-learning-and-life": "网络", "searching-for-information-online": "网络", "online-communication-and-sharing": "网络", "online-safety-and-privacy": "信息安全",
+    "digital-devices-and-files": "信息处理", "data-around-us": "数据", "organizing-data-in-tables": "数据", "coding-information": "数据", "binary-numbers": "数据",
+    "images-and-pixels": "数据", "what-is-an-algorithm": "算法", "sequence-branch-and-loop": "算法", "describing-algorithms-with-flowcharts": "算法",
+    "solving-problems-with-algorithms": "算法", "comparing-algorithms": "算法", "systems-and-processes": "信息处理", "sensors-and-actuators": "信息处理",
+    "feedback-and-control": "信息处理", "loops-and-conditions-in-control": "信息处理", "small-system-simulation": "信息处理",
     "computational-thinking": "算法", "files-and-applications": "信息处理", "hardware-and-software": "信息处理", "networks-and-the-internet": "网络",
     "data-representation": "数据", "digital-media-and-compression": "数据", "spreadsheets": "数据", "algorithms-and-flowcharts": "算法", "digital-citizenship": "信息安全",
     "python-variables-and-data-types": "算法", "conditions-and-loops": "算法", "lists-and-dictionaries": "算法", "functions-and-modules": "算法", "debugging": "算法",
@@ -125,9 +130,13 @@ def conv(s):
     return s
 
 
+LOW = {"grade-3": 3, "grade-4": 4, "grade-5": 5, "grade-6": 6}
+STAGE = {3: "第二学段（3～4年级）", 4: "第二学段（3～4年级）", 5: "第三学段（5～6年级）", 6: "第三学段（5～6年级）"}
+
+
 def deep(x):
     if isinstance(x, str):
-        return conv(x)
+        return _S2T.convert(x) if CUR.get("grade") in LOW else conv(x)
     if isinstance(x, list):
         return [deep(i) for i in x]
     if isinstance(x, tuple):
@@ -177,6 +186,13 @@ def cn_write(country, subject, grade, d):
         d["standard_text"] = std + "（普通高中信息技术课程标准（2017年版2020年修订）%s 内容要求摘要）" % mod
         d["domain"] = line
         sub = "信息技术"
+    elif g in LOW:
+        st = STAGE[LOW[g]]
+        d["standard_code"] = "义务教育信息科技课程标准 · %s · %s" % (st, line)
+        d["standard_url"] = STD_URL
+        d["standard_text"] = std + "（义务教育信息科技课程标准（2022年版）%s，逻辑主线「%s」摘要）" % (st, line)
+        d["domain"] = line
+        sub = "信息科技"
     else:
         d["standard_code"] = "义务教育信息科技课程标准 · 第四学段（7～9年级） · %s" % line
         d["standard_url"] = STD_URL
@@ -198,6 +214,9 @@ def main():
     tw_inf.write_unit = cn_write
     tw_inf.Unit = lambda seed: Unit(seed + 80000)
     tw_inf.ok_text = lambda s, where: s
+    if grade in LOW:
+        tw_inf.GR[grade] = (LOW[grade], "cn_i3")
+        tw_inf.GNAME[LOW[grade]] = GNAME[grade]
     for i, u in enumerate(importlib.import_module(tw_inf.GR[grade][1]).UNITS(grade)):
         if only and u["slug"] not in only and str(i + 1) not in only:
             continue

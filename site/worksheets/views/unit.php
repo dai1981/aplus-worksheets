@@ -242,8 +242,8 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $ages = array('integrated-science-1' => '15-16', 'integrated-science-2' => '15-16', 'physics' => '16-17', 'chemistry' => '16-17', 'life-science' => '16-17', 'earth-science' => '16-17');
     $lr['typicalAgeRange'] = $ages[$grade['slug']];   // Korea, 고등학교: 통합과학1·2 = 1학년, 물리학·화학·생명과학·지구과학 = 2학년
     $lr['educationalLevel'] = array($grade['name'], '고등학교');
-} elseif ($country['code'] === 'kr' && isset(array('common-math-1' => 1, 'common-math-2' => 1, 'algebra' => 1, 'calculus-1' => 1, 'probability-and-statistics' => 1)[$grade['slug']])) {
-    $ages = array('common-math-1' => '15-16', 'common-math-2' => '15-16', 'algebra' => '16-17', 'calculus-1' => '16-17', 'probability-and-statistics' => '17-18');
+} elseif ($country['code'] === 'kr' && isset(array('common-math-1' => 1, 'common-math-2' => 1, 'algebra' => 1, 'calculus-1' => 1, 'probability-and-statistics' => 1, 'calculus-2' => 1, 'geometry' => 1, 'ai-basics' => 1, 'data-science' => 1)[$grade['slug']])) {
+    $ages = array('common-math-1' => '15-16', 'common-math-2' => '15-16', 'algebra' => '16-17', 'calculus-1' => '16-17', 'probability-and-statistics' => '17-18', 'calculus-2' => '17-18', 'geometry' => '17-18', 'ai-basics' => '16-18', 'data-science' => '16-18');
     $lr['typicalAgeRange'] = $ages[$grade['slug']];   // Korea, 고등학교: 공통수학1·2 = 1학년, 대수·미적분Ⅰ = 2학년, 확률과 통계 = 2~3학년
     $lr['educationalLevel'] = array($grade['name'], '고등학교');
 } elseif (preg_match('/^class-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'in') {
