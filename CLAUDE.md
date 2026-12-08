@@ -3451,4 +3451,6 @@ CA-BC / English Language Arts / Grade 10–12（BC の ELA 10–12 courses と E
 CA-BC / English Language Arts は Kindergarten〜Grade 12（136 単元）まで完了
 PH / English / Grade 11（DepEd Strengthened Senior High School Curriculum の Grade 11 core subject Effective Communication。Grade 12 には core subject がない）— `python3 tools/ph_ela.py grade-11`（GRADES に US ELA Grades 11–12 の全部、seed は 690000 + 1000 × 11 + sort）。standard_code は「Grade 11: Effective Communication (Writing and Argument)」、standard_url は DepEd の EFFECTIVE-COMMUNICATION.pdf。ph() は -dollar → -peso、-mile → -kilometer、Yukon glaciers → Philippine coral reefs も直す
 ela_g11a.py の hyphenation で「a ten ten-dollar bill」「a eight-year-old」になっていた不具合を直し、これを使う 8 つの hyphenation 単元（us・ca-on・ca-bc・za・ng・us-tx・au・ph）を作り直した
+SG / English / JC 1–2（Singapore-Cambridge GCE A-Level H1 General Paper 8881）— `python3 tools/sg_gp.py [jc-1|jc-2 [slug|番号 …]]`（`--dry`、seed は 760000 + 1000 × JC + sort）。US ELA Grades 11–12 の前半・後半を ca_ela.ca → SG3（Department of Statistics Singapore・Ministry of Health・National Archives of Singapore・Parliament・minister・地名）→ -ise。standard_code は「H1 General Paper (8881): Paper 1: Essay／Paper 2: Comprehension／Use of English」、seo「JC 1 General Paper: … Worksheets (H1 GP 8881)」、core.php の grade_standard() に sg english jc-
+SG / English は Primary 1〜JC 2（108 単元）まで完了
 次: NZ などほかの英語圏の English
