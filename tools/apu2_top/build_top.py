@@ -110,9 +110,30 @@ def choice(href, b, s, lang=None, c=None, r=None):
 
 
 def math_href(L, c):
-    if L == "en" and c in ("us", "uk", "au"):
+    """国ページ（その国の全教科）へ。英語圏は /us/ などのまとめページ"""
+    if L == "en" and c in ("us", "uk", "au", "sg"):
         return "/%s/" % c
-    return MATH_D[c][1]
+    if L == "en" and c in ("ca-on", "ca-bc"):
+        return "/ca/"
+    return "/worksheets/%s/" % c
+
+
+def _subj_desc(c):
+    """カードの小さな文：算数の学年の範囲 · その国の教科（catalog から自動）"""
+    m = MATH_D[c]
+    mslug = m[1].rstrip("/").split("/")[-1]
+    names = [s["name"] for s in cards.subjects(c) if cards.grades(c, s["slug"])]
+    sep = "、" if m[2] in ("zh-Hans", "zh-Hant", "ja") else ", "
+    return "%s · %s" % (cards.span(c, mslug), sep.join(names))
+
+
+SPAN_FIX = {"ca-bc": "Kindergarten – Grade 12", "es": "1.º de Primaria – 2.º de Bachillerato", "mx": "Preescolar – Bachillerato",
+            "kr": "유치원 – 고등학교", "cn": "幼儿园大班 – 高三", "se": "Förskoleklass – gymnasiet", "ph": "Grade 1 – Grade 12",
+            "nl": "Groep 1–2 – klas 6"}
+MATH_DESC = {c: _subj_desc(c) for c in MATH_D}
+for _c, _v in SPAN_FIX.items():
+    MATH_DESC[_c] = _v + " · " + MATH_DESC[_c].split(" · ", 1)[1]
+SHORT = {c: MATH_DESC[c].split(" · ")[0] for c in OWN["en"]}
 
 
 def math_cards(L, codes):
@@ -121,7 +142,7 @@ def math_cards(L, codes):
         m = MATH_D[c]
         la = "" if m[2] == L or (L == "en" and m[2] == "en") else ' lang="%s"' % m[2]
         r += '<a class="choice" href="%s" data-c="%s"%s><div><b>%s</b><span%s>%s</span></div>%s</a>' % (
-            math_href(L, c), c, ' data-r="%s"' % SHORT[c] if L == "en" and c in SHORT else "", CC[L][c], la, m[3], ARR)
+            math_href(L, c), c, ' data-r="%s"' % SHORT[c] if L == "en" and c in SHORT else "", CC[L][c], la, html.escape(MATH_DESC[c]), ARR)
     return r
 
 
@@ -221,7 +242,7 @@ def build_index(L):
     t = tx(L, T[L])
     # ---- ld+json
     items = [(t["ld_j"], SITE + ("/japanese/" if L == "en" else jdict(L))), (t["ld_e"], SITE + ("/english/" if L == "en" else edict(L)))]
-    mitems = [("%s · %s" % (t["ld_m"], CC[L][c]), SITE + MATH_D[c][1]) for c in OWN[L]]
+    mitems = [("%s · %s" % (t["ld_m"], CC[L][c]), SITE + math_href(L, c)) for c in OWN[L]]
     items = (mitems + items) if L != "en" else (items + mitems)
     if L == "ja":
         items = [(b, u) for b, sub, u in JA_SUBJ]
@@ -356,7 +377,7 @@ def build_about(L):
     h = head(L, a["title"], a["desc"], "about.html", ld, CSS_A)
     h += header(L, "about.html", t)
     jd, ed, co, mw, gm = a["jd"], a["ed"], a["co"], a["mw"], a["gm"]
-    links = ("、" if cjk else ", ").join('<a href="%s">%s</a>' % (MATH_D[c][1], CC[L][c]) for c in (OWN.get(L) if L != "en" else OWN[L] + others(L)))
+    links = ("、" if cjk else ", ").join('<a href="%s">%s</a>' % (math_href(L, c), CC[L][c]) for c in (OWN.get(L) if L != "en" else OWN[L] + others(L)))
     if not links:  # その言語の国がないときは 国の一覧を出さない
         mw = (mw[0], mw[1].rstrip(":： "), mw[2])
     li = ['<li><b><a href="%s">%s</a></b>%s%s</li>' % (jdict(L) if L not in ("en", "ja") else "/japanese/", jd[0], sep, jd[1]),

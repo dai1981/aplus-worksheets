@@ -3337,6 +3337,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 新しい国の算数を足したら MATH（並びの位置に insert）・CC（全言語の国名）・OWN・SHORT に足して作り直す。「{nk} の教育課程・{nc} の国と地域」は MATH から自動で数える（{nk1}・{nk2} は「ほか N」）
 - 各言語フォルダ（/de/ /vi/ など）のトップ・About は、その言語の内容だけ（ほかの国の算数・「13言語すべて」のリンクは出さない）。算数はその国の学年の一覧（cards.py が content/ から学年と単元数を数える）。ja は 英語漬け.com の教科の一覧（top_data.JA_SUBJ）
 - 英語圏の国別トップ・About（/us/ /uk/ /au/ /ca/ /sg/）は `build_cc.py`（もとのページ cc_src/ の head・header・footer を使い、その国の算数・理科の全学年を一覧にする。ほかの国へのリンクは出さない）。学年・単元を足したら build_top.py と build_cc.py を実行して out/ から site/top/ へ写す
+- トップの国カードの小さな文（学年の範囲 · 教科）とリンク先（/worksheets/{国}/、英語圏は /us/ /uk/ /au/ /sg/ /ca/）は build_top.py が catalog から自動で作る（MATH_DESC。範囲が変なときは SPAN_FIX）。教科の文言（title・desc・FAQ・学習帳の名前）は top_data.py の末尾の SCHOOL。新しい教科の slug は cards.kind と home_text.php の subject_kind に足す（国語は本のアイコン）
+- 英語圏の国別ページ（build_cc.py）と About は catalog の全教科を並べる。新しい教科を足したら build_top.py・build_cc.py を実行して out/ を site/top/ へ写す
 - 新しい言語は LANGS・NEW・HREFLANG・SEL・LOCALE・CC・T・A と build_pp.py の P・ORDER に足す（top_data.py の末尾の sv を参照）
 - 2026-11-30 に nl・pl・th（トップ・About・プライバシーポリシー）と、算数の vn・nl・be-vl・be-fr・pl・ar・th を足した（top_data.py の末尾。31 の教育課程・28 の国）。vi・fr・es のページにもその国（vn、be-fr、ar）が出る。th は日本語辞書の検索あり（DICT_J）。ポーランド語の単元数は cards.tl で 1 temat・2–4 tematy・5+ tematów。us・uk・au・ca・sg は patch_en.py で言語メニューだけ更新
 

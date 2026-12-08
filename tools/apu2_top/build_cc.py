@@ -14,8 +14,8 @@ FREE = ("A short lesson with worked examples and common mistakes, 100 practice q
 # 国ごと：教科（id, 見出し, 説明, [(サブ見出し, 国コード, 教科, 基準)]）
 C = {
  "us": dict(
-  title="Free Math and Science Worksheets, Kindergarten to High School (Common Core, NGSS) | aplus",
-  desc="Free math and science worksheets from Kindergarten to high school, matched to Common Core, TEKS and NGSS: Algebra 1, Geometry, Algebra 2, Precalculus, Biology, Chemistry and Physics. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
+  title="Free Math, ELA, Science and Computer Science Worksheets, Kindergarten to High School | aplus",
+  desc="Free math, English language arts, science and computer science worksheets from Kindergarten to high school, matched to Common Core, TEKS, NGSS and the CSTA standards: Algebra 1 to Precalculus, Biology, Chemistry, Physics and AP Computer Science. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for every grade.</em>",
   hp="Matched to Common Core, TEKS and NGSS. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-US", subj=[
@@ -24,14 +24,14 @@ C = {
    ("science", "Science worksheets by grade", "Short lessons with diagrams, 100 practice questions and a printable worksheet for every topic.",
     [("NGSS", "us", "science", "Next Generation Science Standards")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
-       ("Which standards do they follow?", "Math follows the Common Core State Standards, with a separate set for Texas (TEKS). Science follows the Next Generation Science Standards (NGSS). The standard is shown on every topic page."),
-       ("Do you have high school courses?", "Yes. Math has Algebra 1, Geometry, Algebra 2 and Precalculus. Science has Biology, Chemistry, Physics and Earth and Space Science."),
+       ("Which standards do they follow?", "Math and English language arts follow the Common Core State Standards, with a separate set for Texas (TEKS). Science follows the Next Generation Science Standards (NGSS), and computer science follows the CSTA K–12 standards and the AP course descriptions. The standard is shown on every topic page."),
+       ("Do you have high school courses?", "Yes. Math has Algebra 1, Geometry, Algebra 2 and Precalculus. Science has Biology, Chemistry, Physics and Earth and Space Science. ELA goes up to Grades 11–12, and computer science has AP Computer Science Principles and AP Computer Science A."),
        ("What does each topic include?", FREE),
        ("Which grade should my child start with?", "Start with your child's current grade. If it feels hard, go back one grade for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "uk": dict(
-  title="Free Maths and Science Worksheets, Year 1 to Year 13 (National Curriculum, GCSE, A Level) | aplus",
-  desc="Free maths and science worksheets for Year 1 to Year 13, matched to the National Curriculum in England, with KS2 SATs, GCSE and A level practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
+  title="Free Maths, English, Science and Computing Worksheets, Year 1 to Year 13 (GCSE, A Level) | aplus",
+  desc="Free maths, English, science and computing worksheets for Year 1 to Year 13, matched to the National Curriculum in England, with KS2 SATs (SPaG), GCSE and A level practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
   h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the National Curriculum, GCSE and A level. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
   locale="en-GB", subj=[
@@ -41,13 +41,13 @@ C = {
     [("", "uk", "science", "National Curriculum, GCSE and A level")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
        ("Do they match the National Curriculum in England?", "Yes. Years 1–9 follow the National Curriculum, Years 10–11 the GCSE subject content and Years 12–13 the A level subject content."),
-       ("Do they help with SATs, GCSE and A level?", "Yes. Year 6 covers the KS2 SATs skills, Years 10–11 cover GCSE Maths and Combined Science, and Years 12–13 cover A level Maths, Biology, Chemistry and Physics."),
+       ("Do they help with SATs, GCSE and A level?", "Yes. Year 6 covers the KS2 SATs skills, including grammar, punctuation and spelling. Years 10–11 cover GCSE Maths, English Language, Combined Science and Computer Science, and Years 12–13 cover A level Maths, Biology, Chemistry, Physics and Computer Science."),
        ("What does each topic include?", FREE),
        ("Which year should my child start with?", "Start with your child's current year. If it feels hard, go back one year for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "au": dict(
-  title="Free Maths and Science Worksheets, Foundation to Year 12 (Australian Curriculum) | aplus",
-  desc="Free maths and science worksheets matched to the Australian Curriculum v9.0: maths from Foundation to Year 8 and science from Foundation to Year 12, with NAPLAN practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
+  title="Free Maths, English, Science and Digital Technologies Worksheets, Foundation to Year 12 | aplus",
+  desc="Free maths, English, science and Digital Technologies worksheets matched to the Australian Curriculum v9.0, from Foundation to Year 12, with NAPLAN practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
   h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the Australian Curriculum v9.0. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
   locale="en-AU", subj=[
@@ -56,14 +56,14 @@ C = {
    ("science", "Science worksheets by year", "Short lessons with diagrams, 100 practice questions and a printable worksheet for every topic.",
     [("", "au", "science", "Australian Curriculum v9.0")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
-       ("Do they match the Australian Curriculum?", "Yes. Each topic follows one part of the Australian Curriculum v9.0, and the content description code is shown on the page. Years 11–12 science follows the senior secondary Biology, Chemistry, Physics and Earth and Environmental Science."),
+       ("Do they match the Australian Curriculum?", "Yes. Each topic follows one part of the Australian Curriculum v9.0, and the content description code is shown on the page. Years 11–12 follow the senior secondary courses: Mathematical Methods, Specialist Mathematics, English, Biology, Chemistry, Physics and Earth and Environmental Science."),
        ("Do they help with NAPLAN?", "Yes. Year 3 and Year 5 are NAPLAN years, and every maths topic ends with word problems like the ones in the numeracy test."),
        ("What does each topic include?", FREE),
        ("Which year should my child start with?", "Start with your child's current year. If it feels hard, go back one year for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "ca": dict(
-  title="Free Math and Science Worksheets for Canada: Ontario and BC, Kindergarten to Grade 12 | aplus",
-  desc="Free math and science worksheets matched to the Ontario and British Columbia curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
+  title="Free Math, Language, Science and Computer Science Worksheets for Canada: Ontario and BC | aplus",
+  desc="Free math, language and English, science and computer science worksheets matched to the Ontario and British Columbia curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for your province and grade.</em>",
   hp="Matched to the Ontario and BC curricula. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-CA", subj=[
@@ -78,8 +78,8 @@ C = {
        ("Which grade should my child start with?", "Start with your child's current grade. If it feels hard, go back one grade for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "sg": dict(
-  title="Free Maths and Science Worksheets, Primary 1 to Secondary 4 (MOE Syllabus, PSLE, O-Level) | aplus",
-  desc="Free maths and science worksheets for Primary 1 to Secondary 4, matched to the Singapore MOE syllabus, with PSLE and O-Level practice. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
+  title="Free Maths, English, Science and Computing Worksheets, Primary 1 to JC 2 (PSLE, O-Level) | aplus",
+  desc="Free maths, English, science and computing worksheets for Primary 1 to JC 2, matched to the Singapore MOE syllabus, with PSLE, O-Level and A-Level practice. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for your level.</em>",
   hp="Matched to the MOE syllabus. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-SG", subj=[
@@ -88,13 +88,13 @@ C = {
    ("science", "Science worksheets by level", "Short lessons with diagrams, 100 practice questions and a printable worksheet for every topic.",
     [("", "sg", "science", "MOE syllabus")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
-       ("Do they match the MOE syllabus?", "Yes. Maths follows the MOE primary and O-Level mathematics syllabuses, and science follows the primary science, lower secondary science and O-Level Physics, Chemistry and Biology syllabuses."),
+       ("Do they match the MOE syllabus?", "Yes. Maths follows the MOE primary, O-Level and H2 Mathematics syllabuses, English follows the English Language Syllabus 2020 and the H1 General Paper, science follows the primary science, lower secondary science and O-Level Physics, Chemistry and Biology syllabuses, and computing follows O-Level Computing (7155)."),
        ("Do they help with PSLE and O-Level?", "Yes. Primary 5 and 6 cover the skills tested in the PSLE, and Secondary 3 and 4 cover the O-Level syllabuses. Every topic ends with word problems."),
        ("What does each topic include?", FREE),
        ("Which level should my child start with?", "Start with your child's current level. If it feels hard, go back one level for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
 }
-NAME = {"math": "Math", "maths": "Maths", "science": "Science"}
+
 
 
 def build(c):
@@ -116,7 +116,7 @@ def build(c):
     for cc in ccs:
         crow = [x for x in cards.CAT["countries"] if x["code"] == cc][0]
         if len(ccs) > 1:
-            body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc != "us" else "")
+            body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc not in ("us", "us-tx") else "")
         body += cards.tiles(cc, "en")
         for sb in cards.subjects(cc):
             for slug, name, us in cards.grades(cc, sb["slug"]):
@@ -125,8 +125,8 @@ def build(c):
                               "%s/worksheets/%s/%s/%s/" % (SITE, cc, sb["slug"], slug)))
     h2w = "Worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
-    secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%d topics</small></h2></div>\n'
-            '%s\n</div></section>\n' % (ICO_M, h2w, tot, body))
+    secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s topics</small></h2></div>\n'
+            '%s\n</div></section>\n' % (ICO_M, h2w, "{:,}".format(tot), body))
     picks = ""
     for sb in cards.subjects(ccs[0]):
         gs = cards.grades(ccs[0], sb["slug"])
@@ -174,8 +174,10 @@ if __name__ == "__main__":
 
 
 # ------------------------------------------------------------------ About（国別）
+SUBJ_EN = {"us": "English language arts, science and computer science", "uk": "English, science and computing",
+           "au": "English, science and Digital Technologies", "ca": "language, science and computer science", "sg": "English, science and computing"}
 AB = {  # (もとの基準の言い方, 新しい言い方)
- "us": [("the Common Core State Standards", "Common Core, TEKS (Texas) and the NGSS")],
+ "us": [("the Common Core State Standards", "Common Core, TEKS (Texas), the NGSS and the CSTA standards")],
  "uk": [("the National Curriculum in England", "the National Curriculum in England, GCSE and A level")],
  "au": [],
  "ca": [],
@@ -189,7 +191,7 @@ def build_about(c):
     i, j = s.index("<main"), s.index("</main>")
     head, body, tail = s[:i], s[i:j], s[j:]
     def fix(t):
-        t = re.sub(r"\b(Free |free )(maths?) (worksheets|practice)", lambda m: "%s%s and science %s" % m.groups(), t)
+        t = re.sub(r"\b(Free |free )(maths?) (worksheets|practice)", lambda m: "%s%s, %s %s" % (m.group(1), m.group(2), SUBJ_EN[c], m.group(3)), t)
         for a, b in AB[c]:
             t = t.replace(a, b)
         return t
@@ -197,12 +199,21 @@ def build_about(c):
     head = re.sub(r'content="[^"]*"', lambda m: fix(m.group(0)), head)
     head = re.sub(r'"(name|description)": "[^"]*"', lambda m: fix(m.group(0)), head)
     body = re.sub(r"<h1>.*?</p>", lambda m: fix(m.group(0)), body, count=1, flags=re.S)
-    tot = sum(cards.count(cc, subj) for _, _, _, parts in d["subj"] for _, cc, subj, _ in parts)
-    body = re.sub(r'<div class="s3"><b>[^<]*</b><span>(Maths?) topics', lambda m: '<div class="s3"><b>%s</b><span>%s and science topics' % ("{:,}".format(tot), m.group(1)), body, count=1)
+    ccs = []
+    for _, _, _, parts in d["subj"]:
+        for _, cc, _, _ in parts:
+            if cc not in ccs:
+                ccs.append(cc)
+    PROV = {"us": "", "us-tx": "Texas", "ca-on": "Ontario", "ca-bc": "British Columbia"}
+    tot = sum(cards.count(cc, sb["slug"]) for cc in ccs for sb in cards.subjects(cc))
+    body = re.sub(r'<div class="s3"><b>[^<]*</b><span>(Maths?) topics', lambda m: '<div class="s3"><b>%s</b><span>Topics in %s, %s' % ("{:,}".format(tot), m.group(1).lower(), SUBJ_EN[c]), body, count=1)
     lists = ""
-    for sid, h2, lead, parts in d["subj"]:
-        for sub, cc, subj, std in parts:
-            lists += "<h3>%s%s</h3><ul>" % (NAME[subj], " · " + sub if sub and len(parts) > 1 else "")
+    for cc in ccs:
+        for sb in cards.subjects(cc):
+            subj = sb["slug"]
+            if not cards.grades(cc, subj):
+                continue
+            lists += "<h3>%s%s</h3><ul>" % (html.escape(sb["name"]), " · " + PROV[cc] if PROV.get(cc) else "")
             for slug, name, us in cards.grades(cc, subj):
                 lists += '<li><a href="/worksheets/%s/%s/%s/">%s</a>: %d topics, including %s.</li>' % (cc, subj, slug, html.escape(name), len(us), html.escape(", ".join(us[:3])))
             lists += "</ul>"

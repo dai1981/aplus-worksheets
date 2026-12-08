@@ -1194,3 +1194,74 @@ A["th"] = dict(
      ("ชุมชน", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">กลุ่ม LINE ภาษาญี่ปุ่น</a>")],
  pp="นโยบายความเป็นส่วนตัว", corp="เว็บไซต์บริษัท",
 )
+
+# ------------------------------------------------------------------ 2026-12-08：算数だけでなく 理科・英語・情報も
+# (title, desc の置き換え (古い, 新しい), 学習帳の名前（m_h・f_m・ld_m・about の見出し）)
+SCHOOL = {
+ "en": ("aplus | Free learning made for you: Japanese, English and school worksheets",
+        ("and maths worksheets for", "and worksheets in maths, science, English and computing for"), "School worksheets"),
+ "vi": ("aplus | Học miễn phí: toán, khoa học, tiếng Anh, tin học và tiếng Nhật",
+        ("Bài tập toán miễn phí", "Bài tập toán, khoa học, tiếng Anh và tin học miễn phí"), "Phiếu bài tập"),
+ "id": ("aplus | Belajar gratis: matematika, IPA, bahasa Inggris, informatika dan bahasa Jepang",
+        ("Latihan soal matematika", "Latihan soal matematika, IPA, bahasa Inggris dan informatika"), "Lembar kerja"),
+ "zh": ("aplus | 免费学习：数学、科学、英语、信息科技和日语",
+        ("免费数学练习", "免费数学、科学、英语和信息科技练习"), "练习题"),
+ "tw": ("aplus | 免費學習：數學、自然科學、英語、資訊科技和日語",
+        ("免費數學練習", "免費數學、自然科學、英語和資訊科技練習"), "學習單"),
+ "ko": ("aplus | 무료로 배우기: 수학, 과학, 영어, 정보, 일본어",
+        ("무료 수학 학습지", "무료 수학·과학·영어·정보 학습지"), "학습지"),
+ "de": ("aplus | Kostenlos lernen: Mathe, Naturwissenschaften, Englisch, Informatik und Japanisch",
+        ("Kostenlose Mathe-Arbeitsblätter", "Kostenlose Arbeitsblätter für Mathe, Naturwissenschaften, Englisch und Informatik"), "Arbeitsblätter"),
+ "fr": ("aplus | Apprendre gratuitement : maths, sciences, anglais, informatique et japonais",
+        ("Fiches de maths gratuites", "Fiches gratuites de maths, sciences, anglais et informatique"), "Fiches d’exercices"),
+ "it": ("aplus | Imparare gratis: matematica, scienze, inglese, informatica e giapponese",
+        ("Schede di matematica gratuite", "Schede gratuite di matematica, scienze, inglese e informatica"), "Schede didattiche"),
+ "es": ("aplus | Aprende gratis: matemáticas, ciencias, inglés, tecnología digital y japonés",
+        ("Fichas de matemáticas gratis", "Fichas gratis de matemáticas, ciencias, inglés y tecnología digital"), "Fichas"),
+ "pt": ("aplus | Aprenda de graça: matemática, ciências, inglês, computação e japonês",
+        ("Atividades de matemática grátis", "Atividades grátis de matemática, ciências, inglês e computação"), "Atividades"),
+ "tr": ("aplus | Ücretsiz öğren: matematik, fen bilimleri, İngilizce, bilişim ve Japonca",
+        ("ücretsiz matematik çalışma kâğıtları", "ücretsiz matematik, fen bilimleri, İngilizce ve bilişim çalışma kâğıtları"), "Çalışma kâğıtları"),
+ "sv": ("aplus | Lär dig gratis: matematik, NO, engelska, programmering och japanska",
+        ("Gratis arbetsblad i matematik", "Gratis arbetsblad i matematik, NO, engelska och programmering"), "Arbetsblad"),
+ "nl": ("aplus | Gratis leren: rekenen-wiskunde, natuur en techniek, Engels, informatica en Japans",
+        ("Gratis werkbladen rekenen en wiskunde", "Gratis werkbladen rekenen en wiskunde, natuur en techniek, Engels en informatica"), "Werkbladen"),
+ "pl": ("aplus | Ucz się za darmo: matematyka, przyroda, angielski, informatyka i japoński",
+        ("Darmowe karty pracy z matematyki", "Darmowe karty pracy z matematyki, przyrody, angielskiego i informatyki"), "Karty pracy"),
+ "th": ("aplus | เรียนฟรี: คณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ วิทยาการคำนวณ และภาษาญี่ปุ่น",
+        ("ใบงานคณิตศาสตร์ฟรี", "ใบงานฟรีวิชาคณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ และวิทยาการคำนวณ"), "ใบงาน"),
+}
+for _L, (_t, (_a, _b), _w) in SCHOOL.items():
+    assert _a in T[_L]["desc"], _L
+    T[_L]["title"], T[_L]["desc"] = _t, T[_L]["desc"].replace(_a, _b)
+    T[_L]["m_h"] = T[_L]["f_m"] = T[_L]["ld_m"] = _w
+    A[_L]["mw"] = (_w,) + tuple(A[_L]["mw"][1:])
+T["en"]["m_lead"] = ("Maths, science, English and computing. Each topic follows your country's curriculum and has a short lesson, "
+                     "100 practice questions and a printable worksheet. Free for home and the classroom.")
+A["en"]["desc"] = A["en"]["desc"].replace("maths worksheets for", "maths, science, English and computing worksheets for")
+A["en"]["mw"] = (A["en"]["mw"][0], A["en"]["mw"][1], "Maths, science, English and computing. " + A["en"]["mw"][2])
+T["en"]["p_m"] = "Worksheets"
+# 「何を学べる？」の答えにも 理科・英語・情報
+for _L, (_a, _b) in {
+ "vi": ("Toán theo", "Toán, khoa học, tiếng Anh và tin học theo"),
+ "id": ("Matematika sesuai", "Matematika, IPA, bahasa Inggris dan informatika sesuai"),
+ "zh": ("符合课程标准的数学", "符合课程标准的数学、科学、英语和信息科技"),
+ "tw": ("符合課綱的數學", "符合課綱的數學、自然科學、英語和資訊科技"),
+ "ko": ("교육과정에 맞춘 수학", "교육과정에 맞춘 수학·과학·영어·정보"),
+ "de": ("Mathe nach dem", "Mathe, Naturwissenschaften, Englisch und Informatik nach dem"),
+ "fr": ("Les maths selon", "Les maths, les sciences, l’anglais et l’informatique selon"),
+ "it": ("La matematica secondo", "Matematica, scienze, inglese e informatica secondo"),
+ "es": ("Matemáticas según", "Matemáticas, ciencias, inglés y tecnología digital según"),
+ "pt": ("Matemática de acordo", "Matemática, ciências, inglês e computação de acordo"),
+ "tr": ("göre matematik,", "göre matematik, fen bilimleri, İngilizce ve bilişim;"),
+ "sv": ("Matematik enligt", "Matematik, NO, engelska och programmering enligt"),
+ "nl": ("Rekenen en wiskunde volgens", "Rekenen en wiskunde, natuur en techniek, Engels en informatica volgens"),
+ "pl": ("Matematyki zgodnej", "Matematyki, przyrody, angielskiego i informatyki zgodnie"),
+ "th": ("คณิตศาสตร์ตามหลักสูตร", "คณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ และวิทยาการคำนวณตามหลักสูตร"),
+}.items():
+    _q, _ans = T[_L]["faq"][1]
+    assert _a in _ans, _L
+    T[_L]["faq"][1] = (_q, _ans.replace(_a, _b, 1))
+_q, _ans = T["en"]["faq"][1]
+assert "We also have maths worksheets for" in _ans
+T["en"]["faq"][1] = (_q, _ans.replace("We also have maths worksheets for", "We also have maths, science, English and computing worksheets for"))

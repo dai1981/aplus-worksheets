@@ -87,6 +87,7 @@ import re as _re
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
+    if slug in ("ela", "language", "english-language-arts"): return "japanese"  # 国語（英語圏の Language Arts）：本のアイコン
     if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc)$", slug): return "computing"
     return "math"
 
@@ -140,7 +141,7 @@ _P["kana"] = '<path d="M4 5h16v14H4z"/><path d="M8.5 8.5h5M11 7v6.5c0 1.5-1 2.5-
 _P["sheet"] = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/>'
 CSS_PK = ("<style>.pk-i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;margin-bottom:8px;color:#fff;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.35)}"
           ".pk-i svg{width:24px;height:24px}.pk-ma{background:#2b6cb0}.pk-ja{background:#b83280}.pk-en{background:#c05621}.pk-sc{background:#38a169}.pk-cs{background:#6b46c1}"
-          ".pk-math{background:#2b6cb0}.pk-science{background:#38a169}.pk-computing{background:#6b46c1}.pk-english{background:#c05621}"
+          ".pk-math{background:#2b6cb0}.pk-science{background:#38a169}.pk-computing{background:#6b46c1}.pk-english{background:#c05621}.pk-japanese{background:#b83280}"
           ".pick a .pk-i+small{display:block}</style>")
 
 
