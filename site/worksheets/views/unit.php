@@ -319,6 +319,9 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($subject['slug'] === 'science' && in_array($grade['slug'], array('biology', 'chemistry', 'physics', 'earth-and-space-science', 'earth-systems-science'), true)) {
     $lr['typicalAgeRange'] = array('biology' => '14-15', 'chemistry' => '15-16', 'physics' => '16-17', 'earth-and-space-science' => '14-18', 'earth-systems-science' => '16-18')[$grade['slug']];   // US high school science courses (NGSS HS; Texas TEKS)
     $lr['educationalLevel'] = array($grade['name'], 'High school');
+} elseif (in_array($grade['slug'], array('english-1', 'english-2', 'english-3', 'english-4'), true)) {
+    $lr['typicalAgeRange'] = array('english-1' => '14-15', 'english-2' => '15-16', 'english-3' => '16-17', 'english-4' => '17-18')[$grade['slug']];   // Texas high school English I–IV
+    $lr['educationalLevel'] = array($grade['name'], 'High school');
 } elseif ($grade['slug'] === 'algebra-1') {
     $lr['typicalAgeRange'] = '14-15';   // usually taken in Grade 9
 } elseif ($grade['slug'] === 'geometry') {
