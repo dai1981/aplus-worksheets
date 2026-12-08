@@ -91,8 +91,8 @@ site_header(array());
   var sel = document.getElementById("hm-lang");
   if (sel) sel.addEventListener("change", function () { try { localStorage.setItem(K, sel.value); } catch (e) {} go(sel.value); });
   // countries of this language: tabs (the visitor's own country opens first, e.g. en-GB -> United Kingdom, es-MX -> México)
-  var R = { us: "us", gb: "uk", uk: "uk", au: "au", ca: "ca-on", "in": "in", sg: "sg", ph: "ph", za: "za", ng: "ng",
-            mx: "mx", ar: "ar", es: "es", ch: "ch", de: "de", at: "de", fr: "fr", be: cur === "nl" ? "be-vl" : "be-fr", nl: "nl" };
+  var R = { us: "us", gb: "uk", uk: "uk", ie: "ie", au: "au", nz: "nz", ca: "ca-on", "in": "in", sg: "sg", ph: "ph", za: "za", ng: "ng",
+            mx: "mx", ar: "ar", es: "es", ch: "ch", de: "de", at: "at", fr: "fr", be: cur === "nl" ? "be-vl" : "be-fr", nl: "nl" };
   var tabs = document.querySelectorAll(".hm-tabs button"), CK = "ws:cc:" + cur;
   function show(cc) {
     var ok = false;
