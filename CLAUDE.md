@@ -3346,3 +3346,14 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）
 - DB は ws_ で始まる4テーブルと jd_word 以外を変更しない（`api/sync.php` は ws_ の4つ、`api/jd_sync.php` は jd_word だけを書く）
 - `/aplus/` の他のフォルダ（sitemap.php は site/top/ で管理する）
+
+## 国語（英語圏の Language Arts）
+
+US / ELA（Common Core State Standards for English Language Arts & Literacy）— country `us`、subject `ela`（name「English Language Arts」、sort 2。science は 3、computer-science は 4 にずらした）、grade `grade-N`、Letter。問題・文・読解文はすべてこのサイトのために書いたもの（既存の本や問題集の文を写さない）。
+生成は `python3 tools/ela_run.py grade-3 [slug|番号…]`（seed は 610000 + 1000 × 学年 + sort）。単元は `tools/ela_g3a.py`（文法 L.3.1）・`ela_g3b.py`（書き方 L.3.2・語彙 L.3.4–5）・`ela_g3c.py`（読解 RI・RL）の UNITS = [(slug, sort, 関数)]、関数は (U, P) を受け取って dict(code, std, title, short, meta, kb, ks, body, faq, sets) を返す。ela_run.FILES に学年のファイルを並べる。
+共通部品は `tools/ela_common.py`（sci_common の Unit・item・lesson、item_cs（大文字小文字だけ違う選択肢を許す：大文字の問題用）、make（seo「Plural nouns Worksheets – Grade 3 ELA (Common Core)」、domain は RL/RI/RF/L/W/SL から、standard_url は thecorestandards.org/ELA-Literacy/L/3/、US_BAD でイギリス式の綴りを止める）、q（例文を斜体）・u（下線））と語の表 `tools/ela_words.py`（複数形と間違いやすい形、不規則動詞、past・ing・third、比較級、ORDERS（実際の大小の順）、接頭辞・接尾辞と意味、IDIOMS と LITERAL、LADDERS）。
+**Unit の重複判定は単元全体（問題文＋答え）**なので、セットの配分は scratchpad の pool.py（`python3 pool.py ela_g3b capitalization`）で各 maker の問題数を数えてから書く。文の組み合わせが不自然にならないよう（毎日 open the presents、the dogs have a red bike など）、主語と動詞・形容詞と名詞は組で持つ。
+トピックは topics.php の `topic_defs_ela()`（grammar・capitalization-and-punctuation・spelling・vocabulary・reading-informational-text・reading-literature）。fields.php の subject_group には入れていない（ランキングの分野はまだなし）。home_text.php の subject_kind で ela は本のアイコン
+Grade 3: 1. parts-of-speech 2. plural-nouns 3. abstract-nouns 4. irregular-verbs 5. verb-tenses 6. subject-verb-agreement 7. comparative-and-superlative 8. conjunctions 9. capitalization 10. commas-and-quotation-marks 11. possessive-nouns 12. spelling-with-suffixes
+13. prefixes-and-suffixes 14. root-words 15. context-clues 16. literal-and-nonliteral-language 17. shades-of-meaning 18. main-idea-and-details 19. character-traits-and-feelings 20. text-features 21. cause-and-effect 22. sequence 23. point-of-view ✓
+次: Grade 2・4・5 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
