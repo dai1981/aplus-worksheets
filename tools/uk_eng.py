@@ -12,13 +12,14 @@ from ws_common import write_unit
 
 UPDATED = "2026-12-08"
 STD_URL = "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study"
-AREA = {"G": "Grammar", "P": "Punctuation", "S": "Spelling", "V": "Vocabulary", "R": "Reading comprehension"}
+AREA = {"G": "Grammar", "P": "Punctuation", "S": "Spelling", "V": "Vocabulary", "R": "Reading comprehension", "W": "Writing"}
+KS3 = {"G": "Grammar and vocabulary", "P": "Grammar and vocabulary", "S": "Grammar and vocabulary", "V": "Grammar and vocabulary", "R": "Reading", "W": "Writing"}
 STAT = {"G": "Vocabulary, grammar and punctuation", "P": "Vocabulary, grammar and punctuation", "S": "Spelling (Appendix 1)",
-        "V": "Vocabulary, grammar and punctuation", "R": "Reading – comprehension"}
+        "V": "Vocabulary, grammar and punctuation", "R": "Reading – comprehension", "W": "Writing"}
 UK_BAD = re.compile(r"\b(color|colors|colored|favorite|behavior|neighbor|neighbors|center|centered|liter|organize|organized|realize|realized|recognize|"
                     r"gray|mom|moms|math|theater|traveled|traveling|jewelry|apologize|vacation|cookie|cookies|candy|sidewalk|mailman|soccer|"
                     r"period at the end|quotation marks|semicolon|semicolons|fall term|eraser|flashlight|diaper|grade \d)\b", re.I)
-FILES = {"year-1": ["uk_eng_y1"], "year-2": ["uk_eng_y2"], "year-3": ["uk_eng_y3a", "uk_eng_y3b"], "year-4": ["uk_eng_y4a", "uk_eng_y4b"], "year-5": ["uk_eng_y5a", "uk_eng_y5b"], "year-6": ["uk_eng_y6a", "uk_eng_y6b"]}
+FILES = {"year-7": ["uk_eng_y7"], "year-8": ["uk_eng_y8"], "year-9": ["uk_eng_y9"], "year-1": ["uk_eng_y1"], "year-2": ["uk_eng_y2"], "year-3": ["uk_eng_y3a", "uk_eng_y3b"], "year-4": ["uk_eng_y4a", "uk_eng_y4b"], "year-5": ["uk_eng_y5a", "uk_eng_y5b"], "year-6": ["uk_eng_y6a", "uk_eng_y6b"]}
 YN = {"year-%d" % i: i for i in range(1, 14)}
 
 
@@ -36,7 +37,7 @@ def clean(t):
 
 def make(year, slug, sort, area, std_text, title, short, meta, key_big, key_sub, body, faq, sets):
     n = YN[year]
-    seo = "Year %d English: %s Worksheets (%s)" % (n, short, "SPaG" if area in "GPSV" else "Reading")
+    seo = "Year %d English: %s Worksheets (%s)" % (n, short, "KS3" if 7 <= n <= 9 else ("SPaG" if area in "GPSV" else "Reading"))
     for k in (title, seo, short, meta, key_big, key_sub):
         assert "<" not in k, k
     assert len(seo) <= 95, seo
@@ -51,7 +52,7 @@ def make(year, slug, sort, area, std_text, title, short, meta, key_big, key_sub,
         assert not m, (slug, m.group(0), t[:120])
         assert "\\" not in t, t[:80]
     unit = {"slug": slug, "title": title, "seo_title": seo, "short_title": short, "domain": AREA[area],
-            "standard_code": "Year %d: %s" % (n, STAT[area]), "standard_url": STD_URL, "standard_text": std_text,
+            "standard_code": ("KS3: %s" % KS3[area]) if 7 <= n <= 9 else "Year %d: %s" % (n, STAT[area]), "standard_url": STD_URL, "standard_text": std_text,
             "meta_desc": meta, "key_big": key_big, "key_sub": key_sub, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
     write_unit("uk", "english", year, unit)

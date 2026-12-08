@@ -2140,12 +2140,16 @@ function topic_defs_informatik_de() {
 /* US English Language Arts (Common Core ELA). Unit slugs are English. */
 function topic_defs_english_uk() {
     return array(
-        'grammar' => array('name' => 'Grammar', 'in' => '/(word-class|subject-and-object|passive|subjunctive|relative-clause|subordinate|tense|modal|standard-english|noun-phrase|adverbial|conjunction|determiner|pronoun|a-or-an|preposition|paragraph|present-perfect|joining|making-nouns|er-and-est|statements|sentences-in-order)/', 'out' => '/^$/',
+        'grammar' => array('name' => 'Grammar', 'in' => '/(word-class|subject-and-object|passive|subjunctive|relative-clause|subordinate|tense|modal|standard-english|noun-phrase|adverbial|conjunction|determiner|pronoun|a-or-an|preposition|paragraph|present-perfect|joining|making-nouns|er-and-est|statements|sentences-in-order|complex-sentences|types-of-noun|sentence-functions|phrases-and-clauses|misused)/', 'out' => '/^$/',
             'blurb' => 'Word classes, subject and object, active and passive voice, the subjunctive, relative and subordinate clauses, perfect and progressive tenses, modal verbs and Standard English.'),
-        'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|direct-speech|possessive|question-mark|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital)/', 'out' => '/statements/',
+        'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|direct-speech|possessive|question-mark|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital|punctuation)/', 'out' => '/statements/',
             'blurb' => 'Colons, semi-colons and dashes, commas and brackets for parenthesis, apostrophes, inverted commas for direct speech, hyphens, ellipsis and bullet points.'),
-        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|silent-letter|ie-ei|synonym|antonym|formal-language|word-families|word-list|ture-endings|adding-|plurals|ff-ll|days-of|tricky|ful-less)/', 'out' => '/^$/',
+        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|silent-letter|ie-ei|synonym|antonym|formal-language|word-families|word-list|ture-endings|adding-|plurals|ff-ll|days-of|tricky|ful-less|roots|confused-words)/', 'out' => '/^$/',
             'blurb' => 'Suffixes such as -cious, -tial, -able and -ible, homophones, words from the statutory spelling lists, synonyms, antonyms and formal vocabulary.'),
+        'reading-and-analysis' => array('name' => 'Reading and analysis', 'in' => '/(figurative|narrative-perspective|poetic|purpose-and-text|tone-and-mood|structural-devices|characterisation|drama-terms|shakespeare|literary-devices|genre-conventions)/', 'out' => '/^$/',
+            'blurb' => 'Figurative and literary devices, narrative perspective, poetic forms and devices, tone and mood, structure, characterisation, drama terms, Shakespeare’s language and genre conventions.'),
+        'writing' => array('name' => 'Writing', 'in' => '/(formal-and-informal|discourse-markers|persuasive|sentence-openers|rhetorical|argument-structure)/', 'out' => '/^$/',
+            'blurb' => 'Formal and informal language, discourse markers, persuasive and rhetorical techniques, sentence openers and structuring an argument.'),
     );
 }
 

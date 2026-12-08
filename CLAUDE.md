@@ -3391,4 +3391,11 @@ Year 3（`tools/uk_eng_y3a.py`：AN3・FAM・CJ・AP3/APF/APM・PV/PS（present 
 Year 1（`tools/uk_eng_y1.py`。大文字・小文字だけ違う選択肢は ela_common.item_cs。CN は ^n: など印つきの文（名前・場所・曜日・I）、ST1（4 文の話 20 本））: 1. capital-letters-and-full-stops 2. question-marks-and-exclamation-marks 3. capital-letters-for-names-and-i 4. joining-with-and 5. putting-sentences-in-order 6. plurals-s-and-es 7. adding-ing-ed-and-er 8. prefix-un 9. ff-ll-ss-zz-and-ck 10. days-of-the-week-and-the-alphabet 11. tricky-words ✓
 Year 2（`tools/uk_eng_y2.py`）: 1. making-nouns 2. ful-less-and-ly 3. er-and-est 4. joining-words 5. statements-questions-exclamations-and-commands 6. noun-phrases 7. past-and-present-tense 8. commas-in-lists 9. apostrophes 10. homophones 11. spelling-patterns 12. adding-endings ✓
 トピック：punctuation の out に statements（commands の comma に当たる）。UK English は Year 1〜6 まで完了
-次: UK English KS3（Year 7–9）、その後 AU・CA など英語圏
+UK / English / KS3（Year 7–9、English programmes of study: key stage 3。standard_code は「KS3: Reading」「KS3: Writing」「KS3: Grammar and vocabulary」、seo の末尾は (KS3)、uk_eng の area に W Writing を足した）— 単元は `tools/uk_eng_y7.py`〜`uk_eng_y9.py`、共通部品は `tools/uk_ks3e.py`：
+cu(area, std, title, short, meta, kb, ks, body, faq, EX, DEFS, Q, quote=True) は分類の単元（EX = [(例, ラベル)]、DEFS = {ラベル: 定義}、Q の id・find・odd・def・mean に {L}・{D}、plain で下線を外す、expl で解説の形を変える。find・odd・mean の「a <b>abstract」は _an が an に）、bu(…, BANK, names) は穴うめの単元（BANK = [(___ の文, 答え, [誤答], 解説)] を 45 行ほど）。
+ラベルが重なる分類（relative clause と subordinate clause、prepositional phrase と adverbial phrase）は作らない（adverbial clause・-ly の adverbial phrase にした）。Shakespeare の def・mean は答えが見えないよう DEFS を古い語の一覧に
+Year 7: simple-compound-and-complex-sentences figurative-language narrative-perspective formal-and-informal-language types-of-noun poetic-forms purpose-and-text-types discourse-markers greek-and-latin-roots ✓
+Year 8: persuasive-techniques tone-and-mood structural-devices characterisation sentence-functions sentence-openers drama-terms shakespeares-language commonly-confused-words ✓
+Year 9: rhetorical-devices poetic-devices advanced-literary-devices genre-conventions argument-structure punctuation-for-effect phrases-and-clauses commonly-misused-words ✓
+トピックに reading-and-analysis（Reading and analysis）と writing（Writing）を足した。UK English は Year 1〜9 まで完了
+次: UK English KS4（GCSE English Language）、その後 AU・CA など英語圏
