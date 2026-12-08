@@ -15,10 +15,14 @@ BOYS = ["Liam", "Ethan", "Noah", "Arjun", "Harjot", "Wei", "Mateo", "Lucas", "Ka
 PLACES = ["Vancouver", "Victoria", "Kelowna", "Kamloops", "Nanaimo", "Prince George", "Surrey", "Burnaby"]
 CFG = X.Country("ca-bc", GIRLS, BOYS, PLACES, ON.cad, X.comma_space, ON.WORDS, ON.LEAKS + r"|Ontario|\bHST\b", ON.fix)
 
-GRADE = {10: "foundations-and-pre-calculus-10", 11: "pre-calculus-11", 12: "pre-calculus-12"}
-NAME = {10: "Foundations of Mathematics and Pre-calculus 10", 11: "Pre-calculus 11", 12: "Pre-calculus 12"}
+GRADE = {10: "foundations-and-pre-calculus-10", 11: "pre-calculus-11", 12: "pre-calculus-12",
+         31: "foundations-of-mathematics-11", 32: "foundations-of-mathematics-12"}
+NAME = {10: "Foundations of Mathematics and Pre-calculus 10", 11: "Pre-calculus 11", 12: "Pre-calculus 12",
+        31: "Foundations of Mathematics 11", 32: "Foundations of Mathematics 12"}
 URL = {10: "https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus",
-       11: "https://curriculum.gov.bc.ca/curriculum/mathematics/11/pre-calculus", 12: "https://curriculum.gov.bc.ca/curriculum/mathematics/12/pre-calculus"}
+       11: "https://curriculum.gov.bc.ca/curriculum/mathematics/11/pre-calculus", 12: "https://curriculum.gov.bc.ca/curriculum/mathematics/12/pre-calculus",
+       31: "https://curriculum.gov.bc.ca/curriculum/mathematics/11/foundations-of-mathematics",
+       32: "https://curriculum.gov.bc.ca/curriculum/mathematics/12/foundations-of-mathematics"}
 
 # (n, sort, slug, source, domain, std, title, short, meta topics, extra)
 UNITS = [
@@ -120,6 +124,67 @@ UNITS = [
     (12, 14, "the-binomial-theorem", "gen_us_math_pc_binomial_theorem", "Combinatorics",
      "Expand binomials using the binomial theorem and Pascal’s triangle.",
      "The Binomial Theorem", "Binomial theorem", "Pascal’s triangle and binomial expansions", {}),
+]
+
+# Foundations of Mathematics 11 and 12 (n 31, 32: seed 271000 + sort, 272000 + sort)
+UNITS += [
+    (31, 1, "logical-reasoning", "gen_us_math_ge_conditional_statements_and_proof", "Logical Reasoning",
+     "Use inductive and deductive reasoning, conditional statements and counterexamples to solve problems.",
+     "Logical Reasoning", "Logical reasoning", "conditional statements, converses, counterexamples and deductive reasoning",
+     {"rep": [("Chicago", "Kelowna"), ("Illinois", "Canada"), ("below 32°F", "below 0°C")]}),
+    (31, 2, "angles-and-parallel-lines", "gen_us_math_ge_parallel_lines_and_transversals", "Geometry",
+     "Use the properties of angles formed by parallel lines and a transversal to find angles and prove that lines are parallel.",
+     "Angles and Parallel Lines", "Parallel lines", "corresponding, alternate and co-interior angles", {}),
+    (31, 3, "angles-in-triangles-and-polygons", "gen_us_math_ge_triangle_angle_theorems", "Geometry",
+     "Use the angle sum of a triangle, exterior angles and the properties of polygons to find unknown angles.",
+     "Angles in Triangles and Polygons", "Angles in triangles", "the angle sum of a triangle, exterior angles and isosceles triangles", {}),
+    (31, 4, "scale-models-and-similarity", "gen_us_math_ge_dilations_and_similarity", "Geometry",
+     "Solve problems with scale factors, scale diagrams and similar figures.",
+     "Scale Models and Similarity", "Scale and similarity", "scale factors, dilations and similar figures",
+     {"rep": [("-inch pizza", "-cm cookie"), ("much pizza", "much cookie")]}),
+    (31, 5, "quadratic-functions", "gen_us_math_a1_graphing_quadratic_functions", "Relations and Functions",
+     "Graph quadratic functions and interpret the vertex, axis of symmetry, intercepts and maximum or minimum values in context.",
+     "Quadratic Functions", "Quadratic functions", "the vertex, intercepts and maximum or minimum values", {}),
+    (31, 6, "systems-of-inequalities-and-optimization", "gen_us_math_a1_systems_of_linear_inequalities", "Relations and Functions",
+     "Graph linear inequalities and systems of inequalities in two variables and use them to solve optimization problems.",
+     "Systems of Linear Inequalities and Optimization", "Inequalities and optimization", "graphing linear inequalities and feasible regions", {}),
+    (31, 7, "normal-distribution", "gen_us_math_a2_normal_distribution", "Statistics",
+     "Use the normal distribution, z-scores and the empirical rule to solve problems.",
+     "The Normal Distribution", "Normal distribution", "the 68-95-99.7 rule, z-scores and percentages of data", {}),
+    (31, 8, "confidence-intervals-and-margin-of-error", "gen_us_math_a2_statistical_studies_and_margin_of_error", "Statistics",
+     "Interpret statistical studies, samples, confidence intervals and the margin of error.",
+     "Confidence Intervals and Margin of Error", "Margin of error", "samples, surveys, experiments, confidence intervals and margin of error", {}),
+    (31, 9, "compound-interest", "gen_uk_maths_y9_compound_interest_and_growth", "Financial Literacy",
+     "Compare simple and compound interest and solve problems about investments, growth and depreciation.",
+     "Simple and Compound Interest", "Compound interest", "simple and compound interest, growth and depreciation", {}),
+    (32, 1, "compound-interest-growth-and-decay", "gen_us_math_a1_exponential_growth_and_decay", "Financial Literacy",
+     "Solve problems about compound interest, investments, appreciation and depreciation using exponential growth and decay.",
+     "Compound Interest, Growth and Decay", "Growth and decay", "growth and decay factors, compound interest and depreciation", {}),
+    (32, 2, "set-theory-and-venn-diagrams", "gen_sg_maths_s4_sets_and_venn_diagrams", "Set Theory and Logic",
+     "Use set notation, Venn diagrams, unions, intersections and complements to solve problems.",
+     "Set Theory and Venn Diagrams", "Set theory", "set notation, Venn diagrams, unions, intersections and complements",
+     {"rep": [("ξ", "U")]}),
+    (32, 3, "probability-and-odds", "gen_us_math_ge_conditional_probability", "Probability",
+     "Solve probability problems with independent, dependent and mutually exclusive events and conditional probability.",
+     "Probability and Conditional Probability", "Probability", "independent and dependent events, two-way tables and conditional probability", {}),
+    (32, 4, "permutations-and-combinations", "gen_us_math_pc_permutations_and_combinations", "Probability",
+     "Use the fundamental counting principle, permutations and combinations to count outcomes and find probabilities.",
+     "Permutations and Combinations", "Permutations and combinations", "the counting principle, factorials, permutations and combinations", {}),
+    (32, 5, "polynomial-functions", "gen_us_math_a2_polynomial_functions_and_zeros", "Relations and Functions",
+     "Analyze polynomial functions: degree, end behaviour, zeros and turning points.",
+     "Polynomial Functions", "Polynomial functions", "degree, end behaviour, zeros and their multiplicities", {}),
+    (32, 6, "exponential-functions", "gen_us_math_a2_exponential_functions_and_e", "Relations and Functions",
+     "Graph and interpret exponential functions and use them to model growth and decay.",
+     "Exponential Functions", "Exponential functions", "growth and decay, graphs and the number e", {}),
+    (32, 7, "logarithms", "gen_us_math_a2_logarithms_and_their_properties", "Relations and Functions",
+     "Use logarithms and the laws of logarithms to solve problems.",
+     "Logarithms", "Logarithms", "converting between exponential and logarithmic form and the laws of logarithms", {}),
+    (32, 8, "sinusoidal-functions", "gen_us_math_a2_graphs_of_sine_and_cosine", "Relations and Functions",
+     "Graph sinusoidal functions and interpret amplitude, period, midline and phase shift in context.",
+     "Sinusoidal Functions", "Sinusoidal functions", "amplitude, period, midline and phase shift", {}),
+    (32, 9, "conic-sections", "gen_us_math_pc_conic_sections", "Geometric Explorations",
+     "Explore conic sections: circles, parabolas, ellipses and hyperbolas and their equations.",
+     "Conic Sections", "Conics", "circles, parabolas, ellipses and hyperbolas", {}),
 ]
 
 

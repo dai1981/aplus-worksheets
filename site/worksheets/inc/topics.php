@@ -1725,6 +1725,9 @@ function topic_defs($country = null, $subject = null) {
         foreach ($d as $k => $v) if ($k !== 'calculus') $d[$k]['out'] = substr($d[$k]['out'], 0, -1) . '|^areas-between-curves$|^antiderivatives|^applications-of-derivatives$/';
 
         $d['algebra']['out'] = substr($d['algebra']['out'], 0, -1) . '|^differential-equations$/';
+        // B.C. Foundations of Mathematics 11 and 12
+        $d['data-and-graphs']['in'] = substr($d['data-and-graphs']['in'], 0, -1) . '|^confidence-intervals-and-margin-of-error$/';
+        $d['probability']['in'] = substr($d['probability']['in'], 0, -1) . '|^set-theory-and-venn-diagrams$/';
     }
     if ($country === 'uk' || $country === 'au' || $country === 'sg') {
         // A level (Year 12 and 13), and AU senior secondary (Year 11 and 12): calculus, the binomial and normal distributions, partial fractions, mechanics
