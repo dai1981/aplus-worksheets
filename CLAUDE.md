@@ -3398,4 +3398,9 @@ Year 7: simple-compound-and-complex-sentences figurative-language narrative-pers
 Year 8: persuasive-techniques tone-and-mood structural-devices characterisation sentence-functions sentence-openers drama-terms shakespeares-language commonly-confused-words ✓
 Year 9: rhetorical-devices poetic-devices advanced-literary-devices genre-conventions argument-structure punctuation-for-effect phrases-and-clauses commonly-misused-words ✓
 トピックに reading-and-analysis（Reading and analysis）と writing（Writing）を足した。UK English は Year 1〜9 まで完了
-次: UK English KS4（GCSE English Language）、その後 AU・CA など英語圏
+UK / English / KS4（Year 10–11、GCSE English Language subject content and assessment objectives（DfE）。standard_code は「GCSE English Language: Reading」「… Writing」「… Writing (vocabulary, grammar and accuracy)」「… Spoken language」（area L を足した）、standard_url は STD_URL_GCSE、seo の末尾は (GCSE)）— 単元は `tools/uk_eng_y10.py`・`uk_eng_y11.py`（uk_ks3e の cu・bu）。
+bank の誤答が実は正しくなる文（Between the two sources、the most critical of the two）は入れない
+Year 10: assessment-objectives narrative-structure forms-of-non-fiction-writing sensory-description connotations spelling-for-gcse ✓
+Year 11: nineteenth-century-vocabulary writers-attitude-and-tone structural-shifts spoken-language-features comparing-writers proofreading-and-accuracy ✓
+UK English は Year 1〜11 まで完了
+次: AU・CA など英語圏の English
