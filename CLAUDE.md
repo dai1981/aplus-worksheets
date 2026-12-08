@@ -2215,6 +2215,12 @@ AT / Mathematik（Österreich。Lehrplan der Volksschule 2023（Kompetenzbereich
 並びは at_math.plan()：Schulstufe 1–8 ← DE Klasse 1–8（7 に satz-des-pythagoras）、9 ← DE 9、10 ← DE 10＋Folgen・Reihen、11 ← DE Oberstufe の LGS・gebrochenrationale・Ableitung・Kurvendiskussion・Extremwert・Vektoren・Skalarprodukt・Geraden und Ebenen、12 ← Integral・Kombinatorik・bedingte W.・Binomialverteilung・Statistik（Notendurchschnitt は Noten 1–5 の at_math.noten）。
 at_common：WORDS（Jänner、Volksschule、Weckerl、Marille、Topfen、Karfiol、Kasten、Stiege、Schularbeit、Matura、Krapfen、Mistkübel、Gehsteig、Fleischhauer、Zwetschke、Bundesland の文）、ドイツの都市 → österreichische Städte（CITIES）、「Klasse N」→ österreichische Klasse（Klasse 3b はそのまま）、オーストリアの名前（D.GIRLS・BOYS）。D.mcq を包んで LEAKS（Deutschland、KMK、Abitur、Note 6、19 % Mehrwertsteuer など）の問題を作り直させる。Mehrwertsteuer は 20 %・Lebensmittel 10 %（at_math.PRE の mwst_at）。
 topics.php は de と同じ topic_defs_de()。新しい DE の単元を足したら at_math.py も実行する（plan() は gen_de_mathe_k* を自動で集める）
+AT / Naturwissenschaften・Englisch・Informatik（Österreich）— 算数と同じく Deutschland の単元を新しい seed で作り、at_common.at_text で直す。学年の並び・catalog は `python3 tools/at_catalog.py`（content/at から教科と学年を作り直す。教科を足したら実行）。
+・science（name「Naturwissenschaften」）: `python3 tools/at_sci.py [schulstufe-N [n …]]`（seed 810000 + 1000 × Schulstufe + 番号）。1–10 ← DE Klasse 1–10、11 ← DE 11＋DE 12 の奇数番、12 ← DE 12 の偶数番＋DE 13。Volksschule は Sachunterricht（domain は naturwissenschaftlicher／technischer／geografischer Kompetenzbereich）、Sek I・Oberstufe は Biologie und Umweltbildung／Physik／Chemie。PATCH：Feuerwehr 122・Polizei 133、Kernkraftwerke（Zwentendorf 1978、atomfreies Österreich 1999）、Wasserkraft。SUB：GeoSphere Austria、Großglockner など
+・english（name「Englisch」）: `python3 tools/en_run.py at schulstufe-N`（en_at_units、seed 149000 + 100 × Schulstufe + 番号）。3–10 ← DE Klasse 3–10、11 ← DE 11＋12、12 ← DE 13（slug の abitur → bei-der-matura・fuer-die-matura、Sprachmittlung は österreichische Matura にないので slug・題を直す）。英文は Germany → Austria、vote at 16、skis
+・informatik（name「Informatik」）: `python3 tools/at_inf.py [schulstufe-N]`（seed 820000 + 1000 × Schulstufe + 番号）。5–8 ← DE Klasse 5–8（Digitale Grundbildung）、9 ← DE 9＋10（Informatik, 5. Klasse AHS）。コード（<span class='code'>）の中は直さない。DSGVO の同意年齢は 14 歳
+topics.php は de と共用（topic_defs_science_de・english_de・informatik_de）。core.php の subject_standard に at/science・at/english・at/informatik、grade_standard に at の Schulstufe ごとの基準名。DE の理科・英語・情報を直したら at_*.py も実行する
+mq-geo.js と mq.php の MQ_GEO（このリポジトリの外）に at（9 Bundesländer）を足す必要がある
 
 ## 理科（Science）
 

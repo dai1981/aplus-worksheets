@@ -47,7 +47,7 @@ WORDS = [
     (r"\bTreppe(n?)\b", r"Stiege\1"), (r"\bTreppenstufe", "Stiegenstufe"),
     (r"\bKlassenarbeit", "Schularbeit"), (r"\bKlausur", "Schularbeit"), (r"\bJohannisbeere", "Ribisel"),
     (r"\bMülleimer", "Mistkübel"), (r"\bBürgersteig", "Gehsteig"), (r"\bKita\b", "Kindergarten"), (r"\bSonnabend", "Samstag"),
-    (r"\bMetzger", "Fleischhauer"), (r"\bPflaume(n?)\b", r"Zwetschke\1"),
+    (r"\bMetzger", "Fleischhauer"), (r"\bPfennigabsatz", "Stöckelabsatz"), (r"\bPfennigabsätz", "Stöckelabsätz"), (r"\bPflaume(n?)\b", r"Zwetschke\1"),
     (r"\bdas Abitur\b", "die Matura"), (r"\bim Abitur\b", "bei der Matura"), (r"\bzum Abitur\b", "zur Matura"), (r"\bdes Abiturs\b", "der Matura"),
     (r"\bAbiturprüfung", "Reifeprüfung"), (r"\bAbitur\b", "Matura"), (r"\bAbiturient", "Maturant"),
     (r"\bKMK-Bildungsstandards?\b", "Lehrplan"), (r"\bBildungsstandards\b", "Lehrplan"),

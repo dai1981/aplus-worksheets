@@ -1536,7 +1536,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
-    if ($subject === 'english' && $country === 'de') return topic_defs_english_de();
+    if ($subject === 'english' && ($country === 'de' || $country === 'at')) return topic_defs_english_de();
     if ($subject === 'english' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();
     if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
@@ -1565,7 +1565,7 @@ function topic_defs($country = null, $subject = null) {
     if ($country === 'pl' && $subject !== 'science') return topic_defs_pl();
     if ($subject === 'science' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_science_nl();
     if (($country === 'nl' || $country === 'be-vl') && $subject !== 'science') return topic_defs_nl();
-    if ($subject === 'science' && $country === 'de') return topic_defs_science_de();
+    if ($subject === 'science' && ($country === 'de' || $country === 'at')) return topic_defs_science_de();
     if ($subject === 'science' && $country === 'ch') return topic_defs_science_ch();
     if ($subject === 'science' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_science_fr();
     if ($subject === 'science' && ($country === 'es' || $country === 'mx' || $country === 'ar')) return topic_defs_science_es();
