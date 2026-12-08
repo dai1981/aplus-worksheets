@@ -3365,4 +3365,5 @@ Grade 1（`tools/ela_g1a.py`（L.1.1・L.1.2。前置詞はボールと机・箱
 トピック：determiner→grammar、categor・word-ending→vocabulary
 Kindergarten（`tools/ela_gka.py`（RF.K：文字・音・韻・音節・短母音・sight words。絵は sci_kids.card・row）・`ela_gkb.py`（L.K・RL.K。位置は ela_g1a.pos_svg、数の絵は k_pics.row_svg））: 1. capital-and-small-letters 2. first-and-last-sounds 3. rhyming-words 4. syllables 5. short-vowel-sounds 6. sight-words 7. plural-nouns 8. question-words 9. position-words 10. capitals-and-periods 11. opposites 12. sorting-into-groups 13. characters-and-setting ✓
 トピック：small-letters・first-and-last-sounds・sight-word→spelling、capitals→capitalization-and-punctuation、opposite・sorting→vocabulary、position-word・question-word→grammar
-次: Grade 6–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
+Grade 6（`tools/ela_g6a.py`（L.6.1・L.6.2・L.6.4・L.6.5）・`ela_g6b.py`（L.6.3a・RI.6.2・RI.6.8・RL.6.6。文の結合は ela_g6a.NONR を使う））: 1. pronoun-case 2. intensive-pronouns 3. pronoun-shifts-and-vague-pronouns 4. commas-parentheses-and-dashes 5. greek-and-latin-affixes 6. personification-and-figurative-language 7. word-relationships-and-analogies 8. connotation-and-denotation 9. combining-sentences 10. central-idea 11. claims-and-evidence 12. narrators-point-of-view ✓
+次: Grade 7–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
