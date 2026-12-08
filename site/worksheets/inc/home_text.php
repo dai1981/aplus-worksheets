@@ -16,7 +16,7 @@ function home_alternates() {
 function home_text($l) {
     static $X = null;
     if ($X === null) $X = array(
-'en' => array('name' => 'English', 'feat' => array('us', 'uk', 'ie', 'au', 'ca-on', 'ca-bc', 'in', 'sg', 'ph', 'za', 'ng', 'us-tx'),
+'en' => array('name' => 'English', 'feat' => array('us', 'uk', 'ie', 'au', 'nz', 'ca-on', 'ca-bc', 'in', 'sg', 'ph', 'za', 'ng', 'us-tx'),
     'title' => 'Free Printable Worksheets by Country and Grade | Aplus',
     'desc' => 'Free worksheets that follow your country\'s curriculum: a short lesson, 100 practice questions and a printable worksheet with an answer key for every skill.',
     'h1' => 'Free worksheets for your curriculum',

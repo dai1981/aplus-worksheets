@@ -1,0 +1,1157 @@
+{
+ "slug": "sql-and-records",
+ "title": "SQL and records",
+ "seo_title": "SQL – Year 11 Digital Technologies Worksheets with Answers (New Zealand)",
+ "short_title": "SQL",
+ "domain": "Computational thinking for digital technologies",
+ "standard_code": "NCEA Level 1 Digital Technologies · Computational thinking for digital technologies",
+ "standard_url": "https://ncea.education.govt.nz/",
+ "standard_text": "Model and query entities and their relationships using structured data (summary; NCEA Level 1 Digital Technologies, Computational thinking for digital technologies).",
+ "meta_desc": "Free Year 11 Digital Technologies worksheets on SQL: records and fields, and SQL queries with SELECT, FROM and WHERE, including AND. 100 practice questions with answers and a printable worksheet (New Zealand Curriculum v9.0, ).",
+ "key_big": "SELECT what FROM where WHERE when",
+ "key_sub": "SELECT picks the fields, FROM names the table and WHERE keeps only the records that match.",
+ "body_html": "<h2>How to think about it</h2><p>Data is stored in <b>records</b> (rows) made of <b>fields</b> (columns). <b>SQL</b> searches it: SELECT field FROM table WHERE condition. SELECT * returns every field. Conditions can use =, &gt;, &lt; and AND/OR, and text values go in quotes.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>How many records does SELECT * FROM Pets WHERE Age &gt; 3 return?</p><p class='sn-ex-s'>Check each record's Age.</p><p class='sn-ex-s'>Count those more than 3.</p><p class='sn-ex-a'>Answer: The number of pets older than 3</p></div><h2>Common mistakes</h2><ul><li>Counting fields instead of records.</li><li>Treating &gt; 3 as including 3.</li></ul>",
+ "faq": [
+  {
+   "q": "What does SELECT * mean?",
+   "a": "Return every field of the matching records."
+  },
+  {
+   "q": "What is a record structure?",
+   "a": "A way of storing related fields of different data types together, like one row in a table."
+  }
+ ],
+ "sets": [
+  {
+   "title": "SQL queries",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'black'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "5",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "The matching records are: Bella, Ollie, Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "The matching records are: Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Ollie, Bella, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 4</span>",
+     "c": [
+      "7",
+      "0",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "The matching records are: Ollie, Luna, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 5</span>",
+     "c": [
+      "7",
+      "1",
+      "2",
+      "0"
+     ],
+     "a": 1,
+     "e": "The matching records are: Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "0",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "6",
+      "0",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Max, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Pip, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "0"
+     ],
+     "a": 0,
+     "e": "The matching records are: Pip."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 4</span>",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Ollie, Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 4</span>",
+     "c": [
+      "2",
+      "7",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The matching records are: Coco, Luna, Pip."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "6",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Max, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "5"
+     ],
+     "a": 0,
+     "e": "The matching records are: Pip."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "The matching records are: Tom, Max."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "4",
+      "5",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Luna, Tom, Ollie, Bella, Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'brown'</span>",
+     "c": [
+      "1",
+      "0",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "The matching records are: Ollie."
+    }
+   ]
+  },
+  {
+   "title": "Records and fields",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "20"
+     ],
+     "a": 0,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "20"
+     ],
+     "a": 1,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "3",
+      "4",
+      "20",
+      "5"
+     ],
+     "a": 1,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "4",
+      "20",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>Which field holds the value <b>9</b> for Ollie?",
+     "c": [
+      "Age",
+      "Animal",
+      "Colour",
+      "Name"
+     ],
+     "a": 0,
+     "e": "9 is in the Age column."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>Which field holds the value <b>3</b> for Daisy?",
+     "c": [
+      "Animal",
+      "Colour",
+      "Name",
+      "Age"
+     ],
+     "a": 3,
+     "e": "3 is in the Age column."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "20",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "20",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "3",
+      "4",
+      "20",
+      "5"
+     ],
+     "a": 1,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "3",
+      "5",
+      "20",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "4",
+      "3",
+      "20",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "4",
+      "5",
+      "20",
+      "3"
+     ],
+     "a": 0,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>Which field holds the value <b>3</b> for Daisy?",
+     "c": [
+      "Animal",
+      "Name",
+      "Age",
+      "Colour"
+     ],
+     "a": 2,
+     "e": "3 is in the Age column."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "5",
+      "20",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "20",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "20"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    }
+   ]
+  },
+  {
+   "title": "WHERE with AND",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Tom, Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "The matching records are: Rex, Leo, Bella."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 2</span>",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Leo, Bella, Rex, Luna, Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "The matching records are: Bella, Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit' AND Colour = 'brown'</span>",
+     "c": [
+      "1",
+      "2",
+      "7",
+      "0"
+     ],
+     "a": 0,
+     "e": "The matching records are: Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'white'</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Rex, Leo, Rosie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Tom, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "5"
+     ],
+     "a": 0,
+     "e": "The matching records are: Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rosie, Bella, Daisy, Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "3",
+      "8",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "The matching records are: Ollie, Luna, Bella, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Max, Leo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "The matching records are: Daisy, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "3",
+      "7",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "The matching records are: Ollie, Tom, Max."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "The matching records are: Leo, Rosie, Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'brown'</span>",
+     "c": [
+      "0",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "0",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 2</span>",
+     "c": [
+      "8",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "The matching records are: Rex, Ollie, Bella, Tom."
+    }
+   ]
+  },
+  {
+   "title": "Arrays and records",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "4",
+      "20",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<span class='code'>scores = [[17, 11, 4],<br>          [19, 9, 21],<br>          [18, 11, 17]]<br>print(scores[1][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "18",
+      "19",
+      "11"
+     ],
+     "a": 2,
+     "e": "Row 1 is [19, 9, 21]; position 0 in that row is 19."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>Which field holds the value <b>7</b> for Leo?",
+     "c": [
+      "Animal",
+      "Name",
+      "Colour",
+      "Age"
+     ],
+     "a": 3,
+     "e": "7 is in the Age column."
+    },
+    {
+     "q": "<span class='code'>grid = [[6, 3, 22],<br>        [30, 28, 23],<br>        [21, 23, 7]]<br>print(grid[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "30",
+      "7",
+      "3",
+      "23"
+     ],
+     "a": 3,
+     "e": "Row 1 is [30, 28, 23]; position 2 in that row is 23."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>Which field holds the value <b>1</b> for Milo?",
+     "c": [
+      "Animal",
+      "Age",
+      "Name",
+      "Colour"
+     ],
+     "a": 1,
+     "e": "1 is in the Age column."
+    },
+    {
+     "q": "<span class='code'>grid = [[11, 13, 1],<br>        [5, 15, 15],<br>        [27, 7, 13],<br>        [3, 19, 16]]<br>print(grid[2][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "13",
+      "16",
+      "15",
+      "27"
+     ],
+     "a": 0,
+     "e": "Row 2 is [27, 7, 13]; position 2 in that row is 13."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "3",
+      "5",
+      "20",
+      "4"
+     ],
+     "a": 3,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<span class='code'>temps = [[18, 23, 1],<br>         [20, 11, 27],<br>         [14, 25, 27],<br>         [19, 3, 8]]<br>print(temps[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "27",
+      "3",
+      "25",
+      "20"
+     ],
+     "a": 2,
+     "e": "Row 2 is [14, 25, 27]; position 1 in that row is 25."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "3",
+      "4",
+      "20",
+      "5"
+     ],
+     "a": 1,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<span class='code'>grid = [[9, 13, 27],<br>        [1, 8, 16],<br>        [20, 17, 26]]<br>print(grid[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "17",
+      "26",
+      "16",
+      "13"
+     ],
+     "a": 0,
+     "e": "Row 2 is [20, 17, 26]; position 1 in that row is 17."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "5",
+      "4",
+      "20",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<span class='code'>scores = [[22, 18, 8, 20],<br>          [17, 19, 17, 28]]<br>print(scores[1][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "19",
+      "22",
+      "17",
+      "18"
+     ],
+     "a": 2,
+     "e": "Row 1 is [17, 19, 17, 28]; position 0 in that row is 17."
+    },
+    {
+     "q": "<span class='code'>board = [[5, 28, 28],<br>         [25, 8, 7]]<br>print(board[0][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "7",
+      "28",
+      "25",
+      "5"
+     ],
+     "a": 3,
+     "e": "Row 0 is [5, 28, 28]; position 0 in that row is 5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "5",
+      "20",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<span class='code'>grid = [[19, 13, 27, 28],<br>        [7, 9, 11, 15],<br>        [10, 22, 7, 5],<br>        [6, 20, 26, 4]]<br>print(grid[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "11",
+      "22",
+      "7",
+      "20"
+     ],
+     "a": 1,
+     "e": "Row 2 is [10, 22, 7, 5]; position 1 in that row is 22."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>Which field holds the value <b>5</b> for Luna?",
+     "c": [
+      "Colour",
+      "Age",
+      "Name",
+      "Animal"
+     ],
+     "a": 1,
+     "e": "5 is in the Age column."
+    },
+    {
+     "q": "<span class='code'>scores = [[20, 27, 1, 21],<br>          [6, 19, 11, 2],<br>          [22, 14, 7, 13]]<br>print(scores[2][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "1",
+      "13",
+      "19",
+      "7"
+     ],
+     "a": 3,
+     "e": "Row 2 is [22, 14, 7, 13]; position 2 in that row is 7."
+    },
+    {
+     "q": "<span class='code'>scores = [[29, 28, 12],<br>          [13, 16, 27]]<br>print(scores[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "27",
+      "12",
+      "13",
+      "28"
+     ],
+     "a": 0,
+     "e": "Row 1 is [13, 16, 27]; position 2 in that row is 27."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "20"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Each row is one record: 5 rows, 5 records."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 2</span>",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Leo, Rex, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "6",
+      "20",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "The matching records are: Max, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "The matching records are: Pip, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many fields does each record have?",
+     "c": [
+      "4",
+      "20",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Each column is a field: Name, Animal, Age and Colour."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "The matching records are: Ollie, Rosie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "4",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Pip, Rex, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit' AND Colour = 'brown'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "The matching records are: Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "5",
+      "4",
+      "20",
+      "6"
+     ],
+     "a": 0,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "The matching records are: Pip, Luna, Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "The matching records are: Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>Which field holds the value <b>4</b> for Tom?",
+     "c": [
+      "Name",
+      "Colour",
+      "Animal",
+      "Age"
+     ],
+     "a": 3,
+     "e": "4 is in the Age column."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'black'</span>",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Tom, Max."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "The matching records are: Milo, Pip."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records are in this table?",
+     "c": [
+      "20",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Each row is one record: 5 rows, 5 records."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "2",
+      "0",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 2</span>",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "8"
+     ],
+     "a": 1,
+     "e": "The matching records are: Leo, Luna, Tom, Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>Which field holds the value <b>1</b> for Coco?",
+     "c": [
+      "Age",
+      "Colour",
+      "Name",
+      "Animal"
+     ],
+     "a": 0,
+     "e": "1 is in the Age column."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Leo</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>Which field holds the value <b>2</b> for Max?",
+     "c": [
+      "Age",
+      "Colour",
+      "Name",
+      "Animal"
+     ],
+     "a": 0,
+     "e": "2 is in the Age column."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-08",
+ "country": "nz",
+ "subject": "digital-technologies",
+ "grade": "year-11"
+}

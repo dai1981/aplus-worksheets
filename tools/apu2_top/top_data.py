@@ -1016,6 +1016,13 @@ for _L, _v in {"en": "Ireland", "ja": "アイルランド", "vi": "Ireland", "id
                "de": "Irland", "fr": "Irlande", "it": "Irlanda", "es": "Irlanda", "pt": "Irlanda", "tr": "İrlanda", "sv": "Irland",
                "nl": "Ierland", "pl": "Irlandia", "th": "ไอร์แลนด์"}.items():
     CC[_L]["ie"] = _v
+# New Zealand (2026-12-08)
+_ins("au", ("nz", "/worksheets/nz/maths/", "en", "Year 1 – Year 13 · New Zealand Curriculum and NCEA"))
+OWN["en"].insert(OWN["en"].index("au") + 1, "nz")
+for _L, _v in {"en": "New Zealand", "ja": "ニュージーランド", "vi": "New Zealand", "id": "Selandia Baru", "zh": "新西兰", "tw": "紐西蘭", "ko": "뉴질랜드",
+               "de": "Neuseeland", "fr": "Nouvelle-Zélande", "it": "Nuova Zelanda", "es": "Nueva Zelanda", "pt": "Nova Zelândia", "tr": "Yeni Zelanda", "sv": "Nya Zeeland",
+               "nl": "Nieuw-Zeeland", "pl": "Nowa Zelandia", "th": "นิวซีแลนด์"}.items():
+    CC[_L]["nz"] = _v
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})

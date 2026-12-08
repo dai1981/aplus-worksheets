@@ -2233,6 +2233,11 @@ IE / Science・English・Computer Science（Ireland）— 算数と同じく UK 
 ・computing（name「Computer Science」）: KS3 → 1st〜3rd Year（Junior Cycle Coding）、GCSE・A level → 5th・6th Year（Leaving Certificate Computer Science。UK の法律の単元は外す）
 ie_common：KS3 → (the) Junior Cycle（「100 KS3 grammar」→「100 Junior Cycle grammar」）、GCSE・A level → Leaving Certificate、DfE の「… subject content:」を消す。catalog は `python3 tools/ie_catalog.py`（SUBJ・LEVEL_S）、core.php の subject_standard・grade_standard に ie/science・english・computing。UK の生成スクリプトを直したら var2 を消して gen・build し直す
 
+NZ / Maths・English・Science・Digital Technologies（New Zealand。The New Zealand Curriculum（Years 1–10。maths と English は 2025 年の refreshed curriculum の Phase 1–4）と NCEA（Years 11–13））— country `nz`（name「New Zealand」、hreflang en-nz、standard「The New Zealand Curriculum」）、subject `maths`・`english`・`science`・`digital-technologies`、grade `year-1`〜`year-13`、A4。
+AU の単元を NZ の学年に：AU Year N → NZ Year N + 1（Foundation → Year 1、AU Year 12 → NZ Year 13）。`python3 tools/nz_port.py gen|build SUBJECT [auYear …]`（auYear は 0〜12。gen は ie と同じ sandbox で AU の生成スクリプトを seed をずらして動かし nzvar に、build は nz_common で直す。`--check` は書かずに問題を出す）。
+nz_common：Year N → Year N + 1、Australian Curriculum・NAPLAN を消す、column graph → bar graph、mixed numeral → mixed number、esky → chilly bin、名前の一部を NZ・Māori の名前に。オーストラリアの地名・動物・制度・5c 硬貨を含む問題は落とし（maths だけは架空のデータの地名・動物を NZ のものに SWAP）、本文は TXT_FIX（季節・硬貨・10c の丸め・GST 15 %）のあと残った文やブロックを消す。消しすぎる単元・問題が足りない単元は作らない（AU のお金・時間帯・カレンダー・季節・海流の単元など）。
+standard_code は「NZ Curriculum Mathematics and Statistics · Phase 2 · Number」「NCEA Level 2 Biology」、domain は maths が Number／Algebra／Measurement／Geometry／Statistics／Probability（Years 12–13 は Algebra／Calculus／…）、science が Living World／Material World／Physical World／Planet Earth and Beyond／Nature of Science（Years 12–13 は科目名）。catalog は `python3 tools/nz_catalog.py`。AU の生成スクリプトを直したら nzvar を消して gen・build し直す
+
 ## 理科（Science）
 
 教科を増やすときは catalog.json の subjects に（国, slug）を足す。理科は subject `science`（name「Science」）。
