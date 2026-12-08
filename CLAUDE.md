@@ -3403,4 +3403,10 @@ bank の誤答が実は正しくなる文（Between the two sources、the most c
 Year 10: assessment-objectives narrative-structure forms-of-non-fiction-writing sensory-description connotations spelling-for-gcse ✓
 Year 11: nineteenth-century-vocabulary writers-attitude-and-tone structural-shifts spoken-language-features comparing-writers proofreading-and-accuracy ✓
 UK English は Year 1〜11 まで完了
-次: AU・CA など英語圏の English
+AU / English（Australian Curriculum v9.0 English F–10）— country `au`、subject `english`（name「English」、sort 4）、grade `foundation`・`year-1`〜`year-10`、A4。
+`python3 tools/au_eng.py [学年 [slug|番号 …]]`（seed は 630000 + 1000 × AU の学年 + sort）。AU の Year N は UK の Year N+1 の単元（Foundation ← UK Year 1、Year 10 ← UK Year 11）を新しい seed で作り、au() で直す：
+PH（KS2・SATs・SPaG・GCSE・AO・statutory list・National Curriculum の文、英国の地名と川・山（Thames → Murray、Ben Nevis → Mount Kosciuszko、London → Sydney…）、hedgehog → echidna（本文の事実も直す）、badger → wombat）→ Year N を Year N−1（Year 1 → Foundation）→ WORDS（inverted commas → quotation marks、Standard English → Standard Australian English、pupils → students、lorry → truck）。
+DROP（England の statutory word list と GCSE の assessment objectives）、RENAME（inverted-commas → quotation-marks、spelling-for-gcse → commonly-misspelt-words、standard-english → standard-australian-english）。LEAKS が残ると止まる（BADS に全部ためてから止める）。
+standard_code は「Year 5: Language」（G・P・V は Language、S・W・L は Literacy、R は Literature）、standard_text の末尾に v9 の strand と sub-strand、seo は「Year 5 English: … Worksheets (Australian Curriculum)」。トピックは topic_defs_english_uk を共用。UK English の生成スクリプトを直したら au_eng.py も実行する
+AU / English は Foundation〜Year 10（107 単元）まで完了
+次: CA（Ontario Language・BC English Language Arts）など英語圏の English
