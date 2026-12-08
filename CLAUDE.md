@@ -2227,6 +2227,12 @@ UK（England）の単元を学年に：Year 1 → Senior Infants、Year 2 → 1s
 `python3 tools/ie_math.py gen [Y …]` は UK の生成スクリプトを sandbox（/tmp/claude-0/ie_sb、tools の symlink の写し）で random.Random.seed をずらして動かし（run_shift、OFF は "ie{k}-<ファイル名>"）、出力を VAR に変種ごとに保存。`python3 tools/ie_math.py build [Y …]` は `tools/ie_common.py` の ie_text（£ → €、p → c、pounds/pence → euro/cent、Year N → 学年、National Curriculum・GCSE・KS・SATs → NCCA の言い方、BODMAS → BIMDAS、miles → km、名前と地名、€ 硬貨の色）で直して書く。ヤードポンド法・VAT 20 %・England・euro の換算・MTC の問題は落とし、別の変種の同じセットから埋める（足りなければ同じ単元の別のセット）。catalog は `python3 tools/ie_catalog.py`。
 topics.php は uk と同じ（topic_gb・A level の調整に ie）。core.php の country_tag・grade_standard（ie maths）。UK の算数を直したら ie_math.py gen・build も（VAR を消してから）。mq-geo.js と MQ_GEO に ie（26 counties など）を足す必要がある
 
+IE / Science・English・Computer Science（Ireland）— 算数と同じく UK の単元を学年に合わせて使う：`python3 tools/ie_port.py gen|build science|english|computing [Y …]`（sandbox で seed をずらした変種を var2/<教科>/<Y>/<slug>/k.json に、build は ie_common.ie_text で直し、英国だけの問題を落として別の変種で埋める）。
+・science（name「Science」）: Year 1–7 → Senior Infants〜6th Class（Primary Science Curriculum）、Year 7–9 KS3・Year 10–11 GCSE → 1st〜3rd Year（Junior Cycle Science）、A level Year 12 → 5th Year、Year 13 → 6th Year（Leaving Certificate Biology・Chemistry・Physics）
+・english（name「English」）: Year 1–10 → Senior Infants〜3rd Year、Year 11 → 5th Year（statutory word list・AO の単元は外す）
+・computing（name「Computer Science」）: KS3 → 1st〜3rd Year（Junior Cycle Coding）、GCSE・A level → 5th・6th Year（Leaving Certificate Computer Science。UK の法律の単元は外す）
+ie_common：KS3 → (the) Junior Cycle（「100 KS3 grammar」→「100 Junior Cycle grammar」）、GCSE・A level → Leaving Certificate、DfE の「… subject content:」を消す。catalog は `python3 tools/ie_catalog.py`（SUBJ・LEVEL_S）、core.php の subject_standard・grade_standard に ie/science・english・computing。UK の生成スクリプトを直したら var2 を消して gen・build し直す
+
 ## 理科（Science）
 
 教科を増やすときは catalog.json の subjects に（国, slug）を足す。理科は subject `science`（name「Science」）。

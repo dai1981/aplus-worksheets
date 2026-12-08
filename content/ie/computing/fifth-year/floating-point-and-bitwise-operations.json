@@ -1,0 +1,1157 @@
+{
+ "slug": "floating-point-and-bitwise-operations",
+ "title": "Floating point and bitwise operations",
+ "seo_title": "Floating point – 5th Year Computer Science Worksheets with Answers (Ireland)",
+ "short_title": "Floating point",
+ "domain": "Data and data representation",
+ "standard_code": "Leaving Certificate Computer Science · Data and data representation",
+ "standard_url": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/",
+ "standard_text": "representing real numbers in fixed point and floating point; normalisation; bitwise manipulation and masks (AND, OR, XOR); shifts (summary; Leaving Certificate Computer Science specification, Data and data representation).",
+ "meta_desc": "Free 5th Year Leaving Certificate Higher Level Computer Science worksheets on floating point: fixed point binary, floating point with a two’s complement mantissa and exponent, normalisation, and AND, OR and XOR masks. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Value = mantissa × 2^exponent",
+ "key_sub": "A normalised mantissa starts 0.1 (positive) or 1.0 (negative); masks pick out, set or flip chosen bits.",
+ "body_html": "<h2>How to think about it</h2><p><b>Fixed point</b> binary has a set place for the binary point. <b>Floating point</b> stores a <b>mantissa</b> and an <b>exponent</b> in two’s complement: move the binary point by the exponent. A <b>normalised</b> number starts 0.1 or 1.0, giving the most precision. <b>Masks</b> with AND, OR and XOR clear, set or flip bits.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Mantissa 0.1100000, exponent 0010. Value?</p><p class='sn-ex-s'>Move the point 2 places right: 011.00000.</p><p class='sn-ex-s'>= 3.</p><p class='sn-ex-a'>Answer: 3</p></div><h2>Common mistakes</h2><ul><li>Moving the binary point the wrong way for a negative exponent.</li><li>Forgetting the mantissa’s first bit is negative.</li></ul>",
+ "faq": [
+  {
+   "q": "Why normalise floating point numbers?",
+   "a": "It gives the most precision for the bits available and a single way to write each number."
+  },
+  {
+   "q": "What is the trade-off between mantissa and exponent size?",
+   "a": "More mantissa bits give more precision; more exponent bits give a bigger range."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Fixed point",
+   "items": [
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.1010</b>. What is it in denary?",
+     "c": [
+      "4.625",
+      "5",
+      "4.3125",
+      "74"
+     ],
+     "a": 0,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.625. Total 4.625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0001.0011</b>. What is it in denary?",
+     "c": [
+      "19",
+      "1.75",
+      "1.3",
+      "1.1875"
+     ],
+     "a": 3,
+     "e": "Before the point: 1. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.1875. Total 1.1875."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.1011</b>. What is it in denary?",
+     "c": [
+      "3.8125",
+      "4.1",
+      "59",
+      "3.6875"
+     ],
+     "a": 3,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.6875. Total 3.6875."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.1110</b>. What is it in denary?",
+     "c": [
+      "62",
+      "3.4375",
+      "3.875",
+      "4.4"
+     ],
+     "a": 2,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.875. Total 3.875."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.0101</b>. What is it in denary?",
+     "c": [
+      "53",
+      "3.625",
+      "3.5",
+      "3.3125"
+     ],
+     "a": 3,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.3125. Total 3.3125."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0001.1010</b>. What is it in denary?",
+     "c": [
+      "1.3125",
+      "2",
+      "1.625",
+      "26"
+     ],
+     "a": 2,
+     "e": "Before the point: 1. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.625. Total 1.625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0001.0101</b>. What is it in denary?",
+     "c": [
+      "1.5",
+      "21",
+      "1.625",
+      "1.3125"
+     ],
+     "a": 3,
+     "e": "Before the point: 1. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.3125. Total 1.3125."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.1010</b>. What is it in denary?",
+     "c": [
+      "58",
+      "3.625",
+      "3.3125",
+      "4"
+     ],
+     "a": 1,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.625. Total 3.625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.1101</b>. What is it in denary?",
+     "c": [
+      "4.8125",
+      "4.6875",
+      "5.3",
+      "77"
+     ],
+     "a": 0,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.8125. Total 4.8125."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.1011</b>. What is it in denary?",
+     "c": [
+      "4.8125",
+      "4.6875",
+      "75",
+      "5.1"
+     ],
+     "a": 1,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.6875. Total 4.6875."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.0001</b>. What is it in denary?",
+     "c": [
+      "4.5",
+      "65",
+      "4.0625",
+      "4.1"
+     ],
+     "a": 2,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.0625. Total 4.0625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0110.1010</b>. What is it in denary?",
+     "c": [
+      "6.625",
+      "106",
+      "6.3125",
+      "7"
+     ],
+     "a": 0,
+     "e": "Before the point: 6. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.625. Total 6.625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0101.1000</b>. What is it in denary?",
+     "c": [
+      "5.5",
+      "5.8",
+      "5.0625",
+      "88"
+     ],
+     "a": 0,
+     "e": "Before the point: 5. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.5. Total 5.5."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0010.0100</b>. What is it in denary?",
+     "c": [
+      "2.4",
+      "2.125",
+      "2.25",
+      "36"
+     ],
+     "a": 2,
+     "e": "Before the point: 2. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.25. Total 2.25."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0101.0001</b>. What is it in denary?",
+     "c": [
+      "5.1",
+      "5.0625",
+      "5.5",
+      "81"
+     ],
+     "a": 1,
+     "e": "Before the point: 5. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.0625. Total 5.0625."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0110.0100</b>. What is it in denary?",
+     "c": [
+      "6.125",
+      "6.25",
+      "6.4",
+      "100"
+     ],
+     "a": 1,
+     "e": "Before the point: 6. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.25. Total 6.25."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.0011</b>. What is it in denary?",
+     "c": [
+      "51",
+      "3.1875",
+      "3.3",
+      "3.75"
+     ],
+     "a": 1,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.1875. Total 3.1875."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0110.1100</b>. What is it in denary?",
+     "c": [
+      "7.2",
+      "108",
+      "6.75",
+      "6.1875"
+     ],
+     "a": 2,
+     "e": "Before the point: 6. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.75. Total 6.75."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0111.0111</b>. What is it in denary?",
+     "c": [
+      "119",
+      "7.7",
+      "7.875",
+      "7.4375"
+     ],
+     "a": 3,
+     "e": "Before the point: 7. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.4375. Total 7.4375."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.0101</b>. What is it in denary?",
+     "c": [
+      "4.3125",
+      "4.5",
+      "69",
+      "4.625"
+     ],
+     "a": 0,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.3125. Total 4.3125."
+    }
+   ]
+  },
+  {
+   "title": "Floating point to denary",
+   "items": [
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1010100</b> &nbsp; Exponent <b>0111</b><br>What is the number in denary?",
+     "c": [
+      "84",
+      "−84",
+      "168",
+      "42"
+     ],
+     "a": 0,
+     "e": "The exponent 0111 is 7, so move the binary point 7 places right. The mantissa is 0.65625, so the value is 0.65625 × 2<sup>7</sup> = 84."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0110000</b> &nbsp; Exponent <b>0100</b><br>What is the number in denary?",
+     "c": [
+      "−20",
+      "10",
+      "−10",
+      "−5"
+     ],
+     "a": 2,
+     "e": "The exponent 0100 is 4, so move the binary point 4 places right. The mantissa is −0.625, so the value is −0.625 × 2<sup>4</sup> = −10."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0101000</b> &nbsp; Exponent <b>1110</b><br>What is the number in denary?",
+     "c": [
+      "0.171875",
+      "−0.34375",
+      "−0.0859375",
+      "−0.171875"
+     ],
+     "a": 3,
+     "e": "The exponent 1110 is −2, so move the binary point 2 places left. The mantissa is −0.6875, so the value is −0.6875 × 2<sup>−2</sup> = −0.171875."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1011100</b> &nbsp; Exponent <b>1111</b><br>What is the number in denary?",
+     "c": [
+      "−0.359375",
+      "0.1796875",
+      "0.359375",
+      "0.71875"
+     ],
+     "a": 2,
+     "e": "The exponent 1111 is −1, so move the binary point 1 place left. The mantissa is 0.71875, so the value is 0.71875 × 2<sup>−1</sup> = 0.359375."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0000000</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−2",
+      "2",
+      "−1",
+      "−4"
+     ],
+     "a": 0,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is −1, so the value is −1 × 2<sup>1</sup> = −2."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100000</b> &nbsp; Exponent <b>0111</b><br>What is the number in denary?",
+     "c": [
+      "−96",
+      "192",
+      "48",
+      "96"
+     ],
+     "a": 3,
+     "e": "The exponent 0111 is 7, so move the binary point 7 places right. The mantissa is 0.75, so the value is 0.75 × 2<sup>7</sup> = 96."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100100</b> &nbsp; Exponent <b>0011</b><br>What is the number in denary?",
+     "c": [
+      "12.5",
+      "6.25",
+      "3.125",
+      "−6.25"
+     ],
+     "a": 1,
+     "e": "The exponent 0011 is 3, so move the binary point 3 places right. The mantissa is 0.78125, so the value is 0.78125 × 2<sup>3</sup> = 6.25."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1110100</b> &nbsp; Exponent <b>0111</b><br>What is the number in denary?",
+     "c": [
+      "58",
+      "232",
+      "−116",
+      "116"
+     ],
+     "a": 3,
+     "e": "The exponent 0111 is 7, so move the binary point 7 places right. The mantissa is 0.90625, so the value is 0.90625 × 2<sup>7</sup> = 116."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1101100</b> &nbsp; Exponent <b>0101</b><br>What is the number in denary?",
+     "c": [
+      "54",
+      "27",
+      "13.5",
+      "−27"
+     ],
+     "a": 1,
+     "e": "The exponent 0101 is 5, so move the binary point 5 places right. The mantissa is 0.84375, so the value is 0.84375 × 2<sup>5</sup> = 27."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0001100</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−0.90625",
+      "−1.8125",
+      "1.8125",
+      "−3.625"
+     ],
+     "a": 1,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is −0.90625, so the value is −0.90625 × 2<sup>1</sup> = −1.8125."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1111100</b> &nbsp; Exponent <b>0110</b><br>What is the number in denary?",
+     "c": [
+      "62",
+      "−62",
+      "31",
+      "124"
+     ],
+     "a": 0,
+     "e": "The exponent 0110 is 6, so move the binary point 6 places right. The mantissa is 0.96875, so the value is 0.96875 × 2<sup>6</sup> = 62."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1110000</b> &nbsp; Exponent <b>0110</b><br>What is the number in denary?",
+     "c": [
+      "28",
+      "−56",
+      "112",
+      "56"
+     ],
+     "a": 3,
+     "e": "The exponent 0110 is 6, so move the binary point 6 places right. The mantissa is 0.875, so the value is 0.875 × 2<sup>6</sup> = 56."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1010000</b> &nbsp; Exponent <b>0010</b><br>What is the number in denary?",
+     "c": [
+      "2.5",
+      "5",
+      "−2.5",
+      "1.25"
+     ],
+     "a": 0,
+     "e": "The exponent 0010 is 2, so move the binary point 2 places right. The mantissa is 0.625, so the value is 0.625 × 2<sup>2</sup> = 2.5."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1110000</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−1.75",
+      "1.75",
+      "3.5",
+      "0.875"
+     ],
+     "a": 1,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is 0.875, so the value is 0.875 × 2<sup>1</sup> = 1.75."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1011000</b> &nbsp; Exponent <b>0011</b><br>What is the number in denary?",
+     "c": [
+      "−5.5",
+      "5.5",
+      "2.75",
+      "11"
+     ],
+     "a": 1,
+     "e": "The exponent 0011 is 3, so move the binary point 3 places right. The mantissa is 0.6875, so the value is 0.6875 × 2<sup>3</sup> = 5.5."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1111000</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−1.875",
+      "3.75",
+      "1.875",
+      "0.9375"
+     ],
+     "a": 2,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is 0.9375, so the value is 0.9375 × 2<sup>1</sup> = 1.875."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0000100</b> &nbsp; Exponent <b>0100</b><br>What is the number in denary?",
+     "c": [
+      "15.5",
+      "−7.75",
+      "−31",
+      "−15.5"
+     ],
+     "a": 3,
+     "e": "The exponent 0100 is 4, so move the binary point 4 places right. The mantissa is −0.96875, so the value is −0.96875 × 2<sup>4</sup> = −15.5."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100100</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "1.5625",
+      "0.78125",
+      "3.125",
+      "−1.5625"
+     ],
+     "a": 0,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is 0.78125, so the value is 0.78125 × 2<sup>1</sup> = 1.5625."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1101000</b> &nbsp; Exponent <b>0110</b><br>What is the number in denary?",
+     "c": [
+      "−52",
+      "104",
+      "52",
+      "26"
+     ],
+     "a": 2,
+     "e": "The exponent 0110 is 6, so move the binary point 6 places right. The mantissa is 0.8125, so the value is 0.8125 × 2<sup>6</sup> = 52."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1011000</b> &nbsp; Exponent <b>0101</b><br>What is the number in denary?",
+     "c": [
+      "11",
+      "−22",
+      "22",
+      "44"
+     ],
+     "a": 2,
+     "e": "The exponent 0101 is 5, so move the binary point 5 places right. The mantissa is 0.6875, so the value is 0.6875 × 2<sup>5</sup> = 22."
+    }
+   ]
+  },
+  {
+   "title": "Normalisation",
+   "items": [
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0101011",
+      "1.0111001",
+      "0.0100000",
+      "1.1001100"
+     ],
+     "a": 1,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1111011",
+      "1.1010110",
+      "1.1111101",
+      "1.0111011"
+     ],
+     "a": 3,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0001000",
+      "1.1110000",
+      "1.1000011",
+      "1.0000111"
+     ],
+     "a": 3,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.1111110",
+      "0.0101110",
+      "1.1011011",
+      "1.1000111"
+     ],
+     "a": 0,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0100100",
+      "1.1010100",
+      "0.0111101",
+      "1.0010000"
+     ],
+     "a": 3,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1111110",
+      "0.0100100",
+      "1.0101011",
+      "1.1011111"
+     ],
+     "a": 2,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0001011",
+      "0.1100011",
+      "0.0110011",
+      "1.1011101"
+     ],
+     "a": 1,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1101101",
+      "1.1100100",
+      "0.1001011",
+      "0.0101110"
+     ],
+     "a": 2,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.0000010",
+      "1.1100010",
+      "1.1101100",
+      "1.1110111"
+     ],
+     "a": 0,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0000100</b> &nbsp; Exponent <b>1111</b><br>What is the number in denary?",
+     "c": [
+      "−0.484375",
+      "−0.2421875",
+      "0.484375",
+      "−0.96875"
+     ],
+     "a": 0,
+     "e": "The exponent 1111 is −1, so move the binary point 1 place left. The mantissa is −0.96875, so the value is −0.96875 × 2<sup>−1</sup> = −0.484375."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1101100</b> &nbsp; Exponent <b>1111</b><br>What is the number in denary?",
+     "c": [
+      "0.84375",
+      "0.2109375",
+      "0.421875",
+      "−0.421875"
+     ],
+     "a": 2,
+     "e": "The exponent 1111 is −1, so move the binary point 1 place left. The mantissa is 0.84375, so the value is 0.84375 × 2<sup>−1</sup> = 0.421875."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1110000</b> &nbsp; Exponent <b>0100</b><br>What is the number in denary?",
+     "c": [
+      "−14",
+      "7",
+      "28",
+      "14"
+     ],
+     "a": 3,
+     "e": "The exponent 0100 is 4, so move the binary point 4 places right. The mantissa is 0.875, so the value is 0.875 × 2<sup>4</sup> = 14."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100100</b> &nbsp; Exponent <b>0010</b><br>What is the number in denary?",
+     "c": [
+      "−3.125",
+      "3.125",
+      "1.5625",
+      "6.25"
+     ],
+     "a": 1,
+     "e": "The exponent 0010 is 2, so move the binary point 2 places right. The mantissa is 0.78125, so the value is 0.78125 × 2<sup>2</sup> = 3.125."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1011011",
+      "0.1110000",
+      "0.0100110",
+      "1.1111010"
+     ],
+     "a": 1,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1001000</b> &nbsp; Exponent <b>1111</b><br>What is the number in denary?",
+     "c": [
+      "0.140625",
+      "−0.28125",
+      "0.28125",
+      "0.5625"
+     ],
+     "a": 2,
+     "e": "The exponent 1111 is −1, so move the binary point 1 place left. The mantissa is 0.5625, so the value is 0.5625 × 2<sup>−1</sup> = 0.28125."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0000111",
+      "0.0101111",
+      "0.1001010",
+      "0.0000100"
+     ],
+     "a": 2,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100000</b> &nbsp; Exponent <b>0011</b><br>What is the number in denary?",
+     "c": [
+      "−6",
+      "12",
+      "3",
+      "6"
+     ],
+     "a": 3,
+     "e": "The exponent 0011 is 3, so move the binary point 3 places right. The mantissa is 0.75, so the value is 0.75 × 2<sup>3</sup> = 6."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1100000</b> &nbsp; Exponent <b>1110</b><br>What is the number in denary?",
+     "c": [
+      "0.1875",
+      "−0.1875",
+      "0.09375",
+      "0.375"
+     ],
+     "a": 0,
+     "e": "The exponent 1110 is −2, so move the binary point 2 places left. The mantissa is 0.75, so the value is 0.75 × 2<sup>−2</sup> = 0.1875."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0000111",
+      "0.1101010",
+      "1.1101100",
+      "0.0011101"
+     ],
+     "a": 1,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0000000</b> &nbsp; Exponent <b>0111</b><br>What is the number in denary?",
+     "c": [
+      "−128",
+      "−256",
+      "−64",
+      "128"
+     ],
+     "a": 0,
+     "e": "The exponent 0111 is 7, so move the binary point 7 places right. The mantissa is −1, so the value is −1 × 2<sup>7</sup> = −128."
+    }
+   ]
+  },
+  {
+   "title": "Bitwise masks",
+   "items": [
+    {
+     "q": "What is <b>10010001 XOR 00001111</b>?",
+     "c": [
+      "10011111",
+      "00000001",
+      "10011110",
+      "01101110"
+     ],
+     "a": 2,
+     "e": "XOR flips the bits where the mask has a 1, giving 10011110."
+    },
+    {
+     "q": "The binary number <b>00110001</b> is shifted 1 place to the right. What is the result in denary?",
+     "c": [
+      "24",
+      "49",
+      "25",
+      "98"
+     ],
+     "a": 0,
+     "e": "A right shift by 1 divides by 2<sup>1</sup> = 2 and drops any remainder: 49 ÷ 2 = 24."
+    },
+    {
+     "q": "What is <b>10110100 AND 11110000</b>?",
+     "c": [
+      "01001011",
+      "01000100",
+      "11110100",
+      "10110000"
+     ],
+     "a": 3,
+     "e": "AND keeps only the bits where the mask has a 1, giving 10110000."
+    },
+    {
+     "q": "The binary number <b>00111110</b> is shifted 1 place to the left. What is the result in denary?",
+     "c": [
+      "125",
+      "124",
+      "62",
+      "31"
+     ],
+     "a": 1,
+     "e": "A left shift by 1 multiplies by 2<sup>1</sup> = 2: 62 × 2 = 124."
+    },
+    {
+     "q": "What is <b>01001110 AND 00111100</b>?",
+     "c": [
+      "00001100",
+      "01111110",
+      "10110001",
+      "01110010"
+     ],
+     "a": 0,
+     "e": "AND keeps only the bits where the mask has a 1, giving 00001100."
+    },
+    {
+     "q": "What is <b>10110110 AND 01010101</b>?",
+     "c": [
+      "01001001",
+      "11100011",
+      "00010100",
+      "11110111"
+     ],
+     "a": 2,
+     "e": "AND keeps only the bits where the mask has a 1, giving 00010100."
+    },
+    {
+     "q": "The binary number <b>01001110</b> is shifted 1 place to the right. What is the result in denary?",
+     "c": [
+      "40",
+      "156",
+      "78",
+      "39"
+     ],
+     "a": 3,
+     "e": "A right shift by 1 divides by 2<sup>1</sup> = 2 and drops any remainder: 78 ÷ 2 = 39."
+    },
+    {
+     "q": "What is <b>00100001 OR 11110000</b>?",
+     "c": [
+      "00100000",
+      "11110001",
+      "11010001",
+      "11011110"
+     ],
+     "a": 1,
+     "e": "OR sets to 1 the bits where the mask has a 1, giving 11110001."
+    },
+    {
+     "q": "What is <b>10000110 XOR 00111100</b>?",
+     "c": [
+      "00000100",
+      "10111110",
+      "10111010",
+      "01111001"
+     ],
+     "a": 2,
+     "e": "XOR flips the bits where the mask has a 1, giving 10111010."
+    },
+    {
+     "q": "The binary number <b>10001001</b> is shifted 1 place to the right. What is the result in denary?",
+     "c": [
+      "68",
+      "274",
+      "69",
+      "137"
+     ],
+     "a": 0,
+     "e": "A right shift by 1 divides by 2<sup>1</sup> = 2 and drops any remainder: 137 ÷ 2 = 68."
+    },
+    {
+     "q": "What is <b>10001001 XOR 11000011</b>?",
+     "c": [
+      "01110110",
+      "10000001",
+      "11001011",
+      "01001010"
+     ],
+     "a": 3,
+     "e": "XOR flips the bits where the mask has a 1, giving 01001010."
+    },
+    {
+     "q": "What is <b>10111000 AND 10000001</b>?",
+     "c": [
+      "10000000",
+      "01000111",
+      "10111001",
+      "00111001"
+     ],
+     "a": 0,
+     "e": "AND keeps only the bits where the mask has a 1, giving 10000000."
+    },
+    {
+     "q": "What is <b>00110100 AND 10101010</b>?",
+     "c": [
+      "11001011",
+      "10111110",
+      "10011110",
+      "00100000"
+     ],
+     "a": 3,
+     "e": "AND keeps only the bits where the mask has a 1, giving 00100000."
+    },
+    {
+     "q": "What is <b>11011010 AND 10101010</b>?",
+     "c": [
+      "01110000",
+      "10001010",
+      "00100101",
+      "11111010"
+     ],
+     "a": 1,
+     "e": "AND keeps only the bits where the mask has a 1, giving 10001010."
+    },
+    {
+     "q": "What is <b>10100111 XOR 11000011</b>?",
+     "c": [
+      "01100100",
+      "11100111",
+      "01011000",
+      "10000011"
+     ],
+     "a": 0,
+     "e": "XOR flips the bits where the mask has a 1, giving 01100100."
+    },
+    {
+     "q": "What is <b>00011000 AND 11110000</b>?",
+     "c": [
+      "11101000",
+      "00010000",
+      "11111000",
+      "11100111"
+     ],
+     "a": 1,
+     "e": "AND keeps only the bits where the mask has a 1, giving 00010000."
+    },
+    {
+     "q": "The binary number <b>00101010</b> is shifted 2 places to the left. What is the result in denary?",
+     "c": [
+      "10",
+      "84",
+      "168",
+      "169"
+     ],
+     "a": 2,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 42 × 4 = 168."
+    },
+    {
+     "q": "What is <b>10010001 OR 10000001</b>?",
+     "c": [
+      "00010000",
+      "01101110",
+      "10000001",
+      "10010001"
+     ],
+     "a": 3,
+     "e": "OR sets to 1 the bits where the mask has a 1, giving 10010001."
+    },
+    {
+     "q": "What is <b>00110101 AND 11110000</b>?",
+     "c": [
+      "11110101",
+      "00110000",
+      "11001010",
+      "11000101"
+     ],
+     "a": 1,
+     "e": "AND keeps only the bits where the mask has a 1, giving 00110000."
+    },
+    {
+     "q": "The binary number <b>00111001</b> is shifted 2 places to the left. What is the result in denary?",
+     "c": [
+      "14",
+      "229",
+      "228",
+      "114"
+     ],
+     "a": 2,
+     "e": "A left shift by 2 multiplies by 2<sup>2</sup> = 4: 57 × 4 = 228."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0110.0011</b>. What is it in denary?",
+     "c": [
+      "99",
+      "6.3",
+      "6.1875",
+      "6.75"
+     ],
+     "a": 2,
+     "e": "Before the point: 6. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.1875. Total 6.1875."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0101100</b> &nbsp; Exponent <b>0011</b><br>What is the number in denary?",
+     "c": [
+      "−10.5",
+      "5.25",
+      "−5.25",
+      "−2.625"
+     ],
+     "a": 2,
+     "e": "The exponent 0011 is 3, so move the binary point 3 places right. The mantissa is −0.65625, so the value is −0.65625 × 2<sup>3</sup> = −5.25."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "0.0000011",
+      "1.1001101",
+      "1.1100111",
+      "0.1001101"
+     ],
+     "a": 3,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "What is <b>11110001 XOR 00001111</b>?",
+     "c": [
+      "00001110",
+      "00000001",
+      "11111110",
+      "11111111"
+     ],
+     "a": 2,
+     "e": "XOR flips the bits where the mask has a 1, giving 11111110."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1001000</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−1.125",
+      "1.125",
+      "2.25",
+      "0.5625"
+     ],
+     "a": 1,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is 0.5625, so the value is 0.5625 × 2<sup>1</sup> = 1.125."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.0010011",
+      "1.1001001",
+      "0.0011011",
+      "0.0010011"
+     ],
+     "a": 0,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "What is <b>00010011 XOR 00001111</b>?",
+     "c": [
+      "00000011",
+      "11101100",
+      "00011111",
+      "00011100"
+     ],
+     "a": 3,
+     "e": "XOR flips the bits where the mask has a 1, giving 00011100."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0011.0010</b>. What is it in denary?",
+     "c": [
+      "3.125",
+      "3.25",
+      "50",
+      "3.2"
+     ],
+     "a": 0,
+     "e": "Before the point: 3. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.125. Total 3.125."
+    },
+    {
+     "q": "This unsigned fixed point binary number has 4 bits before the binary point: <b>0100.1100</b>. What is it in denary?",
+     "c": [
+      "4.75",
+      "4.1875",
+      "5.2",
+      "76"
+     ],
+     "a": 0,
+     "e": "Before the point: 4. After it the bits are worth ½, ¼, ⅛ and 1/16: 0.75. Total 4.75."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1101011",
+      "0.0010110",
+      "0.0011111",
+      "0.1110101"
+     ],
+     "a": 3,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "Which 8-bit two’s complement mantissa is <b>normalised</b>? (The binary point is after the first bit.)",
+     "c": [
+      "1.1011010",
+      "1.1100110",
+      "0.1000111",
+      "0.0110000"
+     ],
+     "a": 2,
+     "e": "A normalised mantissa starts 0.1 for a positive number or 1.0 for a negative number, giving the most precision for the bits available."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1010000</b> &nbsp; Exponent <b>0100</b><br>What is the number in denary?",
+     "c": [
+      "10",
+      "5",
+      "20",
+      "−10"
+     ],
+     "a": 0,
+     "e": "The exponent 0100 is 4, so move the binary point 4 places right. The mantissa is 0.625, so the value is 0.625 × 2<sup>4</sup> = 10."
+    },
+    {
+     "q": "What is <b>00011100 OR 00111100</b>?",
+     "c": [
+      "11100011",
+      "00011100",
+      "00111100",
+      "00100000"
+     ],
+     "a": 2,
+     "e": "OR sets to 1 the bits where the mask has a 1, giving 00111100."
+    },
+    {
+     "q": "What is <b>00101101 XOR 11110000</b>?",
+     "c": [
+      "11111101",
+      "11011101",
+      "11010010",
+      "00100000"
+     ],
+     "a": 1,
+     "e": "XOR flips the bits where the mask has a 1, giving 11011101."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1111000</b> &nbsp; Exponent <b>0100</b><br>What is the number in denary?",
+     "c": [
+      "7.5",
+      "−15",
+      "30",
+      "15"
+     ],
+     "a": 3,
+     "e": "The exponent 0100 is 4, so move the binary point 4 places right. The mantissa is 0.9375, so the value is 0.9375 × 2<sup>4</sup> = 15."
+    },
+    {
+     "q": "What is <b>11001101 XOR 01010101</b>?",
+     "c": [
+      "01000101",
+      "10011000",
+      "11011101",
+      "00110010"
+     ],
+     "a": 1,
+     "e": "XOR flips the bits where the mask has a 1, giving 10011000."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>0.1000100</b> &nbsp; Exponent <b>0101</b><br>What is the number in denary?",
+     "c": [
+      "−17",
+      "34",
+      "8.5",
+      "17"
+     ],
+     "a": 3,
+     "e": "The exponent 0101 is 5, so move the binary point 5 places right. The mantissa is 0.53125, so the value is 0.53125 × 2<sup>5</sup> = 17."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0010000</b> &nbsp; Exponent <b>0011</b><br>What is the number in denary?",
+     "c": [
+      "−7",
+      "−14",
+      "7",
+      "−3.5"
+     ],
+     "a": 0,
+     "e": "The exponent 0011 is 3, so move the binary point 3 places right. The mantissa is −0.875, so the value is −0.875 × 2<sup>3</sup> = −7."
+    },
+    {
+     "q": "What is <b>01000110 XOR 11110000</b>?",
+     "c": [
+      "11110110",
+      "10110110",
+      "10111001",
+      "01000000"
+     ],
+     "a": 1,
+     "e": "XOR flips the bits where the mask has a 1, giving 10110110."
+    },
+    {
+     "q": "A floating point number has an 8-bit two’s complement mantissa and a 4-bit two’s complement exponent.<br>Mantissa <b>1.0100100</b> &nbsp; Exponent <b>0001</b><br>What is the number in denary?",
+     "c": [
+      "−0.71875",
+      "−1.4375",
+      "−2.875",
+      "1.4375"
+     ],
+     "a": 1,
+     "e": "The exponent 0001 is 1, so move the binary point 1 place right. The mantissa is −0.71875, so the value is −0.71875 × 2<sup>1</sup> = −1.4375."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 21,
+ "updated": "2026-12-08",
+ "country": "ie",
+ "subject": "computing",
+ "grade": "fifth-year"
+}

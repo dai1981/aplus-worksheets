@@ -1,0 +1,1157 @@
+{
+ "slug": "databases-and-normalisation",
+ "title": "Databases, SQL and normalisation",
+ "seo_title": "Databases – 5th Year Computer Science Worksheets with Answers (Ireland)",
+ "short_title": "Databases",
+ "domain": "Data and data representation",
+ "standard_code": "Leaving Certificate Computer Science · Data and data representation",
+ "standard_url": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/",
+ "standard_text": "relational databases, keys, entity relationship modelling, normalisation to 3NF, SQL, referential integrity, transaction processing, ACID and record locking (summary; Leaving Certificate Computer Science specification, Data and data representation).",
+ "meta_desc": "Free 5th Year Leaving Certificate Higher Level Computer Science worksheets on databases: relational databases, primary, foreign and secondary keys, normalisation to third normal form, SQL and transaction processing (ACID). 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Normalise to remove redundancy",
+ "key_sub": "1NF: no repeating groups; 2NF: no partial dependencies; 3NF: no non-key dependencies.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>relational database</b> stores data in linked tables. <b>Primary keys</b> identify records and <b>foreign keys</b> link tables. <b>Normalisation</b> (1NF, 2NF, 3NF) removes redundancy. <b>SQL</b> queries data, and <b>transactions</b> follow <b>ACID</b>: atomicity, consistency, isolation, durability. <b>Record locking</b> stops clashes.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Two clerks update the same stock record at the same moment. What prevents a lost update?</p><p class='sn-ex-s'>Both read the old value.</p><p class='sn-ex-s'>Lock the record until the first update is saved.</p><p class='sn-ex-a'>Answer: Record locking</p></div><h2>Common mistakes</h2><ul><li>Confusing a foreign key with a secondary key.</li><li>Thinking a flat file has no redundancy.</li></ul>",
+ "faq": [
+  {
+   "q": "What is referential integrity?",
+   "a": "Every foreign key value must match an existing primary key, so links never point to missing records."
+  },
+  {
+   "q": "Why normalise a database?",
+   "a": "To remove repeated data, which saves space and stops inconsistent copies."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Keys and terms",
+   "items": [
+    {
+     "q": "Which is the best description of a transaction?",
+     "c": [
+      "every foreign key must match an existing primary key",
+      "all the data in a single table",
+      "a single logical operation on the database that must be completed in full",
+      "data in several linked tables to reduce redundancy"
+     ],
+     "a": 2,
+     "e": "A transaction: a single logical operation on the database that must be completed in full."
+    },
+    {
+     "q": "Which is described here: a field that uniquely identifies each record?",
+     "c": [
+      "a secondary key",
+      "a transaction",
+      "a relational database",
+      "a primary key"
+     ],
+     "a": 3,
+     "e": "A primary key: a field that uniquely identifies each record."
+    },
+    {
+     "q": "Which is described here: all the data in a single table?",
+     "c": [
+      "record locking",
+      "a foreign key",
+      "data redundancy",
+      "a flat file database"
+     ],
+     "a": 3,
+     "e": "A flat file database: all the data in a single table."
+    },
+    {
+     "q": "Which is described here: a single logical operation on the database that must be completed in full?",
+     "c": [
+      "a transaction",
+      "data redundancy",
+      "referential integrity",
+      "a foreign key"
+     ],
+     "a": 0,
+     "e": "A transaction: a single logical operation on the database that must be completed in full."
+    },
+    {
+     "q": "Which is the best description of data redundancy?",
+     "c": [
+      "data in several linked tables to reduce redundancy",
+      "stops two users changing the same record at the same time",
+      "a field that is indexed so records can be searched quickly by it",
+      "the same data being stored more than once"
+     ],
+     "a": 3,
+     "e": "Data redundancy: the same data being stored more than once."
+    },
+    {
+     "q": "Which is the best description of referential integrity?",
+     "c": [
+      "every foreign key must match an existing primary key",
+      "stops two users changing the same record at the same time",
+      "a field that is indexed so records can be searched quickly by it",
+      "data in several linked tables to reduce redundancy"
+     ],
+     "a": 0,
+     "e": "Referential integrity: every foreign key must match an existing primary key."
+    },
+    {
+     "q": "Which is the best description of a primary key?",
+     "c": [
+      "a field that links to the primary key of another table",
+      "a field that uniquely identifies each record",
+      "stops two users changing the same record at the same time",
+      "all the data in a single table"
+     ],
+     "a": 1,
+     "e": "A primary key: a field that uniquely identifies each record."
+    },
+    {
+     "q": "Which is the best description of record locking?",
+     "c": [
+      "stops two users changing the same record at the same time",
+      "a single logical operation on the database that must be completed in full",
+      "a field that uniquely identifies each record",
+      "every foreign key must match an existing primary key"
+     ],
+     "a": 0,
+     "e": "Record locking: stops two users changing the same record at the same time."
+    },
+    {
+     "q": "Which is the best description of a secondary key?",
+     "c": [
+      "a field that is indexed so records can be searched quickly by it",
+      "all the data in a single table",
+      "every foreign key must match an existing primary key",
+      "stops two users changing the same record at the same time"
+     ],
+     "a": 0,
+     "e": "A secondary key: a field that is indexed so records can be searched quickly by it."
+    },
+    {
+     "q": "Which is described here: a field that links to the primary key of another table?",
+     "c": [
+      "a flat file database",
+      "data redundancy",
+      "a foreign key",
+      "a secondary key"
+     ],
+     "a": 2,
+     "e": "A foreign key: a field that links to the primary key of another table."
+    },
+    {
+     "q": "Which is described here: a field that is indexed so records can be searched quickly by it?",
+     "c": [
+      "a flat file database",
+      "a transaction",
+      "record locking",
+      "a secondary key"
+     ],
+     "a": 3,
+     "e": "A secondary key: a field that is indexed so records can be searched quickly by it."
+    },
+    {
+     "q": "Which is described here: data in several linked tables to reduce redundancy?",
+     "c": [
+      "a relational database",
+      "a transaction",
+      "record locking",
+      "data redundancy"
+     ],
+     "a": 0,
+     "e": "A relational database: data in several linked tables to reduce redundancy."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a primary key – a single logical operation on the database that must be completed in full",
+      "a secondary key – a single logical operation on the database that must be completed in full",
+      "data redundancy – a field that is indexed so records can be searched quickly by it",
+      "a transaction – a single logical operation on the database that must be completed in full"
+     ],
+     "a": 3,
+     "e": "A transaction: a single logical operation on the database that must be completed in full."
+    },
+    {
+     "q": "Which is described here: every foreign key must match an existing primary key?",
+     "c": [
+      "a foreign key",
+      "referential integrity",
+      "a secondary key",
+      "a relational database"
+     ],
+     "a": 1,
+     "e": "Referential integrity: every foreign key must match an existing primary key."
+    },
+    {
+     "q": "Which is described here: the same data being stored more than once?",
+     "c": [
+      "a flat file database",
+      "data redundancy",
+      "a relational database",
+      "referential integrity"
+     ],
+     "a": 1,
+     "e": "Data redundancy: the same data being stored more than once."
+    },
+    {
+     "q": "Which is the best description of a flat file database?",
+     "c": [
+      "a field that links to the primary key of another table",
+      "data in several linked tables to reduce redundancy",
+      "all the data in a single table",
+      "a field that uniquely identifies each record"
+     ],
+     "a": 2,
+     "e": "A flat file database: all the data in a single table."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "record locking – every foreign key must match an existing primary key",
+      "data redundancy – all the data in a single table",
+      "referential integrity – every foreign key must match an existing primary key",
+      "a flat file database – data in several linked tables to reduce redundancy"
+     ],
+     "a": 2,
+     "e": "Referential integrity: every foreign key must match an existing primary key."
+    },
+    {
+     "q": "Which is the best description of a foreign key?",
+     "c": [
+      "a single logical operation on the database that must be completed in full",
+      "a field that links to the primary key of another table",
+      "a field that is indexed so records can be searched quickly by it",
+      "all the data in a single table"
+     ],
+     "a": 1,
+     "e": "A foreign key: a field that links to the primary key of another table."
+    },
+    {
+     "q": "Which is described here: stops two users changing the same record at the same time?",
+     "c": [
+      "data redundancy",
+      "record locking",
+      "a primary key",
+      "a transaction"
+     ],
+     "a": 1,
+     "e": "Record locking: stops two users changing the same record at the same time."
+    },
+    {
+     "q": "Which is the best description of a relational database?",
+     "c": [
+      "a field that uniquely identifies each record",
+      "a field that is indexed so records can be searched quickly by it",
+      "data in several linked tables to reduce redundancy",
+      "the same data being stored more than once"
+     ],
+     "a": 2,
+     "e": "A relational database: data in several linked tables to reduce redundancy."
+    }
+   ]
+  },
+  {
+   "title": "Normalisation and ACID",
+   "items": [
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "consistency – transactions running at the same time do not affect each other",
+      "third normal form (3NF) – no repeating groups and every field holds a single value",
+      "atomicity – once a transaction is committed it stays saved, even after a crash",
+      "isolation – transactions running at the same time do not affect each other"
+     ],
+     "a": 3,
+     "e": "Isolation: transactions running at the same time do not affect each other."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'black'</span>",
+     "c": [
+      "0",
+      "1",
+      "7",
+      "2"
+     ],
+     "a": 1,
+     "e": "The matching records are: Max."
+    },
+    {
+     "q": "Which is the best description of consistency?",
+     "c": [
+      "no repeating groups and every field holds a single value",
+      "a transaction keeps the database valid according to its rules",
+      "once a transaction is committed it stays saved, even after a crash",
+      "a transaction is done completely or not at all"
+     ],
+     "a": 1,
+     "e": "Consistency: a transaction keeps the database valid according to its rules."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'black'</span>",
+     "c": [
+      "2",
+      "0",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "The matching records are: Rosie, Daisy, Ollie."
+    },
+    {
+     "q": "Which is described here: in 1NF and no partial dependencies on part of a composite key?",
+     "c": [
+      "first normal form (1NF)",
+      "third normal form (3NF)",
+      "durability",
+      "second normal form (2NF)"
+     ],
+     "a": 3,
+     "e": "Second normal form (2NF): in 1NF and no partial dependencies on part of a composite key."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "second normal form (2NF) – a transaction is done completely or not at all",
+      "consistency – once a transaction is committed it stays saved, even after a crash",
+      "third normal form (3NF) – in 2NF and no non-key field depends on another non-key field",
+      "durability – in 1NF and no partial dependencies on part of a composite key"
+     ],
+     "a": 2,
+     "e": "Third normal form (3NF): in 2NF and no non-key field depends on another non-key field."
+    },
+    {
+     "q": "Which is the best description of isolation?",
+     "c": [
+      "no repeating groups and every field holds a single value",
+      "a transaction keeps the database valid according to its rules",
+      "a transaction is done completely or not at all",
+      "transactions running at the same time do not affect each other"
+     ],
+     "a": 3,
+     "e": "Isolation: transactions running at the same time do not affect each other."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "durability – transactions running at the same time do not affect each other",
+      "atomicity – a transaction is done completely or not at all",
+      "first normal form (1NF) – a transaction keeps the database valid according to its rules",
+      "third normal form (3NF) – no repeating groups and every field holds a single value"
+     ],
+     "a": 1,
+     "e": "Atomicity: a transaction is done completely or not at all."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rosie, Ollie, Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 4</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "The matching records are: Ollie."
+    },
+    {
+     "q": "Which is described here: in 2NF and no non-key field depends on another non-key field?",
+     "c": [
+      "third normal form (3NF)",
+      "second normal form (2NF)",
+      "atomicity",
+      "first normal form (1NF)"
+     ],
+     "a": 0,
+     "e": "Third normal form (3NF): in 2NF and no non-key field depends on another non-key field."
+    },
+    {
+     "q": "Which is described here: transactions running at the same time do not affect each other?",
+     "c": [
+      "second normal form (2NF)",
+      "isolation",
+      "first normal form (1NF)",
+      "durability"
+     ],
+     "a": 1,
+     "e": "Isolation: transactions running at the same time do not affect each other."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "2",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Milo, Rosie, Ollie."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "atomicity – a transaction is done completely or not at all",
+      "first normal form (1NF) – in 2NF and no non-key field depends on another non-key field",
+      "durability – once a transaction is committed it stays saved, even after a crash",
+      "third normal form (3NF) – in 2NF and no non-key field depends on another non-key field"
+     ],
+     "a": 1,
+     "e": "First normal form (1NF): no repeating groups and every field holds a single value."
+    },
+    {
+     "q": "Which is described here: no repeating groups and every field holds a single value?",
+     "c": [
+      "first normal form (1NF)",
+      "durability",
+      "isolation",
+      "atomicity"
+     ],
+     "a": 0,
+     "e": "First normal form (1NF): no repeating groups and every field holds a single value."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'brown'</span>",
+     "c": [
+      "1",
+      "0",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "The matching records are: Rosie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "The matching records are: Darragh, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Bella, Darragh, Ollie, Tom."
+    },
+    {
+     "q": "Which is described here: a transaction is done completely or not at all?",
+     "c": [
+      "isolation",
+      "consistency",
+      "atomicity",
+      "durability"
+     ],
+     "a": 2,
+     "e": "Atomicity: a transaction is done completely or not at all."
+    }
+   ]
+  },
+  {
+   "title": "SQL commands",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "DROP TABLE – deletes a whole table",
+      "SELECT – chooses the fields to return",
+      "FROM – names the table to search",
+      "DELETE FROM – sets the condition records must meet"
+     ],
+     "a": 3,
+     "e": "DELETE FROM: removes records."
+    },
+    {
+     "q": "Which SQL keyword removes records?",
+     "c": [
+      "DELETE FROM",
+      "ORDER BY",
+      "JOIN",
+      "WHERE"
+     ],
+     "a": 0,
+     "e": "DELETE FROM: removes records."
+    },
+    {
+     "q": "Which SQL keyword sets the condition records must meet?",
+     "c": [
+      "UPDATE",
+      "WHERE",
+      "SELECT",
+      "INSERT INTO"
+     ],
+     "a": 1,
+     "e": "WHERE: sets the condition records must meet."
+    },
+    {
+     "q": "What does DELETE FROM do in SQL?",
+     "c": [
+      "removes records",
+      "chooses the fields to return",
+      "names the table to search",
+      "sorts the results"
+     ],
+     "a": 0,
+     "e": "DELETE FROM: removes records."
+    },
+    {
+     "q": "Which SQL keyword chooses the fields to return?",
+     "c": [
+      "DELETE FROM",
+      "SELECT",
+      "INSERT INTO",
+      "DROP TABLE"
+     ],
+     "a": 1,
+     "e": "SELECT: chooses the fields to return."
+    },
+    {
+     "q": "What does UPDATE do in SQL?",
+     "c": [
+      "adds a new record",
+      "changes values in existing records",
+      "chooses the fields to return",
+      "sets the condition records must meet"
+     ],
+     "a": 1,
+     "e": "UPDATE: changes values in existing records."
+    },
+    {
+     "q": "What does DROP TABLE do in SQL?",
+     "c": [
+      "adds a new record",
+      "changes values in existing records",
+      "combines rows from two tables using a shared field",
+      "deletes a whole table"
+     ],
+     "a": 3,
+     "e": "DROP TABLE: deletes a whole table."
+    },
+    {
+     "q": "Which SQL keyword adds a new record?",
+     "c": [
+      "ORDER BY",
+      "INSERT INTO",
+      "UPDATE",
+      "DELETE FROM"
+     ],
+     "a": 1,
+     "e": "INSERT INTO: adds a new record."
+    },
+    {
+     "q": "What does ORDER BY do in SQL?",
+     "c": [
+      "sorts the results",
+      "adds a new record",
+      "changes values in existing records",
+      "sets the condition records must meet"
+     ],
+     "a": 0,
+     "e": "ORDER BY: sorts the results."
+    },
+    {
+     "q": "Which SQL keyword names the table to search?",
+     "c": [
+      "DROP TABLE",
+      "JOIN",
+      "FROM",
+      "INSERT INTO"
+     ],
+     "a": 2,
+     "e": "FROM: names the table to search."
+    },
+    {
+     "q": "What does INSERT INTO do in SQL?",
+     "c": [
+      "chooses the fields to return",
+      "sorts the results",
+      "adds a new record",
+      "deletes a whole table"
+     ],
+     "a": 2,
+     "e": "INSERT INTO: adds a new record."
+    },
+    {
+     "q": "What does JOIN do in SQL?",
+     "c": [
+      "names the table to search",
+      "adds a new record",
+      "combines rows from two tables using a shared field",
+      "sorts the results"
+     ],
+     "a": 2,
+     "e": "JOIN: combines rows from two tables using a shared field."
+    },
+    {
+     "q": "What does WHERE do in SQL?",
+     "c": [
+      "combines rows from two tables using a shared field",
+      "removes records",
+      "chooses the fields to return",
+      "sets the condition records must meet"
+     ],
+     "a": 3,
+     "e": "WHERE: sets the condition records must meet."
+    },
+    {
+     "q": "What does SELECT do in SQL?",
+     "c": [
+      "deletes a whole table",
+      "chooses the fields to return",
+      "removes records",
+      "adds a new record"
+     ],
+     "a": 1,
+     "e": "SELECT: chooses the fields to return."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "ORDER BY – removes records",
+      "SELECT – chooses the fields to return",
+      "JOIN – combines rows from two tables using a shared field",
+      "UPDATE – changes values in existing records"
+     ],
+     "a": 0,
+     "e": "ORDER BY: sorts the results."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "UPDATE – changes values in existing records",
+      "DROP TABLE – deletes a whole table",
+      "SELECT – sets the condition records must meet",
+      "DELETE FROM – removes records"
+     ],
+     "a": 2,
+     "e": "SELECT: chooses the fields to return."
+    },
+    {
+     "q": "Which SQL keyword combines rows from two tables using a shared field?",
+     "c": [
+      "INSERT INTO",
+      "DROP TABLE",
+      "JOIN",
+      "SELECT"
+     ],
+     "a": 2,
+     "e": "JOIN: combines rows from two tables using a shared field."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "FROM – removes records",
+      "UPDATE – deletes a whole table",
+      "DELETE FROM – deletes a whole table",
+      "INSERT INTO – adds a new record"
+     ],
+     "a": 3,
+     "e": "INSERT INTO: adds a new record."
+    },
+    {
+     "q": "Which SQL keyword sorts the results?",
+     "c": [
+      "WHERE",
+      "SELECT",
+      "DROP TABLE",
+      "ORDER BY"
+     ],
+     "a": 3,
+     "e": "ORDER BY: sorts the results."
+    },
+    {
+     "q": "Which SQL keyword changes values in existing records?",
+     "c": [
+      "UPDATE",
+      "WHERE",
+      "FROM",
+      "DELETE FROM"
+     ],
+     "a": 0,
+     "e": "UPDATE: changes values in existing records."
+    }
+   ]
+  },
+  {
+   "title": "SQL queries",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Pip, Rex, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Max, Tom, Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "The matching records are: Daisy, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "The matching records are: Rosie, Bella, Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "The matching records are: Luna, Tom, Max."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Daisy, Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'brown'</span>",
+     "c": [
+      "0",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Bella."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "The matching records are: Pip, Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'white'</span>",
+     "c": [
+      "7",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'brown'</span>",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "6"
+     ],
+     "a": 0,
+     "e": "The matching records are: Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "5",
+      "8",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Tom, Darragh, Luna, Ollie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'white'</span>",
+     "c": [
+      "5",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "4",
+      "5",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "The matching records are: Bella, Darragh, Rosie, Rex."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'black'</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "The matching records are: Max, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "The matching records are: Daisy, Bella, Rosie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit'</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "The matching records are: Coco, Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Age &gt; 3</span>",
+     "c": [
+      "7",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The matching records are: Ollie, Luna, Bella, Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "The matching records are: Bella, Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'black'</span>",
+     "c": [
+      "0",
+      "6",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "2",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "The matching records are: Rex, Bella, Rosie."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "What does FROM do in SQL?",
+     "c": [
+      "sets the condition records must meet",
+      "sorts the results",
+      "names the table to search",
+      "removes records"
+     ],
+     "a": 2,
+     "e": "FROM: names the table to search."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'black'</span>",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Max, Tom."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "JOIN – changes values in existing records",
+      "SELECT – chooses the fields to return",
+      "ORDER BY – sorts the results",
+      "WHERE – sets the condition records must meet"
+     ],
+     "a": 0,
+     "e": "JOIN: combines rows from two tables using a shared field."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "2",
+      "5",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Rosie."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'brown'</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "The matching records are: Milo, Rosie, Daisy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat'</span>",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "The matching records are: Luna, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster' AND Colour = 'white'</span>",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The matching records are: Pip."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "record locking – data in several linked tables to reduce redundancy",
+      "a foreign key – a field that links to the primary key of another table",
+      "a primary key – a field that uniquely identifies each record",
+      "a flat file database – all the data in a single table"
+     ],
+     "a": 0,
+     "e": "Record locking: stops two users changing the same record at the same time."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'rabbit' AND Colour = 'white'</span>",
+     "c": [
+      "6",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "The matching records are: Coco."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "6",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "The matching records are: Milo."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "The matching records are: Pip, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog' AND Colour = 'black'</span>",
+     "c": [
+      "0",
+      "2",
+      "7",
+      "1"
+     ],
+     "a": 3,
+     "e": "The matching records are: Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Coco</td><td>rabbit</td><td>1</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'dog'</span>",
+     "c": [
+      "2",
+      "7",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rosie, Rex, Darragh."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rex, Pip, Luna."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Ollie</td><td>cat</td><td>9</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Luna</td><td>cat</td><td>5</td><td>white</td></tr><tr><td>Daisy</td><td>rabbit</td><td>3</td><td>brown</td></tr><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Colour = 'white'</span>",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "The matching records are: Rex, Luna."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "DROP TABLE – deletes a whole table",
+      "FROM – sets the condition records must meet",
+      "WHERE – chooses the fields to return",
+      "UPDATE – sorts the results"
+     ],
+     "a": 0,
+     "e": "DROP TABLE: deletes a whole table."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "data redundancy – all the data in a single table",
+      "a primary key – a single logical operation on the database that must be completed in full",
+      "referential integrity – a field that is indexed so records can be searched quickly by it",
+      "a foreign key – a field that links to the primary key of another table"
+     ],
+     "a": 3,
+     "e": "A foreign key: a field that links to the primary key of another table."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "UPDATE – removes records",
+      "FROM – names the table to search",
+      "SELECT – combines rows from two tables using a shared field",
+      "INSERT INTO – chooses the fields to return"
+     ],
+     "a": 1,
+     "e": "FROM: names the table to search."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Max</td><td>cat</td><td>2</td><td>black</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Pip</td><td>hamster</td><td>2</td><td>white</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'cat' AND Colour = 'black'</span>",
+     "c": [
+      "5",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "The matching records are: Max, Tom."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Name</th><th>Animal</th><th>Age</th><th>Colour</th></tr></thead><tbody><tr><td>Rex</td><td>dog</td><td>3</td><td>white</td></tr><tr><td>Milo</td><td>hamster</td><td>1</td><td>brown</td></tr><tr><td>Darragh</td><td>dog</td><td>7</td><td>black</td></tr><tr><td>Bella</td><td>dog</td><td>4</td><td>brown</td></tr><tr><td>Tom</td><td>cat</td><td>4</td><td>black</td></tr><tr><td>Rosie</td><td>dog</td><td>1</td><td>brown</td></tr></tbody></table></div>How many records does this query return?<span class='code'>SELECT Name FROM Pets WHERE Animal = 'hamster'</span>",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "5"
+     ],
+     "a": 0,
+     "e": "The matching records are: Milo."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 19,
+ "updated": "2026-12-08",
+ "country": "ie",
+ "subject": "computing",
+ "grade": "fifth-year"
+}

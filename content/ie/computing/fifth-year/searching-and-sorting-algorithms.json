@@ -1,0 +1,1157 @@
+{
+ "slug": "searching-and-sorting-algorithms",
+ "title": "Searching and sorting algorithms",
+ "seo_title": "Searching and sorting – 5th Year Computer Science Worksheets with Answers (Ireland)",
+ "short_title": "Searching and sorting",
+ "domain": "Algorithms and programming",
+ "standard_code": "Leaving Certificate Computer Science · Algorithms and programming",
+ "standard_url": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/",
+ "standard_text": "standard searching algorithms (binary and linear search) and sorting algorithms (bubble, merge and insertion sort) (summary; Leaving Certificate Computer Science specification, Algorithms and programming).",
+ "meta_desc": "Free 5th Year Leaving Certificate Computer Science worksheets on searching and sorting: binary and linear search, and bubble, merge and insertion sort. 100 practice questions with answers and a printable A4 worksheet.",
+ "key_big": "Binary search needs sorted data",
+ "key_sub": "Know how each algorithm works step by step, and which is faster for large data.",
+ "body_html": "<h2>How to think about it</h2><p><b>Linear search</b> checks each item in turn; <b>binary search</b> repeatedly checks the middle item of a sorted list and discards half. <b>Bubble sort</b> swaps neighbouring items in passes; <b>insertion sort</b> inserts each item into a sorted section; <b>merge sort</b> splits the list then merges sorted sub-lists.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Merge [3, 8, 12] and [5, 9, 15].</p><p class='sn-ex-s'>Compare fronts: 3 &lt; 5, take 3.</p><p class='sn-ex-s'>Then 5, 8, 9, 12, 15.</p><p class='sn-ex-a'>Answer: [3, 5, 8, 9, 12, 15]</p></div><h2>Common mistakes</h2><ul><li>Using binary search on unsorted data.</li><li>Stopping a bubble sort after one pass.</li></ul>",
+ "faq": [
+  {
+   "q": "Which sort is most efficient for large lists?",
+   "a": "Merge sort, although it needs more memory. Bubble sort is the least efficient."
+  },
+  {
+   "q": "Why might a linear search be chosen?",
+   "a": "It is simple and works on unsorted data, so it is fine for small lists."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Searches",
+   "items": [
+    {
+     "q": "A binary search looks for <b>69</b> in [3, 11, 21, 57, 62, 69, 80, 84, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "The items compared are 62, 80, 69."
+    },
+    {
+     "q": "A binary search looks for <b>34</b> in [33, 34, 52, 57, 68, 70, 75, 77, 85, 95]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "The items compared are 68, 34."
+    },
+    {
+     "q": "A linear search looks for <b>51</b> in [44, 20, 35, 31, 18, 49]. How many items are checked?",
+     "c": [
+      "6",
+      "5",
+      "3",
+      "7"
+     ],
+     "a": 0,
+     "e": "51 is not in the list, so every one of the 6 items is checked."
+    },
+    {
+     "q": "A linear search looks for <b>21</b> in [21, 30, 58, 7, 25, 48, 34, 42]. How many items are checked?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 21 in position 1."
+    },
+    {
+     "q": "A binary search looks for <b>5</b> in [5, 14, 20, 22, 34, 35, 45, 53, 60, 82, 87]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "87",
+      "45",
+      "35"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 35."
+    },
+    {
+     "q": "A linear search looks for <b>43</b> in [54, 43, 21, 58, 44, 46, 23, 12]. How many items are checked?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 43 in position 2."
+    },
+    {
+     "q": "A binary search looks for <b>21</b> in [21, 25, 29, 51, 62, 69, 71, 83]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "62",
+      "51",
+      "83",
+      "21"
+     ],
+     "a": 1,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 51."
+    },
+    {
+     "q": "A binary search looks for <b>83</b> in [8, 12, 14, 40, 45, 52, 54, 64, 83, 90, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "98",
+      "8",
+      "52",
+      "54"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 52."
+    },
+    {
+     "q": "A linear search looks for <b>36</b> in [2, 57, 27, 52, 36, 9, 32, 7, 31]. How many items are checked?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "1"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 36 in position 5."
+    },
+    {
+     "q": "A binary search looks for <b>95</b> in [1, 4, 36, 43, 53, 57, 95]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "53",
+      "95",
+      "1",
+      "43"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 43."
+    },
+    {
+     "q": "A binary search looks for <b>19</b> in [15, 17, 19, 39, 59, 63, 72, 77, 91, 97]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "The items compared are 59, 17, 19."
+    },
+    {
+     "q": "A binary search looks for <b>70</b> in [5, 17, 27, 34, 54, 58, 70, 90]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "34",
+      "90",
+      "54",
+      "5"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 34."
+    },
+    {
+     "q": "A linear search looks for <b>29</b> in [29, 46, 5, 2, 27, 17, 45]. How many items are checked?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "It checks each item from the start until it finds 29 in position 1."
+    },
+    {
+     "q": "A linear search looks for <b>26</b> in [11, 38, 58, 52, 17, 27, 35]. How many items are checked?",
+     "c": [
+      "7",
+      "3",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "26 is not in the list, so every one of the 7 items is checked."
+    },
+    {
+     "q": "A binary search looks for <b>54</b> in [4, 14, 26, 27, 39, 40, 54, 63, 69, 88, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "54",
+      "4",
+      "98",
+      "40"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 40."
+    },
+    {
+     "q": "A linear search looks for <b>51</b> in [13, 2, 58, 3, 54, 29, 52, 49, 51]. How many items are checked?",
+     "c": [
+      "4",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 1,
+     "e": "It checks each item from the start until it finds 51 in position 9."
+    },
+    {
+     "q": "A linear search looks for <b>27</b> in [49, 13, 27, 55, 23, 20]. How many items are checked?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "It checks each item from the start until it finds 27 in position 3."
+    },
+    {
+     "q": "A binary search looks for <b>51</b> in [10, 36, 51, 55, 70, 83, 97]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "55",
+      "10",
+      "97",
+      "70"
+     ],
+     "a": 0,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 55."
+    },
+    {
+     "q": "A binary search looks for <b>61</b> in [1, 12, 16, 51, 61, 64, 85]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "61",
+      "85",
+      "51",
+      "1"
+     ],
+     "a": 2,
+     "e": "low = 0 and high = 6, so the middle index is 3 and the item is 51."
+    },
+    {
+     "q": "A binary search looks for <b>60</b> in [5, 22, 29, 34, 39, 44, 60, 73, 75, 95, 98]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "60",
+      "98",
+      "44"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 10, so the middle index is 5 and the item is 44."
+    }
+   ]
+  },
+  {
+   "title": "Bubble sort",
+   "items": [
+    {
+     "q": "What is the list [2, 38, 23, 31, 15, 17] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[2, 15, 17, 23, 31, 38]",
+      "[2, 23, 31, 15, 17, 38]",
+      "[38, 2, 23, 31, 15, 17]",
+      "[38, 23, 31, 15, 17, 2]"
+     ],
+     "a": 1,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 38, is at the end."
+    },
+    {
+     "q": "What is the list [45, 17, 48, 43, 49, 18] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[17, 18, 43, 45, 48, 49]",
+      "[17, 45, 48, 43, 49, 18]",
+      "[17, 45, 43, 48, 18, 49]",
+      "[17, 48, 43, 49, 18, 45]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 49, is at the end."
+    },
+    {
+     "q": "What is the list [25, 33, 28, 3, 43, 1] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[33, 25, 28, 3, 43, 1]",
+      "[33, 28, 3, 43, 1, 25]",
+      "[1, 3, 25, 28, 33, 43]",
+      "[25, 28, 3, 33, 1, 43]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 43, is at the end."
+    },
+    {
+     "q": "What is the list [43, 38, 39, 45, 4, 5] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[38, 39, 43, 4, 5, 45]",
+      "[38, 43, 39, 45, 4, 5]",
+      "[4, 5, 38, 39, 43, 45]",
+      "[38, 39, 45, 4, 5, 43]"
+     ],
+     "a": 0,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 45, is at the end."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [8, 47, 45, 36, 12, 39] (ascending)?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 4 swaps. The list becomes [8, 45, 36, 12, 39, 47]."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [12, 31, 3, 37, 43] (ascending)?",
+     "c": [
+      "4",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 1 swaps. The list becomes [12, 3, 31, 37, 43]."
+    },
+    {
+     "q": "What is the list [7, 20, 48, 3, 32, 23] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[3, 7, 20, 23, 32, 48]",
+      "[7, 20, 3, 32, 23, 48]",
+      "[20, 7, 48, 3, 32, 23]",
+      "[20, 48, 3, 32, 23, 7]"
+     ],
+     "a": 1,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 48, is at the end."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [17, 31, 23, 38, 10] (ascending)?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 2 swaps. The list becomes [17, 23, 31, 10, 38]."
+    },
+    {
+     "q": "What is the list [6, 40, 44, 12, 35] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[6, 40, 12, 35, 44]",
+      "[40, 44, 12, 35, 6]",
+      "[40, 6, 44, 12, 35]",
+      "[6, 12, 35, 40, 44]"
+     ],
+     "a": 0,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 44, is at the end."
+    },
+    {
+     "q": "What is the list [49, 27, 20, 46, 36, 47] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[49, 47, 46, 36, 27, 20]",
+      "[27, 49, 20, 46, 36, 47]",
+      "[20, 27, 36, 46, 47, 49]",
+      "[27, 20, 46, 36, 47, 49]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 49, is at the end."
+    },
+    {
+     "q": "What is the list [47, 49, 6, 10, 12, 20] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[49, 6, 10, 12, 20, 47]",
+      "[6, 10, 12, 20, 47, 49]",
+      "[49, 47, 6, 10, 12, 20]",
+      "[47, 6, 10, 12, 20, 49]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 49, is at the end."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [18, 6, 44, 3, 7, 41] (ascending)?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 4 swaps. The list becomes [6, 18, 3, 7, 41, 44]."
+    },
+    {
+     "q": "What is the list [43, 37, 16, 18, 14, 12] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[37, 16, 18, 14, 12, 43]",
+      "[43, 37, 18, 16, 14, 12]",
+      "[37, 43, 16, 18, 14, 12]",
+      "[12, 14, 16, 18, 37, 43]"
+     ],
+     "a": 0,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 43, is at the end."
+    },
+    {
+     "q": "What is the list [22, 33, 8, 46, 30, 25] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[8, 22, 25, 30, 33, 46]",
+      "[33, 8, 46, 30, 25, 22]",
+      "[22, 8, 33, 30, 25, 46]",
+      "[33, 22, 8, 46, 30, 25]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 46, is at the end."
+    },
+    {
+     "q": "What is the list [46, 27, 10, 43, 6] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[46, 43, 27, 10, 6]",
+      "[6, 10, 27, 43, 46]",
+      "[27, 46, 10, 43, 6]",
+      "[27, 10, 43, 6, 46]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 46, is at the end."
+    },
+    {
+     "q": "What is the list [10, 17, 31, 47, 26] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[17, 31, 47, 26, 10]",
+      "[17, 10, 31, 47, 26]",
+      "[10, 17, 31, 26, 47]",
+      "[10, 17, 26, 31, 47]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 47, is at the end."
+    },
+    {
+     "q": "What is the list [11, 35, 17, 12, 13, 10] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[35, 17, 12, 13, 10, 11]",
+      "[10, 11, 12, 13, 17, 35]",
+      "[11, 17, 12, 13, 10, 35]",
+      "[35, 11, 17, 12, 13, 10]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 35, is at the end."
+    },
+    {
+     "q": "What is the list [39, 16, 10, 47, 15] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[10, 15, 16, 39, 47]",
+      "[16, 10, 47, 15, 39]",
+      "[16, 39, 10, 47, 15]",
+      "[16, 10, 39, 15, 47]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 47, is at the end."
+    },
+    {
+     "q": "What is the list [47, 46, 20, 45, 42] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[46, 20, 45, 42, 47]",
+      "[46, 47, 20, 45, 42]",
+      "[47, 46, 45, 42, 20]",
+      "[20, 42, 45, 46, 47]"
+     ],
+     "a": 0,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 47, is at the end."
+    },
+    {
+     "q": "What is the list [30, 40, 8, 6, 14] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[6, 8, 14, 30, 40]",
+      "[40, 8, 6, 14, 30]",
+      "[30, 8, 6, 14, 40]",
+      "[40, 30, 8, 6, 14]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 40, is at the end."
+    }
+   ]
+  },
+  {
+   "title": "Insertion and merge sort",
+   "items": [
+    {
+     "q": "In a merge sort, the sorted lists [32, 39, 50] and [6, 44, 54] are merged. What is the result?",
+     "c": [
+      "[6, 44, 54, 32, 39, 50]",
+      "[6, 32, 39, 44, 50, 54]",
+      "[50, 39, 32, 6, 44, 54]",
+      "[32, 39, 50, 6, 44, 54]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [6, 32, 39, 44, 50, 54]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [23, 35, 48] and [7, 26, 38] are merged. What is the result?",
+     "c": [
+      "[48, 35, 23, 7, 26, 38]",
+      "[23, 35, 48, 7, 26, 38]",
+      "[7, 23, 26, 35, 38, 48]",
+      "[7, 26, 38, 23, 35, 48]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [7, 23, 26, 35, 38, 48]."
+    },
+    {
+     "q": "An insertion sort puts [10, 38, 1, 28, 34, 8] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[1, 8, 10, 28, 34, 38]",
+      "[1, 10, 28, 34, 38, 8]",
+      "[10, 38, 1, 28, 34, 8]",
+      "[1, 10, 28, 38, 34, 8]"
+     ],
+     "a": 1,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [1, 10, 28, 34, 38, 8]."
+    },
+    {
+     "q": "An insertion sort puts [40, 26, 49, 24, 2, 25] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[26, 40, 49, 24, 2, 25]",
+      "[40, 26, 49, 24, 2, 25]",
+      "[24, 26, 40, 49, 2, 25]",
+      "[2, 24, 25, 26, 40, 49]"
+     ],
+     "a": 0,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [26, 40, 49, 24, 2, 25]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [10, 55, 59] and [22, 25, 39] are merged. What is the result?",
+     "c": [
+      "[10, 55, 59, 22, 25, 39]",
+      "[22, 25, 39, 10, 55, 59]",
+      "[10, 22, 25, 39, 55, 59]",
+      "[59, 55, 10, 22, 25, 39]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [10, 22, 25, 39, 55, 59]."
+    },
+    {
+     "q": "An insertion sort puts [32, 20, 18, 43, 25, 4] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[18, 20, 25, 32, 43, 4]",
+      "[32, 20, 18, 43, 25, 4]",
+      "[18, 20, 32, 43, 25, 4]",
+      "[4, 18, 20, 25, 32, 43]"
+     ],
+     "a": 2,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [18, 20, 32, 43, 25, 4]."
+    },
+    {
+     "q": "An insertion sort puts [35, 41, 9, 7, 24, 30] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[7, 9, 35, 41, 24, 30]",
+      "[9, 35, 41, 7, 24, 30]",
+      "[7, 9, 24, 30, 35, 41]",
+      "[7, 9, 24, 35, 41, 30]"
+     ],
+     "a": 0,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [7, 9, 35, 41, 24, 30]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [2, 4, 12] and [7, 8, 14] are merged. What is the result?",
+     "c": [
+      "[12, 4, 2, 7, 8, 14]",
+      "[7, 8, 14, 2, 4, 12]",
+      "[2, 4, 12, 7, 8, 14]",
+      "[2, 4, 7, 8, 12, 14]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [2, 4, 7, 8, 12, 14]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [13, 40, 48] and [17, 35, 41] are merged. What is the result?",
+     "c": [
+      "[13, 17, 35, 40, 41, 48]",
+      "[48, 40, 13, 17, 35, 41]",
+      "[13, 40, 48, 17, 35, 41]",
+      "[17, 35, 41, 13, 40, 48]"
+     ],
+     "a": 0,
+     "e": "Compare the front items of the two lists and take the smaller each time: [13, 17, 35, 40, 41, 48]."
+    },
+    {
+     "q": "An insertion sort puts [37, 6, 42, 34, 11, 26] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[6, 11, 26, 34, 37, 42]",
+      "[6, 34, 37, 42, 11, 26]",
+      "[37, 6, 42, 34, 11, 26]",
+      "[6, 37, 42, 34, 11, 26]"
+     ],
+     "a": 3,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [6, 37, 42, 34, 11, 26]."
+    },
+    {
+     "q": "An insertion sort puts [30, 44, 26, 8, 33, 29] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[8, 26, 30, 33, 44, 29]",
+      "[8, 26, 29, 30, 33, 44]",
+      "[30, 44, 26, 8, 33, 29]",
+      "[8, 26, 30, 44, 33, 29]"
+     ],
+     "a": 0,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [8, 26, 30, 33, 44, 29]."
+    },
+    {
+     "q": "An insertion sort puts [17, 33, 48, 1, 22, 34] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[1, 17, 22, 33, 34, 48]",
+      "[1, 17, 33, 48, 22, 34]",
+      "[1, 17, 22, 33, 48, 34]",
+      "[17, 33, 48, 1, 22, 34]"
+     ],
+     "a": 1,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [1, 17, 33, 48, 22, 34]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [5, 32, 42] and [30, 52, 58] are merged. What is the result?",
+     "c": [
+      "[5, 32, 42, 30, 52, 58]",
+      "[42, 32, 5, 30, 52, 58]",
+      "[5, 30, 32, 42, 52, 58]",
+      "[30, 52, 58, 5, 32, 42]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [5, 30, 32, 42, 52, 58]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [33, 36, 49] and [16, 24, 50] are merged. What is the result?",
+     "c": [
+      "[33, 36, 49, 16, 24, 50]",
+      "[49, 36, 33, 16, 24, 50]",
+      "[16, 24, 50, 33, 36, 49]",
+      "[16, 24, 33, 36, 49, 50]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [16, 24, 33, 36, 49, 50]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [3, 38, 56] and [14, 18, 27] are merged. What is the result?",
+     "c": [
+      "[3, 38, 56, 14, 18, 27]",
+      "[14, 18, 27, 3, 38, 56]",
+      "[56, 38, 3, 14, 18, 27]",
+      "[3, 14, 18, 27, 38, 56]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [3, 14, 18, 27, 38, 56]."
+    },
+    {
+     "q": "An insertion sort puts [15, 14, 43, 42, 9, 6] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[14, 15, 43, 42, 9, 6]",
+      "[6, 9, 14, 15, 42, 43]",
+      "[14, 15, 42, 43, 9, 6]",
+      "[15, 14, 43, 42, 9, 6]"
+     ],
+     "a": 0,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [14, 15, 43, 42, 9, 6]."
+    },
+    {
+     "q": "An insertion sort puts [43, 46, 1, 45, 48, 35] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[1, 43, 46, 45, 48, 35]",
+      "[1, 43, 45, 46, 48, 35]",
+      "[43, 46, 1, 45, 48, 35]",
+      "[1, 35, 43, 45, 46, 48]"
+     ],
+     "a": 1,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [1, 43, 45, 46, 48, 35]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [3, 40, 41] and [13, 36, 59] are merged. What is the result?",
+     "c": [
+      "[41, 40, 3, 13, 36, 59]",
+      "[3, 40, 41, 13, 36, 59]",
+      "[3, 13, 36, 40, 41, 59]",
+      "[13, 36, 59, 3, 40, 41]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [3, 13, 36, 40, 41, 59]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [18, 32, 57] and [3, 7, 14] are merged. What is the result?",
+     "c": [
+      "[57, 32, 18, 3, 7, 14]",
+      "[3, 7, 14, 18, 32, 57]",
+      "[3, 7, 14, 57, 32, 18]",
+      "[18, 32, 57, 3, 7, 14]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [3, 7, 14, 18, 32, 57]."
+    },
+    {
+     "q": "An insertion sort puts [35, 39, 13, 33, 10, 19] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[35, 39, 13, 33, 10, 19]",
+      "[13, 33, 35, 39, 10, 19]",
+      "[10, 13, 19, 33, 35, 39]",
+      "[13, 35, 39, 33, 10, 19]"
+     ],
+     "a": 3,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [13, 35, 39, 33, 10, 19]."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Merge sort never needs any extra memory.",
+      "Binary search halves the number of items left to check each time.",
+      "A binary search works on an unsorted list.",
+      "A linear search starts in the middle of the list."
+     ],
+     "a": 1,
+     "e": "Binary search halves the number of items left to check each time."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "A linear search works on a sorted or an unsorted list.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "Binary search halves the number of items left to check each time.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 1,
+     "e": "That statement is false. Bubble sort is slow on long lists; merge sort is faster."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Insertion sort compares only the first two items.",
+      "Merge sort splits the list into single items and then merges them.",
+      "Binary search halves the number of items left to check each time.",
+      "Insertion sort builds up a sorted section one item at a time."
+     ],
+     "a": 0,
+     "e": "That statement is false. Each new item is compared with the sorted items before it."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Binary search halves the number of items left to check each time.",
+      "A linear search starts in the middle of the list.",
+      "A binary search works on an unsorted list.",
+      "Bubble sort is the fastest sort for very long lists."
+     ],
+     "a": 0,
+     "e": "Binary search halves the number of items left to check each time."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "A linear search works on a sorted or an unsorted list.",
+      "Merge sort splits the list into single items and then merges them.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 3,
+     "e": "That statement is false. Each new item is compared with the sorted items before it."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "A binary search works on an unsorted list.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "Searching and sorting mean the same thing.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 3,
+     "e": "A binary search only works on a sorted list."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Binary search halves the number of items left to check each time.",
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "A linear search starts in the middle of the list.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 2,
+     "e": "That statement is false. It starts at the first item and checks each in turn."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Insertion sort builds up a sorted section one item at a time.",
+      "Insertion sort compares only the first two items.",
+      "Binary search always checks every item.",
+      "A linear search starts in the middle of the list."
+     ],
+     "a": 0,
+     "e": "Insertion sort builds up a sorted section one item at a time."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "A binary search works on an unsorted list.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 1,
+     "e": "That statement is false. The list must be sorted first."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "A linear search starts in the middle of the list.",
+      "Binary search always checks every item.",
+      "Insertion sort compares only the first two items.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 3,
+     "e": "Merge sort splits the list into single items and then merges them."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "Merge sort never needs any extra memory.",
+      "Insertion sort compares only the first two items.",
+      "Bubble sort is the fastest sort for very long lists."
+     ],
+     "a": 0,
+     "e": "Merge sort is usually faster than bubble sort on long lists."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "A linear search works on a sorted or an unsorted list.",
+      "A binary search only works on a sorted list.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "Insertion sort builds up a sorted section one item at a time."
+     ],
+     "a": 2,
+     "e": "That statement is false. Bubble sort is slow on long lists; merge sort is faster."
+    },
+    {
+     "q": "Which statement about searching and sorting is false?",
+     "c": [
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "Binary search always checks every item.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 1,
+     "e": "That statement is false. It discards half of the remaining items each time."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Merge sort never needs any extra memory.",
+      "Insertion sort compares only the first two items.",
+      "A binary search works on an unsorted list.",
+      "A linear search works on a sorted or an unsorted list."
+     ],
+     "a": 3,
+     "e": "A linear search works on a sorted or an unsorted list."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "A linear search starts in the middle of the list.",
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Binary search always checks every item.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 1,
+     "e": "After the first pass of a bubble sort, the largest item is at the end."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "Binary search always checks every item.",
+      "Merge sort never needs any extra memory.",
+      "Insertion sort builds up a sorted section one item at a time.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 2,
+     "e": "Insertion sort builds up a sorted section one item at a time."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "After the first pass of a bubble sort, the largest item is at the end.",
+      "Searching and sorting mean the same thing.",
+      "Bubble sort is the fastest sort for very long lists.",
+      "A binary search works on an unsorted list."
+     ],
+     "a": 0,
+     "e": "After the first pass of a bubble sort, the largest item is at the end."
+    },
+    {
+     "q": "Which sentence about searching and sorting is correct?",
+     "c": [
+      "A linear search starts in the middle of the list.",
+      "A binary search works on an unsorted list.",
+      "Bubble sort can stop early if a pass makes no swaps.",
+      "Insertion sort compares only the first two items."
+     ],
+     "a": 2,
+     "e": "Bubble sort can stop early if a pass makes no swaps."
+    },
+    {
+     "q": "Which sentence about searching and sorting is NOT correct?",
+     "c": [
+      "Merge sort is usually faster than bubble sort on long lists.",
+      "Binary search halves the number of items left to check each time.",
+      "Searching and sorting mean the same thing.",
+      "Merge sort splits the list into single items and then merges them."
+     ],
+     "a": 2,
+     "e": "That statement is false. Searching finds an item; sorting puts items in order."
+    },
+    {
+     "q": "Which statement about searching and sorting is true?",
+     "c": [
+      "Binary search always checks every item.",
+      "Merge sort never needs any extra memory.",
+      "Insertion sort compares only the first two items.",
+      "A binary search only works on a sorted list."
+     ],
+     "a": 3,
+     "e": "A binary search only works on a sorted list."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "An insertion sort puts [3, 43, 49, 11, 9, 25] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[3, 9, 11, 43, 49, 25]",
+      "[3, 9, 11, 25, 43, 49]",
+      "[3, 11, 43, 49, 9, 25]",
+      "[3, 43, 49, 11, 9, 25]"
+     ],
+     "a": 0,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [3, 9, 11, 43, 49, 25]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [5, 27, 58] and [18, 22, 38] are merged. What is the result?",
+     "c": [
+      "[5, 27, 58, 18, 22, 38]",
+      "[5, 18, 22, 27, 38, 58]",
+      "[58, 27, 5, 18, 22, 38]",
+      "[18, 22, 38, 5, 27, 58]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [5, 18, 22, 27, 38, 58]."
+    },
+    {
+     "q": "What is the list [25, 31, 27, 12, 6, 20] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[31, 25, 27, 12, 6, 20]",
+      "[31, 27, 12, 6, 20, 25]",
+      "[6, 12, 20, 25, 27, 31]",
+      "[25, 27, 12, 6, 20, 31]"
+     ],
+     "a": 3,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 31, is at the end."
+    },
+    {
+     "q": "A binary search looks for <b>69</b> in [6, 17, 27, 31, 32, 35, 55, 69, 79]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "The items compared are 32, 55, 69."
+    },
+    {
+     "q": "An insertion sort puts [47, 17, 19, 18, 41, 21] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[17, 18, 19, 41, 47, 21]",
+      "[17, 19, 47, 18, 41, 21]",
+      "[17, 18, 19, 47, 41, 21]",
+      "[17, 18, 19, 21, 41, 47]"
+     ],
+     "a": 2,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [17, 18, 19, 47, 41, 21]."
+    },
+    {
+     "q": "A binary search looks for <b>92</b> in [9, 16, 25, 46, 59, 68, 71, 92]. Which item is compared first? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "9",
+      "59",
+      "92",
+      "46"
+     ],
+     "a": 3,
+     "e": "low = 0 and high = 7, so the middle index is 3 and the item is 46."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [24, 44, 58] and [29, 48, 53] are merged. What is the result?",
+     "c": [
+      "[24, 44, 58, 29, 48, 53]",
+      "[58, 44, 24, 29, 48, 53]",
+      "[29, 48, 53, 24, 44, 58]",
+      "[24, 29, 44, 48, 53, 58]"
+     ],
+     "a": 3,
+     "e": "Compare the front items of the two lists and take the smaller each time: [24, 29, 44, 48, 53, 58]."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [20, 39, 45, 17, 37, 28] (ascending)?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 3 swaps. The list becomes [20, 39, 17, 37, 28, 45]."
+    },
+    {
+     "q": "An insertion sort puts [21, 40, 5, 3, 18, 22] into ascending order. What is the list after the first 5 items have been inserted? (The first item counts as already sorted, so this is after 4 passes.)",
+     "c": [
+      "[3, 5, 21, 40, 18, 22]",
+      "[3, 5, 18, 21, 40, 22]",
+      "[21, 40, 5, 3, 18, 22]",
+      "[3, 5, 18, 21, 22, 40]"
+     ],
+     "a": 1,
+     "e": "After 4 passes the first 5 items are sorted among themselves and the rest are unchanged: [3, 5, 18, 21, 40, 22]."
+    },
+    {
+     "q": "A binary search looks for <b>64</b> in [3, 7, 40, 46, 64, 92, 94]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "The items compared are 46, 92, 64."
+    },
+    {
+     "q": "A binary search looks for <b>84</b> in [13, 14, 15, 31, 56, 57, 58, 76, 81, 84]. How many items are compared? (The middle item is at index (low + high) DIV 2.)",
+     "c": [
+      "5",
+      "3",
+      "10",
+      "4"
+     ],
+     "a": 3,
+     "e": "The items compared are 56, 76, 81, 84."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [16, 45, 59] and [40, 46, 50] are merged. What is the result?",
+     "c": [
+      "[16, 40, 45, 46, 50, 59]",
+      "[16, 45, 59, 40, 46, 50]",
+      "[40, 46, 50, 16, 45, 59]",
+      "[59, 45, 16, 40, 46, 50]"
+     ],
+     "a": 0,
+     "e": "Compare the front items of the two lists and take the smaller each time: [16, 40, 45, 46, 50, 59]."
+    },
+    {
+     "q": "What is the list [21, 4, 32, 28, 46, 19] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[4, 21, 28, 32, 19, 46]",
+      "[4, 21, 32, 28, 46, 19]",
+      "[4, 32, 28, 46, 19, 21]",
+      "[4, 19, 21, 28, 32, 46]"
+     ],
+     "a": 0,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 46, is at the end."
+    },
+    {
+     "q": "An insertion sort puts [11, 39, 5, 41, 23, 6] into ascending order. What is the list after the first 4 items have been inserted? (The first item counts as already sorted, so this is after 3 passes.)",
+     "c": [
+      "[5, 11, 23, 39, 41, 6]",
+      "[5, 6, 11, 23, 39, 41]",
+      "[11, 39, 5, 41, 23, 6]",
+      "[5, 11, 39, 41, 23, 6]"
+     ],
+     "a": 3,
+     "e": "After 3 passes the first 4 items are sorted among themselves and the rest are unchanged: [5, 11, 39, 41, 23, 6]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [1, 38, 54] and [23, 51, 55] are merged. What is the result?",
+     "c": [
+      "[23, 51, 55, 1, 38, 54]",
+      "[1, 38, 54, 23, 51, 55]",
+      "[1, 23, 38, 51, 54, 55]",
+      "[54, 38, 1, 23, 51, 55]"
+     ],
+     "a": 2,
+     "e": "Compare the front items of the two lists and take the smaller each time: [1, 23, 38, 51, 54, 55]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [23, 25, 53] and [11, 31, 33] are merged. What is the result?",
+     "c": [
+      "[11, 23, 25, 31, 33, 53]",
+      "[53, 25, 23, 11, 31, 33]",
+      "[11, 31, 33, 23, 25, 53]",
+      "[23, 25, 53, 11, 31, 33]"
+     ],
+     "a": 0,
+     "e": "Compare the front items of the two lists and take the smaller each time: [11, 23, 25, 31, 33, 53]."
+    },
+    {
+     "q": "What is the list [35, 40, 49, 18, 26, 2] after the first pass of a bubble sort into ascending order?",
+     "c": [
+      "[2, 18, 26, 35, 40, 49]",
+      "[40, 35, 49, 18, 26, 2]",
+      "[35, 40, 18, 26, 2, 49]",
+      "[40, 49, 18, 26, 2, 35]"
+     ],
+     "a": 2,
+     "e": "Compare each pair from the left and swap if they are in the wrong order. After one pass the largest item, 49, is at the end."
+    },
+    {
+     "q": "How many swaps are made in the first pass of a bubble sort on [40, 49, 39, 33, 11, 30] (ascending)?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Compare each pair once, left to right, swapping when the left one is bigger: 4 swaps. The list becomes [40, 39, 33, 11, 30, 49]."
+    },
+    {
+     "q": "An insertion sort puts [31, 15, 33, 9, 45, 34] into ascending order. What is the list after the first 3 items have been inserted? (The first item counts as already sorted, so this is after 2 passes.)",
+     "c": [
+      "[9, 15, 31, 33, 34, 45]",
+      "[15, 31, 33, 9, 45, 34]",
+      "[9, 15, 31, 33, 45, 34]",
+      "[31, 15, 33, 9, 45, 34]"
+     ],
+     "a": 1,
+     "e": "After 2 passes the first 3 items are sorted among themselves and the rest are unchanged: [15, 31, 33, 9, 45, 34]."
+    },
+    {
+     "q": "In a merge sort, the sorted lists [2, 28, 34] and [19, 22, 50] are merged. What is the result?",
+     "c": [
+      "[34, 28, 2, 19, 22, 50]",
+      "[2, 19, 22, 28, 34, 50]",
+      "[19, 22, 50, 2, 28, 34]",
+      "[2, 28, 34, 19, 22, 50]"
+     ],
+     "a": 1,
+     "e": "Compare the front items of the two lists and take the smaller each time: [2, 19, 22, 28, 34, 50]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-08",
+ "country": "ie",
+ "subject": "computing",
+ "grade": "fifth-year"
+}
