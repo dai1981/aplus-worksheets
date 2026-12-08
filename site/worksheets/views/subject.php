@@ -11,7 +11,8 @@ $base = $seg[0] . '/' . $seg[1] . '/';
 require_once __DIR__ . '/../inc/topics.php';
 $topics = topics_for($seg[0], $seg[1]);
 $tdefs = topic_defs($seg[0], $seg[1]);
-$ip = explode("\n", $subject['intro'], 2);   // 1行目は上に短く、2行目以降（詳しい説明）はページの後半に
+require_once __DIR__ . '/../inc/subj_text.php';
+$cstd = $country['standard'];   // the country's short curriculum name (before the subject's full name below)
 $crumbs = array(array(T('worksheets'), ''), array($country['name'], $seg[0] . '/'),
                 array($subject['name'], $base));
 
@@ -25,7 +26,16 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <h1><?= h(fr_elide(sprintf(T('subj_h1'), $subject['name']))) ?></h1>
-<div class="sx-hero"><p><?= h($ip[0]) ?></p></div>
+<?php $sf = subj_feats($country['lang']); ?>
+<div class="sx-hero sx-feat">
+<?php if ($grades): ?><p class="sx-range"><?= subj_icon('range') ?><span><?= h($grades[0]['name'] . (count($grades) > 1 ? ' – ' . $grades[count($grades) - 1]['name'] : '')) ?> · <?= h($cstd) ?></span></p><?php endif; ?>
+<ul>
+  <li><?= subj_icon('lesson') ?><span><?= h($sf[0]) ?></span></li>
+  <li><?= subj_icon('quiz') ?><span><?= h($sf[1]) ?></span></li>
+  <li><?= subj_icon('print') ?><span><?= h($sf[2]) ?></span></li>
+  <li><?= subj_icon('free') ?><span><?= h(T('free')) ?></span></li>
+</ul>
+</div>
 <h2><?= h(T('pick_grade')) ?></h2>
 <ul class="sx-grades">
 <?php foreach ($grades as $g): ?>
@@ -40,8 +50,8 @@ site_header($crumbs);
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>
-<?php if (isset($ip[1]) && trim($ip[1]) !== ''): ?>
-<p class="sx-about"><?= h(trim($ip[1])) ?></p>
+<?php if (trim($subject['intro']) !== ''): ?>
+<p class="sx-about"><?= nl2br(h(trim($subject['intro']))) ?></p>
 <?php endif; ?>
 </main>
 <?php
