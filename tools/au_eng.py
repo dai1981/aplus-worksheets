@@ -57,7 +57,7 @@ PH = [("Yes. The national curriculum calls them inverted commas.", "Yes. Austral
       ("destitute of London", "destitute of the city"), ("The Romans in Britain", "Ancient Rome"), ("The Romans invaded Britain nearly two thousand years ago.", "The Romans ruled a huge empire nearly two thousand years ago."),
       ("Wolves once lived in Britain.", "Thylacines once lived on mainland Australia."), ("Snakes can seem frightening.", "Spiders can seem frightening."),
       ("most snakes in Britain are harmless", "most garden spiders are harmless"), ("France or Wales", "France or Japan"), ("British spelling", "Australian spelling"),
-      ("British English", "Australian English"), ("twenty quid", "twenty bucks"), ("Hedgehogs eat beetles, worms and slugs.", "Echidnas eat ants, termites and beetle larvae."),
+      ("British English", "Australian English"), ("twenty quid", "twenty bucks"), ("Manchester", "Brisbane"), ("a farm in Devon", "a farm in Victoria"), ("Stonehenge", "Uluru"), ("over four thousand years old", "over five hundred million years old"), ("in Wiltshire", "in the Northern Territory"), ("Hedgehogs eat beetles, worms and slugs.", "Echidnas eat ants, termites and beetle larvae."),
       ("Gardeners like them because they eat pests.", "They catch them with long, sticky tongues."), ("They make nests out of dry leaves.", "They shelter in hollow logs and burrows."),
       ("Some sleep under sheds or log piles.", "Some rest under bushes or piles of rocks."), ("Hedgehogs eat beetles.", "Echidnas eat ants."), ("Hedgehogs live in gardens, hedges and parks", "Echidnas live in forests, woodlands and dry scrub"),
       ("In winter, hedgehogs hibernate", "In cold places, echidnas hibernate in winter"), ("When a hedgehog is scared, it rolls into a ball", "When an echidna is scared, it curls into a ball"),
@@ -66,7 +66,7 @@ PH = [("Yes. The national curriculum calls them inverted commas.", "Yes. Austral
       ("England", "Australia"), ("Britain", "Australia"), ("Ireland", "New Zealand"), ("Edinburgh", "Canberra"), ("London", "Sydney"), ("Cardiff", "Perth"),
       ("Leeds", "Darwin"), ("Hull", "Cairns"), ("York", "Hobart"), ("Durham", "Ballarat"), ("Bristol", "Geelong")]
 LEAKS = re.compile(r"(?i:national curriculum)|\bKS\d|\bGCSE|SPaG|\bSATs?\b|Appendix|National Curriculum|\bOfsted|£|\bpence\b|\bUK\b|Britain|British|England|English Appendix|"
-                   r"statutory|\bAO\d|\bLondon|Scotland|\bWales\b|Severn|Ben Nevis|\bYork\b|Yorkshire|Durham|\bLeeds|\bBath\b|Somerset|Cornwall|Truro|Manchester|Birmingham|Bristol|Liverpool|\bOxford\b|Brighton|Snowdon|Lake District|Big Ben|\bquid\b|\bA level|Year 1[12]\b|\bThames|Edinburgh|Cardiff|\bIreland\b|Bonfire Night|\bconkers?\b|\blorr(y|ies)\b|inverted comma")
+                   r"statutory|\bAO\d|\bLondon|Scotland|\bWales\b|Severn|Ben Nevis|\bYork\b|Yorkshire|Durham|\bLeeds|\bBath\b|Somerset|Cornwall|Truro|Manchester|Birmingham|Bristol|Liverpool|\bOxford\b|Brighton|Snowdon|Lake District|Devon|Stonehenge|Wiltshire|Big Ben|\bquid\b|\bA level|Year 1[12]\b|\bThames|Edinburgh|Cardiff|\bIreland\b|Bonfire Night|\bconkers?\b|\blorr(y|ies)\b|inverted comma")
 
 
 BADS = []

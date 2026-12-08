@@ -39,7 +39,7 @@ SG2 = [("Yes. Australian books usually call them quotation marks.", "Yes. Most S
        ("In cold places, echidnas hibernate in winter", "Pangolins sleep in their burrows during the day"), ("When an echidna is scared, it curls into a ball", "When a pangolin is scared, it rolls into a ball"),
        ("Its sharp spines protect it from foxes", "Its hard scales protect it from predators"), ("Winter sleep", "Sleeping by day"), ("They wake up again in spring.", "They wake up again at night."),
        ("an echidna", "a pangolin"), ("An echidna", "A pangolin"), ("echidnas", "pangolins"), ("Echidnas", "Pangolins"), ("echidna", "pangolin"), ("Echidna", "Pangolin"),
-       ("a wombat", "an otter"), ("twenty bucks", "twenty dollars"), ("the Snowy Mountains", "Cameron Highlands"), ("Tasmania", "Malaysia"), ("Australia", "Singapore"),
+       ("a wombat", "an otter"), ("Brisbane", "Kuala Lumpur"), ("a farm in Victoria", "a farm in Lim Chu Kang"), ("Uluru", "Raffles Hotel"), ("over five hundred million years old", "over one hundred years old"), ("in the Northern Territory", "on Beach Road"), ("twenty bucks", "twenty dollars"), ("the Snowy Mountains", "Cameron Highlands"), ("Tasmania", "Malaysia"), ("Australia", "Singapore"),
        ("Sydney", "Singapore"), ("Perth", "Johor Bahru"), ("Darwin", "Penang"), ("Cairns", "Ipoh"), ("Hobart", "Malacca"), ("Ballarat", "Kuching"), ("Geelong", "Batam")]
 WORDS = [("inverted commas", "quotation marks"), ("Inverted commas", "Quotation marks"), ("Inverted Commas", "Quotation Marks"), ("inverted comma", "quotation mark"),
          ("SPaG questions", "grammar questions"), ("SPaG", "grammar, punctuation and spelling"), ("GCSE English Language worksheets", "English worksheets"),

@@ -3420,4 +3420,9 @@ SG / English（MOE English Language Syllabus 2020、Primary 1–6・Secondary 1�
 イギリス式の綴り・Standard English・lorry・British はそのまま（シンガポールも同じ）。standard_code は「Primary 4: Grammar」（G・P → Grammar、V → Vocabulary、S・W → Writing and Representing、R → Reading and Viewing、L → Speaking and Representing）、standard_url は MOE の primary syllabus ページと 2020 G2/G3 EL Syllabus PDF。
 トピックは topic_defs_english_uk を共用。UK English・au_eng.PH を直したら sg_eng.py も実行する
 SG / English は Primary 1〜Secondary 4（96 単元）まで完了
-次: IN English・NZ など英語圏
+IN / English（Class 1–8 は NCERT English の learning outcomes（NCF-SE 2023）、Class 9–10 は CBSE English Language and Literature (184) 2025-26）— country `in`、subject `english`（name「English」、sort 4）、grade `class-N`、A4。
+`python3 tools/in_eng.py [class-N [slug|番号 …]]`（seed は 670000 + 1000 × Class + sort）。sg_eng と同じ作り方：Class N ← UK Year N+1、au_eng.PH → IN2（Kangchenjunga、Ganga、New Delhi、Taj Mahal、pangolin、mongoose、Mumbai など。名前も Mia → Ananya などに（小文字の形も））→ Year N を Class N に → £ → ₹、pence → paise。
+standard_code は Class 1–8「Class 4: Grammar」（Grammar／Vocabulary／Literature／Writing）、Class 9–10「Class 9: Writing Skills and Grammar」「Class 9: Literature」、standard_url は NCERT の教科書ページと CBSE の English_LL_2025-26.pdf。
+au_eng.PH に Manchester・Devon・Stonehenge を足した（au・sg・in の 3 つとも作り直した）。トピックは topic_defs_english_uk を共用。UK English・au_eng.PH を直したら in_eng.py も実行する
+IN / English は Class 1〜10（96 単元）まで完了。Class 11–12（English Core）は必要なら後で
+次: NZ・ZA・NG・PH などほかの英語圏の English
