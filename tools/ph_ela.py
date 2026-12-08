@@ -16,7 +16,9 @@ from ws_common import write_unit
 UPDATED = "2026-12-08"
 URL = "https://www.deped.gov.ph/wp-content/uploads/MATATAG-ENGLISH-CG-G4-and-7.pdf"
 GRADES = {**{"grade-%d" % i: ca_ela.whole("grade-%d" % i) for i in range(2, 9)},
-          "grade-9": ca_ela.half("grades-9-10", True), "grade-10": ca_ela.half("grades-9-10", False)}
+          "grade-9": ca_ela.half("grades-9-10", True), "grade-10": ca_ela.half("grades-9-10", False),
+          "grade-11": ca_ela.whole("grades-11-12")}
+URL11 = "https://www.deped.gov.ph/wp-content/uploads/EFFECTIVE-COMMUNICATION.pdf"
 
 PH2 = [("the winter they lived in Winnipeg, the winter the pipes froze and the whole family slept by the oven",
         "the year they lived in Baguio, the year the typhoon knocked out the power and the whole family slept by candlelight"),
@@ -82,9 +84,13 @@ def ph(s, g):
                 p = rx.sub(b, p)
             for rx, b in _WORDS:
                 p = rx.sub(b, p)
+            p = re.sub(r"\b(\w+)-dollar\b", r"\1-peso", p).replace("ten- and twenty-peso", "fifty- and hundred-peso").replace("ten and twenty-peso", "fifty and hundred-peso").replace("ten-, and twenty-peso", "fifty-, and hundred-peso").replace("ten-and-twenty-peso", "fifty-and-hundred-peso")
+            p = re.sub(r"\b(\w+)-miles?\b", lambda m: m.group(1) + "-kilometer" + ("s" if m.group(0).endswith("s") else ""), p).replace("two miles", "three kilometers").replace("two mile", "three kilometer")
+            p = p.replace("an extra hundred dollars", "an extra five thousand pesos").replace("two dollars", "twenty pesos").replace("Yukon glaciers", "Philippine coral reefs")
+            p = re.sub(r"\bdollars?([- ])bill", r"peso\1bill", p).replace("dollars-bill", "pesos-bill")
             p = re.sub(r"\$(\d[\d,]*)( million)?", peso, p)
             p = re.sub(r"(^|[.!?]\s+|<br>\s*)the Philippines", lambda m: m.group(1) + "The Philippines", p)
-            p = re.sub(r"\bGrades 9[–-]10\b", "Grade %d" % int(g.split("-")[1]), p)
+            p = re.sub(r"\bGrades (?:9[–-]10|11[–-]12)\b", "Grade %d" % int(g.split("-")[1]), p)
         out.append(p)
     return "".join(out)
 
@@ -110,6 +116,10 @@ def walk(x, g):
 
 
 def standard(n, k, lit):
+    if n == 11:
+        sd = {"G": "Language Conventions", "F": "Language Conventions", "V": "Vocabulary and Word Choice", "R": "Reading and Critical Thinking",
+              "W": "Writing and Argument", "S": "Oral Communication"}[k]
+        return "Grade 11: Effective Communication (%s)" % sd, sd, "summary of the DepEd Strengthened Senior High School Curriculum, Grade 11 core subject Effective Communication (%s)" % sd
     if n <= 3:
         sd = {"G": "Grammar Awareness and Grammatical Structures", "F": "Phonics and Word Study", "V": "Vocabulary and Word Knowledge",
               "R": "Comprehending and Analyzing Texts", "W": "Creating and Composing Texts", "S": "Creating Oral Texts"}[k]
@@ -137,7 +147,7 @@ def build(g, slug, sort, fn):
     code, domain, src = standard(n, k, d["code"].startswith("RL"))
     title, short, meta, kb, ks = (ph(d[x], g) for x in ("title", "short", "meta", "kb", "ks"))
     meta = re.sub(r"\s*\((?:Common Core|the curriculum)[^)]*\)", "", meta).replace("  ", " ").strip()
-    seo = "Grade %d English: %s Worksheets (MATATAG)" % (n, short)
+    seo = ("Grade %d English: %s Worksheets (MATATAG)" if n <= 10 else "Grade %d English: %s Worksheets (Effective Communication)") % (n, short)
     body, faq, sets = ph(d["body"], g), walk(d["faq"], g), walk(d["sets"], g)
     std = re.sub(r"\s*\((?:summary of )?(?:CCSS|Common Core)[^)]*\)", "", ph(d["std"], g)).rstrip(".") + ". (%s.)" % src
     texts = [title, seo, meta, kb, ks, body, std] + [x for f in faq for x in f]
@@ -153,7 +163,7 @@ def build(g, slug, sort, fn):
         for it in st["items"]:
             assert len(set(it["c"])) == 4, (slug, it["c"])
     unit = {"slug": slug, "title": title, "seo_title": seo, "short_title": short, "domain": domain,
-            "standard_code": code, "standard_url": URL, "standard_text": std, "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
+            "standard_code": code, "standard_url": URL11 if n == 11 else URL, "standard_text": std, "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
     if not DRY:
         write_unit("ph", "english", g, unit)

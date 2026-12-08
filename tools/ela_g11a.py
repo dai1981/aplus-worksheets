@@ -74,21 +74,21 @@ def u_hyphen(U, P):
         un, n = R.choice(UNITS_N)
         w = num_word(k)
         pl = "feet" if un == "foot" else "inches" if un == "inch" else "stories" if un == "story" else un + "s"
-        return item("Which phrase is correct?", "%s %s-%s %s" % (an(w), w, un, n),
-                    ["%s %s-%s %s" % (an(w), w, pl, n), "%s %s %s %s" % (an(w), w, un, n), "%s %s %s-%s" % (an(w), w, pl, n)],
+        return item("Which phrase is correct?", "%s-%s %s" % (an(w), un, n),
+                    ["%s-%s %s" % (an(w), pl, n), "%s %s %s" % (an(w), un, n), "%s %s-%s" % (an(w), pl, n)],
                     "Before a noun, the number and unit are joined by a hyphen, and the unit stays singular: <i>%s-%s %s</i>." % (w, un, n))
 
     def m_age():
         k = R.randint(2, 12)
         n = R.choice(AGE_N)
         w = num_word(k)
-        good = R.choice(["The %s is %s years old." % (n, w), "We have %s %s-year-old %s." % (an(w), w, n)])
+        good = R.choice(["The %s is %s years old." % (n, w), "We have %s-year-old %s." % (an(w), n)])
         if good.startswith("The"):
             wr = ["The %s is %s-years-old." % (n, w), "The %s is %s-year-old." % (n, w), "The %s is %s year-old." % (n, w)]
         else:
-            wr = ["We have %s %s year old %s." % (an(w), w, n), "We have %s %s-years-old %s." % (an(w), w, n), "We have %s %s year-old %s." % (an(w), w, n)]
+            wr = ["We have %s year old %s." % (an(w), n), "We have %s-years-old %s." % (an(w), n), "We have %s year-old %s." % (an(w), n)]
         return item("Which sentence is correct?", good, wr,
-                    "Hyphenate the age only when it comes before a noun (<i>a %s-year-old %s</i>); after the verb, write <i>%s years old</i>." % (w, n, w))
+                    "Hyphenate the age only when it comes before a noun (<i>%s-year-old %s</i>); after the verb, write <i>%s years old</i>." % (an(w), n, w))
 
     def m_words():
         k = R.choice([x for x in range(21, 100) if x % 10])
@@ -118,7 +118,7 @@ def u_hyphen(U, P):
         elif k == "num":
             un, n = R.choice(UNITS_N)
             w = num_word(R.randint(2, 12))
-            s = "%s %s-%s %s" % (an(w), w, un, n)
+            s = "%s-%s %s" % (an(w), un, n)
         elif k == "word":
             s = num_word(R.choice([x for x in range(21, 100) if x % 10]))
         else:
