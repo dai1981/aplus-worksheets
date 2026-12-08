@@ -18,7 +18,7 @@ STAT = {"G": "Vocabulary, grammar and punctuation", "P": "Vocabulary, grammar an
 UK_BAD = re.compile(r"\b(color|colors|colored|favorite|behavior|neighbor|neighbors|center|centered|liter|organize|organized|realize|realized|recognize|"
                     r"gray|mom|moms|math|theater|traveled|traveling|jewelry|apologize|vacation|cookie|cookies|candy|sidewalk|mailman|soccer|"
                     r"period at the end|quotation marks|semicolon|semicolons|fall term|eraser|flashlight|diaper|grade \d)\b", re.I)
-FILES = {"year-5": ["uk_eng_y5a", "uk_eng_y5b"], "year-6": ["uk_eng_y6a", "uk_eng_y6b"]}
+FILES = {"year-4": ["uk_eng_y4a", "uk_eng_y4b"], "year-5": ["uk_eng_y5a", "uk_eng_y5b"], "year-6": ["uk_eng_y6a", "uk_eng_y6b"]}
 YN = {"year-%d" % i: i for i in range(1, 14)}
 
 
