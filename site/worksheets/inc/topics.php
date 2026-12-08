@@ -1507,6 +1507,7 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($country === 'jp') return array();   // Japan: no topic pages yet
     if ($subject === 'ela') return topic_defs_ela();
+    if ($subject === 'english' && $country === 'uk') return topic_defs_english_uk();
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
@@ -2137,6 +2138,17 @@ function topic_defs_informatik_de() {
 }
 
 /* US English Language Arts (Common Core ELA). Unit slugs are English. */
+function topic_defs_english_uk() {
+    return array(
+        'grammar' => array('name' => 'Grammar', 'in' => '/(word-class|subject-and-object|passive|subjunctive|relative-clause|subordinate|tense|modal|standard-english|noun-phrase|adverbial|conjunction|determiner|pronoun)/', 'out' => '/^$/',
+            'blurb' => 'Word classes, subject and object, active and passive voice, the subjunctive, relative and subordinate clauses, perfect and progressive tenses, modal verbs and Standard English.'),
+        'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital)/', 'out' => '/^$/',
+            'blurb' => 'Colons, semi-colons and dashes, commas and brackets for parenthesis, apostrophes, inverted commas for direct speech, hyphens, ellipsis and bullet points.'),
+        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|synonym|antonym|formal-language|word-families)/', 'out' => '/^$/',
+            'blurb' => 'Suffixes such as -cious, -tial, -able and -ible, homophones, words from the statutory spelling lists, synonyms, antonyms and formal vocabulary.'),
+    );
+}
+
 function topic_defs_ela() {
     return array(
         'grammar' => array('name' => 'Grammar and usage', 'in' => '/(parts-of-speech|nouns|pronoun|verbs|verb-tense|subject-verb|comparative|conjunction|adjective|adverb|preposition|sentence|clause|modifier|interjection|voice-and-mood|gerund|participle|infinitive|phrase|fragment|run-on|confused|modal|progressive|relative|determiner|position-word|question-word|verbal|(^|-)voice|mood|parallel|usage)/', 'out' => '/(possessive|proverb|coordinate-adjective|irony|semicolon|colons|foreign)/',
