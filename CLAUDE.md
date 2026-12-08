@@ -3361,4 +3361,6 @@ Grade 5（`tools/ela_g5a.py`・`ela_g5b.py`）: 1. conjunctions-prepositions-and
 トピック：titles→capitalization-and-punctuation、homograph→vocabulary、inferenc・summar→reading の 2 つ
 Grade 2（`tools/ela_g2a.py`（L.2.1・L.2.2）・`ela_g2b.py`（L.2.4・L.2.5・RI.2.2・RL.2.2）。K–2 なので title・kb ≤ 40、ks ≤ 90）: 1. collective-nouns 2. irregular-plural-nouns 3. reflexive-pronouns 4. irregular-past-tense-verbs 5. adjectives-and-adverbs 6. compound-sentences 7. capitalization 8. commas-in-letters 9. contractions-and-possessives 10. compound-words 11. prefixes-and-root-words 12. context-clues 13. shades-of-meaning 14. main-topic 15. fables-and-lessons ✓
 トピック：compound-word→vocabulary、main-topic→reading-informational-text
-次: Grade 1・K・6–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
+Grade 1（`tools/ela_g1a.py`（L.1.1・L.1.2。前置詞はボールと机・箱の SVG）・`ela_g1b.py`（RF.1.3・L.1.4・L.1.5・RL.1.3・RI.1.5））: 1. common-and-proper-nouns 2. singular-and-plural-nouns 3. pronouns 4. verb-tenses 5. adjectives 6. conjunctions 7. prepositions 8. articles-and-determiners 9. kinds-of-sentences 10. capital-letters-and-commas 11. short-and-long-vowels 12. consonant-digraphs 13. word-endings 14. word-categories 15. characters-setting-and-events 16. text-features ✓
+トピック：determiner→grammar、categor・word-ending→vocabulary
+次: K・6–8 …（L・RF・RI・RL の基準ごと）、fables と central message（RL.3.2）、その後 UK（English, KS1–KS3, SPaG）・AU・CA など英語圏
