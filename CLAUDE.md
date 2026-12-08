@@ -3388,4 +3388,7 @@ Year 4（`tools/uk_eng_y4a.py`：DET（決定詞が 1 つだけでない文も�
 トピック：direct-speech・possessive→punctuation、word-list→spelling-and-vocabulary
 Year 3（`tools/uk_eng_y3a.py`：AN3・FAM・CJ・AP3/APF/APM・PV/PS（present perfect）・SP3（直接話法と reported の組）／`uk_eng_y3b.py`：TXT（8 つの文章 × 4 つの小見出し × 3 文）、P3（prefix。REALW＝ほかの接頭辞でも本当にある語。m_which は SAFE だけ）、SX（強勢で子音を重ねるか）、ST（-sure・-ture）、WL3（Year 4 で使わなかった list の語。REAL＝つづりの誤答に入れた本物の語は「間違い」にしない））: 1. a-or-an 2. word-families 3. conjunctions-for-time-place-and-cause 4. adverbs-and-prepositions-for-time-and-cause 5. present-perfect 6. inverted-commas 7. paragraphs-headings-and-subheadings 8. prefixes-un-dis-mis-and-re 9. adding-suffixes-to-longer-words 10. sure-and-ture-endings 11. year-3-spelling-words ✓
 トピック：a-or-an・preposition・paragraph・present-perfect→grammar、ture-endings→spelling-and-vocabulary
-次: UK English Year 1–2（KS1 SPaG。title・key_big ≤ 40、key_sub ≤ 90）、KS3、その後 AU・CA など英語圏
+Year 1（`tools/uk_eng_y1.py`。大文字・小文字だけ違う選択肢は ela_common.item_cs。CN は ^n: など印つきの文（名前・場所・曜日・I）、ST1（4 文の話 20 本））: 1. capital-letters-and-full-stops 2. question-marks-and-exclamation-marks 3. capital-letters-for-names-and-i 4. joining-with-and 5. putting-sentences-in-order 6. plurals-s-and-es 7. adding-ing-ed-and-er 8. prefix-un 9. ff-ll-ss-zz-and-ck 10. days-of-the-week-and-the-alphabet 11. tricky-words ✓
+Year 2（`tools/uk_eng_y2.py`）: 1. making-nouns 2. ful-less-and-ly 3. er-and-est 4. joining-words 5. statements-questions-exclamations-and-commands 6. noun-phrases 7. past-and-present-tense 8. commas-in-lists 9. apostrophes 10. homophones 11. spelling-patterns 12. adding-endings ✓
+トピック：punctuation の out に statements（commands の comma に当たる）。UK English は Year 1〜6 まで完了
+次: UK English KS3（Year 7–9）、その後 AU・CA など英語圏

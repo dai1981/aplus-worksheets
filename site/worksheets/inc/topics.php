@@ -2140,11 +2140,11 @@ function topic_defs_informatik_de() {
 /* US English Language Arts (Common Core ELA). Unit slugs are English. */
 function topic_defs_english_uk() {
     return array(
-        'grammar' => array('name' => 'Grammar', 'in' => '/(word-class|subject-and-object|passive|subjunctive|relative-clause|subordinate|tense|modal|standard-english|noun-phrase|adverbial|conjunction|determiner|pronoun|a-or-an|preposition|paragraph|present-perfect)/', 'out' => '/^$/',
+        'grammar' => array('name' => 'Grammar', 'in' => '/(word-class|subject-and-object|passive|subjunctive|relative-clause|subordinate|tense|modal|standard-english|noun-phrase|adverbial|conjunction|determiner|pronoun|a-or-an|preposition|paragraph|present-perfect|joining|making-nouns|er-and-est|statements|sentences-in-order)/', 'out' => '/^$/',
             'blurb' => 'Word classes, subject and object, active and passive voice, the subjunctive, relative and subordinate clauses, perfect and progressive tenses, modal verbs and Standard English.'),
-        'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|direct-speech|possessive|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital)/', 'out' => '/^$/',
+        'punctuation' => array('name' => 'Punctuation', 'in' => '/(colon|parenthesis|comma|apostrophe|direct-speech|possessive|question-mark|inverted-comma|hyphen|ellipsis|bullet|full-stop|capital)/', 'out' => '/statements/',
             'blurb' => 'Colons, semi-colons and dashes, commas and brackets for parenthesis, apostrophes, inverted commas for direct speech, hyphens, ellipsis and bullet points.'),
-        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|silent-letter|ie-ei|synonym|antonym|formal-language|word-families|word-list|ture-endings)/', 'out' => '/^$/',
+        'spelling-and-vocabulary' => array('name' => 'Spelling and vocabulary', 'in' => '/(suffix|prefix|homophone|spelling|silent-letter|ie-ei|synonym|antonym|formal-language|word-families|word-list|ture-endings|adding-|plurals|ff-ll|days-of|tricky|ful-less)/', 'out' => '/^$/',
             'blurb' => 'Suffixes such as -cious, -tial, -able and -ible, homophones, words from the statutory spelling lists, synonyms, antonyms and formal vocabulary.'),
     );
 }
