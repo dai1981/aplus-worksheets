@@ -3424,5 +3424,9 @@ IN / English（Class 1–8 は NCERT English の learning outcomes（NCF-SE 2023
 `python3 tools/in_eng.py [class-N [slug|番号 …]]`（seed は 670000 + 1000 × Class + sort）。sg_eng と同じ作り方：Class N ← UK Year N+1、au_eng.PH → IN2（Kangchenjunga、Ganga、New Delhi、Taj Mahal、pangolin、mongoose、Mumbai など。名前も Mia → Ananya などに（小文字の形も））→ Year N を Class N に → £ → ₹、pence → paise。
 standard_code は Class 1–8「Class 4: Grammar」（Grammar／Vocabulary／Literature／Writing）、Class 9–10「Class 9: Writing Skills and Grammar」「Class 9: Literature」、standard_url は NCERT の教科書ページと CBSE の English_LL_2025-26.pdf。
 au_eng.PH に Manchester・Devon・Stonehenge を足した（au・sg・in の 3 つとも作り直した）。トピックは topic_defs_english_uk を共用。UK English・au_eng.PH を直したら in_eng.py も実行する
-IN / English は Class 1〜10（96 単元）まで完了。Class 11–12（English Core）は必要なら後で
+IN / English / Class 11–12（CBSE English Core (301) 2025-26）— `python3 tools/in_core.py [class-11|class-12 [slug|番号 …]]`（seed は 680000 + 1000 × Class + sort）。単元の並びは in_core.UNITS。
+自前の単元は `tools/in_core_own.py` の OWN（uk_ks3e の bu で tenses・modals-and-determiners・active-and-passive-voice・editing-and-error-correction、cu で classified ads / posters / speeches / debates、note-making の略語、notices and invitations、letters / articles / reports）。
+残りは US ELA Grades 9–10・11–12 の単元を新しい seed で作り、ca_ela.ca（米国の地名・単位をなくす）→ IN3（カナダ → インドの地名・機関：Geological Survey of India、National Center for Seismology、ICMR、ISRO、Census of India、Parliament、Chief Minister、district、rupees、cricket、cyclone、the Revolt of 1857）→ -ise に。
+standard_code は「Class 11: Grammar」「Class 12: Language and Usage」「… Creative Writing Skills」「… Reading Skills」「… Literature」「… Vocabulary」、standard_url は CBSE の English_core_SrSec_2025-26.pdf。US ELA を直したら in_core.py も実行する
+IN / English は Class 1〜12（119 単元）まで完了
 次: NZ・ZA・NG・PH などほかの英語圏の English
