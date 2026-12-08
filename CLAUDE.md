@@ -2222,6 +2222,11 @@ AT / Naturwissenschaften・Englisch・Informatik（Österreich）— 算数と�
 topics.php は de と共用（topic_defs_science_de・english_de・informatik_de）。core.php の subject_standard に at/science・at/english・at/informatik、grade_standard に at の Schulstufe ごとの基準名。DE の理科・英語・情報を直したら at_*.py も実行する
 mq-geo.js と mq.php の MQ_GEO（このリポジトリの外）に at（9 Bundesländer）を足す必要がある
 
+IE / Maths（Ireland。NCCA：Primary Mathematics Curriculum 2023（strands Number／Measures／Shape and Space／Data and Chance／Algebra）、Junior Cycle Mathematics（Number／Algebra and Functions／Geometry and Trigonometry／Statistics and Probability）、Leaving Certificate Mathematics（Number／Algebra／Functions／Geometry and Trigonometry／Statistics and Probability））— country `ie`（name「Ireland」、lang en、hreflang en-ie、standard「NCCA curriculum」）、subject `maths`、grade `senior-infants`・`first-class`〜`sixth-class`・`first-year`〜`third-year`・`fifth-year`・`sixth-year`（name「1st Class」「1st Year」、Transition Year はなし、unit.php で年齢）、A4。
+UK（England）の単元を学年に：Year 1 → Senior Infants、Year 2 → 1st Class … Year 7 → 6th Class、Year 8 → 1st Year、Year 9 → 2nd Year、Year 10 → 3rd Year（Junior Cycle）、Year 11 → 5th Year、Year 12 → 6th Year（Leaving Cert）。ie_math.SKIP：Roman numerals、ヤードポンド法の converting units・units-and-scale-drawings、Y6 pie-charts（マイルの換算グラフ）、A level の力学。
+`python3 tools/ie_math.py gen [Y …]` は UK の生成スクリプトを sandbox（/tmp/claude-0/ie_sb、tools の symlink の写し）で random.Random.seed をずらして動かし（run_shift、OFF は "ie{k}-<ファイル名>"）、出力を VAR に変種ごとに保存。`python3 tools/ie_math.py build [Y …]` は `tools/ie_common.py` の ie_text（£ → €、p → c、pounds/pence → euro/cent、Year N → 学年、National Curriculum・GCSE・KS・SATs → NCCA の言い方、BODMAS → BIMDAS、miles → km、名前と地名、€ 硬貨の色）で直して書く。ヤードポンド法・VAT 20 %・England・euro の換算・MTC の問題は落とし、別の変種の同じセットから埋める（足りなければ同じ単元の別のセット）。catalog は `python3 tools/ie_catalog.py`。
+topics.php は uk と同じ（topic_gb・A level の調整に ie）。core.php の country_tag・grade_standard（ie maths）。UK の算数を直したら ie_math.py gen・build も（VAR を消してから）。mq-geo.js と MQ_GEO に ie（26 counties など）を足す必要がある
+
 ## 理科（Science）
 
 教科を増やすときは catalog.json の subjects に（国, slug）を足す。理科は subject `science`（name「Science」）。

@@ -346,6 +346,10 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'ca-bc' && preg_match('/^(?:computer-(?:studies|science|programming)|foundations-and-pre-calculus|foundations-of-mathematics|pre-calculus|calculus)-(\d+)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // B.C.: Computer Science 11 = Grade 11, age 16-17
     $lr['educationalLevel'] = array($grade['name'], 'Grade ' . $gm[1], 'Secondary school');
+} elseif ($country['code'] === 'ie' && isset(array('senior-infants' => 1, 'first-class' => 1, 'second-class' => 1, 'third-class' => 1, 'fourth-class' => 1, 'fifth-class' => 1, 'sixth-class' => 1, 'first-year' => 1, 'second-year' => 1, 'third-year' => 1, 'fifth-year' => 1, 'sixth-year' => 1)[$grade['slug']])) {
+    $iy = array('senior-infants' => 5, 'first-class' => 6, 'second-class' => 7, 'third-class' => 8, 'fourth-class' => 9, 'fifth-class' => 10, 'sixth-class' => 11, 'first-year' => 12, 'second-year' => 13, 'third-year' => 14, 'fifth-year' => 16, 'sixth-year' => 17);   // Ireland: 1st Class = age 6-7, 1st Year = age 12-13
+    $lr['typicalAgeRange'] = $iy[$grade['slug']] . '-' . ($iy[$grade['slug']] + 1);
+    $lr['educationalLevel'] = array($grade['name'], $iy[$grade['slug']] <= 11 ? 'Primary school' : ($iy[$grade['slug']] <= 14 ? 'Junior Cycle (post-primary)' : 'Senior Cycle (post-primary)'));
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'uk') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 4) . '-' . ((int)$gm[1] + 5);   // England: Year 4 = age 8-9
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'au') {

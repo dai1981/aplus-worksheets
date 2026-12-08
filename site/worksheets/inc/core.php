@@ -1723,7 +1723,7 @@ function subject_standard($country, $subject) {
    (e.g. Year 5 exists for both the UK and Australia). Returns '' when the title is already unique. */
 function country_tag($cc, $sub = '') {
     if ($cc === 'us') return $sub === 'science' ? 'NGSS' : ($sub === 'english' ? 'US' : ($sub === 'computer-science' ? 'CSTA' : 'Common Core'));
-    static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'au' => 'Australia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC',
+    static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'ie' => 'Ireland', 'au' => 'Australia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC',
         'sg' => 'Singapore', 'in' => 'CBSE', 'ng' => 'Nigeria', 'ph' => 'Philippines', 'za' => 'South Africa',
         'de' => 'Deutschland', 'ch' => 'Schweiz', 'at' => 'Österreich', 'es' => 'España', 'ar' => 'Argentina', 'mx' => 'México',
         'fr' => 'France', 'be-fr' => 'Belgique', 'nl' => 'Nederland', 'be-vl' => 'Vlaanderen');
@@ -1751,6 +1751,7 @@ function grade_standard($country, $grade) {
     if ($grade && $country['code'] === 'za' && isset($grade['subject']) && $grade['subject'] === 'science') { $n = (int) substr($grade['slug'], 6); if ($n <= 3) return 'CAPS Life Skills: Beginning Knowledge (Foundation Phase)'; return $n <= 6 ? 'CAPS Natural Sciences and Technology (Intermediate Phase)' : ($n <= 9 ? 'CAPS Natural Sciences (Senior Phase)' : 'CAPS Physical Sciences and Life Sciences (FET Phase)'); }
     if ($grade && $country['code'] === 'us-tx' && isset($grade['subject']) && $grade['subject'] === 'computer-science') return strpos($grade['slug'], 'grade-') === 0 || $grade['slug'] === 'kindergarten' ? 'Texas Essential Knowledge and Skills for Technology Applications (19 TAC Chapter 126, adopted 2022)' : 'Texas Essential Knowledge and Skills for ' . $grade['name'] . ' (19 TAC Chapter 127, Subchapter O)';
     if ($grade && $country['code'] === 'us-tx' && isset($grade['subject']) && $grade['subject'] === 'science') return strpos($grade['slug'], 'grade-') === 0 || $grade['slug'] === 'kindergarten' ? 'Texas Essential Knowledge and Skills for Science (19 TAC Chapter 112, adopted 2021)' : 'Texas Essential Knowledge and Skills for ' . $grade['name'] . ' (19 TAC Chapter 112, Subchapter C)';
+    if ($grade && $country['code'] === 'ie' && (!isset($grade['subject']) || $grade['subject'] === 'maths')) { $is = $grade['slug']; if (preg_match('/-class$|infants$/', $is)) return 'Primary Mathematics Curriculum (NCCA, 2023)'; return in_array($is, array('fifth-year', 'sixth-year'), true) ? 'Leaving Certificate Mathematics syllabus (NCCA)' : 'Junior Cycle Mathematics specification (NCCA)'; }
     if ($grade && $country['code'] === 'at' && preg_match('/^schulstufe-(\d+)$/', $grade['slug'], $am)) { $an = (int) $am[1]; $as = isset($grade['subject']) ? $grade['subject'] : 'mathematik';
         $af = array('mathematik' => array('Mathematik', 'Mathematik', 'Mathematik'), 'science' => array('Sachunterricht', 'Biologie und Umweltbildung, Physik, Chemie', 'Biologie und Umweltbildung, Physik, Chemie'), 'english' => array('Lebende Fremdsprache Englisch', 'Englisch', 'Englisch'), 'informatik' => array('', 'Digitale Grundbildung', 'Informatik'));
         $ax = isset($af[$as]) ? $af[$as] : array('', '', '');
@@ -1898,7 +1899,7 @@ function share_tools($cc, $page_path, $title, $extra = '') {
     );
     $w = isset($W[$L]) ? $W[$L] : (isset($W[substr($L, 0, 2)]) ? $W[substr($L, 0, 2)] : $W['en']);
     $u = abs_url($page_path); $eu = rawurlencode($u); $et = rawurlencode($title);
-    $wa = array('uk', 'in', 'za', 'ng', 'sg', 'de', 'ch', 'at', 'fr', 'it', 'es', 'mx', 'ar', 'br', 'id', 'tr');
+    $wa = array('uk', 'ie', 'in', 'za', 'ng', 'sg', 'de', 'ch', 'at', 'fr', 'it', 'es', 'mx', 'ar', 'br', 'id', 'tr');
     $I = array(   // small line icons (no brand logos)
         'board' => '<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>',
         'team'  => '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.5 5 5.8"/>',
