@@ -3409,4 +3409,10 @@ PH（KS2・SATs・SPaG・GCSE・AO・statutory list・National Curriculum の文
 DROP（England の statutory word list と GCSE の assessment objectives）、RENAME（inverted-commas → quotation-marks、spelling-for-gcse → commonly-misspelt-words、standard-english → standard-australian-english）。LEAKS が残ると止まる（BADS に全部ためてから止める）。
 standard_code は「Year 5: Language」（G・P・V は Language、S・W・L は Literacy、R は Literature）、standard_text の末尾に v9 の strand と sub-strand、seo は「Year 5 English: … Worksheets (Australian Curriculum)」。トピックは topic_defs_english_uk を共用。UK English の生成スクリプトを直したら au_eng.py も実行する
 AU / English は Foundation〜Year 10（107 単元）まで完了
-次: CA（Ontario Language・BC English Language Arts）など英語圏の English
+CA / English（Ontario: subject `language`（name「Language」、sort 4、Grade 1–8、The Ontario Curriculum, Grades 1–8: Language 2023）と `english`（name「English」、sort 5、Grade 9–12、ENG1W・ENG2D・ENG3U・ENG4U）。BC: subject `english-language-arts`（sort 4、Kindergarten–Grade 9））—
+`python3 tools/ca_ela.py on|bc [grade [slug|番号 …]]`（seed は Ontario 640000・BC 650000 + 1000 × 学年 + sort、問題が足りないときは +7 ずつ）。US ELA の同じ学年の単元（Ontario Grade 9・10 は US Grades 9–10 の前半・後半、11・12 は Grades 11–12 の前半・後半、BC Grade 9 は Grades 9–10 の全部）を新しい seed で作り、
+ca() で直す：「(Common Core …)」を消す → PH（米国の地名・州 → カナダの州と都市、Statue of Liberty → CN Tower、独立宣言の年表 → Confederation、Fahrenheit → Celsius、マイル・フィート・ポンド・ガロンの文、U.S. Geological Survey → Natural Resources Canada、Presidents’ Day → Family Day）→ UNIT（数＋pound・feet・inch → kilogram・metre・centimetre）→ SP（colour・favourite・neighbour・humour・centre・theatre・grey・metre・litre・defence・cancelled・travelled・labelled。-ize と analyze はそのまま）。LEAKS が残ると止まる。
+standard_code は Ontario 1–8 が「Grade 3: B3 Language Conventions for Reading and Writing」（L.x.1–3 → B3、L.x.4–6・RF → B2、RL・RI → C1、W → D1）、9–12 が「ENG3U: Writing (Applying Knowledge of Conventions)」、BC が「Grade 4: Language features, structures, and conventions」（RL → Story/text、RI・RF → Strategies and processes）。
+トピックは topic_defs_ela を共用、home_text の subject_kind で language・english-language-arts は本のアイコン。US ELA の生成スクリプトを直したら ca_ela.py も実行する
+CA / English は Ontario Grade 1–12（Language・English）と BC Kindergarten–Grade 9（ELA）の 291 単元まで完了
+次: ほかの英語圏（SG English Language・IN English・NZ など）
