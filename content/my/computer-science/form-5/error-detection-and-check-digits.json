@@ -1,0 +1,1157 @@
+{
+ "slug": "error-detection-and-check-digits",
+ "title": "Parity, checksums and check digits",
+ "seo_title": "Error detection – Form 5 Computer Science Worksheets with Answers (Malaysia)",
+ "short_title": "Error detection",
+ "domain": "Systems and Communications",
+ "standard_code": "KSSM Computer Science · Form 5 · Systems and Communications",
+ "standard_url": "https://bpk.moe.gov.my/",
+ "standard_text": "Explain how parity and checksums support accuracy in data transmission (summary; KSSM Computer Science, Form 5).",
+ "meta_desc": "Free Form 5 Computer Science worksheets on error detection: parity bits, finding parity errors, checksums, check digits. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "A parity bit makes the number of 1s even or odd",
+ "key_sub": "The receiver checks the parity, recalculates the checksum or the check digit, and asks for the data again if it does not match.",
+ "body_html": "<h2>How to think about it</h2><p>Data can be <b>corrupted</b> while it is sent. A <b>parity bit</b> makes the total number of 1s in a byte <b>even</b> (even parity) or <b>odd</b> (odd parity); a byte that breaks the rule has an error. A <b>checksum</b> is calculated from all the data in a block and sent with it; the receiver calculates it again and compares. A <b>check digit</b> at the end of a code (such as the last digit of an ISBN-13) is worked out from the other digits and catches typing and scanning mistakes.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>1011001 is sent with even parity. What is the parity bit?</p><p class='sn-ex-s'>There are 4 ones.</p><p class='sn-ex-s'>4 is already even, so the parity bit is 0.</p><p class='sn-ex-a'>Answer: 0</p></div><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Data bytes 200, 100, 60. What is the checksum (mod 256)?</p><p class='sn-ex-s'>200 + 100 + 60 = 360.</p><p class='sn-ex-s'>360 ÷ 256 leaves 104.</p><p class='sn-ex-a'>Answer: 104</p></div><h2>Common mistakes</h2><ul><li>Thinking a parity check can find two flipped bits.</li><li>Thinking a parity bit can correct the error.</li></ul>",
+ "faq": [
+  {
+   "q": "Why can parity miss an error?",
+   "a": "If two bits flip, the number of 1s is still even (or still odd), so the check passes."
+  },
+  {
+   "q": "Where are check digits used?",
+   "a": "In barcodes, ISBNs, credit card numbers and identity numbers."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Parity bits",
+   "items": [
+    {
+     "q": "The 7-bit data <b>1000010</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "0",
+      "11000010",
+      "2"
+     ],
+     "a": 0,
+     "e": "There are 2 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>0110011</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "0",
+      "1",
+      "4",
+      "10110011"
+     ],
+     "a": 1,
+     "e": "There are 4 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1101111</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "01101111",
+      "0",
+      "1",
+      "6"
+     ],
+     "a": 1,
+     "e": "There are 6 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1111010</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "5",
+      "0",
+      "11111010",
+      "1"
+     ],
+     "a": 3,
+     "e": "There are 5 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>0101100</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "3",
+      "00101100",
+      "0",
+      "1"
+     ],
+     "a": 2,
+     "e": "There are 3 ones. With odd parity the total number of ones must be odd, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1101011</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "0",
+      "11101011",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "There are 5 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1001000</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "2",
+      "11001000",
+      "0",
+      "1"
+     ],
+     "a": 3,
+     "e": "There are 2 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1011110</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "0",
+      "5",
+      "01011110"
+     ],
+     "a": 1,
+     "e": "There are 5 ones. With odd parity the total number of ones must be odd, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1101100</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "0",
+      "4",
+      "11101100",
+      "1"
+     ],
+     "a": 3,
+     "e": "There are 4 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1001011</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "0",
+      "4",
+      "11001011"
+     ],
+     "a": 0,
+     "e": "There are 4 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>0010010</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "2",
+      "0",
+      "1",
+      "10010010"
+     ],
+     "a": 2,
+     "e": "There are 2 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1001101</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "0",
+      "4",
+      "11001101"
+     ],
+     "a": 0,
+     "e": "There are 4 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1111100</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "11111100",
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "There are 5 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1010111</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "5",
+      "0",
+      "01010111"
+     ],
+     "a": 2,
+     "e": "There are 5 ones. With odd parity the total number of ones must be odd, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1110000</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "3",
+      "11110000",
+      "0"
+     ],
+     "a": 0,
+     "e": "There are 3 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>0001010</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "00001010",
+      "2",
+      "0"
+     ],
+     "a": 3,
+     "e": "There are 2 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1111110</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "01111110",
+      "1",
+      "0",
+      "6"
+     ],
+     "a": 2,
+     "e": "There are 6 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    },
+    {
+     "q": "The 7-bit data <b>1010001</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "11010001",
+      "0",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "There are 3 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>0001100</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "2",
+      "0",
+      "10001100"
+     ],
+     "a": 0,
+     "e": "There are 2 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "The 7-bit data <b>1100001</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "3",
+      "0",
+      "1",
+      "01100001"
+     ],
+     "a": 1,
+     "e": "There are 3 ones. With odd parity the total number of ones must be odd, so the parity bit is 0."
+    }
+   ]
+  },
+  {
+   "title": "Finding parity errors",
+   "items": [
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "00010010",
+      "10001100",
+      "01010100",
+      "10000000"
+     ],
+     "a": 0,
+     "e": "00010010 has 2 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "10001101",
+      "01000110",
+      "00011111",
+      "11001000"
+     ],
+     "a": 0,
+     "e": "10001101 has 4 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "10100011",
+      "00110101",
+      "10111001",
+      "00011011"
+     ],
+     "a": 2,
+     "e": "10111001 has 5 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "00100001",
+      "00010110",
+      "11101101",
+      "10101111"
+     ],
+     "a": 1,
+     "e": "00010110 has 3 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "11000100",
+      "10001110",
+      "00101000",
+      "01001011"
+     ],
+     "a": 0,
+     "e": "11000100 has 3 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "11010000",
+      "01110011",
+      "01101001",
+      "01101000"
+     ],
+     "a": 2,
+     "e": "01101001 has 4 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "10111110",
+      "11001011",
+      "00110010",
+      "00101001"
+     ],
+     "a": 0,
+     "e": "10111110 has 6 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "01001010",
+      "10010100",
+      "11011010",
+      "11101000"
+     ],
+     "a": 3,
+     "e": "11101000 has 4 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "00110011",
+      "10100000",
+      "01101101",
+      "00110110"
+     ],
+     "a": 2,
+     "e": "01101101 has 5 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "00110011",
+      "01000011",
+      "10101111",
+      "10000001"
+     ],
+     "a": 1,
+     "e": "01000011 has 3 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "10110101",
+      "11011100",
+      "11111101",
+      "01010000"
+     ],
+     "a": 3,
+     "e": "01010000 has 2 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "00000100",
+      "10000001",
+      "00001101",
+      "10011000"
+     ],
+     "a": 1,
+     "e": "10000001 has 2 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "11110111",
+      "01111101",
+      "00001111",
+      "00001100"
+     ],
+     "a": 0,
+     "e": "11110111 has 7 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "01101000",
+      "11011111",
+      "11100000",
+      "11001111"
+     ],
+     "a": 3,
+     "e": "11001111 has 6 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "00100111",
+      "00001000",
+      "00000110",
+      "11001111"
+     ],
+     "a": 1,
+     "e": "00001000 has 1 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "00010011",
+      "10010100",
+      "11010010",
+      "11010110"
+     ],
+     "a": 2,
+     "e": "11010010 has 4 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "10110010",
+      "11110011",
+      "01111011",
+      "00110010"
+     ],
+     "a": 3,
+     "e": "00110010 has 3 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "11101010",
+      "00001110",
+      "11011100",
+      "01111101"
+     ],
+     "a": 3,
+     "e": "01111101 has 6 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>odd parity</b>. Which byte has an error?",
+     "c": [
+      "00111101",
+      "00111110",
+      "01011001",
+      "01111001"
+     ],
+     "a": 2,
+     "e": "01011001 has 4 ones, which is even, so it breaks odd parity. The others each have an odd number of ones."
+    },
+    {
+     "q": "These bytes were sent with <b>even parity</b>. Which byte has an error?",
+     "c": [
+      "00010111",
+      "10100001",
+      "01001101",
+      "01011001"
+     ],
+     "a": 1,
+     "e": "10100001 has 3 ones, which is odd, so it breaks even parity. The others each have an even number of ones."
+    }
+   ]
+  },
+  {
+   "title": "Checksums",
+   "items": [
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>224, 115, 201, 202</b>?",
+     "c": [
+      "2",
+      "230",
+      "742",
+      "42"
+     ],
+     "a": 1,
+     "e": "224 + 115 + 201 + 202 = 742. 742 ÷ 256 leaves a remainder of 230."
+    },
+    {
+     "q": "What is a parity bit?",
+     "c": [
+      "the receiver asks for data to be sent again when an error is found",
+      "a value calculated from all the data in a block and sent with it",
+      "an extra bit that makes the number of 1s in each byte odd or even",
+      "the total number of 1s, including the parity bit, must be odd"
+     ],
+     "a": 2,
+     "e": "A parity bit: an extra bit that makes the number of 1s in each byte odd or even."
+    },
+    {
+     "q": "What is odd parity?",
+     "c": [
+      "the total number of 1s, including the parity bit, must be odd",
+      "an extra digit at the end of a code, worked out from the other digits",
+      "a value calculated from all the data in a block and sent with it",
+      "bits that change while data is being sent, for example because of interference"
+     ],
+     "a": 0,
+     "e": "Odd parity: the total number of 1s, including the parity bit, must be odd."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>156, 82, 162</b>?",
+     "c": [
+      "144",
+      "0",
+      "400",
+      "1"
+     ],
+     "a": 0,
+     "e": "156 + 82 + 162 = 400. 400 ÷ 256 leaves a remainder of 144."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>89, 225, 64, 200</b>?",
+     "c": [
+      "66",
+      "2",
+      "578",
+      "78"
+     ],
+     "a": 0,
+     "e": "89 + 225 + 64 + 200 = 578. 578 ÷ 256 leaves a remainder of 66."
+    },
+    {
+     "q": "Which term means: bits that change while data is being sent, for example because of interference?",
+     "c": [
+      "a check digit",
+      "odd parity",
+      "even parity",
+      "data corruption"
+     ],
+     "a": 3,
+     "e": "Data corruption: bits that change while data is being sent, for example because of interference."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>64, 100, 103</b>?",
+     "c": [
+      "267",
+      "1",
+      "67",
+      "11"
+     ],
+     "a": 3,
+     "e": "64 + 100 + 103 = 267. 267 ÷ 256 leaves a remainder of 11."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>164, 128, 238, 230</b>?",
+     "c": [
+      "248",
+      "2",
+      "60",
+      "760"
+     ],
+     "a": 0,
+     "e": "164 + 128 + 238 + 230 = 760. 760 ÷ 256 leaves a remainder of 248."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>130, 194, 137, 236</b>?",
+     "c": [
+      "97",
+      "185",
+      "2",
+      "697"
+     ],
+     "a": 1,
+     "e": "130 + 194 + 137 + 236 = 697. 697 ÷ 256 leaves a remainder of 185."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>79, 235, 62</b>?",
+     "c": [
+      "76",
+      "376",
+      "1",
+      "120"
+     ],
+     "a": 3,
+     "e": "79 + 235 + 62 = 376. 376 ÷ 256 leaves a remainder of 120."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>44, 180, 207, 84</b>?",
+     "c": [
+      "2",
+      "515",
+      "3",
+      "15"
+     ],
+     "a": 2,
+     "e": "44 + 180 + 207 + 84 = 515. 515 ÷ 256 leaves a remainder of 3."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>188, 241, 249</b>?",
+     "c": [
+      "2",
+      "166",
+      "678",
+      "78"
+     ],
+     "a": 1,
+     "e": "188 + 241 + 249 = 678. 678 ÷ 256 leaves a remainder of 166."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>119, 72, 118, 63</b>?",
+     "c": [
+      "72",
+      "372",
+      "116",
+      "1"
+     ],
+     "a": 2,
+     "e": "119 + 72 + 118 + 63 = 372. 372 ÷ 256 leaves a remainder of 116."
+    },
+    {
+     "q": "Which term means: the total number of 1s, including the parity bit, must be even?",
+     "c": [
+      "data corruption",
+      "a parity bit",
+      "even parity",
+      "a checksum"
+     ],
+     "a": 2,
+     "e": "Even parity: the total number of 1s, including the parity bit, must be even."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>207, 187, 234</b>?",
+     "c": [
+      "2",
+      "628",
+      "116",
+      "28"
+     ],
+     "a": 2,
+     "e": "207 + 187 + 234 = 628. 628 ÷ 256 leaves a remainder of 116."
+    },
+    {
+     "q": "What is an automatic repeat request?",
+     "c": [
+      "bits that change while data is being sent, for example because of interference",
+      "the total number of 1s, including the parity bit, must be even",
+      "the total number of 1s, including the parity bit, must be odd",
+      "the receiver asks for data to be sent again when an error is found"
+     ],
+     "a": 3,
+     "e": "An automatic repeat request: the receiver asks for data to be sent again when an error is found."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>167, 167, 188, 178</b>?",
+     "c": [
+      "2",
+      "188",
+      "0",
+      "700"
+     ],
+     "a": 1,
+     "e": "167 + 167 + 188 + 178 = 700. 700 ÷ 256 leaves a remainder of 188."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>240, 184, 138</b>?",
+     "c": [
+      "50",
+      "562",
+      "2",
+      "62"
+     ],
+     "a": 0,
+     "e": "240 + 184 + 138 = 562. 562 ÷ 256 leaves a remainder of 50."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>118, 245, 229</b>?",
+     "c": [
+      "2",
+      "80",
+      "92",
+      "592"
+     ],
+     "a": 1,
+     "e": "118 + 245 + 229 = 592. 592 ÷ 256 leaves a remainder of 80."
+    },
+    {
+     "q": "Which term means: an extra digit at the end of a code, worked out from the other digits?",
+     "c": [
+      "a checksum",
+      "data corruption",
+      "odd parity",
+      "a check digit"
+     ],
+     "a": 3,
+     "e": "A check digit: an extra digit at the end of a code, worked out from the other digits."
+    }
+   ]
+  },
+  {
+   "title": "Check digits",
+   "items": [
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978989434609</b>?",
+     "c": [
+      "3",
+      "8",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "The weighted sum is 162. Its last digit is 2, and 10 − 2 = 8."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978027740186</b>?",
+     "c": [
+      "1",
+      "0",
+      "8",
+      "9"
+     ],
+     "a": 0,
+     "e": "The weighted sum is 109. Its last digit is 9, and 10 − 9 = 1."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978709385167</b>?",
+     "c": [
+      "2",
+      "9",
+      "0",
+      "8"
+     ],
+     "a": 0,
+     "e": "The weighted sum is 148. Its last digit is 8, and 10 − 8 = 2."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>4 4 3 3</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "1",
+      "5",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "4 × 5 + 4 × 4 + 3 × 3 + 3 × 2 = 51. 51 ÷ 11 leaves 7, and 11 − 7 = 4."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>1 6 9 7</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "0",
+      "7",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "1 × 5 + 6 × 4 + 9 × 3 + 7 × 2 = 70. 70 ÷ 11 leaves 4, and 11 − 4 = 7."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>0 9 3 7</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "7",
+      "8",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "0 × 5 + 9 × 4 + 3 × 3 + 7 × 2 = 59. 59 ÷ 11 leaves 4, and 11 − 4 = 7."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>1 3 8 7</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "0"
+     ],
+     "a": 3,
+     "e": "1 × 5 + 3 × 4 + 8 × 3 + 7 × 2 = 55. 55 ÷ 11 leaves 0, and 11 − 0 = 11."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>2 5 1 8</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "9",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "2 × 5 + 5 × 4 + 1 × 3 + 8 × 2 = 49. 49 ÷ 11 leaves 5, and 11 − 5 = 6."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978232960019</b>?",
+     "c": [
+      "9",
+      "8",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "The weighted sum is 108. Its last digit is 8, and 10 − 8 = 2."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978131538530</b>?",
+     "c": [
+      "6",
+      "3",
+      "8",
+      "7"
+     ],
+     "a": 1,
+     "e": "The weighted sum is 87. Its last digit is 7, and 10 − 7 = 3."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978366939439</b>?",
+     "c": [
+      "0",
+      "9",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "The weighted sum is 140. Its last digit is 0, and 10 − 0 = 10, which becomes 0."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978213829697</b>?",
+     "c": [
+      "9",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "The weighted sum is 125. Its last digit is 5, and 10 − 5 = 5."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978302100812</b>?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "9"
+     ],
+     "a": 2,
+     "e": "The weighted sum is 85. Its last digit is 5, and 10 − 5 = 5."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978675041018</b>?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "The weighted sum is 116. Its last digit is 6, and 10 − 6 = 4."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>6 0 8 0</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "10",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "6 × 5 + 0 × 4 + 8 × 3 + 0 × 2 = 54. 54 ÷ 11 leaves 10, and 11 − 10 = 1."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>8 1 4 4</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "3",
+      "9",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "8 × 5 + 1 × 4 + 4 × 3 + 4 × 2 = 64. 64 ÷ 11 leaves 9, and 11 − 9 = 2."
+    },
+    {
+     "q": "Modulo 11 check digit: multiply the digits <b>2 8 8 2</b> by the weights 5, 4, 3, 2, add the results, find the remainder after dividing by 11 and subtract it from 11 (11 gives 0). What is the check digit?",
+     "c": [
+      "4",
+      "0",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "2 × 5 + 8 × 4 + 8 × 3 + 2 × 2 = 70. 70 ÷ 11 leaves 4, and 11 − 4 = 7."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978714732354</b>?",
+     "c": [
+      "4",
+      "6",
+      "0",
+      "7"
+     ],
+     "a": 0,
+     "e": "The weighted sum is 116. Its last digit is 6, and 10 − 6 = 4."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978456034650</b>?",
+     "c": [
+      "9",
+      "3",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "The weighted sum is 109. Its last digit is 9, and 10 − 9 = 1."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978395066404</b>?",
+     "c": [
+      "8",
+      "0",
+      "9",
+      "1"
+     ],
+     "a": 3,
+     "e": "The weighted sum is 119. Its last digit is 9, and 10 − 9 = 1."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>198, 167, 77</b>?",
+     "c": [
+      "442",
+      "186",
+      "1",
+      "42"
+     ],
+     "a": 1,
+     "e": "198 + 167 + 77 = 442. 442 ÷ 256 leaves a remainder of 186."
+    },
+    {
+     "q": "The 7-bit data <b>0100011</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "3",
+      "10100011",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "There are 3 ones. With even parity the total number of ones must be even, so the parity bit is 1."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978933909137</b>?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "8"
+     ],
+     "a": 3,
+     "e": "The weighted sum is 122. Its last digit is 2, and 10 − 2 = 8."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>56, 84, 151</b>?",
+     "c": [
+      "291",
+      "1",
+      "91",
+      "35"
+     ],
+     "a": 3,
+     "e": "56 + 84 + 151 = 291. 291 ÷ 256 leaves a remainder of 35."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>44, 100, 179, 88</b>?",
+     "c": [
+      "411",
+      "155",
+      "11",
+      "1"
+     ],
+     "a": 1,
+     "e": "44 + 100 + 179 + 88 = 411. 411 ÷ 256 leaves a remainder of 155."
+    },
+    {
+     "q": "The 7-bit data <b>0111010</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "0",
+      "4",
+      "00111010"
+     ],
+     "a": 1,
+     "e": "There are 4 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    },
+    {
+     "q": "Which sentence about error detection is correct?",
+     "c": [
+      "A check digit proves that a barcode belongs to a real product.",
+      "Odd parity means the data itself always has an odd value.",
+      "A parity bit can correct the error it finds.",
+      "Interference can corrupt data on a cable."
+     ],
+     "a": 3,
+     "e": "Interference can corrupt data on a cable."
+    },
+    {
+     "q": "Which statement about error detection is false?",
+     "c": [
+      "Odd parity means the data itself always has an odd value.",
+      "A check digit can catch a mistyped digit in a code.",
+      "With even parity, 1011000 is sent as 10110001.",
+      "Interference can corrupt data on a cable."
+     ],
+     "a": 0,
+     "e": "That statement is false. It is about the number of 1 bits, not the value of the number."
+    },
+    {
+     "q": "The 7-bit data <b>0010001</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "00010001",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 1,
+     "e": "There are 2 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978347220073</b>?",
+     "c": [
+      "7",
+      "6",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "The weighted sum is 96. Its last digit is 6, and 10 − 6 = 4."
+    },
+    {
+     "q": "Which sentence about error detection is NOT correct?",
+     "c": [
+      "Checksums are only used for data stored in memory.",
+      "A check digit can catch a mistyped digit in a code.",
+      "With even parity, 1011000 is sent as 10110001.",
+      "A checksum is worked out again by the receiver and compared."
+     ],
+     "a": 0,
+     "e": "That statement is false. They are used to check data sent over networks too."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>173, 44, 97, 216</b>?",
+     "c": [
+      "30",
+      "530",
+      "18",
+      "2"
+     ],
+     "a": 2,
+     "e": "173 + 44 + 97 + 216 = 530. 530 ÷ 256 leaves a remainder of 18."
+    },
+    {
+     "q": "The 7-bit data <b>0010001</b> is sent with <b>odd parity</b>. What is the parity bit?",
+     "c": [
+      "1",
+      "10010001",
+      "2",
+      "0"
+     ],
+     "a": 0,
+     "e": "There are 2 ones. With odd parity the total number of ones must be odd, so the parity bit is 1."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978742142041</b>?",
+     "c": [
+      "9",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 0,
+     "e": "The weighted sum is 91. Its last digit is 1, and 10 − 1 = 9."
+    },
+    {
+     "q": "Which sentence about error detection is correct?",
+     "c": [
+      "A parity bit can correct the error it finds.",
+      "Odd parity means the data itself always has an odd value.",
+      "Checksums are only used for data stored in memory.",
+      "A checksum is worked out again by the receiver and compared."
+     ],
+     "a": 3,
+     "e": "A checksum is worked out again by the receiver and compared."
+    },
+    {
+     "q": "Which sentence about error detection is NOT correct?",
+     "c": [
+      "A parity check cannot find an error where two bits have flipped.",
+      "With even parity, 1011000 is sent as 10110001.",
+      "Interference can corrupt data on a cable.",
+      "A check digit proves that a barcode belongs to a real product."
+     ],
+     "a": 3,
+     "e": "That statement is false. It only checks that the digits were entered or read correctly."
+    },
+    {
+     "q": "A checksum is the sum of the data bytes, and if the sum is more than 255 the remainder after dividing by 256 is used. What is the checksum for <b>51, 208, 237</b>?",
+     "c": [
+      "1",
+      "96",
+      "240",
+      "496"
+     ],
+     "a": 2,
+     "e": "51 + 208 + 237 = 496. 496 ÷ 256 leaves a remainder of 240."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978996848354</b>?",
+     "c": [
+      "0",
+      "4",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "The weighted sum is 146. Its last digit is 6, and 10 − 6 = 4."
+    },
+    {
+     "q": "An ISBN-13 check digit: multiply the 12 digits by 1, 3, 1, 3, … in turn, add the results, and subtract the last digit of the total from 10 (a result of 10 gives 0). What is the check digit for <b>978555763497</b>?",
+     "c": [
+      "5",
+      "4",
+      "7",
+      "3"
+     ],
+     "a": 2,
+     "e": "The weighted sum is 143. Its last digit is 3, and 10 − 3 = 7."
+    },
+    {
+     "q": "The 7-bit data <b>0011000</b> is sent with <b>even parity</b>. What is the parity bit?",
+     "c": [
+      "0",
+      "00011000",
+      "2",
+      "1"
+     ],
+     "a": 0,
+     "e": "There are 2 ones. With even parity the total number of ones must be even, so the parity bit is 0."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-09",
+ "country": "my",
+ "subject": "computer-science",
+ "grade": "form-5"
+}

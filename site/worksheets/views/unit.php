@@ -352,6 +352,10 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
     $lr['educationalLevel'] = array($grade['name'], $iy[$grade['slug']] <= 11 ? 'Primary school' : ($iy[$grade['slug']] <= 14 ? 'Junior Cycle (post-primary)' : 'Senior Cycle (post-primary)'));
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'uk') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 4) . '-' . ((int)$gm[1] + 5);   // England: Year 4 = age 8-9
+} elseif (preg_match('/^(year|form)-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'my') {
+    $ma = $gm[1] === 'year' ? (int)$gm[2] + 6 : (int)$gm[2] + 12;   // Malaysia: Year 1 = age 7-8, Form 1 = age 13-14
+    $lr['typicalAgeRange'] = $ma . '-' . ($ma + 1);
+    $lr['educationalLevel'] = array($grade['name'], $gm[1] === 'year' ? 'Primary school (KSSR)' : ((int)$gm[2] === 6 ? 'Form 6 (STPM)' : 'Secondary school (KSSM)'));
 } elseif (preg_match('/^year-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'nz') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 4) . '-' . ((int)$gm[1] + 5);   // New Zealand: Year 1 = age 5-6
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 8 ? 'Primary school' : ((int)$gm[1] >= 11 ? 'Secondary school (NCEA)' : 'Secondary school'));

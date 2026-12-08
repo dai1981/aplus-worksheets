@@ -2238,6 +2238,12 @@ AU の単元を NZ の学年に：AU Year N → NZ Year N + 1（Foundation → Y
 nz_common：Year N → Year N + 1、Australian Curriculum・NAPLAN を消す、column graph → bar graph、mixed numeral → mixed number、esky → chilly bin、名前の一部を NZ・Māori の名前に。オーストラリアの地名・動物・制度・5c 硬貨を含む問題は落とし（maths だけは架空のデータの地名・動物を NZ のものに SWAP）、本文は TXT_FIX（季節・硬貨・10c の丸め・GST 15 %）のあと残った文やブロックを消す。消しすぎる単元・問題が足りない単元は作らない（AU のお金・時間帯・カレンダー・季節・海流の単元など）。
 standard_code は「NZ Curriculum Mathematics and Statistics · Phase 2 · Number」「NCEA Level 2 Biology」、domain は maths が Number／Algebra／Measurement／Geometry／Statistics／Probability（Years 12–13 は Algebra／Calculus／…）、science が Living World／Material World／Physical World／Planet Earth and Beyond／Nature of Science（Years 12–13 は科目名）。catalog は `python3 tools/nz_catalog.py`。AU の生成スクリプトを直したら nzvar を消して gen・build し直す
 
+MY / Maths・Science・English・Computer Science（Malaysia。KSSR（Year 1–6）・KSSM（Form 1–5、SPM）・STPM／MUET（Form 6））— country `my`（name「Malaysia」、hreflang en-my、standard「KSSR / KSSM」）、subject `maths`・`science`・`english`・`computer-science`、grade `year-1`〜`year-6`・`form-1`〜`form-6`、A4。イギリス英語、RM と sen（数は SG と同じ 5 桁以上はノーブレークスペース区切り）。
+SG の単元をマレーシアの学年に：maths は Primary N → Year N、Secondary N → Form N、JC 1 → Form 5（KSSM Additional Mathematics）、JC 2 → Form 6（STPM Mathematics T）。science は Primary 3–6 → Year 3–6、Sec 1–2 → Form 1–2、Sec 3–4 → Form 4–5（Physics・Chemistry・Biology。Form 3 はまだなし）。english は Primary・Secondary をそのまま、JC 1・2 → Form 5・6。computer-science は Sec 3–4 → Form 4–5。
+`python3 tools/my_port.py gen|build SUBJECT [SG の学年 …]`（gen は ie_math の sandbox で SG の生成を seed をずらして動かし myvar に、build は `tools/my_common.py` の my_text で直す。`--check` は書かない）。my_common：$ → RM、¢ → sen、dollars → ringgit、per cent はそのまま、Primary・Secondary・JC → Year・Form、O-Level → SPM、A-Level → STPM、SWAP（Jurong → Petaling Jaya など。maths だけ Singapore → Kuala Lumpur・Gardens by the Bay・National Day → Merdeka Day）。シンガポールの制度・地名・RM1 硬貨・RM2 札・GST・PDPA などの問題は落とす。skip：primary-1/money、primary-5/discount-gst-and-interest、secondary-3/ethics-law-and-society。
+standard_code は「KSSR Mathematics (Revised 2017) · Year 5 · Number and Algebra」「KSSM Physics · Form 4」、standard_url は bpk.moe.gov.my（Form 6 は mpm.edu.my）。catalog は `python3 tools/my_catalog.py`。SG の生成スクリプトを直したら myvar を消して gen・build し直す
+MY は maths 152・science 92・english 108・computer-science 19 単元。mq-geo.js と MQ_GEO（リポジトリの外）に my（16 州・連邦直轄領）を足す必要がある
+
 ## 理科（Science）
 
 教科を増やすときは catalog.json の subjects に（国, slug）を足す。理科は subject `science`（name「Science」）。

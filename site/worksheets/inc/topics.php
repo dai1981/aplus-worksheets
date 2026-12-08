@@ -1522,7 +1522,7 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($country === 'jp') return array();   // Japan: no topic pages yet
     if ($subject === 'ela' || (in_array($country, array('ca-on', 'ca-bc', 'ph'), true) && in_array($subject, array('language', 'english', 'english-language-arts'), true))) return topic_defs_ela();
-    if ($subject === 'english' && in_array($country, array('uk', 'au', 'sg', 'in', 'za', 'ng', 'ie', 'nz'), true)) return topic_defs_english_uk();
+    if ($subject === 'english' && in_array($country, array('uk', 'au', 'sg', 'in', 'za', 'ng', 'ie', 'nz', 'my'), true)) return topic_defs_english_uk();
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
     if ($subject === 'english' && $country === 'cn') return topic_defs_english_cn();
     if ($subject === 'english' && $country === 'tw') return topic_defs_english_tw();
@@ -1751,7 +1751,7 @@ function topic_defs($country = null, $subject = null) {
         $d['data-and-graphs']['in'] = substr($d['data-and-graphs']['in'], 0, -1) . '|^confidence-intervals-and-margin-of-error$/';
         $d['probability']['in'] = substr($d['probability']['in'], 0, -1) . '|^set-theory-and-venn-diagrams$/';
     }
-    if ($country === 'uk' || $country === 'au' || $country === 'sg' || $country === 'ie' || $country === 'nz') {
+    if ($country === 'uk' || $country === 'au' || $country === 'sg' || $country === 'ie' || $country === 'nz' || $country === 'my') {
         // A level (Year 12 and 13), and AU senior secondary (Year 11 and 12): calculus, the binomial and normal distributions, partial fractions, mechanics
         $d['calculus']['name'] = 'Calculus';
         $d['calculus']['blurb'] = 'Differentiation, tangents and stationary points, the chain rule, integration techniques, areas under curves, numerical methods and differential equations.';
@@ -1838,7 +1838,7 @@ function topic_defs($country = null, $subject = null) {
 }
 
 /* British spelling for these countries */
-function topic_gb($country) { return in_array($country, array('uk', 'au', 'sg', 'za', 'in', 'ng', 'ie', 'nz'), true); }
+function topic_gb($country) { return in_array($country, array('uk', 'au', 'sg', 'za', 'in', 'ng', 'ie', 'nz', 'my'), true); }
 
 function topic_name($t, $country) {
     if ($country === 'au' && isset($t['name_au'])) return $t['name_au'];

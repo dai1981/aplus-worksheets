@@ -1023,6 +1023,13 @@ for _L, _v in {"en": "New Zealand", "ja": "ニュージーランド", "vi": "New
                "de": "Neuseeland", "fr": "Nouvelle-Zélande", "it": "Nuova Zelanda", "es": "Nueva Zelanda", "pt": "Nova Zelândia", "tr": "Yeni Zelanda", "sv": "Nya Zeeland",
                "nl": "Nieuw-Zeeland", "pl": "Nowa Zelandia", "th": "นิวซีแลนด์"}.items():
     CC[_L]["nz"] = _v
+# Malaysia (2026-12-09)
+_ins("sg", ("my", "/worksheets/my/maths/", "en", "Year 1 – Form 6 · KSSR, KSSM and STPM"))
+OWN["en"].insert(OWN["en"].index("sg") + 1, "my")
+for _L, _v in {"en": "Malaysia", "ja": "マレーシア", "vi": "Malaysia", "id": "Malaysia", "zh": "马来西亚", "tw": "馬來西亞", "ko": "말레이시아",
+               "de": "Malaysia", "fr": "Malaisie", "it": "Malesia", "es": "Malasia", "pt": "Malásia", "tr": "Malezya", "sv": "Malaysia",
+               "nl": "Maleisië", "pl": "Malezja", "th": "มาเลเซีย"}.items():
+    CC[_L]["my"] = _v
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})

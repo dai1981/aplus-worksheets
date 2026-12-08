@@ -1,0 +1,1157 @@
+{
+ "slug": "lists-and-file-handling",
+ "title": "Lists and file handling",
+ "seo_title": "Lists and files – Form 5 Computer Science Worksheets with Answers (Malaysia)",
+ "short_title": "Lists and files",
+ "domain": "Programming",
+ "standard_code": "KSSM Computer Science · Form 5 · Programming",
+ "standard_url": "https://bpk.moe.gov.my/",
+ "standard_text": "Use simple lists, find the minimum (summary; KSSM Computer Science, Form 5).",
+ "meta_desc": "Free Form 5 Computer Science worksheets on lists and files: lists, 2D lists, file handling, looping through lists. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "grid[row][column], counting from 0",
+ "key_sub": "A 2D list is like a table: the first index is the row and the second is the column.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>list</b> stores many values under one name, counted from index 0. A <b>2D list</b> (a list of lists) stores a table: scores[1][2] is row 1, column 2. <b>File handling</b>: open(\"data.txt\", \"r\") opens a file to read (\"w\" to write), a for loop reads it line by line, strip() removes the newline and close() closes it.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>nums = [4, 7, 1, 9]. What is nums[2]?</p><p class='sn-ex-s'>Index 0 is 4, index 1 is 7.</p><p class='sn-ex-s'>Index 2 is 1.</p><p class='sn-ex-a'>Answer: 1</p></div><h2>Common mistakes</h2><ul><li>Using index 1 for the first item.</li><li>Forgetting to close a file, so data may not be saved.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use a list instead of separate variables?",
+   "a": "One name can hold many values, and a loop can process them all."
+  },
+  {
+   "q": "Why must a file be closed?",
+   "a": "To make sure all data is written and to free the file for other programs."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Lists",
+   "items": [
+    {
+     "q": "<span class='code'>data = [26, 9, 17, 25, 36, 30]<br>c = 0<br>for v in data:<br>    if v &gt; 26:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Count the items greater than 26: 36, 30."
+    },
+    {
+     "q": "<span class='code'>nums = [26, 10, 28, 35]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "64",
+      "35",
+      "73",
+      "99"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 26 + 10 + 28 + 35 = 99."
+    },
+    {
+     "q": "<span class='code'>scores = [27, 31, 38, 3, 13, 15]<br>c = 0<br>for v in scores:<br>    if v &gt; 27:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 27: 31, 38."
+    },
+    {
+     "q": "<span class='code'>nums = [21, 33, 7, 32, 24, 23]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "23",
+      "33",
+      "21"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 33."
+    },
+    {
+     "q": "<span class='code'>data = [26, 32, 22, 7, 16, 21]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "98",
+      "124",
+      "103"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 26 + 32 + 22 + 7 + 16 + 21 = 124."
+    },
+    {
+     "q": "<span class='code'>data = [39, 15, 29, 24, 11, 19]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "15",
+      "2",
+      "24"
+     ],
+     "a": 0,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 29."
+    },
+    {
+     "q": "<span class='code'>data = [22, 7, 16, 35, 20, 2]<br>print(data[1])</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "22",
+      "7",
+      "1"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[1] is the 2nd item: 7."
+    },
+    {
+     "q": "<span class='code'>marks = [37, 35, 23, 38, 7, 36]<br>m = marks[0]<br>for v in marks:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "7",
+      "37",
+      "36"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>data = [2, 7, 21, 22, 13, 20]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "85",
+      "20",
+      "2"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 22."
+    },
+    {
+     "q": "<span class='code'>data = [9, 11, 14, 25, 28, 5]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "92",
+      "5",
+      "9",
+      "28"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 28."
+    },
+    {
+     "q": "<span class='code'>data = [10, 22, 19, 36, 32]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "36",
+      "10",
+      "119"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "<span class='code'>nums = [21, 12, 35, 17]<br>m = nums[0]<br>for v in nums:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "12",
+      "17",
+      "35"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 35."
+    },
+    {
+     "q": "<span class='code'>nums = [29, 6, 12, 36, 2, 15]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "85",
+      "100",
+      "36",
+      "71"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 29 + 6 + 12 + 36 + 2 + 15 = 100."
+    },
+    {
+     "q": "<span class='code'>data = [26, 31, 28, 14, 27]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "100",
+      "126",
+      "31",
+      "99"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 26 + 31 + 28 + 14 + 27 = 126."
+    },
+    {
+     "q": "<span class='code'>data = [38, 7, 6, 24, 35]<br>print(data[3])</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "35",
+      "3",
+      "24"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[3] is the 4th item: 24."
+    },
+    {
+     "q": "<span class='code'>nums = [34, 36, 3, 30]<br>print(nums[2])</span>What is printed when this code runs?",
+     "c": [
+      "30",
+      "36",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so nums[2] is the 3rd item: 3."
+    },
+    {
+     "q": "<span class='code'>data = [16, 34, 6, 8, 9]<br>print(data[3])</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "9",
+      "8",
+      "6"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[3] is the 4th item: 8."
+    },
+    {
+     "q": "<span class='code'>scores = [8, 25, 24, 37]<br>print(scores[2])</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "24",
+      "2",
+      "25"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so scores[2] is the 3rd item: 24."
+    },
+    {
+     "q": "<span class='code'>scores = [20, 19, 35, 34]<br>c = 0<br>for v in scores:<br>    if v &gt; 34:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 34: 35."
+    },
+    {
+     "q": "<span class='code'>data = [23, 19, 18, 35, 38]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "23",
+      "18",
+      "133"
+     ],
+     "a": 0,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    }
+   ]
+  },
+  {
+   "title": "2D lists",
+   "items": [
+    {
+     "q": "<span class='code'>board = [[11, 28, 24],<br>         [14, 11, 12],<br>         [3, 11, 6],<br>         [1, 17, 4]]<br>print(board[3][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "1",
+      "4",
+      "11",
+      "24"
+     ],
+     "a": 1,
+     "e": "Row 3 is [1, 17, 4]; position 2 in that row is 4."
+    },
+    {
+     "q": "<span class='code'>grid = [[20, 1, 3],<br>        [25, 7, 25]]<br>print(grid[1][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "20",
+      "1",
+      "7",
+      "25"
+     ],
+     "a": 3,
+     "e": "Row 1 is [25, 7, 25]; position 0 in that row is 25."
+    },
+    {
+     "q": "<span class='code'>board = [[7, 15, 14],<br>         [27, 30, 29]]<br>print(board[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "14",
+      "27",
+      "15"
+     ],
+     "a": 0,
+     "e": "Row 1 is [27, 30, 29]; position 2 in that row is 29."
+    },
+    {
+     "q": "<span class='code'>grid = [[26, 5, 12, 14],<br>        [24, 13, 29, 24]]<br>print(grid[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "5",
+      "12",
+      "29",
+      "24"
+     ],
+     "a": 2,
+     "e": "Row 1 is [24, 13, 29, 24]; position 2 in that row is 29."
+    },
+    {
+     "q": "<span class='code'>temps = [[15, 26, 25],<br>         [14, 9, 13]]<br>print(temps[1][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "26",
+      "9",
+      "13",
+      "15"
+     ],
+     "a": 1,
+     "e": "Row 1 is [14, 9, 13]; position 1 in that row is 9."
+    },
+    {
+     "q": "<span class='code'>scores = [[22, 13, 12],<br>          [25, 19, 10],<br>          [29, 27, 9],<br>          [17, 18, 15]]<br>print(scores[2][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "19",
+      "15",
+      "29"
+     ],
+     "a": 0,
+     "e": "Row 2 is [29, 27, 9]; position 2 in that row is 9."
+    },
+    {
+     "q": "<span class='code'>scores = [[29, 10, 5],<br>          [18, 20, 30]]<br>print(scores[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "18",
+      "10",
+      "5",
+      "30"
+     ],
+     "a": 3,
+     "e": "Row 1 is [18, 20, 30]; position 2 in that row is 30."
+    },
+    {
+     "q": "<span class='code'>board = [[3, 29, 3, 19],<br>         [20, 21, 25, 3],<br>         [3, 8, 24, 16]]<br>print(board[0][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "29",
+      "20",
+      "3",
+      "16"
+     ],
+     "a": 2,
+     "e": "Row 0 is [3, 29, 3, 19]; position 0 in that row is 3."
+    },
+    {
+     "q": "<span class='code'>temps = [[18, 11, 19],<br>         [15, 5, 20]]<br>print(temps[0][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "19",
+      "15",
+      "5",
+      "11"
+     ],
+     "a": 3,
+     "e": "Row 0 is [18, 11, 19]; position 1 in that row is 11."
+    },
+    {
+     "q": "<span class='code'>temps = [[20, 26, 11],<br>         [13, 14, 11]]<br>print(temps[1][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "20",
+      "11",
+      "14",
+      "26"
+     ],
+     "a": 2,
+     "e": "Row 1 is [13, 14, 11]; position 1 in that row is 14."
+    },
+    {
+     "q": "<span class='code'>scores = [[21, 16, 15, 5],<br>          [24, 19, 29, 13]]<br>print(scores[1][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "15",
+      "24",
+      "13",
+      "5"
+     ],
+     "a": 2,
+     "e": "Row 1 is [24, 19, 29, 13]; position 3 in that row is 13."
+    },
+    {
+     "q": "<span class='code'>grid = [[2, 9, 5],<br>        [13, 1, 21],<br>        [13, 18, 6],<br>        [7, 17, 9]]<br>print(grid[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "17",
+      "18",
+      "6",
+      "21"
+     ],
+     "a": 1,
+     "e": "Row 2 is [13, 18, 6]; position 1 in that row is 18."
+    },
+    {
+     "q": "<span class='code'>scores = [[7, 25, 16, 9],<br>          [15, 16, 8, 17],<br>          [22, 13, 4, 13],<br>          [16, 23, 4, 17]]<br>print(scores[1][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "13",
+      "15",
+      "23",
+      "17"
+     ],
+     "a": 3,
+     "e": "Row 1 is [15, 16, 8, 17]; position 3 in that row is 17."
+    },
+    {
+     "q": "<span class='code'>grid = [[13, 7, 11],<br>        [12, 10, 6],<br>        [5, 20, 15]]<br>print(grid[1][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "10",
+      "6",
+      "13",
+      "20"
+     ],
+     "a": 0,
+     "e": "Row 1 is [12, 10, 6]; position 1 in that row is 10."
+    },
+    {
+     "q": "<span class='code'>scores = [[28, 3, 14, 28],<br>          [3, 9, 29, 9],<br>          [21, 2, 9, 7]]<br>print(scores[1][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "3",
+      "7",
+      "14"
+     ],
+     "a": 0,
+     "e": "Row 1 is [3, 9, 29, 9]; position 3 in that row is 9."
+    },
+    {
+     "q": "<span class='code'>scores = [[11, 1, 16],<br>          [14, 25, 5]]<br>print(scores[1][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "25",
+      "1",
+      "5",
+      "11"
+     ],
+     "a": 0,
+     "e": "Row 1 is [14, 25, 5]; position 1 in that row is 25."
+    },
+    {
+     "q": "<span class='code'>temps = [[7, 26, 30, 10],<br>         [25, 13, 13, 1],<br>         [24, 29, 27, 14],<br>         [8, 28, 2, 5]]<br>print(temps[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "28",
+      "29",
+      "13",
+      "27"
+     ],
+     "a": 1,
+     "e": "Row 2 is [24, 29, 27, 14]; position 1 in that row is 29."
+    },
+    {
+     "q": "<span class='code'>board = [[14, 25, 13, 14],<br>         [22, 8, 18, 9],<br>         [15, 16, 12, 3],<br>         [21, 12, 1, 6]]<br>print(board[2][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "15"
+     ],
+     "a": 1,
+     "e": "Row 2 is [15, 16, 12, 3]; position 3 in that row is 3."
+    },
+    {
+     "q": "<span class='code'>scores = [[13, 24, 9],<br>          [18, 22, 5],<br>          [17, 1, 29]]<br>print(scores[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "5",
+      "29",
+      "1",
+      "24"
+     ],
+     "a": 2,
+     "e": "Row 2 is [17, 1, 29]; position 1 in that row is 1."
+    },
+    {
+     "q": "<span class='code'>board = [[9, 22, 11],<br>         [20, 18, 8]]<br>print(board[0][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "8",
+      "18",
+      "11"
+     ],
+     "a": 3,
+     "e": "Row 0 is [9, 22, 11]; position 2 in that row is 11."
+    }
+   ]
+  },
+  {
+   "title": "File handling",
+   "items": [
+    {
+     "q": "Which code reads the next line of the file?",
+     "c": [
+      "f.readline()",
+      "open(\"data.txt\", \"a\")",
+      "open(\"data.txt\", \"w\")",
+      "open(\"data.txt\", \"r\")"
+     ],
+     "a": 0,
+     "e": "F.readline(): reads the next line of the file."
+    },
+    {
+     "q": "What does open(\"data.txt\", \"w\") do?",
+     "c": [
+      "opens a text file so the program can read it",
+      "removes the newline and spaces from the ends of a line",
+      "opens a file to add lines to the end",
+      "opens a file for writing and replaces what was in it"
+     ],
+     "a": 3,
+     "e": "Open(\"data.txt\", \"w\"): opens a file for writing and replaces what was in it."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Zara, Finn, Ruby, Leo, Olivia<br><span class='code'>f = open(\"team.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Zara",
+      "Finn",
+      "Leo",
+      "Olivia"
+     ],
+     "a": 3,
+     "e": "Each pass overwrites last, so after the final line it holds Olivia."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Leo, Ruby, Jack, Isla<br><span class='code'>f = open(\"club.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Ruby",
+      "Isla",
+      "Leo",
+      "Jack"
+     ],
+     "a": 1,
+     "e": "Each pass overwrites last, so after the final line it holds Isla."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Noah, Jack, Olivia, Harry<br><span class='code'>f = open(\"register.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "0",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Noah, Ben, Ruby, Grace<br><span class='code'>f = open(\"register.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Noah",
+      "Ruby",
+      "Ben",
+      "Grace"
+     ],
+     "a": 3,
+     "e": "Each pass overwrites last, so after the final line it holds Grace."
+    },
+    {
+     "q": "The file <b>names.txt</b> contains these lines:<br>Sam, Leo, Ava, Ella, Jack, Grace<br><span class='code'>f = open(\"names.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Grace",
+      "Jack",
+      "Leo",
+      "Sam"
+     ],
+     "a": 0,
+     "e": "Each pass overwrites last, so after the final line it holds Grace."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Olivia, Sam, Leo, Zara, Dev<br><span class='code'>f = open(\"team.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    if len(line) &gt; 5:<br>        count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Names with more than 5 letters: Olivia, so the count is 1."
+    },
+    {
+     "q": "Which code removes the newline and spaces from the ends of a line?",
+     "c": [
+      "f.close()",
+      "line.strip()",
+      "f.readline()",
+      "f.write(text)"
+     ],
+     "a": 1,
+     "e": "Line.strip(): removes the newline and spaces from the ends of a line."
+    },
+    {
+     "q": "What does f.readline() do?",
+     "c": [
+      "opens a text file so the program can read it",
+      "opens a file to add lines to the end",
+      "reads the next line of the file",
+      "opens a file for writing and replaces what was in it"
+     ],
+     "a": 2,
+     "e": "F.readline(): reads the next line of the file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Ruby, Dev, Ella, Ben<br><span class='code'>f = open(\"club.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Harry, Leo, Chloe, Ella<br><span class='code'>f = open(\"team.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Ella",
+      "Leo",
+      "Harry",
+      "Chloe"
+     ],
+     "a": 0,
+     "e": "Each pass overwrites last, so after the final line it holds Ella."
+    },
+    {
+     "q": "Which code opens a text file so the program can read it?",
+     "c": [
+      "open(\"data.txt\", \"r\")",
+      "f.write(text)",
+      "f.readline()",
+      "open(\"data.txt\", \"a\")"
+     ],
+     "a": 0,
+     "e": "Open(\"data.txt\", \"r\"): opens a text file so the program can read it."
+    },
+    {
+     "q": "What does open(\"data.txt\", \"r\") do?",
+     "c": [
+      "opens a file to add lines to the end",
+      "opens a text file so the program can read it",
+      "removes the newline and spaces from the ends of a line",
+      "writes text to the file"
+     ],
+     "a": 1,
+     "e": "Open(\"data.txt\", \"r\"): opens a text file so the program can read it."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Sam, Jack, Olivia, Finn, Ben, Ella<br><span class='code'>f = open(\"club.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "0",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Zara, Sam, Finn, Grace, Ben<br><span class='code'>f = open(\"club.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "4",
+      "0",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 5 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Dev, Leo, Maya, Jack, Olivia, Sam<br><span class='code'>f = open(\"team.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    if len(line) &gt; 5:<br>        count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Names with more than 5 letters: Olivia, so the count is 1."
+    },
+    {
+     "q": "Which code opens a file for writing and replaces what was in it?",
+     "c": [
+      "f.write(text)",
+      "open(\"data.txt\", \"r\")",
+      "open(\"data.txt\", \"w\")",
+      "line.strip()"
+     ],
+     "a": 2,
+     "e": "Open(\"data.txt\", \"w\"): opens a file for writing and replaces what was in it."
+    },
+    {
+     "q": "What does open(\"data.txt\", \"a\") do?",
+     "c": [
+      "closes the file when the program has finished with it",
+      "removes the newline and spaces from the ends of a line",
+      "opens a text file so the program can read it",
+      "opens a file to add lines to the end"
+     ],
+     "a": 3,
+     "e": "Open(\"data.txt\", \"a\"): opens a file to add lines to the end."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Ruby, Harry, Maya, Grace, Sam, Zara<br><span class='code'>f = open(\"team.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Harry",
+      "Ruby",
+      "Sam",
+      "Zara"
+     ],
+     "a": 3,
+     "e": "Each pass overwrites last, so after the final line it holds Zara."
+    }
+   ]
+  },
+  {
+   "title": "Looping through lists",
+   "items": [
+    {
+     "q": "<span class='code'>board = [[25, 13, 5, 6],<br>         [17, 11, 26, 26],<br>         [26, 22, 6, 22]]<br>print(board[2][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "5",
+      "22",
+      "11",
+      "6"
+     ],
+     "a": 3,
+     "e": "Row 2 is [26, 22, 6, 22]; position 2 in that row is 6."
+    },
+    {
+     "q": "<span class='code'>scores = [21, 38, 23, 33, 13]<br>m = scores[0]<br>for v in scores:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "128",
+      "13",
+      "38"
+     ],
+     "a": 3,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 38."
+    },
+    {
+     "q": "<span class='code'>marks = [20, 10, 18, 31, 27, 38]<br>c = 0<br>for v in marks:<br>    if v &gt; 18:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "5",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 3,
+     "e": "Count the items greater than 18: 20, 31, 27, 38."
+    },
+    {
+     "q": "<span class='code'>nums = [25, 32, 9, 11]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "66",
+      "52",
+      "32",
+      "77"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 25 + 32 + 9 + 11 = 77."
+    },
+    {
+     "q": "<span class='code'>data = [10, 13, 7, 28, 38]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "58",
+      "96",
+      "38",
+      "86"
+     ],
+     "a": 1,
+     "e": "The loop adds every item: 10 + 13 + 7 + 28 + 38 = 96."
+    },
+    {
+     "q": "<span class='code'>marks = [37, 36, 32, 29]<br>t = 0<br>for v in marks:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "134",
+      "97",
+      "105",
+      "37"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 37 + 36 + 32 + 29 = 134."
+    },
+    {
+     "q": "<span class='code'>data = [30, 25, 33, 36]<br>m = data[0]<br>for v in data:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "124",
+      "30",
+      "36",
+      "25"
+     ],
+     "a": 2,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 36."
+    },
+    {
+     "q": "<span class='code'>scores = [[24, 23, 22, 13],<br>          [7, 19, 4, 18],<br>          [26, 15, 5, 15]]<br>print(scores[0][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "22",
+      "13",
+      "26",
+      "4"
+     ],
+     "a": 0,
+     "e": "Row 0 is [24, 23, 22, 13]; position 2 in that row is 22."
+    },
+    {
+     "q": "<span class='code'>temps = [[26, 14, 15],<br>         [13, 10, 7],<br>         [20, 15, 14]]<br>print(temps[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "7",
+      "14",
+      "13",
+      "15"
+     ],
+     "a": 3,
+     "e": "Row 2 is [20, 15, 14]; position 1 in that row is 15."
+    },
+    {
+     "q": "<span class='code'>board = [[17, 6, 3, 16],<br>         [26, 23, 5, 2],<br>         [28, 6, 1, 21],<br>         [28, 8, 22, 17]]<br>print(board[3][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "28",
+      "16",
+      "17",
+      "1"
+     ],
+     "a": 2,
+     "e": "Row 3 is [28, 8, 22, 17]; position 3 in that row is 17."
+    },
+    {
+     "q": "<span class='code'>data = [18, 21, 27, 22]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "2",
+      "27",
+      "22"
+     ],
+     "a": 2,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 27."
+    },
+    {
+     "q": "<span class='code'>scores = [[19, 22, 13],<br>          [11, 16, 6],<br>          [7, 9, 27],<br>          [25, 1, 25]]<br>print(scores[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "6",
+      "11",
+      "27"
+     ],
+     "a": 1,
+     "e": "Row 1 is [11, 16, 6]; position 2 in that row is 6."
+    },
+    {
+     "q": "<span class='code'>grid = [[30, 11, 16],<br>        [29, 9, 23],<br>        [13, 5, 22],<br>        [18, 28, 20]]<br>print(grid[3][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "20",
+      "16",
+      "5",
+      "18"
+     ],
+     "a": 0,
+     "e": "Row 3 is [18, 28, 20]; position 2 in that row is 20."
+    },
+    {
+     "q": "<span class='code'>grid = [[11, 4, 7],<br>        [24, 25, 2],<br>        [16, 20, 29]]<br>print(grid[0][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "24",
+      "11",
+      "4",
+      "29"
+     ],
+     "a": 1,
+     "e": "Row 0 is [11, 4, 7]; position 0 in that row is 11."
+    },
+    {
+     "q": "<span class='code'>grid = [[29, 13, 30],<br>        [26, 12, 8]]<br>print(grid[0][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "8",
+      "13",
+      "29",
+      "26"
+     ],
+     "a": 2,
+     "e": "Row 0 is [29, 13, 30]; position 0 in that row is 29."
+    },
+    {
+     "q": "<span class='code'>data = [34, 5, 15, 22, 2]<br>t = 0<br>for v in data:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "78",
+      "44",
+      "34",
+      "76"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 34 + 5 + 15 + 22 + 2 = 78."
+    },
+    {
+     "q": "<span class='code'>grid = [[28, 25, 10, 21],<br>        [16, 13, 28, 25],<br>        [20, 26, 24, 26]]<br>print(grid[2][0])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "26",
+      "20",
+      "10",
+      "28"
+     ],
+     "a": 1,
+     "e": "Row 2 is [20, 26, 24, 26]; position 0 in that row is 20."
+    },
+    {
+     "q": "<span class='code'>temps = [[2, 18, 14],<br>         [20, 22, 18],<br>         [27, 13, 21],<br>         [26, 7, 22]]<br>print(temps[3][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "14",
+      "13",
+      "22",
+      "26"
+     ],
+     "a": 2,
+     "e": "Row 3 is [26, 7, 22]; position 2 in that row is 22."
+    },
+    {
+     "q": "<span class='code'>data = [29, 31, 4, 12, 36, 28]<br>print(data[3])</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "12",
+      "4",
+      "36"
+     ],
+     "a": 1,
+     "e": "Indexes start at 0, so data[3] is the 4th item: 12."
+    },
+    {
+     "q": "<span class='code'>scores = [3, 18, 28, 9]<br>t = 0<br>for v in scores:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "58",
+      "28",
+      "49",
+      "55"
+     ],
+     "a": 0,
+     "e": "The loop adds every item: 3 + 18 + 28 + 9 = 58."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>nums = [10, 33, 32, 27, 38]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "130",
+      "140",
+      "102"
+     ],
+     "a": 2,
+     "e": "The loop adds every item: 10 + 33 + 32 + 27 + 38 = 140."
+    },
+    {
+     "q": "<span class='code'>nums = [9, 20, 26, 2, 33, 10]<br>t = 0<br>for v in nums:<br>    t = t + v<br>print(t)</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "91",
+      "90",
+      "100"
+     ],
+     "a": 3,
+     "e": "The loop adds every item: 9 + 20 + 26 + 2 + 33 + 10 = 100."
+    },
+    {
+     "q": "<span class='code'>grid = [[4, 21, 4, 23],<br>        [11, 27, 9, 25],<br>        [17, 9, 12, 20]]<br>print(grid[1][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "12",
+      "25",
+      "21"
+     ],
+     "a": 0,
+     "e": "Row 1 is [11, 27, 9, 25]; position 2 in that row is 9."
+    },
+    {
+     "q": "The file <b>team.txt</b> contains these lines:<br>Sam, Ruby, Olivia, Maya, Chloe, Dev<br><span class='code'>f = open(\"team.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "0",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>data = [38, 31, 37, 7, 24, 2]<br>c = 0<br>for v in data:<br>    if v &gt; 37:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "Count the items greater than 37: 38."
+    },
+    {
+     "q": "<span class='code'>scores = [[9, 25, 2, 17],<br>          [11, 8, 6, 27]]<br>print(scores[0][3])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "9",
+      "27",
+      "6",
+      "17"
+     ],
+     "a": 3,
+     "e": "Row 0 is [9, 25, 2, 17]; position 3 in that row is 17."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Ella, Harry, Leo, Grace, Maya, Jack<br><span class='code'>f = open(\"club.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    if len(line) &gt; 5:<br>        count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 3,
+     "e": "Names with more than 5 letters: none, so the count is 0."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Olivia, Ella, Isla, Noah<br><span class='code'>f = open(\"club.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "The loop runs once for each of the 4 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>names.txt</b> contains these lines:<br>Jack, Zara, Olivia, Finn, Chloe<br><span class='code'>f = open(\"names.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Jack",
+      "Finn",
+      "Chloe",
+      "Zara"
+     ],
+     "a": 2,
+     "e": "Each pass overwrites last, so after the final line it holds Chloe."
+    },
+    {
+     "q": "<span class='code'>grid = [[10, 6, 11],<br>        [22, 14, 26],<br>        [5, 26, 11]]<br>print(grid[0][2])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "11",
+      "5",
+      "10",
+      "26"
+     ],
+     "a": 0,
+     "e": "Row 0 is [10, 6, 11]; position 2 in that row is 11."
+    },
+    {
+     "q": "<span class='code'>grid = [[3, 26, 4, 14],<br>        [24, 19, 20, 25],<br>        [13, 25, 9, 10]]<br>print(grid[0][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "4",
+      "26",
+      "24",
+      "19"
+     ],
+     "a": 1,
+     "e": "Row 0 is [3, 26, 4, 14]; position 1 in that row is 26."
+    },
+    {
+     "q": "<span class='code'>marks = [25, 21, 3, 8]<br>m = marks[0]<br>for v in marks:<br>    if v &gt; m:<br>        m = v<br>print(m)</span>What is printed when this code runs?",
+     "c": [
+      "3",
+      "25",
+      "57",
+      "8"
+     ],
+     "a": 1,
+     "e": "m keeps the biggest value seen so far, so it ends as the largest item, 25."
+    },
+    {
+     "q": "The file <b>names.txt</b> contains these lines:<br>Ella, Olivia, Ben, Noah, Chloe<br><span class='code'>f = open(\"names.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "0",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "The loop runs once for each of the 5 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Maya, Ella, Finn, Dev, Grace, Chloe<br><span class='code'>f = open(\"register.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "0",
+      "5",
+      "7"
+     ],
+     "a": 0,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "The file <b>club.txt</b> contains these lines:<br>Leo, Chloe, Zara, Ella, Olivia<br><span class='code'>f = open(\"club.txt\", \"r\")<br>last = \"\"<br>for line in f:<br>    line = line.strip()<br>    last = line<br>f.close()<br>print(last)</span>What is printed when this code runs?",
+     "c": [
+      "Chloe",
+      "Olivia",
+      "Ella",
+      "Leo"
+     ],
+     "a": 1,
+     "e": "Each pass overwrites last, so after the final line it holds Olivia."
+    },
+    {
+     "q": "<span class='code'>board = [[26, 18, 27],<br>         [6, 20, 14]]<br>print(board[1][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "14",
+      "18",
+      "20",
+      "26"
+     ],
+     "a": 2,
+     "e": "Row 1 is [6, 20, 14]; position 1 in that row is 20."
+    },
+    {
+     "q": "<span class='code'>nums = [37, 12, 22, 23, 38]<br>c = 0<br>for v in nums:<br>    if v &gt; 37:<br>        c = c + 1<br>print(c)</span>What is printed when this code runs?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Count the items greater than 37: 38."
+    },
+    {
+     "q": "The file <b>register.txt</b> contains these lines:<br>Jack, Ava, Ruby, Maya, Harry, Isla<br><span class='code'>f = open(\"register.txt\", \"r\")<br>count = 0<br>for line in f:<br>    line = line.strip()<br>    count = count + 1<br>f.close()<br>print(count)</span>What is printed when this code runs?",
+     "c": [
+      "7",
+      "5",
+      "0",
+      "6"
+     ],
+     "a": 3,
+     "e": "The loop runs once for each of the 6 lines until the end of the file."
+    },
+    {
+     "q": "<span class='code'>data = [22, 24, 23, 2, 29]<br>print(data[2])</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "2",
+      "5",
+      "23"
+     ],
+     "a": 3,
+     "e": "Indexes start at 0, so data[2] is the 3rd item: 23."
+    },
+    {
+     "q": "<span class='code'>board = [[10, 27, 22],<br>         [12, 28, 1],<br>         [18, 6, 21],<br>         [2, 20, 16]]<br>print(board[2][1])</span>What is printed? (The first index is the row and the second is the column, both counting from 0.)",
+     "c": [
+      "6",
+      "1",
+      "21",
+      "20"
+     ],
+     "a": 0,
+     "e": "Row 2 is [18, 6, 21]; position 1 in that row is 6."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-09",
+ "country": "my",
+ "subject": "computer-science",
+ "grade": "form-5"
+}

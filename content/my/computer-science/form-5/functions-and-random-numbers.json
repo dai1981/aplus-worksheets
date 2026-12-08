@@ -1,0 +1,1157 @@
+{
+ "slug": "functions-and-random-numbers",
+ "title": "Functions and random numbers",
+ "seo_title": "Functions – Form 5 Computer Science Worksheets with Answers (Malaysia)",
+ "short_title": "Functions",
+ "domain": "Programming",
+ "standard_code": "KSSM Computer Science · Form 5 · Programming",
+ "standard_url": "https://bpk.moe.gov.my/",
+ "standard_text": "Write and use user-defined functions (summary; KSSM Computer Science, Form 5).",
+ "meta_desc": "Free Form 5 Computer Science worksheets on functions: trace the function, key words, random numbers, functions and loops. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Functions can return a value",
+ "key_sub": "Parameters receive values; local variables exist only inside the function; random.randint(a, b) includes both ends.",
+ "body_html": "<h2>How to think about it</h2><p><b>Functions</b> split a program into named, reusable parts. A function made with def can <b>return</b> a value; one without return just carries out a task (a procedure). <b>Parameters</b> receive values; <b>local variables</b> only exist inside the function. random.randint(1, 6) gives a whole number from 1 to 6 inclusive.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>def triple(n): return n * 3. What is triple(4) + 1?</p><p class='sn-ex-s'>triple(4) = 12.</p><p class='sn-ex-s'>12 + 1.</p><p class='sn-ex-a'>Answer: 13</p></div><h2>Common mistakes</h2><ul><li>Thinking a local variable keeps its value after the function ends.</li><li>Thinking random.randint(1, 6) cannot give 6.</li></ul>",
+ "faq": [
+  {
+   "q": "Why use subprograms?",
+   "a": "They avoid repeated code, make programs easier to read, test and maintain, and let teams work on different parts."
+  },
+  {
+   "q": "What is the difference between a parameter and an argument?",
+   "a": "The parameter is the variable in the definition; the argument is the actual value passed in when it is called."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Trace the function",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 7<br>print(f(f(2)))</span>What is printed when this code runs?",
+     "c": [
+      "53",
+      "13",
+      "46",
+      "25"
+     ],
+     "a": 2,
+     "e": "f(2) = 2 × 3 + 7 = 13, then f(13) = 46."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 7<br>print(update(update(3)))</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "13",
+      "19",
+      "40"
+     ],
+     "a": 0,
+     "e": "update(3) = 3 × 2 + 7 = 13, then update(13) = 33."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 4 + 8<br>print(score(score(6)))</span>What is printed when this code runs?",
+     "c": [
+      "144",
+      "104",
+      "136",
+      "32"
+     ],
+     "a": 2,
+     "e": "score(6) = 6 × 4 + 8 = 32, then score(32) = 136."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 7<br>print(update(4) + update(5))</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "18",
+      "33",
+      "25"
+     ],
+     "a": 0,
+     "e": "update(4) = 15 and update(5) = 17, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 2<br>print(process(5) + process(6))</span>What is printed when this code runs?",
+     "c": [
+      "44",
+      "48",
+      "46",
+      "49"
+     ],
+     "a": 1,
+     "e": "process(5) = 22 and process(6) = 26, so the sum is 48."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 2 + 2<br>print(calc(calc(1)))</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "4",
+      "10",
+      "12"
+     ],
+     "a": 2,
+     "e": "calc(1) = 1 × 2 + 2 = 4, then calc(4) = 10."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 4<br>print(change(change(5)))</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "32",
+      "36",
+      "24"
+     ],
+     "a": 1,
+     "e": "change(5) = 5 × 2 + 4 = 14, then change(14) = 32."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 6<br>print(score(5) + score(4))</span>What is printed when this code runs?",
+     "c": [
+      "33",
+      "40",
+      "27",
+      "39"
+     ],
+     "a": 3,
+     "e": "score(5) = 21 and score(4) = 18, so the sum is 39."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 3 + 7<br>print(process(5) + process(6))</span>What is printed when this code runs?",
+     "c": [
+      "40",
+      "47",
+      "33",
+      "48"
+     ],
+     "a": 1,
+     "e": "process(5) = 22 and process(6) = 25, so the sum is 47."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 4 + 3<br>print(change(6) + change(6))</span>What is printed when this code runs?",
+     "c": [
+      "54",
+      "55",
+      "51",
+      "48"
+     ],
+     "a": 0,
+     "e": "change(6) = 27 and change(6) = 27, so the sum is 54."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 1<br>print(change(change(4)))</span>What is printed when this code runs?",
+     "c": [
+      "40",
+      "41",
+      "13",
+      "37"
+     ],
+     "a": 0,
+     "e": "change(4) = 4 × 3 + 1 = 13, then change(13) = 40."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 1<br>print(process(5) + process(1))</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "26",
+      "24",
+      "27"
+     ],
+     "a": 1,
+     "e": "process(5) = 21 and process(1) = 5, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 3<br>print(f(5) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "36",
+      "40",
+      "33"
+     ],
+     "a": 0,
+     "e": "f(5) = 18 and f(6) = 21, so the sum is 39."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 2<br>print(f(f(4)))</span>What is printed when this code runs?",
+     "c": [
+      "76",
+      "66",
+      "18",
+      "74"
+     ],
+     "a": 3,
+     "e": "f(4) = 4 × 4 + 2 = 18, then f(18) = 74."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 7<br>print(f(3) + f(1))</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "23",
+      "8",
+      "22"
+     ],
+     "a": 3,
+     "e": "f(3) = 13 and f(1) = 9, so the sum is 22."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 7<br>print(change(1) + change(4))</span>What is printed when this code runs?",
+     "c": [
+      "22",
+      "30",
+      "15",
+      "29"
+     ],
+     "a": 3,
+     "e": "change(1) = 10 and change(4) = 19, so the sum is 29."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 2 + 3<br>print(calc(3) + calc(2))</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "13",
+      "10",
+      "16"
+     ],
+     "a": 3,
+     "e": "calc(3) = 9 and calc(2) = 7, so the sum is 16."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 9<br>print(update(1) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "23",
+      "33",
+      "32",
+      "14"
+     ],
+     "a": 2,
+     "e": "update(1) = 11 and update(6) = 21, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 2 + 6<br>print(process(3) + process(6))</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "30",
+      "31",
+      "18"
+     ],
+     "a": 1,
+     "e": "process(3) = 12 and process(6) = 18, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 5<br>print(update(2) + update(5))</span>What is printed when this code runs?",
+     "c": [
+      "25",
+      "19",
+      "24",
+      "14"
+     ],
+     "a": 2,
+     "e": "update(2) = 9 and update(5) = 15, so the sum is 24."
+    }
+   ]
+  },
+  {
+   "title": "Key words",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "an argument – the value passed to a subprogram when it is called",
+      "a procedure – a subprogram that carries out a task but does not return a value",
+      "a constant – a named value that cannot change while the program runs",
+      "a global variable – a subprogram that carries out a task but does not return a value"
+     ],
+     "a": 3,
+     "e": "A global variable: a variable that can be used anywhere in the program."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a constant – a variable that can be used anywhere in the program",
+      "a function – a subprogram that returns a value",
+      "a parameter – a subprogram that returns a value",
+      "a global variable – a subprogram that returns a value"
+     ],
+     "a": 1,
+     "e": "A function: a subprogram that returns a value."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a procedure – a subprogram that returns a value",
+      "a local variable – a variable that can only be used inside the subprogram where it is declared",
+      "a constant – a named value that cannot change while the program runs",
+      "an argument – the value passed to a subprogram when it is called"
+     ],
+     "a": 0,
+     "e": "A procedure: a subprogram that carries out a task but does not return a value."
+    },
+    {
+     "q": "What is the name for a subprogram that returns a value?",
+     "c": [
+      "a parameter",
+      "a procedure",
+      "a function",
+      "a local variable"
+     ],
+     "a": 2,
+     "e": "A function: a subprogram that returns a value."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a local variable – a variable that can only be used inside the subprogram where it is declared",
+      "a global variable – a variable that can only be used inside the subprogram where it is declared",
+      "a function – a subprogram that returns a value",
+      "a constant – a named value that cannot change while the program runs"
+     ],
+     "a": 1,
+     "e": "A global variable: a variable that can be used anywhere in the program."
+    },
+    {
+     "q": "What is a global variable?",
+     "c": [
+      "a variable that can be used anywhere in the program",
+      "a subprogram that returns a value",
+      "a variable in a subprogram's definition that receives a value",
+      "a variable that can only be used inside the subprogram where it is declared"
+     ],
+     "a": 0,
+     "e": "A global variable: a variable that can be used anywhere in the program."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a global variable – a variable that can be used anywhere in the program",
+      "a parameter – a variable in a subprogram's definition that receives a value",
+      "an argument – the value passed to a subprogram when it is called",
+      "a constant – a variable in a subprogram's definition that receives a value"
+     ],
+     "a": 3,
+     "e": "A constant: a named value that cannot change while the program runs."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a constant – a named value that cannot change while the program runs",
+      "a local variable – a variable that can only be used inside the subprogram where it is declared",
+      "a parameter – a subprogram that returns a value",
+      "a function – a subprogram that returns a value"
+     ],
+     "a": 2,
+     "e": "A parameter: a variable in a subprogram's definition that receives a value."
+    },
+    {
+     "q": "What is a parameter?",
+     "c": [
+      "a subprogram that carries out a task but does not return a value",
+      "a variable in a subprogram's definition that receives a value",
+      "a subprogram that returns a value",
+      "a variable that can only be used inside the subprogram where it is declared"
+     ],
+     "a": 1,
+     "e": "A parameter: a variable in a subprogram's definition that receives a value."
+    },
+    {
+     "q": "What is the name for a variable that can only be used inside the subprogram where it is declared?",
+     "c": [
+      "a parameter",
+      "a function",
+      "a local variable",
+      "an argument"
+     ],
+     "a": 2,
+     "e": "A local variable: a variable that can only be used inside the subprogram where it is declared."
+    },
+    {
+     "q": "What is the name for a variable in a subprogram's definition that receives a value?",
+     "c": [
+      "a procedure",
+      "a global variable",
+      "a function",
+      "a parameter"
+     ],
+     "a": 3,
+     "e": "A parameter: a variable in a subprogram's definition that receives a value."
+    },
+    {
+     "q": "What is an argument?",
+     "c": [
+      "a variable that can be used anywhere in the program",
+      "a named value that cannot change while the program runs",
+      "a subprogram that carries out a task but does not return a value",
+      "the value passed to a subprogram when it is called"
+     ],
+     "a": 3,
+     "e": "An argument: the value passed to a subprogram when it is called."
+    },
+    {
+     "q": "What is the name for a subprogram that carries out a task but does not return a value?",
+     "c": [
+      "a constant",
+      "a procedure",
+      "a parameter",
+      "a local variable"
+     ],
+     "a": 1,
+     "e": "A procedure: a subprogram that carries out a task but does not return a value."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a local variable – a variable that can only be used inside the subprogram where it is declared",
+      "a parameter – a variable in a subprogram's definition that receives a value",
+      "a constant – a named value that cannot change while the program runs",
+      "a procedure – a variable in a subprogram's definition that receives a value"
+     ],
+     "a": 3,
+     "e": "A procedure: a subprogram that carries out a task but does not return a value."
+    },
+    {
+     "q": "What is the name for the value passed to a subprogram when it is called?",
+     "c": [
+      "an argument",
+      "a constant",
+      "a function",
+      "a procedure"
+     ],
+     "a": 0,
+     "e": "An argument: the value passed to a subprogram when it is called."
+    },
+    {
+     "q": "What is the name for a variable that can be used anywhere in the program?",
+     "c": [
+      "a procedure",
+      "a global variable",
+      "a function",
+      "an argument"
+     ],
+     "a": 1,
+     "e": "A global variable: a variable that can be used anywhere in the program."
+    },
+    {
+     "q": "What is a constant?",
+     "c": [
+      "a named value that cannot change while the program runs",
+      "a variable in a subprogram's definition that receives a value",
+      "a subprogram that carries out a task but does not return a value",
+      "a variable that can be used anywhere in the program"
+     ],
+     "a": 0,
+     "e": "A constant: a named value that cannot change while the program runs."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a local variable – a variable that can only be used inside the subprogram where it is declared",
+      "a function – a subprogram that returns a value",
+      "an argument – a subprogram that returns a value",
+      "a procedure – a subprogram that carries out a task but does not return a value"
+     ],
+     "a": 2,
+     "e": "An argument: the value passed to a subprogram when it is called."
+    },
+    {
+     "q": "What is a function?",
+     "c": [
+      "a subprogram that returns a value",
+      "a variable that can be used anywhere in the program",
+      "a named value that cannot change while the program runs",
+      "a variable that can only be used inside the subprogram where it is declared"
+     ],
+     "a": 0,
+     "e": "A function: a subprogram that returns a value."
+    },
+    {
+     "q": "What is the name for a named value that cannot change while the program runs?",
+     "c": [
+      "a parameter",
+      "a function",
+      "a constant",
+      "a procedure"
+     ],
+     "a": 2,
+     "e": "A constant: a named value that cannot change while the program runs."
+    }
+   ]
+  },
+  {
+   "title": "Random numbers",
+   "items": [
+    {
+     "q": "<span class='code'>n = random.randint(1, 18)</span>Could n be 19?",
+     "c": [
+      "Only on some computers",
+      "Only if the program runs twice",
+      "Yes",
+      "No"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 19 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 17)</span>Could n be 3?",
+     "c": [
+      "Yes",
+      "Only on some computers",
+      "No",
+      "Only if the program runs twice"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values, so 3 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(5, 11)</span>How many different values could n be?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "11"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values: from 5 to 11 is 7 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(1, 11)</span>Could n be 0?",
+     "c": [
+      "Yes",
+      "No",
+      "Only if the program runs twice",
+      "Only on some computers"
+     ],
+     "a": 1,
+     "e": "Random.randint includes both end values, so 0 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(1, 15)</span>Could n be 1?",
+     "c": [
+      "Only on some computers",
+      "Yes",
+      "Only if the program runs twice",
+      "No"
+     ],
+     "a": 1,
+     "e": "Random.randint includes both end values, so 1 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(0, 20)</span>Could n be 2?",
+     "c": [
+      "Only on some computers",
+      "Yes",
+      "Only if the program runs twice",
+      "No"
+     ],
+     "a": 1,
+     "e": "Random.randint includes both end values, so 2 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(3, 9)</span>Could n be 6?",
+     "c": [
+      "No",
+      "Only if the program runs twice",
+      "Only on some computers",
+      "Yes"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 6 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(2, 10)</span>Could n be 10?",
+     "c": [
+      "Only on some computers",
+      "No",
+      "Yes",
+      "Only if the program runs twice"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values, so 10 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 11)</span>Could n be 3?",
+     "c": [
+      "Only if the program runs twice",
+      "Yes",
+      "No",
+      "Only on some computers"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values, so 3 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 17)</span>Could n be 18?",
+     "c": [
+      "Only on some computers",
+      "Yes",
+      "No",
+      "Only if the program runs twice"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values, so 18 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(3, 6)</span>Could n be 2?",
+     "c": [
+      "Only if the program runs twice",
+      "Only on some computers",
+      "Yes",
+      "No"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 2 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(1, 14)</span>Could n be 10?",
+     "c": [
+      "Only if the program runs twice",
+      "Yes",
+      "Only on some computers",
+      "No"
+     ],
+     "a": 1,
+     "e": "Random.randint includes both end values, so 10 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(2, 13)</span>How many different values could n be?",
+     "c": [
+      "13",
+      "14",
+      "12",
+      "11"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values: from 2 to 13 is 12 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(3, 8)</span>Could n be 8?",
+     "c": [
+      "Yes",
+      "Only if the program runs twice",
+      "Only on some computers",
+      "No"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values, so 8 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(3, 12)</span>How many different values could n be?",
+     "c": [
+      "10",
+      "11",
+      "12",
+      "9"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values: from 3 to 12 is 10 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 10)</span>How many different values could n be?",
+     "c": [
+      "8",
+      "7",
+      "10",
+      "6"
+     ],
+     "a": 1,
+     "e": "Random.randint includes both end values: from 4 to 10 is 7 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 16)</span>Could n be 17?",
+     "c": [
+      "Yes",
+      "Only if the program runs twice",
+      "Only on some computers",
+      "No"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 17 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(1, 12)</span>Could n be 13?",
+     "c": [
+      "No",
+      "Yes",
+      "Only if the program runs twice",
+      "Only on some computers"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values, so 13 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 13)</span>How many different values could n be?",
+     "c": [
+      "9",
+      "13",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values: from 4 to 13 is 10 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(2, 12)</span>How many different values could n be?",
+     "c": [
+      "11",
+      "12",
+      "13",
+      "10"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values: from 2 to 12 is 11 values."
+    }
+   ]
+  },
+  {
+   "title": "Functions and loops",
+   "items": [
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(5):<br>    s = s + i<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "5",
+      "15",
+      "6"
+     ],
+     "a": 0,
+     "e": "i takes the values 0, 1, 2, 3, 4, so the total is 10. range(0, 5) stops before 5."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 1<br>print(update(6) + update(5))</span>What is printed when this code runs?",
+     "c": [
+      "46",
+      "47",
+      "45",
+      "44"
+     ],
+     "a": 0,
+     "e": "update(6) = 25 and update(5) = 21, so the sum is 46."
+    },
+    {
+     "q": "<span class='code'>total = 0<br>for i in range(1, 8):<br>    total = total + 2<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "9",
+      "16",
+      "12"
+     ],
+     "a": 0,
+     "e": "The loop runs 7 times and adds 2 each time: 7 × 2 = 14."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 2<br>print(calc(calc(4)))</span>What is printed when this code runs?",
+     "c": [
+      "66",
+      "18",
+      "76",
+      "74"
+     ],
+     "a": 3,
+     "e": "calc(4) = 4 × 4 + 2 = 18, then calc(18) = 74."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 7<br>print(change(1) + change(1))</span>What is printed when this code runs?",
+     "c": [
+      "13",
+      "21",
+      "6",
+      "20"
+     ],
+     "a": 3,
+     "e": "change(1) = 10 and change(1) = 10, so the sum is 20."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 4 + 7<br>print(update(update(6)))</span>What is printed when this code runs?",
+     "c": [
+      "131",
+      "31",
+      "138",
+      "103"
+     ],
+     "a": 0,
+     "e": "update(6) = 6 × 4 + 7 = 31, then update(31) = 131."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(2, 8):<br>    sum = sum + i<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "35",
+      "20",
+      "27",
+      "6"
+     ],
+     "a": 2,
+     "e": "i takes the values 2, 3, 4, 5, 6, 7, so the total is 27. range(2, 8) stops before 8."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(8):<br>    sum = sum + i<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "28",
+      "8",
+      "36"
+     ],
+     "a": 1,
+     "e": "i takes the values 0, 1, 2, 3, 4, 5, 6, 7, so the total is 28. range(0, 8) stops before 8."
+    },
+    {
+     "q": "<span class='code'>total = 1<br>for i in range(1, 6):<br>    total = total * 2<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "10",
+      "32",
+      "16",
+      "64"
+     ],
+     "a": 1,
+     "e": "Doubling 5 times from 1: 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 7<br>print(calc(calc(2)))</span>What is printed when this code runs?",
+     "c": [
+      "39",
+      "74",
+      "67",
+      "15"
+     ],
+     "a": 2,
+     "e": "calc(2) = 2 × 4 + 7 = 15, then calc(15) = 67."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 5<br>print(calc(1) + calc(4))</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "30",
+      "25",
+      "20"
+     ],
+     "a": 1,
+     "e": "calc(1) = 9 and calc(4) = 21, so the sum is 30."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 3 + 7<br>print(update(4) + update(6))</span>What is printed when this code runs?",
+     "c": [
+      "37",
+      "30",
+      "44",
+      "45"
+     ],
+     "a": 2,
+     "e": "update(4) = 19 and update(6) = 25, so the sum is 44."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 1<br>print(process(process(1)))</span>What is printed when this code runs?",
+     "c": [
+      "17",
+      "22",
+      "5",
+      "21"
+     ],
+     "a": 3,
+     "e": "process(1) = 1 × 4 + 1 = 5, then process(5) = 21."
+    },
+    {
+     "q": "<span class='code'>total = 1<br>for i in range(1, 4):<br>    total = total * 2<br>print(total)</span>What is printed when this code runs?",
+     "c": [
+      "8",
+      "16",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>def update(n):<br>    return n * 2 + 6<br>print(update(1) + update(5))</span>What is printed when this code runs?",
+     "c": [
+      "18",
+      "12",
+      "24",
+      "25"
+     ],
+     "a": 2,
+     "e": "update(1) = 8 and update(5) = 16, so the sum is 24."
+    },
+    {
+     "q": "<span class='code'>def process(n):<br>    return n * 4 + 7<br>print(process(4) + process(4))</span>What is printed when this code runs?",
+     "c": [
+      "32",
+      "47",
+      "39",
+      "46"
+     ],
+     "a": 3,
+     "e": "process(4) = 23 and process(4) = 23, so the sum is 46."
+    },
+    {
+     "q": "<span class='code'>sum = 1<br>for i in range(1, 4):<br>    sum = sum * 2<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "8",
+      "4",
+      "16"
+     ],
+     "a": 1,
+     "e": "Doubling 3 times from 1: 2 × 2 × 2 = 8."
+    },
+    {
+     "q": "<span class='code'>sum = 0<br>for i in range(1, 9):<br>    sum = sum + 3<br>print(sum)</span>What is printed when this code runs?",
+     "c": [
+      "21",
+      "27",
+      "11",
+      "24"
+     ],
+     "a": 3,
+     "e": "The loop runs 8 times and adds 3 each time: 8 × 3 = 24."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 7<br>print(score(score(4)))</span>What is printed when this code runs?",
+     "c": [
+      "71",
+      "19",
+      "64",
+      "43"
+     ],
+     "a": 2,
+     "e": "score(4) = 4 × 3 + 7 = 19, then score(19) = 64."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6):<br>    s = s + 5<br>print(s)</span>What is printed when this code runs?",
+     "c": [
+      "20",
+      "25",
+      "30",
+      "10"
+     ],
+     "a": 1,
+     "e": "The loop runs 5 times and adds 5 each time: 5 × 5 = 25."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>n = random.randint(5, 10)</span>Could n be 9?",
+     "c": [
+      "Only if the program runs twice",
+      "Only on some computers",
+      "Yes",
+      "No"
+     ],
+     "a": 2,
+     "e": "Random.randint includes both end values, so 9 is possible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(0, 19)</span>Could n be -1?",
+     "c": [
+      "No",
+      "Yes",
+      "Only if the program runs twice",
+      "Only on some computers"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values, so -1 is impossible."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(3, 8)</span>Could n be 2?",
+     "c": [
+      "Only on some computers",
+      "Only if the program runs twice",
+      "Yes",
+      "No"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 2 is impossible."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 5<br>print(score(5) + score(3))</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "35",
+      "34",
+      "29"
+     ],
+     "a": 2,
+     "e": "score(5) = 20 and score(3) = 14, so the sum is 34."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(4, 18)</span>Could n be 3?",
+     "c": [
+      "Only on some computers",
+      "Only if the program runs twice",
+      "Yes",
+      "No"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values, so 3 is impossible."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 4<br>print(f(3) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "36",
+      "40",
+      "44",
+      "45"
+     ],
+     "a": 2,
+     "e": "f(3) = 16 and f(6) = 28, so the sum is 44."
+    },
+    {
+     "q": "What is a procedure?",
+     "c": [
+      "a subprogram that carries out a task but does not return a value",
+      "a variable that can be used anywhere in the program",
+      "a named value that cannot change while the program runs",
+      "the value passed to a subprogram when it is called"
+     ],
+     "a": 0,
+     "e": "A procedure: a subprogram that carries out a task but does not return a value."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 3 + 7<br>print(change(change(6)))</span>What is printed when this code runs?",
+     "c": [
+      "82",
+      "25",
+      "61",
+      "89"
+     ],
+     "a": 0,
+     "e": "change(6) = 6 × 3 + 7 = 25, then change(25) = 82."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "a parameter – a subprogram that carries out a task but does not return a value",
+      "a procedure – a variable in a subprogram's definition that receives a value",
+      "a global variable – a subprogram that carries out a task but does not return a value",
+      "a constant – a named value that cannot change while the program runs"
+     ],
+     "a": 3,
+     "e": "A constant: a named value that cannot change while the program runs."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 2 + 2<br>print(f(1) + f(6))</span>What is printed when this code runs?",
+     "c": [
+      "16",
+      "18",
+      "14",
+      "19"
+     ],
+     "a": 1,
+     "e": "f(1) = 4 and f(6) = 14, so the sum is 18."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "an argument – a named value that cannot change while the program runs",
+      "a parameter – a variable in a subprogram's definition that receives a value",
+      "a procedure – a variable in a subprogram's definition that receives a value",
+      "a local variable – a variable that can be used anywhere in the program"
+     ],
+     "a": 1,
+     "e": "A parameter: a variable in a subprogram's definition that receives a value."
+    },
+    {
+     "q": "<span class='code'>def score(n):<br>    return n * 3 + 1<br>print(score(2) + score(6))</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "26",
+      "25",
+      "24"
+     ],
+     "a": 1,
+     "e": "score(2) = 7 and score(6) = 19, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>def change(n):<br>    return n * 2 + 1<br>print(change(change(2)))</span>What is printed when this code runs?",
+     "c": [
+      "11",
+      "5",
+      "9",
+      "12"
+     ],
+     "a": 0,
+     "e": "change(2) = 2 × 2 + 1 = 5, then change(5) = 11."
+    },
+    {
+     "q": "<span class='code'>def calc(n):<br>    return n * 4 + 9<br>print(calc(5) + calc(4))</span>What is printed when this code runs?",
+     "c": [
+      "45",
+      "36",
+      "54",
+      "55"
+     ],
+     "a": 2,
+     "e": "calc(5) = 29 and calc(4) = 25, so the sum is 54."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(5, 16)</span>How many different values could n be?",
+     "c": [
+      "12",
+      "16",
+      "11",
+      "13"
+     ],
+     "a": 0,
+     "e": "Random.randint includes both end values: from 5 to 16 is 12 values."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 3 + 1<br>print(f(f(1)))</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "13",
+      "10",
+      "4"
+     ],
+     "a": 1,
+     "e": "f(1) = 1 × 3 + 1 = 4, then f(4) = 13."
+    },
+    {
+     "q": "What is a local variable?",
+     "c": [
+      "a subprogram that carries out a task but does not return a value",
+      "a variable that can only be used inside the subprogram where it is declared",
+      "a subprogram that returns a value",
+      "a variable that can be used anywhere in the program"
+     ],
+     "a": 1,
+     "e": "A local variable: a variable that can only be used inside the subprogram where it is declared."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(5, 20)</span>How many different values could n be?",
+     "c": [
+      "20",
+      "17",
+      "15",
+      "16"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values: from 5 to 20 is 16 values."
+    },
+    {
+     "q": "<span class='code'>n = random.randint(2, 15)</span>How many different values could n be?",
+     "c": [
+      "13",
+      "15",
+      "16",
+      "14"
+     ],
+     "a": 3,
+     "e": "Random.randint includes both end values: from 2 to 15 is 14 values."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>    return n * 4 + 3<br>print(f(f(3)))</span>What is printed when this code runs?",
+     "c": [
+      "15",
+      "51",
+      "63",
+      "66"
+     ],
+     "a": 2,
+     "e": "f(3) = 3 × 4 + 3 = 15, then f(15) = 63."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-09",
+ "country": "my",
+ "subject": "computer-science",
+ "grade": "form-5"
+}
