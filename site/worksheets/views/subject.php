@@ -31,7 +31,6 @@ site_header($crumbs);
 <?php if ($grades): ?><p class="sx-range"><?= subj_icon('range') ?><span><?= h($grades[0]['name'] . (count($grades) > 1 ? ' – ' . $grades[count($grades) - 1]['name'] : '')) ?> · <?= h($cstd) ?></span></p><?php endif; ?>
 <ul>
   <li><?= subj_icon('lesson') ?><span><?= h($sf[0]) ?></span></li>
-  <li><?= subj_icon('quiz') ?><span><?= h($sf[1]) ?></span></li>
   <li><?= subj_icon('print') ?><span><?= h($sf[2]) ?></span></li>
   <li><?= subj_icon('free') ?><span><?= h(T('free')) ?></span></li>
 </ul>
