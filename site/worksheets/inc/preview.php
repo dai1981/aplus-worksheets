@@ -133,8 +133,9 @@ function pv_rrect($im, $x1, $y1, $x2, $y2, $r, $col) {
         imagefilledellipse($im, $c[0], $c[1], 2 * $r, 2 * $r, $col);
     }
 }
-function pv_logo($im, $cx, $cy, $r, $col) {     // the Aplus hexagon cube
-    imagesetthickness($im, max(2, (int)round($r / 5)));
+function pv_logo($im, $cx, $cy, $r, $col) {     // the Aplus hexagon cube (thick lines, round corners)
+    $t = max(3, (int)round($r / 3.6));
+    imagesetthickness($im, $t);
     $p = array();
     for ($i = 0; $i < 6; $i++) {
         $a = deg2rad(-90 + 60 * $i);
@@ -147,6 +148,9 @@ function pv_logo($im, $cx, $cy, $r, $col) {     // the Aplus hexagon cube
     imageline($im, (int)$p[5][0], (int)$p[5][1], $cx, $cy, $col);
     imageline($im, (int)$p[1][0], (int)$p[1][1], $cx, $cy, $col);
     imageline($im, $cx, $cy, $cx, (int)$p[3][1], $col);
+    foreach (array_merge($p, array(array($cx, $cy))) as $v) {
+        imagefilledellipse($im, (int)round($v[0]), (int)round($v[1]), $t, $t, $col);
+    }
     imagesetthickness($im, 1);
 }
 
