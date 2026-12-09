@@ -16,6 +16,9 @@ import subprocess
 CACHE_DIR = "/tmp/claude-0/ie_sb"
 SEP = "\n<hr class=\"zzsep\">\n"
 _NUM = re.compile(r"\d+(?:[  ]\d{3})*(?:,\d+)?")
+# math tokens: letters mixed with digits or super/subscripts (a², 2ab, x³, f′(x), aⁿ)
+_SUP = "²³¹⁰⁴⁵⁶⁷⁸⁹ⁿˣʸᵏᵐ⁻⁺′″₀₁₂₃₄₅₆₇₈₉"
+_MATH = re.compile(r"(?<![\w%s])(?=[\w%s]*[%s\d])(?=[\w%s]*[A-Za-zα-ω%s])[\w%s]+(?![\w%s])" % ((_SUP,) * 7))
 _CODE = re.compile(r"<span class='code'>.*?</span>(?!</span>)", re.S)
 
 
@@ -63,6 +66,7 @@ class Tr:
         parts = re.split(r"(<[^>]*>)", s)
         if self.protect_en:
             parts = [p if p.startswith("<") else english_runs(p, put) for p in parts]
+        parts = [p if p.startswith("<") else _MATH.sub(lambda m: put(m.group(0)), p) for p in parts]
         s = "".join(p if p.startswith("<") else _NUM.sub(lambda m: put(m.group(0)), p) for p in parts)
         return s, keep
 
@@ -99,6 +103,7 @@ class Tr:
                 for w in re.findall(r"(?<![\w])\*(\w+)", t):
                     self.unknown[w] = self.unknown.get(w, 0) + 1
                 t = "".join(x if x.startswith("<") else re.sub(r"(?<![\w])[*#@](?=\w)", "", x) for x in re.split(r"(<[^>]*>)", t))
+                t = re.sub(r"(?<=[\s(>])[*@](?=\w)", "", t)
                 t = re.sub(r"aria-label='([^']*)'", lambda m: "aria-label='%s'" % re.sub(r"(?<![\w])[*#@](?=\w)", "", lab_t.get(_unprot_label(m.group(1)), m.group(1))), t)
                 t = _PH_RE.sub(lambda m: keep[_idx(m.group(1))] if _idx(m.group(1)) < len(keep) else m.group(0), t)
                 t = _PH_RE.sub(lambda m: keep[_idx(m.group(1))] if _idx(m.group(1)) < len(keep) else m.group(0), t)

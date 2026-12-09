@@ -27,27 +27,30 @@ def slugify(s):
 
 
 def strip_src(t):
-    return re.sub(r"\s*\((?:sammanfattning|sammandrag)[^()]*\)\s*$", "", t).strip()
+    return re.sub(r"\s*\((?:sammanfattning|sammandrag|sammendrag|resumé)[^()]*\)\s*$", "", t).strip()
 
 
 def leftover(s, cfg):
     t = re.sub(r"<span class='code'>.*?</span>(?!</span>)|<[^>]*>", " ", s, flags=re.S)
     t += " " + " ".join(re.findall(r"aria-label='([^']*)'", s))
     t = re.sub(cfg["OK_RE"], " ", t)
-    return re.findall(r"\w*[äöÄÖ]\w*", t)
+    return re.findall(cfg.get("LEFT_RE", r"\w*[äöÄÖ]\w*"), t)
 
 
 def main(cc, subjects):
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
-    tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS)
+    tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS, protect_en=cfg.get("PROTECT_EN", False))
+    if cfg.get("SRC_LANG"):
+        T.SRC_LANG[0] = cfg["SRC_LANG"]
+    src = cfg.get("FROM", "se")
     lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nordic_slugs_%s.json" % cc)
     lock = json.load(open(lp)) if os.path.exists(lp) else {}   # published slugs stay the same (the DB is never cleaned)
     issues, left = [], {}
     for se_subj in subjects:
         dups = []
         subj, _name = cfg["SUBJ"][se_subj]
-        files = sorted(glob.glob(os.path.join(ROOT, "content", "se", se_subj, "*", "*.json")))
+        files = sorted(glob.glob(os.path.join(ROOT, "content", src, se_subj, "*", "*.json")))
         units = [(f.split("/")[-2], json.load(open(f))) for f in files]
         units = [(g, u) for g, u in units if g in cfg["GRADES"][se_subj] and "%s/%s" % (g, u["slug"]) not in cfg.get("SKIP", ())]
         strings = []
@@ -105,6 +108,7 @@ def main(cc, subjects):
                 write_unit(cc, subj, ng, nu)
         print("built", cc, subj, sum(len(r) for r in by.values()), flush=True)
     json.dump(sorted(left.items(), key=lambda x: -x[1]), open("/tmp/claude-0/left_%s.json" % cc, "w"), ensure_ascii=False)
+    json.dump(sorted(tr.unknown.items(), key=lambda x: -x[1]), open("/tmp/claude-0/unknown_%s.json" % cc, "w"), ensure_ascii=False)
     print("leftover words:", len(left), sum(left.values()))
 
 

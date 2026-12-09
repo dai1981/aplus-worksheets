@@ -433,3 +433,18 @@ for _sv, _no in GLOSS5:
     if _cap(_sv) != _sv:
         PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
 POST += [(r"\bph\b", "pH"), (r"(?<=\w)-(og|eller)\b", r"- \1"), (r"\bfarver\b", "farger"), (r"\bFarver\b", "Farger"), (r"\bfarve\b", "farge")]
+
+GLOSS6 = [
+    ("Logaritmera båda leden", "Ta logaritmen på begge sider"), ("logaritmera båda leden", "ta logaritmen på begge sider"), ("logaritmera", "ta logaritmen av"),
+    ("vems", "hvem sin"), ("valet", "valget"), ("golvytan", "gulvflaten"), ("golvyta", "gulvflate"), ("mattans area", "teppets areal"), ("mattytan", "teppets areal"),
+    ("bottenytan", "bunnflaten"), ("bottenyta", "bunnflate"), ("basytan", "grunnflaten"), ("basytor", "grunnflater"), ("basyta", "grunnflate"),
+    ("sidoytor", "sideflater"), ("sidoytorna", "sideflatene"), ("sidoyta", "sideflate"), ("ytan", "flaten"),
+    ("exponentialekvationer", "eksponentiallikninger"), ("exponentialekvation", "eksponentiallikning"), ("maximipunkt", "maksimumspunkt"), ("minimipunkt", "minimumspunkt"),
+    ("kateten", "kateten"), ("katetern", "katetene"), ("totalkostnaden", "totalkostnaden"), ("totalkostnad", "totalkostnad"), ("lott", "lodd"), ("lotter", "lodd"), ("strutar", "kremmerhus"), ("strut", "kremmerhus"), ("multiplerna", "multiplene"),
+    ("yttervinklarna", "ytrevinklene"), ("yttervinkel", "ytrevinkel"), ("yttervinklar", "ytrevinkler"), ("korv", "pølse"), ("korvar", "pølser"),
+    ("minutvisaren", "minuttviseren"), ("timvisaren", "timeviseren"), ("klöver", "kløver"), ("vardagsproblem", "hverdagsproblem"), ("repet", "tauet"), ("rep", "tau"),
+]
+for _sv, _no in GLOSS6:
+    PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
+    if _cap(_sv) != _sv:
+        PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
