@@ -47,7 +47,7 @@ SUBJ = {
     ("de", "informatik"): {"name": "Informatik", "sort": 4,
                            "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
     ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
-                                 "intro": "CBSE Computer Science (083) worksheets for Class 11 and Class 12 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Python programming, Boolean logic, number systems, files, stacks, computer networks, SQL and Python–MySQL connectivity."},
+                                 "intro": "CBSE worksheets with answers for Computer Applications (165) in Class 9 and Class 10 and Computer Science (083) in Class 11 and Class 12: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Computer basics, cyber safety, spreadsheets, networking, HTML, cyber ethics, Python programming, Boolean logic, files, computer networks and SQL."},
     ("fr", "informatique"): {"name": "Informatique", "sort": 4,
                              "intro": "Fiches d’informatique pour le lycée avec corrigés : SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
     ("it", "informatica"): {"name": "Informatica", "sort": 4,
@@ -133,6 +133,8 @@ FR = {
     "terminale": ("Terminale", 12, "Spécialité NSI en terminale : programmation objet, piles et files, récursivité, arbres et graphes, bases de données et SQL, processus, routage, chiffrement, diviser pour régner, programmation dynamique et calculabilité."),
 }
 IN = {
+    9: "CBSE Class 9 Computer Applications (165): hardware and software, the CPU and memory, units of memory, networks and internet services, online safety, cyber security, spreadsheets, algorithms and flowcharts, and Python with variables and if statements.",
+    10: "CBSE Class 10 Computer Applications (165): networks and protocols, network types and topologies, e-commerce and UPI, HTML and CSS, Indian IT law and cyber ethics, encryption, emerging technologies, and Python loops, lists, functions and strings.",
     11: "CBSE Class 11 Computer Science: computer organisation, Boolean logic, number systems, encoding schemes, software, Python fundamentals, flow of control, strings, lists, tuples and dictionaries, Python modules, cyber safety, intellectual property and the IT Act.",
     12: "CBSE Class 12 Computer Science: Python revision, functions, exception handling, text, binary and CSV files, the stack, computer networks, network devices and protocols, relational databases, SQL queries, aggregate functions and joins, and Python–MySQL connectivity.",
 }
