@@ -400,7 +400,7 @@ def U7():
           "Ce qui est publié en ligne peut rester longtemps", "Une donnée personnelle permet d’identifier quelqu’un ; le RGPD et la CNIL protègent ces données.",
           ["Une <b>donnée personnelle</b> permet d’identifier une personne : nom, photo, adresse, position GPS…",
            "Nos publications forment notre <b>identité numérique</b>. Les <b>paramètres de confidentialité</b> choisissent qui peut les voir.",
-           "Le <b>RGPD</b> protège nos données et la <b>CNIL</b> veille à son respect. En France, il faut avoir 15 ans pour s’inscrire seul sur un réseau social. Contre le <b>cyberharcèlement</b>, on appelle le 3018."],
+           "Le <b>RGPD</b> protège nos données et la CNIL veille à son respect. En France, il faut avoir 15 ans pour s’inscrire seul sur un réseau social. Contre le <b>cyberharcèlement</b>, on appelle le 3018."],
           [("Une photo de son visage est-elle une donnée personnelle ?", ["Elle permet de reconnaître la personne."], "Oui")],
           [("Publier la photo d’un ami sans son accord.", "Il faut son accord : c’est le droit à l’image."), ("Croire qu’un message supprimé disparaît.", "Il a pu être copié.")],
           [("Que faire en cas de cyberharcèlement ?", "Ne pas répondre, faire des captures d’écran, bloquer, signaler et en parler à un adulte ou appeler le 3018."),

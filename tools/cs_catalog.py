@@ -25,7 +25,7 @@ SUBJ = {
     ("be-vl", "informatica"): {"name": "Informatica", "sort": 4,
                                "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
     ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
-                                "intro": "Fiches d’informatique avec corrigés pour la 4e, la 5e et la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
+                                "intro": "Fiches d’informatique avec corrigés de la 6e primaire à la 6e secondaire : pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Scratch et algorithmique, compétences numériques, Internet et le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données, les réseaux et la sécurité."},
     ("sg", "computer-science"): {"name": "Computing", "sort": 4,
                                  "intro": "Singapore O-Level Computing (syllabus 7155) worksheets for Secondary 3 and Secondary 4 with answers: a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Binary and hexadecimal, spreadsheets and lookups, computer architecture and logic gates, networks, parity and check digits, algorithms, trace tables and Python programming, testing and validation, and ethics and Singapore law."},
     ("ph", "computer-science"): {"name": "ICT", "sort": 4,
@@ -209,6 +209,10 @@ BEVLI = {
     "secundair-4": ("4de jaar secundair", 10, "Informatica 4de jaar secundair: databases en SQL, cyberveiligheid en malware, cryptografie, complexiteit van algoritmen, two’s complement, automaten en logica, artificiële intelligentie, recht en ethiek en projecten en beroepen."),
 }
 BEFRI = {
+    "p6": ("6e primaire", 6, "Informatique en 6e primaire : algorithmes du quotidien, déplacements sur une grille, premiers pas avec Scratch, boucles et figures, matériel et logiciels, fichiers et dossiers, mots de passe et sécurité."),
+    "s1": ("1re secondaire", 7, "Informatique en 1re secondaire : coordonnées dans Scratch, boucles et polygones, conditions, variables, événements et messages, recherche et vérification de l’information, données personnelles."),
+    "s2": ("2e secondaire", 8, "Informatique en 2e secondaire : boucle répéter jusqu’à, opérateurs logiques, listes, binaire et codage de l’information, réseaux et Internet, tableur et formules, cybersécurité."),
+    "s3": ("3e secondaire", 9, "Informatique en 3e secondaire : programmes de calcul, blocs personnalisés, simulation et hasard, premiers programmes en Python, objets connectés, numérique et environnement."),
     "s4": ("4e secondaire", 10, "Informatique en 4e secondaire : Internet, le Web, les réseaux sociaux, les données structurées, la localisation, les objets connectés, la photographie numérique et la programmation en Python."),
     "s5": ("5e secondaire", 11, "Informatique en 5e secondaire : représentation des données, types construits, tris et algorithmes, Python, réseaux, Web et interactions, architecture et histoire de l’informatique."),
     "s6": ("6e secondaire", 12, "Informatique en 6e secondaire : structures de données, récursivité, arbres et graphes, bases de données et SQL, processus, routage, sécurisation des communications et algorithmique avancée."),

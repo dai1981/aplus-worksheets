@@ -24,6 +24,7 @@ FR_STD_MATH = "https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf"
 FR_STD_SCI = "https://ifpc.cfwb.be/v5/documents/tc/refSCIENCES.pdf"
 FR_STD_SUP = "https://gallilex.cfwb.be/sites/default/files/imports/41032_001.pdf"
 VL_STD_DIG = "https://www.vlaanderen.be/kenniscentrum-digisprong/themas/ict-beleid-van-je-school/ict-en-digitale-competenties-in-de-onderwijsdoelen-bereid-je-leerlingen-voor-op-de-digitale-toekomst"
+FR_STD_FMTTN = "https://ifpc.cfwb.be/v5/documents/tc/refFMTTN.pdf"
 FR_STD_INF = "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/enseignement-et-apprentissage-au-niveau-secondaire-superieur"
 CODE_RE = re.compile(r"(<span class='code'>.*?</span>)", re.S)
 
@@ -41,7 +42,7 @@ FR_MATH = [("cp", "p1"), ("ce1", "p2"), ("ce2", "p3"), ("cm1", "p4"), ("cm2", "p
            ("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
 FR_SCI = FR_MATH
 VL_INF = [("klas-%d" % k, "secundair-%d" % k) for k in (1, 2, 3, 4)]
-FR_INF = [("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
+FR_INF = [("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"), ("seconde", "s4"), ("premiere", "s5"), ("terminale", "s6")]
 SKIP = {("vl", "science", "water-in-nederland")}
 SLUG = {("vl", "dieren-in-nederland"): "dieren-in-belgie"}
 
@@ -120,7 +121,11 @@ def one(comm, kind, sgrade, src, bgrade, off):
         mod.write_unit = cap
         import importlib
         g = mod.GR[sgrade]
-        us = importlib.import_module(g[1]).UNITS(sgrade) if kind == "nli" else importlib.import_module(g[3]).UNITS()
+        if kind == "nli":
+            us = importlib.import_module(g[1]).UNITS(sgrade)
+        else:
+            m, _, fn = g[3].partition(":")
+            us = getattr(importlib.import_module(m), fn or "UNITS")()
         mod.build(sgrade, us[int(src) - 1], int(src))
     elif kind in ("nls", "frs"):
         sm = __import__("nl_sci" if kind == "nls" else "fr_sci")
@@ -165,6 +170,11 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
         url = VL_STD_DIG
         std = "%s (samenvatting; eindtermen %s secundair onderwijs, sleutelcompetentie digitale competentie en mediawijsheid, Vlaanderen, %s)." % (summ, gr, gn)
         seo = "%s – informatica %s: werkbladen met oplossingen" % (u["short_title"], gn)
+    elif inf and bgrade in ("p6", "s1", "s2", "s3"):
+        code = "Référentiel de formation manuelle, technique, technologique et numérique (tronc commun) · %s" % dom
+        url = FR_STD_FMTTN
+        std = "%s (résumé ; référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, %s)." % (summ, gn)
+        seo = "%s – informatique %s : fiches et exercices corrigés" % (u["short_title"], gn)
     elif inf:
         code = "Humanités générales · Informatique · %s" % dom
         url = FR_STD_INF
@@ -254,7 +264,8 @@ def jobs(comm, only):
         for s, b in FR_INF:
             if only and b not in only and "inf" not in only:
                 continue
-            for i in range(1, len(importlib.import_module(fr_inf.GR[s][3]).UNITS()) + 1):
+            m, _, fn = fr_inf.GR[s][3].partition(":")
+            for i in range(1, len(getattr(importlib.import_module(m), fn or "UNITS")()) + 1):
                 out.append(("fri", s, str(i), b))
         if only == ["inf"]:
             return out

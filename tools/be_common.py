@@ -73,6 +73,11 @@ VL_PRE = [
 VL_DROP = ["inwoners van Nederland", "Domtoren"]
 FR_DROP = []
 FR_PRE = [
+    (r"En France, un jeune peut s’inscrire seul sur un réseau social à partir de 15 ans\.", "En Belgique, un jeune peut s’inscrire seul sur un réseau social à partir de 13 ans."),
+    (r"En France, il faut avoir 15 ans pour s’inscrire seul sur un réseau social\.", "En Belgique, il faut avoir 13 ans pour s’inscrire seul sur un réseau social."),
+    (r"la CNIL veille", "l’Autorité de protection des données (APD) veille"), (r"on appelle le 3018", "on appelle le 103 (Écoute-Enfants)"), (r"La CNIL protège", "L’Autorité de protection des données (APD) protège"),
+    (r"\bla CNIL\b", "l’APD"), (r"\bCNIL\b", "APD"), (r"l’autorité française qui protège", "l’autorité belge qui protège"),
+    (r"cybermalveillance\.gouv\.fr", "Safeonweb.be"), (r"education\.gouv\.fr", "enseignement.be"),
     (r"Le 3018 est le numéro national contre le cyberharcèlement\.", "Le 103 (Écoute-Enfants) aide les jeunes victimes de cyberharcèlement."),
     (r"appeler le 3018", "appeler le 103 (Écoute-Enfants)"), (r"\ben (?:NSI|SNT) \((seconde|première|terminale|S[4-6])\)", r"en informatique (\1)"),
     (r"personnes vivent en France", "personnes vivent dans un pays"), (r"utilisé chaque jour en France", "utilisé chaque jour dans ce pays"),

@@ -1,0 +1,1157 @@
+{
+ "slug": "se-deplacer-sur-une-grille",
+ "title": "Se déplacer sur une grille",
+ "seo_title": "Déplacements – informatique 6e primaire : fiches et exercices corrigés",
+ "short_title": "Déplacements",
+ "domain": "Algorithmique et programmation",
+ "standard_code": "Référentiel de formation manuelle, technique, technologique et numérique (tronc commun) · Algorithmique et programmation",
+ "standard_url": "https://ifpc.cfwb.be/v5/documents/tc/refFMTTN.pdf",
+ "standard_text": "Programmer les déplacements d’un robot sur une grille avec des instructions avancer, tourner à droite et tourner à gauche (résumé ; référentiel de formation manuelle, technique, technologique et numérique du tronc commun, Fédération Wallonie-Bruxelles, 6e primaire).",
+ "meta_desc": "Déplacements (informatique dans le secondaire, 6e) : déplacements d’un robot, quart de tour à droite et à gauche, orientation (nord, est, sud, ouest) et nombre de cases parcourues. 100 exercices corrigés en ligne avec explications et une fiche à imprimer avec corrigé.",
+ "key_big": "Avancer change la case, tourner change la direction",
+ "key_sub": "Pour connaître la direction finale, on suit seulement les rotations ; pour les cases, on compte les instructions avancer.",
+ "body_html": "<h2>Comment faire</h2><p>Le robot comprend trois instructions : <b>A</b> (avancer d’une case), <b>D</b> (tourner d’un quart de tour à droite) et <b>G</b> (tourner d’un quart de tour à gauche).</p><p>Tourner ne fait <b>pas</b> changer de case. Dans le sens des aiguilles d’une montre : nord → est → sud → ouest.</p><p>Quatre quarts de tour dans le même sens ramènent à la direction de départ.</p><div class='sn-ex'><span class='sn-ex-t'>Exemple</span><p class='sn-ex-q'>Un robot regarde vers le nord. Il fait D, D. Vers où regarde-t-il ?</p><p class='sn-ex-s'>Nord → est → sud.</p><p class='sn-ex-a'>Réponse : Vers le sud</p></div><h2>Erreurs fréquentes</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Erreur fréquente</th><th>Ce qu’il faut retenir</th></tr></thead><tbody><tr><td>Compter les rotations comme des cases.</td><td>Tourner ne fait pas avancer.</td></tr><tr><td>Confondre droite et gauche quand le robot regarde vers le bas.</td><td>On se met à la place du robot.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Pourquoi programmer un robot ?",
+   "a": "Pour apprendre à donner des instructions précises, comme le fait un programme."
+  },
+  {
+   "q": "Que donne G, G ?",
+   "a": "Un demi-tour : le robot regarde dans la direction opposée."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Direction finale",
+   "items": [
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A D D</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "l’est",
+      "le sud",
+      "le nord"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 2 à droite et 0 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A G A G A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le sud",
+      "le nord",
+      "l’est"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 0 à droite et 2 à gauche ; il regarde vers l’ouest."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A A A A G A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "4",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A D G A A A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "8",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A D A G A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A G A A D A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’est",
+      "le sud",
+      "l’ouest"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 1 à droite et 1 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D D A A A A A G</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "6",
+      "5",
+      "8",
+      "4"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A G A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’ouest",
+      "le sud",
+      "l’est"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 0 à droite et 1 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A G D G G A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G A G A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A D A A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "4",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A D A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le sud",
+      "le nord",
+      "l’est"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 1 à droite et 0 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A G A A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A G A D G D</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le sud",
+      "l’ouest",
+      "le nord",
+      "l’est"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 2 à droite et 2 à gauche ; il regarde vers le nord."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G D A A A G A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "8"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A A D A A A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A A A A A A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 6."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A D A G A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A G G D A G</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le nord",
+      "l’est",
+      "le sud"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 2 à droite et 3 à gauche ; il regarde vers l’ouest."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G G A A D</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "le sud",
+      "l’est",
+      "l’ouest"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers le nord."
+    }
+   ]
+  },
+  {
+   "title": "Nombre de cases",
+   "items": [
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G D D A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 2."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A D A A A A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’ouest",
+      "l’est",
+      "le sud"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 1 à droite et 0 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A A D A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 4."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A A A G G</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 6."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A G A G</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 4."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A G G A G</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’est",
+      "le nord",
+      "l’ouest",
+      "le sud"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 0 à droite et 3 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A A A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A A G A A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’est",
+      "le nord",
+      "le sud",
+      "l’ouest"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 1 à droite et 1 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G D A A G A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le sud",
+      "le nord",
+      "l’est"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "7",
+      "8",
+      "6"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 6."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D D A A D</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’est",
+      "le sud",
+      "l’ouest"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 3 à droite et 0 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G G A A A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le nord",
+      "le sud",
+      "l’est"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 0 à droite et 2 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G A A A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A A A D A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 4."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D D A A A G D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "2",
+      "4",
+      "7",
+      "3"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G G G A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’est",
+      "le nord",
+      "le sud",
+      "l’ouest"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 0 à droite et 3 à gauche ; il regarde vers le nord."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "6",
+      "5",
+      "7",
+      "4"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A D A D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A D A A A G G A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le sud",
+      "l’est",
+      "le nord"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D G D D A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Seules les commandes A font avancer : il y en a 2."
+    }
+   ]
+  },
+  {
+   "title": "Ordre des étapes",
+   "items": [
+    {
+     "q": "Algorithme pour <b>traverser au passage piéton</b>. Quelle est la première étape ?",
+     "c": [
+      "regarder à gauche et à droite",
+      "attendre le feu vert pour les piétons",
+      "s’arrêter au bord du trottoir",
+      "traverser"
+     ],
+     "a": 2,
+     "e": "L’ordre est : s’arrêter au bord du trottoir → attendre le feu vert pour les piétons → regarder à gauche et à droite → traverser."
+    },
+    {
+     "q": "Algorithme pour <b>se brosser les dents</b>. Quelle est la deuxième étape ?",
+     "c": [
+      "rincer la bouche",
+      "brosser les dents",
+      "ranger la brosse",
+      "mettre du dentifrice sur la brosse"
+     ],
+     "a": 1,
+     "e": "L’ordre est : mettre du dentifrice sur la brosse → brosser les dents → rincer la bouche → ranger la brosse."
+    },
+    {
+     "q": "Algorithme pour <b>imprimer un document</b>. Quelle est la troisième étape ?",
+     "c": [
+      "vérifier le nombre de copies",
+      "ouvrir le document",
+      "choisir Fichier puis Imprimer",
+      "cliquer sur Imprimer"
+     ],
+     "a": 0,
+     "e": "L’ordre est : ouvrir le document → choisir Fichier puis Imprimer → vérifier le nombre de copies → cliquer sur Imprimer."
+    },
+    {
+     "q": "Algorithme pour <b>planter une graine</b>. Quelle est la deuxième étape ?",
+     "c": [
+      "faire un trou",
+      "arroser",
+      "déposer la graine",
+      "remplir le pot de terre"
+     ],
+     "a": 0,
+     "e": "L’ordre est : remplir le pot de terre → faire un trou → déposer la graine → arroser."
+    },
+    {
+     "q": "Algorithme pour <b>dessiner un carré dans Scratch</b>. Quelle est la première étape ?",
+     "c": [
+      "tourner de 90 degrés",
+      "mettre le stylo en position d’écriture",
+      "avancer de 100 pas",
+      "recommencer encore 3 fois"
+     ],
+     "a": 1,
+     "e": "L’ordre est : mettre le stylo en position d’écriture → avancer de 100 pas → tourner de 90 degrés → recommencer encore 3 fois."
+    },
+    {
+     "q": "Algorithme pour <b>envoyer un courriel</b>. Quelle est la première étape ?",
+     "c": [
+      "cliquer sur Envoyer",
+      "écrire l’objet",
+      "rédiger le message",
+      "écrire l’adresse du destinataire"
+     ],
+     "a": 3,
+     "e": "L’ordre est : écrire l’adresse du destinataire → écrire l’objet → rédiger le message → cliquer sur Envoyer."
+    },
+    {
+     "q": "Algorithme pour <b>se brosser les dents</b>. Quelle est la troisième étape ?",
+     "c": [
+      "ranger la brosse",
+      "brosser les dents",
+      "mettre du dentifrice sur la brosse",
+      "rincer la bouche"
+     ],
+     "a": 3,
+     "e": "L’ordre est : mettre du dentifrice sur la brosse → brosser les dents → rincer la bouche → ranger la brosse."
+    },
+    {
+     "q": "Algorithme pour <b>enregistrer un fichier dans un nouveau dossier</b>. Quelle est la dernière étape ?",
+     "c": [
+      "créer le dossier",
+      "nommer le dossier",
+      "ouvrir le dossier",
+      "y enregistrer le fichier"
+     ],
+     "a": 3,
+     "e": "L’ordre est : créer le dossier → nommer le dossier → ouvrir le dossier → y enregistrer le fichier."
+    },
+    {
+     "q": "Algorithme pour <b>dessiner un carré dans Scratch</b>. Quelle est la troisième étape ?",
+     "c": [
+      "recommencer encore 3 fois",
+      "avancer de 100 pas",
+      "mettre le stylo en position d’écriture",
+      "tourner de 90 degrés"
+     ],
+     "a": 3,
+     "e": "L’ordre est : mettre le stylo en position d’écriture → avancer de 100 pas → tourner de 90 degrés → recommencer encore 3 fois."
+    },
+    {
+     "q": "Algorithme pour <b>se brosser les dents</b>. Quelle est la première étape ?",
+     "c": [
+      "rincer la bouche",
+      "mettre du dentifrice sur la brosse",
+      "brosser les dents",
+      "ranger la brosse"
+     ],
+     "a": 1,
+     "e": "L’ordre est : mettre du dentifrice sur la brosse → brosser les dents → rincer la bouche → ranger la brosse."
+    },
+    {
+     "q": "Algorithme pour <b>se connecter à l’ENT</b>. Quelle est la troisième étape ?",
+     "c": [
+      "saisir l’identifiant",
+      "saisir le mot de passe",
+      "ouvrir la page de connexion",
+      "cliquer sur Se connecter"
+     ],
+     "a": 1,
+     "e": "L’ordre est : ouvrir la page de connexion → saisir l’identifiant → saisir le mot de passe → cliquer sur Se connecter."
+    },
+    {
+     "q": "Algorithme pour <b>imprimer un document</b>. Quelle est la première étape ?",
+     "c": [
+      "ouvrir le document",
+      "cliquer sur Imprimer",
+      "choisir Fichier puis Imprimer",
+      "vérifier le nombre de copies"
+     ],
+     "a": 0,
+     "e": "L’ordre est : ouvrir le document → choisir Fichier puis Imprimer → vérifier le nombre de copies → cliquer sur Imprimer."
+    },
+    {
+     "q": "Algorithme pour <b>faire une crêpe</b>. Quelle est la première étape ?",
+     "c": [
+      "étaler la pâte",
+      "retourner la crêpe",
+      "verser la pâte dans la poêle chaude",
+      "attendre que le dessous dore"
+     ],
+     "a": 2,
+     "e": "L’ordre est : verser la pâte dans la poêle chaude → étaler la pâte → attendre que le dessous dore → retourner la crêpe."
+    },
+    {
+     "q": "Algorithme pour <b>faire une crêpe</b>. Quelle est la deuxième étape ?",
+     "c": [
+      "verser la pâte dans la poêle chaude",
+      "attendre que le dessous dore",
+      "étaler la pâte",
+      "retourner la crêpe"
+     ],
+     "a": 2,
+     "e": "L’ordre est : verser la pâte dans la poêle chaude → étaler la pâte → attendre que le dessous dore → retourner la crêpe."
+    },
+    {
+     "q": "Algorithme pour <b>préparer un chocolat chaud</b>. Quelle est la première étape ?",
+     "c": [
+      "mélanger",
+      "verser le lait dans le bol",
+      "faire chauffer le lait",
+      "ajouter le chocolat en poudre"
+     ],
+     "a": 2,
+     "e": "L’ordre est : faire chauffer le lait → verser le lait dans le bol → ajouter le chocolat en poudre → mélanger."
+    },
+    {
+     "q": "Algorithme pour <b>faire une crêpe</b>. Quelle est la dernière étape ?",
+     "c": [
+      "retourner la crêpe",
+      "attendre que le dessous dore",
+      "verser la pâte dans la poêle chaude",
+      "étaler la pâte"
+     ],
+     "a": 0,
+     "e": "L’ordre est : verser la pâte dans la poêle chaude → étaler la pâte → attendre que le dessous dore → retourner la crêpe."
+    },
+    {
+     "q": "Algorithme pour <b>envoyer un courriel</b>. Quelle est la troisième étape ?",
+     "c": [
+      "écrire l’adresse du destinataire",
+      "rédiger le message",
+      "cliquer sur Envoyer",
+      "écrire l’objet"
+     ],
+     "a": 1,
+     "e": "L’ordre est : écrire l’adresse du destinataire → écrire l’objet → rédiger le message → cliquer sur Envoyer."
+    },
+    {
+     "q": "Algorithme pour <b>traverser au passage piéton</b>. Quelle est la troisième étape ?",
+     "c": [
+      "traverser",
+      "s’arrêter au bord du trottoir",
+      "regarder à gauche et à droite",
+      "attendre le feu vert pour les piétons"
+     ],
+     "a": 2,
+     "e": "L’ordre est : s’arrêter au bord du trottoir → attendre le feu vert pour les piétons → regarder à gauche et à droite → traverser."
+    },
+    {
+     "q": "Algorithme pour <b>préparer un chocolat chaud</b>. Quelle est la dernière étape ?",
+     "c": [
+      "faire chauffer le lait",
+      "ajouter le chocolat en poudre",
+      "verser le lait dans le bol",
+      "mélanger"
+     ],
+     "a": 3,
+     "e": "L’ordre est : faire chauffer le lait → verser le lait dans le bol → ajouter le chocolat en poudre → mélanger."
+    },
+    {
+     "q": "Algorithme pour <b>imprimer un document</b>. Quelle est la deuxième étape ?",
+     "c": [
+      "choisir Fichier puis Imprimer",
+      "vérifier le nombre de copies",
+      "ouvrir le document",
+      "cliquer sur Imprimer"
+     ],
+     "a": 0,
+     "e": "L’ordre est : ouvrir le document → choisir Fichier puis Imprimer → vérifier le nombre de copies → cliquer sur Imprimer."
+    }
+   ]
+  },
+  {
+   "title": "Vrai ou faux ?",
+   "items": [
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un bogue est un virus.",
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Un algorithme se termine après un nombre fini d’étapes."
+     ],
+     "a": 3,
+     "e": "Un algorithme se termine après un nombre fini d’étapes."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est fausse ?",
+     "c": [
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Une condition est vraie ou fausse.",
+      "Une variable peut changer de valeur pendant le programme.",
+      "Un algorithme se termine après un nombre fini d’étapes."
+     ],
+     "a": 0,
+     "e": "La phrase « Un algorithme ne peut pas s’écrire en français » est fausse. On peut l’écrire en langage naturel avant du programmer."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est vraie ?",
+     "c": [
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Une condition est vraie ou fausse.",
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Une variable garde toujours sa première valeur."
+     ],
+     "a": 1,
+     "e": "Une condition est vraie ou fausse."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Un bogue est un virus.",
+      "Une boucle évite d’écrire plusieurs fois les mêmes instructions.",
+      "Un algorithme ne peut pas s’écrire en français."
+     ],
+     "a": 2,
+     "e": "Une boucle évite d’écrire plusieurs fois les mêmes instructions."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est vraie ?",
+     "c": [
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un bogue est un virus.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une variable garde toujours sa première valeur."
+     ],
+     "a": 2,
+     "e": "Un algorithme se termine après un nombre fini d’étapes."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est fausse ?",
+     "c": [
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Tester son programme aide à trouver les bogues.",
+      "Une variable peut changer de valeur pendant le programme."
+     ],
+     "a": 0,
+     "e": "La phrase « Dans si … sinon, les deux branches s’exécutent » est fausse. Une seule branche s’exécute."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est vraie ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Tester son programme aide à trouver les bogues.",
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un bogue est un virus."
+     ],
+     "a": 1,
+     "e": "Tester son programme aide à trouver les bogues."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est juste ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Tester son programme aide à trouver les bogues.",
+      "Un bogue est un virus.",
+      "Un algorithme ne peut pas s’écrire en français."
+     ],
+     "a": 1,
+     "e": "Tester son programme aide à trouver les bogues."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "Une variable peut changer de valeur pendant le programme.",
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une condition est vraie ou fausse."
+     ],
+     "a": 1,
+     "e": "La phrase « Un algorithme ne peut pas s’écrire en français » est fausse. On peut l’écrire en langage naturel avant du programmer."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est juste ?",
+     "c": [
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Une variable garde toujours sa première valeur.",
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Une variable peut changer de valeur pendant le programme."
+     ],
+     "a": 3,
+     "e": "Une variable peut changer de valeur pendant le programme."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est vraie ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Un bogue est un virus.",
+      "Une condition est vraie ou fausse.",
+      "Un algorithme ne peut pas s’écrire en français."
+     ],
+     "a": 2,
+     "e": "Une condition est vraie ou fausse."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est fausse ?",
+     "c": [
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une condition est vraie ou fausse.",
+      "Un sous-programme peut être appelé plusieurs fois.",
+      "Une variable garde toujours sa première valeur."
+     ],
+     "a": 3,
+     "e": "La phrase « Une variable garde toujours sa première valeur » est fausse. On peut lui affecter une nouvelle valeur."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est vraie ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Un sous-programme peut être appelé plusieurs fois.",
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Un bogue est un virus."
+     ],
+     "a": 1,
+     "e": "Un sous-programme peut être appelé plusieurs fois."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est fausse ?",
+     "c": [
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une boucle évite d’écrire plusieurs fois les mêmes instructions.",
+      "Une condition est vraie ou fausse."
+     ],
+     "a": 0,
+     "e": "La phrase « Un algorithme ne peut pas s’écrire en français » est fausse. On peut l’écrire en langage naturel avant du programmer."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est juste ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un algorithme ne peut pas s’écrire en français.",
+      "Une boucle évite d’écrire plusieurs fois les mêmes instructions."
+     ],
+     "a": 3,
+     "e": "Une boucle évite d’écrire plusieurs fois les mêmes instructions."
+    },
+    {
+     "q": "Quelle affirmation sur les instructions est fausse ?",
+     "c": [
+      "Une variable garde toujours sa première valeur.",
+      "Une condition est vraie ou fausse.",
+      "Une boucle évite d’écrire plusieurs fois les mêmes instructions.",
+      "Un algorithme se termine après un nombre fini d’étapes."
+     ],
+     "a": 0,
+     "e": "La phrase « Une variable garde toujours sa première valeur » est fausse. On peut lui affecter une nouvelle valeur."
+    },
+    {
+     "q": "Quelle affirmation sur les algorithmes est fausse ?",
+     "c": [
+      "Un sous-programme peut être appelé plusieurs fois.",
+      "Une condition est vraie ou fausse.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une variable garde toujours sa première valeur."
+     ],
+     "a": 3,
+     "e": "La phrase « Une variable garde toujours sa première valeur » est fausse. On peut lui affecter une nouvelle valeur."
+    },
+    {
+     "q": "Quelle phrase sur les algorithmes est fausse ?",
+     "c": [
+      "Une boucle évite d’écrire plusieurs fois les mêmes instructions.",
+      "Un algorithme se termine après un nombre fini d’étapes.",
+      "Une variable garde toujours sa première valeur.",
+      "Une condition est vraie ou fausse."
+     ],
+     "a": 2,
+     "e": "La phrase « Une variable garde toujours sa première valeur » est fausse. On peut lui affecter une nouvelle valeur."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est juste ?",
+     "c": [
+      "Une condition est vraie ou fausse.",
+      "Un bogue est un virus.",
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Un algorithme ne peut pas s’écrire en français."
+     ],
+     "a": 0,
+     "e": "Une condition est vraie ou fausse."
+    },
+    {
+     "q": "Quelle phrase sur les instructions est juste ?",
+     "c": [
+      "Dans si … sinon, les deux branches s’exécutent.",
+      "Une variable garde toujours sa première valeur.",
+      "Un sous-programme peut être appelé plusieurs fois.",
+      "Un bogue est un virus."
+     ],
+     "a": 2,
+     "e": "Un sous-programme peut être appelé plusieurs fois."
+    }
+   ]
+  },
+  {
+   "title": "Exercices mélangés",
+   "items": [
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le sud",
+      "le nord",
+      "l’est"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 1 à droite et 0 à gauche ; il regarde vers l’est."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 5."
+    },
+    {
+     "q": "Algorithme pour <b>se connecter à l’ENT</b>. Quelle est la dernière étape ?",
+     "c": [
+      "saisir le mot de passe",
+      "ouvrir la page de connexion",
+      "cliquer sur Se connecter",
+      "saisir l’identifiant"
+     ],
+     "a": 2,
+     "e": "L’ordre est : ouvrir la page de connexion → saisir l’identifiant → saisir le mot de passe → cliquer sur Se connecter."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A D A G A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "8",
+      "6",
+      "5"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 6."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A G A D G</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le sud",
+      "l’ouest",
+      "l’est",
+      "le nord"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers l’ouest."
+    },
+    {
+     "q": "Algorithme pour <b>planter une graine</b>. Quelle est la dernière étape ?",
+     "c": [
+      "remplir le pot de terre",
+      "arroser",
+      "faire un trou",
+      "déposer la graine"
+     ],
+     "a": 1,
+     "e": "L’ordre est : remplir le pot de terre → faire un trou → déposer la graine → arroser."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "l’est",
+      "le sud",
+      "le nord"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 0 à droite et 0 à gauche ; il regarde vers l’ouest."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D G G A A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’est",
+      "le sud",
+      "le nord",
+      "l’ouest"
+     ],
+     "a": 2,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers le nord."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>D A A D D A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’est",
+      "le nord",
+      "le sud",
+      "l’ouest"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 3 à droite et 0 à gauche ; il regarde vers le nord."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A A G D</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Algorithme pour <b>se brosser les dents</b>. Quelle est la dernière étape ?",
+     "c": [
+      "ranger la brosse",
+      "rincer la bouche",
+      "mettre du dentifrice sur la brosse",
+      "brosser les dents"
+     ],
+     "a": 0,
+     "e": "L’ordre est : mettre du dentifrice sur la brosse → brosser les dents → rincer la bouche → ranger la brosse."
+    },
+    {
+     "q": "Algorithme pour <b>planter une graine</b>. Quelle est la troisième étape ?",
+     "c": [
+      "déposer la graine",
+      "remplir le pot de terre",
+      "faire un trou",
+      "arroser"
+     ],
+     "a": 0,
+     "e": "L’ordre est : remplir le pot de terre → faire un trou → déposer la graine → arroser."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G D D G G A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le sud",
+      "l’est",
+      "le nord",
+      "l’ouest"
+     ],
+     "a": 0,
+     "e": "On suit seulement les rotations : 2 à droite et 3 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Algorithme pour <b>enregistrer un fichier dans un nouveau dossier</b>. Quelle est la troisième étape ?",
+     "c": [
+      "ouvrir le dossier",
+      "nommer le dossier",
+      "créer le dossier",
+      "y enregistrer le fichier"
+     ],
+     "a": 0,
+     "e": "L’ordre est : créer le dossier → nommer le dossier → ouvrir le dossier → y enregistrer le fichier."
+    },
+    {
+     "q": "Un robot regarde vers <b>le sud</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>G A D A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’ouest",
+      "l’est",
+      "le sud"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 1 à droite et 1 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’est</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A A D D A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Seules les commandes A font avancer : il y en a 3."
+    },
+    {
+     "q": "Algorithme pour <b>traverser au passage piéton</b>. Quelle est la dernière étape ?",
+     "c": [
+      "regarder à gauche et à droite",
+      "s’arrêter au bord du trottoir",
+      "attendre le feu vert pour les piétons",
+      "traverser"
+     ],
+     "a": 3,
+     "e": "L’ordre est : s’arrêter au bord du trottoir → attendre le feu vert pour les piétons → regarder à gauche et à droite → traverser."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G D A A D A A</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "l’ouest",
+      "le nord",
+      "l’est",
+      "le sud"
+     ],
+     "a": 1,
+     "e": "On suit seulement les rotations : 2 à droite et 1 à gauche ; il regarde vers le nord."
+    },
+    {
+     "q": "Un robot regarde vers <b>l’ouest</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A G G A D</b>. Vers où regarde-t-il à la fin ?",
+     "c": [
+      "le nord",
+      "l’ouest",
+      "l’est",
+      "le sud"
+     ],
+     "a": 3,
+     "e": "On suit seulement les rotations : 1 à droite et 2 à gauche ; il regarde vers le sud."
+    },
+    {
+     "q": "Un robot regarde vers <b>le nord</b>. A = avancer d’une case, D = tourner d’un quart de tour à droite, G = tourner d’un quart de tour à gauche. Il exécute : <b>A D D A D A A</b>. Combien de cases parcourt-il ?",
+     "c": [
+      "7",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Seules les commandes A font avancer : il y en a 4."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-11-29",
+ "country": "be-fr",
+ "subject": "informatique",
+ "grade": "p6"
+}
