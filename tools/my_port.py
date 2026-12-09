@@ -56,7 +56,14 @@ CONF = {
                     skip=set()),
     "computer-science": dict(jobs=lambda g: [["sg_cs.py", g]], src=S[2:], name="Computer Science", sgsubj="computer-science",
                              gmap={"secondary-3": "form-4", "secondary-4": "form-5"}, skip={"secondary-3/ethics-law-and-society"}),
+    # KSSM Science Form 3 (no Singapore equivalent): matching UK KS3/KS4 science units
+    "science3": dict(jobs=lambda g: [[f] for f in F3], src=["uk"], name="Science", sgsubj="science", write="science",
+                     outglob="content/uk/science/*/*.json", gmap={"uk": "form-3"}, skip=set()),
 }
+F3 = ["gen_uk_science_y11_homeostasis_and_hormones.py", "gen_uk_science_y8_breathing_and_gas_exchange.py", "gen_uk_science_y10_organisation_and_enzymes.py",
+      "gen_uk_science_y9_reactivity_and_extraction.py", "gen_uk_science_y9_exothermic_and_endothermic_reactions.py", "gen_uk_science_y8_electricity.py",
+      "gen_uk_science_y8_magnetism_and_electromagnets.py", "gen_uk_science_y8_energy_and_power.py", "gen_uk_science_y10_atomic_structure_and_radioactivity.py",
+      "gen_uk_science_y9_gravity_and_space.py"]
 URL = "https://bpk.moe.gov.my/"
 URL_STPM = "https://www.mpm.edu.my/"
 
@@ -97,12 +104,13 @@ def outdir(subj, g):
 def gen_job(subj, g, job, k):
     od = outdir(subj, g)
     os.makedirs(od, exist_ok=True)
+    pat = os.path.join(SB, CONF[subj]["outglob"]) if CONF[subj].get("outglob") else os.path.join(od, "*.json")
     r = None
     for t in range(6):
-        before = {f: os.path.getmtime(f) for f in glob.glob(os.path.join(od, "*.json"))}
+        before = {f: os.path.getmtime(f) for f in glob.glob(pat)}
         r = subprocess.run(["python3", os.path.join(SB, "run_shift.py"), "my%d-%s" % (k + 10 * t, "-".join(job)), os.path.join(SB, "tools", job[0])] + job[1:],
                            cwd=os.path.join(SB, "tools"), capture_output=True, text=True, timeout=3000)
-        new = [f for f in glob.glob(os.path.join(od, "*.json")) if before.get(f) != os.path.getmtime(f)]
+        new = [f for f in glob.glob(pat) if before.get(f) != os.path.getmtime(f)]
         if r.returncode == 0 or len(new) > 1:
             for f in new:
                 slug = os.path.basename(f)[:-5]
@@ -207,17 +215,17 @@ def build_unit(subj, sg, slug):
     faq = [x for x in faq if not N.leak(x["q"] + " " + x["a"])]
     body, removed = N.clean_body(f(base["body_html"]))
     meta = gg(base["meta_desc"])
-    if N.leak(meta) or re.search(r"Singapore|MOE|PSLE", base["meta_desc"]):
+    if N.leak(meta) or re.search(r"Singapore|MOE|PSLE|Year \d|GCSE", base["meta_desc"]):
         meta = "Free %s %s worksheets on %s: %s. 100 practice questions with answers and a printable worksheet." % (
-            gn, sj if subj != "maths" else "maths", short[0].lower() + short[1:] if not short[:2].isupper() else short,
+            gn, sj if subj != "maths" else "maths", re.sub(r"\b([A-Z])([a-z]+)\b", lambda m: m.group(1).lower() + m.group(2), short) if not short[:2].isupper() else short,
             ", ".join(s_["title"][0].lower() + s_["title"][1:] for s_ in sets[:4]))
     title = N.fix_title(base["title"])
     title = re.sub(r"\b(Primary|Secondary) \d\b", gn, title)
     u = {
         "slug": slug, "title": title,
         "seo_title": "%s – %s %s Worksheets with Answers (Malaysia)" % (short, gn, sj),
-        "short_title": short, "domain": dom, "standard_code": code_of(subj, g, dom), "standard_url": URL_STPM if g == "form-6" else URL,
-        "standard_text": "%s (summary; %s)." % (std, curr_name(subj, g, dom)),
+        "short_title": short, "domain": dom, "standard_code": code_of(CONF[subj].get("write", subj), g, dom), "standard_url": URL_STPM if g == "form-6" else URL,
+        "standard_text": "%s (summary; %s)." % (std, curr_name(CONF[subj].get("write", subj), g, dom)),
         "meta_desc": meta, "key_big": gg(base["key_big"]), "key_sub": gg(base["key_sub"]),
         "body_html": body, "faq": faq,
         "sets": sets, "pdf_url": "", "sort": 0, "updated": N.UPDATED,
@@ -237,6 +245,18 @@ def build_unit(subj, sg, slug):
     return u, base.get("sort", 0)
 
 
+def pence(x):
+    """UK money -> ringgit and sen (science3: electricity costs; UK tariffs of 24p–30p per kWh are close to Malaysian ones in sen)"""
+    if isinstance(x, str):
+        x = re.sub(r"£(\d+(?:\.\d\d)?)", r"RM\1", x)
+        return re.sub(r"(\d+(?:\.\d+)?)p\b", r"\1 sen", x)
+    if isinstance(x, list):
+        return [pence(v) for v in x]
+    if isinstance(x, dict):
+        return {k: pence(v) for k, v in x.items()}
+    return x
+
+
 def build(subj, gs, check=False):
     N.GMAP.clear()
     N.GMAP.update(CONF[subj]["gmap"])
@@ -254,8 +274,10 @@ def build(subj, gs, check=False):
         for g, rs in out.items():
             rs.sort(key=lambda x: (gs.index(x[0]), x[1][1]))
             for i, (_sg, (u, _s)) in enumerate(rs, 1):
+                if subj == "science3":
+                    u = pence(u)
                 u["sort"] = i
-                write_unit("my", subj, g, u)
+                write_unit("my", CONF[subj].get("write", subj), g, u)
     for s in ISSUES:
         print("ISSUE", s)
 
