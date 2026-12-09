@@ -1,0 +1,1157 @@
+{
+ "slug": "arama-ve-siralama-algoritmalari",
+ "title": "Arama ve sıralama algoritmaları",
+ "seo_title": "Arama ve sıralama 8. Sınıf Bilişim Teknolojileri ve Yazılım: Çalışma Kâğıdı ve Cevaplı Test",
+ "short_title": "Arama ve sıralama",
+ "domain": "Yazılım Tasarımı ve Programlama",
+ "standard_code": "Seçmeli Bilişim Teknolojileri ve Yazılım (7 ve 8. sınıf) · Yazılım Tasarımı ve Programlama",
+ "standard_url": "https://mufredat.meb.gov.tr/Dosyalar/202591115327350-bili%C5%9Fim%20d%C3%B6p.pdf",
+ "standard_text": "Doğrusal ve ikili aramayı, kabarcık ve seçmeli sıralamayı adım adım uygular ve algoritmaların hızını karşılaştırır. (Bilişim Teknolojileri ve Yazılım seçmeli dersi, 8. sınıf; 5 ve 6. sınıf öğretim programının 6. teması üzerine kurulur: Yazılım Tasarımı ve Programlama; özet)",
+ "meta_desc": "8. Sınıf Bilişim Teknolojileri ve Yazılım çalışma kâğıdı: Arama ve sıralama – doğrusal arama, ikili arama, kabarcık sıralaması, seçmeli sıralama, adım sayısı ve verimlilik. Cevaplı 100 çevrim içi soru ve A4 yazdırılabilir çalışma kâğıdı.",
+ "key_big": "İkili arama her adımda yarıya indirir",
+ "key_sub": "İkili arama yalnızca sıralı listede çalışır ama çok hızlıdır; doğrusal arama her listede çalışır.",
+ "body_html": "<h2>Nasıl düşünürüz?</h2><p><b>Doğrusal arama</b> elemanları baştan sona tek tek denetler.</p><p><b>İkili arama</b> sıralı listenin ortasına bakar ve aramayı her adımda yarıya indirir.</p><p><b>Kabarcık sıralaması</b> yan yana elemanları karşılaştırır; <b>seçmeli sıralama</b> en küçüğü bulup başa koyar.</p><div class='sn-ex'><span class='sn-ex-t'>Örnek</span><p class='sn-ex-q'>1.000 elemanlı sıralı listede ikili arama en fazla kaç adım?</p><p class='sn-ex-s'>2 üzeri 10 = 1.024.</p><p class='sn-ex-a'>Cevap: yaklaşık 10</p></div><h2>Sık yapılan hatalar</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Hata</th><th>Doğrusu</th></tr></thead><tbody><tr><td>Sırasız listede ikili arama yapmak.</td><td>Liste önce sıralanmalıdır.</td></tr><tr><td>Kabarcık sıralamasının tek turda bittiğini sanmak.</td><td>Liste sıralanana kadar turlar tekrar eder.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hangi sıralama daha hızlı?",
+   "a": "Büyük listelerde birleştirme ve hızlı sıralama gibi algoritmalar kabarcık sıralamasından çok daha hızlıdır."
+  },
+  {
+   "q": "Arama motorları nasıl hızlı bulur?",
+   "a": "Verileri önceden düzenleyip dizinler."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Arama",
+   "items": [
+    {
+     "q": "Sıralı bir listede 16 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "8",
+      "10",
+      "16",
+      "5"
+     ],
+     "a": 3,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 5 adım."
+    },
+    {
+     "q": "[1, 18, 20, 21, 22, 26, 37] listesinde ikili arama ile 26 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 21, 26."
+    },
+    {
+     "q": "Sıralı bir listede 64 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "7",
+      "14",
+      "32",
+      "64"
+     ],
+     "a": 0,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 7 adım."
+    },
+    {
+     "q": "Sırasız bir listede 1.000 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "1.000",
+      "500",
+      "1.001",
+      "999"
+     ],
+     "a": 0,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    },
+    {
+     "q": "Sıralı bir listede 128 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "64",
+      "8",
+      "128",
+      "16"
+     ],
+     "a": 1,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 8 adım."
+    },
+    {
+     "q": "[4, 11, 26, 46, 51, 53, 54] listesinde ikili arama ile 46 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "7",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 46."
+    },
+    {
+     "q": "Sırasız bir listede 128 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "64",
+      "127",
+      "129",
+      "128"
+     ],
+     "a": 3,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    },
+    {
+     "q": "[2, 9, 13, 15, 18, 37, 47] listesinde ikili arama ile 18 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 15, 37, 18."
+    },
+    {
+     "q": "[5, 12, 19, 25, 31, 37, 52] listesinde ikili arama ile 25 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "2",
+      "1",
+      "7",
+      "4"
+     ],
+     "a": 1,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 25."
+    },
+    {
+     "q": "[11, 12, 15, 16, 24, 32, 49] listesinde ikili arama ile 11 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "7"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 16, 12, 11."
+    },
+    {
+     "q": "Sırasız bir listede 16 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "17",
+      "8",
+      "16",
+      "15"
+     ],
+     "a": 2,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    },
+    {
+     "q": "[10, 12, 14, 16, 46, 54, 59] listesinde ikili arama ile 59 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "4",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 16, 54, 59."
+    },
+    {
+     "q": "[2, 10, 12, 13, 18, 24, 56] listesinde ikili arama ile 13 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "2",
+      "4",
+      "1",
+      "7"
+     ],
+     "a": 2,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 13."
+    },
+    {
+     "q": "Sırasız bir listede 64 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "65",
+      "32",
+      "64",
+      "63"
+     ],
+     "a": 2,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    },
+    {
+     "q": "[15, 24, 25, 29, 33, 40, 43] listesinde ikili arama ile 33 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "5",
+      "7",
+      "4"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 29, 40, 33."
+    },
+    {
+     "q": "[2, 9, 10, 19, 23, 58, 59] listesinde ikili arama ile 58 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "6",
+      "3",
+      "7",
+      "2"
+     ],
+     "a": 3,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 19, 58."
+    },
+    {
+     "q": "Sırasız bir listede 32 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "33",
+      "16",
+      "32",
+      "31"
+     ],
+     "a": 2,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    },
+    {
+     "q": "[7, 12, 21, 24, 40, 52, 59] listesinde ikili arama ile 52 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 1,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 24, 52."
+    },
+    {
+     "q": "Sıralı bir listede 32 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "12",
+      "6",
+      "16",
+      "32"
+     ],
+     "a": 1,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 6 adım."
+    },
+    {
+     "q": "Sırasız bir listede 256 eleman var. Doğrusal aramada aranan eleman listede yoksa kaç karşılaştırma yapılır?",
+     "c": [
+      "257",
+      "255",
+      "256",
+      "128"
+     ],
+     "a": 2,
+     "e": "Eleman yoksa listenin tamamı tek tek denetlenir."
+    }
+   ]
+  },
+  {
+   "title": "Sıralama",
+   "items": [
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [46, 22, 28, 3, 39] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[22, 28, 3, 39, 46]",
+      "[46, 22, 28, 3, 39]",
+      "[3, 22, 28, 39, 46]",
+      "[39, 3, 28, 22, 46]"
+     ],
+     "a": 0,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [39, 28, 48, 11, 35] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[39, 28, 48, 11, 35]",
+      "[11, 28, 35, 39, 48]",
+      "[11, 28, 48, 39, 35]",
+      "[11, 39, 28, 48, 35]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [3, 36, 16, 1, 35] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[1, 3, 16, 35, 36]",
+      "[35, 1, 16, 36, 3]",
+      "[3, 16, 1, 35, 36]",
+      "[3, 36, 16, 1, 35]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [47, 36, 44, 6, 11] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[6, 36, 44, 47, 11]",
+      "[47, 36, 44, 6, 11]",
+      "[6, 47, 36, 44, 11]",
+      "[6, 11, 36, 44, 47]"
+     ],
+     "a": 0,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [45, 8, 25, 35, 16] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[16, 35, 25, 8, 45]",
+      "[45, 8, 25, 35, 16]",
+      "[8, 16, 25, 35, 45]",
+      "[8, 25, 35, 16, 45]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [21, 6, 48, 45, 39] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[21, 6, 48, 45, 39]",
+      "[6, 21, 48, 45, 39]",
+      "[39, 45, 48, 6, 21]",
+      "[6, 21, 39, 45, 48]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [29, 22, 18, 12, 40] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[40, 12, 18, 22, 29]",
+      "[12, 18, 22, 29, 40]",
+      "[22, 18, 12, 29, 40]",
+      "[29, 22, 18, 12, 40]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [28, 43, 24, 1, 27] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[28, 43, 24, 1, 27]",
+      "[1, 43, 24, 28, 27]",
+      "[1, 24, 27, 28, 43]",
+      "[1, 28, 43, 24, 27]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [27, 31, 41, 11, 9] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[9, 11, 27, 31, 41]",
+      "[9, 31, 41, 11, 27]",
+      "[27, 31, 41, 11, 9]",
+      "[9, 27, 31, 41, 11]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [23, 3, 46, 14, 1] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[3, 23, 14, 1, 46]",
+      "[23, 3, 46, 14, 1]",
+      "[1, 3, 14, 23, 46]",
+      "[1, 14, 46, 3, 23]"
+     ],
+     "a": 0,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [44, 18, 46, 34, 35] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[18, 44, 46, 34, 35]",
+      "[18, 34, 35, 44, 46]",
+      "[44, 18, 46, 34, 35]",
+      "[35, 34, 46, 18, 44]"
+     ],
+     "a": 0,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [25, 6, 48, 9, 36] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[6, 25, 48, 9, 36]",
+      "[25, 6, 48, 9, 36]",
+      "[6, 9, 25, 36, 48]",
+      "[36, 9, 48, 6, 25]"
+     ],
+     "a": 0,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [35, 33, 22, 7, 15] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[35, 33, 22, 7, 15]",
+      "[7, 35, 33, 22, 15]",
+      "[7, 15, 22, 33, 35]",
+      "[7, 33, 22, 35, 15]"
+     ],
+     "a": 3,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [24, 36, 32, 2, 35] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[35, 2, 32, 36, 24]",
+      "[2, 24, 32, 35, 36]",
+      "[24, 36, 32, 2, 35]",
+      "[24, 32, 2, 35, 36]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [38, 39, 29, 42, 36] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[38, 39, 29, 42, 36]",
+      "[29, 36, 38, 39, 42]",
+      "[29, 39, 38, 42, 36]",
+      "[29, 38, 39, 42, 36]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [30, 3, 25, 14, 4] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[3, 4, 14, 25, 30]",
+      "[4, 14, 25, 3, 30]",
+      "[30, 3, 25, 14, 4]",
+      "[3, 25, 14, 4, 30]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [34, 7, 24, 27, 10] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[7, 10, 24, 27, 34]",
+      "[7, 24, 27, 10, 34]",
+      "[34, 7, 24, 27, 10]",
+      "[10, 27, 24, 7, 34]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [16, 28, 13, 12, 24] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[24, 12, 13, 28, 16]",
+      "[16, 28, 13, 12, 24]",
+      "[16, 13, 12, 24, 28]",
+      "[12, 13, 16, 24, 28]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [7, 49, 4, 40, 10] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[7, 49, 4, 40, 10]",
+      "[7, 4, 40, 10, 49]",
+      "[10, 40, 4, 49, 7]",
+      "[4, 7, 10, 40, 49]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [24, 5, 38, 41, 4] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[24, 5, 38, 41, 4]",
+      "[4, 5, 24, 38, 41]",
+      "[4, 41, 38, 5, 24]",
+      "[5, 24, 38, 4, 41]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    }
+   ]
+  },
+  {
+   "title": "Liste ile arama",
+   "items": [
+    {
+     "q": "<span class='code'>notlar = [22, 18, 36, 6]<br>print(notlar[1])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "18",
+      "36",
+      "1",
+      "22"
+     ],
+     "a": 0,
+     "e": "Liste indeksleri 0’dan başlar."
+    },
+    {
+     "q": "<span class='code'>notlar = [10, 25, 4, 20, 26, 30]<br>notlar.sort()<br>print(notlar[0], notlar[-1])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "30 4",
+      "10 26",
+      "4 30",
+      "10 30"
+     ],
+     "a": 2,
+     "e": "sort küçükten büyüğe sıralar; [0] en küçük, [-1] en büyük elemandır."
+    },
+    {
+     "q": "Sıralı aramada <b>16</b> sayısı [33, 12, 54, 28, 39, 5, 16, 55] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "2"
+     ],
+     "a": 1,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin yedinci sırasındadır."
+    },
+    {
+     "q": "<span class='code'>notlar = [23, 31, 22, 9]<br>notlar.sort()<br>print(notlar[0], notlar[-1])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "23 9",
+      "22 23",
+      "31 9",
+      "9 31"
+     ],
+     "a": 3,
+     "e": "sort küçükten büyüğe sıralar; [0] en küçük, [-1] en büyük elemandır."
+    },
+    {
+     "q": "<span class='code'>notlar = [33, 37, 36, 31, 16]<br>notlar.append(42)<br>print(len(notlar))</span>Bu program ekrana ne yazar?",
+     "c": [
+      "42",
+      "5",
+      "7",
+      "6"
+     ],
+     "a": 3,
+     "e": "append bir eleman ekler; liste uzunluğu bir artar."
+    },
+    {
+     "q": "Sıralı aramada <b>37</b> sayısı [9, 25, 10, 7, 46, 47, 21, 37] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "8",
+      "7",
+      "9",
+      "1"
+     ],
+     "a": 0,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin sekizinci sırasındadır."
+    },
+    {
+     "q": "<span class='code'>notlar = [3, 26, 34, 2, 21, 20]<br>notlar.append(60)<br>print(len(notlar))</span>Bu program ekrana ne yazar?",
+     "c": [
+      "6",
+      "7",
+      "60",
+      "8"
+     ],
+     "a": 1,
+     "e": "append bir eleman ekler; liste uzunluğu bir artar."
+    },
+    {
+     "q": "Sıralı aramada <b>46</b> sayısı [3, 37, 59, 40, 30, 39, 46, 15] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "8",
+      "2",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin yedinci sırasındadır."
+    },
+    {
+     "q": "<span class='code'>notlar = [30, 31, 34, 20, 26, 6]<br>print(notlar[3])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "34",
+      "3",
+      "20",
+      "26"
+     ],
+     "a": 2,
+     "e": "Liste indeksleri 0’dan başlar."
+    },
+    {
+     "q": "<span class='code'>notlar = [30, 8, 15, 26, 38, 17]<br>print(notlar[2])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "15",
+      "8",
+      "26",
+      "2"
+     ],
+     "a": 0,
+     "e": "Liste indeksleri 0’dan başlar."
+    },
+    {
+     "q": "Sıralı aramada <b>38</b> sayısı [7, 26, 53, 18, 22, 39, 38, 5] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "8",
+      "7",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin yedinci sırasındadır."
+    },
+    {
+     "q": "<span class='code'>notlar = [27, 5, 23, 3, 7]<br>print(notlar[1])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "5",
+      "23",
+      "1",
+      "27"
+     ],
+     "a": 0,
+     "e": "Liste indeksleri 0’dan başlar."
+    },
+    {
+     "q": "<span class='code'>notlar = [25, 31, 16, 32, 38, 3]<br>print(notlar[2])</span>Bu program ekrana ne yazar?",
+     "c": [
+      "32",
+      "31",
+      "2",
+      "16"
+     ],
+     "a": 3,
+     "e": "Liste indeksleri 0’dan başlar."
+    },
+    {
+     "q": "Sıralı aramada <b>38</b> sayısı [20, 31, 41, 49, 3, 38, 46, 14] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "5"
+     ],
+     "a": 1,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin altıncı sırasındadır."
+    },
+    {
+     "q": "<span class='code'>notlar = [37, 31, 4, 10]<br>say = 0<br>for n in notlar:<br>  if n &gt; 22:<br>    say = say + 1<br>print(say)</span>Bu program ekrana ne yazar?",
+     "c": [
+      "3",
+      "22",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Döngü her elemanı denetler; 22 sayısından büyük olanlar sayılır."
+    },
+    {
+     "q": "<span class='code'>notlar = [19, 14, 16, 18, 30]<br>notlar.append(50)<br>print(len(notlar))</span>Bu program ekrana ne yazar?",
+     "c": [
+      "7",
+      "5",
+      "6",
+      "50"
+     ],
+     "a": 2,
+     "e": "append bir eleman ekler; liste uzunluğu bir artar."
+    },
+    {
+     "q": "Sıralı aramada <b>14</b> sayısı [43, 52, 50, 45, 8, 11, 14, 47] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "6",
+      "8",
+      "2",
+      "7"
+     ],
+     "a": 3,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin yedinci sırasındadır."
+    },
+    {
+     "q": "Sıralı aramada <b>42</b> sayısı [26, 45, 36, 1, 42, 24, 33, 38] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 2,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin beşinci sırasındadır."
+    },
+    {
+     "q": "Sıralı aramada <b>2</b> sayısı [29, 25, 47, 2, 6, 13, 30, 44] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "8",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin dördüncü sırasındadır."
+    },
+    {
+     "q": "Sıralı aramada <b>45</b> sayısı [5, 15, 45, 32, 13, 41, 23, 52] listesinde baştan sona doğru aranıyor. Sayı bulunana kadar kaç karşılaştırma yapılır?",
+     "c": [
+      "3",
+      "4",
+      "8",
+      "2"
+     ],
+     "a": 0,
+     "e": "Her adımda bir eleman karşılaştırılır; aranan sayı listenin üçüncü sırasındadır."
+    }
+   ]
+  },
+  {
+   "title": "Karışık sorular",
+   "items": [
+    {
+     "q": "Seçmeli sıralama (selection sort) [26, 46, 21, 12, 32] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[12, 26, 46, 21, 32]",
+      "[26, 46, 21, 12, 32]",
+      "[12, 46, 21, 26, 32]",
+      "[12, 21, 26, 32, 46]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [34, 3, 24, 16, 5] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[5, 16, 24, 3, 34]",
+      "[3, 34, 24, 16, 5]",
+      "[34, 3, 24, 16, 5]",
+      "[3, 5, 16, 24, 34]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [38, 22, 5, 26, 28] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[28, 26, 5, 22, 38]",
+      "[38, 22, 5, 26, 28]",
+      "[5, 22, 26, 28, 38]",
+      "[22, 5, 26, 28, 38]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [46, 15, 6, 43, 2] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[15, 6, 43, 2, 46]",
+      "[2, 43, 6, 15, 46]",
+      "[2, 6, 15, 43, 46]",
+      "[46, 15, 6, 43, 2]"
+     ],
+     "a": 0,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [34, 31, 30, 46, 45] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[45, 46, 30, 31, 34]",
+      "[30, 31, 34, 45, 46]",
+      "[31, 30, 34, 45, 46]",
+      "[34, 31, 30, 46, 45]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Sıralı bir listede 256 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "9",
+      "18",
+      "256",
+      "128"
+     ],
+     "a": 0,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 9 adım."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [48, 13, 8, 32, 29] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[8, 13, 29, 32, 48]",
+      "[8, 48, 13, 32, 29]",
+      "[48, 13, 8, 32, 29]",
+      "[8, 13, 48, 32, 29]"
+     ],
+     "a": 3,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [41, 7, 20, 33, 32] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[7, 20, 33, 32, 41]",
+      "[7, 20, 32, 33, 41]",
+      "[32, 33, 20, 7, 41]",
+      "[41, 7, 20, 33, 32]"
+     ],
+     "a": 0,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "[6, 9, 18, 19, 28, 41, 51] listesinde ikili arama ile 6 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "7",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 19, 9, 6."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [15, 29, 21, 13, 42] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[13, 15, 21, 29, 42]",
+      "[15, 21, 13, 29, 42]",
+      "[15, 29, 21, 13, 42]",
+      "[42, 13, 21, 29, 15]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "[21, 27, 31, 46, 47, 53, 55] listesinde ikili arama ile 53 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "6",
+      "7",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 46, 53."
+    },
+    {
+     "q": "[1, 7, 14, 21, 37, 44, 52] listesinde ikili arama ile 44 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "7",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 2,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 21, 44."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [28, 8, 35, 16, 23] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[23, 16, 35, 8, 28]",
+      "[8, 28, 16, 23, 35]",
+      "[28, 8, 35, 16, 23]",
+      "[8, 16, 23, 28, 35]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "[3, 10, 30, 31, 37, 38, 41] listesinde ikili arama ile 38 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 31, 38."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [8, 3, 43, 46, 24] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[3, 8, 43, 24, 46]",
+      "[3, 8, 24, 43, 46]",
+      "[24, 46, 43, 3, 8]",
+      "[8, 3, 43, 46, 24]"
+     ],
+     "a": 0,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [22, 18, 48, 40, 14] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[14, 40, 48, 18, 22]",
+      "[22, 18, 48, 40, 14]",
+      "[14, 18, 22, 40, 48]",
+      "[18, 22, 40, 14, 48]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Sıralı bir listede 1.000 eleman var. İkili arama (binary search) en fazla kaç karşılaştırma yapar?",
+     "c": [
+      "1.000",
+      "500",
+      "10",
+      "20"
+     ],
+     "a": 2,
+     "e": "Her adımda arama alanı yarıya iner: yaklaşık 10 adım."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [49, 16, 1, 25, 32] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[1, 49, 16, 25, 32]",
+      "[49, 16, 1, 25, 32]",
+      "[1, 16, 49, 25, 32]",
+      "[1, 16, 25, 32, 49]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [19, 21, 47, 12, 28] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[19, 21, 47, 12, 28]",
+      "[12, 19, 21, 47, 28]",
+      "[12, 19, 21, 28, 47]",
+      "[12, 21, 47, 19, 28]"
+     ],
+     "a": 3,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [45, 18, 31, 29, 13] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[13, 29, 31, 18, 45]",
+      "[18, 31, 29, 13, 45]",
+      "[45, 18, 31, 29, 13]",
+      "[13, 18, 29, 31, 45]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    }
+   ]
+  },
+  {
+   "title": "Algoritmalar",
+   "items": [
+    {
+     "q": "Seçmeli sıralama (selection sort) [36, 32, 41, 44, 5] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[5, 32, 41, 44, 36]",
+      "[5, 32, 36, 41, 44]",
+      "[36, 32, 41, 44, 5]",
+      "[5, 36, 32, 41, 44]"
+     ],
+     "a": 0,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [44, 41, 46, 19, 18] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[44, 41, 46, 19, 18]",
+      "[18, 19, 46, 41, 44]",
+      "[18, 19, 41, 44, 46]",
+      "[41, 44, 19, 18, 46]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [28, 1, 11, 48, 2] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[1, 2, 11, 28, 48]",
+      "[28, 1, 11, 48, 2]",
+      "[1, 11, 28, 2, 48]",
+      "[2, 48, 11, 1, 28]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [2, 12, 16, 1, 6] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[6, 1, 16, 12, 2]",
+      "[2, 12, 16, 1, 6]",
+      "[1, 2, 6, 12, 16]",
+      "[2, 12, 1, 6, 16]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [43, 2, 48, 49, 47] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[47, 49, 48, 2, 43]",
+      "[43, 2, 48, 49, 47]",
+      "[2, 43, 48, 49, 47]",
+      "[2, 43, 47, 48, 49]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [46, 9, 23, 21, 41] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[9, 21, 23, 41, 46]",
+      "[46, 9, 23, 21, 41]",
+      "[41, 21, 23, 9, 46]",
+      "[9, 46, 23, 21, 41]"
+     ],
+     "a": 3,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "[4, 15, 31, 32, 41, 52, 56] listesinde ikili arama ile 32 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "1",
+      "7",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 32."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [20, 2, 12, 19, 17] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[17, 19, 12, 2, 20]",
+      "[2, 12, 17, 19, 20]",
+      "[20, 2, 12, 19, 17]",
+      "[2, 12, 19, 17, 20]"
+     ],
+     "a": 3,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "[8, 25, 30, 39, 44, 58, 59] listesinde ikili arama ile 58 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "2",
+      "6",
+      "7",
+      "3"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 39, 58."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [30, 47, 23, 39, 26] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[30, 47, 23, 39, 26]",
+      "[30, 23, 39, 26, 47]",
+      "[26, 39, 23, 47, 30]",
+      "[23, 26, 30, 39, 47]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [30, 31, 13, 23, 27] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[13, 23, 27, 30, 31]",
+      "[13, 31, 30, 23, 27]",
+      "[13, 30, 31, 23, 27]",
+      "[30, 31, 13, 23, 27]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [19, 7, 21, 24, 6] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[19, 7, 21, 24, 6]",
+      "[6, 19, 7, 21, 24]",
+      "[6, 7, 21, 24, 19]",
+      "[6, 7, 19, 21, 24]"
+     ],
+     "a": 2,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [18, 33, 35, 26, 17] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[17, 33, 35, 26, 18]",
+      "[18, 33, 35, 26, 17]",
+      "[17, 18, 26, 33, 35]",
+      "[17, 18, 33, 35, 26]"
+     ],
+     "a": 0,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "Seçmeli sıralama (selection sort) [37, 5, 40, 26, 36] listesine uygulanıyor. İlk adımdan sonra liste nasıl olur?",
+     "c": [
+      "[5, 26, 36, 37, 40]",
+      "[5, 37, 40, 26, 36]",
+      "[37, 5, 40, 26, 36]",
+      "[36, 26, 40, 5, 37]"
+     ],
+     "a": 1,
+     "e": "En küçük eleman bulunur ve ilk elemanla yer değiştirir."
+    },
+    {
+     "q": "[4, 9, 29, 30, 39, 50, 54] listesinde ikili arama ile 4 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "7"
+     ],
+     "a": 0,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 30, 9, 4."
+    },
+    {
+     "q": "[13, 20, 22, 27, 37, 47, 59] listesinde ikili arama ile 37 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "4",
+      "5",
+      "7",
+      "3"
+     ],
+     "a": 3,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 27, 47, 37."
+    },
+    {
+     "q": "[4, 14, 15, 19, 27, 35, 51] listesinde ikili arama ile 19 aranıyor. Kaçıncı karşılaştırmada bulunur?",
+     "c": [
+      "2",
+      "7",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Karşılaştırılan elemanlar sırasıyla: 19."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [21, 30, 39, 46, 25] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[25, 46, 39, 30, 21]",
+      "[21, 25, 30, 39, 46]",
+      "[21, 30, 39, 25, 46]",
+      "[21, 30, 39, 46, 25]"
+     ],
+     "a": 2,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [32, 8, 43, 10, 17] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[32, 8, 43, 10, 17]",
+      "[8, 32, 10, 17, 43]",
+      "[17, 10, 43, 8, 32]",
+      "[8, 10, 17, 32, 43]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    },
+    {
+     "q": "Kabarcık sıralaması (bubble sort) [31, 6, 48, 29, 45] listesine uygulanıyor. İlk turdan sonra liste nasıl olur?",
+     "c": [
+      "[6, 29, 31, 45, 48]",
+      "[6, 31, 29, 45, 48]",
+      "[31, 6, 48, 29, 45]",
+      "[45, 29, 48, 6, 31]"
+     ],
+     "a": 1,
+     "e": "Yan yana iki eleman karşılaştırılır, büyük olan sağa geçer; ilk turun sonunda en büyük eleman en sağdadır."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "tr",
+ "subject": "bilisim",
+ "grade": "8-sinif"
+}

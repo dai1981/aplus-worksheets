@@ -2070,15 +2070,15 @@ function topic_defs_informatika_id() {
 
 function topic_defs_bilisim_tr() {
     return array(
-        'algoritma-ve-programlama' => array('name' => 'Algoritma ve programlama', 'in' => '/^(algoritma-ve-hata-ayiklama|blok-tabanli-programlama|blok-tabanli-yazilim-gelistirme)$/', 'out' => '/^$/',
+        'algoritma-ve-programlama' => array('name' => 'Algoritma ve programlama', 'in' => '/^(algoritma-ve-hata-ayiklama|blok-tabanli-programlama|blok-tabanli-yazilim-gelistirme|python-ile-programlamaya-giris|kosul-ve-dongu-yapilari|listeler-ve-fonksiyonlar|arama-ve-siralama-algoritmalari|robotik-kodlama)$/', 'out' => '/^$/',
             'blurb' => 'Algoritmalar ve akış şemaları, adımların sırası, robot yönergeleri, blok tabanlı programlamada döngüler, eğer blokları ve değişkenler, yazılım geliştirme süreci ve hata ayıklama.'),
-        'bilgisayar-sistemleri-ve-dijital-urunler' => array('name' => 'Bilgisayar sistemleri ve dijital ürünler', 'in' => '/^(bilisim-teknolojileri-ve-gunluk-yasam|bilgisayar-sistemlerinin-bilesenleri|dosya-ve-klasor-yonetimi|gorsel-tasarim-ve-resim-dosyalari|kelime-islemci-ve-sunum-programlari|yenilikci-bilisim-teknolojileri|ses-ve-video-dosyalari)$/', 'out' => '/^$/',
+        'bilgisayar-sistemleri-ve-dijital-urunler' => array('name' => 'Bilgisayar sistemleri ve dijital ürünler', 'in' => '/^(bilisim-teknolojileri-ve-gunluk-yasam|bilgisayar-sistemlerinin-bilesenleri|dosya-ve-klasor-yonetimi|gorsel-tasarim-ve-resim-dosyalari|kelime-islemci-ve-sunum-programlari|yenilikci-bilisim-teknolojileri|ses-ve-video-dosyalari|nesnelerin-interneti-ve-akilli-sistemler|bilisim-meslekleri-ve-proje-gelistirme)$/', 'out' => '/^$/',
             'blurb' => 'Bilişim teknolojileri ve günlük yaşam, donanım ve yazılım, bit ve bayt, dosya ve klasörler, piksel ve çözünürlük, kelime işlemci ve sunum, ses ve video dosyaları ve yenilikçi teknolojiler.'),
-        'veri-ve-yapay-zeka' => array('name' => 'Veri, elektronik tablolar ve yapay zekâ', 'in' => '/^(elektronik-tablolar|yapay-zeka-uygulamalari|yapay-zeka-araclari-ve-modeller|yapay-zeka-destekli-urun-gelistirme)$/', 'out' => '/^$/',
+        'veri-ve-yapay-zeka' => array('name' => 'Veri, elektronik tablolar ve yapay zekâ', 'in' => '/^(elektronik-tablolar|yapay-zeka-uygulamalari|yapay-zeka-araclari-ve-modeller|yapay-zeka-destekli-urun-gelistirme|elektronik-tablolarla-veri-analizi|yapay-zeka-ve-makine-ogrenmesi)$/', 'out' => '/^$/',
             'blurb' => 'Elektronik tablolarda formüller, işlevler ve grafikler, yapay zekâ uygulamaları, eğitim verisi ve etiketler, doğruluk, en yakın komşu, öğrenme türleri ve yapay zekâ destekli ürünler.'),
-        'aglar-ve-iletisim' => array('name' => 'Bilgisayar ağları ve iletişim', 'in' => '/^(bilgisayar-aglari-ve-internet|internette-arama-ve-iletisim)$/', 'out' => '/^$/',
+        'aglar-ve-iletisim' => array('name' => 'Bilgisayar ağları ve iletişim', 'in' => '/^(bilgisayar-aglari-ve-internet|internette-arama-ve-iletisim|internet-ve-aglarin-calismasi)$/', 'out' => '/^$/',
             'blurb' => 'Ağ bileşenleri, kablolu ve kablosuz bağlantılar, paketler ve bağlantı hızı, gelişmiş arama, e-posta ve iletişim araçları.'),
-        'bilisim-etigi-ve-guvenlik' => array('name' => 'Bilişim etiği ve siber güvenlik', 'in' => '/^(dijital-vatandaslik|bilisim-etigi-ve-gizlilik|siber-guvenlik-ve-siber-suclar|telif-hakki-ve-lisanslar)$/', 'out' => '/^$/',
+        'bilisim-etigi-ve-guvenlik' => array('name' => 'Bilişim etiği ve siber güvenlik', 'in' => '/^(dijital-vatandaslik|bilisim-etigi-ve-gizlilik|siber-guvenlik-ve-siber-suclar|telif-hakki-ve-lisanslar|siber-guvenlik-ve-dijital-ayak-izi)$/', 'out' => '/^$/',
             'blurb' => 'Dijital vatandaşlık ve netiket, dijital ayak izi, güçlü parola ve KVKK, oltalama ve zararlı yazılımlar, siber suçlar, telif hakkı ve lisans türleri.'),
     );
 }

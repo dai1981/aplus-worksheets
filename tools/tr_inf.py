@@ -23,7 +23,7 @@ class K(_K):
 
 
 UPDATED = "2026-12-07"
-GR = {"5-sinif": (5, "tr_i5"), "6-sinif": (6, "tr_i5")}
+GR = {"5-sinif": (5, "tr_i5"), "6-sinif": (6, "tr_i5"), "7-sinif": (7, "tr_i7"), "8-sinif": (8, "tr_i7")}
 TEMA = {1: "Bilişim Teknolojilerinin Hayatımızdaki Yeri", 2: "Dijital Ürün Tasarımı ve Geliştirme", 3: "Bilgisayar Ağları ve İletişim",
         4: "Bilişim Etiği ve Siber Güvenlik", 5: "Yapay Zekâ", 6: "Yazılım Tasarımı ve Programlama"}
 SUBJ = "Bilişim Teknolojileri ve Yazılım"
@@ -75,10 +75,16 @@ def build(grade, u, sort):
     tema = TEMA[u["tema"]]
     codes = ", ".join("BTY.%d.%s" % (n, c) for c in u["codes"])
     gname = "%d. Sınıf" % n
+    if n >= 7:
+        scode = "Seçmeli %s (7 ve 8. sınıf) · %s" % (SUBJ, tema)
+        stext = std + " (%s seçmeli dersi, %d. sınıf; 5 ve 6. sınıf öğretim programının %d. teması üzerine kurulur: %s; özet)" % (SUBJ, n, u["tema"], tema)
+    else:
+        scode = "%s · %s" % (codes, tema)
+        stext = std + " (Türkiye Yüzyılı Maarif Modeli %s Dersi Öğretim Programı, %d. sınıf, %d. tema: %s; özet)" % (SUBJ, n, u["tema"], tema)
     write_unit("tr", "bilisim", grade, {
         "slug": u["slug"], "title": title, "seo_title": "%s %s %s: Çalışma Kâğıdı ve Cevaplı Test" % (short, gname, SUBJ),
-        "short_title": short, "domain": tema, "standard_code": "%s · %s" % (codes, tema), "standard_url": STD_URL,
-        "standard_text": std + " (Türkiye Yüzyılı Maarif Modeli %s Dersi Öğretim Programı, %d. sınıf, %d. tema: %s; özet)" % (SUBJ, n, u["tema"], tema),
+        "short_title": short, "domain": tema, "standard_code": scode, "standard_url": STD_URL,
+        "standard_text": stext,
         "meta_desc": "%s %s çalışma kâğıdı: %s – %s. Cevaplı 100 çevrim içi soru ve A4 yazdırılabilir çalışma kâğıdı." % (gname, SUBJ, short, what),
         "key_big": kb, "key_sub": ks, "body_html": body, "faq": [{"q": q, "a": a} for q, a in fq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,
     })

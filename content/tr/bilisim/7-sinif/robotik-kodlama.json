@@ -1,0 +1,1157 @@
+{
+ "slug": "robotik-kodlama",
+ "title": "Robotik kodlama ve sensörler",
+ "seo_title": "Robotik kodlama 7. Sınıf Bilişim Teknolojileri ve Yazılım: Çalışma Kâğıdı ve Cevaplı Test",
+ "short_title": "Robotik kodlama",
+ "domain": "Dijital Ürün Tasarımı ve Geliştirme",
+ "standard_code": "Seçmeli Bilişim Teknolojileri ve Yazılım (7 ve 8. sınıf) · Dijital Ürün Tasarımı ve Geliştirme",
+ "standard_url": "https://mufredat.meb.gov.tr/Dosyalar/202591115327350-bili%C5%9Fim%20d%C3%B6p.pdf",
+ "standard_text": "Sensör ve çıkış birimlerini tanır, robotlar için ölçme, karar ve hareket döngüsüyle çalışan programlar tasarlar. (Bilişim Teknolojileri ve Yazılım seçmeli dersi, 7. sınıf; 5 ve 6. sınıf öğretim programının 2. teması üzerine kurulur: Dijital Ürün Tasarımı ve Geliştirme; özet)",
+ "meta_desc": "7. Sınıf Bilişim Teknolojileri ve Yazılım çalışma kâğıdı: Robotik kodlama – sensörler, motorlar, LED ve buzzer, mikrodenetleyici, eşik değer, robotun hareket algoritması. Cevaplı 100 çevrim içi soru ve A4 yazdırılabilir çalışma kâğıdı.",
+ "key_big": "Ölç, karar ver, hareket et",
+ "key_sub": "Robot sensörden okuduğu değeri eşik değerle karşılaştırır ve buna göre motorları çalıştırır.",
+ "body_html": "<h2>Nasıl düşünürüz?</h2><p><b>Sensörler</b> ölçer (giriş), <b>motor</b>, <b>LED</b> ve <b>buzzer</b> harekete geçer (çıkış).</p><p>Program genellikle sürekli bir döngüde çalışır: ölç, karşılaştır, uygula.</p><p><b>Eşik değer</b>: örneğin mesafe 20 cm’den azsa dur.</p><div class='sn-ex'><span class='sn-ex-t'>Örnek</span><p class='sn-ex-q'>Mesafe 12 cm, eşik 20 cm. Robot ne yapar?</p><p class='sn-ex-s'>12, 20 sayısından küçük.</p><p class='sn-ex-s'>Engel yakın.</p><p class='sn-ex-a'>Cevap: durur ya da döner</p></div><h2>Sık yapılan hatalar</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Hata</th><th>Doğrusu</th></tr></thead><tbody><tr><td>Sensörü çıkış birimi sanmak.</td><td>Sensörler giriş birimidir.</td></tr><tr><td>Döngüyü unutmak.</td><td>Robot sürekli ölçmezse engeli göremez.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Robotlar nerede kullanılır?",
+   "a": "Fabrikalarda, tarımda, sağlıkta ve evlerde (robot süpürge)."
+  },
+  {
+   "q": "Hangi kartlar kullanılır?",
+   "a": "Okullarda sıkça mikrodenetleyici kartları ve eğitim robotları kullanılır."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Sensör kararları",
+   "items": [
+    {
+     "q": "<span class='code'>[eğer etiket = “elma” ve güven &gt; 60 ise]<br>  yeşil ışığı yak<br>[değilse]<br>  kırmızı ışığı yak</span>Görüntü tanıma modeli kameradaki meyveyi <b>elma</b> olarak tanıyor ve güven değeri <b>50</b> çıkıyor. Hangi blok çalışır?",
+     "c": [
+      "hiçbir ışık yanmaz",
+      "yeşil ışığı yak",
+      "iki ışık da yanar",
+      "kırmızı ışığı yak"
+     ],
+     "a": 3,
+     "e": "İki koşulun da doğru olması gerekir: etiket elma mı, güven değeri 60 sayısından büyük mü?"
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>25</b> derece, nem <b>52</b> iken hangi blok çalışır?",
+     "c": [
+      "vantilatörü aç",
+      "klimayı aç",
+      "hepsini kapat",
+      "hiçbir blok"
+     ],
+     "a": 2,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>22</b> derece, nem <b>73</b> iken hangi blok çalışır?",
+     "c": [
+      "vantilatörü aç",
+      "klimayı aç",
+      "hiçbir blok",
+      "hepsini kapat"
+     ],
+     "a": 3,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 20 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>76 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "ileri git",
+      "sağa dön",
+      "motorları durdur",
+      "iki bloğu da yapar"
+     ],
+     "a": 0,
+     "e": "Ölçülen değer 76, sınır 20; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>20</b> derece, nem <b>51</b> iken hangi blok çalışır?",
+     "c": [
+      "klimayı aç",
+      "hiçbir blok",
+      "vantilatörü aç",
+      "hepsini kapat"
+     ],
+     "a": 3,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>18</b> derece, nem <b>34</b> iken hangi blok çalışır?",
+     "c": [
+      "klimayı aç",
+      "hepsini kapat",
+      "vantilatörü aç",
+      "hiçbir blok"
+     ],
+     "a": 1,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 20 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>46 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "motorları durdur",
+      "ileri git",
+      "sağa dön",
+      "iki bloğu da yapar"
+     ],
+     "a": 1,
+     "e": "Ölçülen değer 46, sınır 20; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 30 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>76 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "motorları durdur",
+      "sağa dön",
+      "ileri git",
+      "iki bloğu da yapar"
+     ],
+     "a": 2,
+     "e": "Ölçülen değer 76, sınır 30; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 40 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>51 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "ileri git",
+      "iki bloğu da yapar",
+      "motorları durdur",
+      "sağa dön"
+     ],
+     "a": 0,
+     "e": "Ölçülen değer 51, sınır 40; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 20 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>42 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "iki bloğu da yapar",
+      "sağa dön",
+      "ileri git",
+      "motorları durdur"
+     ],
+     "a": 2,
+     "e": "Ölçülen değer 42, sınır 20; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 20 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>60 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "sağa dön",
+      "ileri git",
+      "motorları durdur",
+      "iki bloğu da yapar"
+     ],
+     "a": 1,
+     "e": "Ölçülen değer 60, sınır 20; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 30 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>86 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "iki bloğu da yapar",
+      "ileri git",
+      "motorları durdur",
+      "sağa dön"
+     ],
+     "a": 1,
+     "e": "Ölçülen değer 86, sınır 30; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>32</b> derece, nem <b>55</b> iken hangi blok çalışır?",
+     "c": [
+      "hiçbir blok",
+      "hepsini kapat",
+      "vantilatörü aç",
+      "klimayı aç"
+     ],
+     "a": 2,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer etiket = “elma” ve güven &gt; 70 ise]<br>  yeşil ışığı yak<br>[değilse]<br>  kırmızı ışığı yak</span>Görüntü tanıma modeli kameradaki meyveyi <b>elma</b> olarak tanıyor ve güven değeri <b>86</b> çıkıyor. Hangi blok çalışır?",
+     "c": [
+      "yeşil ışığı yak",
+      "iki ışık da yanar",
+      "kırmızı ışığı yak",
+      "hiçbir ışık yanmaz"
+     ],
+     "a": 0,
+     "e": "İki koşulun da doğru olması gerekir: etiket elma mı, güven değeri 70 sayısından büyük mü?"
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 50 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>77 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "ileri git",
+      "sağa dön",
+      "iki bloğu da yapar",
+      "motorları durdur"
+     ],
+     "a": 0,
+     "e": "Ölçülen değer 77, sınır 50; koşul yanlıştır."
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>29</b> derece, nem <b>49</b> iken hangi blok çalışır?",
+     "c": [
+      "hiçbir blok",
+      "klimayı aç",
+      "hepsini kapat",
+      "vantilatörü aç"
+     ],
+     "a": 3,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer etiket = “elma” ve güven &gt; 80 ise]<br>  yeşil ışığı yak<br>[değilse]<br>  kırmızı ışığı yak</span>Görüntü tanıma modeli kameradaki meyveyi <b>elma</b> olarak tanıyor ve güven değeri <b>75</b> çıkıyor. Hangi blok çalışır?",
+     "c": [
+      "iki ışık da yanar",
+      "hiçbir ışık yanmaz",
+      "yeşil ışığı yak",
+      "kırmızı ışığı yak"
+     ],
+     "a": 3,
+     "e": "İki koşulun da doğru olması gerekir: etiket elma mı, güven değeri 80 sayısından büyük mü?"
+    },
+    {
+     "q": "<span class='code'>[eğer sıcaklık &gt; 28 ve nem &gt; 60 ise]<br>  klimayı aç<br>[değilse eğer sıcaklık &gt; 28 ise]<br>  vantilatörü aç<br>[değilse]<br>  hepsini kapat</span>Sıcaklık <b>30</b> derece, nem <b>73</b> iken hangi blok çalışır?",
+     "c": [
+      "klimayı aç",
+      "vantilatörü aç",
+      "hiçbir blok",
+      "hepsini kapat"
+     ],
+     "a": 0,
+     "e": "Koşullar yukarıdan aşağıya sırayla denetlenir; ‘ve’ iki koşulun da doğru olmasını ister."
+    },
+    {
+     "q": "<span class='code'>[eğer etiket = “elma” ve güven &gt; 80 ise]<br>  yeşil ışığı yak<br>[değilse]<br>  kırmızı ışığı yak</span>Görüntü tanıma modeli kameradaki meyveyi <b>limon</b> olarak tanıyor ve güven değeri <b>66</b> çıkıyor. Hangi blok çalışır?",
+     "c": [
+      "hiçbir ışık yanmaz",
+      "kırmızı ışığı yak",
+      "yeşil ışığı yak",
+      "iki ışık da yanar"
+     ],
+     "a": 1,
+     "e": "İki koşulun da doğru olması gerekir: etiket elma mı, güven değeri 80 sayısından büyük mü?"
+    },
+    {
+     "q": "<span class='code'>[eğer mesafe &lt; 30 ise]<br>  motorları durdur<br>[değilse]<br>  ileri git</span>Mesafe sensörü <b>84 cm</b> ölçerse robot ne yapar?",
+     "c": [
+      "iki bloğu da yapar",
+      "motorları durdur",
+      "ileri git",
+      "sağa dön"
+     ],
+     "a": 2,
+     "e": "Ölçülen değer 84, sınır 30; koşul yanlıştır."
+    }
+   ]
+  },
+  {
+   "title": "Giriş ve çıkış birimleri",
+   "items": [
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubundadır?",
+     "c": [
+      "buzzer",
+      "ekran",
+      "motor",
+      "ışık sensörü"
+     ],
+     "a": 3,
+     "e": "Işık sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubundadır?",
+     "c": [
+      "servo motor",
+      "buzzer",
+      "motor",
+      "mesafe sensörü"
+     ],
+     "a": 3,
+     "e": "Mesafe sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubunda değildir?",
+     "c": [
+      "LED",
+      "mesafe sensörü",
+      "nem sensörü",
+      "sıcaklık sensörü"
+     ],
+     "a": 0,
+     "e": "LED: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubunda değildir?",
+     "c": [
+      "motor",
+      "mesafe sensörü",
+      "servo motor",
+      "ekran"
+     ],
+     "a": 1,
+     "e": "Mesafe sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubunda değildir?",
+     "c": [
+      "buzzer",
+      "nem sensörü",
+      "mesafe sensörü",
+      "ışık sensörü"
+     ],
+     "a": 0,
+     "e": "Buzzer: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubunda değildir?",
+     "c": [
+      "düğme",
+      "buzzer",
+      "LED",
+      "ekran"
+     ],
+     "a": 0,
+     "e": "Düğme: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubundadır?",
+     "c": [
+      "mesafe sensörü",
+      "düğme",
+      "ekran",
+      "nem sensörü"
+     ],
+     "a": 2,
+     "e": "Ekran: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubunda değildir?",
+     "c": [
+      "nem sensörü",
+      "servo motor",
+      "düğme",
+      "sıcaklık sensörü"
+     ],
+     "a": 1,
+     "e": "Servo motor: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubundadır?",
+     "c": [
+      "LED",
+      "sıcaklık sensörü",
+      "motor",
+      "servo motor"
+     ],
+     "a": 1,
+     "e": "Sıcaklık sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubunda değildir?",
+     "c": [
+      "ekran",
+      "servo motor",
+      "motor",
+      "sıcaklık sensörü"
+     ],
+     "a": 3,
+     "e": "Sıcaklık sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubunda değildir?",
+     "c": [
+      "ekran",
+      "mesafe sensörü",
+      "ışık sensörü",
+      "nem sensörü"
+     ],
+     "a": 0,
+     "e": "Ekran: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubunda değildir?",
+     "c": [
+      "motor",
+      "nem sensörü",
+      "mesafe sensörü",
+      "ışık sensörü"
+     ],
+     "a": 0,
+     "e": "Motor: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubundadır?",
+     "c": [
+      "düğme",
+      "sıcaklık sensörü",
+      "ışık sensörü",
+      "servo motor"
+     ],
+     "a": 3,
+     "e": "Servo motor: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubundadır?",
+     "c": [
+      "nem sensörü",
+      "buzzer",
+      "düğme",
+      "mesafe sensörü"
+     ],
+     "a": 1,
+     "e": "Buzzer: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubundadır?",
+     "c": [
+      "sıcaklık sensörü",
+      "düğme",
+      "LED",
+      "ışık sensörü"
+     ],
+     "a": 2,
+     "e": "LED: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubundadır?",
+     "c": [
+      "sıcaklık sensörü",
+      "mesafe sensörü",
+      "motor",
+      "düğme"
+     ],
+     "a": 2,
+     "e": "Motor: ‘çıkış birimi’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubundadır?",
+     "c": [
+      "ekran",
+      "motor",
+      "düğme",
+      "LED"
+     ],
+     "a": 2,
+     "e": "Düğme: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘giriş birimi (sensör)’ grubundadır?",
+     "c": [
+      "servo motor",
+      "buzzer",
+      "nem sensörü",
+      "LED"
+     ],
+     "a": 2,
+     "e": "Nem sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubunda değildir?",
+     "c": [
+      "servo motor",
+      "ışık sensörü",
+      "buzzer",
+      "LED"
+     ],
+     "a": 1,
+     "e": "Işık sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘çıkış birimi’ grubunda değildir?",
+     "c": [
+      "servo motor",
+      "LED",
+      "motor",
+      "nem sensörü"
+     ],
+     "a": 3,
+     "e": "Nem sensörü: ‘giriş birimi (sensör)’ grubundadır."
+    }
+   ]
+  },
+  {
+   "title": "Robot hareketi",
+   "items": [
+    {
+     "q": "<span class='code'>1 adım ileri git<br>1 adım ileri git<br>sola dön<br>2 adım ileri git<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "batı",
+      "güney",
+      "doğu",
+      "kuzey"
+     ],
+     "a": 0,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>sağa dön<br>sola dön<br>1 adım ileri git<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(0, 3)",
+      "(4, 0)",
+      "(3, 0)",
+      "(3, -1)"
+     ],
+     "a": 2,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>1 adım ileri git<br>sola dön<br>1 adım ileri git<br>sağa dön<br>sola dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(0, 2)",
+      "(2, -1)",
+      "(-1, 1)",
+      "(-1, 2)"
+     ],
+     "a": 3,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>2 adım ileri git<br>2 adım ileri git<br>2 adım ileri git<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(7, -1)",
+      "(7, 0)",
+      "(8, 0)",
+      "(0, 7)"
+     ],
+     "a": 1,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>1 adım ileri git<br>1 adım ileri git<br>1 adım ileri git<br>sola dön<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(4, -1)",
+      "(-1, 4)",
+      "(-1, 3)",
+      "(0, 4)"
+     ],
+     "a": 1,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>1 adım ileri git<br>1 adım ileri git<br>1 adım ileri git<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "batı",
+      "kuzey",
+      "güney",
+      "doğu"
+     ],
+     "a": 1,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>sola dön<br>1 adım ileri git<br>1 adım ileri git<br>sağa dön<br>sola dön<br>sağa dön<br>sağa dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "güney",
+      "kuzey",
+      "doğu",
+      "batı"
+     ],
+     "a": 2,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>1 adım ileri git<br>1 adım ileri git<br>sağa dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(0, 2)",
+      "(3, 0)",
+      "(2, 0)",
+      "(2, -1)"
+     ],
+     "a": 2,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sola dön<br>2 adım ileri git<br>sola dön<br>sola dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(-1, 0)",
+      "(0, -2)",
+      "(-2, 0)",
+      "(-2, -1)"
+     ],
+     "a": 2,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sola dön<br>sağa dön<br>sağa dön<br>sola dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "kuzey",
+      "batı",
+      "doğu",
+      "güney"
+     ],
+     "a": 0,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>sola dön<br>1 adım ileri git<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(-2, 1)",
+      "(-2, 0)",
+      "(-1, 1)",
+      "(1, -2)"
+     ],
+     "a": 0,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>2 adım ileri git<br>2 adım ileri git<br>sola dön<br>1 adım ileri git<br>sağa dön<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "doğu",
+      "kuzey",
+      "güney",
+      "batı"
+     ],
+     "a": 0,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>2 adım ileri git<br>1 adım ileri git<br>sola dön<br>sağa dön<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(1, 6)",
+      "(0, 6)",
+      "(6, 0)",
+      "(0, 5)"
+     ],
+     "a": 1,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>sola dön<br>sola dön<br>1 adım ileri git<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(-2, -1)",
+      "(0, -2)",
+      "(-1, 0)",
+      "(-2, 0)"
+     ],
+     "a": 3,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>2 adım ileri git<br>1 adım ileri git<br>sağa dön<br>sola dön<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "güney",
+      "batı",
+      "kuzey",
+      "doğu"
+     ],
+     "a": 2,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>2 adım ileri git<br>2 adım ileri git<br>1 adım ileri git<br>1 adım ileri git<br>2 adım ileri git<br>sağa dön<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "batı",
+      "güney",
+      "kuzey",
+      "doğu"
+     ],
+     "a": 3,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    },
+    {
+     "q": "<span class='code'>2 adım ileri git<br>sağa dön<br>sola dön<br>sola dön</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(0, 2)",
+      "(1, 2)",
+      "(2, 0)",
+      "(0, 1)"
+     ],
+     "a": 0,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>sağa dön<br>1 adım ileri git<br>sağa dön<br>1 adım ileri git<br>1 adım ileri git<br>sağa dön<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(1, -2)",
+      "(0, -3)",
+      "(-2, 0)",
+      "(0, -2)"
+     ],
+     "a": 3,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>1 adım ileri git<br>sağa dön<br>2 adım ileri git<br>2 adım ileri git<br>sağa dön<br>2 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi noktadadır?",
+     "c": [
+      "(5, -1)",
+      "(4, -2)",
+      "(-1, 4)",
+      "(4, -1)"
+     ],
+     "a": 3,
+     "e": "Blokları sırayla izle ve robotun baktığı yönü her dönüşte güncelle. Kuzeye gidince y, doğuya gidince x bir artar."
+    },
+    {
+     "q": "<span class='code'>2 adım ileri git<br>1 adım ileri git<br>2 adım ileri git<br>1 adım ileri git</span>Robot (0, 0) noktasından <b>kuzeye</b> bakarak başlıyor. Dönme blokları robotu yerinde 90 derece çevirir. Bütün bloklar çalıştıktan sonra robot hangi yöne bakar?",
+     "c": [
+      "güney",
+      "kuzey",
+      "batı",
+      "doğu"
+     ],
+     "a": 1,
+     "e": "Sağa dönüş sırası kuzey → doğu → güney → batı şeklindedir; sola dönüş bunun tersidir."
+    }
+   ]
+  },
+  {
+   "title": "Kavramlar",
+   "items": [
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "servo motor – belirli bir açıya dönebilen motor",
+      "buzzer – ses çıkaran parça",
+      "devre kartı – robotun programını çalıştıran küçük bilgisayar",
+      "eşik değer – karar vermek için ölçümle karşılaştırılan sınır değer"
+     ],
+     "a": 2,
+     "e": "‘devre kartı’ ile doğru eşleşen: ‘elektronik parçaların bağlandığı kart’."
+    },
+    {
+     "q": "‘buzzer’ ne anlama gelir?",
+     "c": [
+      "ses çıkaran parça",
+      "önündeki engelin uzaklığını ölçen sensör",
+      "ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça",
+      "karar vermek için ölçümle karşılaştırılan sınır değer"
+     ],
+     "a": 0,
+     "e": "‘buzzer’: ses çıkaran parça."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: elektronik parçaların bağlandığı kart?",
+     "c": [
+      "mikrodenetleyici",
+      "servo motor",
+      "motor",
+      "devre kartı"
+     ],
+     "a": 3,
+     "e": "‘devre kartı’: elektronik parçaların bağlandığı kart."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "mesafe sensörü – dönme hareketi üreten çıkış birimi",
+      "mikrodenetleyici – elektronik parçaların bağlandığı kart",
+      "buzzer – önündeki engelin uzaklığını ölçen sensör",
+      "sensör – ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça"
+     ],
+     "a": 3,
+     "e": "‘sensör’: ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "LED – elektronik parçaların bağlandığı kart",
+      "motor – elektronik parçaların bağlandığı kart",
+      "mikrodenetleyici – robotun programını çalıştıran küçük bilgisayar",
+      "devre kartı – ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça"
+     ],
+     "a": 2,
+     "e": "‘mikrodenetleyici’: robotun programını çalıştıran küçük bilgisayar."
+    },
+    {
+     "q": "‘mesafe sensörü’ ne anlama gelir?",
+     "c": [
+      "ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça",
+      "belirli bir açıya dönebilen motor",
+      "elektronik parçaların bağlandığı kart",
+      "önündeki engelin uzaklığını ölçen sensör"
+     ],
+     "a": 3,
+     "e": "‘mesafe sensörü’: önündeki engelin uzaklığını ölçen sensör."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "LED – robotun programını çalıştıran küçük bilgisayar",
+      "sensör – ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça",
+      "servo motor – belirli bir açıya dönebilen motor",
+      "eşik değer – karar vermek için ölçümle karşılaştırılan sınır değer"
+     ],
+     "a": 0,
+     "e": "‘LED’ ile doğru eşleşen: ‘ışık veren küçük çıkış birimi’."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: karar vermek için ölçümle karşılaştırılan sınır değer?",
+     "c": [
+      "sensör",
+      "eşik değer",
+      "buzzer",
+      "devre kartı"
+     ],
+     "a": 1,
+     "e": "‘eşik değer’: karar vermek için ölçümle karşılaştırılan sınır değer."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "LED – ışık veren küçük çıkış birimi",
+      "mesafe sensörü – önündeki engelin uzaklığını ölçen sensör",
+      "buzzer – ses çıkaran parça",
+      "eşik değer – dönme hareketi üreten çıkış birimi"
+     ],
+     "a": 3,
+     "e": "‘eşik değer’ ile doğru eşleşen: ‘karar vermek için ölçümle karşılaştırılan sınır değer’."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: ışık veren küçük çıkış birimi?",
+     "c": [
+      "LED",
+      "buzzer",
+      "mikrodenetleyici",
+      "eşik değer"
+     ],
+     "a": 0,
+     "e": "‘LED’: ışık veren küçük çıkış birimi."
+    },
+    {
+     "q": "‘servo motor’ ne anlama gelir?",
+     "c": [
+      "ışık veren küçük çıkış birimi",
+      "önündeki engelin uzaklığını ölçen sensör",
+      "belirli bir açıya dönebilen motor",
+      "robotun programını çalıştıran küçük bilgisayar"
+     ],
+     "a": 2,
+     "e": "‘servo motor’: belirli bir açıya dönebilen motor."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: dönme hareketi üreten çıkış birimi?",
+     "c": [
+      "motor",
+      "LED",
+      "eşik değer",
+      "servo motor"
+     ],
+     "a": 0,
+     "e": "‘motor’: dönme hareketi üreten çıkış birimi."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "LED – ışık veren küçük çıkış birimi",
+      "devre kartı – elektronik parçaların bağlandığı kart",
+      "eşik değer – karar vermek için ölçümle karşılaştırılan sınır değer",
+      "motor – belirli bir açıya dönebilen motor"
+     ],
+     "a": 3,
+     "e": "‘motor’ ile doğru eşleşen: ‘dönme hareketi üreten çıkış birimi’."
+    },
+    {
+     "q": "‘sensör’ ne anlama gelir?",
+     "c": [
+      "elektronik parçaların bağlandığı kart",
+      "ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça",
+      "dönme hareketi üreten çıkış birimi",
+      "ses çıkaran parça"
+     ],
+     "a": 1,
+     "e": "‘sensör’: ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça."
+    },
+    {
+     "q": "‘eşik değer’ ne anlama gelir?",
+     "c": [
+      "ışık veren küçük çıkış birimi",
+      "karar vermek için ölçümle karşılaştırılan sınır değer",
+      "elektronik parçaların bağlandığı kart",
+      "ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça"
+     ],
+     "a": 1,
+     "e": "‘eşik değer’: karar vermek için ölçümle karşılaştırılan sınır değer."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça?",
+     "c": [
+      "mikrodenetleyici",
+      "buzzer",
+      "sensör",
+      "mesafe sensörü"
+     ],
+     "a": 2,
+     "e": "‘sensör’: ortamdan ışık, sıcaklık, mesafe gibi bilgileri ölçen parça."
+    },
+    {
+     "q": "‘LED’ ne anlama gelir?",
+     "c": [
+      "elektronik parçaların bağlandığı kart",
+      "ışık veren küçük çıkış birimi",
+      "dönme hareketi üreten çıkış birimi",
+      "belirli bir açıya dönebilen motor"
+     ],
+     "a": 1,
+     "e": "‘LED’: ışık veren küçük çıkış birimi."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: robotun programını çalıştıran küçük bilgisayar?",
+     "c": [
+      "mikrodenetleyici",
+      "mesafe sensörü",
+      "eşik değer",
+      "buzzer"
+     ],
+     "a": 0,
+     "e": "‘mikrodenetleyici’: robotun programını çalıştıran küçük bilgisayar."
+    },
+    {
+     "q": "‘mikrodenetleyici’ ne anlama gelir?",
+     "c": [
+      "önündeki engelin uzaklığını ölçen sensör",
+      "ışık veren küçük çıkış birimi",
+      "robotun programını çalıştıran küçük bilgisayar",
+      "dönme hareketi üreten çıkış birimi"
+     ],
+     "a": 2,
+     "e": "‘mikrodenetleyici’: robotun programını çalıştıran küçük bilgisayar."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "mesafe sensörü – önündeki engelin uzaklığını ölçen sensör",
+      "LED – karar vermek için ölçümle karşılaştırılan sınır değer",
+      "devre kartı – elektronik parçaların bağlandığı kart",
+      "motor – dönme hareketi üreten çıkış birimi"
+     ],
+     "a": 1,
+     "e": "‘LED’ ile doğru eşleşen: ‘ışık veren küçük çıkış birimi’."
+    }
+   ]
+  },
+  {
+   "title": "Doğru mu, yanlış mı?",
+   "items": [
+    {
+     "q": "Sensörler ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Işık sensörü sesi ölçer.",
+      "Motor bir giriş birimidir.",
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Robotun programı bir kez çalışıp biter."
+     ],
+     "a": 2,
+     "e": "Robotun programı mikrodenetleyicide çalışır."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "LED bir çıkış birimidir.",
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Motor bir giriş birimidir."
+     ],
+     "a": 3,
+     "e": "‘Motor bir giriş birimidir’ ifadesi yanlıştır. Motor bir çıkış birimidir."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Işık sensörü sesi ölçer.",
+      "Motor bir giriş birimidir."
+     ],
+     "a": 0,
+     "e": "Robotun programı mikrodenetleyicide çalışır."
+    },
+    {
+     "q": "Sensörler ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Sensörler robotu hareket ettirir.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "LED bir çıkış birimidir."
+     ],
+     "a": 1,
+     "e": "‘Sensörler robotu hareket ettirir’ ifadesi yanlıştır. Sensörler ölçüm yapar; hareketi motorlar sağlar."
+    },
+    {
+     "q": "Robotlar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Işık sensörü sesi ölçer.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Motor bir giriş birimidir.",
+      "Robotun programı mikrodenetleyicide çalışır."
+     ],
+     "a": 3,
+     "e": "Robotun programı mikrodenetleyicide çalışır."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robotun programı bir kez çalışıp biter."
+     ],
+     "a": 3,
+     "e": "‘Robotun programı bir kez çalışıp biter’ ifadesi yanlıştır. Genellikle sürekli tekrar eden bir döngü içinde çalışır."
+    },
+    {
+     "q": "Robotlar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Motor bir giriş birimidir.",
+      "Işık sensörü sesi ölçer."
+     ],
+     "a": 0,
+     "e": "Mesafe sensörü engel algılamak için kullanılır."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Motor bir giriş birimidir.",
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Sensörler robotu hareket ettirir.",
+      "Robotun programı bir kez çalışıp biter."
+     ],
+     "a": 1,
+     "e": "Robotun programı mikrodenetleyicide çalışır."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Işık sensörü sesi ölçer.",
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "LED bir çıkış birimidir."
+     ],
+     "a": 1,
+     "e": "‘Işık sensörü sesi ölçer’ ifadesi yanlıştır. Işık sensörü ışık miktarını ölçer."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Motor bir giriş birimidir.",
+      "Sensörler robotu hareket ettirir."
+     ],
+     "a": 0,
+     "e": "Mesafe sensörü engel algılamak için kullanılır."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Sensörler robotu hareket ettirir.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Işık sensörü sesi ölçer.",
+      "Motor bir giriş birimidir."
+     ],
+     "a": 1,
+     "e": "Mesafe sensörü engel algılamak için kullanılır."
+    },
+    {
+     "q": "Robotlar hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "LED bir çıkış birimidir.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robot ölçer, karar verir ve harekete geçer."
+     ],
+     "a": 1,
+     "e": "‘Robotun programı bir kez çalışıp biter’ ifadesi yanlıştır. Genellikle sürekli tekrar eden bir döngü içinde çalışır."
+    },
+    {
+     "q": "Sensörler ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Motor bir giriş birimidir.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "LED bir çıkış birimidir."
+     ],
+     "a": 0,
+     "e": "‘Motor bir giriş birimidir’ ifadesi yanlıştır. Motor bir çıkış birimidir."
+    },
+    {
+     "q": "Sensörler ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "LED bir çıkış birimidir.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Işık sensörü sesi ölçer.",
+      "Robot ölçer, karar verir ve harekete geçer."
+     ],
+     "a": 2,
+     "e": "‘Işık sensörü sesi ölçer’ ifadesi yanlıştır. Işık sensörü ışık miktarını ölçer."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Motor bir giriş birimidir.",
+      "Sensörler robotu hareket ettirir.",
+      "Işık sensörü sesi ölçer.",
+      "LED bir çıkış birimidir."
+     ],
+     "a": 3,
+     "e": "LED bir çıkış birimidir."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Işık sensörü sesi ölçer.",
+      "Robotun programı mikrodenetleyicide çalışır."
+     ],
+     "a": 2,
+     "e": "‘Işık sensörü sesi ölçer’ ifadesi yanlıştır. Işık sensörü ışık miktarını ölçer."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "LED bir çıkış birimidir.",
+      "Robotun programı bir kez çalışıp biter.",
+      "Motor bir giriş birimidir.",
+      "Işık sensörü sesi ölçer."
+     ],
+     "a": 0,
+     "e": "LED bir çıkış birimidir."
+    },
+    {
+     "q": "Sensörler hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "LED bir çıkış birimidir.",
+      "Motor bir giriş birimidir.",
+      "Mesafe sensörü engel algılamak için kullanılır."
+     ],
+     "a": 2,
+     "e": "‘Motor bir giriş birimidir’ ifadesi yanlıştır. Motor bir çıkış birimidir."
+    },
+    {
+     "q": "Robotlar hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Robotun programı mikrodenetleyicide çalışır.",
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "LED bir çıkış birimidir.",
+      "Motor bir giriş birimidir."
+     ],
+     "a": 3,
+     "e": "‘Motor bir giriş birimidir’ ifadesi yanlıştır. Motor bir çıkış birimidir."
+    },
+    {
+     "q": "Robotlar ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Robot ölçer, karar verir ve harekete geçer.",
+      "Mesafe sensörü engel algılamak için kullanılır.",
+      "Sensörler robotu hareket ettirir.",
+      "Robotun programı mikrodenetleyicide çalışır."
+     ],
+     "a": 2,
+     "e": "‘Sensörler robotu hareket ettirir’ ifadesi yanlıştır. Sensörler ölçüm yapar; hareketi motorlar sağlar."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "tr",
+ "subject": "bilisim",
+ "grade": "7-sinif"
+}

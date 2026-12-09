@@ -1,0 +1,1157 @@
+{
+ "slug": "algoritma-ve-hata-ayiklama",
+ "title": "Algoritma tasarımı ve hata ayıklama",
+ "seo_title": "Hata ayıklama 7. Sınıf Bilişim Teknolojileri ve Yazılım: Çalışma Kâğıdı ve Cevaplı Test",
+ "short_title": "Hata ayıklama",
+ "domain": "Yazılım Tasarımı ve Programlama",
+ "standard_code": "Seçmeli Bilişim Teknolojileri ve Yazılım (7 ve 8. sınıf) · Yazılım Tasarımı ve Programlama",
+ "standard_url": "https://mufredat.meb.gov.tr/Dosyalar/202591115327350-bili%C5%9Fim%20d%C3%B6p.pdf",
+ "standard_text": "Problemi çözmek için algoritma ve akış şeması hazırlar, Python programlarındaki sözdizimi, çalışma zamanı ve mantık hatalarını bulur. (Bilişim Teknolojileri ve Yazılım seçmeli dersi, 7. sınıf; 5 ve 6. sınıf öğretim programının 6. teması üzerine kurulur: Yazılım Tasarımı ve Programlama; özet)",
+ "meta_desc": "7. Sınıf Bilişim Teknolojileri ve Yazılım çalışma kâğıdı: Hata ayıklama – algoritma, sözde kod, akış şeması, hata türleri, hata mesajları ve test. Cevaplı 100 çevrim içi soru ve A4 yazdırılabilir çalışma kâğıdı.",
+ "key_big": "Hata mesajını oku, satırı bul",
+ "key_sub": "Sözdizimi hatası programı durdurur; mantık hatası çalışır ama yanlış sonuç verir.",
+ "body_html": "<h2>Nasıl düşünürüz?</h2><p><b>Sözdizimi hatası</b>: kural ihlali (eksik iki nokta, tırnak). <b>Çalışma zamanı hatası</b>: sıfıra bölme gibi. <b>Mantık hatası</b>: yanlış sonuç.</p><p>Hata mesajındaki hata türü ve satır numarası, hatayı bulmayı kolaylaştırır.</p><p>Programı farklı ve uç değerlerle <b>test</b> etmek gerekir.</p><div class='sn-ex'><span class='sn-ex-t'>Örnek</span><p class='sn-ex-q'>print(sayi) hangi hatayı verir?</p><p class='sn-ex-s'>sayi tanımlanmamış.</p><p class='sn-ex-a'>Cevap: NameError</p></div><h2>Sık yapılan hatalar</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Hata</th><th>Doğrusu</th></tr></thead><tbody><tr><td>Çalışan programı hatasız sanmak.</td><td>Sonuçları da kontrol et.</td></tr><tr><td>Hata mesajını okumadan kodu değiştirmek.</td><td>Önce mesajı ve satırı oku.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hata ayıklamayı kolaylaştıran yöntem nedir?",
+   "a": "Ara değerleri print ile yazdırmak ya da adım adım çalıştırmak."
+  },
+  {
+   "q": "Akış şeması neden kullanılır?",
+   "a": "Programı yazmadan önce mantığını görmeyi sağlar."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Hata türleri",
+   "items": [
+    {
+     "q": "<span class='code'>if x &gt; 5<br>  print(x)</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "SyntaxError",
+      "ZeroDivisionError",
+      "NameError",
+      "TypeError"
+     ],
+     "a": 0,
+     "e": "if satırının sonunda iki nokta (:) eksik."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  100 adım git<br>  90 derece sağa dön</span>Elif bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 6 yapmalı",
+      "dönme açısını 72 derece yapmalı",
+      "adım sayısını 200 yapmalı",
+      "sağa yerine sola dönmeli"
+     ],
+     "a": 1,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 5 = 72."
+    },
+    {
+     "q": "<span class='code'>Print('Selam')</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "IndentationError",
+      "ZeroDivisionError",
+      "IndexError",
+      "NameError"
+     ],
+     "a": 3,
+     "e": "Python büyük-küçük harfe duyarlıdır; doğrusu print."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  50 adım git<br>  90 derece sağa dön</span>Can bu bloklarla <b>kare</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "dönme açısını 72 derece yapmalı",
+      "kalemi kaldırmalı",
+      "adım sayısını 25 yapmalı",
+      "tekrar sayısını 4 yapmalı"
+     ],
+     "a": 3,
+     "e": "Kare çizmek için 4 kenar gerekir, yani blok 4 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  50 adım git<br>  45 derece sağa dön</span>Can bu bloklarla <b>düzgün sekizgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "adım sayısını 25 yapmalı",
+      "tekrar sayısını 8 yapmalı",
+      "kalemi kaldırmalı",
+      "dönme açısını 72 derece yapmalı"
+     ],
+     "a": 1,
+     "e": "Düzgün sekizgen çizmek için 8 kenar gerekir, yani blok 8 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>t = [1, 2, 3]<br>print(t[3])</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "TypeError",
+      "IndexError",
+      "SyntaxError",
+      "ZeroDivisionError"
+     ],
+     "a": 1,
+     "e": "Listede 0, 1 ve 2 indeksleri vardır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  50 adım git<br>  120 derece sağa dön</span>Elif bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 6 yapmalı",
+      "sağa yerine sola dönmeli",
+      "adım sayısını 100 yapmalı",
+      "dönme açısını 72 derece yapmalı"
+     ],
+     "a": 3,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 5 = 72."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  80 adım git<br>  60 derece sağa dön</span>Elif bu bloklarla <b>düzgün sekizgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "sağa yerine sola dönmeli",
+      "adım sayısını 160 yapmalı",
+      "tekrar sayısını 9 yapmalı",
+      "dönme açısını 45 derece yapmalı"
+     ],
+     "a": 3,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 8 = 45."
+    },
+    {
+     "q": "<span class='code'>print('Merhaba)</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "IndentationError",
+      "SyntaxError",
+      "ValueError",
+      "TypeError"
+     ],
+     "a": 1,
+     "e": "Tırnak kapatılmamış."
+    },
+    {
+     "q": "<span class='code'>x = 10 / 0</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "TypeError",
+      "IndexError",
+      "ZeroDivisionError",
+      "KeyError"
+     ],
+     "a": 2,
+     "e": "Bir sayı sıfıra bölünemez."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  50 adım git<br>  90 derece sağa dön</span>Elif bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "dönme açısını 72 derece yapmalı",
+      "tekrar sayısını 6 yapmalı",
+      "sağa yerine sola dönmeli",
+      "adım sayısını 100 yapmalı"
+     ],
+     "a": 0,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 5 = 72."
+    },
+    {
+     "q": "<span class='code'>for i in range(3):<br>print(i)</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "IndentationError",
+      "ValueError",
+      "ZeroDivisionError",
+      "SyntaxError"
+     ],
+     "a": 0,
+     "e": "Döngünün içindeki satır girintili olmalı."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  100 adım git<br>  60 derece sağa dön</span>Can bu bloklarla <b>düzgün altıgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "kalemi kaldırmalı",
+      "dönme açısını 45 derece yapmalı",
+      "adım sayısını 50 yapmalı",
+      "tekrar sayısını 6 yapmalı"
+     ],
+     "a": 3,
+     "e": "Düzgün altıgen çizmek için 6 kenar gerekir, yani blok 6 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>x = int('on')</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "ValueError",
+      "SyntaxError",
+      "TypeError",
+      "NameError"
+     ],
+     "a": 0,
+     "e": "‘on’ metni tam sayıya çevrilemez."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  50 adım git<br>  60 derece sağa dön</span>Can bu bloklarla <b>düzgün altıgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "dönme açısını 45 derece yapmalı",
+      "tekrar sayısını 6 yapmalı",
+      "kalemi kaldırmalı",
+      "adım sayısını 25 yapmalı"
+     ],
+     "a": 1,
+     "e": "Düzgün altıgen çizmek için 6 kenar gerekir, yani blok 6 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  80 adım git<br>  72 derece sağa dön</span>Can bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 5 yapmalı",
+      "kalemi kaldırmalı",
+      "adım sayısını 40 yapmalı",
+      "dönme açısını 45 derece yapmalı"
+     ],
+     "a": 0,
+     "e": "Düzgün beşgen çizmek için 5 kenar gerekir, yani blok 5 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[4 kez tekrarla]<br>  80 adım git<br>  45 derece sağa dön</span>Can bu bloklarla <b>düzgün sekizgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "kalemi kaldırmalı",
+      "dönme açısını 90 derece yapmalı",
+      "tekrar sayısını 8 yapmalı",
+      "adım sayısını 40 yapmalı"
+     ],
+     "a": 2,
+     "e": "Düzgün sekizgen çizmek için 8 kenar gerekir, yani blok 8 kez tekrarlanmalı."
+    },
+    {
+     "q": "<span class='code'>d = {'a': 1}<br>print(d['b'])</span>Bu kod çalıştırılınca hangi hata oluşur?",
+     "c": [
+      "IndexError",
+      "TypeError",
+      "KeyError",
+      "ValueError"
+     ],
+     "a": 2,
+     "e": "Sözlükte ‘b’ anahtarı yok."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[4 kez tekrarla]<br>  80 adım git<br>  45 derece sağa dön</span>Elif bu bloklarla <b>kare</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "adım sayısını 160 yapmalı",
+      "sağa yerine sola dönmeli",
+      "dönme açısını 90 derece yapmalı",
+      "tekrar sayısını 5 yapmalı"
+     ],
+     "a": 2,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 4 = 90."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[4 kez tekrarla]<br>  100 adım git<br>  72 derece sağa dön</span>Can bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "adım sayısını 50 yapmalı",
+      "kalemi kaldırmalı",
+      "tekrar sayısını 5 yapmalı",
+      "dönme açısını 90 derece yapmalı"
+     ],
+     "a": 2,
+     "e": "Düzgün beşgen çizmek için 5 kenar gerekir, yani blok 5 kez tekrarlanmalı."
+    }
+   ]
+  },
+  {
+   "title": "Hata sınıflandırma",
+   "items": [
+    {
+     "q": "Aşağıdakilerden hangisi ‘mantık hatası’ grubunda değildir?",
+     "c": [
+      "toplamı döngünün içinde sıfırlamak",
+      "unutulan iki nokta (:)",
+      "> yerine &lt; yazmak",
+      "ortalamayı hesaplarken yanlış sayıya bölmek"
+     ],
+     "a": 1,
+     "e": "Unutulan iki nokta (:): ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘mantık hatası’ grubundadır?",
+     "c": [
+      "unutulan iki nokta (:)",
+      "eksik parantez",
+      "kapatılmayan tırnak",
+      "ortalamayı hesaplarken yanlış sayıya bölmek"
+     ],
+     "a": 3,
+     "e": "Ortalamayı hesaplarken yanlış sayıya bölmek: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  50 adım git<br>  90 derece sağa dön</span>Elif bu bloklarla <b>düzgün sekizgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "sağa yerine sola dönmeli",
+      "tekrar sayısını 9 yapmalı",
+      "adım sayısını 100 yapmalı",
+      "dönme açısını 45 derece yapmalı"
+     ],
+     "a": 3,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 8 = 45."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[3 kez tekrarla]<br>  50 adım git<br>  45 derece sağa dön</span>Elif bu bloklarla <b>eşkenar üçgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "dönme açısını 120 derece yapmalı",
+      "tekrar sayısını 4 yapmalı",
+      "sağa yerine sola dönmeli",
+      "adım sayısını 100 yapmalı"
+     ],
+     "a": 0,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 3 = 120."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubunda değildir?",
+     "c": [
+      "toplamı döngünün içinde sıfırlamak",
+      "kapatılmayan tırnak",
+      "yanlış girinti",
+      "eksik parantez"
+     ],
+     "a": 0,
+     "e": "Toplamı döngünün içinde sıfırlamak: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘mantık hatası’ grubundadır?",
+     "c": [
+      "> yerine &lt; yazmak",
+      "yanlış girinti",
+      "eksik parantez",
+      "unutulan iki nokta (:)"
+     ],
+     "a": 0,
+     "e": "> yerine &lt; yazmak: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[3 kez tekrarla]<br>  80 adım git<br>  60 derece sağa dön</span>Elif bu bloklarla <b>eşkenar üçgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 4 yapmalı",
+      "adım sayısını 160 yapmalı",
+      "sağa yerine sola dönmeli",
+      "dönme açısını 120 derece yapmalı"
+     ],
+     "a": 3,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 3 = 120."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘mantık hatası’ grubunda değildir?",
+     "c": [
+      "> yerine &lt; yazmak",
+      "döngünün bir eksik dönmesi",
+      "toplamı döngünün içinde sıfırlamak",
+      "eksik parantez"
+     ],
+     "a": 3,
+     "e": "Eksik parantez: ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[3 kez tekrarla]<br>  100 adım git<br>  60 derece sağa dön</span>Can bu bloklarla <b>düzgün altıgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "dönme açısını 120 derece yapmalı",
+      "tekrar sayısını 6 yapmalı",
+      "kalemi kaldırmalı",
+      "adım sayısını 50 yapmalı"
+     ],
+     "a": 1,
+     "e": "Düzgün altıgen çizmek için 6 kenar gerekir, yani blok 6 kez tekrarlanmalı."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubunda değildir?",
+     "c": [
+      "eksik parantez",
+      "döngünün bir eksik dönmesi",
+      "kapatılmayan tırnak",
+      "unutulan iki nokta (:)"
+     ],
+     "a": 1,
+     "e": "Döngünün bir eksik dönmesi: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubundadır?",
+     "c": [
+      "> yerine &lt; yazmak",
+      "eksik parantez",
+      "toplamı döngünün içinde sıfırlamak",
+      "ortalamayı hesaplarken yanlış sayıya bölmek"
+     ],
+     "a": 1,
+     "e": "Eksik parantez: ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubundadır?",
+     "c": [
+      "yanlış girinti",
+      "ortalamayı hesaplarken yanlış sayıya bölmek",
+      "> yerine &lt; yazmak",
+      "toplamı döngünün içinde sıfırlamak"
+     ],
+     "a": 0,
+     "e": "Yanlış girinti: ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  80 adım git<br>  72 derece sağa dön</span>Elif bu bloklarla <b>düzgün sekizgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 9 yapmalı",
+      "sağa yerine sola dönmeli",
+      "dönme açısını 45 derece yapmalı",
+      "adım sayısını 160 yapmalı"
+     ],
+     "a": 2,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 8 = 45."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[5 kez tekrarla]<br>  50 adım git<br>  45 derece sağa dön</span>Elif bu bloklarla <b>düzgün beşgen</b> çizmek istiyor ama şekil kapanmıyor. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "tekrar sayısını 6 yapmalı",
+      "sağa yerine sola dönmeli",
+      "dönme açısını 72 derece yapmalı",
+      "adım sayısını 100 yapmalı"
+     ],
+     "a": 2,
+     "e": "Düzgün bir şeklin dış açıları toplamı 360 derecedir: 360 ÷ 5 = 72."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubunda değildir?",
+     "c": [
+      "kapatılmayan tırnak",
+      "unutulan iki nokta (:)",
+      "> yerine &lt; yazmak",
+      "yanlış girinti"
+     ],
+     "a": 2,
+     "e": "> yerine &lt; yazmak: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubundadır?",
+     "c": [
+      "döngünün bir eksik dönmesi",
+      "kapatılmayan tırnak",
+      "> yerine &lt; yazmak",
+      "ortalamayı hesaplarken yanlış sayıya bölmek"
+     ],
+     "a": 1,
+     "e": "Kapatılmayan tırnak: ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubundadır?",
+     "c": [
+      "ortalamayı hesaplarken yanlış sayıya bölmek",
+      "döngünün bir eksik dönmesi",
+      "> yerine &lt; yazmak",
+      "unutulan iki nokta (:)"
+     ],
+     "a": 3,
+     "e": "Unutulan iki nokta (:): ‘sözdizimi hatası’ grubundadır."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘sözdizimi hatası’ grubunda değildir?",
+     "c": [
+      "kapatılmayan tırnak",
+      "yanlış girinti",
+      "ortalamayı hesaplarken yanlış sayıya bölmek",
+      "eksik parantez"
+     ],
+     "a": 2,
+     "e": "Ortalamayı hesaplarken yanlış sayıya bölmek: ‘mantık hatası’ grubundadır."
+    },
+    {
+     "q": "<span class='code'>kalemi bastır<br>[8 kez tekrarla]<br>  80 adım git<br>  120 derece sağa dön</span>Can bu bloklarla <b>eşkenar üçgen</b> çizmek istiyor ama sonuç yanlış. Hatayı nasıl düzeltmeli?",
+     "c": [
+      "adım sayısını 40 yapmalı",
+      "dönme açısını 45 derece yapmalı",
+      "tekrar sayısını 3 yapmalı",
+      "kalemi kaldırmalı"
+     ],
+     "a": 2,
+     "e": "Eşkenar üçgen çizmek için 3 kenar gerekir, yani blok 3 kez tekrarlanmalı."
+    },
+    {
+     "q": "Aşağıdakilerden hangisi ‘mantık hatası’ grubunda değildir?",
+     "c": [
+      "kapatılmayan tırnak",
+      "toplamı döngünün içinde sıfırlamak",
+      "döngünün bir eksik dönmesi",
+      "> yerine &lt; yazmak"
+     ],
+     "a": 0,
+     "e": "Kapatılmayan tırnak: ‘sözdizimi hatası’ grubundadır."
+    }
+   ]
+  },
+  {
+   "title": "Kavramlar",
+   "items": [
+    {
+     "q": "Hangi terim bu tanıma uyar: programdaki hataları bulup düzeltme?",
+     "c": [
+      "mantık hatası",
+      "sözde kod",
+      "akış şeması",
+      "hata ayıklama (debugging)"
+     ],
+     "a": 3,
+     "e": "‘hata ayıklama (debugging)’: programdaki hataları bulup düzeltme."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "test – programı farklı girdilerle deneyip sonuçları kontrol etme",
+      "hata ayıklama (debugging) – program çalışırken ortaya çıkan hata",
+      "sözde kod – algoritmanın günlük dile yakın yazılışı",
+      "mantık hatası – program çalışır ama yanlış sonuç verir"
+     ],
+     "a": 1,
+     "e": "‘hata ayıklama (debugging)’ ile doğru eşleşen: ‘programdaki hataları bulup düzeltme’."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: programı farklı girdilerle deneyip sonuçları kontrol etme?",
+     "c": [
+      "hata ayıklama (debugging)",
+      "sözdizimi hatası",
+      "sözde kod",
+      "test"
+     ],
+     "a": 3,
+     "e": "‘test’: programı farklı girdilerle deneyip sonuçları kontrol etme."
+    },
+    {
+     "q": "‘sözde kod’ ne anlama gelir?",
+     "c": [
+      "program çalışır ama yanlış sonuç verir",
+      "algoritmayı şekil ve oklarla gösteren çizim",
+      "dil kurallarına uymayan yazım hatası",
+      "algoritmanın günlük dile yakın yazılışı"
+     ],
+     "a": 3,
+     "e": "‘sözde kod’: algoritmanın günlük dile yakın yazılışı."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: program çalışır ama yanlış sonuç verir?",
+     "c": [
+      "mantık hatası",
+      "hata ayıklama (debugging)",
+      "sözde kod",
+      "akış şeması"
+     ],
+     "a": 0,
+     "e": "‘mantık hatası’: program çalışır ama yanlış sonuç verir."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "test – programı farklı girdilerle deneyip sonuçları kontrol etme",
+      "çalışma zamanı hatası – bir problemi çözmek için sıralı adımlar",
+      "sözdizimi hatası – programı farklı girdilerle deneyip sonuçları kontrol etme",
+      "sözde kod – program çalışır ama yanlış sonuç verir"
+     ],
+     "a": 0,
+     "e": "‘test’: programı farklı girdilerle deneyip sonuçları kontrol etme."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "sözdizimi hatası – program çalışır ama yanlış sonuç verir",
+      "akış şeması – bir problemi çözmek için sıralı adımlar",
+      "algoritma – bir problemi çözmek için sıralı adımlar",
+      "mantık hatası – dil kurallarına uymayan yazım hatası"
+     ],
+     "a": 2,
+     "e": "‘algoritma’: bir problemi çözmek için sıralı adımlar."
+    },
+    {
+     "q": "‘çalışma zamanı hatası’ ne anlama gelir?",
+     "c": [
+      "algoritmanın günlük dile yakın yazılışı",
+      "programdaki hataları bulup düzeltme",
+      "program çalışırken ortaya çıkan hata",
+      "dil kurallarına uymayan yazım hatası"
+     ],
+     "a": 2,
+     "e": "‘çalışma zamanı hatası’: program çalışırken ortaya çıkan hata."
+    },
+    {
+     "q": "‘hata ayıklama (debugging)’ ne anlama gelir?",
+     "c": [
+      "algoritmanın günlük dile yakın yazılışı",
+      "programı farklı girdilerle deneyip sonuçları kontrol etme",
+      "program çalışırken ortaya çıkan hata",
+      "programdaki hataları bulup düzeltme"
+     ],
+     "a": 3,
+     "e": "‘hata ayıklama (debugging)’: programdaki hataları bulup düzeltme."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: program çalışırken ortaya çıkan hata?",
+     "c": [
+      "hata ayıklama (debugging)",
+      "çalışma zamanı hatası",
+      "algoritma",
+      "mantık hatası"
+     ],
+     "a": 1,
+     "e": "‘çalışma zamanı hatası’: program çalışırken ortaya çıkan hata."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: dil kurallarına uymayan yazım hatası?",
+     "c": [
+      "algoritma",
+      "sözdizimi hatası",
+      "test",
+      "mantık hatası"
+     ],
+     "a": 1,
+     "e": "‘sözdizimi hatası’: dil kurallarına uymayan yazım hatası."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: bir problemi çözmek için sıralı adımlar?",
+     "c": [
+      "algoritma",
+      "sözde kod",
+      "sözdizimi hatası",
+      "mantık hatası"
+     ],
+     "a": 0,
+     "e": "‘algoritma’: bir problemi çözmek için sıralı adımlar."
+    },
+    {
+     "q": "Hangi terim bu tanıma uyar: algoritmanın günlük dile yakın yazılışı?",
+     "c": [
+      "hata ayıklama (debugging)",
+      "algoritma",
+      "sözde kod",
+      "sözdizimi hatası"
+     ],
+     "a": 2,
+     "e": "‘sözde kod’: algoritmanın günlük dile yakın yazılışı."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "mantık hatası – programdaki hataları bulup düzeltme",
+      "test – program çalışır ama yanlış sonuç verir",
+      "hata ayıklama (debugging) – programdaki hataları bulup düzeltme",
+      "sözdizimi hatası – bir problemi çözmek için sıralı adımlar"
+     ],
+     "a": 2,
+     "e": "‘hata ayıklama (debugging)’: programdaki hataları bulup düzeltme."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+     "c": [
+      "mantık hatası – program çalışır ama yanlış sonuç verir",
+      "sözdizimi hatası – dil kurallarına uymayan yazım hatası",
+      "akış şeması – program çalışırken ortaya çıkan hata",
+      "sözde kod – algoritmanın günlük dile yakın yazılışı"
+     ],
+     "a": 2,
+     "e": "‘akış şeması’ ile doğru eşleşen: ‘algoritmayı şekil ve oklarla gösteren çizim’."
+    },
+    {
+     "q": "‘sözdizimi hatası’ ne anlama gelir?",
+     "c": [
+      "dil kurallarına uymayan yazım hatası",
+      "bir problemi çözmek için sıralı adımlar",
+      "algoritmayı şekil ve oklarla gösteren çizim",
+      "program çalışır ama yanlış sonuç verir"
+     ],
+     "a": 0,
+     "e": "‘sözdizimi hatası’: dil kurallarına uymayan yazım hatası."
+    },
+    {
+     "q": "‘algoritma’ ne anlama gelir?",
+     "c": [
+      "bir problemi çözmek için sıralı adımlar",
+      "programı farklı girdilerle deneyip sonuçları kontrol etme",
+      "programdaki hataları bulup düzeltme",
+      "algoritmayı şekil ve oklarla gösteren çizim"
+     ],
+     "a": 0,
+     "e": "‘algoritma’: bir problemi çözmek için sıralı adımlar."
+    },
+    {
+     "q": "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+     "c": [
+      "test – program çalışır ama yanlış sonuç verir",
+      "sözde kod – algoritmanın günlük dile yakın yazılışı",
+      "akış şeması – algoritmanın günlük dile yakın yazılışı",
+      "mantık hatası – dil kurallarına uymayan yazım hatası"
+     ],
+     "a": 1,
+     "e": "‘sözde kod’: algoritmanın günlük dile yakın yazılışı."
+    },
+    {
+     "q": "‘akış şeması’ ne anlama gelir?",
+     "c": [
+      "dil kurallarına uymayan yazım hatası",
+      "program çalışır ama yanlış sonuç verir",
+      "program çalışırken ortaya çıkan hata",
+      "algoritmayı şekil ve oklarla gösteren çizim"
+     ],
+     "a": 3,
+     "e": "‘akış şeması’: algoritmayı şekil ve oklarla gösteren çizim."
+    },
+    {
+     "q": "‘mantık hatası’ ne anlama gelir?",
+     "c": [
+      "dil kurallarına uymayan yazım hatası",
+      "program çalışır ama yanlış sonuç verir",
+      "program çalışırken ortaya çıkan hata",
+      "bir problemi çözmek için sıralı adımlar"
+     ],
+     "a": 1,
+     "e": "‘mantık hatası’: program çalışır ama yanlış sonuç verir."
+    }
+   ]
+  },
+  {
+   "title": "Algoritma",
+   "items": [
+    {
+     "q": "<span class='code'>puan = 94<br>if puan &gt;= 50:<br>  print('geçti')<br>else:<br>  print('kaldı')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "geçti kaldı",
+      "geçti",
+      "puan",
+      "kaldı"
+     ],
+     "a": 1,
+     "e": "94, 50 sayısından büyük ya da eşit."
+    },
+    {
+     "q": "‘Diş fırçalama’ algoritmasında <b>dördüncü</b> adım hangisidir?",
+     "c": [
+      "dişleri fırçala",
+      "fırçayı yıka",
+      "ağzını çalkala",
+      "diş macununu fırçaya sık"
+     ],
+     "a": 1,
+     "e": "Doğru sıra: diş macununu fırçaya sık → dişleri fırçala → ağzını çalkala → fırçayı yıka."
+    },
+    {
+     "q": "‘Omlet yapma’ algoritmasında <b>birinci</b> adım hangisidir?",
+     "c": [
+      "yumurtaları kır",
+      "tavada pişir",
+      "malzemeleri hazırla",
+      "karıştır"
+     ],
+     "a": 2,
+     "e": "Doğru sıra: malzemeleri hazırla → yumurtaları kır → karıştır → tavada pişir."
+    },
+    {
+     "q": "‘Omlet yapma’ algoritmasının adımları hangi seçenekte doğru sıradadır?",
+     "c": [
+      "tavada pişir → malzemeleri hazırla → yumurtaları kır → karıştır",
+      "yumurtaları kır → karıştır → tavada pişir → malzemeleri hazırla",
+      "tavada pişir → karıştır → yumurtaları kır → malzemeleri hazırla",
+      "malzemeleri hazırla → yumurtaları kır → karıştır → tavada pişir"
+     ],
+     "a": 3,
+     "e": "Doğru sıra: malzemeleri hazırla → yumurtaları kır → karıştır → tavada pişir."
+    },
+    {
+     "q": "<span class='code'>puan = 35<br>if puan &gt;= 50:<br>  print('geçti')<br>else:<br>  print('kaldı')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "geçti",
+      "geçti kaldı",
+      "puan",
+      "kaldı"
+     ],
+     "a": 3,
+     "e": "35, 50 sayısından küçük."
+    },
+    {
+     "q": "<span class='code'>puan = 60<br>if puan &gt;= 50:<br>  print('geçti')<br>else:<br>  print('kaldı')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "puan",
+      "geçti",
+      "geçti kaldı",
+      "kaldı"
+     ],
+     "a": 1,
+     "e": "60, 50 sayısından büyük ya da eşit."
+    },
+    {
+     "q": "‘Karşıdan karşıya geçme’ algoritmasında <b>ikinci</b> adım hangisidir?",
+     "c": [
+      "sağa sola bak",
+      "trafik ışığına bak",
+      "yaya geçidinden geç",
+      "yeşil ışığı bekle"
+     ],
+     "a": 3,
+     "e": "Doğru sıra: trafik ışığına bak → yeşil ışığı bekle → sağa sola bak → yaya geçidinden geç."
+    },
+    {
+     "q": "‘Sınıf panosuna fotoğraf ekleme’ algoritmasının adımları hangi seçenekte doğru sıradadır?",
+     "c": [
+      "fotoğrafı seç → fotoğrafı düzenle → açıklama yaz → paylaş",
+      "paylaş → fotoğrafı seç → açıklama yaz → fotoğrafı düzenle",
+      "fotoğrafı düzenle → açıklama yaz → paylaş → fotoğrafı seç",
+      "paylaş → açıklama yaz → fotoğrafı düzenle → fotoğrafı seç"
+     ],
+     "a": 0,
+     "e": "Doğru sıra: fotoğrafı seç → fotoğrafı düzenle → açıklama yaz → paylaş."
+    },
+    {
+     "q": "<span class='code'>puan = 85<br>if puan &gt;= 85:<br>  print('pekiyi')<br>elif puan &gt;= 70:<br>  print('iyi')<br>elif puan &gt;= 50:<br>  print('orta')<br>else:<br>  print('zayıf')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "iyi",
+      "orta",
+      "pekiyi",
+      "zayıf"
+     ],
+     "a": 2,
+     "e": "Koşullar yukarıdan aşağı denetlenir; ilk doğru olan dal çalışır."
+    },
+    {
+     "q": "<span class='code'>puan = 97<br>if puan &gt;= 85:<br>  print('pekiyi')<br>elif puan &gt;= 70:<br>  print('iyi')<br>elif puan &gt;= 50:<br>  print('orta')<br>else:<br>  print('zayıf')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "orta",
+      "iyi",
+      "pekiyi",
+      "zayıf"
+     ],
+     "a": 2,
+     "e": "Koşullar yukarıdan aşağı denetlenir; ilk doğru olan dal çalışır."
+    },
+    {
+     "q": "‘Çay demleme’ algoritmasında <b>dördüncü</b> adım hangisidir?",
+     "c": [
+      "kaynar suyu dök",
+      "demliğe çay koy",
+      "suyu kaynat",
+      "demlenmesini bekle"
+     ],
+     "a": 3,
+     "e": "Doğru sıra: suyu kaynat → demliğe çay koy → kaynar suyu dök → demlenmesini bekle."
+    },
+    {
+     "q": "‘Sandviç hazırlama’ algoritmasının adımları hangi seçenekte doğru sıradadır?",
+     "c": [
+      "ekmeğe peynir koy → dilimleri üst üste koy → ikiye kes → iki dilim ekmek al",
+      "iki dilim ekmek al → ekmeğe peynir koy → dilimleri üst üste koy → ikiye kes",
+      "ikiye kes → dilimleri üst üste koy → ekmeğe peynir koy → iki dilim ekmek al",
+      "ekmeğe peynir koy → ikiye kes → dilimleri üst üste koy → iki dilim ekmek al"
+     ],
+     "a": 1,
+     "e": "Doğru sıra: iki dilim ekmek al → ekmeğe peynir koy → dilimleri üst üste koy → ikiye kes."
+    },
+    {
+     "q": "‘Sandviç hazırlama’ algoritmasında <b>ikinci</b> adım hangisidir?",
+     "c": [
+      "dilimleri üst üste koy",
+      "ikiye kes",
+      "ekmeğe peynir koy",
+      "iki dilim ekmek al"
+     ],
+     "a": 2,
+     "e": "Doğru sıra: iki dilim ekmek al → ekmeğe peynir koy → dilimleri üst üste koy → ikiye kes."
+    },
+    {
+     "q": "<span class='code'>puan = 60<br>if puan &gt;= 70:<br>  print('geçti')<br>else:<br>  print('kaldı')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "kaldı",
+      "geçti",
+      "geçti kaldı",
+      "puan"
+     ],
+     "a": 0,
+     "e": "60, 70 sayısından küçük."
+    },
+    {
+     "q": "‘Bilgisayarla çalışma’ algoritmasının adımları hangi seçenekte doğru sıradadır?",
+     "c": [
+      "bilgisayarı aç → oturum aç → programı başlat → dosyayı kaydet",
+      "dosyayı kaydet → programı başlat → oturum aç → bilgisayarı aç",
+      "oturum aç → programı başlat → dosyayı kaydet → bilgisayarı aç",
+      "programı başlat → dosyayı kaydet → oturum aç → bilgisayarı aç"
+     ],
+     "a": 0,
+     "e": "Doğru sıra: bilgisayarı aç → oturum aç → programı başlat → dosyayı kaydet."
+    },
+    {
+     "q": "<span class='code'>puan = 75<br>if puan &gt;= 60:<br>  print('geçti')<br>else:<br>  print('kaldı')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "geçti kaldı",
+      "kaldı",
+      "geçti",
+      "puan"
+     ],
+     "a": 2,
+     "e": "75, 60 sayısından büyük ya da eşit."
+    },
+    {
+     "q": "<span class='code'>puan = 71<br>if puan &gt;= 85:<br>  print('pekiyi')<br>elif puan &gt;= 70:<br>  print('iyi')<br>elif puan &gt;= 50:<br>  print('orta')<br>else:<br>  print('zayıf')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "zayıf",
+      "iyi",
+      "pekiyi",
+      "orta"
+     ],
+     "a": 1,
+     "e": "Koşullar yukarıdan aşağı denetlenir; ilk doğru olan dal çalışır."
+    },
+    {
+     "q": "<span class='code'>puan = 58<br>if puan &gt;= 85:<br>  print('pekiyi')<br>elif puan &gt;= 70:<br>  print('iyi')<br>elif puan &gt;= 50:<br>  print('orta')<br>else:<br>  print('zayıf')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "orta",
+      "zayıf",
+      "iyi",
+      "pekiyi"
+     ],
+     "a": 0,
+     "e": "Koşullar yukarıdan aşağı denetlenir; ilk doğru olan dal çalışır."
+    },
+    {
+     "q": "<span class='code'>puan = 46<br>if puan &gt;= 85:<br>  print('pekiyi')<br>elif puan &gt;= 70:<br>  print('iyi')<br>elif puan &gt;= 50:<br>  print('orta')<br>else:<br>  print('zayıf')</span>Bu program ekrana ne yazar?",
+     "c": [
+      "zayıf",
+      "iyi",
+      "pekiyi",
+      "orta"
+     ],
+     "a": 0,
+     "e": "Koşullar yukarıdan aşağı denetlenir; ilk doğru olan dal çalışır."
+    },
+    {
+     "q": "‘Omlet yapma’ algoritmasında <b>ikinci</b> adım hangisidir?",
+     "c": [
+      "karıştır",
+      "tavada pişir",
+      "malzemeleri hazırla",
+      "yumurtaları kır"
+     ],
+     "a": 3,
+     "e": "Doğru sıra: malzemeleri hazırla → yumurtaları kır → karıştır → tavada pişir."
+    }
+   ]
+  },
+  {
+   "title": "Doğru mu, yanlış mı?",
+   "items": [
+    {
+     "q": "Algoritmalar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Sözdizimi hatası olan program sorunsuz çalışır."
+     ],
+     "a": 0,
+     "e": "Mantık hatasında program çalışır ama sonuç yanlıştır."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Hata mesajı genellikle hatanın satırını gösterir."
+     ],
+     "a": 1,
+     "e": "‘Sözdizimi hatası olan program sorunsuz çalışır’ ifadesi yanlıştır. Program hiç başlamaz."
+    },
+    {
+     "q": "Algoritmalar ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 3,
+     "e": "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+    },
+    {
+     "q": "Algoritmalar ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir.",
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Bir kez çalışan program hatasızdır."
+     ],
+     "a": 3,
+     "e": "‘Bir kez çalışan program hatasızdır’ ifadesi yanlıştır. Başka girdilerde hata çıkabilir."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Bir kez çalışan program hatasızdır.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 3,
+     "e": "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+    },
+    {
+     "q": "Algoritmalar ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Bir kez çalışan program hatasızdır."
+     ],
+     "a": 1,
+     "e": "Hata mesajı genellikle hatanın satırını gösterir."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Sözdizimi hatası olan program sorunsuz çalışır."
+     ],
+     "a": 0,
+     "e": "Gerçekçi ve uç değerlerle test yapmak gerekir."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Mantık hatasını bilgisayar her zaman bulur."
+     ],
+     "a": 0,
+     "e": "Hata mesajı genellikle hatanın satırını gösterir."
+    },
+    {
+     "q": "Algoritmalar ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Hata mesajı genellikle hatanın satırını gösterir."
+     ],
+     "a": 2,
+     "e": "‘Mantık hatasını bilgisayar her zaman bulur’ ifadesi yanlıştır. Sonuçları kendimiz kontrol etmeliyiz."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade doğrudur?",
+     "c": [
+      "Bir kez çalışan program hatasızdır.",
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Akış şemasında başlangıç kare ile gösterilir."
+     ],
+     "a": 1,
+     "e": "Mantık hatasında program çalışır ama sonuç yanlıştır."
+    },
+    {
+     "q": "Hata ayıklama ile ilgili hangi ifade yanlıştır?",
+     "c": [
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 2,
+     "e": "‘Bir kez çalışan program hatasızdır’ ifadesi yanlıştır. Başka girdilerde hata çıkabilir."
+    },
+    {
+     "q": "Algoritmalar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Akış şemasında başlangıç kare ile gösterilir."
+     ],
+     "a": 0,
+     "e": "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+    },
+    {
+     "q": "Hata ayıklama hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 3,
+     "e": "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+    },
+    {
+     "q": "Algoritmalar hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir.",
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Sözdizimi hatası olan program sorunsuz çalışır."
+     ],
+     "a": 3,
+     "e": "‘Sözdizimi hatası olan program sorunsuz çalışır’ ifadesi yanlıştır. Program hiç başlamaz."
+    },
+    {
+     "q": "Algoritmalar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Mantık hatasını bilgisayar her zaman bulur."
+     ],
+     "a": 1,
+     "e": "Hata mesajı genellikle hatanın satırını gösterir."
+    },
+    {
+     "q": "Hata ayıklama hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Mantık hatasında program çalışır ama sonuç yanlıştır.",
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 2,
+     "e": "‘Sözdizimi hatası olan program sorunsuz çalışır’ ifadesi yanlıştır. Program hiç başlamaz."
+    },
+    {
+     "q": "Hata ayıklama hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir.",
+      "Akış şemasında başlangıç kare ile gösterilir.",
+      "Mantık hatasında program çalışır ama sonuç yanlıştır."
+     ],
+     "a": 2,
+     "e": "‘Akış şemasında başlangıç kare ile gösterilir’ ifadesi yanlıştır. Başla ve Bitir oval şekille gösterilir."
+    },
+    {
+     "q": "Algoritmalar hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Bir kez çalışan program hatasızdır.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Sözdizimi hatası olan program sorunsuz çalışır."
+     ],
+     "a": 0,
+     "e": "Gerçekçi ve uç değerlerle test yapmak gerekir."
+    },
+    {
+     "q": "Hata ayıklama hakkında aşağıdakilerden hangisi yanlıştır?",
+     "c": [
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Gerçekçi ve uç değerlerle test yapmak gerekir.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Akış şemasında karar adımı eşkenar dörtgenle gösterilir."
+     ],
+     "a": 2,
+     "e": "‘Mantık hatasını bilgisayar her zaman bulur’ ifadesi yanlıştır. Sonuçları kendimiz kontrol etmeliyiz."
+    },
+    {
+     "q": "Hata ayıklama hakkında aşağıdakilerden hangisi doğrudur?",
+     "c": [
+      "Sözdizimi hatası olan program sorunsuz çalışır.",
+      "Hata mesajı genellikle hatanın satırını gösterir.",
+      "Mantık hatasını bilgisayar her zaman bulur.",
+      "Bir kez çalışan program hatasızdır."
+     ],
+     "a": 1,
+     "e": "Hata mesajı genellikle hatanın satırını gösterir."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "tr",
+ "subject": "bilisim",
+ "grade": "7-sinif"
+}
