@@ -49,7 +49,7 @@ SUBJ = {
     ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "CBSE worksheets with answers for Computer Applications (165) in Class 9 and Class 10 and Computer Science (083) in Class 11 and Class 12: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Computer basics, cyber safety, spreadsheets, networking, HTML, cyber ethics, Python programming, Boolean logic, files, computer networks and SQL."},
     ("fr", "informatique"): {"name": "Informatique", "sort": 4,
-                             "intro": "Fiches d’informatique pour le lycée avec corrigés : SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
+                             "intro": "Fiches d’informatique avec corrigés, du collège au lycée : algorithmique et programmation avec Scratch et Python et compétences numériques de la 6e à la 3e, SNT en seconde et spécialité NSI en première et en terminale. Pour chaque chapitre, une leçon courte, 100 exercices corrigés en ligne et une fiche à imprimer (A4). Internet, le Web, les données, Python, la représentation des données, les algorithmes, les structures de données, les bases de données et les réseaux."},
     ("it", "informatica"): {"name": "Informatica", "sort": 4,
                             "intro": "Schede di informatica per il liceo scientifico, opzione scienze applicate, con soluzioni: per ogni argomento una lezione breve, 100 esercizi corretti online e una scheda da stampare (A4). Architettura del computer, codifica dei dati, algoritmi e programmazione in Python, foglio elettronico, Internet e reti, basi di dati e SQL, calcolo numerico, teoria della computazione e sicurezza."},
     ("ca-on", "computer-science"): {"name": "Computer Studies", "sort": 3,
@@ -128,6 +128,10 @@ IT = {
     "quinta-liceo": ("Quinta liceo", 13, "Informatica in quinta liceo: calcolo numerico, integrazione numerica e simulazione, complessità computazionale, teoria della computazione e macchina di Turing, servizi di rete, sicurezza delle reti."),
 }
 FR = {
+    "6e": ("6e", 6, "Informatique en 6e : algorithmes du quotidien, déplacements sur une grille, premiers pas avec Scratch, boucles et figures, matériel et logiciels, fichiers et dossiers, mots de passe et sécurité."),
+    "5e": ("5e", 7, "Informatique en 5e : coordonnées dans Scratch, boucles et polygones, conditions si… alors… sinon, variables, événements et messages, recherche et vérification de l’information, données personnelles."),
+    "4e": ("4e", 8, "Informatique en 4e : boucle répéter jusqu’à, opérateurs logiques, listes, binaire et codage de l’information, réseaux et Internet, tableur et formules, cybersécurité."),
+    "3e": ("3e", 9, "Informatique en 3e : programmes de calcul du brevet, blocs personnalisés, simulation et hasard, premiers programmes en Python, objets connectés, numérique et environnement."),
     "seconde": ("Seconde", 10, "SNT en seconde : Internet, le Web, les réseaux sociaux, les données structurées, la localisation et la cartographie, les objets connectés, la photographie numérique et la programmation en Python."),
     "premiere": ("Première", 11, "Spécialité NSI en première : bases 2, 10 et 16, entiers relatifs et flottants, booléens et codage du texte, tableaux, p-uplets et dictionnaires, données en tables, Web, architecture, réseaux, fonctions et tests, tris, dichotomie, gloutons et k plus proches voisins."),
     "terminale": ("Terminale", 12, "Spécialité NSI en terminale : programmation objet, piles et files, récursivité, arbres et graphes, bases de données et SQL, processus, routage, chiffrement, diviser pour régner, programmation dynamique et calculabilité."),

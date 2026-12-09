@@ -1926,16 +1926,16 @@ function topic_lc($name) {
 /* Computing (UK) and Computer Science (US): one set of topics, matched on the unit slug */
 function topic_defs_informatique_fr() {
     return array(
-        'algorithmique-et-programmation' => array('name' => 'Algorithmique et programmation', 'in' => '/(programmation|fonctions|tableaux|dictionnaires|tris|dichotomie|voisins|recursivite|piles|arbres|graphes|diviser|paradigmes)/', 'out' => '/^$/',
-            'blurb' => 'Python, fonctions et tests, tableaux et dictionnaires, tris, dichotomie, algorithmes gloutons, k plus proches voisins, récursivité, piles, arbres, graphes et programmation dynamique.'),
-        'representation-des-donnees' => array('name' => 'Représentation des données', 'in' => '/(entiers|booleens|photographie|securisation)/', 'out' => '/^$/',
+        'algorithmique-et-programmation' => array('name' => 'Algorithmique et programmation', 'in' => '/(programmation|fonctions|tableaux|dictionnaires|tris|dichotomie|voisins|recursivite|piles|arbres|graphes|diviser|paradigmes|^(algorithmes-du-quotidien|se-deplacer-sur-une-grille|premiers-pas-avec-scratch|boucles-et-figures|coordonnees-et-deplacements|boucles-et-polygones|conditions-si-alors-sinon|variables|evenements-et-messages|boucles-conditionnelles|operateurs-logiques|listes|programmes-de-calcul|blocs-personnalises|simulation-et-hasard|premiers-programmes-en-python)$)/', 'out' => '/^$/',
+            'blurb' => 'Scratch au collège (boucles, conditions, variables, listes, blocs personnalisés), Python, fonctions et tests, tableaux et dictionnaires, tris, dichotomie, algorithmes gloutons, k plus proches voisins, récursivité, piles, arbres, graphes et programmation dynamique.'),
+        'representation-des-donnees' => array('name' => 'Représentation des données', 'in' => '/(entiers|booleens|photographie|securisation|^binaire-et-codage$)/', 'out' => '/^$/',
             'blurb' => 'Bases 2, 10 et 16, complément à 2, flottants, booléens, codage du texte, images numériques et chiffrement.'),
-        'architecture-et-reseaux' => array('name' => 'Architecture, systèmes et réseaux', 'in' => '/(^internet$|reseaux-et|architecture|processus|routage|objets-connectes|localisation)/', 'out' => '/^$/',
-            'blurb' => 'Internet et les protocoles, adresses IP, routage, architecture de von Neumann, système d’exploitation, processus, objets connectés et géolocalisation.'),
-        'web-et-donnees' => array('name' => 'Web, données et bases de données', 'in' => '/(le-web|web-et|donnees|bases-de-donnees)/', 'out' => '/^$/',
-            'blurb' => 'Le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
-        'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire)/', 'out' => '/^$/',
-            'blurb' => 'Réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
+        'architecture-et-reseaux' => array('name' => 'Architecture, systèmes et réseaux', 'in' => '/(^internet$|reseaux-et|architecture|processus|routage|objets-connectes|localisation|^materiel-et-logiciels$|^fichiers-et-dossiers$)/', 'out' => '/^$/',
+            'blurb' => 'Matériel, logiciels et fichiers, Internet et les protocoles, adresses IP, routage, architecture de von Neumann, système d’exploitation, processus, objets connectés et géolocalisation.'),
+        'web-et-donnees' => array('name' => 'Web, données et bases de données', 'in' => '/(le-web|web-et|donnees|bases-de-donnees|^tableur-et-formules$|^rechercher-et-verifier-l-information$)/', 'out' => '/(coordonnees|donnees-personnelles)/',
+            'blurb' => 'Recherche et vérification de l’information, tableur, le Web, HTML et HTTP, formulaires, données structurées et fichiers CSV, données en tables, bases de données relationnelles et SQL.'),
+        'informatique-et-societe' => array('name' => 'Informatique et société', 'in' => '/(reseaux-sociaux|histoire|^mots-de-passe-et-securite$|^donnees-personnelles-et-identite-numerique$|^cybersecurite$|^le-numerique-et-l-environnement$)/', 'out' => '/^$/',
+            'blurb' => 'Mots de passe et cybersécurité, données personnelles, numérique et environnement, réseaux sociaux et graphes, cyberharcèlement, histoire de l’informatique et grandes figures.'),
     );
 }
 
