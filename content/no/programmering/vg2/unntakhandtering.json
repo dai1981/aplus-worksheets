@@ -1,0 +1,1157 @@
+{
+ "slug": "unntakhandtering",
+ "title": "Unntakhåndtering og feilsøking",
+ "seo_title": "Unntakhåndtering – Programmering og modellering X (Vg2): oppgaver med fasit",
+ "short_title": "Unntakhåndtering",
+ "domain": "Feilsøking og unntakshåndtering",
+ "standard_code": "LK20 Programmering og modellering X · Feilsøking og unntakshåndtering",
+ "standard_url": "https://www.udir.no/lk20/prm01-02",
+ "standard_text": "Elevene feilsøker program og håndterer unntak med try, except og finally. (sammendrag; LK20, læreplan i programmering og modellering X, Vg2)",
+ "meta_desc": "Øve på unntakhåndtering i programmering, Programmering og modellering X: syntaksfeil, kjøretidsfeil og logiske feil, unntak, try, except, finally, raise, vanlige unntak og debugger med nullpunkt. 100 øvelsesspørsmål online med forklaringer og et arbeidsblad til å skrive ut, med fasit.",
+ "key_big": "Predikere feilene",
+ "key_sub": "Med try og except tar programmet hånd om feil i stedet for å krasje.",
+ "body_html": "<h2>Slik tenker du</h2><p>Et <b>unntak</b> oppstår når noe går feil under kjøringen, for eksempel <b>ZeroDivisionError</b>, <b>ValueError</b> eller <b>IndexError</b>.</p><p>Koden som kan gi feil legges i <b>try</b>; <b>except</b> fanger et visst unntak og <b>finally</b> kjøres alltid.</p><p>Vid <b>feilsøking</b> bruker du utskrifter eller en debugger med <b>nullpunkt</b> for å se variablenes verdier.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>try: n = int(&#39;tolv&#39;) … except ValueError: print(&#39;ikke et heltal&#39;). Hva skrives ut?</p><p class='sn-ex-s'>int(&#39;tolv&#39;) gir ValueError.</p><p class='sn-ex-s'>except-blokken kjøres.</p><p class='sn-ex-a'>Svar: ikke et heltal</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Å fange alle unntak med en tomt except.</td><td>Fange det unntaket du forventer deg, så at andre feil syns.</td></tr><tr><td>Å tro at try retter feilen.</td><td>try fanger feilen; du bestemmer hva som skal skje.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hvilke feil kan ikke fanges med try og except?",
+   "a": "Syntaksfeil, fordi programmet da ikke starter i det hele tatt."
+  },
+  {
+   "q": "Hva er et nullpunkt?",
+   "a": "En markert rekke der debuggeren pausar programmet så at du kan undersøke variablene."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrep",
+   "items": [
+    {
+     "q": "Hva betyr ”unntak (exception)”?",
+     "c": [
+      "blokken der koden som kan gi feil kjøres",
+      "å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "en hendelse som avbryter den normale kjøringen når noe går feil",
+      "unntaket ved divisjon med null"
+     ],
+     "a": 2,
+     "e": "”unntak (exception)”: en hendelse som avbryter den normale kjøringen når noe går feil."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "KeyError – å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "try – unntaket når en indeks ikke finnes i listen",
+      "feilsøking – å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "ZeroDivisionError – unntaket når en nøkkel mangler i en ordbok"
+     ],
+     "a": 2,
+     "e": "”feilsøking”: å lete opp og riktige feil, for eksempel med utskrifter eller en debugger."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: unntaket når en indeks ikke finnes i listen?",
+     "c": [
+      "KeyError",
+      "IndexError",
+      "nullpunkt",
+      "ValueError"
+     ],
+     "a": 1,
+     "e": "”IndexError”: unntaket når en indeks ikke finnes i listen."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "try – blokken der koden som kan gi feil kjøres",
+      "unntak (exception) – unntaket når en indeks ikke finnes i listen",
+      "KeyError – unntaket når en nøkkel mangler i en ordbok",
+      "ZeroDivisionError – unntaket ved divisjon med null"
+     ],
+     "a": 1,
+     "e": "Riktig par er: unntak (exception) – en hendelse som avbryter den normale kjøringen når noe går feil."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å lete opp og riktige feil, for eksempel med utskrifter eller en debugger?",
+     "c": [
+      "ValueError",
+      "KeyError",
+      "feilsøking",
+      "unntak (exception)"
+     ],
+     "a": 2,
+     "e": "”feilsøking”: å lete opp og riktige feil, for eksempel med utskrifter eller en debugger."
+    },
+    {
+     "q": "Hva betyr ”IndexError”?",
+     "c": [
+      "unntaket når en indeks ikke finnes i listen",
+      "unntaket når en nøkkel mangler i en ordbok",
+      "unntaket ved divisjon med null",
+      "blokken som overhales et visst unntak oppstår"
+     ],
+     "a": 0,
+     "e": "”IndexError”: unntaket når en indeks ikke finnes i listen."
+    },
+    {
+     "q": "Hva betyr ”nullpunkt”?",
+     "c": [
+      "en plass der debuggeren står programmet så at du kan se på variablene",
+      "en hendelse som avbryter den normale kjøringen når noe går feil",
+      "blokken som alltid kors, med eller uten feil",
+      "unntaket når en indeks ikke finnes i listen"
+     ],
+     "a": 0,
+     "e": "”nullpunkt”: en plass der debuggeren står programmet så at du kan se på variablene."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: blokken som alltid kors, med eller uten feil?",
+     "c": [
+      "feilsøking",
+      "ValueError",
+      "finally",
+      "try"
+     ],
+     "a": 2,
+     "e": "”finally”: blokken som alltid kors, med eller uten feil."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: unntaket når et verdi har feil form, som int(&#39;abc&#39;)?",
+     "c": [
+      "raise",
+      "IndexError",
+      "KeyError",
+      "ValueError"
+     ],
+     "a": 3,
+     "e": "”ValueError”: unntaket når et verdi har feil form, som int(&#39;abc&#39;)."
+    },
+    {
+     "q": "Hva betyr ”try”?",
+     "c": [
+      "å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "blokken der koden som kan gi feil kjøres",
+      "unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "unntaket når en indeks ikke finnes i listen"
+     ],
+     "a": 1,
+     "e": "”try”: blokken der koden som kan gi feil kjøres."
+    },
+    {
+     "q": "Hva betyr ”finally”?",
+     "c": [
+      "unntaket når en indeks ikke finnes i listen",
+      "blokken som alltid kors, med eller uten feil",
+      "en hendelse som avbryter den normale kjøringen når noe går feil",
+      "unntaket ved divisjon med null"
+     ],
+     "a": 1,
+     "e": "”finally”: blokken som alltid kors, med eller uten feil."
+    },
+    {
+     "q": "Hva betyr ”except”?",
+     "c": [
+      "unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "unntaket ved divisjon med null",
+      "blokken som overhales et visst unntak oppstår"
+     ],
+     "a": 3,
+     "e": "”except”: blokken som overhales et visst unntak oppstår."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: unntaket når en nøkkel mangler i en ordbok?",
+     "c": [
+      "nullpunkt",
+      "KeyError",
+      "raise",
+      "try"
+     ],
+     "a": 1,
+     "e": "”KeyError”: unntaket når en nøkkel mangler i en ordbok."
+    },
+    {
+     "q": "Hva betyr ”KeyError”?",
+     "c": [
+      "kommandoen som utløser et unntak",
+      "en hendelse som avbryter den normale kjøringen når noe går feil",
+      "unntaket når en nøkkel mangler i en ordbok",
+      "å lete opp og riktige feil, for eksempel med utskrifter eller en debugger"
+     ],
+     "a": 2,
+     "e": "”KeyError”: unntaket når en nøkkel mangler i en ordbok."
+    },
+    {
+     "q": "Hva betyr ”raise”?",
+     "c": [
+      "kommandoen som utløser et unntak",
+      "unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "blokken som overhales et visst unntak oppstår",
+      "unntaket ved divisjon med null"
+     ],
+     "a": 0,
+     "e": "”raise”: kommandoen som utløser et unntak."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "except – blokken som overhales et visst unntak oppstår",
+      "ValueError – unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "try – blokken der koden som kan gi feil kjøres",
+      "ZeroDivisionError – blokken der koden som kan gi feil kjøres"
+     ],
+     "a": 3,
+     "e": "Riktig par er: ZeroDivisionError – unntaket vid divisjon med null."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: blokken som overhales et visst unntak oppstår?",
+     "c": [
+      "nullpunkt",
+      "KeyError",
+      "feilsøking",
+      "except"
+     ],
+     "a": 3,
+     "e": "”except”: blokken som overhales et visst unntak oppstår."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "ZeroDivisionError – unntaket ved divisjon med null",
+      "unntak (exception) – unntaket ved divisjon med null",
+      "IndexError – unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "ValueError – en plass der debuggeren står programmet så at du kan se på variablene"
+     ],
+     "a": 0,
+     "e": "”ZeroDivisionError”: unntaket ved divisjon med null."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: blokken der koden som kan gi feil kjøres?",
+     "c": [
+      "ValueError",
+      "nullpunkt",
+      "feilsøking",
+      "try"
+     ],
+     "a": 3,
+     "e": "”try”: blokken der koden som kan gi feil kjøres."
+    },
+    {
+     "q": "Hva betyr ”feilsøking”?",
+     "c": [
+      "å lete opp og riktige feil, for eksempel med utskrifter eller en debugger",
+      "unntaket når en indeks ikke finnes i listen",
+      "unntaket ved divisjon med null",
+      "blokken der koden som kan gi feil kjøres"
+     ],
+     "a": 0,
+     "e": "”feilsøking”: å lete opp og riktige feil, for eksempel med utskrifter eller en debugger."
+    }
+   ]
+  },
+  {
+   "title": "Unntak i Python",
+   "items": [
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;tolv&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "ikke et heltal",
+      "None",
+      "tjuefire",
+      "0"
+     ],
+     "a": 0,
+     "e": "int kan ikke gjøre om teksten ”tolv” til et heltal, så ValueError fanges."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 19 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "0",
+      "19",
+      "klart",
+      "divisjon med null"
+     ],
+     "a": 3,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 54 // 6<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "9",
+      "54",
+      "1"
+     ],
+     "a": 0,
+     "e": "Ingen feil oppstår, så x blir 9; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 6 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "divisjon med null",
+      "6",
+      "0",
+      "klart"
+     ],
+     "a": 0,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 18 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "klart",
+      "18",
+      "divisjon med null",
+      "0"
+     ],
+     "a": 2,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 48 // 8<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "48",
+      "1",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "Ingen feil oppstår, så x blir 6; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>print([1, 2][5])</span>Vilket unntak (exception) oppstår?",
+     "c": [
+      "ValueError",
+      "ZeroDivisionError",
+      "IndexError",
+      "KeyError"
+     ],
+     "a": 2,
+     "e": "[1, 2][5] gir IndexError."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 42 // 3<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "15",
+      "14",
+      "42"
+     ],
+     "a": 1,
+     "e": "Ingen feil oppstår, så x blir 14; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 11 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "11",
+      "0",
+      "divisjon med null",
+      "klart"
+     ],
+     "a": 2,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 20 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "0",
+      "klart",
+      "divisjon med null"
+     ],
+     "a": 3,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>print(int(&#39;7a&#39;))</span>Vilket unntak (exception) oppstår?",
+     "c": [
+      "KeyError",
+      "ValueError",
+      "IndexError",
+      "ZeroDivisionError"
+     ],
+     "a": 1,
+     "e": "int(&#39;7a&#39;) gir ValueError."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 8 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "klart",
+      "0",
+      "divisjon med null"
+     ],
+     "a": 3,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;abc&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "abcabc",
+      "ikke et heltal",
+      "0"
+     ],
+     "a": 2,
+     "e": "int kan ikke gjøre om teksten ”abc” til et heltal, så ValueError fanges."
+    },
+    {
+     "q": "<span class='code'>print(1 / 0)</span>Vilket unntak (exception) oppstår?",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "ValueError",
+      "ZeroDivisionError"
+     ],
+     "a": 3,
+     "e": "1 / 0 gir ZeroDivisionError."
+    },
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "ikke et heltal",
+      "None",
+      "",
+      "0"
+     ],
+     "a": 0,
+     "e": "int kan ikke gjøre om teksten ”” til et heltal, så ValueError fanges."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 12 // 4<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "12",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "Ingen feil oppstår, så x blir 3; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 64 // 4<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "17",
+      "16",
+      "64",
+      "1"
+     ],
+     "a": 0,
+     "e": "Ingen feil oppstår, så x blir 16; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 12 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "0",
+      "divisjon med null",
+      "12",
+      "klart"
+     ],
+     "a": 1,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 7 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "7",
+      "divisjon med null",
+      "klart",
+      "0"
+     ],
+     "a": 1,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;y&#39;: 1}<br>print(d[&#39;x&#39;])</span>Vilket unntak (exception) oppstår?",
+     "c": [
+      "IndexError",
+      "KeyError",
+      "ZeroDivisionError",
+      "ValueError"
+     ],
+     "a": 1,
+     "e": "d[&#39;x&#39;] gir KeyError."
+    }
+   ]
+  },
+  {
+   "title": "Finne feilen",
+   "items": [
+    {
+     "q": "<span class='code'>x = 5<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 1",
+      "rekke 3",
+      "rekke 2",
+      "rekke 4"
+     ],
+     "a": 3,
+     "e": "Feilen er på rekke 4: x = x-1 står utenfor loopen (ikke inndratt), så loopen tar aldri slutt."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 4):<br>s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "rekke 1",
+      "rekke 4",
+      "rekke 2"
+     ],
+     "a": 0,
+     "e": "Feilen er på rekke 3: rekken i loopen må være inndratt."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 5):<br>s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 4",
+      "rekke 1",
+      "rekke 3",
+      "rekke 2"
+     ],
+     "a": 2,
+     "e": "Feilen er på rekke 3: rekken i loopen må være inndratt."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "rekke 4",
+      "rekke 1",
+      "rekke 2"
+     ],
+     "a": 1,
+     "e": "Feilen er på rekke 4: x = x-1 står utenfor loopen (ikke inndratt), så loopen tar aldri slutt."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 7)<br>  s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "rekke 1",
+      "rekke 4",
+      "rekke 2"
+     ],
+     "a": 3,
+     "e": "Feilen er på rekke 2: kolonet i slutet av for-rekken mangler."
+    },
+    {
+     "q": "<span class='code'>n = 3<br>if n = 3:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "det er ingen feil",
+      "rekke 2",
+      "rekke 1"
+     ],
+     "a": 2,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 4)<br>  s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 4",
+      "rekke 3",
+      "rekke 2",
+      "rekke 1"
+     ],
+     "a": 2,
+     "e": "Feilen er på rekke 2: kolonet i slutet av for-rekken mangler."
+    },
+    {
+     "q": "<span class='code'>n = 5<br>if n = 5:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "det er ingen feil",
+      "rekke 1",
+      "rekke 3",
+      "rekke 2"
+     ],
+     "a": 3,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 8):<br>  s = s + i<br>print(&#39;summa:&#39;, s</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 2",
+      "rekke 3",
+      "rekke 4",
+      "rekke 1"
+     ],
+     "a": 2,
+     "e": "Feilen er på rekke 4: slutteparentesen mangler."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 1",
+      "rekke 4",
+      "rekke 3",
+      "rekke 2"
+     ],
+     "a": 1,
+     "e": "Feilen er på rekke 4: x = x-1 står utenfor loopen (ikke inndratt), så loopen tar aldri slutt."
+    },
+    {
+     "q": "<span class='code'>x = 6<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "rekke 2",
+      "rekke 1",
+      "rekke 4"
+     ],
+     "a": 3,
+     "e": "Feilen er på rekke 4: x = x-1 står utenfor loopen (ikke inndratt), så loopen tar aldri slutt."
+    },
+    {
+     "q": "<span class='code'>n = 6<br>if n = 6:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 1",
+      "det er ingen feil",
+      "rekke 3",
+      "rekke 2"
+     ],
+     "a": 3,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    },
+    {
+     "q": "<span class='code'>n = 8<br>if n = 8:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "det er ingen feil",
+      "rekke 2",
+      "rekke 3",
+      "rekke 1"
+     ],
+     "a": 1,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 9):<br>s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 3",
+      "rekke 4",
+      "rekke 2",
+      "rekke 1"
+     ],
+     "a": 0,
+     "e": "Feilen er på rekke 3: rekken i loopen må være inndratt."
+    },
+    {
+     "q": "<span class='code'>alder = input(&#39;Ålder: &#39;)<br>ar = 2026 - alder<br>print(ar)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "det er ingen feil",
+      "rekke 2",
+      "rekke 3",
+      "rekke 1"
+     ],
+     "a": 1,
+     "e": "Feilen er på rekke 2: input gir tekst, så du må først bruke int(alder)."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 6)<br>  s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 2",
+      "rekke 3",
+      "rekke 1",
+      "rekke 4"
+     ],
+     "a": 0,
+     "e": "Feilen er på rekke 2: kolonet i slutet av for-rekken mangler."
+    },
+    {
+     "q": "<span class='code'>x = 7<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 2",
+      "rekke 4",
+      "rekke 3",
+      "rekke 1"
+     ],
+     "a": 1,
+     "e": "Feilen er på rekke 4: x = x-1 står utenfor loopen (ikke inndratt), så loopen tar aldri slutt."
+    },
+    {
+     "q": "<span class='code'>n = 4<br>if n = 4:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 2",
+      "rekke 1",
+      "rekke 3",
+      "det er ingen feil"
+     ],
+     "a": 0,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 8)<br>  s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 2",
+      "rekke 3",
+      "rekke 1",
+      "rekke 4"
+     ],
+     "a": 0,
+     "e": "Feilen er på rekke 2: kolonet i slutet av for-rekken mangler."
+    },
+    {
+     "q": "<span class='code'>n = 7<br>if n = 7:<br>  print(&#39;lika&#39;)</span>Programmet inneholder en feil. På hvilken rekke er feilen?",
+     "c": [
+      "rekke 1",
+      "det er ingen feil",
+      "rekke 2",
+      "rekke 3"
+     ],
+     "a": 2,
+     "e": "Feilen er på rekke 2: for å sammenligne bruker man ==, ikke =."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller usant?",
+   "items": [
+    {
+     "q": "Hvilken setning om feilsøking stemmer?",
+     "c": [
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "En debugger retter feilene automatisk.",
+      "except kjøres alltid."
+     ],
+     "a": 0,
+     "e": "int(&#39;abc&#39;) gir et ValueError."
+    },
+    {
+     "q": "Hvilken påstand om unntak er sant?",
+     "c": [
+      "1 / 0 gir verdien 0 i Python.",
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "except kjøres alltid.",
+      "En syntaksfeil kan fanges med try og except i samme fil."
+     ],
+     "a": 1,
+     "e": "Det er bedre å fange et bestemt unntak enn alle unntak."
+    },
+    {
+     "q": "Hvilken påstand om unntak er sant?",
+     "c": [
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "except kjøres alltid.",
+      "1 / 0 gir verdien 0 i Python."
+     ],
+     "a": 0,
+     "e": "int(&#39;abc&#39;) gir et ValueError."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer?",
+     "c": [
+      "1 / 0 gir verdien 0 i Python.",
+      "En debugger retter feilene automatisk.",
+      "except kjøres alltid.",
+      "Et nullpunkt stopper programmet i debuggeren."
+     ],
+     "a": 3,
+     "e": "Et nullpunkt stopper programmet i debuggeren."
+    },
+    {
+     "q": "Hvilken setning om feilsøking stemmer?",
+     "c": [
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "except kjøres alltid.",
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "En debugger retter feilene automatisk."
+     ],
+     "a": 0,
+     "e": "Et nullpunkt stopper programmet i debuggeren."
+    },
+    {
+     "q": "Hvilken setning om feilsøking stemmer?",
+     "c": [
+      "1 / 0 gir verdien 0 i Python.",
+      "En debugger retter feilene automatisk.",
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "Det er bedre å fange et bestemt unntak enn alle unntak."
+     ],
+     "a": 3,
+     "e": "Det er bedre å fange et bestemt unntak enn alle unntak."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer?",
+     "c": [
+      "finally kjøres alltid.",
+      "except kjøres alltid.",
+      "1 / 0 gir verdien 0 i Python.",
+      "En syntaksfeil kan fanges med try og except i samme fil."
+     ],
+     "a": 0,
+     "e": "finally kjøres alltid."
+    },
+    {
+     "q": "Hvilken setning om feilsøking stemmer ikke?",
+     "c": [
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "finally kjøres alltid.",
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "En syntaksfeil kan fanges med try og except i samme fil."
+     ],
+     "a": 3,
+     "e": "Setningen ”En syntaksfeil kan fanges med try og except i samme fil” er falsk. Ved syntaksfeil kjøres programmet ikke i det hele tatt."
+    },
+    {
+     "q": "Hvilken påstand om feilsøking er usant?",
+     "c": [
+      "finally kjøres alltid.",
+      "Med try og except kan programmet fortsette tross en feil.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "1 / 0 gir verdien 0 i Python."
+     ],
+     "a": 3,
+     "e": "Setningen ”1 / 0 gir verdien 0 i Python” er falsk. Det gir ZeroDivisionError."
+    },
+    {
+     "q": "Hvilken setning om feilsøking stemmer ikke?",
+     "c": [
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "En debugger retter feilene automatisk.",
+      "finally kjøres alltid.",
+      "Et nullpunkt stopper programmet i debuggeren."
+     ],
+     "a": 1,
+     "e": "Setningen ”En debugger retter feilene automatisk” er falsk. En debugger hjelper deg å finne feilen; du retter det selv."
+    },
+    {
+     "q": "Hvilken påstand om unntak er usant?",
+     "c": [
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "1 / 0 gir verdien 0 i Python.",
+      "finally kjøres alltid.",
+      "int(&#39;abc&#39;) gir et ValueError."
+     ],
+     "a": 1,
+     "e": "Setningen ”1 / 0 gir verdien 0 i Python” er falsk. Det gir ZeroDivisionError."
+    },
+    {
+     "q": "Hvilken påstand om feilsøking er sant?",
+     "c": [
+      "En debugger retter feilene automatisk.",
+      "except kjøres alltid.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "1 / 0 gir verdien 0 i Python."
+     ],
+     "a": 2,
+     "e": "Et nullpunkt stopper programmet i debuggeren."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer ikke?",
+     "c": [
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "1 / 0 gir verdien 0 i Python.",
+      "finally kjøres alltid.",
+      "int(&#39;abc&#39;) gir et ValueError."
+     ],
+     "a": 1,
+     "e": "Setningen ”1 / 0 gir verdien 0 i Python” er falsk. Det gir ZeroDivisionError."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer ikke?",
+     "c": [
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "En debugger retter feilene automatisk.",
+      "Med try og except kan programmet fortsette tross en feil."
+     ],
+     "a": 2,
+     "e": "Setningen ”En debugger retter feilene automatisk” er falsk. En debugger hjelper deg å finne feilen; du retter det selv."
+    },
+    {
+     "q": "Hvilken setning om feilsøking stemmer ikke?",
+     "c": [
+      "1 / 0 gir verdien 0 i Python.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "finally kjøres alltid."
+     ],
+     "a": 0,
+     "e": "Setningen ”1 / 0 gir verdien 0 i Python” er falsk. Det gir ZeroDivisionError."
+    },
+    {
+     "q": "Hvilken påstand om feilsøking er usant?",
+     "c": [
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "except kjøres alltid.",
+      "finally kjøres alltid."
+     ],
+     "a": 2,
+     "e": "Setningen ”except kors alltid” er falsk. except kors bare om unntaket oppstår."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer?",
+     "c": [
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "En debugger retter feilene automatisk.",
+      "except kjøres alltid.",
+      "int(&#39;abc&#39;) gir et ValueError."
+     ],
+     "a": 3,
+     "e": "int(&#39;abc&#39;) gir et ValueError."
+    },
+    {
+     "q": "Hvilken påstand om unntak er usant?",
+     "c": [
+      "int(&#39;abc&#39;) gir et ValueError.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "En debugger retter feilene automatisk.",
+      "finally kjøres alltid."
+     ],
+     "a": 2,
+     "e": "Setningen ”En debugger retter feilene automatisk” er falsk. En debugger hjelper deg å finne feilen; du retter det selv."
+    },
+    {
+     "q": "Hvilken påstand om feilsøking er sant?",
+     "c": [
+      "1 / 0 gir verdien 0 i Python.",
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "En syntaksfeil kan fanges med try og except i samme fil.",
+      "except kjøres alltid."
+     ],
+     "a": 1,
+     "e": "Det er bedre å fange et bestemt unntak enn alle unntak."
+    },
+    {
+     "q": "Hvilken setning om unntak stemmer ikke?",
+     "c": [
+      "Det er bedre å fange et bestemt unntak enn alle unntak.",
+      "Et nullpunkt stopper programmet i debuggeren.",
+      "except kjøres alltid.",
+      "Med try og except kan programmet fortsette tross en feil."
+     ],
+     "a": 2,
+     "e": "Setningen ”except kors alltid” er falsk. except kors bare om unntaket oppstår."
+    }
+   ]
+  },
+  {
+   "title": "Blandet øvelse",
+   "items": [
+    {
+     "q": "<span class='code'>try:<br>  x = 60 // 3<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "60",
+      "20",
+      "21"
+     ],
+     "a": 3,
+     "e": "Ingen feil oppstår, så x blir 20; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>t = [13, 2]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "indeks mangler",
+      "13",
+      "2"
+     ],
+     "a": 1,
+     "e": "Listen har bare indeks 0 og 1, så IndexError fanges."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 99 // 9<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "12",
+      "11",
+      "99"
+     ],
+     "a": 1,
+     "e": "Ingen feil oppstår, så x blir 11; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 10 // 5<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "10",
+      "3",
+      "1"
+     ],
+     "a": 2,
+     "e": "Ingen feil oppstår, så x blir 2; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "nullpunkt – unntaket når en nøkkel mangler i en ordbok",
+      "feilsøking – blokken som alltid kors, med eller uten feil",
+      "unntak (exception) – en hendelse som avbryter den normale kjøringen når noe går feil",
+      "finally – unntaket når en indeks ikke finnes i listen"
+     ],
+     "a": 2,
+     "e": "”unntak (exception)”: en hendelse som avbryter den normale kjøringen når noe går feil."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "except – blokken som overhales et visst unntak oppstår",
+      "raise – blokken som alltid kors, med eller uten feil",
+      "IndexError – unntaket når en indeks ikke finnes i listen",
+      "try – blokken der koden som kan gi feil kjøres"
+     ],
+     "a": 1,
+     "e": "Riktig par er: raise – kommandoen som utløser et unntak."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 14 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "divisjon med null",
+      "klart",
+      "0",
+      "14"
+     ],
+     "a": 0,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    },
+    {
+     "q": "<span class='code'>t = [2, 9]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "None",
+      "9",
+      "indeks mangler"
+     ],
+     "a": 3,
+     "e": "Listen har bare indeks 0 og 1, så IndexError fanges."
+    },
+    {
+     "q": "<span class='code'>t = [4, 8]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "None",
+      "4",
+      "indeks mangler"
+     ],
+     "a": 3,
+     "e": "Listen har bare indeks 0 og 1, så IndexError fanges."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 45 // 9<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "5",
+      "6",
+      "45"
+     ],
+     "a": 2,
+     "e": "Ingen feil oppstår, så x blir 5; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "ZeroDivisionError – unntaket når en nøkkel mangler i en ordbok",
+      "IndexError – unntaket når en indeks ikke finnes i listen",
+      "finally – blokken som alltid kors, med eller uten feil",
+      "nullpunkt – en plass der debuggeren står programmet så at du kan se på variablene"
+     ],
+     "a": 0,
+     "e": "Riktig par er: ZeroDivisionError – unntaket vid divisjon med null."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 54 // 9<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "54",
+      "6",
+      "7",
+      "1"
+     ],
+     "a": 2,
+     "e": "Ingen feil oppstår, så x blir 6; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 32 // 4<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "9",
+      "32",
+      "8"
+     ],
+     "a": 1,
+     "e": "Ingen feil oppstår, så x blir 8; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: en hendelse som avbryter den normale kjøringen når noe går feil?",
+     "c": [
+      "IndexError",
+      "unntak (exception)",
+      "feilsøking",
+      "raise"
+     ],
+     "a": 1,
+     "e": "”unntak (exception)”: en hendelse som avbryter den normale kjøringen når noe går feil."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "unntak (exception) – en hendelse som avbryter den normale kjøringen når noe går feil",
+      "try – blokken der koden som kan gi feil kjøres",
+      "KeyError – unntaket når en nøkkel mangler i en ordbok",
+      "nullpunkt – unntaket når en nøkkel mangler i en ordbok"
+     ],
+     "a": 3,
+     "e": "Riktig par er: nullpunkt – en plass der debuggeren står programmet så at du kan se på variablene."
+    },
+    {
+     "q": "Hva betyr ”ValueError”?",
+     "c": [
+      "unntaket når et verdi har feil form, som int(&#39;abc&#39;)",
+      "blokken som alltid kors, med eller uten feil",
+      "en plass der debuggeren står programmet så at du kan se på variablene",
+      "kommandoen som utløser et unntak"
+     ],
+     "a": 0,
+     "e": "”ValueError”: unntaket når et verdi har feil form, som int(&#39;abc&#39;)."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 90 // 6<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "1",
+      "15",
+      "90"
+     ],
+     "a": 0,
+     "e": "Ingen feil oppstår, så x blir 15; finally kjøres alltid og legger til 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;3,5&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "3,53,5",
+      "0",
+      "ikke et heltal",
+      "None"
+     ],
+     "a": 2,
+     "e": "int kan ikke gjøre om teksten ”3,5” til et heltal, så ValueError fanges."
+    },
+    {
+     "q": "<span class='code'>t = [10, 5]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "10",
+      "5",
+      "indeks mangler"
+     ],
+     "a": 3,
+     "e": "Listen har bare indeks 0 og 1, så IndexError fanges."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 16 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "divisjon med null",
+      "klart",
+      "0",
+      "16"
+     ],
+     "a": 0,
+     "e": "Divisjon med null gir ZeroDivisionError og da kors except-blokken."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 9,
+ "updated": "2026-12-09",
+ "country": "no",
+ "subject": "programmering",
+ "grade": "vg2"
+}

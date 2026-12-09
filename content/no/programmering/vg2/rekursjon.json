@@ -1,0 +1,1157 @@
+{
+ "slug": "rekursjon",
+ "title": "Rekursjon",
+ "seo_title": "Rekursjon – Programmering og modellering X (Vg2): oppgaver med fasit",
+ "short_title": "Rekursjon",
+ "domain": "Algoritmer og datastrukturer",
+ "standard_code": "LK20 Programmering og modellering X · Algoritmer og datastrukturer",
+ "standard_url": "https://www.udir.no/lk20/prm01-02",
+ "standard_text": "Elevene forklarer og sporer enkle rekursive funksjoner og sammenlign dem med iterative løsninger. (sammendrag; LK20, læreplan i programmering og modellering X, Vg2)",
+ "meta_desc": "Øve på rekursjon i programmering, Programmering og modellering X: basetilfelle og rekursivt anrop, anropstabelen, RecursionError, fakultet, potenser, tallsum og Fibonaccitalen. 100 øvelsesspørsmål online med forklaringer og et arbeidsblad til å skrive ut, med fasit.",
+ "key_big": "Basetilfelle først",
+ "key_sub": "En salgskursiv funksjon må nå et basetilfelle på tvers å gjøre problemet mindre i hvert anrop.",
+ "body_html": "<h2>Slik tenker du</h2><p>En <b>salgskursiv funksjon</b> ringer seg selv med et mindre problem. <b>Basetilfellet returnerer</b> direkte.</p><p>Hvert anrop økes <b>anropstabelen</b>; når basetilfellet nås telles tilsvarene ut bakover.</p><p>En naiv salgskursiv Fibonaccifunktion ringer seg selv veldig mange ganger; en loop er ofte raskere.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>def s(n): if n &lt; 10: return n, ellers return n % 10 + s(n // 10). Hva er s(472)?</p><p class='sn-ex-s'>2 + s(47).</p><p class='sn-ex-s'>7 + s(4) = 7 + 4.</p><p class='sn-ex-a'>Svar: 13</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Å skrive basetilfellet etter det rekursive anropet.</td><td>Basetilfellet må prøves først.</td></tr><tr><td>Å tro at rekursjon ikke koster minne.</td><td>Hvert anrop tar plass på anropstabelen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hvilke problem passer for rekursjon?",
+   "a": "Problem som består av mindre problem av samme slags, som tre, kortstrukturer og dele og herske."
+  },
+  {
+   "q": "Hvordan djup rekursjon klarer Python?",
+   "a": "Som standard omtrent 1 000 nivå; derefter blir det RecursionError."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrep",
+   "items": [
+    {
+     "q": "Hva betyr ”basetilfelle”?",
+     "c": [
+      "tilfellet som gir svaret rett og stopper rekursjonen",
+      "å dele problemet, løse delene og slå sammen tilsvarene",
+      "feilen i Python når det blir for mange anrop i rekke",
+      "når en funksjon ringer seg selv"
+     ],
+     "a": 0,
+     "e": "”basetilfelle”: tilfellet som gir svaret rett og stopper rekursjonen."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: anropet der funksjonen ringer seg selv med et mindre problem?",
+     "c": [
+      "fakultet",
+      "rekursivt anrop",
+      "iterativ løsning",
+      "anropstabel"
+     ],
+     "a": 1,
+     "e": "”rekursivt anrop”: anropet der funksjonen ringer seg selv med et mindre problem."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: minnet der hvert pågående anrop spares?",
+     "c": [
+      "anropstabel",
+      "dele og herske",
+      "rekursivt anrop",
+      "iterativ løsning"
+     ],
+     "a": 0,
+     "e": "”anropstabel”: minnet der hvert pågående anrop spares."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "rekursjon – en løsning med en loop i stedet for rekursjon",
+      "dele og herske – å dele problemet, løse delene og slå sammen tilsvarene",
+      "RecursionError – feilen i Python når det blir for mange anrop i rekke",
+      "basetilfelle – tilfellet som gir svaret rett og stopper rekursjonen"
+     ],
+     "a": 0,
+     "e": "Riktig par er: rekursjon – når en funksjon ringer seg selv."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: summen av tallene i et tall?",
+     "c": [
+      "fakultet",
+      "anropstabel",
+      "rekursivt anrop",
+      "tallsum"
+     ],
+     "a": 3,
+     "e": "”tallsum”: summen av tallene i et tall."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: feilen i Python når det blir for mange anrop i rekke?",
+     "c": [
+      "Fibonaccitalen",
+      "rekursivt anrop",
+      "anropstabel",
+      "RecursionError"
+     ],
+     "a": 3,
+     "e": "”RecursionError”: feilen i Python når det blir for mange anrop i rekke."
+    },
+    {
+     "q": "Hva betyr ”Fibonaccitalen”?",
+     "c": [
+      "tilfellet som gir svaret rett og stopper rekursjonen",
+      "feilen i Python når det blir for mange anrop i rekke",
+      "tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående",
+      "summen av tallene i et tall"
+     ],
+     "a": 2,
+     "e": "”Fibonaccitalen”: tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående."
+    },
+    {
+     "q": "Hva betyr ”rekursivt anrop”?",
+     "c": [
+      "minnet der hvert pågående anrop spares",
+      "summen av tallene i et tall",
+      "anropet der funksjonen ringer seg selv med et mindre problem",
+      "n! = 1 · 2 · … · n"
+     ],
+     "a": 2,
+     "e": "”rekursivt anrop”: anropet der funksjonen ringer seg selv med et mindre problem."
+    },
+    {
+     "q": "Hva betyr ”dele og herske”?",
+     "c": [
+      "når en funksjon ringer seg selv",
+      "n! = 1 · 2 · … · n",
+      "å dele problemet, løse delene og slå sammen tilsvarene",
+      "anropet der funksjonen ringer seg selv med et mindre problem"
+     ],
+     "a": 2,
+     "e": "”dele og herske”: å dele problemet, løse delene og slå sammen tilsvarene."
+    },
+    {
+     "q": "Hva betyr ”tallsum”?",
+     "c": [
+      "minnet der hvert pågående anrop spares",
+      "tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående",
+      "summen av tallene i et tall",
+      "anropet der funksjonen ringer seg selv med et mindre problem"
+     ],
+     "a": 2,
+     "e": "”tallsum”: summen av tallene i et tall."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: en løsning med en loop i stedet for rekursjon?",
+     "c": [
+      "RecursionError",
+      "iterativ løsning",
+      "rekursjon",
+      "anropstabel"
+     ],
+     "a": 1,
+     "e": "”iterativ løsning”: en løsning med en loop i stedet for rekursjon."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "iterativ løsning – minnet der hvert pågående anrop spares",
+      "tallsum – summen av tallene i et tall",
+      "rekursivt anrop – anropet der funksjonen ringer seg selv med et mindre problem",
+      "Fibonaccitalen – tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående"
+     ],
+     "a": 0,
+     "e": "Riktig par er: iterativ løsning – en løsning med en loop i stedet for rekursjon."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: når en funksjon ringer seg selv?",
+     "c": [
+      "dele og herske",
+      "tallsum",
+      "Fibonaccitalen",
+      "rekursjon"
+     ],
+     "a": 3,
+     "e": "”rekursjon”: når en funksjon ringer seg selv."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: tilfellet som gir svaret rett og stopper rekursjonen?",
+     "c": [
+      "basetilfelle",
+      "dele og herske",
+      "Fibonaccitalen",
+      "rekursivt anrop"
+     ],
+     "a": 0,
+     "e": "”basetilfelle”: tilfellet som gir svaret rett og stopper rekursjonen."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "Fibonaccitalen – tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående",
+      "RecursionError – n! = 1 · 2 · … · n",
+      "anropstabel – minnet der hvert pågående anrop spares",
+      "basetilfelle – tilfellet som gir svaret rett og stopper rekursjonen"
+     ],
+     "a": 1,
+     "e": "Riktig par er: RecursionError – feilen i Python når det blir for mange anrop i rekke."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "tallsum – en løsning med en loop i stedet for rekursjon",
+      "rekursjon – anropet der funksjonen ringer seg selv med et mindre problem",
+      "dele og herske – en løsning med en loop i stedet for rekursjon",
+      "iterativ løsning – en løsning med en loop i stedet for rekursjon"
+     ],
+     "a": 3,
+     "e": "”iterativ løsning”: en løsning med en loop i stedet for rekursjon."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å dele problemet, løse delene og slå sammen tilsvarene?",
+     "c": [
+      "rekursjon",
+      "basetilfelle",
+      "dele og herske",
+      "tallsum"
+     ],
+     "a": 2,
+     "e": "”dele og herske”: å dele problemet, løse delene og slå sammen tilsvarene."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: n! = 1 · 2 · … · n?",
+     "c": [
+      "RecursionError",
+      "fakultet",
+      "iterativ løsning",
+      "rekursivt anrop"
+     ],
+     "a": 1,
+     "e": "”fakultet”: n! = 1 · 2 · … · n."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "rekursivt anrop – anropet der funksjonen ringer seg selv med et mindre problem",
+      "dele og herske – anropet der funksjonen ringer seg selv med et mindre problem",
+      "fakultet – n! = 1 · 2 · … · n",
+      "RecursionError – feilen i Python når det blir for mange anrop i rekke"
+     ],
+     "a": 1,
+     "e": "Riktig par er: dele og herske – å dele problemet, løse delene og slå sammen tilsvarene."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "iterativ løsning – en løsning med en loop i stedet for rekursjon",
+      "basetilfelle – tilfellet som gir svaret rett og stopper rekursjonen",
+      "rekursivt anrop – anropet der funksjonen ringer seg selv med et mindre problem",
+      "Fibonaccitalen – feilen i Python når det blir for mange anrop i rekke"
+     ],
+     "a": 3,
+     "e": "Riktig par er: Fibonaccitalen – tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående."
+    }
+   ]
+  },
+  {
+   "title": "Spor rekursjon",
+   "items": [
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(2068))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "8",
+      "2",
+      "16"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 2068."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9485))</span>Vad skriver programmet ut?",
+     "c": [
+      "26",
+      "4",
+      "5",
+      "49"
+     ],
+     "a": 0,
+     "e": "s regner ut tallsummen av 9485."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 4))</span>Vad skriver programmet ut?",
+     "c": [
+      "81",
+      "64",
+      "12",
+      "27"
+     ],
+     "a": 0,
+     "e": "p regner ut en potens: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9860))</span>Vad skriver programmet ut?",
+     "c": [
+      "23",
+      "89",
+      "4",
+      "24"
+     ],
+     "a": 0,
+     "e": "s regner ut tallsummen av 9860."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Hur mange ganger ringes funksjonen f totalt (det første anropet telles med)?",
+     "c": [
+      "25",
+      "24",
+      "64",
+      "6"
+     ],
+     "a": 0,
+     "e": "Hvert anrop med n ≥ 2 ringer f to ganger til: f(6) gir totalt 25 anrop."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8464))</span>Vad skriver programmet ut?",
+     "c": [
+      "48",
+      "22",
+      "4",
+      "23"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 8464."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Hur mange ganger ringes funksjonen f totalt (det første anropet telles med)?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "16"
+     ],
+     "a": 1,
+     "e": "Hvert anrop med n ≥ 2 ringer f to ganger til: f(4) gir totalt 9 anrop."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7832))</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "87",
+      "20",
+      "4"
+     ],
+     "a": 2,
+     "e": "s regner ut tallsummen av 7832."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Hur mange ganger ringes funksjonen f totalt (det første anropet telles med)?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "8"
+     ],
+     "a": 1,
+     "e": "Hvert anrop med n ≥ 2 ringer f to ganger til: f(3) gir totalt 5 anrop."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>Vad skriver programmet ut?",
+     "c": [
+      "120",
+      "10",
+      "24",
+      "6"
+     ],
+     "a": 2,
+     "e": "f regner ut fakultetet: 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(7253))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "4",
+      "27",
+      "17"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 7253."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "5 040",
+      "120",
+      "720",
+      "21"
+     ],
+     "a": 2,
+     "e": "f regner ut fakultetet: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Hur mange ganger ringes funksjonen f totalt (det første anropet telles med)?",
+     "c": [
+      "14",
+      "5",
+      "15",
+      "32"
+     ],
+     "a": 2,
+     "e": "Hvert anrop med n ≥ 2 ringer f to ganger til: f(5) gir totalt 15 anrop."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "6",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "p regner ut en potens: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(8449))</span>Vad skriver programmet ut?",
+     "c": [
+      "25",
+      "9",
+      "4",
+      "48"
+     ],
+     "a": 0,
+     "e": "s regner ut tallsummen av 8449."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "25",
+      "16",
+      "32"
+     ],
+     "a": 3,
+     "e": "p regner ut en potens: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9629))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "26",
+      "4",
+      "69"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 9629."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6294))</span>Vad skriver programmet ut?",
+     "c": [
+      "22",
+      "21",
+      "4",
+      "26"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 6294."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(9183))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "19",
+      "4",
+      "21"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 9183."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "24",
+      "6",
+      "2"
+     ],
+     "a": 2,
+     "e": "f regner ut fakultetet: 3! = 6."
+    }
+   ]
+  },
+  {
+   "title": "Funksjoner",
+   "items": [
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "21",
+      "36",
+      "7",
+      "15"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 6 = 21."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(6, 3) + area(3, 2))</span>Vad skriver programmet ut?",
+     "c": [
+      "23",
+      "24",
+      "18",
+      "36"
+     ],
+     "a": 1,
+     "e": "Samme funksjon fungerer for forskjellige firkanter: 18 + 6 = 24."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 5<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "24",
+      "8",
+      "29",
+      "14"
+     ],
+     "a": 2,
+     "e": "f(1) = 8 og deretter f(8) = 29."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 2:<br>    return x - 2<br>  return x + 4<br>print(g(6) + g(2))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "g(6) = 4 og g(2) = 6."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 5:<br>    return x - 5<br>  return x + 4<br>print(g(9) + g(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "8",
+      "10",
+      "13"
+     ],
+     "a": 3,
+     "e": "g(9) = 4 og g(5) = 9."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "25",
+      "15",
+      "6"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 4<br>print(g(5) + g(1))</span>Vad skriver programmet ut?",
+     "c": [
+      "5",
+      "6",
+      "9",
+      "8"
+     ],
+     "a": 2,
+     "e": "g(5) = 4 og g(1) = 5."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 8:<br>    return x - 8<br>  return x + 6<br>print(g(14) + g(8))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "14",
+      "12",
+      "20"
+     ],
+     "a": 3,
+     "e": "g(14) = 6 og g(8) = 14."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 4<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "60",
+      "64",
+      "40",
+      "10"
+     ],
+     "a": 1,
+     "e": "f(1) = 10 og deretter f(10) = 64."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 9<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "99",
+      "45",
+      "90"
+     ],
+     "a": 1,
+     "e": "f(1) = 15 og deretter f(15) = 99."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 6:<br>    return x - 6<br>  return x + 2<br>print(g(8) + g(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "8",
+      "4",
+      "10"
+     ],
+     "a": 3,
+     "e": "g(8) = 2 og g(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 5<br>print(g(6) + g(1))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "6",
+      "11",
+      "7"
+     ],
+     "a": 2,
+     "e": "g(6) = 5 og g(1) = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 7<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "85",
+      "43",
+      "13",
+      "78"
+     ],
+     "a": 0,
+     "e": "f(1) = 13 og deretter f(13) = 85."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(7))</span>Vad skriver programmet ut?",
+     "c": [
+      "28",
+      "21",
+      "49",
+      "8"
+     ],
+     "a": 0,
+     "e": "1 + 2 + … + 7 = 28."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 9<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "25",
+      "13",
+      "61",
+      "52"
+     ],
+     "a": 2,
+     "e": "f(1) = 13 og deretter f(13) = 61."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 1<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "43",
+      "42",
+      "7",
+      "37"
+     ],
+     "a": 0,
+     "e": "f(1) = 7 og deretter f(7) = 43."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "9"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 5<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "14",
+      "9",
+      "7",
+      "19"
+     ],
+     "a": 3,
+     "e": "f(1) = 7 og deretter f(7) = 19."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(4))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "10",
+      "16",
+      "5"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 5 * x + 2<br>print(f(f(1)))</span>Vad skriver programmet ut?",
+     "c": [
+      "27",
+      "7",
+      "35",
+      "37"
+     ],
+     "a": 3,
+     "e": "f(1) = 7 og deretter f(7) = 37."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller usant?",
+   "items": [
+    {
+     "q": "Hvilken påstand om anropstabelen er usant?",
+     "c": [
+      "Hvert anrop spares på anropstabelen.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "Rekursjon og looper kan aldri erstatte hverandre."
+     ],
+     "a": 3,
+     "e": "Setningen ”Rekursjon og looper kan aldri erstatte hverandre” er falsk. Mange rekursive løsninger kan skrives om med en loop."
+    },
+    {
+     "q": "Hvilken påstand om anropstabelen er usant?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Hvert anrop spares på anropstabelen."
+     ],
+     "a": 1,
+     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+    },
+    {
+     "q": "Hvilken setning om rekursjon stemmer ikke?",
+     "c": [
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "Flettesortering bygger på dele og herske."
+     ],
+     "a": 2,
+     "e": "Setningen ”Basetilfellet ringer funksjonen igjen” er falsk. Basetilfellet returnerer direkte."
+    },
+    {
+     "q": "Hvilken setning om rekursjon stemmer ikke?",
+     "c": [
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Flettesortering bygger på dele og herske.",
+      "Rekursjon bruker intet minne."
+     ],
+     "a": 3,
+     "e": "Setningen ”Rekursjon bruker intet minne” er falsk. Hvert anrop tar plass på anropstabelen."
+    },
+    {
+     "q": "Hvilken setning om anropstabelen stemmer?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Rekursjon bruker intet minne."
+     ],
+     "a": 0,
+     "e": "Flettesortering bygger på dele og herske."
+    },
+    {
+     "q": "Hvilken setning om anropstabelen stemmer ikke?",
+     "c": [
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Hvert anrop spares på anropstabelen."
+     ],
+     "a": 1,
+     "e": "Setningen ”Basetilfellet ringer funksjonen igjen” er falsk. Basetilfellet returnerer direkte."
+    },
+    {
+     "q": "Hvilken påstand om rekursjon er usant?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "Hvert anrop spares på anropstabelen.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Rekursjon og looper kan aldri erstatte hverandre."
+     ],
+     "a": 3,
+     "e": "Setningen ”Rekursjon og looper kan aldri erstatte hverandre” er falsk. Mange rekursive løsninger kan skrives om med en loop."
+    },
+    {
+     "q": "Hvilken påstand om anropstabelen er sant?",
+     "c": [
+      "Rekursjon og looper kan aldri erstatte hverandre.",
+      "Rekursjon bruker intet minne.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Basetilfellet ringer funksjonen igjen."
+     ],
+     "a": 2,
+     "e": "Python avbryter med RecursionError om det blir for mange nøstede anrop."
+    },
+    {
+     "q": "Hvilken setning om rekursjon stemmer?",
+     "c": [
+      "Rekursjon bruker intet minne.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "Rekursjon og looper kan aldri erstatte hverandre."
+     ],
+     "a": 1,
+     "e": "Python avbryter med RecursionError om det blir for mange nøstede anrop."
+    },
+    {
+     "q": "Hvilken påstand om anropstabelen er usant?",
+     "c": [
+      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Hvert anrop spares på anropstabelen.",
+      "Basetilfellet ringer funksjonen igjen."
+     ],
+     "a": 3,
+     "e": "Setningen ”Basetilfellet ringer funksjonen igjen” er falsk. Basetilfellet returnerer direkte."
+    },
+    {
+     "q": "Hvilken påstand om anropstabelen er sant?",
+     "c": [
+      "Rekursjon bruker intet minne.",
+      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Rekursjon og looper kan aldri erstatte hverandre."
+     ],
+     "a": 1,
+     "e": "Hver salgskursiv funksjon trenger minst et basetilfelle."
+    },
+    {
+     "q": "Hvilken påstand om rekursjon er sant?",
+     "c": [
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "Rekursjon bruker intet minne."
+     ],
+     "a": 0,
+     "e": "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+    },
+    {
+     "q": "Hvilken påstand om rekursjon er usant?",
+     "c": [
+      "Hvert anrop spares på anropstabelen.",
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop."
+     ],
+     "a": 2,
+     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+    },
+    {
+     "q": "Hvilken setning om rekursjon stemmer?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "Rekursjon og looper kan aldri erstatte hverandre.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang."
+     ],
+     "a": 0,
+     "e": "Flettesortering bygger på dele og herske."
+    },
+    {
+     "q": "Hvilken setning om anropstabelen stemmer ikke?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Hvert anrop spares på anropstabelen."
+     ],
+     "a": 2,
+     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+    },
+    {
+     "q": "Hvilken setning om rekursjon stemmer ikke?",
+     "c": [
+      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+     ],
+     "a": 0,
+     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+    },
+    {
+     "q": "Hvilken påstand om rekursjon er usant?",
+     "c": [
+      "Flettesortering bygger på dele og herske.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Basetilfellet ringer funksjonen igjen.",
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+     ],
+     "a": 2,
+     "e": "Setningen ”Basetilfellet ringer funksjonen igjen” er falsk. Basetilfellet returnerer direkte."
+    },
+    {
+     "q": "Hvilken setning om anropstabelen stemmer?",
+     "c": [
+      "Hvert anrop spares på anropstabelen.",
+      "Rekursjon og looper kan aldri erstatte hverandre.",
+      "Rekursjon bruker intet minne.",
+      "En salgskursiv funksjon må ringes med et større verdi hver gang."
+     ],
+     "a": 0,
+     "e": "Hvert anrop spares på anropstabelen."
+    },
+    {
+     "q": "Hvilken setning om anropstabelen stemmer ikke?",
+     "c": [
+      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
+      "Hvert anrop spares på anropstabelen.",
+      "Rekursjon og looper kan aldri erstatte hverandre."
+     ],
+     "a": 3,
+     "e": "Setningen ”Rekursjon og looper kan aldri erstatte hverandre” er falsk. Mange rekursive løsninger kan skrives om med en loop."
+    },
+    {
+     "q": "Hvilken påstand om rekursjon er sant?",
+     "c": [
+      "Basetilfellet ringer funksjonen igjen.",
+      "Hvert anrop spares på anropstabelen.",
+      "Rekursjon og looper kan aldri erstatte hverandre.",
+      "Rekursjon bruker intet minne."
+     ],
+     "a": 1,
+     "e": "Hvert anrop spares på anropstabelen."
+    }
+   ]
+  },
+  {
+   "title": "Blandet øvelse",
+   "items": [
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående?",
+     "c": [
+      "rekursjon",
+      "tallsum",
+      "fakultet",
+      "Fibonaccitalen"
+     ],
+     "a": 3,
+     "e": "”Fibonaccitalen”: tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "anropstabel – minnet der hvert pågående anrop spares",
+      "tallsum – summen av tallene i et tall",
+      "basetilfelle – tilfellet som gir svaret rett og stopper rekursjonen",
+      "fakultet – anropet der funksjonen ringer seg selv med et mindre problem"
+     ],
+     "a": 3,
+     "e": "Riktig par er: fakultet – n! = 1 · 2 · … · n."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5079))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "9",
+      "21",
+      "5"
+     ],
+     "a": 2,
+     "e": "s regner ut tallsummen av 5079."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5388))</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "35",
+      "4",
+      "24"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 5388."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(163))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "61",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "s regner ut tallsummen av 163."
+    },
+    {
+     "q": "Hva betyr ”fakultet”?",
+     "c": [
+      "n! = 1 · 2 · … · n",
+      "tilfellet som gir svaret rett og stopper rekursjonen",
+      "minnet der hvert pågående anrop spares",
+      "summen av tallene i et tall"
+     ],
+     "a": 0,
+     "e": "”fakultet”: n! = 1 · 2 · … · n."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(346))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "43",
+      "13",
+      "3"
+     ],
+     "a": 2,
+     "e": "s regner ut tallsummen av 346."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 6))</span>Vad skriver programmet ut?",
+     "c": [
+      "64",
+      "12",
+      "36",
+      "32"
+     ],
+     "a": 0,
+     "e": "p regner ut en potens: 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6477))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "24",
+      "7",
+      "46"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 6477."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(207))</span>Vad skriver programmet ut?",
+     "c": [
+      "7",
+      "2",
+      "3",
+      "9"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 207."
+    },
+    {
+     "q": "Hva betyr ”anropstabel”?",
+     "c": [
+      "tilfellet som gir svaret rett og stopper rekursjonen",
+      "tallfølgen 0, 1, 1, 2, 3, 5, … der hvert tall er summen av de to foregående",
+      "minnet der hvert pågående anrop spares",
+      "feilen i Python når det blir for mange anrop i rekke"
+     ],
+     "a": 2,
+     "e": "”anropstabel”: minnet der hvert pågående anrop spares."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5110))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "7",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 5110."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "basetilfelle – feilen i Python når det blir for mange anrop i rekke",
+      "tallsum – summen av tallene i et tall",
+      "RecursionError – feilen i Python når det blir for mange anrop i rekke",
+      "dele og herske – å dele problemet, løse delene og slå sammen tilsvarene"
+     ],
+     "a": 0,
+     "e": "Riktig par er: basetilfelle – tilfellet som gir svaret direkte og stopper rekursjonen."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "243",
+      "15",
+      "81",
+      "125"
+     ],
+     "a": 0,
+     "e": "p regner ut en potens: 3^5 = 243."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(1337))</span>Vad skriver programmet ut?",
+     "c": [
+      "31",
+      "14",
+      "4",
+      "7"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 1337."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6098))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "4",
+      "8",
+      "23"
+     ],
+     "a": 3,
+     "e": "s regner ut tallsummen av 6098."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(6226))</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "6",
+      "4",
+      "26"
+     ],
+     "a": 0,
+     "e": "s regner ut tallsummen av 6226."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4884))</span>Vad skriver programmet ut?",
+     "c": [
+      "84",
+      "24",
+      "4",
+      "25"
+     ],
+     "a": 1,
+     "e": "s regner ut tallsummen av 4884."
+    },
+    {
+     "q": "Hva betyr ”rekursjon”?",
+     "c": [
+      "å dele problemet, løse delene og slå sammen tilsvarene",
+      "når en funksjon ringer seg selv",
+      "n! = 1 · 2 · … · n",
+      "summen av tallene i et tall"
+     ],
+     "a": 1,
+     "e": "”rekursjon”: når en funksjon ringer seg selv."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(262))</span>Vad skriver programmet ut?",
+     "c": [
+      "62",
+      "2",
+      "10",
+      "3"
+     ],
+     "a": 2,
+     "e": "s regner ut tallsummen av 262."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-09",
+ "country": "no",
+ "subject": "programmering",
+ "grade": "vg2"
+}

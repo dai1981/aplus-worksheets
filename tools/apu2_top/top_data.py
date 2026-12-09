@@ -1030,6 +1030,12 @@ for _L, _v in {"en": "Malaysia", "ja": "マレーシア", "vi": "Malaysia", "id"
                "de": "Malaysia", "fr": "Malaisie", "it": "Malesia", "es": "Malasia", "pt": "Malásia", "tr": "Malezya", "sv": "Malaysia",
                "nl": "Maleisië", "pl": "Malezja", "th": "มาเลเซีย"}.items():
     CC[_L]["my"] = _v
+# Norge (2026-12-09)
+_ins("se", ("no", "/worksheets/no/matematikk/", "nb", "1. trinn – Vg3 · LK20"))
+for _L, _v in {"en": "Norway", "ja": "ノルウェー", "vi": "Na Uy", "id": "Norwegia", "zh": "挪威", "tw": "挪威", "ko": "노르웨이",
+               "de": "Norwegen", "fr": "Norvège", "it": "Norvegia", "es": "Noruega", "pt": "Noruega", "tr": "Norveç", "sv": "Norge",
+               "nl": "Noorwegen", "pl": "Norwegia", "th": "นอร์เวย์"}.items():
+    CC[_L]["no"] = _v
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})

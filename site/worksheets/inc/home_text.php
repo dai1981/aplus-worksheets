@@ -4,7 +4,7 @@
    feat: countries shown first for that language (the browser region can move one of them to the top). */
 
 function home_langs() {
-    return array('en', 'de', 'fr', 'it', 'es', 'pt-BR', 'nl', 'sv', 'pl', 'tr', 'id', 'vi', 'th', 'ko', 'zh-CN', 'zh-TW', 'ja');
+    return array('en', 'de', 'fr', 'it', 'es', 'pt-BR', 'nl', 'sv', 'nb', 'pl', 'tr', 'id', 'vi', 'th', 'ko', 'zh-CN', 'zh-TW', 'ja');
 }
 
 function home_alternates() {
@@ -112,6 +112,18 @@ function home_text($l) {
     'faq' => array(array('Är arbetsbladen verkligen gratis?', 'Ja. Genomgångar, övningar och arbetsblad är gratis och får skrivas ut och kopieras för hemmet och skolan.'),
                    array('Vilken läroplan följer de?', 'Varje land följer sin officiella läroplan, och den står på varje sida.'),
                    array('Vad finns på arbetsbladet?', 'Fyra sidor: uppvärmning, två övningssidor och facit.'))),
+'nb' => array('name' => 'Norsk', 'feat' => array('no'),
+    'title' => 'Gratis arbeidsark til utskrift etter land og trinn | Aplus',
+    'desc' => 'Gratis arbeidsark etter LK20: en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark til utskrift med fasit for hvert emne.',
+    'h1' => 'Gratis arbeidsark etter din læreplan',
+    'f' => array('Gratis', 'Quiz', 'Utskrift', 'Fasit'),
+    'yours' => 'Velg ditt land', 'others' => 'Andre land', 'lang' => 'Språk',
+    'about_h' => 'Om arbeidsarkene',
+    'about' => array('Aplus-arbeidsarkene følger hvert lands offisielle læreplan; i Norge LK20. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver i 5 runder med svar med en gang og et arbeidsark på 4 sider med fasit.',
+                     'Velg fag og trinn. Foreldre bruker arkene til leksehjelp, og lærere kan skrive dem ut og kopiere dem til klasserommet. Alt er gratis og uten innlogging.'),
+    'faq' => array(array('Er arbeidsarkene virkelig gratis?', 'Ja. Gjennomganger, øvinger og arbeidsark er gratis og kan skrives ut og kopieres hjemme og på skolen.'),
+                   array('Hvilken læreplan følger de?', 'Hvert land følger sin offisielle læreplan, og den står på hver side.'),
+                   array('Hva står på arbeidsarket?', 'Fire sider: oppvarming, to øvingssider og fasit.'))),
 'pl' => array('name' => 'Polski', 'feat' => array('pl'),
     'title' => 'Darmowe karty pracy do druku według kraju i klasy | Aplus',
     'desc' => 'Darmowe karty pracy zgodne z podstawą programową: krótka lekcja, 100 zadań i karta do druku z odpowiedziami do każdego tematu.',

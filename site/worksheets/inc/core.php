@@ -412,6 +412,52 @@ function T($key = null) {
             'pv_foot' => 'Gratis · apu2.com/worksheets',
             'gs' => '%2$s %1$s', 'lc' => 'mb', 'range' => '%1$s–%2$s',
         ),
+        // Norge: Norwegian bokmål (LK20)
+        'nb' => array(
+            'home' => 'Arbeidsark', 'grades' => 'Trinn', 'units' => 'emner',
+            'questions' => 'oppgaver', 'points' => 'Det viktigste', 'quiz100' => '100 øvingsoppgaver',
+            'quiz_lead' => '5 runder med 20 oppgaver. Svar og forklaring vises med en gang.',
+            'learn_quiz' => 'Gjennomgang + 100 oppgaver', 'print' => 'Skriv ut', 'pdf' => 'PDF',
+            'your_score' => 'Ditt resultat', 'clear_grade' => 'Slett resultatene for dette trinnet',
+            'hook_title' => '100 øvingsoppgaver', 'hook_sub' => '5 runder × 20 oppgaver · rettes med en gang',
+            'hook_go' => 'Begynn å øve', 'faq' => 'Vanlige spørsmål',
+            'related' => 'Øv videre', 'prev' => 'Forrige', 'next_u' => 'Neste',
+            'all_units' => 'Alle emner:', 'printable_of' => 'Arbeidsark med fasit',
+            'standard' => 'Læreplan', 'updated' => 'Oppdatert', 'by' => 'Av',
+            'pick_grade' => 'Velg trinn', 'pick_subject' => 'Velg fag',
+            'print_sheets' => 'Arbeidsark til utskrift',
+            'print_note' => '4 sider: Oppvarming, Øving 1, Øving 2, Fasit',
+            'print_btn' => 'Skriv ut / lagre som PDF', 'pdf_btn' => 'Last ned PDF',
+            'lesson_link' => 'Gjennomgang og øving på nett',
+            'p_warmup' => 'Oppvarming', 'p_prac1' => 'Øving 1', 'p_prac2' => 'Øving 2',
+            'p_key' => 'Fasit', 'name' => 'Navn', 'date' => 'Dato', 'score' => 'Poeng',
+            'circle' => 'Sett ring rundt riktig svar.', 'total_q' => '%d oppgaver',
+            'for_check' => 'Til retting',
+            'license' => 'Fritt å skrive ut og kopiere hjemme og på skolen.',
+            'worksheets' => 'Arbeidsark', 'grade_ws' => '%2$s %1$s – arbeidsark',
+            'notfound' => 'Fant ikke siden', 'back_home' => 'Tilbake til alle arbeidsark',
+            'skills_count' => '%d emner', 'free' => 'Gratis · ingen innlogging',
+            'by_grade' => 'per trinn', 'pin_save' => 'Lagre på Pinterest',
+            'grade_title_sfx' => ' med fasit og øving på nett',
+            'grade_desc' => '%1$s – gratis arbeidsark i %2$s etter %3$s: %4$s. Hvert emne har 100 øvingsoppgaver og fasit til utskrift.',
+            'list_sep' => ', ', 'paren' => ' (%s)', 'topics_all' => 'Emner for alle %s', 'pages4' => '4 sider',
+            'subj_title' => '%1$s: gratis arbeidsark %2$s (%3$s)', 'subj_h1' => '%s – arbeidsark', 'browse_topic' => 'Søk etter emne',
+            'country_title' => '%1$s: gratis arbeidsark (%2$s)', 'country_h1' => 'Arbeidsark for %s',
+            'topic_ws' => '%1$s – arbeidsark (%2$s)', 'topic_h1' => '%s – arbeidsark',
+            'pin_unit' => 'Gratis arbeidsark i %2$s (%1$s): %3$s. Kort gjennomgang, 100 oppgaver og fasit.',
+            'date_fmt' => 'd.m.Y',
+            'pr_title' => 'Arbeidsark %2$s, %1$s, med fasit (til utskrift, %3$s)',
+            'pr_desc' => 'Gratis arbeidsark til utskrift: %2$s, %1$s%3$s. %4$d oppgaver på 3 sider og 1 side fasit. Skriv ut med en gang eller lagre som PDF.',
+            'pr_h' => 'Arbeidsark: %1$s (%2$s)', 'pr_pin' => 'Gratis arbeidsark til utskrift: %2$s, %1$s, med fasit.',
+            'pv_brand' => 'Arbeidsark · %s', 'pv_cta_unit' => 'GRATIS · Gjennomgang + 100 oppgaver + fasit',
+            'pv_cta_grade' => 'GRATIS · %d arbeidsark til utskrift', 'pv_cta_topic' => 'GRATIS · %d emner med fasit',
+            'pv_skills' => '%d emner', 'pv_100each' => '100 oppgaver per emne', 'pv_keys' => 'Fasit',
+            'pv_lesson' => 'Gjennomgang', 'pv_lessons' => 'Gjennomganger', 'pv_100' => '100 oppgaver', 'pv_print' => 'Utskrift %s',
+            'pv_key' => 'Fasit', 'pv_practice' => 'Øving · %s',
+            'pv_name1' => 'Navn ______________   Dato ________', 'pv_name2' => 'Navn ____________________    Dato __________',
+            'pv_foot' => 'Gratis · apu2.com/worksheets',
+            'gs' => '%2$s %1$s', 'lc' => 'mb', 'range' => '%1$s–%2$s',
+        ),
         // Việt Nam: Vietnamese (Chương trình GDPT 2018)
         'vi' => array(
             'home' => 'Phiếu bài tập', 'grades' => 'Các lớp', 'units' => 'bài',
@@ -1277,6 +1323,42 @@ function js_text($lang) {
             'goFor' => 'Kör', 'later' => 'Senare', 'notStarted' => 'Inte påbörjad',
             'sep' => ' ',
     );
+    $J['nb'] = array(
+            'ok' => 'Riktig!', 'ng' => 'Ikke helt', 'ans' => 'Svar:', 'next' => 'Neste',
+            'result' => 'Se resultat', 'done' => 'Ferdig', 'practice' => 'Øving',
+            'score' => '<b>{o}</b> av {n} riktige', 'best' => 'Ditt beste: {o} / {t}',
+            'm100' => 'Alt riktig! Du er klar for neste runde.',
+            'm80' => 'Nesten! Gjør bare oppgavene du svarte feil på, en gang til.',
+            'mlow' => 'Les eksemplene over igjen og prøv runden en gang til.',
+            'redoMiss' => 'Gjør de {n} oppgavene du svarte feil på, på nytt', 'redoAll' => 'Begynn på nytt',
+            'soloTop' => 'Du er blant de <b>{p} %</b> beste av {n} som har tatt denne runden.', 'soloFew' => '{n} personer har tatt denne runden så langt.', 'soloOne' => 'Du er den første som tar denne runden!',
+            'soloRR' => '{a}: plass <b>{k}</b> av {n}', 'soloRRUp' => '<b>{d}</b> poeng igjen til {b} (plass {k2}). Hjelp {a} å klatre!', 'soloRRTop' => '{a} ligger på førsteplass nå. Hjelp til å holde plassen!', 'soloC' => '{c}: blant de <b>{p} %</b> beste av {n}', 'soloR' => '{c}: <b>plass {r}</b> av {n}', 'soloW' => 'Verden: blant de {p} % beste av {n}', 'soloWR' => 'Verden: plass {r} av {n}', 'soloFast' => 'Du svarte for fort, så runden teller ikke på rankingen. Ta deg god tid på hvert spørsmål.', 'rankBtn' => 'Ranking', 'soloE' => '{c}: omtrent blant de <b>{p} %</b> beste (anslag)', 'soloWE' => 'Verden: omtrent blant de {p} % beste (anslag)', 'soloPick' => 'Velg', 'soloRgN' => 'Velg fylket ditt for å se plasseringen din der.',
+            'loadErr' => 'Oppgavene kunne ikke lastes.', 'notYet' => 'Ikke påbegynt',
+            'total' => '<b>{o}</b> / {t} riktige', 'mastered' => '({c} / {u} emner fullført)',
+            'confirm' => 'Slette alle lagrede resultater for dette trinnet?',
+            'hook0' => 'Ikke påbegynt ennå. Begynn med runde 1 (20 oppgaver).',
+            'hookAll' => 'Alle fem rundene er fullført! Kom tilbake når du vil repetere.',
+            'hookSome' => '{d} av {n} runder fullført. {r} igjen!',
+            'okWords' => array('Riktig!', 'Bra!', 'Fint!', 'Kjempebra!', 'Supert!'),
+            'ngWords' => array('Nesten!', 'Prøv neste!', 'Fortsett!'),
+            'streak' => array('3' => '3 riktige på rad!', '5' => '5 riktige på rad!', '10' => '10 riktige på rad!',
+                              '15' => '15 riktige på rad!', '20' => 'En hel runde uten feil!'),
+            'perfect' => 'Alt riktig!', 'good' => 'Godt jobbet!',
+            'tier' => array('above' => 'Over gjennomsnittet', 'sight' => 'Toppen i sikte', 'class' => 'Best i klassen',
+                            'grade' => 'Best på trinnet', 'state' => 'Best i fylket',
+                            'nation' => 'Best i Norge', 'world' => 'Best i verden'),
+            'start' => 'Start', 'yourRank' => 'Ditt nivå: {name}', 'rankOf' => 'Nivå: {name}',
+            'correct' => 'riktige svar', 'todayPlus' => 'i dag +{n}',
+            'more' => '<b>{n}</b> riktige svar til for {t}',
+            'toGo' => '{n} igjen til {t}', 'reachedBtn' => 'Ferdig! Se neste mål',
+            'allDone' => 'Du har nådd alle nivåene!', 'lap' => '{n} runde', 'laps' => '{n} runder',
+            'ranks' => 'Nivåer', 'moreAfter' => 'Etter {t} kommer flere nivåer', 'unlocksAfter' => 'Låses opp etter {t}', 'reached' => 'Nådd', 'toGoShort' => '{n} igjen', 'you' => 'Du',
+            'how' => '1 runde = svar riktig én gang på hver oppgave i {name} ({n} svar). Hvert emne teller opp til runden du er på, så øv på alle emnene.',
+            'levelUp' => 'Nytt nivå!', 'keepGoing' => 'Fortsett mot {t}', 'yay' => 'Herlig',
+            'achieved' => 'Målet er nådd!', 'ask' => 'Skal vi sikte mot <b>{t}</b> ({l}) nå?',
+            'goFor' => 'Kjør', 'later' => 'Senere', 'notStarted' => 'Ikke påbegynt',
+            'sep' => ' ',
+    );
     $J['id'] = array(
             'ok' => 'Benar!', 'ng' => 'Belum tepat', 'ans' => 'Jawaban:', 'next' => 'Berikutnya',
             'result' => 'Lihat hasil', 'done' => 'Selesai', 'practice' => 'Latihan',
@@ -1799,6 +1881,11 @@ function grade_standard($country, $grade) {
     if ($grade && $country['code'] === 'es' && isset($grade['subject']) && $grade['subject'] === 'tecnologia-y-digitalizacion') return $grade['slug'] === '4-eso' ? 'LOMLOE: Digitalización de 4.º de ESO (Real Decreto 217/2022)' : 'LOMLOE: Tecnología y Digitalización de la ESO (Real Decreto 217/2022)';
     if ($grade && $country['code'] === 'es' && isset($grade['subject']) && $grade['subject'] === 'science') { $es = $grade['slug']; if (preg_match('/-primaria$/', $es)) return 'LOMLOE: Conocimiento del Medio Natural, Social y Cultural (Real Decreto 157/2022)'; if (preg_match('/-eso$/', $es)) return 'LOMLOE: Biología y Geología y Física y Química de la ESO (Real Decreto 217/2022)'; return 'LOMLOE: materias de ciencias de Bachillerato (Real Decreto 243/2022)'; }
     if ($grade && $country['code'] === 'mx' && isset($grade['subject']) && $grade['subject'] === 'science') return preg_match('/(primaria|secundaria|preescolar)$/', $grade['slug']) ? 'Nueva Escuela Mexicana: Saberes y Pensamiento Científico (Programa sintético 2024)' : 'MCCEMS: Ciencias Naturales, Experimentales y Tecnología (progresiones de aprendizaje, SEP 2023)';
+    if ($grade && $country['code'] === 'no' && isset($grade['subject'])) { $vg = strpos($grade['slug'], 'vg') === 0; $sj = $grade['subject'];
+        if ($sj === 'programmering') return $vg ? 'LK20: Læreplan i programmering og modellering X' : 'LK20: Læreplan i valgfag programmering';
+        if ($sj === 'science') return $vg ? 'LK20: Læreplaner i biologi, fysikk og kjemi (programfag)' : 'LK20: Læreplan i naturfag';
+        if ($sj === 'english') return 'LK20: Læreplan i engelsk';
+        if ($vg) return 'LK20: Læreplaner i matematikk 1T, R1 og R2'; return 'LK20: Læreplan i matematikk 1.–10. trinn'; }
     if ($grade && $country['code'] === 'se' && isset($grade['subject']) && $grade['subject'] === 'english') { $sg = $grade['slug']; if (strpos($sg, 'engelska-') === 0) return 'Gy25: ämnesplanen i engelska för gymnasieskolan, nivå ' . substr($sg, 9); $n = (int) substr($sg, 8); return 'Lgr22: kursplanen i engelska, centralt innehåll i årskurs ' . ($n <= 3 ? '1–3' : ($n <= 6 ? '4–6' : '7–9')); }
     if ($grade && $country['code'] === 'se' && isset($grade['subject']) && $grade['subject'] === 'programmering') return $grade['slug'] === 'programmering-1' ? 'Gy25: ämnet programmering, Programmering nivå 1' : 'Lgr22: kursplanerna i matematik och teknik, centralt innehåll i årskurs 7–9';
     if ($grade && $country['code'] === 'se' && isset($grade['subject']) && $grade['subject'] === 'science') { $sg = $grade['slug']; if (strpos($sg, 'arskurs-') !== 0) return 'Gy25: ämnesplanen i ' . strtok($sg, '-') . ' för gymnasieskolan'; return (int) substr($sg, 8) <= 3 ? 'Lgr22: centralt innehåll i årskurs 1–3 (biologi, fysik och kemi)' : 'Lgr22: kursplanerna i biologi, fysik och kemi'; }
@@ -1904,6 +1991,7 @@ function share_tools($cc, $page_path, $title, $extra = '') {
         'nl' => array('Delen met de klas', 'Link kopiëren', 'Link gekopieerd'),
         'pl' => array('Udostępnij klasie', 'Kopiuj link', 'Link skopiowany'),
         'sv' => array('Dela med klassen', 'Kopiera länk', 'Länken är kopierad'),
+        'nb' => array('Del med klassen', 'Kopier lenke', 'Lenken er kopiert'),
         'vi' => array('Chia sẻ với lớp', 'Sao chép liên kết', 'Đã sao chép'),
         'id' => array('Bagikan ke kelas', 'Salin tautan', 'Tautan disalin'),
         'fr' => array('Partager avec la classe', 'Copier le lien', 'Lien copié'),

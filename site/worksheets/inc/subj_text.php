@@ -17,6 +17,7 @@ function subj_feats($lang) {
         'nl'    => array('Korte uitleg', '100 vragen per onderwerp', 'Werkbladen met antwoorden'),
         'pl'    => array('Krótkie wyjaśnienia', '100 zadań w każdym temacie', 'Karty pracy z odpowiedziami'),
         'sv'    => array('Korta genomgångar', '100 uppgifter per område', 'Arbetsblad med facit'),
+        'nb'    => array('Korte gjennomganger', '100 oppgaver per emne', 'Arbeidsark med fasit'),
         'tr'    => array('Kısa konu anlatımı', 'Her konuda 100 soru', 'Cevaplı çalışma kâğıtları'),
         'id'    => array('Penjelasan singkat', '100 soal per materi', 'Lembar kerja dengan kunci jawaban'),
         'vi'    => array('Bài giảng ngắn', '100 câu luyện tập mỗi bài', 'Phiếu bài tập có đáp án'),

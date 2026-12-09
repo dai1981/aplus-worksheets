@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+"""
+Sverige → Norge / Danmark: de svenske enhetene (content/se) oversettes med Apertium (nordic.py) og skrives som norske/danske enheter.
+  python3 tools/nordic_port.py no [matematik|science|programmering …]     → content/no/…
+  python3 tools/nordic_port.py dk …                                       → content/dk/…
+Konfigurasjonen per land står i nordic_cfg_<land>.py (CFG): fag, trinn, domene, kode, lenker og tekstmaler.
+"""
+import glob
+import importlib
+import json
+import os
+import re
+import sys
+import unicodedata
+import nordic as T
+from ws_common import write_unit
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+
+def slugify(s):
+    s = s.lower().replace("æ", "ae").replace("ø", "o").replace("å", "a")
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s[:70].rstrip("-")
+
+
+def strip_src(t):
+    return re.sub(r"\s*\((?:sammanfattning|sammandrag)[^()]*\)\s*$", "", t).strip()
+
+
+def leftover(s, cfg):
+    t = re.sub(r"<span class='code'>.*?</span>(?!</span>)|<[^>]*>", " ", s, flags=re.S)
+    t += " " + " ".join(re.findall(r"aria-label='([^']*)'", s))
+    t = re.sub(cfg["OK_RE"], " ", t)
+    return re.findall(r"\w*[äöÄÖ]\w*", t)
+
+
+def main(cc, subjects):
+    cfg = importlib.import_module("nordic_cfg_" + cc).CFG
+    lang = importlib.import_module(cfg["LANG"])
+    tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS)
+    issues, left = [], {}
+    for se_subj in subjects:
+        dups = []
+        subj, _name = cfg["SUBJ"][se_subj]
+        files = sorted(glob.glob(os.path.join(ROOT, "content", "se", se_subj, "*", "*.json")))
+        units = [(f.split("/")[-2], json.load(open(f))) for f in files]
+        units = [(g, u) for g, u in units if g in cfg["GRADES"][se_subj] and "%s/%s" % (g, u["slug"]) not in cfg.get("SKIP", ())]
+        strings = []
+        for g, u in units:
+            u["standard_text"] = strip_src(u["standard_text"])
+            strings += T.walk_strings(u)
+        m = tr.translate(strings)
+        tr.save()
+        out = {}
+        for g, u in units:
+            v = T.apply(u, m)
+            ng, gname, _gs = cfg["GRADES"][se_subj][g]
+            sets = []
+            for st in v["sets"]:
+                for it in st["items"]:
+                    if len(set(it["c"])) != 4:
+                        dups.append((u["slug"], it["c"]))
+                    for w in leftover(it["q"] + " " + " ".join(it["c"]) + " " + it["e"], cfg):
+                        left[w] = left.get(w, 0) + 1
+                sets.append(st)
+            short = v["short_title"]
+            dom = cfg["DOMAIN"].get(u["domain"], u["domain"])
+            slug = slugify(short)
+            key = (ng, slug)
+            n = 2
+            while key in out:
+                slug = slugify(short) + "-%d" % n
+                key = (ng, slug)
+                n += 1
+            for k in ("title", "meta_desc", "key_big", "key_sub", "body_html", "standard_text"):
+                for w in leftover(v[k], cfg):
+                    left[w] = left.get(w, 0) + 1
+            for f in v["faq"]:
+                for w in leftover(f["q"] + " " + f["a"], cfg):
+                    left[w] = left.get(w, 0) + 1
+            nu = {
+                "slug": slug, "title": v["title"], "seo_title": cfg["SEO"](short, subj, g, ng, gname, dom),
+                "short_title": short, "domain": dom, "standard_code": cfg["CODE"](subj, g, ng, gname, dom),
+                "standard_url": cfg["URL"](subj, g, ng, dom), "standard_text": v["standard_text"].rstrip(".") + ". " + cfg["SRC"](subj, g, ng, gname, dom),
+                "meta_desc": v["meta_desc"], "key_big": v["key_big"], "key_sub": v["key_sub"], "body_html": v["body_html"], "faq": v["faq"],
+                "sets": sets, "pdf_url": "", "sort": 0, "updated": cfg["UPDATED"],
+            }
+            out[key] = (list(cfg["GRADES"][se_subj]).index(g), u["sort"], nu)
+        if dups:
+            print("DUPS", se_subj, len(dups))
+            for d in dups[:60]: print("  ", d)
+            continue
+        by = {}
+        for (ng, _s), (gi, so, nu) in out.items():
+            by.setdefault(ng, []).append((gi, so, nu))
+        for ng, rs in by.items():
+            rs.sort(key=lambda r: (r[0], r[1]))
+            for i, (_gi, _so, nu) in enumerate(rs, 1):
+                nu["sort"] = i
+                write_unit(cc, subj, ng, nu)
+        print("built", cc, subj, sum(len(r) for r in by.values()), flush=True)
+    json.dump(sorted(left.items(), key=lambda x: -x[1]), open("/tmp/claude-0/left_%s.json" % cc, "w"), ensure_ascii=False)
+    print("leftover words:", len(left), sum(left.values()))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2:] or ["matematik", "science", "programmering"])

@@ -1,0 +1,1161 @@
+{
+ "slug": "grafer-og-nettverk",
+ "title": "Grafteori: grad, tre, Eulerveier og korteste veien",
+ "seo_title": "Grafer og nettverk – Matematikk R2 (Vg3): oppgaver med fasit",
+ "short_title": "Grafer og nettverk",
+ "domain": "Diskret matematikk og bevis",
+ "standard_code": "LK20 Matematikk R2 · Diskret matematikk og bevis",
+ "standard_url": "https://www.udir.no/lk20/mat03-02",
+ "standard_text": "Grafteori med begrepene hjørne, kant og grad samt problemløsning med grafer, for eksempel Eulerveier og korteste veien. (sammendrag; LK20, læreplan i matematikk R2, Vg3)",
+ "meta_desc": "Oppgaver om grafer og nettverk for Matematikk 5: grad, fullstendige grafer, tre, Eulerveier og korteste veien. 100 oppgaver med fasit.",
+ "key_big": "Summen av gradene = 2 · antallet kanter",
+ "key_sub": "Eulerkrets: alle grad glatte.",
+ "body_html": "<h2>Slik tenker du</h2><p>En graf består av hjørne og kanter. Et hjørners grad er antallet kanter som møtes der.</p><p>Summen av alle grad er to ganger antallet kanter. Den fullstendige grafen med n hjørne har n(n − 1)/2 kanter, og et tre har n − 1 kanter.</p><p>En sammenhengende graf har en Eulerkrets om alle grad er partall og en Eulervei om eksakt to er et oddetall.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>Grad 2, 2, 3, 3</p><p class='sn-ex-s'>To hjørner med odde grad</p><p class='sn-ex-a'>Svar: Eulervei men ingen Eulerkrets</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Summen av grad = antall kanter</td><td>Den er dobbelt så stor</td></tr><tr><td>Glømmer at grafen må være sammenhengende</td><td>Kontroller det først</td></tr><tr><td>Velger den vei med færrest kanter</td><td>Summer avstandene</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hva er en Eulervei?",
+   "a": "En vei som bruker hver kant eksakt en gang."
+  },
+  {
+   "q": "Var brukes grafteori?",
+   "a": "I nettverk, kart, skjemaer og sosiale medier."
+  },
+  {
+   "q": "Hva er et tre?",
+   "a": "En sammenhengende graf uten sykler."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Grad",
+   "items": [
+    {
+     "q": "En graf har 8 hjørner og 27 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "35",
+      "54",
+      "8",
+      "27"
+     ],
+     "a": 1,
+     "e": "Hver kant gir to grad: 2 · 27 = <b>54</b>."
+    },
+    {
+     "q": "En graf har 5 hjørner og 8 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "8",
+      "13",
+      "5",
+      "16"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 8 = <b>16</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 25 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "25",
+      "8",
+      "33",
+      "50"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 25 = <b>50</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 19 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "27",
+      "19",
+      "8",
+      "38"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 19 = <b>38</b>."
+    },
+    {
+     "q": "En graf har 5 hjørner og 7 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "14",
+      "5",
+      "7",
+      "12"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 7 = <b>14</b>."
+    },
+    {
+     "q": "En graf har 7 hjørner og 17 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "7",
+      "24",
+      "17",
+      "34"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 17 = <b>34</b>."
+    },
+    {
+     "q": "En graf har 6 hjørner og 7 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "14",
+      "13",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 7 = <b>14</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 15 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "23",
+      "15",
+      "30",
+      "8"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 15 = <b>30</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 9 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "9",
+      "17",
+      "8",
+      "18"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 9 = <b>18</b>."
+    },
+    {
+     "q": "En graf har 6 hjørner og 10 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "6",
+      "20",
+      "10",
+      "16"
+     ],
+     "a": 1,
+     "e": "Hver kant gir to grad: 2 · 10 = <b>20</b>."
+    },
+    {
+     "q": "En graf har 6 hjørner og 12 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "12",
+      "24",
+      "6",
+      "18"
+     ],
+     "a": 1,
+     "e": "Hver kant gir to grad: 2 · 12 = <b>24</b>."
+    },
+    {
+     "q": "En graf har 5 hjørner og 9 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "14",
+      "9",
+      "18",
+      "5"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 9 = <b>18</b>."
+    },
+    {
+     "q": "En graf har 7 hjørner og 9 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "9",
+      "18",
+      "16",
+      "7"
+     ],
+     "a": 1,
+     "e": "Hver kant gir to grad: 2 · 9 = <b>18</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 21 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "42",
+      "21",
+      "8",
+      "29"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 21 = <b>42</b>."
+    },
+    {
+     "q": "En graf har 4 hjørner og 5 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "5",
+      "4",
+      "10",
+      "9"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 5 = <b>10</b>."
+    },
+    {
+     "q": "En graf har 4 hjørner og 6 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "12",
+      "4",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 6 = <b>12</b>."
+    },
+    {
+     "q": "En graf har 5 hjørner og 10 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "5",
+      "10",
+      "20",
+      "15"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 10 = <b>20</b>."
+    },
+    {
+     "q": "En graf har 7 hjørner og 12 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "19",
+      "12",
+      "24",
+      "7"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 12 = <b>24</b>."
+    },
+    {
+     "q": "En graf har 7 hjørner og 10 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "20",
+      "7",
+      "17",
+      "10"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 10 = <b>20</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 26 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "26",
+      "52",
+      "8",
+      "34"
+     ],
+     "a": 1,
+     "e": "Hver kant gir to grad: 2 · 26 = <b>52</b>."
+    }
+   ]
+  },
+  {
+   "title": "Fullstendige grafer og tre",
+   "items": [
+    {
+     "q": "Et tre har 16 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "15",
+      "16",
+      "17",
+      "120"
+     ],
+     "a": 0,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>15</b>."
+    },
+    {
+     "q": "Et tre har 27 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "28",
+      "351",
+      "26",
+      "27"
+     ],
+     "a": 2,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>26</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 8 hjørner?",
+     "c": [
+      "28",
+      "64",
+      "56",
+      "7"
+     ],
+     "a": 0,
+     "e": "Hvert par av hjørne forbindes: 8 · 7 / 2 = <b>28</b>."
+    },
+    {
+     "q": "12 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "132",
+      "144",
+      "66",
+      "11"
+     ],
+     "a": 2,
+     "e": "Hvert par av hjørne forbindes: 12 · 11 / 2 = <b>66</b>."
+    },
+    {
+     "q": "Et tre har 4 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>3</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 9 hjørner?",
+     "c": [
+      "36",
+      "81",
+      "8",
+      "72"
+     ],
+     "a": 0,
+     "e": "Hvert par av hjørne forbindes: 9 · 8 / 2 = <b>36</b>."
+    },
+    {
+     "q": "14 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "182",
+      "13",
+      "196",
+      "91"
+     ],
+     "a": 3,
+     "e": "Hvert par av hjørne forbindes: 14 · 13 / 2 = <b>91</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 14 hjørner?",
+     "c": [
+      "13",
+      "91",
+      "196",
+      "182"
+     ],
+     "a": 1,
+     "e": "Hvert par av hjørne forbindes: 14 · 13 / 2 = <b>91</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 16 hjørner?",
+     "c": [
+      "120",
+      "15",
+      "240",
+      "256"
+     ],
+     "a": 0,
+     "e": "Hvert par av hjørne forbindes: 16 · 15 / 2 = <b>120</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 13 hjørner?",
+     "c": [
+      "156",
+      "78",
+      "169",
+      "12"
+     ],
+     "a": 1,
+     "e": "Hvert par av hjørne forbindes: 13 · 12 / 2 = <b>78</b>."
+    },
+    {
+     "q": "21 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "441",
+      "210",
+      "20",
+      "420"
+     ],
+     "a": 1,
+     "e": "Hvert par av hjørne forbindes: 21 · 20 / 2 = <b>210</b>."
+    },
+    {
+     "q": "Et tre har 13 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "13",
+      "14",
+      "12",
+      "78"
+     ],
+     "a": 2,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>12</b>."
+    },
+    {
+     "q": "Et tre har 30 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "435",
+      "30",
+      "29",
+      "31"
+     ],
+     "a": 2,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>29</b>."
+    },
+    {
+     "q": "Et tre har 6 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "15",
+      "7",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>5</b>."
+    },
+    {
+     "q": "18 lov møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "324",
+      "17",
+      "306",
+      "153"
+     ],
+     "a": 3,
+     "e": "Hvert par av hjørne forbindes: 18 · 17 / 2 = <b>153</b>."
+    },
+    {
+     "q": "6 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "30",
+      "5",
+      "36",
+      "15"
+     ],
+     "a": 3,
+     "e": "Hvert par av hjørne forbindes: 6 · 5 / 2 = <b>15</b>."
+    },
+    {
+     "q": "Et tre har 9 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "36",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 3,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>8</b>."
+    },
+    {
+     "q": "Et tre har 5 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "4",
+      "6",
+      "10",
+      "5"
+     ],
+     "a": 0,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>4</b>."
+    },
+    {
+     "q": "Et tre har 29 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "29",
+      "28",
+      "30",
+      "406"
+     ],
+     "a": 1,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>28</b>."
+    },
+    {
+     "q": "Et tre har 18 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "18",
+      "19",
+      "17",
+      "153"
+     ],
+     "a": 2,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>17</b>."
+    }
+   ]
+  },
+  {
+   "title": "Eulerveier",
+   "items": [
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 3, 3, 4, 2 og 2. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 3, 3, 4, 2, 2, 3 og 1. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 5, 1, 3 og 2. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 1, 4, 3 og 3. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 3, 1, 4 og 4. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 3, 2, 1, 1 og 5. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 3, 1, 4, 3, 4, 5 og 2. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 2, 4, 5, 4, 1 og 2. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 5, 3, 3, 5 og 4. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulervei men ingen Eulerkrets",
+      "Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 5, 4, 3 og 2. Hva gjelder?",
+     "c": [
+      "Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 3, 1, 1 og 3. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 2, 3, 2, 5 og 1. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 2, 3, 4 og 1. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 2, 3, 5, 1, 1 og 1. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 6: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 3, 3, 2, 5, 5, 3 og 5. Hva gjelder?",
+     "c": [
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 6: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 5, 1, 2, 1 og 1. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 4: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 5, 5, 3, 5 og 1. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 6: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 4, 2, 1, 2 og 5. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 5, 2, 2, 4 og 3. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulervei men ingen Eulerkrets",
+      "Eulerkrets"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 5, 4, 4, 1, 4 og 2. Hva gjelder?",
+     "c": [
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    }
+   ]
+  },
+  {
+   "title": "Korteste veien",
+   "items": [
+    {
+     "q": "Avstand: A–B 6 km, B–D 9 km, A–C 6 km, C–D 7 km og A–D 16 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "15 km",
+      "16 km",
+      "28 km",
+      "13 km"
+     ],
+     "a": 3,
+     "e": "Sammenlign 15, 13 og 16: <b>13 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 7 km, B–D 4 km, A–C 3 km, C–D 5 km og A–D 16 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "8 km",
+      "11 km",
+      "16 km",
+      "19 km"
+     ],
+     "a": 0,
+     "e": "Sammenlign 11, 8 og 16: <b>8 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 4 km, B–D 8 km, A–C 9 km, C–D 9 km og A–D 16 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "16 km",
+      "12 km",
+      "30 km",
+      "18 km"
+     ],
+     "a": 1,
+     "e": "Sammenlign 12, 18 og 16: <b>12 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 2 km, B–D 2 km, A–C 5 km, C–D 5 km og A–D 20 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "20 km",
+      "10 km",
+      "4 km",
+      "14 km"
+     ],
+     "a": 2,
+     "e": "Sammenlign 4, 10 og 20: <b>4 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 6 km, A–C 8 km, C–D 4 km og A–D 20 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "12 km",
+      "26 km",
+      "14 km",
+      "20 km"
+     ],
+     "a": 0,
+     "e": "Sammenlign 14, 12 og 20: <b>12 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 5 km, B–D 2 km, A–C 3 km, C–D 7 km og A–D 12 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "10 km",
+      "17 km",
+      "12 km",
+      "7 km"
+     ],
+     "a": 3,
+     "e": "Sammenlign 7, 10 og 12: <b>7 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 4 km, B–D 5 km, A–C 4 km, C–D 9 km og A–D 17 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "13 km",
+      "17 km",
+      "9 km",
+      "22 km"
+     ],
+     "a": 2,
+     "e": "Sammenlign 9, 13 og 17: <b>9 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 7 km, B–D 4 km, A–C 9 km, C–D 7 km og A–D 14 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "16 km",
+      "14 km",
+      "11 km",
+      "27 km"
+     ],
+     "a": 2,
+     "e": "Sammenlign 11, 16 og 14: <b>11 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 9 km, B–D 6 km, A–C 8 km, C–D 6 km og A–D 20 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "20 km",
+      "15 km",
+      "14 km",
+      "29 km"
+     ],
+     "a": 2,
+     "e": "Sammenlign 15, 14 og 20: <b>14 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 2 km, B–D 8 km, A–C 9 km, C–D 6 km og A–D 16 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "10 km",
+      "25 km",
+      "15 km",
+      "16 km"
+     ],
+     "a": 0,
+     "e": "Sammenlign 10, 15 og 16: <b>10 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 2 km, A–C 4 km, C–D 7 km og A–D 17 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "10 km",
+      "17 km",
+      "11 km",
+      "21 km"
+     ],
+     "a": 0,
+     "e": "Sammenlign 10, 11 og 17: <b>10 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 9 km, B–D 9 km, A–C 5 km, C–D 8 km og A–D 20 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "20 km",
+      "13 km",
+      "31 km",
+      "18 km"
+     ],
+     "a": 1,
+     "e": "Sammenlign 18, 13 og 20: <b>13 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 2 km, B–D 4 km, A–C 3 km, C–D 4 km og A–D 19 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "19 km",
+      "6 km",
+      "13 km",
+      "7 km"
+     ],
+     "a": 1,
+     "e": "Sammenlign 6, 7 og 19: <b>6 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 6 km, A–C 2 km, C–D 2 km og A–D 11 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "18 km",
+      "14 km",
+      "11 km",
+      "4 km"
+     ],
+     "a": 3,
+     "e": "Sammenlign 14, 4 og 11: <b>4 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 5 km, B–D 8 km, A–C 4 km, C–D 2 km og A–D 15 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "19 km",
+      "6 km",
+      "15 km",
+      "13 km"
+     ],
+     "a": 1,
+     "e": "Sammenlign 13, 6 og 15: <b>6 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 3 km, B–D 9 km, A–C 8 km, C–D 3 km og A–D 19 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "19 km",
+      "23 km",
+      "11 km",
+      "12 km"
+     ],
+     "a": 2,
+     "e": "Sammenlign 12, 11 og 19: <b>11 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 5 km, B–D 4 km, A–C 9 km, C–D 3 km og A–D 11 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "11 km",
+      "12 km",
+      "21 km",
+      "9 km"
+     ],
+     "a": 3,
+     "e": "Sammenlign 9, 12 og 11: <b>9 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 9 km, A–C 6 km, C–D 4 km og A–D 18 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "18 km",
+      "10 km",
+      "17 km",
+      "27 km"
+     ],
+     "a": 1,
+     "e": "Sammenlign 17, 10 og 18: <b>10 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 5 km, A–C 4 km, C–D 2 km og A–D 17 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "19 km",
+      "17 km",
+      "13 km",
+      "6 km"
+     ],
+     "a": 3,
+     "e": "Sammenlign 13, 6 og 17: <b>6 km</b>."
+    },
+    {
+     "q": "Avstand: A–B 8 km, B–D 9 km, A–C 4 km, C–D 7 km og A–D 12 km. Hvilken er den korteste veien fra A til D?",
+     "c": [
+      "11 km",
+      "12 km",
+      "28 km",
+      "17 km"
+     ],
+     "a": 0,
+     "e": "Sammenlign 17, 11 og 12: <b>11 km</b>."
+    }
+   ]
+  },
+  {
+   "title": "Blandet",
+   "items": [
+    {
+     "q": "Et tre har 23 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "23",
+      "22",
+      "24",
+      "253"
+     ],
+     "a": 1,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>22</b>."
+    },
+    {
+     "q": "Et tre har 24 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "276",
+      "25",
+      "24",
+      "23"
+     ],
+     "a": 3,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>23</b>."
+    },
+    {
+     "q": "13 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "169",
+      "78",
+      "12",
+      "156"
+     ],
+     "a": 1,
+     "e": "Hvert par av hjørne forbindes: 13 · 12 / 2 = <b>78</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 15 hjørner?",
+     "c": [
+      "105",
+      "14",
+      "225",
+      "210"
+     ],
+     "a": 0,
+     "e": "Hvert par av hjørne forbindes: 15 · 14 / 2 = <b>105</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 23 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "31",
+      "8",
+      "46",
+      "23"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 23 = <b>46</b>."
+    },
+    {
+     "q": "Et tre har 22 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "231",
+      "21",
+      "23",
+      "22"
+     ],
+     "a": 1,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>21</b>."
+    },
+    {
+     "q": "En graf har 6 hjørner og 13 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "6",
+      "19",
+      "13",
+      "26"
+     ],
+     "a": 3,
+     "e": "Hver kant gir to grad: 2 · 13 = <b>26</b>."
+    },
+    {
+     "q": "Hvor mange kanter har den fullstendige grafen med 25 hjørner?",
+     "c": [
+      "300",
+      "24",
+      "600",
+      "625"
+     ],
+     "a": 0,
+     "e": "Hvert par av hjørne forbindes: 25 · 24 / 2 = <b>300</b>."
+    },
+    {
+     "q": "En graf har 7 hjørner og 15 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "15",
+      "22",
+      "30",
+      "7"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 15 = <b>30</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 18 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "8",
+      "18",
+      "36",
+      "26"
+     ],
+     "a": 2,
+     "e": "Hver kant gir to grad: 2 · 18 = <b>36</b>."
+    },
+    {
+     "q": "Et tre har 10 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "10",
+      "9",
+      "11",
+      "45"
+     ],
+     "a": 1,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>9</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 2, 1, 1 og 6. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Eulerkrets"
+     ],
+     "a": 2,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En graf har 8 hjørner og 17 kanter. Hva er summen av alle hjørners grad?",
+     "c": [
+      "34",
+      "17",
+      "25",
+      "8"
+     ],
+     "a": 0,
+     "e": "Hver kant gir to grad: 2 · 17 = <b>34</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 2, 2, 4, 4 og 5. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulervei men ingen Eulerkrets",
+      "Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad"
+     ],
+     "a": 1,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "24 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "576",
+      "552",
+      "276",
+      "23"
+     ],
+     "a": 2,
+     "e": "Hvert par av hjørne forbindes: 24 · 23 / 2 = <b>276</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 1, 3, 5, 3, 3 og 5. Hva gjelder?",
+     "c": [
+      "Hverken Eulervei eller Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 6: <b>hverken eulervei eller eulerkrets</b>."
+    },
+    {
+     "q": "25 lag møtes en gang var i en serie. Hvor mange matcher spilles? (Tenk på en fullstendig graf.)",
+     "c": [
+      "625",
+      "600",
+      "24",
+      "300"
+     ],
+     "a": 3,
+     "e": "Hvert par av hjørne forbindes: 25 · 24 / 2 = <b>300</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 4, 5, 2, 4, 3, 4 og 4. Hva gjelder?",
+     "c": [
+      "Eulervei men ingen Eulerkrets",
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets"
+     ],
+     "a": 0,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "En sammenhengende graf har hjørne med gradene 3, 2, 3 og 6. Hva gjelder?",
+     "c": [
+      "Både Eulerkrets og hjørner med odde grad",
+      "Hverken Eulervei eller Eulerkrets",
+      "Eulerkrets",
+      "Eulervei men ingen Eulerkrets"
+     ],
+     "a": 3,
+     "e": "Antallet hjørne med odde grad er 2: <b>eulervei men ingen eulerkrets</b>."
+    },
+    {
+     "q": "Et tre har 8 hjørner. Hvor mange kanter har det?",
+     "c": [
+      "8",
+      "9",
+      "28",
+      "7"
+     ],
+     "a": 3,
+     "e": "Et tre med n hjørne har n − 1 kanter: <b>7</b>."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 21,
+ "updated": "2026-12-09",
+ "country": "no",
+ "subject": "matematikk",
+ "grade": "vg3"
+}

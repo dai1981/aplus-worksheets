@@ -1,0 +1,1157 @@
+{
+ "slug": "sok-og-sortering",
+ "title": "Søke-og sorteringsalgoritmer",
+ "seo_title": "Søk og sortering – Programmering og modellering X (Vg2): oppgaver med fasit",
+ "short_title": "Søk og sortering",
+ "domain": "Algoritmer og datastrukturer",
+ "standard_code": "LK20 Programmering og modellering X · Algoritmer og datastrukturer",
+ "standard_url": "https://www.udir.no/lk20/prm01-02",
+ "standard_text": "Elevene gjennomfører og sammenlign enkle søk-og sorteringsalgoritmer og verdsetter deres tidsforvikling. (sammendrag; LK20, læreplan i programmering og modellering X, Vg2)",
+ "meta_desc": "Øve på søk og sortering i programmering, Programmering og modellering X: lineær søk og binærsøk, boblesortering, utvalgsortering, innskuddsortering, flettesortering og O-notasjon. 100 øvelsesspørsmål online med forklaringer og et arbeidsblad til å skrive ut, med fasit.",
+ "key_big": "Algoritmen avgjør tiden",
+ "key_sub": "For store inndata spiller valen av algoritme større roll enn en raskere datamaskin.",
+ "body_html": "<h2>Slik tenker du</h2><p><b>Lineær søk</b> er O(n); <b>binærsøk</b> i en sortert liste er O(log n).</p><p><b>Bubbel-</b>, <b>utvalg-</b> og <b>innskuddsortering er</b> O(n ²) i verste tilfelle; <b>flettesortering</b> er O(n log n).</p><p>Ved O(n ²) tar dobbelt så mye inndata omtrent fire ganger så lang tid.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>En O(n ²)- sortering tar 2 s for 10 000 element. Omtrent hvor lang tid tar den for 30 000?</p><p class='sn-ex-s'>Inndata blir 3 ganger større.</p><p class='sn-ex-s'>Tiden blir 3² = 9 ganger lengre.</p><p class='sn-ex-a'>Svar: 18 s</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>At bruke binærsøk i en usortert liste.</td><td>Sortere først eller bruk lineær søk.</td></tr><tr><td>Å tro at O-notasjon gir eksakt tid.</td><td>Den beskriver hvordan tiden vokser.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hvilken sorteringsalgoritme bruker Python?",
+   "a": "sorted() bruker Timeslags, en blanding av flettesortering og innskuddsortering som er O(n log n)."
+  },
+  {
+   "q": "Når rekker lineær søk?",
+   "a": "For korte lister eller når listen ikke er sortert og bare skal søkes gjennom en gang."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrep",
+   "items": [
+    {
+     "q": "Hva betyr ”O(log n)”?",
+     "c": [
+      "at sammenligne med hvert element i flaks og rekkefølge",
+      "lineær tid, som ved lineær søk",
+      "logaritmisk tid, som ved binærsøk",
+      "at sammenligne med midten og stryke halvparten i en sortert liste"
+     ],
+     "a": 2,
+     "e": "”O(log n)”: logaritmisk tid, som ved binærsøk."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: firkantet tid, som ved boblesortering i verste tilfelle?",
+     "c": [
+      "flettesortering",
+      "O(n)",
+      "boblesortering",
+      "O(n ²)"
+     ],
+     "a": 3,
+     "e": "”O(n ²)”: firkantet tid, som ved boblesortering i verste tilfelle."
+    },
+    {
+     "q": "Hva betyr ”flettesortering”?",
+     "c": [
+      "logaritmisk tid, som ved binærsøk",
+      "lineær tid, som ved lineær søk",
+      "å dele listen, sortere delene og slå sammen dem",
+      "at sammenligne med hvert element i flaks og rekkefølge"
+     ],
+     "a": 2,
+     "e": "”flettesortering”: å dele listen, sortere delene og slå sammen dem."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "boblesortering – å bytte plass på naboer som står feil inntil intet byte trenges",
+      "O(n ²) – firkantet tid, som ved boblesortering i verste tilfelle",
+      "innskuddsortering – å sette inn hvert element på riktig plass i den sorterte delen",
+      "lineær søk – logaritmisk tid, som ved binærsøk"
+     ],
+     "a": 3,
+     "e": "Riktig par er: lineær søk – at sammenligne med hvert element i flaks og rekkefølge."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "O(log n) – å flytte det minste verdien i den usorterte delen først",
+      "utvalgsortering – at sammenligne med hvert element i flaks og rekkefølge",
+      "O(n) – lineær tid, som ved lineær søk",
+      "lineær søk – firkantet tid, som ved boblesortering i verste tilfelle"
+     ],
+     "a": 2,
+     "e": "”O(n)”: lineær tid, som ved lineær søk."
+    },
+    {
+     "q": "Hva betyr ”O(n)”?",
+     "c": [
+      "logaritmisk tid, som ved binærsøk",
+      "lineær tid, som ved lineær søk",
+      "at sammenligne med midten og stryke halvparten i en sortert liste",
+      "å bytte plass på naboer som står feil inntil intet byte trenges"
+     ],
+     "a": 1,
+     "e": "”O(n)”: lineær tid, som ved lineær søk."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "tidsforvikling – å sette inn hvert element på riktig plass i den sorterte delen",
+      "binærsøk – at sammenligne med hvert element i flaks og rekkefølge",
+      "lineær søk – å dele listen, sortere delene og slå sammen dem",
+      "O(n ²) – firkantet tid, som ved boblesortering i verste tilfelle"
+     ],
+     "a": 3,
+     "e": "”O(n ²)”: firkantet tid, som ved boblesortering i verste tilfelle."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "tidsforvikling – logaritmisk tid, som ved binærsøk",
+      "innskuddsortering – å dele listen, sortere delene og slå sammen dem",
+      "O(n ²) – logaritmisk tid, som ved binærsøk",
+      "utvalgsortering – å flytte det minste verdien i den usorterte delen først"
+     ],
+     "a": 3,
+     "e": "”utvalgsortering”: å flytte det minste verdien i den usorterte delen først."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å flytte det minste verdien i den usorterte delen først?",
+     "c": [
+      "binærsøk",
+      "innskuddsortering",
+      "utvalgsortering",
+      "flettesortering"
+     ],
+     "a": 2,
+     "e": "”utvalgsortering”: å flytte det minste verdien i den usorterte delen først."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: at sammenligne med hvert element i flaks og rekkefølge?",
+     "c": [
+      "lineær søk",
+      "binærsøk",
+      "tidsforvikling",
+      "flettesortering"
+     ],
+     "a": 0,
+     "e": "”lineær søk”: at sammenligne med hvert element i flaks og rekkefølge."
+    },
+    {
+     "q": "Hva betyr ”boblesortering”?",
+     "c": [
+      "å bytte plass på naboer som står feil inntil intet byte trenges",
+      "lineær tid, som ved lineær søk",
+      "firkantet tid, som ved boblesortering i verste tilfelle",
+      "at sammenligne med hvert element i flaks og rekkefølge"
+     ],
+     "a": 0,
+     "e": "”boblesortering”: å bytte plass på naboer som står feil inntil intet byte trenges."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å dele listen, sortere delene og slå sammen dem?",
+     "c": [
+      "tidsforvikling",
+      "flettesortering",
+      "binærsøk",
+      "innskuddsortering"
+     ],
+     "a": 1,
+     "e": "”flettesortering”: å dele listen, sortere delene og slå sammen dem."
+    },
+    {
+     "q": "Hva betyr ”lineær søk”?",
+     "c": [
+      "at sammenligne med hvert element i flaks og rekkefølge",
+      "logaritmisk tid, som ved binærsøk",
+      "lineær tid, som ved lineær søk",
+      "å dele listen, sortere delene og slå sammen dem"
+     ],
+     "a": 0,
+     "e": "”lineær søk”: at sammenligne med hvert element i flaks og rekkefølge."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "tidsforvikling – hvordan antallet steg vokser når inndata blir større",
+      "innskuddsortering – å sette inn hvert element på riktig plass i den sorterte delen",
+      "lineær søk – at sammenligne med hvert element i flaks og rekkefølge",
+      "flettesortering – hvordan antallet steg vokser når inndata blir større"
+     ],
+     "a": 3,
+     "e": "Riktig par er: flettesortering – å dele listen, sortere delene og slå sammen dem."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å bytte plass på naboer som står feil inntil intet byte trenges?",
+     "c": [
+      "binærsøk",
+      "lineær søk",
+      "boblesortering",
+      "O(n)"
+     ],
+     "a": 2,
+     "e": "”boblesortering”: å bytte plass på naboer som står feil inntil intet byte trenges."
+    },
+    {
+     "q": "Hva betyr ”utvalgsortering”?",
+     "c": [
+      "at sammenligne med hvert element i flaks og rekkefølge",
+      "å flytte det minste verdien i den usorterte delen først",
+      "at sammenligne med midten og stryke halvparten i en sortert liste",
+      "å sette inn hvert element på riktig plass i den sorterte delen"
+     ],
+     "a": 1,
+     "e": "”utvalgsortering”: å flytte det minste verdien i den usorterte delen først."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: hvordan antallet steg vokser når inndata blir større?",
+     "c": [
+      "utvalgsortering",
+      "tidsforvikling",
+      "flettesortering",
+      "boblesortering"
+     ],
+     "a": 1,
+     "e": "”tidsforvikling”: hvordan antallet steg vokser når inndata blir større."
+    },
+    {
+     "q": "Hva betyr ”binærsøk”?",
+     "c": [
+      "at sammenligne med midten og stryke halvparten i en sortert liste",
+      "hvordan antallet steg vokser når inndata blir større",
+      "logaritmisk tid, som ved binærsøk",
+      "lineær tid, som ved lineær søk"
+     ],
+     "a": 0,
+     "e": "”binærsøk”: at sammenligne med midten og stryke halvparten i en sortert liste."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "boblesortering – å bytte plass på naboer som står feil inntil intet byte trenges",
+      "binærsøk – å dele listen, sortere delene og slå sammen dem",
+      "tidsforvikling – lineær tid, som ved lineær søk",
+      "O(n ²) – å dele listen, sortere delene og slå sammen dem"
+     ],
+     "a": 0,
+     "e": "”boblesortering”: å bytte plass på naboer som står feil inntil intet byte trenges."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: at sammenligne med midten og stryke halvparten i en sortert liste?",
+     "c": [
+      "flettesortering",
+      "binærsøk",
+      "boblesortering",
+      "innskuddsortering"
+     ],
+     "a": 1,
+     "e": "”binærsøk”: at sammenligne med midten og stryke halvparten i en sortert liste."
+    }
+   ]
+  },
+  {
+   "title": "Søk",
+   "items": [
+    {
+     "q": "Med binærsøk leter man etter <b>60</b> i [28, 32, 38, 50, 60, 77, 81, 85, 92] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 60?",
+     "c": [
+      "5",
+      "9",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "De jevnførte verdiene: 60."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>91</b> i [9, 22, 37, 46, 48, 70, 74, 91, 93] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 91?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "De jevnførte verdiene: 48, 74, 91."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>93</b> i [2, 19, 20, 49, 71, 74, 87, 93, 98] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 93?",
+     "c": [
+      "8",
+      "4",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "De jevnførte verdiene: 71, 87, 93."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>17</b> i [4, 5, 7, 17, 19, 29, 31, 34, 38] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 17?",
+     "c": [
+      "9",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "De jevnførte verdiene: 19, 5, 7, 17."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>46</b> fra begynnelse til slutten av [49, 53, 46, 37, 50, 56, 24, 21]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "8",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Et element jevnføres i taket: 46 står på plass 3."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>6</b> fra begynnelse til slutten av [44, 8, 26, 30, 6, 33, 3, 51]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "5",
+      "4",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "Et element jevnføres i taket: 6 står på plass 5."
+    },
+    {
+     "q": "Hvor mange sammenlikninger gjør binærsøk som mest i en sortert liste med <b>100</b> element?",
+     "c": [
+      "7",
+      "100",
+      "14",
+      "50"
+     ],
+     "a": 0,
+     "e": "Hvert skritt halverer listen: omtrent lo₂(n) + 1 = 7 sammenlikninger."
+    },
+    {
+     "q": "Hvor mange sammenlikninger gjør binærsøk som mest i en sortert liste med <b>1 000</b> element?",
+     "c": [
+      "500",
+      "10",
+      "20",
+      "1 000"
+     ],
+     "a": 1,
+     "e": "Hvert skritt halverer listen: omtrent lo₂(n) + 1 = 10 sammenlikninger."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>51</b> i [1, 38, 51, 56, 71, 81, 86, 95, 98] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 51?",
+     "c": [
+      "2",
+      "9",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "De jevnførte verdiene: 71, 38, 51."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>16</b> fra begynnelse til slutten av [42, 5, 30, 53, 27, 41, 26, 16]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "1",
+      "8",
+      "7",
+      "9"
+     ],
+     "a": 1,
+     "e": "Et element jevnføres i taket: 16 står på plass 8."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>39</b> fra begynnelse til slutten av [14, 33, 51, 11, 32, 16, 5, 39]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "1",
+      "9",
+      "7",
+      "8"
+     ],
+     "a": 3,
+     "e": "Et element jevnføres i taket: 39 står på plass 8."
+    },
+    {
+     "q": "Hvor mange sammenlikninger gjør binærsøk som mest i en sortert liste med <b>1 · 10⁶</b> element?",
+     "c": [
+      "40",
+      "20",
+      "500 000",
+      "1 · 10⁶"
+     ],
+     "a": 1,
+     "e": "Hvert skritt halverer listen: omtrent lo₂(n) + 1 = 20 sammenlikninger."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>54</b> fra begynnelse til slutten av [23, 41, 27, 55, 42, 54, 58, 45]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "5",
+      "6",
+      "8",
+      "7"
+     ],
+     "a": 1,
+     "e": "Et element jevnføres i taket: 54 står på plass 6."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>56</b> i [1, 6, 31, 33, 39, 40, 41, 56, 68] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 56?",
+     "c": [
+      "8",
+      "4",
+      "9",
+      "3"
+     ],
+     "a": 3,
+     "e": "De jevnførte verdiene: 39, 41, 56."
+    },
+    {
+     "q": "Hvor mange sammenlikninger gjør binærsøk som mest i en sortert liste med <b>63</b> element?",
+     "c": [
+      "12",
+      "63",
+      "6",
+      "31"
+     ],
+     "a": 2,
+     "e": "Hvert skritt halverer listen: omtrent lo₂(n) + 1 = 6 sammenlikninger."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>30</b> fra begynnelse til slutten av [4, 6, 8, 30, 12, 37, 22, 48]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Et element jevnføres i taket: 30 står på plass 4."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>28</b> i [7, 21, 28, 43, 50, 52, 65, 68, 88] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 28?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "De jevnførte verdiene: 50, 21, 28."
+    },
+    {
+     "q": "Med binærsøk leter man etter <b>78</b> i [16, 32, 37, 46, 58, 66, 71, 78, 79] (midten = (begynnelse + slutt) // 2). Med hvor mange verdier jevnføres 78?",
+     "c": [
+      "8",
+      "4",
+      "9",
+      "3"
+     ],
+     "a": 3,
+     "e": "De jevnførte verdiene: 58, 71, 78."
+    },
+    {
+     "q": "Hvor mange sammenlikninger gjør binærsøk som mest i en sortert liste med <b>15</b> element?",
+     "c": [
+      "4",
+      "15",
+      "8",
+      "7"
+     ],
+     "a": 0,
+     "e": "Hvert skritt halverer listen: omtrent lo₂(n) + 1 = 4 sammenlikninger."
+    },
+    {
+     "q": "Med lineær søk leter man etter <b>8</b> fra begynnelse til slutten av [30, 44, 33, 37, 13, 49, 29, 8]. Hvor mange sammenlikninger trenges før tallet finnes?",
+     "c": [
+      "8",
+      "1",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "Et element jevnføres i taket: 8 står på plass 8."
+    }
+   ]
+  },
+  {
+   "title": "Sortering",
+   "items": [
+    {
+     "q": "Boblesortering (fra minst til størst) av [4, 3, 22, 24, 32, 14]: hvor mange byte gjøres under første runden?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Regn ut nabopar som bytter plass: 2."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [21, 33, 15, 36, 12, 38]: hvordan ser listen ut etter første runden?",
+     "c": [
+      "[33, 15, 36, 12, 38, 21]",
+      "[12, 15, 21, 33, 36, 38]",
+      "[21, 33, 15, 36, 12, 38]",
+      "[21, 15, 33, 12, 36, 38]"
+     ],
+     "a": 3,
+     "e": "Sammenlign to naboer i taket og bytt plass på dem om de står feil; i slutten av runden står det største verdien sist."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [29, 14, 9, 30, 10, 2]: hvordan ser listen ut etter første runden?",
+     "c": [
+      "[29, 14, 9, 30, 10, 2]",
+      "[14, 9, 29, 10, 2, 30]",
+      "[2, 9, 10, 14, 29, 30]",
+      "[14, 9, 30, 10, 2, 29]"
+     ],
+     "a": 1,
+     "e": "Sammenlign to naboer i taket og bytt plass på dem om de står feil; i slutten av runden står det største verdien sist."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [9, 22, 32, 36, 28, 18]: hvordan ser listen ut etter første runden?",
+     "c": [
+      "[22, 32, 36, 28, 18, 9]",
+      "[9, 22, 32, 28, 18, 36]",
+      "[9, 18, 22, 28, 32, 36]",
+      "[9, 22, 32, 36, 28, 18]"
+     ],
+     "a": 1,
+     "e": "Sammenlign to naboer i taket og bytt plass på dem om de står feil; i slutten av runden står det største verdien sist."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [23, 17, 29, 1, 32, 33]: hvor mange byte gjøres under første runden?",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Regn ut nabopar som bytter plass: 2."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [13, 7, 30, 5, 20, 24]. Hvordan ser listen ut når elementene med indeks 1 til og med 3 har blitt satt inn?",
+     "c": [
+      "[5, 7, 13, 20, 24, 30]",
+      "[5, 7, 13, 30, 20, 24]",
+      "[5, 7, 13, 20, 30, 24]",
+      "[13, 7, 30, 5, 20, 24]"
+     ],
+     "a": 1,
+     "e": "Etter 3 steg står de første 4 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [30, 34, 13, 4, 29, 32]. Hvordan ser listen ut etter 2 steg?",
+     "c": [
+      "[4, 13, 29, 30, 32, 34]",
+      "[13, 30, 34, 4, 29, 32]",
+      "[4, 13, 34, 30, 29, 32]",
+      "[30, 34, 13, 4, 29, 32]"
+     ],
+     "a": 2,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [5, 11, 8, 2, 6, 17]. Hvordan ser listen ut når elementene med indeks 1 til og med 2 har blitt satt inn?",
+     "c": [
+      "[5, 8, 11, 2, 6, 17]",
+      "[2, 5, 8, 11, 6, 17]",
+      "[5, 11, 8, 2, 6, 17]",
+      "[2, 5, 6, 8, 11, 17]"
+     ],
+     "a": 0,
+     "e": "Etter 2 steg står de første 3 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [35, 13, 20, 10, 30, 2]. Hvordan ser listen ut etter 1 steg?",
+     "c": [
+      "[2, 13, 20, 10, 30, 35]",
+      "[2, 10, 13, 20, 30, 35]",
+      "[13, 35, 20, 10, 30, 2]",
+      "[35, 13, 20, 10, 30, 2]"
+     ],
+     "a": 0,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [17, 38, 16, 2, 1, 29]. Hvordan ser listen ut etter 1 steg?",
+     "c": [
+      "[1, 38, 16, 2, 17, 29]",
+      "[1, 2, 16, 17, 29, 38]",
+      "[1, 17, 38, 16, 2, 29]",
+      "[17, 38, 16, 2, 1, 29]"
+     ],
+     "a": 0,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [33, 29, 15, 24, 3, 27]. Hvordan ser listen ut når elementene med indeks 1 til og med 4 har blitt satt inn?",
+     "c": [
+      "[3, 15, 24, 27, 29, 33]",
+      "[15, 24, 29, 33, 3, 27]",
+      "[3, 15, 24, 29, 33, 27]",
+      "[33, 29, 15, 24, 3, 27]"
+     ],
+     "a": 2,
+     "e": "Etter 4 steg står de første 5 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [4, 34, 19, 7, 30, 35]. Hvordan ser listen ut når elementene med indeks 1 til og med 2 har blitt satt inn?",
+     "c": [
+      "[4, 34, 19, 7, 30, 35]",
+      "[4, 7, 19, 30, 34, 35]",
+      "[4, 19, 34, 7, 30, 35]",
+      "[4, 7, 19, 34, 30, 35]"
+     ],
+     "a": 2,
+     "e": "Etter 2 steg står de første 3 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [18, 36, 21, 28, 23, 11]. Hvordan ser listen ut etter 2 steg?",
+     "c": [
+      "[18, 36, 21, 28, 23, 11]",
+      "[11, 18, 21, 23, 28, 36]",
+      "[18, 21, 36, 28, 23, 11]",
+      "[11, 18, 21, 28, 23, 36]"
+     ],
+     "a": 3,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [15, 12, 6, 16, 32, 8]. Hvordan ser listen ut når elementene med indeks 1 til og med 2 har blitt satt inn?",
+     "c": [
+      "[15, 12, 6, 16, 32, 8]",
+      "[12, 15, 6, 16, 32, 8]",
+      "[6, 12, 15, 16, 32, 8]",
+      "[6, 8, 12, 15, 16, 32]"
+     ],
+     "a": 2,
+     "e": "Etter 2 steg står de første 3 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [14, 20, 39, 8, 26, 15]. Hvordan ser listen ut etter 2 steg?",
+     "c": [
+      "[14, 20, 39, 8, 26, 15]",
+      "[8, 14, 39, 20, 26, 15]",
+      "[8, 14, 15, 20, 26, 39]",
+      "[8, 14, 20, 39, 26, 15]"
+     ],
+     "a": 1,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [27, 26, 39, 14, 33, 7]. Hvordan ser listen ut etter 2 steg?",
+     "c": [
+      "[7, 14, 39, 26, 33, 27]",
+      "[27, 26, 39, 14, 33, 7]",
+      "[26, 27, 39, 14, 33, 7]",
+      "[7, 14, 26, 27, 33, 39]"
+     ],
+     "a": 0,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Innskuddsortering (innsetting slags) brukes på [32, 13, 34, 10, 15, 19]. Hvordan ser listen ut når elementene med indeks 1 til og med 4 har blitt satt inn?",
+     "c": [
+      "[10, 13, 32, 34, 15, 19]",
+      "[10, 13, 15, 19, 32, 34]",
+      "[10, 13, 15, 32, 34, 19]",
+      "[32, 13, 34, 10, 15, 19]"
+     ],
+     "a": 2,
+     "e": "Etter 4 steg står de første 5 elementene i rekkefølge seg imellom."
+    },
+    {
+     "q": "Utvalgsortering (selection slags) brukes på [32, 33, 21, 20, 25, 30]. Hvordan ser listen ut etter 1 steg?",
+     "c": [
+      "[20, 21, 25, 30, 32, 33]",
+      "[32, 33, 21, 20, 25, 30]",
+      "[20, 32, 33, 21, 25, 30]",
+      "[20, 33, 21, 32, 25, 30]"
+     ],
+     "a": 3,
+     "e": "I hvert skritt leter man opp det minste verdien i den usorterte delen og bytter plass på det og det første elementet i den delen."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [28, 10, 31, 9, 1, 22]: hvordan ser listen ut etter første runden?",
+     "c": [
+      "[10, 28, 9, 1, 22, 31]",
+      "[10, 31, 9, 1, 22, 28]",
+      "[1, 9, 10, 22, 28, 31]",
+      "[28, 10, 31, 9, 1, 22]"
+     ],
+     "a": 0,
+     "e": "Sammenlign to naboer i taket og bytt plass på dem om de står feil; i slutten av runden står det største verdien sist."
+    },
+    {
+     "q": "Boblesortering (fra minst til størst) av [10, 37, 5, 7, 38, 39]: hvordan ser listen ut etter første runden?",
+     "c": [
+      "[10, 37, 5, 7, 38, 39]",
+      "[10, 5, 7, 37, 38, 39]",
+      "[5, 7, 10, 37, 38, 39]",
+      "[37, 5, 7, 38, 39, 10]"
+     ],
+     "a": 1,
+     "e": "Sammenlign to naboer i taket og bytt plass på dem om de står feil; i slutten av runden står det største verdien sist."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller usant?",
+   "items": [
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer ikke?",
+     "c": [
+      "Lineær søk krever ingen sortert liste.",
+      "Flettesortering er O(n log n).",
+      "Binærsøk er O(log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister."
+     ],
+     "a": 3,
+     "e": "Setningen ”Utvalgsortering er raskere enn flettesortering for store lister” er falsk. Flettesortering er veldig raskere."
+    },
+    {
+     "q": "Hvilken setning om søkealgoritmer stemmer?",
+     "c": [
+      "Lineær søk er O(log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Binærsøk fungerer i usorterte lister.",
+      "Lineær søk krever ingen sortert liste."
+     ],
+     "a": 3,
+     "e": "Lineær søk krever ingen sortert liste."
+    },
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer?",
+     "c": [
+      "Binærsøk fungerer i usorterte lister.",
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Lineær søk er O(log n)."
+     ],
+     "a": 1,
+     "e": "Boblesortering er O(n ²) i verste tilfelle."
+    },
+    {
+     "q": "Hvilken påstand om søkealgoritmer er usant?",
+     "c": [
+      "Python har den ferdige funksjonen sorted() for å sortere.",
+      "Lineær søk er O(log n).",
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Lineær søk krever ingen sortert liste."
+     ],
+     "a": 1,
+     "e": "Setningen ”Lineær søk er O(log n)” er falsk. Lineær søk er O(n)."
+    },
+    {
+     "q": "Hvilken påstand om tidsforvikling er usant?",
+     "c": [
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Binærsøk er O(log n).",
+      "Flettesortering er O(n log n)."
+     ],
+     "a": 1,
+     "e": "Setningen ”Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid” er falsk. Det tar omtrent fire ganger så lang tid."
+    },
+    {
+     "q": "Hvilken påstand om søkealgoritmer er usant?",
+     "c": [
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Flettesortering er O(n log n).",
+      "Binærsøk er O(log n).",
+      "Lineær søk krever ingen sortert liste."
+     ],
+     "a": 0,
+     "e": "Setningen ”Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid” er falsk. Det tar omtrent fire ganger så lang tid."
+    },
+    {
+     "q": "Hvilken påstand om tidsforvikling er usant?",
+     "c": [
+      "Binærsøk er O(log n).",
+      "Python har den ferdige funksjonen sorted() for å sortere.",
+      "Lineær søk krever ingen sortert liste.",
+      "Utvalgsortering er raskere enn flettesortering for store lister."
+     ],
+     "a": 3,
+     "e": "Setningen ”Utvalgsortering er raskere enn flettesortering for store lister” er falsk. Flettesortering er veldig raskere."
+    },
+    {
+     "q": "Hvilken setning om søkealgoritmer stemmer ikke?",
+     "c": [
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Binærsøk er O(log n).",
+      "Lineær søk krever ingen sortert liste."
+     ],
+     "a": 0,
+     "e": "Setningen ”Utvalgsortering er raskere enn flettesortering for store lister” er falsk. Flettesortering er veldig raskere."
+    },
+    {
+     "q": "Hvilken setning om søkealgoritmer stemmer ikke?",
+     "c": [
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Lineær søk krever ingen sortert liste.",
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Flettesortering er O(n log n)."
+     ],
+     "a": 2,
+     "e": "Setningen ”Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid” er falsk. Det tar omtrent fire ganger så lang tid."
+    },
+    {
+     "q": "Hvilken påstand om tidsforvikling er usant?",
+     "c": [
+      "Binærsøk er O(log n).",
+      "Python har den ferdige funksjonen sorted() for å sortere.",
+      "Binærsøk fungerer i usorterte lister.",
+      "Lineær søk krever ingen sortert liste."
+     ],
+     "a": 2,
+     "e": "Setningen ”Binærsøk fungerer i usorterte lister” er falsk. Listen må være sortert."
+    },
+    {
+     "q": "Hvilken setning om søkealgoritmer stemmer ikke?",
+     "c": [
+      "Lineær søk er O(log n).",
+      "Flettesortering er O(n log n).",
+      "Lineær søk krever ingen sortert liste.",
+      "Boblesortering er O(n ²) i verste tilfelle."
+     ],
+     "a": 0,
+     "e": "Setningen ”Lineær søk er O(log n)” er falsk. Lineær søk er O(n)."
+    },
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer?",
+     "c": [
+      "Lineær søk er O(log n).",
+      "Binærsøk fungerer i usorterte lister.",
+      "Binærsøk er O(log n).",
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid."
+     ],
+     "a": 2,
+     "e": "Binærsøk er O(log n)."
+    },
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer ikke?",
+     "c": [
+      "Lineær søk krever ingen sortert liste.",
+      "Binærsøk fungerer i usorterte lister.",
+      "Python har den ferdige funksjonen sorted() for å sortere.",
+      "Binærsøk er O(log n)."
+     ],
+     "a": 1,
+     "e": "Setningen ”Binærsøk fungerer i usorterte lister” er falsk. Listen må være sortert."
+    },
+    {
+     "q": "Hvilken påstand om søkealgoritmer er sant?",
+     "c": [
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Lineær søk er O(log n)."
+     ],
+     "a": 2,
+     "e": "Boblesortering er O(n ²) i verste tilfelle."
+    },
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer?",
+     "c": [
+      "Lineær søk er O(log n).",
+      "Flettesortering er O(n log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Binærsøk fungerer i usorterte lister."
+     ],
+     "a": 1,
+     "e": "Flettesortering er O(n log n)."
+    },
+    {
+     "q": "Hvilken setning om søkealgoritmer stemmer ikke?",
+     "c": [
+      "Lineær søk krever ingen sortert liste.",
+      "Boblesortering er O(n ²) i verste tilfelle.",
+      "Flettesortering er O(n log n).",
+      "Binærsøk fungerer i usorterte lister."
+     ],
+     "a": 3,
+     "e": "Setningen ”Binærsøk fungerer i usorterte lister” er falsk. Listen må være sortert."
+    },
+    {
+     "q": "Hvilken setning om tidsforvikling stemmer?",
+     "c": [
+      "Lineær søk er O(log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Lineær søk krever ingen sortert liste.",
+      "Binærsøk fungerer i usorterte lister."
+     ],
+     "a": 2,
+     "e": "Lineær søk krever ingen sortert liste."
+    },
+    {
+     "q": "Hvilken påstand om søkealgoritmer er sant?",
+     "c": [
+      "Binærsøk er O(log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Binærsøk fungerer i usorterte lister.",
+      "Lineær søk er O(log n)."
+     ],
+     "a": 0,
+     "e": "Binærsøk er O(log n)."
+    },
+    {
+     "q": "Hvilken påstand om søkealgoritmer er sant?",
+     "c": [
+      "Flettesortering er O(n log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Binærsøk fungerer i usorterte lister."
+     ],
+     "a": 0,
+     "e": "Flettesortering er O(n log n)."
+    },
+    {
+     "q": "Hvilken påstand om tidsforvikling er sant?",
+     "c": [
+      "Ved O(n ²) tar dobbelt så mye inndata dobbelt så lang tid.",
+      "Lineær søk er O(log n).",
+      "Utvalgsortering er raskere enn flettesortering for store lister.",
+      "Boblesortering er O(n ²) i verste tilfelle."
+     ],
+     "a": 3,
+     "e": "Boblesortering er O(n ²) i verste tilfelle."
+    }
+   ]
+  },
+  {
+   "title": "Tidsforvikling",
+   "items": [
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 1 000. Omtrent hvor mange sekund tar den for n = 3 000?",
+     "c": [
+      "3 sekund",
+      "6 sekund",
+      "27 sekund",
+      "9 sekund"
+     ],
+     "a": 3,
+     "e": "Om n blir 3 ganger så stort tar det 3² = 9 ganger så lang tid."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 1 000. Omtrent hvor mange sekund tar den for n = 3 000?",
+     "c": [
+      "3 sekund",
+      "6 sekund",
+      "18 sekund",
+      "5 sekund"
+     ],
+     "a": 1,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 3 · 2 = 6 sekund."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>for i inn range(n): s = s + i</b>?",
+     "c": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+     ],
+     "a": 1,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(n)."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 2 000. Omtrent hvor mange sekund tar den for n = 4 000?",
+     "c": [
+      "2 sekund",
+      "8 sekund",
+      "4 sekund",
+      "3 sekund"
+     ],
+     "a": 2,
+     "e": "Om n blir 2 ganger så stort tar det 2² = 4 ganger så lang tid."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 10 000. Omtrent hvor mange sekund tar den for n = 30 000?",
+     "c": [
+      "5 sekund",
+      "3 sekund",
+      "6 sekund",
+      "18 sekund"
+     ],
+     "a": 2,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 3 · 2 = 6 sekund."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 2 000. Omtrent hvor mange sekund tar den for n = 20 000?",
+     "c": [
+      "10 sekund",
+      "20 sekund",
+      "100 sekund",
+      "1 000 sekund"
+     ],
+     "a": 2,
+     "e": "Om n blir 10 ganger så stort tar det 10² = 100 ganger så lang tid."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 10 000. Omtrent hvor mange sekund tar den for n = 100 000?",
+     "c": [
+      "20 sekund",
+      "10 sekund",
+      "12 sekund",
+      "200 sekund"
+     ],
+     "a": 0,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 10 · 2 = 20 sekund."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 10 000. Omtrent hvor mange sekund tar den for n = 30 000?",
+     "c": [
+      "9 sekund",
+      "27 sekund",
+      "3 sekund",
+      "6 sekund"
+     ],
+     "a": 0,
+     "e": "Om n blir 3 ganger så stort tar det 3² = 9 ganger så lang tid."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 10 000. Omtrent hvor mange sekund tar den for n = 100 000?",
+     "c": [
+      "10 sekund",
+      "100 sekund",
+      "20 sekund",
+      "1 000 sekund"
+     ],
+     "a": 1,
+     "e": "Om n blir 10 ganger så stort tar det 10² = 100 ganger så lang tid."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>x = t[0] + t[-1]</b>?",
+     "c": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+     ],
+     "a": 3,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(1)."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 2 000. Omtrent hvor mange sekund tar den for n = 6 000?",
+     "c": [
+      "3 sekund",
+      "5 sekund",
+      "18 sekund",
+      "6 sekund"
+     ],
+     "a": 3,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 3 · 2 = 6 sekund."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 2 000. Omtrent hvor mange sekund tar den for n = 20 000?",
+     "c": [
+      "200 sekund",
+      "12 sekund",
+      "20 sekund",
+      "10 sekund"
+     ],
+     "a": 2,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 10 · 2 = 20 sekund."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>å finne det største tallet i en liste</b>?",
+     "c": [
+      "O(n log n)",
+      "O(1)",
+      "O(n)",
+      "O(log n)"
+     ],
+     "a": 2,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(n)."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 1 000. Omtrent hvor mange sekund tar den for n = 2 000?",
+     "c": [
+      "4 sekund",
+      "8 sekund",
+      "3 sekund",
+      "2 sekund"
+     ],
+     "a": 0,
+     "e": "Om n blir 2 ganger så stort tar det 2² = 4 ganger så lang tid."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 2 000. Omtrent hvor mange sekund tar den for n = 6 000?",
+     "c": [
+      "6 sekund",
+      "3 sekund",
+      "27 sekund",
+      "9 sekund"
+     ],
+     "a": 3,
+     "e": "Om n blir 3 ganger så stort tar det 3² = 9 ganger så lang tid."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>binærsøk i en sortert liste</b>?",
+     "c": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "a": 0,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(log n)."
+    },
+    {
+     "q": "En O(n ²)- algoritme tar 1 sekund for n = 1 000. Omtrent hvor mange sekund tar den for n = 10 000?",
+     "c": [
+      "20 sekund",
+      "1 000 sekund",
+      "10 sekund",
+      "100 sekund"
+     ],
+     "a": 3,
+     "e": "Om n blir 10 ganger så stort tar det 10² = 100 ganger så lang tid."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>for i inn range(n):<br>  for j inn range(n): c = c + 1</b>?",
+     "c": [
+      "O(1)",
+      "O(n ²)",
+      "O(n)",
+      "O(log n)"
+     ],
+     "a": 1,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(n ²)."
+    },
+    {
+     "q": "En O(n)- algoritme tar 2 sekund for n = 1 000. Omtrent hvor mange sekund tar den for n = 10 000?",
+     "c": [
+      "200 sekund",
+      "20 sekund",
+      "10 sekund",
+      "12 sekund"
+     ],
+     "a": 1,
+     "e": "Vid lineær tid vokser tiden i proporsjon til n: 10 · 2 = 20 sekund."
+    },
+    {
+     "q": "Hvilken tidsforvikling har: <b>utvalgsortering</b>?",
+     "c": [
+      "O(n ²)",
+      "O(n)",
+      "O(1)",
+      "O(log n)"
+     ],
+     "a": 0,
+     "e": "Se hvordan antallet operasjoner vokser med n: O(n ²)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-09",
+ "country": "no",
+ "subject": "programmering",
+ "grade": "vg2"
+}

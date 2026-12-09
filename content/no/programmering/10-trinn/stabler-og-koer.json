@@ -1,0 +1,1157 @@
+{
+ "slug": "stabler-og-koer",
+ "title": "Stabler og køer",
+ "seo_title": "Stabler og køer – programmering 10. trinn: arbeidsark med fasit",
+ "short_title": "Stabler og køer",
+ "domain": "Algoritmer og programmering",
+ "standard_code": "LK20 Programmering · 10. trinn · Algoritmer og programmering",
+ "standard_url": "https://www.udir.no/lk20/prg01-02",
+ "standard_text": "Elevene bruker datastrukturene stabel og kø for å løse problem og kjenner igjen dem i ukedagen. (sammendrag; LK20, læreplan i valgfag programmering, 10. trinn)",
+ "meta_desc": "Øve på stabler og køer i programmering, 10. trinn: stabel og kø, push og pop, enqueue og dequeue, LIFO og FIFO og anropstabelen. 100 øvelsesspørsmål online med forklaringer og et arbeidsblad til å skrive ut, med fasit.",
+ "key_big": "Stabel: LIFO, kø: FIFO",
+ "key_sub": "I en stabel taes det sist elementet ut først; i en kø det første.",
+ "body_html": "<h2>Slik tenker du</h2><p>En <b>stabel</b> er som en trave tallerkener: med <b>push</b> legger du en øverst og med <b>pop</b> tar du den øverst (LIFO).</p><p>En <b>kø</b> er som køen ved kassen: med <b>enqueue</b> stiller du deg sist og med <b>dequeue</b> går den første (FIFO).</p><p>Tilbakeknappen i nettleseren fungerer med en stabel; utskrifter venter i en kø.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>En tom stabel: push(3), push(8), pop, push(5). Hvilket element taes ut ved neste pop?</p><p class='sn-ex-s'>Etter pop er 8 borte.</p><p class='sn-ex-s'>Øverst ligger nå 5.</p><p class='sn-ex-a'>Svar: 5</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Å ta det nederst elementet i en stabel.</td><td>pop tar det øverst elementet.</td></tr><tr><td>Å blande sammen stabel og kø.</td><td>Stabel: sist inn først ut; kø: først inn først ut.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Var bruker en datamaskin en stabel?",
+   "a": "Vid Angre, for tilbakeknappen i nettleseren og ved funksjonsanrop (anropstabelen)."
+  },
+  {
+   "q": "Var bruker en datamaskin en kø?",
+   "a": "For utskrifter, når notiser sendes og ved bredde-først-søk."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begrep",
+   "items": [
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: first inn, first out: det første elementet taes ut først?",
+     "c": [
+      "FIFO",
+      "kø (queue)",
+      "anropstabel",
+      "LIFO"
+     ],
+     "a": 0,
+     "e": "”FIFO”: first inn, first out: det første elementet taes ut først."
+    },
+    {
+     "q": "Hva betyr ”enqueue”?",
+     "c": [
+      "first inn, first out: det første elementet taes ut først",
+      "å stille et element sist i en kø",
+      "å ta bort det øverst elementet i en stabel",
+      "å legge et element øverst i en stabel"
+     ],
+     "a": 1,
+     "e": "”enqueue”: å stille et element sist i en kø."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å legge et element øverst i en stabel?",
+     "c": [
+      "FIFO",
+      "topp",
+      "push",
+      "dequeue"
+     ],
+     "a": 2,
+     "e": "”push”: å legge et element øverst i en stabel."
+    },
+    {
+     "q": "Hva betyr ”push”?",
+     "c": [
+      "last inn, first out: det sist elementet taes ut først",
+      "å ta ut det første elementet ut av en kø",
+      "det øverst elementet i en stabel",
+      "å legge et element øverst i en stabel"
+     ],
+     "a": 3,
+     "e": "”push”: å legge et element øverst i en stabel."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: en datastruktur der det som legges inn sist taes ut først?",
+     "c": [
+      "kø (queue)",
+      "stabel",
+      "LIFO",
+      "FIFO"
+     ],
+     "a": 1,
+     "e": "”stabel”: en datastruktur der det som legges inn sist taes ut først."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: det øverst elementet i en stabel?",
+     "c": [
+      "topp",
+      "pop",
+      "stabel",
+      "kø (queue)"
+     ],
+     "a": 0,
+     "e": "”topp”: det øverst elementet i en stabel."
+    },
+    {
+     "q": "Hva betyr ”topp”?",
+     "c": [
+      "en datastruktur der det som legges inn sist taes ut først",
+      "det øverst elementet i en stabel",
+      "en datastruktur der det som legges inn først taes ut først",
+      "å stille et element sist i en kø"
+     ],
+     "a": 1,
+     "e": "”topp”: det øverst elementet i en stabel."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "enqueue – å stille et element sist i en kø",
+      "push – å legge et element øverst i en stabel",
+      "LIFO – last inn, first out: det sist elementet taes ut først",
+      "anropstabel – en datastruktur der det som legges inn først taes ut først"
+     ],
+     "a": 3,
+     "e": "Riktig par er: anropstabel – den stabel der datamaskinen holder innrette på hvilke funksjoner som forsettende kors."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å ta bort det øverst elementet i en stabel?",
+     "c": [
+      "anropstabel",
+      "topp",
+      "pop",
+      "enqueue"
+     ],
+     "a": 2,
+     "e": "”pop”: å ta bort det øverst elementet i en stabel."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: en datastruktur der det som legges inn først taes ut først?",
+     "c": [
+      "kø (queue)",
+      "FIFO",
+      "dequeue",
+      "enqueue"
+     ],
+     "a": 0,
+     "e": "”kø (queue)”: en datastruktur der det som legges inn først taes ut først."
+    },
+    {
+     "q": "Hva betyr ”FIFO”?",
+     "c": [
+      "last inn, first out: det sist elementet taes ut først",
+      "å stille et element sist i en kø",
+      "det øverst elementet i en stabel",
+      "first inn, first out: det første elementet taes ut først"
+     ],
+     "a": 3,
+     "e": "”FIFO”: first inn, first out: det første elementet taes ut først."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å stille et element sist i en kø?",
+     "c": [
+      "enqueue",
+      "push",
+      "dequeue",
+      "anropstabel"
+     ],
+     "a": 0,
+     "e": "”enqueue”: å stille et element sist i en kø."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "stabel – en datastruktur der det som legges inn sist taes ut først",
+      "push – å legge et element øverst i en stabel",
+      "LIFO – last inn, first out: det sist elementet taes ut først",
+      "kø (queue) – å ta bort det øverst elementet i en stabel"
+     ],
+     "a": 3,
+     "e": "Riktig par er: kø (queue) – en datastruktur der det som legges inn først taes ut først."
+    },
+    {
+     "q": "Hva betyr ”stabel”?",
+     "c": [
+      "å ta bort det øverst elementet i en stabel",
+      "first inn, first out: det første elementet taes ut først",
+      "en datastruktur der det som legges inn sist taes ut først",
+      "den stabel der datamaskinen holder innrette på hvilke funksjoner som forsettende kors"
+     ],
+     "a": 2,
+     "e": "”stabel”: en datastruktur der det som legges inn sist taes ut først."
+    },
+    {
+     "q": "Hva betyr ”dequeue”?",
+     "c": [
+      "den stabel der datamaskinen holder innrette på hvilke funksjoner som forsettende kors",
+      "å stille et element sist i en kø",
+      "en datastruktur der det som legges inn sist taes ut først",
+      "å ta ut det første elementet ut av en kø"
+     ],
+     "a": 3,
+     "e": "”dequeue”: å ta ut det første elementet ut av en kø."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "push – det øverst elementet i en stabel",
+      "enqueue – last inn, first out: det sist elementet taes ut først",
+      "topp – det øverst elementet i en stabel",
+      "anropstabel – en datastruktur der det som legges inn sist taes ut først"
+     ],
+     "a": 2,
+     "e": "”topp”: det øverst elementet i en stabel."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "stabel – en datastruktur der det som legges inn sist taes ut først",
+      "FIFO – den stabel der datamaskinen holder innrette på hvilke funksjoner som forsettende kors",
+      "kø (queue) – en datastruktur der det som legges inn først taes ut først",
+      "enqueue – å stille et element sist i en kø"
+     ],
+     "a": 1,
+     "e": "Riktig par er: FIFO – first inn, first out: det første elementet taes ut først."
+    },
+    {
+     "q": "Hva betyr ”pop”?",
+     "c": [
+      "å ta bort det øverst elementet i en stabel",
+      "det øverst elementet i en stabel",
+      "å stille et element sist i en kø",
+      "first inn, first out: det første elementet taes ut først"
+     ],
+     "a": 0,
+     "e": "”pop”: å ta bort det øverst elementet i en stabel."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "dequeue – å ta bort det øverst elementet i en stabel",
+      "push – å legge et element øverst i en stabel",
+      "anropstabel – å stille et element sist i en kø",
+      "LIFO – å ta bort det øverst elementet i en stabel"
+     ],
+     "a": 1,
+     "e": "”push”: å legge et element øverst i en stabel."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: å ta ut det første elementet ut av en kø?",
+     "c": [
+      "FIFO",
+      "enqueue",
+      "dequeue",
+      "kø (queue)"
+     ],
+     "a": 2,
+     "e": "”dequeue”: å ta ut det første elementet ut av en kø."
+    }
+   ]
+  },
+  {
+   "title": "Operasjoner på en stabel eller kø",
+   "items": [
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(18), pop, push(98), pop, push(72), pop, push(2). Hvilket element taes ut neste gang?",
+     "c": [
+      "2",
+      "98",
+      "1",
+      "72"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(61), dequeue, enqueue(93), enqueue(66), enqueue(48), dequeue, enqueue(46). Hvilket element ble tatt ut sist?",
+     "c": [
+      "61",
+      "93",
+      "46",
+      "48"
+     ],
+     "a": 1,
+     "e": "Følg operasjonene en i tatt (FIFO)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(71), dequeue, enqueue(82), dequeue, enqueue(31). Hvilket element taes ut neste gang?",
+     "c": [
+      "71",
+      "31",
+      "1",
+      "82"
+     ],
+     "a": 1,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(2), push(77), pop, push(49), push(78), push(5). Hvilket element taes ut neste gang?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "77"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(10), enqueue(10), enqueue(63), dequeue, dequeue, enqueue(31), enqueue(71). Hvilket element taes ut neste gang?",
+     "c": [
+      "10",
+      "71",
+      "3",
+      "63"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(41), pop, push(95), pop, push(26), pop, push(20). Hvilket element taes ut neste gang?",
+     "c": [
+      "26",
+      "1",
+      "20",
+      "95"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(61), enqueue(82), dequeue, enqueue(54), enqueue(5), enqueue(75). Hvilket element taes ut neste gang?",
+     "c": [
+      "61",
+      "4",
+      "82",
+      "75"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(23), dequeue, enqueue(52), enqueue(90), dequeue, dequeue, enqueue(42), enqueue(16). Hvilket element ble tatt ut sist?",
+     "c": [
+      "23",
+      "16",
+      "90",
+      "42"
+     ],
+     "a": 2,
+     "e": "Følg operasjonene en i tatt (FIFO)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(71), dequeue, enqueue(65), enqueue(30), enqueue(25), dequeue, enqueue(93). Hvilket element ble tatt ut sist?",
+     "c": [
+      "71",
+      "65",
+      "25",
+      "93"
+     ],
+     "a": 1,
+     "e": "Følg operasjonene en i tatt (FIFO)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(64), push(86), pop, push(60), push(55). Hvilket element taes ut neste gang?",
+     "c": [
+      "3",
+      "55",
+      "86",
+      "64"
+     ],
+     "a": 1,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(16), enqueue(82), dequeue, enqueue(73), enqueue(19), enqueue(9), enqueue(7), dequeue. Hvilket element taes ut neste gang?",
+     "c": [
+      "16",
+      "82",
+      "73",
+      "7"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(50), pop, push(52), pop, push(98), push(4), push(84). Hvilket element ble tatt ut sist?",
+     "c": [
+      "50",
+      "52",
+      "84",
+      "4"
+     ],
+     "a": 1,
+     "e": "Følg operasjonene en i tatt (LIFO)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(37), enqueue(22), enqueue(48), enqueue(79), dequeue, enqueue(75). Hvilket element taes ut neste gang?",
+     "c": [
+      "4",
+      "37",
+      "75",
+      "22"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(59), dequeue, enqueue(7), dequeue, enqueue(87). Hvilket element taes ut neste gang?",
+     "c": [
+      "1",
+      "59",
+      "7",
+      "87"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(85), pop, push(96), push(47), push(26), push(36), pop, push(49). Hvilket element taes ut neste gang?",
+     "c": [
+      "49",
+      "96",
+      "85",
+      "36"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(43), pop, push(11), push(63), pop, pop, push(70). Hvilket element taes ut neste gang?",
+     "c": [
+      "63",
+      "11",
+      "1",
+      "70"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(29), pop, push(1), pop, push(4), push(38). Hvilket element taes ut neste gang?",
+     "c": [
+      "29",
+      "1",
+      "38",
+      "4"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(97), pop, push(16), pop, push(68), pop, push(60), push(67). Hvilket element taes ut neste gang?",
+     "c": [
+      "60",
+      "16",
+      "68",
+      "67"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(23), enqueue(18), enqueue(28), dequeue, enqueue(57), enqueue(42), enqueue(75). Hvilket element taes ut neste gang?",
+     "c": [
+      "18",
+      "5",
+      "23",
+      "75"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(48), push(84), push(43), push(46), push(40), pop. Hvilket element taes ut neste gang?",
+     "c": [
+      "46",
+      "4",
+      "48",
+      "40"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    }
+   ]
+  },
+  {
+   "title": "Eksempel fra ukedagen",
+   "items": [
+    {
+     "q": "Hvilket av disse hører til fungerer som en kø?",
+     "c": [
+      "anropstabelen ved funksjonsanrop",
+      "knappen Angre i en tekstbehandler",
+      "utskrifter som venter på skriveren",
+      "tilbakeknappen i en nettleser"
+     ],
+     "a": 2,
+     "e": "”utskrifter som venter på skriveren” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en stabel?",
+     "c": [
+      "en høy prøve på lærerens skrivebord",
+      "utskrifter som venter på skriveren",
+      "anropstabelen ved funksjonsanrop",
+      "en trave tallerkener i skapet"
+     ],
+     "a": 1,
+     "e": "”utskrifter som venter på skriveren” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en stabel?",
+     "c": [
+      "køen ved kassen i matbutikken",
+      "kunder som venter på kundeservice",
+      "utskrifter som venter på skriveren",
+      "anropstabelen ved funksjonsanrop"
+     ],
+     "a": 3,
+     "e": "”anropstabelen ved funksjonsanrop hører”  til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en kø?",
+     "c": [
+      "biler foran et rødt lys",
+      "en høy prøve på lærerens skrivebord",
+      "en trave tallerkener i skapet",
+      "knappen Angre i en tekstbehandler"
+     ],
+     "a": 0,
+     "e": "”biler foran et rødt lys” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en kø?",
+     "c": [
+      "tilbakeknappen i en nettleser",
+      "en høy prøve på lærerens skrivebord",
+      "køen ved kassen i matbutikken",
+      "en trave tallerkener i skapet"
+     ],
+     "a": 2,
+     "e": "”køen ved kassen i matbutikken hører”  til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en kø?",
+     "c": [
+      "kunder som venter på kundeservice",
+      "biler foran et rødt lys",
+      "notiser som venter på å sendes",
+      "en trave tallerkener i skapet"
+     ],
+     "a": 3,
+     "e": "”en trave tallerkener i skapet” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en kø?",
+     "c": [
+      "biler foran et rødt lys",
+      "knappen Angre i en tekstbehandler",
+      "kunder som venter på kundeservice",
+      "notiser som venter på å sendes"
+     ],
+     "a": 1,
+     "e": "”knappen Angre i en tekstbehandler” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en stabel?",
+     "c": [
+      "biler foran et rødt lys",
+      "en høy prøve på lærerens skrivebord",
+      "kunder som venter på kundeservice",
+      "køen ved kassen i matbutikken"
+     ],
+     "a": 1,
+     "e": "”en høy prøve på lærerens skrivebord” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en kø?",
+     "c": [
+      "anropstabelen ved funksjonsanrop",
+      "en trave tallerkener i skapet",
+      "knappen Angre i en tekstbehandler",
+      "kunder som venter på kundeservice"
+     ],
+     "a": 3,
+     "e": "”kunder som venter på kundeservice” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en stabel?",
+     "c": [
+      "en høy prøve på lærerens skrivebord",
+      "køen ved kassen i matbutikken",
+      "en trave tallerkener i skapet",
+      "anropstabelen ved funksjonsanrop"
+     ],
+     "a": 1,
+     "e": "”køen ved kassen i matbutikken hører”  til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en kø?",
+     "c": [
+      "en høy prøve på lærerens skrivebord",
+      "utskrifter som venter på skriveren",
+      "kunder som venter på kundeservice",
+      "køen ved kassen i matbutikken"
+     ],
+     "a": 0,
+     "e": "”en høy prøve på lærerens skrivebord” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en kø?",
+     "c": [
+      "køen ved kassen i matbutikken",
+      "notiser som venter på å sendes",
+      "kunder som venter på kundeservice",
+      "tilbakeknappen i en nettleser"
+     ],
+     "a": 3,
+     "e": "”tilbakeknappen i en nettleser” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en stabel?",
+     "c": [
+      "køen ved kassen i matbutikken",
+      "utskrifter som venter på skriveren",
+      "tilbakeknappen i en nettleser",
+      "biler foran et rødt lys"
+     ],
+     "a": 2,
+     "e": "”tilbakeknappen i en nettleser” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en stabel?",
+     "c": [
+      "knappen Angre i en tekstbehandler",
+      "notiser som venter på å sendes",
+      "køen ved kassen i matbutikken",
+      "biler foran et rødt lys"
+     ],
+     "a": 0,
+     "e": "”knappen Angre i en tekstbehandler” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en stabel?",
+     "c": [
+      "køen ved kassen i matbutikken",
+      "utskrifter som venter på skriveren",
+      "en trave tallerkener i skapet",
+      "biler foran et rødt lys"
+     ],
+     "a": 2,
+     "e": "”en trave tallerkener i skapet” hører til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en kø?",
+     "c": [
+      "biler foran et rødt lys",
+      "kunder som venter på kundeservice",
+      "anropstabelen ved funksjonsanrop",
+      "køen ved kassen i matbutikken"
+     ],
+     "a": 2,
+     "e": "”anropstabelen ved funksjonsanrop hører”  til fungerer som en stabel."
+    },
+    {
+     "q": "Hvilket av disse hører til fungerer som en kø?",
+     "c": [
+      "notiser som venter på å sendes",
+      "tilbakeknappen i en nettleser",
+      "knappen Angre i en tekstbehandler",
+      "anropstabelen ved funksjonsanrop"
+     ],
+     "a": 0,
+     "e": "”notiser som venter på å sendes” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en stabel?",
+     "c": [
+      "biler foran et rødt lys",
+      "anropstabelen ved funksjonsanrop",
+      "en trave tallerkener i skapet",
+      "tilbakeknappen i en nettleser"
+     ],
+     "a": 0,
+     "e": "”biler foran et rødt lys” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en stabel?",
+     "c": [
+      "anropstabelen ved funksjonsanrop",
+      "knappen Angre i en tekstbehandler",
+      "en høy prøve på lærerens skrivebord",
+      "notiser som venter på å sendes"
+     ],
+     "a": 3,
+     "e": "”notiser som venter på å sendes” hører til fungerer som en kø."
+    },
+    {
+     "q": "Hvilket av disse hører ikke til fungerer som en stabel?",
+     "c": [
+      "en trave tallerkener i skapet",
+      "kunder som venter på kundeservice",
+      "en høy prøve på lærerens skrivebord",
+      "knappen Angre i en tekstbehandler"
+     ],
+     "a": 1,
+     "e": "”kunder som venter på kundeservice” hører til fungerer som en kø."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller usant?",
+   "items": [
+    {
+     "q": "Hvilken påstand om køer er sant?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "I en kø tas det elementet ut som ble lagt inn først.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "Køen ved kassen fungerer som en stabel."
+     ],
+     "a": 1,
+     "e": "I en kø tas det elementet ut som ble lagt inn først."
+    },
+    {
+     "q": "Hvilken påstand om stabler er sant?",
+     "c": [
+      "Bredde-først-søk bruker en kø.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "Køen ved kassen fungerer som en stabel.",
+      "En kø fungerer ifølge LIFO."
+     ],
+     "a": 0,
+     "e": "Bredde-først-søk bruker en kø."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer ikke?",
+     "c": [
+      "Bredde-først-søk bruker en kø.",
+      "Tilbakeknappen i en nettleser fungerer som en stabel.",
+      "En kø fungerer ifølge LIFO.",
+      "En stabel har bare en ende som man kommer til."
+     ],
+     "a": 2,
+     "e": "Setningen ”En kø fungerer ifølge LIFO” er falsk. En kø fungerer ifølge FIFO."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer ikke?",
+     "c": [
+      "I en stabel taes det elementet ut som ble lagt inn sist.",
+      "Bredde-først-søk bruker en kø.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "Utskrifter spares i en kø."
+     ],
+     "a": 2,
+     "e": "Setningen ”Med enqueue tar man ut et element ut av en kø” er falsk. enqueue legger inn et element; dequeue tar ut det."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer ikke?",
+     "c": [
+      "En kø fungerer ifølge LIFO.",
+      "Bredde-først-søk bruker en kø.",
+      "I en kø tas det elementet ut som ble lagt inn først.",
+      "En stabel har bare en ende som man kommer til."
+     ],
+     "a": 0,
+     "e": "Setningen ”En kø fungerer ifølge LIFO” er falsk. En kø fungerer ifølge FIFO."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "En kø fungerer ifølge LIFO.",
+      "Køen ved kassen fungerer som en stabel.",
+      "Bredde-først-søk bruker en kø."
+     ],
+     "a": 3,
+     "e": "Bredde-først-søk bruker en kø."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "En stabel har bare en ende som man kommer til.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "En kø fungerer ifølge LIFO."
+     ],
+     "a": 1,
+     "e": "En stabel har bare en ende som man kommer til."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer ikke?",
+     "c": [
+      "Med enqueue tar man ut et element ut av en kø.",
+      "I en stabel taes det elementet ut som ble lagt inn sist.",
+      "En stabel har bare en ende som man kommer til.",
+      "Bredde-først-søk bruker en kø."
+     ],
+     "a": 0,
+     "e": "Setningen ”Med enqueue tar man ut et element ut av en kø” er falsk. enqueue legger inn et element; dequeue tar ut det."
+    },
+    {
+     "q": "Hvilken påstand om stabler er usant?",
+     "c": [
+      "En stabel har bare en ende som man kommer til.",
+      "Bredde-først-søk bruker en kø.",
+      "Tilbakeknappen i en nettleser fungerer som en stabel.",
+      "Med enqueue tar man ut et element ut av en kø."
+     ],
+     "a": 3,
+     "e": "Setningen ”Med enqueue tar man ut et element ut av en kø” er falsk. enqueue legger inn et element; dequeue tar ut det."
+    },
+    {
+     "q": "Hvilken påstand om stabler er usant?",
+     "c": [
+      "I en kø tas det elementet ut som ble lagt inn først.",
+      "Køen ved kassen fungerer som en stabel.",
+      "I en stabel taes det elementet ut som ble lagt inn sist.",
+      "En stabel har bare en ende som man kommer til."
+     ],
+     "a": 1,
+     "e": "Setningen ”Køen ved kassen fungerer som en stabel” er falsk. Den som kommer først får hjelp først: det er en kø."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "I en stabel taes det elementet ut som ble lagt inn sist.",
+      "En kø fungerer ifølge LIFO."
+     ],
+     "a": 2,
+     "e": "I en stabel taes det elementet ut som ble lagt inn sist."
+    },
+    {
+     "q": "Hvilken påstand om køer er sant?",
+     "c": [
+      "Med enqueue tar man ut et element ut av en kø.",
+      "En kø fungerer ifølge LIFO.",
+      "En stabel har bare en ende som man kommer til.",
+      "Køen ved kassen fungerer som en stabel."
+     ],
+     "a": 2,
+     "e": "En stabel har bare en ende som man kommer til."
+    },
+    {
+     "q": "Hvilken påstand om stabler er usant?",
+     "c": [
+      "En stabel har bare en ende som man kommer til.",
+      "En kø fungerer ifølge LIFO.",
+      "I en stabel taes det elementet ut som ble lagt inn sist.",
+      "Bredde-først-søk bruker en kø."
+     ],
+     "a": 1,
+     "e": "Setningen ”En kø fungerer ifølge LIFO” er falsk. En kø fungerer ifølge FIFO."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer ikke?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "Utskrifter spares i en kø.",
+      "En stabel har bare en ende som man kommer til.",
+      "Bredde-først-søk bruker en kø."
+     ],
+     "a": 0,
+     "e": "Setningen ”Med pop tar man det nederst elementet i en stabel” er falsk. pop tar det øverst elementet."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer?",
+     "c": [
+      "En kø fungerer ifølge LIFO.",
+      "Utskrifter spares i en kø.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "Køen ved kassen fungerer som en stabel."
+     ],
+     "a": 1,
+     "e": "Utskrifter spares i en kø."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer?",
+     "c": [
+      "Tilbakeknappen i en nettleser fungerer som en stabel.",
+      "Køen ved kassen fungerer som en stabel.",
+      "Med pop tar man det nederst elementet i en stabel.",
+      "Med enqueue tar man ut et element ut av en kø."
+     ],
+     "a": 0,
+     "e": "Tilbakeknappen i en nettleser fungerer som en stabel."
+    },
+    {
+     "q": "Hvilken påstand om køer er sant?",
+     "c": [
+      "Køen ved kassen fungerer som en stabel.",
+      "En kø fungerer ifølge LIFO.",
+      "Med pop tar man det nederst elementet i en stabel.",
+      "I en stabel taes det elementet ut som ble lagt inn sist."
+     ],
+     "a": 3,
+     "e": "I en stabel taes det elementet ut som ble lagt inn sist."
+    },
+    {
+     "q": "Hvilken påstand om køer er usant?",
+     "c": [
+      "Bredde-først-søk bruker en kø.",
+      "I en kø tas det elementet ut som ble lagt inn først.",
+      "Utskrifter spares i en kø.",
+      "Køen ved kassen fungerer som en stabel."
+     ],
+     "a": 3,
+     "e": "Setningen ”Køen ved kassen fungerer som en stabel” er falsk. Den som kommer først får hjelp først: det er en kø."
+    },
+    {
+     "q": "Hvilken setning om stabler stemmer?",
+     "c": [
+      "Med pop tar man det nederst elementet i en stabel.",
+      "En kø fungerer ifølge LIFO.",
+      "Med enqueue tar man ut et element ut av en kø.",
+      "En stabel har bare en ende som man kommer til."
+     ],
+     "a": 3,
+     "e": "En stabel har bare en ende som man kommer til."
+    },
+    {
+     "q": "Hvilken setning om køer stemmer ikke?",
+     "c": [
+      "I en kø tas det elementet ut som ble lagt inn først.",
+      "En stabel har bare en ende som man kommer til.",
+      "Med pop tar man det nederst elementet i en stabel.",
+      "Bredde-først-søk bruker en kø."
+     ],
+     "a": 2,
+     "e": "Setningen ”Med pop tar man det nederst elementet i en stabel” er falsk. pop tar det øverst elementet."
+    }
+   ]
+  },
+  {
+   "title": "Blandet øvelse",
+   "items": [
+    {
+     "q": "Hva betyr ”LIFO”?",
+     "c": [
+      "å ta bort det øverst elementet i en stabel",
+      "first inn, first out: det første elementet taes ut først",
+      "last inn, first out: det sist elementet taes ut først",
+      "å legge et element øverst i en stabel"
+     ],
+     "a": 2,
+     "e": "”LIFO”: last inn, first out: det sist elementet taes ut først."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(15), enqueue(26), enqueue(73), dequeue, dequeue, enqueue(34), enqueue(82). Hvilket element taes ut neste gang?",
+     "c": [
+      "26",
+      "15",
+      "82",
+      "73"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "Hvilket begrep passer inn på beskrivelsen: last inn, first out: det sist elementet taes ut først?",
+     "c": [
+      "anropstabel",
+      "LIFO",
+      "stabel",
+      "dequeue"
+     ],
+     "a": 1,
+     "e": "”LIFO”: last inn, first out: det sist elementet taes ut først."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(19), pop, push(32), push(12), push(68), push(94), push(29). Hvilket element taes ut neste gang?",
+     "c": [
+      "19",
+      "29",
+      "5",
+      "32"
+     ],
+     "a": 1,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "topp – det øverst elementet i en stabel",
+      "dequeue – å ta ut det første elementet ut av en kø",
+      "anropstabel – å stille et element sist i en kø",
+      "FIFO – first inn, first out: det første elementet taes ut først"
+     ],
+     "a": 2,
+     "e": "Riktig par er: anropstabel – den stabel der datamaskinen holder innrette på hvilke funksjoner som forsettende kors."
+    },
+    {
+     "q": "Hva betyr ”kø (queue)”?",
+     "c": [
+      "en datastruktur der det som legges inn først taes ut først",
+      "å ta ut det første elementet ut av en kø",
+      "det øverst elementet i en stabel",
+      "å ta bort det øverst elementet i en stabel"
+     ],
+     "a": 0,
+     "e": "”kø (queue)”: en datastruktur der det som legges inn først taes ut først."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(38), pop, push(66), push(91), push(63), pop. Hvilket element taes ut neste gang?",
+     "c": [
+      "66",
+      "38",
+      "63",
+      "91"
+     ],
+     "a": 3,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(87), dequeue, enqueue(53), enqueue(29), enqueue(69), dequeue, dequeue. Hvilket element ble tatt ut sist?",
+     "c": [
+      "87",
+      "53",
+      "29",
+      "69"
+     ],
+     "a": 2,
+     "e": "Følg operasjonene en i tatt (FIFO)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(66), dequeue, enqueue(47), enqueue(55), enqueue(85), dequeue, enqueue(12). Hvilket element taes ut neste gang?",
+     "c": [
+      "55",
+      "12",
+      "66",
+      "47"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(79), pop, push(88), pop, push(92), pop, push(22). Hvilket element ble tatt ut sist?",
+     "c": [
+      "22",
+      "92",
+      "88",
+      "79"
+     ],
+     "a": 1,
+     "e": "Følg operasjonene en i tatt (LIFO)."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "stabel – å legge et element øverst i en stabel",
+      "kø (queue) – en datastruktur der det som legges inn sist taes ut først",
+      "anropstabel – å ta bort det øverst elementet i en stabel",
+      "LIFO – last inn, first out: det sist elementet taes ut først"
+     ],
+     "a": 3,
+     "e": "”LIFO”: last inn, first out: det sist elementet taes ut først."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(77), push(17), pop, pop, push(11), push(48). Hvilket element ble tatt ut sist?",
+     "c": [
+      "17",
+      "48",
+      "11",
+      "77"
+     ],
+     "a": 3,
+     "e": "Følg operasjonene en i tatt (LIFO)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(40), pop, push(54), pop, push(18), push(22). Hvilket element taes ut neste gang?",
+     "c": [
+      "22",
+      "40",
+      "54",
+      "18"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(25), enqueue(11), enqueue(47), enqueue(62), dequeue, enqueue(27). Hvilket element taes ut neste gang?",
+     "c": [
+      "25",
+      "4",
+      "11",
+      "27"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(21), pop, push(22), push(38), push(69), pop, push(75), pop. Hvilket element taes ut neste gang?",
+     "c": [
+      "38",
+      "75",
+      "69",
+      "22"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(43), push(92), push(23), push(55), push(57), pop, push(46), pop. Hvilket element ble tatt ut sist?",
+     "c": [
+      "57",
+      "55",
+      "23",
+      "46"
+     ],
+     "a": 3,
+     "e": "Følg operasjonene en i tatt (LIFO)."
+    },
+    {
+     "q": "Hvilket par er feil?",
+     "c": [
+      "push – å legge et element øverst i en stabel",
+      "stabel – first inn, first out: det første elementet taes ut først",
+      "LIFO – last inn, first out: det sist elementet taes ut først",
+      "enqueue – å stille et element sist i en kø"
+     ],
+     "a": 1,
+     "e": "Riktig par er: stabel – en datastruktur der det som legges inn sist taes ut først."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(5), push(61), push(74), pop, pop, push(23). Hvilket element taes ut neste gang?",
+     "c": [
+      "74",
+      "61",
+      "23",
+      "5"
+     ],
+     "a": 2,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom kø (queue) gjøres påfølgende operasjoner: enqueue(77), enqueue(81), enqueue(95), enqueue(27), dequeue, dequeue, dequeue. Hvilket element taes ut neste gang?",
+     "c": [
+      "1",
+      "27",
+      "81",
+      "95"
+     ],
+     "a": 1,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    },
+    {
+     "q": "På en tom stabel gjøres påfølgende operasjoner: push(3), push(71), push(9), push(75), push(34), push(30), pop, push(46). Hvilket element taes ut neste gang?",
+     "c": [
+      "46",
+      "6",
+      "3",
+      "30"
+     ],
+     "a": 0,
+     "e": "En stabel fungerer ifølge LIFO (det som legges inn sist taes ut først); en kø ifølge FIFO (det som legges inn først taes ut først)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-09",
+ "country": "no",
+ "subject": "programmering",
+ "grade": "10-trinn"
+}
