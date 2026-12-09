@@ -3151,6 +3151,16 @@ CA-BC / Computer Science は Grade 6〜Computer Science 12 と Computer Programm
 情報の国際比較（2026-12-07）：ランキングの教科に computing（各国の computing・computer-science・informatik…。inc/fields.php の subject_group()）を足した。分野は cs-algorithms・cs-data・cs-systems・cs-networks・cs-databases・cs-society（mq_fields、MQ_TOPIC_FIELD で topic_defs_computing と topic_defs_informatik_de のトピックを割り当て）。
 新しい国の情報を足したら、その国のトピックを MQ_TOPIC_FIELD に入れ、subject_group() の正規表現に教科の slug を足す（br の computacao・au の digital-technologies は足した）。ranking.php の $RK_CS が教科名（言語ごと）。subject_group() は vn の toan・nl の rekenen・be-vl の wiskunde も math にする
 
+## 国語（英語圏以外）
+
+DE / Deutsch（KMK-Bildungsstandards im Fach Deutsch：Primarbereich 2022、Erster/Mittlerer Schulabschluss 2022、Allgemeine Hochschulreife 2012）— country `de`、subject `deutsch`（name「Deutsch」、sort 0）、grade `klasse-1`〜`klasse-13`、A4。問題はすべて自前のドイツ語。
+生成は `python3 tools/de_deu.py klasse-N [slug|番号 …]`（seed は 160000 + 100 × Klasse + 番号）。単元は `tools/de_dd1.py`（K1–2）・`de_dd3.py`（3–4）・`de_dd5.py`（5–6）・`de_dd7.py`（7–8）・`de_dd9.py`（9–10）・`de_dd11.py`（11–13）の UNITS(grade)。
+I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: std5(K, [3 つの部分], 正しい文, [(間違い, 正しくは)], Thema(Akkusativ), mix=)。部分は ("Name", rows, fwd, back[, dict]) か ("Name", {Gruppe: [...]}, pos, neg) か ("Name", [(maker, n)])。
+語彙は `tools/de_deu_lex.py`（Nomen・Verben・Adjektive）、問題関数は `tools/de_deu_gen.py`（Rechtschreibung・Wortarten・Zeitformen・Kasus・Komma・Passiv・Konjunktiv・Reim und Metrum・Zitieren など）、表は `tools/de_deu_tab.py`〜`de_deu_tab4.py`（Stilmittel、Epochen、Kommunikation、Rhetorik、Fehlschlüsse、Operatoren、Werke und Autoren、Erzähltheorie、Spracherwerb）。
+大文字小文字だけ違う選択肢は ela_common.item_cs。プールの数は scratchpad の ddpool.py（`python3 ddpool.py klasse-N [番号]` を tools で）。domain は R Richtig schreiben／S Sprache und Sprachgebrauch untersuchen／L Lesen／T Sich mit Texten und Medien auseinandersetzen／W Schreiben／Z Sprechen und Zuhören。
+catalog は `python3 tools/de_deu_catalog.py`、トピックは topics.php の `topic_defs_deutsch_de()`（単元 slug を ^(…)$ で列挙。単元を足したら入れる）、core.php の subject_standard・grade_standard に de/deutsch、アイコンは本（home_text.php・cards.py）。fields.php のランキングの教科には入れていない
+Klasse 1〜13（90 単元）✓。次は FR / Français → ES・MX・AR / Lengua → IT / Italiano → BR / Português → CN・TW / 语文・國語 → KR / 국어
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。

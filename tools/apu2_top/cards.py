@@ -87,7 +87,7 @@ import re as _re
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
-    if slug in ("ela", "language", "english-language-arts"): return "japanese"  # 国語（英語圏の Language Arts）：本のアイコン
+    if slug in ("ela", "language", "english-language-arts", "deutsch"): return "japanese"  # 国語（英語圏の Language Arts）：本のアイコン
     if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics)$", slug): return "computing"
     return "math"
 

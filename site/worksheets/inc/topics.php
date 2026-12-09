@@ -1173,6 +1173,28 @@ function topic_defs_science_pl() {
 }
 
 /* Englisch (Deutschland): slug は deutsch。tenses … communication は他の国の英語でも同じキー */
+/* Deutsch (Deutschland): 単元 slug を列挙 */
+function topic_defs_deutsch_de() {
+    return array(
+        'rechtschreibung' => array('name' => 'Rechtschreibung', 'in' => '/^(anlaute-und-endlaute|selbstlaute-und-mitlaute|silben|das-abc|abc-und-woerterbuch|woerter-mit-ck-und-tz|doppelte-mitlaute|ie-und-dehnungs-h|s-laute|ableiten-und-verlaengern|das-und-dass|gross-und-kleinschreibung)$/', 'out' => '/^$/',
+            'blurb' => 'Anlaute, Silben und ABC, ck und tz, doppelte Mitlaute, ie und Dehnungs-h, s-Laute, Ableiten und Verlängern, das und dass sowie Groß- und Kleinschreibung.'),
+        'wortarten-und-zeitformen' => array('name' => 'Wortarten und Zeitformen', 'in' => '/^(nomen-und-begleiter|einzahl-und-mehrzahl|nomen-verben-adjektive|verben-in-der-gegenwart|wortarten|personalpronomen|gegenwart-und-vergangenheit|perfekt|adjektive-steigern|die-vier-faelle|zeitformen|wortarten-im-ueberblick|kasus-und-praepositionen|die-sechs-zeitformen|aktiv-und-passiv|konjunktiv-ii|konjunktiv-i-und-indirekte-rede|passiv-in-allen-zeitformen)$/', 'out' => '/^$/',
+            'blurb' => 'Nomen und Artikel, Verben und ihre Zeitformen, Adjektive, Pronomen, die vier Fälle, Aktiv und Passiv sowie Konjunktiv I und II.'),
+        'satzbau-und-zeichensetzung' => array('name' => 'Satzbau und Zeichensetzung', 'in' => '/^(satzzeichen|satzarten|woertliche-rede|subjekt-und-praedikat|satzglieder|satzglieder-und-adverbiale|kommasetzung|attribute|haupt-und-nebensaetze|relativsaetze|adverbialsaetze|komma-bei-infinitivgruppen-und-appositionen|kommasetzung-im-ueberblick)$/', 'out' => '/^$/',
+            'blurb' => 'Satzzeichen und Satzarten, wörtliche Rede, Satzglieder, Attribute, Haupt- und Nebensätze, Relativ- und Adverbialsätze und alle wichtigen Kommaregeln.'),
+        'wortschatz' => array('name' => 'Wortschatz und Wortbildung', 'in' => '/^(reimwoerter|zusammengesetzte-nomen|gegenteile|wortfamilien|wortfelder-und-synonyme|vorsilben-und-nachsilben|fremdwoerter)$/', 'out' => '/^$/',
+            'blurb' => 'Reimwörter, zusammengesetzte Nomen, Gegenteile, Wortfamilien, Wortfelder und Synonyme, Vor- und Nachsilben sowie Fremdwörter.'),
+        'literatur' => array('name' => 'Texte und Literatur', 'in' => '/^(maerchen-und-fabeln|gedichte-reim-und-strophe|vergleich-und-metapher|stilmittel|erzaehlperspektive|balladen|kurzgeschichte-und-novelle|metrum-und-versmass|erzaehltechniken|drama-grundbegriffe|lyrik-analysieren|erzaehltexte-analysieren|dramen-analysieren|gedichte-im-epochenvergleich)$/', 'out' => '/^$/',
+            'blurb' => 'Märchen und Fabeln, Gedichte, Stilmittel, Erzählperspektive, Balladen, Kurzgeschichten, Drama und die Analyse von Erzähltexten, Gedichten und Dramen.'),
+        'literaturgeschichte' => array('name' => 'Literaturgeschichte', 'in' => '/^(epochen-barock-bis-klassik|epochen-romantik-bis-nachkriegszeit|aufklaerung-sturm-und-drang-und-klassik|romantik-realismus-und-moderne|literatur-nach-1945)$/', 'out' => '/^$/',
+            'blurb' => 'Literaturepochen vom Barock über Aufklärung, Klassik, Romantik und Realismus bis zur Moderne und zur Literatur nach 1945.'),
+        'sprache-und-kommunikation' => array('name' => 'Sprache und Kommunikation', 'in' => '/^(sprachvarietaeten|kommunikationsmodelle|sprachwandel|stilmittel-und-rhetorik|rhetorik-und-reden|sprache-denken-und-wirklichkeit|spracherwerb|gespraeche-analysieren|sprachwandel-und-sprachkritik|rhetorik-im-abitur|sprache-medien-und-gesellschaft)$/', 'out' => '/^$/',
+            'blurb' => 'Sprachvarietäten, Kommunikationsmodelle, Rhetorik, Sprachwandel, Spracherwerb, Sprache und Denken sowie Sprache in Medien und Gesellschaft.'),
+        'schreiben' => array('name' => 'Schreiben und Sachtexte', 'in' => '/^(bericht-und-beschreibung|argumentieren|eroertern|zeitungstexte|bewerbung-und-lebenslauf|zitieren-und-textbelege|sachtexte-analysieren|argumentation-analysieren|operatoren-im-abitur|interpretieren-und-eroertern)$/', 'out' => '/^$/',
+            'blurb' => 'Bericht und Beschreibung, Argumentieren und Erörtern, Zeitungstexte, Bewerbung, Zitieren, Sachtextanalyse und Abituraufsätze.'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1536,6 +1558,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'tr') return topic_defs_english_tr();
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
+    if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
     if ($subject === 'english' && ($country === 'de' || $country === 'at')) return topic_defs_english_de();
     if ($subject === 'english' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();

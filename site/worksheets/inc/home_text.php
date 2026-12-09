@@ -253,7 +253,7 @@ function subject_kind($slug) {
     if (preg_match('/^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$/', $slug)) return 'math';
     if ($slug === 'science') return 'science';
     if ($slug === 'english') return 'english';
-    if (in_array($slug, array('ela', 'language', 'english-language-arts'), true)) return 'japanese';   // native-language arts: the book icon
+    if (in_array($slug, array('ela', 'language', 'english-language-arts', 'deutsch'), true)) return 'japanese';   // native-language arts: the book icon
     if (preg_match('/^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics)$/', $slug)) return 'computing';
     if (in_array($slug, array('japanese', 'social', 'health', 'home'), true)) return $slug;
     return 'math';
