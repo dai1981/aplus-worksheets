@@ -1,0 +1,1157 @@
+{
+ "slug": "sap-xep-va-do-phuc-tap-thuat-toan",
+ "title": "Sắp xếp và độ phức tạp thuật toán",
+ "seo_title": "Sắp xếp và độ phức tạp – Tin học lớp 11: phiếu bài tập có đáp án",
+ "short_title": "Sắp xếp và độ phức tạp",
+ "domain": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+ "standard_code": "Chương trình môn Tin học (GDPT 2018) · Lớp 11 · Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+ "standard_url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-32-2018-TT-BGDDT-Chuong-trinh-giao-duc-pho-thong-403454.aspx",
+ "standard_text": "Mô tả và cài đặt các thuật toán sắp xếp nổi bọt, chọn, chèn; ước lượng độ phức tạp thời gian; kiểm thử chương trình. (tóm tắt yêu cầu cần đạt môn Tin học lớp 11, chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính, Chương trình GDPT 2018)",
+ "meta_desc": "Phiếu bài tập Tin học lớp 11: Sắp xếp và độ phức tạp – sắp xếp nổi bọt, chọn, chèn, độ phức tạp O(n), O(n²), O(log n) và kiểm thử. 100 câu trắc nghiệm trực tuyến có lời giải và phiếu in khổ A4 có đáp án.",
+ "key_big": "Sắp xếp đơn giản có độ phức tạp O(n²).",
+ "key_sub": "Đếm số lần thực hiện lệnh khi n lớn để so sánh thuật toán; kiểm thử với nhiều bộ dữ liệu và giá trị biên.",
+ "body_html": "<h2>Cách làm</h2><p>Chạy tay từng lượt sắp xếp trên dãy nhỏ.</p><p>Vòng lặp đơn thường O(n), hai vòng lồng nhau thường O(n²).</p><div class='sn-ex'><span class='sn-ex-t'>Ví dụ</span><p class='sn-ex-q'>Hai vòng lặp lồng nhau, mỗi vòng 100 lần, chạy lệnh trong bao nhiêu lần?</p><p class='sn-ex-s'>100 × 100.</p><p class='sn-ex-a'>Trả lời: 10 000 lần.</p></div><h2>Lỗi thường gặp</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Lỗi thường gặp</th><th>Cách đúng</th></tr></thead><tbody><tr><td>Nghĩ O(1) là 1 giây.</td><td>O(1) là thời gian không đổi.</td></tr><tr><td>Chỉ thử một bộ dữ liệu.</td><td>Thử nhiều bộ và giá trị biên.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Vì sao không dùng sắp xếp nổi bọt cho triệu phần tử?",
+   "a": "Vì O(n²) quá chậm; nên dùng thuật toán O(n log n) như sắp xếp trộn."
+  },
+  {
+   "q": "Thuật toán hiệu quả có tiết kiệm năng lượng không?",
+   "a": "Có, chạy ít bước hơn thì máy tiêu thụ ít điện hơn."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Sắp xếp nổi bọt",
+   "items": [
+    {
+     "q": "Sắp xếp tăng dần [6, 34, 39, 9, 2, 31] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[6, 34, 9, 2, 31, 39]",
+      "[34, 39, 9, 2, 31, 6]",
+      "[6, 34, 39, 9, 2, 31]",
+      "[2, 6, 9, 31, 34, 39]"
+     ],
+     "a": 0,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [26, 10, 21, 16, 8, 32] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[10, 21, 16, 8, 26, 32]",
+      "[8, 10, 16, 21, 26, 32]",
+      "[26, 10, 21, 16, 8, 32]",
+      "[10, 21, 16, 8, 32, 26]"
+     ],
+     "a": 0,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [30, 34, 15, 4, 14, 37] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "5 lần",
+      "3 lần",
+      "4 lần",
+      "2 lần"
+     ],
+     "a": 1,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [26, 19, 35, 38, 21, 7] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "4 lần",
+      "2 lần",
+      "3 lần",
+      "5 lần"
+     ],
+     "a": 2,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [37, 3, 10, 18, 7, 33] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "6 lần",
+      "1 lần",
+      "4 lần",
+      "5 lần"
+     ],
+     "a": 3,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 5 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [21, 3, 25, 4, 16, 27] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "2 lần",
+      "4 lần",
+      "3 lần",
+      "5 lần"
+     ],
+     "a": 2,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [14, 32, 12, 38, 18, 19] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[14, 12, 32, 18, 19, 38]",
+      "[32, 12, 38, 18, 19, 14]",
+      "[14, 32, 12, 38, 18, 19]",
+      "[12, 14, 18, 19, 32, 38]"
+     ],
+     "a": 0,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [25, 21, 34, 5, 10, 36] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "3 lần",
+      "5 lần",
+      "2 lần",
+      "4 lần"
+     ],
+     "a": 0,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [4, 25, 36, 34, 10, 30] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "4 lần",
+      "3 lần",
+      "5 lần",
+      "2 lần"
+     ],
+     "a": 1,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [3, 32, 22, 33, 15, 12] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[32, 22, 33, 15, 12, 3]",
+      "[3, 22, 32, 15, 12, 33]",
+      "[3, 12, 15, 22, 32, 33]",
+      "[3, 32, 22, 33, 15, 12]"
+     ],
+     "a": 1,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [31, 30, 29, 21, 38, 3] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[30, 29, 21, 38, 3, 31]",
+      "[3, 21, 29, 30, 31, 38]",
+      "[30, 29, 21, 31, 3, 38]",
+      "[31, 30, 29, 21, 38, 3]"
+     ],
+     "a": 2,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [30, 23, 32, 21, 26, 36] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "4 lần",
+      "5 lần",
+      "2 lần",
+      "3 lần"
+     ],
+     "a": 3,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [14, 26, 30, 2, 36, 11] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[26, 30, 2, 36, 11, 14]",
+      "[14, 26, 2, 30, 11, 36]",
+      "[14, 26, 30, 2, 36, 11]",
+      "[2, 11, 14, 26, 30, 36]"
+     ],
+     "a": 1,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [24, 23, 29, 26, 37, 25] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "4 lần",
+      "2 lần",
+      "3 lần",
+      "5 lần"
+     ],
+     "a": 2,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [14, 21, 18, 32, 37, 30] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "5 lần",
+      "3 lần",
+      "1 lần",
+      "2 lần"
+     ],
+     "a": 3,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 2 lần."
+    },
+    {
+     "q": "Sắp xếp tăng dần [16, 21, 29, 3, 24, 26] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[16, 21, 29, 3, 24, 26]",
+      "[21, 29, 3, 24, 26, 16]",
+      "[3, 16, 21, 24, 26, 29]",
+      "[16, 21, 3, 24, 26, 29]"
+     ],
+     "a": 3,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [5, 24, 29, 21, 36, 3] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[24, 29, 21, 36, 3, 5]",
+      "[5, 24, 21, 29, 3, 36]",
+      "[3, 5, 21, 24, 29, 36]",
+      "[5, 24, 29, 21, 36, 3]"
+     ],
+     "a": 1,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [5, 31, 38, 15, 27, 3] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[5, 31, 15, 27, 3, 38]",
+      "[31, 38, 15, 27, 3, 5]",
+      "[3, 5, 15, 27, 31, 38]",
+      "[5, 31, 38, 15, 27, 3]"
+     ],
+     "a": 0,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [11, 15, 27, 24, 16, 7] bằng thuật toán sắp xếp nổi bọt. Sau vòng thứ nhất, danh sách là gì?",
+     "c": [
+      "[15, 27, 24, 16, 7, 11]",
+      "[7, 11, 15, 16, 24, 27]",
+      "[11, 15, 24, 16, 7, 27]",
+      "[11, 15, 27, 24, 16, 7]"
+     ],
+     "a": 2,
+     "e": "So sánh hai phần tử cạnh nhau, nếu sai thứ tự thì đổi chỗ; hết vòng đầu, giá trị lớn nhất nằm ở cuối."
+    },
+    {
+     "q": "Sắp xếp tăng dần [10, 32, 9, 33, 29, 5] bằng thuật toán sắp xếp nổi bọt. Vòng thứ nhất có bao nhiêu lần đổi chỗ?",
+     "c": [
+      "4 lần",
+      "5 lần",
+      "2 lần",
+      "3 lần"
+     ],
+     "a": 3,
+     "e": "Đếm các cặp cạnh nhau phải đổi chỗ: 3 lần."
+    }
+   ]
+  },
+  {
+   "title": "Sắp xếp chèn",
+   "items": [
+    {
+     "q": "Sắp xếp [36, 14, 27, 4, 30, 5] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[4, 5, 14, 27, 30, 36]",
+      "[4, 14, 27, 36, 30, 5]",
+      "[4, 14, 27, 30, 36, 5]",
+      "[36, 14, 27, 4, 30, 5]"
+     ],
+     "a": 1,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [2, 36, 23, 34, 35, 27] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[2, 36, 23, 34, 35, 27]",
+      "[2, 23, 34, 35, 36, 27]",
+      "[2, 23, 27, 34, 35, 36]",
+      "[2, 23, 34, 36, 35, 27]"
+     ],
+     "a": 3,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [17, 39, 1, 26, 4, 33] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[1, 17, 39, 26, 4, 33]",
+      "[1, 4, 17, 26, 33, 39]",
+      "[1, 17, 26, 39, 4, 33]",
+      "[17, 39, 1, 26, 4, 33]"
+     ],
+     "a": 0,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [4, 37, 13, 17, 2, 21] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[4, 37, 13, 17, 2, 21]",
+      "[2, 4, 13, 17, 37, 21]",
+      "[4, 13, 17, 37, 2, 21]",
+      "[2, 4, 13, 17, 21, 37]"
+     ],
+     "a": 2,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [2, 39, 36, 18, 8, 24] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[2, 39, 36, 18, 8, 24]",
+      "[2, 36, 39, 18, 8, 24]",
+      "[2, 18, 36, 39, 8, 24]",
+      "[2, 8, 18, 24, 36, 39]"
+     ],
+     "a": 1,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [30, 36, 9, 27, 14, 24] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[9, 27, 30, 36, 14, 24]",
+      "[30, 36, 9, 27, 14, 24]",
+      "[9, 14, 27, 30, 36, 24]",
+      "[9, 14, 24, 27, 30, 36]"
+     ],
+     "a": 0,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [38, 31, 36, 21, 32, 4] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[4, 21, 31, 32, 36, 38]",
+      "[21, 31, 36, 38, 32, 4]",
+      "[31, 36, 38, 21, 32, 4]",
+      "[38, 31, 36, 21, 32, 4]"
+     ],
+     "a": 2,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [12, 5, 35, 33, 39, 16] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[5, 12, 16, 33, 35, 39]",
+      "[12, 5, 35, 33, 39, 16]",
+      "[5, 12, 33, 35, 39, 16]",
+      "[5, 12, 35, 33, 39, 16]"
+     ],
+     "a": 2,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [20, 1, 31, 22, 23, 25] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 4, danh sách là gì?",
+     "c": [
+      "[1, 20, 22, 31, 23, 25]",
+      "[1, 20, 22, 23, 25, 31]",
+      "[1, 20, 22, 23, 31, 25]",
+      "[20, 1, 31, 22, 23, 25]"
+     ],
+     "a": 2,
+     "e": "Sau 4 bước, 5 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [20, 35, 11, 3, 37, 15] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[3, 11, 15, 20, 35, 37]",
+      "[11, 20, 35, 3, 37, 15]",
+      "[3, 11, 20, 35, 37, 15]",
+      "[20, 35, 11, 3, 37, 15]"
+     ],
+     "a": 1,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [25, 15, 38, 39, 20, 31] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 4, danh sách là gì?",
+     "c": [
+      "[15, 25, 38, 39, 20, 31]",
+      "[15, 20, 25, 38, 39, 31]",
+      "[15, 20, 25, 31, 38, 39]",
+      "[25, 15, 38, 39, 20, 31]"
+     ],
+     "a": 1,
+     "e": "Sau 4 bước, 5 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [5, 24, 38, 4, 12, 21] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 4, danh sách là gì?",
+     "c": [
+      "[4, 5, 12, 24, 38, 21]",
+      "[4, 5, 12, 21, 24, 38]",
+      "[4, 5, 24, 38, 12, 21]",
+      "[5, 24, 38, 4, 12, 21]"
+     ],
+     "a": 0,
+     "e": "Sau 4 bước, 5 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [8, 37, 24, 17, 15, 19] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 4, danh sách là gì?",
+     "c": [
+      "[8, 17, 24, 37, 15, 19]",
+      "[8, 37, 24, 17, 15, 19]",
+      "[8, 15, 17, 19, 24, 37]",
+      "[8, 15, 17, 24, 37, 19]"
+     ],
+     "a": 3,
+     "e": "Sau 4 bước, 5 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [36, 6, 16, 3, 37, 32] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[3, 6, 16, 36, 37, 32]",
+      "[3, 6, 16, 32, 36, 37]",
+      "[36, 6, 16, 3, 37, 32]",
+      "[6, 16, 36, 3, 37, 32]"
+     ],
+     "a": 3,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [17, 6, 24, 3, 4, 38] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[6, 17, 24, 3, 4, 38]",
+      "[3, 6, 17, 24, 4, 38]",
+      "[17, 6, 24, 3, 4, 38]",
+      "[3, 4, 6, 17, 24, 38]"
+     ],
+     "a": 0,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [24, 15, 34, 14, 28, 23] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 4, danh sách là gì?",
+     "c": [
+      "[14, 15, 24, 34, 28, 23]",
+      "[14, 15, 24, 28, 34, 23]",
+      "[14, 15, 23, 24, 28, 34]",
+      "[24, 15, 34, 14, 28, 23]"
+     ],
+     "a": 1,
+     "e": "Sau 4 bước, 5 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [37, 19, 21, 35, 23, 11] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[19, 21, 23, 35, 37, 11]",
+      "[11, 19, 21, 23, 35, 37]",
+      "[37, 19, 21, 35, 23, 11]",
+      "[19, 21, 35, 37, 23, 11]"
+     ],
+     "a": 3,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [26, 36, 37, 12, 28, 6] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 3, danh sách là gì?",
+     "c": [
+      "[12, 26, 36, 37, 28, 6]",
+      "[12, 26, 28, 36, 37, 6]",
+      "[26, 36, 37, 12, 28, 6]",
+      "[6, 12, 26, 28, 36, 37]"
+     ],
+     "a": 0,
+     "e": "Sau 3 bước, 4 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [32, 14, 33, 1, 15, 10] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[1, 14, 32, 33, 15, 10]",
+      "[32, 14, 33, 1, 15, 10]",
+      "[1, 10, 14, 15, 32, 33]",
+      "[14, 32, 33, 1, 15, 10]"
+     ],
+     "a": 3,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    },
+    {
+     "q": "Sắp xếp [8, 31, 25, 19, 6, 10] bằng thuật toán sắp xếp chèn. Sau khi chèn các phần tử có chỉ số 1 đến 2, danh sách là gì?",
+     "c": [
+      "[6, 8, 10, 19, 25, 31]",
+      "[8, 31, 25, 19, 6, 10]",
+      "[8, 25, 31, 19, 6, 10]",
+      "[8, 19, 25, 31, 6, 10]"
+     ],
+     "a": 2,
+     "e": "Sau 2 bước, 3 phần tử đầu đã được sắp xếp."
+    }
+   ]
+  },
+  {
+   "title": "Đếm số bước",
+   "items": [
+    {
+     "q": "Hai vòng lặp lồng nhau, mỗi vòng lặp 100 lần. Lệnh trong vòng lặp trong được thực hiện bao nhiêu lần?",
+     "c": [
+      "200 lần",
+      "10 000 lần",
+      "10 100 lần",
+      "100 lần"
+     ],
+     "a": 1,
+     "e": "100 × 100 = 10 000."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 1 giây với 2000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "10 giây",
+      "100 giây",
+      "2 giây",
+      "1 giây"
+     ],
+     "a": 0,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 1 × 10 = 10 giây."
+    },
+    {
+     "q": "Tìm kiếm tuần tự trên dãy 1 000 000 phần tử, trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+     "c": [
+      "2 000 000 lần",
+      "1 000 000 lần",
+      "999 999 lần",
+      "500 000 lần"
+     ],
+     "a": 1,
+     "e": "Trường hợp xấu nhất phải xét hết 1 000 000 phần tử."
+    },
+    {
+     "q": "Tìm kiếm tuần tự trên dãy 100 phần tử, trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+     "c": [
+      "200 lần",
+      "99 lần",
+      "50 lần",
+      "100 lần"
+     ],
+     "a": 3,
+     "e": "Trường hợp xấu nhất phải xét hết 100 phần tử."
+    },
+    {
+     "q": "Tìm kiếm nhị phân trên dãy đã sắp xếp gồm 100 phần tử, trường hợp xấu nhất cần khoảng bao nhiêu lần so sánh?",
+     "c": [
+      "100 lần",
+      "7 lần",
+      "50 lần",
+      "14 lần"
+     ],
+     "a": 1,
+     "e": "Mỗi lần so sánh loại một nửa dãy; 2 mũ 7 lớn hơn 100 nên cần khoảng 7 lần."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 1 giây với 5000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "100 giây",
+      "1 giây",
+      "10 giây",
+      "2 giây"
+     ],
+     "a": 2,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 1 × 10 = 10 giây."
+    },
+    {
+     "q": "Tìm kiếm nhị phân trên dãy đã sắp xếp gồm 10 000 phần tử, trường hợp xấu nhất cần khoảng bao nhiêu lần so sánh?",
+     "c": [
+      "10 000 lần",
+      "28 lần",
+      "14 lần",
+      "5000 lần"
+     ],
+     "a": 2,
+     "e": "Mỗi lần so sánh loại một nửa dãy; 2 mũ 14 lớn hơn 10 000 nên cần khoảng 14 lần."
+    },
+    {
+     "q": "Hai vòng lặp lồng nhau, mỗi vòng lặp 20 lần. Lệnh trong vòng lặp trong được thực hiện bao nhiêu lần?",
+     "c": [
+      "40 lần",
+      "20 lần",
+      "400 lần",
+      "420 lần"
+     ],
+     "a": 2,
+     "e": "20 × 20 = 400."
+    },
+    {
+     "q": "Tìm kiếm tuần tự trên dãy 1000 phần tử, trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+     "c": [
+      "2000 lần",
+      "500 lần",
+      "999 lần",
+      "1000 lần"
+     ],
+     "a": 3,
+     "e": "Trường hợp xấu nhất phải xét hết 1000 phần tử."
+    },
+    {
+     "q": "Hai vòng lặp lồng nhau, mỗi vòng lặp 50 lần. Lệnh trong vòng lặp trong được thực hiện bao nhiêu lần?",
+     "c": [
+      "2500 lần",
+      "2550 lần",
+      "100 lần",
+      "50 lần"
+     ],
+     "a": 0,
+     "e": "50 × 50 = 2500."
+    },
+    {
+     "q": "Hai vòng lặp lồng nhau, mỗi vòng lặp 10 lần. Lệnh trong vòng lặp trong được thực hiện bao nhiêu lần?",
+     "c": [
+      "110 lần",
+      "10 lần",
+      "20 lần",
+      "100 lần"
+     ],
+     "a": 3,
+     "e": "10 × 10 = 100."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 1 giây với 1000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "10 giây",
+      "1 giây",
+      "2 giây",
+      "100 giây"
+     ],
+     "a": 0,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 1 × 10 = 10 giây."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 1 giây với 10 000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "10 giây",
+      "1 giây",
+      "2 giây",
+      "100 giây"
+     ],
+     "a": 0,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 1 × 10 = 10 giây."
+    },
+    {
+     "q": "Tìm kiếm nhị phân trên dãy đã sắp xếp gồm 1000 phần tử, trường hợp xấu nhất cần khoảng bao nhiêu lần so sánh?",
+     "c": [
+      "1000 lần",
+      "500 lần",
+      "20 lần",
+      "10 lần"
+     ],
+     "a": 3,
+     "e": "Mỗi lần so sánh loại một nửa dãy; 2 mũ 10 lớn hơn 1000 nên cần khoảng 10 lần."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 5 giây với 5000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "5 giây",
+      "50 giây",
+      "500 giây",
+      "10 giây"
+     ],
+     "a": 1,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 5 × 10 = 50 giây."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 2 giây với 1000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "20 giây",
+      "200 giây",
+      "2 giây",
+      "4 giây"
+     ],
+     "a": 0,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 2 × 10 = 20 giây."
+    },
+    {
+     "q": "Tìm kiếm nhị phân trên dãy đã sắp xếp gồm 1 000 000 phần tử, trường hợp xấu nhất cần khoảng bao nhiêu lần so sánh?",
+     "c": [
+      "1 000 000 lần",
+      "40 lần",
+      "20 lần",
+      "500 000 lần"
+     ],
+     "a": 2,
+     "e": "Mỗi lần so sánh loại một nửa dãy; 2 mũ 20 lớn hơn 1 000 000 nên cần khoảng 20 lần."
+    },
+    {
+     "q": "Tìm kiếm tuần tự trên dãy 10 000 phần tử, trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+     "c": [
+      "20 000 lần",
+      "10 000 lần",
+      "9999 lần",
+      "5000 lần"
+     ],
+     "a": 1,
+     "e": "Trường hợp xấu nhất phải xét hết 10 000 phần tử."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 5 giây với 1000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "500 giây",
+      "5 giây",
+      "50 giây",
+      "10 giây"
+     ],
+     "a": 2,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 5 × 10 = 50 giây."
+    },
+    {
+     "q": "Một thuật toán có độ phức tạp O(n) chạy hết 2 giây với 10 000 phần tử. Nếu số phần tử tăng 10 lần thì cần khoảng bao nhiêu giây?",
+     "c": [
+      "200 giây",
+      "2 giây",
+      "4 giây",
+      "20 giây"
+     ],
+     "a": 3,
+     "e": "Với O(n), thời gian tăng theo số phần tử: 2 × 10 = 20 giây."
+    }
+   ]
+  },
+  {
+   "title": "Sắp xếp chọn và khái niệm",
+   "items": [
+    {
+     "q": "‘O(n)’ là gì?",
+     "c": [
+      "thời gian tăng tỉ lệ với kích thước dữ liệu",
+      "dữ liệu nằm ở ranh giới của điều kiện",
+      "mức tăng thời gian chạy khi kích thước dữ liệu tăng",
+      "chạy chương trình với nhiều bộ dữ liệu để tìm lỗi"
+     ],
+     "a": 0,
+     "e": "O(n): thời gian tăng tỉ lệ với kích thước dữ liệu."
+    },
+    {
+     "q": "Sắp xếp [19, 27, 15, 33, 13, 30] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[13, 15, 27, 33, 19, 30]",
+      "[19, 27, 15, 33, 13, 30]",
+      "[15, 19, 27, 33, 13, 30]",
+      "[13, 15, 19, 27, 30, 33]"
+     ],
+     "a": 0,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Sắp xếp [11, 35, 5, 39, 1, 27] bằng thuật toán sắp xếp chọn. Sau 1 vòng, danh sách là gì?",
+     "c": [
+      "[11, 35, 5, 39, 1, 27]",
+      "[1, 35, 5, 39, 11, 27]",
+      "[1, 5, 11, 27, 35, 39]",
+      "[1, 11, 35, 5, 39, 27]"
+     ],
+     "a": 1,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Sắp xếp [26, 16, 8, 18, 17, 14] bằng thuật toán sắp xếp chọn. Sau 1 vòng, danh sách là gì?",
+     "c": [
+      "[26, 16, 8, 18, 17, 14]",
+      "[8, 14, 16, 17, 18, 26]",
+      "[16, 26, 8, 18, 17, 14]",
+      "[8, 16, 26, 18, 17, 14]"
+     ],
+     "a": 3,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "‘O(log n)’ là gì?",
+     "c": [
+      "mức tăng thời gian chạy khi kích thước dữ liệu tăng",
+      "thời gian tăng rất chậm, như tìm kiếm nhị phân",
+      "thời gian không đổi, không phụ thuộc kích thước dữ liệu",
+      "dữ liệu nằm ở ranh giới của điều kiện"
+     ],
+     "a": 1,
+     "e": "O(log n): thời gian tăng rất chậm, như tìm kiếm nhị phân."
+    },
+    {
+     "q": "Sắp xếp [8, 33, 23, 11, 27, 14] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[8, 23, 33, 11, 27, 14]",
+      "[8, 11, 23, 33, 27, 14]",
+      "[8, 11, 14, 23, 27, 33]",
+      "[8, 33, 23, 11, 27, 14]"
+     ],
+     "a": 1,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: mức tăng thời gian chạy khi kích thước dữ liệu tăng?",
+     "c": [
+      "O(n)",
+      "O(n²)",
+      "độ phức tạp thời gian",
+      "O(1)"
+     ],
+     "a": 2,
+     "e": "Độ phức tạp thời gian: mức tăng thời gian chạy khi kích thước dữ liệu tăng."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: thời gian không đổi, không phụ thuộc kích thước dữ liệu?",
+     "c": [
+      "O(log n)",
+      "trường hợp xấu nhất",
+      "O(1)",
+      "độ phức tạp thời gian"
+     ],
+     "a": 2,
+     "e": "O(1): thời gian không đổi, không phụ thuộc kích thước dữ liệu."
+    },
+    {
+     "q": "Sắp xếp [8, 26, 29, 7, 36, 11] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[7, 8, 11, 26, 29, 36]",
+      "[7, 8, 29, 26, 36, 11]",
+      "[8, 26, 29, 7, 36, 11]",
+      "[7, 8, 26, 29, 36, 11]"
+     ],
+     "a": 1,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "‘độ phức tạp thời gian’ là gì?",
+     "c": [
+      "dữ liệu nằm ở ranh giới của điều kiện",
+      "thời gian tăng rất chậm, như tìm kiếm nhị phân",
+      "mức tăng thời gian chạy khi kích thước dữ liệu tăng",
+      "thời gian không đổi, không phụ thuộc kích thước dữ liệu"
+     ],
+     "a": 2,
+     "e": "Độ phức tạp thời gian: mức tăng thời gian chạy khi kích thước dữ liệu tăng."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: thời gian tăng rất chậm, như tìm kiếm nhị phân?",
+     "c": [
+      "O(log n)",
+      "độ phức tạp thời gian",
+      "O(n²)",
+      "O(n)"
+     ],
+     "a": 0,
+     "e": "O(log n): thời gian tăng rất chậm, như tìm kiếm nhị phân."
+    },
+    {
+     "q": "Sắp xếp [3, 36, 38, 15, 2, 21] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[3, 36, 38, 15, 2, 21]",
+      "[2, 3, 15, 21, 36, 38]",
+      "[2, 3, 38, 15, 36, 21]",
+      "[2, 3, 36, 38, 15, 21]"
+     ],
+     "a": 2,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Sắp xếp [19, 28, 22, 31, 38, 23] bằng thuật toán sắp xếp chọn. Sau 3 vòng, danh sách là gì?",
+     "c": [
+      "[19, 22, 23, 31, 38, 28]",
+      "[19, 22, 28, 31, 38, 23]",
+      "[19, 28, 22, 31, 38, 23]",
+      "[19, 22, 23, 28, 31, 38]"
+     ],
+     "a": 0,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: thời gian tăng theo bình phương, như hai vòng lặp lồng nhau?",
+     "c": [
+      "trường hợp xấu nhất",
+      "giá trị biên",
+      "O(log n)",
+      "O(n²)"
+     ],
+     "a": 3,
+     "e": "O(n²): thời gian tăng theo bình phương, như hai vòng lặp lồng nhau."
+    },
+    {
+     "q": "Sắp xếp [36, 12, 26, 39, 21, 11] bằng thuật toán sắp xếp chọn. Sau 1 vòng, danh sách là gì?",
+     "c": [
+      "[11, 12, 21, 26, 36, 39]",
+      "[36, 12, 26, 39, 21, 11]",
+      "[11, 12, 26, 39, 21, 36]",
+      "[12, 36, 26, 39, 21, 11]"
+     ],
+     "a": 2,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Sắp xếp [18, 26, 13, 11, 27, 9] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[18, 26, 13, 11, 27, 9]",
+      "[13, 18, 26, 11, 27, 9]",
+      "[9, 11, 13, 18, 26, 27]",
+      "[9, 11, 13, 26, 27, 18]"
+     ],
+     "a": 3,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: bộ dữ liệu làm thuật toán chạy lâu nhất?",
+     "c": [
+      "trường hợp xấu nhất",
+      "O(1)",
+      "O(n²)",
+      "O(n)"
+     ],
+     "a": 0,
+     "e": "Trường hợp xấu nhất: bộ dữ liệu làm thuật toán chạy lâu nhất."
+    },
+    {
+     "q": "‘giá trị biên’ là gì?",
+     "c": [
+      "thời gian tăng theo bình phương, như hai vòng lặp lồng nhau",
+      "thời gian tăng rất chậm, như tìm kiếm nhị phân",
+      "chạy chương trình với nhiều bộ dữ liệu để tìm lỗi",
+      "dữ liệu nằm ở ranh giới của điều kiện"
+     ],
+     "a": 3,
+     "e": "Giá trị biên: dữ liệu nằm ở ranh giới của điều kiện."
+    },
+    {
+     "q": "Sắp xếp [10, 23, 21, 7, 17, 24] bằng thuật toán sắp xếp chọn. Sau 1 vòng, danh sách là gì?",
+     "c": [
+      "[7, 10, 17, 21, 23, 24]",
+      "[10, 23, 21, 7, 17, 24]",
+      "[7, 10, 23, 21, 17, 24]",
+      "[7, 23, 21, 10, 17, 24]"
+     ],
+     "a": 3,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    },
+    {
+     "q": "Sắp xếp [14, 39, 26, 2, 24, 15] bằng thuật toán sắp xếp chọn. Sau 2 vòng, danh sách là gì?",
+     "c": [
+      "[14, 26, 39, 2, 24, 15]",
+      "[2, 14, 26, 39, 24, 15]",
+      "[2, 14, 15, 24, 26, 39]",
+      "[14, 39, 26, 2, 24, 15]"
+     ],
+     "a": 1,
+     "e": "Mỗi vòng tìm giá trị nhỏ nhất trong phần chưa sắp xếp rồi đổi chỗ với phần tử đầu của phần đó."
+    }
+   ]
+  },
+  {
+   "title": "Đúng hay sai",
+   "items": [
+    {
+     "q": "Phát biểu nào không đúng khi nói về độ phức tạp?",
+     "c": [
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "O(n²) luôn nhanh hơn O(n).",
+      "Nên kiểm thử với giá trị biên."
+     ],
+     "a": 2,
+     "e": "Phát biểu ‘O(n²) luôn nhanh hơn O(n)’ sai. Với dữ liệu lớn, O(n²) chậm hơn nhiều."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về độ phức tạp?",
+     "c": [
+      "Kiểm thử một lần là đủ.",
+      "O(n²) luôn nhanh hơn O(n).",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp."
+     ],
+     "a": 2,
+     "e": "Với dữ liệu lớn, O(log n) nhanh hơn O(n)."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về sắp xếp?",
+     "c": [
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Nên kiểm thử với giá trị biên.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "O(n²) luôn nhanh hơn O(n)."
+     ],
+     "a": 3,
+     "e": "Phát biểu ‘O(n²) luôn nhanh hơn O(n)’ sai. Với dữ liệu lớn, O(n²) chậm hơn nhiều."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về sắp xếp?",
+     "c": [
+      "Kiểm thử một lần là đủ.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Kiểm thử một lần là đủ’ sai. Cần nhiều bộ dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về sắp xếp?",
+     "c": [
+      "Nên kiểm thử với giá trị biên.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "O(1) nghĩa là chạy trong 1 giây.",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+     ],
+     "a": 2,
+     "e": "Phát biểu ‘O(1) nghĩa là chạy trong 1 giây’ sai. O(1) là thời gian không đổi."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về độ phức tạp?",
+     "c": [
+      "O(n²) luôn nhanh hơn O(n).",
+      "Kiểm thử một lần là đủ.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Nên kiểm thử với giá trị biên."
+     ],
+     "a": 3,
+     "e": "Nên kiểm thử với giá trị biên."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về sắp xếp?",
+     "c": [
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "O(n²) luôn nhanh hơn O(n).",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+     ],
+     "a": 1,
+     "e": "Phát biểu ‘O(n²) luôn nhanh hơn O(n)’ sai. Với dữ liệu lớn, O(n²) chậm hơn nhiều."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về sắp xếp?",
+     "c": [
+      "Kiểm thử một lần là đủ.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "O(1) nghĩa là chạy trong 1 giây."
+     ],
+     "a": 2,
+     "e": "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về sắp xếp?",
+     "c": [
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "O(n²) luôn nhanh hơn O(n).",
+      "O(1) nghĩa là chạy trong 1 giây.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²)."
+     ],
+     "a": 3,
+     "e": "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²)."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về sắp xếp?",
+     "c": [
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Nên kiểm thử với giá trị biên."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp’ sai. Cần sắp xếp trước."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về độ phức tạp?",
+     "c": [
+      "O(n²) luôn nhanh hơn O(n).",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "O(1) nghĩa là chạy trong 1 giây."
+     ],
+     "a": 1,
+     "e": "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²)."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về độ phức tạp?",
+     "c": [
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²).",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "O(1) nghĩa là chạy trong 1 giây."
+     ],
+     "a": 3,
+     "e": "Phát biểu ‘O(1) nghĩa là chạy trong 1 giây’ sai. O(1) là thời gian không đổi."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về độ phức tạp?",
+     "c": [
+      "Kiểm thử một lần là đủ.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "O(n²) luôn nhanh hơn O(n).",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n)."
+     ],
+     "a": 3,
+     "e": "Với dữ liệu lớn, O(log n) nhanh hơn O(n)."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về sắp xếp?",
+     "c": [
+      "Nên kiểm thử với giá trị biên.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Kiểm thử một lần là đủ.",
+      "O(n²) luôn nhanh hơn O(n)."
+     ],
+     "a": 0,
+     "e": "Nên kiểm thử với giá trị biên."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về độ phức tạp?",
+     "c": [
+      "O(n²) luôn nhanh hơn O(n).",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "Kiểm thử một lần là đủ.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp."
+     ],
+     "a": 1,
+     "e": "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về độ phức tạp?",
+     "c": [
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "O(1) nghĩa là chạy trong 1 giây.",
+      "Nên kiểm thử với giá trị biên.",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+     ],
+     "a": 1,
+     "e": "Phát biểu ‘O(1) nghĩa là chạy trong 1 giây’ sai. O(1) là thời gian không đổi."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về độ phức tạp?",
+     "c": [
+      "O(1) nghĩa là chạy trong 1 giây.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Tìm kiếm nhị phân cần dãy đã sắp xếp.",
+      "Kiểm thử một lần là đủ."
+     ],
+     "a": 2,
+     "e": "Tìm kiếm nhị phân cần dãy đã sắp xếp."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về sắp xếp?",
+     "c": [
+      "Kiểm thử một lần là đủ.",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Nên kiểm thử với giá trị biên.",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²)."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Kiểm thử một lần là đủ’ sai. Cần nhiều bộ dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về độ phức tạp?",
+     "c": [
+      "Nên kiểm thử với giá trị biên.",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Hai vòng lặp lồng nhau thường có độ phức tạp O(n²)."
+     ],
+     "a": 1,
+     "e": "Phát biểu ‘Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp’ sai. Cần sắp xếp trước."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về sắp xếp?",
+     "c": [
+      "Với dữ liệu lớn, O(log n) nhanh hơn O(n).",
+      "Tìm kiếm nhị phân dùng được với dãy chưa sắp xếp.",
+      "O(n²) luôn nhanh hơn O(n).",
+      "O(1) nghĩa là chạy trong 1 giây."
+     ],
+     "a": 0,
+     "e": "Với dữ liệu lớn, O(log n) nhanh hơn O(n)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 8,
+ "updated": "2026-12-08",
+ "country": "vn",
+ "subject": "tin-hoc",
+ "grade": "lop-11"
+}

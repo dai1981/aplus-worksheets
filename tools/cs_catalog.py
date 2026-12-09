@@ -35,7 +35,7 @@ SUBJ = {
     ("ng", "computer-science"): {"name": "Digital Technologies", "sort": 4,
                                  "intro": "Nigerian Digital Technologies worksheets for JSS 1 to SSS 3 with answers, following the NERDC revised curriculum (Digital Technologies is a core subject in junior and senior secondary school): a short lesson, 100 practice questions and a printable A4 worksheet for every topic. Computational thinking and Python programming, binary and data representation, hardware and networks, the internet, spreadsheets and databases, artificial intelligence and emerging technologies, e-commerce, cyber security and Nigerian ICT law."},
     ("vn", "tin-hoc"): {"name": "Tin học", "sort": 4,
-                        "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 10 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân và thiết kế web."},
+                        "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 12 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân, thiết kế web, cơ sở dữ liệu và trí tuệ nhân tạo."},
     ("th", "computing"): {"name": "วิทยาการคำนวณ", "sort": 4,
                           "intro": "แบบฝึกหัดวิทยาการคำนวณพร้อมเฉลย ชั้น ป.4 ถึง ม.6 ตามหลักสูตรแกนกลางฯ ฉบับปรับปรุง พ.ศ. 2560 (มาตรฐาน ว 4.2): แต่ละเรื่องมีคำอธิบายสั้น ๆ แบบฝึกหัด 100 ข้อพร้อมเฉลยทันที และใบงานพิมพ์ขนาด A4 แนวคิดเชิงคำนวณ อัลกอริทึม การเขียนโปรแกรมด้วยบล็อกและ Python ข้อมูลและเลขฐานสอง ตารางทำงาน เครือข่ายและ IoT ความปลอดภัย กฎหมาย และปัญญาประดิษฐ์"},
     ("se", "programmering"): {"name": "Programmering", "sort": 4,
@@ -180,6 +180,8 @@ VNT = {
     8: "Tin học lớp 8: lịch sử máy tính, đạo đức và pháp luật trong môi trường số, địa chỉ ô và biểu đồ, lập trình trực quan.",
     9: "Tin học lớp 9: thế giới kĩ thuật số và IoT, pháp luật và an toàn thông tin, hàm điều kiện, giải quyết vấn đề và mô phỏng.",
     10: "Tin học lớp 10: lập trình Python, kiểm thử và gỡ lỗi, hệ nhị phân và phép toán lôgic, địa chỉ IP và giao thức, thiết kế web với HTML.",
+    11: "Tin học lớp 11: hệ điều hành và phần mềm nguồn mở, bên trong máy tính và mạch lôgic, lưu trữ và tìm kiếm trên mạng, pháp luật trong môi trường số, cơ sở dữ liệu quan hệ và SQL, tìm kiếm, sắp xếp và độ phức tạp thuật toán.",
+    12: "Tin học lớp 12: trí tuệ nhân tạo, thiết bị mạng và giao thức, ứng xử an toàn trên mạng, trang web với HTML và CSS, khoa học dữ liệu, mô phỏng và học máy, nghề nghiệp trong lĩnh vực tin học.",
 }
 THC = {
     "prathom-4": ("ป.4", 4, "วิทยาการคำนวณ ป.4: การแก้ปัญหาอย่างเป็นขั้นตอน การเขียนโปรแกรมด้วยบล็อก การค้นหาข้อมูลบนอินเทอร์เน็ต การนำเสนอข้อมูล และการใช้เทคโนโลยีอย่างปลอดภัย"),

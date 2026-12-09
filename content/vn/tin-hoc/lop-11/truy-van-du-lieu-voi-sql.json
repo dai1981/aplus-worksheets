@@ -1,0 +1,1157 @@
+{
+ "slug": "truy-van-du-lieu-voi-sql",
+ "title": "Truy vấn dữ liệu với SQL",
+ "seo_title": "Truy vấn SQL – Tin học lớp 11: phiếu bài tập có đáp án",
+ "short_title": "Truy vấn SQL",
+ "domain": "Ứng dụng tin học",
+ "standard_code": "Chương trình môn Tin học (GDPT 2018) · Lớp 11 · Chủ đề E: Ứng dụng tin học",
+ "standard_url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-32-2018-TT-BGDDT-Chuong-trinh-giao-duc-pho-thong-403454.aspx",
+ "standard_text": "Viết và đọc được câu truy vấn SQL đơn giản với SELECT, WHERE, ORDER BY và các hàm COUNT, MAX. (tóm tắt yêu cầu cần đạt môn Tin học lớp 11, chủ đề E: Ứng dụng tin học, Chương trình GDPT 2018)",
+ "meta_desc": "Phiếu bài tập Tin học lớp 11: Truy vấn SQL – câu lệnh SELECT, điều kiện WHERE, sắp xếp ORDER BY, hàm COUNT và MAX. 100 câu trắc nghiệm trực tuyến có lời giải và phiếu in khổ A4 có đáp án.",
+ "key_big": "SELECT chọn cột, WHERE lọc hàng, ORDER BY sắp xếp.",
+ "key_sub": "Đọc câu truy vấn theo thứ tự: bảng nào (FROM), điều kiện gì (WHERE), lấy cột nào (SELECT).",
+ "body_html": "<h2>Cách làm</h2><p>Tìm bảng sau FROM và điều kiện sau WHERE.</p><p>Áp điều kiện lên từng bản ghi rồi lấy các cột sau SELECT.</p><div class='sn-ex'><span class='sn-ex-t'>Ví dụ</span><p class='sn-ex-q'>SELECT HoTen FROM HocSinh WHERE Diem &gt;= 8 cho gì?</p><p class='sn-ex-s'>Lọc bản ghi có điểm từ 8.</p><p class='sn-ex-s'>Lấy cột HoTen.</p><p class='sn-ex-a'>Trả lời: Tên các học sinh có điểm từ 8 trở lên.</p></div><h2>Lỗi thường gặp</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Lỗi thường gặp</th><th>Cách đúng</th></tr></thead><tbody><tr><td>Nhầm ASC với DESC.</td><td>ASC tăng dần, DESC giảm dần.</td></tr><tr><td>Quên dấu nháy quanh chuỗi.</td><td>Viết Lop = &#39;11A1&#39;.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "SQL có dùng để thêm dữ liệu không?",
+   "a": "Có, dùng INSERT để thêm, UPDATE để sửa và DELETE để xóa."
+  },
+  {
+   "q": "COUNT(*) đếm gì?",
+   "a": "Đếm số bản ghi thỏa mãn điều kiện."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Đọc câu truy vấn",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A3&#39;</b> cho kết quả nào?",
+     "c": [
+      "Lan",
+      "Lan, Hà",
+      "Lan, Hà, An, Khoa, Chi",
+      "Khoa"
+     ],
+     "a": 3,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A3."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Hà",
+      "Dũng",
+      "Khoa",
+      "Chi"
+     ],
+     "a": 3,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A2&#39;</b> cho kết quả nào?",
+     "c": [
+      "Khoa, Lan",
+      "Bình, Hà",
+      "Bình, Hà, Khoa, Lan, Dũng",
+      "Khoa"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A2."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "9,0",
+      "36,5",
+      "8,5",
+      "5,5"
+     ],
+     "a": 0,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 7</b> cho kết quả nào?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Đếm các bản ghi có Diem ≥ 7: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 6</b> cho kết quả nào?",
+     "c": [
+      "3",
+      "4",
+      "1",
+      "5"
+     ],
+     "a": 1,
+     "e": "Đếm các bản ghi có Diem ≥ 6: 4 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "An",
+      "Lan",
+      "Hà",
+      "Dũng"
+     ],
+     "a": 0,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (8,5) đứng đầu: An."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "5,5",
+      "8,5",
+      "37,0",
+      "9,0"
+     ],
+     "a": 3,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A3&#39;</b> cho kết quả nào?",
+     "c": [
+      "An, Chi, Bình, Lan, Dũng",
+      "An",
+      "Dũng",
+      "An, Chi"
+     ],
+     "a": 2,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A3."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 6</b> cho kết quả nào?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Đếm các bản ghi có Diem ≥ 6: 4 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A1&#39;</b> cho kết quả nào?",
+     "c": [
+      "Hà, Dũng",
+      "Hà",
+      "Chi, An, Hà, Dũng, Lan",
+      "Chi, An, Lan"
+     ],
+     "a": 3,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A1."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A1&#39;</b> cho kết quả nào?",
+     "c": [
+      "Dũng, Khoa",
+      "Dũng, Khoa, Lan, Chi, An",
+      "Dũng",
+      "Lan, Chi, An"
+     ],
+     "a": 3,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A1."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "35,5",
+      "5,5",
+      "8,5",
+      "8,0"
+     ],
+     "a": 2,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 8,5."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Chi",
+      "Dũng",
+      "Khoa",
+      "Hà"
+     ],
+     "a": 0,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Lan",
+      "Bình",
+      "Chi",
+      "An"
+     ],
+     "a": 2,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Chi",
+      "Khoa",
+      "Bình",
+      "An"
+     ],
+     "a": 0,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A1&#39;</b> cho kết quả nào?",
+     "c": [
+      "Khoa",
+      "Lan, An, Chi",
+      "Khoa, Lan, An, Dũng, Chi",
+      "Khoa, Dũng"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A1."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Chi",
+      "Lan",
+      "Dũng",
+      "An"
+     ],
+     "a": 0,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "8,5",
+      "37,0",
+      "9,0",
+      "5,5"
+     ],
+     "a": 2,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A2&#39;</b> cho kết quả nào?",
+     "c": [
+      "Khoa",
+      "Bình",
+      "Khoa, Dũng, Bình, Chi, Lan",
+      "Khoa, Dũng"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A2."
+    }
+   ]
+  },
+  {
+   "title": "Khái niệm",
+   "items": [
+    {
+     "q": "‘hệ quản trị cơ sở dữ liệu’ là gì?",
+     "c": [
+      "trường có giá trị không trùng nhau, dùng để phân biệt các bản ghi",
+      "một hàng của bảng, ứng với một đối tượng",
+      "nơi lưu dữ liệu theo hàng và cột",
+      "phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu"
+     ],
+     "a": 3,
+     "e": "Hệ quản trị cơ sở dữ liệu: phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu."
+    },
+    {
+     "q": "Cặp nào sau đây sai?",
+     "c": [
+      "bảng – nơi lưu dữ liệu theo hàng và cột",
+      "cơ sở dữ liệu quan hệ – cơ sở dữ liệu gồm các bảng có liên kết với nhau",
+      "hệ quản trị cơ sở dữ liệu – một hàng của bảng, ứng với một đối tượng",
+      "khóa ngoài – trường dùng để liên kết với khóa chính của bảng khác"
+     ],
+     "a": 2,
+     "e": "Cặp đúng của ‘hệ quản trị cơ sở dữ liệu’ là ‘phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu’."
+    },
+    {
+     "q": "Cặp nào sau đây sai?",
+     "c": [
+      "hệ quản trị cơ sở dữ liệu – phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu",
+      "bảng – nơi lưu dữ liệu theo hàng và cột",
+      "cơ sở dữ liệu quan hệ – cơ sở dữ liệu gồm các bảng có liên kết với nhau",
+      "truy vấn – tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức"
+     ],
+     "a": 3,
+     "e": "Cặp đúng của ‘truy vấn’ là ‘yêu cầu lấy dữ liệu thỏa mãn điều kiện’."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: nơi lưu dữ liệu theo hàng và cột?",
+     "c": [
+      "SQL",
+      "bảng",
+      "bản ghi",
+      "khóa ngoài"
+     ],
+     "a": 1,
+     "e": "Bảng: nơi lưu dữ liệu theo hàng và cột."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: một cột của bảng, ứng với một thuộc tính?",
+     "c": [
+      "bản ghi",
+      "trường",
+      "khóa ngoài",
+      "bảng"
+     ],
+     "a": 1,
+     "e": "Trường: một cột của bảng, ứng với một thuộc tính."
+    },
+    {
+     "q": "Cặp nào sau đây sai?",
+     "c": [
+      "hệ quản trị cơ sở dữ liệu – phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu",
+      "truy vấn – một cột của bảng, ứng với một thuộc tính",
+      "bản ghi – một hàng của bảng, ứng với một đối tượng",
+      "cơ sở dữ liệu quan hệ – cơ sở dữ liệu gồm các bảng có liên kết với nhau"
+     ],
+     "a": 1,
+     "e": "Cặp đúng của ‘truy vấn’ là ‘yêu cầu lấy dữ liệu thỏa mãn điều kiện’."
+    },
+    {
+     "q": "‘truy vấn’ là gì?",
+     "c": [
+      "một hàng của bảng, ứng với một đối tượng",
+      "phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu",
+      "yêu cầu lấy dữ liệu thỏa mãn điều kiện",
+      "trường dùng để liên kết với khóa chính của bảng khác"
+     ],
+     "a": 2,
+     "e": "Truy vấn: yêu cầu lấy dữ liệu thỏa mãn điều kiện."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: ngôn ngữ truy vấn dữ liệu có cấu trúc?",
+     "c": [
+      "SQL",
+      "cơ sở dữ liệu quan hệ",
+      "truy vấn",
+      "cơ sở dữ liệu"
+     ],
+     "a": 0,
+     "e": "SQL: ngôn ngữ truy vấn dữ liệu có cấu trúc."
+    },
+    {
+     "q": "Cặp nào sau đây đúng?",
+     "c": [
+      "khóa chính – trường có giá trị không trùng nhau, dùng để phân biệt các bản ghi",
+      "truy vấn – một hàng của bảng, ứng với một đối tượng",
+      "bảng – tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức",
+      "bản ghi – yêu cầu lấy dữ liệu thỏa mãn điều kiện"
+     ],
+     "a": 0,
+     "e": "Khóa chính: trường có giá trị không trùng nhau, dùng để phân biệt các bản ghi."
+    },
+    {
+     "q": "‘bảng’ là gì?",
+     "c": [
+      "nơi lưu dữ liệu theo hàng và cột",
+      "trường dùng để liên kết với khóa chính của bảng khác",
+      "cơ sở dữ liệu gồm các bảng có liên kết với nhau",
+      "yêu cầu lấy dữ liệu thỏa mãn điều kiện"
+     ],
+     "a": 0,
+     "e": "Bảng: nơi lưu dữ liệu theo hàng và cột."
+    },
+    {
+     "q": "Cặp nào sau đây đúng?",
+     "c": [
+      "cơ sở dữ liệu quan hệ – phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu",
+      "khóa ngoài – ngôn ngữ truy vấn dữ liệu có cấu trúc",
+      "trường – tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức",
+      "SQL – ngôn ngữ truy vấn dữ liệu có cấu trúc"
+     ],
+     "a": 3,
+     "e": "SQL: ngôn ngữ truy vấn dữ liệu có cấu trúc."
+    },
+    {
+     "q": "‘cơ sở dữ liệu’ là gì?",
+     "c": [
+      "trường dùng để liên kết với khóa chính của bảng khác",
+      "yêu cầu lấy dữ liệu thỏa mãn điều kiện",
+      "tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức",
+      "một cột của bảng, ứng với một thuộc tính"
+     ],
+     "a": 2,
+     "e": "Cơ sở dữ liệu: tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: một hàng của bảng, ứng với một đối tượng?",
+     "c": [
+      "truy vấn",
+      "SQL",
+      "bản ghi",
+      "cơ sở dữ liệu quan hệ"
+     ],
+     "a": 2,
+     "e": "Bản ghi: một hàng của bảng, ứng với một đối tượng."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: cơ sở dữ liệu gồm các bảng có liên kết với nhau?",
+     "c": [
+      "cơ sở dữ liệu quan hệ",
+      "truy vấn",
+      "cơ sở dữ liệu",
+      "trường"
+     ],
+     "a": 0,
+     "e": "Cơ sở dữ liệu quan hệ: cơ sở dữ liệu gồm các bảng có liên kết với nhau."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: trường dùng để liên kết với khóa chính của bảng khác?",
+     "c": [
+      "hệ quản trị cơ sở dữ liệu",
+      "SQL",
+      "trường",
+      "khóa ngoài"
+     ],
+     "a": 3,
+     "e": "Khóa ngoài: trường dùng để liên kết với khóa chính của bảng khác."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: yêu cầu lấy dữ liệu thỏa mãn điều kiện?",
+     "c": [
+      "trường",
+      "truy vấn",
+      "cơ sở dữ liệu quan hệ",
+      "khóa chính"
+     ],
+     "a": 1,
+     "e": "Truy vấn: yêu cầu lấy dữ liệu thỏa mãn điều kiện."
+    },
+    {
+     "q": "‘cơ sở dữ liệu quan hệ’ là gì?",
+     "c": [
+      "cơ sở dữ liệu gồm các bảng có liên kết với nhau",
+      "ngôn ngữ truy vấn dữ liệu có cấu trúc",
+      "trường có giá trị không trùng nhau, dùng để phân biệt các bản ghi",
+      "phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu"
+     ],
+     "a": 0,
+     "e": "Cơ sở dữ liệu quan hệ: cơ sở dữ liệu gồm các bảng có liên kết với nhau."
+    },
+    {
+     "q": "Cặp nào sau đây sai?",
+     "c": [
+      "hệ quản trị cơ sở dữ liệu – phần mềm để tạo, cập nhật và khai thác cơ sở dữ liệu",
+      "truy vấn – yêu cầu lấy dữ liệu thỏa mãn điều kiện",
+      "trường – một cột của bảng, ứng với một thuộc tính",
+      "khóa ngoài – trường có giá trị không trùng nhau, dùng để phân biệt các bản ghi"
+     ],
+     "a": 3,
+     "e": "Cặp đúng của ‘khóa ngoài’ là ‘trường dùng để liên kết với khóa chính của bảng khác’."
+    },
+    {
+     "q": "Khái niệm nào ứng với mô tả sau: tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức?",
+     "c": [
+      "bảng",
+      "cơ sở dữ liệu quan hệ",
+      "cơ sở dữ liệu",
+      "trường"
+     ],
+     "a": 2,
+     "e": "Cơ sở dữ liệu: tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức."
+    },
+    {
+     "q": "‘khóa ngoài’ là gì?",
+     "c": [
+      "yêu cầu lấy dữ liệu thỏa mãn điều kiện",
+      "trường dùng để liên kết với khóa chính của bảng khác",
+      "một cột của bảng, ứng với một thuộc tính",
+      "cơ sở dữ liệu gồm các bảng có liên kết với nhau"
+     ],
+     "a": 1,
+     "e": "Khóa ngoài: trường dùng để liên kết với khóa chính của bảng khác."
+    }
+   ]
+  },
+  {
+   "title": "Kết quả truy vấn",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A3&#39;</b> cho kết quả nào?",
+     "c": [
+      "Hà, Lan",
+      "Hà",
+      "Dũng",
+      "Hà, Lan, Dũng, An, Chi"
+     ],
+     "a": 2,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A3."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A2&#39;</b> cho kết quả nào?",
+     "c": [
+      "Lan, An",
+      "Bình",
+      "Lan, An, Bình, Dũng, Khoa",
+      "Lan"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A2."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 8</b> cho kết quả nào?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Đếm các bản ghi có Diem ≥ 8: 2 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Lan",
+      "An",
+      "Chi",
+      "Dũng"
+     ],
+     "a": 2,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "8,5",
+      "5,5",
+      "9,0",
+      "37,0"
+     ],
+     "a": 2,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "An",
+      "Chi",
+      "Bình",
+      "Hà"
+     ],
+     "a": 1,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A2&#39;</b> cho kết quả nào?",
+     "c": [
+      "Dũng, Chi",
+      "Hà, Bình, Dũng, Chi, An",
+      "Dũng",
+      "Hà, Bình"
+     ],
+     "a": 3,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A2."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "5,5",
+      "9,0",
+      "8,5",
+      "38,5"
+     ],
+     "a": 1,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 8</b> cho kết quả nào?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Đếm các bản ghi có Diem ≥ 8: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 8</b> cho kết quả nào?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Đếm các bản ghi có Diem ≥ 8: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Bình",
+      "Lan",
+      "Hà",
+      "An"
+     ],
+     "a": 3,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (8,5) đứng đầu: An."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A3&#39;</b> cho kết quả nào?",
+     "c": [
+      "Bình, Hà, Chi, Dũng, An",
+      "Dũng",
+      "Bình, Hà",
+      "Bình"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A3."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 7</b> cho kết quả nào?",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Đếm các bản ghi có Diem ≥ 7: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 8</b> cho kết quả nào?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Đếm các bản ghi có Diem ≥ 8: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 8</b> cho kết quả nào?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 3,
+     "e": "Đếm các bản ghi có Diem ≥ 8: 1 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "5,5",
+      "8,5",
+      "8,0",
+      "34,0"
+     ],
+     "a": 1,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 8,5."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 6</b> cho kết quả nào?",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Đếm các bản ghi có Diem ≥ 6: 4 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Lan",
+      "Khoa",
+      "Chi",
+      "An"
+     ],
+     "a": 2,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 7</b> cho kết quả nào?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Đếm các bản ghi có Diem ≥ 7: 3 bản ghi."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "Hà",
+      "An",
+      "Dũng",
+      "Chi"
+     ],
+     "a": 3,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    }
+   ]
+  },
+  {
+   "title": "Luyện tập",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr></table>Câu truy vấn <b>SELECT COUNT(*) FROM HocSinh WHERE Diem &gt;= 7</b> cho kết quả nào?",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Đếm các bản ghi có Diem ≥ 7: 2 bản ghi."
+    },
+    {
+     "q": "Đâu là không thích hợp làm khóa chính?",
+     "c": [
+      "số căn cước",
+      "mã nhân viên",
+      "số thứ tự đơn hàng",
+      "ngày sinh"
+     ],
+     "a": 3,
+     "e": "Ngày sinh thuộc nhóm không thích hợp làm khóa chính."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "36,0",
+      "9,0",
+      "8,5",
+      "5,5"
+     ],
+     "a": 1,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A3&#39;</b> cho kết quả nào?",
+     "c": [
+      "Hà, Dũng, Chi, Bình, An",
+      "Dũng",
+      "Hà",
+      "Hà, Chi"
+     ],
+     "a": 1,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A3."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "8,0",
+      "33,5",
+      "5,5",
+      "7,5"
+     ],
+     "a": 0,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 8,0."
+    },
+    {
+     "q": "Đâu là không thích hợp làm khóa chính?",
+     "c": [
+      "số hóa đơn",
+      "mã nhân viên",
+      "mã học sinh",
+      "lớp"
+     ],
+     "a": 3,
+     "e": "Lớp thuộc nhóm không thích hợp làm khóa chính."
+    },
+    {
+     "q": "Đâu không phải là thích hợp làm khóa chính?",
+     "c": [
+      "quê quán",
+      "mã sách trong thư viện",
+      "mã nhân viên",
+      "số căn cước"
+     ],
+     "a": 0,
+     "e": "Quê quán thuộc nhóm không thích hợp làm khóa chính."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "5,5",
+      "35,0",
+      "9,0",
+      "8,5"
+     ],
+     "a": 2,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "8,5",
+      "8,0",
+      "6,0",
+      "36,5"
+     ],
+     "a": 0,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 8,5."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A1&#39;</b> cho kết quả nào?",
+     "c": [
+      "Hà",
+      "Chi, Hà, An, Lan, Bình",
+      "Chi, An, Lan",
+      "Hà, Bình"
+     ],
+     "a": 2,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A1."
+    },
+    {
+     "q": "Đâu là thích hợp làm khóa chính?",
+     "c": [
+      "lớp",
+      "mã nhân viên",
+      "điểm",
+      "họ tên"
+     ],
+     "a": 1,
+     "e": "Mã nhân viên thuộc nhóm thích hợp làm khóa chính."
+    },
+    {
+     "q": "Đâu không phải là không thích hợp làm khóa chính?",
+     "c": [
+      "ngày sinh",
+      "quê quán",
+      "số hóa đơn",
+      "giá sản phẩm"
+     ],
+     "a": 2,
+     "e": "Số hóa đơn thuộc nhóm thích hợp làm khóa chính."
+    },
+    {
+     "q": "Đâu không phải là thích hợp làm khóa chính?",
+     "c": [
+      "số căn cước",
+      "mã sản phẩm",
+      "lớp",
+      "mã nhân viên"
+     ],
+     "a": 2,
+     "e": "Lớp thuộc nhóm không thích hợp làm khóa chính."
+    },
+    {
+     "q": "Đâu là thích hợp làm khóa chính?",
+     "c": [
+      "mã sản phẩm",
+      "giới tính",
+      "họ tên",
+      "điểm"
+     ],
+     "a": 0,
+     "e": "Mã sản phẩm thuộc nhóm thích hợp làm khóa chính."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "9,0",
+      "39,0",
+      "6,0",
+      "8,5"
+     ],
+     "a": 0,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "Đâu là không thích hợp làm khóa chính?",
+     "c": [
+      "mã sách trong thư viện",
+      "điểm",
+      "mã học sinh",
+      "số thứ tự đơn hàng"
+     ],
+     "a": 1,
+     "e": "Điểm thuộc nhóm không thích hợp làm khóa chính."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT MAX(Diem) FROM HocSinh</b> cho kết quả nào?",
+     "c": [
+      "37,0",
+      "5,5",
+      "8,5",
+      "9,0"
+     ],
+     "a": 3,
+     "e": "MAX trả về giá trị lớn nhất của trường Diem: 9,0."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr><tr><td>Hà</td><td>11A2</td><td>7,5</td></tr><tr><td>Chi</td><td>11A1</td><td>9,0</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh ORDER BY Diem DESC</b> cho tên nào ở dòng đầu?",
+     "c": [
+      "An",
+      "Lan",
+      "Bình",
+      "Chi"
+     ],
+     "a": 3,
+     "e": "DESC sắp xếp giảm dần nên điểm cao nhất (9,0) đứng đầu: Chi."
+    },
+    {
+     "q": "Đâu không phải là không thích hợp làm khóa chính?",
+     "c": [
+      "điểm",
+      "họ tên",
+      "giá sản phẩm",
+      "mã học sinh"
+     ],
+     "a": 3,
+     "e": "Mã học sinh thuộc nhóm thích hợp làm khóa chính."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>HoTen</th><th>Lop</th><th>Diem</th></tr><tr><td>Dũng</td><td>11A3</td><td>5,5</td></tr><tr><td>Khoa</td><td>11A3</td><td>8,0</td></tr><tr><td>Lan</td><td>11A1</td><td>6,5</td></tr><tr><td>Bình</td><td>11A2</td><td>6,0</td></tr><tr><td>An</td><td>11A1</td><td>8,5</td></tr></table>Câu truy vấn <b>SELECT HoTen FROM HocSinh WHERE Lop = &#39;11A1&#39;</b> cho kết quả nào?",
+     "c": [
+      "Dũng, Khoa",
+      "Dũng",
+      "Lan, An",
+      "Dũng, Khoa, Lan, Bình, An"
+     ],
+     "a": 2,
+     "e": "Chỉ chọn các bản ghi có Lop là 11A1."
+    }
+   ]
+  },
+  {
+   "title": "Đúng hay sai",
+   "items": [
+    {
+     "q": "Phát biểu nào không đúng khi nói về SQL?",
+     "c": [
+      "Khóa chính không được trùng nhau.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "WHERE dùng để đặt điều kiện.",
+      "Họ tên luôn thích hợp làm khóa chính."
+     ],
+     "a": 3,
+     "e": "Phát biểu ‘Họ tên luôn thích hợp làm khóa chính’ sai. Họ tên có thể trùng."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về SQL?",
+     "c": [
+      "SQL chỉ dùng để sắp xếp.",
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "Một cột của bảng là một bản ghi.",
+      "SELECT dùng để lấy dữ liệu."
+     ],
+     "a": 3,
+     "e": "SELECT dùng để lấy dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về SQL?",
+     "c": [
+      "SQL chỉ dùng để sắp xếp.",
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "Họ tên luôn thích hợp làm khóa chính."
+     ],
+     "a": 2,
+     "e": "ORDER BY … DESC sắp xếp giảm dần."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về truy vấn?",
+     "c": [
+      "Một cột của bảng là một bản ghi.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "Họ tên luôn thích hợp làm khóa chính."
+     ],
+     "a": 1,
+     "e": "ORDER BY … DESC sắp xếp giảm dần."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về SQL?",
+     "c": [
+      "Một hàng của bảng là một bản ghi.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "SQL chỉ dùng để sắp xếp.",
+      "SELECT dùng để lấy dữ liệu."
+     ],
+     "a": 2,
+     "e": "Phát biểu ‘SQL chỉ dùng để sắp xếp’ sai. SQL dùng để lấy, thêm, sửa, xóa dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về truy vấn?",
+     "c": [
+      "SQL chỉ dùng để sắp xếp.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "Khóa chính không được trùng nhau.",
+      "SELECT dùng để lấy dữ liệu."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘SQL chỉ dùng để sắp xếp’ sai. SQL dùng để lấy, thêm, sửa, xóa dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về truy vấn?",
+     "c": [
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "Một cột của bảng là một bản ghi.",
+      "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu.",
+      "Họ tên luôn thích hợp làm khóa chính."
+     ],
+     "a": 2,
+     "e": "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về SQL?",
+     "c": [
+      "WHERE dùng để đặt điều kiện.",
+      "SELECT dùng để lấy dữ liệu.",
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu."
+     ],
+     "a": 2,
+     "e": "Phát biểu ‘Họ tên luôn thích hợp làm khóa chính’ sai. Họ tên có thể trùng."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về truy vấn?",
+     "c": [
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "Khóa chính không được trùng nhau.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "WHERE dùng để đặt điều kiện."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Họ tên luôn thích hợp làm khóa chính’ sai. Họ tên có thể trùng."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về SQL?",
+     "c": [
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "Khóa chính không được trùng nhau.",
+      "Một cột của bảng là một bản ghi.",
+      "SQL chỉ dùng để sắp xếp."
+     ],
+     "a": 1,
+     "e": "Khóa chính không được trùng nhau."
+    },
+    {
+     "q": "Phát biểu nào sau đây sai về SQL?",
+     "c": [
+      "Một cột của bảng là một bản ghi.",
+      "ORDER BY … DESC sắp xếp giảm dần.",
+      "WHERE dùng để đặt điều kiện.",
+      "SELECT dùng để lấy dữ liệu."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Một cột của bảng là một bản ghi’ sai. Một cột là một trường."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về truy vấn?",
+     "c": [
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu.",
+      "Một hàng của bảng là một bản ghi.",
+      "WHERE dùng để đặt điều kiện."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘Họ tên luôn thích hợp làm khóa chính’ sai. Họ tên có thể trùng."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về SQL?",
+     "c": [
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "WHERE dùng để đặt điều kiện.",
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "SQL chỉ dùng để sắp xếp."
+     ],
+     "a": 1,
+     "e": "WHERE dùng để đặt điều kiện."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về SQL?",
+     "c": [
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "SELECT dùng để lấy dữ liệu.",
+      "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu.",
+      "ORDER BY … DESC sắp xếp giảm dần."
+     ],
+     "a": 0,
+     "e": "Phát biểu ‘ORDER BY … DESC sắp xếp tăng dần’ sai. DESC sắp xếp giảm dần."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về SQL?",
+     "c": [
+      "Một cột của bảng là một bản ghi.",
+      "SELECT dùng để lấy dữ liệu.",
+      "SQL chỉ dùng để sắp xếp.",
+      "ORDER BY … DESC sắp xếp tăng dần."
+     ],
+     "a": 1,
+     "e": "SELECT dùng để lấy dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về truy vấn?",
+     "c": [
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "Khóa chính không được trùng nhau.",
+      "SQL chỉ dùng để sắp xếp.",
+      "Họ tên luôn thích hợp làm khóa chính."
+     ],
+     "a": 1,
+     "e": "Khóa chính không được trùng nhau."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về truy vấn?",
+     "c": [
+      "Một cột của bảng là một bản ghi.",
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "WHERE dùng để đặt điều kiện."
+     ],
+     "a": 3,
+     "e": "WHERE dùng để đặt điều kiện."
+    },
+    {
+     "q": "Phát biểu nào sau đây đúng về truy vấn?",
+     "c": [
+      "Họ tên luôn thích hợp làm khóa chính.",
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "SQL chỉ dùng để sắp xếp.",
+      "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu."
+     ],
+     "a": 3,
+     "e": "Cơ sở dữ liệu giúp giảm dư thừa dữ liệu."
+    },
+    {
+     "q": "Phát biểu nào không đúng khi nói về truy vấn?",
+     "c": [
+      "WHERE dùng để đặt điều kiện.",
+      "Khóa chính không được trùng nhau.",
+      "SELECT dùng để lấy dữ liệu.",
+      "ORDER BY … DESC sắp xếp tăng dần."
+     ],
+     "a": 3,
+     "e": "Phát biểu ‘ORDER BY … DESC sắp xếp tăng dần’ sai. DESC sắp xếp giảm dần."
+    },
+    {
+     "q": "Phát biểu nào đúng khi nói về truy vấn?",
+     "c": [
+      "ORDER BY … DESC sắp xếp tăng dần.",
+      "SQL chỉ dùng để sắp xếp.",
+      "SELECT dùng để lấy dữ liệu.",
+      "Một cột của bảng là một bản ghi."
+     ],
+     "a": 2,
+     "e": "SELECT dùng để lấy dữ liệu."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-08",
+ "country": "vn",
+ "subject": "tin-hoc",
+ "grade": "lop-11"
+}

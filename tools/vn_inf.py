@@ -13,9 +13,9 @@ import vn_common
 from vn_sci import K, ok_text as _ok
 
 UPDATED = "2026-12-08"
-GR = {"lop-%d" % n: (n, "vn_i3" if n <= 5 else "vn_i6") for n in range(3, 11)}
+GR = {"lop-%d" % n: (n, "vn_i3" if n <= 5 else "vn_i6" if n <= 10 else "vn_i11") for n in range(3, 13)}
 DOM = {"A": "Máy tính và cộng đồng", "B": "Mạng máy tính và Internet", "C": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
-       "D": "Đạo đức, pháp luật và văn hóa trong môi trường số", "E": "Ứng dụng tin học", "F": "Giải quyết vấn đề với sự trợ giúp của máy tính"}
+       "D": "Đạo đức, pháp luật và văn hóa trong môi trường số", "E": "Ứng dụng tin học", "F": "Giải quyết vấn đề với sự trợ giúp của máy tính", "G": "Hướng nghiệp với tin học"}
 STD_URL = vn_common.STD_URL
 CODE_RE = re.compile(r"(<span class='code'>.*?</span>)", re.S)
 
