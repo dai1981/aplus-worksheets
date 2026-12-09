@@ -351,7 +351,8 @@ def _numword(m):
 
 PHRASE.append((r"(?<![\w-])(?:%s){2,}(?![\w-])|(?<![\w-])(?:tretton|fjorton|femton|sexton|sjutton|arton|nitton|tjugo|trettio|fyrtio|femtio|sextio|sjuttio|åttio|nittio)(?![\w-])"
                % "|".join(m for m, _v in _SV), _numword))
-PHRASE.append((r"(?<![\w-])(?:%s){2,}(?![\w-])" % "|".join(_cap(m) for m, _v in _SV), _numword))
+PHRASE.append((r"(?<![\w-])(?:%s)(?:%s)+(?![\w-])|(?<![\w-])(?:Tretton|Fjorton|Femton|Sexton|Sjutton|Arton|Nitton|Tjugo|Trettio|Fyrtio|Femtio|Sextio|Sjuttio|Åttio|Nittio)(?![\w-])"
+               % ("|".join(_cap(m) for m, _v in _SV), "|".join(m for m, _v in _SV)), _numword))
 
 POST += [
     (r"\bverd\b", "verdt"), (r"\bberekne", "beregne"), (r"\bBerekn", "Beregn"), (r"\baukende\b", "økende"), (r"\bauker\b", "øker"),
@@ -448,3 +449,23 @@ for _sv, _no in GLOSS6:
     PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
     if _cap(_sv) != _sv:
         PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
+GLOSS7 = [("surt", "surt"), ("sura", "sure"), ("sur", "sur"), ("surare", "surere"), ("lägg ihop", "legg sammen"), ("lägg samman", "legg sammen"), ("lägg till", "legg til"), ("lägg", "legg")]
+for _sv, _no in GLOSS7:
+    PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
+    PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
+
+GLOSS8 = [
+    ("likbenta", "likebeinte"), ("likbent", "likebeint"), ("liksidiga", "likesidede"), ("liksidig", "likesidet"), ("godtycklig", "vilkårlig"), ("godtyckligt", "vilkårlig"),
+    ("framifrån", "forfra"), ("nedifrån", "nedenfra"), ("ovanifrån", "ovenfra"), ("bakifrån", "bakfra"), ("arcusfunktionerna", "arcusfunksjonene"), ("arcusfunktioner", "arcusfunksjoner"),
+    ("alternatvinklar", "alternatvinkler"), ("alternatvinklarna", "alternatvinklene"), ("dubblorna", "duplikatene"), ("dubblor", "duplikater"), ("kodning", "koding"), ("datorgrafik", "datagrafikk"),
+    ("delbarhetsregler", "delelighetsregler"), ("delbarhetsreglerna", "delelighetsreglene"), ("grannetal", "nabotall"), ("granntal", "nabotall"), ("specialfallet", "spesialtilfellet"),
+    ("mittermen", "midtleddet"), ("kvarvarande", "gjenværende"), ("samvarierar", "samvarierer"), ("bortkryssade", "overstrøkne"), ("femgrupper", "femmergrupper"), ("femgruppen", "femmergruppen"),
+    ("tiologaritmen", "tierlogaritmen"), ("briggska", "briggske"), ("diofantiska", "diofantiske"), ("diofantisk", "diofantisk"), ("kontrapositivt", "kontrapositivt"),
+    ("konjugatroten", "den konjugerte roten"), ("enkronorsmynt", "enkronemynt"), ("stapelns", "søylens"), ("stapeln", "søylen"), ("staplar", "søyler"), ("stapel", "søyle"),
+    ("tredjegradsekvation", "tredjegradslikning"), ("multiplicering", "multiplikasjon"), ("stambråk", "stambrøk"), ("deriveringsregeln", "derivasjonsregelen"),
+    ("derivatafunktionen", "den deriverte funksjonen"), ("inklusion", "inklusjon"), ("exklusion", "eksklusjon"), ("komplext", "komplekst"), ("exponential", "eksponential"),
+    ("annuitetslån", "annuitetslån"), ("primtalsfaktorisera", "primtallsfaktorisere"), ("kvadratrötter", "kvadratrøtter"), ("sjuhörning", "sjukant"),
+]
+for _sv, _no in GLOSS8:
+    PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
+    PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))

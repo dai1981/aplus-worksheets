@@ -14,7 +14,7 @@ import re
 import subprocess
 
 CACHE_DIR = "/tmp/claude-0/ie_sb"
-SEP = "\n<hr class=\"zzsep\">\n"
+SEP = "\n<p>zzsep</p>\n"   # a word, so Apertium never moves words across it (an <hr> lets nob-dan join segments)
 _NUM = re.compile(r"\d+(?:[  ]\d{3})*(?:,\d+)?")
 # math tokens: letters mixed with digits or super/subscripts (a², 2ab, x³, f′(x), aⁿ)
 _SUP = "²³¹⁰⁴⁵⁶⁷⁸⁹ⁿˣʸᵏᵐ⁻⁺′″₀₁₂₃₄₅₆₇₈₉"
@@ -72,7 +72,7 @@ class Tr:
 
     def _one(self, chunk):
         r = subprocess.run(["apertium", "-f", "html", self.pair], input=SEP.join(chunk), capture_output=True, text=True)
-        res = [x.strip("\n") for x in r.stdout.split(SEP.strip())]
+        res = [x.strip("\n") for x in re.split(r"<p>\*?zzsep</p>", r.stdout)]
         if len(res) != len(chunk):
             res = [subprocess.run(["apertium", "-f", "html", self.pair], input=c, capture_output=True, text=True).stdout.strip("\n") for c in chunk]
         return res
