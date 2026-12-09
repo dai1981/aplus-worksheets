@@ -45,7 +45,7 @@ SUBJ = {
     ("ch", "informatik"): {"name": "Informatik", "sort": 4,
                            "intro": "Informatik-Arbeitsblätter mit Lösungen für Medien und Informatik in der 5. bis 9. Klasse (Lehrplan 21) und für das Gymnasium: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Datenstrukturen, Algorithmen und Programmieren mit Python, Informatiksysteme, Netzwerke, Datenbanken, Verschlüsselung, Datenschutz und das Leben in der Mediengesellschaft."},
     ("de", "informatik"): {"name": "Informatik", "sort": 4,
-                           "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 10 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik: Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
+                           "intro": "Informatik-Arbeitsblätter für Klasse 5 bis 13 mit Lösungen: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den Bildungsstandards Informatik der Gesellschaft für Informatik (Sekundarstufe I und II): Algorithmen, Programmieren mit Python, Binärzahlen, Netzwerke, Datenbanken, Verschlüsselung und Informatik und Gesellschaft."},
     ("in", "computer-science"): {"name": "Computer Science", "sort": 3,
                                  "intro": "CBSE worksheets with answers for Computer Applications (165) in Class 9 and Class 10 and Computer Science (083) in Class 11 and Class 12: a short lesson, 100 practice questions and a printable A4 worksheet for every chapter. Computer basics, cyber safety, spreadsheets, networking, HTML, cyber ethics, Python programming, Boolean logic, files, computer networks and SQL."},
     ("fr", "informatique"): {"name": "Informatique", "sort": 4,
@@ -149,6 +149,9 @@ DE = {
     8: "Informatik Klasse 8: Listen und Zeichenketten, Funktionen in Python, Logik und Schaltungen, Suchen und Sortieren, Datenbanken und SQL, Informatik und Gesellschaft.",
     9: "Informatik Klasse 9: Sortierverfahren und Laufzeit, Stapel und Warteschlangen, Rekursion, Zweierkomplement, endliche Automaten und künstliche Intelligenz.",
     10: "Informatik Klasse 10: objektorientierte Modellierung, Datenbankentwurf, Kryptologie, Schichtenmodell und Protokolle, Algorithmen und Komplexität, Recht und Verantwortung.",
+    11: "Informatik Klasse 11 (Oberstufe): Klassen und Objekte, Vererbung und Polymorphie, Mergesort und Quicksort, rekursive Algorithmen, Zahlendarstellung sowie boolesche Algebra und Schaltnetze.",
+    12: "Informatik Klasse 12 (Oberstufe): abstrakte Datentypen, binäre Suchbäume, Graphen mit Breitensuche, Tiefensuche und Dijkstra, relationale Datenbanken und SQL, Netzwerke sowie Kryptologie und RSA.",
+    13: "Informatik Klasse 13 (Oberstufe): formale Sprachen und Grammatiken, Automaten und Turingmaschinen, Berechenbarkeit und Komplexität, Rechnerarchitektur, Softwareentwicklung sowie Informatik und Gesellschaft.",
 }
 SGC = {
     "secondary-3": ("Secondary 3", 9, "Secondary 3 Computing (O-Level 7155): binary and hexadecimal, characters, images and sound, spreadsheet functions, lookups and cell references, computer architecture, logic gates, problem analysis, trace tables, Python programming, data types and strings, and ethics and Singapore law."),

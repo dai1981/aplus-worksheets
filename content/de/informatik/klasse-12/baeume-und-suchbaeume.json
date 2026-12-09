@@ -1,0 +1,1157 @@
+{
+ "slug": "baeume-und-suchbaeume",
+ "title": "Bäume und binäre Suchbäume",
+ "seo_title": "Binäre Suchbäume – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Binäre Suchbäume",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler bauen binäre Suchbäume auf, durchlaufen sie in Pre-, In- und Postorder und schätzen den Aufwand für die Suche ab. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Binäre Suchbäume für Informatik in Klasse 12: Wurzel, Knoten, Blätter, Höhe, binäre Suchbäume, Einfügen, Traversierungen und Suchaufwand. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Links kleiner, rechts größer",
+ "key_sub": "Inorder liefert die Werte eines Suchbaums sortiert; in einem ausgeglichenen Baum dauert die Suche O(log n).",
+ "body_html": "<h2>So geht's</h2><p>Im <b>binären Suchbaum</b> stehen links kleinere, rechts größere Werte. Neue Werte wandern von der Wurzel nach unten.</p><p><b>Preorder</b>: Wurzel, links, rechts. <b>Inorder</b>: links, Wurzel, rechts. <b>Postorder</b>: links, rechts, Wurzel.</p><p>Die <b>Höhe</b> bestimmt, wie viele Vergleiche eine Suche höchstens braucht.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Füge 5, 3, 8, 1 in einen leeren Suchbaum ein. Inorder?</p><p class='sn-ex-s'>5 ist die Wurzel, 3 links, 8 rechts, 1 links von 3.</p><p class='sn-ex-a'>Lösung: [1, 3, 5, 8]</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Kleinere Werte rechts einfügen.</td><td>Kleinere Werte gehören nach links.</td></tr><tr><td>Pre- und Postorder verwechseln.</td><td>Pre: Wurzel zuerst, Post: Wurzel zuletzt.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum sollte ein Suchbaum ausgeglichen sein?",
+   "a": "Sonst entartet er zu einer Liste und die Suche dauert O(n)."
+  },
+  {
+   "q": "Wo kommen Bäume vor?",
+   "a": "Bei Ordnerstrukturen, im HTML-Dokument (DOM) und in Datenbank-Indizes."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Suchbäume aufbauen",
+   "items": [
+    {
+     "q": "Die Zahlen [53, 18, 21, 10, 2, 48, 59] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[2, 10, 18, 21, 48, 53, 59]",
+      "[2, 10, 48, 21, 18, 59, 53]",
+      "[53, 18, 10, 2, 21, 48, 59]",
+      "[59, 53, 48, 21, 18, 10, 2]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [2, 10, 18, 21, 48, 53, 59]."
+    },
+    {
+     "q": "Die Zahlen [38, 2, 46, 15, 13, 6] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[2, 6, 13, 15, 38, 46]",
+      "[38, 2, 15, 13, 6, 46]",
+      "[38, 46, 2, 15, 13, 6]",
+      "[6, 13, 15, 2, 46, 38]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [6, 13, 15, 2, 46, 38]."
+    },
+    {
+     "q": "Die Zahlen [27, 50, 57, 14, 55, 17] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "4",
+      "6",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [27, 8, 55, 48, 26, 50] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[8, 26, 27, 48, 50, 55]",
+      "[27, 55, 48, 50, 8, 26]",
+      "[27, 8, 26, 55, 48, 50]",
+      "[26, 8, 50, 48, 55, 27]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [26, 8, 50, 48, 55, 27]."
+    },
+    {
+     "q": "Die Zahlen [12, 3, 59, 42, 56, 54, 43] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[12, 3, 59, 42, 56, 54, 43]",
+      "[3, 12, 42, 43, 54, 56, 59]",
+      "[59, 56, 54, 43, 42, 12, 3]",
+      "[3, 43, 54, 56, 42, 59, 12]"
+     ],
+     "a": 1,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [3, 12, 42, 43, 54, 56, 59]."
+    },
+    {
+     "q": "Die Zahlen [14, 41, 45, 17, 47, 15, 13] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[13, 14, 15, 17, 41, 45, 47]",
+      "[13, 15, 17, 47, 45, 41, 14]",
+      "[14, 13, 41, 17, 15, 45, 47]",
+      "[14, 41, 45, 47, 17, 15, 13]"
+     ],
+     "a": 1,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [13, 15, 17, 47, 45, 41, 14]."
+    },
+    {
+     "q": "Die Zahlen [16, 2, 11, 28, 40, 54, 1] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [5, 17, 8, 19, 11, 3, 29] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[3, 11, 8, 29, 19, 17, 5]",
+      "[3, 5, 8, 11, 17, 19, 29]",
+      "[5, 3, 17, 8, 11, 19, 29]",
+      "[29, 19, 17, 11, 8, 5, 3]"
+     ],
+     "a": 1,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [3, 5, 8, 11, 17, 19, 29]."
+    },
+    {
+     "q": "Die Zahlen [36, 56, 4, 11, 24, 27] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[27, 24, 11, 4, 56, 36]",
+      "[56, 36, 27, 24, 11, 4]",
+      "[4, 11, 24, 27, 36, 56]",
+      "[36, 4, 11, 24, 27, 56]"
+     ],
+     "a": 2,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [4, 11, 24, 27, 36, 56]."
+    },
+    {
+     "q": "Die Zahlen [27, 20, 12, 15, 29, 46] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[12, 15, 20, 27, 29, 46]",
+      "[15, 12, 20, 46, 29, 27]",
+      "[27, 20, 12, 15, 29, 46]",
+      "[46, 29, 27, 20, 15, 12]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [12, 15, 20, 27, 29, 46]."
+    },
+    {
+     "q": "Die Zahlen [35, 14, 11, 18, 10, 59] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[10, 11, 14, 18, 35, 59]",
+      "[35, 59, 14, 18, 11, 10]",
+      "[35, 14, 11, 10, 18, 59]",
+      "[10, 11, 18, 14, 59, 35]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [10, 11, 18, 14, 59, 35]."
+    },
+    {
+     "q": "Die Zahlen [41, 48, 2, 36, 40, 19] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[19, 40, 36, 2, 48, 41]",
+      "[41, 2, 36, 19, 40, 48]",
+      "[2, 19, 36, 40, 41, 48]",
+      "[41, 48, 2, 36, 40, 19]"
+     ],
+     "a": 1,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [41, 2, 36, 19, 40, 48]."
+    },
+    {
+     "q": "Die Zahlen [14, 57, 52, 28, 44, 23, 59] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "7",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 5 Knoten."
+    },
+    {
+     "q": "Die Zahlen [6, 17, 16, 57, 33, 5] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[5, 16, 33, 57, 17, 6]",
+      "[6, 5, 17, 16, 57, 33]",
+      "[5, 6, 16, 17, 33, 57]",
+      "[6, 17, 57, 33, 16, 5]"
+     ],
+     "a": 0,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [5, 16, 33, 57, 17, 6]."
+    },
+    {
+     "q": "Die Zahlen [15, 19, 6, 1, 43, 42] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [53, 27, 6, 16, 55, 58] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[16, 6, 27, 58, 55, 53]",
+      "[6, 16, 27, 53, 55, 58]",
+      "[58, 55, 16, 6, 27, 53]",
+      "[53, 27, 6, 16, 55, 58]"
+     ],
+     "a": 3,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [53, 27, 6, 16, 55, 58]."
+    },
+    {
+     "q": "Die Zahlen [53, 28, 23, 12, 7, 55] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[7, 12, 23, 28, 55, 53]",
+      "[7, 12, 23, 28, 53, 55]",
+      "[53, 28, 23, 12, 7, 55]",
+      "[53, 55, 28, 23, 12, 7]"
+     ],
+     "a": 0,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [7, 12, 23, 28, 55, 53]."
+    },
+    {
+     "q": "Die Zahlen [16, 47, 8, 11, 32, 20, 27] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[11, 8, 27, 20, 32, 47, 16]",
+      "[16, 8, 11, 47, 32, 20, 27]",
+      "[8, 11, 16, 20, 27, 32, 47]",
+      "[47, 32, 27, 20, 16, 11, 8]"
+     ],
+     "a": 2,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [8, 11, 16, 20, 27, 32, 47]."
+    },
+    {
+     "q": "Die Zahlen [13, 29, 6, 37, 4, 50, 9] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[13, 29, 6, 37, 4, 50, 9]",
+      "[4, 6, 9, 13, 29, 37, 50]",
+      "[4, 9, 6, 50, 37, 29, 13]",
+      "[13, 6, 4, 9, 29, 37, 50]"
+     ],
+     "a": 3,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [13, 6, 4, 9, 29, 37, 50]."
+    },
+    {
+     "q": "Die Zahlen [10, 35, 11, 55, 21, 23, 42] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[10, 35, 11, 21, 23, 55, 42]",
+      "[10, 11, 21, 23, 35, 42, 55]",
+      "[23, 21, 11, 42, 55, 35, 10]",
+      "[55, 42, 35, 23, 21, 11, 10]"
+     ],
+     "a": 1,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [10, 11, 21, 23, 35, 42, 55]."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "ausgeglichener Baum – alle Blätter liegen auf fast gleicher Tiefe",
+      "Blatt – alle Blätter liegen auf fast gleicher Tiefe",
+      "Postorder – alle Blätter liegen auf fast gleicher Tiefe",
+      "Wurzel – links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 0,
+     "e": "Ausgeglichener Baum: alle Blätter liegen auf fast gleicher Tiefe."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Inorder – linker Teilbaum, Wurzel, rechter Teilbaum",
+      "innerer Knoten – Knoten mit mindestens einem Nachfolger",
+      "Wurzel – der oberste Knoten eines Baums",
+      "Höhe eines Baums – jeder Knoten hat höchstens zwei Kinder"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Höhe eines Baums – Anzahl der Ebenen des längsten Pfads."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Blatt – Knoten ohne Nachfolger",
+      "innerer Knoten – Knoten ohne Nachfolger",
+      "Binärbaum – Knoten ohne Nachfolger",
+      "Postorder – links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 0,
+     "e": "Blatt: Knoten ohne Nachfolger."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Knoten mit mindestens einem Nachfolger?",
+     "c": [
+      "innerer Knoten",
+      "Wurzel",
+      "Blatt",
+      "Postorder"
+     ],
+     "a": 0,
+     "e": "Innerer Knoten: Knoten mit mindestens einem Nachfolger."
+    },
+    {
+     "q": "Was bedeutet der Begriff Höhe eines Baums?",
+     "c": [
+      "linker Teilbaum, Wurzel, rechter Teilbaum",
+      "der oberste Knoten eines Baums",
+      "links stehen kleinere, rechts größere Werte",
+      "Anzahl der Ebenen des längsten Pfads"
+     ],
+     "a": 3,
+     "e": "Höhe eines Baums: Anzahl der Ebenen des längsten Pfads."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Knoten ohne Nachfolger?",
+     "c": [
+      "Binärbaum",
+      "Blatt",
+      "Preorder",
+      "Inorder"
+     ],
+     "a": 1,
+     "e": "Blatt: Knoten ohne Nachfolger."
+    },
+    {
+     "q": "Was bedeutet der Begriff Wurzel?",
+     "c": [
+      "links stehen kleinere, rechts größere Werte",
+      "der oberste Knoten eines Baums",
+      "alle Blätter liegen auf fast gleicher Tiefe",
+      "linker Teilbaum, Wurzel, rechter Teilbaum"
+     ],
+     "a": 1,
+     "e": "Wurzel: der oberste Knoten eines Baums."
+    },
+    {
+     "q": "Was bedeutet der Begriff Inorder?",
+     "c": [
+      "linker Teilbaum, Wurzel, rechter Teilbaum",
+      "der oberste Knoten eines Baums",
+      "Anzahl der Ebenen des längsten Pfads",
+      "linker Teilbaum, rechter Teilbaum, Wurzel"
+     ],
+     "a": 0,
+     "e": "Inorder: linker Teilbaum, Wurzel, rechter Teilbaum."
+    },
+    {
+     "q": "Was bedeutet der Begriff Postorder?",
+     "c": [
+      "Anzahl der Ebenen des längsten Pfads",
+      "linker Teilbaum, rechter Teilbaum, Wurzel",
+      "jeder Knoten hat höchstens zwei Kinder",
+      "links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 1,
+     "e": "Postorder: linker Teilbaum, rechter Teilbaum, Wurzel."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: linker Teilbaum, rechter Teilbaum, Wurzel?",
+     "c": [
+      "ausgeglichener Baum",
+      "innerer Knoten",
+      "Postorder",
+      "Wurzel"
+     ],
+     "a": 2,
+     "e": "Postorder: linker Teilbaum, rechter Teilbaum, Wurzel."
+    },
+    {
+     "q": "Was bedeutet der Begriff binärer Suchbaum?",
+     "c": [
+      "jeder Knoten hat höchstens zwei Kinder",
+      "linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Knoten mit mindestens einem Nachfolger",
+      "links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 3,
+     "e": "Binärer Suchbaum: links stehen kleinere, rechts größere Werte."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: links stehen kleinere, rechts größere Werte?",
+     "c": [
+      "innerer Knoten",
+      "Binärbaum",
+      "Wurzel",
+      "binärer Suchbaum"
+     ],
+     "a": 3,
+     "e": "Binärer Suchbaum: links stehen kleinere, rechts größere Werte."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: jeder Knoten hat höchstens zwei Kinder?",
+     "c": [
+      "ausgeglichener Baum",
+      "Binärbaum",
+      "Wurzel",
+      "Höhe eines Baums"
+     ],
+     "a": 1,
+     "e": "Binärbaum: jeder Knoten hat höchstens zwei Kinder."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: linker Teilbaum, Wurzel, rechter Teilbaum?",
+     "c": [
+      "Blatt",
+      "Preorder",
+      "Inorder",
+      "innerer Knoten"
+     ],
+     "a": 2,
+     "e": "Inorder: linker Teilbaum, Wurzel, rechter Teilbaum."
+    },
+    {
+     "q": "Was bedeutet der Begriff Binärbaum?",
+     "c": [
+      "Knoten ohne Nachfolger",
+      "Wurzel, linker Teilbaum, rechter Teilbaum",
+      "jeder Knoten hat höchstens zwei Kinder",
+      "Anzahl der Ebenen des längsten Pfads"
+     ],
+     "a": 2,
+     "e": "Binärbaum: jeder Knoten hat höchstens zwei Kinder."
+    },
+    {
+     "q": "Was bedeutet der Begriff ausgeglichener Baum?",
+     "c": [
+      "alle Blätter liegen auf fast gleicher Tiefe",
+      "der oberste Knoten eines Baums",
+      "links stehen kleinere, rechts größere Werte",
+      "linker Teilbaum, Wurzel, rechter Teilbaum"
+     ],
+     "a": 0,
+     "e": "Ausgeglichener Baum: alle Blätter liegen auf fast gleicher Tiefe."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Preorder – Wurzel, linker Teilbaum, rechter Teilbaum",
+      "Inorder – linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Wurzel – der oberste Knoten eines Baums",
+      "ausgeglichener Baum – Wurzel, linker Teilbaum, rechter Teilbaum"
+     ],
+     "a": 3,
+     "e": "Richtig ist: ausgeglichener Baum – alle Blätter liegen auf fast gleicher Tiefe."
+    },
+    {
+     "q": "Was bedeutet der Begriff Blatt?",
+     "c": [
+      "linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Wurzel, linker Teilbaum, rechter Teilbaum",
+      "Knoten ohne Nachfolger",
+      "alle Blätter liegen auf fast gleicher Tiefe"
+     ],
+     "a": 2,
+     "e": "Blatt: Knoten ohne Nachfolger."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "innerer Knoten – der oberste Knoten eines Baums",
+      "Inorder – linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Preorder – alle Blätter liegen auf fast gleicher Tiefe",
+      "ausgeglichener Baum – Wurzel, linker Teilbaum, rechter Teilbaum"
+     ],
+     "a": 1,
+     "e": "Inorder: linker Teilbaum, Wurzel, rechter Teilbaum."
+    },
+    {
+     "q": "Was bedeutet der Begriff innerer Knoten?",
+     "c": [
+      "linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Knoten ohne Nachfolger",
+      "Knoten mit mindestens einem Nachfolger",
+      "links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 2,
+     "e": "Innerer Knoten: Knoten mit mindestens einem Nachfolger."
+    }
+   ]
+  },
+  {
+   "title": "Traversierungen",
+   "items": [
+    {
+     "q": "Die Zahlen [26, 20, 47, 49, 48, 21] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[26, 20, 21, 47, 49, 48]",
+      "[26, 47, 49, 48, 20, 21]",
+      "[20, 21, 26, 47, 48, 49]",
+      "[21, 20, 48, 49, 47, 26]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [21, 20, 48, 49, 47, 26]."
+    },
+    {
+     "q": "Die Zahlen [24, 3, 52, 38, 19, 34, 36] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 5 Knoten."
+    },
+    {
+     "q": "Die Zahlen [9, 10, 34, 1, 45, 20, 24] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[45, 34, 24, 20, 10, 9, 1]",
+      "[9, 1, 10, 34, 20, 24, 45]",
+      "[1, 24, 20, 45, 34, 10, 9]",
+      "[1, 9, 10, 20, 24, 34, 45]"
+     ],
+     "a": 3,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [1, 9, 10, 20, 24, 34, 45]."
+    },
+    {
+     "q": "Die Zahlen [46, 2, 56, 8, 48, 47] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [35, 34, 38, 54, 25, 57, 43] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "7"
+     ],
+     "a": 0,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [59, 57, 11, 35, 4, 52] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[59, 57, 11, 4, 35, 52]",
+      "[4, 52, 35, 11, 57, 59]",
+      "[59, 57, 11, 35, 4, 52]",
+      "[4, 11, 35, 52, 57, 59]"
+     ],
+     "a": 0,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [59, 57, 11, 4, 35, 52]."
+    },
+    {
+     "q": "Die Zahlen [41, 31, 36, 35, 32, 15, 28] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[28, 15, 32, 35, 36, 31, 41]",
+      "[41, 31, 15, 28, 36, 35, 32]",
+      "[41, 31, 36, 35, 32, 15, 28]",
+      "[15, 28, 31, 32, 35, 36, 41]"
+     ],
+     "a": 1,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [41, 31, 15, 28, 36, 35, 32]."
+    },
+    {
+     "q": "Die Zahlen [57, 36, 7, 31, 16, 39] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[7, 16, 31, 36, 39, 57]",
+      "[57, 36, 7, 31, 16, 39]",
+      "[39, 16, 31, 7, 36, 57]",
+      "[16, 31, 7, 39, 36, 57]"
+     ],
+     "a": 1,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [57, 36, 7, 31, 16, 39]."
+    },
+    {
+     "q": "Die Zahlen [31, 57, 44, 38, 15, 58] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[31, 15, 57, 44, 38, 58]",
+      "[15, 31, 38, 44, 57, 58]",
+      "[31, 57, 44, 38, 15, 58]",
+      "[15, 38, 44, 58, 57, 31]"
+     ],
+     "a": 0,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [31, 15, 57, 44, 38, 58]."
+    },
+    {
+     "q": "Die Zahlen [54, 56, 26, 58, 16, 55] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[16, 26, 54, 55, 56, 58]",
+      "[54, 26, 16, 56, 55, 58]",
+      "[16, 26, 55, 58, 56, 54]",
+      "[58, 56, 55, 54, 26, 16]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [16, 26, 54, 55, 56, 58]."
+    },
+    {
+     "q": "Die Zahlen [27, 29, 13, 55, 53, 21] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[27, 13, 21, 29, 55, 53]",
+      "[27, 29, 55, 53, 13, 21]",
+      "[21, 13, 53, 55, 29, 27]",
+      "[13, 21, 27, 29, 53, 55]"
+     ],
+     "a": 2,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [21, 13, 53, 55, 29, 27]."
+    },
+    {
+     "q": "Die Zahlen [25, 12, 42, 56, 55, 37] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[25, 42, 56, 55, 37, 12]",
+      "[12, 37, 55, 56, 42, 25]",
+      "[25, 12, 42, 37, 56, 55]",
+      "[12, 25, 37, 42, 55, 56]"
+     ],
+     "a": 1,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [12, 37, 55, 56, 42, 25]."
+    },
+    {
+     "q": "Die Zahlen [16, 58, 17, 39, 2, 5, 8] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "7",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [13, 28, 26, 21, 59, 12] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[13, 12, 28, 26, 21, 59]",
+      "[12, 21, 26, 59, 28, 13]",
+      "[13, 28, 26, 21, 59, 12]",
+      "[12, 13, 21, 26, 28, 59]"
+     ],
+     "a": 0,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [13, 12, 28, 26, 21, 59]."
+    },
+    {
+     "q": "Die Zahlen [20, 47, 19, 22, 32, 18, 31] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "6",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 5 Knoten."
+    },
+    {
+     "q": "Die Zahlen [35, 58, 28, 38, 7, 45, 16] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Die Zahlen [10, 16, 55, 35, 11, 5] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[5, 10, 11, 16, 35, 55]",
+      "[10, 5, 16, 11, 55, 35]",
+      "[5, 11, 35, 55, 16, 10]",
+      "[10, 16, 55, 35, 11, 5]"
+     ],
+     "a": 1,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [10, 5, 16, 11, 55, 35]."
+    },
+    {
+     "q": "Die Zahlen [11, 43, 8, 33, 2, 21] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[2, 8, 11, 21, 33, 43]",
+      "[2, 8, 21, 33, 43, 11]",
+      "[11, 43, 8, 33, 2, 21]",
+      "[11, 8, 2, 43, 33, 21]"
+     ],
+     "a": 3,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [11, 8, 2, 43, 33, 21]."
+    },
+    {
+     "q": "Die Zahlen [23, 58, 33, 41, 56, 10] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[23, 58, 33, 41, 56, 10]",
+      "[10, 23, 33, 41, 56, 58]",
+      "[23, 10, 58, 33, 41, 56]",
+      "[10, 56, 41, 33, 58, 23]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [10, 56, 41, 33, 58, 23]."
+    },
+    {
+     "q": "Die Zahlen [20, 24, 38, 40, 17, 59] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[20, 24, 38, 40, 17, 59]",
+      "[17, 20, 24, 38, 40, 59]",
+      "[20, 17, 24, 38, 40, 59]",
+      "[17, 59, 40, 38, 24, 20]"
+     ],
+     "a": 2,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [20, 17, 24, 38, 40, 59]."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Bäume?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Ein Baum hat genau eine Wurzel."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Blatt hat zwei Kinder“ ist falsch. Ein Blatt hat keine Kinder."
+    },
+    {
+     "q": "Was stimmt über Suchbäume?",
+     "c": [
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Ein Blatt hat zwei Kinder."
+     ],
+     "a": 1,
+     "e": "Ein Baum hat genau eine Wurzel."
+    },
+    {
+     "q": "Was stimmt nicht über Suchbäume?",
+     "c": [
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Ein Baum hat genau eine Wurzel."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Im Suchbaum stehen rechts die kleineren Werte“ ist falsch. Rechts stehen die größeren."
+    },
+    {
+     "q": "Welche Aussage über Suchbäume ist falsch?",
+     "c": [
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Im Suchbaum stehen rechts die kleineren Werte“ ist falsch. Rechts stehen die größeren."
+    },
+    {
+     "q": "Was stimmt nicht über Bäume?",
+     "c": [
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Preorder gibt die Wurzel zuletzt aus."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Preorder gibt die Wurzel zuletzt aus“ ist falsch. Preorder gibt sie zuerst aus."
+    },
+    {
+     "q": "Was stimmt über Suchbäume?",
+     "c": [
+      "Preorder gibt die Wurzel zuletzt aus.",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Postorder gibt die Wurzel zuletzt aus."
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist richtig?",
+     "c": [
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Blatt hat zwei Kinder."
+     ],
+     "a": 1,
+     "e": "Suchen in einem ausgeglichenen Suchbaum dauert O(log n)."
+    },
+    {
+     "q": "Was stimmt über Suchbäume?",
+     "c": [
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Preorder gibt die Wurzel zuletzt aus.",
+      "Im Suchbaum stehen rechts die kleineren Werte."
+     ],
+     "a": 1,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert."
+    },
+    {
+     "q": "Welche Aussage über Suchbäume ist falsch?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Ein Baum hat genau eine Wurzel."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Blatt hat zwei Kinder“ ist falsch. Ein Blatt hat keine Kinder."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist falsch?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Blatt hat zwei Kinder“ ist falsch. Ein Blatt hat keine Kinder."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist richtig?",
+     "c": [
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Blatt hat zwei Kinder.",
+      "Ein Baum hat genau eine Wurzel."
+     ],
+     "a": 3,
+     "e": "Ein Baum hat genau eine Wurzel."
+    },
+    {
+     "q": "Was stimmt über Bäume?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Im Suchbaum stehen rechts die kleineren Werte."
+     ],
+     "a": 1,
+     "e": "Ein Baum hat genau eine Wurzel."
+    },
+    {
+     "q": "Was stimmt über Bäume?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert."
+     ],
+     "a": 3,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert."
+    },
+    {
+     "q": "Welche Aussage über Suchbäume ist richtig?",
+     "c": [
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Preorder gibt die Wurzel zuletzt aus."
+     ],
+     "a": 2,
+     "e": "Suchen in einem ausgeglichenen Suchbaum dauert O(log n)."
+    },
+    {
+     "q": "Was stimmt nicht über Suchbäume?",
+     "c": [
+      "Preorder gibt die Wurzel zuletzt aus.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Postorder gibt die Wurzel zuletzt aus."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Preorder gibt die Wurzel zuletzt aus“ ist falsch. Preorder gibt sie zuerst aus."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist falsch?",
+     "c": [
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Im Suchbaum stehen rechts die kleineren Werte.",
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n)."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Im Suchbaum stehen rechts die kleineren Werte“ ist falsch. Rechts stehen die größeren."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist falsch?",
+     "c": [
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n)."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Binärbaum hat Knoten mit drei Kindern“ ist falsch. Höchstens zwei Kinder."
+    },
+    {
+     "q": "Welche Aussage über Suchbäume ist richtig?",
+     "c": [
+      "Ein Blatt hat zwei Kinder.",
+      "Ein Binärbaum hat Knoten mit drei Kindern.",
+      "Postorder gibt die Wurzel zuletzt aus.",
+      "Im Suchbaum stehen rechts die kleineren Werte."
+     ],
+     "a": 2,
+     "e": "Postorder gibt die Wurzel zuletzt aus."
+    },
+    {
+     "q": "Welche Aussage über Suchbäume ist falsch?",
+     "c": [
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Ein Baum hat genau eine Wurzel.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Preorder gibt die Wurzel zuletzt aus."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Preorder gibt die Wurzel zuletzt aus“ ist falsch. Preorder gibt sie zuerst aus."
+    },
+    {
+     "q": "Welche Aussage über Bäume ist falsch?",
+     "c": [
+      "Inorder liefert bei einem Suchbaum die Werte sortiert.",
+      "Suchen in einem ausgeglichenen Suchbaum dauert O(log n).",
+      "Preorder gibt die Wurzel zuletzt aus.",
+      "Ein Baum hat genau eine Wurzel."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Preorder gibt die Wurzel zuletzt aus“ ist falsch. Preorder gibt sie zuerst aus."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Wofür steht Inorder?",
+     "c": [
+      "alle Blätter liegen auf fast gleicher Tiefe",
+      "Knoten mit mindestens einem Nachfolger",
+      "linker Teilbaum, rechter Teilbaum, Wurzel",
+      "linker Teilbaum, Wurzel, rechter Teilbaum"
+     ],
+     "a": 3,
+     "e": "Inorder: linker Teilbaum, Wurzel, rechter Teilbaum."
+    },
+    {
+     "q": "Wofür steht Binärbaum?",
+     "c": [
+      "alle Blätter liegen auf fast gleicher Tiefe",
+      "jeder Knoten hat höchstens zwei Kinder",
+      "der oberste Knoten eines Baums",
+      "Knoten ohne Nachfolger"
+     ],
+     "a": 1,
+     "e": "Binärbaum: jeder Knoten hat höchstens zwei Kinder."
+    },
+    {
+     "q": "Die Zahlen [22, 9, 49, 18, 50, 42, 34] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[22, 9, 18, 49, 42, 34, 50]",
+      "[9, 18, 22, 34, 42, 49, 50]",
+      "[22, 49, 50, 42, 34, 9, 18]",
+      "[18, 9, 34, 42, 50, 49, 22]"
+     ],
+     "a": 3,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [18, 9, 34, 42, 50, 49, 22]."
+    },
+    {
+     "q": "Wofür steht innerer Knoten?",
+     "c": [
+      "der oberste Knoten eines Baums",
+      "Knoten mit mindestens einem Nachfolger",
+      "links stehen kleinere, rechts größere Werte",
+      "jeder Knoten hat höchstens zwei Kinder"
+     ],
+     "a": 1,
+     "e": "Innerer Knoten: Knoten mit mindestens einem Nachfolger."
+    },
+    {
+     "q": "Die Zahlen [31, 41, 22, 32, 57, 11] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 3 Knoten."
+    },
+    {
+     "q": "Die Zahlen [32, 23, 15, 59, 40, 2, 17] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[2, 15, 17, 23, 32, 40, 59]",
+      "[59, 40, 32, 23, 17, 15, 2]",
+      "[32, 23, 15, 2, 17, 59, 40]",
+      "[2, 17, 15, 23, 40, 59, 32]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [2, 15, 17, 23, 32, 40, 59]."
+    },
+    {
+     "q": "Die Zahlen [31, 5, 52, 55, 30, 29, 46] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Postorder-Ausgabe (links, rechts, Wurzel)?",
+     "c": [
+      "[31, 5, 30, 29, 52, 46, 55]",
+      "[31, 52, 55, 46, 5, 30, 29]",
+      "[29, 30, 5, 46, 55, 52, 31]",
+      "[5, 29, 30, 31, 46, 52, 55]"
+     ],
+     "a": 2,
+     "e": "Postorder gibt die Wurzel zuletzt aus: [29, 30, 5, 46, 55, 52, 31]."
+    },
+    {
+     "q": "Die Zahlen [2, 30, 54, 12, 8, 5, 49] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie lautet die Preorder-Ausgabe (Wurzel, links, rechts)?",
+     "c": [
+      "[5, 8, 12, 49, 54, 30, 2]",
+      "[2, 5, 8, 12, 30, 49, 54]",
+      "[2, 30, 54, 12, 8, 5, 49]",
+      "[2, 30, 12, 8, 5, 54, 49]"
+     ],
+     "a": 3,
+     "e": "Preorder besucht zuerst die Wurzel, dann den linken, dann den rechten Teilbaum: [2, 30, 12, 8, 5, 54, 49]."
+    },
+    {
+     "q": "Die Zahlen [16, 46, 55, 19, 1, 10, 14] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "7",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "innerer Knoten – Knoten mit mindestens einem Nachfolger",
+      "Wurzel – der oberste Knoten eines Baums",
+      "Blatt – alle Blätter liegen auf fast gleicher Tiefe",
+      "binärer Suchbaum – links stehen kleinere, rechts größere Werte"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Blatt – Knoten ohne Nachfolger."
+    },
+    {
+     "q": "Die Zahlen [31, 8, 54, 33, 1, 50] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Wie viele Ebenen hat der Baum (die Wurzel ist Ebene 1)?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Der längste Weg von der Wurzel zu einem Blatt enthält 4 Knoten."
+    },
+    {
+     "q": "Wofür steht Preorder?",
+     "c": [
+      "jeder Knoten hat höchstens zwei Kinder",
+      "Anzahl der Ebenen des längsten Pfads",
+      "Wurzel, linker Teilbaum, rechter Teilbaum",
+      "alle Blätter liegen auf fast gleicher Tiefe"
+     ],
+     "a": 2,
+     "e": "Preorder: Wurzel, linker Teilbaum, rechter Teilbaum."
+    },
+    {
+     "q": "Wofür steht Höhe eines Baums?",
+     "c": [
+      "Knoten ohne Nachfolger",
+      "jeder Knoten hat höchstens zwei Kinder",
+      "Anzahl der Ebenen des längsten Pfads",
+      "alle Blätter liegen auf fast gleicher Tiefe"
+     ],
+     "a": 2,
+     "e": "Höhe eines Baums: Anzahl der Ebenen des längsten Pfads."
+    },
+    {
+     "q": "Die Zahlen [53, 26, 31, 16, 21, 33] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[53, 26, 16, 21, 31, 33]",
+      "[53, 33, 31, 26, 21, 16]",
+      "[21, 16, 33, 31, 26, 53]",
+      "[16, 21, 26, 31, 33, 53]"
+     ],
+     "a": 3,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [16, 21, 26, 31, 33, 53]."
+    },
+    {
+     "q": "Wofür steht binärer Suchbaum?",
+     "c": [
+      "links stehen kleinere, rechts größere Werte",
+      "jeder Knoten hat höchstens zwei Kinder",
+      "der oberste Knoten eines Baums",
+      "alle Blätter liegen auf fast gleicher Tiefe"
+     ],
+     "a": 0,
+     "e": "Binärer Suchbaum: links stehen kleinere, rechts größere Werte."
+    },
+    {
+     "q": "Wofür steht Blatt?",
+     "c": [
+      "Knoten mit mindestens einem Nachfolger",
+      "der oberste Knoten eines Baums",
+      "Knoten ohne Nachfolger",
+      "alle Blätter liegen auf fast gleicher Tiefe"
+     ],
+     "a": 2,
+     "e": "Blatt: Knoten ohne Nachfolger."
+    },
+    {
+     "q": "Die Zahlen [24, 1, 28, 12, 45, 57, 27] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[57, 45, 28, 27, 24, 12, 1]",
+      "[24, 1, 12, 28, 27, 45, 57]",
+      "[12, 1, 27, 57, 45, 28, 24]",
+      "[1, 12, 24, 27, 28, 45, 57]"
+     ],
+     "a": 3,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [1, 12, 24, 27, 28, 45, 57]."
+    },
+    {
+     "q": "Die Zahlen [30, 50, 13, 10, 29, 33, 47] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[10, 13, 29, 30, 33, 47, 50]",
+      "[10, 29, 13, 47, 33, 50, 30]",
+      "[30, 13, 10, 29, 50, 33, 47]",
+      "[50, 47, 33, 30, 29, 13, 10]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [10, 13, 29, 30, 33, 47, 50]."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "ausgeglichener Baum – alle Blätter liegen auf fast gleicher Tiefe",
+      "binärer Suchbaum – Wurzel, linker Teilbaum, rechter Teilbaum",
+      "Inorder – linker Teilbaum, Wurzel, rechter Teilbaum",
+      "Blatt – Knoten ohne Nachfolger"
+     ],
+     "a": 1,
+     "e": "Richtig ist: binärer Suchbaum – links stehen kleinere, rechts größere Werte."
+    },
+    {
+     "q": "Die Zahlen [47, 43, 15, 25, 9, 14] werden der Reihe nach in einen leeren <b>binären Suchbaum</b> eingefügt. Welche Ausgabe liefert die Inorder-Traversierung (links, Wurzel, rechts)?",
+     "c": [
+      "[9, 14, 15, 25, 43, 47]",
+      "[47, 43, 15, 9, 14, 25]",
+      "[47, 43, 25, 15, 14, 9]",
+      "[14, 9, 25, 15, 43, 47]"
+     ],
+     "a": 0,
+     "e": "Inorder liefert bei einem Suchbaum die Werte sortiert: [9, 14, 15, 25, 43, 47]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}

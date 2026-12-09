@@ -19,7 +19,7 @@ from de_sci import K, esc
 UPDATED = "2026-12-07"
 STD_URL = "https://informatikstandards.de/"
 DOM = {"I": "Information und Daten", "A": "Algorithmen", "S": "Sprachen und Automaten", "IS": "Informatiksysteme", "G": "Informatik, Mensch und Gesellschaft"}
-MODULE = {"klasse-5": "de_i5", "klasse-6": "de_i5", "klasse-7": "de_i7", "klasse-8": "de_i7", "klasse-9": "de_i9", "klasse-10": "de_i9"}
+MODULE = {"klasse-5": "de_i5", "klasse-6": "de_i5", "klasse-7": "de_i7", "klasse-8": "de_i7", "klasse-9": "de_i9", "klasse-10": "de_i9", "klasse-11": "de_io", "klasse-12": "de_io", "klasse-13": "de_io"}
 BAD = re.compile(r"[぀-ヿ㐀-鿿豈-﫿가-힯]|\b(the|and|is|of|which|what)\b")
 
 
@@ -60,11 +60,19 @@ def build(grade, u, sort):
         assert "<" not in s, s
     assert len(u["title"]) <= 60 and len(u["kb"]) <= 60 and len(u["ks"]) <= 150, (u["slug"], len(u["title"]), len(u["kb"]), len(u["ks"]))
     dom = DOM[u["dom"]]
+    if n >= 11:
+        stext = u["std"] + " (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)"
+        scode = "Bildungsstandards Informatik Sek II (GI) · " + dom
+        seo = "%s – Informatik Klasse %d (Oberstufe): Arbeitsblätter mit Lösungen" % (u["short"], n)
+    else:
+        stext = u["std"] + " (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)"
+        scode = "Bildungsstandards Informatik (GI) · " + dom
+        seo = "%s – Informatik Klasse %d: Arbeitsblätter mit Lösungen" % (u["short"], n)
     write_unit("de", "informatik", grade, {
-        "slug": u["slug"], "title": u["title"], "seo_title": "%s – Informatik Klasse %d: Arbeitsblätter mit Lösungen" % (u["short"], n),
-        "short_title": u["short"], "domain": dom, "standard_code": "Bildungsstandards Informatik (GI) · " + dom,
+        "slug": u["slug"], "title": u["title"], "seo_title": seo,
+        "short_title": u["short"], "domain": dom, "standard_code": scode,
         "standard_url": STD_URL,
-        "standard_text": u["std"] + " (Zusammenfassung nach den Grundsätzen und Standards für die Informatik in der Schule der Gesellschaft für Informatik, Sekundarstufe I, 2008; die Lehrpläne der Länder setzen ähnliche Schwerpunkte)",
+        "standard_text": stext,
         "meta_desc": "Übungen zum Thema %s für Informatik in Klasse %d: %s. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen." % (u["short"], n, u["what"]),
         "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
         "faq": [{"q": quotes(q), "a": quotes(a)} for q, a in u["faq"]], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED,

@@ -1,0 +1,1157 @@
+{
+ "slug": "abstrakte-datentypen",
+ "title": "Abstrakte Datentypen: Stapel, Schlange und Liste",
+ "seo_title": "Abstrakte Datentypen – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Abstrakte Datentypen",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler beschreiben Stapel, Schlange und verkettete Liste als abstrakte Datentypen, verfolgen ihre Operationen und wählen passende Strukturen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Abstrakte Datentypen für Informatik in Klasse 12: abstrakte Datentypen, Stapel und Schlange, push, pop, enqueue, dequeue, verkettete Listen, Arrays und Dictionaries. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Stapel: LIFO, Schlange: FIFO",
+ "key_sub": "Ein abstrakter Datentyp legt Operationen fest; wie sie umgesetzt werden, bleibt verborgen.",
+ "body_html": "<h2>So geht's</h2><p>Ein <b>abstrakter Datentyp</b> beschreibt Daten und Operationen, nicht die Umsetzung.</p><p><b>Stapel</b>: push und pop arbeiten oben (LIFO). <b>Schlange</b>: hinten einfügen, vorne entnehmen (FIFO).</p><p>In einer <b>verketteten Liste</b> zeigt jedes Element auf seinen Nachfolger.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Leerer Stapel: push(3), push(5), pop(), push(8). Was liegt oben?</p><p class='sn-ex-s'>Nach pop liegt 3 oben.</p><p class='sn-ex-s'>Dann kommt 8 darauf.</p><p class='sn-ex-a'>Lösung: 8</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Stapel und Schlange verwechseln.</td><td>Stapel LIFO, Schlange FIFO.</td></tr><tr><td>Direkten Zugriff in einer verketteten Liste erwarten.</td><td>Man muss sie vom Anfang an durchlaufen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wo nutzt der Computer Stapel?",
+   "a": "Beim Aufrufstapel von Funktionen, beim Rückgängig-Machen und beim Prüfen von Klammern."
+  },
+  {
+   "q": "Wann ist eine verkettete Liste besser als ein Array?",
+   "a": "Wenn man oft in der Mitte einfügt oder löscht."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Stapel und Schlange",
+   "items": [
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(5), push(1), pop(), push(9), pop(), push(8). Welches Element liegt jetzt oben?",
+     "c": [
+      "9",
+      "2",
+      "5",
+      "8"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [5, 8], oben liegt 8."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(12), push(17), push(12), push(5), push(4), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "12",
+      "5",
+      "17",
+      "4"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [12, 17, 12, 5], oben liegt 5."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(14), push(14), push(20), pop(), push(16), pop(), push(11). Welches Element liegt jetzt oben?",
+     "c": [
+      "11",
+      "14",
+      "3",
+      "20"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [14, 14, 11], oben liegt 11."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(13), pop(), push(18), push(10), push(3), pop(), push(1). Welches Element liegt jetzt oben?",
+     "c": [
+      "18",
+      "1",
+      "10",
+      "3"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [18, 10, 1], oben liegt 1."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(12), dequeue(), enqueue(16), enqueue(4), enqueue(10), enqueue(14), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "3",
+      "14",
+      "10",
+      "4"
+     ],
+     "a": 3,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [4, 10, 14], vorne steht 4."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(19), push(17), push(15), pop(), push(15). Welches Element liegt jetzt oben?",
+     "c": [
+      "19",
+      "17",
+      "15",
+      "3"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [19, 17, 15], oben liegt 15."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(12), push(14), push(18), push(20), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "18",
+      "3",
+      "14",
+      "12"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [12, 14, 18], oben liegt 18."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(3), push(7), push(9), push(6), push(14), push(9), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "7",
+      "3",
+      "14",
+      "5"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [3, 7, 9, 6, 14], oben liegt 14."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(2), pop(), push(12), push(13), push(14), push(16), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "13",
+      "12",
+      "14"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [12, 13, 14], oben liegt 14."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(2), enqueue(2), enqueue(4), enqueue(18), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "18"
+     ],
+     "a": 2,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [2, 4, 18], vorne steht 2."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(8), push(12), pop(), push(5), push(19). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "19",
+      "12",
+      "8"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [8, 5, 19], oben liegt 19."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(4), push(19), pop(), push(16), push(2). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "2",
+      "19",
+      "4"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [4, 16, 2], oben liegt 2."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(9), push(11), push(8), pop(), push(20). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "9",
+      "11",
+      "20"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [9, 11, 20], oben liegt 20."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(17), push(3), push(13), pop(), pop(), push(5). Welches Element liegt jetzt oben?",
+     "c": [
+      "2",
+      "17",
+      "5",
+      "13"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [17, 5], oben liegt 5."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(8), push(20), pop(), push(7), push(16). Welches Element liegt jetzt oben?",
+     "c": [
+      "16",
+      "8",
+      "20",
+      "3"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [8, 7, 16], oben liegt 16."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(11), push(16), push(15), push(12), push(10), pop(), push(7). Welches Element liegt jetzt oben?",
+     "c": [
+      "5",
+      "7",
+      "11",
+      "16"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [11, 16, 15, 12, 7], oben liegt 7."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(15), push(3), push(1), pop(), pop(), push(14), push(9). Welches Element liegt jetzt oben?",
+     "c": [
+      "9",
+      "1",
+      "3",
+      "15"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [15, 14, 9], oben liegt 9."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(16), pop(), push(17), push(14), pop(), push(3). Welches Element liegt jetzt oben?",
+     "c": [
+      "17",
+      "14",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [17, 3], oben liegt 3."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(17), push(14), push(6), push(19), push(18), push(20), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "18",
+      "5",
+      "14",
+      "17"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [17, 14, 6, 19, 18], oben liegt 18."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(1), dequeue(), enqueue(9), enqueue(18), enqueue(12), enqueue(19), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "19",
+      "3",
+      "12",
+      "18"
+     ],
+     "a": 3,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [18, 12, 19], vorne steht 18."
+    }
+   ]
+  },
+  {
+   "title": "Anwendungen",
+   "items": [
+    {
+     "q": "Was gehört zu den Anwendungen einer Schlange?",
+     "c": [
+      "Aufgabenverwaltung im Betriebssystem",
+      "Aufrufstapel von Funktionen",
+      "Zurück-Knopf im Browser",
+      "Rückgängig-Funktion"
+     ],
+     "a": 0,
+     "e": "Aufgabenverwaltung im Betriebssystem gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen eines Stapels?",
+     "c": [
+      "Breitensuche",
+      "Druckerwarteschlange",
+      "Warteschlange an einer Hotline",
+      "Auswerten von Ausdrücken in Postfix"
+     ],
+     "a": 3,
+     "e": "Auswerten von Ausdrücken in Postfix gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen eines Stapels?",
+     "c": [
+      "Auswerten von Ausdrücken in Postfix",
+      "Warteschlange an einer Hotline",
+      "Aufrufstapel von Funktionen",
+      "Klammerprüfung"
+     ],
+     "a": 1,
+     "e": "Warteschlange an einer Hotline gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen eines Stapels?",
+     "c": [
+      "Aufrufstapel von Funktionen",
+      "Aufgabenverwaltung im Betriebssystem",
+      "Auswerten von Ausdrücken in Postfix",
+      "Rückgängig-Funktion"
+     ],
+     "a": 1,
+     "e": "Aufgabenverwaltung im Betriebssystem gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen einer Schlange?",
+     "c": [
+      "Druckerwarteschlange",
+      "Breitensuche",
+      "Warteschlange an einer Hotline",
+      "Klammerprüfung"
+     ],
+     "a": 3,
+     "e": "Klammerprüfung gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen eines Stapels?",
+     "c": [
+      "Warteschlange an einer Hotline",
+      "Druckerwarteschlange",
+      "Tastaturpuffer",
+      "Klammerprüfung"
+     ],
+     "a": 3,
+     "e": "Klammerprüfung gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen einer Schlange?",
+     "c": [
+      "Aufrufstapel von Funktionen",
+      "Auswerten von Ausdrücken in Postfix",
+      "Druckerwarteschlange",
+      "Klammerprüfung"
+     ],
+     "a": 2,
+     "e": "Druckerwarteschlange gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen eines Stapels?",
+     "c": [
+      "Rückgängig-Funktion",
+      "Warteschlange an einer Hotline",
+      "Aufgabenverwaltung im Betriebssystem",
+      "Tastaturpuffer"
+     ],
+     "a": 0,
+     "e": "Rückgängig-Funktion gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen einer Schlange?",
+     "c": [
+      "Tastaturpuffer",
+      "Warteschlange an einer Hotline",
+      "Zurück-Knopf im Browser",
+      "Druckerwarteschlange"
+     ],
+     "a": 2,
+     "e": "Zurück-Knopf im Browser gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen eines Stapels?",
+     "c": [
+      "Klammerprüfung",
+      "Tastaturpuffer",
+      "Zurück-Knopf im Browser",
+      "Auswerten von Ausdrücken in Postfix"
+     ],
+     "a": 1,
+     "e": "Tastaturpuffer gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen einer Schlange?",
+     "c": [
+      "Breitensuche",
+      "Klammerprüfung",
+      "Auswerten von Ausdrücken in Postfix",
+      "Zurück-Knopf im Browser"
+     ],
+     "a": 0,
+     "e": "Breitensuche gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen einer Schlange?",
+     "c": [
+      "Druckerwarteschlange",
+      "Breitensuche",
+      "Tastaturpuffer",
+      "Rückgängig-Funktion"
+     ],
+     "a": 3,
+     "e": "Rückgängig-Funktion gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen einer Schlange?",
+     "c": [
+      "Breitensuche",
+      "Warteschlange an einer Hotline",
+      "Auswerten von Ausdrücken in Postfix",
+      "Druckerwarteschlange"
+     ],
+     "a": 2,
+     "e": "Auswerten von Ausdrücken in Postfix gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen eines Stapels?",
+     "c": [
+      "Warteschlange an einer Hotline",
+      "Tastaturpuffer",
+      "Aufrufstapel von Funktionen",
+      "Druckerwarteschlange"
+     ],
+     "a": 2,
+     "e": "Aufrufstapel von Funktionen gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen einer Schlange?",
+     "c": [
+      "Aufrufstapel von Funktionen",
+      "Tastaturpuffer",
+      "Zurück-Knopf im Browser",
+      "Auswerten von Ausdrücken in Postfix"
+     ],
+     "a": 1,
+     "e": "Tastaturpuffer gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen eines Stapels?",
+     "c": [
+      "Zurück-Knopf im Browser",
+      "Tastaturpuffer",
+      "Aufgabenverwaltung im Betriebssystem",
+      "Druckerwarteschlange"
+     ],
+     "a": 0,
+     "e": "Zurück-Knopf im Browser gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen eines Stapels?",
+     "c": [
+      "Breitensuche",
+      "Zurück-Knopf im Browser",
+      "Auswerten von Ausdrücken in Postfix",
+      "Rückgängig-Funktion"
+     ],
+     "a": 0,
+     "e": "Breitensuche gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen einer Schlange?",
+     "c": [
+      "Warteschlange an einer Hotline",
+      "Aufrufstapel von Funktionen",
+      "Breitensuche",
+      "Aufgabenverwaltung im Betriebssystem"
+     ],
+     "a": 1,
+     "e": "Aufrufstapel von Funktionen gehört zu den Anwendungen eines Stapels."
+    },
+    {
+     "q": "Was gehört nicht zu den Anwendungen eines Stapels?",
+     "c": [
+      "Rückgängig-Funktion",
+      "Klammerprüfung",
+      "Druckerwarteschlange",
+      "Auswerten von Ausdrücken in Postfix"
+     ],
+     "a": 2,
+     "e": "Druckerwarteschlange gehört zu den Anwendungen einer Schlange."
+    },
+    {
+     "q": "Was gehört zu den Anwendungen einer Schlange?",
+     "c": [
+      "Aufrufstapel von Funktionen",
+      "Klammerprüfung",
+      "Zurück-Knopf im Browser",
+      "Warteschlange an einer Hotline"
+     ],
+     "a": 3,
+     "e": "Warteschlange an einer Hotline gehört zu den Anwendungen einer Schlange."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "isEmpty – FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "verkettete Liste – Elemente zeigen jeweils auf ihren Nachfolger",
+      "Array – Speicherplätze mit festem Index und direktem Zugriff",
+      "Zeiger (Referenz) – verweist auf ein anderes Element im Speicher"
+     ],
+     "a": 0,
+     "e": "Richtig ist: isEmpty – prüft, ob die Datenstruktur leer ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff verkettete Liste?",
+     "c": [
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "Elemente zeigen jeweils auf ihren Nachfolger",
+      "beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "liefert das oberste Element des Stapels, ohne es zu entfernen"
+     ],
+     "a": 1,
+     "e": "Verkettete Liste: Elemente zeigen jeweils auf ihren Nachfolger."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: beschreibt Daten und Operationen, ohne die Umsetzung festzulegen?",
+     "c": [
+      "Schlange (Queue)",
+      "abstrakter Datentyp",
+      "Zeiger (Referenz)",
+      "Dictionary"
+     ],
+     "a": 1,
+     "e": "Abstrakter Datentyp: beschreibt Daten und Operationen, ohne die Umsetzung festzulegen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Zeiger (Referenz)?",
+     "c": [
+      "verweist auf ein anderes Element im Speicher",
+      "Speicherplätze mit festem Index und direktem Zugriff",
+      "Elemente zeigen jeweils auf ihren Nachfolger",
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus"
+     ],
+     "a": 0,
+     "e": "Zeiger (Referenz): verweist auf ein anderes Element im Speicher."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Stapel (Stack) – beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "isEmpty – prüft, ob die Datenstruktur leer ist",
+      "Zeiger (Referenz) – Speicherplätze mit festem Index und direktem Zugriff",
+      "top – Elemente zeigen jeweils auf ihren Nachfolger"
+     ],
+     "a": 1,
+     "e": "IsEmpty: prüft, ob die Datenstruktur leer ist."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "isEmpty – LIFO: das zuletzt eingefügte Element kommt zuerst heraus",
+      "Zeiger (Referenz) – LIFO: das zuletzt eingefügte Element kommt zuerst heraus",
+      "Array – beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "verkettete Liste – Elemente zeigen jeweils auf ihren Nachfolger"
+     ],
+     "a": 3,
+     "e": "Verkettete Liste: Elemente zeigen jeweils auf ihren Nachfolger."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: prüft, ob die Datenstruktur leer ist?",
+     "c": [
+      "Stapel (Stack)",
+      "Array",
+      "isEmpty",
+      "verkettete Liste"
+     ],
+     "a": 2,
+     "e": "IsEmpty: prüft, ob die Datenstruktur leer ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: liefert das oberste Element des Stapels, ohne es zu entfernen?",
+     "c": [
+      "Zeiger (Referenz)",
+      "Dictionary",
+      "isEmpty",
+      "top"
+     ],
+     "a": 3,
+     "e": "Top: liefert das oberste Element des Stapels, ohne es zu entfernen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Stapel (Stack)?",
+     "c": [
+      "Elemente zeigen jeweils auf ihren Nachfolger",
+      "LIFO: das zuletzt eingefügte Element kommt zuerst heraus",
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "Speicherplätze mit festem Index und direktem Zugriff"
+     ],
+     "a": 1,
+     "e": "Stapel (Stack): LIFO: das zuletzt eingefügte Element kommt zuerst heraus."
+    },
+    {
+     "q": "Was bedeutet der Begriff Dictionary?",
+     "c": [
+      "prüft, ob die Datenstruktur leer ist",
+      "liefert das oberste Element des Stapels, ohne es zu entfernen",
+      "speichert Paare aus Schlüssel und Wert",
+      "verweist auf ein anderes Element im Speicher"
+     ],
+     "a": 2,
+     "e": "Dictionary: speichert Paare aus Schlüssel und Wert."
+    },
+    {
+     "q": "Was bedeutet der Begriff abstrakter Datentyp?",
+     "c": [
+      "beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "Speicherplätze mit festem Index und direktem Zugriff",
+      "LIFO: das zuletzt eingefügte Element kommt zuerst heraus",
+      "prüft, ob die Datenstruktur leer ist"
+     ],
+     "a": 0,
+     "e": "Abstrakter Datentyp: beschreibt Daten und Operationen, ohne die Umsetzung festzulegen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Schlange (Queue)?",
+     "c": [
+      "Elemente zeigen jeweils auf ihren Nachfolger",
+      "Speicherplätze mit festem Index und direktem Zugriff",
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "LIFO: das zuletzt eingefügte Element kommt zuerst heraus"
+     ],
+     "a": 2,
+     "e": "Schlange (Queue): FIFO: das zuerst eingefügte Element kommt zuerst heraus."
+    },
+    {
+     "q": "Was bedeutet der Begriff isEmpty?",
+     "c": [
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "speichert Paare aus Schlüssel und Wert",
+      "liefert das oberste Element des Stapels, ohne es zu entfernen",
+      "prüft, ob die Datenstruktur leer ist"
+     ],
+     "a": 3,
+     "e": "IsEmpty: prüft, ob die Datenstruktur leer ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "abstrakter Datentyp – beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "top – liefert das oberste Element des Stapels, ohne es zu entfernen",
+      "verkettete Liste – prüft, ob die Datenstruktur leer ist",
+      "Stapel (Stack) – LIFO: das zuletzt eingefügte Element kommt zuerst heraus"
+     ],
+     "a": 2,
+     "e": "Richtig ist: verkettete Liste – Elemente zeigen jeweils auf ihren Nachfolger."
+    },
+    {
+     "q": "Was bedeutet der Begriff Array?",
+     "c": [
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "Elemente zeigen jeweils auf ihren Nachfolger",
+      "Speicherplätze mit festem Index und direktem Zugriff"
+     ],
+     "a": 3,
+     "e": "Array: Speicherplätze mit festem Index und direktem Zugriff."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: speichert Paare aus Schlüssel und Wert?",
+     "c": [
+      "Dictionary",
+      "abstrakter Datentyp",
+      "Stapel (Stack)",
+      "verkettete Liste"
+     ],
+     "a": 0,
+     "e": "Dictionary: speichert Paare aus Schlüssel und Wert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: verweist auf ein anderes Element im Speicher?",
+     "c": [
+      "verkettete Liste",
+      "Zeiger (Referenz)",
+      "Schlange (Queue)",
+      "Array"
+     ],
+     "a": 1,
+     "e": "Zeiger (Referenz): verweist auf ein anderes Element im Speicher."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Array – Speicherplätze mit festem Index und direktem Zugriff",
+      "verkettete Liste – Elemente zeigen jeweils auf ihren Nachfolger",
+      "Zeiger (Referenz) – verweist auf ein anderes Element im Speicher",
+      "Schlange (Queue) – liefert das oberste Element des Stapels, ohne es zu entfernen"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Schlange (Queue) – FIFO: das zuerst eingefügte Element kommt zuerst heraus."
+    },
+    {
+     "q": "Was bedeutet der Begriff top?",
+     "c": [
+      "liefert das oberste Element des Stapels, ohne es zu entfernen",
+      "FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "Elemente zeigen jeweils auf ihren Nachfolger"
+     ],
+     "a": 0,
+     "e": "Top: liefert das oberste Element des Stapels, ohne es zu entfernen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "abstrakter Datentyp – beschreibt Daten und Operationen, ohne die Umsetzung festzulegen",
+      "Stapel (Stack) – LIFO: das zuletzt eingefügte Element kommt zuerst heraus",
+      "Dictionary – FIFO: das zuerst eingefügte Element kommt zuerst heraus",
+      "Zeiger (Referenz) – verweist auf ein anderes Element im Speicher"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Dictionary – speichert Paare aus Schlüssel und Wert."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Datenstrukturen ist richtig?",
+     "c": [
+      "Ein Stapel arbeitet nach FIFO.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen."
+     ],
+     "a": 3,
+     "e": "In einer verketteten Liste kann man leicht in der Mitte einfügen."
+    },
+    {
+     "q": "Was stimmt über Datenstrukturen?",
+     "c": [
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "pop fügt ein Element hinzu.",
+      "Die Breitensuche verwendet einen Stapel."
+     ],
+     "a": 1,
+     "e": "Eine Schlange arbeitet nach FIFO."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist falsch?",
+     "c": [
+      "Eine Schlange arbeitet nach FIFO.",
+      "Bei einem Array greift man direkt über den Index zu.",
+      "Ein Stapel arbeitet nach LIFO.",
+      "pop fügt ein Element hinzu."
+     ],
+     "a": 3,
+     "e": "Die Aussage „pop fügt ein Element hinzu“ ist falsch. pop entnimmt das oberste Element."
+    },
+    {
+     "q": "Welche Aussage über Datenstrukturen ist richtig?",
+     "c": [
+      "Die Breitensuche verwendet einen Stapel.",
+      "Ein Stapel arbeitet nach FIFO.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Eine Schlange arbeitet nach FIFO."
+     ],
+     "a": 3,
+     "e": "Eine Schlange arbeitet nach FIFO."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist richtig?",
+     "c": [
+      "Eine Schlange arbeitet nach FIFO.",
+      "Ein Stapel arbeitet nach FIFO.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "pop fügt ein Element hinzu."
+     ],
+     "a": 0,
+     "e": "Eine Schlange arbeitet nach FIFO."
+    },
+    {
+     "q": "Was stimmt nicht über Datenstrukturen?",
+     "c": [
+      "Ein Stapel arbeitet nach LIFO.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "pop fügt ein Element hinzu.",
+      "Eine Schlange arbeitet nach FIFO."
+     ],
+     "a": 2,
+     "e": "Die Aussage „pop fügt ein Element hinzu“ ist falsch. pop entnimmt das oberste Element."
+    },
+    {
+     "q": "Welche Aussage über Datenstrukturen ist falsch?",
+     "c": [
+      "Eine Schlange arbeitet nach FIFO.",
+      "Ein Stapel arbeitet nach FIFO.",
+      "Ein Stapel arbeitet nach LIFO.",
+      "Bei einem Array greift man direkt über den Index zu."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Stapel arbeitet nach FIFO“ ist falsch. Ein Stapel arbeitet nach LIFO."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist falsch?",
+     "c": [
+      "Bei einem Array greift man direkt über den Index zu.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "Ein Stapel arbeitet nach FIFO.",
+      "Eine Schlange arbeitet nach FIFO."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Stapel arbeitet nach FIFO“ ist falsch. Ein Stapel arbeitet nach LIFO."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist richtig?",
+     "c": [
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Ein Stapel arbeitet nach FIFO.",
+      "Ein Stapel arbeitet nach LIFO.",
+      "pop fügt ein Element hinzu."
+     ],
+     "a": 2,
+     "e": "Ein Stapel arbeitet nach LIFO."
+    },
+    {
+     "q": "Was stimmt nicht über Datenstrukturen?",
+     "c": [
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "Ein Stapel arbeitet nach LIFO.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bei einer verketteten Liste greift man direkt auf das 100. Element zu“ ist falsch. Man muss die Liste durchlaufen."
+    },
+    {
+     "q": "Welche Aussage über Datenstrukturen ist falsch?",
+     "c": [
+      "Eine Schlange arbeitet nach FIFO.",
+      "Ein Stapel arbeitet nach LIFO.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "Die Breitensuche verwendet einen Stapel."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Die Breitensuche verwendet einen Stapel“ ist falsch. Sie verwendet eine Schlange."
+    },
+    {
+     "q": "Was stimmt nicht über Stapel und Schlangen?",
+     "c": [
+      "Eine Schlange arbeitet nach FIFO.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "Ein Stapel arbeitet nach LIFO."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Die Breitensuche verwendet einen Stapel“ ist falsch. Sie verwendet eine Schlange."
+    },
+    {
+     "q": "Was stimmt über Stapel und Schlangen?",
+     "c": [
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "pop fügt ein Element hinzu.",
+      "Die Breitensuche verwendet einen Stapel."
+     ],
+     "a": 1,
+     "e": "Eine Schlange arbeitet nach FIFO."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist richtig?",
+     "c": [
+      "Ein Stapel arbeitet nach FIFO.",
+      "Bei einem Array greift man direkt über den Index zu.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu."
+     ],
+     "a": 1,
+     "e": "Bei einem Array greift man direkt über den Index zu."
+    },
+    {
+     "q": "Welche Aussage über Stapel und Schlangen ist falsch?",
+     "c": [
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "In einer verketteten Liste kann man leicht in der Mitte einfügen.",
+      "Bei einem Array greift man direkt über den Index zu."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Bei einer verketteten Liste greift man direkt auf das 100. Element zu“ ist falsch. Man muss die Liste durchlaufen."
+    },
+    {
+     "q": "Was stimmt über Datenstrukturen?",
+     "c": [
+      "Ein Stapel arbeitet nach LIFO.",
+      "pop fügt ein Element hinzu.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu."
+     ],
+     "a": 0,
+     "e": "Ein Stapel arbeitet nach LIFO."
+    },
+    {
+     "q": "Was stimmt über Stapel und Schlangen?",
+     "c": [
+      "Bei einem Array greift man direkt über den Index zu.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "pop fügt ein Element hinzu.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu."
+     ],
+     "a": 0,
+     "e": "Bei einem Array greift man direkt über den Index zu."
+    },
+    {
+     "q": "Was stimmt nicht über Stapel und Schlangen?",
+     "c": [
+      "Bei einem Array greift man direkt über den Index zu.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "Ein Stapel arbeitet nach LIFO."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Bei einer verketteten Liste greift man direkt auf das 100. Element zu“ ist falsch. Man muss die Liste durchlaufen."
+    },
+    {
+     "q": "Was stimmt nicht über Stapel und Schlangen?",
+     "c": [
+      "Bei einem Array greift man direkt über den Index zu.",
+      "Eine Schlange arbeitet nach FIFO.",
+      "pop fügt ein Element hinzu.",
+      "Ein Stapel arbeitet nach LIFO."
+     ],
+     "a": 2,
+     "e": "Die Aussage „pop fügt ein Element hinzu“ ist falsch. pop entnimmt das oberste Element."
+    },
+    {
+     "q": "Welche Aussage über Datenstrukturen ist richtig?",
+     "c": [
+      "Ein Stapel arbeitet nach LIFO.",
+      "Die Breitensuche verwendet einen Stapel.",
+      "Bei einer verketteten Liste greift man direkt auf das 100. Element zu.",
+      "pop fügt ein Element hinzu."
+     ],
+     "a": 0,
+     "e": "Ein Stapel arbeitet nach LIFO."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(7), push(14), push(15), pop(), push(11). Welches Element liegt jetzt oben?",
+     "c": [
+      "7",
+      "11",
+      "3",
+      "14"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [7, 14, 11], oben liegt 11."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(3), enqueue(8), enqueue(15), enqueue(5), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "3",
+      "15",
+      "8",
+      "5"
+     ],
+     "a": 2,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [8, 15, 5], vorne steht 8."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(18), enqueue(19), enqueue(7), enqueue(13), enqueue(9), enqueue(8), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "8",
+      "5",
+      "9",
+      "19"
+     ],
+     "a": 3,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [19, 7, 13, 9, 8], vorne steht 19."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(2), push(3), push(3), push(19), pop(), push(9). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "9"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [2, 3, 3, 9], oben liegt 9."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(16), push(14), pop(), push(1), push(20), push(1), push(3). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "5",
+      "14",
+      "16"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [16, 1, 20, 1, 3], oben liegt 3."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(20), push(7), pop(), push(2), push(9), push(19), push(17). Welches Element liegt jetzt oben?",
+     "c": [
+      "20",
+      "7",
+      "5",
+      "17"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [20, 2, 9, 19, 17], oben liegt 17."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(16), push(13), push(6), push(5), push(8), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "16",
+      "5",
+      "4",
+      "13"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [16, 13, 6, 5], oben liegt 5."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(10), push(14), pop(), push(6), push(20), push(8). Welches Element liegt jetzt oben?",
+     "c": [
+      "14",
+      "8",
+      "4",
+      "10"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [10, 6, 20, 8], oben liegt 8."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(18), push(7), push(10), push(2), pop(), push(6). Welches Element liegt jetzt oben?",
+     "c": [
+      "4",
+      "18",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [18, 7, 10, 6], oben liegt 6."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(10), push(17), push(6), pop(), push(15), push(14). Welches Element liegt jetzt oben?",
+     "c": [
+      "4",
+      "17",
+      "14",
+      "10"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [10, 17, 15, 14], oben liegt 14."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(13), push(14), push(16), push(11), push(5), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "13",
+      "11",
+      "14",
+      "4"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [13, 14, 16, 11], oben liegt 11."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(16), enqueue(18), enqueue(12), enqueue(16), enqueue(10), enqueue(20), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "10",
+      "5",
+      "20",
+      "18"
+     ],
+     "a": 3,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [18, 12, 16, 10, 20], vorne steht 18."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(1), push(5), pop(), push(15), push(20). Welches Element liegt jetzt oben?",
+     "c": [
+      "20",
+      "3",
+      "1",
+      "5"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [1, 15, 20], oben liegt 20."
+    },
+    {
+     "q": "Eine <b>Schlange</b> (Queue) ist leer. Dann: enqueue(5), enqueue(4), enqueue(18), dequeue(), enqueue(3), dequeue(). Welches Element steht jetzt vorne?",
+     "c": [
+      "4",
+      "3",
+      "18",
+      "2"
+     ],
+     "a": 2,
+     "e": "Bei der Schlange kommt zuerst heraus, was zuerst hineinkam (FIFO). Die Schlange ist jetzt [18, 3], vorne steht 18."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(20), push(11), pop(), push(16), push(19). Welches Element liegt jetzt oben?",
+     "c": [
+      "19",
+      "20",
+      "3",
+      "11"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [20, 16, 19], oben liegt 19."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(12), push(11), push(11), pop(), push(6), push(1). Welches Element liegt jetzt oben?",
+     "c": [
+      "1",
+      "12",
+      "4",
+      "11"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [12, 11, 6, 1], oben liegt 1."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(16), pop(), push(15), push(18), push(14), push(14), pop(). Welches Element liegt jetzt oben?",
+     "c": [
+      "14",
+      "3",
+      "18",
+      "15"
+     ],
+     "a": 0,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [15, 18, 14], oben liegt 14."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(6), push(4), pop(), push(13), pop(), push(17), push(7). Welches Element liegt jetzt oben?",
+     "c": [
+      "3",
+      "6",
+      "7",
+      "13"
+     ],
+     "a": 2,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [6, 17, 7], oben liegt 7."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(4), push(2), push(5), pop(), pop(), push(3). Welches Element liegt jetzt oben?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [4, 3], oben liegt 3."
+    },
+    {
+     "q": "Ein <b>Stapel</b> (Stack) ist leer. Dann: push(15), push(13), push(2), pop(), push(12), push(19), push(7). Welches Element liegt jetzt oben?",
+     "c": [
+      "5",
+      "13",
+      "15",
+      "7"
+     ],
+     "a": 3,
+     "e": "Beim Stapel kommt zuerst heraus, was zuletzt hineinkam (LIFO). Der Stapel ist jetzt [15, 13, 12, 19, 7], oben liegt 7."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}

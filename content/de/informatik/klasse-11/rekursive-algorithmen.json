@@ -1,0 +1,1157 @@
+{
+ "slug": "rekursive-algorithmen",
+ "title": "Rekursion und rekursive Algorithmen",
+ "seo_title": "Rekursion – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Rekursion",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler schreiben und verfolgen rekursive Funktionen, bestimmen Abbruchbedingungen und vergleichen Rekursion und Iteration. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Rekursion für Informatik in Klasse 11: Selbstaufruf, Abbruchbedingung, Aufrufstapel, Fakultät, Fibonacci, Potenz, Teile und herrsche und Iteration. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Jede Rekursion braucht eine Abbruchbedingung",
+ "key_sub": "Bei jedem Aufruf wird das Problem kleiner, bis der einfachste Fall direkt gelöst wird.",
+ "body_html": "<h2>So geht's</h2><p>Eine <b>rekursive</b> Funktion ruft sich selbst mit einem kleineren Problem auf.</p><p>Die <b>Abbruchbedingung</b> beendet die Rekursion; ohne sie läuft der Aufrufstapel über.</p><p>Jede Rekursion lässt sich auch mit einer Schleife schreiben (<b>Iteration</b>).</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Berechne fak(4) mit fak(n) = n · fak(n − 1) und fak(1) = 1.</p><p class='sn-ex-s'>fak(4) = 4 · fak(3).</p><p class='sn-ex-s'>= 4 · 3 · 2 · 1.</p><p class='sn-ex-a'>Lösung: 24</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Die Abbruchbedingung vergessen.</td><td>Dann ruft sich die Funktion endlos auf.</td></tr><tr><td>Das Problem nicht verkleinern.</td><td>Der Parameter muss sich dem Abbruchfall nähern.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Ist Rekursion langsamer?",
+   "a": "Oft etwas, weil jeder Aufruf Speicher auf dem Stapel braucht; manche Probleme sind rekursiv aber viel leichter zu lösen."
+  },
+  {
+   "q": "Was ist Backtracking?",
+   "a": "Eine Suche, die Teillösungen rekursiv ausprobiert und bei Sackgassen zurückgeht, etwa beim Lösen eines Sudokus."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Rekursive Programme",
+   "items": [
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(20, 46))</span>Was gibt das Programm aus?",
+     "c": [
+      "2",
+      "920",
+      "20",
+      "26"
+     ],
+     "a": 0,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        print(n)<br>        zeige(n - 1)<br>zeige(6)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "6 5 4 3 2 1",
+      "1 2 3 4 5 6",
+      "6 5 4 3 2 1 0",
+      "6 5 4 3 2"
+     ],
+     "a": 0,
+     "e": "Die Ausgabe steht vor dem rekursiven Aufruf, darum kommen die Zahlen von 6 abwärts."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(2593))</span>Was gibt das Programm aus?",
+     "c": [
+      "3",
+      "4",
+      "19",
+      "20"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 2593."
+    },
+    {
+     "q": "<span class='code'>def summe(n):<br>    if n == 0:<br>        return 0<br>    return n + summe(n - 1)<br>print(summe(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "10",
+      "25",
+      "15"
+     ],
+     "a": 3,
+     "e": "summe(5) = 5 + 4 + 3 + 2 + 1 = 15."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        print(n)<br>        zeige(n - 1)<br>zeige(4)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "1 2 3 4",
+      "4 3 2 1 0",
+      "4 3 2 1",
+      "4 3 2"
+     ],
+     "a": 2,
+     "e": "Die Ausgabe steht vor dem rekursiven Aufruf, darum kommen die Zahlen von 4 abwärts."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(19, 89))</span>Was gibt das Programm aus?",
+     "c": [
+      "70",
+      "1",
+      "1691",
+      "19"
+     ],
+     "a": 1,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        zeige(n - 1)<br>        print(n)<br>zeige(6)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "1 2 3 4 5 6",
+      "1 2 3 4 5 6 0",
+      "1 2 3 4 5",
+      "6 5 4 3 2 1"
+     ],
+     "a": 0,
+     "e": "Die Ausgabe steht nach dem rekursiven Aufruf, darum kommen die Zahlen beim Zurückkehren von 1 aufwärts."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(7708))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "23",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 7708."
+    },
+    {
+     "q": "<span class='code'>def summe(n):<br>    if n == 0:<br>        return 0<br>    return n + summe(n - 1)<br>print(summe(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "15",
+      "36",
+      "21"
+     ],
+     "a": 3,
+     "e": "summe(6) = 6 + 5 + 4 + 3 + 2 + 1 = 21."
+    },
+    {
+     "q": "<span class='code'>def summe(n):<br>    if n == 0:<br>        return 0<br>    return n + summe(n - 1)<br>print(summe(3))</span>Was gibt das Programm aus?",
+     "c": [
+      "3",
+      "6",
+      "9",
+      "7"
+     ],
+     "a": 1,
+     "e": "summe(3) = 3 + 2 + 1 = 6."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(8))</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "21",
+      "13",
+      "22"
+     ],
+     "a": 1,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(8) = 21."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(3923))</span>Was gibt das Programm aus?",
+     "c": [
+      "3",
+      "4",
+      "17",
+      "18"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 3923."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(6939))</span>Was gibt das Programm aus?",
+     "c": [
+      "27",
+      "28",
+      "4",
+      "9"
+     ],
+     "a": 0,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 6939."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        zeige(n - 1)<br>        print(n)<br>zeige(3)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "1 2 3 0",
+      "1 2 3",
+      "3 2 1",
+      "1 2"
+     ],
+     "a": 1,
+     "e": "Die Ausgabe steht nach dem rekursiven Aufruf, darum kommen die Zahlen beim Zurückkehren von 1 aufwärts."
+    },
+    {
+     "q": "<span class='code'>def fak(n):<br>    if n &lt;= 1:<br>        return 1<br>    return n * fak(n - 1)<br>print(fak(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "6",
+      "28",
+      "24"
+     ],
+     "a": 3,
+     "e": "fak(4) = 4 · 3 · 2 · 1 = 24."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(4676))</span>Was gibt das Programm aus?",
+     "c": [
+      "24",
+      "4",
+      "23",
+      "6"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 4676."
+    },
+    {
+     "q": "<span class='code'>def potenz(b, e):<br>    if e == 0:<br>        return 1<br>    return b * potenz(b, e - 1)</span>Wie oft wird potenz insgesamt aufgerufen, wenn man potenz(3, 2) berechnet (der erste Aufruf zählt mit)?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "9"
+     ],
+     "a": 2,
+     "e": "Aufrufe mit e = 2, 1, 0: das sind 3 Aufrufe."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        zeige(n - 1)<br>        print(n)<br>zeige(4)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "4 3 2 1",
+      "1 2 3 4",
+      "1 2 3 4 0",
+      "1 2 3"
+     ],
+     "a": 1,
+     "e": "Die Ausgabe steht nach dem rekursiven Aufruf, darum kommen die Zahlen beim Zurückkehren von 1 aufwärts."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(28, 64))</span>Was gibt das Programm aus?",
+     "c": [
+      "36",
+      "28",
+      "1792",
+      "4"
+     ],
+     "a": 3,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def potenz(b, e):<br>    if e == 0:<br>        return 1<br>    return b * potenz(b, e - 1)</span>Wie oft wird potenz insgesamt aufgerufen, wenn man potenz(3, 4) berechnet (der erste Aufruf zählt mit)?",
+     "c": [
+      "6",
+      "81",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Aufrufe mit e = 4, 3, 2, 1, 0: das sind 5 Aufrufe."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Fibonacci-Folge – jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "Aufrufstapel – speichert alle noch nicht beendeten Funktionsaufrufe",
+      "Iteration – Wiederholung mit einer Schleife statt Selbstaufruf",
+      "Backtracking – die Funktion ruft sich mit einem kleineren Problem auf"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Backtracking – Teillösungen ausprobieren und bei Sackgassen zurückgehen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Backtracking – jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "Rekursion – Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "Fakultät – Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "Aufrufstapel – speichert alle noch nicht beendeten Funktionsaufrufe"
+     ],
+     "a": 3,
+     "e": "Aufrufstapel: speichert alle noch nicht beendeten Funktionsaufrufe."
+    },
+    {
+     "q": "Was bedeutet der Begriff Abbruchbedingung?",
+     "c": [
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft",
+      "das Produkt 1 · 2 · … · n",
+      "jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "die Funktion ruft sich mit einem kleineren Problem auf"
+     ],
+     "a": 0,
+     "e": "Abbruchbedingung: der Fall, in dem sich die Funktion nicht mehr selbst aufruft."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Rekursion – speichert alle noch nicht beendeten Funktionsaufrufe",
+      "Abbruchbedingung – Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "Teile und herrsche – ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Fakultät – der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 2,
+     "e": "Teile und herrsche: ein Problem in kleinere gleichartige Teilprobleme zerlegen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8?",
+     "c": [
+      "Aufrufstapel",
+      "Rekursion",
+      "Fibonacci-Folge",
+      "Teile und herrsche"
+     ],
+     "a": 2,
+     "e": "Fibonacci-Folge: jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8."
+    },
+    {
+     "q": "Was bedeutet der Begriff Teile und herrsche?",
+     "c": [
+      "speichert alle noch nicht beendeten Funktionsaufrufe",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft",
+      "Teillösungen ausprobieren und bei Sackgassen zurückgehen"
+     ],
+     "a": 1,
+     "e": "Teile und herrsche: ein Problem in kleinere gleichartige Teilprobleme zerlegen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Iteration?",
+     "c": [
+      "Wiederholung mit einer Schleife statt Selbstaufruf",
+      "speichert alle noch nicht beendeten Funktionsaufrufe",
+      "das Produkt 1 · 2 · … · n",
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 0,
+     "e": "Iteration: Wiederholung mit einer Schleife statt Selbstaufruf."
+    },
+    {
+     "q": "Was bedeutet der Begriff Fibonacci-Folge?",
+     "c": [
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Wiederholung mit einer Schleife statt Selbstaufruf",
+      "jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 2,
+     "e": "Fibonacci-Folge: jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Iteration – die Funktion ruft sich mit einem kleineren Problem auf",
+      "rekursiver Aufruf – die Funktion ruft sich mit einem kleineren Problem auf",
+      "Backtracking – Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "Abbruchbedingung – der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Iteration – Wiederholung mit einer Schleife statt Selbstaufruf."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: speichert alle noch nicht beendeten Funktionsaufrufe?",
+     "c": [
+      "Teile und herrsche",
+      "Backtracking",
+      "Fibonacci-Folge",
+      "Aufrufstapel"
+     ],
+     "a": 3,
+     "e": "Aufrufstapel: speichert alle noch nicht beendeten Funktionsaufrufe."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Fibonacci-Folge – jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "rekursiver Aufruf – das Produkt 1 · 2 · … · n",
+      "Iteration – Wiederholung mit einer Schleife statt Selbstaufruf",
+      "Abbruchbedingung – der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 1,
+     "e": "Richtig ist: rekursiver Aufruf – die Funktion ruft sich mit einem kleineren Problem auf."
+    },
+    {
+     "q": "Was bedeutet der Begriff Backtracking?",
+     "c": [
+      "Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "eine Funktion ruft sich selbst auf",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8"
+     ],
+     "a": 0,
+     "e": "Backtracking: Teillösungen ausprobieren und bei Sackgassen zurückgehen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Aufrufstapel?",
+     "c": [
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Wiederholung mit einer Schleife statt Selbstaufruf",
+      "speichert alle noch nicht beendeten Funktionsaufrufe",
+      "das Produkt 1 · 2 · … · n"
+     ],
+     "a": 2,
+     "e": "Aufrufstapel: speichert alle noch nicht beendeten Funktionsaufrufe."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: eine Funktion ruft sich selbst auf?",
+     "c": [
+      "Aufrufstapel",
+      "Fakultät",
+      "Abbruchbedingung",
+      "Rekursion"
+     ],
+     "a": 3,
+     "e": "Rekursion: eine Funktion ruft sich selbst auf."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Fakultät – ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Backtracking – Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "Fibonacci-Folge – der Fall, in dem sich die Funktion nicht mehr selbst aufruft",
+      "Aufrufstapel – jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8"
+     ],
+     "a": 1,
+     "e": "Backtracking: Teillösungen ausprobieren und bei Sackgassen zurückgehen."
+    },
+    {
+     "q": "Was bedeutet der Begriff rekursiver Aufruf?",
+     "c": [
+      "Wiederholung mit einer Schleife statt Selbstaufruf",
+      "die Funktion ruft sich mit einem kleineren Problem auf",
+      "jede Zahl ist die Summe der beiden vorigen: 1, 1, 2, 3, 5, 8",
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 1,
+     "e": "Rekursiver Aufruf: die Funktion ruft sich mit einem kleineren Problem auf."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: der Fall, in dem sich die Funktion nicht mehr selbst aufruft?",
+     "c": [
+      "Iteration",
+      "Abbruchbedingung",
+      "rekursiver Aufruf",
+      "Teile und herrsche"
+     ],
+     "a": 1,
+     "e": "Abbruchbedingung: der Fall, in dem sich die Funktion nicht mehr selbst aufruft."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Fakultät – das Produkt 1 · 2 · … · n",
+      "Rekursion – eine Funktion ruft sich selbst auf",
+      "rekursiver Aufruf – eine Funktion ruft sich selbst auf",
+      "Abbruchbedingung – der Fall, in dem sich die Funktion nicht mehr selbst aufruft"
+     ],
+     "a": 2,
+     "e": "Richtig ist: rekursiver Aufruf – die Funktion ruft sich mit einem kleineren Problem auf."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Teile und herrsche – ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "rekursiver Aufruf – die Funktion ruft sich mit einem kleineren Problem auf",
+      "Rekursion – eine Funktion ruft sich selbst auf",
+      "Abbruchbedingung – Teillösungen ausprobieren und bei Sackgassen zurückgehen"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Abbruchbedingung – der Fall, in dem sich die Funktion nicht mehr selbst aufruft."
+    },
+    {
+     "q": "Was bedeutet der Begriff Fakultät?",
+     "c": [
+      "das Produkt 1 · 2 · … · n",
+      "Teillösungen ausprobieren und bei Sackgassen zurückgehen",
+      "der Fall, in dem sich die Funktion nicht mehr selbst aufruft",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen"
+     ],
+     "a": 0,
+     "e": "Fakultät: das Produkt 1 · 2 · … · n."
+    }
+   ]
+  },
+  {
+   "title": "Programme verfolgen",
+   "items": [
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(4356))</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "6",
+      "19",
+      "18"
+     ],
+     "a": 3,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 4356."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(39, 58))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "19",
+      "2262",
+      "39"
+     ],
+     "a": 0,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "8",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(4) = 3."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(1233))</span>Was gibt das Programm aus?",
+     "c": [
+      "9",
+      "10",
+      "4",
+      "3"
+     ],
+     "a": 0,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 1233."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(32, 39))</span>Was gibt das Programm aus?",
+     "c": [
+      "32",
+      "1",
+      "1248",
+      "7"
+     ],
+     "a": 1,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;HALLO&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "ALLOH",
+      "HALL",
+      "HOLLA",
+      "OLLAH"
+     ],
+     "a": 3,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(69, 77))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "69",
+      "5313",
+      "8"
+     ],
+     "a": 0,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(83, 48))</span>Was gibt das Programm aus?",
+     "c": [
+      "3984",
+      "48",
+      "35",
+      "1"
+     ],
+     "a": 3,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(6982))</span>Was gibt das Programm aus?",
+     "c": [
+      "2",
+      "25",
+      "4",
+      "26"
+     ],
+     "a": 1,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 6982."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(9))</span>Was gibt das Programm aus?",
+     "c": [
+      "21",
+      "35",
+      "34",
+      "18"
+     ],
+     "a": 2,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(9) = 34."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;REGAL&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "RLAGE",
+      "EGALR",
+      "LAGER",
+      "REGA"
+     ],
+     "a": 2,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;INFORMATIK&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "NFORMATIKI",
+      "INFORMATI",
+      "KITAMROFNI",
+      "IKITAMROFN"
+     ],
+     "a": 2,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(8553))</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "22",
+      "3",
+      "21"
+     ],
+     "a": 3,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 8553."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(28, 85))</span>Was gibt das Programm aus?",
+     "c": [
+      "28",
+      "57",
+      "1",
+      "2380"
+     ],
+     "a": 2,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(83, 70))</span>Was gibt das Programm aus?",
+     "c": [
+      "5810",
+      "13",
+      "1",
+      "70"
+     ],
+     "a": 2,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(9031))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "13",
+      "14",
+      "4"
+     ],
+     "a": 1,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 9031."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(9871))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "25",
+      "4",
+      "26"
+     ],
+     "a": 1,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 9871."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(25, 53))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "1325",
+      "25",
+      "28"
+     ],
+     "a": 0,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def ggt(a, b):<br>  if b == 0:<br>    return a<br>  return ggt(b, a % b)<br>print(ggt(81, 67))</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "67",
+      "5427",
+      "14"
+     ],
+     "a": 0,
+     "e": "Euklid rekursiv: ggt(a, b) = ggt(b, a mod b), bis b = 0."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(3893))</span>Was gibt das Programm aus?",
+     "c": [
+      "3",
+      "4",
+      "24",
+      "23"
+     ],
+     "a": 3,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 3893."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über rekursive Funktionen ist richtig?",
+     "c": [
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Rekursion und Schleife sind dasselbe.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist."
+     ],
+     "a": 3,
+     "e": "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist."
+    },
+    {
+     "q": "Was stimmt nicht über rekursive Funktionen?",
+     "c": [
+      "5! = 25.",
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist.",
+      "4! = 24.",
+      "Jede Rekursion braucht eine Abbruchbedingung."
+     ],
+     "a": 0,
+     "e": "Die Aussage „5! = 25“ ist falsch. 5! = 1 · 2 · 3 · 4 · 5 = 120."
+    },
+    {
+     "q": "Was stimmt nicht über Rekursion?",
+     "c": [
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden.",
+      "Mergesort arbeitet rekursiv.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "4! = 24."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Die Fibonacci-Folge lautet 1, 2, 4, 8, 16“ ist falsch. Sie lautet 1, 1, 2, 3, 5, 8."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist falsch?",
+     "c": [
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Jede Rekursion braucht eine Abbruchbedingung.",
+      "4! = 24.",
+      "Mergesort arbeitet rekursiv."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Die Fibonacci-Folge lautet 1, 2, 4, 8, 16“ ist falsch. Sie lautet 1, 1, 2, 3, 5, 8."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist falsch?",
+     "c": [
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden.",
+      "Eine Rekursion braucht keine Abbruchbedingung.",
+      "4! = 24.",
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Rekursion braucht keine Abbruchbedingung“ ist falsch. Ohne sie hört die Funktion nie auf."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist falsch?",
+     "c": [
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben.",
+      "Mergesort arbeitet rekursiv.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Bei der Rekursion wird das Problem bei jedem Aufruf größer“ ist falsch. Es muss kleiner werden."
+    },
+    {
+     "q": "Was stimmt nicht über rekursive Funktionen?",
+     "c": [
+      "Jede Rekursion braucht eine Abbruchbedingung.",
+      "Mergesort arbeitet rekursiv.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bei der Rekursion wird das Problem bei jedem Aufruf größer“ ist falsch. Es muss kleiner werden."
+    },
+    {
+     "q": "Welche Aussage über rekursive Funktionen ist falsch?",
+     "c": [
+      "Mergesort arbeitet rekursiv.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben.",
+      "4! = 24."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Die Fibonacci-Folge lautet 1, 2, 4, 8, 16“ ist falsch. Sie lautet 1, 1, 2, 3, 5, 8."
+    },
+    {
+     "q": "Welche Aussage über rekursive Funktionen ist falsch?",
+     "c": [
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden.",
+      "4! = 24.",
+      "5! = 25."
+     ],
+     "a": 3,
+     "e": "Die Aussage „5! = 25“ ist falsch. 5! = 1 · 2 · 3 · 4 · 5 = 120."
+    },
+    {
+     "q": "Was stimmt über rekursive Funktionen?",
+     "c": [
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Rekursion und Schleife sind dasselbe.",
+      "Eine Rekursion braucht keine Abbruchbedingung.",
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben."
+     ],
+     "a": 3,
+     "e": "Jede Rekursion lässt sich auch mit einer Schleife schreiben."
+    },
+    {
+     "q": "Was stimmt über Rekursion?",
+     "c": [
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Eine Rekursion braucht keine Abbruchbedingung.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer."
+     ],
+     "a": 0,
+     "e": "Jede Rekursion lässt sich auch mit einer Schleife schreiben."
+    },
+    {
+     "q": "Welche Aussage über rekursive Funktionen ist falsch?",
+     "c": [
+      "Jede Rekursion braucht eine Abbruchbedingung.",
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben.",
+      "Rekursion und Schleife sind dasselbe.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Rekursion und Schleife sind dasselbe“ ist falsch. Rekursion nutzt Selbstaufrufe, eine Schleife Wiederholung."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist richtig?",
+     "c": [
+      "Rekursion und Schleife sind dasselbe.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "4! = 24.",
+      "5! = 25."
+     ],
+     "a": 2,
+     "e": "4! = 24."
+    },
+    {
+     "q": "Was stimmt über rekursive Funktionen?",
+     "c": [
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "5! = 25.",
+      "Rekursion und Schleife sind dasselbe.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden."
+     ],
+     "a": 3,
+     "e": "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden."
+    },
+    {
+     "q": "Welche Aussage über rekursive Funktionen ist richtig?",
+     "c": [
+      "5! = 25.",
+      "Mergesort arbeitet rekursiv.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16."
+     ],
+     "a": 1,
+     "e": "Mergesort arbeitet rekursiv."
+    },
+    {
+     "q": "Was stimmt über rekursive Funktionen?",
+     "c": [
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "Rekursion und Schleife sind dasselbe.",
+      "4! = 24.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16."
+     ],
+     "a": 2,
+     "e": "4! = 24."
+    },
+    {
+     "q": "Was stimmt über rekursive Funktionen?",
+     "c": [
+      "5! = 25.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16.",
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer."
+     ],
+     "a": 2,
+     "e": "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist."
+    },
+    {
+     "q": "Was stimmt über Rekursion?",
+     "c": [
+      "5! = 25.",
+      "Jede Rekursion braucht eine Abbruchbedingung.",
+      "Bei der Rekursion wird das Problem bei jedem Aufruf größer.",
+      "Eine Rekursion braucht keine Abbruchbedingung."
+     ],
+     "a": 1,
+     "e": "Jede Rekursion braucht eine Abbruchbedingung."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist richtig?",
+     "c": [
+      "Rekursion und Schleife sind dasselbe.",
+      "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden.",
+      "5! = 25.",
+      "Die Fibonacci-Folge lautet 1, 2, 4, 8, 16."
+     ],
+     "a": 1,
+     "e": "Bei jedem rekursiven Aufruf sollte das Problem kleiner werden."
+    },
+    {
+     "q": "Welche Aussage über Rekursion ist falsch?",
+     "c": [
+      "Rekursion und Schleife sind dasselbe.",
+      "Jede Rekursion lässt sich auch mit einer Schleife schreiben.",
+      "Jede Rekursion braucht eine Abbruchbedingung.",
+      "Ohne Abbruchbedingung läuft die Rekursion, bis der Speicher voll ist."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Rekursion und Schleife sind dasselbe“ ist falsch. Rekursion nutzt Selbstaufrufe, eine Schleife Wiederholung."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(6))</span>Was gibt das Programm aus?",
+     "c": [
+      "8",
+      "5",
+      "12",
+      "9"
+     ],
+     "a": 0,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def fak(n):<br>    if n &lt;= 1:<br>        return 1<br>    return n * fak(n - 1)<br>print(fak(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "125",
+      "120",
+      "25",
+      "24"
+     ],
+     "a": 1,
+     "e": "fak(5) = 5 · 4 · 3 · 2 · 1 = 120."
+    },
+    {
+     "q": "<span class='code'>def potenz(b, e):<br>    if e == 0:<br>        return 1<br>    return b * potenz(b, e - 1)</span>Wie oft wird potenz insgesamt aufgerufen, wenn man potenz(2, 3) berechnet (der erste Aufruf zählt mit)?",
+     "c": [
+      "3",
+      "8",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Aufrufe mit e = 3, 2, 1, 0: das sind 4 Aufrufe."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        print(n)<br>        zeige(n - 1)<br>zeige(5)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "5 4 3 2 1",
+      "5 4 3 2 1 0",
+      "1 2 3 4 5",
+      "5 4 3 2"
+     ],
+     "a": 0,
+     "e": "Die Ausgabe steht vor dem rekursiven Aufruf, darum kommen die Zahlen von 5 abwärts."
+    },
+    {
+     "q": "<span class='code'>def potenz(b, e):<br>    if e == 0:<br>        return 1<br>    return b * potenz(b, e - 1)</span>Wie oft wird potenz insgesamt aufgerufen, wenn man potenz(3, 3) berechnet (der erste Aufruf zählt mit)?",
+     "c": [
+      "4",
+      "27",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Aufrufe mit e = 3, 2, 1, 0: das sind 4 Aufrufe."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(5285))</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "21",
+      "20",
+      "4"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 5285."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(1809))</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "19",
+      "9",
+      "18"
+     ],
+     "a": 3,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 1809."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(5))</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "3",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(5) = 5."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(7068))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "8",
+      "21",
+      "4"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 7068."
+    },
+    {
+     "q": "<span class='code'>def summe(n):<br>    if n == 0:<br>        return 0<br>    return n + summe(n - 1)<br>print(summe(4))</span>Was gibt das Programm aus?",
+     "c": [
+      "11",
+      "16",
+      "6",
+      "10"
+     ],
+     "a": 3,
+     "e": "summe(4) = 4 + 3 + 2 + 1 = 10."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;OTTO&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "TTOO",
+      "OTTO",
+      "OOTT",
+      "OTT"
+     ],
+     "a": 1,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def potenz(b, e):<br>    if e == 0:<br>        return 1<br>    return b * potenz(b, e - 1)</span>Wie oft wird potenz insgesamt aufgerufen, wenn man potenz(3, 5) berechnet (der erste Aufruf zählt mit)?",
+     "c": [
+      "5",
+      "6",
+      "243",
+      "7"
+     ],
+     "a": 1,
+     "e": "Aufrufe mit e = 5, 4, 3, 2, 1, 0: das sind 6 Aufrufe."
+    },
+    {
+     "q": "<span class='code'>def zeige(n):<br>    if n &gt; 0:<br>        zeige(n - 1)<br>        print(n)<br>zeige(5)</span>Welche Zahlen werden nacheinander ausgegeben?",
+     "c": [
+      "1 2 3 4 5 0",
+      "1 2 3 4",
+      "5 4 3 2 1",
+      "1 2 3 4 5"
+     ],
+     "a": 3,
+     "e": "Die Ausgabe steht nach dem rekursiven Aufruf, darum kommen die Zahlen beim Zurückkehren von 1 aufwärts."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(8761))</span>Was gibt das Programm aus?",
+     "c": [
+      "22",
+      "4",
+      "23",
+      "1"
+     ],
+     "a": 0,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 8761."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(9328))</span>Was gibt das Programm aus?",
+     "c": [
+      "8",
+      "22",
+      "23",
+      "4"
+     ],
+     "a": 1,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 9328."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;LAGER&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "LAGE",
+      "AGERL",
+      "REGAL",
+      "LREGA"
+     ],
+     "a": 2,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(7))</span>Was gibt das Programm aus?",
+     "c": [
+      "13",
+      "21",
+      "8",
+      "14"
+     ],
+     "a": 0,
+     "e": "fib(n) ist die Summe der beiden vorigen Werte: 1, 1, 2, 3, 5, … also fib(7) = 13."
+    },
+    {
+     "q": "<span class='code'>def umdrehen(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return umdrehen(s[1:]) + s[0]<br>print(umdrehen(&#39;KAJAK&#39;))</span>Was gibt das Programm aus?",
+     "c": [
+      "KKAJA",
+      "AJAKK",
+      "KAJA",
+      "KAJAK"
+     ],
+     "a": 3,
+     "e": "Der erste Buchstabe wird ans Ende des umgedrehten Rests gehängt."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(6473))</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "20",
+      "21",
+      "3"
+     ],
+     "a": 1,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 6473."
+    },
+    {
+     "q": "<span class='code'>def qs(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + qs(n // 10)<br>print(qs(2093))</span>Was gibt das Programm aus?",
+     "c": [
+      "15",
+      "4",
+      "14",
+      "3"
+     ],
+     "a": 2,
+     "e": "Die Funktion addiert rekursiv die letzte Ziffer: Quersumme von 2093."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

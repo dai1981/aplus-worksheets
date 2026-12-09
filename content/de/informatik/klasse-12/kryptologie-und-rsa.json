@@ -1,0 +1,1157 @@
+{
+ "slug": "kryptologie-und-rsa",
+ "title": "Kryptologie: symmetrische und asymmetrische Verfahren",
+ "seo_title": "Kryptologie – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Kryptologie",
+ "domain": "Informatik, Mensch und Gesellschaft",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Informatik, Mensch und Gesellschaft",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler vergleichen symmetrische und asymmetrische Verfahren, rechnen RSA mit kleinen Zahlen und erklären Signaturen, Hashwerte und Zertifikate. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Kryptologie für Informatik in Klasse 12: Caesar und Vigenère, symmetrische Verfahren, öffentlicher und privater Schlüssel, RSA, Modulo-Rechnung, digitale Signaturen, Hashfunktionen und Zertifikate. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Öffentlich verschlüsseln, privat entschlüsseln",
+ "key_sub": "RSA ist sicher, weil sich große Zahlen nur sehr schwer in ihre Primfaktoren zerlegen lassen.",
+ "body_html": "<h2>So geht's</h2><p><b>Symmetrisch</b>: ein gemeinsamer Schlüssel. <b>Asymmetrisch</b>: öffentlicher und privater Schlüssel.</p><p><b>RSA</b>: n = p · q, φ(n) = (p − 1)(q − 1), e und d mit e · d mod φ(n) = 1; c = m<sup>e</sup> mod n, m = c<sup>d</sup> mod n.</p><p>Eine <b>Signatur</b> entsteht mit dem privaten Schlüssel; jeder prüft sie mit dem öffentlichen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>p = 3, q = 11. Wie groß sind n und φ(n)?</p><p class='sn-ex-s'>n = 3 · 11 = 33.</p><p class='sn-ex-s'>φ(n) = 2 · 10 = 20.</p><p class='sn-ex-a'>Lösung: 33 und 20</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Den privaten Schlüssel weitergeben.</td><td>Nur der öffentliche Schlüssel wird verteilt.</td></tr><tr><td>φ(n) mit n verwechseln.</td><td>φ(n) = (p − 1)(q − 1).</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum kombiniert man beide Verfahren?",
+   "a": "Asymmetrisch wird ein Schlüssel ausgetauscht, dann wird schnell symmetrisch verschlüsselt, etwa bei HTTPS."
+  },
+  {
+   "q": "Was ist ein Hashwert?",
+   "a": "Ein kurzer Fingerabdruck einer Nachricht; schon kleine Änderungen ergeben einen ganz anderen Wert."
+  }
+ ],
+ "sets": [
+  {
+   "title": "RSA rechnen",
+   "items": [
+    {
+     "q": "RSA mit p = 7 und q = 17. Wie groß ist φ(n) = (p − 1) · (q − 1)?",
+     "c": [
+      "118",
+      "144",
+      "119",
+      "96"
+     ],
+     "a": 3,
+     "e": "φ(n) = 6 · 16 = 96."
+    },
+    {
+     "q": "RSA mit p = 17 und q = 13. Wie groß ist φ(n) = (p − 1) · (q − 1)?",
+     "c": [
+      "192",
+      "221",
+      "220",
+      "252"
+     ],
+     "a": 0,
+     "e": "φ(n) = 16 · 12 = 192."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 7, n = 39). Verschlüssele m = 5: c = m<sup>e</sup> mod n.",
+     "c": [
+      "9",
+      "35",
+      "78 125",
+      "8"
+     ],
+     "a": 3,
+     "e": "5<sup>7</sup> mod 39 = 8."
+    },
+    {
+     "q": "RSA mit p = 11 und q = 13. Wie groß ist φ(n) = (p − 1) · (q − 1)?",
+     "c": [
+      "168",
+      "120",
+      "142",
+      "143"
+     ],
+     "a": 1,
+     "e": "φ(n) = 10 · 12 = 120."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 13, n = 143). Verschlüssele m = 4: c = m<sup>e</sup> mod n.",
+     "c": [
+      "109",
+      "108",
+      "52",
+      "6,71 · 10⁷"
+     ],
+     "a": 1,
+     "e": "4<sup>13</sup> mod 143 = 108."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 3, n = 51). Verschlüssele m = 9: c = m<sup>e</sup> mod n.",
+     "c": [
+      "16",
+      "729",
+      "27",
+      "15"
+     ],
+     "a": 3,
+     "e": "9<sup>3</sup> mod 51 = 15."
+    },
+    {
+     "q": "RSA mit p = 11 und q = 5. Wie groß ist der Modul n?",
+     "c": [
+      "55",
+      "56",
+      "16",
+      "40"
+     ],
+     "a": 0,
+     "e": "n = p · q = 11 · 5 = 55."
+    },
+    {
+     "q": "RSA mit p = 3 und q = 13. Wie groß ist der Modul n?",
+     "c": [
+      "40",
+      "16",
+      "39",
+      "24"
+     ],
+     "a": 2,
+     "e": "n = p · q = 3 · 13 = 39."
+    },
+    {
+     "q": "RSA mit p = 13 und q = 7. Wie groß ist φ(n) = (p − 1) · (q − 1)?",
+     "c": [
+      "112",
+      "72",
+      "91",
+      "90"
+     ],
+     "a": 1,
+     "e": "φ(n) = 12 · 6 = 72."
+    },
+    {
+     "q": "RSA mit φ(n) = 72 und dem öffentlichen Exponenten e = 13. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "61",
+      "13",
+      "62",
+      "59"
+     ],
+     "a": 0,
+     "e": "13 · 61 = 793, und 793 mod 72 = 1."
+    },
+    {
+     "q": "RSA mit φ(n) = 192 und dem öffentlichen Exponenten e = 11. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "36",
+      "181",
+      "35",
+      "11"
+     ],
+     "a": 2,
+     "e": "11 · 35 = 385, und 385 mod 192 = 1."
+    },
+    {
+     "q": "RSA mit p = 11 und q = 17. Wie groß ist der Modul n?",
+     "c": [
+      "28",
+      "187",
+      "188",
+      "160"
+     ],
+     "a": 1,
+     "e": "n = p · q = 11 · 17 = 187."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 3, n = 51). Verschlüssele m = 10: c = m<sup>e</sup> mod n.",
+     "c": [
+      "30",
+      "32",
+      "1000",
+      "31"
+     ],
+     "a": 3,
+     "e": "10<sup>3</sup> mod 51 = 31."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 17, n = 143). Verschlüssele m = 7: c = m<sup>e</sup> mod n.",
+     "c": [
+      "2,33 · 10¹⁴",
+      "50",
+      "51",
+      "119"
+     ],
+     "a": 1,
+     "e": "7<sup>17</sup> mod 143 = 50."
+    },
+    {
+     "q": "RSA mit p = 7 und q = 17. Wie groß ist der Modul n?",
+     "c": [
+      "119",
+      "96",
+      "120",
+      "24"
+     ],
+     "a": 0,
+     "e": "n = p · q = 7 · 17 = 119."
+    },
+    {
+     "q": "RSA mit p = 17 und q = 7. Wie groß ist der Modul n?",
+     "c": [
+      "120",
+      "96",
+      "24",
+      "119"
+     ],
+     "a": 3,
+     "e": "n = p · q = 17 · 7 = 119."
+    },
+    {
+     "q": "RSA mit φ(n) = 120 und dem öffentlichen Exponenten e = 7. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "104",
+      "7",
+      "103",
+      "113"
+     ],
+     "a": 2,
+     "e": "7 · 103 = 721, und 721 mod 120 = 1."
+    },
+    {
+     "q": "RSA mit φ(n) = 64 und dem öffentlichen Exponenten e = 7. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "56",
+      "7",
+      "55",
+      "57"
+     ],
+     "a": 2,
+     "e": "7 · 55 = 385, und 385 mod 64 = 1."
+    },
+    {
+     "q": "RSA mit φ(n) = 60 und dem öffentlichen Exponenten e = 13. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "37",
+      "13",
+      "38",
+      "47"
+     ],
+     "a": 0,
+     "e": "13 · 37 = 481, und 481 mod 60 = 1."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 11, n = 39). Verschlüssele m = 9: c = m<sup>e</sup> mod n.",
+     "c": [
+      "21",
+      "4",
+      "3",
+      "3,14 · 10¹⁰"
+     ],
+     "a": 2,
+     "e": "9<sup>11</sup> mod 39 = 3."
+    }
+   ]
+  },
+  {
+   "title": "Klassische Verfahren",
+   "items": [
+    {
+     "q": "Der Geheimtext <b>FRGH</b> wurde mit einer Caesar-Verschiebung um 3 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "GSHI",
+      "IUJK",
+      "CODE",
+      "HGRF"
+     ],
+     "a": 2,
+     "e": "Zum Entschlüsseln gehst du 3 Stellen zurück: CODE."
+    },
+    {
+     "q": "Verschlüssle <b>HALLO</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "EXIIL",
+      "OLLAH",
+      "LEPPS",
+      "KDOOR"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: KDOOR."
+    },
+    {
+     "q": "Der Geheimtext <b>LQIRUPDWLN</b> wurde mit einer Caesar-Verschiebung um 3 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "INFORMATIK",
+      "OTLUXSGZOQ",
+      "MRJSVQEXMO",
+      "NLWDPURIQL"
+     ],
+     "a": 0,
+     "e": "Zum Entschlüsseln gehst du 3 Stellen zurück: INFORMATIK."
+    },
+    {
+     "q": "Verschlüssle <b>SCHULE</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "VFKXOH",
+      "ELUHCS",
+      "WGLYPI",
+      "PZERIB"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: VFKXOH."
+    },
+    {
+     "q": "Verschlüssle <b>PIXEL</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "MFUBI",
+      "TMBIP",
+      "LEXIP",
+      "SLAHO"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: SLAHO."
+    },
+    {
+     "q": "Verschlüssle <b>HALLO</b> mit der Caesar-Verschiebung um 1 nach rechts (A → B).",
+     "c": [
+      "IBMMP",
+      "GZKKN",
+      "OLLAH",
+      "JCNNQ"
+     ],
+     "a": 0,
+     "e": "Jeder Buchstabe rückt 1 Stellen im Alphabet weiter: IBMMP."
+    },
+    {
+     "q": "Verschlüssle <b>DATEN</b> mit der Caesar-Verschiebung um 5 nach rechts (A → F).",
+     "c": [
+      "JGZKT",
+      "YVOZI",
+      "IFYJS",
+      "NETAD"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 5 Stellen im Alphabet weiter: IFYJS."
+    },
+    {
+     "q": "Der Geheimtext <b>RIXD</b> wurde mit einer Caesar-Verschiebung um 4 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "DXIR",
+      "VMBH",
+      "NETZ",
+      "SJYE"
+     ],
+     "a": 2,
+     "e": "Zum Entschlüsseln gehst du 4 Stellen zurück: NETZ."
+    },
+    {
+     "q": "Verschlüssle <b>TASTE</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "ETSAT",
+      "WDVWH",
+      "QXPQB",
+      "XEWXI"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: WDVWH."
+    },
+    {
+     "q": "Verschlüssle <b>HALLO</b> mit der Caesar-Verschiebung um 5 nach rechts (A → F).",
+     "c": [
+      "OLLAH",
+      "NGRRU",
+      "CVGGJ",
+      "MFQQT"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 5 Stellen im Alphabet weiter: MFQQT."
+    },
+    {
+     "q": "Verschlüssle <b>PIXEL</b> mit der Caesar-Verschiebung um 1 nach rechts (A → B).",
+     "c": [
+      "OHWDK",
+      "RKZGN",
+      "LEXIP",
+      "QJYFM"
+     ],
+     "a": 3,
+     "e": "Jeder Buchstabe rückt 1 Stellen im Alphabet weiter: QJYFM."
+    },
+    {
+     "q": "Verschlüssle <b>MAUS</b> mit der Caesar-Verschiebung um 3 nach rechts (A → D).",
+     "c": [
+      "SUAM",
+      "PDXV",
+      "JXRP",
+      "QEYW"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 3 Stellen im Alphabet weiter: PDXV."
+    },
+    {
+     "q": "Der Geheimtext <b>LEPPS</b> wurde mit einer Caesar-Verschiebung um 4 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "PITTW",
+      "MFQQT",
+      "SPPEL",
+      "HALLO"
+     ],
+     "a": 3,
+     "e": "Zum Entschlüsseln gehst du 4 Stellen zurück: HALLO."
+    },
+    {
+     "q": "Der Geheimtext <b>SJYE</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "NETZ",
+      "TKZF",
+      "EYJS",
+      "XODJ"
+     ],
+     "a": 0,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: NETZ."
+    },
+    {
+     "q": "Der Geheimtext <b>UEJWNG</b> wurde mit einer Caesar-Verschiebung um 2 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "SCHULE",
+      "WGLYPI",
+      "VFKXOH",
+      "GNWJEU"
+     ],
+     "a": 0,
+     "e": "Zum Entschlüsseln gehst du 2 Stellen zurück: SCHULE."
+    },
+    {
+     "q": "Verschlüssle <b>BINAER</b> mit der Caesar-Verschiebung um 4 nach rechts (A → E).",
+     "c": [
+      "GNSFJW",
+      "FMREIV",
+      "REANIB",
+      "XEJWAN"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 4 Stellen im Alphabet weiter: FMREIV."
+    },
+    {
+     "q": "Verschlüssle <b>TASTE</b> mit der Caesar-Verschiebung um 5 nach rechts (A → F).",
+     "c": [
+      "ZGYZK",
+      "OVNOZ",
+      "YFXYJ",
+      "ETSAT"
+     ],
+     "a": 2,
+     "e": "Jeder Buchstabe rückt 5 Stellen im Alphabet weiter: YFXYJ."
+    },
+    {
+     "q": "Der Geheimtext <b>GDYJ</b> wurde mit einer Caesar-Verschiebung um 5 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "HEZK",
+      "LIDO",
+      "BYTE",
+      "JYDG"
+     ],
+     "a": 2,
+     "e": "Zum Entschlüsseln gehst du 5 Stellen zurück: BYTE."
+    },
+    {
+     "q": "Verschlüssle <b>BYTE</b> mit der Caesar-Verschiebung um 4 nach rechts (A → E).",
+     "c": [
+      "ETYB",
+      "FCXI",
+      "XUPA",
+      "GDYJ"
+     ],
+     "a": 1,
+     "e": "Jeder Buchstabe rückt 4 Stellen im Alphabet weiter: FCXI."
+    },
+    {
+     "q": "Der Geheimtext <b>TQDQVGT</b> wurde mit einer Caesar-Verschiebung um 2 nach rechts erzeugt. Wie lautet der Klartext?",
+     "c": [
+      "URERWHU",
+      "ROBOTER",
+      "TGVQDQT",
+      "VSFSXIV"
+     ],
+     "a": 1,
+     "e": "Zum Entschlüsseln gehst du 2 Stellen zurück: ROBOTER."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "asymmetrische Verschlüsselung – öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren",
+      "AES – verbreitetes symmetrisches Verfahren",
+      "Zertifikat – verbreitetes symmetrisches Verfahren"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört?",
+     "c": [
+      "digitale Signatur",
+      "Hashfunktion",
+      "Zertifikat",
+      "RSA"
+     ],
+     "a": 2,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: berechnet einen kurzen Fingerabdruck einer Nachricht?",
+     "c": [
+      "symmetrische Verschlüsselung",
+      "digitale Signatur",
+      "asymmetrische Verschlüsselung",
+      "Hashfunktion"
+     ],
+     "a": 3,
+     "e": "Hashfunktion: berechnet einen kurzen Fingerabdruck einer Nachricht."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "RSA – asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht",
+      "Brute-Force-Angriff – verbreitetes symmetrisches Verfahren",
+      "AES – öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "asymmetrische Verschlüsselung – asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht"
+     ],
+     "a": 0,
+     "e": "RSA: asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Hashfunktion – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "AES – zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "digitale Signatur – öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln"
+     ],
+     "a": 2,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: verbreitetes symmetrisches Verfahren?",
+     "c": [
+      "RSA",
+      "asymmetrische Verschlüsselung",
+      "AES",
+      "digitale Signatur"
+     ],
+     "a": 2,
+     "e": "AES: verbreitetes symmetrisches Verfahren."
+    },
+    {
+     "q": "Was bedeutet der Begriff AES?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "alle möglichen Schlüssel ausprobieren",
+      "verbreitetes symmetrisches Verfahren",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht"
+     ],
+     "a": 2,
+     "e": "AES: verbreitetes symmetrisches Verfahren."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Schlüsselaustausch – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "AES – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "digitale Signatur – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "Brute-Force-Angriff – berechnet einen kurzen Fingerabdruck einer Nachricht"
+     ],
+     "a": 0,
+     "e": "Schlüsselaustausch: zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln?",
+     "c": [
+      "Hashfunktion",
+      "Zertifikat",
+      "asymmetrische Verschlüsselung",
+      "Schlüsselaustausch"
+     ],
+     "a": 2,
+     "e": "Asymmetrische Verschlüsselung: öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln."
+    },
+    {
+     "q": "Was bedeutet der Begriff Zertifikat?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "verbreitetes symmetrisches Verfahren",
+      "zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel"
+     ],
+     "a": 0,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Schlüsselaustausch – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "AES – verbreitetes symmetrisches Verfahren",
+      "symmetrische Verschlüsselung – beide Seiten verwenden denselben geheimen Schlüssel",
+      "asymmetrische Verschlüsselung – zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat"
+     ],
+     "a": 3,
+     "e": "Richtig ist: asymmetrische Verschlüsselung – öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln."
+    },
+    {
+     "q": "Was bedeutet der Begriff RSA?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht",
+      "alle möglichen Schlüssel ausprobieren",
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel"
+     ],
+     "a": 1,
+     "e": "RSA: asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht."
+    },
+    {
+     "q": "Was bedeutet der Begriff Schlüsselaustausch?",
+     "c": [
+      "beide Seiten verwenden denselben geheimen Schlüssel",
+      "öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht",
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel"
+     ],
+     "a": 3,
+     "e": "Schlüsselaustausch: zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: alle möglichen Schlüssel ausprobieren?",
+     "c": [
+      "AES",
+      "Brute-Force-Angriff",
+      "Zertifikat",
+      "Hashfunktion"
+     ],
+     "a": 1,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Was bedeutet der Begriff symmetrische Verschlüsselung?",
+     "c": [
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "beide Seiten verwenden denselben geheimen Schlüssel",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Symmetrische Verschlüsselung: beide Seiten verwenden denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel?",
+     "c": [
+      "Brute-Force-Angriff",
+      "Schlüsselaustausch",
+      "asymmetrische Verschlüsselung",
+      "symmetrische Verschlüsselung"
+     ],
+     "a": 1,
+     "e": "Schlüsselaustausch: zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: beide Seiten verwenden denselben geheimen Schlüssel?",
+     "c": [
+      "symmetrische Verschlüsselung",
+      "Zertifikat",
+      "Brute-Force-Angriff",
+      "digitale Signatur"
+     ],
+     "a": 0,
+     "e": "Symmetrische Verschlüsselung: beide Seiten verwenden denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Was bedeutet der Begriff digitale Signatur?",
+     "c": [
+      "zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht",
+      "verbreitetes symmetrisches Verfahren"
+     ],
+     "a": 0,
+     "e": "Digitale Signatur: zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat."
+    },
+    {
+     "q": "Was bedeutet der Begriff Brute-Force-Angriff?",
+     "c": [
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "alle möglichen Schlüssel ausprobieren",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht"
+     ],
+     "a": 1,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht?",
+     "c": [
+      "Hashfunktion",
+      "digitale Signatur",
+      "Zertifikat",
+      "RSA"
+     ],
+     "a": 3,
+     "e": "RSA: asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über RSA?",
+     "c": [
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "HTTPS nutzt Zertifikate.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Nachricht leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Was stimmt über RSA?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+     ],
+     "a": 3,
+     "e": "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+    },
+    {
+     "q": "Welche Aussage über Verschlüsselung ist falsch?",
+     "c": [
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen“ ist falsch. Nur der öffentliche Schlüssel wird veröffentlicht."
+    },
+    {
+     "q": "Was stimmt nicht über Verschlüsselung?",
+     "c": [
+      "HTTPS nutzt Zertifikate.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Nachricht leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Welche Aussage über RSA ist richtig?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen."
+     ],
+     "a": 2,
+     "e": "Längere Schlüssel erschweren Brute-Force-Angriffe."
+    },
+    {
+     "q": "Was stimmt nicht über Verschlüsselung?",
+     "c": [
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "HTTPS nutzt Zertifikate.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim."
+     ],
+     "a": 2,
+     "e": "Die Aussage „AES ist ein asymmetrisches Verfahren“ ist falsch. AES ist symmetrisch."
+    },
+    {
+     "q": "Was stimmt über RSA?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen."
+     ],
+     "a": 1,
+     "e": "Bei RSA ist der öffentliche Schlüssel nicht geheim."
+    },
+    {
+     "q": "Welche Aussage über RSA ist falsch?",
+     "c": [
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "HTTPS nutzt Zertifikate.",
+      "RSA ist sicher, weil Multiplizieren schwer ist."
+     ],
+     "a": 3,
+     "e": "Die Aussage „RSA ist sicher, weil Multiplizieren schwer ist“ ist falsch. Schwer ist das Zerlegen großer Zahlen in Primfaktoren."
+    },
+    {
+     "q": "Was stimmt nicht über RSA?",
+     "c": [
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen“ ist falsch. Nur der öffentliche Schlüssel wird veröffentlicht."
+    },
+    {
+     "q": "Welche Aussage über Verschlüsselung ist falsch?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "HTTPS nutzt Zertifikate.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+     ],
+     "a": 0,
+     "e": "Die Aussage „RSA ist sicher, weil Multiplizieren schwer ist“ ist falsch. Schwer ist das Zerlegen großer Zahlen in Primfaktoren."
+    },
+    {
+     "q": "Was stimmt nicht über Verschlüsselung?",
+     "c": [
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+     ],
+     "a": 1,
+     "e": "Die Aussage „RSA ist sicher, weil Multiplizieren schwer ist“ ist falsch. Schwer ist das Zerlegen großer Zahlen in Primfaktoren."
+    },
+    {
+     "q": "Was stimmt über RSA?",
+     "c": [
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen.",
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen."
+     ],
+     "a": 1,
+     "e": "Längere Schlüssel erschweren Brute-Force-Angriffe."
+    },
+    {
+     "q": "Welche Aussage über RSA ist richtig?",
+     "c": [
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen."
+     ],
+     "a": 0,
+     "e": "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+    },
+    {
+     "q": "Was stimmt über RSA?",
+     "c": [
+      "HTTPS nutzt Zertifikate.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "RSA ist sicher, weil Multiplizieren schwer ist."
+     ],
+     "a": 0,
+     "e": "HTTPS nutzt Zertifikate."
+    },
+    {
+     "q": "Welche Aussage über Verschlüsselung ist falsch?",
+     "c": [
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen.",
+      "HTTPS nutzt Zertifikate."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Nachricht leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Welche Aussage über Verschlüsselung ist richtig?",
+     "c": [
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim."
+     ],
+     "a": 3,
+     "e": "Bei RSA ist der öffentliche Schlüssel nicht geheim."
+    },
+    {
+     "q": "Was stimmt über Verschlüsselung?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "AES ist ein asymmetrisches Verfahren."
+     ],
+     "a": 1,
+     "e": "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+    },
+    {
+     "q": "Welche Aussage über RSA ist falsch?",
+     "c": [
+      "Längere Schlüssel erschweren Brute-Force-Angriffe.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen.",
+      "Eine digitale Signatur wird mit dem privaten Schlüssel erstellt."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Aus einem Hashwert kann man die Nachricht leicht zurückrechnen“ ist falsch. Hashfunktionen sind Einwegfunktionen."
+    },
+    {
+     "q": "Welche Aussage über Verschlüsselung ist richtig?",
+     "c": [
+      "HTTPS nutzt Zertifikate.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen.",
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "Aus einem Hashwert kann man die Nachricht leicht zurückrechnen."
+     ],
+     "a": 0,
+     "e": "HTTPS nutzt Zertifikate."
+    },
+    {
+     "q": "Welche Aussage über RSA ist richtig?",
+     "c": [
+      "RSA ist sicher, weil Multiplizieren schwer ist.",
+      "AES ist ein asymmetrisches Verfahren.",
+      "Bei RSA ist der öffentliche Schlüssel nicht geheim.",
+      "Bei asymmetrischer Verschlüsselung muss man den privaten Schlüssel veröffentlichen."
+     ],
+     "a": 2,
+     "e": "Bei RSA ist der öffentliche Schlüssel nicht geheim."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 11, n = 187). Verschlüssele m = 10: c = m<sup>e</sup> mod n.",
+     "c": [
+      "55",
+      "110",
+      "54",
+      "1 · 10¹¹"
+     ],
+     "a": 2,
+     "e": "10<sup>11</sup> mod 187 = 54."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 7, n = 187). Verschlüssele m = 10: c = m<sup>e</sup> mod n.",
+     "c": [
+      "176",
+      "1 · 10⁷",
+      "70",
+      "175"
+     ],
+     "a": 3,
+     "e": "10<sup>7</sup> mod 187 = 175."
+    },
+    {
+     "q": "Wofür steht Schlüsselaustausch?",
+     "c": [
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht",
+      "verbreitetes symmetrisches Verfahren",
+      "zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat"
+     ],
+     "a": 0,
+     "e": "Schlüsselaustausch: zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 7, n = 187). Verschlüssele m = 3: c = m<sup>e</sup> mod n.",
+     "c": [
+      "21",
+      "131",
+      "130",
+      "2187"
+     ],
+     "a": 2,
+     "e": "3<sup>7</sup> mod 187 = 130."
+    },
+    {
+     "q": "RSA mit φ(n) = 24 und dem öffentlichen Exponenten e = 13. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "25",
+      "11",
+      "13",
+      "14"
+     ],
+     "a": 2,
+     "e": "13 · 13 = 169, und 169 mod 24 = 1."
+    },
+    {
+     "q": "RSA mit p = 3 und q = 17. Wie groß ist φ(n) = (p − 1) · (q − 1)?",
+     "c": [
+      "32",
+      "72",
+      "51",
+      "50"
+     ],
+     "a": 0,
+     "e": "φ(n) = 2 · 16 = 32."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "asymmetrische Verschlüsselung – öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "Hashfunktion – beide Seiten verwenden denselben geheimen Schlüssel",
+      "digitale Signatur – zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "Schlüsselaustausch – zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Hashfunktion – berechnet einen kurzen Fingerabdruck einer Nachricht."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "AES – alle möglichen Schlüssel ausprobieren",
+      "digitale Signatur – zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "symmetrische Verschlüsselung – berechnet einen kurzen Fingerabdruck einer Nachricht",
+      "asymmetrische Verschlüsselung – alle möglichen Schlüssel ausprobieren"
+     ],
+     "a": 1,
+     "e": "Digitale Signatur: zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat."
+    },
+    {
+     "q": "RSA mit p = 17 und q = 5. Wie groß ist der Modul n?",
+     "c": [
+      "64",
+      "86",
+      "85",
+      "22"
+     ],
+     "a": 2,
+     "e": "n = p · q = 17 · 5 = 85."
+    },
+    {
+     "q": "RSA mit p = 7 und q = 11. Wie groß ist der Modul n?",
+     "c": [
+      "18",
+      "78",
+      "60",
+      "77"
+     ],
+     "a": 3,
+     "e": "n = p · q = 7 · 11 = 77."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 7, n = 143). Verschlüssele m = 2: c = m<sup>e</sup> mod n.",
+     "c": [
+      "128",
+      "14",
+      "129",
+      "15"
+     ],
+     "a": 0,
+     "e": "2<sup>7</sup> mod 143 = 128."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 7, n = 85). Verschlüssele m = 3: c = m<sup>e</sup> mod n.",
+     "c": [
+      "21",
+      "62",
+      "63",
+      "2187"
+     ],
+     "a": 1,
+     "e": "3<sup>7</sup> mod 85 = 62."
+    },
+    {
+     "q": "Wofür steht Brute-Force-Angriff?",
+     "c": [
+      "zwei Seiten vereinbaren sicher einen gemeinsamen Schlüssel",
+      "alle möglichen Schlüssel ausprobieren",
+      "öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht"
+     ],
+     "a": 1,
+     "e": "Brute-Force-Angriff: alle möglichen Schlüssel ausprobieren."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 9, n = 51). Verschlüssele m = 5: c = m<sup>e</sup> mod n.",
+     "c": [
+      "45",
+      "1,95 · 10⁶",
+      "29",
+      "30"
+     ],
+     "a": 2,
+     "e": "5<sup>9</sup> mod 51 = 29."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Brute-Force-Angriff – alle möglichen Schlüssel ausprobieren",
+      "digitale Signatur – zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "Zertifikat – bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "symmetrische Verschlüsselung – asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht"
+     ],
+     "a": 3,
+     "e": "Richtig ist: symmetrische Verschlüsselung – beide Seiten verwenden denselben geheimen Schlüssel."
+    },
+    {
+     "q": "Wofür steht AES?",
+     "c": [
+      "zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht",
+      "verbreitetes symmetrisches Verfahren"
+     ],
+     "a": 3,
+     "e": "AES: verbreitetes symmetrisches Verfahren."
+    },
+    {
+     "q": "RSA mit dem öffentlichen Schlüssel (e = 13, n = 77). Verschlüssele m = 7: c = m<sup>e</sup> mod n.",
+     "c": [
+      "35",
+      "36",
+      "14",
+      "9,69 · 10¹⁰"
+     ],
+     "a": 0,
+     "e": "7<sup>13</sup> mod 77 = 35."
+    },
+    {
+     "q": "Wofür steht RSA?",
+     "c": [
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "berechnet einen kurzen Fingerabdruck einer Nachricht",
+      "beide Seiten verwenden denselben geheimen Schlüssel",
+      "asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht"
+     ],
+     "a": 3,
+     "e": "RSA: asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht."
+    },
+    {
+     "q": "Wofür steht Zertifikat?",
+     "c": [
+      "zeigt mit dem privaten Schlüssel, wer eine Nachricht geschrieben hat",
+      "bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört",
+      "öffentlicher Schlüssel zum Verschlüsseln, privater zum Entschlüsseln",
+      "asymmetrisches Verfahren, das auf der Schwierigkeit der Primfaktorzerlegung beruht"
+     ],
+     "a": 1,
+     "e": "Zertifikat: bestätigt, dass ein öffentlicher Schlüssel zu einer Person oder Website gehört."
+    },
+    {
+     "q": "RSA mit φ(n) = 96 und dem öffentlichen Exponenten e = 7. Welcher private Exponent d erfüllt e · d mod φ(n) = 1?",
+     "c": [
+      "55",
+      "7",
+      "56",
+      "89"
+     ],
+     "a": 0,
+     "e": "7 · 55 = 385, und 385 mod 96 = 1."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}

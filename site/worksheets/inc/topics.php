@@ -2156,11 +2156,11 @@ function topic_defs_informatica_it() {
 
 function topic_defs_informatik_de() {
     return array(
-        'algorithmen-und-programmieren' => array('name' => 'Algorithmen und Programmieren', 'in' => '/(algorithmen|roboter|schleifen|verzweigungen|variablen|python|listen|funktionen|suchen|sortier|stapel|rekursion|objektorient|komplexitaet)/', 'out' => '/^$/',
+        'algorithmen-und-programmieren' => array('name' => 'Algorithmen und Programmieren', 'in' => '/(algorithmen|roboter|schleifen|verzweigungen|variablen|python|listen|funktionen|suchen|sortier|stapel|rekursion|objektorient|komplexitaet|vererbung|datentypen|baeume|graphen)/', 'out' => '/^$/',
             'blurb' => 'Algorithmen im Alltag, Roboter und Blockprogramme, Variablen, Verzweigungen, Schleifen, Listen und Funktionen in Python, Suchen und Sortieren, Rekursion, Datenstrukturen und Objektorientierung.'),
-        'daten-und-codierung' => array('name' => 'Daten und Codierung', 'in' => '/(bits|binaer|hexadezimal|bilder-und-toene|zweierkomplement|verschluesselung|kryptologie)/', 'out' => '/^$/',
+        'daten-und-codierung' => array('name' => 'Daten und Codierung', 'in' => '/(bits|binaer|hexadezimal|bilder-und-toene|zweierkomplement|verschluesselung|kryptologie|zahlendarstellung)/', 'out' => '/^$/',
             'blurb' => 'Bits und Bytes, Binär- und Hexadezimalzahlen, binäres Rechnen und Zweierkomplement, Bilder und Töne digital, Kompression und Verschlüsselung.'),
-        'informatiksysteme' => array('name' => 'Informatiksysteme', 'in' => '/(eva-prinzip|dateien|logik|automaten)/', 'out' => '/^$/',
+        'informatiksysteme' => array('name' => 'Informatiksysteme', 'in' => '/(eva-prinzip|dateien|logik|automaten|boolesche|rechnerarchitektur|softwareentwicklung|formale-sprachen)/', 'out' => '/^$/',
             'blurb' => 'Das EVA-Prinzip, Hardware und Software, Dateien und Ordner, logische Gatter und Schaltungen sowie endliche Automaten.'),
         'netze-und-internet' => array('name' => 'Netze und Internet', 'in' => '/(internet-und-www|netzwerke|schichtenmodell)/', 'out' => '/^$/',
             'blurb' => 'Internet und WWW, IP-Adressen, DNS und Datenpakete, Protokolle wie HTTP und TCP und das Schichtenmodell.'),

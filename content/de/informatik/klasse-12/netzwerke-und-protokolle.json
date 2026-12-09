@@ -1,0 +1,1157 @@
+{
+ "slug": "netzwerke-und-protokolle",
+ "title": "Netzwerke, Schichtenmodell und Protokolle",
+ "seo_title": "Netzwerke – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Netzwerke",
+ "domain": "Informatiksysteme",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Informatiksysteme",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler erklären das TCP/IP-Schichtenmodell, vergleichen TCP und UDP und berechnen Netz- und Hostanteile von IP-Adressen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Netzwerke für Informatik in Klasse 12: Schichtenmodell, Anwendungs-, Transport- und Internetschicht, TCP, UDP, Ports, DNS, Router, IP-Adressen und Subnetzmasken. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Jede Schicht hat ihre eigene Aufgabe",
+ "key_sub": "TCP sichert die Übertragung ab, IP leitet Pakete weiter; die Subnetzmaske trennt Netz- und Hostteil.",
+ "body_html": "<h2>So geht's</h2><p>Im <b>TCP/IP-Modell</b> regelt die Anwendungsschicht (HTTP, DNS), die Transportschicht (TCP, UDP) und die Internetschicht (IP) je eine Aufgabe.</p><p><b>TCP</b> bestätigt und ordnet Pakete, <b>UDP</b> sendet schneller ohne Bestätigung.</p><p>Bei <b>/24</b> bilden 24 Bit das Netz; für Hosts bleiben 2<sup>8</sup> − 2 = 254 Adressen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Wie viele Hosts passen in ein /26-Netz?</p><p class='sn-ex-s'>32 − 26 = 6 Bit.</p><p class='sn-ex-s'>2⁶ − 2.</p><p class='sn-ex-a'>Lösung: 62</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Netz- und Broadcastadresse mitzählen.</td><td>Sie sind keine Hostadressen.</td></tr><tr><td>DNS und DHCP verwechseln.</td><td>DNS übersetzt Namen, DHCP vergibt Adressen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum Schichten?",
+   "a": "Jede Schicht kann unabhängig verbessert werden, etwa WLAN statt Kabel."
+  },
+  {
+   "q": "Warum nutzt Streaming oft UDP?",
+   "a": "Ein verlorenes Bild ist weniger schlimm als eine Verzögerung."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Subnetze",
+   "items": [
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/25</b> adressieren?",
+     "c": [
+      "128",
+      "7",
+      "126",
+      "256"
+     ],
+     "a": 2,
+     "e": "Es bleiben 7 Bit für Hosts: 2<sup>7</sup> − 2 = 126 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.36.83/24</b>?",
+     "c": [
+      "192.168.36.255",
+      "192.168.0.0",
+      "192.168.36.0",
+      "192.168.36.1"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.181.115/24</b>?",
+     "c": [
+      "192.168.181.1",
+      "192.168.181.255",
+      "192.168.181.0",
+      "192.168.0.0"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.96.60/24</b>?",
+     "c": [
+      "192.168.96.0",
+      "192.168.96.255",
+      "192.168.0.0",
+      "192.168.96.1"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Subnetzmaske gehört zum Präfix <b>/16</b>?",
+     "c": [
+      "255.255.255.255",
+      "255.0.0.0",
+      "255.255.255.0",
+      "255.255.0.0"
+     ],
+     "a": 3,
+     "e": "/16 bedeutet 16 Einsen in der Maske: 255.255.0.0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.127.213/24</b>?",
+     "c": [
+      "192.168.127.0",
+      "192.168.127.255",
+      "192.168.127.1",
+      "192.168.0.0"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/28</b> adressieren?",
+     "c": [
+      "32",
+      "14",
+      "16",
+      "4"
+     ],
+     "a": 1,
+     "e": "Es bleiben 4 Bit für Hosts: 2<sup>4</sup> − 2 = 14 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Welche Subnetzmaske gehört zum Präfix <b>/24</b>?",
+     "c": [
+      "255.255.255.255",
+      "255.255.255.0",
+      "255.0.0.0",
+      "255.255.0.0"
+     ],
+     "a": 1,
+     "e": "/24 bedeutet 24 Einsen in der Maske: 255.255.255.0."
+    },
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/24</b> adressieren?",
+     "c": [
+      "256",
+      "8",
+      "512",
+      "254"
+     ],
+     "a": 3,
+     "e": "Es bleiben 8 Bit für Hosts: 2<sup>8</sup> − 2 = 254 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.200.52/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.200.0",
+      "192.168.200.255",
+      "192.168.200.1"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.32.172/24</b>?",
+     "c": [
+      "192.168.32.1",
+      "192.168.32.255",
+      "192.168.0.0",
+      "192.168.32.0"
+     ],
+     "a": 3,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.34.201/24</b>?",
+     "c": [
+      "192.168.34.1",
+      "192.168.34.0",
+      "192.168.34.255",
+      "192.168.0.0"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Subnetzmaske gehört zum Präfix <b>/8</b>?",
+     "c": [
+      "255.255.255.255",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.0.0.0"
+     ],
+     "a": 3,
+     "e": "/8 bedeutet 8 Einsen in der Maske: 255.0.0.0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.18.100/24</b>?",
+     "c": [
+      "192.168.18.0",
+      "192.168.18.255",
+      "192.168.0.0",
+      "192.168.18.1"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.22.45/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.22.0",
+      "192.168.22.255",
+      "192.168.22.1"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.160.189/24</b>?",
+     "c": [
+      "192.168.160.0",
+      "192.168.160.255",
+      "192.168.0.0",
+      "192.168.160.1"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.184.160/24</b>?",
+     "c": [
+      "192.168.184.0",
+      "192.168.0.0",
+      "192.168.184.255",
+      "192.168.184.1"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.6.146/24</b>?",
+     "c": [
+      "192.168.6.255",
+      "192.168.0.0",
+      "192.168.6.0",
+      "192.168.6.1"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.234.57/24</b>?",
+     "c": [
+      "192.168.234.1",
+      "192.168.234.255",
+      "192.168.234.0",
+      "192.168.0.0"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.217.139/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.217.255",
+      "192.168.217.1",
+      "192.168.217.0"
+     ],
+     "a": 3,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was passt zu dieser Beschreibung: trennt Netz- und Hostteil einer IP-Adresse?",
+     "c": [
+      "Subnetzmaske",
+      "Anwendungsschicht",
+      "DNS",
+      "Port"
+     ],
+     "a": 0,
+     "e": "Subnetzmaske: trennt Netz- und Hostteil einer IP-Adresse."
+    },
+    {
+     "q": "Was bedeutet der Begriff Subnetzmaske?",
+     "c": [
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "trennt Netz- und Hostteil einer IP-Adresse",
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "TCP und UDP, zerlegen Daten in Segmente"
+     ],
+     "a": 1,
+     "e": "Subnetzmaske: trennt Netz- und Hostteil einer IP-Adresse."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Subnetzmaske – trennt Netz- und Hostteil einer IP-Adresse",
+      "UDP – Nummer, die einen Dienst auf einem Rechner adressiert",
+      "DNS – übersetzt Domainnamen in IP-Adressen",
+      "Anwendungsschicht – Protokolle wie HTTP, SMTP und DNS"
+     ],
+     "a": 1,
+     "e": "Richtig ist: UDP – verbindungslos und schnell, ohne Bestätigung."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: leitet Pakete zwischen Netzen weiter?",
+     "c": [
+      "Subnetzmaske",
+      "UDP",
+      "Router",
+      "Transportschicht"
+     ],
+     "a": 2,
+     "e": "Router: leitet Pakete zwischen Netzen weiter."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: verbindungsorientiert, bestätigt den Empfang und sortiert Pakete?",
+     "c": [
+      "Anwendungsschicht",
+      "Router",
+      "Schichtenmodell",
+      "TCP"
+     ],
+     "a": 3,
+     "e": "TCP: verbindungsorientiert, bestätigt den Empfang und sortiert Pakete."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Nummer, die einen Dienst auf einem Rechner adressiert?",
+     "c": [
+      "Port",
+      "Transportschicht",
+      "Subnetzmaske",
+      "TCP"
+     ],
+     "a": 0,
+     "e": "Port: Nummer, die einen Dienst auf einem Rechner adressiert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: teilt die Kommunikation in Schichten mit eigenen Aufgaben?",
+     "c": [
+      "Schichtenmodell",
+      "Internetschicht",
+      "TCP",
+      "Transportschicht"
+     ],
+     "a": 0,
+     "e": "Schichtenmodell: teilt die Kommunikation in Schichten mit eigenen Aufgaben."
+    },
+    {
+     "q": "Was bedeutet der Begriff Anwendungsschicht?",
+     "c": [
+      "IP, adressiert und leitet Pakete weiter",
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "Protokolle wie HTTP, SMTP und DNS",
+      "trennt Netz- und Hostteil einer IP-Adresse"
+     ],
+     "a": 2,
+     "e": "Anwendungsschicht: Protokolle wie HTTP, SMTP und DNS."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Protokolle wie HTTP, SMTP und DNS?",
+     "c": [
+      "Router",
+      "Port",
+      "Anwendungsschicht",
+      "Internetschicht"
+     ],
+     "a": 2,
+     "e": "Anwendungsschicht: Protokolle wie HTTP, SMTP und DNS."
+    },
+    {
+     "q": "Was bedeutet der Begriff TCP?",
+     "c": [
+      "IP, adressiert und leitet Pakete weiter",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "Protokolle wie HTTP, SMTP und DNS"
+     ],
+     "a": 1,
+     "e": "TCP: verbindungsorientiert, bestätigt den Empfang und sortiert Pakete."
+    },
+    {
+     "q": "Was bedeutet der Begriff Transportschicht?",
+     "c": [
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "IP, adressiert und leitet Pakete weiter",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "TCP und UDP, zerlegen Daten in Segmente"
+     ],
+     "a": 3,
+     "e": "Transportschicht: TCP und UDP, zerlegen Daten in Segmente."
+    },
+    {
+     "q": "Was bedeutet der Begriff Port?",
+     "c": [
+      "Protokolle wie HTTP, SMTP und DNS",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "IP, adressiert und leitet Pakete weiter",
+      "Nummer, die einen Dienst auf einem Rechner adressiert"
+     ],
+     "a": 3,
+     "e": "Port: Nummer, die einen Dienst auf einem Rechner adressiert."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Transportschicht – Nummer, die einen Dienst auf einem Rechner adressiert",
+      "Schichtenmodell – teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "Subnetzmaske – trennt Netz- und Hostteil einer IP-Adresse",
+      "UDP – verbindungslos und schnell, ohne Bestätigung"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Transportschicht – TCP und UDP, zerlegen Daten in Segmente."
+    },
+    {
+     "q": "Was bedeutet der Begriff DNS?",
+     "c": [
+      "übersetzt Domainnamen in IP-Adressen",
+      "leitet Pakete zwischen Netzen weiter",
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "Nummer, die einen Dienst auf einem Rechner adressiert"
+     ],
+     "a": 0,
+     "e": "DNS: übersetzt Domainnamen in IP-Adressen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Schichtenmodell?",
+     "c": [
+      "IP, adressiert und leitet Pakete weiter",
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "trennt Netz- und Hostteil einer IP-Adresse"
+     ],
+     "a": 2,
+     "e": "Schichtenmodell: teilt die Kommunikation in Schichten mit eigenen Aufgaben."
+    },
+    {
+     "q": "Was bedeutet der Begriff Router?",
+     "c": [
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "leitet Pakete zwischen Netzen weiter",
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete"
+     ],
+     "a": 1,
+     "e": "Router: leitet Pakete zwischen Netzen weiter."
+    },
+    {
+     "q": "Was bedeutet der Begriff Internetschicht?",
+     "c": [
+      "trennt Netz- und Hostteil einer IP-Adresse",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "Protokolle wie HTTP, SMTP und DNS",
+      "IP, adressiert und leitet Pakete weiter"
+     ],
+     "a": 3,
+     "e": "Internetschicht: IP, adressiert und leitet Pakete weiter."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "DNS – übersetzt Domainnamen in IP-Adressen",
+      "Subnetzmaske – trennt Netz- und Hostteil einer IP-Adresse",
+      "UDP – teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "Router – leitet Pakete zwischen Netzen weiter"
+     ],
+     "a": 2,
+     "e": "Richtig ist: UDP – verbindungslos und schnell, ohne Bestätigung."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: übersetzt Domainnamen in IP-Adressen?",
+     "c": [
+      "UDP",
+      "DNS",
+      "Port",
+      "Schichtenmodell"
+     ],
+     "a": 1,
+     "e": "DNS: übersetzt Domainnamen in IP-Adressen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: verbindungslos und schnell, ohne Bestätigung?",
+     "c": [
+      "TCP",
+      "Schichtenmodell",
+      "Subnetzmaske",
+      "UDP"
+     ],
+     "a": 3,
+     "e": "UDP: verbindungslos und schnell, ohne Bestätigung."
+    }
+   ]
+  },
+  {
+   "title": "Adressen und Übertragung",
+   "items": [
+    {
+     "q": "Welche Einheit ist größer: Bit oder Kilobyte (KB)?",
+     "c": [
+      "Beide sind gleich groß",
+      "Bit",
+      "Kilobyte (KB)",
+      "Das kann man nicht sagen"
+     ],
+     "a": 2,
+     "e": "Die Reihenfolge ist Bit, Byte, KB, MB, GB, TB. Kilobyte (KB) ist größer."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.22.77/24</b>?",
+     "c": [
+      "192.168.22.255",
+      "192.168.22.0",
+      "192.168.22.1",
+      "192.168.0.0"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wie viele Byte sind 12 Kilobyte (KB)? (1 000er-Schritte)",
+     "c": [
+      "96",
+      "12 000",
+      "1200",
+      "12 288"
+     ],
+     "a": 1,
+     "e": "Eine Einheit größer heißt hier · 1 000: 12 · 1 000 = 12 000."
+    },
+    {
+     "q": "Wie viele Megabyte (MB) sind 2 Gigabyte (GB)? (1 000er-Schritte)",
+     "c": [
+      "2048",
+      "200",
+      "2000",
+      "16"
+     ],
+     "a": 2,
+     "e": "Eine Einheit größer heißt hier · 1 000: 2 · 1 000 = 2000."
+    },
+    {
+     "q": "Wie viele Bit sind 10 Byte?",
+     "c": [
+      "100",
+      "80",
+      "40",
+      "10 000"
+     ],
+     "a": 1,
+     "e": "1 Byte = 8 Bit, also 10 · 8 = 80 Bit."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.70.170/24</b>?",
+     "c": [
+      "192.168.70.1",
+      "192.168.70.255",
+      "192.168.0.0",
+      "192.168.70.0"
+     ],
+     "a": 3,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.162.129/24</b>?",
+     "c": [
+      "192.168.162.0",
+      "192.168.162.255",
+      "192.168.0.0",
+      "192.168.162.1"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Einheit ist größer: Bit oder Gigabyte (GB)?",
+     "c": [
+      "Gigabyte (GB)",
+      "Bit",
+      "Das kann man nicht sagen",
+      "Beide sind gleich groß"
+     ],
+     "a": 0,
+     "e": "Die Reihenfolge ist Bit, Byte, KB, MB, GB, TB. Gigabyte (GB) ist größer."
+    },
+    {
+     "q": "Welche Einheit ist größer: Byte oder Megabyte (MB)?",
+     "c": [
+      "Byte",
+      "Megabyte (MB)",
+      "Beide sind gleich groß",
+      "Das kann man nicht sagen"
+     ],
+     "a": 1,
+     "e": "Die Reihenfolge ist Bit, Byte, KB, MB, GB, TB. Megabyte (MB) ist größer."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.187.98/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.187.0",
+      "192.168.187.255",
+      "192.168.187.1"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/27</b> adressieren?",
+     "c": [
+      "5",
+      "32",
+      "30",
+      "64"
+     ],
+     "a": 2,
+     "e": "Es bleiben 5 Bit für Hosts: 2<sup>5</sup> − 2 = 30 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Wie viele Megabyte (MB) sind 20 Gigabyte (GB)? (1 000er-Schritte)",
+     "c": [
+      "160",
+      "20 480",
+      "2000",
+      "20 000"
+     ],
+     "a": 3,
+     "e": "Eine Einheit größer heißt hier · 1 000: 20 · 1 000 = 20 000."
+    },
+    {
+     "q": "Welche Einheit ist größer: Bit oder Megabyte (MB)?",
+     "c": [
+      "Megabyte (MB)",
+      "Bit",
+      "Das kann man nicht sagen",
+      "Beide sind gleich groß"
+     ],
+     "a": 0,
+     "e": "Die Reihenfolge ist Bit, Byte, KB, MB, GB, TB. Megabyte (MB) ist größer."
+    },
+    {
+     "q": "Wie viele Kilobyte (KB) sind 20 Megabyte (MB)? (1 000er-Schritte)",
+     "c": [
+      "20 480",
+      "2000",
+      "160",
+      "20 000"
+     ],
+     "a": 3,
+     "e": "Eine Einheit größer heißt hier · 1 000: 20 · 1 000 = 20 000."
+    },
+    {
+     "q": "Wie viele Kilobyte (KB) sind 12 Megabyte (MB)? (1 000er-Schritte)",
+     "c": [
+      "96",
+      "12 288",
+      "12 000",
+      "1200"
+     ],
+     "a": 2,
+     "e": "Eine Einheit größer heißt hier · 1 000: 12 · 1 000 = 12 000."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.209.18/24</b>?",
+     "c": [
+      "192.168.209.255",
+      "192.168.0.0",
+      "192.168.209.0",
+      "192.168.209.1"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/26</b> adressieren?",
+     "c": [
+      "62",
+      "128",
+      "6",
+      "64"
+     ],
+     "a": 0,
+     "e": "Es bleiben 6 Bit für Hosts: 2<sup>6</sup> − 2 = 62 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.36.233/24</b>?",
+     "c": [
+      "192.168.36.0",
+      "192.168.36.255",
+      "192.168.36.1",
+      "192.168.0.0"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wie viele Geräte (Hosts) kann ein Netz mit dem Präfix <b>/29</b> adressieren?",
+     "c": [
+      "3",
+      "16",
+      "8",
+      "6"
+     ],
+     "a": 3,
+     "e": "Es bleiben 3 Bit für Hosts: 2<sup>3</sup> − 2 = 6 (Netz- und Broadcastadresse fallen weg)."
+    },
+    {
+     "q": "Wie viele Kilobyte (KB) sind 5 Megabyte (MB)? (1 000er-Schritte)",
+     "c": [
+      "5120",
+      "40",
+      "500",
+      "5000"
+     ],
+     "a": 3,
+     "e": "Eine Einheit größer heißt hier · 1 000: 5 · 1 000 = 5000."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt über Netzwerke?",
+     "c": [
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "HTTP gehört zur Transportschicht.",
+      "Ein Netz /24 hat 254 Netze.",
+      "DNS vergibt IP-Adressen automatisch."
+     ],
+     "a": 0,
+     "e": "Ein Webserver verwendet meist Port 443 für HTTPS."
+    },
+    {
+     "q": "Was stimmt über Netzwerke?",
+     "c": [
+      "HTTP gehört zur Transportschicht.",
+      "Videotelefonie nutzt oft UDP.",
+      "DNS vergibt IP-Adressen automatisch.",
+      "Ein Netz /24 hat 254 Netze."
+     ],
+     "a": 1,
+     "e": "Videotelefonie nutzt oft UDP."
+    },
+    {
+     "q": "Was stimmt über Protokolle?",
+     "c": [
+      "HTTP gehört zur Transportschicht.",
+      "Ein Netz /24 hat 254 Netze.",
+      "Videotelefonie nutzt oft UDP.",
+      "UDP bestätigt jedes Paket."
+     ],
+     "a": 2,
+     "e": "Videotelefonie nutzt oft UDP."
+    },
+    {
+     "q": "Was stimmt über Netzwerke?",
+     "c": [
+      "HTTP gehört zur Transportschicht.",
+      "DNS vergibt IP-Adressen automatisch.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "Ein Netz /24 hat 254 Netze."
+     ],
+     "a": 2,
+     "e": "TCP bestätigt den Empfang von Paketen."
+    },
+    {
+     "q": "Welche Aussage über Netzwerke ist richtig?",
+     "c": [
+      "UDP bestätigt jedes Paket.",
+      "IP gehört zur Internetschicht.",
+      "HTTP gehört zur Transportschicht.",
+      "DNS vergibt IP-Adressen automatisch."
+     ],
+     "a": 1,
+     "e": "IP gehört zur Internetschicht."
+    },
+    {
+     "q": "Was stimmt nicht über Netzwerke?",
+     "c": [
+      "IP gehört zur Internetschicht.",
+      "DNS vergibt IP-Adressen automatisch.",
+      "Videotelefonie nutzt oft UDP.",
+      "TCP bestätigt den Empfang von Paketen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „DNS vergibt IP-Adressen automatisch“ ist falsch. Das macht DHCP; DNS übersetzt Namen."
+    },
+    {
+     "q": "Welche Aussage über Netzwerke ist falsch?",
+     "c": [
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "UDP bestätigt jedes Paket.",
+      "IP gehört zur Internetschicht.",
+      "Videotelefonie nutzt oft UDP."
+     ],
+     "a": 1,
+     "e": "Die Aussage „UDP bestätigt jedes Paket“ ist falsch. UDP schickt ohne Bestätigung."
+    },
+    {
+     "q": "Welche Aussage über Protokolle ist falsch?",
+     "c": [
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "UDP bestätigt jedes Paket.",
+      "IP gehört zur Internetschicht.",
+      "Videotelefonie nutzt oft UDP."
+     ],
+     "a": 1,
+     "e": "Die Aussage „UDP bestätigt jedes Paket“ ist falsch. UDP schickt ohne Bestätigung."
+    },
+    {
+     "q": "Welche Aussage über Protokolle ist richtig?",
+     "c": [
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "UDP bestätigt jedes Paket.",
+      "HTTP gehört zur Transportschicht.",
+      "DNS vergibt IP-Adressen automatisch."
+     ],
+     "a": 0,
+     "e": "Ein Webserver verwendet meist Port 443 für HTTPS."
+    },
+    {
+     "q": "Welche Aussage über Netzwerke ist falsch?",
+     "c": [
+      "HTTP gehört zur Transportschicht.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "IP gehört zur Internetschicht.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS."
+     ],
+     "a": 0,
+     "e": "Die Aussage „HTTP gehört zur Transportschicht“ ist falsch. HTTP gehört zur Anwendungsschicht."
+    },
+    {
+     "q": "Was stimmt über Protokolle?",
+     "c": [
+      "HTTP gehört zur Transportschicht.",
+      "UDP bestätigt jedes Paket.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "Ein Netz /24 hat 254 Netze."
+     ],
+     "a": 2,
+     "e": "Ein Webserver verwendet meist Port 443 für HTTPS."
+    },
+    {
+     "q": "Welche Aussage über Netzwerke ist richtig?",
+     "c": [
+      "UDP bestätigt jedes Paket.",
+      "DNS vergibt IP-Adressen automatisch.",
+      "HTTP gehört zur Transportschicht.",
+      "Videotelefonie nutzt oft UDP."
+     ],
+     "a": 3,
+     "e": "Videotelefonie nutzt oft UDP."
+    },
+    {
+     "q": "Was stimmt über Protokolle?",
+     "c": [
+      "DNS vergibt IP-Adressen automatisch.",
+      "Ein Netz /24 hat 254 Netze.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "HTTP gehört zur Transportschicht."
+     ],
+     "a": 2,
+     "e": "TCP bestätigt den Empfang von Paketen."
+    },
+    {
+     "q": "Was stimmt nicht über Netzwerke?",
+     "c": [
+      "Videotelefonie nutzt oft UDP.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "HTTP gehört zur Transportschicht.",
+      "IP gehört zur Internetschicht."
+     ],
+     "a": 2,
+     "e": "Die Aussage „HTTP gehört zur Transportschicht“ ist falsch. HTTP gehört zur Anwendungsschicht."
+    },
+    {
+     "q": "Was stimmt nicht über Protokolle?",
+     "c": [
+      "IP gehört zur Internetschicht.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "HTTP gehört zur Transportschicht."
+     ],
+     "a": 3,
+     "e": "Die Aussage „HTTP gehört zur Transportschicht“ ist falsch. HTTP gehört zur Anwendungsschicht."
+    },
+    {
+     "q": "Was stimmt nicht über Netzwerke?",
+     "c": [
+      "UDP bestätigt jedes Paket.",
+      "IP gehört zur Internetschicht.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "Videotelefonie nutzt oft UDP."
+     ],
+     "a": 0,
+     "e": "Die Aussage „UDP bestätigt jedes Paket“ ist falsch. UDP schickt ohne Bestätigung."
+    },
+    {
+     "q": "Was stimmt nicht über Protokolle?",
+     "c": [
+      "IP gehört zur Internetschicht.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "DNS vergibt IP-Adressen automatisch."
+     ],
+     "a": 3,
+     "e": "Die Aussage „DNS vergibt IP-Adressen automatisch“ ist falsch. Das macht DHCP; DNS übersetzt Namen."
+    },
+    {
+     "q": "Welche Aussage über Protokolle ist falsch?",
+     "c": [
+      "Videotelefonie nutzt oft UDP.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "IP gehört zur Internetschicht.",
+      "Ein Netz /24 hat 254 Netze."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Netz /24 hat 254 Netze“ ist falsch. Es hat 254 Hostadressen."
+    },
+    {
+     "q": "Welche Aussage über Protokolle ist falsch?",
+     "c": [
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "TCP bestätigt den Empfang von Paketen.",
+      "IP gehört zur Internetschicht.",
+      "DNS vergibt IP-Adressen automatisch."
+     ],
+     "a": 3,
+     "e": "Die Aussage „DNS vergibt IP-Adressen automatisch“ ist falsch. Das macht DHCP; DNS übersetzt Namen."
+    },
+    {
+     "q": "Welche Aussage über Netzwerke ist falsch?",
+     "c": [
+      "Ein Netz /24 hat 254 Netze.",
+      "Ein Webserver verwendet meist Port 443 für HTTPS.",
+      "Videotelefonie nutzt oft UDP.",
+      "TCP bestätigt den Empfang von Paketen."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Netz /24 hat 254 Netze“ ist falsch. Es hat 254 Hostadressen."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Internetschicht – IP, adressiert und leitet Pakete weiter",
+      "Subnetzmaske – leitet Pakete zwischen Netzen weiter",
+      "Port – Nummer, die einen Dienst auf einem Rechner adressiert",
+      "Router – leitet Pakete zwischen Netzen weiter"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Subnetzmaske – trennt Netz- und Hostteil einer IP-Adresse."
+    },
+    {
+     "q": "Wofür steht Subnetzmaske?",
+     "c": [
+      "trennt Netz- und Hostteil einer IP-Adresse",
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "übersetzt Domainnamen in IP-Adressen",
+      "IP, adressiert und leitet Pakete weiter"
+     ],
+     "a": 0,
+     "e": "Subnetzmaske: trennt Netz- und Hostteil einer IP-Adresse."
+    },
+    {
+     "q": "Wofür steht UDP?",
+     "c": [
+      "verbindungslos und schnell, ohne Bestätigung",
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "Protokolle wie HTTP, SMTP und DNS",
+      "übersetzt Domainnamen in IP-Adressen"
+     ],
+     "a": 0,
+     "e": "UDP: verbindungslos und schnell, ohne Bestätigung."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.126.180/24</b>?",
+     "c": [
+      "192.168.126.1",
+      "192.168.126.0",
+      "192.168.126.255",
+      "192.168.0.0"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.101.66/24</b>?",
+     "c": [
+      "192.168.101.255",
+      "192.168.0.0",
+      "192.168.101.0",
+      "192.168.101.1"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.99.46/24</b>?",
+     "c": [
+      "192.168.99.0",
+      "192.168.99.1",
+      "192.168.0.0",
+      "192.168.99.255"
+     ],
+     "a": 0,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Wofür steht DNS?",
+     "c": [
+      "leitet Pakete zwischen Netzen weiter",
+      "übersetzt Domainnamen in IP-Adressen",
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben"
+     ],
+     "a": 1,
+     "e": "DNS: übersetzt Domainnamen in IP-Adressen."
+    },
+    {
+     "q": "Wofür steht Anwendungsschicht?",
+     "c": [
+      "leitet Pakete zwischen Netzen weiter",
+      "übersetzt Domainnamen in IP-Adressen",
+      "IP, adressiert und leitet Pakete weiter",
+      "Protokolle wie HTTP, SMTP und DNS"
+     ],
+     "a": 3,
+     "e": "Anwendungsschicht: Protokolle wie HTTP, SMTP und DNS."
+    },
+    {
+     "q": "Wofür steht Internetschicht?",
+     "c": [
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "trennt Netz- und Hostteil einer IP-Adresse",
+      "IP, adressiert und leitet Pakete weiter",
+      "TCP und UDP, zerlegen Daten in Segmente"
+     ],
+     "a": 2,
+     "e": "Internetschicht: IP, adressiert und leitet Pakete weiter."
+    },
+    {
+     "q": "Wofür steht Transportschicht?",
+     "c": [
+      "TCP und UDP, zerlegen Daten in Segmente",
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "verbindungslos und schnell, ohne Bestätigung",
+      "trennt Netz- und Hostteil einer IP-Adresse"
+     ],
+     "a": 0,
+     "e": "Transportschicht: TCP und UDP, zerlegen Daten in Segmente."
+    },
+    {
+     "q": "Wofür steht Port?",
+     "c": [
+      "trennt Netz- und Hostteil einer IP-Adresse",
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "leitet Pakete zwischen Netzen weiter",
+      "Nummer, die einen Dienst auf einem Rechner adressiert"
+     ],
+     "a": 3,
+     "e": "Port: Nummer, die einen Dienst auf einem Rechner adressiert."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.244.229/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.244.0",
+      "192.168.244.255",
+      "192.168.244.1"
+     ],
+     "a": 1,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Port – Nummer, die einen Dienst auf einem Rechner adressiert",
+      "TCP – verbindungslos und schnell, ohne Bestätigung",
+      "Router – leitet Pakete zwischen Netzen weiter",
+      "Internetschicht – IP, adressiert und leitet Pakete weiter"
+     ],
+     "a": 1,
+     "e": "Richtig ist: TCP – verbindungsorientiert, bestätigt den Empfang und sortiert Pakete."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "DNS – trennt Netz- und Hostteil einer IP-Adresse",
+      "Schichtenmodell – teilt die Kommunikation in Schichten mit eigenen Aufgaben",
+      "Port – Nummer, die einen Dienst auf einem Rechner adressiert",
+      "Transportschicht – TCP und UDP, zerlegen Daten in Segmente"
+     ],
+     "a": 0,
+     "e": "Richtig ist: DNS – übersetzt Domainnamen in IP-Adressen."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.96.230/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.96.1",
+      "192.168.96.0",
+      "192.168.96.255"
+     ],
+     "a": 2,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.148.228/24</b>?",
+     "c": [
+      "192.168.0.0",
+      "192.168.148.1",
+      "192.168.148.255",
+      "192.168.148.0"
+     ],
+     "a": 3,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "UDP – verbindungslos und schnell, ohne Bestätigung",
+      "Subnetzmaske – trennt Netz- und Hostteil einer IP-Adresse",
+      "Internetschicht – verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "Router – leitet Pakete zwischen Netzen weiter"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Internetschicht – IP, adressiert und leitet Pakete weiter."
+    },
+    {
+     "q": "Wofür steht Schichtenmodell?",
+     "c": [
+      "Nummer, die einen Dienst auf einem Rechner adressiert",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "verbindungslos und schnell, ohne Bestätigung",
+      "teilt die Kommunikation in Schichten mit eigenen Aufgaben"
+     ],
+     "a": 3,
+     "e": "Schichtenmodell: teilt die Kommunikation in Schichten mit eigenen Aufgaben."
+    },
+    {
+     "q": "Wofür steht TCP?",
+     "c": [
+      "verbindungslos und schnell, ohne Bestätigung",
+      "IP, adressiert und leitet Pakete weiter",
+      "verbindungsorientiert, bestätigt den Empfang und sortiert Pakete",
+      "trennt Netz- und Hostteil einer IP-Adresse"
+     ],
+     "a": 2,
+     "e": "TCP: verbindungsorientiert, bestätigt den Empfang und sortiert Pakete."
+    },
+    {
+     "q": "Welche Netzadresse hat der Rechner <b>192.168.206.232/24</b>?",
+     "c": [
+      "192.168.206.255",
+      "192.168.206.1",
+      "192.168.0.0",
+      "192.168.206.0"
+     ],
+     "a": 3,
+     "e": "Bei /24 gehören die ersten drei Zahlen zum Netz; der Hostteil wird 0."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}

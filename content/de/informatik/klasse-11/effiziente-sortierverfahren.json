@@ -1,0 +1,1157 @@
+{
+ "slug": "effiziente-sortierverfahren",
+ "title": "Effiziente Sortierverfahren: Mergesort und Quicksort",
+ "seo_title": "Mergesort und Quicksort – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Mergesort und Quicksort",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler verfolgen Mergesort und Quicksort, beschreiben das Prinzip Teile und herrsche und vergleichen Laufzeiten. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Mergesort und Quicksort für Informatik in Klasse 11: Teile und herrsche, Zusammenfügen sortierter Listen, Pivotelement, bester und schlechtester Fall, O(n log n) und O(n²). 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Teilen, lösen, zusammenfügen",
+ "key_sub": "Mergesort braucht immer O(n log n) Schritte und ist für große Listen viel schneller als Bubblesort.",
+ "body_html": "<h2>So geht's</h2><p><b>Mergesort</b> halbiert die Liste, sortiert die Hälften rekursiv und <b>fügt</b> sie zusammen.</p><p><b>Quicksort</b> wählt ein <b>Pivot</b> und teilt in kleinere und größere Werte; im schlechtesten Fall ist er quadratisch.</p><p>Bei n Elementen gibt es log₂ n Teilungsebenen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Füge [2, 7, 9] und [3, 4, 10] zusammen.</p><p class='sn-ex-s'>Immer das kleinere der beiden vorderen Elemente nehmen.</p><p class='sn-ex-a'>Lösung: [2, 3, 4, 7, 9, 10]</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Unsortierte Listen zusammenfügen.</td><td>Zusammengefügt werden nur sortierte Teillisten.</td></tr><tr><td>O(n log n) und O(n²) verwechseln.</td><td>Bubblesort ist quadratisch.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Welches Verfahren nutzt Python?",
+   "a": "sorted() verwendet Timsort, eine Mischung aus Mergesort und Insertionsort."
+  },
+  {
+   "q": "Wann ist Quicksort langsam?",
+   "a": "Wenn das Pivot immer das kleinste oder größte Element ist, etwa bei schon sortierten Listen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Zusammenfügen und Teilen",
+   "items": [
+    {
+     "q": "Mergesort fügt die sortierten Listen [4, 11, 58] und [3, 45, 53] zusammen. Welches Element steht danach an Position 5 (gezählt ab 1)?",
+     "c": [
+      "53",
+      "3",
+      "11",
+      "4"
+     ],
+     "a": 0,
+     "e": "Zusammengefügt: [3, 4, 11, 45, 53, 58]."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 128 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "128",
+      "8",
+      "7",
+      "64"
+     ],
+     "a": 2,
+     "e": "2<sup>7</sup> = 128, also 7 Ebenen."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 1024 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "1024",
+      "512",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "2<sup>10</sup> = 1024, also 10 Ebenen."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 8 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "3",
+      "8",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "2<sup>3</sup> = 8, also 3 Ebenen."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (17) teilt [17, 37, 33, 25, 1, 5]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[37, 33, 25]",
+      "[1, 5]",
+      "[1, 5, 25]",
+      "[1, 5, 37]"
+     ],
+     "a": 1,
+     "e": "Links landen alle Werte kleiner als das Pivot 17, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (12) teilt [12, 9, 21, 4, 24, 16]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[21, 24, 16]",
+      "[9, 4, 21]",
+      "[4, 9, 16]",
+      "[9, 4]"
+     ],
+     "a": 3,
+     "e": "Links landen alle Werte kleiner als das Pivot 12, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [30, 54, 55] und [17, 21, 40] zusammen. Welches Element steht danach an Position 3 (gezählt ab 1)?",
+     "c": [
+      "17",
+      "40",
+      "21",
+      "30"
+     ],
+     "a": 3,
+     "e": "Zusammengefügt: [17, 21, 30, 40, 54, 55]."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [20, 29, 43] und [11, 13, 40] zusammen. Welches Element steht danach an Position 2 (gezählt ab 1)?",
+     "c": [
+      "13",
+      "29",
+      "20",
+      "11"
+     ],
+     "a": 0,
+     "e": "Zusammengefügt: [11, 13, 20, 29, 40, 43]."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (24) teilt [24, 21, 29, 12, 32, 34]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[21, 12, 29]",
+      "[12, 21, 29]",
+      "[21, 12]",
+      "[29, 32, 34]"
+     ],
+     "a": 2,
+     "e": "Links landen alle Werte kleiner als das Pivot 24, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [16, 19, 43] und [54, 58, 59] zusammen. Welches Element steht danach an Position 2 (gezählt ab 1)?",
+     "c": [
+      "43",
+      "54",
+      "16",
+      "19"
+     ],
+     "a": 3,
+     "e": "Zusammengefügt: [16, 19, 43, 54, 58, 59]."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (30) teilt [30, 31, 10, 1, 22, 35]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[1, 10, 22, 31]",
+      "[31, 35]",
+      "[10, 1, 22]",
+      "[10, 1, 22, 31]"
+     ],
+     "a": 2,
+     "e": "Links landen alle Werte kleiner als das Pivot 30, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [35, 51, 57] und [2, 21, 52] zusammen. Welches Element steht danach an Position 4 (gezählt ab 1)?",
+     "c": [
+      "2",
+      "51",
+      "35",
+      "21"
+     ],
+     "a": 1,
+     "e": "Zusammengefügt: [2, 21, 35, 51, 52, 57]."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [7, 22, 44] und [14, 17, 46] zusammen. Welches Element steht danach an Position 4 (gezählt ab 1)?",
+     "c": [
+      "14",
+      "22",
+      "17",
+      "7"
+     ],
+     "a": 1,
+     "e": "Zusammengefügt: [7, 14, 17, 22, 44, 46]."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 32 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "6",
+      "32",
+      "5",
+      "16"
+     ],
+     "a": 2,
+     "e": "2<sup>5</sup> = 32, also 5 Ebenen."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [16, 31, 57] und [11, 18, 53] zusammen. Welches Element steht danach an Position 2 (gezählt ab 1)?",
+     "c": [
+      "11",
+      "31",
+      "18",
+      "16"
+     ],
+     "a": 3,
+     "e": "Zusammengefügt: [11, 16, 18, 31, 53, 57]."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [7, 38, 58] und [16, 44, 52] zusammen. Welches Element steht danach an Position 3 (gezählt ab 1)?",
+     "c": [
+      "44",
+      "16",
+      "38",
+      "7"
+     ],
+     "a": 2,
+     "e": "Zusammengefügt: [7, 16, 38, 44, 52, 58]."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 64 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "7",
+      "6",
+      "64",
+      "32"
+     ],
+     "a": 1,
+     "e": "2<sup>6</sup> = 64, also 6 Ebenen."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [15, 26, 55] und [4, 27, 37] zusammen. Welches Element steht danach an Position 4 (gezählt ab 1)?",
+     "c": [
+      "26",
+      "27",
+      "15",
+      "4"
+     ],
+     "a": 1,
+     "e": "Zusammengefügt: [4, 15, 26, 27, 37, 55]."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [9, 44, 53] und [17, 51, 58] zusammen. Welches Element steht danach an Position 3 (gezählt ab 1)?",
+     "c": [
+      "44",
+      "17",
+      "51",
+      "9"
+     ],
+     "a": 0,
+     "e": "Zusammengefügt: [9, 17, 44, 51, 53, 58]."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [10, 27, 46] und [18, 33, 38] zusammen. Welches Element steht danach an Position 4 (gezählt ab 1)?",
+     "c": [
+      "33",
+      "18",
+      "27",
+      "10"
+     ],
+     "a": 0,
+     "e": "Zusammengefügt: [10, 18, 27, 33, 38, 46]."
+    }
+   ]
+  },
+  {
+   "title": "Einfache Verfahren",
+   "items": [
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [27, 30, 12, 17, 33, 20] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[12, 17, 27, 30, 33, 20]",
+      "[12, 17, 20, 27, 30, 33]",
+      "[27, 30, 12, 17, 33, 20]",
+      "[12, 27, 30, 17, 33, 20]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [12, 27, 30, 17, 33, 20]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [46, 41, 50, 57, 23, 42] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[23, 41, 42, 46, 50, 57]",
+      "[23, 41, 42, 57, 46, 50]",
+      "[46, 41, 50, 57, 23, 42]",
+      "[41, 46, 50, 57, 23, 42]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [23, 41, 42, 57, 46, 50]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [13, 54, 12, 2, 19, 48] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[2, 12, 13, 19, 48, 54]",
+      "[13, 54, 12, 2, 19, 48]",
+      "[2, 12, 13, 54, 19, 48]",
+      "[48, 19, 54, 13, 12, 2]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [2, 12, 13, 54, 19, 48]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [35, 58, 15, 2, 41, 49] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[35, 58, 15, 2, 41, 49]",
+      "[15, 35, 58, 2, 41, 49]",
+      "[2, 15, 35, 41, 49, 58]",
+      "[2, 15, 58, 35, 41, 49]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [2, 15, 58, 35, 41, 49]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [17, 4, 35, 52, 48, 11] aufsteigend. Wie sieht die Liste nach 3 Durchläufen aus?",
+     "c": [
+      "[4, 17, 35, 52, 48, 11]",
+      "[4, 11, 17, 52, 48, 35]",
+      "[17, 4, 35, 52, 48, 11]",
+      "[4, 11, 17, 35, 48, 52]"
+     ],
+     "a": 1,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [4, 11, 17, 52, 48, 35]."
+    },
+    {
+     "q": "Wie sieht die Liste [44, 49, 46, 37, 11] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[49, 46, 37, 11, 44]",
+      "[11, 37, 44, 46, 49]",
+      "[44, 46, 37, 11, 49]",
+      "[49, 44, 46, 37, 11]"
+     ],
+     "a": 2,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (49) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [46, 35, 9, 5, 1, 47] (aufsteigend)?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke größer ist: 4 Vertauschungen. Ergebnis: [35, 9, 5, 1, 46, 47]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [16, 39, 57, 20, 9, 33] aufsteigend. Wie sieht die Liste nach 2 Durchläufen aus?",
+     "c": [
+      "[16, 39, 57, 20, 9, 33]",
+      "[9, 16, 20, 33, 39, 57]",
+      "[33, 39, 20, 57, 16, 9]",
+      "[9, 16, 57, 20, 39, 33]"
+     ],
+     "a": 3,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [9, 16, 57, 20, 39, 33]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [25, 40, 44, 1, 41] (aufsteigend)?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke größer ist: 2 Vertauschungen. Ergebnis: [25, 40, 1, 41, 44]."
+    },
+    {
+     "q": "Wie sieht die Liste [30, 15, 28, 3, 41, 6] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[15, 30, 28, 3, 41, 6]",
+      "[15, 28, 3, 30, 6, 41]",
+      "[15, 28, 3, 41, 6, 30]",
+      "[3, 6, 15, 28, 30, 41]"
+     ],
+     "a": 1,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (41) am Ende."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [52, 30, 18, 1, 51, 3] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[1, 30, 18, 52, 51, 3]",
+      "[52, 30, 18, 1, 51, 3]",
+      "[30, 52, 18, 1, 51, 3]",
+      "[1, 3, 18, 30, 51, 52]"
+     ],
+     "a": 0,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [1, 30, 18, 52, 51, 3]."
+    },
+    {
+     "q": "Selectionsort (Sortieren durch Auswahl) sortiert [17, 20, 29, 9, 48, 5] aufsteigend. Wie sieht die Liste nach 1 Durchlauf aus?",
+     "c": [
+      "[5, 9, 17, 20, 29, 48]",
+      "[17, 20, 29, 9, 48, 5]",
+      "[5, 20, 29, 9, 48, 17]",
+      "[17, 48, 9, 29, 20, 5]"
+     ],
+     "a": 2,
+     "e": "In jedem Durchlauf wird das kleinste Element des unsortierten Teils gesucht und nach vorne getauscht: [5, 20, 29, 9, 48, 17]."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [38, 28, 19, 2, 41] (aufsteigend)?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke größer ist: 3 Vertauschungen. Ergebnis: [28, 19, 2, 38, 41]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [42, 39, 16, 9, 37, 17] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[9, 16, 39, 42, 37, 17]",
+      "[42, 39, 16, 9, 37, 17]",
+      "[9, 16, 17, 37, 39, 42]",
+      "[16, 39, 42, 9, 37, 17]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [16, 39, 42, 9, 37, 17]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [2, 47, 25, 3, 6, 5] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[2, 47, 25, 3, 6, 5]",
+      "[2, 3, 25, 47, 6, 5]",
+      "[2, 3, 5, 6, 25, 47]",
+      "[2, 25, 47, 3, 6, 5]"
+     ],
+     "a": 3,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [2, 25, 47, 3, 6, 5]."
+    },
+    {
+     "q": "Wie sieht die Liste [39, 49, 33, 44, 8, 37] nach dem ersten Durchlauf von Bubblesort (aufsteigend) aus?",
+     "c": [
+      "[39, 33, 44, 8, 37, 49]",
+      "[49, 33, 44, 8, 37, 39]",
+      "[49, 39, 33, 44, 8, 37]",
+      "[8, 33, 37, 39, 44, 49]"
+     ],
+     "a": 0,
+     "e": "Vergleiche von links je zwei Nachbarn und tausche, wenn sie falsch herum stehen. Nach dem ersten Durchlauf steht das größte Element (49) am Ende."
+    },
+    {
+     "q": "Wie viele Vertauschungen macht Bubblesort im ersten Durchlauf bei [19, 27, 6, 4, 34, 14] (aufsteigend)?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Jedes Nachbarpaar wird einmal verglichen und getauscht, wenn das linke größer ist: 3 Vertauschungen. Ergebnis: [19, 6, 4, 27, 14, 34]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [24, 15, 7, 33, 48, 21] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[15, 24, 7, 33, 48, 21]",
+      "[7, 15, 21, 24, 33, 48]",
+      "[7, 15, 24, 33, 48, 21]",
+      "[24, 15, 7, 33, 48, 21]"
+     ],
+     "a": 2,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [7, 15, 24, 33, 48, 21]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [42, 28, 4, 22, 2, 37] aufsteigend. Wie sieht die Liste aus, wenn die ersten 4 Elemente eingefügt sind?",
+     "c": [
+      "[2, 4, 22, 28, 42, 37]",
+      "[2, 4, 22, 28, 37, 42]",
+      "[4, 22, 28, 42, 2, 37]",
+      "[42, 28, 4, 22, 2, 37]"
+     ],
+     "a": 2,
+     "e": "Die ersten 4 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [4, 22, 28, 42, 2, 37]."
+    },
+    {
+     "q": "Insertionsort (Sortieren durch Einfügen) sortiert [32, 34, 31, 27, 29, 41] aufsteigend. Wie sieht die Liste aus, wenn die ersten 3 Elemente eingefügt sind?",
+     "c": [
+      "[31, 32, 34, 27, 29, 41]",
+      "[27, 31, 32, 34, 29, 41]",
+      "[27, 29, 31, 32, 34, 41]",
+      "[32, 34, 31, 27, 29, 41]"
+     ],
+     "a": 0,
+     "e": "Die ersten 3 Elemente sind untereinander sortiert, der Rest ist noch unverändert: [31, 32, 34, 27, 29, 41]."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet der Begriff bester Fall?",
+     "c": [
+      "Laufzeit von Bubblesort",
+      "teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Eingabe, bei der ein Algorithmus am schnellsten ist"
+     ],
+     "a": 3,
+     "e": "Bester Fall: Eingabe, bei der ein Algorithmus am schnellsten ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "schlechtester Fall – Eingabe, bei der ein Algorithmus am längsten braucht",
+      "bester Fall – Laufzeit von Bubblesort",
+      "Pivotelement – Vergleichswert, an dem Quicksort die Liste teilt",
+      "In-place-Verfahren – sortiert ohne zusätzliche große Liste"
+     ],
+     "a": 1,
+     "e": "Richtig ist: bester Fall – Eingabe, bei der ein Algorithmus am schnellsten ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "In-place-Verfahren – teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "Quicksort – teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "Teile und herrsche – ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Mergesort – teilt die Liste, sortiert die Hälften und fügt sie zusammen"
+     ],
+     "a": 0,
+     "e": "Richtig ist: In-place-Verfahren – sortiert ohne zusätzliche große Liste."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: teilt die Liste, sortiert die Hälften und fügt sie zusammen?",
+     "c": [
+      "O(n²)",
+      "bester Fall",
+      "Mergesort",
+      "Pivotelement"
+     ],
+     "a": 2,
+     "e": "Mergesort: teilt die Liste, sortiert die Hälften und fügt sie zusammen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: sortiert ohne zusätzliche große Liste?",
+     "c": [
+      "Mergesort",
+      "schlechtester Fall",
+      "O(n²)",
+      "In-place-Verfahren"
+     ],
+     "a": 3,
+     "e": "In-place-Verfahren: sortiert ohne zusätzliche große Liste."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "O(n²) – teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "Teile und herrsche – ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Quicksort – Eingabe, bei der ein Algorithmus am längsten braucht",
+      "In-place-Verfahren – teilt die Liste mit einem Pivotelement in kleinere und größere Werte"
+     ],
+     "a": 1,
+     "e": "Teile und herrsche: ein Problem in kleinere gleichartige Teilprobleme zerlegen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Teile und herrsche – Laufzeit von Mergesort",
+      "Quicksort – Vergleichswert, an dem Quicksort die Liste teilt",
+      "Pivotelement – Eingabe, bei der ein Algorithmus am schnellsten ist",
+      "bester Fall – Eingabe, bei der ein Algorithmus am schnellsten ist"
+     ],
+     "a": 3,
+     "e": "Bester Fall: Eingabe, bei der ein Algorithmus am schnellsten ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Laufzeit von Mergesort?",
+     "c": [
+      "Mergesort",
+      "O(n log n)",
+      "O(n²)",
+      "Pivotelement"
+     ],
+     "a": 1,
+     "e": "O(n log n): Laufzeit von Mergesort."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Laufzeit von Bubblesort?",
+     "c": [
+      "In-place-Verfahren",
+      "O(n log n)",
+      "O(n²)",
+      "bester Fall"
+     ],
+     "a": 2,
+     "e": "O(n²): Laufzeit von Bubblesort."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Vergleichswert, an dem Quicksort die Liste teilt?",
+     "c": [
+      "Mergesort",
+      "Teile und herrsche",
+      "schlechtester Fall",
+      "Pivotelement"
+     ],
+     "a": 3,
+     "e": "Pivotelement: Vergleichswert, an dem Quicksort die Liste teilt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: ein Problem in kleinere gleichartige Teilprobleme zerlegen?",
+     "c": [
+      "Quicksort",
+      "Pivotelement",
+      "schlechtester Fall",
+      "Teile und herrsche"
+     ],
+     "a": 3,
+     "e": "Teile und herrsche: ein Problem in kleinere gleichartige Teilprobleme zerlegen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Eingabe, bei der ein Algorithmus am längsten braucht?",
+     "c": [
+      "Quicksort",
+      "O(n log n)",
+      "schlechtester Fall",
+      "In-place-Verfahren"
+     ],
+     "a": 2,
+     "e": "Schlechtester Fall: Eingabe, bei der ein Algorithmus am längsten braucht."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: teilt die Liste mit einem Pivotelement in kleinere und größere Werte?",
+     "c": [
+      "Pivotelement",
+      "Quicksort",
+      "Mergesort",
+      "bester Fall"
+     ],
+     "a": 1,
+     "e": "Quicksort: teilt die Liste mit einem Pivotelement in kleinere und größere Werte."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "bester Fall – Eingabe, bei der ein Algorithmus am schnellsten ist",
+      "In-place-Verfahren – sortiert ohne zusätzliche große Liste",
+      "O(n log n) – teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "schlechtester Fall – Eingabe, bei der ein Algorithmus am längsten braucht"
+     ],
+     "a": 2,
+     "e": "Richtig ist: O(n log n) – Laufzeit von Mergesort."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "O(n²) – teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "O(n log n) – Laufzeit von Mergesort",
+      "Pivotelement – Vergleichswert, an dem Quicksort die Liste teilt",
+      "Quicksort – teilt die Liste mit einem Pivotelement in kleinere und größere Werte"
+     ],
+     "a": 0,
+     "e": "Richtig ist: O(n²) – Laufzeit von Bubblesort."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "schlechtester Fall – Laufzeit von Bubblesort",
+      "Teile und herrsche – teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "Mergesort – teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "O(n²) – Vergleichswert, an dem Quicksort die Liste teilt"
+     ],
+     "a": 2,
+     "e": "Mergesort: teilt die Liste, sortiert die Hälften und fügt sie zusammen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Pivotelement?",
+     "c": [
+      "Vergleichswert, an dem Quicksort die Liste teilt",
+      "teilt die Liste mit einem Pivotelement in kleinere und größere Werte",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "Eingabe, bei der ein Algorithmus am längsten braucht"
+     ],
+     "a": 0,
+     "e": "Pivotelement: Vergleichswert, an dem Quicksort die Liste teilt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Pivotelement – sortiert ohne zusätzliche große Liste",
+      "O(n log n) – Laufzeit von Mergesort",
+      "schlechtester Fall – Eingabe, bei der ein Algorithmus am längsten braucht",
+      "Teile und herrsche – ein Problem in kleinere gleichartige Teilprobleme zerlegen"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Pivotelement – Vergleichswert, an dem Quicksort die Liste teilt."
+    },
+    {
+     "q": "Was bedeutet der Begriff In-place-Verfahren?",
+     "c": [
+      "sortiert ohne zusätzliche große Liste",
+      "Laufzeit von Mergesort",
+      "teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "Vergleichswert, an dem Quicksort die Liste teilt"
+     ],
+     "a": 0,
+     "e": "In-place-Verfahren: sortiert ohne zusätzliche große Liste."
+    },
+    {
+     "q": "Was bedeutet der Begriff schlechtester Fall?",
+     "c": [
+      "teilt die Liste, sortiert die Hälften und fügt sie zusammen",
+      "Eingabe, bei der ein Algorithmus am längsten braucht",
+      "ein Problem in kleinere gleichartige Teilprobleme zerlegen",
+      "teilt die Liste mit einem Pivotelement in kleinere und größere Werte"
+     ],
+     "a": 1,
+     "e": "Schlechtester Fall: Eingabe, bei der ein Algorithmus am längsten braucht."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Bubblesort ist für eine Million Zahlen am schnellsten.",
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Mergesort hat die Laufzeit O(n²)."
+     ],
+     "a": 1,
+     "e": "Quicksort ist im schlechtesten Fall quadratisch."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Mergesort hat die Laufzeit O(n²).",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 2,
+     "e": "Mergesort hat auch im schlechtesten Fall O(n log n)."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Mergesort fügt unsortierte Listen zusammen."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Mergesort fügt unsortierte Listen zusammen“ ist falsch. Er fügt sortierte Teillisten zusammen."
+    },
+    {
+     "q": "Was stimmt nicht über Sortierverfahren?",
+     "c": [
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Insertionsort ist bei fast sortierten Listen schnell."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Mergesort fügt unsortierte Listen zusammen“ ist falsch. Er fügt sortierte Teillisten zusammen."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 0,
+     "e": "Quicksort ist im schlechtesten Fall quadratisch."
+    },
+    {
+     "q": "Was stimmt nicht über Sortierverfahren?",
+     "c": [
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Für große Listen ist O(n log n) viel schneller als O(n²).",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Bubblesort ist für eine Million Zahlen am schnellsten“ ist falsch. Bubblesort ist quadratisch und sehr langsam."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist falsch?",
+     "c": [
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Für große Listen ist O(n log n) viel schneller als O(n²).",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Teile und herrsche löst Teilprobleme rekursiv."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Mergesort hat die Laufzeit O(n²)“ ist falsch. Mergesort hat O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist richtig?",
+     "c": [
+      "Das Pivot muss das größte Element sein.",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 2,
+     "e": "Mergesort hat auch im schlechtesten Fall O(n log n)."
+    },
+    {
+     "q": "Was stimmt über Laufzeiten?",
+     "c": [
+      "Für große Listen ist O(n log n) viel schneller als O(n²).",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Das Pivot muss das größte Element sein.",
+      "Mergesort hat die Laufzeit O(n²)."
+     ],
+     "a": 0,
+     "e": "Für große Listen ist O(n log n) viel schneller als O(n²)."
+    },
+    {
+     "q": "Was stimmt nicht über Sortierverfahren?",
+     "c": [
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Für große Listen ist O(n log n) viel schneller als O(n²).",
+      "Insertionsort ist bei fast sortierten Listen schnell."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Mergesort hat die Laufzeit O(n²)“ ist falsch. Mergesort hat O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Bubblesort ist für eine Million Zahlen am schnellsten.",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Das Pivot muss das größte Element sein.",
+      "Insertionsort ist bei fast sortierten Listen schnell."
+     ],
+     "a": 3,
+     "e": "Insertionsort ist bei fast sortierten Listen schnell."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Das Pivot muss das größte Element sein.",
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n)."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Das Pivot muss das größte Element sein“ ist falsch. Es kann jedes Element sein."
+    },
+    {
+     "q": "Was stimmt über Sortierverfahren?",
+     "c": [
+      "Das Pivot muss das größte Element sein.",
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 1,
+     "e": "Quicksort ist im schlechtesten Fall quadratisch."
+    },
+    {
+     "q": "Was stimmt nicht über Laufzeiten?",
+     "c": [
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Das Pivot muss das größte Element sein."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Das Pivot muss das größte Element sein“ ist falsch. Es kann jedes Element sein."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Das Pivot muss das größte Element sein.",
+      "Bubblesort ist für eine Million Zahlen am schnellsten.",
+      "Quicksort ist im schlechtesten Fall quadratisch.",
+      "Mergesort hat die Laufzeit O(n²)."
+     ],
+     "a": 2,
+     "e": "Quicksort ist im schlechtesten Fall quadratisch."
+    },
+    {
+     "q": "Welche Aussage über Sortierverfahren ist richtig?",
+     "c": [
+      "Bubblesort ist für eine Million Zahlen am schnellsten.",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Teile und herrsche löst Teilprobleme rekursiv."
+     ],
+     "a": 3,
+     "e": "Teile und herrsche löst Teilprobleme rekursiv."
+    },
+    {
+     "q": "Was stimmt über Sortierverfahren?",
+     "c": [
+      "Mergesort hat die Laufzeit O(n²).",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Bubblesort ist für eine Million Zahlen am schnellsten."
+     ],
+     "a": 1,
+     "e": "Mergesort hat auch im schlechtesten Fall O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Insertionsort ist bei fast sortierten Listen schnell.",
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Mergesort hat die Laufzeit O(n²).",
+      "Mergesort hat auch im schlechtesten Fall O(n log n)."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Mergesort hat die Laufzeit O(n²)“ ist falsch. Mergesort hat O(n log n)."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Teile und herrsche löst Teilprobleme rekursiv.",
+      "Mergesort fügt unsortierte Listen zusammen.",
+      "Insertionsort ist bei fast sortierten Listen schnell.",
+      "Quicksort ist im schlechtesten Fall quadratisch."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Mergesort fügt unsortierte Listen zusammen“ ist falsch. Er fügt sortierte Teillisten zusammen."
+    },
+    {
+     "q": "Welche Aussage über Laufzeiten ist falsch?",
+     "c": [
+      "Bubblesort ist für eine Million Zahlen am schnellsten.",
+      "Insertionsort ist bei fast sortierten Listen schnell.",
+      "Mergesort hat auch im schlechtesten Fall O(n log n).",
+      "Teile und herrsche löst Teilprobleme rekursiv."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Bubblesort ist für eine Million Zahlen am schnellsten“ ist falsch. Bubblesort ist quadratisch und sehr langsam."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 1000?",
+     "c": [
+      "1 · 10⁶",
+      "2000",
+      "1000",
+      "10 000"
+     ],
+     "a": 0,
+     "e": "n² = 1000 · 1000 = 1 · 10⁶."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [8, 47, 56] und [24, 42, 57] zusammen. Welches Element steht danach an Position 2 (gezählt ab 1)?",
+     "c": [
+      "47",
+      "42",
+      "24",
+      "8"
+     ],
+     "a": 2,
+     "e": "Zusammengefügt: [8, 24, 42, 47, 56, 57]."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Insertionsort im schlechtesten Fall</b>?",
+     "c": [
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "a": 1,
+     "e": "Insertionsort im schlechtesten Fall: O(n²)."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 22 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "484",
+      "4,19 · 10⁶",
+      "10 648",
+      "44"
+     ],
+     "a": 1,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>22</sup> = 4,19 · 10⁶."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (4) teilt [4, 3, 9, 34, 1, 26]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[1, 3, 9]",
+      "[3, 1, 9]",
+      "[3, 1]",
+      "[9, 34, 26]"
+     ],
+     "a": 2,
+     "e": "Links landen alle Werte kleiner als das Pivot 4, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Mergesort halbiert eine Liste mit 16 Elementen immer wieder. Wie viele Teilungsebenen braucht man bis zu Listen mit einem Element?",
+     "c": [
+      "5",
+      "8",
+      "4",
+      "16"
+     ],
+     "a": 2,
+     "e": "2<sup>4</sup> = 16, also 4 Ebenen."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 11 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "1331",
+      "121",
+      "2048",
+      "22"
+     ],
+     "a": 2,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>11</sup> = 2048."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [2, 14, 37] und [15, 17, 32] zusammen. Welches Element steht danach an Position 4 (gezählt ab 1)?",
+     "c": [
+      "14",
+      "15",
+      "2",
+      "17"
+     ],
+     "a": 3,
+     "e": "Zusammengefügt: [2, 14, 15, 17, 32, 37]."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 25 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "3,36 · 10⁷",
+      "50",
+      "15 625",
+      "625"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>25</sup> = 3,36 · 10⁷."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 19 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "524 288",
+      "6859",
+      "38",
+      "361"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>19</sup> = 524 288."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (15) teilt [15, 37, 31, 6, 29, 28]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[37, 31, 29, 28]",
+      "[6]",
+      "[6, 28]",
+      "[6, 37]"
+     ],
+     "a": 1,
+     "e": "Links landen alle Werte kleiner als das Pivot 15, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Mergesort</b>?",
+     "c": [
+      "O(log n)",
+      "O(1)",
+      "O(2ⁿ)",
+      "O(n log n)"
+     ],
+     "a": 3,
+     "e": "Mergesort: O(n log n)."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>alle Teilmengen einer Menge aufzählen</b>?",
+     "c": [
+      "O(1)",
+      "O(2ⁿ)",
+      "O(log n)",
+      "O(n²)"
+     ],
+     "a": 1,
+     "e": "alle Teilmengen einer Menge aufzählen: O(2ⁿ)."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (23) teilt [23, 18, 26, 15, 21, 17]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[15, 17, 18, 21, 26]",
+      "[18, 15, 21, 17]",
+      "[26]",
+      "[18, 15, 21, 17, 26]"
+     ],
+     "a": 1,
+     "e": "Links landen alle Werte kleiner als das Pivot 23, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Maximum einer unsortierten Liste suchen</b>?",
+     "c": [
+      "O(n log n)",
+      "O(log n)",
+      "O(n²)",
+      "O(n)"
+     ],
+     "a": 3,
+     "e": "Maximum einer unsortierten Liste suchen: O(n)."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 16 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "4096",
+      "32",
+      "256",
+      "65 536"
+     ],
+     "a": 3,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>16</sup> = 65 536."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 24 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "1,68 · 10⁷",
+      "13 824",
+      "48",
+      "576"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>24</sup> = 1,68 · 10⁷."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [18, 25, 39] und [17, 56, 59] zusammen. Welches Element steht danach an Position 3 (gezählt ab 1)?",
+     "c": [
+      "18",
+      "17",
+      "25",
+      "39"
+     ],
+     "a": 2,
+     "e": "Zusammengefügt: [17, 18, 25, 39, 56, 59]."
+    },
+    {
+     "q": "Quicksort mit dem ersten Element als Pivot (28) teilt [28, 39, 37, 33, 36, 5]. Welche Elemente kommen in den linken Teil?",
+     "c": [
+      "[39, 37, 33, 36]",
+      "[5, 39]",
+      "[5, 33]",
+      "[5]"
+     ],
+     "a": 3,
+     "e": "Links landen alle Werte kleiner als das Pivot 28, in der Reihenfolge der Liste."
+    },
+    {
+     "q": "Mergesort fügt die sortierten Listen [20, 32, 54] und [16, 17, 49] zusammen. Welches Element steht danach an Position 2 (gezählt ab 1)?",
+     "c": [
+      "17",
+      "16",
+      "20",
+      "32"
+     ],
+     "a": 0,
+     "e": "Zusammengefügt: [16, 17, 20, 32, 49, 54]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

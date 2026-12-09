@@ -1,0 +1,1157 @@
+{
+ "slug": "zahlendarstellung-im-computer",
+ "title": "Zahlen- und Zeichendarstellung im Computer",
+ "seo_title": "Zahlendarstellung – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Zahlendarstellung",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler stellen ganze Zahlen im Zweierkomplement und Kommazahlen als Gleitkommazahlen dar und erklären Rundungsfehler und Zeichencodierungen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Zahlendarstellung für Informatik in Klasse 11: Bit und Wertebereich, Zweierkomplement, Überlauf, Gleitkommazahlen, Rundungsfehler, Hexadezimalsystem, Unicode und UTF-8. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Mit n Bit gibt es 2ⁿ Werte",
+ "key_sub": "Ganze Zahlen werden im Zweierkomplement gespeichert, Kommazahlen als Gleitkommazahlen mit möglichen Rundungsfehlern.",
+ "body_html": "<h2>So geht's</h2><p>Mit <b>n Bit</b> gibt es 2<sup>n</sup> Kombinationen; im <b>Zweierkomplement</b> reicht der Bereich von −2<sup>n−1</sup> bis 2<sup>n−1</sup> − 1.</p><p><b>Gleitkommazahlen</b> bestehen aus Vorzeichen, Mantisse und Exponent; Zahlen wie 0,1 sind nicht exakt darstellbar.</p><p><b>UTF-8</b> speichert Unicode-Zeichen mit 1 bis 4 Byte.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Wie lautet −5 im 8-Bit-Zweierkomplement?</p><p class='sn-ex-s'>5 = 00000101.</p><p class='sn-ex-s'>Umkehren: 11111010.</p><p class='sn-ex-s'>Plus 1: 11111011.</p><p class='sn-ex-a'>Lösung: 11111011</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Beim Zweierkomplement die 1 vergessen.</td><td>Erst umkehren, dann 1 addieren.</td></tr><tr><td>Gleitkommazahlen mit == vergleichen.</td><td>Besser prüfen, ob die Differenz sehr klein ist.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum ist 0,1 + 0,2 nicht genau 0,3?",
+   "a": "0,1 und 0,2 sind binär periodisch und werden gerundet."
+  },
+  {
+   "q": "Warum gibt es Unicode?",
+   "a": "ASCII kennt nur 128 Zeichen; Unicode umfasst die Schriftzeichen aller Sprachen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Wertebereiche und Gleitkomma",
+   "items": [
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>3 Bit</b> darstellen?",
+     "c": [
+      "9",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 3,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>3</sup> = 8."
+    },
+    {
+     "q": "Was liefert Python für <b>1,5 + 2,25 == 3,75</b> (mit Punkt statt Komma)?",
+     "c": [
+      "Fehler",
+      "False",
+      "True",
+      "None"
+     ],
+     "a": 2,
+     "e": "1,5 und 2,25 lassen sich binär exakt darstellen."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>13 Bit</b> darstellen?",
+     "c": [
+      "26",
+      "8192",
+      "169",
+      "8191"
+     ],
+     "a": 1,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>13</sup> = 8192."
+    },
+    {
+     "q": "Welche größte positive Zahl lässt sich im Zweierkomplement mit <b>4 Bit</b> darstellen?",
+     "c": [
+      "7",
+      "8",
+      "15",
+      "16"
+     ],
+     "a": 0,
+     "e": "Das höchste Bit ist das Vorzeichen; positiv geht es bis 2<sup>3</sup> − 1 = 7."
+    },
+    {
+     "q": "Was liefert Python für <b>0,5 + 0,25 == 0,75</b> (mit Punkt statt Komma)?",
+     "c": [
+      "None",
+      "Fehler",
+      "False",
+      "True"
+     ],
+     "a": 3,
+     "e": "0,5 und 0,25 sind Zweierpotenzen und binär exakt darstellbar."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>10 Bit</b> darstellen?",
+     "c": [
+      "20",
+      "1023",
+      "100",
+      "1024"
+     ],
+     "a": 3,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>10</sup> = 1024."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>8 Bit</b> darstellen?",
+     "c": [
+      "256",
+      "255",
+      "64",
+      "16"
+     ],
+     "a": 0,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>8</sup> = 256."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>11 Bit</b> darstellen?",
+     "c": [
+      "121",
+      "22",
+      "2048",
+      "2047"
+     ],
+     "a": 2,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>11</sup> = 2048."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>14 Bit</b> darstellen?",
+     "c": [
+      "196",
+      "16 384",
+      "16 383",
+      "28"
+     ],
+     "a": 1,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>14</sup> = 16 384."
+    },
+    {
+     "q": "Was liefert Python für <b>0,1 + 0,2 == 0,3</b> (mit Punkt statt Komma)?",
+     "c": [
+      "None",
+      "True",
+      "Fehler",
+      "False"
+     ],
+     "a": 3,
+     "e": "0,1 und 0,2 sind binär nicht exakt darstellbar; die Summe ist 0,30000000000000004."
+    },
+    {
+     "q": "Welche größte positive Zahl lässt sich im Zweierkomplement mit <b>8 Bit</b> darstellen?",
+     "c": [
+      "128",
+      "256",
+      "127",
+      "255"
+     ],
+     "a": 2,
+     "e": "Das höchste Bit ist das Vorzeichen; positiv geht es bis 2<sup>7</sup> − 1 = 127."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>7 Bit</b> darstellen?",
+     "c": [
+      "14",
+      "127",
+      "49",
+      "128"
+     ],
+     "a": 3,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>7</sup> = 128."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>6 Bit</b> darstellen?",
+     "c": [
+      "36",
+      "64",
+      "63",
+      "12"
+     ],
+     "a": 1,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>6</sup> = 64."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>15 Bit</b> darstellen?",
+     "c": [
+      "32 768",
+      "225",
+      "32 767",
+      "30"
+     ],
+     "a": 0,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>15</sup> = 32 768."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>16 Bit</b> darstellen?",
+     "c": [
+      "32",
+      "65 535",
+      "65 536",
+      "256"
+     ],
+     "a": 2,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>16</sup> = 65 536."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>12 Bit</b> darstellen?",
+     "c": [
+      "24",
+      "144",
+      "4096",
+      "4095"
+     ],
+     "a": 2,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>12</sup> = 4096."
+    },
+    {
+     "q": "Welche größte positive Zahl lässt sich im Zweierkomplement mit <b>16 Bit</b> darstellen?",
+     "c": [
+      "32 767",
+      "65 535",
+      "32 768",
+      "65 536"
+     ],
+     "a": 0,
+     "e": "Das höchste Bit ist das Vorzeichen; positiv geht es bis 2<sup>15</sup> − 1 = 32 767."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>5 Bit</b> darstellen?",
+     "c": [
+      "10",
+      "32",
+      "31",
+      "25"
+     ],
+     "a": 1,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>5</sup> = 32."
+    },
+    {
+     "q": "Was liefert Python für <b>0,1 + 0,1 + 0,1 == 0,3</b> (mit Punkt statt Komma)?",
+     "c": [
+      "False",
+      "True",
+      "Fehler",
+      "None"
+     ],
+     "a": 0,
+     "e": "0,1 ist binär ein periodischer Bruch; es entsteht ein Rundungsfehler."
+    },
+    {
+     "q": "Wie viele verschiedene Werte lassen sich mit <b>9 Bit</b> darstellen?",
+     "c": [
+      "18",
+      "512",
+      "511",
+      "81"
+     ],
+     "a": 1,
+     "e": "Mit n Bit gibt es 2<sup>n</sup> Kombinationen: 2<sup>9</sup> = 512."
+    }
+   ]
+  },
+  {
+   "title": "Zweierkomplement",
+   "items": [
+    {
+     "q": "Welche Dezimalzahl ist die Hexadezimalzahl <b>19</b>?",
+     "c": [
+      "145",
+      "26",
+      "19",
+      "25"
+     ],
+     "a": 3,
+     "e": "19 = 1 · 16 + 9 = 25."
+    },
+    {
+     "q": "Wie lautet <b>−61</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "00111101",
+      "11000011",
+      "10111101",
+      "11000010"
+     ],
+     "a": 1,
+     "e": "Schreibe 61 binär (00111101), kehre alle Bits um und addiere 1: 11000011."
+    },
+    {
+     "q": "Wie lautet die Binärzahl <b>00010101</b> als Hexadezimalzahl?",
+     "c": [
+      "25",
+      "15",
+      "14",
+      "51"
+     ],
+     "a": 1,
+     "e": "Teile in Vierergruppen: 0001 | 0101 → 1 und 5, also 15."
+    },
+    {
+     "q": "Welche Dezimalzahl ist die Hexadezimalzahl <b>DC</b>?",
+     "c": [
+      "221",
+      "204",
+      "220",
+      "205"
+     ],
+     "a": 2,
+     "e": "DC = 13 · 16 + 12 = 220."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11101001</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "24",
+      "23",
+      "22",
+      "233"
+     ],
+     "a": 1,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 23, also −23."
+    },
+    {
+     "q": "Wie lautet <b>−58</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "10111010",
+      "00111010",
+      "11000110",
+      "11000111"
+     ],
+     "a": 2,
+     "e": "Schreibe 58 binär (00111010), kehre alle Bits um und addiere 1: 11000110."
+    },
+    {
+     "q": "Welche Dezimalzahl ist die Hexadezimalzahl <b>C1</b>?",
+     "c": [
+      "193",
+      "28",
+      "194",
+      "177"
+     ],
+     "a": 0,
+     "e": "C1 = 12 · 16 + 1 = 193."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11111101</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "253"
+     ],
+     "a": 2,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 3, also −3."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>10110010</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "79",
+      "178",
+      "78",
+      "77"
+     ],
+     "a": 2,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 78, also −78."
+    },
+    {
+     "q": "Wie lautet <b>−83</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "10101101",
+      "01010011",
+      "10101100",
+      "11010011"
+     ],
+     "a": 0,
+     "e": "Schreibe 83 binär (01010011), kehre alle Bits um und addiere 1: 10101101."
+    },
+    {
+     "q": "Wie lautet <b>74</b> als Hexadezimalzahl?",
+     "c": [
+      "A4",
+      "4B",
+      "4A",
+      "5A"
+     ],
+     "a": 2,
+     "e": "74 : 16 = 4 Rest 10, also 4A."
+    },
+    {
+     "q": "Wie lautet <b>−74</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "01001010",
+      "10110110",
+      "10110111",
+      "11001010"
+     ],
+     "a": 1,
+     "e": "Schreibe 74 binär (01001010), kehre alle Bits um und addiere 1: 10110110."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11011011</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "219",
+      "38",
+      "36",
+      "37"
+     ],
+     "a": 3,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 37, also −37."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11100000</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "32",
+      "224",
+      "33",
+      "31"
+     ],
+     "a": 0,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 32, also −32."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11001100</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "53",
+      "52",
+      "204",
+      "51"
+     ],
+     "a": 1,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 52, also −52."
+    },
+    {
+     "q": "Wie lautet <b>−18</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "11101111",
+      "10010010",
+      "00010010",
+      "11101110"
+     ],
+     "a": 3,
+     "e": "Schreibe 18 binär (00010010), kehre alle Bits um und addiere 1: 11101110."
+    },
+    {
+     "q": "Wie lautet <b>−56</b> im 8-Bit-Zweierkomplement?",
+     "c": [
+      "00111000",
+      "11001001",
+      "10111000",
+      "11001000"
+     ],
+     "a": 3,
+     "e": "Schreibe 56 binär (00111000), kehre alle Bits um und addiere 1: 11001000."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11111000</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "8",
+      "248",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 8, also −8."
+    },
+    {
+     "q": "Wie lautet <b>154</b> als Hexadezimalzahl?",
+     "c": [
+      "9A",
+      "AA",
+      "9B",
+      "A9"
+     ],
+     "a": 0,
+     "e": "154 : 16 = 9 Rest 10, also 9A."
+    },
+    {
+     "q": "Welche Dezimalzahl stellt <b>11010101</b> im 8-Bit-Zweierkomplement dar? (Gib den Betrag an.)",
+     "c": [
+      "44",
+      "213",
+      "42",
+      "43"
+     ],
+     "a": 3,
+     "e": "Die führende 1 zeigt eine negative Zahl. Bits umkehren und 1 addieren ergibt 43, also −43."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Rundungsfehler – Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "Unicode – Zeichensatz für die Schriftzeichen aller Sprachen",
+      "UTF-8 – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert",
+      "Mantisse – Darstellung mit Vorzeichen, Mantisse und Exponent"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Mantisse – die gültigen Ziffern einer Gleitkommazahl."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Darstellung ganzer Zahlen mit Vorzeichen?",
+     "c": [
+      "Unicode",
+      "Zweierkomplement",
+      "UTF-8",
+      "Hexadezimalsystem"
+     ],
+     "a": 1,
+     "e": "Zweierkomplement: Darstellung ganzer Zahlen mit Vorzeichen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Rundungsfehler – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert",
+      "Gleitkommazahl – Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "Mantisse – Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "Hexadezimalsystem – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert"
+     ],
+     "a": 1,
+     "e": "Gleitkommazahl: Darstellung mit Vorzeichen, Mantisse und Exponent."
+    },
+    {
+     "q": "Was bedeutet der Begriff Rundungsfehler?",
+     "c": [
+      "gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert"
+     ],
+     "a": 2,
+     "e": "Rundungsfehler: Abweichung, weil eine Zahl nicht exakt darstellbar ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff Gleitkommazahl?",
+     "c": [
+      "gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Zeichensatz für die Schriftzeichen aller Sprachen",
+      "Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "Darstellung mit Vorzeichen, Mantisse und Exponent"
+     ],
+     "a": 3,
+     "e": "Gleitkommazahl: Darstellung mit Vorzeichen, Mantisse und Exponent."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert?",
+     "c": [
+      "Zweierkomplement",
+      "Unicode",
+      "Mantisse",
+      "UTF-8"
+     ],
+     "a": 3,
+     "e": "UTF-8: Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Überlauf – Ergebnis passt nicht in die verfügbaren Bit",
+      "Unicode – Zeichensatz für die Schriftzeichen aller Sprachen",
+      "Mantisse – die gültigen Ziffern einer Gleitkommazahl",
+      "Gleitkommazahl – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Gleitkommazahl – Darstellung mit Vorzeichen, Mantisse und Exponent."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Hexadezimalsystem – Zahlensystem mit der Basis 16",
+      "Unicode – die gültigen Ziffern einer Gleitkommazahl",
+      "Gleitkommazahl – Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "Überlauf – Ergebnis passt nicht in die verfügbaren Bit"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Unicode – Zeichensatz für die Schriftzeichen aller Sprachen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Zweierkomplement?",
+     "c": [
+      "Darstellung ganzer Zahlen mit Vorzeichen",
+      "Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "die gültigen Ziffern einer Gleitkommazahl",
+      "Zeichensatz für die Schriftzeichen aller Sprachen"
+     ],
+     "a": 0,
+     "e": "Zweierkomplement: Darstellung ganzer Zahlen mit Vorzeichen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Unicode?",
+     "c": [
+      "Ergebnis passt nicht in die verfügbaren Bit",
+      "gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Zeichensatz für die Schriftzeichen aller Sprachen",
+      "Abweichung, weil eine Zahl nicht exakt darstellbar ist"
+     ],
+     "a": 2,
+     "e": "Unicode: Zeichensatz für die Schriftzeichen aller Sprachen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Rundungsfehler – die gültigen Ziffern einer Gleitkommazahl",
+      "Zweierkomplement – Darstellung ganzer Zahlen mit Vorzeichen",
+      "UTF-8 – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert",
+      "Unicode – Zeichensatz für die Schriftzeichen aller Sprachen"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Rundungsfehler – Abweichung, weil eine Zahl nicht exakt darstellbar ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Darstellung mit Vorzeichen, Mantisse und Exponent?",
+     "c": [
+      "Zweierkomplement",
+      "Exponent",
+      "Gleitkommazahl",
+      "Unicode"
+     ],
+     "a": 2,
+     "e": "Gleitkommazahl: Darstellung mit Vorzeichen, Mantisse und Exponent."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Zweierkomplement – Darstellung ganzer Zahlen mit Vorzeichen",
+      "UTF-8 – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert",
+      "Gleitkommazahl – Darstellung mit Vorzeichen, Mantisse und Exponent",
+      "Rundungsfehler – gibt an, um wie viele Stellen das Komma verschoben wird"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Rundungsfehler – Abweichung, weil eine Zahl nicht exakt darstellbar ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "UTF-8 – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert",
+      "Zweierkomplement – Darstellung ganzer Zahlen mit Vorzeichen",
+      "Mantisse – Darstellung ganzer Zahlen mit Vorzeichen",
+      "Gleitkommazahl – Darstellung mit Vorzeichen, Mantisse und Exponent"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Mantisse – die gültigen Ziffern einer Gleitkommazahl."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Ergebnis passt nicht in die verfügbaren Bit?",
+     "c": [
+      "Überlauf",
+      "Zweierkomplement",
+      "Unicode",
+      "Rundungsfehler"
+     ],
+     "a": 0,
+     "e": "Überlauf: Ergebnis passt nicht in die verfügbaren Bit."
+    },
+    {
+     "q": "Was bedeutet der Begriff Mantisse?",
+     "c": [
+      "die gültigen Ziffern einer Gleitkommazahl",
+      "Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Darstellung mit Vorzeichen, Mantisse und Exponent"
+     ],
+     "a": 0,
+     "e": "Mantisse: die gültigen Ziffern einer Gleitkommazahl."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Rundungsfehler – Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "Mantisse – Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "UTF-8 – Darstellung ganzer Zahlen mit Vorzeichen",
+      "Exponent – Darstellung ganzer Zahlen mit Vorzeichen"
+     ],
+     "a": 0,
+     "e": "Rundungsfehler: Abweichung, weil eine Zahl nicht exakt darstellbar ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff Exponent?",
+     "c": [
+      "Darstellung ganzer Zahlen mit Vorzeichen",
+      "gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Abweichung, weil eine Zahl nicht exakt darstellbar ist",
+      "Ergebnis passt nicht in die verfügbaren Bit"
+     ],
+     "a": 1,
+     "e": "Exponent: gibt an, um wie viele Stellen das Komma verschoben wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Überlauf – Ergebnis passt nicht in die verfügbaren Bit",
+      "UTF-8 – gibt an, um wie viele Stellen das Komma verschoben wird",
+      "Zweierkomplement – Darstellung ganzer Zahlen mit Vorzeichen",
+      "Unicode – Zeichensatz für die Schriftzeichen aller Sprachen"
+     ],
+     "a": 1,
+     "e": "Richtig ist: UTF-8 – Codierung, die Unicode-Zeichen mit 1 bis 4 Byte speichert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Abweichung, weil eine Zahl nicht exakt darstellbar ist?",
+     "c": [
+      "Hexadezimalsystem",
+      "Gleitkommazahl",
+      "Rundungsfehler",
+      "Unicode"
+     ],
+     "a": 2,
+     "e": "Rundungsfehler: Abweichung, weil eine Zahl nicht exakt darstellbar ist."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt über Zeichencodierung?",
+     "c": [
+      "Mit 16 Bit gibt es 32 Werte.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Im Zweierkomplement gibt es zwei Nullen."
+     ],
+     "a": 2,
+     "e": "0,1 ist im Binärsystem nicht exakt darstellbar."
+    },
+    {
+     "q": "Was stimmt nicht über Zahlendarstellung?",
+     "c": [
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar."
+     ],
+     "a": 2,
+     "e": "Die Aussage „UTF-8 braucht für jedes Zeichen 4 Byte“ ist falsch. Es braucht 1 bis 4 Byte."
+    },
+    {
+     "q": "Welche Aussage über Zeichencodierung ist falsch?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Im Zweierkomplement gibt es zwei Nullen“ ist falsch. Es gibt nur eine Null."
+    },
+    {
+     "q": "Welche Aussage über Zahlendarstellung ist falsch?",
+     "c": [
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Im Zweierkomplement gibt es zwei Nullen“ ist falsch. Es gibt nur eine Null."
+    },
+    {
+     "q": "Welche Aussage über Zeichencodierung ist richtig?",
+     "c": [
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Gleitkommazahlen sind immer exakt.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte."
+     ],
+     "a": 0,
+     "e": "Ein Überlauf kann das Vorzeichen umkippen lassen."
+    },
+    {
+     "q": "Was stimmt über Zeichencodierung?",
+     "c": [
+      "Gleitkommazahlen sind immer exakt.",
+      "Mit 16 Bit gibt es 32 Werte.",
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen."
+     ],
+     "a": 3,
+     "e": "Ein Überlauf kann das Vorzeichen umkippen lassen."
+    },
+    {
+     "q": "Welche Aussage über Zeichencodierung ist richtig?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Gleitkommazahlen sind immer exakt.",
+      "Mit 16 Bit gibt es 32 Werte.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte."
+     ],
+     "a": 3,
+     "e": "Mit 8 Bit gibt es 256 verschiedene Werte."
+    },
+    {
+     "q": "Was stimmt nicht über Zahlendarstellung?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Im Zweierkomplement gibt es zwei Nullen“ ist falsch. Es gibt nur eine Null."
+    },
+    {
+     "q": "Welche Aussage über Zeichencodierung ist richtig?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte.",
+      "Gleitkommazahlen sind immer exakt."
+     ],
+     "a": 1,
+     "e": "0,1 ist im Binärsystem nicht exakt darstellbar."
+    },
+    {
+     "q": "Welche Aussage über Zahlendarstellung ist falsch?",
+     "c": [
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "Mit 16 Bit gibt es 32 Werte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Mit 16 Bit gibt es 32 Werte“ ist falsch. Es sind 2¹⁶ = 65 536."
+    },
+    {
+     "q": "Was stimmt über Zeichencodierung?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte.",
+      "Gleitkommazahlen sind immer exakt."
+     ],
+     "a": 1,
+     "e": "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+    },
+    {
+     "q": "Was stimmt über Zahlendarstellung?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Gleitkommazahlen sind immer exakt.",
+      "Mit 16 Bit gibt es 32 Werte.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+     ],
+     "a": 3,
+     "e": "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+    },
+    {
+     "q": "Was stimmt nicht über Zeichencodierung?",
+     "c": [
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Gleitkommazahlen sind immer exakt.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Gleitkommazahlen sind immer exakt“ ist falsch. Viele Zahlen werden gerundet."
+    },
+    {
+     "q": "Welche Aussage über Zahlendarstellung ist falsch?",
+     "c": [
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "UTF-8 braucht für jedes Zeichen 4 Byte."
+     ],
+     "a": 3,
+     "e": "Die Aussage „UTF-8 braucht für jedes Zeichen 4 Byte“ ist falsch. Es braucht 1 bis 4 Byte."
+    },
+    {
+     "q": "Was stimmt nicht über Zeichencodierung?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Im Zweierkomplement gibt es zwei Nullen“ ist falsch. Es gibt nur eine Null."
+    },
+    {
+     "q": "Was stimmt nicht über Zahlendarstellung?",
+     "c": [
+      "Mit 16 Bit gibt es 32 Werte.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Ein Überlauf kann das Vorzeichen umkippen lassen."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Mit 16 Bit gibt es 32 Werte“ ist falsch. Es sind 2¹⁶ = 65 536."
+    },
+    {
+     "q": "Welche Aussage über Zeichencodierung ist falsch?",
+     "c": [
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte.",
+      "Gleitkommazahlen sind immer exakt."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Gleitkommazahlen sind immer exakt“ ist falsch. Viele Zahlen werden gerundet."
+    },
+    {
+     "q": "Welche Aussage über Zahlendarstellung ist richtig?",
+     "c": [
+      "Im Zweierkomplement gibt es zwei Nullen.",
+      "Gleitkommazahlen sind immer exakt.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "Mit 16 Bit gibt es 32 Werte."
+     ],
+     "a": 2,
+     "e": "0,1 ist im Binärsystem nicht exakt darstellbar."
+    },
+    {
+     "q": "Was stimmt nicht über Zahlendarstellung?",
+     "c": [
+      "Ein Überlauf kann das Vorzeichen umkippen lassen.",
+      "Gleitkommazahlen sind immer exakt.",
+      "0,1 ist im Binärsystem nicht exakt darstellbar.",
+      "UTF-8 speichert ASCII-Zeichen mit einem Byte."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Gleitkommazahlen sind immer exakt“ ist falsch. Viele Zahlen werden gerundet."
+    },
+    {
+     "q": "Welche Aussage über Zahlendarstellung ist richtig?",
+     "c": [
+      "UTF-8 braucht für jedes Zeichen 4 Byte.",
+      "Mit 16 Bit gibt es 32 Werte.",
+      "Mit 8 Bit gibt es 256 verschiedene Werte.",
+      "Im Zweierkomplement gibt es zwei Nullen."
+     ],
+     "a": 2,
+     "e": "Mit 8 Bit gibt es 256 verschiedene Werte."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00110001 + 00000111</b>",
+     "c": [
+      "00110111",
+      "00110110",
+      "00111001",
+      "00111000"
+     ],
+     "a": 3,
+     "e": "49 + 7 = 56 = 00111000. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10010000 + 10110110</b>. Was passiert?",
+     "c": [
+      "10110110",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit",
+      "Das Ergebnis ist 10100011",
+      "01000110"
+     ],
+     "a": 1,
+     "e": "144 + 182 = 326 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10100001 + 10000011</b>. Was passiert?",
+     "c": [
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit",
+      "Das Ergebnis ist 10010010",
+      "10100011",
+      "00100100"
+     ],
+     "a": 0,
+     "e": "161 + 131 = 292 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10110010 + 01111010</b>. Was passiert?",
+     "c": [
+      "Das Ergebnis ist 10010110",
+      "11111010",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit",
+      "00101100"
+     ],
+     "a": 2,
+     "e": "178 + 122 = 300 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>10111001 + 00100111</b>",
+     "c": [
+      "10111111",
+      "10011110",
+      "11100000",
+      "11100001"
+     ],
+     "a": 2,
+     "e": "185 + 39 = 224 = 11100000. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>01111010 + 01000100</b>",
+     "c": [
+      "01111110",
+      "10111110",
+      "10111111",
+      "00111110"
+     ],
+     "a": 1,
+     "e": "122 + 68 = 190 = 10111110. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10001111 + 01110011</b>. Was passiert?",
+     "c": [
+      "Das Ergebnis ist 10000001",
+      "11111111",
+      "00000010",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit"
+     ],
+     "a": 3,
+     "e": "143 + 115 = 258 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>01100100 + 00101010</b>",
+     "c": [
+      "10001110",
+      "10001111",
+      "01101110",
+      "01001110"
+     ],
+     "a": 0,
+     "e": "100 + 42 = 142 = 10001110. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>10101101 + 00111100</b>",
+     "c": [
+      "10111101",
+      "11101010",
+      "11101001",
+      "10010001"
+     ],
+     "a": 2,
+     "e": "173 + 60 = 233 = 11101001. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>10010001 + 00011000</b>",
+     "c": [
+      "10011001",
+      "10001001",
+      "10101010",
+      "10101001"
+     ],
+     "a": 3,
+     "e": "145 + 24 = 169 = 10101001. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00001111 + 01000111</b>",
+     "c": [
+      "01010110",
+      "01001000",
+      "01010111",
+      "01001111"
+     ],
+     "a": 0,
+     "e": "15 + 71 = 86 = 01010110. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10101100 + 10111101</b>. Was passiert?",
+     "c": [
+      "10111101",
+      "01101001",
+      "Das Ergebnis ist 10110100",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit"
+     ],
+     "a": 3,
+     "e": "172 + 189 = 361 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00100100 + 01100011</b>",
+     "c": [
+      "01000111",
+      "01100111",
+      "10001000",
+      "10000111"
+     ],
+     "a": 3,
+     "e": "36 + 99 = 135 = 10000111. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00011010 + 10110010</b>",
+     "c": [
+      "11001100",
+      "10111010",
+      "10101000",
+      "11001101"
+     ],
+     "a": 0,
+     "e": "26 + 178 = 204 = 11001100. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10010001 + 10100011</b>. Was passiert?",
+     "c": [
+      "00110100",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit",
+      "10110011",
+      "Das Ergebnis ist 10011010"
+     ],
+     "a": 1,
+     "e": "145 + 163 = 308 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00001101 + 11000100</b>",
+     "c": [
+      "11010010",
+      "11010001",
+      "11001001",
+      "11001101"
+     ],
+     "a": 1,
+     "e": "13 + 196 = 209 = 11010001. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>00100110 + 00101001</b>",
+     "c": [
+      "00101111",
+      "00001111",
+      "01001111",
+      "01010000"
+     ],
+     "a": 2,
+     "e": "38 + 41 = 79 = 01001111. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>01010100 + 01000101</b>",
+     "c": [
+      "10011010",
+      "01010101",
+      "10011001",
+      "00010001"
+     ],
+     "a": 2,
+     "e": "84 + 69 = 153 = 10011001. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    },
+    {
+     "q": "Addiere die 8-Bit-Zahlen <b>10000000 + 10100110</b>. Was passiert?",
+     "c": [
+      "10100110",
+      "Es gibt einen Überlauf: Das Ergebnis passt nicht in 8 Bit",
+      "00100110",
+      "Das Ergebnis ist 10010011"
+     ],
+     "a": 1,
+     "e": "128 + 166 = 294 ist größer als 255, die größte 8-Bit-Zahl. Das ist ein Überlauf."
+    },
+    {
+     "q": "Addiere schriftlich im Binärsystem: <b>01000111 + 01011110</b>",
+     "c": [
+      "10100101",
+      "01011111",
+      "10100110",
+      "00011001"
+     ],
+     "a": 0,
+     "e": "71 + 94 = 165 = 10100101. Bei 1 + 1 schreibst du 0 und überträgst 1."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

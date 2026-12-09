@@ -1,0 +1,1157 @@
+{
+ "slug": "endliche-automaten-und-kellerautomaten",
+ "title": "Endliche Automaten, Kellerautomaten und Turingmaschinen",
+ "seo_title": "Automaten – Informatik Klasse 13 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Automaten",
+ "domain": "Sprachen und Automaten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Sprachen und Automaten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler entwerfen deterministische endliche Automaten, prüfen Wörter und vergleichen sie mit Kellerautomaten und Turingmaschinen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Automaten für Informatik in Klasse 13: DEA und NEA, Zustände und Übergänge, Übergangstabellen, Mealy-Automaten, Kellerautomaten und Turingmaschinen. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Entscheidend ist der Zustand nach dem letzten Zeichen",
+ "key_sub": "Ein DEA hat zu jedem Zustand und Zeichen genau einen Übergang; ein Kellerautomat hat zusätzlich einen Stapel.",
+ "body_html": "<h2>So geht's</h2><p>Ein <b>DEA</b> liest ein Wort Zeichen für Zeichen und wechselt den Zustand; endet er in einem <b>Endzustand</b>, wird das Wort angenommen.</p><p>Ein <b>Kellerautomat</b> hat einen Stapel und kann so aⁿbⁿ oder Klammerausdrücke prüfen.</p><p>Eine <b>Turingmaschine</b> mit unendlichem Band kann alles berechnen, was ein Computer kann.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Ein DEA akzeptiert Wörter, die auf b enden. Wird abab angenommen?</p><p class='sn-ex-s'>Das letzte Zeichen ist b.</p><p class='sn-ex-a'>Lösung: ja</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Ein Wort annehmen, weil der Automat unterwegs einen Endzustand berührt.</td><td>Es zählt nur der Zustand am Ende.</td></tr><tr><td>Fehlende Übergänge übersehen.</td><td>Ein DEA braucht zu jedem Zeichen einen Übergang.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wo stecken Automaten im Alltag?",
+   "a": "In Ampeln, Fahrkartenautomaten, Aufzügen und in der Texterkennung mit regulären Ausdrücken."
+  },
+  {
+   "q": "Was kann ein endlicher Automat nicht?",
+   "a": "Er kann nicht beliebig weit zählen, etwa prüfen, ob gleich viele a und b vorkommen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Wörter prüfen",
+   "items": [
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bab",
+      "bbbaa",
+      "abbaa",
+      "ba"
+     ],
+     "a": 0,
+     "e": "„bab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bb",
+      "aabab",
+      "bba",
+      "ba"
+     ],
+     "a": 1,
+     "e": "„aabab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaaa",
+      "aaabab",
+      "aa",
+      "baba"
+     ],
+     "a": 3,
+     "e": "„baba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bba",
+      "baab",
+      "ababa",
+      "abbaba"
+     ],
+     "a": 1,
+     "e": "„baab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aabb",
+      "abbbbb",
+      "bbbb",
+      "abab"
+     ],
+     "a": 2,
+     "e": "„bbbb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abbaaa",
+      "baaaaa",
+      "bbabb",
+      "baabba"
+     ],
+     "a": 2,
+     "e": "„bbabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbbb",
+      "abaa",
+      "babb",
+      "bbbab"
+     ],
+     "a": 1,
+     "e": "„abaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "baa",
+      "abaaba",
+      "aaaba",
+      "abab"
+     ],
+     "a": 0,
+     "e": "„baa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bab",
+      "bb",
+      "bbbb",
+      "aabaa"
+     ],
+     "a": 3,
+     "e": "„aabaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aa",
+      "bba",
+      "aaba",
+      "bbbb"
+     ],
+     "a": 3,
+     "e": "„bbbb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baab",
+      "aaabbb",
+      "baabab",
+      "aabba"
+     ],
+     "a": 0,
+     "e": "„baab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babaa",
+      "baaaab",
+      "bbba",
+      "aba"
+     ],
+     "a": 2,
+     "e": "„bbba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babbba",
+      "baaaa",
+      "abb",
+      "abbaba"
+     ],
+     "a": 1,
+     "e": "„baaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bba",
+      "aaaaaa",
+      "aaaab",
+      "abba"
+     ],
+     "a": 0,
+     "e": "„bba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "abbb",
+      "bbb",
+      "babbb",
+      "aba"
+     ],
+     "a": 1,
+     "e": "„bbb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbbab",
+      "baaaa",
+      "aabaab",
+      "baba"
+     ],
+     "a": 2,
+     "e": "„aabaab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babb",
+      "abbb",
+      "ba",
+      "abaabb"
+     ],
+     "a": 2,
+     "e": "„ba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bab",
+      "bbb",
+      "bbbb",
+      "aaabba"
+     ],
+     "a": 3,
+     "e": "„aaabba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bb",
+      "babab",
+      "bbbabb",
+      "aaaa"
+     ],
+     "a": 3,
+     "e": "„aaaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "abba",
+      "baabab",
+      "baab",
+      "bbb"
+     ],
+     "a": 0,
+     "e": "„abba“ erfüllt die Bedingung nicht."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was passt zu dieser Beschreibung: akzeptierender Zustand?",
+     "c": [
+      "Übergangstabelle",
+      "Mealy-Automat",
+      "Endzustand",
+      "Turingmaschine"
+     ],
+     "a": 2,
+     "e": "Endzustand: akzeptierender Zustand."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Übergangstabelle – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Kellerautomat – endlicher Automat mit einem Stapelspeicher",
+      "deterministischer endlicher Automat (DEA) – Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "Turingmaschine – Automat mit unendlichem Band, den man lesen und beschreiben kann"
+     ],
+     "a": 2,
+     "e": "Richtig ist: deterministischer endlicher Automat (DEA) – zu jedem Zustand und Zeichen gibt es genau einen Übergang."
+    },
+    {
+     "q": "Was bedeutet der Begriff Mealy-Automat?",
+     "c": [
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "endlicher Automat mit einem Stapelspeicher",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "akzeptierender Zustand"
+     ],
+     "a": 2,
+     "e": "Mealy-Automat: Automat, der bei jedem Übergang eine Ausgabe erzeugt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Kellerautomat?",
+     "c": [
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "endlicher Automat mit einem Stapelspeicher",
+      "Automat mit unendlichem Band, den man lesen und beschreiben kann"
+     ],
+     "a": 2,
+     "e": "Kellerautomat: endlicher Automat mit einem Stapelspeicher."
+    },
+    {
+     "q": "Was bedeutet der Begriff Endzustand?",
+     "c": [
+      "Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "endlicher Automat mit einem Stapelspeicher",
+      "akzeptierender Zustand"
+     ],
+     "a": 3,
+     "e": "Endzustand: akzeptierender Zustand."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Automat mit unendlichem Band, den man lesen und beschreiben kann?",
+     "c": [
+      "deterministischer endlicher Automat (DEA)",
+      "Mealy-Automat",
+      "Übergangstabelle",
+      "Turingmaschine"
+     ],
+     "a": 3,
+     "e": "Turingmaschine: Automat mit unendlichem Band, den man lesen und beschreiben kann."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Turingmaschine – Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "Zustandsübergangsdiagramm – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "nichtdeterministischer Automat – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Übergangstabelle – Automat mit unendlichem Band, den man lesen und beschreiben kann"
+     ],
+     "a": 0,
+     "e": "Turingmaschine: Automat mit unendlichem Band, den man lesen und beschreiben kann."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "nichtdeterministischer Automat – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Mealy-Automat – Zustände als Kreise, Übergänge als Pfeile",
+      "Turingmaschine – endlicher Automat mit einem Stapelspeicher",
+      "Kellerautomat – endlicher Automat mit einem Stapelspeicher"
+     ],
+     "a": 3,
+     "e": "Kellerautomat: endlicher Automat mit einem Stapelspeicher."
+    },
+    {
+     "q": "Was bedeutet der Begriff deterministischer endlicher Automat (DEA)?",
+     "c": [
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "akzeptierender Zustand"
+     ],
+     "a": 0,
+     "e": "Deterministischer endlicher Automat (DEA): zu jedem Zustand und Zeichen gibt es genau einen Übergang."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Automat, der bei jedem Übergang eine Ausgabe erzeugt?",
+     "c": [
+      "Zustandsübergangsdiagramm",
+      "Mealy-Automat",
+      "Kellerautomat",
+      "Übergangstabelle"
+     ],
+     "a": 1,
+     "e": "Mealy-Automat: Automat, der bei jedem Übergang eine Ausgabe erzeugt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: zu jedem Zustand und Zeichen gibt es genau einen Übergang?",
+     "c": [
+      "Kellerautomat",
+      "deterministischer endlicher Automat (DEA)",
+      "Mealy-Automat",
+      "Übergangstabelle"
+     ],
+     "a": 1,
+     "e": "Deterministischer endlicher Automat (DEA): zu jedem Zustand und Zeichen gibt es genau einen Übergang."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Turingmaschine – Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "nichtdeterministischer Automat – endlicher Automat mit einem Stapelspeicher",
+      "Kellerautomat – endlicher Automat mit einem Stapelspeicher",
+      "Mealy-Automat – Automat, der bei jedem Übergang eine Ausgabe erzeugt"
+     ],
+     "a": 1,
+     "e": "Richtig ist: nichtdeterministischer Automat – zu einem Zeichen kann es mehrere Übergänge geben."
+    },
+    {
+     "q": "Was bedeutet der Begriff Turingmaschine?",
+     "c": [
+      "Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "akzeptierender Zustand",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt"
+     ],
+     "a": 0,
+     "e": "Turingmaschine: Automat mit unendlichem Band, den man lesen und beschreiben kann."
+    },
+    {
+     "q": "Was bedeutet der Begriff Übergangstabelle?",
+     "c": [
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "endlicher Automat mit einem Stapelspeicher",
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen"
+     ],
+     "a": 3,
+     "e": "Übergangstabelle: Tabelle mit dem Folgezustand je Zustand und Zeichen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Übergangstabelle – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Mealy-Automat – Zustände als Kreise, Übergänge als Pfeile",
+      "deterministischer endlicher Automat (DEA) – zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Turingmaschine – Automat mit unendlichem Band, den man lesen und beschreiben kann"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Mealy-Automat – Automat, der bei jedem Übergang eine Ausgabe erzeugt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "deterministischer endlicher Automat (DEA) – zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Kellerautomat – endlicher Automat mit einem Stapelspeicher",
+      "Zustandsübergangsdiagramm – akzeptierender Zustand",
+      "Mealy-Automat – Automat, der bei jedem Übergang eine Ausgabe erzeugt"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Zustandsübergangsdiagramm – Zustände als Kreise, Übergänge als Pfeile."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Mealy-Automat – Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "deterministischer endlicher Automat (DEA) – Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "Kellerautomat – endlicher Automat mit einem Stapelspeicher",
+      "Zustandsübergangsdiagramm – Zustände als Kreise, Übergänge als Pfeile"
+     ],
+     "a": 1,
+     "e": "Richtig ist: deterministischer endlicher Automat (DEA) – zu jedem Zustand und Zeichen gibt es genau einen Übergang."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Endzustand – akzeptierender Zustand",
+      "Übergangstabelle – zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Mealy-Automat – zu einem Zeichen kann es mehrere Übergänge geben",
+      "deterministischer endlicher Automat (DEA) – endlicher Automat mit einem Stapelspeicher"
+     ],
+     "a": 0,
+     "e": "Endzustand: akzeptierender Zustand."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: endlicher Automat mit einem Stapelspeicher?",
+     "c": [
+      "Turingmaschine",
+      "Übergangstabelle",
+      "deterministischer endlicher Automat (DEA)",
+      "Kellerautomat"
+     ],
+     "a": 3,
+     "e": "Kellerautomat: endlicher Automat mit einem Stapelspeicher."
+    },
+    {
+     "q": "Was bedeutet der Begriff nichtdeterministischer Automat?",
+     "c": [
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "endlicher Automat mit einem Stapelspeicher"
+     ],
+     "a": 0,
+     "e": "Nichtdeterministischer Automat: zu einem Zeichen kann es mehrere Übergänge geben."
+    }
+   ]
+  },
+  {
+   "title": "Grammatik und Automat",
+   "items": [
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "ba",
+      "bbbbb",
+      "bbabbb",
+      "baaaa"
+     ],
+     "a": 2,
+     "e": "„bbabbb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "bbaaa",
+      "abaa",
+      "aa",
+      "bbb"
+     ],
+     "a": 1,
+     "e": "„abaa“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaab",
+      "ab",
+      "aab",
+      "abbbaa"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babb",
+      "abb",
+      "abbbba",
+      "aaaaba"
+     ],
+     "a": 0,
+     "e": "„babb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aba",
+      "aabb",
+      "baa",
+      "aabab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aⁿbⁿ mit n ≥ 1; „aabb“ gehört dazu."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "babb",
+      "baaa",
+      "bb",
+      "abaab"
+     ],
+     "a": 2,
+     "e": "„bb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "baabb",
+      "aaba",
+      "b",
+      "aabbbb"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „b“ gehört dazu."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "baaaba",
+      "baab",
+      "baba",
+      "aabaaa"
+     ],
+     "a": 3,
+     "e": "„aabaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bab",
+      "abba",
+      "aaab",
+      "aaa"
+     ],
+     "a": 0,
+     "e": "„bab“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "baaba",
+      "babab",
+      "ababa",
+      "bbb"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "baaaaa",
+      "aabba",
+      "abab",
+      "bbabb"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „bbabb“ gehört dazu."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaab",
+      "aba",
+      "bbaba",
+      "aaaa"
+     ],
+     "a": 2,
+     "e": "„bbaba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "ab",
+      "babb",
+      "baabb",
+      "aaaab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt die Wörter aⁿbⁿ mit n ≥ 1; „ab“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aaabaa",
+      "abb",
+      "aabbaa",
+      "ab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „ab“ gehört dazu."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babbba",
+      "aab",
+      "aaab",
+      "abaa"
+     ],
+     "a": 0,
+     "e": "„babbba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "abab",
+      "aba",
+      "ababab",
+      "ab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "baaa",
+      "abbba",
+      "aaaab",
+      "ba"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „aaaab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaaab",
+      "abba",
+      "ab",
+      "aab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaba",
+      "baaba",
+      "aabba",
+      "abaab"
+     ],
+     "a": 1,
+     "e": "„baaba“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abb",
+      "bbabbb",
+      "ababba",
+      "aaaab"
+     ],
+     "a": 3,
+     "e": "„aaaab“ erfüllt die Bedingung, die anderen nicht."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Turingmaschinen?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt“ ist falsch. Entscheidend ist der Zustand nach dem letzten Zeichen."
+    },
+    {
+     "q": "Welche Aussage über Turingmaschinen ist falsch?",
+     "c": [
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA ist immer in genau einem Zustand."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Endliche Automaten haben unendlich viele Zustände“ ist falsch. Sie haben endlich viele."
+    },
+    {
+     "q": "Welche Aussage über Turingmaschinen ist falsch?",
+     "c": [
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein DEA hat zu einem Zeichen mehrere Übergänge“ ist falsch. Er hat genau einen."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt."
+     ],
+     "a": 0,
+     "e": "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren."
+    },
+    {
+     "q": "Was stimmt über Automaten?",
+     "c": [
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Ein Kellerautomat hat ein unendliches Band."
+     ],
+     "a": 2,
+     "e": "Ein DEA ist immer in genau einem Zustand."
+    },
+    {
+     "q": "Welche Aussage über Turingmaschinen ist richtig?",
+     "c": [
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein Kellerautomat hat ein unendliches Band."
+     ],
+     "a": 2,
+     "e": "Ein Kellerautomat kann aⁿbⁿ erkennen."
+    },
+    {
+     "q": "Was stimmt nicht über Turingmaschinen?",
+     "c": [
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Endliche Automaten haben unendlich viele Zustände“ ist falsch. Sie haben endlich viele."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Endliche Automaten haben unendlich viele Zustände."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Endliche Automaten haben unendlich viele Zustände“ ist falsch. Sie haben endlich viele."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen."
+     ],
+     "a": 3,
+     "e": "Ein Kellerautomat kann aⁿbⁿ erkennen."
+    },
+    {
+     "q": "Was stimmt nicht über Turingmaschinen?",
+     "c": [
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Ein Kellerautomat hat ein unendliches Band."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Kellerautomat hat ein unendliches Band“ ist falsch. Das hat die Turingmaschine; der Kellerautomat hat einen Stapel."
+    },
+    {
+     "q": "Was stimmt über Turingmaschinen?",
+     "c": [
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Endliche Automaten haben unendlich viele Zustände."
+     ],
+     "a": 1,
+     "e": "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann."
+     ],
+     "a": 3,
+     "e": "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist richtig?",
+     "c": [
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt."
+     ],
+     "a": 1,
+     "e": "Ein DEA ist immer in genau einem Zustand."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Ein DEA ist immer in genau einem Zustand.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Kellerautomat hat ein unendliches Band“ ist falsch. Das hat die Turingmaschine; der Kellerautomat hat einen Stapel."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt“ ist falsch. Entscheidend ist der Zustand nach dem letzten Zeichen."
+    },
+    {
+     "q": "Welche Aussage über Turingmaschinen ist falsch?",
+     "c": [
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Eine Turingmaschine kann alles berechnen, was ein Computer berechnen kann.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Ein DEA ist immer in genau einem Zustand."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt“ ist falsch. Entscheidend ist der Zustand nach dem letzten Zeichen."
+    },
+    {
+     "q": "Welche Aussage über Automaten ist falsch?",
+     "c": [
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA ist immer in genau einem Zustand."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein DEA hat zu einem Zeichen mehrere Übergänge“ ist falsch. Er hat genau einen."
+    },
+    {
+     "q": "Was stimmt über Turingmaschinen?",
+     "c": [
+      "Ein Kellerautomat hat ein unendliches Band.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein Wort wird angenommen, wenn der Automat irgendwann einen Endzustand berührt.",
+      "Endliche Automaten haben unendlich viele Zustände."
+     ],
+     "a": 1,
+     "e": "Ein Kellerautomat kann aⁿbⁿ erkennen."
+    },
+    {
+     "q": "Was stimmt nicht über Automaten?",
+     "c": [
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Endliche Automaten haben unendlich viele Zustände.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA ist immer in genau einem Zustand."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Endliche Automaten haben unendlich viele Zustände“ ist falsch. Sie haben endlich viele."
+    },
+    {
+     "q": "Was stimmt nicht über Turingmaschinen?",
+     "c": [
+      "Ein DEA hat zu einem Zeichen mehrere Übergänge.",
+      "Ein Fahrkartenautomat lässt sich als Mealy-Automat modellieren.",
+      "Ein Kellerautomat kann aⁿbⁿ erkennen.",
+      "Ein DEA ist immer in genau einem Zustand."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein DEA hat zu einem Zeichen mehrere Übergänge“ ist falsch. Er hat genau einen."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Wofür steht Mealy-Automat?",
+     "c": [
+      "endlicher Automat mit einem Stapelspeicher",
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt"
+     ],
+     "a": 3,
+     "e": "Mealy-Automat: Automat, der bei jedem Übergang eine Ausgabe erzeugt."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbb",
+      "aaa",
+      "aab",
+      "abbbab"
+     ],
+     "a": 0,
+     "e": "„bbb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Mealy-Automat – Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "Turingmaschine – Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "deterministischer endlicher Automat (DEA) – zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Übergangstabelle – zu jedem Zustand und Zeichen gibt es genau einen Übergang"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Übergangstabelle – Tabelle mit dem Folgezustand je Zustand und Zeichen."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "ba",
+      "bbbba",
+      "aab",
+      "baaa"
+     ],
+     "a": 2,
+     "e": "„aab“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Wofür steht nichtdeterministischer Automat?",
+     "c": [
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "endlicher Automat mit einem Stapelspeicher",
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen"
+     ],
+     "a": 1,
+     "e": "Nichtdeterministischer Automat: zu einem Zeichen kann es mehrere Übergänge geben."
+    },
+    {
+     "q": "Wofür steht Turingmaschine?",
+     "c": [
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "akzeptierender Zustand",
+      "Automat mit unendlichem Band, den man lesen und beschreiben kann",
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang"
+     ],
+     "a": 2,
+     "e": "Turingmaschine: Automat mit unendlichem Band, den man lesen und beschreiben kann."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "aaabbb",
+      "ababb",
+      "baaa",
+      "bbbabb"
+     ],
+     "a": 2,
+     "e": "„baaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "ababb",
+      "aabab",
+      "aaa",
+      "aaaaba"
+     ],
+     "a": 0,
+     "e": "„ababb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die mit a beginnen (z0 –a→ z1, z0 –b→ z2, z1 und z2 bleiben bei a und b; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbaaab",
+      "abbbb",
+      "aba",
+      "abbba"
+     ],
+     "a": 0,
+     "e": "„bbaaab“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die „ab“ enthalten (z0 –a→ z1, z1 –b→ z2, z2 bleibt bei a und b in z2; z2 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abaabb",
+      "aa",
+      "bbbb",
+      "aaaa"
+     ],
+     "a": 0,
+     "e": "„abaabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Wofür steht deterministischer endlicher Automat (DEA)?",
+     "c": [
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang"
+     ],
+     "a": 3,
+     "e": "Deterministischer endlicher Automat (DEA): zu jedem Zustand und Zeichen gibt es genau einen Übergang."
+    },
+    {
+     "q": "Wofür steht Zustandsübergangsdiagramm?",
+     "c": [
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "Zustände als Kreise, Übergänge als Pfeile",
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen"
+     ],
+     "a": 1,
+     "e": "Zustandsübergangsdiagramm: Zustände als Kreise, Übergänge als Pfeile."
+    },
+    {
+     "q": "Wofür steht Endzustand?",
+     "c": [
+      "zu einem Zeichen kann es mehrere Übergänge geben",
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "Automat, der bei jedem Übergang eine Ausgabe erzeugt",
+      "akzeptierender Zustand"
+     ],
+     "a": 3,
+     "e": "Endzustand: akzeptierender Zustand."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "baaaa",
+      "bbbabb",
+      "baabbb",
+      "aa"
+     ],
+     "a": 1,
+     "e": "„bbbabb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "bbaab",
+      "abbba",
+      "baabbb",
+      "babb"
+     ],
+     "a": 3,
+     "e": "„babb“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Wofür steht Kellerautomat?",
+     "c": [
+      "Tabelle mit dem Folgezustand je Zustand und Zeichen",
+      "zu jedem Zustand und Zeichen gibt es genau einen Übergang",
+      "endlicher Automat mit einem Stapelspeicher",
+      "Zustände als Kreise, Übergänge als Pfeile"
+     ],
+     "a": 2,
+     "e": "Kellerautomat: endlicher Automat mit einem Stapelspeicher."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird nicht akzeptiert?",
+     "c": [
+      "babb",
+      "babbb",
+      "bbaaa",
+      "aab"
+     ],
+     "a": 2,
+     "e": "„bbaaa“ erfüllt die Bedingung nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "aabb",
+      "abaabb",
+      "abaa",
+      "abbbb"
+     ],
+     "a": 0,
+     "e": "„aabb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, die auf b enden (z0 –b→ z1, z1 –b→ z1, z0 –a→ z0, z1 –a→ z0; z1 ist Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "baaaa",
+      "babbb",
+      "baabba",
+      "ba"
+     ],
+     "a": 1,
+     "e": "„babbb“ erfüllt die Bedingung, die anderen nicht."
+    },
+    {
+     "q": "Ein Automat akzeptiert genau die Wörter über {a, b}, in denen die Anzahl der a gerade ist (z0 –a→ z1, z1 –a→ z0, b bleibt im Zustand; z0 ist Start- und Endzustand). Welches Wort wird akzeptiert?",
+     "c": [
+      "abaabb",
+      "baaaa",
+      "babb",
+      "bbbbba"
+     ],
+     "a": 1,
+     "e": "„baaaa“ erfüllt die Bedingung, die anderen nicht."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-13"
+}

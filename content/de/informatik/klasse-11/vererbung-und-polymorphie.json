@@ -1,0 +1,1157 @@
+{
+ "slug": "vererbung-und-polymorphie",
+ "title": "Vererbung und Polymorphie",
+ "seo_title": "Vererbung – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Vererbung",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler nutzen Vererbung, überschreiben Methoden und unterscheiden Ist-ein- von Hat-ein-Beziehungen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Vererbung für Informatik in Klasse 11: Ober- und Unterklassen, Überschreiben, Polymorphie, abstrakte Klassen, Generalisierung und Assoziation. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Vererbung ist eine Ist-ein-Beziehung",
+ "key_sub": "Die Unterklasse übernimmt Attribute und Methoden der Oberklasse und kann Methoden überschreiben.",
+ "body_html": "<h2>So geht's</h2><p>Eine <b>Unterklasse</b> erbt Attribute und Methoden der <b>Oberklasse</b> und kann sie ergänzen oder <b>überschreiben</b>.</p><p><b>Polymorphie</b>: Derselbe Aufruf, etwa gib_laut(), führt bei Hund und Katze zu verschiedenem Verhalten.</p><p>Ein Hund ist ein Tier (Vererbung), ein Auto hat einen Motor (Assoziation).</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Hund erbt von Tier und überschreibt gib_laut(). Was liefert Hund().gib_laut()?</p><p class='sn-ex-s'>Die Methode der Unterklasse wird verwendet.</p><p class='sn-ex-a'>Lösung: die Methode von Hund</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Hat-ein als Vererbung modellieren.</td><td>Ein Auto hat einen Motor; das ist keine Vererbung.</td></tr><tr><td>Die Richtung umdrehen.</td><td>Die Unterklasse erbt von der Oberklasse.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum Vererbung?",
+   "a": "Gemeinsamer Code steht nur einmal in der Oberklasse."
+  },
+  {
+   "q": "Was ist eine abstrakte Klasse?",
+   "a": "Eine Klasse, von der man keine Objekte erzeugt; sie gibt nur den Rahmen für Unterklassen vor."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Programme mit Vererbung",
+   "items": [
+    {
+     "q": "<span class='code'>class Instrument:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Glocke(Instrument):<br>  def gib_laut(self):<br>    return &#39;Ding&#39;<br>x = Glocke()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "None",
+      "…",
+      "Ding",
+      "Ding…"
+     ],
+     "a": 2,
+     "e": "Glocke überschreibt die Methode der Oberklasse Instrument, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def __init__(self):<br>    self.beine = 2<br>class Fahrrad(Fahrzeug):<br>  pass<br>x = Fahrrad()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Fahrrad erbt den Konstruktor und damit das Attribut beine von Fahrzeug."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Zug(Fahrzeug):<br>  def gib_laut(self):<br>    return &#39;Tuut&#39;<br>x = Zug()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "None",
+      "Tuut",
+      "Tuut…",
+      "…"
+     ],
+     "a": 1,
+     "e": "Zug überschreibt die Methode der Oberklasse Fahrzeug, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.beine = 4<br>class Glocke(Instrument):<br>  pass<br>x = Glocke()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Glocke erbt den Konstruktor und damit das Attribut beine von Instrument."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 2<br>class Kuh(Tier):<br>  pass<br>x = Kuh()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Kuh erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Schaf(Tier):<br>  def gib_laut(self):<br>    return &#39;Mäh&#39;<br>x = Schaf()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "Mäh",
+      "Mäh…",
+      "…",
+      "None"
+     ],
+     "a": 0,
+     "e": "Schaf überschreibt die Methode der Oberklasse Tier, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.beine = 3<br>class Trommel(Instrument):<br>  pass<br>x = Trommel()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Trommel erbt den Konstruktor und damit das Attribut beine von Instrument."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Fahrrad(Fahrzeug):<br>  def gib_laut(self):<br>    return &#39;Klingeling&#39;<br>x = Fahrrad()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "Klingeling…",
+      "None",
+      "…",
+      "Klingeling"
+     ],
+     "a": 3,
+     "e": "Fahrrad überschreibt die Methode der Oberklasse Fahrzeug, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Auto(Fahrzeug):<br>  def gib_laut(self):<br>    return &#39;Hup&#39;<br>x = Auto()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "Hup",
+      "None",
+      "…",
+      "Hup…"
+     ],
+     "a": 0,
+     "e": "Auto überschreibt die Methode der Oberklasse Fahrzeug, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Ente(Tier):<br>  def gib_laut(self):<br>    return &#39;Quak&#39;<br>x = Ente()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "…",
+      "Quak…",
+      "Quak",
+      "None"
+     ],
+     "a": 2,
+     "e": "Ente überschreibt die Methode der Oberklasse Tier, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "Die Klasse <b>Trommel</b> erbt von <b>Instrument</b>. Welche Aussage stimmt?",
+     "c": [
+      "Trommel ist die Unterklasse, Instrument die Oberklasse.",
+      "Trommel ist die Oberklasse, Instrument die Unterklasse.",
+      "Instrument erbt alle Methoden von Trommel.",
+      "Beide Klassen sind unabhängig voneinander."
+     ],
+     "a": 0,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "Die Klasse <b>Ente</b> erbt von <b>Tier</b>. Welche Aussage stimmt?",
+     "c": [
+      "Tier erbt alle Methoden von Ente.",
+      "Ente ist die Unterklasse, Tier die Oberklasse.",
+      "Ente ist die Oberklasse, Tier die Unterklasse.",
+      "Beide Klassen sind unabhängig voneinander."
+     ],
+     "a": 1,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "Die Klasse <b>Katze</b> erbt von <b>Tier</b>. Welche Aussage stimmt?",
+     "c": [
+      "Tier erbt alle Methoden von Katze.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Katze ist die Oberklasse, Tier die Unterklasse.",
+      "Katze ist die Unterklasse, Tier die Oberklasse."
+     ],
+     "a": 3,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "Die Klasse <b>Kuh</b> erbt von <b>Tier</b>. Welche Aussage stimmt?",
+     "c": [
+      "Kuh ist die Oberklasse, Tier die Unterklasse.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Kuh ist die Unterklasse, Tier die Oberklasse.",
+      "Tier erbt alle Methoden von Kuh."
+     ],
+     "a": 2,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "Die Klasse <b>Zug</b> erbt von <b>Fahrzeug</b>. Welche Aussage stimmt?",
+     "c": [
+      "Fahrzeug erbt alle Methoden von Zug.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Zug ist die Unterklasse, Fahrzeug die Oberklasse.",
+      "Zug ist die Oberklasse, Fahrzeug die Unterklasse."
+     ],
+     "a": 2,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 4<br>class Ente(Tier):<br>  pass<br>x = Ente()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "8"
+     ],
+     "a": 0,
+     "e": "Ente erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def __init__(self):<br>    self.beine = 5<br>class Auto(Fahrzeug):<br>  pass<br>x = Auto()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "10",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Auto erbt den Konstruktor und damit das Attribut beine von Fahrzeug."
+    },
+    {
+     "q": "Die Klasse <b>Auto</b> erbt von <b>Fahrzeug</b>. Welche Aussage stimmt?",
+     "c": [
+      "Fahrzeug erbt alle Methoden von Auto.",
+      "Auto ist die Unterklasse, Fahrzeug die Oberklasse.",
+      "Auto ist die Oberklasse, Fahrzeug die Unterklasse.",
+      "Beide Klassen sind unabhängig voneinander."
+     ],
+     "a": 1,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 6<br>class Ente(Tier):<br>  pass<br>x = Ente()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "6",
+      "7",
+      "8",
+      "12"
+     ],
+     "a": 0,
+     "e": "Ente erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 3<br>class Schaf(Tier):<br>  pass<br>x = Schaf()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "6",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Schaf erbt den Konstruktor und damit das Attribut beine von Tier."
+    }
+   ]
+  },
+  {
+   "title": "Ist-ein oder Hat-ein?",
+   "items": [
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Fahrrad – Fahrzeug",
+      "Klasse – Schüler",
+      "Computer – Festplatte",
+      "Schule – Klassenraum"
+     ],
+     "a": 0,
+     "e": "Fahrrad – Fahrzeug gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Hund – Tier",
+      "Girokonto – Konto",
+      "Kreis – Form",
+      "Haus – Tür"
+     ],
+     "a": 3,
+     "e": "Haus – Tür gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Auto – Motor",
+      "Girokonto – Konto",
+      "Hund – Tier",
+      "Kreis – Form"
+     ],
+     "a": 0,
+     "e": "Auto – Motor gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Haus – Tür",
+      "Auto – Motor",
+      "Schule – Klassenraum",
+      "Hund – Tier"
+     ],
+     "a": 3,
+     "e": "Hund – Tier gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Klasse – Schüler",
+      "Computer – Festplatte",
+      "Kreis – Form",
+      "Buch – Seite"
+     ],
+     "a": 2,
+     "e": "Kreis – Form gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Quadrat – Rechteck",
+      "Schule – Klassenraum",
+      "Haus – Tür",
+      "Computer – Festplatte"
+     ],
+     "a": 0,
+     "e": "Quadrat – Rechteck gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Auto – Motor",
+      "Lehrerin – Person",
+      "Buch – Seite",
+      "Schule – Klassenraum"
+     ],
+     "a": 1,
+     "e": "Lehrerin – Person gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Hund – Tier",
+      "Computer – Festplatte",
+      "Quadrat – Rechteck",
+      "Kreis – Form"
+     ],
+     "a": 1,
+     "e": "Computer – Festplatte gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Schule – Klassenraum",
+      "Girokonto – Konto",
+      "Quadrat – Rechteck",
+      "Kreis – Form"
+     ],
+     "a": 0,
+     "e": "Schule – Klassenraum gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Girokonto – Konto",
+      "Fahrrad – Fahrzeug",
+      "Quadrat – Rechteck",
+      "Computer – Festplatte"
+     ],
+     "a": 3,
+     "e": "Computer – Festplatte gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Klasse – Schüler",
+      "Kreis – Form",
+      "Buch – Seite",
+      "Haus – Tür"
+     ],
+     "a": 1,
+     "e": "Kreis – Form gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Hund – Tier",
+      "Quadrat – Rechteck",
+      "Auto – Motor",
+      "Kreis – Form"
+     ],
+     "a": 2,
+     "e": "Auto – Motor gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Schule – Klassenraum",
+      "Girokonto – Konto",
+      "Auto – Motor",
+      "Klasse – Schüler"
+     ],
+     "a": 1,
+     "e": "Girokonto – Konto gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Lehrerin – Person",
+      "Klasse – Schüler",
+      "Computer – Festplatte",
+      "Auto – Motor"
+     ],
+     "a": 0,
+     "e": "Lehrerin – Person gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Hund – Tier",
+      "Lehrerin – Person",
+      "Kreis – Form",
+      "Buch – Seite"
+     ],
+     "a": 3,
+     "e": "Buch – Seite gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Auto – Motor",
+      "Haus – Tür",
+      "Girokonto – Konto",
+      "Schule – Klassenraum"
+     ],
+     "a": 2,
+     "e": "Girokonto – Konto gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Girokonto – Konto",
+      "Lehrerin – Person",
+      "Klasse – Schüler",
+      "Quadrat – Rechteck"
+     ],
+     "a": 2,
+     "e": "Klasse – Schüler gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Haus – Tür",
+      "Quadrat – Rechteck",
+      "Computer – Festplatte",
+      "Buch – Seite"
+     ],
+     "a": 1,
+     "e": "Quadrat – Rechteck gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Haus – Tür",
+      "Computer – Festplatte",
+      "Auto – Motor",
+      "Fahrrad – Fahrzeug"
+     ],
+     "a": 3,
+     "e": "Fahrrad – Fahrzeug gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Hund – Tier",
+      "Kreis – Form",
+      "Haus – Tür",
+      "Lehrerin – Person"
+     ],
+     "a": 2,
+     "e": "Haus – Tür gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Polymorphie – eine Unterklasse definiert eine geerbte Methode neu",
+      "Vererbung – eine Unterklasse definiert eine geerbte Methode neu",
+      "Unterklasse – Klasse, die von einer anderen erbt",
+      "abstrakte Klasse – Klasse, von der geerbt wird"
+     ],
+     "a": 2,
+     "e": "Unterklasse: Klasse, die von einer anderen erbt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Oberklasse?",
+     "c": [
+      "gemeinsame Eigenschaften werden in eine Oberklasse verschoben",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen",
+      "Klasse, von der geerbt wird",
+      "Klasse, die von einer anderen erbt"
+     ],
+     "a": 2,
+     "e": "Oberklasse: Klasse, von der geerbt wird."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Klasse, die von einer anderen erbt?",
+     "c": [
+      "Unterklasse",
+      "Generalisierung",
+      "Vererbung",
+      "abstrakte Klasse"
+     ],
+     "a": 0,
+     "e": "Unterklasse: Klasse, die von einer anderen erbt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: gemeinsame Eigenschaften werden in eine Oberklasse verschoben?",
+     "c": [
+      "Unterklasse",
+      "Generalisierung",
+      "Überschreiben",
+      "Interface"
+     ],
+     "a": 1,
+     "e": "Generalisierung: gemeinsame Eigenschaften werden in eine Oberklasse verschoben."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Klasse, von der geerbt wird?",
+     "c": [
+      "Spezialisierung",
+      "Vererbung",
+      "Oberklasse",
+      "abstrakte Klasse"
+     ],
+     "a": 2,
+     "e": "Oberklasse: Klasse, von der geerbt wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Spezialisierung – eine Unterklasse ergänzt besondere Eigenschaften",
+      "abstrakte Klasse – Klasse, von der keine Objekte erzeugt werden, nur Unterklassen",
+      "Unterklasse – Klasse, die von einer anderen erbt",
+      "Polymorphie – Klasse, von der geerbt wird"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Polymorphie – derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten."
+    },
+    {
+     "q": "Was bedeutet der Begriff Generalisierung?",
+     "c": [
+      "gemeinsame Eigenschaften werden in eine Oberklasse verschoben",
+      "Klasse, von der geerbt wird",
+      "eine Unterklasse ergänzt besondere Eigenschaften",
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten"
+     ],
+     "a": 0,
+     "e": "Generalisierung: gemeinsame Eigenschaften werden in eine Oberklasse verschoben."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Generalisierung – Klasse, von der keine Objekte erzeugt werden, nur Unterklassen",
+      "Vererbung – eine Klasse übernimmt Attribute und Methoden einer anderen",
+      "Unterklasse – Klasse, von der geerbt wird",
+      "Oberklasse – Klasse, die von einer anderen erbt"
+     ],
+     "a": 1,
+     "e": "Vererbung: eine Klasse übernimmt Attribute und Methoden einer anderen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: eine Klasse übernimmt Attribute und Methoden einer anderen?",
+     "c": [
+      "Generalisierung",
+      "Oberklasse",
+      "Interface",
+      "Vererbung"
+     ],
+     "a": 3,
+     "e": "Vererbung: eine Klasse übernimmt Attribute und Methoden einer anderen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Spezialisierung – eine Unterklasse ergänzt besondere Eigenschaften",
+      "Oberklasse – Klasse, von der geerbt wird",
+      "Unterklasse – Klasse, die von einer anderen erbt",
+      "Generalisierung – derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Generalisierung – gemeinsame Eigenschaften werden in eine Oberklasse verschoben."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: eine Unterklasse ergänzt besondere Eigenschaften?",
+     "c": [
+      "Generalisierung",
+      "Überschreiben",
+      "Spezialisierung",
+      "Vererbung"
+     ],
+     "a": 2,
+     "e": "Spezialisierung: eine Unterklasse ergänzt besondere Eigenschaften."
+    },
+    {
+     "q": "Was bedeutet der Begriff Überschreiben?",
+     "c": [
+      "eine Unterklasse ergänzt besondere Eigenschaften",
+      "eine Unterklasse definiert eine geerbte Methode neu",
+      "legt fest, welche Methoden eine Klasse anbieten muss",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen"
+     ],
+     "a": 1,
+     "e": "Überschreiben: eine Unterklasse definiert eine geerbte Methode neu."
+    },
+    {
+     "q": "Was bedeutet der Begriff Polymorphie?",
+     "c": [
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten",
+      "Klasse, von der geerbt wird",
+      "eine Unterklasse definiert eine geerbte Methode neu",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen"
+     ],
+     "a": 0,
+     "e": "Polymorphie: derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten."
+    },
+    {
+     "q": "Was bedeutet der Begriff Vererbung?",
+     "c": [
+      "eine Klasse übernimmt Attribute und Methoden einer anderen",
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten",
+      "Klasse, von der geerbt wird",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen"
+     ],
+     "a": 0,
+     "e": "Vererbung: eine Klasse übernimmt Attribute und Methoden einer anderen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Oberklasse – Klasse, die von einer anderen erbt",
+      "Spezialisierung – eine Unterklasse ergänzt besondere Eigenschaften",
+      "Generalisierung – Klasse, von der keine Objekte erzeugt werden, nur Unterklassen",
+      "Interface – eine Unterklasse definiert eine geerbte Methode neu"
+     ],
+     "a": 1,
+     "e": "Spezialisierung: eine Unterklasse ergänzt besondere Eigenschaften."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: eine Unterklasse definiert eine geerbte Methode neu?",
+     "c": [
+      "Spezialisierung",
+      "Oberklasse",
+      "Generalisierung",
+      "Überschreiben"
+     ],
+     "a": 3,
+     "e": "Überschreiben: eine Unterklasse definiert eine geerbte Methode neu."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: legt fest, welche Methoden eine Klasse anbieten muss?",
+     "c": [
+      "Vererbung",
+      "Überschreiben",
+      "Interface",
+      "abstrakte Klasse"
+     ],
+     "a": 2,
+     "e": "Interface: legt fest, welche Methoden eine Klasse anbieten muss."
+    },
+    {
+     "q": "Was bedeutet der Begriff abstrakte Klasse?",
+     "c": [
+      "eine Klasse übernimmt Attribute und Methoden einer anderen",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen",
+      "Klasse, die von einer anderen erbt",
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten"
+     ],
+     "a": 1,
+     "e": "Abstrakte Klasse: Klasse, von der keine Objekte erzeugt werden, nur Unterklassen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Unterklasse?",
+     "c": [
+      "eine Unterklasse definiert eine geerbte Methode neu",
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten",
+      "gemeinsame Eigenschaften werden in eine Oberklasse verschoben",
+      "Klasse, die von einer anderen erbt"
+     ],
+     "a": 3,
+     "e": "Unterklasse: Klasse, die von einer anderen erbt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Interface?",
+     "c": [
+      "legt fest, welche Methoden eine Klasse anbieten muss",
+      "eine Unterklasse definiert eine geerbte Methode neu",
+      "derselbe Methodenaufruf führt je nach Objekt zu verschiedenem Verhalten",
+      "Klasse, von der keine Objekte erzeugt werden, nur Unterklassen"
+     ],
+     "a": 0,
+     "e": "Interface: legt fest, welche Methoden eine Klasse anbieten muss."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Vererbung ist falsch?",
+     "c": [
+      "Vererbung beschreibt eine Ist-ein-Beziehung.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Die Oberklasse erbt von der Unterklasse“ ist falsch. Die Unterklasse erbt von der Oberklasse."
+    },
+    {
+     "q": "Welche Aussage über Vererbung ist falsch?",
+     "c": [
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Auto ist ein Motor, darum erbt Auto von Motor“ ist falsch. Ein Auto hat einen Motor; das ist eine Assoziation."
+    },
+    {
+     "q": "Was stimmt über Vererbung?",
+     "c": [
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren."
+     ],
+     "a": 2,
+     "e": "Von einer abstrakten Klasse erzeugt man keine Objekte."
+    },
+    {
+     "q": "Welche Aussage über Polymorphie ist richtig?",
+     "c": [
+      "Vererbung beschreibt eine Ist-ein-Beziehung.",
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor."
+     ],
+     "a": 0,
+     "e": "Vererbung beschreibt eine Ist-ein-Beziehung."
+    },
+    {
+     "q": "Was stimmt nicht über Vererbung?",
+     "c": [
+      "Vererbung beschreibt eine Ist-ein-Beziehung.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Polymorphie bedeutet, dass alle Objekte gleich reagieren“ ist falsch. Sie reagieren je nach Klasse verschieden."
+    },
+    {
+     "q": "Welche Aussage über Polymorphie ist richtig?",
+     "c": [
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben."
+     ],
+     "a": 3,
+     "e": "Eine Unterklasse kann geerbte Methoden überschreiben."
+    },
+    {
+     "q": "Welche Aussage über Vererbung ist falsch?",
+     "c": [
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Eine Unterklasse kann keine neuen Methoden haben“ ist falsch. Sie kann Methoden ergänzen und überschreiben."
+    },
+    {
+     "q": "Was stimmt nicht über Polymorphie?",
+     "c": [
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Polymorphie bedeutet, dass alle Objekte gleich reagieren“ ist falsch. Sie reagieren je nach Klasse verschieden."
+    },
+    {
+     "q": "Was stimmt über Polymorphie?",
+     "c": [
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor."
+     ],
+     "a": 1,
+     "e": "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+    },
+    {
+     "q": "Was stimmt über Vererbung?",
+     "c": [
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Vererbung beschreibt eine Ist-ein-Beziehung.",
+      "Die Oberklasse erbt von der Unterklasse."
+     ],
+     "a": 2,
+     "e": "Vererbung beschreibt eine Ist-ein-Beziehung."
+    },
+    {
+     "q": "Welche Aussage über Vererbung ist richtig?",
+     "c": [
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+     ],
+     "a": 3,
+     "e": "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+    },
+    {
+     "q": "Was stimmt nicht über Polymorphie?",
+     "c": [
+      "Von einer abstrakten Klasse erzeugt man keine Objekte.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Auto ist ein Motor, darum erbt Auto von Motor“ ist falsch. Ein Auto hat einen Motor; das ist eine Assoziation."
+    },
+    {
+     "q": "Was stimmt über Vererbung?",
+     "c": [
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+     ],
+     "a": 3,
+     "e": "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+    },
+    {
+     "q": "Welche Aussage über Vererbung ist falsch?",
+     "c": [
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Polymorphie bedeutet, dass alle Objekte gleich reagieren“ ist falsch. Sie reagieren je nach Klasse verschieden."
+    },
+    {
+     "q": "Welche Aussage über Polymorphie ist falsch?",
+     "c": [
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte.",
+      "Vererbung beschreibt eine Ist-ein-Beziehung."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Auto ist ein Motor, darum erbt Auto von Motor“ ist falsch. Ein Auto hat einen Motor; das ist eine Assoziation."
+    },
+    {
+     "q": "Was stimmt über Polymorphie?",
+     "c": [
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren."
+     ],
+     "a": 1,
+     "e": "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen."
+    },
+    {
+     "q": "Was stimmt über Polymorphie?",
+     "c": [
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren."
+     ],
+     "a": 2,
+     "e": "Eine Unterklasse kann geerbte Methoden überschreiben."
+    },
+    {
+     "q": "Welche Aussage über Polymorphie ist falsch?",
+     "c": [
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Polymorphie erlaubt denselben Aufruf für verschiedene Objekte.",
+      "Von einer abstrakten Klasse erzeugt man keine Objekte.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Eine Unterklasse kann keine neuen Methoden haben“ ist falsch. Sie kann Methoden ergänzen und überschreiben."
+    },
+    {
+     "q": "Was stimmt über Vererbung?",
+     "c": [
+      "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen.",
+      "Die Oberklasse erbt von der Unterklasse.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren.",
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor."
+     ],
+     "a": 0,
+     "e": "Gemeinsamer Code in der Oberklasse vermeidet Wiederholungen."
+    },
+    {
+     "q": "Welche Aussage über Vererbung ist richtig?",
+     "c": [
+      "Ein Auto ist ein Motor, darum erbt Auto von Motor.",
+      "Eine Unterklasse kann keine neuen Methoden haben.",
+      "Eine Unterklasse kann geerbte Methoden überschreiben.",
+      "Polymorphie bedeutet, dass alle Objekte gleich reagieren."
+     ],
+     "a": 2,
+     "e": "Eine Unterklasse kann geerbte Methoden überschreiben."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 4<br>class Katze(Tier):<br>  pass<br>x = Katze()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "Katze erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Girokonto – Konto",
+      "Kreis – Form",
+      "Quadrat – Rechteck",
+      "Buch – Seite"
+     ],
+     "a": 3,
+     "e": "Buch – Seite gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 5<br>class Schaf(Tier):<br>  pass<br>x = Schaf()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "10",
+      "7",
+      "6"
+     ],
+     "a": 0,
+     "e": "Schaf erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Hund(Tier):<br>  def gib_laut(self):<br>    return &#39;Wau&#39;<br>x = Hund()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "Wau…",
+      "Wau",
+      "…",
+      "None"
+     ],
+     "a": 1,
+     "e": "Hund überschreibt die Methode der Oberklasse Tier, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Katze(Tier):<br>  def gib_laut(self):<br>    return &#39;Miau&#39;<br>x = Katze()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "Miau…",
+      "None",
+      "…",
+      "Miau"
+     ],
+     "a": 3,
+     "e": "Katze überschreibt die Methode der Oberklasse Tier, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "Was gehört zu den Hat-ein-Beziehungen (Assoziation)?",
+     "c": [
+      "Klasse – Schüler",
+      "Lehrerin – Person",
+      "Fahrrad – Fahrzeug",
+      "Hund – Tier"
+     ],
+     "a": 0,
+     "e": "Klasse – Schüler gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.beine = 6<br>class Glocke(Instrument):<br>  pass<br>x = Glocke()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "6",
+      "12",
+      "7",
+      "8"
+     ],
+     "a": 0,
+     "e": "Glocke erbt den Konstruktor und damit das Attribut beine von Instrument."
+    },
+    {
+     "q": "Die Klasse <b>Schaf</b> erbt von <b>Tier</b>. Welche Aussage stimmt?",
+     "c": [
+      "Tier erbt alle Methoden von Schaf.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Schaf ist die Oberklasse, Tier die Unterklasse.",
+      "Schaf ist die Unterklasse, Tier die Oberklasse."
+     ],
+     "a": 3,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.beine = 3<br>class Glocke(Instrument):<br>  pass<br>x = Glocke()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Glocke erbt den Konstruktor und damit das Attribut beine von Instrument."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def gib_laut(self):<br>    return &#39;…&#39;<br>class Trommel(Instrument):<br>  def gib_laut(self):<br>    return &#39;Bumm&#39;<br>x = Trommel()<br>print(x.gib_laut())</span>Was gibt das Programm aus?",
+     "c": [
+      "…",
+      "Bumm",
+      "Bumm…",
+      "None"
+     ],
+     "a": 1,
+     "e": "Trommel überschreibt die Methode der Oberklasse Instrument, also wird die neue Methode verwendet."
+    },
+    {
+     "q": "Die Klasse <b>Hund</b> erbt von <b>Tier</b>. Welche Aussage stimmt?",
+     "c": [
+      "Hund ist die Oberklasse, Tier die Unterklasse.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Tier erbt alle Methoden von Hund.",
+      "Hund ist die Unterklasse, Tier die Oberklasse."
+     ],
+     "a": 3,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 6<br>class Schaf(Tier):<br>  pass<br>x = Schaf()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "6",
+      "12",
+      "8",
+      "7"
+     ],
+     "a": 0,
+     "e": "Schaf erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "Die Klasse <b>Fahrrad</b> erbt von <b>Fahrzeug</b>. Welche Aussage stimmt?",
+     "c": [
+      "Fahrrad ist die Oberklasse, Fahrzeug die Unterklasse.",
+      "Fahrzeug erbt alle Methoden von Fahrrad.",
+      "Fahrrad ist die Unterklasse, Fahrzeug die Oberklasse.",
+      "Beide Klassen sind unabhängig voneinander."
+     ],
+     "a": 2,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 5<br>class Katze(Tier):<br>  pass<br>x = Katze()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Katze erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def __init__(self):<br>    self.beine = 4<br>class Fahrrad(Fahrzeug):<br>  pass<br>x = Fahrrad()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "4",
+      "6",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Fahrrad erbt den Konstruktor und damit das Attribut beine von Fahrzeug."
+    },
+    {
+     "q": "Die Klasse <b>Glocke</b> erbt von <b>Instrument</b>. Welche Aussage stimmt?",
+     "c": [
+      "Instrument erbt alle Methoden von Glocke.",
+      "Beide Klassen sind unabhängig voneinander.",
+      "Glocke ist die Unterklasse, Instrument die Oberklasse.",
+      "Glocke ist die Oberklasse, Instrument die Unterklasse."
+     ],
+     "a": 2,
+     "e": "Die erbende Klasse ist die Unterklasse; sie übernimmt Attribute und Methoden der Oberklasse."
+    },
+    {
+     "q": "<span class='code'>class Tier:<br>  def __init__(self):<br>    self.beine = 5<br>class Hund(Tier):<br>  pass<br>x = Hund()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "7",
+      "10",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Hund erbt den Konstruktor und damit das Attribut beine von Tier."
+    },
+    {
+     "q": "<span class='code'>class Fahrzeug:<br>  def __init__(self):<br>    self.beine = 5<br>class Fahrrad(Fahrzeug):<br>  pass<br>x = Fahrrad()<br>print(x.beine)</span>Was gibt das Programm aus?",
+     "c": [
+      "10",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "e": "Fahrrad erbt den Konstruktor und damit das Attribut beine von Fahrzeug."
+    },
+    {
+     "q": "Was gehört zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Computer – Festplatte",
+      "Hund – Tier",
+      "Klasse – Schüler",
+      "Auto – Motor"
+     ],
+     "a": 1,
+     "e": "Hund – Tier gehört zu den Ist-ein-Beziehungen (Vererbung)."
+    },
+    {
+     "q": "Was gehört nicht zu den Ist-ein-Beziehungen (Vererbung)?",
+     "c": [
+      "Hund – Tier",
+      "Girokonto – Konto",
+      "Schule – Klassenraum",
+      "Lehrerin – Person"
+     ],
+     "a": 2,
+     "e": "Schule – Klassenraum gehört zu den Hat-ein-Beziehungen (Assoziation)."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "formale-sprachen-und-grammatiken",
+ "title": "Formale Sprachen und Grammatiken",
+ "seo_title": "Formale Sprachen – Informatik Klasse 13 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Formale Sprachen",
+ "domain": "Sprachen und Automaten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Sprachen und Automaten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler beschreiben formale Sprachen mit Grammatiken, leiten Wörter ab und prüfen, ob ein Wort zu einer Sprache gehört. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Formale Sprachen für Informatik in Klasse 13: Alphabet, Wort, formale Sprache, Grammatik, Terminale und Nichtterminale, Startsymbol, Ableitung, reguläre Sprachen und Syntaxdiagramme. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Regeln erzeugen die Wörter einer Sprache",
+ "key_sub": "Eine Grammatik ersetzt Nichtterminale so lange, bis nur noch Terminale übrig sind.",
+ "body_html": "<h2>So geht's</h2><p>Eine <b>Grammatik</b> besteht aus Terminalen, Nichtterminalen, Regeln und einem <b>Startsymbol</b>.</p><p>Eine <b>Ableitung</b> wendet Regeln an, bis das Wort nur noch Terminale enthält.</p><p>Die Sprache aⁿbⁿ braucht Rekursion in der Mitte und ist <b>nicht regulär</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Leite aabb mit S → aSb | ab ab.</p><p class='sn-ex-s'>S ⇒ aSb.</p><p class='sn-ex-s'>⇒ aabb.</p><p class='sn-ex-a'>Lösung: aabb</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Nichtterminale im fertigen Wort stehen lassen.</td><td>Alle Nichtterminale werden ersetzt.</td></tr><tr><td>Jede Sprache für regulär halten.</td><td>aⁿbⁿ ist nicht regulär.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wozu Grammatiken?",
+   "a": "Programmiersprachen werden mit Grammatiken festgelegt; der Compiler prüft danach die Syntax."
+  },
+  {
+   "q": "Was ist ein Syntaxdiagramm?",
+   "a": "Eine grafische Darstellung der Regeln, die man wie einen Weg abläuft."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Wörter einer Grammatik",
+   "items": [
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "bbbaaa",
+      "aab",
+      "aaab",
+      "aaaab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "baabba",
+      "ab",
+      "aaabbb",
+      "aabb"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "a",
+      "bbb",
+      "abaa",
+      "ababa"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ababb",
+      "aaa",
+      "a",
+      "bab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "bbb",
+      "aaab",
+      "bb",
+      "aa"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „bbb“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ab",
+      "bbb",
+      "ababab",
+      "abab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abab",
+      "aaabbb",
+      "aaaaa",
+      "bbbbbb"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „aaaaa“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "abbba",
+      "bab",
+      "abba",
+      "aabaa"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ab",
+      "abab",
+      "ababab",
+      "bbbabb"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "baaa",
+      "bb",
+      "bbab",
+      "ab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Wörter ab, abab, ababab, …; „ab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ab",
+      "abab",
+      "aaaa",
+      "ababab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aab",
+      "babab",
+      "ababba",
+      "aabaab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „aab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaabbb",
+      "ab",
+      "aabb",
+      "baba"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "babaa",
+      "aaaaa",
+      "aabaaa",
+      "abab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Wörter ab, abab, ababab, …; „abab“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abbba",
+      "b",
+      "bbbb",
+      "aabb"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „b“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "bbba",
+      "aabb",
+      "baaabb",
+      "aabba"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aⁿbⁿ mit n ≥ 1; „aabb“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aabbb",
+      "ab",
+      "baaaba",
+      "aa"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aⁿbⁿ mit n ≥ 1; „ab“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "ab",
+      "aaba",
+      "aba",
+      "abbaab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „aba“ gehört dazu."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aabbba",
+      "aaaab",
+      "babaaa",
+      "aaabbb"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „aaaab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aba",
+      "ababa",
+      "bab",
+      "ab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Startsymbol – Nichtterminal, mit dem jede Ableitung beginnt",
+      "Syntaxdiagramm – Zeichen, das im fertigen Wort vorkommt",
+      "reguläre Sprache – Sprache, die ein endlicher Automat erkennt",
+      "Ableitung – schrittweises Anwenden von Regeln bis zum Wort"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Syntaxdiagramm – grafische Darstellung der Regeln einer Sprache."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Syntaxdiagramm – grafische Darstellung der Regeln einer Sprache",
+      "formale Sprache – schrittweises Anwenden von Regeln bis zum Wort",
+      "Ableitung – schrittweises Anwenden von Regeln bis zum Wort",
+      "Alphabet – endliche Menge von Zeichen"
+     ],
+     "a": 1,
+     "e": "Richtig ist: formale Sprache – Menge von Wörtern über einem Alphabet."
+    },
+    {
+     "q": "Was bedeutet der Begriff Nichtterminal?",
+     "c": [
+      "Menge von Wörtern über einem Alphabet",
+      "endliche Folge von Zeichen eines Alphabets",
+      "Nichtterminal, mit dem jede Ableitung beginnt",
+      "Hilfssymbol, das noch ersetzt wird"
+     ],
+     "a": 3,
+     "e": "Nichtterminal: Hilfssymbol, das noch ersetzt wird."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Nichtterminal, mit dem jede Ableitung beginnt?",
+     "c": [
+      "Startsymbol",
+      "Wort",
+      "Ableitung",
+      "formale Sprache"
+     ],
+     "a": 0,
+     "e": "Startsymbol: Nichtterminal, mit dem jede Ableitung beginnt."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "formale Sprache – Nichtterminal, mit dem jede Ableitung beginnt",
+      "Wort – endliche Menge von Zeichen",
+      "Grammatik – Regeln, mit denen die Wörter einer Sprache erzeugt werden",
+      "Terminal – endliche Folge von Zeichen eines Alphabets"
+     ],
+     "a": 2,
+     "e": "Grammatik: Regeln, mit denen die Wörter einer Sprache erzeugt werden."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Terminal – Zeichen, das im fertigen Wort vorkommt",
+      "Alphabet – endliche Menge von Zeichen",
+      "reguläre Sprache – Sprache, die ein endlicher Automat erkennt",
+      "Syntaxdiagramm – schrittweises Anwenden von Regeln bis zum Wort"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Syntaxdiagramm – grafische Darstellung der Regeln einer Sprache."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: endliche Folge von Zeichen eines Alphabets?",
+     "c": [
+      "Wort",
+      "Terminal",
+      "Ableitung",
+      "Nichtterminal"
+     ],
+     "a": 0,
+     "e": "Wort: endliche Folge von Zeichen eines Alphabets."
+    },
+    {
+     "q": "Was bedeutet der Begriff reguläre Sprache?",
+     "c": [
+      "Nichtterminal, mit dem jede Ableitung beginnt",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Sprache, die ein endlicher Automat erkennt",
+      "Menge von Wörtern über einem Alphabet"
+     ],
+     "a": 2,
+     "e": "Reguläre Sprache: Sprache, die ein endlicher Automat erkennt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Startsymbol?",
+     "c": [
+      "Regeln, mit denen die Wörter einer Sprache erzeugt werden",
+      "Nichtterminal, mit dem jede Ableitung beginnt",
+      "Zeichen, das im fertigen Wort vorkommt",
+      "schrittweises Anwenden von Regeln bis zum Wort"
+     ],
+     "a": 1,
+     "e": "Startsymbol: Nichtterminal, mit dem jede Ableitung beginnt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Regeln, mit denen die Wörter einer Sprache erzeugt werden?",
+     "c": [
+      "Grammatik",
+      "Terminal",
+      "Startsymbol",
+      "reguläre Sprache"
+     ],
+     "a": 0,
+     "e": "Grammatik: Regeln, mit denen die Wörter einer Sprache erzeugt werden."
+    },
+    {
+     "q": "Was bedeutet der Begriff Alphabet?",
+     "c": [
+      "Nichtterminal, mit dem jede Ableitung beginnt",
+      "grafische Darstellung der Regeln einer Sprache",
+      "endliche Menge von Zeichen",
+      "Hilfssymbol, das noch ersetzt wird"
+     ],
+     "a": 2,
+     "e": "Alphabet: endliche Menge von Zeichen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Startsymbol – Nichtterminal, mit dem jede Ableitung beginnt",
+      "Alphabet – endliche Menge von Zeichen",
+      "Terminal – Nichtterminal, mit dem jede Ableitung beginnt",
+      "Nichtterminal – Hilfssymbol, das noch ersetzt wird"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Terminal – Zeichen, das im fertigen Wort vorkommt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: grafische Darstellung der Regeln einer Sprache?",
+     "c": [
+      "Ableitung",
+      "formale Sprache",
+      "Nichtterminal",
+      "Syntaxdiagramm"
+     ],
+     "a": 3,
+     "e": "Syntaxdiagramm: grafische Darstellung der Regeln einer Sprache."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Terminal – Zeichen, das im fertigen Wort vorkommt",
+      "Wort – endliche Folge von Zeichen eines Alphabets",
+      "Nichtterminal – Hilfssymbol, das noch ersetzt wird",
+      "Alphabet – Sprache, die ein endlicher Automat erkennt"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Alphabet – endliche Menge von Zeichen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Hilfssymbol, das noch ersetzt wird?",
+     "c": [
+      "Startsymbol",
+      "formale Sprache",
+      "Nichtterminal",
+      "Ableitung"
+     ],
+     "a": 2,
+     "e": "Nichtterminal: Hilfssymbol, das noch ersetzt wird."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: endliche Menge von Zeichen?",
+     "c": [
+      "reguläre Sprache",
+      "Nichtterminal",
+      "formale Sprache",
+      "Alphabet"
+     ],
+     "a": 3,
+     "e": "Alphabet: endliche Menge von Zeichen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Menge von Wörtern über einem Alphabet?",
+     "c": [
+      "formale Sprache",
+      "Wort",
+      "Ableitung",
+      "Syntaxdiagramm"
+     ],
+     "a": 0,
+     "e": "Formale Sprache: Menge von Wörtern über einem Alphabet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: schrittweises Anwenden von Regeln bis zum Wort?",
+     "c": [
+      "Ableitung",
+      "Grammatik",
+      "Syntaxdiagramm",
+      "formale Sprache"
+     ],
+     "a": 0,
+     "e": "Ableitung: schrittweises Anwenden von Regeln bis zum Wort."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Zeichen, das im fertigen Wort vorkommt?",
+     "c": [
+      "Syntaxdiagramm",
+      "Terminal",
+      "Grammatik",
+      "reguläre Sprache"
+     ],
+     "a": 1,
+     "e": "Terminal: Zeichen, das im fertigen Wort vorkommt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Syntaxdiagramm?",
+     "c": [
+      "Hilfssymbol, das noch ersetzt wird",
+      "grafische Darstellung der Regeln einer Sprache",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Regeln, mit denen die Wörter einer Sprache erzeugt werden"
+     ],
+     "a": 1,
+     "e": "Syntaxdiagramm: grafische Darstellung der Regeln einer Sprache."
+    }
+   ]
+  },
+  {
+   "title": "Ableitungen prüfen",
+   "items": [
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaabbb",
+      "abaab",
+      "aabb",
+      "ab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "baa",
+      "aaabbb",
+      "aabb",
+      "ab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "abab",
+      "ab",
+      "aabaa",
+      "ababab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "baaab",
+      "a",
+      "aaa",
+      "aabaab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abbaab",
+      "abaaa",
+      "bab",
+      "aabaab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „bab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaab",
+      "baaaba",
+      "b",
+      "ab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abbaa",
+      "abbba",
+      "bbab",
+      "babb"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „abbba“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "baaa",
+      "a",
+      "aabaa",
+      "bbbbb"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "ababab",
+      "aaaaab",
+      "aaab",
+      "aaba"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt die Wörter ab, abab, ababab, …; „ababab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aabb",
+      "ab",
+      "baaa",
+      "aaabbb"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "bb",
+      "aaaabb",
+      "bbaaba",
+      "ababa"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „ababa“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaab",
+      "bbb",
+      "aaaaa",
+      "baaab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "b",
+      "aab",
+      "baabb",
+      "aaaab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "babb",
+      "bbabba",
+      "bbba",
+      "bbbbb"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „bbbbb“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "babb",
+      "aabb",
+      "aaabbb",
+      "ab"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Wörter aⁿbⁿ mit n ≥ 1."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "baabb",
+      "ab",
+      "babb",
+      "baab"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „ab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ab",
+      "ababab",
+      "abab",
+      "abaaab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "b",
+      "aaab",
+      "aab",
+      "aabba"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "bbabb",
+      "aaabbb",
+      "aba",
+      "b"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "b",
+      "ab",
+      "baabbb",
+      "aaaab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter."
+     ],
+     "a": 2,
+     "e": "Terminale kommen im fertigen Wort vor."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist falsch?",
+     "c": [
+      "Terminale kommen im fertigen Wort vor.",
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Ein Alphabet muss unendlich viele Zeichen haben."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Alphabet muss unendlich viele Zeichen haben“ ist falsch. Es ist endlich."
+    },
+    {
+     "q": "Was stimmt nicht über Grammatiken?",
+     "c": [
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Ein Alphabet muss unendlich viele Zeichen haben“ ist falsch. Es ist endlich."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Nichtterminale kommen im fertigen Wort vor.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen."
+     ],
+     "a": 0,
+     "e": "Ein Compiler prüft die Syntax eines Programms."
+    },
+    {
+     "q": "Was stimmt nicht über Grammatiken?",
+     "c": [
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen“ ist falsch. Dafür braucht man einen Kellerautomaten."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist falsch?",
+     "c": [
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Ein Compiler prüft die Syntax eines Programms."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen“ ist falsch. Dafür braucht man einen Kellerautomaten."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Nichtterminale kommen im fertigen Wort vor."
+     ],
+     "a": 2,
+     "e": "Die Sprache aⁿbⁿ ist nicht regulär."
+    },
+    {
+     "q": "Was stimmt nicht über formale Sprachen?",
+     "c": [
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Ein Alphabet muss unendlich viele Zeichen haben."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Alphabet muss unendlich viele Zeichen haben“ ist falsch. Es ist endlich."
+    },
+    {
+     "q": "Was stimmt nicht über Grammatiken?",
+     "c": [
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Nichtterminale kommen im fertigen Wort vor."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Nichtterminale kommen im fertigen Wort vor“ ist falsch. Sie werden alle ersetzt."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist richtig?",
+     "c": [
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Nichtterminale kommen im fertigen Wort vor.",
+      "Ein Compiler prüft die Syntax eines Programms."
+     ],
+     "a": 3,
+     "e": "Ein Compiler prüft die Syntax eines Programms."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist falsch?",
+     "c": [
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Alphabet muss unendlich viele Zeichen haben“ ist falsch. Es ist endlich."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist richtig?",
+     "c": [
+      "Nichtterminale kommen im fertigen Wort vor.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter."
+     ],
+     "a": 1,
+     "e": "Terminale kommen im fertigen Wort vor."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter."
+     ],
+     "a": 0,
+     "e": "Die Sprache aⁿbⁿ ist nicht regulär."
+    },
+    {
+     "q": "Was stimmt nicht über formale Sprachen?",
+     "c": [
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Nichtterminale kommen im fertigen Wort vor.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Terminale kommen im fertigen Wort vor."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Nichtterminale kommen im fertigen Wort vor“ ist falsch. Sie werden alle ersetzt."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Ein Compiler prüft die Syntax eines Programms.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Nichtterminale kommen im fertigen Wort vor."
+     ],
+     "a": 0,
+     "e": "Ein Compiler prüft die Syntax eines Programms."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist falsch?",
+     "c": [
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Terminale kommen im fertigen Wort vor.",
+      "Ein Compiler prüft die Syntax eines Programms."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Jede Grammatik erzeugt nur endlich viele Wörter“ ist falsch. Mit rekursiven Regeln entstehen unendlich viele."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist richtig?",
+     "c": [
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter."
+     ],
+     "a": 0,
+     "e": "Jede reguläre Sprache wird von einem endlichen Automaten erkannt."
+    },
+    {
+     "q": "Welche Aussage über Grammatiken ist richtig?",
+     "c": [
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Die Sprache aⁿbⁿ ist nicht regulär.",
+      "Nichtterminale kommen im fertigen Wort vor."
+     ],
+     "a": 2,
+     "e": "Die Sprache aⁿbⁿ ist nicht regulär."
+    },
+    {
+     "q": "Was stimmt über formale Sprachen?",
+     "c": [
+      "Jede Grammatik erzeugt nur endlich viele Wörter.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Terminale kommen im fertigen Wort vor."
+     ],
+     "a": 3,
+     "e": "Terminale kommen im fertigen Wort vor."
+    },
+    {
+     "q": "Welche Aussage über formale Sprachen ist richtig?",
+     "c": [
+      "Ein endlicher Automat kann beliebig tief geschachtelte Klammern prüfen.",
+      "Jede reguläre Sprache wird von einem endlichen Automaten erkannt.",
+      "Ein Alphabet muss unendlich viele Zeichen haben.",
+      "Jede Grammatik erzeugt nur endlich viele Wörter."
+     ],
+     "a": 1,
+     "e": "Jede reguläre Sprache wird von einem endlichen Automaten erkannt."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abbb",
+      "aaab",
+      "baaab",
+      "aaabbb"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Wörter aus beliebig vielen a und genau einem b am Ende; „aaab“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "abbba",
+      "bab",
+      "ababa",
+      "aaaab"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "b",
+      "aab",
+      "abbb",
+      "aaaab"
+     ],
+     "a": 2,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Wofür steht formale Sprache?",
+     "c": [
+      "endliche Folge von Zeichen eines Alphabets",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Menge von Wörtern über einem Alphabet",
+      "Zeichen, das im fertigen Wort vorkommt"
+     ],
+     "a": 2,
+     "e": "Formale Sprache: Menge von Wörtern über einem Alphabet."
+    },
+    {
+     "q": "Wofür steht Startsymbol?",
+     "c": [
+      "Nichtterminal, mit dem jede Ableitung beginnt",
+      "Menge von Wörtern über einem Alphabet",
+      "grafische Darstellung der Regeln einer Sprache",
+      "Regeln, mit denen die Wörter einer Sprache erzeugt werden"
+     ],
+     "a": 0,
+     "e": "Startsymbol: Nichtterminal, mit dem jede Ableitung beginnt."
+    },
+    {
+     "q": "Wofür steht Ableitung?",
+     "c": [
+      "Sprache, die ein endlicher Automat erkennt",
+      "Hilfssymbol, das noch ersetzt wird",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Nichtterminal, mit dem jede Ableitung beginnt"
+     ],
+     "a": 2,
+     "e": "Ableitung: schrittweises Anwenden von Regeln bis zum Wort."
+    },
+    {
+     "q": "Wofür steht Terminal?",
+     "c": [
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "endliche Folge von Zeichen eines Alphabets",
+      "Zeichen, das im fertigen Wort vorkommt",
+      "Sprache, die ein endlicher Automat erkennt"
+     ],
+     "a": 2,
+     "e": "Terminal: Zeichen, das im fertigen Wort vorkommt."
+    },
+    {
+     "q": "Wofür steht Syntaxdiagramm?",
+     "c": [
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Hilfssymbol, das noch ersetzt wird",
+      "grafische Darstellung der Regeln einer Sprache",
+      "Nichtterminal, mit dem jede Ableitung beginnt"
+     ],
+     "a": 2,
+     "e": "Syntaxdiagramm: grafische Darstellung der Regeln einer Sprache."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "abaaab",
+      "aabaa",
+      "bbbabb",
+      "bbbbaa"
+     ],
+     "a": 1,
+     "e": "Die Grammatik erzeugt die Palindrome ungerader Länge; „aabaa“ gehört dazu."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Ableitung – schrittweises Anwenden von Regeln bis zum Wort",
+      "reguläre Sprache – endliche Menge von Zeichen",
+      "Alphabet – endliche Menge von Zeichen",
+      "Startsymbol – Nichtterminal, mit dem jede Ableitung beginnt"
+     ],
+     "a": 1,
+     "e": "Richtig ist: reguläre Sprache – Sprache, die ein endlicher Automat erkennt."
+    },
+    {
+     "q": "Die Grammatik mit den Regeln <b>S → aSb | ab</b> (Startsymbol S) erzeugt welches Wort?",
+     "c": [
+      "aaabbb",
+      "abbab",
+      "ababbb",
+      "bbba"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt die Wörter aⁿbⁿ mit n ≥ 1; „aaabbb“ gehört dazu."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aS | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "aaab",
+      "aaaaab",
+      "b",
+      "bbba"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter aus beliebig vielen a und genau einem b am Ende."
+    },
+    {
+     "q": "Wofür steht Grammatik?",
+     "c": [
+      "Regeln, mit denen die Wörter einer Sprache erzeugt werden",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "endliche Folge von Zeichen eines Alphabets",
+      "Sprache, die ein endlicher Automat erkennt"
+     ],
+     "a": 0,
+     "e": "Grammatik: Regeln, mit denen die Wörter einer Sprache erzeugt werden."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → abS | ab</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "abab",
+      "ababab",
+      "ab",
+      "abbbbb"
+     ],
+     "a": 3,
+     "e": "Die Grammatik erzeugt nur die Wörter ab, abab, ababab, …."
+    },
+    {
+     "q": "Welches Wort kann die Grammatik mit den Regeln <b>S → aSa | bSb | a | b</b> (Startsymbol S) <b>nicht</b> erzeugen?",
+     "c": [
+      "ababab",
+      "aba",
+      "a",
+      "ababa"
+     ],
+     "a": 0,
+     "e": "Die Grammatik erzeugt nur die Palindrome ungerader Länge."
+    },
+    {
+     "q": "Wofür steht Wort?",
+     "c": [
+      "Hilfssymbol, das noch ersetzt wird",
+      "Zeichen, das im fertigen Wort vorkommt",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "endliche Folge von Zeichen eines Alphabets"
+     ],
+     "a": 3,
+     "e": "Wort: endliche Folge von Zeichen eines Alphabets."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Terminal – Sprache, die ein endlicher Automat erkennt",
+      "Alphabet – grafische Darstellung der Regeln einer Sprache",
+      "Ableitung – Zeichen, das im fertigen Wort vorkommt",
+      "Wort – endliche Folge von Zeichen eines Alphabets"
+     ],
+     "a": 3,
+     "e": "Wort: endliche Folge von Zeichen eines Alphabets."
+    },
+    {
+     "q": "Wofür steht reguläre Sprache?",
+     "c": [
+      "grafische Darstellung der Regeln einer Sprache",
+      "Sprache, die ein endlicher Automat erkennt",
+      "schrittweises Anwenden von Regeln bis zum Wort",
+      "Regeln, mit denen die Wörter einer Sprache erzeugt werden"
+     ],
+     "a": 1,
+     "e": "Reguläre Sprache: Sprache, die ein endlicher Automat erkennt."
+    },
+    {
+     "q": "Wofür steht Nichtterminal?",
+     "c": [
+      "Hilfssymbol, das noch ersetzt wird",
+      "Menge von Wörtern über einem Alphabet",
+      "grafische Darstellung der Regeln einer Sprache",
+      "endliche Menge von Zeichen"
+     ],
+     "a": 0,
+     "e": "Nichtterminal: Hilfssymbol, das noch ersetzt wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "formale Sprache – Menge von Wörtern über einem Alphabet",
+      "Terminal – Sprache, die ein endlicher Automat erkennt",
+      "Startsymbol – Nichtterminal, mit dem jede Ableitung beginnt",
+      "Syntaxdiagramm – grafische Darstellung der Regeln einer Sprache"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Terminal – Zeichen, das im fertigen Wort vorkommt."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-13"
+}

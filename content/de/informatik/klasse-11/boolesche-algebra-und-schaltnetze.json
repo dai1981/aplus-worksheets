@@ -1,0 +1,1157 @@
+{
+ "slug": "boolesche-algebra-und-schaltnetze",
+ "title": "Boolesche Algebra und Schaltnetze",
+ "seo_title": "Boolesche Algebra – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Boolesche Algebra",
+ "domain": "Informatiksysteme",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Informatiksysteme",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler vereinfachen boolesche Ausdrücke mit Rechenregeln, stellen Wahrheitstabellen auf und beschreiben Schaltnetze wie den Halbaddierer. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Boolesche Algebra für Informatik in Klasse 11: UND, ODER, NICHT, XOR, Regeln von De Morgan, Absorption, Wahrheitstabellen, Tautologie, NAND und Halbaddierer. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "¬(A ∧ B) = ¬A ∨ ¬B",
+ "key_sub": "Mit den Regeln der booleschen Algebra lassen sich Ausdrücke und damit Schaltungen vereinfachen.",
+ "body_html": "<h2>So geht's</h2><p><b>Konjunktion</b> (∧), <b>Disjunktion</b> (∨) und <b>Negation</b> (¬) sind die Grundoperationen; XOR ist wahr, wenn genau ein Eingang 1 ist.</p><p><b>De Morgan</b>: ¬(A ∧ B) = ¬A ∨ ¬B und ¬(A ∨ B) = ¬A ∧ ¬B. <b>Absorption</b>: A ∧ (A ∨ B) = A.</p><p>Ein <b>Halbaddierer</b> bildet die Summe mit XOR und den Übertrag mit AND.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Vereinfache ¬(A ∨ B).</p><p class='sn-ex-s'>De Morgan anwenden.</p><p class='sn-ex-a'>Lösung: ¬A ∧ ¬B</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Bei De Morgan den Operator nicht tauschen.</td><td>Aus ∧ wird ∨ und umgekehrt.</td></tr><tr><td>Zeilen der Wahrheitstabelle falsch zählen.</td><td>Bei n Variablen sind es 2ⁿ Zeilen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wozu boolesche Algebra?",
+   "a": "Vereinfachte Ausdrücke ergeben Schaltungen mit weniger Gattern."
+  },
+  {
+   "q": "Warum ist NAND besonders?",
+   "a": "Aus NAND-Gattern allein lässt sich jede logische Schaltung bauen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Ausdrücke vereinfachen",
+   "items": [
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∨ (A ∧ B)</b>.",
+     "c": [
+      "A ∧ B",
+      "¬A",
+      "B",
+      "A"
+     ],
+     "a": 3,
+     "e": "A ∨ (A ∧ B) ist gleichwertig zu A (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 1, B = 1, C = 1?",
+     "c": [
+      "nicht bestimmbar",
+      "1",
+      "0",
+      "2"
+     ],
+     "a": 1,
+     "e": "A ∧ B = 1, ¬C = 0, verknüpft mit ∨ ergibt 1."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 0, B = 0, C = 1?",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "nicht bestimmbar"
+     ],
+     "a": 0,
+     "e": "A ∧ B = 0, ¬C = 0, verknüpft mit ∨ ergibt 0."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>¬(A ∨ B)</b>.",
+     "c": [
+      "A ∧ ¬B",
+      "¬A ∧ ¬B",
+      "A ∧ B",
+      "¬A ∨ ¬B"
+     ],
+     "a": 1,
+     "e": "¬(A ∨ B) ist gleichwertig zu ¬A ∧ ¬B (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 0, B = 1, C = 1?",
+     "c": [
+      "1",
+      "2",
+      "nicht bestimmbar",
+      "0"
+     ],
+     "a": 3,
+     "e": "A ∧ B = 0, ¬C = 0, verknüpft mit ∨ ergibt 0."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∨ 1</b>.",
+     "c": [
+      "1 (immer wahr)",
+      "0 (immer falsch)",
+      "A",
+      "¬A"
+     ],
+     "a": 0,
+     "e": "A ∨ 1 ist gleichwertig zu 1 (immer wahr) (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>¬(A ∧ B)</b>.",
+     "c": [
+      "¬A ∧ ¬B",
+      "A ∨ B",
+      "¬A ∨ ¬B",
+      "¬A ∨ B"
+     ],
+     "a": 2,
+     "e": "¬(A ∧ B) ist gleichwertig zu ¬A ∨ ¬B (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∧ 1</b>.",
+     "c": [
+      "0 (immer falsch)",
+      "1 (immer wahr)",
+      "¬A",
+      "A"
+     ],
+     "a": 3,
+     "e": "A ∧ 1 ist gleichwertig zu A (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 1, B = 0, C = 1?",
+     "c": [
+      "0",
+      "nicht bestimmbar",
+      "1",
+      "2"
+     ],
+     "a": 0,
+     "e": "A ∧ B = 0, ¬C = 0, verknüpft mit ∨ ergibt 0."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 0, B = 0, C = 0?",
+     "c": [
+      "0",
+      "nicht bestimmbar",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "A ∧ B = 0, ¬C = 1, verknüpft mit ∨ ergibt 1."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∧ ¬A</b>.",
+     "c": [
+      "0 (immer falsch)",
+      "A",
+      "¬A",
+      "1 (immer wahr)"
+     ],
+     "a": 0,
+     "e": "A ∧ ¬A ist gleichwertig zu 0 (immer falsch) (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 1, B = 0, C = 0?",
+     "c": [
+      "2",
+      "nicht bestimmbar",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "A ∧ B = 0, ¬C = 1, verknüpft mit ∨ ergibt 1."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∨ ¬A</b>.",
+     "c": [
+      "0 (immer falsch)",
+      "1 (immer wahr)",
+      "¬A",
+      "A"
+     ],
+     "a": 1,
+     "e": "A ∨ ¬A ist gleichwertig zu 1 (immer wahr) (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 0, B = 1, C = 0?",
+     "c": [
+      "0",
+      "nicht bestimmbar",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "A ∧ B = 0, ¬C = 1, verknüpft mit ∨ ergibt 1."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>(A ∧ B) ∨ (A ∧ ¬B)</b>.",
+     "c": [
+      "1 (immer wahr)",
+      "B",
+      "A",
+      "A ∧ B"
+     ],
+     "a": 2,
+     "e": "(A ∧ B) ∨ (A ∧ ¬B) ist gleichwertig zu A (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>¬¬A</b>.",
+     "c": [
+      "1 (immer wahr)",
+      "¬A",
+      "0 (immer falsch)",
+      "A"
+     ],
+     "a": 3,
+     "e": "¬¬A ist gleichwertig zu A (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∧ (A ∨ B)</b>.",
+     "c": [
+      "A ∧ B",
+      "A",
+      "A ∨ B",
+      "B"
+     ],
+     "a": 1,
+     "e": "A ∧ (A ∨ B) ist gleichwertig zu A (Regeln von De Morgan, Absorption, Komplement)."
+    },
+    {
+     "q": "Wie viele Zeilen hat die Wahrheitstabelle eines Ausdrucks mit 5 Variablen?",
+     "c": [
+      "32",
+      "33",
+      "25",
+      "10"
+     ],
+     "a": 0,
+     "e": "Jede Variable kann 0 oder 1 sein: 2<sup>5</sup> = 32 Zeilen."
+    },
+    {
+     "q": "Welchen Wert hat <b>(A ∧ B) ∨ ¬C</b> für A = 1, B = 1, C = 0?",
+     "c": [
+      "2",
+      "nicht bestimmbar",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "A ∧ B = 1, ¬C = 1, verknüpft mit ∨ ergibt 1."
+    },
+    {
+     "q": "Vereinfache den Ausdruck <b>A ∧ 0</b>.",
+     "c": [
+      "¬A",
+      "0 (immer falsch)",
+      "1 (immer wahr)",
+      "A"
+     ],
+     "a": 1,
+     "e": "A ∧ 0 ist gleichwertig zu 0 (immer falsch) (Regeln von De Morgan, Absorption, Komplement)."
+    }
+   ]
+  },
+  {
+   "title": "Logik in Python",
+   "items": [
+    {
+     "q": "A = 0, B = 0. Welchen Wert hat <b>A UND B</b>?",
+     "c": [
+      "2",
+      "Das kann man nicht berechnen",
+      "1",
+      "0"
+     ],
+     "a": 3,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "In wie vielen Zeilen der Wahrheitstabelle von <b>NICHT (A UND B)</b> steht als Ergebnis eine 1?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Gehe die vier Zeilen 00, 01, 10, 11 durch. NICHT (A UND B) ist in 3 Zeilen 1."
+    },
+    {
+     "q": "Wie viele Zeilen hat eine Wahrheitstabelle mit 4 Eingängen?",
+     "c": [
+      "8",
+      "16",
+      "5",
+      "15"
+     ],
+     "a": 1,
+     "e": "Jeder Eingang kann 0 oder 1 sein: 2<sup>4</sup> = 16 Zeilen."
+    },
+    {
+     "q": "In wie vielen Zeilen der Wahrheitstabelle von <b>A UND B</b> steht als Ergebnis eine 1?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "Gehe die vier Zeilen 00, 01, 10, 11 durch. A UND B ist in 1 Zeile 1."
+    },
+    {
+     "q": "Wie viele Zeilen hat eine Wahrheitstabelle mit 3 Eingängen?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "9"
+     ],
+     "a": 2,
+     "e": "Jeder Eingang kann 0 oder 1 sein: 2<sup>3</sup> = 8 Zeilen."
+    },
+    {
+     "q": "A = 0, B = 0, C = 1. Welchen Wert hat <b>(A ODER B) UND C</b>?",
+     "c": [
+      "Das kann man nicht berechnen",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 3,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "A = 0, B = 1, C = 0. Welchen Wert hat <b>A UND NICHT B</b>?",
+     "c": [
+      "Das kann man nicht berechnen",
+      "0",
+      "1",
+      "2"
+     ],
+     "a": 1,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "In wie vielen Zeilen der Wahrheitstabelle von <b>A XOR B</b> steht als Ergebnis eine 1?",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Gehe die vier Zeilen 00, 01, 10, 11 durch. A XOR B ist in 2 Zeilen 1."
+    },
+    {
+     "q": "A = 1, B = 0, C = 1. Welchen Wert hat <b>(A ODER B) UND C</b>?",
+     "c": [
+      "Das kann man nicht berechnen",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "A = 1, B = 1, C = 1. Welchen Wert hat <b>(A ODER B) UND C</b>?",
+     "c": [
+      "1",
+      "2",
+      "Das kann man nicht berechnen",
+      "0"
+     ],
+     "a": 0,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "In wie vielen Zeilen der Wahrheitstabelle von <b>A ODER B</b> steht als Ergebnis eine 1?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Gehe die vier Zeilen 00, 01, 10, 11 durch. A ODER B ist in 3 Zeilen 1."
+    },
+    {
+     "q": "A = 1, B = 1, C = 1. Welchen Wert hat <b>NICHT (A UND B)</b>?",
+     "c": [
+      "2",
+      "1",
+      "0",
+      "Das kann man nicht berechnen"
+     ],
+     "a": 2,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "A = 1, B = 1. Welchen Wert hat <b>A XOR B</b>?",
+     "c": [
+      "2",
+      "0",
+      "Das kann man nicht berechnen",
+      "1"
+     ],
+     "a": 1,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "A = 0, B = 0. Welchen Wert hat <b>A XOR B</b>?",
+     "c": [
+      "2",
+      "Das kann man nicht berechnen",
+      "0",
+      "1"
+     ],
+     "a": 2,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "A = 1, B = 0, C = 0. Welchen Wert hat <b>NICHT A</b>?",
+     "c": [
+      "Das kann man nicht berechnen",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 3,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 0."
+    },
+    {
+     "q": "A = 0, B = 1, C = 0. Welchen Wert hat <b>NICHT (A UND B)</b>?",
+     "c": [
+      "Das kann man nicht berechnen",
+      "1",
+      "2",
+      "0"
+     ],
+     "a": 1,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "A = 1, B = 0, C = 0. Welchen Wert hat <b>A UND NICHT B</b>?",
+     "c": [
+      "0",
+      "1",
+      "2",
+      "Das kann man nicht berechnen"
+     ],
+     "a": 1,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "A = 0, B = 1, C = 0. Welchen Wert hat <b>NICHT A</b>?",
+     "c": [
+      "1",
+      "2",
+      "Das kann man nicht berechnen",
+      "0"
+     ],
+     "a": 0,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "A = 0, B = 1, C = 1. Welchen Wert hat <b>(A ODER B) UND C</b>?",
+     "c": [
+      "0",
+      "Das kann man nicht berechnen",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    },
+    {
+     "q": "A = 1, B = 0, C = 1. Welchen Wert hat <b>NICHT A ODER C</b>?",
+     "c": [
+      "0",
+      "2",
+      "1",
+      "Das kann man nicht berechnen"
+     ],
+     "a": 2,
+     "e": "UND ist nur 1, wenn beide Eingänge 1 sind; ODER ist 1, wenn mindestens einer 1 ist; NICHT kehrt um; XOR ist 1, wenn genau einer 1 ist. Ergebnis: 1."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet der Begriff Tautologie?",
+     "c": [
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "Ausdruck, der immer wahr ist",
+      "wahr, wenn beide Aussagen wahr sind",
+      "kehrt den Wahrheitswert um"
+     ],
+     "a": 1,
+     "e": "Tautologie: Ausdruck, der immer wahr ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Tautologie – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Negation (¬) – kehrt den Wahrheitswert um",
+      "Regel von De Morgan – ¬(A ∧ B) = ¬A ∨ ¬B"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Tautologie – Ausdruck, der immer wahr ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff Halbaddierer?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 2,
+     "e": "Halbaddierer: Schaltung aus XOR und AND, die zwei Bit addiert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: wahr, wenn genau eine Aussage wahr ist?",
+     "c": [
+      "Halbaddierer",
+      "Negation (¬)",
+      "Antivalenz (XOR)",
+      "Regel von De Morgan"
+     ],
+     "a": 2,
+     "e": "Antivalenz (XOR): wahr, wenn genau eine Aussage wahr ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: liefert 0 nur, wenn beide Eingänge 1 sind?",
+     "c": [
+      "Kontradiktion",
+      "Tautologie",
+      "Disjunktion (∨)",
+      "NAND-Gatter"
+     ],
+     "a": 3,
+     "e": "NAND-Gatter: liefert 0 nur, wenn beide Eingänge 1 sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff Antivalenz (XOR)?",
+     "c": [
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "wahr, wenn genau eine Aussage wahr ist",
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "kehrt den Wahrheitswert um"
+     ],
+     "a": 1,
+     "e": "Antivalenz (XOR): wahr, wenn genau eine Aussage wahr ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Schaltung aus XOR und AND, die zwei Bit addiert?",
+     "c": [
+      "Halbaddierer",
+      "Disjunktion (∨)",
+      "Tautologie",
+      "Konjunktion (∧)"
+     ],
+     "a": 0,
+     "e": "Halbaddierer: Schaltung aus XOR und AND, die zwei Bit addiert."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind",
+      "Regel von De Morgan – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "NAND-Gatter – Ausdruck, der immer falsch ist",
+      "Kontradiktion – Ausdruck, der immer wahr ist"
+     ],
+     "a": 0,
+     "e": "Konjunktion (∧): wahr, wenn beide Aussagen wahr sind."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Ausdruck, der immer falsch ist?",
+     "c": [
+      "Tautologie",
+      "Kontradiktion",
+      "Negation (¬)",
+      "Disjunktion (∨)"
+     ],
+     "a": 1,
+     "e": "Kontradiktion: Ausdruck, der immer falsch ist."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: ¬(A ∧ B) = ¬A ∨ ¬B?",
+     "c": [
+      "Tautologie",
+      "NAND-Gatter",
+      "Konjunktion (∧)",
+      "Regel von De Morgan"
+     ],
+     "a": 3,
+     "e": "Regel von De Morgan: ¬(A ∧ B) = ¬A ∨ ¬B."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Ausdruck, der immer wahr ist?",
+     "c": [
+      "Negation (¬)",
+      "NAND-Gatter",
+      "Kontradiktion",
+      "Tautologie"
+     ],
+     "a": 3,
+     "e": "Tautologie: Ausdruck, der immer wahr ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff Konjunktion (∧)?",
+     "c": [
+      "liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Ausdruck, der immer wahr ist",
+      "Ausdruck, der immer falsch ist",
+      "wahr, wenn beide Aussagen wahr sind"
+     ],
+     "a": 3,
+     "e": "Konjunktion (∧): wahr, wenn beide Aussagen wahr sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff Disjunktion (∨)?",
+     "c": [
+      "Ausdruck, der immer falsch ist",
+      "liefert 0 nur, wenn beide Eingänge 1 sind",
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "wahr, wenn beide Aussagen wahr sind"
+     ],
+     "a": 2,
+     "e": "Disjunktion (∨): wahr, wenn mindestens eine Aussage wahr ist."
+    },
+    {
+     "q": "Was bedeutet der Begriff Kontradiktion?",
+     "c": [
+      "wahr, wenn beide Aussagen wahr sind",
+      "Ausdruck, der immer falsch ist",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 1,
+     "e": "Kontradiktion: Ausdruck, der immer falsch ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "NAND-Gatter – wahr, wenn beide Aussagen wahr sind",
+      "Halbaddierer – Schaltung aus XOR und AND, die zwei Bit addiert",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Kontradiktion – Ausdruck, der immer falsch ist"
+     ],
+     "a": 0,
+     "e": "Richtig ist: NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Regel von De Morgan – ¬(A ∧ B) = ¬A ∨ ¬B",
+      "Negation (¬) – Ausdruck, der immer wahr ist",
+      "NAND-Gatter – wahr, wenn genau eine Aussage wahr ist",
+      "Antivalenz (XOR) – Schaltung aus XOR und AND, die zwei Bit addiert"
+     ],
+     "a": 0,
+     "e": "Regel von De Morgan: ¬(A ∧ B) = ¬A ∨ ¬B."
+    },
+    {
+     "q": "Was bedeutet der Begriff Negation (¬)?",
+     "c": [
+      "Ausdruck, der immer falsch ist",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "kehrt den Wahrheitswert um",
+      "liefert 0 nur, wenn beide Eingänge 1 sind"
+     ],
+     "a": 2,
+     "e": "Negation (¬): kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: kehrt den Wahrheitswert um?",
+     "c": [
+      "Negation (¬)",
+      "Regel von De Morgan",
+      "Disjunktion (∨)",
+      "Tautologie"
+     ],
+     "a": 0,
+     "e": "Negation (¬): kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: wahr, wenn beide Aussagen wahr sind?",
+     "c": [
+      "Halbaddierer",
+      "Negation (¬)",
+      "Konjunktion (∧)",
+      "Disjunktion (∨)"
+     ],
+     "a": 2,
+     "e": "Konjunktion (∧): wahr, wenn beide Aussagen wahr sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff Regel von De Morgan?",
+     "c": [
+      "Ausdruck, der immer falsch ist",
+      "kehrt den Wahrheitswert um",
+      "wahr, wenn beide Aussagen wahr sind",
+      "¬(A ∧ B) = ¬A ∨ ¬B"
+     ],
+     "a": 3,
+     "e": "Regel von De Morgan: ¬(A ∧ B) = ¬A ∨ ¬B."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über boolesche Algebra ist richtig?",
+     "c": [
+      "A ∧ ¬A ist immer wahr.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "¬(A ∧ B) = ¬A ∧ ¬B."
+     ],
+     "a": 2,
+     "e": "¬(A ∨ B) = ¬A ∧ ¬B."
+    },
+    {
+     "q": "Was stimmt nicht über Schaltnetze?",
+     "c": [
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+     ],
+     "a": 2,
+     "e": "Die Aussage „¬(A ∧ B) = ¬A ∧ ¬B“ ist falsch. Richtig ist ¬A ∨ ¬B."
+    },
+    {
+     "q": "Was stimmt über boolesche Algebra?",
+     "c": [
+      "A ∨ ¬A ist eine Tautologie.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "A ∧ ¬A ist immer wahr."
+     ],
+     "a": 0,
+     "e": "A ∨ ¬A ist eine Tautologie."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist falsch?",
+     "c": [
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∨ ¬A ist eine Tautologie.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen“ ist falsch. Sie hat 2³ = 8 Zeilen."
+    },
+    {
+     "q": "Welche Aussage über boolesche Algebra ist falsch?",
+     "c": [
+      "A ∨ ¬A ist eine Tautologie.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind."
+     ],
+     "a": 3,
+     "e": "Die Aussage „XOR ist wahr, wenn beide Eingänge 1 sind“ ist falsch. Dann ist XOR falsch."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist richtig?",
+     "c": [
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∧ ¬A ist immer wahr."
+     ],
+     "a": 0,
+     "e": "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist richtig?",
+     "c": [
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∧ ¬A ist immer wahr.",
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "¬(A ∨ B) = ¬A ∧ ¬B."
+     ],
+     "a": 3,
+     "e": "¬(A ∨ B) = ¬A ∧ ¬B."
+    },
+    {
+     "q": "Was stimmt nicht über Schaltnetze?",
+     "c": [
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen.",
+      "A ∧ ¬A ist immer wahr."
+     ],
+     "a": 3,
+     "e": "Die Aussage „A ∧ ¬A ist immer wahr“ ist falsch. Es ist immer falsch."
+    },
+    {
+     "q": "Was stimmt über Schaltnetze?",
+     "c": [
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∧ ¬A ist immer wahr.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind."
+     ],
+     "a": 0,
+     "e": "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+    },
+    {
+     "q": "Was stimmt nicht über boolesche Algebra?",
+     "c": [
+      "A ∨ ¬A ist eine Tautologie.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+     ],
+     "a": 1,
+     "e": "Die Aussage „XOR ist wahr, wenn beide Eingänge 1 sind“ ist falsch. Dann ist XOR falsch."
+    },
+    {
+     "q": "Welche Aussage über boolesche Algebra ist richtig?",
+     "c": [
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "A ∧ ¬A ist immer wahr."
+     ],
+     "a": 0,
+     "e": "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+    },
+    {
+     "q": "Was stimmt über Schaltnetze?",
+     "c": [
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "A ∧ ¬A ist immer wahr.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+     ],
+     "a": 3,
+     "e": "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist falsch?",
+     "c": [
+      "A ∧ ¬A ist immer wahr.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+     ],
+     "a": 0,
+     "e": "Die Aussage „A ∧ ¬A ist immer wahr“ ist falsch. Es ist immer falsch."
+    },
+    {
+     "q": "Was stimmt über Schaltnetze?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∧ ¬A ist immer wahr.",
+      "A ∨ ¬A ist eine Tautologie."
+     ],
+     "a": 3,
+     "e": "A ∨ ¬A ist eine Tautologie."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist richtig?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind."
+     ],
+     "a": 2,
+     "e": "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+    },
+    {
+     "q": "Welche Aussage über boolesche Algebra ist richtig?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∧ ¬A ist immer wahr."
+     ],
+     "a": 1,
+     "e": "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+    },
+    {
+     "q": "Was stimmt über boolesche Algebra?",
+     "c": [
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind."
+     ],
+     "a": 1,
+     "e": "Ein Halbaddierer liefert eine Summe und einen Übertrag."
+    },
+    {
+     "q": "Welche Aussage über boolesche Algebra ist richtig?",
+     "c": [
+      "A ∧ ¬A ist immer wahr.",
+      "Eine Wahrheitstabelle mit 3 Variablen hat 6 Zeilen.",
+      "A ∨ ¬A ist eine Tautologie.",
+      "¬(A ∧ B) = ¬A ∧ ¬B."
+     ],
+     "a": 2,
+     "e": "A ∨ ¬A ist eine Tautologie."
+    },
+    {
+     "q": "Welche Aussage über Schaltnetze ist falsch?",
+     "c": [
+      "A ∨ ¬A ist eine Tautologie.",
+      "XOR ist wahr, wenn beide Eingänge 1 sind.",
+      "Ein Halbaddierer liefert eine Summe und einen Übertrag.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „XOR ist wahr, wenn beide Eingänge 1 sind“ ist falsch. Dann ist XOR falsch."
+    },
+    {
+     "q": "Was stimmt nicht über boolesche Algebra?",
+     "c": [
+      "¬(A ∨ B) = ¬A ∧ ¬B.",
+      "A ∨ ¬A ist eine Tautologie.",
+      "¬(A ∧ B) = ¬A ∧ ¬B.",
+      "Mit NAND-Gattern lässt sich jede logische Schaltung bauen."
+     ],
+     "a": 2,
+     "e": "Die Aussage „¬(A ∧ B) = ¬A ∧ ¬B“ ist falsch. Richtig ist ¬A ∨ ¬B."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "NAND-Gatter – wahr, wenn beide Aussagen wahr sind",
+      "Kontradiktion – Schaltung aus XOR und AND, die zwei Bit addiert",
+      "Disjunktion (∨) – ¬(A ∧ B) = ¬A ∨ ¬B",
+      "Tautologie – Ausdruck, der immer wahr ist"
+     ],
+     "a": 3,
+     "e": "Tautologie: Ausdruck, der immer wahr ist."
+    },
+    {
+     "q": "Wofür steht Regel von De Morgan?",
+     "c": [
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "wahr, wenn beide Aussagen wahr sind",
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 2,
+     "e": "Regel von De Morgan: ¬(A ∧ B) = ¬A ∨ ¬B."
+    },
+    {
+     "q": "Wofür steht NAND-Gatter?",
+     "c": [
+      "liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Ausdruck, der immer wahr ist",
+      "wahr, wenn beide Aussagen wahr sind",
+      "Schaltung aus XOR und AND, die zwei Bit addiert"
+     ],
+     "a": 0,
+     "e": "NAND-Gatter: liefert 0 nur, wenn beide Eingänge 1 sind."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Halbaddierer – Schaltung aus XOR und AND, die zwei Bit addiert",
+      "Regel von De Morgan – ¬(A ∧ B) = ¬A ∨ ¬B",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Negation (¬) – wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Negation (¬) – kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Wofür steht Konjunktion (∧)?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "Ausdruck, der immer falsch ist",
+      "wahr, wenn beide Aussagen wahr sind"
+     ],
+     "a": 3,
+     "e": "Konjunktion (∧): wahr, wenn beide Aussagen wahr sind."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Antivalenz (XOR) – wahr, wenn beide Aussagen wahr sind",
+      "Konjunktion (∧) – kehrt den Wahrheitswert um",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Tautologie – wahr, wenn mindestens eine Aussage wahr ist"
+     ],
+     "a": 2,
+     "e": "Disjunktion (∨): wahr, wenn mindestens eine Aussage wahr ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Regel von De Morgan – Ausdruck, der immer wahr ist",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind",
+      "Tautologie – Ausdruck, der immer wahr ist"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Regel von De Morgan – ¬(A ∧ B) = ¬A ∨ ¬B."
+    },
+    {
+     "q": "Wofür steht Tautologie?",
+     "c": [
+      "Ausdruck, der immer wahr ist",
+      "kehrt den Wahrheitswert um",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "wahr, wenn mindestens eine Aussage wahr ist"
+     ],
+     "a": 0,
+     "e": "Tautologie: Ausdruck, der immer wahr ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Disjunktion (∨) – ¬(A ∧ B) = ¬A ∨ ¬B",
+      "NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Tautologie – Ausdruck, der immer wahr ist",
+      "Negation (¬) – kehrt den Wahrheitswert um"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Regel von De Morgan – ¬(A ∧ B) = ¬A ∨ ¬B",
+      "NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Konjunktion (∧) – kehrt den Wahrheitswert um",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Negation (¬) – kehrt den Wahrheitswert um",
+      "Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind",
+      "Tautologie – Ausdruck, der immer wahr ist",
+      "Kontradiktion – wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Kontradiktion – Ausdruck, der immer falsch ist."
+    },
+    {
+     "q": "Wofür steht Kontradiktion?",
+     "c": [
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "Ausdruck, der immer falsch ist",
+      "Ausdruck, der immer wahr ist"
+     ],
+     "a": 2,
+     "e": "Kontradiktion: Ausdruck, der immer falsch ist."
+    },
+    {
+     "q": "Wofür steht Halbaddierer?",
+     "c": [
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "Schaltung aus XOR und AND, die zwei Bit addiert",
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "kehrt den Wahrheitswert um"
+     ],
+     "a": 1,
+     "e": "Halbaddierer: Schaltung aus XOR und AND, die zwei Bit addiert."
+    },
+    {
+     "q": "Wofür steht Negation (¬)?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "kehrt den Wahrheitswert um",
+      "Ausdruck, der immer wahr ist",
+      "wahr, wenn genau eine Aussage wahr ist"
+     ],
+     "a": 1,
+     "e": "Negation (¬): kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "NAND-Gatter – kehrt den Wahrheitswert um",
+      "Kontradiktion – Ausdruck, der immer falsch ist",
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Tautologie – Ausdruck, der immer wahr ist"
+     ],
+     "a": 0,
+     "e": "Richtig ist: NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Tautologie – Ausdruck, der immer wahr ist",
+      "Negation (¬) – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Halbaddierer – Schaltung aus XOR und AND, die zwei Bit addiert",
+      "NAND-Gatter – liefert 0 nur, wenn beide Eingänge 1 sind"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Negation (¬) – kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Wofür steht Disjunktion (∨)?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "wahr, wenn mindestens eine Aussage wahr ist",
+      "wahr, wenn genau eine Aussage wahr ist",
+      "Ausdruck, der immer wahr ist"
+     ],
+     "a": 1,
+     "e": "Disjunktion (∨): wahr, wenn mindestens eine Aussage wahr ist."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Kontradiktion – Ausdruck, der immer falsch ist",
+      "Tautologie – Ausdruck, der immer wahr ist",
+      "Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind",
+      "Negation (¬) – Ausdruck, der immer falsch ist"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Negation (¬) – kehrt den Wahrheitswert um."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Disjunktion (∨) – wahr, wenn mindestens eine Aussage wahr ist",
+      "Konjunktion (∧) – wahr, wenn beide Aussagen wahr sind",
+      "Kontradiktion – liefert 0 nur, wenn beide Eingänge 1 sind",
+      "Tautologie – Ausdruck, der immer wahr ist"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Kontradiktion – Ausdruck, der immer falsch ist."
+    },
+    {
+     "q": "Wofür steht Antivalenz (XOR)?",
+     "c": [
+      "¬(A ∧ B) = ¬A ∨ ¬B",
+      "wahr, wenn genau eine Aussage wahr ist",
+      "wahr, wenn beide Aussagen wahr sind",
+      "kehrt den Wahrheitswert um"
+     ],
+     "a": 1,
+     "e": "Antivalenz (XOR): wahr, wenn genau eine Aussage wahr ist."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

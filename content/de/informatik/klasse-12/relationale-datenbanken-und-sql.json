@@ -1,0 +1,1157 @@
+{
+ "slug": "relationale-datenbanken-und-sql",
+ "title": "Relationale Datenbanken: Modellierung und SQL",
+ "seo_title": "Datenbanken und SQL – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Datenbanken und SQL",
+ "domain": "Information und Daten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Information und Daten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler modellieren Datenbanken mit dem ER-Modell, überführen es in Tabellen, normalisieren und formulieren SQL-Abfragen über mehrere Tabellen. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Datenbanken und SQL für Informatik in Klasse 12: ER-Modell, Kardinalitäten, Primär- und Fremdschlüssel, Normalisierung, Redundanz, JOIN, GROUP BY und Aggregatfunktionen. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "JOIN verknüpft Tabellen über Schlüssel",
+ "key_sub": "Ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle; so vermeidet man Redundanz.",
+ "body_html": "<h2>So geht's</h2><p>Das <b>ER-Modell</b> zeigt Entitätstypen, Attribute und Beziehungen (1:1, 1:n, n:m). Eine n:m-Beziehung braucht eine Zwischentabelle.</p><p><b>Normalisierung</b> zerlegt Tabellen, sodass Daten nicht mehrfach gespeichert werden.</p><p><b>JOIN … ON</b> verknüpft Zeilen mit gleichem Schlüssel; <b>GROUP BY</b> mit COUNT, SUM, AVG fasst zusammen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Wie zählt man die Schülerinnen und Schüler je Kurs?</p><p class='sn-ex-s'>Nach KursID gruppieren.</p><p class='sn-ex-s'>Zeilen je Gruppe zählen.</p><p class='sn-ex-a'>Lösung: SELECT KursID, COUNT(*) FROM Schueler GROUP BY KursID;</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Die ON-Bedingung beim JOIN weglassen.</td><td>Dann wird jede Zeile mit jeder kombiniert.</td></tr><tr><td>WHERE und GROUP BY verwechseln.</td><td>WHERE filtert Zeilen, GROUP BY bildet Gruppen.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum mehrere Tabellen?",
+   "a": "Damit Daten nur einmal gespeichert und Änderungsfehler vermieden werden."
+  },
+  {
+   "q": "Was ist eine Update-Anomalie?",
+   "a": "Wird ein mehrfach gespeicherter Wert nur an einer Stelle geändert, widersprechen sich die Daten."
+  }
+ ],
+ "sets": [
+  {
+   "title": "JOIN und GROUP BY",
+   "items": [
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr></table>Welche Zahl steht neben der KursID Inf?<span class='code'>SELECT KursID, COUNT(*) FROM Schueler GROUP BY KursID;</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "GROUP BY bildet je KursID eine Gruppe; COUNT zählt ihre Zeilen: 1."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Lea?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Schmidt",
+      "Herr Schulz",
+      "Frau Yilmaz",
+      "Herr Weber"
+     ],
+     "a": 2,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Lea → Phy → Frau Yilmaz."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Emma?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Schmidt",
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Herr Schulz"
+     ],
+     "a": 0,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Emma → Mat → Frau Schmidt."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Informatik&#39;;</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Im Kurs Informatik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Physik&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Im Kurs Physik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Mia?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Schmidt",
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Herr Schulz"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Mia → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Physik&#39;;</span>",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Im Kurs Physik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Informatik&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Im Kurs Informatik sind 1 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Mathematik&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Im Kurs Mathematik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Mia?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Herr Schulz",
+      "Frau Yilmaz",
+      "Herr Weber",
+      "Frau Schmidt"
+     ],
+     "a": 2,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Mia → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Emma</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Emma?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Frau Schmidt",
+      "Herr Schulz",
+      "Herr Weber"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Emma → Mat → Frau Schmidt."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Mia?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Herr Weber",
+      "Herr Schulz",
+      "Frau Schmidt"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Mia → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Emma?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Schmidt",
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Herr Schulz"
+     ],
+     "a": 0,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Emma → Mat → Frau Schmidt."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Ben</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Mia?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Frau Schmidt",
+      "Herr Weber",
+      "Herr Schulz"
+     ],
+     "a": 2,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Mia → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Informatik&#39;;</span>",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Im Kurs Informatik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Mathematik&#39;;</span>",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Im Kurs Mathematik sind 2 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Mathematik&#39;;</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Im Kurs Mathematik sind 1 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Informatik&#39;;</span>",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Im Kurs Informatik sind 1 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Informatik&#39;;</span>",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Im Kurs Informatik sind 1 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Ben</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Lena?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Herr Schulz",
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Frau Schmidt"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Lena → Inf → Herr Weber."
+    }
+   ]
+  },
+  {
+   "title": "Abfragen mit SELECT",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Ben."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8a&#39;</span>",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Mia, Paul."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;7b&#39;</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Jonas, Hanna."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "5"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Jonas, Noah."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Anzahl der Datensätze aus Aachen aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * FROM Schueler WHERE COUNT = &#39;Aachen&#39;",
+      "SELECT COUNT(*) FROM Schueler WHERE Ort = &#39;Aachen&#39;",
+      "SELECT COUNT(Ort) FROM Aachen",
+      "SELECT SUM(*) FROM Schueler WHERE Ort = &#39;Aachen&#39;"
+     ],
+     "a": 1,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 13</span>",
+     "c": [
+      "4",
+      "8",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Paul, Noah, Sofia, Ben."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8b&#39;</span>",
+     "c": [
+      "7",
+      "6",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;</span>",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Paul, Jonas, Noah."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert alle Spalten der Datensätze mit einem Alter über 13 aus der Tabelle Schueler?",
+     "c": [
+      "SELECT * FROM Schueler WHERE Alter &gt; 13",
+      "SELECT * WHERE Alter &gt; 13",
+      "SELECT * FROM Schueler WHERE Alter &lt; 13",
+      "SELECT Alter FROM Schueler WHERE * &gt; 13"
+     ],
+     "a": 0,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;7a&#39;</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Lena."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;9a&#39;</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "5"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Jonas, Paul, Noah."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 13</span>",
+     "c": [
+      "1",
+      "3",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Ben, Paul."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Anzahl der Datensätze aus Bonn aus der Tabelle Schueler?",
+     "c": [
+      "SELECT SUM(*) FROM Schueler WHERE Ort = &#39;Bonn&#39;",
+      "SELECT COUNT(*) FROM Schueler WHERE Ort = &#39;Bonn&#39;",
+      "SELECT COUNT(Ort) FROM Bonn",
+      "SELECT * FROM Schueler WHERE COUNT = &#39;Bonn&#39;"
+     ],
+     "a": 1,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen, alphabetisch sortiert aus der Tabelle Schueler?",
+     "c": [
+      "SELECT Name FROM Schueler SORT Name",
+      "SELECT Name FROM Schueler WHERE Name = &#39;A&#39;",
+      "SELECT ORDER BY Name FROM Schueler",
+      "SELECT Name FROM Schueler ORDER BY Name"
+     ],
+     "a": 3,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen aller Schülerinnen und Schüler aus Aachen aus der Tabelle Schueler?",
+     "c": [
+      "SELECT Ort FROM Schueler WHERE Name = &#39;Aachen&#39;",
+      "SELECT * FROM Aachen WHERE Name",
+      "SELECT Name WHERE Ort = &#39;Aachen&#39; FROM Schueler",
+      "SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;"
+     ],
+     "a": 3,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "6",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Ben."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "5",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Noah."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Bonn&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Noah."
+    },
+    {
+     "q": "Welche SQL-Abfrage liefert die Namen aller Schülerinnen und Schüler aus Köln aus der Tabelle Schueler?",
+     "c": [
+      "SELECT Name WHERE Ort = &#39;Köln&#39; FROM Schueler",
+      "SELECT Ort FROM Schueler WHERE Name = &#39;Köln&#39;",
+      "SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39;",
+      "SELECT * FROM Köln WHERE Name"
+     ],
+     "a": 2,
+     "e": "Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung (ORDER BY zum Sortieren, COUNT(*) zum Zählen)."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "JOIN – verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "n:m-Beziehung – wird mit einer eigenen Zwischentabelle umgesetzt",
+      "Entitätstyp – verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Normalisierung – Tabellen so zerlegen, dass Redundanz und Anomalien verschwinden"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Entitätstyp – Gruppe gleichartiger Entitäten, später eine Tabelle."
+    },
+    {
+     "q": "Was bedeutet der Begriff 1:n-Beziehung?",
+     "c": [
+      "Tabellen so zerlegen, dass Redundanz und Anomalien verschwinden",
+      "Diagramm aus Entitätstypen, Attributen und Beziehungen",
+      "verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "einem Datensatz sind viele Datensätze zugeordnet"
+     ],
+     "a": 3,
+     "e": "1:n-Beziehung: einem Datensatz sind viele Datensätze zugeordnet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut?",
+     "c": [
+      "Normalisierung",
+      "Primärschlüssel",
+      "Fremdschlüssel",
+      "JOIN"
+     ],
+     "a": 3,
+     "e": "JOIN: verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut."
+    },
+    {
+     "q": "Was bedeutet der Begriff ER-Modell?",
+     "c": [
+      "Diagramm aus Entitätstypen, Attributen und Beziehungen",
+      "dieselben Daten sind mehrfach gespeichert",
+      "verweist auf den Primärschlüssel einer anderen Tabelle",
+      "einem Datensatz sind viele Datensätze zugeordnet"
+     ],
+     "a": 0,
+     "e": "ER-Modell: Diagramm aus Entitätstypen, Attributen und Beziehungen."
+    },
+    {
+     "q": "Was bedeutet der Begriff JOIN?",
+     "c": [
+      "identifiziert jeden Datensatz eindeutig",
+      "verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Gruppe gleichartiger Entitäten, später eine Tabelle",
+      "ein Objekt der realen Welt, das in der Datenbank gespeichert wird"
+     ],
+     "a": 1,
+     "e": "JOIN: verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "n:m-Beziehung – Gruppe gleichartiger Entitäten, später eine Tabelle",
+      "Entität – dieselben Daten sind mehrfach gespeichert",
+      "JOIN – verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Normalisierung – einem Datensatz sind viele Datensätze zugeordnet"
+     ],
+     "a": 2,
+     "e": "JOIN: verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: wird mit einer eigenen Zwischentabelle umgesetzt?",
+     "c": [
+      "Fremdschlüssel",
+      "1:n-Beziehung",
+      "JOIN",
+      "n:m-Beziehung"
+     ],
+     "a": 3,
+     "e": "N:m-Beziehung: wird mit einer eigenen Zwischentabelle umgesetzt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Redundanz – dieselben Daten sind mehrfach gespeichert",
+      "1:n-Beziehung – einem Datensatz sind viele Datensätze zugeordnet",
+      "Primärschlüssel – identifiziert jeden Datensatz eindeutig",
+      "Fremdschlüssel – ein Objekt der realen Welt, das in der Datenbank gespeichert wird"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Fremdschlüssel – verweist auf den Primärschlüssel einer anderen Tabelle."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: identifiziert jeden Datensatz eindeutig?",
+     "c": [
+      "Primärschlüssel",
+      "ER-Modell",
+      "Entitätstyp",
+      "Normalisierung"
+     ],
+     "a": 0,
+     "e": "Primärschlüssel: identifiziert jeden Datensatz eindeutig."
+    },
+    {
+     "q": "Was bedeutet der Begriff Redundanz?",
+     "c": [
+      "dieselben Daten sind mehrfach gespeichert",
+      "ein Objekt der realen Welt, das in der Datenbank gespeichert wird",
+      "wird mit einer eigenen Zwischentabelle umgesetzt",
+      "verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut"
+     ],
+     "a": 0,
+     "e": "Redundanz: dieselben Daten sind mehrfach gespeichert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Diagramm aus Entitätstypen, Attributen und Beziehungen?",
+     "c": [
+      "Redundanz",
+      "ER-Modell",
+      "JOIN",
+      "Normalisierung"
+     ],
+     "a": 1,
+     "e": "ER-Modell: Diagramm aus Entitätstypen, Attributen und Beziehungen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Fremdschlüssel?",
+     "c": [
+      "Diagramm aus Entitätstypen, Attributen und Beziehungen",
+      "verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Gruppe gleichartiger Entitäten, später eine Tabelle",
+      "verweist auf den Primärschlüssel einer anderen Tabelle"
+     ],
+     "a": 3,
+     "e": "Fremdschlüssel: verweist auf den Primärschlüssel einer anderen Tabelle."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "n:m-Beziehung – Tabellen so zerlegen, dass Redundanz und Anomalien verschwinden",
+      "Entitätstyp – Gruppe gleichartiger Entitäten, später eine Tabelle",
+      "Fremdschlüssel – verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Redundanz – ein Objekt der realen Welt, das in der Datenbank gespeichert wird"
+     ],
+     "a": 1,
+     "e": "Entitätstyp: Gruppe gleichartiger Entitäten, später eine Tabelle."
+    },
+    {
+     "q": "Was bedeutet der Begriff Primärschlüssel?",
+     "c": [
+      "dieselben Daten sind mehrfach gespeichert",
+      "identifiziert jeden Datensatz eindeutig",
+      "ein Objekt der realen Welt, das in der Datenbank gespeichert wird",
+      "verweist auf den Primärschlüssel einer anderen Tabelle"
+     ],
+     "a": 1,
+     "e": "Primärschlüssel: identifiziert jeden Datensatz eindeutig."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: dieselben Daten sind mehrfach gespeichert?",
+     "c": [
+      "Normalisierung",
+      "ER-Modell",
+      "Redundanz",
+      "Entität"
+     ],
+     "a": 2,
+     "e": "Redundanz: dieselben Daten sind mehrfach gespeichert."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Gruppe gleichartiger Entitäten, später eine Tabelle?",
+     "c": [
+      "Entitätstyp",
+      "n:m-Beziehung",
+      "ER-Modell",
+      "1:n-Beziehung"
+     ],
+     "a": 0,
+     "e": "Entitätstyp: Gruppe gleichartiger Entitäten, später eine Tabelle."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "ER-Modell – Gruppe gleichartiger Entitäten, später eine Tabelle",
+      "Entität – ein Objekt der realen Welt, das in der Datenbank gespeichert wird",
+      "JOIN – verknüpft Zeilen zweier Tabellen über ein gemeinsames Attribut",
+      "Entitätstyp – Gruppe gleichartiger Entitäten, später eine Tabelle"
+     ],
+     "a": 0,
+     "e": "Richtig ist: ER-Modell – Diagramm aus Entitätstypen, Attributen und Beziehungen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Entität?",
+     "c": [
+      "dieselben Daten sind mehrfach gespeichert",
+      "verweist auf den Primärschlüssel einer anderen Tabelle",
+      "ein Objekt der realen Welt, das in der Datenbank gespeichert wird",
+      "einem Datensatz sind viele Datensätze zugeordnet"
+     ],
+     "a": 2,
+     "e": "Entität: ein Objekt der realen Welt, das in der Datenbank gespeichert wird."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: einem Datensatz sind viele Datensätze zugeordnet?",
+     "c": [
+      "Fremdschlüssel",
+      "Normalisierung",
+      "1:n-Beziehung",
+      "n:m-Beziehung"
+     ],
+     "a": 2,
+     "e": "1:n-Beziehung: einem Datensatz sind viele Datensätze zugeordnet."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Fremdschlüssel – verweist auf den Primärschlüssel einer anderen Tabelle",
+      "n:m-Beziehung – verweist auf den Primärschlüssel einer anderen Tabelle",
+      "ER-Modell – Diagramm aus Entitätstypen, Attributen und Beziehungen",
+      "Normalisierung – Tabellen so zerlegen, dass Redundanz und Anomalien verschwinden"
+     ],
+     "a": 1,
+     "e": "Richtig ist: n:m-Beziehung – wird mit einer eigenen Zwischentabelle umgesetzt."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "WHERE sortiert das Ergebnis.",
+      "GROUP BY bildet Gruppen gleicher Werte."
+     ],
+     "a": 2,
+     "e": "Die Aussage „WHERE sortiert das Ergebnis“ ist falsch. Sortieren macht ORDER BY."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "Redundanz kann zu Anomalien beim Ändern führen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Fremdschlüssel muss eindeutig sein“ ist falsch. Er darf sich wiederholen."
+    },
+    {
+     "q": "Welche Aussage über SQL ist richtig?",
+     "c": [
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "WHERE sortiert das Ergebnis.",
+      "COUNT addiert die Werte einer Spalte.",
+      "Redundanz kann zu Anomalien beim Ändern führen."
+     ],
+     "a": 3,
+     "e": "Redundanz kann zu Anomalien beim Ändern führen."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "WHERE sortiert das Ergebnis.",
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "COUNT addiert die Werte einer Spalte."
+     ],
+     "a": 0,
+     "e": "Redundanz kann zu Anomalien beim Ändern führen."
+    },
+    {
+     "q": "Was stimmt nicht über SQL?",
+     "c": [
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "COUNT addiert die Werte einer Spalte.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "GROUP BY bildet Gruppen gleicher Werte."
+     ],
+     "a": 1,
+     "e": "Die Aussage „COUNT addiert die Werte einer Spalte“ ist falsch. COUNT zählt Zeilen; SUM addiert."
+    },
+    {
+     "q": "Was stimmt nicht über SQL?",
+     "c": [
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "Normalisierung erhöht die Redundanz."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Normalisierung erhöht die Redundanz“ ist falsch. Sie verringert die Redundanz."
+    },
+    {
+     "q": "Welche Aussage über SQL ist falsch?",
+     "c": [
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "Ein Fremdschlüssel muss eindeutig sein."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Ein Fremdschlüssel muss eindeutig sein“ ist falsch. Er darf sich wiederholen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "Normalisierung erhöht die Redundanz.",
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "WHERE sortiert das Ergebnis.",
+      "COUNT addiert die Werte einer Spalte."
+     ],
+     "a": 1,
+     "e": "GROUP BY bildet Gruppen gleicher Werte."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "WHERE sortiert das Ergebnis.",
+      "Normalisierung erhöht die Redundanz.",
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "Ein Primärschlüssel darf sich nicht wiederholen."
+     ],
+     "a": 3,
+     "e": "Ein Primärschlüssel darf sich nicht wiederholen."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "Normalisierung erhöht die Redundanz.",
+      "COUNT addiert die Werte einer Spalte.",
+      "WHERE sortiert das Ergebnis."
+     ],
+     "a": 0,
+     "e": "Eine n:m-Beziehung braucht eine Zwischentabelle."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "Normalisierung erhöht die Redundanz.",
+      "COUNT addiert die Werte einer Spalte.",
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "WHERE sortiert das Ergebnis."
+     ],
+     "a": 2,
+     "e": "GROUP BY bildet Gruppen gleicher Werte."
+    },
+    {
+     "q": "Was stimmt nicht über SQL?",
+     "c": [
+      "WHERE sortiert das Ergebnis.",
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "GROUP BY bildet Gruppen gleicher Werte."
+     ],
+     "a": 0,
+     "e": "Die Aussage „WHERE sortiert das Ergebnis“ ist falsch. Sortieren macht ORDER BY."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "Normalisierung erhöht die Redundanz.",
+      "COUNT addiert die Werte einer Spalte.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "WHERE sortiert das Ergebnis."
+     ],
+     "a": 2,
+     "e": "Eine n:m-Beziehung braucht eine Zwischentabelle."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist richtig?",
+     "c": [
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "WHERE sortiert das Ergebnis.",
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "Normalisierung erhöht die Redundanz."
+     ],
+     "a": 0,
+     "e": "Redundanz kann zu Anomalien beim Ändern führen."
+    },
+    {
+     "q": "Welche Aussage über Datenbanken ist falsch?",
+     "c": [
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "COUNT addiert die Werte einer Spalte."
+     ],
+     "a": 3,
+     "e": "Die Aussage „COUNT addiert die Werte einer Spalte“ ist falsch. COUNT zählt Zeilen; SUM addiert."
+    },
+    {
+     "q": "Was stimmt über Datenbanken?",
+     "c": [
+      "COUNT addiert die Werte einer Spalte.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle.",
+      "Ein Fremdschlüssel muss eindeutig sein.",
+      "WHERE sortiert das Ergebnis."
+     ],
+     "a": 1,
+     "e": "Eine n:m-Beziehung braucht eine Zwischentabelle."
+    },
+    {
+     "q": "Was stimmt nicht über Datenbanken?",
+     "c": [
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "Normalisierung erhöht die Redundanz.",
+      "Eine n:m-Beziehung braucht eine Zwischentabelle."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Normalisierung erhöht die Redundanz“ ist falsch. Sie verringert die Redundanz."
+    },
+    {
+     "q": "Welche Aussage über SQL ist falsch?",
+     "c": [
+      "COUNT addiert die Werte einer Spalte.",
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "Redundanz kann zu Anomalien beim Ändern führen.",
+      "GROUP BY bildet Gruppen gleicher Werte."
+     ],
+     "a": 0,
+     "e": "Die Aussage „COUNT addiert die Werte einer Spalte“ ist falsch. COUNT zählt Zeilen; SUM addiert."
+    },
+    {
+     "q": "Welche Aussage über SQL ist richtig?",
+     "c": [
+      "WHERE sortiert das Ergebnis.",
+      "Ein Primärschlüssel darf sich nicht wiederholen.",
+      "COUNT addiert die Werte einer Spalte.",
+      "Normalisierung erhöht die Redundanz."
+     ],
+     "a": 1,
+     "e": "Ein Primärschlüssel darf sich nicht wiederholen."
+    },
+    {
+     "q": "Was stimmt über SQL?",
+     "c": [
+      "WHERE sortiert das Ergebnis.",
+      "Normalisierung erhöht die Redundanz.",
+      "GROUP BY bildet Gruppen gleicher Werte.",
+      "Ein Fremdschlüssel muss eindeutig sein."
+     ],
+     "a": 2,
+     "e": "GROUP BY bildet Gruppen gleicher Werte."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 12</span>",
+     "c": [
+      "1",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Ben, Leon, Hanna, Jonas, Paul, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8a&#39;</span>",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "5"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Köln&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "5"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Ben."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "2",
+      "4",
+      "3",
+      "7"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Leon, Sofia, Emma."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Klasse = &#39;8a&#39;</span>",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Paul, Mia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 12</span>",
+     "c": [
+      "6",
+      "1",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "Passende Datensätze: Paul, Ben, Sofia, Mia, Hanna."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Mia</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Paul?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Herr Schulz",
+      "Frau Schmidt"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Paul → Phy → Frau Yilmaz."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Hanna</td><td>7b</td><td>13</td><td>Köln</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Emma, Leon, Sofia."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Jonas?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Herr Weber",
+      "Herr Schulz",
+      "Frau Schmidt",
+      "Frau Yilmaz"
+     ],
+     "a": 2,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Jonas → Mat → Frau Schmidt."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Ben?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Frau Schmidt",
+      "Herr Schulz",
+      "Herr Weber"
+     ],
+     "a": 3,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Ben → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lena</td><td>Inf</td></tr></table>Welche Zahl steht neben der KursID Inf?<span class='code'>SELECT KursID, COUNT(*) FROM Schueler GROUP BY KursID;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "GROUP BY bildet je KursID eine Gruppe; COUNT zählt ihre Zeilen: 1."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr></table>Welche Zahl steht neben der KursID Phy?<span class='code'>SELECT KursID, COUNT(*) FROM Schueler GROUP BY KursID;</span>",
+     "c": [
+      "5",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "e": "GROUP BY bildet je KursID eine Gruppe; COUNT zählt ihre Zeilen: 1."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Mia</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Wie viele Zeilen liefert die Abfrage?<span class='code'>SELECT s.Name FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID WHERE k.Fach = &#39;Physik&#39;;</span>",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Im Kurs Physik sind 1 der Schülerinnen und Schüler."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "3"
+     ],
+     "a": 1,
+     "e": "Passende Datensätze: Sofia, Leon."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Mia</td><td>8a</td><td>13</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39; AND Alter &gt;= 14</span>",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "5"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Leon, Sofia."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Jonas</td><td>7b</td><td>13</td><td>Bonn</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Ort = &#39;Aachen&#39;</span>",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Passende Datensätze: Emma."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Jonas</td><td>Mat</td></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Lea?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Herr Weber",
+      "Frau Yilmaz",
+      "Frau Schmidt",
+      "Herr Schulz"
+     ],
+     "a": 1,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Lea → Phy → Frau Yilmaz."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Lea</td><td>Phy</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Emma</td><td>Mat</td></tr><tr><td>Paul</td><td>Phy</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Ben?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Frau Schmidt",
+      "Herr Schulz",
+      "Herr Weber"
+     ],
+     "a": 3,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Ben → Inf → Herr Weber."
+    },
+    {
+     "q": "<b>Schueler</b><table class='sn-table'><tr><th>Name</th><th>KursID</th></tr><tr><td>Ben</td><td>Inf</td></tr><tr><td>Lena</td><td>Inf</td></tr><tr><td>Mia</td><td>Inf</td></tr><tr><td>Paul</td><td>Phy</td></tr><tr><td>Lea</td><td>Phy</td></tr></table><b>Kurs</b><table class='sn-table'><tr><th>KursID</th><th>Fach</th><th>Lehrkraft</th></tr><tr><td>Inf</td><td>Informatik</td><td>Herr Weber</td></tr><tr><td>Mat</td><td>Mathematik</td><td>Frau Schmidt</td></tr><tr><td>Phy</td><td>Physik</td><td>Frau Yilmaz</td></tr></table>Welche Lehrkraft steht neben Lea?<span class='code'>SELECT s.Name, k.Lehrkraft FROM Schueler s JOIN Kurs k ON s.KursID = k.KursID;</span>",
+     "c": [
+      "Frau Yilmaz",
+      "Herr Weber",
+      "Frau Schmidt",
+      "Herr Schulz"
+     ],
+     "a": 0,
+     "e": "Der JOIN verknüpft die Zeilen mit gleicher KursID: Lea → Phy → Frau Yilmaz."
+    },
+    {
+     "q": "<table class='sn-table'><tr><th>Name</th><th>Klasse</th><th>Alter</th><th>Ort</th></tr><tr><td>Ben</td><td>9b</td><td>15</td><td>Köln</td></tr><tr><td>Emma</td><td>7a</td><td>12</td><td>Aachen</td></tr><tr><td>Lena</td><td>7a</td><td>12</td><td>Köln</td></tr><tr><td>Paul</td><td>8a</td><td>14</td><td>Bonn</td></tr><tr><td>Noah</td><td>9b</td><td>15</td><td>Bonn</td></tr><tr><td>Sofia</td><td>8b</td><td>14</td><td>Aachen</td></tr><tr><td>Leon</td><td>9a</td><td>14</td><td>Aachen</td></tr></table>Tabelle <b>Schueler</b>. Wie viele Datensätze liefert diese Abfrage?<span class='code'>SELECT Name FROM Schueler WHERE Alter &gt; 14</span>",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Passende Datensätze: Ben, Noah."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}

@@ -1,0 +1,1157 @@
+{
+ "slug": "berechenbarkeit-und-komplexitaet",
+ "title": "Berechenbarkeit und Komplexität",
+ "seo_title": "Berechenbarkeit – Informatik Klasse 13 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Berechenbarkeit",
+ "domain": "Sprachen und Automaten",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Sprachen und Automaten",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler erklären Grenzen der Berechenbarkeit am Halteproblem, ordnen Algorithmen Laufzeitklassen zu und unterscheiden P und NP. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Berechenbarkeit für Informatik in Klasse 13: Turingmaschine, Church-Turing-These, Entscheidbarkeit, Halteproblem, Laufzeitklassen, exponentielles Wachstum, P, NP und Heuristiken. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Es gibt Probleme, die kein Algorithmus löst",
+ "key_sub": "Das Halteproblem ist unentscheidbar; viele andere Probleme sind lösbar, aber für große Eingaben zu aufwendig.",
+ "body_html": "<h2>So geht's</h2><p>Ein Problem ist <b>entscheidbar</b>, wenn ein Algorithmus es für jede Eingabe in endlicher Zeit beantwortet. Das <b>Halteproblem</b> ist es nicht.</p><p>Laufzeitklassen: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ). Exponentielle Verfahren sind für große n unbrauchbar.</p><p><b>P</b>: in Polynomialzeit lösbar. <b>NP</b>: Lösungen in Polynomialzeit überprüfbar. Ob P = NP gilt, ist offen.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Wie viele Teilmengen haben 20 Gegenstände?</p><p class='sn-ex-s'>Jeder ist dabei oder nicht.</p><p class='sn-ex-s'>2²⁰.</p><p class='sn-ex-a'>Lösung: 1 048 576</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Unentscheidbar mit schwer verwechseln.</td><td>Unentscheidbare Probleme löst kein Algorithmus, auch nicht mit mehr Zeit.</td></tr><tr><td>O(2ⁿ) unterschätzen.</td><td>Schon bei n = 60 ist es unvorstellbar groß.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum ist das Halteproblem wichtig?",
+   "a": "Es zeigt, dass kein Programm alle Programme auf Endlosschleifen prüfen kann."
+  },
+  {
+   "q": "Was tut man bei NP-schweren Problemen?",
+   "a": "Man nutzt Heuristiken oder Näherungen, die schnell gute Lösungen liefern."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Laufzeitklassen",
+   "items": [
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 4-mal so groß. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "4 -mal so lange",
+      "8 -mal so lange",
+      "64 -mal so lange",
+      "16 -mal so lange"
+     ],
+     "a": 3,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 4² = 16."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 16 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "256",
+      "4096",
+      "65 536",
+      "32"
+     ],
+     "a": 2,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>16</sup> = 65 536."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 25 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "3,36 · 10⁷",
+      "50",
+      "625",
+      "15 625"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>25</sup> = 3,36 · 10⁷."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Mergesort</b>?",
+     "c": [
+      "O(n)",
+      "O(1)",
+      "O(n log n)",
+      "O(2ⁿ)"
+     ],
+     "a": 2,
+     "e": "Mergesort: O(n log n)."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 11 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "2048",
+      "22",
+      "1331",
+      "121"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>11</sup> = 2048."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>alle Teilmengen einer Menge aufzählen</b>?",
+     "c": [
+      "O(log n)",
+      "O(2ⁿ)",
+      "O(n log n)",
+      "O(n²)"
+     ],
+     "a": 1,
+     "e": "alle Teilmengen einer Menge aufzählen: O(2ⁿ)."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Insertionsort im schlechtesten Fall</b>?",
+     "c": [
+      "O(log n)",
+      "O(2ⁿ)",
+      "O(n²)",
+      "O(n log n)"
+     ],
+     "a": 2,
+     "e": "Insertionsort im schlechtesten Fall: O(n²)."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>lineare Suche</b>?",
+     "c": [
+      "O(2ⁿ)",
+      "O(n)",
+      "O(1)",
+      "O(log n)"
+     ],
+     "a": 1,
+     "e": "lineare Suche: O(n)."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 18 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "36",
+      "324",
+      "5832",
+      "262 144"
+     ],
+     "a": 3,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>18</sup> = 262 144."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 10-mal so groß. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "1000 -mal so lange",
+      "100 -mal so lange",
+      "10 -mal so lange",
+      "20 -mal so lange"
+     ],
+     "a": 1,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 10² = 100."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 10 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "20",
+      "1024",
+      "1000",
+      "100"
+     ],
+     "a": 1,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>10</sup> = 1024."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 24 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "13 824",
+      "1,68 · 10⁷",
+      "576",
+      "48"
+     ],
+     "a": 1,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>24</sup> = 1,68 · 10⁷."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 14 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "16 384",
+      "28",
+      "196",
+      "2744"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>14</sup> = 16 384."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Zugriff auf ein Array-Element über den Index</b>?",
+     "c": [
+      "O(log n)",
+      "O(n²)",
+      "O(1)",
+      "O(n)"
+     ],
+     "a": 2,
+     "e": "Zugriff auf ein Array-Element über den Index: O(1)."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 12 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "4096",
+      "24",
+      "1728",
+      "144"
+     ],
+     "a": 0,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>12</sup> = 4096."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>binäre Suche</b>?",
+     "c": [
+      "O(n²)",
+      "O(n log n)",
+      "O(2ⁿ)",
+      "O(log n)"
+     ],
+     "a": 3,
+     "e": "binäre Suche: O(log n)."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 1000?",
+     "c": [
+      "2000",
+      "1000",
+      "10 000",
+      "1 · 10⁶"
+     ],
+     "a": 3,
+     "e": "n² = 1000 · 1000 = 1 · 10⁶."
+    },
+    {
+     "q": "Ein Algorithmus hat die Laufzeit O(n²). Die Eingabe wird 3-mal so groß. Wie viel länger dauert er ungefähr?",
+     "c": [
+      "9 -mal so lange",
+      "3 -mal so lange",
+      "27 -mal so lange",
+      "6 -mal so lange"
+     ],
+     "a": 0,
+     "e": "Bei O(n²) wächst die Laufzeit mit dem Quadrat: 3² = 9."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Bubblesort</b>?",
+     "c": [
+      "O(n log n)",
+      "O(log n)",
+      "O(2ⁿ)",
+      "O(n²)"
+     ],
+     "a": 3,
+     "e": "Bubblesort: O(n²)."
+    },
+    {
+     "q": "Ein Algorithmus mit zwei geschachtelten Schleifen, die jeweils n-mal laufen, braucht etwa n² Schritte. Wie viele Schritte sind es etwa für n = 100?",
+     "c": [
+      "200",
+      "1000",
+      "10 000",
+      "100"
+     ],
+     "a": 2,
+     "e": "n² = 100 · 100 = 10 000."
+    }
+   ]
+  },
+  {
+   "title": "Entscheidbar oder nicht?",
+   "items": [
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Erzeugt eine reguläre Grammatik ein bestimmtes Wort?</b>",
+     "c": [
+      "nur für kleine Eingaben",
+      "entscheidbar",
+      "nur mit Quantencomputern",
+      "unentscheidbar"
+     ],
+     "a": 1,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Akzeptiert ein endlicher Automat ein Wort?</b>",
+     "c": [
+      "nur mit Quantencomputern",
+      "unentscheidbar",
+      "nur für kleine Eingaben",
+      "entscheidbar"
+     ],
+     "a": 3,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Halteproblem</b>",
+     "c": [
+      "nur mit Quantencomputern",
+      "nur für kleine Eingaben",
+      "unentscheidbar",
+      "entscheidbar"
+     ],
+     "a": 2,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Was bedeutet der Begriff P?",
+     "c": [
+      "theoretisches Modell eines Computers mit unendlichem Band",
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind"
+     ],
+     "a": 2,
+     "e": "P: Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Hat eine Liste doppelte Einträge?</b>",
+     "c": [
+      "unentscheidbar",
+      "entscheidbar",
+      "nur mit Quantencomputern",
+      "nur für kleine Eingaben"
+     ],
+     "a": 1,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist eine Zahl eine Primzahl?</b>",
+     "c": [
+      "nur für kleine Eingaben",
+      "entscheidbar",
+      "nur mit Quantencomputern",
+      "unentscheidbar"
+     ],
+     "a": 1,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Was bedeutet der Begriff NP?",
+     "c": [
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet"
+     ],
+     "a": 0,
+     "e": "NP: Probleme, deren Lösungen in Polynomialzeit überprüfbar sind."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet?",
+     "c": [
+      "entscheidbar",
+      "Heuristik",
+      "exponentielle Laufzeit",
+      "P"
+     ],
+     "a": 1,
+     "e": "Heuristik: Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Frage, ob ein beliebiges Programm bei einer Eingabe anhält?",
+     "c": [
+      "entscheidbar",
+      "berechenbar",
+      "Halteproblem",
+      "Church-Turing-These"
+     ],
+     "a": 2,
+     "e": "Halteproblem: Frage, ob ein beliebiges Programm bei einer Eingabe anhält."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist eine Zahl gerade?</b>",
+     "c": [
+      "nur für kleine Eingaben",
+      "unentscheidbar",
+      "entscheidbar",
+      "nur mit Quantencomputern"
+     ],
+     "a": 2,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Kommt ein Wort in einem Text vor?</b>",
+     "c": [
+      "nur mit Quantencomputern",
+      "nur für kleine Eingaben",
+      "unentscheidbar",
+      "entscheidbar"
+     ],
+     "a": 3,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Enthält ein beliebiges Programm eine Endlosschleife?</b>",
+     "c": [
+      "entscheidbar",
+      "unentscheidbar",
+      "nur mit Quantencomputern",
+      "nur für kleine Eingaben"
+     ],
+     "a": 1,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist eine Liste sortiert?</b>",
+     "c": [
+      "entscheidbar",
+      "nur mit Quantencomputern",
+      "nur für kleine Eingaben",
+      "unentscheidbar"
+     ],
+     "a": 0,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "NP – Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "entscheidbar – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "berechenbar – Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "Heuristik – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet"
+     ],
+     "a": 3,
+     "e": "Heuristik: Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: alles intuitiv Berechenbare kann eine Turingmaschine berechnen?",
+     "c": [
+      "Church-Turing-These",
+      "berechenbar",
+      "entscheidbar",
+      "NP"
+     ],
+     "a": 0,
+     "e": "Church-Turing-These: alles intuitiv Berechenbare kann eine Turingmaschine berechnen."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "entscheidbar – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "NP – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Turingmaschine – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet"
+     ],
+     "a": 3,
+     "e": "Berechenbar: es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Hält ein beliebiges Programm bei leerer Eingabe an?</b>",
+     "c": [
+      "unentscheidbar",
+      "nur mit Quantencomputern",
+      "entscheidbar",
+      "nur für kleine Eingaben"
+     ],
+     "a": 0,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Probleme, deren Lösungen in Polynomialzeit überprüfbar sind?",
+     "c": [
+      "Turingmaschine",
+      "Halteproblem",
+      "NP",
+      "berechenbar"
+     ],
+     "a": 2,
+     "e": "NP: Probleme, deren Lösungen in Polynomialzeit überprüfbar sind."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Gibt es in einem Graphen einen Weg von A nach B?</b>",
+     "c": [
+      "nur mit Quantencomputern",
+      "unentscheidbar",
+      "nur für kleine Eingaben",
+      "entscheidbar"
+     ],
+     "a": 3,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Was bedeutet der Begriff Heuristik?",
+     "c": [
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet"
+     ],
+     "a": 0,
+     "e": "Heuristik: Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was bedeutet der Begriff entscheidbar?",
+     "c": [
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet"
+     ],
+     "a": 2,
+     "e": "Entscheidbar: ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "NP – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Heuristik – theoretisches Modell eines Computers mit unendlichem Band",
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Heuristik – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Probleme, die in Polynomialzeit lösbar sind?",
+     "c": [
+      "Church-Turing-These",
+      "Heuristik",
+      "berechenbar",
+      "P"
+     ],
+     "a": 3,
+     "e": "P: Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff Turingmaschine?",
+     "c": [
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "theoretisches Modell eines Computers mit unendlichem Band",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 1,
+     "e": "Turingmaschine: theoretisches Modell eines Computers mit unendlichem Band."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "P – Probleme, die in Polynomialzeit lösbar sind",
+      "NP – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet"
+     ],
+     "a": 3,
+     "e": "Richtig ist: NP – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "P – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "Halteproblem – Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 0,
+     "e": "Richtig ist: P – Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff exponentielle Laufzeit?",
+     "c": [
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "theoretisches Modell eines Computers mit unendlichem Band",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen"
+     ],
+     "a": 1,
+     "e": "Exponentielle Laufzeit: Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "exponentielle Laufzeit – Probleme, die in Polynomialzeit lösbar sind",
+      "Church-Turing-These – theoretisches Modell eines Computers mit unendlichem Band",
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "P – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar"
+     ],
+     "a": 2,
+     "e": "Entscheidbar: ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "P – Probleme, die in Polynomialzeit lösbar sind",
+      "NP – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "entscheidbar – Probleme, die in Polynomialzeit lösbar sind"
+     ],
+     "a": 3,
+     "e": "Richtig ist: entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "entscheidbar – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "berechenbar – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "Halteproblem – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar"
+     ],
+     "a": 3,
+     "e": "Exponentielle Laufzeit: Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar."
+    },
+    {
+     "q": "Was bedeutet der Begriff berechenbar?",
+     "c": [
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind"
+     ],
+     "a": 1,
+     "e": "Berechenbar: es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Heuristik – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "berechenbar – theoretisches Modell eines Computers mit unendlichem Band",
+      "P – Probleme, die in Polynomialzeit lösbar sind",
+      "Halteproblem – Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 1,
+     "e": "Richtig ist: berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet."
+    },
+    {
+     "q": "Was bedeutet der Begriff Halteproblem?",
+     "c": [
+      "Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit"
+     ],
+     "a": 0,
+     "e": "Halteproblem: Frage, ob ein beliebiges Programm bei einer Eingabe anhält."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar?",
+     "c": [
+      "exponentielle Laufzeit",
+      "Turingmaschine",
+      "NP",
+      "Church-Turing-These"
+     ],
+     "a": 0,
+     "e": "Exponentielle Laufzeit: Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit?",
+     "c": [
+      "Church-Turing-These",
+      "Halteproblem",
+      "entscheidbar",
+      "Heuristik"
+     ],
+     "a": 2,
+     "e": "Entscheidbar: ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Was bedeutet der Begriff Church-Turing-These?",
+     "c": [
+      "Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen"
+     ],
+     "a": 3,
+     "e": "Church-Turing-These: alles intuitiv Berechenbare kann eine Turingmaschine berechnen."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "P – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "Halteproblem – Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 0,
+     "e": "Richtig ist: P – Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "P – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit"
+     ],
+     "a": 2,
+     "e": "Richtig ist: P – Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Halteproblem – Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "P – Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "berechenbar – Frage, ob ein beliebiges Programm bei einer Eingabe anhält",
+      "NP – Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 0,
+     "e": "Halteproblem: Frage, ob ein beliebiges Programm bei einer Eingabe anhält."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: theoretisches Modell eines Computers mit unendlichem Band?",
+     "c": [
+      "P",
+      "Turingmaschine",
+      "Halteproblem",
+      "exponentielle Laufzeit"
+     ],
+     "a": 1,
+     "e": "Turingmaschine: theoretisches Modell eines Computers mit unendlichem Band."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Komplexität ist falsch?",
+     "c": [
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Eine Heuristik findet immer die beste Lösung“ ist falsch. Sie findet meist eine gute Lösung."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist falsch?",
+     "c": [
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "Ob P = NP gilt, ist bis heute ungeklärt."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Jedes Problem lässt sich mit genug Zeit algorithmisch lösen“ ist falsch. Es gibt unentscheidbare Probleme."
+    },
+    {
+     "q": "Was stimmt nicht über Komplexität?",
+     "c": [
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Ob P = NP gilt, ist bis heute ungeklärt."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Eine Heuristik findet immer die beste Lösung“ ist falsch. Sie findet meist eine gute Lösung."
+    },
+    {
+     "q": "Was stimmt über Komplexität?",
+     "c": [
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "Ein schnellerer Computer löst das Halteproblem."
+     ],
+     "a": 1,
+     "e": "Ob P = NP gilt, ist bis heute ungeklärt."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist richtig?",
+     "c": [
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen."
+     ],
+     "a": 1,
+     "e": "Ob P = NP gilt, ist bis heute ungeklärt."
+    },
+    {
+     "q": "Was stimmt nicht über Berechenbarkeit?",
+     "c": [
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Jedes Problem lässt sich mit genug Zeit algorithmisch lösen“ ist falsch. Es gibt unentscheidbare Probleme."
+    },
+    {
+     "q": "Welche Aussage über Komplexität ist richtig?",
+     "c": [
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+     ],
+     "a": 3,
+     "e": "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+    },
+    {
+     "q": "Was stimmt nicht über Komplexität?",
+     "c": [
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken.",
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein schnellerer Computer löst das Halteproblem“ ist falsch. Es ist grundsätzlich unentscheidbar."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist falsch?",
+     "c": [
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken.",
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Eine Heuristik findet immer die beste Lösung“ ist falsch. Sie findet meist eine gute Lösung."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist richtig?",
+     "c": [
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen."
+     ],
+     "a": 1,
+     "e": "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist richtig?",
+     "c": [
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Das Halteproblem ist unentscheidbar.",
+      "Ein schnellerer Computer löst das Halteproblem."
+     ],
+     "a": 2,
+     "e": "Das Halteproblem ist unentscheidbar."
+    },
+    {
+     "q": "Was stimmt über Berechenbarkeit?",
+     "c": [
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "O(2ⁿ) ist schneller als O(n²)."
+     ],
+     "a": 0,
+     "e": "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+    },
+    {
+     "q": "Was stimmt über Berechenbarkeit?",
+     "c": [
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Das Halteproblem ist unentscheidbar.",
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Ein schnellerer Computer löst das Halteproblem."
+     ],
+     "a": 1,
+     "e": "Das Halteproblem ist unentscheidbar."
+    },
+    {
+     "q": "Was stimmt über Komplexität?",
+     "c": [
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+     ],
+     "a": 3,
+     "e": "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar."
+    },
+    {
+     "q": "Welche Aussage über Komplexität ist falsch?",
+     "c": [
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Jedes Problem lässt sich mit genug Zeit algorithmisch lösen“ ist falsch. Es gibt unentscheidbare Probleme."
+    },
+    {
+     "q": "Was stimmt nicht über Komplexität?",
+     "c": [
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken."
+     ],
+     "a": 2,
+     "e": "Die Aussage „O(2ⁿ) ist schneller als O(n²)“ ist falsch. 2ⁿ wächst viel schneller."
+    },
+    {
+     "q": "Welche Aussage über Berechenbarkeit ist falsch?",
+     "c": [
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "Ein exponentieller Algorithmus ist für große Eingaben praktisch unbrauchbar.",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken.",
+      "O(2ⁿ) ist schneller als O(n²)."
+     ],
+     "a": 3,
+     "e": "Die Aussage „O(2ⁿ) ist schneller als O(n²)“ ist falsch. 2ⁿ wächst viel schneller."
+    },
+    {
+     "q": "Was stimmt über Komplexität?",
+     "c": [
+      "Eine Heuristik findet immer die beste Lösung.",
+      "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken.",
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "O(2ⁿ) ist schneller als O(n²)."
+     ],
+     "a": 1,
+     "e": "Für das Problem des Handlungsreisenden nutzt man oft Heuristiken."
+    },
+    {
+     "q": "Welche Aussage über Komplexität ist richtig?",
+     "c": [
+      "Ob P = NP gilt, ist bis heute ungeklärt.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "Eine Heuristik findet immer die beste Lösung."
+     ],
+     "a": 0,
+     "e": "Ob P = NP gilt, ist bis heute ungeklärt."
+    },
+    {
+     "q": "Welche Aussage über Komplexität ist richtig?",
+     "c": [
+      "Ein schnellerer Computer löst das Halteproblem.",
+      "Jedes Problem lässt sich mit genug Zeit algorithmisch lösen.",
+      "O(2ⁿ) ist schneller als O(n²).",
+      "Das Halteproblem ist unentscheidbar."
+     ],
+     "a": 3,
+     "e": "Das Halteproblem ist unentscheidbar."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 28 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "56",
+      "21 952",
+      "784",
+      "2,68 · 10⁸"
+     ],
+     "a": 3,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>28</sup> = 2,68 · 10⁸."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Turingmaschine – theoretisches Modell eines Computers mit unendlichem Band",
+      "entscheidbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "P – Probleme, die in Polynomialzeit lösbar sind"
+     ],
+     "a": 1,
+     "e": "Richtig ist: entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Wofür steht P?",
+     "c": [
+      "Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar",
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Probleme, die in Polynomialzeit lösbar sind"
+     ],
+     "a": 3,
+     "e": "P: Probleme, die in Polynomialzeit lösbar sind."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Berechnen zwei beliebige Programme dieselbe Funktion?</b>",
+     "c": [
+      "entscheidbar",
+      "nur für kleine Eingaben",
+      "unentscheidbar",
+      "nur mit Quantencomputern"
+     ],
+     "a": 2,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist eine Zahl durch 3 teilbar?</b>",
+     "c": [
+      "nur mit Quantencomputern",
+      "entscheidbar",
+      "unentscheidbar",
+      "nur für kleine Eingaben"
+     ],
+     "a": 1,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 20 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "40",
+      "8000",
+      "1,05 · 10⁶",
+      "400"
+     ],
+     "a": 2,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>20</sup> = 1,05 · 10⁶."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Gibt ein beliebiges Programm jemals die Zahl 0 aus?</b>",
+     "c": [
+      "unentscheidbar",
+      "entscheidbar",
+      "nur für kleine Eingaben",
+      "nur mit Quantencomputern"
+     ],
+     "a": 0,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Wofür steht entscheidbar?",
+     "c": [
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen"
+     ],
+     "a": 0,
+     "e": "Entscheidbar: ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Wofür steht berechenbar?",
+     "c": [
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet"
+     ],
+     "a": 3,
+     "e": "Berechenbar: es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 1024 Elementen?",
+     "c": [
+      "20",
+      "1024",
+      "10",
+      "512"
+     ],
+     "a": 2,
+     "e": "2<sup>10</sup> = 1024, also etwa 10 Schritte (log₂ n)."
+    },
+    {
+     "q": "Welche Laufzeitklasse hat <b>Maximum einer unsortierten Liste suchen</b>?",
+     "c": [
+      "O(2ⁿ)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+     ],
+     "a": 1,
+     "e": "Maximum einer unsortierten Liste suchen: O(n)."
+    },
+    {
+     "q": "Die binäre Suche halbiert in jedem Schritt den Suchbereich. Wie viele Halbierungen braucht man höchstens ungefähr bei 32 Elementen?",
+     "c": [
+      "5",
+      "16",
+      "32",
+      "10"
+     ],
+     "a": 0,
+     "e": "2<sup>5</sup> = 32, also etwa 5 Schritte (log₂ n)."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "entscheidbar – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "NP – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen"
+     ],
+     "a": 1,
+     "e": "Richtig ist: entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit."
+    },
+    {
+     "q": "Ein Brute-Force-Verfahren probiert alle Teilmengen von 30 Gegenständen aus. Wie viele sind es?",
+     "c": [
+      "27 000",
+      "900",
+      "1,07 · 10⁹",
+      "60"
+     ],
+     "a": 2,
+     "e": "Jeder Gegenstand ist dabei oder nicht: 2<sup>30</sup> = 1,07 · 10⁹."
+    },
+    {
+     "q": "Wofür steht NP?",
+     "c": [
+      "Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit"
+     ],
+     "a": 0,
+     "e": "NP: Probleme, deren Lösungen in Polynomialzeit überprüfbar sind."
+    },
+    {
+     "q": "Wofür steht Halteproblem?",
+     "c": [
+      "ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "Probleme, die in Polynomialzeit lösbar sind",
+      "es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet",
+      "Frage, ob ein beliebiges Programm bei einer Eingabe anhält"
+     ],
+     "a": 3,
+     "e": "Halteproblem: Frage, ob ein beliebiges Programm bei einer Eingabe anhält."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Church-Turing-These – alles intuitiv Berechenbare kann eine Turingmaschine berechnen",
+      "Heuristik – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "exponentielle Laufzeit – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit"
+     ],
+     "a": 2,
+     "e": "Richtig ist: exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist ein Wort ein Palindrom?</b>",
+     "c": [
+      "entscheidbar",
+      "nur für kleine Eingaben",
+      "unentscheidbar",
+      "nur mit Quantencomputern"
+     ],
+     "a": 0,
+     "e": "Ein Problem ist entscheidbar, wenn ein Algorithmus es für jede Eingabe nach endlich vielen Schritten löst."
+    },
+    {
+     "q": "Ist dieses Problem allgemein entscheidbar? <b>Ist ein Programm frei von jedem Laufzeitfehler (für alle Programme)?</b>",
+     "c": [
+      "entscheidbar",
+      "nur für kleine Eingaben",
+      "nur mit Quantencomputern",
+      "unentscheidbar"
+     ],
+     "a": 3,
+     "e": "Turing hat gezeigt, dass es kein allgemeines Verfahren gibt, das solche Fragen für alle Programme beantwortet."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "entscheidbar – ein Algorithmus beantwortet die Ja-Nein-Frage für jede Eingabe in endlicher Zeit",
+      "berechenbar – Probleme, deren Lösungen in Polynomialzeit überprüfbar sind",
+      "Heuristik – Verfahren, das schnell eine gute, aber nicht sicher optimale Lösung findet",
+      "exponentielle Laufzeit – Laufzeit wie 2ⁿ, für große n praktisch nicht nutzbar"
+     ],
+     "a": 1,
+     "e": "Richtig ist: berechenbar – es gibt einen Algorithmus, der die Funktion für jede Eingabe berechnet."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-13"
+}

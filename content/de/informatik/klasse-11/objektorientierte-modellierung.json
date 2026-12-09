@@ -1,0 +1,1157 @@
+{
+ "slug": "objektorientierte-modellierung",
+ "title": "Objektorientierte Modellierung: Klassen und Objekte",
+ "seo_title": "Klassen und Objekte – Informatik Klasse 11 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Klassen und Objekte",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler modellieren Sachverhalte mit Klassen, Attributen und Methoden, erzeugen Objekte und lesen Klassendiagramme. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Klassen und Objekte für Informatik in Klasse 11: Klassen, Objekte, Attribute, Methoden, Konstruktor, Kapselung, Klassendiagramme und Verweise auf Objekte. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Eine Klasse ist der Bauplan, ein Objekt das Exemplar",
+ "key_sub": "Attribute speichern den Zustand, Methoden beschreiben das Verhalten; jedes Objekt hat eigene Attributwerte.",
+ "body_html": "<h2>So geht's</h2><p>Eine <b>Klasse</b> legt fest, welche <b>Attribute</b> und <b>Methoden</b> ihre Objekte haben. Der <b>Konstruktor</b> setzt die Anfangswerte.</p><p>Jedes <b>Objekt</b> hat eigene Attributwerte. Eine Zuweisung q = p kopiert nur den Verweis, nicht das Objekt.</p><p><b>Kapselung</b>: Attribute werden nur über Methoden wie Getter und Setter geändert.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Ein Konto hat den Stand 50. Es werden 20 eingezahlt und 30 abgehoben. Wie hoch ist der Stand?</p><p class='sn-ex-s'>50 + 20 = 70.</p><p class='sn-ex-s'>70 − 30 = 40.</p><p class='sn-ex-a'>Lösung: 40</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Klasse und Objekt verwechseln.</td><td>Die Klasse ist der Bauplan, das Objekt das konkrete Exemplar.</td></tr><tr><td>Glauben, q = p erzeuge eine Kopie.</td><td>Beide Namen zeigen auf dasselbe Objekt.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Warum Kapselung?",
+   "a": "Ein Objekt kann so selbst prüfen, ob eine Änderung erlaubt ist, etwa kein negativer Kontostand."
+  },
+  {
+   "q": "Was zeigt ein Klassendiagramm?",
+   "a": "Name, Attribute und Methoden einer Klasse sowie Beziehungen zu anderen Klassen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Programme mit Klassen",
+   "items": [
+    {
+     "q": "In der Klasse <b>Auto</b> gibt es <b>farbe</b> und <b>fahre()</b>. Was ist <b>farbe</b>?",
+     "c": [
+      "eine Methode",
+      "eine Klasse",
+      "ein Attribut",
+      "ein Objekt"
+     ],
+     "a": 2,
+     "e": "Attribute speichern den Zustand eines Objekts, Methoden beschreiben sein Verhalten."
+    },
+    {
+     "q": "<span class='code'>class Zaehler:<br>  def __init__(self):<br>    self.wert = 0<br>  def erhoehe(self):<br>    self.wert = self.wert + 1<br>a = Zaehler()<br>b = Zaehler()<br>for i in range(3):<br>  a.erhoehe()<br>b.erhoehe()<br>print(a.wert, b.wert)</span>Was gibt das Programm aus?",
+     "c": [
+      "3 3",
+      "3 1",
+      "4 4",
+      "1 3"
+     ],
+     "a": 1,
+     "e": "Jedes Objekt hat eigene Attribute: a wird 3-mal erhöht, b einmal."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(24)<br>k.einzahlen(45)<br>k.abheben(30)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "99",
+      "69",
+      "30",
+      "39"
+     ],
+     "a": 3,
+     "e": "Der Kontostand ist 24 + 45 − 30 = 39 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "In der Klasse <b>Auto</b> gibt es <b>farbe</b> und <b>fahre()</b>. Was ist <b>fahre()</b>?",
+     "c": [
+      "ein Attribut",
+      "eine Methode",
+      "ein Objekt",
+      "eine Klasse"
+     ],
+     "a": 1,
+     "e": "Methoden beschreiben das Verhalten (mit Klammern), Attribute die Eigenschaften."
+    },
+    {
+     "q": "In der Klasse <b>Schueler</b> gibt es <b>name</b> und <b>melden()</b>. Was ist <b>melden()</b>?",
+     "c": [
+      "ein Attribut",
+      "eine Klasse",
+      "eine Methode",
+      "ein Objekt"
+     ],
+     "a": 2,
+     "e": "Methoden beschreiben das Verhalten (mit Klammern), Attribute die Eigenschaften."
+    },
+    {
+     "q": "<span class='code'>class Zaehler:<br>  def __init__(self):<br>    self.wert = 0<br>  def erhoehe(self):<br>    self.wert = self.wert + 1<br>a = Zaehler()<br>b = Zaehler()<br>for i in range(2):<br>  a.erhoehe()<br>b.erhoehe()<br>print(a.wert, b.wert)</span>Was gibt das Programm aus?",
+     "c": [
+      "1 2",
+      "2 1",
+      "2 2",
+      "3 3"
+     ],
+     "a": 1,
+     "e": "Jedes Objekt hat eigene Attribute: a wird 2-mal erhöht, b einmal."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(78)<br>k.einzahlen(38)<br>k.abheben(18)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "98",
+      "60",
+      "134",
+      "116"
+     ],
+     "a": 0,
+     "e": "Der Kontostand ist 78 + 38 − 18 = 98 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(8, 6)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "10 7",
+      "9 7",
+      "9 8",
+      "8 6"
+     ],
+     "a": 2,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 3)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "5 4",
+      "6 4",
+      "4 3",
+      "5 5"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(27)<br>k.einzahlen(50)<br>k.abheben(11)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "16",
+      "77",
+      "88",
+      "66"
+     ],
+     "a": 3,
+     "e": "Der Kontostand ist 27 + 50 − 11 = 66 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(57)<br>k.einzahlen(16)<br>k.abheben(8)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "65",
+      "81",
+      "73",
+      "49"
+     ],
+     "a": 0,
+     "e": "Der Kontostand ist 57 + 16 − 8 = 65 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(9, 8)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "10 10",
+      "11 9",
+      "10 9",
+      "9 8"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(1, 4)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "2 6",
+      "1 4",
+      "3 5",
+      "2 5"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 5)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "4 5",
+      "6 6",
+      "5 7",
+      "5 6"
+     ],
+     "a": 2,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(66)<br>k.einzahlen(33)<br>k.abheben(24)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "42",
+      "75",
+      "99",
+      "123"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 66 + 33 − 24 = 75 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(67)<br>k.einzahlen(12)<br>k.abheben(19)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "48",
+      "79",
+      "98",
+      "60"
+     ],
+     "a": 3,
+     "e": "Der Kontostand ist 67 + 12 − 19 = 60 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(8, 2)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "10 3",
+      "9 4",
+      "8 2",
+      "9 3"
+     ],
+     "a": 1,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(6, 8)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "7 10",
+      "6 8",
+      "7 9",
+      "8 9"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "In der Klasse <b>Spieler</b> gibt es <b>punkte</b> und <b>springe()</b>. Was ist <b>punkte</b>?",
+     "c": [
+      "eine Klasse",
+      "eine Methode",
+      "ein Attribut",
+      "ein Objekt"
+     ],
+     "a": 2,
+     "e": "Attribute speichern den Zustand eines Objekts, Methoden beschreiben sein Verhalten."
+    },
+    {
+     "q": "In der Klasse <b>Buch</b> gibt es <b>titel</b> und <b>ausleihen()</b>. Was ist <b>ausleihen()</b>?",
+     "c": [
+      "ein Objekt",
+      "eine Klasse",
+      "ein Attribut",
+      "eine Methode"
+     ],
+     "a": 3,
+     "e": "Methoden beschreiben das Verhalten (mit Klammern), Attribute die Eigenschaften."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was passt zu dieser Beschreibung: Operation, die das Verhalten eines Objekts beschreibt?",
+     "c": [
+      "Kapselung",
+      "Methode",
+      "Objekt",
+      "Klassendiagramm"
+     ],
+     "a": 1,
+     "e": "Methode: Operation, die das Verhalten eines Objekts beschreibt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Beziehung, bei der ein Objekt ein anderes kennt?",
+     "c": [
+      "Kapselung",
+      "Objekt",
+      "Assoziation",
+      "Attribut"
+     ],
+     "a": 2,
+     "e": "Assoziation: Beziehung, bei der ein Objekt ein anderes kennt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Bauplan, der Attribute und Methoden von Objekten festlegt?",
+     "c": [
+      "Assoziation",
+      "Klasse",
+      "Getter",
+      "Kapselung"
+     ],
+     "a": 1,
+     "e": "Klasse: Bauplan, der Attribute und Methoden von Objekten festlegt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Klassendiagramm?",
+     "c": [
+      "Operation, die das Verhalten eines Objekts beschreibt",
+      "konkretes Exemplar einer Klasse",
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen"
+     ],
+     "a": 3,
+     "e": "Klassendiagramm: UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen."
+    },
+    {
+     "q": "Was bedeutet der Begriff Konstruktor?",
+     "c": [
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Operation, die das Verhalten eines Objekts beschreibt",
+      "Methode, die einen Attributwert setzt",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen"
+     ],
+     "a": 0,
+     "e": "Konstruktor: Methode, die beim Erzeugen eines Objekts aufgerufen wird."
+    },
+    {
+     "q": "Was bedeutet der Begriff Klasse?",
+     "c": [
+      "Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Operation, die das Verhalten eines Objekts beschreibt",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen"
+     ],
+     "a": 0,
+     "e": "Klasse: Bauplan, der Attribute und Methoden von Objekten festlegt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Setter – Methode, die einen Attributwert setzt",
+      "Assoziation – Beziehung, bei der ein Objekt ein anderes kennt",
+      "Konstruktor – Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Klasse – Eigenschaft, die den Zustand eines Objekts speichert"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Klasse – Bauplan, der Attribute und Methoden von Objekten festlegt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Methode, die einen Attributwert setzt?",
+     "c": [
+      "Attribut",
+      "Objekt",
+      "Setter",
+      "Getter"
+     ],
+     "a": 2,
+     "e": "Setter: Methode, die einen Attributwert setzt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Getter – Methode, die den Wert eines Attributs zurückgibt",
+      "Setter – Methode, die einen Attributwert setzt",
+      "Assoziation – Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Objekt – konkretes Exemplar einer Klasse"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Assoziation – Beziehung, bei der ein Objekt ein anderes kennt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Assoziation – Beziehung, bei der ein Objekt ein anderes kennt",
+      "Objekt – konkretes Exemplar einer Klasse",
+      "Methode – Operation, die das Verhalten eines Objekts beschreibt",
+      "Konstruktor – Beziehung, bei der ein Objekt ein anderes kennt"
+     ],
+     "a": 3,
+     "e": "Richtig ist: Konstruktor – Methode, die beim Erzeugen eines Objekts aufgerufen wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Objekt – Beziehung, bei der ein Objekt ein anderes kennt",
+      "Assoziation – Beziehung, bei der ein Objekt ein anderes kennt",
+      "Methode – Operation, die das Verhalten eines Objekts beschreibt",
+      "Setter – Methode, die einen Attributwert setzt"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Objekt – konkretes Exemplar einer Klasse."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Methode, die beim Erzeugen eines Objekts aufgerufen wird?",
+     "c": [
+      "Konstruktor",
+      "Kapselung",
+      "Attribut",
+      "Klasse"
+     ],
+     "a": 0,
+     "e": "Konstruktor: Methode, die beim Erzeugen eines Objekts aufgerufen wird."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Klassendiagramm – UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Objekt – Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Setter – Methode, die einen Attributwert setzt",
+      "Attribut – Eigenschaft, die den Zustand eines Objekts speichert"
+     ],
+     "a": 1,
+     "e": "Richtig ist: Objekt – konkretes Exemplar einer Klasse."
+    },
+    {
+     "q": "Was bedeutet der Begriff Methode?",
+     "c": [
+      "Methode, die einen Attributwert setzt",
+      "Operation, die das Verhalten eines Objekts beschreibt",
+      "Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Attribute werden versteckt und nur über Methoden geändert"
+     ],
+     "a": 1,
+     "e": "Methode: Operation, die das Verhalten eines Objekts beschreibt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Attribute werden versteckt und nur über Methoden geändert?",
+     "c": [
+      "Setter",
+      "Attribut",
+      "Kapselung",
+      "Klasse"
+     ],
+     "a": 2,
+     "e": "Kapselung: Attribute werden versteckt und nur über Methoden geändert."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Setter – Methode, die den Wert eines Attributs zurückgibt",
+      "Konstruktor – Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Getter – Methode, die den Wert eines Attributs zurückgibt",
+      "Klasse – Bauplan, der Attribute und Methoden von Objekten festlegt"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Setter – Methode, die einen Attributwert setzt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Getter?",
+     "c": [
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Methode, die den Wert eines Attributs zurückgibt"
+     ],
+     "a": 3,
+     "e": "Getter: Methode, die den Wert eines Attributs zurückgibt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Objekt?",
+     "c": [
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "konkretes Exemplar einer Klasse",
+      "Methode, die den Wert eines Attributs zurückgibt",
+      "Beziehung, bei der ein Objekt ein anderes kennt"
+     ],
+     "a": 1,
+     "e": "Objekt: konkretes Exemplar einer Klasse."
+    },
+    {
+     "q": "Was bedeutet der Begriff Assoziation?",
+     "c": [
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Beziehung, bei der ein Objekt ein anderes kennt",
+      "konkretes Exemplar einer Klasse"
+     ],
+     "a": 2,
+     "e": "Assoziation: Beziehung, bei der ein Objekt ein anderes kennt."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Getter – Methode, die einen Attributwert setzt",
+      "Assoziation – Attribute werden versteckt und nur über Methoden geändert",
+      "Objekt – Operation, die das Verhalten eines Objekts beschreibt",
+      "Klassendiagramm – UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen"
+     ],
+     "a": 3,
+     "e": "Klassendiagramm: UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen."
+    }
+   ]
+  },
+  {
+   "title": "Objekte und Verweise",
+   "items": [
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(7, 5)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "8 7",
+      "7 5",
+      "9 6",
+      "8 6"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(5, 5)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "6 6",
+      "5 5",
+      "6 7",
+      "7 6"
+     ],
+     "a": 2,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Zaehler:<br>  def __init__(self):<br>    self.wert = 0<br>  def erhoehe(self):<br>    self.wert = self.wert + 1<br>a = Zaehler()<br>b = Zaehler()<br>for i in range(5):<br>  a.erhoehe()<br>b.erhoehe()<br>print(a.wert, b.wert)</span>Was gibt das Programm aus?",
+     "c": [
+      "1 5",
+      "6 6",
+      "5 1",
+      "5 5"
+     ],
+     "a": 2,
+     "e": "Jedes Objekt hat eigene Attribute: a wird 5-mal erhöht, b einmal."
+    },
+    {
+     "q": "<span class='code'>class Zaehler:<br>  def __init__(self):<br>    self.wert = 0<br>  def erhoehe(self):<br>    self.wert = self.wert + 1<br>a = Zaehler()<br>b = Zaehler()<br>for i in range(4):<br>  a.erhoehe()<br>b.erhoehe()<br>print(a.wert, b.wert)</span>Was gibt das Programm aus?",
+     "c": [
+      "5 5",
+      "4 1",
+      "4 4",
+      "1 4"
+     ],
+     "a": 1,
+     "e": "Jedes Objekt hat eigene Attribute: a wird 4-mal erhöht, b einmal."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(27)<br>k.einzahlen(48)<br>k.abheben(15)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "12",
+      "75",
+      "90",
+      "60"
+     ],
+     "a": 3,
+     "e": "Der Kontostand ist 27 + 48 − 15 = 60 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(5, 7)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "6 9",
+      "7 8",
+      "6 8",
+      "5 7"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(9, 4)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "10 6",
+      "10 5",
+      "9 4",
+      "11 5"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(1, 3)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "3 4",
+      "2 4",
+      "1 3",
+      "2 5"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(6, 7)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "7 9",
+      "7 8",
+      "6 7",
+      "8 8"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "In der Klasse <b>Buch</b> gibt es <b>titel</b> und <b>ausleihen()</b>. Was ist <b>titel</b>?",
+     "c": [
+      "eine Methode",
+      "ein Objekt",
+      "eine Klasse",
+      "ein Attribut"
+     ],
+     "a": 3,
+     "e": "Attribute speichern den Zustand eines Objekts, Methoden beschreiben sein Verhalten."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(3, 9)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "3 9",
+      "4 11",
+      "5 10",
+      "4 10"
+     ],
+     "a": 1,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(35)<br>k.einzahlen(7)<br>k.abheben(15)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "57",
+      "27",
+      "20",
+      "42"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 35 + 7 − 15 = 27 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(7, 1)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "8 3",
+      "9 2",
+      "8 2",
+      "7 1"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(55)<br>k.einzahlen(10)<br>k.abheben(16)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "65",
+      "49",
+      "39",
+      "81"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 55 + 10 − 16 = 49 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(88)<br>k.einzahlen(44)<br>k.abheben(31)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "57",
+      "163",
+      "101",
+      "132"
+     ],
+     "a": 2,
+     "e": "Der Kontostand ist 88 + 44 − 31 = 101 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 2)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "4 2",
+      "6 3",
+      "5 3",
+      "5 4"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(49)<br>k.einzahlen(26)<br>k.abheben(24)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "99",
+      "25",
+      "51",
+      "75"
+     ],
+     "a": 2,
+     "e": "Der Kontostand ist 49 + 26 − 24 = 51 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(33)<br>k.einzahlen(29)<br>k.abheben(14)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "62",
+      "48",
+      "76",
+      "19"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 33 + 29 − 14 = 48 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(1, 5)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "1 5",
+      "2 6",
+      "3 6",
+      "2 7"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 7)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "5 8",
+      "6 8",
+      "5 9",
+      "4 7"
+     ],
+     "a": 2,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Was stimmt über Kapselung?",
+     "c": [
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Jedes Objekt hat eigene Werte für seine Attribute."
+     ],
+     "a": 3,
+     "e": "Jedes Objekt hat eigene Werte für seine Attribute."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist richtig?",
+     "c": [
+      "Methoden speichern den Zustand eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+     ],
+     "a": 3,
+     "e": "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+    },
+    {
+     "q": "Was stimmt nicht über Klassen und Objekte?",
+     "c": [
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen.",
+      "Jedes Objekt hat eigene Werte für seine Attribute.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Alle Objekte einer Klasse teilen sich dieselben Attributwerte“ ist falsch. Jedes Objekt hat eigene Werte."
+    },
+    {
+     "q": "Was stimmt nicht über Kapselung?",
+     "c": [
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Jedes Objekt hat eigene Werte für seine Attribute.",
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Eine Klasse ist ein konkretes Exemplar eines Objekts“ ist falsch. Umgekehrt: Ein Objekt ist ein Exemplar einer Klasse."
+    },
+    {
+     "q": "Welche Aussage über Kapselung ist richtig?",
+     "c": [
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Methoden speichern den Zustand eines Objekts.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte."
+     ],
+     "a": 0,
+     "e": "Kapselung schützt Attribute vor direktem Zugriff."
+    },
+    {
+     "q": "Was stimmt über Klassen und Objekte?",
+     "c": [
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte."
+     ],
+     "a": 2,
+     "e": "Aus einer Klasse kann man viele Objekte erzeugen."
+    },
+    {
+     "q": "Was stimmt nicht über Kapselung?",
+     "c": [
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Alle Objekte einer Klasse teilen sich dieselben Attributwerte“ ist falsch. Jedes Objekt hat eigene Werte."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist falsch?",
+     "c": [
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Methoden speichern den Zustand eines Objekts.",
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Kapselung schützt Attribute vor direktem Zugriff."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Methoden speichern den Zustand eines Objekts“ ist falsch. Das tun Attribute; Methoden beschreiben Verhalten."
+    },
+    {
+     "q": "Was stimmt über Kapselung?",
+     "c": [
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+     ],
+     "a": 3,
+     "e": "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist falsch?",
+     "c": [
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung schützt Attribute vor direktem Zugriff."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Klasse ist ein konkretes Exemplar eines Objekts“ ist falsch. Umgekehrt: Ein Objekt ist ein Exemplar einer Klasse."
+    },
+    {
+     "q": "Was stimmt über Klassen und Objekte?",
+     "c": [
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts."
+     ],
+     "a": 1,
+     "e": "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist richtig?",
+     "c": [
+      "Jedes Objekt hat eigene Werte für seine Attribute.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte."
+     ],
+     "a": 0,
+     "e": "Jedes Objekt hat eigene Werte für seine Attribute."
+    },
+    {
+     "q": "Was stimmt über Kapselung?",
+     "c": [
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Methoden speichern den Zustand eines Objekts."
+     ],
+     "a": 0,
+     "e": "Kapselung schützt Attribute vor direktem Zugriff."
+    },
+    {
+     "q": "Welche Aussage über Kapselung ist falsch?",
+     "c": [
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Methoden speichern den Zustand eines Objekts.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung schützt Attribute vor direktem Zugriff."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Methoden speichern den Zustand eines Objekts“ ist falsch. Das tun Attribute; Methoden beschreiben Verhalten."
+    },
+    {
+     "q": "Welche Aussage über Kapselung ist falsch?",
+     "c": [
+      "Aus einer Klasse kann man viele Objekte erzeugen.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Jedes Objekt hat eigene Werte für seine Attribute."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Kapselung bedeutet, dass alle Attribute öffentlich sind“ ist falsch. Kapselung versteckt Attribute."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist falsch?",
+     "c": [
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Alle Objekte einer Klasse teilen sich dieselben Attributwerte.",
+      "Jedes Objekt hat eigene Werte für seine Attribute."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Alle Objekte einer Klasse teilen sich dieselben Attributwerte“ ist falsch. Jedes Objekt hat eigene Werte."
+    },
+    {
+     "q": "Welche Aussage über Klassen und Objekte ist richtig?",
+     "c": [
+      "Methoden speichern den Zustand eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts."
+     ],
+     "a": 2,
+     "e": "Kapselung schützt Attribute vor direktem Zugriff."
+    },
+    {
+     "q": "Was stimmt über Klassen und Objekte?",
+     "c": [
+      "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Kapselung bedeutet, dass alle Attribute öffentlich sind.",
+      "Methoden speichern den Zustand eines Objekts."
+     ],
+     "a": 0,
+     "e": "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen."
+    },
+    {
+     "q": "Welche Aussage über Kapselung ist falsch?",
+     "c": [
+      "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts.",
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Kapselung schützt Attribute vor direktem Zugriff."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Klasse ist ein konkretes Exemplar eines Objekts“ ist falsch. Umgekehrt: Ein Objekt ist ein Exemplar einer Klasse."
+    },
+    {
+     "q": "Was stimmt nicht über Klassen und Objekte?",
+     "c": [
+      "Der Konstruktor wird beim Erzeugen eines Objekts ausgeführt.",
+      "Im Klassendiagramm stehen Attribute und Methoden in getrennten Bereichen.",
+      "Kapselung schützt Attribute vor direktem Zugriff.",
+      "Eine Klasse ist ein konkretes Exemplar eines Objekts."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Eine Klasse ist ein konkretes Exemplar eines Objekts“ ist falsch. Umgekehrt: Ein Objekt ist ein Exemplar einer Klasse."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Wofür steht Klasse?",
+     "c": [
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Methode, die den Wert eines Attributs zurückgibt"
+     ],
+     "a": 2,
+     "e": "Klasse: Bauplan, der Attribute und Methoden von Objekten festlegt."
+    },
+    {
+     "q": "In der Klasse <b>Spieler</b> gibt es <b>punkte</b> und <b>springe()</b>. Was ist <b>springe()</b>?",
+     "c": [
+      "ein Objekt",
+      "eine Klasse",
+      "ein Attribut",
+      "eine Methode"
+     ],
+     "a": 3,
+     "e": "Methoden beschreiben das Verhalten (mit Klammern), Attribute die Eigenschaften."
+    },
+    {
+     "q": "Wofür steht Konstruktor?",
+     "c": [
+      "Beziehung, bei der ein Objekt ein anderes kennt",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Methode, die einen Attributwert setzt"
+     ],
+     "a": 2,
+     "e": "Konstruktor: Methode, die beim Erzeugen eines Objekts aufgerufen wird."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 9)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "4 9",
+      "5 10",
+      "6 10",
+      "5 11"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(4, 8)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "5 10",
+      "6 9",
+      "5 9",
+      "4 8"
+     ],
+     "a": 0,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Klassendiagramm – Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Kapselung – Attribute werden versteckt und nur über Methoden geändert",
+      "Assoziation – Beziehung, bei der ein Objekt ein anderes kennt",
+      "Objekt – konkretes Exemplar einer Klasse"
+     ],
+     "a": 0,
+     "e": "Richtig ist: Klassendiagramm – UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen."
+    },
+    {
+     "q": "Wofür steht Kapselung?",
+     "c": [
+      "Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Attribute werden versteckt und nur über Methoden geändert",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen"
+     ],
+     "a": 2,
+     "e": "Kapselung: Attribute werden versteckt und nur über Methoden geändert."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(37)<br>k.einzahlen(32)<br>k.abheben(19)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "50",
+      "18",
+      "88",
+      "69"
+     ],
+     "a": 0,
+     "e": "Der Kontostand ist 37 + 32 − 19 = 50 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "Wofür steht Setter?",
+     "c": [
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Methode, die einen Attributwert setzt",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Beziehung, bei der ein Objekt ein anderes kennt"
+     ],
+     "a": 1,
+     "e": "Setter: Methode, die einen Attributwert setzt."
+    },
+    {
+     "q": "Wofür steht Assoziation?",
+     "c": [
+      "Methode, die den Wert eines Attributs zurückgibt",
+      "Attribute werden versteckt und nur über Methoden geändert",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Beziehung, bei der ein Objekt ein anderes kennt"
+     ],
+     "a": 3,
+     "e": "Assoziation: Beziehung, bei der ein Objekt ein anderes kennt."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(29)<br>k.einzahlen(31)<br>k.abheben(17)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "12",
+      "43",
+      "60",
+      "77"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 29 + 31 − 17 = 43 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, stand):<br>    self.stand = stand<br>  def einzahlen(self, betrag):<br>    self.stand = self.stand + betrag<br>  def abheben(self, betrag):<br>    if betrag &lt;= self.stand:<br>      self.stand = self.stand - betrag<br>k = Konto(14)<br>k.einzahlen(29)<br>k.abheben(5)<br>print(k.stand)</span>Was gibt das Programm aus?",
+     "c": [
+      "48",
+      "38",
+      "9",
+      "43"
+     ],
+     "a": 1,
+     "e": "Der Kontostand ist 14 + 29 − 5 = 38 (abheben nur, wenn genug Geld da ist)."
+    },
+    {
+     "q": "Wofür steht Attribut?",
+     "c": [
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "Beziehung, bei der ein Objekt ein anderes kennt",
+      "Methode, die einen Attributwert setzt"
+     ],
+     "a": 1,
+     "e": "Attribut: Eigenschaft, die den Zustand eines Objekts speichert."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(2, 8)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "4 9",
+      "2 8",
+      "3 9",
+      "3 10"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "Wofür steht Getter?",
+     "c": [
+      "Methode, die beim Erzeugen eines Objekts aufgerufen wird",
+      "Attribute werden versteckt und nur über Methoden geändert",
+      "Methode, die den Wert eines Attributs zurückgibt",
+      "Operation, die das Verhalten eines Objekts beschreibt"
+     ],
+     "a": 2,
+     "e": "Getter: Methode, die den Wert eines Attributs zurückgibt."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Klasse – Bauplan, der Attribute und Methoden von Objekten festlegt",
+      "Setter – Attribute werden versteckt und nur über Methoden geändert",
+      "Assoziation – Operation, die das Verhalten eines Objekts beschreibt",
+      "Objekt – Eigenschaft, die den Zustand eines Objekts speichert"
+     ],
+     "a": 0,
+     "e": "Klasse: Bauplan, der Attribute und Methoden von Objekten festlegt."
+    },
+    {
+     "q": "Wofür steht Klassendiagramm?",
+     "c": [
+      "Attribute werden versteckt und nur über Methoden geändert",
+      "Eigenschaft, die den Zustand eines Objekts speichert",
+      "UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen",
+      "Operation, die das Verhalten eines Objekts beschreibt"
+     ],
+     "a": 2,
+     "e": "Klassendiagramm: UML-Diagramm mit Klassen, Attributen, Methoden und Beziehungen."
+    },
+    {
+     "q": "In der Klasse <b>Lampe</b> gibt es <b>an</b> und <b>schalte()</b>. Was ist <b>an</b>?",
+     "c": [
+      "ein Attribut",
+      "ein Objekt",
+      "eine Methode",
+      "eine Klasse"
+     ],
+     "a": 0,
+     "e": "Attribute speichern den Zustand eines Objekts, Methoden beschreiben sein Verhalten."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(7, 9)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "7 9",
+      "8 10",
+      "9 10",
+      "8 11"
+     ],
+     "a": 3,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def verschiebe(self, dx, dy):<br>    self.x = self.x + dx<br>    self.y = self.y + dy<br>p = Punkt(6, 6)<br>q = p<br>q.verschiebe(1, 2)<br>print(p.x, p.y)</span>Was gibt das Programm aus?",
+     "c": [
+      "6 6",
+      "7 8",
+      "7 7",
+      "8 7"
+     ],
+     "a": 1,
+     "e": "q = p kopiert nicht das Objekt, sondern den Verweis; p und q zeigen auf dasselbe Objekt."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-11"
+}

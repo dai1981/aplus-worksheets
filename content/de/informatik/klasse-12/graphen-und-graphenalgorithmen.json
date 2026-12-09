@@ -1,0 +1,1157 @@
+{
+ "slug": "graphen-und-graphenalgorithmen",
+ "title": "Graphen und Graphenalgorithmen",
+ "seo_title": "Graphenalgorithmen – Informatik Klasse 12 (Oberstufe): Arbeitsblätter mit Lösungen",
+ "short_title": "Graphenalgorithmen",
+ "domain": "Algorithmen",
+ "standard_code": "Bildungsstandards Informatik Sek II (GI) · Algorithmen",
+ "standard_url": "https://informatikstandards.de/",
+ "standard_text": "Die Schülerinnen und Schüler stellen Graphen als Adjazenzliste und -matrix dar, verfolgen Breiten- und Tiefensuche und bestimmen kürzeste Wege mit Dijkstra. (Zusammenfassung nach den Bildungsstandards Informatik für die Sekundarstufe II der Gesellschaft für Informatik, 2016; die Lehrpläne der Länder für die gymnasiale Oberstufe setzen ähnliche Schwerpunkte)",
+ "meta_desc": "Übungen zum Thema Graphenalgorithmen für Informatik in Klasse 12: Knoten und Kanten, gerichtete und gewichtete Graphen, Adjazenzmatrix und -liste, Breitensuche, Tiefensuche und Dijkstra-Algorithmus. 100 Übungsaufgaben online mit Erklärungen und ein Arbeitsblatt zum Ausdrucken mit Lösungen.",
+ "key_big": "Breitensuche mit Schlange, Tiefensuche mit Stapel",
+ "key_sub": "Dijkstra wählt immer den Knoten mit dem kleinsten bekannten Abstand und verbessert die Abstände seiner Nachbarn.",
+ "body_html": "<h2>So geht's</h2><p>Ein <b>Graph</b> besteht aus Knoten und Kanten; gespeichert wird er als <b>Adjazenzliste</b> oder <b>Adjazenzmatrix</b>.</p><p>Die <b>Breitensuche</b> besucht ebenenweise (Schlange), die <b>Tiefensuche</b> geht erst in die Tiefe (Stapel oder Rekursion).</p><p><b>Dijkstra</b> findet kürzeste Wege in Graphen mit nichtnegativen Gewichten.</p><div class='sn-ex'><span class='sn-ex-t'>Beispiel</span><p class='sn-ex-q'>Kanten A–B: 4, A–C: 1, C–B: 2. Kürzester Weg A nach B?</p><p class='sn-ex-s'>Direkt 4.</p><p class='sn-ex-s'>Über C: 1 + 2 = 3.</p><p class='sn-ex-a'>Lösung: 3</p></div><h2>Typische Fehler</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Typischer Fehler</th><th>So ist es richtig</th></tr></thead><tbody><tr><td>Die direkte Kante für den kürzesten Weg halten.</td><td>Ein Umweg kann kürzer sein.</td></tr><tr><td>Breiten- und Tiefensuche verwechseln.</td><td>Breitensuche ebenenweise, Tiefensuche in die Tiefe.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Wo werden Graphen genutzt?",
+   "a": "In Navigationssystemen, sozialen Netzwerken und im Routing des Internets."
+  },
+  {
+   "q": "Warum keine negativen Gewichte bei Dijkstra?",
+   "a": "Ein fertiger Knoten könnte später noch einen kürzeren Weg bekommen."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Breiten- und Tiefensuche",
+   "items": [
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. Wie viele Kanten hat der kürzeste Weg von C nach E?",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, D; B: A, C, E; C: B, F; D: A, E; E: B, D, F; F: C, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab E die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "E, C, A, F, D, B",
+      "E, B, A, D, C, F",
+      "A, B, C, D, E, F",
+      "E, B, D, F, A, C"
+     ],
+     "a": 3,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von E, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. Wie viele Kanten hat der kürzeste Weg von A nach B?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab A die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, E, C, D, F",
+      "A, B, C, D, E, F",
+      "A, F, D, C, E, B",
+      "A, B, C, F, D, E"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von A, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab E die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, D, E, F",
+      "E, A, B, C, F, D",
+      "E, A, F, B, C, D",
+      "E, D, F, C, B, A"
+     ],
+     "a": 1,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab E die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "E, D, F, C, A, B",
+      "A, B, C, D, E, F",
+      "E, B, F, A, C, D",
+      "E, B, A, C, F, D"
+     ],
+     "a": 3,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab B die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, D, E, F",
+      "B, A, C, D, F, E",
+      "B, E, F, C, D, A",
+      "B, A, D, C, F, E"
+     ],
+     "a": 3,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von B, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab D die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "D, B, A, C, E, F",
+      "A, B, C, D, E, F",
+      "D, E, A, F, C, B",
+      "D, B, C, F, A, E"
+     ],
+     "a": 3,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von D, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab F die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "F, B, A, E, D, C",
+      "F, C, A, B, E, D",
+      "F, C, D, E, A, B",
+      "A, B, C, D, E, F"
+     ],
+     "a": 2,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von F, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. Wie viele Kanten hat der kürzeste Weg von E nach C?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 2 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab B die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "B, A, C, F, D, E",
+      "B, A, E, C, D, F",
+      "A, B, C, D, E, F",
+      "B, F, D, C, E, A"
+     ],
+     "a": 1,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von B, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab F die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "F, D, E, A, B, C",
+      "A, B, C, D, E, F",
+      "F, C, B, A, E, D",
+      "F, C, D, E, B, A"
+     ],
+     "a": 2,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab D die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "D, F, E, C, A, B",
+      "D, B, C, F, A, E",
+      "D, B, A, C, E, F",
+      "A, B, C, D, E, F"
+     ],
+     "a": 2,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab F die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "F, E, C, A, B, D",
+      "F, D, B, A, C, E",
+      "A, B, C, D, E, F",
+      "F, D, E, B, C, A"
+     ],
+     "a": 1,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. Wie viele Kanten hat der kürzeste Weg von B nach A?",
+     "c": [
+      "3",
+      "1",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab F die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "F, C, D, E, A, B",
+      "F, D, E, B, A, C",
+      "A, B, C, D, E, F",
+      "F, C, A, B, E, D"
+     ],
+     "a": 3,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. Wie viele Kanten hat der kürzeste Weg von D nach F?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, D; B: A, C, E; C: B, F; D: A, E; E: B, D, F; F: C, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab B die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, D, E, F",
+      "B, A, D, E, F, C",
+      "B, C, F, E, D, A",
+      "B, A, C, E, D, F"
+     ],
+     "a": 1,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. Wie viele Kanten hat der kürzeste Weg von E nach F?",
+     "c": [
+      "1",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, D; B: A, C, E; C: B, F; D: A, E; E: B, D, F; F: C, E. Wie viele Kanten hat der kürzeste Weg von F nach A?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 3 Kanten."
+    }
+   ]
+  },
+  {
+   "title": "Kürzeste Wege mit Dijkstra",
+   "items": [
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 9, A–C: 3, A–D: 9, B–C: 5, B–D: 9, B–E: 3, C–D: 7, D–E: 2. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "8",
+      "9",
+      "23",
+      "11"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 8."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 3, A–D: 8, B–D: 8, B–E: 2, C–D: 4. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "14",
+      "15",
+      "12",
+      "13"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 12."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 2, A–D: 1, A–E: 7, B–D: 4, B–E: 1, C–D: 7, C–E: 6, D–E: 1. Wie lang ist der kürzeste Weg von A nach D (Dijkstra)?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "14"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 1."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 7, A–D: 6, A–E: 6, B–D: 7, C–D: 9. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "7",
+      "9",
+      "8",
+      "17"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 7."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 1, A–C: 5, A–D: 2, A–E: 2, B–C: 7, B–D: 1, C–E: 1, D–E: 5. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "12"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 1."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 5, A–D: 9, A–E: 2, B–D: 3, B–E: 4, C–D: 4, C–E: 6, D–E: 6. Wie lang ist der kürzeste Weg von A nach D (Dijkstra)?",
+     "c": [
+      "11",
+      "8",
+      "9",
+      "19"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 8."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 2, A–C: 4, A–E: 7, B–C: 8, B–D: 5, B–E: 5, C–E: 8, D–E: 9. Wie lang ist der kürzeste Weg von A nach D (Dijkstra)?",
+     "c": [
+      "7",
+      "9",
+      "24",
+      "8"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 7."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 5, A–C: 6, A–D: 1, B–D: 6, B–E: 8, C–E: 9, D–E: 6. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "6",
+      "20",
+      "7",
+      "5"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 5."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 9, A–C: 3, A–E: 4, B–C: 1, B–E: 7, C–D: 5, C–E: 3. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "16",
+      "4",
+      "5",
+      "9"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 4."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 5, A–D: 2, A–E: 4, B–D: 8, B–E: 5, C–E: 8. Wie lang ist der kürzeste Weg von A nach D (Dijkstra)?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "16"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 2."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 8, A–C: 3, A–D: 8, A–E: 3, B–C: 5, B–D: 6, D–E: 8. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "20",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 3."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 8, A–D: 9, B–C: 9, B–E: 8, C–D: 5, D–E: 5. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "22",
+      "17",
+      "18",
+      "19"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 17."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–D: 6, B–C: 7, B–D: 1, C–E: 1, D–E: 4. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "9",
+      "12",
+      "10",
+      "11"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 10."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 8, A–D: 6, B–C: 9, B–D: 7, B–E: 5, C–D: 1, C–E: 3, D–E: 4. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "10",
+      "9",
+      "21",
+      "8"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 8."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 3, A–D: 6, A–E: 9, C–D: 3, C–E: 8. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "4",
+      "14",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 3."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 5, A–C: 4, A–D: 2, B–C: 9, B–D: 6, B–E: 4, C–D: 8. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "9",
+      "10",
+      "19",
+      "11"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 9."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–D: 2, B–C: 9, B–D: 1, B–E: 2, C–D: 9, C–E: 6, D–E: 3. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "11",
+      "16",
+      "12",
+      "13"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 11."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 8, A–D: 9, A–E: 9, B–C: 1, B–E: 4, C–D: 4. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "10",
+      "17",
+      "11",
+      "9"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 9."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 2, B–C: 4, B–D: 4, B–E: 7, C–D: 5, D–E: 4. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "13",
+      "9",
+      "11",
+      "10"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 9."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 4, A–E: 1, B–E: 9, C–D: 8, C–E: 5, D–E: 5. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "2",
+      "16",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 1."
+    }
+   ]
+  },
+  {
+   "title": "Begriffe",
+   "items": [
+    {
+     "q": "Was passt zu dieser Beschreibung: Menge von Knoten, die durch Kanten verbunden sind?",
+     "c": [
+      "Graph",
+      "Breitensuche",
+      "gerichteter Graph",
+      "Grad eines Knotens"
+     ],
+     "a": 0,
+     "e": "Graph: Menge von Knoten, die durch Kanten verbunden sind."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: zu jedem Knoten die Liste seiner Nachbarn?",
+     "c": [
+      "Breitensuche",
+      "Adjazenzmatrix",
+      "Dijkstra-Algorithmus",
+      "Adjazenzliste"
+     ],
+     "a": 3,
+     "e": "Adjazenzliste: zu jedem Knoten die Liste seiner Nachbarn."
+    },
+    {
+     "q": "Was bedeutet der Begriff Graph?",
+     "c": [
+      "Kanten tragen Zahlen wie Entfernungen",
+      "Kanten haben eine Richtung",
+      "findet kürzeste Wege in Graphen mit nichtnegativen Gewichten",
+      "Menge von Knoten, die durch Kanten verbunden sind"
+     ],
+     "a": 3,
+     "e": "Graph: Menge von Knoten, die durch Kanten verbunden sind."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Tiefensuche – Anzahl der Kanten an einem Knoten",
+      "Grad eines Knotens – Anzahl der Kanten an einem Knoten",
+      "gewichteter Graph – Anzahl der Kanten an einem Knoten",
+      "Zyklus – findet kürzeste Wege in Graphen mit nichtnegativen Gewichten"
+     ],
+     "a": 1,
+     "e": "Grad eines Knotens: Anzahl der Kanten an einem Knoten."
+    },
+    {
+     "q": "Was bedeutet der Begriff Adjazenzliste?",
+     "c": [
+      "findet kürzeste Wege in Graphen mit nichtnegativen Gewichten",
+      "Menge von Knoten, die durch Kanten verbunden sind",
+      "zu jedem Knoten die Liste seiner Nachbarn",
+      "Weg, der zum Startknoten zurückführt"
+     ],
+     "a": 2,
+     "e": "Adjazenzliste: zu jedem Knoten die Liste seiner Nachbarn."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "Tiefensuche – Menge von Knoten, die durch Kanten verbunden sind",
+      "Zyklus – Menge von Knoten, die durch Kanten verbunden sind",
+      "Adjazenzliste – zu jedem Knoten die Liste seiner Nachbarn",
+      "Dijkstra-Algorithmus – Anzahl der Kanten an einem Knoten"
+     ],
+     "a": 2,
+     "e": "Adjazenzliste: zu jedem Knoten die Liste seiner Nachbarn."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: geht so weit wie möglich in die Tiefe, mit Stapel oder Rekursion?",
+     "c": [
+      "Tiefensuche",
+      "Zyklus",
+      "gewichteter Graph",
+      "Breitensuche"
+     ],
+     "a": 0,
+     "e": "Tiefensuche: geht so weit wie möglich in die Tiefe, mit Stapel oder Rekursion."
+    },
+    {
+     "q": "Was bedeutet der Begriff Zyklus?",
+     "c": [
+      "Weg, der zum Startknoten zurückführt",
+      "Menge von Knoten, die durch Kanten verbunden sind",
+      "Kanten haben eine Richtung",
+      "geht so weit wie möglich in die Tiefe, mit Stapel oder Rekursion"
+     ],
+     "a": 0,
+     "e": "Zyklus: Weg, der zum Startknoten zurückführt."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Weg, der zum Startknoten zurückführt?",
+     "c": [
+      "Tiefensuche",
+      "Zyklus",
+      "Dijkstra-Algorithmus",
+      "Grad eines Knotens"
+     ],
+     "a": 1,
+     "e": "Zyklus: Weg, der zum Startknoten zurückführt."
+    },
+    {
+     "q": "Was bedeutet der Begriff Breitensuche?",
+     "c": [
+      "Menge von Knoten, die durch Kanten verbunden sind",
+      "besucht Knoten ebenenweise mit einer Schlange",
+      "zu jedem Knoten die Liste seiner Nachbarn",
+      "Kanten haben eine Richtung"
+     ],
+     "a": 1,
+     "e": "Breitensuche: besucht Knoten ebenenweise mit einer Schlange."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Kanten haben eine Richtung?",
+     "c": [
+      "Grad eines Knotens",
+      "Adjazenzmatrix",
+      "Dijkstra-Algorithmus",
+      "gerichteter Graph"
+     ],
+     "a": 3,
+     "e": "Gerichteter Graph: Kanten haben eine Richtung."
+    },
+    {
+     "q": "Was bedeutet der Begriff gewichteter Graph?",
+     "c": [
+      "Tabelle, die angibt, welche Knoten verbunden sind",
+      "Weg, der zum Startknoten zurückführt",
+      "Kanten tragen Zahlen wie Entfernungen",
+      "zu jedem Knoten die Liste seiner Nachbarn"
+     ],
+     "a": 2,
+     "e": "Gewichteter Graph: Kanten tragen Zahlen wie Entfernungen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: findet kürzeste Wege in Graphen mit nichtnegativen Gewichten?",
+     "c": [
+      "Adjazenzliste",
+      "Graph",
+      "Breitensuche",
+      "Dijkstra-Algorithmus"
+     ],
+     "a": 3,
+     "e": "Dijkstra-Algorithmus: findet kürzeste Wege in Graphen mit nichtnegativen Gewichten."
+    },
+    {
+     "q": "Welches Paar passt zusammen?",
+     "c": [
+      "gewichteter Graph – zu jedem Knoten die Liste seiner Nachbarn",
+      "Breitensuche – besucht Knoten ebenenweise mit einer Schlange",
+      "Tiefensuche – Weg, der zum Startknoten zurückführt",
+      "Grad eines Knotens – Kanten haben eine Richtung"
+     ],
+     "a": 1,
+     "e": "Breitensuche: besucht Knoten ebenenweise mit einer Schlange."
+    },
+    {
+     "q": "Was bedeutet der Begriff gerichteter Graph?",
+     "c": [
+      "Kanten tragen Zahlen wie Entfernungen",
+      "Anzahl der Kanten an einem Knoten",
+      "Kanten haben eine Richtung",
+      "Menge von Knoten, die durch Kanten verbunden sind"
+     ],
+     "a": 2,
+     "e": "Gerichteter Graph: Kanten haben eine Richtung."
+    },
+    {
+     "q": "Welches Paar passt nicht zusammen?",
+     "c": [
+      "Zyklus – Weg, der zum Startknoten zurückführt",
+      "gewichteter Graph – Kanten tragen Zahlen wie Entfernungen",
+      "Adjazenzmatrix – zu jedem Knoten die Liste seiner Nachbarn",
+      "gerichteter Graph – Kanten haben eine Richtung"
+     ],
+     "a": 2,
+     "e": "Richtig ist: Adjazenzmatrix – Tabelle, die angibt, welche Knoten verbunden sind."
+    },
+    {
+     "q": "Was bedeutet der Begriff Grad eines Knotens?",
+     "c": [
+      "Anzahl der Kanten an einem Knoten",
+      "besucht Knoten ebenenweise mit einer Schlange",
+      "Kanten haben eine Richtung",
+      "zu jedem Knoten die Liste seiner Nachbarn"
+     ],
+     "a": 0,
+     "e": "Grad eines Knotens: Anzahl der Kanten an einem Knoten."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: Kanten tragen Zahlen wie Entfernungen?",
+     "c": [
+      "Zyklus",
+      "Adjazenzliste",
+      "Dijkstra-Algorithmus",
+      "gewichteter Graph"
+     ],
+     "a": 3,
+     "e": "Gewichteter Graph: Kanten tragen Zahlen wie Entfernungen."
+    },
+    {
+     "q": "Was passt zu dieser Beschreibung: besucht Knoten ebenenweise mit einer Schlange?",
+     "c": [
+      "Grad eines Knotens",
+      "Breitensuche",
+      "Zyklus",
+      "Adjazenzliste"
+     ],
+     "a": 1,
+     "e": "Breitensuche: besucht Knoten ebenenweise mit einer Schlange."
+    },
+    {
+     "q": "Was bedeutet der Begriff Adjazenzmatrix?",
+     "c": [
+      "Tabelle, die angibt, welche Knoten verbunden sind",
+      "Kanten tragen Zahlen wie Entfernungen",
+      "besucht Knoten ebenenweise mit einer Schlange",
+      "Weg, der zum Startknoten zurückführt"
+     ],
+     "a": 0,
+     "e": "Adjazenzmatrix: Tabelle, die angibt, welche Knoten verbunden sind."
+    }
+   ]
+  },
+  {
+   "title": "Richtig oder falsch?",
+   "items": [
+    {
+     "q": "Welche Aussage über Graphen ist richtig?",
+     "c": [
+      "Ein Baum enthält immer einen Zyklus.",
+      "Die Tiefensuche verwendet eine Schlange.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten."
+     ],
+     "a": 2,
+     "e": "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+    },
+    {
+     "q": "Was stimmt nicht über Graphenalgorithmen?",
+     "c": [
+      "Die Tiefensuche verwendet eine Schlange.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Die Tiefensuche verwendet eine Schlange“ ist falsch. Sie verwendet einen Stapel oder Rekursion."
+    },
+    {
+     "q": "Welche Aussage über Graphen ist richtig?",
+     "c": [
+      "Die Tiefensuche verwendet eine Schlange.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Dijkstra findet immer den längsten Weg.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten."
+     ],
+     "a": 1,
+     "e": "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist richtig?",
+     "c": [
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Ein Baum enthält immer einen Zyklus.",
+      "Dijkstra findet immer den längsten Weg."
+     ],
+     "a": 0,
+     "e": "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist richtig?",
+     "c": [
+      "Ein Baum enthält immer einen Zyklus.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Die Tiefensuche verwendet eine Schlange."
+     ],
+     "a": 2,
+     "e": "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+    },
+    {
+     "q": "Welche Aussage über Graphen ist falsch?",
+     "c": [
+      "Ein Navigationssystem nutzt Graphen.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Ein Baum enthält immer einen Zyklus.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Ein Baum enthält immer einen Zyklus“ ist falsch. Ein Baum ist zyklenfrei."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist richtig?",
+     "c": [
+      "Ein Navigationssystem nutzt Graphen.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Die Tiefensuche verwendet eine Schlange.",
+      "Ein Baum enthält immer einen Zyklus."
+     ],
+     "a": 0,
+     "e": "Ein Navigationssystem nutzt Graphen."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist falsch?",
+     "c": [
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Ein Baum enthält immer einen Zyklus.",
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen.",
+      "Ein Navigationssystem nutzt Graphen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Ein Baum enthält immer einen Zyklus“ ist falsch. Ein Baum ist zyklenfrei."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist falsch?",
+     "c": [
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Dijkstra findet immer den längsten Weg.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Ein Navigationssystem nutzt Graphen."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Dijkstra findet immer den längsten Weg“ ist falsch. Er findet den kürzesten."
+    },
+    {
+     "q": "Was stimmt über Graphenalgorithmen?",
+     "c": [
+      "Ein Baum enthält immer einen Zyklus.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Dijkstra findet immer den längsten Weg.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+     ],
+     "a": 3,
+     "e": "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+    },
+    {
+     "q": "Was stimmt über Graphenalgorithmen?",
+     "c": [
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Ein Baum enthält immer einen Zyklus.",
+      "Dijkstra findet immer den längsten Weg.",
+      "Ein Navigationssystem nutzt Graphen."
+     ],
+     "a": 3,
+     "e": "Ein Navigationssystem nutzt Graphen."
+    },
+    {
+     "q": "Was stimmt über Graphenalgorithmen?",
+     "c": [
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Dijkstra findet immer den längsten Weg.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Die Tiefensuche verwendet eine Schlange."
+     ],
+     "a": 0,
+     "e": "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+    },
+    {
+     "q": "Welche Aussage über Graphenalgorithmen ist falsch?",
+     "c": [
+      "Ein Navigationssystem nutzt Graphen.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Die Tiefensuche verwendet eine Schlange."
+     ],
+     "a": 3,
+     "e": "Die Aussage „Die Tiefensuche verwendet eine Schlange“ ist falsch. Sie verwendet einen Stapel oder Rekursion."
+    },
+    {
+     "q": "Was stimmt nicht über Graphen?",
+     "c": [
+      "Dijkstra findet immer den längsten Weg.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Ein Navigationssystem nutzt Graphen.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+     ],
+     "a": 0,
+     "e": "Die Aussage „Dijkstra findet immer den längsten Weg“ ist falsch. Er findet den kürzesten."
+    },
+    {
+     "q": "Was stimmt nicht über Graphen?",
+     "c": [
+      "Ein Navigationssystem nutzt Graphen.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Adjazenzliste speichert nur die Anzahl der Knoten“ ist falsch. Sie speichert die Nachbarn jedes Knotens."
+    },
+    {
+     "q": "Was stimmt über Graphen?",
+     "c": [
+      "Ein Baum enthält immer einen Zyklus.",
+      "Dijkstra findet immer den längsten Weg.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Ein Navigationssystem nutzt Graphen."
+     ],
+     "a": 3,
+     "e": "Ein Navigationssystem nutzt Graphen."
+    },
+    {
+     "q": "Welche Aussage über Graphen ist richtig?",
+     "c": [
+      "Die Tiefensuche verwendet eine Schlange.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Ein Baum enthält immer einen Zyklus.",
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen."
+     ],
+     "a": 3,
+     "e": "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen."
+    },
+    {
+     "q": "Was stimmt nicht über Graphenalgorithmen?",
+     "c": [
+      "Ein Navigationssystem nutzt Graphen.",
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+     ],
+     "a": 2,
+     "e": "Die Aussage „Eine Adjazenzliste speichert nur die Anzahl der Knoten“ ist falsch. Sie speichert die Nachbarn jedes Knotens."
+    },
+    {
+     "q": "Welche Aussage über Graphen ist falsch?",
+     "c": [
+      "Dijkstra funktioniert nicht mit negativen Kantengewichten.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten.",
+      "Die Breitensuche findet kürzeste Wege in ungewichteten Graphen.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+     ],
+     "a": 1,
+     "e": "Die Aussage „Eine Adjazenzliste speichert nur die Anzahl der Knoten“ ist falsch. Sie speichert die Nachbarn jedes Knotens."
+    },
+    {
+     "q": "Was stimmt über Graphen?",
+     "c": [
+      "Ein Baum enthält immer einen Zyklus.",
+      "Dijkstra findet immer den längsten Weg.",
+      "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch.",
+      "Eine Adjazenzliste speichert nur die Anzahl der Knoten."
+     ],
+     "a": 2,
+     "e": "In einem ungerichteten Graphen ist die Adjazenzmatrix symmetrisch."
+    }
+   ]
+  },
+  {
+   "title": "Gemischte Übung",
+   "items": [
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 4, A–E: 9, B–C: 3, B–E: 8, C–D: 8, C–E: 2. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "6",
+      "4",
+      "5",
+      "17"
+     ],
+     "a": 1,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 4."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 7, A–C: 7, A–D: 6, B–C: 6, C–E: 9. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "16",
+      "19",
+      "17",
+      "18"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 16."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 3, A–D: 8, B–C: 6, B–D: 8, C–D: 7, C–E: 7. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "10",
+      "19",
+      "12",
+      "11"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 10."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 6, A–E: 4, B–C: 5, B–D: 5, B–E: 6. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "7",
+      "13",
+      "6",
+      "8"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 6."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–C: 1, A–D: 4, B–D: 2, B–E: 5. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "6",
+      "12",
+      "13",
+      "11"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 11."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C; B: A, D; C: A, D, E; D: B, C, F; E: C, F; F: D, E. Wie viele Kanten hat der kürzeste Weg von D nach E?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 1,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 2 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, D; B: A, C, E; C: B, F; D: A, E; E: B, D, F; F: C, E. Wie viele Kanten hat der kürzeste Weg von A nach F?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 3 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab D die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "D, C, F, E, A, B",
+      "A, B, C, D, E, F",
+      "D, B, A, E, F, C",
+      "D, B, F, A, C, E"
+     ],
+     "a": 2,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. Wie viele Kanten hat der kürzeste Weg von C nach B?",
+     "c": [
+      "2",
+      "3",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Die Breitensuche findet in ungewichteten Graphen den kürzesten Weg: 1 Kanten."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, C, D; B: A, E; C: A, F; D: A, F; E: B, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab A die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, E, F, C, D",
+      "A, B, C, D, E, F",
+      "F, E, D, C, B, A",
+      "A, F, E, D, C, B"
+     ],
+     "a": 1,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von A, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, D; B: A, C, E; C: B, F; D: A, E; E: B, D, F; F: C, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab A die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, F, E, D",
+      "A, B, C, D, E, F",
+      "A, F, E, C, D, B",
+      "A, B, D, C, E, F"
+     ],
+     "a": 3,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von A, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 5, A–C: 3, A–D: 1, B–C: 1, B–E: 3, C–D: 3, C–E: 9, D–E: 4. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "14",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 3."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab F die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, D, E, F",
+      "F, C, D, E, B, A",
+      "F, A, B, E, D, C",
+      "F, C, B, A, E, D"
+     ],
+     "a": 1,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von F, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 2, A–C: 9, A–D: 8, B–C: 8, B–D: 4, C–E: 4, D–E: 9. Wie lang ist der kürzeste Weg von A nach D (Dijkstra)?",
+     "c": [
+      "6",
+      "8",
+      "7",
+      "22"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 6."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab D die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "A, B, C, D, E, F",
+      "D, B, A, E, F, C",
+      "D, B, F, A, C, E",
+      "D, E, C, A, F, B"
+     ],
+     "a": 2,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von D, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Tiefensuche</b> ab B die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "B, D, C, F, E, A",
+      "B, A, E, F, C, D",
+      "B, A, C, D, E, F",
+      "A, B, C, D, E, F"
+     ],
+     "a": 1,
+     "e": "Die Tiefensuche geht immer so weit wie möglich in die Tiefe (Stapel oder Rekursion)."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 4, A–C: 9, A–D: 3, B–D: 2, B–E: 4. Wie lang ist der kürzeste Weg von A nach B (Dijkstra)?",
+     "c": [
+      "6",
+      "11",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 4."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–E: 8, B–D: 3, B–E: 1, C–D: 8. Wie lang ist der kürzeste Weg von A nach E (Dijkstra)?",
+     "c": [
+      "10",
+      "9",
+      "8",
+      "11"
+     ],
+     "a": 2,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 8."
+    },
+    {
+     "q": "Ein Graph hat die Adjazenzlisten A: B, E; B: A, C, D; C: B, F; D: B, F; E: A, F; F: C, D, E. In welcher Reihenfolge besucht die <b>Breitensuche</b> ab B die Knoten (Nachbarn alphabetisch)?",
+     "c": [
+      "B, A, C, D, E, F",
+      "B, A, E, F, C, D",
+      "A, B, C, D, E, F",
+      "B, F, E, D, C, A"
+     ],
+     "a": 0,
+     "e": "Die Breitensuche besucht zuerst alle Nachbarn von B, dann deren Nachbarn (Warteschlange)."
+    },
+    {
+     "q": "Ein gewichteter Graph hat die Kanten A–B: 9, B–C: 1, C–D: 4, C–E: 3, D–E: 9. Wie lang ist der kürzeste Weg von A nach C (Dijkstra)?",
+     "c": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "a": 0,
+     "e": "Dijkstra nimmt immer den noch nicht fertigen Knoten mit dem kleinsten Abstand und verbessert die Abstände seiner Nachbarn. Ergebnis: 10."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "de",
+ "subject": "informatik",
+ "grade": "klasse-12"
+}
