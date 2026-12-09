@@ -41,6 +41,8 @@ def main(cc, subjects):
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
     tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS)
+    lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nordic_slugs_%s.json" % cc)
+    lock = json.load(open(lp)) if os.path.exists(lp) else {}   # published slugs stay the same (the DB is never cleaned)
     issues, left = [], {}
     for se_subj in subjects:
         dups = []
@@ -68,7 +70,7 @@ def main(cc, subjects):
                 sets.append(st)
             short = v["short_title"]
             dom = cfg["DOMAIN"].get(u["domain"], u["domain"])
-            slug = slugify(short)
+            slug = lock.get("%s/%s/%s/%s" % (subj, ng, g, u["slug"])) or slugify(short)
             key = (ng, slug)
             n = 2
             while key in out:

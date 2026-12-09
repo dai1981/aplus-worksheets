@@ -103,8 +103,13 @@ def build(grade, units, only=None):
     n = N[grade]
     lo = n >= 10
     seen = set()
+    import json, os
+    lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nordic_slugs_no.json")
+    lock = json.load(open(lp)) if os.path.exists(lp) else {}   # published slugs stay the same
     for u in units:
-        sl = slugify(u.short)
+        if hasattr(u, "slug_se"):
+            u.slug = u.slug_se
+        sl = lock.get("english/%s/%s" % (grade, u.slug)) or slugify(u.short)
         k = 2
         while sl in seen:
             sl = slugify(u.short) + "-%d" % k

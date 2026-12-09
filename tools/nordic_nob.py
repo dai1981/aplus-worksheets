@@ -411,3 +411,25 @@ PHRASE += [(r"(?<![\w-])-(ed|es|er|est|ing|ies|ied|ier|iest|ly|ily|s|d|r|st|ful|
            (r"\b(\d+):(e|a)\b", lambda m: m.group(1) + "."), (r"\b[Dd]atum\b", lambda m: m.group(0)[0].replace("D", "D").replace("d", "d") + "ato"),
            (r"\b[Dd]atumet\b", lambda m: m.group(0)[0] + "atoen"), (r"\b[Dd]ubbelteckning\b", lambda m: ("D" if m.group(0)[0] == "D" else "d") + "obling")]
 POST += [(r"(?<!\.)\.\.(?!\.)", ".")]
+
+GLOSS5 = [
+    ("is", "is"), ("isen", "isen"), ("kolföreningar", "karbonforbindelser"), ("kolförening", "karbonforbindelse"), ("plasterna", "plastene"), ("plaster", "plast"),
+    ("strålningsbalans", "strålingsbalanse"), ("strålningen", "strålingen"), ("strålning", "stråling"), ("universums", "universets"), ("universum", "universet"),
+    ("material och", "materialer og"), ("elden", "ilden"), ("eld", "ild"), ("djurgrupperna", "dyregruppene"), ("djurgrupper", "dyregrupper"), ("djurgrupp", "dyregruppe"),
+    ("elkretsar", "elektriske kretser"), ("elkretsen", "den elektriske kretsen"), ("elkrets", "elektrisk krets"), ("vardagskemikalier", "kjemikalier i hverdagen"),
+    ("vardagssamtal", "hverdagssamtaler"), ("vardagsprat", "hverdagsprat"), ("vardagen", "hverdagen"), ("vardag", "hverdag"), ("Ohms lag", "Ohms lov"),
+    ("kinematik", "kinematikk"), ("redoxreaktionerna", "redoksreaksjonene"), ("redoxreaktioner", "redoksreaksjoner"), ("redoxreaktion", "redoksreaksjon"), ("redox", "redoks"),
+    ("syra–basjämvikter", "syre–base-likevekter"), ("syra–bas", "syre–base"), ("laddade", "ladde"), ("laddad", "ladd"), ("kaströrelse", "kastebevegelse"),
+    ("kaströrelser", "kastebevegelser"), ("biomolekyler", "biomolekyler"), ("metabolism", "metabolisme"), ("kvantfysik", "kvantefysikk"), ("huvudgrupper", "hovedgrupper"),
+    ("djurs beteende", "dyrs atferd"), ("beteendet", "atferden"), ("beteende", "atferd"), ("kollokationer", "kollokasjoner"), ("kollokation", "kollokasjon"),
+    ("participkonstruktioner", "partisippkonstruksjoner"), ("participkonstruktion", "partisippkonstruksjon"), ("indirekt tal", "indirekte tale"), ("indirekta frågor", "indirekte spørsmål"),
+    ("uppmaningar", "oppfordringer"), ("uppmaning", "oppfordring"), ("kläder", "klær"), ("kläderna", "klærne"), ("skolsaker", "skolesaker"), ("skolämnen", "skolefag"),
+    ("skolämne", "skolefag"), ("skolan", "skolen"), ("skola", "skole"), ("skolor", "skoler"), ("hälsa och presentera", "hilse og presentere"), ("ägande", "eieform"),
+    ("inbjudningar", "invitasjoner"), ("inbjudan", "invitasjon"), ("känslorna", "følelsene"), ("känslor", "følelser"), ("känsla", "følelse"),
+    ("meningsbyggnad", "setningsbygning"), ("recensioner", "anmeldelser"), ("recension", "anmeldelse"), ("färger", "farger"), ("färg", "farge"),
+]
+for _sv, _no in GLOSS5:
+    PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
+    if _cap(_sv) != _sv:
+        PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
+POST += [(r"\bph\b", "pH"), (r"(?<=\w)-(og|eller)\b", r"- \1"), (r"\bfarver\b", "farger"), (r"\bFarver\b", "Farger"), (r"\bfarve\b", "farge")]

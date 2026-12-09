@@ -3517,4 +3517,4 @@ NO / Matematikk・Naturfag・Engelsk・Programmering（Norge, LK20）— country
 **Apertium は学校の言葉をよくまちがえる**（tal→snakk、area→innhold、hörn→nov、vikt→kastet、lika→så、vilket→som）ので、`tools/nordic_nob.py` の GLOSS（スウェーデン語 → ブークモール、大文字の形も自動）・PHRASE（訳す前に守る。callable 可：årskurs N → (N+1). trinn、nivå 3c → R1、スウェーデン語の数詞 → ノルウェー語の数詞）・POST（訳したあと）・WORDS（Apertium が知らない語）に足す。PHRASE を変えたら、その正規表現に合うキャッシュを消してから作り直す（全部消しても 4 分）。PHRASE は「守る文字列の長さ」の長い順に当てる。
 選択肢が重なる問題（DUPS）があるとその教科は書かれない。残ったスウェーデン語（ä・ö の語）は /tmp/claude-0/left_no.json。
 英語：`python3 tools/nordic_en.py no` が en_sv.py → en_nb.py、en_se_<grade>.py → en_no_<N>_trinn.py・en_no_vgN.py を訳し（英語の部分は wordfreq で守る、辞書のキー・slug は訳さない）、最後に `tools/en_nb_data.py`（手で書いたノルウェー語の語彙 NB、THEME、falske venner、phrasal verbs、T の直し TFIX・TSET、時計）で上書きする。`python3 tools/en_run.py no 7-trinn`（slug は訳した short_title から）。
-catalog は `python3 tools/no_catalog.py`。en_sv・en_se_*・content/se を直したら nordic_en・nordic_port も実行する
+catalog は `python3 tools/no_catalog.py`。en_sv・en_se_*・content/se を直したら nordic_en・nordic_port も実行する。公開した slug は `tools/nordic_slugs_no.json` で固定（DB の古い行は消せないので、訳を直しても slug は変えない。新しい単元だけ short_title から作る）

@@ -57,7 +57,7 @@ UNITS = [
        "Var? in, on, under, next to, behind: The ball is under the bed."],
       [("Hvor sover du?", ["sovrum"], "in the bedroom"), ("Katten ligger på sofaen.", ["on"], "The cat is on the sofa.")],
       [("in the table", "on the table"), ("sleeproom", "bedroom"), ("the cooker (kjøleskap)", "the fridge")],
-      [("Hva er forskjellen mellom cupboard og wardrobe?", "cupboard = skap (for eksempel i kjøkkenet), wardrobe = garderobe for kler."),
+      [("Hva er forskjellen mellom cupboard og wardrobe?", "cupboard = skap (for eksempel i kjøkkenet), wardrobe = garderobe for klær."),
        ("Hvordan sier man ”på” et bord?", "on the table."), ("Hva betyr living room?", "leveområde.")],
       "Elevene beskriver sitt hjem og hvor ting finnes.",
       ref("klasse-4", "haus-und-wohnung", ["Rum og møbler", "Hva betyr det?", "Hvor er dyret?", "Riktig stavemåte", "Alt blandet"])),
@@ -107,6 +107,6 @@ UNITS = [
       [("Gjette uten å lese", "Lete opp setningen i teksten"), ("Bare lese første ordet", "Lese hele setningen"), ("Blanda sammen like og don’t like", "Les nøye: don’t = ikke")],
       [("Må jeg forstå alle ord?", "Nei. Det rekker ofte å finne de viktige ordningen."), ("Hva gjør jeg med nye ord?", "Gjett ut fra setningen og bildene."),
        ("Hvordan blir jeg bedre på å lese?", "Les litt engelsk hver dag – serier, korte bøker eller tekster i apper.")],
-      "Elevene forstår korte tekster om personer og ukedag.",
+      "Elevene forstår korte tekster om personer og hverdag.",
       ref("klasse-4", "lesen-steckbriefe-und-tagesablauf", ["Barn presenterer seg", "Dagen", "Flere profiler", "Flere dager", "Alt blandet"])),
 ]
