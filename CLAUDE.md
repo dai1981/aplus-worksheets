@@ -3388,6 +3388,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - トップの国カードの小さな文（学年の範囲 · 教科）とリンク先（/worksheets/{国}/、英語圏は /us/ /uk/ /au/ /sg/ /ca/）は build_top.py が catalog から自動で作る（MATH_DESC。範囲が変なときは SPAN_FIX）。教科の文言（title・desc・FAQ・学習帳の名前）は top_data.py の末尾の SCHOOL。新しい教科の slug は cards.kind と home_text.php の subject_kind に足す（国語は本のアイコン）
 - 英語圏の国別ページ（build_cc.py）と About は catalog の全教科を並べる。新しい教科を足したら build_top.py・build_cc.py を実行して out/ を site/top/ へ写す
 - 新しい言語は LANGS・NEW・HREFLANG・SEL・LOCALE・CC・T・A と build_pp.py の P・ORDER に足す（top_data.py の末尾の sv を参照）
+- 2026-12-09 に nb・da（ノルウェー語・デンマーク語のトップ・About・プライバシーポリシー、/nb/ /da/）。top_data.py の末尾（OWN・CC・T・A）、build_pp.py の P
 - 2026-11-30 に nl・pl・th（トップ・About・プライバシーポリシー）と、算数の vn・nl・be-vl・be-fr・pl・ar・th を足した（top_data.py の末尾。31 の教育課程・28 の国）。vi・fr・es のページにもその国（vn、be-fr、ar）が出る。th は日本語辞書の検索あり（DICT_J）。ポーランド語の単元数は cards.tl で 1 temat・2–4 tematy・5+ tematów。us・uk・au・ca・sg は patch_en.py で言語メニューだけ更新
 
 ## サイトマップ（Search Console には https://www.apu2.com/sitemap.php だけを登録）

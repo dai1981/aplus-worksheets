@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""privacypolicy.html に de fr it es pt tr sv nl pl th を 足す → out/privacypolicy.html"""
+"""privacypolicy.html に de fr it es pt tr sv nl pl th nb da を 足す → out/privacypolicy.html"""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "en_privacy.html"), encoding="utf-8").read()
@@ -166,6 +166,37 @@ def link(s, hl):
     s = s.replace("{line}", '<a href="%s" target="_blank" rel="noopener">' % LINE)
     return s.replace("{/a}", "</a>")
 
+P["nb"] = dict(name="Norsk", title="Personvernerklæring", back="Tilbake", hl="nb", upd="Opprettet: 9. desember 2026",
+  lead="aplus (apu2.com) er et gratis læringsnettsted som drives av Aplus Inc. (えいぷら Aplus). Her forklarer vi hvilken informasjon vi bruker og hvorfor.",
+  s=[("1. Informasjon vi bruker", ["Læringshistorikken og innstillingene dine (svar, framgang, poeng). De lagres i nettleseren din og på serveren vår med en tilfeldig ID. Vi ber ikke om navn, e-postadresse eller adresse for at du skal kunne bruke nettstedet.",
+       "Tilgangsdata, for eksempel besøkte sider, enhet, nettleser og omtrentlig sted, som Google Analytics samler inn med informasjonskapsler.",
+       "Informasjonskapsler som Google AdSense bruker for å vise annonser.", "Meldinger du sender oss på LINE."]),
+     ("2. Hvorfor vi bruker den", ["For å lagre framgangen din og vise riktige oppgaver.", "For å forstå hvordan nettstedet brukes, og gjøre det bedre.",
+       "For å vise annonser som gjør at nettstedet kan være gratis.", "For å svare på spørsmålene dine."]),
+     ("3. Tjenester vi bruker", ["Google Analytics (Google LLC): {ga}Hvordan Google bruker data{/a}.",
+       "Google AdSense (Google LLC): Google og partnerne deres kan bruke informasjonskapsler for å vise annonser basert på besøkene dine på dette og andre nettsteder. Du kan slå av tilpassede annonser i {ads}Googles annonseinnstillinger{/a}.",
+       "LINE (LY Corporation): for fellesskapsgruppen vår og for kontakt."]),
+     ("4. Deling", ["Vi selger ikke informasjonen din. Vi gir den ikke videre til andre, unntatt til tjenestene ovenfor eller når loven krever det."]),
+     ("5. Slette dataene dine", ["Bruk tilbakestillingsknappen på hver side, eller slett nettleserdataene. Hvis du vil at data på serveren vår skal slettes, skriv til oss på LINE."]),
+     ("6. Barn", ["Hvis du er yngre enn 13 år, bruk nettstedet sammen med en forelder eller foresatt."]),
+     ("7. Endringer", ["Vi kan oppdatere denne erklæringen. Den nye versjonen gjelder fra den blir publisert på denne siden."]),
+     ("8. Kontakt", ["Skriv til oss på {line}LINE{/a}."])])
+P["da"] = dict(name="Dansk", title="Privatlivspolitik", back="Tilbage", hl="da", upd="Oprettet: 9. december 2026",
+  lead="aplus (apu2.com) er et gratis læringssite, der drives af Aplus Inc. (えいぷら Aplus). Her forklarer vi, hvilke oplysninger vi bruger, og hvorfor.",
+  s=[("1. Oplysninger, vi bruger", ["Din læringshistorik og dine indstillinger (svar, fremskridt, point). De gemmes i din browser og på vores server med et tilfældigt ID. Vi beder ikke om navn, e-mailadresse eller adresse, for at du kan bruge sitet.",
+       "Adgangsdata, for eksempel besøgte sider, enhed, browser og omtrentlig placering, som Google Analytics indsamler med cookies.",
+       "Cookies, som Google AdSense bruger til at vise annoncer.", "Beskeder, du sender os på LINE."]),
+     ("2. Hvorfor vi bruger dem", ["For at gemme dine fremskridt og vise de rigtige opgaver.", "For at forstå, hvordan sitet bruges, og gøre det bedre.",
+       "For at vise annoncer, så sitet kan være gratis.", "For at svare på dine spørgsmål."]),
+     ("3. Tjenester, vi bruger", ["Google Analytics (Google LLC): {ga}Sådan bruger Google data{/a}.",
+       "Google AdSense (Google LLC): Google og deres partnere kan bruge cookies til at vise annoncer ud fra dine besøg på dette og andre websteder. Du kan slå tilpassede annoncer fra i {ads}Googles annonceindstillinger{/a}.",
+       "LINE (LY Corporation): til vores fællesskabsgruppe og til kontakt."]),
+     ("4. Deling", ["Vi sælger ikke dine oplysninger. Vi giver dem ikke videre til andre, undtagen til tjenesterne ovenfor, eller når loven kræver det."]),
+     ("5. Slet dine data", ["Brug nulstillingsknappen på hver side, eller slet browserens data. Hvis du vil have data på vores server slettet, så skriv til os på LINE."]),
+     ("6. Børn", ["Hvis du er under 13 år, så brug sitet sammen med en forælder eller værge."]),
+     ("7. Ændringer", ["Vi kan opdatere denne politik. Den nye version gælder fra det tidspunkt, hvor den bliver offentliggjort på denne side."]),
+     ("8. Kontakt", ["Skriv til os på {line}LINE{/a}."])])
+
 
 def fr(s):
     return re.sub(r" ([:;?!])", " \\1", s)
@@ -186,9 +217,9 @@ s = s.replace("</nav>\n<article id=\"pp-en\"", tabs + "</nav>\n<article id=\"pp-
 s = s.replace("</article>\n</main>", "</article>\n" + arts + "</main>", 1)
 a = "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko'];"
 assert a in s
-s = s.replace(a, "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko', 'de', 'fr', 'it', 'es', 'pt', 'tr', 'sv', 'nl', 'pl', 'th'];")
+s = s.replace(a, "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko', 'de', 'fr', 'it', 'es', 'pt', 'tr', 'sv', 'nl', 'pl', 'th', 'nb', 'da'];")
 s = s.replace("(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]", "(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]")
-assert s.count("<article") == 17
+assert s.count("<article") == 19
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 open(os.path.join(HERE, "out", "privacypolicy.html"), "w", encoding="utf-8").write(s)
 print("ok")

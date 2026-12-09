@@ -18,9 +18,9 @@ DICT_E = {"de", "fr", "es", "pt"}         # 英語辞書が その言語で あ�
 
 def n(x, L):
     s = "{:,}".format(x)
-    if L in ("fr", "es"):
+    if L in ("fr", "es", "nb"):
         return s.replace(",", " ")
-    if L in ("de", "it", "pt", "tr", "vi", "id", "nl"):
+    if L in ("de", "it", "pt", "tr", "vi", "id", "nl", "da"):
         return s.replace(",", ".")
     return s
 
@@ -1046,6 +1046,143 @@ assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})
 
+# ------------------------------------------------------------------ 2026-12-09: norsk (nb) og dansk (da)
+for _L, _n in (("nb", "Norsk"), ("da", "Dansk")):
+    LANGS.append(_L)
+    NEW.append(_L)
+    HREFLANG[_L] = _L
+    SEL.insert([k for k, _ in SEL].index("us"), (_L, _n))
+LOCALE.update({"nb": "nb_NO", "da": "da_DK"})
+OWN["nb"], OWN["da"] = ["no"], ["dk"]
+CC["nb"] = dict(CC["sv"]); CC["da"] = dict(CC["sv"])
+CC["nb"].update({"us": "USA", "us-tx": "Texas (USA)", "uk": "Storbritannia", "ca-on": "Canada · Ontario", "ca-bc": "Canada · British Columbia",
+                 "au": "Australia", "in": "India", "za": "Sør-Afrika", "ph": "Filippinene", "de": "Tyskland", "ch": "Sveits", "fr": "Frankrike",
+                 "it": "Italia", "es": "Spania", "mx": "Mexico", "br": "Brasil", "kr": "Sør-Korea", "id": "Indonesia", "tr": "Tyrkia",
+                 "se": "Sverige", "vn": "Vietnam", "nl": "Nederland", "be-vl": "Belgia · Flandern", "be-fr": "Belgia · Wallonia-Brussel",
+                 "pl": "Polen", "ar": "Argentina", "th": "Thailand", "at": "Østerrike", "ie": "Irland", "nz": "New Zealand",
+                 "my": "Malaysia", "no": "Norge", "dk": "Danmark", "cn": "Kina", "tw": "Taiwan", "sg": "Singapore", "ng": "Nigeria"})
+CC["da"].update({"us": "USA", "us-tx": "Texas (USA)", "uk": "Storbritannien", "ca-on": "Canada · Ontario", "ca-bc": "Canada · British Columbia",
+                 "au": "Australien", "in": "Indien", "za": "Sydafrika", "ph": "Filippinerne", "de": "Tyskland", "ch": "Schweiz", "fr": "Frankrig",
+                 "it": "Italien", "es": "Spanien", "mx": "Mexico", "br": "Brasilien", "kr": "Sydkorea", "id": "Indonesien", "tr": "Tyrkiet",
+                 "se": "Sverige", "vn": "Vietnam", "nl": "Nederlandene", "be-vl": "Belgien · Flandern", "be-fr": "Belgien · Vallonien-Bruxelles",
+                 "pl": "Polen", "ar": "Argentina", "th": "Thailand", "at": "Østrig", "ie": "Irland", "nz": "New Zealand",
+                 "my": "Malaysia", "no": "Norge", "dk": "Danmark", "cn": "Kina", "tw": "Taiwan", "sg": "Singapore", "ng": "Nigeria"})
+assert set(CC["nb"]) == set(CC["da"]) == {m[0] for m in MATH}
+
+T["nb"] = dict(
+ title="aplus | Lær gratis: matematikk, japansk og engelsk",
+ desc="Gratis arbeidsark i matematikk etter LK20 og {nk1} andre læreplaner, pluss japansk (JLPT N5–N1) og engelsk (IELTS, TOEFL). Ingen registrering.",
+ h1="Lær gratis,<br><em>på din måte.</em>",
+ hp="Velg det du trenger: forklart på ditt språk, tilpasset din prøve eller ditt trinn.",
+ about="Om oss", lang="Språk",
+ p_learn="Lær", p_prac="Øv", p_j="Japansk", p_e="Engelsk", p_m="Matematikk", p_my="Ditt trinn",
+ j_h="Lær japansk", j_lead="Ordforråd for JLPT N5–N1 og en ordbok med {jw} ord: uttale, lyd og eksempelsetninger, forklart på engelsk.",
+ j_dict="Japansk ordbok", j_dict_s="{jw} ord · på engelsk", j_all="Alle 13 språk", j_all_s="Kurs og ordbøker",
+ e_h="Lær engelsk", e_lead="Ordforråd for IELTS og TOEFL og en ordbok med {ew} ord og betydninger på 12 språk.",
+ e_dict="", e_dict_s="", e_all="Alle 12 språk", e_all_s="Kurs og ordbøker",
+ m_h="Arbeidsark i matematikk", m_sub="For ditt land og ditt trinn",
+ m_lead="Hvert emne følger læreplanen i landet ditt: en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark du kan skrive ut. Gratis hjemme og i klasserommet.",
+ m_own="På norsk", m_oth="Andre land", mine="For deg",
+ feats=[("Ditt språk", "Alt forklart på ditt språk"), ("Ditt mål", "Din prøve eller ditt trinn"),
+        ("Smart repetisjon", "Feil svar kommer tilbake"), ("10 minutter om dagen", "Gratis, ingen registrering")],
+ faq_h="Vanlige spørsmål",
+ faq=[("Er aplus gratis?", "Ja. Alle gjennomganger, oppgaver, lyder og arbeidsark er gratis. Du trenger ikke å registrere deg."),
+      ("Hva kan jeg lære?", "Matematikk etter læreplanen i landet ditt, japansk for JLPT N5–N1 og engelsk for IELTS og TOEFL. Den japanske ordboken har {jw} ord på 13 språk, og den engelske ordboken har {ew} ord på 12 språk."),
+      ("Følger arbeidsarkene skolens læreplan?", "Ja. Hvert emne følger en offisiell læreplan: i Norge LK20 for 1.–10. trinn og læreplanene i matematikk og naturfag for videregående (Vg1–Vg3). Hvert emne har en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark med fasit."),
+      ("Hvor lenge bør jeg øve hver dag?", "Omtrent 10 minutter. Oppgaver du svarer feil på, kommer tilbake til du kan dem."),
+      ("Hvem lager aplus?", "Aplus Inc. i Japan, teamet bak 英語漬け.com, som over 3 millioner elever bruker hvert år.")],
+ dc_k="Gratis fellesskap", dc_h="Spør om japansk på Discord", dc_p="Står du fast på et ord, en grammatikkregel eller en replikk i en anime? Spør elever fra hele verden. Du kan skrive på hvilket språk som helst.", dc_b="Bli med på Discord",
+ ln_k="Bare på aplus", ln_h="Snakk japansk med japanere", ln_p="LINE-gruppen vår er på japansk. Skriv på japansk, så svarer japanere deg. Korte setninger holder.", ln_b="Bli med på LINE",
+ more="Nye ord og arbeidsark kommer hver måned.",
+ f_j="Japansk", f_e="Engelsk", f_g="Spill", f_m="Arbeidsark i matematikk", f_a="Om oss", f_p="Personvern", f_c="Kontakt",
+ ld_list="Dette kan du lære på aplus", ld_j="Japansk ordbok på 13 språk", ld_e="Engelsk ordbok på 12 språk", ld_m="Arbeidsark i matematikk",
+)
+A["nb"] = dict(
+ title="Om aplus | Gratis læring tilpasset hver elev",
+ desc="aplus er et gratis læringsnettsted fra Japan: arbeidsark i matematikk for {nk} læreplaner i {nc} land og regioner, japanske og engelske ordbøker, kurs for JLPT, IELTS og TOEFL og spill. Den internasjonale versjonen av 英語漬け.com.",
+ h1="Gratis læring, tilpasset hver elev",
+ lead="aplus er et gratis læringsnettsted fra Japan. Du velger det du trenger: skolematematikk, japansk eller engelsk. Du lærer på ditt språk, på ditt nivå, for din prøve eller ditt trinn. Ingen registrering og ingen kostnader.",
+ stats=[("3 mill.+", "elever i året på 英語漬け.com"), ("100 mill.+", "besvarte spørsmål"), ("2024", "Japan e-Learning Award, spesialpris for engelskundervisning")],
+ h_what="Dette kan du lære",
+ jd=("Japansk ordbok", "{jw} ord forklart på 13 språk. Alle ordene for JLPT N5–N1 og ord mange slår opp: ord fra anime og manga, slang, lydmalende ord, ordtak, forretningsjapansk, stedsnavn og japanske navn. Hvert ord har uttale, romaji, lyd, eksempelsetninger med furigana og en liten quiz."),
+ ed=("Engelsk ordbok", "{ew} ord med betydninger på 12 språk, uttale, eksempelsetninger og synonymer."),
+ co=("Kurs", "Ordforråd og lesing for JLPT N5–N1 på vietnamesisk, indonesisk, kinesisk og koreansk. Ordforråd, synonymer og akademisk lesing for IELTS og TOEFL på vietnamesisk, kinesisk og koreansk."),
+ mw=("Arbeidsark i matematikk", "for {nk} læreplaner i {nc} land og regioner, fra barnehagen til siste skoleår, på hvert lands språk:", "Hvert emne har en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark med fasit som kan skrives ut."),
+ gm=("Spill", "Tangoda, et skrivespill for hiragana, katakana og enkle japanske ord, med lyd og betydninger på 9 språk."),
+ h_you="Laget for deg",
+ you=[("Ditt språk.", "Forklaringene er skrevet på det språket du leser best."),
+      ("Ditt mål.", "Hver side svarer til et ekte prøvenivå eller et ekte trinn, så du øver bare på det du trenger."),
+      ("Ditt tempo.", "Omtrent 10 minutter om dagen på mobilen. Spørsmål du svarer feil på, kommer tilbake til du kan dem."),
+      ("Gratis.", "Ingen registrering og ingen kostnader. Framgangen din lagres i nettleseren.")],
+ h_exp="Bygget på erfaringen fra 英語漬け.com",
+ exp="英語漬け.com har i mange år hjulpet elever i Japan med ordforrådsprøver, grammatikk, lesing, skrive- og taleøvelser med KI og verktøy for skoler. Metoden bygger på over 100 millioner besvarte spørsmål. aplus gir deg den samme metoden.",
+ h_mis="Vårt oppdrag",
+ mis="God læring skal ikke avhenge av hvor du bor eller hva du har råd til. Vi lager gratis og tydelige leksjoner for hvert land og hvert språk, slik at alle kan begynne i dag.",
+ h_start="Begynn å lære", start="Begynn ›",
+ h_op="Utgiver",
+ op=[("Navn", "Aplus Inc. (えいぷら Aplus)"), ("Land", "Japan"), ("Hovedtjeneste", "英語漬け.com (eigo-duke.com)"), ("Nettsted", "https://www.apu2.com/"),
+     ("Kontakt", "<a href=\"/mailform/\">Kontaktskjema</a> (på hvilket som helst språk). Vi svarer som regel innen noen dager."),
+     ("Fellesskap", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">Japansk LINE-gruppe</a>")],
+ pp="Personvernerklæring", corp="Firmaets nettsted",
+)
+
+T["da"] = dict(
+ title="aplus | Lær gratis: matematik, japansk og engelsk",
+ desc="Gratis arbejdsark i matematik efter folkeskolens fagplaner og stx-læreplanerne og {nk1} andre læreplaner, plus japansk (JLPT N5–N1) og engelsk (IELTS, TOEFL). Ingen tilmelding.",
+ h1="Lær gratis,<br><em>på din måde.</em>",
+ hp="Vælg det, du har brug for: forklaret på dit sprog og tilpasset din prøve eller dit klassetrin.",
+ about="Om os", lang="Sprog",
+ p_learn="Lær", p_prac="Øv", p_j="Japansk", p_e="Engelsk", p_m="Matematik", p_my="Dit klassetrin",
+ j_h="Lær japansk", j_lead="Ordforråd til JLPT N5–N1 og en ordbog med {jw} ord: udtale, lyd og eksempelsætninger, forklaret på engelsk.",
+ j_dict="Japansk ordbog", j_dict_s="{jw} ord · på engelsk", j_all="Alle 13 sprog", j_all_s="Kurser og ordbøger",
+ e_h="Lær engelsk", e_lead="Ordforråd til IELTS og TOEFL og en ordbog med {ew} ord og betydninger på 12 sprog.",
+ e_dict="", e_dict_s="", e_all="Alle 12 sprog", e_all_s="Kurser og ordbøger",
+ m_h="Arbejdsark i matematik", m_sub="Til dit land og dit klassetrin",
+ m_lead="Hvert emne følger læreplanen i dit land: en kort gennemgang, 100 øvelsesopgaver og et arbejdsark, du kan printe. Gratis derhjemme og i klassen.",
+ m_own="På dansk", m_oth="Andre lande", mine="Til dig",
+ feats=[("Dit sprog", "Alt forklaret på dit sprog"), ("Dit mål", "Din prøve eller dit klassetrin"),
+        ("Smart gentagelse", "Forkerte svar kommer igen"), ("10 minutter om dagen", "Gratis, ingen tilmelding")],
+ faq_h="Ofte stillede spørgsmål",
+ faq=[("Er aplus gratis?", "Ja. Alle gennemgange, opgaver, lyde og arbejdsark er gratis. Du behøver ikke at tilmelde dig."),
+      ("Hvad kan jeg lære?", "Matematik efter læreplanen i dit land, japansk til JLPT N5–N1 og engelsk til IELTS og TOEFL. Den japanske ordbog har {jw} ord på 13 sprog, og den engelske ordbog har {ew} ord på 12 sprog."),
+      ("Følger arbejdsarkene skolens læreplan?", "Ja. Hvert emne følger en officiel læreplan: i Danmark folkeskolens fagplaner for 0.–9. klasse og læreplanerne for stx (1.g–3.g). Hvert emne har en kort gennemgang, 100 øvelsesopgaver og et arbejdsark med facit."),
+      ("Hvor længe skal jeg øve hver dag?", "Omkring 10 minutter. Opgaver, du svarer forkert på, kommer igen, til du kan dem."),
+      ("Hvem laver aplus?", "Aplus Inc. i Japan, holdet bag 英語漬け.com, som over 3 millioner elever bruger hvert år.")],
+ dc_k="Gratis fællesskab", dc_h="Spørg om japansk på Discord", dc_p="Sidder du fast i et ord, en grammatikregel eller en replik i en anime? Spørg elever fra hele verden. Du kan skrive på alle sprog.", dc_b="Vær med på Discord",
+ ln_k="Kun på aplus", ln_h="Tal japansk med japanere", ln_p="Vores LINE-gruppe er på japansk. Skriv på japansk, så svarer japanere dig. Korte sætninger er fint.", ln_b="Vær med på LINE",
+ more="Nye ord og arbejdsark kommer til hver måned.",
+ f_j="Japansk", f_e="Engelsk", f_g="Spil", f_m="Arbejdsark i matematik", f_a="Om os", f_p="Privatliv", f_c="Kontakt",
+ ld_list="Det kan du lære på aplus", ld_j="Japansk ordbog på 13 sprog", ld_e="Engelsk ordbog på 12 sprog", ld_m="Arbejdsark i matematik",
+)
+A["da"] = dict(
+ title="Om aplus | Gratis læring tilpasset hver elev",
+ desc="aplus er et gratis læringssite fra Japan: arbejdsark i matematik til {nk} læreplaner i {nc} lande og regioner, japanske og engelske ordbøger, kurser til JLPT, IELTS og TOEFL samt spil. Den internationale udgave af 英語漬け.com.",
+ h1="Gratis læring, tilpasset hver elev",
+ lead="aplus er et gratis læringssite fra Japan. Du vælger det, du har brug for: skolematematik, japansk eller engelsk. Du lærer på dit sprog, på dit niveau, til din prøve eller dit klassetrin. Ingen tilmelding og ingen udgifter.",
+ stats=[("3 mio.+", "elever om året på 英語漬け.com"), ("100 mio.+", "besvarede spørgsmål"), ("2024", "Japan e-Learning Award, specialpris for engelskundervisning")],
+ h_what="Det kan du lære",
+ jd=("Japansk ordbog", "{jw} ord forklaret på 13 sprog. Alle ord til JLPT N5–N1 og ord, mange slår op: ord fra anime og manga, slang, lydord, ordsprog, forretningsjapansk, stednavne og japanske navne. Hvert ord har udtale, romaji, lyd, eksempelsætninger med furigana og en lille quiz."),
+ ed=("Engelsk ordbog", "{ew} ord med betydninger på 12 sprog, udtale, eksempelsætninger og synonymer."),
+ co=("Kurser", "Ordforråd og læsning til JLPT N5–N1 på vietnamesisk, indonesisk, kinesisk og koreansk. Ordforråd, synonymer og akademisk læsning til IELTS og TOEFL på vietnamesisk, kinesisk og koreansk."),
+ mw=("Arbejdsark i matematik", "til {nk} læreplaner i {nc} lande og regioner, fra børnehaveklassen til skolens sidste år, på hvert lands sprog:", "Hvert emne har en kort gennemgang, 100 øvelsesopgaver og et arbejdsark med facit, som kan printes."),
+ gm=("Spil", "Tangoda, et skrivespil med hiragana, katakana og enkle japanske ord, med lyd og betydninger på 9 sprog."),
+ h_you="Lavet til dig",
+ you=[("Dit sprog.", "Forklaringerne er skrevet på det sprog, du læser bedst."),
+      ("Dit mål.", "Hver side passer til et rigtigt prøveniveau eller et rigtigt klassetrin, så du kun øver det, du har brug for."),
+      ("Dit tempo.", "Omkring 10 minutter om dagen på mobilen. Spørgsmål, du svarer forkert på, kommer igen, til du kan dem."),
+      ("Gratis.", "Ingen tilmelding og ingen udgifter. Dine fremskridt gemmes i din browser.")],
+ h_exp="Bygget på erfaringen fra 英語漬け.com",
+ exp="英語漬け.com har i mange år hjulpet elever i Japan med ordforrådsprøver, grammatik, læsning, skrive- og taleøvelser med AI og værktøjer til skoler. Metoden bygger på over 100 millioner besvarede spørgsmål. aplus giver dig den samme metode.",
+ h_mis="Vores mission",
+ mis="God læring må ikke afhænge af, hvor du bor, eller hvad du har råd til. Vi laver gratis og tydelige lektioner til hvert land og hvert sprog, så alle kan begynde i dag.",
+ h_start="Begynd at lære", start="Begynd ›",
+ h_op="Udgiver",
+ op=[("Navn", "Aplus Inc. (えいぷら Aplus)"), ("Land", "Japan"), ("Hovedtjeneste", "英語漬け.com (eigo-duke.com)"), ("Websted", "https://www.apu2.com/"),
+     ("Kontakt", "<a href=\"/mailform/\">Kontaktformular</a> (på alle sprog). Vi svarer som regel inden for nogle dage."),
+     ("Fællesskab", "<a href=\"{line}\" target=\"_blank\" rel=\"noopener\">Japansk LINE-gruppe</a>")],
+ pp="Privatlivspolitik", corp="Virksomhedens websted",
+)
+
 # 既存の言語ページ：新しく足した国
 T["fr"]["faq"][2] = ("Les fiches suivent-elles le programme de mon école ?", "Oui. Chaque thème suit un programme officiel : en France les programmes de l’Éducation nationale, du CP à la première, et en Belgique les référentiels de la Fédération Wallonie-Bruxelles. Chaque thème a une courte leçon, 100 exercices et une fiche corrigée à imprimer.")
 T["es"]["faq"][2] = ("¿Las fichas siguen el currículo de mi escuela?", "Sí. Cada tema sigue un currículo oficial: la LOMLOE en España, la Nueva Escuela Mexicana en México y los NAP en Argentina. Cada tema tiene una lección breve, 100 ejercicios y una ficha con soluciones.")
@@ -1270,6 +1407,10 @@ SCHOOL = {
         ("Darmowe karty pracy z matematyki", "Darmowe karty pracy z matematyki, przyrody, angielskiego i informatyki"), "Karty pracy"),
  "th": ("aplus | เรียนฟรี: คณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ วิทยาการคำนวณ และภาษาญี่ปุ่น",
         ("ใบงานคณิตศาสตร์ฟรี", "ใบงานฟรีวิชาคณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ และวิทยาการคำนวณ"), "ใบงาน"),
+ "nb": ("aplus | Lær gratis: matematikk, naturfag, engelsk, programmering og japansk",
+        ("Gratis arbeidsark i matematikk", "Gratis arbeidsark i matematikk, naturfag, engelsk og programmering"), "Arbeidsark"),
+ "da": ("aplus | Lær gratis: matematik, naturfag, engelsk, programmering og japansk",
+        ("Gratis arbejdsark i matematik", "Gratis arbejdsark i matematik, naturfag, engelsk og programmering"), "Arbejdsark"),
 }
 for _L, (_t, (_a, _b), _w) in SCHOOL.items():
     assert _a in T[_L]["desc"], _L
@@ -1298,6 +1439,8 @@ for _L, (_a, _b) in {
  "nl": ("Rekenen en wiskunde volgens", "Rekenen en wiskunde, natuur en techniek, Engels en informatica volgens"),
  "pl": ("Matematyki zgodnej", "Matematyki, przyrody, angielskiego i informatyki zgodnie"),
  "th": ("คณิตศาสตร์ตามหลักสูตร", "คณิตศาสตร์ วิทยาศาสตร์ ภาษาอังกฤษ และวิทยาการคำนวณตามหลักสูตร"),
+ "nb": ("Matematikk etter", "Matematikk, naturfag, engelsk og programmering etter"),
+ "da": ("Matematik efter", "Matematik, naturfag, engelsk og programmering efter"),
 }.items():
     _q, _ans = T[_L]["faq"][1]
     assert _a in _ans, _L

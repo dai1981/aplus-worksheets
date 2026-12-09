@@ -203,7 +203,7 @@ def org():
 def jdict(L):
     if L in ("vi", "zh", "tw", "ko", "id"):
         return "/japanese/%s/word/" % L
-    return "/japanese/%s/word/" % L if L in DICT_J else ("/japanese/en/word/" if L in ("it", "tr", "sv", "nl", "pl") else "/japanese/")
+    return "/japanese/%s/word/" % L if L in DICT_J else ("/japanese/en/word/" if L in ("it", "tr", "sv", "nl", "pl", "nb", "da") else "/japanese/")
 
 
 def edict(L):
@@ -235,7 +235,8 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
        "id": ("Lembar kerja", "Lembar kerja"), "de": ("Arbeitsblätter", "Arbeitsblätter"), "fr": ("Fiches d’exercices", "Fiches"),
        "it": ("Schede didattiche", "Schede"), "es": ("Fichas", "Fichas"), "pt": ("Atividades", "Atividades"),
        "tr": ("Çalışma kâğıtları", "Çalışma kâğıtları"), "sv": ("Arbetsblad", "Arbetsblad"), "nl": ("Werkbladen", "Werkbladen"),
-       "pl": ("Karty pracy", "Karty pracy"), "th": ("ใบงาน", "ใบงาน")}
+       "pl": ("Karty pracy", "Karty pracy"), "th": ("ใบงาน", "ใบงาน"),
+       "nb": ("Arbeidsark", "Arbeidsark"), "da": ("Arbejdsark", "Arbejdsark")}
 
 
 def build_index(L):

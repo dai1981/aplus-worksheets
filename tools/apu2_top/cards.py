@@ -20,7 +20,7 @@ CSS_G = ("<style>.grades{display:grid;grid-template-columns:repeat(auto-fill,min
 
 TOPICS = {"en": "{n} topics", "ja": "{n}単元", "vi": "{n} chủ đề", "id": "{n} topik", "zh": "{n} 个单元", "tw": "{n} 個單元",
           "ko": "{n}개 단원", "de": "{n} Themen", "fr": "{n} thèmes", "it": "{n} argomenti", "es": "{n} temas",
-          "pt": "{n} temas", "tr": "{n} konu", "sv": "{n} områden", "nl": "{n} onderwerpen", "pl": "{n} tematów", "th": "{n} หัวข้อ"}
+          "pt": "{n} temas", "tr": "{n} konu", "sv": "{n} områden", "nl": "{n} onderwerpen", "pl": "{n} tematów", "th": "{n} หัวข้อ", "nb": "{n} emner", "da": "{n} emner"}
 
 
 def tl(L, k, txt=None):
