@@ -191,7 +191,7 @@ function jd_head($L, $title, $desc, $canon, $alts, $ld) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-JXYPVC45WC\');</script>
 </head>
 <body>
-<header class="vi-top"><div class="in"><a class="vi-brand" href="' . jd_home_url($L) . '" style="display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none"><svg class="vi-logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="width:22px;height:22px;flex:none"><path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2Z M3.8 7.2 12 11.9 20.2 7.2 M12 11.9v9.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span style="color:#fff">Aplus</span></a><a class="vi-crumb" href="' . jd_dict_url($L) . '">' . $JU[$L]['dict'] . '</a></div></header>
+<header class="vi-top"><div class="in"><a class="vi-brand" href="' . jd_home_url($L) . '" style="display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none"><svg class="vi-logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="width:22px;height:22px;flex:none"><path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2Z M3.8 7.2 12 11.9 20.2 7.2 M12 11.9v9.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span style="color:#fff">Aplus</span></a><a class="vi-crumb" href="' . jd_dict_url($L) . '">' . $JU[$L]['dict'] . '</a></div></header>
 ';
 }
 
