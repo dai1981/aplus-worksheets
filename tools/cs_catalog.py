@@ -37,7 +37,7 @@ SUBJ = {
     ("vn", "tin-hoc"): {"name": "Tin học", "sort": 4,
                         "intro": "Phiếu bài tập Tin học có đáp án từ lớp 3 đến lớp 10 theo Chương trình GDPT 2018: mỗi bài có phần hướng dẫn ngắn, 100 câu trắc nghiệm có lời giải ngay và phiếu in khổ A4. Thông tin và dữ liệu, máy tính và mạng, tìm kiếm trên Internet, an toàn và đạo đức trong môi trường số, bảng tính, lập trình khối lệnh và Python, thuật toán tìm kiếm và sắp xếp, hệ nhị phân và thiết kế web."},
     ("th", "computing"): {"name": "วิทยาการคำนวณ", "sort": 4,
-                          "intro": "แบบฝึกหัดวิทยาการคำนวณพร้อมเฉลย ชั้น ป.4 ถึง ม.4 ตามหลักสูตรแกนกลางฯ ฉบับปรับปรุง พ.ศ. 2560 (มาตรฐาน ว 4.2): แต่ละเรื่องมีคำอธิบายสั้น ๆ แบบฝึกหัด 100 ข้อพร้อมเฉลยทันที และใบงานพิมพ์ขนาด A4 แนวคิดเชิงคำนวณ อัลกอริทึม การเขียนโปรแกรมด้วยบล็อกและ Python ข้อมูลและเลขฐานสอง ตารางทำงาน เครือข่ายและ IoT ความปลอดภัย กฎหมาย และปัญญาประดิษฐ์"},
+                          "intro": "แบบฝึกหัดวิทยาการคำนวณพร้อมเฉลย ชั้น ป.4 ถึง ม.6 ตามหลักสูตรแกนกลางฯ ฉบับปรับปรุง พ.ศ. 2560 (มาตรฐาน ว 4.2): แต่ละเรื่องมีคำอธิบายสั้น ๆ แบบฝึกหัด 100 ข้อพร้อมเฉลยทันที และใบงานพิมพ์ขนาด A4 แนวคิดเชิงคำนวณ อัลกอริทึม การเขียนโปรแกรมด้วยบล็อกและ Python ข้อมูลและเลขฐานสอง ตารางทำงาน เครือข่ายและ IoT ความปลอดภัย กฎหมาย และปัญญาประดิษฐ์"},
     ("se", "programmering"): {"name": "Programmering", "sort": 4,
                               "intro": "Arbetsblad i programmering med facit för årskurs 7–9 (Lgr22, algoritmer och programmering i matematik och teknik) och för gymnasiets Programmering nivå 1 (Gy25): till varje område en kort genomgång, 100 övningsfrågor med direkt rättning och ett arbetsblad att skriva ut (A4). Datalogiskt tänkande och programmering i Python, binära tal, datorer och nätverk, kalkylblad, integritet och källkritik, algoritmer och datastrukturer, klasser och objekt och undantagshantering."},
     ("nl", "informatica"): {"name": "Informatica", "sort": 4,
@@ -189,6 +189,8 @@ THC = {
     "matthayom-2": ("ม.2", 8, "วิทยาการคำนวณ ม.2: การวนซ้ำและลิสต์ใน Python การค้นหาและการเรียงลำดับ เลขฐานสองและการแทนข้อมูล ระบบคอมพิวเตอร์และเครือข่าย และการรู้เท่าทันสื่อ"),
     "matthayom-3": ("ม.3", 9, "วิทยาการคำนวณ ม.3: ฟังก์ชันใน Python การดีบักและการทดสอบ การวิเคราะห์ข้อมูล IoT และเซนเซอร์ ความปลอดภัยไซเบอร์และการเข้ารหัสลับ"),
     "matthayom-4": ("ม.4", 10, "วิทยาการคำนวณ ม.4: วิทยาการข้อมูล ปัญญาประดิษฐ์ การจำลองด้วยโปรแกรม เครือข่ายและที่อยู่ไอพี และเทคโนโลยีดิจิทัลกับสังคม"),
+    "matthayom-5": ("ม.5", 11, "วิทยาการคำนวณ ม.5: การรวบรวมและทำความสะอาดข้อมูล การนำเสนอข้อมูล ฐานข้อมูลและ SQL สถิติเพื่อการวิเคราะห์ การคุ้มครองข้อมูลส่วนบุคคล และคลาวด์"),
+    "matthayom-6": ("ม.6", 12, "วิทยาการคำนวณ ม.6: การออกแบบแอปพลิเคชัน การพัฒนาโครงงาน ประสิทธิภาพของอัลกอริทึม เทคโนโลยีเกิดใหม่ ร่องรอยดิจิทัล และภัยคุกคามไซเบอร์"),
 }
 SEP = {
     "arskurs-7": ("Årskurs 7", 7, "Programmering i årskurs 7: datalogiskt tänkande, filer och program, hårdvara och mjukvara, nätverk och internet, data i kalkylblad, algoritmer och programmering i Python, datatyper och variabler, binära tal och du i den digitala världen."),

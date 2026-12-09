@@ -16,7 +16,7 @@ import th_common
 from th_sci import K, ok_text as _ok
 
 UPDATED = "2026-12-08"
-GR = dict([("prathom-%d" % n, (n, "th_i4")) for n in (4, 5, 6)] + [("matthayom-%d" % n, (6 + n, "th_i7")) for n in (1, 2, 3, 4)])
+GR = dict([("prathom-%d" % n, (n, "th_i4")) for n in (4, 5, 6)] + [("matthayom-%d" % n, (6 + n, "th_i7")) for n in (1, 2, 3, 4)] + [("matthayom-%d" % n, (6 + n, "th_i11")) for n in (5, 6)])
 DOM = {"A": "แนวคิดเชิงคำนวณและอัลกอริทึม", "P": "การเขียนโปรแกรม", "D": "ข้อมูลและสารสนเทศ", "I": "อินเทอร์เน็ตและการค้นหาข้อมูล",
        "C": "ระบบคอมพิวเตอร์และเครือข่าย", "S": "การใช้เทคโนโลยีสารสนเทศอย่างปลอดภัยและรับผิดชอบ"}
 STD_URL = th_common.STD_URL

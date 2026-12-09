@@ -3097,7 +3097,7 @@ TH / วิทยาการคำนวณ（หลักสูตรแกน
 th_inf.std_sets(K, 表1, 表2, 3つ目, tf1, tf2, mix, セット名) で 5 セット（3つ目はリストでもよい）。K は th_sci.K。同じ G の表を 2 回使うときは pos・neg の文を変える（同じ文は重複扱い）。意味の重なる行は P の行に tag を付けて誤答を絞る（BUG 表）。
 standard_code は「มาตรฐาน ว 4.2 วิทยาการคำนวณ · ม.2 · การเขียนโปรแกรม」（domain は A แนวคิดเชิงคำนวณและอัลกอริทึม／P การเขียนโปรแกรม／D ข้อมูลและสารสนเทศ／I อินเทอร์เน็ตและการค้นหาข้อมูล／C ระบบคอมพิวเตอร์และเครือข่าย／S การใช้เทคโนโลยีสารสนเทศอย่างปลอดภัยและรับผิดชอบ）、standard_url は th_common.STD_URL。法律は พ.ร.บ.คอมพิวเตอร์・PDPA。th_common.commas は使わない（2 進数に付くため、数は th_inf_gen.mil）。
 トピックは topics.php の `topic_defs_computing_th()`（キーは tw と同じ programming-and-algorithms・data-and-ai・systems-and-networks・spreadsheets-and-databases・security-and-society なので MQ_TOPIC_FIELD はそのまま）
-TH / วิทยาการคำนวณ は ป.4〜ม.4（36 単元）まで完了。ม.5–6 は必要なら後で
+TH / วิทยาการคำนวณ は ป.4〜ม.6（48 単元）まで完了。ม.5–6 は `tools/th_i11.py`（ม.5：データの収集と整理・可視化・データベースと SQL・統計・PDPA・クラウド、ม.6：アプリと UI/UX・開発工程・アルゴリズムの効率・新技術・デジタルフットプリント・サイバー脅威。自前の問題 clean・sql・steps・sdlc）
 
 VN / Tin học（Chương trình môn Tin học, Chương trình GDPT 2018。単元は SGK Tin học «Kết nối tri thức» の内容）— country `vn`、subject `tin-hoc`（name「Tin học」、sort 4）、grade `lop-3`〜`lop-10`。問題はすべて自前のベトナム語、コードはブロック（lớp 3–9、`[lặp lại 3 lần]` の形。THCS も教科書は lập trình trực quan）と Python（lớp 10）。
 生成：`python3 tools/vn_inf.py lop-7 [slug|番号]`（seed は 370000 + 1000 × lớp + 番号）。単元は `tools/vn_i3.py`（lớp 3–5、U() と表）・`vn_i6.py`（lớp 6–10）の UNITS(grade)、問題関数は `tools/vn_inf_gen.py`（th_inf_gen のベトナム語版に bin_add・sheet_if（IF）・html を足した。数は vn_common.num、小数はコンマ）。K は vn_sci.K、FQ は「‘{k}’ là gì?」。
