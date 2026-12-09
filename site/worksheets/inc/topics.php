@@ -1542,7 +1542,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'se') return topic_defs_english_se();
     if ($subject === 'english' && $country === 'ch') { $d = topic_defs_english_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'computing' && $country === 'th') return topic_defs_computing_th();
-    if ($subject === 'computing' || $subject === 'computer-science' || $subject === 'digital-technologies') return topic_defs_computing();
+    if ($subject === 'computing' || $subject === 'computer-science' || $subject === 'digital-technologies' || $subject === 'coding-and-robotics') return topic_defs_computing();
     if ($subject === 'informatik' && $country === 'ch') { $d = topic_defs_informatik_de(); foreach ($d as $k => $v) $d[$k]['blurb'] = str_replace('ß', 'ss', $v['blurb']); return $d; }
     if ($subject === 'informatik') return topic_defs_informatik_de();
     if ($subject === 'informatique') return topic_defs_informatique_fr();
