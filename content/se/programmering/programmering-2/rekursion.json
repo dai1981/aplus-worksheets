@@ -1,0 +1,1157 @@
+{
+ "slug": "rekursion",
+ "title": "Rekursion och rekursiva algoritmer",
+ "seo_title": "Rekursion – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Rekursion",
+ "domain": "Algoritmer och datastrukturer",
+ "standard_code": "Gy25 Programmering nivå 2 · Algoritmer och datastrukturer",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven skriver och följer rekursiva funktioner, bestämmer basfall och jämför rekursion med iteration. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på rekursion i programmering, Programmering nivå 2: självanrop, basfall, anropsstacken, fakultet, Fibonacci, siffersumma, Euklides algoritm och vända strängar. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Varje rekursion behöver ett basfall",
+ "key_sub": "Vid varje anrop blir problemet mindre, tills basfallet kan lösas direkt.",
+ "body_html": "<h2>Så tänker du</h2><p>En <b>rekursiv</b> funktion anropar sig själv med ett mindre problem.</p><p><b>Basfallet</b> avslutar rekursionen; utan det blir anropsstacken full (stack overflow).</p><p>All rekursion kan skrivas om som <b>iteration</b> med en loop.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>fak(n) = n · fak(n − 1) och fak(1) = 1. Vad är fak(4)?</p><p class='sn-ex-s'>fak(4) = 4 · fak(3).</p><p class='sn-ex-s'>= 4 · 3 · 2 · 1.</p><p class='sn-ex-a'>Svar: 24</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Glömma basfallet.</td><td>Då anropar funktionen sig själv i all oändlighet.</td></tr><tr><td>Inte minska problemet.</td><td>Parametern måste närma sig basfallet.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Är rekursion långsammare?",
+   "a": "Ofta lite, eftersom varje anrop tar plats på stacken; men vissa problem blir mycket enklare att lösa."
+  },
+  {
+   "q": "Var används rekursion?",
+   "a": "I sorteringsalgoritmer, trädstrukturer och filsystem med mappar i mappar."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Rekursiva program",
+   "items": [
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(71, 21))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "1 491",
+      "50",
+      "21"
+     ],
+     "a": 0,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(3))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "8"
+     ],
+     "a": 2,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(3) ger totalt 5 anrop."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(86, 19))</span>Vad skriver programmet ut?",
+     "c": [
+      "19",
+      "1",
+      "67",
+      "1 634"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(5371))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "16",
+      "35",
+      "1"
+     ],
+     "a": 1,
+     "e": "s räknar ut siffersumman av 5371."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(7))</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "14",
+      "8",
+      "21"
+     ],
+     "a": 0,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(7) = 13."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 4))</span>Vad skriver programmet ut?",
+     "c": [
+      "27",
+      "12",
+      "81",
+      "64"
+     ],
+     "a": 2,
+     "e": "p räknar ut en potens: 3^4 = 81."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(45, 18))</span>Vad skriver programmet ut?",
+     "c": [
+      "810",
+      "9",
+      "18",
+      "27"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(6))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "25",
+      "24",
+      "64",
+      "6"
+     ],
+     "a": 0,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(6) ger totalt 25 anrop."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(9))</span>Vad skriver programmet ut?",
+     "c": [
+      "18",
+      "21",
+      "35",
+      "34"
+     ],
+     "a": 3,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(9) = 34."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(5))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "14",
+      "15",
+      "5",
+      "32"
+     ],
+     "a": 1,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(5) ger totalt 15 anrop."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "5",
+      "8",
+      "12"
+     ],
+     "a": 2,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(6) = 8."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 6))</span>Vad skriver programmet ut?",
+     "c": [
+      "243",
+      "216",
+      "18",
+      "729"
+     ],
+     "a": 3,
+     "e": "p räknar ut en potens: 3^6 = 729."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "720",
+      "24",
+      "120",
+      "15"
+     ],
+     "a": 2,
+     "e": "f räknar ut fakulteten: 5! = 120."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(3483))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "4",
+      "19",
+      "18"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 3 483."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(7))</span>Vad skriver programmet ut?",
+     "c": [
+      "40 320",
+      "720",
+      "28",
+      "5 040"
+     ],
+     "a": 3,
+     "e": "f räknar ut fakulteten: 7! = 5040."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(6))</span>Vad skriver programmet ut?",
+     "c": [
+      "21",
+      "5 040",
+      "720",
+      "120"
+     ],
+     "a": 2,
+     "e": "f räknar ut fakulteten: 6! = 720."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(3) = 2."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(60, 36))</span>Vad skriver programmet ut?",
+     "c": [
+      "36",
+      "24",
+      "2 160",
+      "12"
+     ],
+     "a": 3,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(5647))</span>Vad skriver programmet ut?",
+     "c": [
+      "22",
+      "4",
+      "23",
+      "7"
+     ],
+     "a": 0,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 5 647."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n &lt;= 1:<br>    return n<br>  return f(n - 1) + f(n - 2)<br>print(f(4))</span>Hur många gånger anropas funktionen f totalt (det första anropet räknas med)?",
+     "c": [
+      "9",
+      "16",
+      "4",
+      "8"
+     ],
+     "a": 0,
+     "e": "Varje anrop med n ≥ 2 anropar f två gånger till: f(4) ger totalt 9 anrop."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vad betyder begreppet ”anropsstack”?",
+     "c": [
+      "upprepning med en loop i stället för självanrop",
+      "en funktion anropar sig själv",
+      "funktionen anropar sig själv med ett mindre problem",
+      "sparar alla funktionsanrop som inte är klara"
+     ],
+     "a": 3,
+     "e": "”anropsstack”: sparar alla funktionsanrop som inte är klara."
+    },
+    {
+     "q": "Vad betyder begreppet ”stack overflow”?",
+     "c": [
+      "fel när anropsstacken blir full, t.ex. utan basfall",
+      "upprepning med en loop i stället för självanrop",
+      "1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående",
+      "dela problemet i mindre delproblem av samma slag"
+     ],
+     "a": 0,
+     "e": "”stack overflow”: fel när anropsstacken blir full, t.ex. utan basfall."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: dela problemet i mindre delproblem av samma slag?",
+     "c": [
+      "anropsstack",
+      "rekursivt anrop",
+      "söndra och härska",
+      "rekursion"
+     ],
+     "a": 2,
+     "e": "”söndra och härska”: dela problemet i mindre delproblem av samma slag."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: sparar alla funktionsanrop som inte är klara?",
+     "c": [
+      "anropsstack",
+      "iteration",
+      "fakultet",
+      "Fibonaccitalen"
+     ],
+     "a": 0,
+     "e": "”anropsstack”: sparar alla funktionsanrop som inte är klara."
+    },
+    {
+     "q": "Vad betyder begreppet ”söndra och härska”?",
+     "c": [
+      "produkten 1 · 2 · … · n",
+      "en funktion anropar sig själv",
+      "fallet där funktionen inte anropar sig själv igen",
+      "dela problemet i mindre delproblem av samma slag"
+     ],
+     "a": 3,
+     "e": "”söndra och härska”: dela problemet i mindre delproblem av samma slag."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: funktionen anropar sig själv med ett mindre problem?",
+     "c": [
+      "fakultet",
+      "rekursivt anrop",
+      "söndra och härska",
+      "rekursion"
+     ],
+     "a": 1,
+     "e": "”rekursivt anrop”: funktionen anropar sig själv med ett mindre problem."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "söndra och härska – fel när anropsstacken blir full, t.ex. utan basfall",
+      "iteration – upprepning med en loop i stället för självanrop",
+      "rekursivt anrop – produkten 1 · 2 · … · n",
+      "basfall – funktionen anropar sig själv med ett mindre problem"
+     ],
+     "a": 1,
+     "e": "”iteration”: upprepning med en loop i stället för självanrop."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "fakultet – 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående",
+      "stack overflow – upprepning med en loop i stället för självanrop",
+      "Fibonaccitalen – 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående",
+      "söndra och härska – 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående"
+     ],
+     "a": 2,
+     "e": "”Fibonaccitalen”: 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "rekursion – upprepning med en loop i stället för självanrop",
+      "anropsstack – sparar alla funktionsanrop som inte är klara",
+      "basfall – en funktion anropar sig själv",
+      "söndra och härska – fallet där funktionen inte anropar sig själv igen"
+     ],
+     "a": 1,
+     "e": "”anropsstack”: sparar alla funktionsanrop som inte är klara."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "basfall – fallet där funktionen inte anropar sig själv igen",
+      "Fibonaccitalen – produkten 1 · 2 · … · n",
+      "rekursion – en funktion anropar sig själv",
+      "rekursivt anrop – funktionen anropar sig själv med ett mindre problem"
+     ],
+     "a": 1,
+     "e": "Rätt par är: Fibonaccitalen – 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "anropsstack – sparar alla funktionsanrop som inte är klara",
+      "rekursion – en funktion anropar sig själv",
+      "stack overflow – upprepning med en loop i stället för självanrop",
+      "söndra och härska – dela problemet i mindre delproblem av samma slag"
+     ],
+     "a": 2,
+     "e": "Rätt par är: stack overflow – fel när anropsstacken blir full, t.ex. utan basfall."
+    },
+    {
+     "q": "Vad betyder begreppet ”basfall”?",
+     "c": [
+      "fel när anropsstacken blir full, t.ex. utan basfall",
+      "en funktion anropar sig själv",
+      "upprepning med en loop i stället för självanrop",
+      "fallet där funktionen inte anropar sig själv igen"
+     ],
+     "a": 3,
+     "e": "”basfall”: fallet där funktionen inte anropar sig själv igen."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: upprepning med en loop i stället för självanrop?",
+     "c": [
+      "stack overflow",
+      "iteration",
+      "Fibonaccitalen",
+      "rekursivt anrop"
+     ],
+     "a": 1,
+     "e": "”iteration”: upprepning med en loop i stället för självanrop."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående?",
+     "c": [
+      "fakultet",
+      "rekursion",
+      "rekursivt anrop",
+      "Fibonaccitalen"
+     ],
+     "a": 3,
+     "e": "”Fibonaccitalen”: 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: produkten 1 · 2 · … · n?",
+     "c": [
+      "fakultet",
+      "rekursivt anrop",
+      "stack overflow",
+      "iteration"
+     ],
+     "a": 0,
+     "e": "”fakultet”: produkten 1 · 2 · … · n."
+    },
+    {
+     "q": "Vad betyder begreppet ”iteration”?",
+     "c": [
+      "upprepning med en loop i stället för självanrop",
+      "1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående",
+      "dela problemet i mindre delproblem av samma slag",
+      "funktionen anropar sig själv med ett mindre problem"
+     ],
+     "a": 0,
+     "e": "”iteration”: upprepning med en loop i stället för självanrop."
+    },
+    {
+     "q": "Vad betyder begreppet ”Fibonaccitalen”?",
+     "c": [
+      "1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående",
+      "fel när anropsstacken blir full, t.ex. utan basfall",
+      "dela problemet i mindre delproblem av samma slag",
+      "upprepning med en loop i stället för självanrop"
+     ],
+     "a": 0,
+     "e": "”Fibonaccitalen”: 1, 1, 2, 3, 5, 8, där varje tal är summan av de två föregående."
+    },
+    {
+     "q": "Vad betyder begreppet ”fakultet”?",
+     "c": [
+      "en funktion anropar sig själv",
+      "fel när anropsstacken blir full, t.ex. utan basfall",
+      "produkten 1 · 2 · … · n",
+      "fallet där funktionen inte anropar sig själv igen"
+     ],
+     "a": 2,
+     "e": "”fakultet”: produkten 1 · 2 · … · n."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: fel när anropsstacken blir full, t.ex. utan basfall?",
+     "c": [
+      "rekursivt anrop",
+      "Fibonaccitalen",
+      "basfall",
+      "stack overflow"
+     ],
+     "a": 3,
+     "e": "”stack overflow”: fel när anropsstacken blir full, t.ex. utan basfall."
+    },
+    {
+     "q": "Vad betyder begreppet ”rekursivt anrop”?",
+     "c": [
+      "upprepning med en loop i stället för självanrop",
+      "fel när anropsstacken blir full, t.ex. utan basfall",
+      "funktionen anropar sig själv med ett mindre problem",
+      "produkten 1 · 2 · … · n"
+     ],
+     "a": 2,
+     "e": "”rekursivt anrop”: funktionen anropar sig själv med ett mindre problem."
+    }
+   ]
+  },
+  {
+   "title": "Följ programmet",
+   "items": [
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(40, 37))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "1",
+      "37",
+      "1 480"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(5654))</span>Vad skriver programmet ut?",
+     "c": [
+      "21",
+      "4",
+      "20",
+      "565"
+     ],
+     "a": 2,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 5 654."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(9807))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "25",
+      "24",
+      "7"
+     ],
+     "a": 2,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 9 807."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(1170))</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "4",
+      "117",
+      "9"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 1 170."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(8))</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "21",
+      "16",
+      "22"
+     ],
+     "a": 1,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(8) = 21."
+    },
+    {
+     "q": "<span class='code'>def vand(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return vand(s[1:]) + s[0]<br>print(vand(&#39;HEJSAN&#39;))</span>Vad skriver programmet ut?",
+     "c": [
+      "HNASJE",
+      "HEJSA",
+      "NASJEH",
+      "EJSANH"
+     ],
+     "a": 2,
+     "e": "Första bokstaven läggs sist efter den vända resten."
+    },
+    {
+     "q": "<span class='code'>def vand(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return vand(s[1:]) + s[0]<br>print(vand(&#39;KAJAK&#39;))</span>Vad skriver programmet ut?",
+     "c": [
+      "KAJA",
+      "AJAKK",
+      "KAJAK",
+      "KKAJA"
+     ],
+     "a": 2,
+     "e": "Första bokstaven läggs sist efter den vända resten."
+    },
+    {
+     "q": "<span class='code'>def vand(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return vand(s[1:]) + s[0]<br>print(vand(&#39;TRAD&#39;))</span>Vad skriver programmet ut?",
+     "c": [
+      "DART",
+      "TDAR",
+      "RADT",
+      "TRA"
+     ],
+     "a": 0,
+     "e": "Första bokstaven läggs sist efter den vända resten."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(18, 77))</span>Vad skriver programmet ut?",
+     "c": [
+      "1 386",
+      "1",
+      "18",
+      "59"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(19, 21))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "2",
+      "399",
+      "19"
+     ],
+     "a": 0,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(5856))</span>Vad skriver programmet ut?",
+     "c": [
+      "24",
+      "25",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 5 856."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(73, 51))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "3 723",
+      "51",
+      "22"
+     ],
+     "a": 0,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(62, 79))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "4 898",
+      "62",
+      "17"
+     ],
+     "a": 0,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(79, 43))</span>Vad skriver programmet ut?",
+     "c": [
+      "3 397",
+      "1",
+      "43",
+      "36"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(1733))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "4",
+      "15",
+      "14"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 1 733."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(61, 23))</span>Vad skriver programmet ut?",
+     "c": [
+      "23",
+      "1",
+      "38",
+      "1 403"
+     ],
+     "a": 1,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(54, 89))</span>Vad skriver programmet ut?",
+     "c": [
+      "35",
+      "54",
+      "1",
+      "4 806"
+     ],
+     "a": 2,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(17, 16))</span>Vad skriver programmet ut?",
+     "c": [
+      "272",
+      "16",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(14, 20))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "280",
+      "14",
+      "2"
+     ],
+     "a": 3,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(1360))</span>Vad skriver programmet ut?",
+     "c": [
+      "11",
+      "4",
+      "136",
+      "10"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 1 360."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilket påstående om basfall är sant?",
+     "c": [
+      "Problemet blir större vid varje anrop.",
+      "All rekursion kan skrivas om med en loop.",
+      "En rekursiv funktion behöver inget basfall.",
+      "Rekursion och iteration är samma sak."
+     ],
+     "a": 1,
+     "e": "All rekursion kan skrivas om med en loop."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Merge sort är en rekursiv algoritm.",
+      "En rekursiv funktion behöver inget basfall.",
+      "Rekursion och iteration är samma sak.",
+      "5! = 25."
+     ],
+     "a": 0,
+     "e": "Merge sort är en rekursiv algoritm."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Rekursion och iteration är samma sak.",
+      "Varje rekursiv funktion behöver ett basfall.",
+      "En rekursiv funktion behöver inget basfall.",
+      "Problemet blir större vid varje anrop."
+     ],
+     "a": 1,
+     "e": "Varje rekursiv funktion behöver ett basfall."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "Merge sort är en rekursiv algoritm.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Rekursion och iteration är samma sak.",
+      "Varje rekursiv funktion behöver ett basfall."
+     ],
+     "a": 2,
+     "e": "Meningen ”Rekursion och iteration är samma sak” är falsk. Rekursion använder självanrop, iteration en loop."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "Merge sort är en rekursiv algoritm.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Varje rekursiv funktion behöver ett basfall.",
+      "5! = 25."
+     ],
+     "a": 3,
+     "e": "Meningen ”5! = 25” är falsk. 5! = 1 · 2 · 3 · 4 · 5 = 120."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer?",
+     "c": [
+      "Rekursion och iteration är samma sak.",
+      "Problemet blir större vid varje anrop.",
+      "All rekursion kan skrivas om med en loop.",
+      "En rekursiv funktion behöver inget basfall."
+     ],
+     "a": 2,
+     "e": "All rekursion kan skrivas om med en loop."
+    },
+    {
+     "q": "Vilket påstående om basfall är sant?",
+     "c": [
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Rekursion och iteration är samma sak.",
+      "En rekursiv funktion behöver inget basfall.",
+      "Problemet blir större vid varje anrop."
+     ],
+     "a": 0,
+     "e": "Problemet måste bli mindre vid varje rekursivt anrop."
+    },
+    {
+     "q": "Vilken mening om basfall stämmer inte?",
+     "c": [
+      "All rekursion kan skrivas om med en loop.",
+      "Varje rekursiv funktion behöver ett basfall.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Rekursion och iteration är samma sak."
+     ],
+     "a": 3,
+     "e": "Meningen ”Rekursion och iteration är samma sak” är falsk. Rekursion använder självanrop, iteration en loop."
+    },
+    {
+     "q": "Vilken mening om basfall stämmer?",
+     "c": [
+      "5! = 25.",
+      "Problemet blir större vid varje anrop.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "En rekursiv funktion behöver inget basfall."
+     ],
+     "a": 2,
+     "e": "Problemet måste bli mindre vid varje rekursivt anrop."
+    },
+    {
+     "q": "Vilken mening om basfall stämmer inte?",
+     "c": [
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "All rekursion kan skrivas om med en loop.",
+      "5! = 25.",
+      "Varje rekursiv funktion behöver ett basfall."
+     ],
+     "a": 2,
+     "e": "Meningen ”5! = 25” är falsk. 5! = 1 · 2 · 3 · 4 · 5 = 120."
+    },
+    {
+     "q": "Vilket påstående om basfall är falskt?",
+     "c": [
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "En rekursiv funktion behöver inget basfall.",
+      "All rekursion kan skrivas om med en loop.",
+      "Varje rekursiv funktion behöver ett basfall."
+     ],
+     "a": 1,
+     "e": "Meningen ”En rekursiv funktion behöver inget basfall” är falsk. Utan basfall tar anropen aldrig slut."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "En rekursiv funktion behöver inget basfall.",
+      "All rekursion kan skrivas om med en loop.",
+      "Varje rekursiv funktion behöver ett basfall.",
+      "Problemet måste bli mindre vid varje rekursivt anrop."
+     ],
+     "a": 0,
+     "e": "Meningen ”En rekursiv funktion behöver inget basfall” är falsk. Utan basfall tar anropen aldrig slut."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "All rekursion kan skrivas om med en loop.",
+      "En rekursiv funktion behöver inget basfall.",
+      "5! = 25.",
+      "Rekursion och iteration är samma sak."
+     ],
+     "a": 0,
+     "e": "All rekursion kan skrivas om med en loop."
+    },
+    {
+     "q": "Vilken mening om basfall stämmer inte?",
+     "c": [
+      "Varje rekursiv funktion behöver ett basfall.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Problemet blir större vid varje anrop.",
+      "Merge sort är en rekursiv algoritm."
+     ],
+     "a": 2,
+     "e": "Meningen ”Problemet blir större vid varje anrop” är falsk. Det måste bli mindre."
+    },
+    {
+     "q": "Vilket påstående om basfall är sant?",
+     "c": [
+      "Rekursion och iteration är samma sak.",
+      "5! = 25.",
+      "En rekursiv funktion behöver inget basfall.",
+      "Merge sort är en rekursiv algoritm."
+     ],
+     "a": 3,
+     "e": "Merge sort är en rekursiv algoritm."
+    },
+    {
+     "q": "Vilken mening om rekursion stämmer?",
+     "c": [
+      "Rekursion och iteration är samma sak.",
+      "Merge sort är en rekursiv algoritm.",
+      "5! = 25.",
+      "Problemet blir större vid varje anrop."
+     ],
+     "a": 1,
+     "e": "Merge sort är en rekursiv algoritm."
+    },
+    {
+     "q": "Vilken mening om basfall stämmer?",
+     "c": [
+      "Problemet blir större vid varje anrop.",
+      "5! = 25.",
+      "Rekursion och iteration är samma sak.",
+      "Varje rekursiv funktion behöver ett basfall."
+     ],
+     "a": 3,
+     "e": "Varje rekursiv funktion behöver ett basfall."
+    },
+    {
+     "q": "Vilket påstående om rekursion är falskt?",
+     "c": [
+      "Problemet blir större vid varje anrop.",
+      "Varje rekursiv funktion behöver ett basfall.",
+      "Merge sort är en rekursiv algoritm.",
+      "Problemet måste bli mindre vid varje rekursivt anrop."
+     ],
+     "a": 0,
+     "e": "Meningen ”Problemet blir större vid varje anrop” är falsk. Det måste bli mindre."
+    },
+    {
+     "q": "Vilket påstående om basfall är falskt?",
+     "c": [
+      "Merge sort är en rekursiv algoritm.",
+      "5! = 25.",
+      "Problemet måste bli mindre vid varje rekursivt anrop.",
+      "Varje rekursiv funktion behöver ett basfall."
+     ],
+     "a": 1,
+     "e": "Meningen ”5! = 25” är falsk. 5! = 1 · 2 · 3 · 4 · 5 = 120."
+    },
+    {
+     "q": "Vilket påstående om rekursion är sant?",
+     "c": [
+      "Problemet blir större vid varje anrop.",
+      "Rekursion och iteration är samma sak.",
+      "5! = 25.",
+      "Problemet måste bli mindre vid varje rekursivt anrop."
+     ],
+     "a": 3,
+     "e": "Problemet måste bli mindre vid varje rekursivt anrop."
+    }
+   ]
+  },
+  {
+   "title": "Blandade uppgifter",
+   "items": [
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(791))</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "18",
+      "17",
+      "1"
+     ],
+     "a": 2,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 791."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 6))</span>Vad skriver programmet ut?",
+     "c": [
+      "12",
+      "64",
+      "32",
+      "36"
+     ],
+     "a": 1,
+     "e": "p räknar ut en potens: 2^6 = 64."
+    },
+    {
+     "q": "<span class='code'>def fib(n):<br>  if n &lt;= 2:<br>    return 1<br>  return fib(n - 1) + fib(n - 2)<br>print(fib(5))</span>Vad skriver programmet ut?",
+     "c": [
+      "6",
+      "10",
+      "5",
+      "3"
+     ],
+     "a": 2,
+     "e": "fib(n) är summan av de två föregående värdena: 1, 1, 2, 3, 5, … alltså fib(5) = 5."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(55, 42))</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "2 310",
+      "42",
+      "13"
+     ],
+     "a": 0,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(3))</span>Vad skriver programmet ut?",
+     "c": [
+      "2",
+      "6",
+      "9",
+      "24"
+     ],
+     "a": 1,
+     "e": "f räknar ut fakulteten: 3! = 6."
+    },
+    {
+     "q": "<span class='code'>def vand(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return vand(s[1:]) + s[0]<br>print(vand(&#39;PROGRAM&#39;))</span>Vad skriver programmet ut?",
+     "c": [
+      "PMARGOR",
+      "PROGRA",
+      "ROGRAMP",
+      "MARGORP"
+     ],
+     "a": 3,
+     "e": "Första bokstaven läggs sist efter den vända resten."
+    },
+    {
+     "q": "<span class='code'>def vand(s):<br>  if s == &#39;&#39;:<br>    return s<br>  return vand(s[1:]) + s[0]<br>print(vand(&#39;ROTOR&#39;))</span>Vad skriver programmet ut?",
+     "c": [
+      "RROTO",
+      "ROTO",
+      "OTORR",
+      "ROTOR"
+     ],
+     "a": 3,
+     "e": "Första bokstaven läggs sist efter den vända resten."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(1155))</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "12",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 1 155."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 3))</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "9",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "p räknar ut en potens: 2^3 = 8."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4511))</span>Vad skriver programmet ut?",
+     "c": [
+      "11",
+      "1",
+      "54",
+      "4"
+     ],
+     "a": 0,
+     "e": "s räknar ut siffersumman av 4511."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(2, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "32",
+      "25",
+      "10"
+     ],
+     "a": 1,
+     "e": "p räknar ut en potens: 2^5 = 32."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(3844))</span>Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "384",
+      "19",
+      "4"
+     ],
+     "a": 2,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 3 844."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(3917))</span>Vad skriver programmet ut?",
+     "c": [
+      "7",
+      "4",
+      "21",
+      "20"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 3 917."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(2820))</span>Vad skriver programmet ut?",
+     "c": [
+      "12",
+      "282",
+      "4",
+      "13"
+     ],
+     "a": 0,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 2 820."
+    },
+    {
+     "q": "<span class='code'>def p(b, n):<br>  if n == 0:<br>    return 1<br>  return b * p(b, n - 1)<br>print(p(3, 5))</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "243",
+      "125",
+      "81"
+     ],
+     "a": 1,
+     "e": "p räknar ut en potens: 3^5 = 243."
+    },
+    {
+     "q": "<span class='code'>def s(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + s(n // 10)<br>print(s(4246))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "6",
+      "16",
+      "24"
+     ],
+     "a": 2,
+     "e": "s räknar ut siffersumman av 4246."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(28, 85))</span>Vad skriver programmet ut?",
+     "c": [
+      "28",
+      "2 380",
+      "57",
+      "1"
+     ],
+     "a": 3,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    },
+    {
+     "q": "<span class='code'>def siffersumma(n):<br>  if n &lt; 10:<br>    return n<br>  return n % 10 + siffersumma(n // 10)<br>print(siffersumma(4341))</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "1",
+      "13",
+      "12"
+     ],
+     "a": 3,
+     "e": "Funktionen lägger rekursivt till sista siffran: siffersumman av 4 341."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  if n == 0:<br>    return 1<br>  return n * f(n - 1)<br>print(f(4))</span>Vad skriver programmet ut?",
+     "c": [
+      "24",
+      "120",
+      "6",
+      "10"
+     ],
+     "a": 0,
+     "e": "f räknar ut fakulteten: 4! = 24."
+    },
+    {
+     "q": "<span class='code'>def sgd(a, b):<br>  if b == 0:<br>    return a<br>  return sgd(b, a % b)<br>print(sgd(83, 90))</span>Vad skriver programmet ut?",
+     "c": [
+      "83",
+      "7 470",
+      "1",
+      "7"
+     ],
+     "a": 2,
+     "e": "Euklides algoritm: sgd(a, b) = sgd(b, a % b) tills b är 0."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 2,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}

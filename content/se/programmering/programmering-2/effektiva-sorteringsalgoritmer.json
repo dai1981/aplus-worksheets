@@ -1,0 +1,1157 @@
+{
+ "slug": "effektiva-sorteringsalgoritmer",
+ "title": "Effektiva sorteringsalgoritmer och tidskomplexitet",
+ "seo_title": "Merge sort och quicksort – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Merge sort och quicksort",
+ "domain": "Algoritmer och datastrukturer",
+ "standard_code": "Gy25 Programmering nivå 2 · Algoritmer och datastrukturer",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven följer merge sort och quicksort, förklarar söndra och härska och jämför algoritmers tidskomplexitet. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på merge sort och quicksort i programmering, Programmering nivå 2: söndra och härska, sammanslagning av sorterade listor, pivot, bästa och värsta fall, O(n log n), O(n²) och O(log n). 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Dela, sortera, slå ihop",
+ "key_sub": "Merge sort behöver alltid O(n log n) steg och är för stora listor mycket snabbare än bubbelsortering.",
+ "body_html": "<h2>Så tänker du</h2><p><b>Merge sort</b> delar listan på mitten, sorterar halvorna rekursivt och <b>slår ihop</b> dem.</p><p><b>Quicksort</b> väljer en <b>pivot</b> och delar i mindre och större tal; i värsta fall blir den kvadratisk.</p><p>En lista med n element har log₂ n nivåer av delningar.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>Slå ihop [2, 7, 9] och [3, 4, 10].</p><p class='sn-ex-s'>Ta alltid det minsta av de två första talen.</p><p class='sn-ex-a'>Svar: [2, 3, 4, 7, 9, 10]</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Slå ihop osorterade listor.</td><td>Bara sorterade dellistor slås ihop.</td></tr><tr><td>Blanda ihop O(n log n) och O(n²).</td><td>Bubbelsortering är kvadratisk.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Vilken sortering använder Python?",
+   "a": "sorted() använder Timsort, en blandning av merge sort och insättningssortering."
+  },
+  {
+   "q": "När är quicksort långsam?",
+   "a": "Om pivoten alltid är det minsta eller största talet."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Sammanslagning och delning",
+   "items": [
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [32, 35, 52] och [14, 24, 43]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "43",
+      "14",
+      "32",
+      "24"
+     ],
+     "a": 0,
+     "e": "Ihopslagen lista: [14, 24, 32, 35, 43, 52]."
+    },
+    {
+     "q": "Merge sort delar en lista med 128 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "8",
+      "64",
+      "7",
+      "128"
+     ],
+     "a": 2,
+     "e": "2<sup>7</sup> = 128, alltså 7 nivåer."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (19) delar upp [19, 2, 18, 37, 5, 17]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[2, 18, 5, 17]",
+      "[37]",
+      "[2, 5, 17, 18, 37]",
+      "[2, 18, 5, 17, 37]"
+     ],
+     "a": 0,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 19, i listans ordning."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [13, 35, 58] och [24, 29, 34]. Vilket tal hamnar på plats 3 (räknat från 1)?",
+     "c": [
+      "34",
+      "24",
+      "13",
+      "29"
+     ],
+     "a": 3,
+     "e": "Ihopslagen lista: [13, 24, 29, 34, 35, 58]."
+    },
+    {
+     "q": "Merge sort delar en lista med 64 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "64",
+      "7",
+      "32",
+      "6"
+     ],
+     "a": 3,
+     "e": "2<sup>6</sup> = 64, alltså 6 nivåer."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [15, 39, 59] och [13, 24, 54]. Vilket tal hamnar på plats 2 (räknat från 1)?",
+     "c": [
+      "39",
+      "13",
+      "15",
+      "24"
+     ],
+     "a": 2,
+     "e": "Ihopslagen lista: [13, 15, 24, 39, 54, 59]."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [5, 53, 54] och [7, 55, 57]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "55",
+      "5",
+      "53",
+      "7"
+     ],
+     "a": 0,
+     "e": "Ihopslagen lista: [5, 7, 53, 54, 55, 57]."
+    },
+    {
+     "q": "Merge sort delar en lista med 1 024 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "10",
+      "512",
+      "1 024",
+      "11"
+     ],
+     "a": 0,
+     "e": "2<sup>10</sup> = 1 024, alltså 10 nivåer."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [5, 9, 56] och [10, 25, 32]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "5",
+      "9",
+      "10",
+      "32"
+     ],
+     "a": 3,
+     "e": "Ihopslagen lista: [5, 9, 10, 25, 32, 56]."
+    },
+    {
+     "q": "Merge sort delar en lista med 16 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "8",
+      "4",
+      "16",
+      "5"
+     ],
+     "a": 1,
+     "e": "2<sup>4</sup> = 16, alltså 4 nivåer."
+    },
+    {
+     "q": "Merge sort delar en lista med 32 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "32",
+      "6",
+      "5",
+      "16"
+     ],
+     "a": 2,
+     "e": "2<sup>5</sup> = 32, alltså 5 nivåer."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [19, 39, 53] och [24, 27, 29]. Vilket tal hamnar på plats 4 (räknat från 1)?",
+     "c": [
+      "27",
+      "29",
+      "24",
+      "19"
+     ],
+     "a": 1,
+     "e": "Ihopslagen lista: [19, 24, 27, 29, 39, 53]."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (19) delar upp [19, 31, 14, 35, 13, 1]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[1, 13, 14, 31]",
+      "[14, 13, 1]",
+      "[31, 35]",
+      "[14, 13, 1, 31]"
+     ],
+     "a": 1,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 19, i listans ordning."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [16, 35, 48] och [21, 38, 50]. Vilket tal hamnar på plats 4 (räknat från 1)?",
+     "c": [
+      "35",
+      "21",
+      "16",
+      "38"
+     ],
+     "a": 3,
+     "e": "Ihopslagen lista: [16, 21, 35, 38, 48, 50]."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (12) delar upp [12, 16, 32, 7, 9, 8]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[7, 9, 8]",
+      "[16, 32]",
+      "[7, 8, 9, 16]",
+      "[7, 9, 8, 16]"
+     ],
+     "a": 0,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 12, i listans ordning."
+    },
+    {
+     "q": "Merge sort delar en lista med 8 element på mitten om och om igen. Hur många nivåer av delningar behövs tills varje del har ett element?",
+     "c": [
+      "4",
+      "6",
+      "8",
+      "3"
+     ],
+     "a": 3,
+     "e": "2<sup>3</sup> = 8, alltså 3 nivåer."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (24) delar upp [24, 33, 18, 23, 22, 28]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[18, 22, 23, 28]",
+      "[18, 23, 22]",
+      "[18, 23, 22, 33]",
+      "[33, 28]"
+     ],
+     "a": 1,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 24, i listans ordning."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (24) delar upp [24, 19, 12, 37, 9, 35]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[9, 12, 19, 35]",
+      "[19, 12, 9]",
+      "[19, 12, 9, 37]",
+      "[37, 35]"
+     ],
+     "a": 1,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 24, i listans ordning."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (12) delar upp [12, 37, 8, 27, 10, 21]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[37, 27, 21]",
+      "[8, 10, 37]",
+      "[8, 10]",
+      "[8, 10, 21]"
+     ],
+     "a": 2,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 12, i listans ordning."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [6, 14, 54] och [9, 28, 45]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "6",
+      "9",
+      "45",
+      "14"
+     ],
+     "a": 2,
+     "e": "Ihopslagen lista: [6, 9, 14, 28, 45, 54]."
+    }
+   ]
+  },
+  {
+   "title": "Enkla sorteringar",
+   "items": [
+    {
+     "q": "Urvalssortering (selection sort) används på [24, 7, 23, 28, 3, 30]. Hur ser listan ut efter 2 steg?",
+     "c": [
+      "[3, 7, 23, 28, 24, 30]",
+      "[24, 7, 23, 28, 3, 30]",
+      "[3, 7, 23, 24, 28, 30]",
+      "[7, 23, 24, 28, 3, 30]"
+     ],
+     "a": 0,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [13, 7, 35, 18, 8, 5]. Hur ser listan ut när elementen med index 1 till och med 3 har satts in?",
+     "c": [
+      "[7, 13, 18, 35, 8, 5]",
+      "[7, 8, 13, 18, 35, 5]",
+      "[5, 7, 8, 13, 18, 35]",
+      "[13, 7, 35, 18, 8, 5]"
+     ],
+     "a": 0,
+     "e": "Efter 3 steg står de första 4 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [28, 32, 37, 7, 2, 33]. Hur ser listan ut efter 1 steg?",
+     "c": [
+      "[2, 7, 28, 32, 33, 37]",
+      "[2, 32, 37, 7, 28, 33]",
+      "[28, 32, 37, 7, 2, 33]",
+      "[2, 28, 32, 37, 7, 33]"
+     ],
+     "a": 1,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [37, 33, 24, 36, 23, 31]: hur många byten görs under första varvet?",
+     "c": [
+      "4",
+      "6",
+      "1",
+      "5"
+     ],
+     "a": 3,
+     "e": "Räkna grannparen som byter plats: 5."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [28, 16, 32, 19, 8, 23]. Hur ser listan ut efter 1 steg?",
+     "c": [
+      "[8, 16, 19, 23, 28, 32]",
+      "[16, 28, 32, 19, 8, 23]",
+      "[28, 16, 32, 19, 8, 23]",
+      "[8, 16, 32, 19, 28, 23]"
+     ],
+     "a": 3,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [12, 14, 24, 10, 13, 23]. Hur ser listan ut efter 1 steg?",
+     "c": [
+      "[10, 14, 24, 12, 13, 23]",
+      "[12, 14, 24, 10, 13, 23]",
+      "[10, 12, 14, 24, 13, 23]",
+      "[10, 12, 13, 14, 23, 24]"
+     ],
+     "a": 0,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [27, 22, 23, 24, 3, 31]. Hur ser listan ut efter 1 steg?",
+     "c": [
+      "[22, 27, 23, 24, 3, 31]",
+      "[3, 27, 22, 23, 24, 31]",
+      "[27, 22, 23, 24, 3, 31]",
+      "[3, 22, 23, 24, 27, 31]"
+     ],
+     "a": 3,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [8, 5, 25, 32, 28, 13]: hur ser listan ut efter första varvet?",
+     "c": [
+      "[5, 8, 25, 28, 13, 32]",
+      "[5, 25, 32, 28, 13, 8]",
+      "[8, 5, 25, 32, 28, 13]",
+      "[5, 8, 13, 25, 28, 32]"
+     ],
+     "a": 0,
+     "e": "Jämför två grannar i taget och byt plats på dem om de står fel; i slutet av varvet står det största värdet sist."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [37, 39, 32, 25, 19, 13]. Hur ser listan ut när elementen med index 1 till och med 4 har satts in?",
+     "c": [
+      "[25, 32, 37, 39, 19, 13]",
+      "[19, 25, 32, 37, 39, 13]",
+      "[13, 19, 25, 32, 37, 39]",
+      "[37, 39, 32, 25, 19, 13]"
+     ],
+     "a": 1,
+     "e": "Efter 4 steg står de första 5 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [21, 35, 1, 10, 7, 8]: hur många byten görs under första varvet?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Räkna grannparen som byter plats: 4."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [39, 23, 9, 25, 7, 21]. Hur ser listan ut när elementen med index 1 till och med 4 har satts in?",
+     "c": [
+      "[9, 23, 25, 39, 7, 21]",
+      "[7, 9, 21, 23, 25, 39]",
+      "[7, 9, 23, 25, 39, 21]",
+      "[39, 23, 9, 25, 7, 21]"
+     ],
+     "a": 2,
+     "e": "Efter 4 steg står de första 5 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [38, 7, 39, 15, 4, 33]: hur många byten görs under första varvet?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Räkna grannparen som byter plats: 4."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [24, 11, 14, 38, 27, 15]. Hur ser listan ut när elementen med index 1 till och med 4 har satts in?",
+     "c": [
+      "[11, 14, 15, 24, 27, 38]",
+      "[24, 11, 14, 38, 27, 15]",
+      "[11, 14, 24, 27, 38, 15]",
+      "[11, 14, 24, 38, 27, 15]"
+     ],
+     "a": 2,
+     "e": "Efter 4 steg står de första 5 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [25, 2, 33, 8, 36, 12]: hur ser listan ut efter första varvet?",
+     "c": [
+      "[2, 33, 8, 36, 12, 25]",
+      "[25, 2, 33, 8, 36, 12]",
+      "[2, 8, 12, 25, 33, 36]",
+      "[2, 25, 8, 33, 12, 36]"
+     ],
+     "a": 3,
+     "e": "Jämför två grannar i taget och byt plats på dem om de står fel; i slutet av varvet står det största värdet sist."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [18, 35, 23, 12, 25, 33]. Hur ser listan ut efter 1 steg?",
+     "c": [
+      "[12, 18, 35, 23, 25, 33]",
+      "[12, 35, 23, 18, 25, 33]",
+      "[12, 18, 23, 25, 33, 35]",
+      "[18, 35, 23, 12, 25, 33]"
+     ],
+     "a": 1,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [6, 36, 23, 31, 22, 10]. Hur ser listan ut när elementen med index 1 till och med 4 har satts in?",
+     "c": [
+      "[6, 23, 31, 36, 22, 10]",
+      "[6, 36, 23, 31, 22, 10]",
+      "[6, 22, 23, 31, 36, 10]",
+      "[6, 10, 22, 23, 31, 36]"
+     ],
+     "a": 2,
+     "e": "Efter 4 steg står de första 5 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Urvalssortering (selection sort) används på [6, 36, 22, 11, 37, 26]. Hur ser listan ut efter 2 steg?",
+     "c": [
+      "[6, 22, 36, 11, 37, 26]",
+      "[6, 11, 22, 26, 36, 37]",
+      "[6, 11, 22, 36, 37, 26]",
+      "[6, 36, 22, 11, 37, 26]"
+     ],
+     "a": 2,
+     "e": "I varje steg letar man upp det minsta värdet i den osorterade delen och byter plats på det och det första elementet i den delen."
+    },
+    {
+     "q": "Insättningssortering (insertion sort) används på [16, 29, 13, 28, 18, 4]. Hur ser listan ut när elementen med index 1 till och med 2 har satts in?",
+     "c": [
+      "[4, 13, 16, 18, 28, 29]",
+      "[16, 29, 13, 28, 18, 4]",
+      "[13, 16, 28, 29, 18, 4]",
+      "[13, 16, 29, 28, 18, 4]"
+     ],
+     "a": 3,
+     "e": "Efter 2 steg står de första 3 elementen i ordning sinsemellan."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [24, 25, 30, 20, 9, 27]: hur många byten görs under första varvet?",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "e": "Räkna grannparen som byter plats: 3."
+    },
+    {
+     "q": "Bubbelsortering (från minst till störst) av [6, 18, 11, 5, 34, 16]: hur många byten görs under första varvet?",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Räkna grannparen som byter plats: 3."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vad betyder begreppet ”merge sort”?",
+     "c": [
+      "lika värden behåller sin inbördes ordning",
+      "jämförelsevärdet som quicksort delar listan vid",
+      "delar listan, sorterar halvorna och slår ihop dem",
+      "tidskomplexiteten för merge sort"
+     ],
+     "a": 2,
+     "e": "”merge sort”: delar listan, sorterar halvorna och slår ihop dem."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: lika värden behåller sin inbördes ordning?",
+     "c": [
+      "O(n²)",
+      "O(n log n)",
+      "stabil sortering",
+      "merge sort"
+     ],
+     "a": 2,
+     "e": "”stabil sortering”: lika värden behåller sin inbördes ordning."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: indata där algoritmen tar längst tid?",
+     "c": [
+      "pivot",
+      "O(log n)",
+      "värsta fall",
+      "O(n²)"
+     ],
+     "a": 2,
+     "e": "”värsta fall”: indata där algoritmen tar längst tid."
+    },
+    {
+     "q": "Vad betyder begreppet ”stabil sortering”?",
+     "c": [
+      "delar listan med en pivot i mindre och större värden",
+      "indata där algoritmen tar längst tid",
+      "indata där algoritmen går snabbast",
+      "lika värden behåller sin inbördes ordning"
+     ],
+     "a": 3,
+     "e": "”stabil sortering”: lika värden behåller sin inbördes ordning."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "O(n log n) – tidskomplexiteten för merge sort",
+      "O(n²) – indata där algoritmen går snabbast",
+      "quicksort – indata där algoritmen går snabbast",
+      "värsta fall – tidskomplexiteten för binärsökning"
+     ],
+     "a": 0,
+     "e": "”O(n log n)”: tidskomplexiteten för merge sort."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: tidskomplexiteten för bubbelsortering?",
+     "c": [
+      "stabil sortering",
+      "O(n²)",
+      "bästa fall",
+      "O(n log n)"
+     ],
+     "a": 1,
+     "e": "”O(n²)”: tidskomplexiteten för bubbelsortering."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "O(n²) – indata där algoritmen tar längst tid",
+      "quicksort – delar listan med en pivot i mindre och större värden",
+      "bästa fall – indata där algoritmen går snabbast",
+      "stabil sortering – lika värden behåller sin inbördes ordning"
+     ],
+     "a": 0,
+     "e": "Rätt par är: O(n²) – tidskomplexiteten för bubbelsortering."
+    },
+    {
+     "q": "Vad betyder begreppet ”O(n log n)”?",
+     "c": [
+      "jämförelsevärdet som quicksort delar listan vid",
+      "delar listan med en pivot i mindre och större värden",
+      "indata där algoritmen går snabbast",
+      "tidskomplexiteten för merge sort"
+     ],
+     "a": 3,
+     "e": "”O(n log n)”: tidskomplexiteten för merge sort."
+    },
+    {
+     "q": "Vad betyder begreppet ”O(n²)”?",
+     "c": [
+      "indata där algoritmen tar längst tid",
+      "tidskomplexiteten för bubbelsortering",
+      "delar listan, sorterar halvorna och slår ihop dem",
+      "indata där algoritmen går snabbast"
+     ],
+     "a": 1,
+     "e": "”O(n²)”: tidskomplexiteten för bubbelsortering."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "pivot – jämförelsevärdet som quicksort delar listan vid",
+      "stabil sortering – lika värden behåller sin inbördes ordning",
+      "O(n log n) – tidskomplexiteten för merge sort",
+      "bästa fall – indata där algoritmen tar längst tid"
+     ],
+     "a": 3,
+     "e": "Rätt par är: bästa fall – indata där algoritmen går snabbast."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: tidskomplexiteten för merge sort?",
+     "c": [
+      "O(n²)",
+      "O(n log n)",
+      "värsta fall",
+      "pivot"
+     ],
+     "a": 1,
+     "e": "”O(n log n)”: tidskomplexiteten för merge sort."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: delar listan med en pivot i mindre och större värden?",
+     "c": [
+      "pivot",
+      "stabil sortering",
+      "bästa fall",
+      "quicksort"
+     ],
+     "a": 3,
+     "e": "”quicksort”: delar listan med en pivot i mindre och större värden."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "bästa fall – indata där algoritmen går snabbast",
+      "stabil sortering – lika värden behåller sin inbördes ordning",
+      "O(n log n) – tidskomplexiteten för merge sort",
+      "O(n²) – delar listan med en pivot i mindre och större värden"
+     ],
+     "a": 3,
+     "e": "Rätt par är: O(n²) – tidskomplexiteten för bubbelsortering."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: delar listan, sorterar halvorna och slår ihop dem?",
+     "c": [
+      "merge sort",
+      "quicksort",
+      "O(n log n)",
+      "O(n²)"
+     ],
+     "a": 0,
+     "e": "”merge sort”: delar listan, sorterar halvorna och slår ihop dem."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "O(n²) – lika värden behåller sin inbördes ordning",
+      "stabil sortering – tidskomplexiteten för merge sort",
+      "värsta fall – indata där algoritmen tar längst tid",
+      "pivot – lika värden behåller sin inbördes ordning"
+     ],
+     "a": 2,
+     "e": "”värsta fall”: indata där algoritmen tar längst tid."
+    },
+    {
+     "q": "Vad betyder begreppet ”O(log n)”?",
+     "c": [
+      "tidskomplexiteten för binärsökning",
+      "jämförelsevärdet som quicksort delar listan vid",
+      "delar listan med en pivot i mindre och större värden",
+      "tidskomplexiteten för merge sort"
+     ],
+     "a": 0,
+     "e": "”O(log n)”: tidskomplexiteten för binärsökning."
+    },
+    {
+     "q": "Vad betyder begreppet ”quicksort”?",
+     "c": [
+      "delar listan, sorterar halvorna och slår ihop dem",
+      "lika värden behåller sin inbördes ordning",
+      "delar listan med en pivot i mindre och större värden",
+      "tidskomplexiteten för merge sort"
+     ],
+     "a": 2,
+     "e": "”quicksort”: delar listan med en pivot i mindre och större värden."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "O(log n) – tidskomplexiteten för binärsökning",
+      "värsta fall – lika värden behåller sin inbördes ordning",
+      "merge sort – delar listan, sorterar halvorna och slår ihop dem",
+      "O(n log n) – tidskomplexiteten för merge sort"
+     ],
+     "a": 1,
+     "e": "Rätt par är: värsta fall – indata där algoritmen tar längst tid."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: indata där algoritmen går snabbast?",
+     "c": [
+      "quicksort",
+      "bästa fall",
+      "O(n²)",
+      "värsta fall"
+     ],
+     "a": 1,
+     "e": "”bästa fall”: indata där algoritmen går snabbast."
+    },
+    {
+     "q": "Vad betyder begreppet ”bästa fall”?",
+     "c": [
+      "indata där algoritmen går snabbast",
+      "tidskomplexiteten för binärsökning",
+      "tidskomplexiteten för bubbelsortering",
+      "delar listan med en pivot i mindre och större värden"
+     ],
+     "a": 0,
+     "e": "”bästa fall”: indata där algoritmen går snabbast."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilken mening om sortering stämmer inte?",
+     "c": [
+      "Binärsökning kräver en sorterad lista.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²).",
+      "Binärsökning fungerar i osorterade listor.",
+      "Merge sort har O(n log n) även i värsta fall."
+     ],
+     "a": 2,
+     "e": "Meningen ”Binärsökning fungerar i osorterade listor” är falsk. Listan måste vara sorterad."
+    },
+    {
+     "q": "Vilket påstående om tidskomplexitet är sant?",
+     "c": [
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Binärsökning fungerar i osorterade listor.",
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "Bubbelsortering är snabbast för en miljon tal."
+     ],
+     "a": 2,
+     "e": "Quicksort kan bli kvadratisk i värsta fall."
+    },
+    {
+     "q": "Vilket påstående om sortering är sant?",
+     "c": [
+      "För stora listor är O(n log n) mycket snabbare än O(n²).",
+      "Pivoten måste vara det största talet.",
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Binärsökning fungerar i osorterade listor."
+     ],
+     "a": 0,
+     "e": "För stora listor är O(n log n) mycket snabbare än O(n²)."
+    },
+    {
+     "q": "Vilket påstående om sortering är sant?",
+     "c": [
+      "Binärsökning kräver en sorterad lista.",
+      "Bubbelsortering är snabbast för en miljon tal.",
+      "Pivoten måste vara det största talet.",
+      "Binärsökning fungerar i osorterade listor."
+     ],
+     "a": 0,
+     "e": "Binärsökning kräver en sorterad lista."
+    },
+    {
+     "q": "Vilken mening om sortering stämmer inte?",
+     "c": [
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "Binärsökning kräver en sorterad lista.",
+      "Pivoten måste vara det största talet.",
+      "Merge sort har O(n log n) även i värsta fall."
+     ],
+     "a": 2,
+     "e": "Meningen ”Pivoten måste vara det största talet” är falsk. Den kan vara vilket tal som helst."
+    },
+    {
+     "q": "Vilken mening om sortering stämmer?",
+     "c": [
+      "Bubbelsortering är snabbast för en miljon tal.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Pivoten måste vara det största talet."
+     ],
+     "a": 1,
+     "e": "Merge sort har O(n log n) även i värsta fall."
+    },
+    {
+     "q": "Vilken mening om tidskomplexitet stämmer inte?",
+     "c": [
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Binärsökning fungerar i osorterade listor.",
+      "Binärsökning kräver en sorterad lista.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²)."
+     ],
+     "a": 1,
+     "e": "Meningen ”Binärsökning fungerar i osorterade listor” är falsk. Listan måste vara sorterad."
+    },
+    {
+     "q": "Vilken mening om sortering stämmer inte?",
+     "c": [
+      "Binärsökning kräver en sorterad lista.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Merge sort har tidskomplexiteten O(n²).",
+      "För stora listor är O(n log n) mycket snabbare än O(n²)."
+     ],
+     "a": 2,
+     "e": "Meningen ”Merge sort har tidskomplexiteten O(n²)” är falsk. Merge sort har O(n log n)."
+    },
+    {
+     "q": "Vilket påstående om sortering är falskt?",
+     "c": [
+      "Binärsökning kräver en sorterad lista.",
+      "Bubbelsortering är snabbast för en miljon tal.",
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "Merge sort har O(n log n) även i värsta fall."
+     ],
+     "a": 1,
+     "e": "Meningen ”Bubbelsortering är snabbast för en miljon tal” är falsk. Den är kvadratisk och mycket långsam."
+    },
+    {
+     "q": "Vilken mening om tidskomplexitet stämmer inte?",
+     "c": [
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²).",
+      "Binärsökning kräver en sorterad lista.",
+      "Bubbelsortering är snabbast för en miljon tal."
+     ],
+     "a": 3,
+     "e": "Meningen ”Bubbelsortering är snabbast för en miljon tal” är falsk. Den är kvadratisk och mycket långsam."
+    },
+    {
+     "q": "Vilket påstående om sortering är sant?",
+     "c": [
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Binärsökning fungerar i osorterade listor.",
+      "Pivoten måste vara det största talet."
+     ],
+     "a": 1,
+     "e": "Merge sort har O(n log n) även i värsta fall."
+    },
+    {
+     "q": "Vilken mening om tidskomplexitet stämmer inte?",
+     "c": [
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Binärsökning kräver en sorterad lista.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²)."
+     ],
+     "a": 0,
+     "e": "Meningen ”Merge sort har tidskomplexiteten O(n²)” är falsk. Merge sort har O(n log n)."
+    },
+    {
+     "q": "Vilken mening om sortering stämmer inte?",
+     "c": [
+      "Bubbelsortering är snabbast för en miljon tal.",
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²).",
+      "Merge sort har O(n log n) även i värsta fall."
+     ],
+     "a": 0,
+     "e": "Meningen ”Bubbelsortering är snabbast för en miljon tal” är falsk. Den är kvadratisk och mycket långsam."
+    },
+    {
+     "q": "Vilket påstående om tidskomplexitet är sant?",
+     "c": [
+      "Binärsökning fungerar i osorterade listor.",
+      "Pivoten måste vara det största talet.",
+      "Merge sort har tidskomplexiteten O(n²).",
+      "För stora listor är O(n log n) mycket snabbare än O(n²)."
+     ],
+     "a": 3,
+     "e": "För stora listor är O(n log n) mycket snabbare än O(n²)."
+    },
+    {
+     "q": "Vilken mening om tidskomplexitet stämmer?",
+     "c": [
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Pivoten måste vara det största talet.",
+      "Bubbelsortering är snabbast för en miljon tal.",
+      "Quicksort kan bli kvadratisk i värsta fall."
+     ],
+     "a": 3,
+     "e": "Quicksort kan bli kvadratisk i värsta fall."
+    },
+    {
+     "q": "Vilket påstående om tidskomplexitet är falskt?",
+     "c": [
+      "Pivoten måste vara det största talet.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "Binärsökning kräver en sorterad lista."
+     ],
+     "a": 0,
+     "e": "Meningen ”Pivoten måste vara det största talet” är falsk. Den kan vara vilket tal som helst."
+    },
+    {
+     "q": "Vilket påstående om tidskomplexitet är falskt?",
+     "c": [
+      "Quicksort kan bli kvadratisk i värsta fall.",
+      "Binärsökning kräver en sorterad lista.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Merge sort har tidskomplexiteten O(n²)."
+     ],
+     "a": 3,
+     "e": "Meningen ”Merge sort har tidskomplexiteten O(n²)” är falsk. Merge sort har O(n log n)."
+    },
+    {
+     "q": "Vilket påstående om tidskomplexitet är falskt?",
+     "c": [
+      "Binärsökning kräver en sorterad lista.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Binärsökning fungerar i osorterade listor.",
+      "För stora listor är O(n log n) mycket snabbare än O(n²)."
+     ],
+     "a": 2,
+     "e": "Meningen ”Binärsökning fungerar i osorterade listor” är falsk. Listan måste vara sorterad."
+    },
+    {
+     "q": "Vilken mening om tidskomplexitet stämmer?",
+     "c": [
+      "Pivoten måste vara det största talet.",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Merge sort har tidskomplexiteten O(n²).",
+      "Bubbelsortering är snabbast för en miljon tal."
+     ],
+     "a": 1,
+     "e": "Merge sort har O(n log n) även i värsta fall."
+    },
+    {
+     "q": "Vilket påstående om sortering är falskt?",
+     "c": [
+      "För stora listor är O(n log n) mycket snabbare än O(n²).",
+      "Merge sort har O(n log n) även i värsta fall.",
+      "Binärsökning kräver en sorterad lista.",
+      "Pivoten måste vara det största talet."
+     ],
+     "a": 3,
+     "e": "Meningen ”Pivoten måste vara det största talet” är falsk. Den kan vara vilket tal som helst."
+    }
+   ]
+  },
+  {
+   "title": "Blandade uppgifter",
+   "items": [
+    {
+     "q": "En O(n²)-algoritm tar 1 sekund för n = 2 000. Ungefär hur många sekunder tar den för n = 20 000?",
+     "c": [
+      "100 sekunder",
+      "20 sekunder",
+      "1 000 sekunder",
+      "10 sekunder"
+     ],
+     "a": 0,
+     "e": "Om n blir 10 gånger så stort tar det 10² = 100 gånger så lång tid."
+    },
+    {
+     "q": "En O(n)-algoritm tar 2 sekunder för n = 1 000. Ungefär hur många sekunder tar den för n = 3 000?",
+     "c": [
+      "5 sekunder",
+      "6 sekunder",
+      "18 sekunder",
+      "3 sekunder"
+     ],
+     "a": 1,
+     "e": "Vid linjär tid växer tiden i proportion till n: 3 · 2 = 6 sekunder."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [36, 38, 40] och [10, 47, 50]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "38",
+      "36",
+      "10",
+      "47"
+     ],
+     "a": 3,
+     "e": "Ihopslagen lista: [10, 36, 38, 40, 47, 50]."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [20, 30, 55] och [18, 27, 38]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "18",
+      "20",
+      "38",
+      "27"
+     ],
+     "a": 2,
+     "e": "Ihopslagen lista: [18, 20, 27, 30, 38, 55]."
+    },
+    {
+     "q": "Vilken tidskomplexitet har: <b>urvalssortering</b>?",
+     "c": [
+      "O(n²)",
+      "O(n)",
+      "O(log n)",
+      "O(1)"
+     ],
+     "a": 0,
+     "e": "Se hur antalet operationer växer med n: O(n²)."
+    },
+    {
+     "q": "Vilken tidskomplexitet har: <b>for i in range(n): s = s + i</b>?",
+     "c": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "a": 2,
+     "e": "Se hur antalet operationer växer med n: O(n)."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (11) delar upp [11, 22, 1, 29, 37, 21]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[22, 29, 37, 21]",
+      "[1, 22]",
+      "[1, 21]",
+      "[1]"
+     ],
+     "a": 3,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 11, i listans ordning."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (14) delar upp [14, 38, 25, 6, 24, 10]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[6, 10, 38]",
+      "[6, 10]",
+      "[6, 10, 24]",
+      "[38, 25, 24]"
+     ],
+     "a": 1,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 14, i listans ordning."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [12, 17, 22] och [5, 21, 30]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "12",
+      "5",
+      "22",
+      "17"
+     ],
+     "a": 2,
+     "e": "Ihopslagen lista: [5, 12, 17, 21, 22, 30]."
+    },
+    {
+     "q": "En O(n)-algoritm tar 2 sekunder för n = 10 000. Ungefär hur många sekunder tar den för n = 100 000?",
+     "c": [
+      "20 sekunder",
+      "10 sekunder",
+      "200 sekunder",
+      "12 sekunder"
+     ],
+     "a": 0,
+     "e": "Vid linjär tid växer tiden i proportion till n: 10 · 2 = 20 sekunder."
+    },
+    {
+     "q": "En O(n²)-algoritm tar 1 sekund för n = 10 000. Ungefär hur många sekunder tar den för n = 20 000?",
+     "c": [
+      "2 sekunder",
+      "3 sekunder",
+      "8 sekunder",
+      "4 sekunder"
+     ],
+     "a": 3,
+     "e": "Om n blir 2 gånger så stort tar det 2² = 4 gånger så lång tid."
+    },
+    {
+     "q": "En O(n)-algoritm tar 2 sekunder för n = 2 000. Ungefär hur många sekunder tar den för n = 6 000?",
+     "c": [
+      "5 sekunder",
+      "18 sekunder",
+      "6 sekunder",
+      "3 sekunder"
+     ],
+     "a": 2,
+     "e": "Vid linjär tid växer tiden i proportion till n: 3 · 2 = 6 sekunder."
+    },
+    {
+     "q": "En O(n)-algoritm tar 2 sekunder för n = 1 000. Ungefär hur många sekunder tar den för n = 10 000?",
+     "c": [
+      "20 sekunder",
+      "12 sekunder",
+      "10 sekunder",
+      "200 sekunder"
+     ],
+     "a": 0,
+     "e": "Vid linjär tid växer tiden i proportion till n: 10 · 2 = 20 sekunder."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (24) delar upp [24, 30, 39, 21, 27, 33]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[21, 27]",
+      "[21, 30]",
+      "[30, 39, 27, 33]",
+      "[21]"
+     ],
+     "a": 3,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 24, i listans ordning."
+    },
+    {
+     "q": "Quicksort med första talet som pivot (35) delar upp [35, 16, 23, 37, 4, 1]. Vilka tal hamnar i den vänstra delen?",
+     "c": [
+      "[1, 4, 16, 23, 37]",
+      "[16, 23, 4, 1]",
+      "[16, 23, 4, 1, 37]",
+      "[37]"
+     ],
+     "a": 1,
+     "e": "Till vänster hamnar talen som är mindre än pivoten 35, i listans ordning."
+    },
+    {
+     "q": "Vilken tidskomplexitet har: <b>att hitta det största talet i en lista</b>?",
+     "c": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "a": 2,
+     "e": "Se hur antalet operationer växer med n: O(n)."
+    },
+    {
+     "q": "En O(n²)-algoritm tar 1 sekund för n = 2 000. Ungefär hur många sekunder tar den för n = 4 000?",
+     "c": [
+      "4 sekunder",
+      "3 sekunder",
+      "2 sekunder",
+      "8 sekunder"
+     ],
+     "a": 0,
+     "e": "Om n blir 2 gånger så stort tar det 2² = 4 gånger så lång tid."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [20, 34, 48] och [6, 13, 56]. Vilket tal hamnar på plats 3 (räknat från 1)?",
+     "c": [
+      "34",
+      "20",
+      "13",
+      "6"
+     ],
+     "a": 1,
+     "e": "Ihopslagen lista: [6, 13, 20, 34, 48, 56]."
+    },
+    {
+     "q": "Merge sort slår ihop de sorterade listorna [1, 46, 49] och [18, 28, 39]. Vilket tal hamnar på plats 5 (räknat från 1)?",
+     "c": [
+      "1",
+      "46",
+      "18",
+      "28"
+     ],
+     "a": 1,
+     "e": "Ihopslagen lista: [1, 18, 28, 39, 46, 49]."
+    },
+    {
+     "q": "En O(n)-algoritm tar 2 sekunder för n = 2 000. Ungefär hur många sekunder tar den för n = 20 000?",
+     "c": [
+      "200 sekunder",
+      "10 sekunder",
+      "12 sekunder",
+      "20 sekunder"
+     ],
+     "a": 3,
+     "e": "Vid linjär tid växer tiden i proportion till n: 10 · 2 = 20 sekunder."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}

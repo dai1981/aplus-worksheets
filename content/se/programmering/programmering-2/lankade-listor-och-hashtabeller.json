@@ -1,0 +1,1157 @@
+{
+ "slug": "lankade-listor-och-hashtabeller",
+ "title": "Länkade listor, hashtabeller och andra datastrukturer",
+ "seo_title": "Datastrukturer – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Datastrukturer",
+ "domain": "Algoritmer och datastrukturer",
+ "standard_code": "Gy25 Programmering nivå 2 · Algoritmer och datastrukturer",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven beskriver och använder länkade listor, hashtabeller, stackar och köer och väljer lämplig datastruktur för ett problem. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på datastrukturer i programmering, Programmering nivå 2: noder och pekare, insättning och borttagning i länkade listor, hashfunktioner och kollisioner, ordböcker, stackar, köer och arrayer. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Välj datastruktur efter vad som ska gå snabbt",
+ "key_sub": "En hashtabell hittar värden direkt via nyckeln, en länkad lista gör det lätt att sätta in och ta bort element.",
+ "body_html": "<h2>Så tänker du</h2><p>I en <b>länkad lista</b> pekar varje nod på nästa; man sätter in genom att ändra pekare.</p><p>En <b>hashtabell</b> räknar fram index med en <b>hashfunktion</b>, t.ex. x mod 10. Får två nycklar samma index blir det en <b>kollision</b>.</p><p>Pythons <b>ordbok</b> (dictionary) är en hashtabell.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>h(x) = x mod 10. Var hamnar 47?</p><p class='sn-ex-s'>47 mod 10 = 7.</p><p class='sn-ex-a'>Svar: på index 7</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Tro att man når element 100 direkt i en länkad lista.</td><td>Man måste följa pekarna.</td></tr><tr><td>Tro att kollisioner inte kan hända.</td><td>De är vanliga och måste hanteras.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Varför är uppslag i en ordbok så snabbt?",
+   "a": "Indexet räknas fram direkt från nyckeln, så man behöver inte söka igenom alla element."
+  },
+  {
+   "q": "När är en länkad lista bra?",
+   "a": "När man ofta sätter in eller tar bort element mitt i."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Hashtabeller",
+   "items": [
+    {
+     "q": "En hashtabell har 10 platser och hashfunktionen h(x) = x mod 10. På vilket index hamnar nyckeln 217?",
+     "c": [
+      "1",
+      "3",
+      "8",
+      "7"
+     ],
+     "a": 3,
+     "e": "217 mod 10 = 7."
+    },
+    {
+     "q": "Nycklarna [52, 39, 67, 36, 37] läggs in i en hashtabell med h(x) = x mod 10. Hur många kollisioner uppstår (en nyckel får ett index som redan är upptaget)?",
+     "c": [
+      "4",
+      "2",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "Indexen blir [2, 9, 7, 6, 7]; 1 av dem har redan använts av en tidigare nyckel."
+    },
+    {
+     "q": "Nycklarna [79, 47, 49, 22, 51] läggs in i en hashtabell med h(x) = x mod 10. Hur många kollisioner uppstår (en nyckel får ett index som redan är upptaget)?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "Indexen blir [9, 7, 9, 2, 1]; 1 av dem har redan använts av en tidigare nyckel."
+    },
+    {
+     "q": "En hashtabell har 11 platser och hashfunktionen h(x) = x mod 11. På vilket index hamnar nyckeln 295?",
+     "c": [
+      "10",
+      "9",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "295 mod 11 = 9."
+    },
+    {
+     "q": "En hashtabell har 13 platser och hashfunktionen h(x) = x mod 13. På vilket index hamnar nyckeln 30?",
+     "c": [
+      "2",
+      "5",
+      "4",
+      "9"
+     ],
+     "a": 2,
+     "e": "30 mod 13 = 4."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 5, &#39;bil&#39;: 4, &#39;cykel&#39;: 6}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 11<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "11",
+      "15",
+      "44"
+     ],
+     "a": 2,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 4 till 15."
+    },
+    {
+     "q": "En hashtabell har 7 platser och hashfunktionen h(x) = x mod 7. På vilket index hamnar nyckeln 211?",
+     "c": [
+      "3",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "211 mod 7 = 1."
+    },
+    {
+     "q": "Nycklarna [90, 36, 62, 88, 70] läggs in i en hashtabell med h(x) = x mod 10. Hur många kollisioner uppstår (en nyckel får ett index som redan är upptaget)?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Indexen blir [0, 6, 2, 8, 0]; 1 av dem har redan använts av en tidigare nyckel."
+    },
+    {
+     "q": "En hashtabell har 13 platser och hashfunktionen h(x) = x mod 13. På vilket index hamnar nyckeln 152?",
+     "c": [
+      "4",
+      "10",
+      "9",
+      "11"
+     ],
+     "a": 2,
+     "e": "152 mod 13 = 9."
+    },
+    {
+     "q": "En hashtabell har 11 platser och hashfunktionen h(x) = x mod 11. På vilket index hamnar nyckeln 260?",
+     "c": [
+      "8",
+      "7",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "260 mod 11 = 7."
+    },
+    {
+     "q": "En hashtabell har 11 platser och hashfunktionen h(x) = x mod 11. På vilket index hamnar nyckeln 261?",
+     "c": [
+      "8",
+      "3",
+      "1",
+      "9"
+     ],
+     "a": 0,
+     "e": "261 mod 11 = 8."
+    },
+    {
+     "q": "Nycklarna [62, 17, 22, 45, 12] läggs in i en hashtabell med h(x) = x mod 11. Hur många kollisioner uppstår (en nyckel får ett index som redan är upptaget)?",
+     "c": [
+      "1",
+      "5",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Indexen blir [7, 6, 0, 1, 1]; 1 av dem har redan använts av en tidigare nyckel."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 8, &#39;bil&#39;: 7, &#39;cykel&#39;: 7}<br>d[&#39;apa&#39;] = d[&#39;apa&#39;] + 11<br>print(d[&#39;apa&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "88",
+      "8",
+      "11",
+      "19"
+     ],
+     "a": 3,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;apa&#39; ökar från 8 till 19."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 8, &#39;bil&#39;: 8, &#39;cykel&#39;: 8}<br>d[&#39;apa&#39;] = d[&#39;apa&#39;] + 20<br>print(d[&#39;apa&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "28",
+      "20",
+      "160",
+      "8"
+     ],
+     "a": 0,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;apa&#39; ökar från 8 till 28."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 6, &#39;bil&#39;: 3, &#39;cykel&#39;: 8}<br>d[&#39;cykel&#39;] = d[&#39;cykel&#39;] + 14<br>print(d[&#39;cykel&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "112",
+      "14",
+      "8",
+      "22"
+     ],
+     "a": 3,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;cykel&#39; ökar från 8 till 22."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 7, &#39;bil&#39;: 6, &#39;cykel&#39;: 6}<br>d[&#39;apa&#39;] = d[&#39;apa&#39;] + 13<br>print(d[&#39;apa&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "13",
+      "91",
+      "7"
+     ],
+     "a": 0,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;apa&#39; ökar från 7 till 20."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 3, &#39;bil&#39;: 6, &#39;cykel&#39;: 5}<br>d[&#39;cykel&#39;] = d[&#39;cykel&#39;] + 12<br>print(d[&#39;cykel&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "5",
+      "60",
+      "12",
+      "17"
+     ],
+     "a": 3,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;cykel&#39; ökar från 5 till 17."
+    },
+    {
+     "q": "En hashtabell har 13 platser och hashfunktionen h(x) = x mod 13. På vilket index hamnar nyckeln 230?",
+     "c": [
+      "6",
+      "10",
+      "4",
+      "9"
+     ],
+     "a": 3,
+     "e": "230 mod 13 = 9."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 5, &#39;bil&#39;: 7, &#39;cykel&#39;: 5}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 11<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "11",
+      "18",
+      "7",
+      "77"
+     ],
+     "a": 1,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 7 till 18."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 3, &#39;bil&#39;: 5, &#39;cykel&#39;: 2}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 12<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "60",
+      "17",
+      "5",
+      "12"
+     ],
+     "a": 1,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 5 till 17."
+    }
+   ]
+  },
+  {
+   "title": "Länkade listor",
+   "items": [
+    {
+     "q": "Listan är 45 → 47 → 15 → 9. Man sätter in 79 efter talet 15. Hur ser listan ut?",
+     "c": [
+      "79 → 45 → 47 → 15 → 9",
+      "45 → 47 → 15 → 79 → 9",
+      "45 → 47 → 15 → 9 → 79",
+      "45 → 47 → 79 → 15 → 9"
+     ],
+     "a": 1,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 15 pekar på den nya noden."
+    },
+    {
+     "q": "Listan är 36 → 31 → 14 → 47. Man sätter in 57 efter talet 14. Hur ser listan ut?",
+     "c": [
+      "36 → 31 → 14 → 57 → 47",
+      "36 → 31 → 57 → 14 → 47",
+      "57 → 36 → 31 → 14 → 47",
+      "36 → 31 → 14 → 47 → 57"
+     ],
+     "a": 0,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 14 pekar på den nya noden."
+    },
+    {
+     "q": "Listan är 34 → 6 → 24 → 13. Man tar bort talet 6 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "34 → 6 → 13",
+      "34 → 24 → 13",
+      "6 → 24 → 13",
+      "34"
+     ],
+     "a": 1,
+     "e": "Noden före 6 pekar nu direkt på 24."
+    },
+    {
+     "q": "Listan är 34 → 36 → 11 → 38. Man tar bort talet 11 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "34 → 36 → 38",
+      "34 → 36 → 11",
+      "36 → 11 → 38",
+      "34 → 36"
+     ],
+     "a": 0,
+     "e": "Noden före 11 pekar nu direkt på 38."
+    },
+    {
+     "q": "Listan är 10 → 29 → 43 → 37. Man sätter in 60 efter talet 29. Hur ser listan ut?",
+     "c": [
+      "10 → 29 → 43 → 37 → 60",
+      "10 → 60 → 29 → 43 → 37",
+      "10 → 29 → 60 → 43 → 37",
+      "60 → 10 → 29 → 43 → 37"
+     ],
+     "a": 2,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 29 pekar på den nya noden."
+    },
+    {
+     "q": "Listan är 30 → 24 → 32 → 37 → 39. Man sätter in 79 efter talet 37. Hur ser listan ut?",
+     "c": [
+      "79 → 30 → 24 → 32 → 37 → 39",
+      "30 → 24 → 32 → 79 → 37 → 39",
+      "30 → 24 → 32 → 37 → 39 → 79",
+      "30 → 24 → 32 → 37 → 79 → 39"
+     ],
+     "a": 3,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 37 pekar på den nya noden."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 43 → 32 → 31 → 46. Hur många noder måste man gå igenom från huvudet för att nå talet 31 (huvudet räknas med)?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Man följer pekarna nod för nod: 3 steg."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 2 → 35 → 6 → 22 → 28. Hur många noder måste man gå igenom från huvudet för att nå talet 35 (huvudet räknas med)?",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "Man följer pekarna nod för nod: 2 steg."
+    },
+    {
+     "q": "Listan är 21 → 34 → 17 → 48 → 35 → 25. Man tar bort talet 34 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "21",
+      "34 → 17 → 48 → 35 → 25",
+      "21 → 34 → 48 → 35 → 25",
+      "21 → 17 → 48 → 35 → 25"
+     ],
+     "a": 3,
+     "e": "Noden före 34 pekar nu direkt på 17."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 29 → 21 → 18 → 34. Hur många noder måste man gå igenom från huvudet för att nå talet 18 (huvudet räknas med)?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "Man följer pekarna nod för nod: 3 steg."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 1 → 5 → 41 → 27 → 33 → 19. Hur många noder måste man gå igenom från huvudet för att nå talet 41 (huvudet räknas med)?",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "Man följer pekarna nod för nod: 3 steg."
+    },
+    {
+     "q": "Listan är 29 → 1 → 43 → 3. Man sätter in 66 efter talet 43. Hur ser listan ut?",
+     "c": [
+      "29 → 1 → 43 → 3 → 66",
+      "29 → 1 → 43 → 66 → 3",
+      "66 → 29 → 1 → 43 → 3",
+      "29 → 1 → 66 → 43 → 3"
+     ],
+     "a": 1,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 43 pekar på den nya noden."
+    },
+    {
+     "q": "Listan är 31 → 34 → 22 → 10. Man tar bort talet 22 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "31 → 34 → 22",
+      "31 → 34",
+      "31 → 34 → 10",
+      "34 → 22 → 10"
+     ],
+     "a": 2,
+     "e": "Noden före 22 pekar nu direkt på 10."
+    },
+    {
+     "q": "Listan är 21 → 35 → 13 → 7 → 37 → 41. Man tar bort talet 35 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "35 → 13 → 7 → 37 → 41",
+      "21 → 35 → 7 → 37 → 41",
+      "21 → 13 → 7 → 37 → 41",
+      "21"
+     ],
+     "a": 2,
+     "e": "Noden före 35 pekar nu direkt på 13."
+    },
+    {
+     "q": "Listan är 8 → 1 → 22 → 12. Man tar bort talet 1 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "8 → 22 → 12",
+      "8 → 1 → 12",
+      "1 → 22 → 12",
+      "8"
+     ],
+     "a": 0,
+     "e": "Noden före 1 pekar nu direkt på 22."
+    },
+    {
+     "q": "Listan är 13 → 42 → 24 → 11 → 38. Man sätter in 84 efter talet 24. Hur ser listan ut?",
+     "c": [
+      "84 → 13 → 42 → 24 → 11 → 38",
+      "13 → 42 → 84 → 24 → 11 → 38",
+      "13 → 42 → 24 → 11 → 38 → 84",
+      "13 → 42 → 24 → 84 → 11 → 38"
+     ],
+     "a": 3,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 24 pekar på den nya noden."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 30 → 20 → 23 → 40 → 38 → 41. Hur många noder måste man gå igenom från huvudet för att nå talet 40 (huvudet räknas med)?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 1,
+     "e": "Man följer pekarna nod för nod: 4 steg."
+    },
+    {
+     "q": "Listan är 8 → 47 → 40 → 49 → 29 → 39. Man tar bort talet 49 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "47 → 40 → 49 → 29 → 39",
+      "8 → 47 → 40",
+      "8 → 47 → 40 → 49 → 39",
+      "8 → 47 → 40 → 29 → 39"
+     ],
+     "a": 3,
+     "e": "Noden före 49 pekar nu direkt på 29."
+    },
+    {
+     "q": "Listan är 19 → 25 → 15 → 2 → 12. Man sätter in 52 efter talet 2. Hur ser listan ut?",
+     "c": [
+      "19 → 25 → 15 → 2 → 52 → 12",
+      "19 → 25 → 15 → 2 → 12 → 52",
+      "52 → 19 → 25 → 15 → 2 → 12",
+      "19 → 25 → 15 → 52 → 2 → 12"
+     ],
+     "a": 0,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 2 pekar på den nya noden."
+    },
+    {
+     "q": "Listan är 19 → 40 → 26 → 1 → 43 → 4. Man tar bort talet 40 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "19",
+      "19 → 26 → 1 → 43 → 4",
+      "19 → 40 → 1 → 43 → 4",
+      "40 → 26 → 1 → 43 → 4"
+     ],
+     "a": 1,
+     "e": "Noden före 40 pekar nu direkt på 26."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vilket begrepp passar till beskrivningen: LIFO: det som lades in sist tas ut först?",
+     "c": [
+      "stack",
+      "kö",
+      "array",
+      "kollision"
+     ],
+     "a": 0,
+     "e": "”stack”: LIFO: det som lades in sist tas ut först."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: Pythons hashtabell med par av nyckel och värde?",
+     "c": [
+      "ordbok (dictionary)",
+      "länkad lista",
+      "pekare (referens)",
+      "nod"
+     ],
+     "a": 0,
+     "e": "”ordbok (dictionary)”: Pythons hashtabell med par av nyckel och värde."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: element i följd med direkt åtkomst via index?",
+     "c": [
+      "länkad lista",
+      "stack",
+      "array",
+      "hashfunktion"
+     ],
+     "a": 2,
+     "e": "”array”: element i följd med direkt åtkomst via index."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "länkad lista – ett element som innehåller ett värde och en pekare",
+      "hashfunktion – två nycklar får samma index i en hashtabell",
+      "nod – FIFO: det som lades in först tas ut först",
+      "kollision – två nycklar får samma index i en hashtabell"
+     ],
+     "a": 3,
+     "e": "”kollision”: två nycklar får samma index i en hashtabell."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: visar var nästa element finns i minnet?",
+     "c": [
+      "hashtabell",
+      "kollision",
+      "ordbok (dictionary)",
+      "pekare (referens)"
+     ],
+     "a": 3,
+     "e": "”pekare (referens)”: visar var nästa element finns i minnet."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: lagrar värden på ett index som räknas fram med en hashfunktion?",
+     "c": [
+      "hashtabell",
+      "kollision",
+      "nod",
+      "pekare (referens)"
+     ],
+     "a": 0,
+     "e": "”hashtabell”: lagrar värden på ett index som räknas fram med en hashfunktion."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "kö – FIFO: det som lades in först tas ut först",
+      "kollision – två nycklar får samma index i en hashtabell",
+      "nod – ett element som innehåller ett värde och en pekare",
+      "stack – visar var nästa element finns i minnet"
+     ],
+     "a": 3,
+     "e": "Rätt par är: stack – LIFO: det som lades in sist tas ut först."
+    },
+    {
+     "q": "Vad betyder begreppet ”nod”?",
+     "c": [
+      "element i följd med direkt åtkomst via index",
+      "visar var nästa element finns i minnet",
+      "noder där varje nod pekar på nästa",
+      "ett element som innehåller ett värde och en pekare"
+     ],
+     "a": 3,
+     "e": "”nod”: ett element som innehåller ett värde och en pekare."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "ordbok (dictionary) – Pythons hashtabell med par av nyckel och värde",
+      "kollision – element i följd med direkt åtkomst via index",
+      "hashtabell – lagrar värden på ett index som räknas fram med en hashfunktion",
+      "hashfunktion – räknar fram ett index från en nyckel"
+     ],
+     "a": 1,
+     "e": "Rätt par är: kollision – två nycklar får samma index i en hashtabell."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: FIFO: det som lades in först tas ut först?",
+     "c": [
+      "array",
+      "kö",
+      "hashfunktion",
+      "nod"
+     ],
+     "a": 1,
+     "e": "”kö”: FIFO: det som lades in först tas ut först."
+    },
+    {
+     "q": "Vad betyder begreppet ”kö”?",
+     "c": [
+      "lagrar värden på ett index som räknas fram med en hashfunktion",
+      "visar var nästa element finns i minnet",
+      "FIFO: det som lades in först tas ut först",
+      "LIFO: det som lades in sist tas ut först"
+     ],
+     "a": 2,
+     "e": "”kö”: FIFO: det som lades in först tas ut först."
+    },
+    {
+     "q": "Vad betyder begreppet ”länkad lista”?",
+     "c": [
+      "Pythons hashtabell med par av nyckel och värde",
+      "noder där varje nod pekar på nästa",
+      "räknar fram ett index från en nyckel",
+      "element i följd med direkt åtkomst via index"
+     ],
+     "a": 1,
+     "e": "”länkad lista”: noder där varje nod pekar på nästa."
+    },
+    {
+     "q": "Vad betyder begreppet ”ordbok (dictionary)”?",
+     "c": [
+      "Pythons hashtabell med par av nyckel och värde",
+      "visar var nästa element finns i minnet",
+      "räknar fram ett index från en nyckel",
+      "två nycklar får samma index i en hashtabell"
+     ],
+     "a": 0,
+     "e": "”ordbok (dictionary)”: Pythons hashtabell med par av nyckel och värde."
+    },
+    {
+     "q": "Vad betyder begreppet ”array”?",
+     "c": [
+      "ett element som innehåller ett värde och en pekare",
+      "två nycklar får samma index i en hashtabell",
+      "Pythons hashtabell med par av nyckel och värde",
+      "element i följd med direkt åtkomst via index"
+     ],
+     "a": 3,
+     "e": "”array”: element i följd med direkt åtkomst via index."
+    },
+    {
+     "q": "Vad betyder begreppet ”pekare (referens)”?",
+     "c": [
+      "visar var nästa element finns i minnet",
+      "lagrar värden på ett index som räknas fram med en hashfunktion",
+      "räknar fram ett index från en nyckel",
+      "Pythons hashtabell med par av nyckel och värde"
+     ],
+     "a": 0,
+     "e": "”pekare (referens)”: visar var nästa element finns i minnet."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "kollision – ett element som innehåller ett värde och en pekare",
+      "hashtabell – lagrar värden på ett index som räknas fram med en hashfunktion",
+      "hashfunktion – FIFO: det som lades in först tas ut först",
+      "pekare (referens) – Pythons hashtabell med par av nyckel och värde"
+     ],
+     "a": 1,
+     "e": "”hashtabell”: lagrar värden på ett index som räknas fram med en hashfunktion."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: räknar fram ett index från en nyckel?",
+     "c": [
+      "ordbok (dictionary)",
+      "array",
+      "hashfunktion",
+      "nod"
+     ],
+     "a": 2,
+     "e": "”hashfunktion”: räknar fram ett index från en nyckel."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: ett element som innehåller ett värde och en pekare?",
+     "c": [
+      "stack",
+      "kollision",
+      "nod",
+      "hashtabell"
+     ],
+     "a": 2,
+     "e": "”nod”: ett element som innehåller ett värde och en pekare."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "länkad lista – noder där varje nod pekar på nästa",
+      "nod – räknar fram ett index från en nyckel",
+      "hashfunktion – räknar fram ett index från en nyckel",
+      "pekare (referens) – visar var nästa element finns i minnet"
+     ],
+     "a": 1,
+     "e": "Rätt par är: nod – ett element som innehåller ett värde och en pekare."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: noder där varje nod pekar på nästa?",
+     "c": [
+      "hashfunktion",
+      "kö",
+      "länkad lista",
+      "pekare (referens)"
+     ],
+     "a": 2,
+     "e": "”länkad lista”: noder där varje nod pekar på nästa."
+    }
+   ]
+  },
+  {
+   "title": "Vad går snabbt?",
+   "items": [
+    {
+     "q": "Vilket av dessa hör till snabbt i en array?",
+     "c": [
+      "slå upp ett telefonnummer via namn",
+      "läsa element nummer 500",
+      "ta bort det första elementet",
+      "sätta in efter en känd nod"
+     ],
+     "a": 1,
+     "e": "”läsa element nummer 500” hör till snabbt i en array."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en array?",
+     "c": [
+      "hitta priset för en vara via streckkod",
+      "sätta in efter en känd nod",
+      "hoppa direkt till sista elementet",
+      "sätta in ett element i början"
+     ],
+     "a": 2,
+     "e": "”hoppa direkt till sista elementet” hör till snabbt i en array."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en hashtabell?",
+     "c": [
+      "hitta priset för en vara via streckkod",
+      "hoppa direkt till sista elementet",
+      "sätta in ett element i början",
+      "ändra värdet på index 3"
+     ],
+     "a": 0,
+     "e": "”hitta priset för en vara via streckkod” hör till snabbt i en hashtabell."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en hashtabell?",
+     "c": [
+      "sätta in efter en känd nod",
+      "hoppa direkt till sista elementet",
+      "slå upp ett telefonnummer via namn",
+      "läsa element nummer 500"
+     ],
+     "a": 2,
+     "e": "”slå upp ett telefonnummer via namn” hör till snabbt i en hashtabell."
+    },
+    {
+     "q": "På en tom kö (queue) görs följande operationer: enqueue(67), enqueue(26), dequeue, enqueue(30), dequeue, dequeue, enqueue(24). Vilket element togs ut sist?",
+     "c": [
+      "30",
+      "67",
+      "26",
+      "24"
+     ],
+     "a": 0,
+     "e": "Följ operationerna en i taget (FIFO)."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en array?",
+     "c": [
+      "ändra värdet på index 3",
+      "slå upp ett telefonnummer via namn",
+      "sätta in efter en känd nod",
+      "hitta priset för en vara via streckkod"
+     ],
+     "a": 0,
+     "e": "”ändra värdet på index 3” hör till snabbt i en array."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en länkad lista?",
+     "c": [
+      "hoppa direkt till sista elementet",
+      "kontrollera om ett användarnamn finns",
+      "ta bort det första elementet",
+      "läsa element nummer 500"
+     ],
+     "a": 2,
+     "e": "”ta bort det första elementet” hör till snabbt i en länkad lista."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(84), pop, push(49), pop, push(15). Vilket element tas ut nästa gång?",
+     "c": [
+      "84",
+      "49",
+      "15",
+      "1"
+     ],
+     "a": 2,
+     "e": "En stack fungerar enligt LIFO (det som läggs in sist tas ut först); en kö enligt FIFO (det som läggs in först tas ut först)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till snabbt i en länkad lista?",
+     "c": [
+      "sätta in ett element i början",
+      "ta bort det första elementet",
+      "sätta in efter en känd nod",
+      "hoppa direkt till sista elementet"
+     ],
+     "a": 3,
+     "e": "”hoppa direkt till sista elementet” hör till snabbt i en array."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(12), push(53), push(14), pop, push(91), push(76). Vilket element tas ut nästa gång?",
+     "c": [
+      "14",
+      "12",
+      "4",
+      "76"
+     ],
+     "a": 3,
+     "e": "En stack fungerar enligt LIFO (det som läggs in sist tas ut först); en kö enligt FIFO (det som läggs in först tas ut först)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till snabbt i en hashtabell?",
+     "c": [
+      "ta bort det första elementet",
+      "slå upp ett telefonnummer via namn",
+      "kontrollera om ett användarnamn finns",
+      "hitta priset för en vara via streckkod"
+     ],
+     "a": 0,
+     "e": "”ta bort det första elementet” hör till snabbt i en länkad lista."
+    },
+    {
+     "q": "På en tom kö (queue) görs följande operationer: enqueue(26), enqueue(75), dequeue, enqueue(67), dequeue, enqueue(85), enqueue(53). Vilket element togs ut sist?",
+     "c": [
+      "85",
+      "26",
+      "75",
+      "53"
+     ],
+     "a": 2,
+     "e": "Följ operationerna en i taget (FIFO)."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(89), pop, push(77), push(47), push(30). Vilket element tas ut nästa gång?",
+     "c": [
+      "30",
+      "77",
+      "3",
+      "89"
+     ],
+     "a": 0,
+     "e": "En stack fungerar enligt LIFO (det som läggs in sist tas ut först); en kö enligt FIFO (det som läggs in först tas ut först)."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en länkad lista?",
+     "c": [
+      "hoppa direkt till sista elementet",
+      "slå upp ett telefonnummer via namn",
+      "hitta priset för en vara via streckkod",
+      "sätta in efter en känd nod"
+     ],
+     "a": 3,
+     "e": "”sätta in efter en känd nod” hör till snabbt i en länkad lista."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(48), push(38), pop, push(83), push(76), pop. Vilket element togs ut sist?",
+     "c": [
+      "38",
+      "76",
+      "83",
+      "48"
+     ],
+     "a": 1,
+     "e": "Följ operationerna en i taget (LIFO)."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(18), push(19), pop, push(29), pop, push(31), push(25), pop. Vilket element tas ut nästa gång?",
+     "c": [
+      "25",
+      "18",
+      "29",
+      "31"
+     ],
+     "a": 3,
+     "e": "En stack fungerar enligt LIFO (det som läggs in sist tas ut först); en kö enligt FIFO (det som läggs in först tas ut först)."
+    },
+    {
+     "q": "På en tom stack görs följande operationer: push(97), push(38), push(54), push(60), push(40), pop. Vilket element tas ut nästa gång?",
+     "c": [
+      "40",
+      "60",
+      "97",
+      "4"
+     ],
+     "a": 1,
+     "e": "En stack fungerar enligt LIFO (det som läggs in sist tas ut först); en kö enligt FIFO (det som läggs in först tas ut först)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till snabbt i en array?",
+     "c": [
+      "ändra värdet på index 3",
+      "läsa element nummer 500",
+      "hoppa direkt till sista elementet",
+      "hitta priset för en vara via streckkod"
+     ],
+     "a": 3,
+     "e": "”hitta priset för en vara via streckkod” hör till snabbt i en hashtabell."
+    },
+    {
+     "q": "Vilket av dessa hör inte till snabbt i en hashtabell?",
+     "c": [
+      "kontrollera om ett användarnamn finns",
+      "ändra värdet på index 3",
+      "slå upp ett telefonnummer via namn",
+      "hitta priset för en vara via streckkod"
+     ],
+     "a": 1,
+     "e": "”ändra värdet på index 3” hör till snabbt i en array."
+    },
+    {
+     "q": "Vilket av dessa hör till snabbt i en hashtabell?",
+     "c": [
+      "sätta in efter en känd nod",
+      "kontrollera om ett användarnamn finns",
+      "ändra värdet på index 3",
+      "ta bort det första elementet"
+     ],
+     "a": 1,
+     "e": "”kontrollera om ett användarnamn finns” hör till snabbt i en hashtabell."
+    }
+   ]
+  },
+  {
+   "title": "Blandade uppgifter",
+   "items": [
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 9, &#39;bil&#39;: 9, &#39;cykel&#39;: 6}<br>d[&#39;apa&#39;] = d[&#39;apa&#39;] + 12<br>print(d[&#39;apa&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "108",
+      "9",
+      "21",
+      "12"
+     ],
+     "a": 2,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;apa&#39; ökar från 9 till 21."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 16 → 40 → 46 → 11 → 9. Hur många noder måste man gå igenom från huvudet för att nå talet 46 (huvudet räknas med)?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 3,
+     "e": "Man följer pekarna nod för nod: 3 steg."
+    },
+    {
+     "q": "Vilket påstående om datastrukturer är sant?",
+     "c": [
+      "En ordbok i Python bygger på en hashtabell.",
+      "I en länkad lista når man element 100 direkt.",
+      "En hashtabell måste sökas igenom från början.",
+      "Två nycklar kan aldrig få samma index."
+     ],
+     "a": 0,
+     "e": "En ordbok i Python bygger på en hashtabell."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 6, &#39;bil&#39;: 9, &#39;cykel&#39;: 9}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 13<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "117",
+      "22",
+      "9"
+     ],
+     "a": 2,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 9 till 22."
+    },
+    {
+     "q": "Vilket påstående om datastrukturer är falskt?",
+     "c": [
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "Kollisioner hanteras t.ex. med listor på varje index.",
+      "Två nycklar kan aldrig få samma index.",
+      "En ordbok i Python bygger på en hashtabell."
+     ],
+     "a": 2,
+     "e": "Meningen ”Två nycklar kan aldrig få samma index” är falsk. Det kallas kollision och händer ofta."
+    },
+    {
+     "q": "Listan är 29 → 4 → 38 → 49 → 18. Man sätter in 88 efter talet 49. Hur ser listan ut?",
+     "c": [
+      "29 → 4 → 38 → 49 → 18 → 88",
+      "29 → 4 → 38 → 49 → 88 → 18",
+      "29 → 4 → 38 → 88 → 49 → 18",
+      "88 → 29 → 4 → 38 → 49 → 18"
+     ],
+     "a": 1,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 49 pekar på den nya noden."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 8, &#39;bil&#39;: 8, &#39;cykel&#39;: 5}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 12<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "12",
+      "20",
+      "96",
+      "8"
+     ],
+     "a": 1,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 8 till 20."
+    },
+    {
+     "q": "En enkellänkad lista innehåller 17 → 14 → 1 → 25 → 27 → 11. Hur många noder måste man gå igenom från huvudet för att nå talet 25 (huvudet räknas med)?",
+     "c": [
+      "1",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "Man följer pekarna nod för nod: 4 steg."
+    },
+    {
+     "q": "Vilken mening om datastrukturer stämmer?",
+     "c": [
+      "Två nycklar kan aldrig få samma index.",
+      "En hashtabell måste sökas igenom från början.",
+      "En kö fungerar enligt LIFO.",
+      "Kollisioner hanteras t.ex. med listor på varje index."
+     ],
+     "a": 3,
+     "e": "Kollisioner hanteras t.ex. med listor på varje index."
+    },
+    {
+     "q": "Vilken mening om datastrukturer stämmer inte?",
+     "c": [
+      "Två nycklar kan aldrig få samma index.",
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "Kollisioner hanteras t.ex. med listor på varje index.",
+      "En ordbok i Python bygger på en hashtabell."
+     ],
+     "a": 0,
+     "e": "Meningen ”Två nycklar kan aldrig få samma index” är falsk. Det kallas kollision och händer ofta."
+    },
+    {
+     "q": "Vilken mening om datastrukturer stämmer?",
+     "c": [
+      "En hashtabell måste sökas igenom från början.",
+      "En kö fungerar enligt LIFO.",
+      "Två nycklar kan aldrig få samma index.",
+      "I en länkad lista måste man gå från början för att nå ett element."
+     ],
+     "a": 3,
+     "e": "I en länkad lista måste man gå från början för att nå ett element."
+    },
+    {
+     "q": "Vilken mening om datastrukturer stämmer inte?",
+     "c": [
+      "En kö fungerar enligt LIFO.",
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "En stack fungerar enligt LIFO.",
+      "Kollisioner hanteras t.ex. med listor på varje index."
+     ],
+     "a": 0,
+     "e": "Meningen ”En kö fungerar enligt LIFO” är falsk. En kö fungerar enligt FIFO."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 6, &#39;bil&#39;: 7, &#39;cykel&#39;: 9}<br>d[&#39;bil&#39;] = d[&#39;bil&#39;] + 20<br>print(d[&#39;bil&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "27",
+      "20",
+      "7",
+      "140"
+     ],
+     "a": 0,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;bil&#39; ökar från 7 till 27."
+    },
+    {
+     "q": "Listan är 43 → 38 → 13 → 14. Man sätter in 96 efter talet 13. Hur ser listan ut?",
+     "c": [
+      "43 → 38 → 13 → 14 → 96",
+      "43 → 38 → 96 → 13 → 14",
+      "43 → 38 → 13 → 96 → 14",
+      "96 → 43 → 38 → 13 → 14"
+     ],
+     "a": 2,
+     "e": "Den nya noden pekar på den gamla efterföljaren, och 13 pekar på den nya noden."
+    },
+    {
+     "q": "Vilken mening om datastrukturer stämmer inte?",
+     "c": [
+      "I en länkad lista når man element 100 direkt.",
+      "En stack fungerar enligt LIFO.",
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "Kollisioner hanteras t.ex. med listor på varje index."
+     ],
+     "a": 0,
+     "e": "Meningen ”I en länkad lista når man element 100 direkt” är falsk. Man måste följa pekarna från början."
+    },
+    {
+     "q": "Vilket påstående om datastrukturer är falskt?",
+     "c": [
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "En kö fungerar enligt LIFO.",
+      "En stack fungerar enligt LIFO.",
+      "Kollisioner hanteras t.ex. med listor på varje index."
+     ],
+     "a": 1,
+     "e": "Meningen ”En kö fungerar enligt LIFO” är falsk. En kö fungerar enligt FIFO."
+    },
+    {
+     "q": "En hashtabell har 13 platser och hashfunktionen h(x) = x mod 13. På vilket index hamnar nyckeln 41?",
+     "c": [
+      "13",
+      "2",
+      "11",
+      "3"
+     ],
+     "a": 1,
+     "e": "41 mod 13 = 2."
+    },
+    {
+     "q": "Vilket påstående om datastrukturer är falskt?",
+     "c": [
+      "En ordbok i Python bygger på en hashtabell.",
+      "I en länkad lista måste man gå från början för att nå ett element.",
+      "I en länkad lista når man element 100 direkt.",
+      "En stack fungerar enligt LIFO."
+     ],
+     "a": 2,
+     "e": "Meningen ”I en länkad lista når man element 100 direkt” är falsk. Man måste följa pekarna från början."
+    },
+    {
+     "q": "Listan är 15 → 7 → 32 → 25 → 24. Man tar bort talet 25 genom att låta föregående nod peka på nästa. Hur ser listan ut?",
+     "c": [
+      "15 → 7 → 32 → 25",
+      "7 → 32 → 25 → 24",
+      "15 → 7 → 32",
+      "15 → 7 → 32 → 24"
+     ],
+     "a": 3,
+     "e": "Noden före 25 pekar nu direkt på 24."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;apa&#39;: 7, &#39;bil&#39;: 8, &#39;cykel&#39;: 1}<br>d[&#39;apa&#39;] = d[&#39;apa&#39;] + 13<br>print(d[&#39;apa&#39;])</span>Vad skriver programmet ut?",
+     "c": [
+      "91",
+      "20",
+      "7",
+      "13"
+     ],
+     "a": 1,
+     "e": "En ordbok (dictionary) är en hashtabell: värdet för &#39;apa&#39; ökar från 7 till 20."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}

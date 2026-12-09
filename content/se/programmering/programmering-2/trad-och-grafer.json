@@ -1,0 +1,1157 @@
+{
+ "slug": "trad-och-grafer",
+ "title": "Träd, grafer och kortaste vägen",
+ "seo_title": "Träd och grafer – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Träd och grafer",
+ "domain": "Algoritmer och datastrukturer",
+ "standard_code": "Gy25 Programmering nivå 2 · Algoritmer och datastrukturer",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven bygger binära sökträd, genomlöper träd och grafer och beräknar kortaste vägar med Dijkstras algoritm. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på träd och grafer i programmering, Programmering nivå 2: rot, noder och löv, binära sökträd, inorder, grafer, bredden-först- och djupet-först-sökning och Dijkstras algoritm. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Bredden först med kö, djupet först med stack",
+ "key_sub": "Dijkstra väljer alltid noden med kortast känt avstånd och förbättrar sedan avstånden till dess grannar.",
+ "body_html": "<h2>Så tänker du</h2><p>I ett <b>binärt sökträd</b> hamnar mindre värden till vänster och större till höger; <b>inorder</b> ger dem i sorterad ordning.</p><p><b>Bredden-först-sökning</b> besöker nivå för nivå, <b>djupet-först-sökning</b> går så långt som möjligt först.</p><p><b>Dijkstras algoritm</b> hittar kortaste vägen i grafer med icke-negativa vikter.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>Kanter A–B: 4, A–C: 1, C–B: 2. Kortaste väg från A till B?</p><p class='sn-ex-s'>Direkt: 4.</p><p class='sn-ex-s'>Via C: 1 + 2 = 3.</p><p class='sn-ex-a'>Svar: 3</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Tro att den direkta kanten alltid är kortast.</td><td>En omväg kan vara kortare.</td></tr><tr><td>Blanda ihop bredden först och djupet först.</td><td>Bredden först nivå för nivå, djupet först så långt som möjligt.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Var används grafer?",
+   "a": "I navigationsappar, sociala nätverk och när datapaket skickas genom internet."
+  },
+  {
+   "q": "Varför ska ett sökträd vara balanserat?",
+   "a": "Annars blir det som en lista och sökningen tar O(n)."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Träd",
+   "items": [
+    {
+     "q": "Värdena [43, 6, 24, 55, 42, 23, 31, 22] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en inordertraversering (vänster, rot, höger)?",
+     "c": [
+      "6 22 23 24 31 42 43 55",
+      "43 6 24 23 22 42 31 55",
+      "55 43 42 31 24 23 22 6",
+      "43 6 24 55 42 23 31 22"
+     ],
+     "a": 0,
+     "e": "I ett binärt sökträd ger inorder värdena från minst till störst."
+    },
+    {
+     "q": "Värdena [32, 6, 7, 41, 8, 37] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 1,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 4."
+    },
+    {
+     "q": "Värdena [41, 1, 5, 13, 6, 44, 42] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "44 42 41 13 6 5 1",
+      "1 5 6 13 41 42 44",
+      "41 1 5 13 6 44 42",
+      "42 44 6 13 5 1 41"
+     ],
+     "a": 2,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [50, 17, 13, 20, 48, 36] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "13 17 20 36 48 50",
+      "50 17 13 20 48 36",
+      "36 48 20 13 17 50",
+      "50 48 36 20 17 13"
+     ],
+     "a": 1,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [18, 49, 58, 54, 15, 51] sätts in ett i taget i ett tomt binärt sökträd. Hur många löv (noder utan barn) har trädet?",
+     "c": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "e": "Räkna noderna utan vänster- och högerbarn: 2."
+    },
+    {
+     "q": "Värdena [15, 44, 27, 1, 18, 45, 36, 17] sätts in ett i taget i ett tomt binärt sökträd. Hur många löv (noder utan barn) har trädet?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "Räkna noderna utan vänster- och högerbarn: 4."
+    },
+    {
+     "q": "Värdena [13, 59, 7, 1, 11, 56, 46] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "1 7 11 13 46 56 59",
+      "46 56 11 1 7 59 13",
+      "59 56 46 13 11 7 1",
+      "13 7 1 11 59 56 46"
+     ],
+     "a": 3,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [23, 39, 32, 43, 12, 34] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 4."
+    },
+    {
+     "q": "Värdena [40, 57, 7, 33, 36, 19] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "3",
+      "6",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 4."
+    },
+    {
+     "q": "Värdena [27, 49, 23, 8, 37, 1, 36] sätts in ett i taget i ett tomt binärt sökträd. Hur många löv (noder utan barn) har trädet?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "Räkna noderna utan vänster- och högerbarn: 2."
+    },
+    {
+     "q": "Värdena [29, 52, 50, 56, 21, 6, 43, 26] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "29 21 6 26 52 50 43 56",
+      "6 21 26 29 43 50 52 56",
+      "56 52 50 43 29 26 21 6",
+      "26 43 6 21 56 50 52 29"
+     ],
+     "a": 0,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [29, 44, 45, 58, 26, 59] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "29 26 44 45 58 59",
+      "59 26 58 45 44 29",
+      "26 29 44 45 58 59",
+      "59 58 45 44 29 26"
+     ],
+     "a": 0,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [23, 28, 54, 34, 19, 48] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 5."
+    },
+    {
+     "q": "Värdena [5, 25, 13, 19, 26, 2] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "26 25 19 13 5 2",
+      "2 5 13 19 25 26",
+      "2 26 19 13 25 5",
+      "5 2 25 13 19 26"
+     ],
+     "a": 3,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [29, 17, 4, 26, 7, 35, 56] sätts in ett i taget i ett tomt binärt sökträd. Hur många löv (noder utan barn) har trädet?",
+     "c": [
+      "4",
+      "7",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Räkna noderna utan vänster- och högerbarn: 3."
+    },
+    {
+     "q": "Värdena [14, 29, 5, 19, 30, 20, 11] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "5",
+      "7",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 4."
+    },
+    {
+     "q": "Värdena [42, 15, 36, 40, 30, 53] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 2,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 4."
+    },
+    {
+     "q": "Värdena [44, 33, 37, 41, 57, 52, 20] sätts in ett i taget i ett tomt binärt sökträd. Vad ger en preordertraversering (rot, vänster, höger)?",
+     "c": [
+      "20 33 37 41 44 52 57",
+      "44 33 20 37 41 57 52",
+      "20 52 57 41 37 33 44",
+      "57 52 44 41 37 33 20"
+     ],
+     "a": 1,
+     "e": "Preorder: först roten, sedan det vänstra delträdet och sist det högra delträdet."
+    },
+    {
+     "q": "Värdena [26, 21, 15, 44, 6, 24, 22, 16] sätts in ett i taget i ett tomt binärt sökträd. Hur många löv (noder utan barn) har trädet?",
+     "c": [
+      "4",
+      "3",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Räkna noderna utan vänster- och högerbarn: 4."
+    },
+    {
+     "q": "Värdena [1, 16, 23, 34, 36, 52] sätts in ett i taget i ett tomt binärt sökträd. Hur högt är trädet (ett träd med bara en rot har höjden 1)?",
+     "c": [
+      "5",
+      "3",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "e": "Höjden är antalet noder på den längsta vägen från roten till ett löv: 6."
+    }
+   ]
+  },
+  {
+   "title": "Grafsökning",
+   "items": [
+    {
+     "q": "En graf har kanterna A–B, A–C, A–E, B–D, B–E. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A B C D E",
+      "A B D E C",
+      "A B C E D",
+      "A E D C B"
+     ],
+     "a": 2,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, B–C, C–D, C–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "B är förbunden med A, C."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, A–E, B–E, D–E. Hur många kanter har den kortaste vägen från A till <b>D</b>?",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Börja i A och gå lager för lager via grannarna: D nås efter 1 kanter."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, B–C, D–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "8",
+      "4",
+      "5",
+      "9"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 4 = 8."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, B–C, B–E, D–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "6",
+      "5",
+      "13",
+      "12"
+     ],
+     "a": 3,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, A–E, B–D, C–D. Hur många kanter har grafen?",
+     "c": [
+      "5",
+      "7",
+      "12",
+      "6"
+     ],
+     "a": 3,
+     "e": "Räkna paren i listan: 6."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–E, B–C, B–D, C–D, C–F, D–F. Vilken grad har noden <b>E</b>?",
+     "c": [
+      "8",
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "E är förbunden med A."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–D, A–E, B–C, B–E, B–F. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A B C E F D",
+      "A F E D C B",
+      "A B C D E F",
+      "A B D E C F"
+     ],
+     "a": 3,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–D, A–E, C–E. Hur många kanter har den kortaste vägen från A till <b>E</b>?",
+     "c": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "Börja i A och gå lager för lager via grannarna: E nås efter 1 kanter."
+    },
+    {
+     "q": "En graf har kanterna A–B, A–C, A–E, A–F, B–D, C–E. I vilken ordning besöker bredden-först-sökning (BFS) noderna från A (grannar i bokstavsordning)?",
+     "c": [
+      "A F E D C B",
+      "A B D C E F",
+      "A B C E F D",
+      "A B C D E F"
+     ],
+     "a": 2,
+     "e": "BFS besöker först alla grannar till A och sedan grannarnas grannar (med en kö)."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, B–D, B–E, C–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "10",
+      "5",
+      "6",
+      "11"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 5 = 10."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–D, C–D. Hur många kanter har grafen?",
+     "c": [
+      "7",
+      "12",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Räkna paren i listan: 6."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–D, D–F. Vad blir summan av alla noders grad?",
+     "c": [
+      "12",
+      "13",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 6 = 12."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, B–D, B–E, D–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "5",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "B är förbunden med A, D, E."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–F, D–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "B är förbunden med A, C, F."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, B–C, C–E, D–E. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "5",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "B är förbunden med A, C."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, B–C, C–D, C–E. Vad blir summan av alla noders grad?",
+     "c": [
+      "9",
+      "8",
+      "5",
+      "4"
+     ],
+     "a": 1,
+     "e": "Varje kant räknas två gånger, en gång i varje ände: 2 · 4 = 8."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–E, B–C, C–D, C–F, E–F. Vilken grad har noden <b>B</b>?",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "B är förbunden med A, C."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–D, A–E, B–C, B–E. Vilken grad har noden <b>E</b>?",
+     "c": [
+      "3",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "E är förbunden med A, B."
+    },
+    {
+     "q": "En oriktad graf har kanterna A–B, A–C, A–D, B–D, C–D, D–E. Hur många kanter har grafen?",
+     "c": [
+      "12",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "e": "Räkna paren i listan: 6."
+    }
+   ]
+  },
+  {
+   "title": "Dijkstras algoritm",
+   "items": [
+    {
+     "q": "En viktad graf har kanterna A–B: 2, A–D: 4, B–E: 6, C–D: 7, C–E: 8. Hur lång är den kortaste vägen från A till D (Dijkstras algoritm)?",
+     "c": [
+      "4",
+      "13",
+      "5",
+      "6"
+     ],
+     "a": 0,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 4."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 8, A–C: 1, A–D: 1, A–E: 7, C–D: 9, C–E: 7. Hur lång är den kortaste vägen från A till C (Dijkstras algoritm)?",
+     "c": [
+      "1",
+      "3",
+      "16",
+      "2"
+     ],
+     "a": 0,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 1."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 5, A–C: 9, A–D: 6, A–E: 9, B–C: 5, B–D: 4, B–E: 1. Hur lång är den kortaste vägen från A till D (Dijkstras algoritm)?",
+     "c": [
+      "19",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 2,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 6."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 1, A–D: 8, B–C: 6, B–D: 6, B–E: 9, C–D: 2, C–E: 5. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "18"
+     ],
+     "a": 1,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 1."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 4, A–C: 4, A–D: 1, B–D: 8, C–E: 8, D–E: 9. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "5",
+      "4",
+      "17",
+      "6"
+     ],
+     "a": 1,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 4."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 8, A–D: 1, B–C: 3, B–E: 6, C–D: 6. Hur lång är den kortaste vägen från A till D (Dijkstras algoritm)?",
+     "c": [
+      "2",
+      "12",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 1."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 6, A–C: 4, A–D: 7, A–E: 9, B–D: 9, B–E: 5, C–E: 2, D–E: 7. Hur lång är den kortaste vägen från A till D (Dijkstras algoritm)?",
+     "c": [
+      "24",
+      "8",
+      "9",
+      "7"
+     ],
+     "a": 3,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 7."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 5, A–D: 6, A–E: 1, B–C: 4, B–D: 7, C–D: 2. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "6",
+      "5",
+      "12",
+      "7"
+     ],
+     "a": 1,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 5."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 2, A–C: 5, A–D: 6, B–D: 6, B–E: 3, C–D: 2. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "12"
+     ],
+     "a": 0,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 2."
+    },
+    {
+     "q": "En viktad graf har kanterna A–E: 8, B–C: 9, B–D: 6, B–E: 7, C–D: 9. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "19",
+      "10",
+      "9",
+      "8"
+     ],
+     "a": 3,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 8."
+    },
+    {
+     "q": "En viktad graf har kanterna A–D: 2, A–E: 6, B–C: 4, B–E: 3, C–D: 9, C–E: 8. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "6",
+      "8",
+      "7",
+      "16"
+     ],
+     "a": 0,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 6."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 3, A–C: 5, A–E: 8, B–C: 4, C–D: 4, D–E: 8. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "9",
+      "8",
+      "16",
+      "10"
+     ],
+     "a": 1,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 8."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 8, B–C: 6, B–D: 4, B–E: 6, C–D: 8, C–E: 3, D–E: 9. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "15",
+      "22",
+      "16",
+      "14"
+     ],
+     "a": 3,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 14."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 6, B–C: 3, B–D: 2, B–E: 6, C–D: 6. Hur lång är den kortaste vägen från A till B (Dijkstras algoritm)?",
+     "c": [
+      "11",
+      "12",
+      "9",
+      "10"
+     ],
+     "a": 2,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 9."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 6, A–E: 3, B–C: 9, B–D: 3, B–E: 7, C–D: 8, C–E: 1. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "4",
+      "18",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 3."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 6, A–C: 1, A–D: 5, B–C: 5, B–E: 5, C–D: 3, C–E: 6. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "15",
+      "7",
+      "9",
+      "8"
+     ],
+     "a": 1,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 7."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 7, A–D: 2, A–E: 6, B–C: 5, B–E: 9, C–D: 7, D–E: 3. Hur lång är den kortaste vägen från A till D (Dijkstras algoritm)?",
+     "c": [
+      "19",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 2."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 3, B–C: 4, B–D: 7, C–D: 8, C–E: 9. Hur lång är den kortaste vägen från A till C (Dijkstras algoritm)?",
+     "c": [
+      "5",
+      "15",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 3."
+    },
+    {
+     "q": "En viktad graf har kanterna A–B: 4, A–D: 5, B–D: 2, C–D: 5, C–E: 8. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "12",
+      "19",
+      "20",
+      "18"
+     ],
+     "a": 3,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 18."
+    },
+    {
+     "q": "En viktad graf har kanterna A–C: 2, A–D: 3, A–E: 3, B–C: 5, D–E: 2. Hur lång är den kortaste vägen från A till E (Dijkstras algoritm)?",
+     "c": [
+      "3",
+      "7",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "Dijkstra väljer alltid den ej färdiga nod som har kortast känt avstånd och förbättrar grannarnas avstånd. Svar: 3."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "löv – mindre värden till vänster, större till höger",
+      "Dijkstras algoritm – den översta noden i ett träd",
+      "viktad graf – den översta noden i ett träd",
+      "binärt sökträd – mindre värden till vänster, större till höger"
+     ],
+     "a": 3,
+     "e": "”binärt sökträd”: mindre värden till vänster, större till höger."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "rot – datastruktur med en rot, grenar och löv",
+      "löv – nod utan barn",
+      "bredden-först-sökning – besöker noderna nivå för nivå med en kö",
+      "inorder – vänster delträd, roten, höger delträd"
+     ],
+     "a": 0,
+     "e": "Rätt par är: rot – den översta noden i ett träd."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: mindre värden till vänster, större till höger?",
+     "c": [
+      "djupet-först-sökning",
+      "träd",
+      "binärt sökträd",
+      "löv"
+     ],
+     "a": 2,
+     "e": "”binärt sökträd”: mindre värden till vänster, större till höger."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: kanterna har vikter, t.ex. avstånd?",
+     "c": [
+      "träd",
+      "bredden-först-sökning",
+      "binärt sökträd",
+      "viktad graf"
+     ],
+     "a": 3,
+     "e": "”viktad graf”: kanterna har vikter, t.ex. avstånd."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: noder som binds ihop av kanter?",
+     "c": [
+      "binärt sökträd",
+      "graf",
+      "Dijkstras algoritm",
+      "inorder"
+     ],
+     "a": 1,
+     "e": "”graf”: noder som binds ihop av kanter."
+    },
+    {
+     "q": "Vad betyder begreppet ”djupet-först-sökning”?",
+     "c": [
+      "går så långt som möjligt med en stack eller rekursion",
+      "mindre värden till vänster, större till höger",
+      "datastruktur med en rot, grenar och löv",
+      "noder som binds ihop av kanter"
+     ],
+     "a": 0,
+     "e": "”djupet-först-sökning”: går så långt som möjligt med en stack eller rekursion."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: hittar kortaste vägar i grafer med icke-negativa vikter?",
+     "c": [
+      "Dijkstras algoritm",
+      "graf",
+      "träd",
+      "bredden-först-sökning"
+     ],
+     "a": 0,
+     "e": "”Dijkstras algoritm”: hittar kortaste vägar i grafer med icke-negativa vikter."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "löv – nod utan barn",
+      "djupet-först-sökning – går så långt som möjligt med en stack eller rekursion",
+      "träd – hittar kortaste vägar i grafer med icke-negativa vikter",
+      "rot – den översta noden i ett träd"
+     ],
+     "a": 2,
+     "e": "Rätt par är: träd – datastruktur med en rot, grenar och löv."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: nod utan barn?",
+     "c": [
+      "löv",
+      "Dijkstras algoritm",
+      "djupet-först-sökning",
+      "graf"
+     ],
+     "a": 0,
+     "e": "”löv”: nod utan barn."
+    },
+    {
+     "q": "Vad betyder begreppet ”Dijkstras algoritm”?",
+     "c": [
+      "hittar kortaste vägar i grafer med icke-negativa vikter",
+      "besöker noderna nivå för nivå med en kö",
+      "den översta noden i ett träd",
+      "kanterna har vikter, t.ex. avstånd"
+     ],
+     "a": 0,
+     "e": "”Dijkstras algoritm”: hittar kortaste vägar i grafer med icke-negativa vikter."
+    },
+    {
+     "q": "Vad betyder begreppet ”binärt sökträd”?",
+     "c": [
+      "går så långt som möjligt med en stack eller rekursion",
+      "mindre värden till vänster, större till höger",
+      "kanterna har vikter, t.ex. avstånd",
+      "nod utan barn"
+     ],
+     "a": 1,
+     "e": "”binärt sökträd”: mindre värden till vänster, större till höger."
+    },
+    {
+     "q": "Vad betyder begreppet ”träd”?",
+     "c": [
+      "vänster delträd, roten, höger delträd",
+      "datastruktur med en rot, grenar och löv",
+      "kanterna har vikter, t.ex. avstånd",
+      "går så långt som möjligt med en stack eller rekursion"
+     ],
+     "a": 1,
+     "e": "”träd”: datastruktur med en rot, grenar och löv."
+    },
+    {
+     "q": "Vad betyder begreppet ”graf”?",
+     "c": [
+      "går så långt som möjligt med en stack eller rekursion",
+      "hittar kortaste vägar i grafer med icke-negativa vikter",
+      "noder som binds ihop av kanter",
+      "kanterna har vikter, t.ex. avstånd"
+     ],
+     "a": 2,
+     "e": "”graf”: noder som binds ihop av kanter."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "binärt sökträd – mindre värden till vänster, större till höger",
+      "bredden-först-sökning – besöker noderna nivå för nivå med en kö",
+      "rot – den översta noden i ett träd",
+      "träd – besöker noderna nivå för nivå med en kö"
+     ],
+     "a": 3,
+     "e": "Rätt par är: träd – datastruktur med en rot, grenar och löv."
+    },
+    {
+     "q": "Vad betyder begreppet ”bredden-först-sökning”?",
+     "c": [
+      "den översta noden i ett träd",
+      "hittar kortaste vägar i grafer med icke-negativa vikter",
+      "besöker noderna nivå för nivå med en kö",
+      "datastruktur med en rot, grenar och löv"
+     ],
+     "a": 2,
+     "e": "”bredden-först-sökning”: besöker noderna nivå för nivå med en kö."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: den översta noden i ett träd?",
+     "c": [
+      "Dijkstras algoritm",
+      "rot",
+      "djupet-först-sökning",
+      "inorder"
+     ],
+     "a": 1,
+     "e": "”rot”: den översta noden i ett träd."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "Dijkstras algoritm – hittar kortaste vägar i grafer med icke-negativa vikter",
+      "rot – den översta noden i ett träd",
+      "viktad graf – kanterna har vikter, t.ex. avstånd",
+      "inorder – besöker noderna nivå för nivå med en kö"
+     ],
+     "a": 3,
+     "e": "Rätt par är: inorder – vänster delträd, roten, höger delträd."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: vänster delträd, roten, höger delträd?",
+     "c": [
+      "graf",
+      "viktad graf",
+      "binärt sökträd",
+      "inorder"
+     ],
+     "a": 3,
+     "e": "”inorder”: vänster delträd, roten, höger delträd."
+    },
+    {
+     "q": "Vad betyder begreppet ”viktad graf”?",
+     "c": [
+      "mindre värden till vänster, större till höger",
+      "kanterna har vikter, t.ex. avstånd",
+      "vänster delträd, roten, höger delträd",
+      "noder som binds ihop av kanter"
+     ],
+     "a": 1,
+     "e": "”viktad graf”: kanterna har vikter, t.ex. avstånd."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: besöker noderna nivå för nivå med en kö?",
+     "c": [
+      "rot",
+      "inorder",
+      "bredden-först-sökning",
+      "djupet-först-sökning"
+     ],
+     "a": 2,
+     "e": "”bredden-först-sökning”: besöker noderna nivå för nivå med en kö."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "Dijkstra hittar den längsta vägen.",
+      "Ett löv har två barn.",
+      "Ett träd innehåller alltid en cykel.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning."
+     ],
+     "a": 3,
+     "e": "Inorder ger värdena i ett binärt sökträd i sorterad ordning."
+    },
+    {
+     "q": "Vilket påstående om träd är falskt?",
+     "c": [
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Ett träd har exakt en rot.",
+      "Ett träd innehåller alltid en cykel."
+     ],
+     "a": 3,
+     "e": "Meningen ”Ett träd innehåller alltid en cykel” är falsk. Ett träd saknar cykler."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Dijkstra hittar den längsta vägen.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Ett navigationssystem använder grafer."
+     ],
+     "a": 1,
+     "e": "Meningen ”Dijkstra hittar den längsta vägen” är falsk. Den hittar den kortaste vägen."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Djupet-först-sökning använder en kö.",
+      "Ett träd innehåller alltid en cykel.",
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Dijkstra hittar den längsta vägen."
+     ],
+     "a": 2,
+     "e": "Dijkstra fungerar inte med negativa vikter."
+    },
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "Ett löv har två barn.",
+      "Ett träd innehåller alltid en cykel.",
+      "Ett träd har exakt en rot.",
+      "Dijkstra hittar den längsta vägen."
+     ],
+     "a": 2,
+     "e": "Ett träd har exakt en rot."
+    },
+    {
+     "q": "Vilket påstående om träd är falskt?",
+     "c": [
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Ett navigationssystem använder grafer.",
+      "Ett träd har exakt en rot.",
+      "Dijkstra hittar den längsta vägen."
+     ],
+     "a": 3,
+     "e": "Meningen ”Dijkstra hittar den längsta vägen” är falsk. Den hittar den kortaste vägen."
+    },
+    {
+     "q": "Vilket påstående om träd är falskt?",
+     "c": [
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Djupet-först-sökning använder en kö.",
+      "Ett träd har exakt en rot."
+     ],
+     "a": 2,
+     "e": "Meningen ”Djupet-först-sökning använder en kö” är falsk. Den använder en stack eller rekursion."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Ett löv har två barn.",
+      "Ett träd innehåller alltid en cykel.",
+      "Dijkstra hittar den längsta vägen."
+     ],
+     "a": 0,
+     "e": "Inorder ger värdena i ett binärt sökträd i sorterad ordning."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Djupet-först-sökning använder en kö.",
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Ett navigationssystem använder grafer."
+     ],
+     "a": 1,
+     "e": "Meningen ”Djupet-först-sökning använder en kö” är falsk. Den använder en stack eller rekursion."
+    },
+    {
+     "q": "Vilket påstående om grafer är falskt?",
+     "c": [
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Ett navigationssystem använder grafer.",
+      "Ett löv har två barn."
+     ],
+     "a": 3,
+     "e": "Meningen ”Ett löv har två barn” är falsk. Ett löv har inga barn."
+    },
+    {
+     "q": "Vilket påstående om träd är sant?",
+     "c": [
+      "Dijkstra hittar den längsta vägen.",
+      "Ett löv har två barn.",
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Ett träd innehåller alltid en cykel."
+     ],
+     "a": 2,
+     "e": "Dijkstra fungerar inte med negativa vikter."
+    },
+    {
+     "q": "Vilken mening om träd stämmer?",
+     "c": [
+      "Djupet-först-sökning använder en kö.",
+      "Ett träd innehåller alltid en cykel.",
+      "Ett löv har två barn.",
+      "Ett navigationssystem använder grafer."
+     ],
+     "a": 3,
+     "e": "Ett navigationssystem använder grafer."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Dijkstra hittar den längsta vägen.",
+      "Ett träd innehåller alltid en cykel.",
+      "Ett träd har exakt en rot.",
+      "Djupet-först-sökning använder en kö."
+     ],
+     "a": 2,
+     "e": "Ett träd har exakt en rot."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer inte?",
+     "c": [
+      "Ett träd har exakt en rot.",
+      "Ett träd innehåller alltid en cykel.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Dijkstra fungerar inte med negativa vikter."
+     ],
+     "a": 1,
+     "e": "Meningen ”Ett träd innehåller alltid en cykel” är falsk. Ett träd saknar cykler."
+    },
+    {
+     "q": "Vilket påstående om träd är sant?",
+     "c": [
+      "Ett träd innehåller alltid en cykel.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Djupet-först-sökning använder en kö.",
+      "Ett löv har två barn."
+     ],
+     "a": 1,
+     "e": "Inorder ger värdena i ett binärt sökträd i sorterad ordning."
+    },
+    {
+     "q": "Vilken mening om träd stämmer inte?",
+     "c": [
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Ett träd innehåller alltid en cykel.",
+      "Ett träd har exakt en rot.",
+      "Ett navigationssystem använder grafer."
+     ],
+     "a": 1,
+     "e": "Meningen ”Ett träd innehåller alltid en cykel” är falsk. Ett träd saknar cykler."
+    },
+    {
+     "q": "Vilket påstående om träd är sant?",
+     "c": [
+      "Ett träd har exakt en rot.",
+      "Dijkstra hittar den längsta vägen.",
+      "Ett träd innehåller alltid en cykel.",
+      "Djupet-först-sökning använder en kö."
+     ],
+     "a": 0,
+     "e": "Ett träd har exakt en rot."
+    },
+    {
+     "q": "Vilket påstående om grafer är sant?",
+     "c": [
+      "Ett navigationssystem använder grafer.",
+      "Ett träd innehåller alltid en cykel.",
+      "Djupet-först-sökning använder en kö.",
+      "Dijkstra hittar den längsta vägen."
+     ],
+     "a": 0,
+     "e": "Ett navigationssystem använder grafer."
+    },
+    {
+     "q": "Vilken mening om grafer stämmer?",
+     "c": [
+      "Ett navigationssystem använder grafer.",
+      "Djupet-först-sökning använder en kö.",
+      "Dijkstra hittar den längsta vägen.",
+      "Ett löv har två barn."
+     ],
+     "a": 0,
+     "e": "Ett navigationssystem använder grafer."
+    },
+    {
+     "q": "Vilken mening om träd stämmer inte?",
+     "c": [
+      "Ett löv har två barn.",
+      "Inorder ger värdena i ett binärt sökträd i sorterad ordning.",
+      "Dijkstra fungerar inte med negativa vikter.",
+      "Ett träd har exakt en rot."
+     ],
+     "a": 0,
+     "e": "Meningen ”Ett löv har två barn” är falsk. Ett löv har inga barn."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 5,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}

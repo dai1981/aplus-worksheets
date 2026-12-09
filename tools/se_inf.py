@@ -23,7 +23,7 @@ class K(_K):
 
 
 UPDATED = "2026-12-07"
-GR = {"arskurs-7": (7, "se_i7"), "arskurs-8": (8, "se_i7"), "arskurs-9": (9, "se_i9"), "programmering-1": (10, "se_i9")}
+GR = {"arskurs-7": (7, "se_i7"), "arskurs-8": (8, "se_i7"), "arskurs-9": (9, "se_i9"), "programmering-1": (10, "se_i9"), "programmering-2": (11, "se_i10")}
 DOM = {  # Lgr22 åk 7–9
        "PR": ("Matematik och teknik", "Algoritmer och programmering"), "DS": ("Teknik", "Digitala system och nätverk"),
        "DI": ("Matematik och teknik", "Data och information"), "SA": ("Teknik", "Digitalisering och samhälle"),
@@ -84,11 +84,12 @@ def build(grade, u, sort):
         gname = "årskurs %d" % n
         seo = "%s – programmering årskurs %d: arbetsblad med facit" % (short, n)
     else:
-        scode = "Gy25 Programmering nivå 1 · %s" % dom
-        stext = std + " (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 1)"
+        niva = n - 9
+        scode = "Gy25 Programmering nivå %d · %s" % (niva, dom)
+        stext = std + " (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå %d)" % niva
         url = URL_PRR
-        gname = "Programmering nivå 1"
-        seo = "%s – Programmering nivå 1: arbetsblad med facit" % short
+        gname = "Programmering nivå %d" % niva
+        seo = "%s – Programmering nivå %d: arbetsblad med facit" % (short, niva)
     write_unit("se", "programmering", grade, {
         "slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": dom,
         "standard_code": scode, "standard_url": url, "standard_text": stext,

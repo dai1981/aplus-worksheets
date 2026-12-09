@@ -1,0 +1,1157 @@
+{
+ "slug": "filer-och-databaser",
+ "title": "Filer, CSV och databaser",
+ "seo_title": "Filer och databaser – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Filer och databaser",
+ "domain": "Programmet och dess miljö",
+ "standard_code": "Gy25 Programmering nivå 2 · Programmet och dess miljö",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven läser och skriver data i filer, bearbetar CSV-data och hämtar data ur relationsdatabaser med SQL. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på filer och databaser i programmering, Programmering nivå 2: öppna, läsa och skriva filer, with-satsen, CSV och JSON, split, relationsdatabaser, nycklar, SELECT, WHERE och JOIN. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Data som ska sparas hamnar i filer eller databaser",
+ "key_sub": "En CSV-rad delas med split; i en databas kopplar främmande nycklar ihop tabellerna.",
+ "body_html": "<h2>Så tänker du</h2><p>Filer öppnas med <b>open</b>; <b>with</b> stänger filen automatiskt. Läge &#39;r&#39; läser, &#39;w&#39; skriver över och &#39;a&#39; lägger till.</p><p>En <b>CSV-fil</b> har en post per rad; <b>split(&#39;;&#39;)</b> delar raden i fält som sedan omvandlas med int.</p><p>I en <b>relationsdatabas</b> hämtar man data med SELECT … FROM … WHERE och kopplar tabeller med JOIN.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>Raden är &#39;Ebba;15&#39;. Vad ger rad.split(&#39;;&#39;)[1]?</p><p class='sn-ex-s'>split ger [&#39;Ebba&#39;, &#39;15&#39;].</p><p class='sn-ex-s'>Index 1.</p><p class='sn-ex-a'>Svar: &#39;15&#39;</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Glömma att omvandla text till tal.</td><td>Använd int() innan du räknar.</td></tr><tr><td>Öppna med &#39;w&#39; när man vill lägga till.</td><td>&#39;w&#39; skriver över filen; använd &#39;a&#39;.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Varför with-satsen?",
+   "a": "Filen stängs även om ett fel uppstår."
+  },
+  {
+   "q": "När databas i stället för fil?",
+   "a": "När mycket data ska sökas, kopplas ihop och ändras av flera användare samtidigt."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Läsa CSV-data",
+   "items": [
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Leo;13&#39;, &#39;Noah;18&#39;, &#39;Ali;17&#39;]<br>delar = rader[1].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Leo",
+      "Noah",
+      "13",
+      "Leo;13"
+     ],
+     "a": 0,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Ebba;15&#39;, &#39;Noah;18&#39;, &#39;Elsa;20&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 16:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Maja Ebba Noah Elsa",
+      "Maja Noah Elsa",
+      "Ebba",
+      "Noah Elsa"
+     ],
+     "a": 1,
+     "e": "Bara namnen med minst 16 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Maja;16&#39;, &#39;Ebba;15&#39;, &#39;Hugo;19&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 17:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Ali Hugo",
+      "Maja Ebba",
+      "Ali Maja Ebba Hugo",
+      "Hugo"
+     ],
+     "a": 0,
+     "e": "Bara namnen med minst 17 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Leo;13&#39;, &#39;Saga;14&#39;, &#39;Maja;16&#39;, &#39;Elsa;20&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "63",
+      "20",
+      "64",
+      "4"
+     ],
+     "a": 0,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Noah;18&#39;, &#39;Elsa;20&#39;, &#39;Leo;13&#39;, &#39;Ali;17&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "69",
+      "4",
+      "68",
+      "20"
+     ],
+     "a": 2,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ebba;15&#39;, &#39;Maja;16&#39;, &#39;Saga;14&#39;, &#39;Elsa;20&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "65",
+      "4",
+      "66"
+     ],
+     "a": 1,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Ebba;15&#39;, &#39;Ali;17&#39;, &#39;Elsa;20&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 17:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Maja Ebba",
+      "Elsa",
+      "Maja Ebba Ali Elsa",
+      "Ali Elsa"
+     ],
+     "a": 3,
+     "e": "Bara namnen med minst 17 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Noah;18&#39;, &#39;Elsa;20&#39;, &#39;Ali;17&#39;, &#39;Leo;13&#39;]<br>delar = rader[1].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "Ali",
+      "Elsa;20",
+      "Elsa"
+     ],
+     "a": 3,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Saga;14&#39;, &#39;Noah;18&#39;, &#39;Ali;17&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "18",
+      "Noah;18",
+      "Noah",
+      "Ali"
+     ],
+     "a": 2,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Maja;16&#39;, &#39;Ebba;15&#39;, &#39;Hugo;19&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 16:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Ali Hugo",
+      "Ali Maja Ebba Hugo",
+      "Ebba",
+      "Ali Maja Hugo"
+     ],
+     "a": 3,
+     "e": "Bara namnen med minst 16 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Saga;14&#39;, &#39;Maja;16&#39;, &#39;Ebba;15&#39;, &#39;Elsa;20&#39;]<br>delar = rader[3].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Elsa;20",
+      "Saga",
+      "20",
+      "Elsa"
+     ],
+     "a": 3,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Saga;14&#39;, &#39;Elsa;20&#39;, &#39;Noah;18&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 17:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Saga",
+      "Elsa Noah",
+      "Ali Saga Elsa Noah",
+      "Ali Elsa Noah"
+     ],
+     "a": 3,
+     "e": "Bara namnen med minst 17 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Maja;16&#39;, &#39;Elsa;20&#39;, &#39;Noah;18&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Elsa;20",
+      "Noah",
+      "Elsa",
+      "20"
+     ],
+     "a": 2,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Elsa;20&#39;, &#39;Maja;16&#39;, &#39;Leo;13&#39;, &#39;Ali;17&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "67",
+      "4",
+      "66",
+      "20"
+     ],
+     "a": 2,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Leo;13&#39;, &#39;Ebba;15&#39;, &#39;Saga;14&#39;]<br>delar = rader[0].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Maja",
+      "16",
+      "Maja;16",
+      "Leo"
+     ],
+     "a": 0,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ebba;15&#39;, &#39;Elsa;20&#39;, &#39;Leo;13&#39;, &#39;Hugo;19&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "68",
+      "67",
+      "20",
+      "4"
+     ],
+     "a": 1,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Elsa;20&#39;, &#39;Leo;13&#39;, &#39;Maja;16&#39;, &#39;Hugo;19&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "20",
+      "68",
+      "69"
+     ],
+     "a": 2,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Saga;14&#39;, &#39;Maja;16&#39;, &#39;Ali;17&#39;, &#39;Noah;18&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Noah",
+      "Ali",
+      "Ali;17",
+      "17"
+     ],
+     "a": 1,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ebba;15&#39;, &#39;Elsa;20&#39;, &#39;Noah;18&#39;, &#39;Ali;17&#39;]<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  if int(poang) &gt;= 17:<br>    print(namn, end=&#39; &#39;)</span>Raderna kommer från en CSV-fil. Vilka namn skrivs ut (i ordning)?",
+     "c": [
+      "Ebba",
+      "Elsa Noah Ali",
+      "Elsa Noah",
+      "Ebba Elsa Noah Ali"
+     ],
+     "a": 1,
+     "e": "Bara namnen med minst 17 poäng skrivs ut, med mellanslag emellan."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Noah;18&#39;, &#39;Leo;13&#39;, &#39;Elsa;20&#39;, &#39;Saga;14&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "65",
+      "66",
+      "20",
+      "4"
+     ],
+     "a": 0,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    }
+   ]
+  },
+  {
+   "title": "SQL-frågor",
+   "items": [
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Vilket namn står på första raden i resultatet?<span class='code'>SELECT namn FROM Elev ORDER BY poang;</span>",
+     "c": [
+      "Oscar",
+      "Nils",
+      "Hugo",
+      "Liam"
+     ],
+     "a": 3,
+     "e": "ORDER BY sorterar från minst till störst om inget annat anges."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT MAX(poang) FROM Elev WHERE klass = &#39;9C&#39;;</span>",
+     "c": [
+      "74",
+      "2",
+      "139",
+      "65"
+     ],
+     "a": 0,
+     "e": "Den högsta poängen i klass 9C är 74."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 70;</span>",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "Bara raderna med 70 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 80;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "Bara raderna med 80 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT MAX(poang) FROM Elev WHERE klass = &#39;9B&#39;;</span>",
+     "c": [
+      "96",
+      "70",
+      "2",
+      "166"
+     ],
+     "a": 0,
+     "e": "Den högsta poängen i klass 9B är 96."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT MAX(poang) FROM Elev WHERE klass = &#39;9A&#39;;</span>",
+     "c": [
+      "85",
+      "2",
+      "92",
+      "177"
+     ],
+     "a": 2,
+     "e": "Den högsta poängen i klass 9A är 92."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 70;</span>",
+     "c": [
+      "1",
+      "4",
+      "6",
+      "5"
+     ],
+     "a": 3,
+     "e": "Bara raderna med 70 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Vilket namn står på första raden i resultatet?<span class='code'>SELECT namn FROM Elev ORDER BY poang;</span>",
+     "c": [
+      "Nils",
+      "Oscar",
+      "Saga",
+      "Hugo"
+     ],
+     "a": 3,
+     "e": "ORDER BY sorterar från minst till störst om inget annat anges."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 75;</span>",
+     "c": [
+      "2",
+      "4",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Bara raderna med 75 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr></table>Vilket namn står på första raden i resultatet?<span class='code'>SELECT namn FROM Elev ORDER BY poang;</span>",
+     "c": [
+      "Oscar",
+      "Liam",
+      "Maja",
+      "Hugo"
+     ],
+     "a": 1,
+     "e": "ORDER BY sorterar från minst till störst om inget annat anges."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 70;</span>",
+     "c": [
+      "4",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Bara raderna med 70 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "5",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT COUNT(DISTINCT klass) FROM Elev;</span>",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "DISTINCT räknar varje klass bara en gång."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 75;</span>",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "e": "Bara raderna med 75 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT COUNT(DISTINCT klass) FROM Elev;</span>",
+     "c": [
+      "3",
+      "6",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "e": "DISTINCT räknar varje klass bara en gång."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 85;</span>",
+     "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 2,
+     "e": "Bara raderna med 85 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT MAX(poang) FROM Elev WHERE klass = &#39;9A&#39;;</span>",
+     "c": [
+      "92",
+      "3",
+      "81",
+      "258"
+     ],
+     "a": 0,
+     "e": "Den högsta poängen i klass 9A är 92."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 85;</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Bara raderna med 85 poäng eller mer blir kvar."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vad betyder begreppet ”WHERE”?",
+     "c": [
+      "pekar på primärnyckeln i en annan tabell",
+      "data i tabeller som kopplas ihop med nycklar",
+      "filtrerar rader med ett villkor",
+      "väljer vilka kolumner som ska visas"
+     ],
+     "a": 2,
+     "e": "”WHERE”: filtrerar rader med ett villkor."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: open(filnamn, &#39;r&#39;)?",
+     "c": [
+      "relationsdatabas",
+      "öppna en fil i läsläge",
+      "främmande nyckel",
+      "primärnyckel"
+     ],
+     "a": 1,
+     "e": "”öppna en fil i läsläge”: open(filnamn, &#39;r&#39;)."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "JSON – stänger filen automatiskt när blocket är klart",
+      "främmande nyckel – pekar på primärnyckeln i en annan tabell",
+      "CSV-fil – textfil där värdena skiljs åt med komma eller semikolon",
+      "öppna en fil i läsläge – open(filnamn, &#39;r&#39;)"
+     ],
+     "a": 0,
+     "e": "Rätt par är: JSON – textformat för data med nycklar och värden."
+    },
+    {
+     "q": "Vad betyder begreppet ”JOIN”?",
+     "c": [
+      "textformat för data med nycklar och värden",
+      "väljer vilka kolumner som ska visas",
+      "data i tabeller som kopplas ihop med nycklar",
+      "kopplar ihop rader i två tabeller via en gemensam kolumn"
+     ],
+     "a": 3,
+     "e": "”JOIN”: kopplar ihop rader i två tabeller via en gemensam kolumn."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: identifierar varje rad unikt?",
+     "c": [
+      "CSV-fil",
+      "JSON",
+      "primärnyckel",
+      "relationsdatabas"
+     ],
+     "a": 2,
+     "e": "”primärnyckel”: identifierar varje rad unikt."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: väljer vilka kolumner som ska visas?",
+     "c": [
+      "SELECT",
+      "with-sats",
+      "CSV-fil",
+      "öppna en fil i läsläge"
+     ],
+     "a": 0,
+     "e": "”SELECT”: väljer vilka kolumner som ska visas."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: textfil där värdena skiljs åt med komma eller semikolon?",
+     "c": [
+      "JOIN",
+      "CSV-fil",
+      "with-sats",
+      "relationsdatabas"
+     ],
+     "a": 1,
+     "e": "”CSV-fil”: textfil där värdena skiljs åt med komma eller semikolon."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: textformat för data med nycklar och värden?",
+     "c": [
+      "JSON",
+      "främmande nyckel",
+      "relationsdatabas",
+      "with-sats"
+     ],
+     "a": 0,
+     "e": "”JSON”: textformat för data med nycklar och värden."
+    },
+    {
+     "q": "Vad betyder begreppet ”öppna en fil i läsläge”?",
+     "c": [
+      "open(filnamn, &#39;r&#39;)",
+      "stänger filen automatiskt när blocket är klart",
+      "textfil där värdena skiljs åt med komma eller semikolon",
+      "pekar på primärnyckeln i en annan tabell"
+     ],
+     "a": 0,
+     "e": "”öppna en fil i läsläge”: open(filnamn, &#39;r&#39;)."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: filtrerar rader med ett villkor?",
+     "c": [
+      "JOIN",
+      "CSV-fil",
+      "with-sats",
+      "WHERE"
+     ],
+     "a": 3,
+     "e": "”WHERE”: filtrerar rader med ett villkor."
+    },
+    {
+     "q": "Vad betyder begreppet ”SELECT”?",
+     "c": [
+      "textfil där värdena skiljs åt med komma eller semikolon",
+      "kopplar ihop rader i två tabeller via en gemensam kolumn",
+      "textformat för data med nycklar och värden",
+      "väljer vilka kolumner som ska visas"
+     ],
+     "a": 3,
+     "e": "”SELECT”: väljer vilka kolumner som ska visas."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "CSV-fil – open(filnamn, &#39;r&#39;)",
+      "with-sats – stänger filen automatiskt när blocket är klart",
+      "WHERE – identifierar varje rad unikt",
+      "JOIN – stänger filen automatiskt när blocket är klart"
+     ],
+     "a": 1,
+     "e": "”with-sats”: stänger filen automatiskt när blocket är klart."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "relationsdatabas – data i tabeller som kopplas ihop med nycklar",
+      "primärnyckel – identifierar varje rad unikt",
+      "JSON – filtrerar rader med ett villkor",
+      "with-sats – stänger filen automatiskt när blocket är klart"
+     ],
+     "a": 2,
+     "e": "Rätt par är: JSON – textformat för data med nycklar och värden."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: stänger filen automatiskt när blocket är klart?",
+     "c": [
+      "JSON",
+      "with-sats",
+      "primärnyckel",
+      "JOIN"
+     ],
+     "a": 1,
+     "e": "”with-sats”: stänger filen automatiskt när blocket är klart."
+    },
+    {
+     "q": "Vad betyder begreppet ”primärnyckel”?",
+     "c": [
+      "filtrerar rader med ett villkor",
+      "textformat för data med nycklar och värden",
+      "stänger filen automatiskt när blocket är klart",
+      "identifierar varje rad unikt"
+     ],
+     "a": 3,
+     "e": "”primärnyckel”: identifierar varje rad unikt."
+    },
+    {
+     "q": "Vad betyder begreppet ”relationsdatabas”?",
+     "c": [
+      "open(filnamn, &#39;r&#39;)",
+      "data i tabeller som kopplas ihop med nycklar",
+      "väljer vilka kolumner som ska visas",
+      "identifierar varje rad unikt"
+     ],
+     "a": 1,
+     "e": "”relationsdatabas”: data i tabeller som kopplas ihop med nycklar."
+    },
+    {
+     "q": "Vad betyder begreppet ”främmande nyckel”?",
+     "c": [
+      "kopplar ihop rader i två tabeller via en gemensam kolumn",
+      "textformat för data med nycklar och värden",
+      "väljer vilka kolumner som ska visas",
+      "pekar på primärnyckeln i en annan tabell"
+     ],
+     "a": 3,
+     "e": "”främmande nyckel”: pekar på primärnyckeln i en annan tabell."
+    },
+    {
+     "q": "Vad betyder begreppet ”CSV-fil”?",
+     "c": [
+      "textfil där värdena skiljs åt med komma eller semikolon",
+      "stänger filen automatiskt när blocket är klart",
+      "identifierar varje rad unikt",
+      "data i tabeller som kopplas ihop med nycklar"
+     ],
+     "a": 0,
+     "e": "”CSV-fil”: textfil där värdena skiljs åt med komma eller semikolon."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "SELECT – väljer vilka kolumner som ska visas",
+      "WHERE – filtrerar rader med ett villkor",
+      "with-sats – väljer vilka kolumner som ska visas",
+      "CSV-fil – textfil där värdena skiljs åt med komma eller semikolon"
+     ],
+     "a": 2,
+     "e": "Rätt par är: with-sats – stänger filen automatiskt när blocket är klart."
+    },
+    {
+     "q": "Vad betyder begreppet ”JSON”?",
+     "c": [
+      "textfil där värdena skiljs åt med komma eller semikolon",
+      "open(filnamn, &#39;r&#39;)",
+      "textformat för data med nycklar och värden",
+      "identifierar varje rad unikt"
+     ],
+     "a": 2,
+     "e": "”JSON”: textformat för data med nycklar och värden."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilken mening om databaser stämmer?",
+     "c": [
+      "Primärnyckeln får inte förekomma två gånger.",
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "En främmande nyckel måste vara unik.",
+      "WHERE sorterar resultatet."
+     ],
+     "a": 0,
+     "e": "Primärnyckeln får inte förekomma två gånger."
+    },
+    {
+     "q": "Vilket påstående om databaser är sant?",
+     "c": [
+      "En främmande nyckel måste vara unik.",
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "JSON kan bara lagra tal.",
+      "WHERE sorterar resultatet."
+     ],
+     "a": 1,
+     "e": "En CSV-fil kan öppnas i ett kalkylprogram."
+    },
+    {
+     "q": "Vilket påstående om filer är falskt?",
+     "c": [
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "with-satsen stänger filen automatiskt.",
+      "En främmande nyckel måste vara unik.",
+      "En CSV-fil kan öppnas i ett kalkylprogram."
+     ],
+     "a": 2,
+     "e": "Meningen ”En främmande nyckel måste vara unik” är falsk. Den får förekomma flera gånger."
+    },
+    {
+     "q": "Vilken mening om databaser stämmer?",
+     "c": [
+      "En främmande nyckel måste vara unik.",
+      "JSON kan bara lagra tal.",
+      "WHERE sorterar resultatet.",
+      "JOIN kopplar ihop tabeller via en nyckel."
+     ],
+     "a": 3,
+     "e": "JOIN kopplar ihop tabeller via en nyckel."
+    },
+    {
+     "q": "Vilket påstående om filer är falskt?",
+     "c": [
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "WHERE sorterar resultatet.",
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "Primärnyckeln får inte förekomma två gånger."
+     ],
+     "a": 1,
+     "e": "Meningen ”WHERE sorterar resultatet” är falsk. Sortering görs med ORDER BY."
+    },
+    {
+     "q": "Vilket påstående om databaser är falskt?",
+     "c": [
+      "WHERE sorterar resultatet.",
+      "with-satsen stänger filen automatiskt.",
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "Primärnyckeln får inte förekomma två gånger."
+     ],
+     "a": 0,
+     "e": "Meningen ”WHERE sorterar resultatet” är falsk. Sortering görs med ORDER BY."
+    },
+    {
+     "q": "Vilken mening om filer stämmer?",
+     "c": [
+      "Primärnyckeln får inte förekomma två gånger.",
+      "WHERE sorterar resultatet.",
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 0,
+     "e": "Primärnyckeln får inte förekomma två gånger."
+    },
+    {
+     "q": "Vilket påstående om filer är falskt?",
+     "c": [
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "Primärnyckeln får inte förekomma två gånger.",
+      "with-satsen stänger filen automatiskt.",
+      "JSON kan bara lagra tal."
+     ],
+     "a": 3,
+     "e": "Meningen ”JSON kan bara lagra tal” är falsk. JSON lagrar text, tal, listor och objekt."
+    },
+    {
+     "q": "Vilket påstående om databaser är sant?",
+     "c": [
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "JSON kan bara lagra tal.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 1,
+     "e": "JOIN kopplar ihop tabeller via en nyckel."
+    },
+    {
+     "q": "Vilket påstående om databaser är sant?",
+     "c": [
+      "JSON kan bara lagra tal.",
+      "En främmande nyckel måste vara unik.",
+      "Primärnyckeln får inte förekomma två gånger.",
+      "WHERE sorterar resultatet."
+     ],
+     "a": 2,
+     "e": "Primärnyckeln får inte förekomma två gånger."
+    },
+    {
+     "q": "Vilket påstående om databaser är falskt?",
+     "c": [
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "with-satsen stänger filen automatiskt.",
+      "Primärnyckeln får inte förekomma två gånger.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 3,
+     "e": "Meningen ”En främmande nyckel måste vara unik” är falsk. Den får förekomma flera gånger."
+    },
+    {
+     "q": "Vilket påstående om databaser är falskt?",
+     "c": [
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "JSON kan bara lagra tal.",
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "with-satsen stänger filen automatiskt."
+     ],
+     "a": 1,
+     "e": "Meningen ”JSON kan bara lagra tal” är falsk. JSON lagrar text, tal, listor och objekt."
+    },
+    {
+     "q": "Vilken mening om filer stämmer?",
+     "c": [
+      "JSON kan bara lagra tal.",
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "WHERE sorterar resultatet.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 1,
+     "e": "JOIN kopplar ihop tabeller via en nyckel."
+    },
+    {
+     "q": "Vilken mening om filer stämmer?",
+     "c": [
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "En främmande nyckel måste vara unik.",
+      "with-satsen stänger filen automatiskt.",
+      "JSON kan bara lagra tal."
+     ],
+     "a": 2,
+     "e": "with-satsen stänger filen automatiskt."
+    },
+    {
+     "q": "Vilket påstående om databaser är sant?",
+     "c": [
+      "En främmande nyckel måste vara unik.",
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "JSON kan bara lagra tal.",
+      "with-satsen stänger filen automatiskt."
+     ],
+     "a": 3,
+     "e": "with-satsen stänger filen automatiskt."
+    },
+    {
+     "q": "Vilken mening om filer stämmer inte?",
+     "c": [
+      "Primärnyckeln får inte förekomma två gånger.",
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "WHERE sorterar resultatet."
+     ],
+     "a": 3,
+     "e": "Meningen ”WHERE sorterar resultatet” är falsk. Sortering görs med ORDER BY."
+    },
+    {
+     "q": "Vilken mening om filer stämmer?",
+     "c": [
+      "En CSV-fil kan öppnas i ett kalkylprogram.",
+      "WHERE sorterar resultatet.",
+      "JSON kan bara lagra tal.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 0,
+     "e": "En CSV-fil kan öppnas i ett kalkylprogram."
+    },
+    {
+     "q": "Vilken mening om filer stämmer inte?",
+     "c": [
+      "JOIN kopplar ihop tabeller via en nyckel.",
+      "with-satsen stänger filen automatiskt.",
+      "En främmande nyckel måste vara unik.",
+      "En CSV-fil kan öppnas i ett kalkylprogram."
+     ],
+     "a": 2,
+     "e": "Meningen ”En främmande nyckel måste vara unik” är falsk. Den får förekomma flera gånger."
+    },
+    {
+     "q": "Vilket påstående om filer är falskt?",
+     "c": [
+      "with-satsen stänger filen automatiskt.",
+      "Primärnyckeln får inte förekomma två gånger.",
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "En CSV-fil kan öppnas i ett kalkylprogram."
+     ],
+     "a": 2,
+     "e": "Meningen ”Läsläget &#39;r&#39; raderar filens innehåll” är falsk. Det är skrivläget &#39;w&#39; som skriver över filen."
+    },
+    {
+     "q": "Vilket påstående om filer är sant?",
+     "c": [
+      "with-satsen stänger filen automatiskt.",
+      "JSON kan bara lagra tal.",
+      "Läsläget &#39;r&#39; raderar filens innehåll.",
+      "En främmande nyckel måste vara unik."
+     ],
+     "a": 0,
+     "e": "with-satsen stänger filen automatiskt."
+    }
+   ]
+  },
+  {
+   "title": "Blandade uppgifter",
+   "items": [
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 80;</span>",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "Bara raderna med 80 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT COUNT(DISTINCT klass) FROM Elev;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT räknar varje klass bara en gång."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ebba;15&#39;, &#39;Elsa;20&#39;, &#39;Noah;18&#39;, &#39;Maja;16&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "20",
+      "70",
+      "69"
+     ],
+     "a": 3,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Maja;16&#39;, &#39;Elsa;20&#39;, &#39;Hugo;19&#39;, &#39;Saga;14&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "4",
+      "69",
+      "70"
+     ],
+     "a": 2,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ebba;15&#39;, &#39;Saga;14&#39;, &#39;Hugo;19&#39;, &#39;Maja;16&#39;]<br>delar = rader[1].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Saga",
+      "Hugo",
+      "14",
+      "Saga;14"
+     ],
+     "a": 0,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Hugo;19&#39;, &#39;Elsa;20&#39;, &#39;Ebba;15&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "72",
+      "4",
+      "20",
+      "71"
+     ],
+     "a": 3,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT klass, COUNT(*) FROM Elev GROUP BY klass;</span>",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY gör en rad för varje olika klass."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 85;</span>",
+     "c": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "Bara raderna med 85 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Noah;18&#39;, &#39;Leo;13&#39;, &#39;Hugo;19&#39;]<br>delar = rader[3].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Hugo;19",
+      "Ali",
+      "19",
+      "Hugo"
+     ],
+     "a": 3,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr></table>Vilket resultat ger den här frågan?<span class='code'>SELECT MAX(poang) FROM Elev WHERE klass = &#39;9B&#39;;</span>",
+     "c": [
+      "244",
+      "96",
+      "3",
+      "70"
+     ],
+     "a": 1,
+     "e": "Den högsta poängen i klass 9B är 96."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Noah;18&#39;, &#39;Ali;17&#39;, &#39;Maja;16&#39;, &#39;Elsa;20&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Maja",
+      "Maja;16",
+      "16",
+      "Elsa"
+     ],
+     "a": 0,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Saga;14&#39;, &#39;Hugo;19&#39;, &#39;Leo;13&#39;, &#39;Maja;16&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Leo",
+      "Maja",
+      "13",
+      "Leo;13"
+     ],
+     "a": 0,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 80;</span>",
+     "c": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "a": 0,
+     "e": "Bara raderna med 80 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Maja</td><td>9A</td><td>92</td></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Liam</td><td>9C</td><td>65</td></tr></table>Hur många rader ger den här frågan?<span class='code'>SELECT namn FROM Elev WHERE poang &gt;= 80;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "Bara raderna med 80 poäng eller mer blir kvar."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Saga;14&#39;, &#39;Ebba;15&#39;, &#39;Maja;16&#39;, &#39;Noah;18&#39;]<br>summa = 0<br>for rad in rader:<br>  namn, poang = rad.split(&#39;;&#39;)<br>  summa = summa + int(poang)<br>print(summa)</span>Raderna kommer från en CSV-fil. Vad skriver programmet ut?",
+     "c": [
+      "64",
+      "18",
+      "63",
+      "4"
+     ],
+     "a": 2,
+     "e": "Varje rad delas vid semikolon och poängen omvandlas till heltal och summeras."
+    },
+    {
+     "q": "<b>Elev</b><table class='sn-table'><tr><th>namn</th><th>klass</th><th>poang</th></tr><tr><td>Saga</td><td>9A</td><td>81</td></tr><tr><td>Nils</td><td>9C</td><td>74</td></tr><tr><td>Alice</td><td>9A</td><td>85</td></tr><tr><td>Oscar</td><td>9B</td><td>96</td></tr><tr><td>Hugo</td><td>9B</td><td>70</td></tr><tr><td>Ebba</td><td>9B</td><td>78</td></tr></table>Vilket namn står på första raden i resultatet?<span class='code'>SELECT namn FROM Elev ORDER BY poang;</span>",
+     "c": [
+      "Saga",
+      "Nils",
+      "Oscar",
+      "Hugo"
+     ],
+     "a": 3,
+     "e": "ORDER BY sorterar från minst till störst om inget annat anges."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Ali;17&#39;, &#39;Elsa;20&#39;, &#39;Leo;13&#39;, &#39;Saga;14&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "13",
+      "Leo",
+      "Saga",
+      "Leo;13"
+     ],
+     "a": 1,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    },
+    {
+     "q": "<span class='code'>rader = [&#39;Leo;13&#39;, &#39;Ebba;15&#39;, &#39;Noah;18&#39;, &#39;Maja;16&#39;]<br>delar = rader[2].split(&#39;;&#39;)<br>print(delar[0])</span>Vad skriver programmet ut?",
+     "c": [
+      "Noah;18",
+      "18",
+      "Noah",
+      "Maja"
+     ],
+     "a": 2,
+     "e": "split(&#39;;&#39;) ger en lista; index 0 är namnet."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 6,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}

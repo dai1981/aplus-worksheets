@@ -1,0 +1,1157 @@
+{
+ "slug": "testning-och-versionshantering",
+ "title": "Testning, felsökning och versionshantering",
+ "seo_title": "Testning och Git – Programmering nivå 2: arbetsblad med facit",
+ "short_title": "Testning och Git",
+ "domain": "Felsökning och undantagshantering",
+ "standard_code": "Gy25 Programmering nivå 2 · Felsökning och undantagshantering",
+ "standard_url": "https://syllabuswebb.skolverket.se/subject/PRR/1/pdf",
+ "standard_text": "Eleven planerar och skriver tester, väljer gränsvärden, hanterar undantag och använder versionshantering i projekt. (sammanfattning av det centrala innehållet i ämnet programmering, Gy25, Programmering nivå 2)",
+ "meta_desc": "Öva på testning och git i programmering, Programmering nivå 2: testfall, gränsvärden, enhets- och integrationstester, assert, undantag, Git med commit, branch och merge samt kodgranskning. 100 övningsfrågor online med förklaringar och ett arbetsblad att skriva ut, med facit.",
+ "key_big": "Testa gränserna",
+ "key_sub": "Fel uppstår ofta precis vid gränsvärden; Git sparar varje ändring så att man kan gå tillbaka och arbeta tillsammans.",
+ "body_html": "<h2>Så tänker du</h2><p>Ett <b>testfall</b> består av indata och förväntat resultat. Testa särskilt <b>gränsvärden</b>, t.ex. 0, 100 och 101.</p><p><b>Undantag</b> fångas med try och except så att programmet inte kraschar.</p><p>Med <b>Git</b> sparar man ändringar som commits och arbetar i egna <b>brancher</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Exempel</span><p class='sn-ex-q'>Godkända värden är 1–10. Vilka gränsvärden testar du?</p><p class='sn-ex-s'>Vid gränserna och precis utanför.</p><p class='sn-ex-a'>Svar: 0, 1, 10 och 11</p></div><h2>Vanliga fel</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fel</th><th>Rätt</th></tr></thead><tbody><tr><td>Bara testa ett typiskt värde.</td><td>Testa även gränser och felaktig indata.</td></tr><tr><td>Skriva vaga commit-meddelanden.</td><td>Beskriv vad ändringen gör.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Vad är testdriven utveckling?",
+   "a": "Man skriver testet först och sedan koden som får testet att gå igenom."
+  },
+  {
+   "q": "Vad är en merge-konflikt?",
+   "a": "Två ändringar på samma rad; man väljer själv hur koden ska bli."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Gränsvärden och villkor",
+   "items": [
+    {
+     "q": "Villkoret ska vara sant för heltal från 1 till och med 31. Vilket villkor är rätt?",
+     "c": [
+      "1 &lt;= x and x &lt;= 31",
+      "1 &lt; x and x &lt; 31",
+      "1 &lt;= x or x &lt;= 31",
+      "1 &lt;= x and x &lt; 31"
+     ],
+     "a": 0,
+     "e": "Med &lt; skulle gränsvärdena 1 och 31 felaktigt underkännas. Testa med t.ex. 31 (ska godkännas) och 32 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 5 till och med 45. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "46",
+      "25",
+      "24",
+      "26"
+     ],
+     "a": 0,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 4, 5, 45 och 46."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 10 till och med 57. Vilket villkor är rätt?",
+     "c": [
+      "10 &lt;= x and x &lt;= 57",
+      "10 &lt;= x or x &lt;= 57",
+      "10 &lt; x and x &lt; 57",
+      "10 &lt;= x and x &lt; 57"
+     ],
+     "a": 0,
+     "e": "Med &lt; skulle gränsvärdena 10 och 57 felaktigt underkännas. Testa med t.ex. 10 (ska godkännas) och 58 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 1 till och med 81. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "82",
+      "40",
+      "41",
+      "42"
+     ],
+     "a": 0,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 0, 1, 81 och 82."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 20 till och med 29. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "23",
+      "30",
+      "24",
+      "25"
+     ],
+     "a": 1,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 19, 20, 29 och 30."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 18 till och med 28. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "23",
+      "24",
+      "29",
+      "22"
+     ],
+     "a": 2,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 17, 18, 28 och 29."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 10 till och med 90. Vilket villkor är rätt?",
+     "c": [
+      "10 &lt;= x and x &lt; 90",
+      "10 &lt; x and x &lt; 90",
+      "10 &lt;= x and x &lt;= 90",
+      "10 &lt;= x or x &lt;= 90"
+     ],
+     "a": 2,
+     "e": "Med &lt; skulle gränsvärdena 10 och 90 felaktigt underkännas. Testa med t.ex. 10 (ska godkännas) och 91 (ska underkännas)."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 5 till och med 55. Vilket villkor är rätt?",
+     "c": [
+      "5 &lt;= x and x &lt; 55",
+      "5 &lt;= x and x &lt;= 55",
+      "5 &lt;= x or x &lt;= 55",
+      "5 &lt; x and x &lt; 55"
+     ],
+     "a": 1,
+     "e": "Med &lt; skulle gränsvärdena 5 och 55 felaktigt underkännas. Testa med t.ex. 30 (ska godkännas) och 4 (ska underkännas)."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 18 till och med 58. Vilket villkor är rätt?",
+     "c": [
+      "18 &lt;= x and x &lt; 58",
+      "18 &lt; x and x &lt; 58",
+      "18 &lt;= x and x &lt;= 58",
+      "18 &lt;= x or x &lt;= 58"
+     ],
+     "a": 2,
+     "e": "Med &lt; skulle gränsvärdena 18 och 58 felaktigt underkännas. Testa med t.ex. 58 (ska godkännas) och 59 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 0 till och med 20. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "11",
+      "9",
+      "21",
+      "10"
+     ],
+     "a": 2,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man -1, 0, 20 och 21."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 5 till och med 35. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "36",
+      "19",
+      "21",
+      "20"
+     ],
+     "a": 0,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 4, 5, 35 och 36."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 0 till och med 100. Vilket villkor är rätt?",
+     "c": [
+      "0 &lt; x and x &lt; 100",
+      "0 &lt;= x and x &lt; 100",
+      "0 &lt;= x or x &lt;= 100",
+      "0 &lt;= x and x &lt;= 100"
+     ],
+     "a": 3,
+     "e": "Med &lt; skulle gränsvärdena 0 och 100 felaktigt underkännas. Testa med t.ex. 100 (ska godkännas) och 101 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 5 till och med 55. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "31",
+      "56",
+      "29",
+      "30"
+     ],
+     "a": 1,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 4, 5, 55 och 56."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 1 till och med 11. Vilket villkor är rätt?",
+     "c": [
+      "1 &lt;= x or x &lt;= 11",
+      "1 &lt; x and x &lt; 11",
+      "1 &lt;= x and x &lt; 11",
+      "1 &lt;= x and x &lt;= 11"
+     ],
+     "a": 3,
+     "e": "Med &lt; skulle gränsvärdena 1 och 11 felaktigt underkännas. Testa med t.ex. 11 (ska godkännas) och 12 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 18 till och med 27. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "22",
+      "21",
+      "23",
+      "28"
+     ],
+     "a": 3,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 17, 18, 27 och 28."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 1 till och med 10. Vilket villkor är rätt?",
+     "c": [
+      "1 &lt;= x and x &lt; 10",
+      "1 &lt; x and x &lt; 10",
+      "1 &lt;= x or x &lt;= 10",
+      "1 &lt;= x and x &lt;= 10"
+     ],
+     "a": 3,
+     "e": "Med &lt; skulle gränsvärdena 1 och 10 felaktigt underkännas. Testa med t.ex. 10 (ska godkännas) och 0 (ska underkännas)."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 10 till och med 40. Vilket villkor är rätt?",
+     "c": [
+      "10 &lt;= x or x &lt;= 40",
+      "10 &lt;= x and x &lt;= 40",
+      "10 &lt;= x and x &lt; 40",
+      "10 &lt; x and x &lt; 40"
+     ],
+     "a": 1,
+     "e": "Med &lt; skulle gränsvärdena 10 och 40 felaktigt underkännas. Testa med t.ex. 40 (ska godkännas) och 41 (ska underkännas)."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 0 till och med 47. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "22",
+      "24",
+      "48",
+      "23"
+     ],
+     "a": 2,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man -1, 0, 47 och 48."
+    },
+    {
+     "q": "En funktion ska godkänna heltal från 20 till och med 70. Vilket testvärde är ett <b>gränsvärde</b> som bör testas?",
+     "c": [
+      "46",
+      "45",
+      "44",
+      "71"
+     ],
+     "a": 3,
+     "e": "Fel uppstår ofta precis vid gränserna; därför testar man 19, 20, 70 och 71."
+    },
+    {
+     "q": "Villkoret ska vara sant för heltal från 0 till och med 40. Vilket villkor är rätt?",
+     "c": [
+      "0 &lt;= x and x &lt; 40",
+      "0 &lt;= x and x &lt;= 40",
+      "0 &lt; x and x &lt; 40",
+      "0 &lt;= x or x &lt;= 40"
+     ],
+     "a": 1,
+     "e": "Med &lt; skulle gränsvärdena 0 och 40 felaktigt underkännas. Testa med t.ex. 20 (ska godkännas) och 41 (ska underkännas)."
+    }
+   ]
+  },
+  {
+   "title": "Undantag",
+   "items": [
+    {
+     "q": "<span class='code'>try:<br>  x = 7 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "division med noll",
+      "7",
+      "klart",
+      "0"
+     ],
+     "a": 0,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>t = [13, 3]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "3",
+      "13",
+      "index saknas"
+     ],
+     "a": 3,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>t = [10, 7]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "index saknas",
+      "7",
+      "10"
+     ],
+     "a": 1,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;abc&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "abcabc",
+      "inte ett heltal",
+      "None",
+      "0"
+     ],
+     "a": 1,
+     "e": "int kan inte göra om texten ”abc” till ett heltal, så ValueError fångas."
+    },
+    {
+     "q": "<span class='code'>t = [20, 7]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "20",
+      "None",
+      "index saknas",
+      "7"
+     ],
+     "a": 2,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  n = int(&#39;tolv&#39;)<br>  print(n * 2)<br>except ValueError:<br>  print(&#39;inte ett heltal&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "0",
+      "inte ett heltal",
+      "None",
+      "tolvtolv"
+     ],
+     "a": 1,
+     "e": "int kan inte göra om texten ”tolv” till ett heltal, så ValueError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 8 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "klart",
+      "division med noll",
+      "0"
+     ],
+     "a": 2,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 40 // 5<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "8",
+      "1",
+      "9",
+      "40"
+     ],
+     "a": 2,
+     "e": "Inget fel uppstår, så x blir 8; finally körs alltid och lägger till 1."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 13 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "division med noll",
+      "klart",
+      "0",
+      "13"
+     ],
+     "a": 0,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>d = {&#39;y&#39;: 1}<br>print(d[&#39;x&#39;])</span>Vilket undantag (exception) uppstår?",
+     "c": [
+      "ZeroDivisionError",
+      "KeyError",
+      "ValueError",
+      "IndexError"
+     ],
+     "a": 1,
+     "e": "d[&#39;x&#39;] ger KeyError."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 24 // 2<br>except ZeroDivisionError:<br>  x = 0<br>finally:<br>  x = x + 1<br>print(x)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "24",
+      "12",
+      "13"
+     ],
+     "a": 3,
+     "e": "Inget fel uppstår, så x blir 12; finally körs alltid och lägger till 1."
+    },
+    {
+     "q": "<span class='code'>t = [10, 9]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "10",
+      "9",
+      "index saknas",
+      "None"
+     ],
+     "a": 2,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>t = [2, 5]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "2",
+      "index saknas",
+      "5"
+     ],
+     "a": 2,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 15 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "15",
+      "klart",
+      "0",
+      "division med noll"
+     ],
+     "a": 3,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>t = [7, 4]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "index saknas",
+      "7",
+      "None",
+      "4"
+     ],
+     "a": 0,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 10 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "division med noll",
+      "0",
+      "10",
+      "klart"
+     ],
+     "a": 0,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>t = [11, 8]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "8",
+      "11",
+      "index saknas"
+     ],
+     "a": 3,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>try:<br>  x = 9 / 0<br>  print(&#39;klart&#39;)<br>except ZeroDivisionError:<br>  print(&#39;division med noll&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "9",
+      "0",
+      "klart",
+      "division med noll"
+     ],
+     "a": 3,
+     "e": "Division med noll ger ZeroDivisionError och då körs except-blocket."
+    },
+    {
+     "q": "<span class='code'>t = [20, 3]<br>try:<br>  print(t[2])<br>except IndexError:<br>  print(&#39;index saknas&#39;)</span>Vad skriver programmet ut?",
+     "c": [
+      "None",
+      "index saknas",
+      "3",
+      "20"
+     ],
+     "a": 1,
+     "e": "Listan har bara index 0 och 1, så IndexError fångas."
+    },
+    {
+     "q": "<span class='code'>print(int(&#39;7a&#39;))</span>Vilket undantag (exception) uppstår?",
+     "c": [
+      "ValueError",
+      "ZeroDivisionError",
+      "IndexError",
+      "KeyError"
+     ],
+     "a": 0,
+     "e": "int(&#39;7a&#39;) ger ValueError."
+    }
+   ]
+  },
+  {
+   "title": "Begrepp",
+   "items": [
+    {
+     "q": "Vad betyder begreppet ”gränsvärde”?",
+     "c": [
+      "en annan person läser koden och föreslår förbättringar",
+      "värde precis vid eller utanför en gräns",
+      "testar att flera delar fungerar tillsammans",
+      "avbryter programmet om ett villkor inte är sant"
+     ],
+     "a": 1,
+     "e": "”gränsvärde”: värde precis vid eller utanför en gräns."
+    },
+    {
+     "q": "Vad betyder begreppet ”testfall”?",
+     "c": [
+      "en sparad ändring i Git med ett meddelande",
+      "en annan person läser koden och föreslår förbättringar",
+      "indata tillsammans med förväntat resultat",
+      "en egen utvecklingslinje som kan slås ihop senare"
+     ],
+     "a": 2,
+     "e": "”testfall”: indata tillsammans med förväntat resultat."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "merge-konflikt – en sparad ändring i Git med ett meddelande",
+      "gränsvärde – värde precis vid eller utanför en gräns",
+      "enhetstest – två ändringar på samma rad som Git inte kan slå ihop själv",
+      "kodgranskning – en sparad ändring i Git med ett meddelande"
+     ],
+     "a": 1,
+     "e": "”gränsvärde”: värde precis vid eller utanför en gräns."
+    },
+    {
+     "q": "Vad betyder begreppet ”versionshantering”?",
+     "c": [
+      "sparar alla ändringar i koden så att man kan gå tillbaka",
+      "en annan person läser koden och föreslår förbättringar",
+      "testar en enskild funktion eller metod",
+      "en egen utvecklingslinje som kan slås ihop senare"
+     ],
+     "a": 0,
+     "e": "”versionshantering”: sparar alla ändringar i koden så att man kan gå tillbaka."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: avbryter programmet om ett villkor inte är sant?",
+     "c": [
+      "kodgranskning",
+      "enhetstest",
+      "assert",
+      "branch (gren)"
+     ],
+     "a": 2,
+     "e": "”assert”: avbryter programmet om ett villkor inte är sant."
+    },
+    {
+     "q": "Vad betyder begreppet ”kodgranskning”?",
+     "c": [
+      "en sparad ändring i Git med ett meddelande",
+      "sparar alla ändringar i koden så att man kan gå tillbaka",
+      "en annan person läser koden och föreslår förbättringar",
+      "värde precis vid eller utanför en gräns"
+     ],
+     "a": 2,
+     "e": "”kodgranskning”: en annan person läser koden och föreslår förbättringar."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "merge-konflikt – två ändringar på samma rad som Git inte kan slå ihop själv",
+      "branch (gren) – en annan person läser koden och föreslår förbättringar",
+      "enhetstest – testar en enskild funktion eller metod",
+      "versionshantering – sparar alla ändringar i koden så att man kan gå tillbaka"
+     ],
+     "a": 1,
+     "e": "Rätt par är: branch (gren) – en egen utvecklingslinje som kan slås ihop senare."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "kodgranskning – en annan person läser koden och föreslår förbättringar",
+      "enhetstest – testar en enskild funktion eller metod",
+      "integrationstest – testar att flera delar fungerar tillsammans",
+      "branch (gren) – två ändringar på samma rad som Git inte kan slå ihop själv"
+     ],
+     "a": 3,
+     "e": "Rätt par är: branch (gren) – en egen utvecklingslinje som kan slås ihop senare."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: indata tillsammans med förväntat resultat?",
+     "c": [
+      "testfall",
+      "gränsvärde",
+      "branch (gren)",
+      "commit"
+     ],
+     "a": 0,
+     "e": "”testfall”: indata tillsammans med förväntat resultat."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "gränsvärde – värde precis vid eller utanför en gräns",
+      "assert – en sparad ändring i Git med ett meddelande",
+      "kodgranskning – en annan person läser koden och föreslår förbättringar",
+      "testfall – indata tillsammans med förväntat resultat"
+     ],
+     "a": 1,
+     "e": "Rätt par är: assert – avbryter programmet om ett villkor inte är sant."
+    },
+    {
+     "q": "Vad betyder begreppet ”integrationstest”?",
+     "c": [
+      "två ändringar på samma rad som Git inte kan slå ihop själv",
+      "sparar alla ändringar i koden så att man kan gå tillbaka",
+      "en sparad ändring i Git med ett meddelande",
+      "testar att flera delar fungerar tillsammans"
+     ],
+     "a": 3,
+     "e": "”integrationstest”: testar att flera delar fungerar tillsammans."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: testar en enskild funktion eller metod?",
+     "c": [
+      "enhetstest",
+      "assert",
+      "merge-konflikt",
+      "kodgranskning"
+     ],
+     "a": 0,
+     "e": "”enhetstest”: testar en enskild funktion eller metod."
+    },
+    {
+     "q": "Vad betyder begreppet ”enhetstest”?",
+     "c": [
+      "testar en enskild funktion eller metod",
+      "en annan person läser koden och föreslår förbättringar",
+      "avbryter programmet om ett villkor inte är sant",
+      "en egen utvecklingslinje som kan slås ihop senare"
+     ],
+     "a": 0,
+     "e": "”enhetstest”: testar en enskild funktion eller metod."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: en egen utvecklingslinje som kan slås ihop senare?",
+     "c": [
+      "gränsvärde",
+      "commit",
+      "assert",
+      "branch (gren)"
+     ],
+     "a": 3,
+     "e": "”branch (gren)”: en egen utvecklingslinje som kan slås ihop senare."
+    },
+    {
+     "q": "Vad betyder begreppet ”assert”?",
+     "c": [
+      "sparar alla ändringar i koden så att man kan gå tillbaka",
+      "testar att flera delar fungerar tillsammans",
+      "avbryter programmet om ett villkor inte är sant",
+      "testar en enskild funktion eller metod"
+     ],
+     "a": 2,
+     "e": "”assert”: avbryter programmet om ett villkor inte är sant."
+    },
+    {
+     "q": "Vad betyder begreppet ”branch (gren)”?",
+     "c": [
+      "en egen utvecklingslinje som kan slås ihop senare",
+      "en annan person läser koden och föreslår förbättringar",
+      "två ändringar på samma rad som Git inte kan slå ihop själv",
+      "indata tillsammans med förväntat resultat"
+     ],
+     "a": 0,
+     "e": "”branch (gren)”: en egen utvecklingslinje som kan slås ihop senare."
+    },
+    {
+     "q": "Vad betyder begreppet ”merge-konflikt”?",
+     "c": [
+      "avbryter programmet om ett villkor inte är sant",
+      "en egen utvecklingslinje som kan slås ihop senare",
+      "testar att flera delar fungerar tillsammans",
+      "två ändringar på samma rad som Git inte kan slå ihop själv"
+     ],
+     "a": 3,
+     "e": "”merge-konflikt”: två ändringar på samma rad som Git inte kan slå ihop själv."
+    },
+    {
+     "q": "Vad betyder begreppet ”commit”?",
+     "c": [
+      "en egen utvecklingslinje som kan slås ihop senare",
+      "en sparad ändring i Git med ett meddelande",
+      "avbryter programmet om ett villkor inte är sant",
+      "sparar alla ändringar i koden så att man kan gå tillbaka"
+     ],
+     "a": 1,
+     "e": "”commit”: en sparad ändring i Git med ett meddelande."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: en annan person läser koden och föreslår förbättringar?",
+     "c": [
+      "commit",
+      "versionshantering",
+      "integrationstest",
+      "kodgranskning"
+     ],
+     "a": 3,
+     "e": "”kodgranskning”: en annan person läser koden och föreslår förbättringar."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: testar att flera delar fungerar tillsammans?",
+     "c": [
+      "merge-konflikt",
+      "branch (gren)",
+      "integrationstest",
+      "commit"
+     ],
+     "a": 2,
+     "e": "”integrationstest”: testar att flera delar fungerar tillsammans."
+    }
+   ]
+  },
+  {
+   "title": "Testning eller Git?",
+   "items": [
+    {
+     "q": "Vilket av dessa hör till versionshantering?",
+     "c": [
+      "push",
+      "enhetstest",
+      "testfall",
+      "assert"
+     ],
+     "a": 0,
+     "e": "”push” hör till versionshantering."
+    },
+    {
+     "q": "Vilket av dessa hör till testning?",
+     "c": [
+      "push",
+      "pull",
+      "merge",
+      "integrationstest"
+     ],
+     "a": 3,
+     "e": "”integrationstest” hör till testning."
+    },
+    {
+     "q": "Vilket av dessa hör inte till versionshantering?",
+     "c": [
+      "merge",
+      "testfall",
+      "push",
+      "pull"
+     ],
+     "a": 1,
+     "e": "”testfall” hör till testning."
+    },
+    {
+     "q": "<span class='code'>x = 5<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 4",
+      "rad 2",
+      "rad 3",
+      "rad 1"
+     ],
+     "a": 0,
+     "e": "Felet är på rad 4: x = x - 1 står utanför loopen (inte indragen), så loopen tar aldrig slut."
+    },
+    {
+     "q": "<span class='code'>x = 3<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 2",
+      "rad 1",
+      "rad 4",
+      "rad 3"
+     ],
+     "a": 2,
+     "e": "Felet är på rad 4: x = x - 1 står utanför loopen (inte indragen), så loopen tar aldrig slut."
+    },
+    {
+     "q": "Vilket av dessa hör inte till testning?",
+     "c": [
+      "assert",
+      "enhetstest",
+      "testfall",
+      "merge"
+     ],
+     "a": 3,
+     "e": "”merge” hör till versionshantering."
+    },
+    {
+     "q": "Vilket av dessa hör till testning?",
+     "c": [
+      "pull",
+      "merge",
+      "commit",
+      "gränsvärdestest"
+     ],
+     "a": 3,
+     "e": "”gränsvärdestest” hör till testning."
+    },
+    {
+     "q": "Vilket av dessa hör inte till versionshantering?",
+     "c": [
+      "gränsvärdestest",
+      "push",
+      "commit",
+      "branch"
+     ],
+     "a": 0,
+     "e": "”gränsvärdestest” hör till testning."
+    },
+    {
+     "q": "Vilket av dessa hör till testning?",
+     "c": [
+      "branch",
+      "push",
+      "assert",
+      "commit"
+     ],
+     "a": 2,
+     "e": "”assert” hör till testning."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 3",
+      "rad 2",
+      "rad 1",
+      "rad 4"
+     ],
+     "a": 3,
+     "e": "Felet är på rad 4: x = x - 1 står utanför loopen (inte indragen), så loopen tar aldrig slut."
+    },
+    {
+     "q": "Vilket av dessa hör till versionshantering?",
+     "c": [
+      "commit",
+      "testfall",
+      "assert",
+      "integrationstest"
+     ],
+     "a": 0,
+     "e": "”commit” hör till versionshantering."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 9):<br>  s = s + i<br>print(&#39;summa:&#39;, s</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 3",
+      "rad 4",
+      "rad 2",
+      "rad 1"
+     ],
+     "a": 1,
+     "e": "Felet är på rad 4: slutparentesen saknas."
+    },
+    {
+     "q": "<span class='code'>alder = input(&#39;Ålder: &#39;)<br>ar = 2026 - alder<br>print(ar)</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 3",
+      "rad 1",
+      "rad 2",
+      "det finns inget fel"
+     ],
+     "a": 2,
+     "e": "Felet är på rad 2: input ger text, så du måste först använda int(alder)."
+    },
+    {
+     "q": "<span class='code'>x = 7<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 1",
+      "rad 2",
+      "rad 4",
+      "rad 3"
+     ],
+     "a": 2,
+     "e": "Felet är på rad 4: x = x - 1 står utanför loopen (inte indragen), så loopen tar aldrig slut."
+    },
+    {
+     "q": "<span class='code'>n = 8<br>if n = 8:<br>  print(&#39;lika&#39;)</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 1",
+      "rad 3",
+      "det finns inget fel",
+      "rad 2"
+     ],
+     "a": 3,
+     "e": "Felet är på rad 2: för att jämföra använder man ==, inte =."
+    },
+    {
+     "q": "Vilket av dessa hör inte till testning?",
+     "c": [
+      "integrationstest",
+      "commit",
+      "gränsvärdestest",
+      "testfall"
+     ],
+     "a": 1,
+     "e": "”commit” hör till versionshantering."
+    },
+    {
+     "q": "Vilket av dessa hör till versionshantering?",
+     "c": [
+      "enhetstest",
+      "gränsvärdestest",
+      "pull",
+      "assert"
+     ],
+     "a": 2,
+     "e": "”pull” hör till versionshantering."
+    },
+    {
+     "q": "<span class='code'>s = 0<br>for i in range(1, 7):<br>s = s + i<br>print(&#39;summa:&#39;, s)</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 1",
+      "rad 3",
+      "rad 2",
+      "rad 4"
+     ],
+     "a": 1,
+     "e": "Felet är på rad 3: raden i loopen måste vara indragen."
+    },
+    {
+     "q": "<span class='code'>x = 8<br>while x &gt; 0:<br>  print(x)<br>x = x - 1</span>Programmet innehåller ett fel. På vilken rad är felet?",
+     "c": [
+      "rad 4",
+      "rad 3",
+      "rad 2",
+      "rad 1"
+     ],
+     "a": 0,
+     "e": "Felet är på rad 4: x = x - 1 står utanför loopen (inte indragen), så loopen tar aldrig slut."
+    },
+    {
+     "q": "Vilket av dessa hör till testning?",
+     "c": [
+      "pull",
+      "enhetstest",
+      "merge",
+      "push"
+     ],
+     "a": 1,
+     "e": "”enhetstest” hör till testning."
+    }
+   ]
+  },
+  {
+   "title": "Sant eller falskt?",
+   "items": [
+    {
+     "q": "Vilken mening om testning stämmer inte?",
+     "c": [
+      "Ett enhetstest testar en liten del av programmet.",
+      "Det räcker att testa ett enda värde.",
+      "Man bör testa gränsvärden.",
+      "Git sparar historiken över alla ändringar."
+     ],
+     "a": 1,
+     "e": "Meningen ”Det räcker att testa ett enda värde” är falsk. Man testar flera värden, särskilt gränsvärden."
+    },
+    {
+     "q": "Vilket påstående om testning är falskt?",
+     "c": [
+      "Tester skrivs först när programmet är levererat.",
+      "Man bör testa gränsvärden.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Ett enhetstest testar en liten del av programmet."
+     ],
+     "a": 0,
+     "e": "Meningen ”Tester skrivs först när programmet är levererat” är falsk. Man testar under hela utvecklingen."
+    },
+    {
+     "q": "Vilket påstående om testning är sant?",
+     "c": [
+      "En commit raderar äldre versioner.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Det räcker att testa ett enda värde.",
+      "En merge-konflikt löser alltid sig själv."
+     ],
+     "a": 1,
+     "e": "En branch gör att man kan arbeta utan att störa huvudgrenen."
+    },
+    {
+     "q": "Vilket påstående om versionshantering är falskt?",
+     "c": [
+      "Man bör testa gränsvärden.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Git sparar historiken över alla ändringar.",
+      "Det räcker att testa ett enda värde."
+     ],
+     "a": 3,
+     "e": "Meningen ”Det räcker att testa ett enda värde” är falsk. Man testar flera värden, särskilt gränsvärden."
+    },
+    {
+     "q": "Vilken mening om versionshantering stämmer?",
+     "c": [
+      "Tester skrivs först när programmet är levererat.",
+      "Det räcker att testa ett enda värde.",
+      "Git sparar historiken över alla ändringar.",
+      "En commit raderar äldre versioner."
+     ],
+     "a": 2,
+     "e": "Git sparar historiken över alla ändringar."
+    },
+    {
+     "q": "Vilket påstående om versionshantering är sant?",
+     "c": [
+      "En merge-konflikt löser alltid sig själv.",
+      "En commit raderar äldre versioner.",
+      "Git sparar historiken över alla ändringar.",
+      "Tester skrivs först när programmet är levererat."
+     ],
+     "a": 2,
+     "e": "Git sparar historiken över alla ändringar."
+    },
+    {
+     "q": "Vilket påstående om testning är falskt?",
+     "c": [
+      "Ett enhetstest testar en liten del av programmet.",
+      "Git sparar historiken över alla ändringar.",
+      "Man bör testa gränsvärden.",
+      "En merge-konflikt löser alltid sig själv."
+     ],
+     "a": 3,
+     "e": "Meningen ”En merge-konflikt löser alltid sig själv” är falsk. Man måste ofta lösa den för hand."
+    },
+    {
+     "q": "Vilken mening om versionshantering stämmer inte?",
+     "c": [
+      "En merge-konflikt löser alltid sig själv.",
+      "Git sparar historiken över alla ändringar.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Ett enhetstest testar en liten del av programmet."
+     ],
+     "a": 0,
+     "e": "Meningen ”En merge-konflikt löser alltid sig själv” är falsk. Man måste ofta lösa den för hand."
+    },
+    {
+     "q": "Vilken mening om testning stämmer inte?",
+     "c": [
+      "Ett enhetstest testar en liten del av programmet.",
+      "Tester skrivs först när programmet är levererat.",
+      "Git sparar historiken över alla ändringar.",
+      "Man bör testa gränsvärden."
+     ],
+     "a": 1,
+     "e": "Meningen ”Tester skrivs först när programmet är levererat” är falsk. Man testar under hela utvecklingen."
+    },
+    {
+     "q": "Vilket påstående om versionshantering är sant?",
+     "c": [
+      "Det räcker att testa ett enda värde.",
+      "En merge-konflikt löser alltid sig själv.",
+      "Tester skrivs först när programmet är levererat.",
+      "Ett enhetstest testar en liten del av programmet."
+     ],
+     "a": 3,
+     "e": "Ett enhetstest testar en liten del av programmet."
+    },
+    {
+     "q": "Vilken mening om versionshantering stämmer?",
+     "c": [
+      "Det räcker att testa ett enda värde.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Tester skrivs först när programmet är levererat.",
+      "En commit raderar äldre versioner."
+     ],
+     "a": 1,
+     "e": "En branch gör att man kan arbeta utan att störa huvudgrenen."
+    },
+    {
+     "q": "Vilket påstående om versionshantering är falskt?",
+     "c": [
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Tester skrivs först när programmet är levererat.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "Man bör testa gränsvärden."
+     ],
+     "a": 1,
+     "e": "Meningen ”Tester skrivs först när programmet är levererat” är falsk. Man testar under hela utvecklingen."
+    },
+    {
+     "q": "Vilken mening om versionshantering stämmer inte?",
+     "c": [
+      "Ett enhetstest testar en liten del av programmet.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "En commit raderar äldre versioner.",
+      "Git sparar historiken över alla ändringar."
+     ],
+     "a": 2,
+     "e": "Meningen ”En commit raderar äldre versioner” är falsk. Alla versioner sparas."
+    },
+    {
+     "q": "Vilket påstående om testning är falskt?",
+     "c": [
+      "En commit raderar äldre versioner.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "Git sparar historiken över alla ändringar."
+     ],
+     "a": 0,
+     "e": "Meningen ”En commit raderar äldre versioner” är falsk. Alla versioner sparas."
+    },
+    {
+     "q": "Vilket påstående om versionshantering är sant?",
+     "c": [
+      "En merge-konflikt löser alltid sig själv.",
+      "En commit raderar äldre versioner.",
+      "Tester skrivs först när programmet är levererat.",
+      "Man bör testa gränsvärden."
+     ],
+     "a": 3,
+     "e": "Man bör testa gränsvärden."
+    },
+    {
+     "q": "Vilken mening om versionshantering stämmer inte?",
+     "c": [
+      "En branch gör att man kan arbeta utan att störa huvudgrenen.",
+      "Git sparar historiken över alla ändringar.",
+      "Man bör testa gränsvärden.",
+      "Det räcker att testa ett enda värde."
+     ],
+     "a": 3,
+     "e": "Meningen ”Det räcker att testa ett enda värde” är falsk. Man testar flera värden, särskilt gränsvärden."
+    },
+    {
+     "q": "Vilket påstående om testning är sant?",
+     "c": [
+      "Tester skrivs först när programmet är levererat.",
+      "Det räcker att testa ett enda värde.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "En commit raderar äldre versioner."
+     ],
+     "a": 2,
+     "e": "Ett enhetstest testar en liten del av programmet."
+    },
+    {
+     "q": "Vilken mening om testning stämmer inte?",
+     "c": [
+      "En merge-konflikt löser alltid sig själv.",
+      "Git sparar historiken över alla ändringar.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen."
+     ],
+     "a": 0,
+     "e": "Meningen ”En merge-konflikt löser alltid sig själv” är falsk. Man måste ofta lösa den för hand."
+    },
+    {
+     "q": "Vilken mening om testning stämmer?",
+     "c": [
+      "En commit raderar äldre versioner.",
+      "En merge-konflikt löser alltid sig själv.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "Tester skrivs först när programmet är levererat."
+     ],
+     "a": 2,
+     "e": "Ett enhetstest testar en liten del av programmet."
+    },
+    {
+     "q": "Vilket påstående om testning är falskt?",
+     "c": [
+      "Det räcker att testa ett enda värde.",
+      "Ett enhetstest testar en liten del av programmet.",
+      "Git sparar historiken över alla ändringar.",
+      "En branch gör att man kan arbeta utan att störa huvudgrenen."
+     ],
+     "a": 0,
+     "e": "Meningen ”Det räcker att testa ett enda värde” är falsk. Man testar flera värden, särskilt gränsvärden."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 7,
+ "updated": "2026-12-07",
+ "country": "se",
+ "subject": "programmering",
+ "grade": "programmering-2"
+}
