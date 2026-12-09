@@ -18,21 +18,44 @@ CONF = {"no": dict(pair="swe-nob", lang="nordic_nob", pack="en_nb", data="en_nb_
                    grade=lambda g: ("%d_trinn" % (int(g[8:]) + 1)) if g.startswith("arskurs") else "vg%s" % g[9:])}
 
 
+CONF["dk"] = dict(pair="nob-dan", lang="nordic_dan", pack="en_da", data="en_da_data", units="en_dk_units", pre="en_dk_", src_lang="nb", src_pack="en_nb", src_pre="en_no_",
+                  tda=True, swap=(("norskens", "danskens"), ("Norsk", "Dansk"), ("norsk", "dansk"), ("nordmenn", "danskere"), ("Norwegian crowns", "Danish crowns"), ("Norwegian", "Danish"), ("Norway", "Denmark"), ("Bergen", "Aarhus"), ("Oslo", "Copenhagen"), ("Trondheim", "Odense")),
+                  grade=lambda g: ("%d_klasse" % (int(g.split("_")[0]) - 1)) if g.endswith("trinn") else "%sg" % g[2:])
+
+
+# single words are skipped by nordic_src (they look like identifiers); Swedish ones left in the Norwegian files
+SINGLE = {"no": {'"Kollokationer"': '"Kollokasjoner"', '"Participkonstruktioner: the girl sitting …"': '"Partisippkonstruksjoner: the girl sitting …"',
+                 '"Participkonstruktioner"': '"Partisippkonstruksjoner"', '"Vardagssamtal"': '"Hverdagssamtaler"', '"tidsperiod"': '"tidsperiode"', '"torka"': '"tørke"',
+                 '"undantag"': '"unntak"', '"vokalljud"': '"vokallyd"', '"vit"': '"hvit"', '("3:e",': '("3.",'},
+          "dk": {'"pågår"': '"foregår"', '"Partisippkonstruksjoner"': '"Participiumskonstruktioner"', '"Hverdagssamtaler"': '"Hverdagssamtaler"', '"Uregelmessig plural"': '"Uregelmæssig flertal"', '"økonomisk tilvekst"': '"økonomisk vækst"', '"finne på"': '"finde på"'}}
+
+
 def main(cc):
     c = CONF[cc]
     L = importlib.import_module(c["lang"])
+    if c.get("src_lang"):
+        T.SRC_LANG[0] = c["src_lang"]
     tr = T.Tr(c["pair"], L.PHRASE, L.POST, L.WORDS, protect_en=True)
-    n = S.translate_source(os.path.join(HERE, "en_sv.py"), os.path.join(HERE, c["pack"] + ".py"), tr)
+    sp = c.get("src_pack", "en_sv")
+    n = S.translate_source(os.path.join(HERE, sp + ".py"), os.path.join(HERE, c["pack"] + ".py"), tr,
+                           rename=(("import %s_data as _D" % sp, "import %s as _D" % c["data"]),))
     print("pack", n)
-    if c.get("data"):
+    if c.get("tda"):   # T from the corrected source pack (after its own patch), for <data>.py
+        import json
+        Ts = importlib.import_module(sp).T
+        m = tr.translate([v for v in Ts.values() if S.is_swedish(v)])
+        open(os.path.join(HERE, c["pack"] + "_tda.py"), "w").write("# -*- coding: utf-8 -*-\n# T: the corrected %s T translated with Apertium (nordic_en.py %s)\nTDA = %s\n"
+                                                                % (sp, cc, json.dumps({k: m.get(v, v) for k, v in Ts.items()}, ensure_ascii=False, indent=0)))
+    elif c.get("data"):
         with open(os.path.join(HERE, c["pack"] + ".py"), "a") as f:
             f.write("\n\nimport %s as _D\n_D.patch(globals())\n" % c["data"])
-    for f in sorted(glob.glob(os.path.join(HERE, "en_se_*.py"))):
-        g = os.path.basename(f)[6:-3]
+    pre = c.get("src_pre", "en_se_")
+    for f in sorted(glob.glob(os.path.join(HERE, pre + "*.py"))):
+        g = os.path.basename(f)[len(pre):-3]
         if g in ("units", "catalog"):
             continue
         dst = os.path.join(HERE, c["pre"] + c["grade"](g) + ".py")
-        n = S.translate_source(f, dst, tr, rename=(("from en_se_units import", "from %s import" % c["units"]),) + c.get("swap", ()))
+        n = S.translate_source(f, dst, tr, rename=(("from %sunits import" % pre, "from %s import" % c["units"]),) + c.get("swap", ()) + tuple(SINGLE.get(cc, {}).items()))
         print(os.path.basename(dst), n)
     tr.save()
 

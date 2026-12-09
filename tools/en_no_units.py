@@ -115,7 +115,10 @@ def build(grade, units, only=None):
             sl = slugify(u.short) + "-%d" % k
             k += 1
         seen.add(sl)
+        lock["english/%s/%s" % (grade, u.slug)] = sl
         u.slug_se, u.slug = u.slug, sl
+    if not only:
+        json.dump(lock, open(lp, "w"), ensure_ascii=False, indent=0, sort_keys=True)   # lock the slugs (new units are added)
     for i, u in enumerate(units, 1):
         if only and i not in only and u.slug not in only:
             continue

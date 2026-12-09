@@ -172,6 +172,12 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif (preg_match('/^vg(\d)$/', $grade['slug'], $gm) && $country['code'] === 'no') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 15) . '-' . ((int)$gm[1] + 16);   // Norge: Vg1 = age 16-17
     $lr['educationalLevel'] = array($grade['name'], 'Videregående skole');
+} elseif (preg_match('/^(\d+)-klasse$/', $grade['slug'], $gm) && $country['code'] === 'dk') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 6) . '-' . ((int)$gm[1] + 7);   // Danmark: 0. klasse (børnehaveklassen) = age 6-7
+    $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] === 0 ? 'Børnehaveklassen' : 'Folkeskolen');
+} elseif (preg_match('/^(\d)g$/', $grade['slug'], $gm) && $country['code'] === 'dk') {
+    $lr['typicalAgeRange'] = ((int)$gm[1] + 15) . '-' . ((int)$gm[1] + 16);   // Danmark: 1.g = age 16-17
+    $lr['educationalLevel'] = array($grade['name'], 'Gymnasiet (stx)');
 } elseif (preg_match('/^arskurs-(\d+)$/', $grade['slug'], $gm) && $country['code'] === 'se') {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 6) . '-' . ((int)$gm[1] + 7);   // Sverige: årskurs 3 = age 9-10 (förskoleklass at 6)
     $lr['educationalLevel'] = array($grade['name'], (int)$gm[1] <= 3 ? 'Grundskolan, lågstadiet' : ((int)$gm[1] <= 6 ? 'Grundskolan, mellanstadiet' : 'Grundskolan, högstadiet'));

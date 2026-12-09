@@ -1,0 +1,1157 @@
+{
+ "slug": "funktioner-og-raekkevidde",
+ "title": "Funktioner, rækkevidde og levetid",
+ "seo_title": "Funktioner og rækkevidde – Informatik C, 2.g: opgaver med facit",
+ "short_title": "Funktioner og rækkevidde",
+ "domain": "Grundlæggende programmering",
+ "standard_code": "Læreplan Informatik C (stx) · Grundlæggende programmering",
+ "standard_url": "https://www.uvm.dk/gymnasiale-uddannelser/fag-og-laereplaner/stx-laereplaner",
+ "standard_text": "Eleverne skriver funktioner med parametre og returværten og forklarer variablers og konstanters rækkevidde og levetid. (resumé; læreplan for Informatik C, stx, 2.g)",
+ "meta_desc": "Øve på funktioner og rækkevidde i programmering, Informatik C: funktioner, parametre og argumenter, return, lokale og globale variabler, rækkevidde (scope), levetid og sideeffekter. 100 øvelsesspørgsmål online med forklaringer og et arbejdsblad til at udskrive, med facit.",
+ "key_big": "Lokal står lokal",
+ "key_sub": "En variabel, der skabes i en funktion findes kun der hen og forsvinder når funktionen er klar.",
+ "body_html": "<h2>Sådan tænker du</h2><p>En <b>funktion</b> får værdier via <b>parametre</b> og sender tilbage et resultat med <b>return</b>.</p><p>En <b>lokal variabel</b> findes kun mens funktionen køres. En <b>global variabel</b> defineres uden for alle funktioner.</p><p>En funktion, der tildeler en variabel skaber en ny lokal variabel, om du ikke skriver <b>global</b>. Undgå unødvendige <b>sideeffekter. Eksempel.</b>x</p><div class='sn-ex'><span class='sn-ex-t'></span><p class='sn-ex-q'> = 5. def f(): x = 9. Efter f() skrives print(x). Hvad udskrives?</p><p class='sn-ex-s'>x = 9 i f skaber en lokal variabel.</p><p class='sn-ex-s'>Den globale x er uforandret.</p><p class='sn-ex-a'>Svar: 5</p></div><h2>Typiske fejl</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Fejl</th><th>Rigtigt</th></tr></thead><tbody><tr><td>At tro, at en tildeling i funktionen ændrer den globale variablen.</td><td>Den skaber en lokal variabel.</td></tr><tr><td>At bruge en lokal variabel efter funktionen.</td><td>Den findes ikke længere: NameError.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Hvorfor skal man undgå globale variabler?",
+   "a": "Det bliver svært at vide var en variabel ændres, og funktionerne bliver sværere at teste."
+  },
+  {
+   "q": "Hvad er levealderen for en lokal variabel?",
+   "a": "Den skabes når funktionen kaldes og forsvinder når funktionen returnerer."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Begreb",
+   "items": [
+    {
+     "q": "Hvad betyder ”funktion?”",
+     "c": [
+      "en variabel, der er defineret uden for alle funktioner",
+      "den del af programmet, der en variabel er kendt",
+      "en navngivet kodeblok, der kan kaldes",
+      "en variabel, som kun findes mens funktionen køres"
+     ],
+     "a": 2,
+     "e": "”funktion:” en navngivet kodeblok, der kan kaldes."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "parameter – nøgleordet, som høres en funktion ændre en global variabel",
+      "funktion – en navngivet kodeblok, der kan kaldes",
+      "levetid – en navngivet kodeblok, der kan kaldes",
+      "sideeffekt – en navngivet kodeblok, der kan kaldes"
+     ],
+     "a": 1,
+     "e": "”funktion:” en navngivet kodeblok, der kan kaldes."
+    },
+    {
+     "q": "Hvilket par er fejl?",
+     "c": [
+      "parameter – en variabel i funktionens definition, der tager imod en værdi",
+      "returværdi – værdien som funktionen sender tilbage med return",
+      "rækkevidde (scope) – den del af programmet, der en variabel er kendt",
+      "lokal variabel – når en funktion ændrer noget uden for sig selv"
+     ],
+     "a": 3,
+     "e": "Rigtigt par er: lokal variabel – en variabel, som kun findes mens funktionen køres."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: den del af programmet, der en variabel er kendt?",
+     "c": [
+      "standardværdi",
+      "levetid",
+      "rækkevidde (scope)",
+      "funktion"
+     ],
+     "a": 2,
+     "e": "”rækkevidde (scope)”: den del af programmet, der en variabel er kendt."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: en navngivet kodeblok, der kan kaldes?",
+     "c": [
+      "standardværdi",
+      "returværdi",
+      "global",
+      "funktion"
+     ],
+     "a": 3,
+     "e": "”funktion:” en navngivet kodeblok, der kan kaldes."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: værdien som funktionen sender tilbage med return?",
+     "c": [
+      "returværdi",
+      "lokal variabel",
+      "levetid",
+      "global variabel"
+     ],
+     "a": 0,
+     "e": "”returværdi: værdien”som funktionen sender tilbage med return."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: når en funktion ændrer noget uden for sig selv?",
+     "c": [
+      "global",
+      "sideeffekt",
+      "rækkevidde (scope)",
+      "levetid"
+     ],
+     "a": 1,
+     "e": "”sideeffekt:” når en funktion ændrer noget uden for sig selv."
+    },
+    {
+     "q": "Hvilket par er fejl?",
+     "c": [
+      "global – en navngivet kodeblok, der kan kaldes",
+      "global variabel – en variabel, der er defineret uden for alle funktioner",
+      "sideeffekt – når en funktion ændrer noget uden for sig selv",
+      "rækkevidde (scope) – den del af programmet, der en variabel er kendt"
+     ],
+     "a": 0,
+     "e": "Rigtigt par er: global – nøgleordet, som høres en funktion ændre en global variabel."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: hvor længe en variabel findes i mindet?",
+     "c": [
+      "returværdi",
+      "lokal variabel",
+      "levetid",
+      "sideeffekt"
+     ],
+     "a": 2,
+     "e": "”levetid:”hvor længe en variabel findes i mindet."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: en variabel i funktionens definition, der tager imod en værdi?",
+     "c": [
+      "funktion",
+      "returværdi",
+      "standardværdi",
+      "parameter"
+     ],
+     "a": 3,
+     "e": "”parameter:” en variabel i funktionens definition, der tager imod en værdi."
+    },
+    {
+     "q": "Hvad betyder ”rækkevidde (scope)”?",
+     "c": [
+      "nøgleordet, som høres en funktion ændre en global variabel",
+      "en værdi som parameteren får hvis intet argument sendes med",
+      "den del af programmet, der en variabel er kendt",
+      "hvor længe en variabel findes i mindet"
+     ],
+     "a": 2,
+     "e": "”rækkevidde (scope)”: den del af programmet, der en variabel er kendt."
+    },
+    {
+     "q": "Hvilket par stemmer?",
+     "c": [
+      "parameter – en værdi som parameteren får om intet argument sendes med",
+      "sideeffekt – når en funktion ændrer noget uden for sig selv",
+      "lokal variabel – en navngivet kodeblok, der kan kaldes",
+      "levetid – når en funktion ændrer noget uden for sig selv"
+     ],
+     "a": 1,
+     "e": "”sideeffekt:” når en funktion ændrer noget uden for sig selv."
+    },
+    {
+     "q": "Hvad betyder ”parameter?”",
+     "c": [
+      "den del af programmet, der en variabel er kendt",
+      "hvor længe en variabel findes i mindet",
+      "en variabel i funktionens definition, der tager imod en værdi",
+      "en variabel, der er defineret uden for alle funktioner"
+     ],
+     "a": 2,
+     "e": "”parameter:” en variabel i funktionens definition, der tager imod en værdi."
+    },
+    {
+     "q": "Hvad betyder ”global variabel?”",
+     "c": [
+      "en navngivet kodeblok, der kan kaldes",
+      "en variabel, som kun findes mens funktionen køres",
+      "når en funktion ændrer noget uden for sig selv",
+      "en variabel, der er defineret uden for alle funktioner"
+     ],
+     "a": 3,
+     "e": "”global variabel:” en variabel, der er defineret uden for alle funktioner."
+    },
+    {
+     "q": "Hvilket begreb passer ind på beskrivelsen: nøgleordet, som høres en funktion ændre en global variabel?",
+     "c": [
+      "global",
+      "sideeffekt",
+      "returværdi",
+      "funktion"
+     ],
+     "a": 0,
+     "e": "”global”: nøgleordet, som høres en funktion ændre en global variabel."
+    },
+    {
+     "q": "Hvad betyder ”levetid?”",
+     "c": [
+      "hvor længe en variabel findes i mindet",
+      "når en funktion ændrer noget uden for sig selv",
+      "værdien som funktionen sender tilbage med return",
+      "en variabel, som kun findes mens funktionen køres"
+     ],
+     "a": 0,
+     "e": "”levetid:”hvor længe en variabel findes i mindet."
+    },
+    {
+     "q": "Hvad betyder ”returværdi?”",
+     "c": [
+      "en variabel, som kun findes mens funktionen køres",
+      "værdien som funktionen sender tilbage med return",
+      "en variabel i funktionens definition, der tager imod en værdi",
+      "nøgleordet, som høres en funktion ændre en global variabel"
+     ],
+     "a": 1,
+     "e": "”returværdi: værdien”som funktionen sender tilbage med return."
+    },
+    {
+     "q": "Hvilket par er fejl?",
+     "c": [
+      "lokal variabel – en variabel, som kun findes mens funktionen køres",
+      "rækkevidde (scope) – den del af programmet, der en variabel er kendt",
+      "global – nøgleordet, som høres en funktion ændre en global variabel",
+      "levetid – når en funktion ændrer noget uden for sig selv"
+     ],
+     "a": 3,
+     "e": "Rigtigt par er: levetid – hvor længe en variabel findes i mindet."
+    },
+    {
+     "q": "Hvad betyder ”lokal variabel?”",
+     "c": [
+      "hvor længe en variabel findes i mindet",
+      "en variabel, som kun findes mens funktionen køres",
+      "en værdi som parameteren får hvis intet argument sendes med",
+      "når en funktion ændrer noget uden for sig selv"
+     ],
+     "a": 1,
+     "e": "”lokal variabel:” en variabel, som kun findes mens funktionen køres."
+    },
+    {
+     "q": "Hvilket par er fejl?",
+     "c": [
+      "global – en variabel i funktionens definition, der tager imod en værdi",
+      "sideeffekt – når en funktion ændrer noget uden for sig selv",
+      "levetid – hvor længe en variabel findes i mindet",
+      "returværdi – værdien som funktionen sender tilbage med return"
+     ],
+     "a": 0,
+     "e": "Rigtigt par er: global – nøgleordet, som høres en funktion ændre en global variabel."
+    }
+   ]
+  },
+  {
+   "title": "Funktioner",
+   "items": [
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 6<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "10",
+      "40",
+      "22",
+      "46"
+     ],
+     "a": 3,
+     "e": "f(1) = 10 og derefter f(10) = 46."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(8, 3) + area(3, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "30",
+      "29",
+      "22",
+      "24"
+     ],
+     "a": 0,
+     "e": "Samme funktion fungerer for forskellige firkanter: 24 + 6 = 30."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 5:<br>    return x - 5<br>  return x + 3<br>print(g(8) + g(5))</span>Vad skriver programmet ud?",
+     "c": [
+      "11",
+      "9",
+      "8",
+      "6"
+     ],
+     "a": 0,
+     "e": "g(8) = 3 og g(5) = 8."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 2<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "15",
+      "5",
+      "11",
+      "17"
+     ],
+     "a": 3,
+     "e": "f(1) = 5 og derefter f(5) = 17."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 7<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "85",
+      "13",
+      "78",
+      "43"
+     ],
+     "a": 0,
+     "e": "f(1) = 13 og derefter f(13) = 85."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 2<br>print(g(11) + g(9))</span>Vad skriver programmet ud?",
+     "c": [
+      "12",
+      "11",
+      "4",
+      "13"
+     ],
+     "a": 3,
+     "e": "g(11) = 2 og g(9) = 11."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(8, 8) + area(8, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "80",
+      "74",
+      "32",
+      "64"
+     ],
+     "a": 0,
+     "e": "Samme funktion fungerer for forskellige firkanter: 64 + 16 = 80."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 9:<br>    return x - 9<br>  return x + 6<br>print(g(15) + g(9))</span>Vad skriver programmet ud?",
+     "c": [
+      "16",
+      "12",
+      "21",
+      "15"
+     ],
+     "a": 2,
+     "e": "g(15) = 6 og g(9) = 15."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(5, 9) + area(9, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "28",
+      "56",
+      "45",
+      "63"
+     ],
+     "a": 3,
+     "e": "Samme funktion fungerer for forskellige firkanter: 45 + 18 = 63."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 8<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "84",
+      "92",
+      "14",
+      "44"
+     ],
+     "a": 1,
+     "e": "f(1) = 14 og derefter f(14) = 92."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 1<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "10",
+      "12",
+      "13",
+      "4"
+     ],
+     "a": 2,
+     "e": "f(1) = 4 og derefter f(4) = 13."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 3 * x + 5<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "14",
+      "24",
+      "29",
+      "8"
+     ],
+     "a": 2,
+     "e": "f(1) = 8 og derefter f(8) = 29."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(7, 4) + area(4, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "28",
+      "36",
+      "22",
+      "34"
+     ],
+     "a": 1,
+     "e": "Samme funktion fungerer for forskellige firkanter: 28 + 8 = 36."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(5))</span>Vad skriver programmet ud?",
+     "c": [
+      "10",
+      "6",
+      "15",
+      "25"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 5 = 15."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 1:<br>    return x - 1<br>  return x + 4<br>print(g(5) + g(1))</span>Vad skriver programmet ud?",
+     "c": [
+      "9",
+      "5",
+      "6",
+      "8"
+     ],
+     "a": 0,
+     "e": "g(5) = 4 og g(1) = 5."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(9, 3) + area(3, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "27",
+      "24",
+      "33",
+      "32"
+     ],
+     "a": 2,
+     "e": "Samme funktion fungerer for forskellige firkanter: 27 + 6 = 33."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(7, 8) + area(8, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "66",
+      "72",
+      "30",
+      "56"
+     ],
+     "a": 1,
+     "e": "Samme funktion fungerer for forskellige firkanter: 56 + 16 = 72."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 2 * x + 9<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "22",
+      "31",
+      "13",
+      "11"
+     ],
+     "a": 1,
+     "e": "f(1) = 11 og derefter f(11) = 31."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 9<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "90",
+      "45",
+      "15",
+      "99"
+     ],
+     "a": 3,
+     "e": "f(1) = 15 og derefter f(15) = 99."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(6, 4) + area(4, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "30",
+      "32",
+      "24",
+      "20"
+     ],
+     "a": 1,
+     "e": "Samme funktion fungerer for forskellige firkanter: 24 + 8 = 32."
+    }
+   ]
+  },
+  {
+   "title": "Rækkevidde",
+   "items": [
+    {
+     "q": "<span class='code'>x = 18<br>def f():<br>  x = 6<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "6",
+      "24",
+      "18",
+      "None"
+     ],
+     "a": 2,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 29<br>def f():<br>  x = 2<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "31",
+      "29",
+      "2",
+      "None"
+     ],
+     "a": 1,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 16<br>def f():<br>  global x<br>  x = x + 3<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "22",
+      "3",
+      "19",
+      "16"
+     ],
+     "a": 0,
+     "e": "Med global ændrer funktionen den globale variabel: 16 + 3 + 3 = 22."
+    },
+    {
+     "q": "<span class='code'>def f():<br>  y = 8<br>f()<br>print(y)</span>Vad hænder når programmet køres?",
+     "c": [
+      "programmet udskriver None",
+      "programmet udskriver 8",
+      "programmet udskriver 0",
+      "fejlen NameError"
+     ],
+     "a": 3,
+     "e": "y er en lokal variabel, som kun findes mens f køres, så print(y) giver fejlen NameError."
+    },
+    {
+     "q": "<span class='code'>x = 14<br>def f():<br>  global x<br>  x = x + 3<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "20",
+      "14",
+      "3",
+      "17"
+     ],
+     "a": 0,
+     "e": "Med global ændrer funktionen den globale variabel: 14 + 3 + 3 = 20."
+    },
+    {
+     "q": "<span class='code'>def f():<br>  y = 4<br>f()<br>print(y)</span>Vad hænder når programmet køres?",
+     "c": [
+      "programmet udskriver 4",
+      "fejlen NameError",
+      "programmet udskriver 0",
+      "programmet udskriver None"
+     ],
+     "a": 1,
+     "e": "y er en lokal variabel, som kun findes mens f køres, så print(y) giver fejlen NameError."
+    },
+    {
+     "q": "<span class='code'>x = 18<br>def f():<br>  x = 5<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "5",
+      "None",
+      "18",
+      "23"
+     ],
+     "a": 2,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 29<br>def f():<br>  global x<br>  x = x + 8<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "8",
+      "29",
+      "37",
+      "45"
+     ],
+     "a": 3,
+     "e": "Med global ændrer funktionen den globale variabel: 29 + 8 + 8 = 45."
+    },
+    {
+     "q": "<span class='code'>x = 30<br>def f():<br>  x = 5<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "None",
+      "30",
+      "5",
+      "35"
+     ],
+     "a": 1,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>def f():<br>  y = 6<br>f()<br>print(y)</span>Vad hænder når programmet køres?",
+     "c": [
+      "programmet udskriver None",
+      "programmet udskriver 0",
+      "fejlen NameError",
+      "programmet udskriver 6"
+     ],
+     "a": 2,
+     "e": "y er en lokal variabel, som kun findes mens f køres, så print(y) giver fejlen NameError."
+    },
+    {
+     "q": "<span class='code'>x = 24<br>def f():<br>  global x<br>  x = x + 8<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "24",
+      "32",
+      "8",
+      "40"
+     ],
+     "a": 3,
+     "e": "Med global ændrer funktionen den globale variabel: 24 + 8 + 8 = 40."
+    },
+    {
+     "q": "<span class='code'>x = 11<br>def f():<br>  global x<br>  x = x + 8<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "19",
+      "11",
+      "27",
+      "8"
+     ],
+     "a": 2,
+     "e": "Med global ændrer funktionen den globale variabel: 11 + 8 + 8 = 27."
+    },
+    {
+     "q": "<span class='code'>x = 19<br>def f():<br>  global x<br>  x = x + 4<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "27",
+      "23",
+      "19",
+      "4"
+     ],
+     "a": 0,
+     "e": "Med global ændrer funktionen den globale variabel: 19 + 4 + 4 = 27."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  n = n + 9<br>  return n<br>n = 15<br>m = f(n)<br>print(n, m)</span>Vad skriver programmet ud?",
+     "c": [
+      "15 24",
+      "24 15",
+      "15 15",
+      "24 24"
+     ],
+     "a": 0,
+     "e": "Parameteren n er lokal; den globale n er igen 15 og f returnerer 24."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  n = n + 6<br>  return n<br>n = 10<br>m = f(n)<br>print(n, m)</span>Vad skriver programmet ud?",
+     "c": [
+      "10 10",
+      "16 16",
+      "16 10",
+      "10 16"
+     ],
+     "a": 3,
+     "e": "Parameteren n er lokal; den globale n er igen 10 og f returnerer 16."
+    },
+    {
+     "q": "<span class='code'>x = 15<br>def f():<br>  global x<br>  x = x + 7<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "22",
+      "29",
+      "7",
+      "15"
+     ],
+     "a": 1,
+     "e": "Med global ændrer funktionen den globale variabel: 15 + 7 + 7 = 29."
+    },
+    {
+     "q": "<span class='code'>x = 27<br>def f():<br>  global x<br>  x = x + 3<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "30",
+      "27",
+      "3",
+      "33"
+     ],
+     "a": 3,
+     "e": "Med global ændrer funktionen den globale variabel: 27 + 3 + 3 = 33."
+    },
+    {
+     "q": "<span class='code'>x = 21<br>def f():<br>  x = 8<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "8",
+      "21",
+      "None",
+      "29"
+     ],
+     "a": 1,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 17<br>def f():<br>  x = 7<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "24",
+      "None",
+      "17",
+      "7"
+     ],
+     "a": 2,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 21<br>def f():<br>  x = 9<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "21",
+      "9",
+      "30",
+      "None"
+     ],
+     "a": 0,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    }
+   ]
+  },
+  {
+   "title": "Sandt eller usandt?",
+   "items": [
+    {
+     "q": "Hvilken sætning om funktioner stemmer?",
+     "c": [
+      "En lokal variabel kan anvendes overalt i programmet.",
+      "Globale variabler gør altid koden tydeligere.",
+      "Uden return giver en funktion værdien None i Python.",
+      "At ændre en parameter ændrer altid variablen uden for."
+     ],
+     "a": 2,
+     "e": "Uden return giver en funktion værdien None i Python."
+    },
+    {
+     "q": "Hvilken sætning om rækkevidde stemmer?",
+     "c": [
+      "Uden return giver en funktion værdien None i Python.",
+      "Globale variabler gør altid koden tydeligere.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "En funktion skal altid have mindst en parameter."
+     ],
+     "a": 0,
+     "e": "Uden return giver en funktion værdien None i Python."
+    },
+    {
+     "q": "Hvilken påstand om funktioner er sandt?",
+     "c": [
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "Globale variabler gør altid koden tydeligere.",
+      "En lokal variabel kan anvendes overalt i programmet.",
+      "At ændre en parameter ændrer altid variablen uden for."
+     ],
+     "a": 0,
+     "e": "En lokal variabel forsvinder når funktionen er klar."
+    },
+    {
+     "q": "Hvilken påstand om rækkevidde er sandt?",
+     "c": [
+      "Med global kan en funktion ændre en global variabel.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "En funktion skal altid have mindst en parameter.",
+      "Globale variabler gør altid koden tydeligere."
+     ],
+     "a": 0,
+     "e": "Med global kan en funktion ændre en global variabel."
+    },
+    {
+     "q": "Hvilken påstand om funktioner er sandt?",
+     "c": [
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "Uden return giver en funktion værdien None i Python.",
+      "Globale variabler gør altid koden tydeligere.",
+      "En funktion skal altid have mindst en parameter."
+     ],
+     "a": 1,
+     "e": "Uden return giver en funktion værdien None i Python."
+    },
+    {
+     "q": "Hvilken sætning om funktioner stemmer?",
+     "c": [
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "Globale variabler gør altid koden tydeligere.",
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "En funktion skal altid have mindst en parameter."
+     ],
+     "a": 2,
+     "e": "En lokal variabel forsvinder når funktionen er klar."
+    },
+    {
+     "q": "Hvilken påstand om funktioner er usandt?",
+     "c": [
+      "En funktion skal altid have mindst en parameter.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "Med global kan en funktion ændre en global variabel.",
+      "En parameter er en lokal variabel i funktionen."
+     ],
+     "a": 0,
+     "e": "Sætningen ”En funktion skal altid have mindst en parameter” er falsk. En funktion kan have ikke parametre."
+    },
+    {
+     "q": "Hvilken sætning om funktioner stemmer?",
+     "c": [
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "En funktion skal altid have mindst en parameter.",
+      "Globale variabler gør altid koden tydeligere.",
+      "Med global kan en funktion ændre en global variabel."
+     ],
+     "a": 3,
+     "e": "Med global kan en funktion ændre en global variabel."
+    },
+    {
+     "q": "Hvilken påstand om rækkevidde er sandt?",
+     "c": [
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "Globale variabler gør altid koden tydeligere.",
+      "En lokal variabel kan anvendes overalt i programmet."
+     ],
+     "a": 1,
+     "e": "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden."
+    },
+    {
+     "q": "Hvilken påstand om funktioner er usandt?",
+     "c": [
+      "Uden return giver en funktion værdien None i Python.",
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden."
+     ],
+     "a": 2,
+     "e": "Sætningen ”Å ændre en parameter ændrer altid variablen udenfor” er falsk. For tal og tekst ændres kun den lokale kopi."
+    },
+    {
+     "q": "Hvilken sætning om rækkevidde stemmer?",
+     "c": [
+      "En funktion skal altid have mindst en parameter.",
+      "Globale variabler gør altid koden tydeligere.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "En lokal variabel kan anvendes overalt i programmet."
+     ],
+     "a": 2,
+     "e": "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden."
+    },
+    {
+     "q": "Hvilken sætning om funktioner stemmer ikke?",
+     "c": [
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "Uden return giver en funktion værdien None i Python."
+     ],
+     "a": 1,
+     "e": "Sætningen ”Å ændre en parameter ændrer altid variablen udenfor” er falsk. For tal og tekst ændres kun den lokale kopi."
+    },
+    {
+     "q": "Hvilken påstand om funktioner er sandt?",
+     "c": [
+      "En funktion skal altid have mindst en parameter.",
+      "Globale variabler gør altid koden tydeligere.",
+      "En parameter er en lokal variabel i funktionen.",
+      "At ændre en parameter ændrer altid variablen uden for."
+     ],
+     "a": 2,
+     "e": "En parameter er en lokal variabel i funktionen."
+    },
+    {
+     "q": "Hvilken påstand om rækkevidde er usandt?",
+     "c": [
+      "Med global kan en funktion ændre en global variabel.",
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "En parameter er en lokal variabel i funktionen.",
+      "En lokal variabel kan anvendes overalt i programmet."
+     ],
+     "a": 3,
+     "e": "Sætningen ”En lokal variabel kan anvendes overalt i programmet” er falsk. Den er kun kendt in i funktionen."
+    },
+    {
+     "q": "Hvilken sætning om rækkevidde stemmer ikke?",
+     "c": [
+      "Globale variabler gør altid koden tydeligere.",
+      "En parameter er en lokal variabel i funktionen.",
+      "Uden return giver en funktion værdien None i Python.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden."
+     ],
+     "a": 0,
+     "e": "Sætningen ”Globale variabler gør altid koden tydeligere” er falsk. Mange globale variabler gør koden sværere at følge."
+    },
+    {
+     "q": "Hvilken sætning om rækkevidde stemmer ikke?",
+     "c": [
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "Med global kan en funktion ændre en global variabel."
+     ],
+     "a": 1,
+     "e": "Sætningen ”Å ændre en parameter ændrer altid variablen udenfor” er falsk. For tal og tekst ændres kun den lokale kopi."
+    },
+    {
+     "q": "Hvilken påstand om rækkevidde er usandt?",
+     "c": [
+      "En parameter er en lokal variabel i funktionen.",
+      "At ændre en parameter ændrer altid variablen uden for.",
+      "Med global kan en funktion ændre en global variabel.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden."
+     ],
+     "a": 1,
+     "e": "Sætningen ”Å ændre en parameter ændrer altid variablen udenfor” er falsk. For tal og tekst ændres kun den lokale kopi."
+    },
+    {
+     "q": "Hvilken sætning om funktioner stemmer ikke?",
+     "c": [
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "Uden return giver en funktion værdien None i Python.",
+      "En parameter er en lokal variabel i funktionen.",
+      "En lokal variabel kan anvendes overalt i programmet."
+     ],
+     "a": 3,
+     "e": "Sætningen ”En lokal variabel kan anvendes overalt i programmet” er falsk. Den er kun kendt in i funktionen."
+    },
+    {
+     "q": "Hvilken sætning om funktioner stemmer ikke?",
+     "c": [
+      "Med global kan en funktion ændre en global variabel.",
+      "To funktioner kan have lokale variabler med samme navn, uden at de påvirker hinanden.",
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "En funktion skal altid have mindst en parameter."
+     ],
+     "a": 3,
+     "e": "Sætningen ”En funktion skal altid have mindst en parameter” er falsk. En funktion kan have ikke parametre."
+    },
+    {
+     "q": "Hvilken sætning om rækkevidde stemmer ikke?",
+     "c": [
+      "En lokal variabel forsvinder når funktionen er klar.",
+      "En parameter er en lokal variabel i funktionen.",
+      "Med global kan en funktion ændre en global variabel.",
+      "En funktion skal altid have mindst en parameter."
+     ],
+     "a": 3,
+     "e": "Sætningen ”En funktion skal altid have mindst en parameter” er falsk. En funktion kan have ikke parametre."
+    }
+   ]
+  },
+  {
+   "title": "Blandede øvelse",
+   "items": [
+    {
+     "q": "<span class='code'>def f(n):<br>  n = n + 5<br>  return n<br>n = 25<br>m = f(n)<br>print(n, m)</span>Vad skriver programmet ud?",
+     "c": [
+      "25 25",
+      "30 25",
+      "25 30",
+      "30 30"
+     ],
+     "a": 2,
+     "e": "Parameteren n er lokal; den globale n er igen 25 og f returnerer 30."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 4:<br>    return x - 4<br>  return x + 3<br>print(g(7) + g(4))</span>Vad skriver programmet ud?",
+     "c": [
+      "7",
+      "6",
+      "8",
+      "10"
+     ],
+     "a": 3,
+     "e": "g(7) = 3 og g(4) = 7."
+    },
+    {
+     "q": "<span class='code'>x = 21<br>def f():<br>  x = 4<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "4",
+      "25",
+      "None",
+      "21"
+     ],
+     "a": 3,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(4, 9) + area(9, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "36",
+      "47",
+      "26",
+      "54"
+     ],
+     "a": 3,
+     "e": "Samme funktion fungerer for forskellige firkanter: 36 + 18 = 54."
+    },
+    {
+     "q": "<span class='code'>x = 13<br>def f():<br>  x = 5<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "5",
+      "13",
+      "18",
+      "None"
+     ],
+     "a": 1,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 17<br>def f():<br>  x = 2<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "19",
+      "17",
+      "2",
+      "None"
+     ],
+     "a": 1,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>x = 17<br>def f():<br>  global x<br>  x = x + 5<br>f()<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "22",
+      "17",
+      "27",
+      "5"
+     ],
+     "a": 2,
+     "e": "Med global ændrer funktionen den globale variabel: 17 + 5 + 5 = 27."
+    },
+    {
+     "q": "<span class='code'>x = 24<br>def f():<br>  x = 8<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "24",
+      "8",
+      "32",
+      "None"
+     ],
+     "a": 0,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(4))</span>Vad skriver programmet ud?",
+     "c": [
+      "16",
+      "6",
+      "10",
+      "5"
+     ],
+     "a": 2,
+     "e": "1 + 2 + … + 4 = 10."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 6 * x + 2<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "8",
+      "50",
+      "48",
+      "38"
+     ],
+     "a": 1,
+     "e": "f(1) = 8 og derefter f(8) = 50."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  n = n + 5<br>  return n<br>n = 15<br>m = f(n)<br>print(n, m)</span>Vad skriver programmet ud?",
+     "c": [
+      "20 15",
+      "15 20",
+      "15 15",
+      "20 20"
+     ],
+     "a": 1,
+     "e": "Parameteren n er lokal; den globale n er igen 15 og f returnerer 20."
+    },
+    {
+     "q": "<span class='code'>def summa(n):<br>  s = 0<br>  for i in range(1, n + 1):<br>    s = s + i<br>  return s<br>print(summa(3))</span>Vad skriver programmet ud?",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "9"
+     ],
+     "a": 1,
+     "e": "1 + 2 + … + 3 = 6."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(8, 4) + area(4, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "40",
+      "32",
+      "38",
+      "24"
+     ],
+     "a": 0,
+     "e": "Samme funktion fungerer for forskellige firkanter: 32 + 8 = 40."
+    },
+    {
+     "q": "<span class='code'>def area(l, b):<br>  return l * b<br>print(area(4, 7) + area(7, 2))</span>Vad skriver programmet ud?",
+     "c": [
+      "28",
+      "37",
+      "22",
+      "42"
+     ],
+     "a": 3,
+     "e": "Samme funktion fungerer for forskellige firkanter: 28 + 14 = 42."
+    },
+    {
+     "q": "<span class='code'>x = 20<br>def f():<br>  x = 8<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "20",
+      "8",
+      "28",
+      "None"
+     ],
+     "a": 0,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>def f(x):<br>  return 4 * x + 4<br>print(f(f(1)))</span>Vad skriver programmet ud?",
+     "c": [
+      "8",
+      "20",
+      "36",
+      "32"
+     ],
+     "a": 2,
+     "e": "f(1) = 8 og derefter f(8) = 36."
+    },
+    {
+     "q": "<span class='code'>def f(n):<br>  n = n + 3<br>  return n<br>n = 27<br>m = f(n)<br>print(n, m)</span>Vad skriver programmet ud?",
+     "c": [
+      "30 30",
+      "27 27",
+      "30 27",
+      "27 30"
+     ],
+     "a": 3,
+     "e": "Parameteren n er lokal; den globale n er igen 27 og f returnerer 30."
+    },
+    {
+     "q": "<span class='code'>x = 19<br>def f():<br>  x = 4<br>  return x<br>f()<br>print(x)</span>Vad skriver programmet ud?",
+     "c": [
+      "19",
+      "4",
+      "23",
+      "None"
+     ],
+     "a": 0,
+     "e": "x i funktionen er en lokal variabel; den globale x ændres ikke."
+    },
+    {
+     "q": "<span class='code'>def g(x):<br>  if x &gt; 7:<br>    return x - 7<br>  return x + 6<br>print(g(13) + g(7))</span>Vad skriver programmet ud?",
+     "c": [
+      "13",
+      "12",
+      "19",
+      "14"
+     ],
+     "a": 2,
+     "e": "g(13) = 6 og g(7) = 13."
+    },
+    {
+     "q": "<span class='code'>def f():<br>  y = 5<br>f()<br>print(y)</span>Vad hænder når programmet køres?",
+     "c": [
+      "fejlen NameError",
+      "programmet udskriver 0",
+      "programmet udskriver 5",
+      "programmet udskriver None"
+     ],
+     "a": 0,
+     "e": "y er en lokal variabel, som kun findes mens f køres, så print(y) giver fejlen NameError."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-09",
+ "country": "dk",
+ "subject": "programmering",
+ "grade": "2g"
+}

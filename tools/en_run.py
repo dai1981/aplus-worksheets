@@ -95,6 +95,10 @@ def main():
         import en_no_units
         mod = importlib.import_module("en_no_" + grade.replace("-", "_"))
         en_no_units.build(grade, mod.UNITS, only or None)
+    elif cc == "dk":
+        import en_dk_units
+        mod = importlib.import_module("en_dk_" + grade.replace("-", "_"))
+        en_dk_units.build(grade, mod.UNITS, only or None)
     elif cc == "tr":
         import en_tr_units
         mod = importlib.import_module("en_tr_" + grade.replace("-", "_"))

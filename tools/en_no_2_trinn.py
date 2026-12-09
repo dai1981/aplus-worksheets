@@ -33,7 +33,7 @@ UNITS = [
       ["Farger: red, blue, green, yellow, orange, purple, pink, brown, black, white, grey.",
        "Klær: T-shirt, jumper, trousers, jeans, skirt, dress, shoes, socks, jacket, cap.",
        "Farven står før ordet: a blue cap, green socks."],
-      [("en gul trøye", ["yellow + jumper"], "a yellow jumper"), ("Hvilken farge har snøen?", ["vit"], "white")],
+      [("en gul trøye", ["yellow + jumper"], "a yellow jumper"), ("Hvilken farge har snøen?", ["hvit"], "white")],
       [("a T-shirt red", "a red T-shirt"), ("a trouser", "trousers"), ("rosa", "pink")],
       [("Hvorfor trousers med -s?", "Bukser har to ben, derfor trousers – presis som jeans og shorts."), ("Hvordan spør man etter en farge?", "What colour is it? – It’s blue."),
        ("grey eller gray?", "I britisk engelsk grey, i amerikansk engelsk gray.")],

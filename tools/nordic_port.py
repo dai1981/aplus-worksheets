@@ -37,6 +37,9 @@ def leftover(s, cfg):
     return re.findall(cfg.get("LEFT_RE", r"\w*[äöÄÖ]\w*"), t)
 
 
+SEEN = {}
+
+
 def main(cc, subjects):
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
@@ -73,6 +76,10 @@ def main(cc, subjects):
                 sets.append(st)
             short = v["short_title"]
             dom = cfg["DOMAIN"].get(u["domain"], u["domain"])
+            cmod = importlib.import_module("nordic_cfg_" + cc)
+            cmod.CUR = u   # the source unit, for course names that depend on it
+            if cfg.get("DOM_FN"):
+                dom = cfg["DOM_FN"](u, dom, ng)
             slug = lock.get("%s/%s/%s/%s" % (subj, ng, g, u["slug"])) or slugify(short)
             key = (ng, slug)
             n = 2
@@ -80,6 +87,7 @@ def main(cc, subjects):
                 slug = slugify(short) + "-%d" % n
                 key = (ng, slug)
                 n += 1
+            SEEN["%s/%s/%s/%s" % (subj, ng, g, u["slug"])] = slug
             for k in ("title", "meta_desc", "key_big", "key_sub", "body_html", "standard_text"):
                 for w in leftover(v[k], cfg):
                     left[w] = left.get(w, 0) + 1
@@ -108,9 +116,12 @@ def main(cc, subjects):
                 write_unit(cc, subj, ng, nu)
         print("built", cc, subj, sum(len(r) for r in by.values()), flush=True)
     json.dump(sorted(left.items(), key=lambda x: -x[1]), open("/tmp/claude-0/left_%s.json" % cc, "w"), ensure_ascii=False)
+    lk = dict(lock)
+    lk.update(SEEN)
+    json.dump(lk, open(lp, "w"), ensure_ascii=False, indent=0, sort_keys=True)   # lock the slugs (new units are added)
     json.dump(sorted(tr.unknown.items(), key=lambda x: -x[1]), open("/tmp/claude-0/unknown_%s.json" % cc, "w"), ensure_ascii=False)
     print("leftover words:", len(left), sum(left.values()))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:] or ["matematik", "science", "programmering"])
+    main(sys.argv[1], sys.argv[2:] or list(importlib.import_module("nordic_cfg_" + sys.argv[1]).CFG["SUBJ"]))

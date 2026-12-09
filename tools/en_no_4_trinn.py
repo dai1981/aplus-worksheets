@@ -45,7 +45,7 @@ UNITS = [
       ["a før konsonantlyd: a dog, a uniform. an før vokallyd: an apple, an hour.",
        "this (singular) og these (plural) for ting nære deg.",
        "that (singular) og those (plural) for ting lengre bort."],
-      [("____ orange", ["vokalljud"], "an orange"), ("Skoene her borte (nære)", ["plural + nære"], "these shoes")],
+      [("____ orange", ["vokallyd"], "an orange"), ("Skoene her borte (nære)", ["plural + nære"], "these shoes")],
       [("a apple", "an apple"), ("this books", "these books"), ("an university", "a university")],
       [("Hvorfor a university?", "university starter med lyden ”jo” – en konsonant. Det er lyden som telles."),
        ("Hvorfor an hour?", "h høres ikke – ordet starter med en vokallyd."), ("Hva er these?", "plural av this: this cat, these cats.")],

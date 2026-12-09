@@ -51,7 +51,7 @@ UNITS = [
        ("Finnes det blandet if-satser?", "Ja, de kommer i gymnaset: If I had studied, I would be a doctor now.")],
       "Elevene bruker alle tre typer av if-satser.",
       ref("klasse-10", "bedingungssaetze-im-ueberblick", ["Type 1", "Type 2", "Type 3", "Hvilken type?", "Alt blandet"])),
-    U("kollokationer-och-phrasal-verbs", "W", "Kollokasjoner og phrasal verbs", "Kollokationer",
+    U("kollokationer-och-phrasal-verbs", "W", "Kollokasjoner og phrasal verbs", "Kollokasjoner",
       "Engelsk 10. trinn: øvelser med kollokasjoner og phrasal verbs – make/do, take/have, pay attention, keep a promise, put off, carry on. 100 oppgaver med fasit.",
       "Ord som hører sammen", "make a decision, do your best, pay attention, keep a promise",
       ["make: make a decision, make a mistake, make friends.",

@@ -21,7 +21,7 @@ UNITS = [
       ["since + tidspunkt: since Monday, since 2019, since I was six.",
        "for + tidsperiode: for two weeks, for a long time.",
        "Med since og for står present perfect – ikke present simple som på norsk."],
-      [("I have had my dog ____ two years.", ["tidsperiod"], "for"), ("Jeg har bodd her i tre år.", ["present perfect + for"], "I have lived here for three years.")],
+      [("I have had my dog ____ two years.", ["tidsperiode"], "for"), ("Jeg har bodd her i tre år.", ["present perfect + for"], "I have lived here for three years.")],
       [("I live here for three years.", "I have lived here for three years."), ("since three years", "for three years"), ("Since when do you know her?", "How long have you known her?")],
       [("Hvorfor ikke I live here for three years?", "Svensk sier ”jeg bor her deretter tre år” i presens, men engelsk krever present perfect."),
        ("Hvordan spør man ”hvor lenge”?", "How long have you …?"), ("Er for og ago samme ting?", "Nei: ago = deretter (tidspunkt i det forløpte, med past simple): two years ago.")],

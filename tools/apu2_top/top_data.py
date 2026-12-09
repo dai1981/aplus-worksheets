@@ -1036,6 +1036,12 @@ for _L, _v in {"en": "Norway", "ja": "ノルウェー", "vi": "Na Uy", "id": "No
                "de": "Norwegen", "fr": "Norvège", "it": "Norvegia", "es": "Noruega", "pt": "Noruega", "tr": "Norveç", "sv": "Norge",
                "nl": "Noorwegen", "pl": "Norwegia", "th": "นอร์เวย์"}.items():
     CC[_L]["no"] = _v
+# Danmark (2026-12-09)
+_ins("no", ("dk", "/worksheets/dk/matematik/", "da", "0. klasse – 3.g · fagplaner"))
+for _L, _v in {"en": "Denmark", "ja": "デンマーク", "vi": "Đan Mạch", "id": "Denmark", "zh": "丹麦", "tw": "丹麥", "ko": "덴마크",
+               "de": "Dänemark", "fr": "Danemark", "it": "Danimarca", "es": "Dinamarca", "pt": "Dinamarca", "tr": "Danimarka", "sv": "Danmark",
+               "nl": "Denemarken", "pl": "Dania", "th": "เดนมาร์ก"}.items():
+    CC[_L]["dk"] = _v
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS), [L for L in LANGS if set(CC[L]) != {m[0] for m in MATH}]
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})

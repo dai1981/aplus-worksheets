@@ -9,7 +9,7 @@ UNITS = [
       ["Tierne: twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. 100 = one hundred.",
        "Talén imellom med bindestrek: 21 = twenty-one, 58 = fifty-eight.",
        "Ordenstall: first, second, third, fourth, fifth … (1st, 2nd, 3rd, 4th)."],
-      [("45", ["40 = forty", "+ five"], "forty-five"), ("3:e", ["undantag"], "third")],
+      [("45", ["40 = forty", "+ five"], "forty-five"), ("3.", ["unntak"], "third")],
       [("fourty", "forty"), ("twenty one", "twenty-one"), ("fiveth", "fifth")],
       [("Hvorfor forty uten u?", "four har en u, men forty skrives uten u – det må man lære seg."), ("Hvordan sier man 100?", "one hundred eller a hundred."),
        ("Hvilke ordenstall er uregelmessige?", "first, second, third og fifth, ninth, twelfth.")],

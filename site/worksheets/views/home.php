@@ -77,6 +77,7 @@ site_header(array());
       if (b === "zh") return /tw|hk|mo|hant/.test(x) ? "zh-TW" : "zh-CN";
       if (b === "pt") return "pt-BR";
       if (b === "no" || b === "nn") b = "nb";
+      if (b === "dk") b = "da";
       for (var j = 0; j < L.length; j++) if (L[j].toLowerCase() === b) return L[j];
       if (b === "en") return "en";
     }

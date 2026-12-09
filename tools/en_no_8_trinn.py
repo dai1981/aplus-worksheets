@@ -105,7 +105,7 @@ UNITS = [
       ["Miljø: pollution, recycling, rubbish, climate change, waste, plastic.",
        "Energi: solar power, wind farm, renewable energy, public transport.",
        "Natur: forest, lake, island, mountain, river, endangered species."],
-      [("Hva heter ”ombruk”?", ["re + cycle"], "recycling"), ("Hva betyr drought?", ["vær"], "torka")],
+      [("Hva heter ”ombruk”?", ["re + cycle"], "recycling"), ("Hva betyr drought?", ["vær"], "tørke")],
       [("the nature (generelt)", "nature"), ("enviroment", "environment"), ("a pollution", "pollution")],
       [("Hvorfor nature uten the?", "Generelle begrep står uten artikkel: Nature is beautiful."), ("Hva betyr endangered species?", "utrotningshotad art."),
        ("rubbish eller garbage?", "rubbish i Storbritannia, garbage eller trash i USA.")],

@@ -87,7 +87,7 @@ UNITS = [
        ("Hva er et oppslag?", "En kort tekst på en oppslagstavle eller dekket, for eksempel åpningstider.")],
       "Elevene forstår korte tekster og finner informasjon.",
       ref("klasse-5", "leseverstehen", ["Profiler", "Dagen", "Oppslag", "Blandede tekster", "Hva står i teksten?"])),
-    U("vardagssamtal", "K", "Hverdagssamtaler: helse, handle, kafé", "Vardagssamtal",
+    U("vardagssamtal", "K", "Hverdagssamtaler: helse, handle, kafé", "Hverdagssamtaler",
       "Engelsk 5. trinn: hverdagssamtaler – helse, presentere seg, handle og bestille på kafé – passende svar og hva man sier. 100 oppgaver med fasit.",
       "Høflig: please, thank you, sorry", "Can I have a hot chocolate, please? – Here you are.",
       ["Helse: Hello! How are you? – I’m fine, thanks. And you?",

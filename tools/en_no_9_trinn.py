@@ -39,7 +39,7 @@ UNITS = [
        ("Hvordan blir Can you …?", "She asked if I could …")],
       "Elevene gjengir spørsmål og oppfordringer i indirekte tale.",
       ref("klasse-9", "indirekte-fragen-und-aufforderungen", ["Indirekte spørsmål", "Oppfordringer", "Tid og plass", "Påstander og spørsmål", "Alt blandet"])),
-    U("participkonstruktioner", "G", "Participkonstruktioner: the girl sitting …", "Participkonstruktioner",
+    U("participkonstruktioner", "G", "Partisippkonstruksjoner: the girl sitting …", "Partisippkonstruksjoner",
       "Engelsk 9. trinn: øvelser med partisippkonstruksjoner – forkorte relativsetninger: the boy sitting next to me, a car made in Norway. 100 oppgaver med fasit.",
       "-ing (aktivum), partisipp (passivum)", "The boy sitting there is Leo. Cars made in Norway are popular.",
       ["Aktiv betydning: -ing: the girl who is sitting there → the girl sitting there.",

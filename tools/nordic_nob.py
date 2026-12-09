@@ -469,3 +469,9 @@ GLOSS8 = [
 for _sv, _no in GLOSS8:
     PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
     PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
+GLOSS9 = [("Kvadrerings- och konjugatregeln", "Kvadratsetningene og konjugatsetningen"), ("kvadreringsreglerna", "kvadratsetningene"), ("kvadreringsregeln", "kvadratsetningen"),
+          ("kvadreringsregel", "kvadratsetning"), ("fjärdedelarna", "fjerdedelene"), ("fjärdedelar", "fjerdedeler"), ("fjärdedelen", "fjerdedelen"), ("fjärdedels", "fjerdedels"),
+          ("fjärdedel", "fjerdedel"), ("kvartar", "fjerdedeler")]
+for _sv, _no in GLOSS9:
+    PHRASE.append((r"(?<![\w-])" + re.escape(_sv) + r"(?![\w-])", _no))
+    PHRASE.append((r"(?<![\w-])" + re.escape(_cap(_sv)) + r"(?![\w-])", _cap(_no)))
