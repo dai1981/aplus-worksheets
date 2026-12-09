@@ -1,0 +1,1157 @@
+{
+ "slug": "nwd-i-algorytm-euklidesa",
+ "title": "NWD, NWW i algorytm Euklidesa",
+ "seo_title": "Algorytm Euklidesa – informatyka, liceum klasa 2: karty pracy z odpowiedziami",
+ "short_title": "Algorytm Euklidesa",
+ "domain": "Rozumienie, analizowanie i rozwiązywanie problemów",
+ "standard_code": "Podstawa programowa, informatyka (liceum, zakres podstawowy) · I. Rozumienie, analizowanie i rozwiązywanie problemów",
+ "standard_url": "https://eli.gov.pl/eli/DU/2024/1019/ogl/pol/pdf",
+ "standard_text": "Uczeń wyznacza NWD i NWW algorytmem Euklidesa, śledzi jego działanie i zapisuje go w Pythonie. (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, informatyka, zakres podstawowy, dział I)",
+ "meta_desc": "Ćwiczenia z informatyki w liceum (klasa 2): Algorytm Euklidesa – największy wspólny dzielnik, najmniejsza wspólna wielokrotność, algorytm Euklidesa z odejmowaniem i z resztą. 100 zadań online z wyjaśnieniami i karta pracy do wydruku z odpowiedziami.",
+ "key_big": "NWD(a, b) = NWD(b, a mod b)",
+ "key_sub": "Powtarzamy dzielenie z resztą, aż reszta będzie równa 0; NWW = a · b : NWD.",
+ "body_html": "<h2>Jak to zrobić</h2><p><b>Algorytm Euklidesa</b>: dopóki b ≠ 0, zastępujemy parę (a, b) parą (b, a mod b). Gdy b = 0, NWD to a.</p><p><b>NWW</b> liczymy ze wzoru NWW(a, b) = a · b : NWD(a, b).</p><p>W Pythonie: <b>while b != 0: a, b = b, a % b</b>.</p><div class='sn-ex'><span class='sn-ex-t'>Przykład</span><p class='sn-ex-q'>Oblicz NWD(48, 18).</p><p class='sn-ex-s'>48 mod 18 = 12.</p><p class='sn-ex-s'>18 mod 12 = 6.</p><p class='sn-ex-s'>12 mod 6 = 0.</p><p class='sn-ex-a'>Odpowiedź: 6</p></div><h2>Częste błędy</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Błąd</th><th>Tak jest dobrze</th></tr></thead><tbody><tr><td>Kończenie algorytmu za wcześnie.</td><td>Kończymy dopiero, gdy reszta jest równa 0.</td></tr><tr><td>Liczenie NWW jako a · b.</td><td>Trzeba jeszcze podzielić przez NWD.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Po co skracać ułamki przez NWD?",
+   "a": "Podzielenie licznika i mianownika przez NWD daje od razu ułamek nieskracalny."
+  },
+  {
+   "q": "Czy wersja z odejmowaniem też działa?",
+   "a": "Tak, ale jest wolniejsza; wersja z resztą wykonuje znacznie mniej kroków."
+  }
+ ],
+ "sets": [
+  {
+   "title": "NWD i NWW",
+   "items": [
+    {
+     "q": "Ile wynosi NWW(190, 82)?",
+     "c": [
+      "3895",
+      "2",
+      "15 580",
+      "7790"
+     ],
+     "a": 3,
+     "e": "NWW = a · b : NWD = 190 · 82 : 2 = 7790."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 184 i b = 115?",
+     "c": [
+      "4",
+      "23",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Liczymy kolejne reszty aż do zera: 4 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(18, 178)?",
+     "c": [
+      "1602",
+      "18",
+      "2",
+      "4"
+     ],
+     "a": 2,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 2."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 156 i b = 120?",
+     "c": [
+      "2",
+      "4",
+      "12",
+      "3"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 3 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 179 i b = 157?",
+     "c": [
+      "3",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 4 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 154 i b = 86?",
+     "c": [
+      "5",
+      "7",
+      "6",
+      "2"
+     ],
+     "a": 2,
+     "e": "Liczymy kolejne reszty aż do zera: 6 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(76, 26)?",
+     "c": [
+      "2",
+      "988",
+      "26",
+      "4"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 2."
+    },
+    {
+     "q": "<span class='code'>a, b = 183, 116<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "67",
+      "1",
+      "116",
+      "2"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 169 i b = 63?",
+     "c": [
+      "7",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 6 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 47 i b = 42?",
+     "c": [
+      "1",
+      "3",
+      "5",
+      "4"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 4 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWW(174, 101)?",
+     "c": [
+      "17 574",
+      "1",
+      "275",
+      "8787"
+     ],
+     "a": 0,
+     "e": "NWW = a · b : NWD = 174 · 101 : 1 = 17 574."
+    },
+    {
+     "q": "Ile wynosi NWD(71, 17)?",
+     "c": [
+      "1",
+      "1207",
+      "17",
+      "2"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 181 i b = 107?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "1"
+     ],
+     "a": 1,
+     "e": "Liczymy kolejne reszty aż do zera: 5 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(25, 52)?",
+     "c": [
+      "1",
+      "2",
+      "25",
+      "1300"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 21, 83<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "21",
+      "83",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 134, 79<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "79",
+      "1",
+      "2",
+      "55"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 174, 131<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "43",
+      "2",
+      "1",
+      "131"
+     ],
+     "a": 2,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "Ile wynosi NWW(109, 178)?",
+     "c": [
+      "9701",
+      "1",
+      "19 402",
+      "287"
+     ],
+     "a": 2,
+     "e": "NWW = a · b : NWD = 109 · 178 : 1 = 19 402."
+    },
+    {
+     "q": "Ile wynosi NWW(43, 102)?",
+     "c": [
+      "2193",
+      "4386",
+      "145",
+      "1"
+     ],
+     "a": 1,
+     "e": "NWW = a · b : NWD = 43 · 102 : 1 = 4386."
+    },
+    {
+     "q": "<span class='code'>a, b = 140, 178<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "4",
+      "2",
+      "140",
+      "178"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 2."
+    }
+   ]
+  },
+  {
+   "title": "Pojęcia",
+   "items": [
+    {
+     "q": "Które pojęcie pasuje do opisu: liczba większa od 1, która dzieli się tylko przez 1 i przez siebie?",
+     "c": [
+      "liczba pierwsza",
+      "NWD",
+      "liczba złożona",
+      "dzielnik"
+     ],
+     "a": 0,
+     "e": "„liczba pierwsza”: liczba większa od 1, która dzieli się tylko przez 1 i przez siebie."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: wynik operacji a % b w Pythonie?",
+     "c": [
+      "NWW",
+      "reszta z dzielenia",
+      "dzielnik",
+      "NWD"
+     ],
+     "a": 1,
+     "e": "„reszta z dzielenia”: wynik operacji a % b w Pythonie."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: najmniejsza wspólna wielokrotność dwóch liczb?",
+     "c": [
+      "NWD",
+      "algorytm Euklidesa",
+      "liczba pierwsza",
+      "NWW"
+     ],
+     "a": 3,
+     "e": "„NWW”: najmniejsza wspólna wielokrotność dwóch liczb."
+    },
+    {
+     "q": "Co oznacza pojęcie „dzielnik”?",
+     "c": [
+      "liczba większa od 1, która ma więcej niż dwa dzielniki",
+      "liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "zapis liczby jako iloczynu liczb pierwszych",
+      "liczba, przez którą dana liczba dzieli się bez reszty"
+     ],
+     "a": 3,
+     "e": "„dzielnik”: liczba, przez którą dana liczba dzieli się bez reszty."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "algorytm Euklidesa – granica sprawdzania dzielników przy badaniu, czy n jest pierwsza",
+      "rozkład na czynniki pierwsze – zapis liczby jako iloczynu liczb pierwszych",
+      "NWW – najmniejsza wspólna wielokrotność dwóch liczb",
+      "liczba pierwsza – liczba większa od 1, która dzieli się tylko przez 1 i przez siebie"
+     ],
+     "a": 0,
+     "e": "Do „algorytm Euklidesa” pasuje „wyznacza NWD przez powtarzanie dzielenia z resztą”."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: granica sprawdzania dzielników przy badaniu, czy n jest pierwsza?",
+     "c": [
+      "liczba pierwsza",
+      "pierwiastek z n",
+      "algorytm Euklidesa",
+      "rozkład na czynniki pierwsze"
+     ],
+     "a": 1,
+     "e": "„pierwiastek z n”: granica sprawdzania dzielników przy badaniu, czy n jest pierwsza."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "reszta z dzielenia – wynik operacji a % b w Pythonie",
+      "algorytm Euklidesa – wyznacza NWD przez powtarzanie dzielenia z resztą",
+      "rozkład na czynniki pierwsze – najmniejsza wspólna wielokrotność dwóch liczb",
+      "NWD – największy wspólny dzielnik dwóch liczb"
+     ],
+     "a": 2,
+     "e": "Do „rozkład na czynniki pierwsze” pasuje „zapis liczby jako iloczynu liczb pierwszych”."
+    },
+    {
+     "q": "Co oznacza pojęcie „pierwiastek z n”?",
+     "c": [
+      "granica sprawdzania dzielników przy badaniu, czy n jest pierwsza",
+      "najmniejsza wspólna wielokrotność dwóch liczb",
+      "liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "liczba większa od 1, która ma więcej niż dwa dzielniki"
+     ],
+     "a": 0,
+     "e": "„pierwiastek z n”: granica sprawdzania dzielników przy badaniu, czy n jest pierwsza."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "reszta z dzielenia – wynik operacji a % b w Pythonie",
+      "NWD – największy wspólny dzielnik dwóch liczb",
+      "algorytm Euklidesa – wyznacza NWD przez powtarzanie dzielenia z resztą",
+      "sito Eratostenesa – wyznacza NWD przez powtarzanie dzielenia z resztą"
+     ],
+     "a": 3,
+     "e": "Do „sito Eratostenesa” pasuje „algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności”."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "NWD – największy wspólny dzielnik dwóch liczb",
+      "liczba pierwsza – liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "sito Eratostenesa – liczba większa od 1, która ma więcej niż dwa dzielniki",
+      "rozkład na czynniki pierwsze – zapis liczby jako iloczynu liczb pierwszych"
+     ],
+     "a": 2,
+     "e": "Do „sito Eratostenesa” pasuje „algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności”."
+    },
+    {
+     "q": "Co oznacza pojęcie „NWW”?",
+     "c": [
+      "liczba, przez którą dana liczba dzieli się bez reszty",
+      "najmniejsza wspólna wielokrotność dwóch liczb",
+      "liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "liczba większa od 1, która ma więcej niż dwa dzielniki"
+     ],
+     "a": 1,
+     "e": "„NWW”: najmniejsza wspólna wielokrotność dwóch liczb."
+    },
+    {
+     "q": "Co oznacza pojęcie „sito Eratostenesa”?",
+     "c": [
+      "najmniejsza wspólna wielokrotność dwóch liczb",
+      "algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności",
+      "liczba większa od 1, która ma więcej niż dwa dzielniki",
+      "zapis liczby jako iloczynu liczb pierwszych"
+     ],
+     "a": 1,
+     "e": "„sito Eratostenesa”: algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności?",
+     "c": [
+      "sito Eratostenesa",
+      "algorytm Euklidesa",
+      "NWD",
+      "rozkład na czynniki pierwsze"
+     ],
+     "a": 0,
+     "e": "„sito Eratostenesa”: algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności."
+    },
+    {
+     "q": "Co oznacza pojęcie „NWD”?",
+     "c": [
+      "liczba, przez którą dana liczba dzieli się bez reszty",
+      "zapis liczby jako iloczynu liczb pierwszych",
+      "największy wspólny dzielnik dwóch liczb",
+      "algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności"
+     ],
+     "a": 2,
+     "e": "„NWD”: największy wspólny dzielnik dwóch liczb."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: największy wspólny dzielnik dwóch liczb?",
+     "c": [
+      "NWW",
+      "reszta z dzielenia",
+      "NWD",
+      "liczba pierwsza"
+     ],
+     "a": 2,
+     "e": "„NWD”: największy wspólny dzielnik dwóch liczb."
+    },
+    {
+     "q": "Która para pasuje do siebie?",
+     "c": [
+      "liczba pierwsza – liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "algorytm Euklidesa – najmniejsza wspólna wielokrotność dwóch liczb",
+      "reszta z dzielenia – algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności",
+      "liczba złożona – zapis liczby jako iloczynu liczb pierwszych"
+     ],
+     "a": 0,
+     "e": "„liczba pierwsza”: liczba większa od 1, która dzieli się tylko przez 1 i przez siebie."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "sito Eratostenesa – algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności",
+      "NWD – największy wspólny dzielnik dwóch liczb",
+      "reszta z dzielenia – największy wspólny dzielnik dwóch liczb",
+      "liczba złożona – liczba większa od 1, która ma więcej niż dwa dzielniki"
+     ],
+     "a": 2,
+     "e": "Do „reszta z dzielenia” pasuje „wynik operacji a % b w Pythonie”."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: zapis liczby jako iloczynu liczb pierwszych?",
+     "c": [
+      "liczba pierwsza",
+      "pierwiastek z n",
+      "dzielnik",
+      "rozkład na czynniki pierwsze"
+     ],
+     "a": 3,
+     "e": "„rozkład na czynniki pierwsze”: zapis liczby jako iloczynu liczb pierwszych."
+    },
+    {
+     "q": "Co oznacza pojęcie „reszta z dzielenia”?",
+     "c": [
+      "granica sprawdzania dzielników przy badaniu, czy n jest pierwsza",
+      "algorytm wyznaczający wszystkie liczby pierwsze do n przez skreślanie wielokrotności",
+      "najmniejsza wspólna wielokrotność dwóch liczb",
+      "wynik operacji a % b w Pythonie"
+     ],
+     "a": 3,
+     "e": "„reszta z dzielenia”: wynik operacji a % b w Pythonie."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: liczba, przez którą dana liczba dzieli się bez reszty?",
+     "c": [
+      "liczba pierwsza",
+      "dzielnik",
+      "NWD",
+      "reszta z dzielenia"
+     ],
+     "a": 1,
+     "e": "„dzielnik”: liczba, przez którą dana liczba dzieli się bez reszty."
+    }
+   ]
+  },
+  {
+   "title": "Program w Pythonie",
+   "items": [
+    {
+     "q": "<span class='code'>a, b = 109, 48<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "1",
+      "48",
+      "13",
+      "2"
+     ],
+     "a": 0,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "Ile wynosi NWD(132, 36)?",
+     "c": [
+      "12",
+      "36",
+      "396",
+      "24"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 12."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 131 i b = 55?",
+     "c": [
+      "7",
+      "9",
+      "8",
+      "1"
+     ],
+     "a": 2,
+     "e": "Liczymy kolejne reszty aż do zera: 8 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 139 i b = 71?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "1"
+     ],
+     "a": 0,
+     "e": "Liczymy kolejne reszty aż do zera: 5 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 53 i b = 34?",
+     "c": [
+      "7",
+      "1",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 6 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(110, 95)?",
+     "c": [
+      "5",
+      "2090",
+      "10",
+      "95"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 5."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 173 i b = 14?",
+     "c": [
+      "4",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Liczymy kolejne reszty aż do zera: 4 obrotów pętli."
+    },
+    {
+     "q": "<span class='code'>a, b = 140, 115<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "25",
+      "5",
+      "115",
+      "10"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 5."
+    },
+    {
+     "q": "Ile wynosi NWD(136, 27)?",
+     "c": [
+      "27",
+      "2",
+      "1",
+      "3672"
+     ],
+     "a": 2,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 64, 122<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "4",
+      "122",
+      "2",
+      "64"
+     ],
+     "a": 2,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 2."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 116 i b = 98?",
+     "c": [
+      "5",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "e": "Liczymy kolejne reszty aż do zera: 4 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWW(97, 29)?",
+     "c": [
+      "2910",
+      "126",
+      "1",
+      "2813"
+     ],
+     "a": 3,
+     "e": "NWW = a · b : NWD = 97 · 29 : 1 = 2813."
+    },
+    {
+     "q": "<span class='code'>a, b = 130, 48<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "34",
+      "2",
+      "4",
+      "48"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 2."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 110 i b = 28?",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 3 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(113, 106)?",
+     "c": [
+      "106",
+      "2",
+      "1",
+      "11 978"
+     ],
+     "a": 2,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 77 i b = 63?",
+     "c": [
+      "4",
+      "7",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 3 obrotów pętli."
+    },
+    {
+     "q": "<span class='code'>a, b = 136, 21<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "21",
+      "1",
+      "2",
+      "10"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 114 i b = 24?",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "Liczymy kolejne reszty aż do zera: 3 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWW(173, 74)?",
+     "c": [
+      "247",
+      "12 802",
+      "1",
+      "6401"
+     ],
+     "a": 1,
+     "e": "NWW = a · b : NWD = 173 · 74 : 1 = 12 802."
+    },
+    {
+     "q": "Ile wynosi NWD(54, 104)?",
+     "c": [
+      "4",
+      "2808",
+      "2",
+      "54"
+     ],
+     "a": 2,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 2."
+    }
+   ]
+  },
+  {
+   "title": "Prawda czy fałsz?",
+   "items": [
+    {
+     "q": "Co jest prawdą o dzielnikach?",
+     "c": [
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Liczba 91 jest pierwsza.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96."
+     ],
+     "a": 0,
+     "e": "Liczba 1 nie jest liczbą pierwszą."
+    },
+    {
+     "q": "Co NIE jest prawdą o dzielnikach?",
+     "c": [
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb."
+     ],
+     "a": 3,
+     "e": "„NWD dwóch liczb jest zawsze większe od obu liczb” – to nieprawda. NWD jest nie większy od mniejszej z nich."
+    },
+    {
+     "q": "Co NIE jest prawdą o algorytmie Euklidesa?",
+     "c": [
+      "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n."
+     ],
+     "a": 2,
+     "e": "„NWD dwóch liczb jest zawsze większe od obu liczb” – to nieprawda. NWD jest nie większy od mniejszej z nich."
+    },
+    {
+     "q": "Które zdanie o dzielnikach jest fałszywe?",
+     "c": [
+      "Liczba 1 jest liczbą pierwszą.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze.",
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0."
+     ],
+     "a": 0,
+     "e": "„Liczba 1 jest liczbą pierwszą” – to nieprawda. Liczba pierwsza musi być większa od 1."
+    },
+    {
+     "q": "Co jest prawdą o algorytmie Euklidesa?",
+     "c": [
+      "Liczba 1 jest liczbą pierwszą.",
+      "Liczba 91 jest pierwsza.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "2 jest jedyną parzystą liczbą pierwszą."
+     ],
+     "a": 3,
+     "e": "2 jest jedyną parzystą liczbą pierwszą."
+    },
+    {
+     "q": "Które zdanie o algorytmie Euklidesa jest prawdziwe?",
+     "c": [
+      "Liczba 1 jest liczbą pierwszą.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96."
+     ],
+     "a": 1,
+     "e": "Liczba 1 nie jest liczbą pierwszą."
+    },
+    {
+     "q": "Co NIE jest prawdą o algorytmie Euklidesa?",
+     "c": [
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "NWD(a, b) · NWW(a, b) = a · b."
+     ],
+     "a": 1,
+     "e": "„Liczba 1 jest liczbą pierwszą” – to nieprawda. Liczba pierwsza musi być większa od 1."
+    },
+    {
+     "q": "Co NIE jest prawdą o algorytmie Euklidesa?",
+     "c": [
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96."
+     ],
+     "a": 3,
+     "e": "„Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96” – to nieprawda. Wystarczy do pierwiastka z 97, czyli do 9."
+    },
+    {
+     "q": "Co jest prawdą o dzielnikach?",
+     "c": [
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb."
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa kończy się, gdy reszta wynosi 0."
+    },
+    {
+     "q": "Co jest prawdą o dzielnikach?",
+     "c": [
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "2 jest jedyną parzystą liczbą pierwszą.",
+      "Liczba 1 jest liczbą pierwszą."
+     ],
+     "a": 2,
+     "e": "2 jest jedyną parzystą liczbą pierwszą."
+    },
+    {
+     "q": "Które zdanie o dzielnikach jest prawdziwe?",
+     "c": [
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96."
+     ],
+     "a": 1,
+     "e": "NWD(a, b) · NWW(a, b) = a · b."
+    },
+    {
+     "q": "Które zdanie o dzielnikach jest fałszywe?",
+     "c": [
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0.",
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "2 jest jedyną parzystą liczbą pierwszą.",
+      "Liczba 91 jest pierwsza."
+     ],
+     "a": 3,
+     "e": "„Liczba 91 jest pierwsza” – to nieprawda. 91 = 7 · 13."
+    },
+    {
+     "q": "Co jest prawdą o dzielnikach?",
+     "c": [
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "Liczba 91 jest pierwsza."
+     ],
+     "a": 2,
+     "e": "NWD(a, b) · NWW(a, b) = a · b."
+    },
+    {
+     "q": "Co NIE jest prawdą o dzielnikach?",
+     "c": [
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n."
+     ],
+     "a": 2,
+     "e": "„Liczba 1 jest liczbą pierwszą” – to nieprawda. Liczba pierwsza musi być większa od 1."
+    },
+    {
+     "q": "Które zdanie o dzielnikach jest fałszywe?",
+     "c": [
+      "2 jest jedyną parzystą liczbą pierwszą.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n."
+     ],
+     "a": 1,
+     "e": "„Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96” – to nieprawda. Wystarczy do pierwiastka z 97, czyli do 9."
+    },
+    {
+     "q": "Co jest prawdą o algorytmie Euklidesa?",
+     "c": [
+      "Liczba 91 jest pierwsza.",
+      "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb."
+     ],
+     "a": 1,
+     "e": "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze."
+    },
+    {
+     "q": "Które zdanie o algorytmie Euklidesa jest prawdziwe?",
+     "c": [
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "Liczba 1 jest liczbą pierwszą.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Algorytm Euklidesa kończy się, gdy reszta wynosi 0."
+     ],
+     "a": 3,
+     "e": "Algorytm Euklidesa kończy się, gdy reszta wynosi 0."
+    },
+    {
+     "q": "Które zdanie o algorytmie Euklidesa jest prawdziwe?",
+     "c": [
+      "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze.",
+      "NWD dwóch liczb jest zawsze większe od obu liczb.",
+      "Liczba 91 jest pierwsza.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96."
+     ],
+     "a": 0,
+     "e": "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze."
+    },
+    {
+     "q": "Co NIE jest prawdą o dzielnikach?",
+     "c": [
+      "NWD(a, b) · NWW(a, b) = a · b.",
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n.",
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "2 jest jedyną parzystą liczbą pierwszą."
+     ],
+     "a": 2,
+     "e": "„Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96” – to nieprawda. Wystarczy do pierwiastka z 97, czyli do 9."
+    },
+    {
+     "q": "Które zdanie o algorytmie Euklidesa jest fałszywe?",
+     "c": [
+      "Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96.",
+      "Liczba 1 nie jest liczbą pierwszą.",
+      "Każdą liczbę większą od 1 można rozłożyć na czynniki pierwsze.",
+      "Wystarczy sprawdzać dzielniki do pierwiastka z n."
+     ],
+     "a": 0,
+     "e": "„Aby sprawdzić, czy 97 jest pierwsza, trzeba sprawdzić wszystkie liczby do 96” – to nieprawda. Wystarczy do pierwiastka z 97, czyli do 9."
+    }
+   ]
+  },
+  {
+   "title": "Ćwiczenia mieszane",
+   "items": [
+    {
+     "q": "<span class='code'>a, b = 61, 66<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "66",
+      "61",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 1."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "pierwiastek z n – granica sprawdzania dzielników przy badaniu, czy n jest pierwsza",
+      "dzielnik – liczba, przez którą dana liczba dzieli się bez reszty",
+      "liczba pierwsza – najmniejsza wspólna wielokrotność dwóch liczb",
+      "reszta z dzielenia – wynik operacji a % b w Pythonie"
+     ],
+     "a": 2,
+     "e": "Do „liczba pierwsza” pasuje „liczba większa od 1, która dzieli się tylko przez 1 i przez siebie”."
+    },
+    {
+     "q": "Ile wynosi NWW(104, 164)?",
+     "c": [
+      "4",
+      "4264",
+      "17 056",
+      "2132"
+     ],
+     "a": 1,
+     "e": "NWW = a · b : NWD = 104 · 164 : 4 = 4264."
+    },
+    {
+     "q": "<span class='code'>a, b = 15, 189<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "6",
+      "189",
+      "15",
+      "3"
+     ],
+     "a": 3,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 3."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 109 i b = 80?",
+     "c": [
+      "5",
+      "1",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Liczymy kolejne reszty aż do zera: 5 obrotów pętli."
+    },
+    {
+     "q": "Ile razy wykona się pętla <b>while b != 0: a, b = b, a % b</b> dla a = 45 i b = 21?",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Liczymy kolejne reszty aż do zera: 2 obrotów pętli."
+    },
+    {
+     "q": "Ile wynosi NWD(45, 47)?",
+     "c": [
+      "2115",
+      "1",
+      "45",
+      "2"
+     ],
+     "a": 1,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 32, 198<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "2",
+      "4",
+      "198",
+      "32"
+     ],
+     "a": 0,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 2."
+    },
+    {
+     "q": "Ile wynosi NWD(21, 139)?",
+     "c": [
+      "2919",
+      "2",
+      "21",
+      "1"
+     ],
+     "a": 3,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "<span class='code'>a, b = 148, 16<br>while b != 0:<br>  a, b = b, a % b<br>print(a)</span>Co wyświetli ten program?",
+     "c": [
+      "8",
+      "4",
+      "16",
+      "592"
+     ],
+     "a": 1,
+     "e": "To algorytm Euklidesa z dzieleniem z resztą; wynik to NWD = 4."
+    },
+    {
+     "q": "Co oznacza pojęcie „algorytm Euklidesa”?",
+     "c": [
+      "granica sprawdzania dzielników przy badaniu, czy n jest pierwsza",
+      "wynik operacji a % b w Pythonie",
+      "liczba, przez którą dana liczba dzieli się bez reszty",
+      "wyznacza NWD przez powtarzanie dzielenia z resztą"
+     ],
+     "a": 3,
+     "e": "„algorytm Euklidesa”: wyznacza NWD przez powtarzanie dzielenia z resztą."
+    },
+    {
+     "q": "Ile wynosi NWD(14, 54)?",
+     "c": [
+      "2",
+      "378",
+      "4",
+      "14"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 2."
+    },
+    {
+     "q": "Ile wynosi NWD(190, 154)?",
+     "c": [
+      "154",
+      "4",
+      "2",
+      "14 630"
+     ],
+     "a": 2,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 2."
+    },
+    {
+     "q": "Ile wynosi NWD(167, 66)?",
+     "c": [
+      "1",
+      "2",
+      "66",
+      "11 022"
+     ],
+     "a": 0,
+     "e": "Algorytm Euklidesa: zamieniamy (a, b) na (b, a mod b), aż b = 0. NWD = 1."
+    },
+    {
+     "q": "Ile wynosi NWW(75, 154)?",
+     "c": [
+      "229",
+      "5775",
+      "11 550",
+      "1"
+     ],
+     "a": 2,
+     "e": "NWW = a · b : NWD = 75 · 154 : 1 = 11 550."
+    },
+    {
+     "q": "Ile wynosi NWW(45, 147)?",
+     "c": [
+      "6615",
+      "3",
+      "2205",
+      "2250"
+     ],
+     "a": 2,
+     "e": "NWW = a · b : NWD = 45 · 147 : 3 = 2205."
+    },
+    {
+     "q": "Ile wynosi NWW(153, 41)?",
+     "c": [
+      "1",
+      "6273",
+      "194",
+      "6426"
+     ],
+     "a": 1,
+     "e": "NWW = a · b : NWD = 153 · 41 : 1 = 6273."
+    },
+    {
+     "q": "Co oznacza pojęcie „rozkład na czynniki pierwsze”?",
+     "c": [
+      "największy wspólny dzielnik dwóch liczb",
+      "zapis liczby jako iloczynu liczb pierwszych",
+      "liczba większa od 1, która dzieli się tylko przez 1 i przez siebie",
+      "liczba większa od 1, która ma więcej niż dwa dzielniki"
+     ],
+     "a": 1,
+     "e": "„rozkład na czynniki pierwsze”: zapis liczby jako iloczynu liczb pierwszych."
+    },
+    {
+     "q": "Ile wynosi NWW(17, 48)?",
+     "c": [
+      "408",
+      "65",
+      "1",
+      "816"
+     ],
+     "a": 3,
+     "e": "NWW = a · b : NWD = 17 · 48 : 1 = 816."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: liczba większa od 1, która ma więcej niż dwa dzielniki?",
+     "c": [
+      "reszta z dzielenia",
+      "dzielnik",
+      "NWD",
+      "liczba złożona"
+     ],
+     "a": 3,
+     "e": "„liczba złożona”: liczba większa od 1, która ma więcej niż dwa dzielniki."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "pl",
+ "subject": "informatyka",
+ "grade": "liceum-2"
+}

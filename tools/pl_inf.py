@@ -22,7 +22,7 @@ class K(_K):
 
 
 UPDATED = "2026-12-07"
-GR = {"klasa-4": (4, "pl_i4"), "klasa-5": (5, "pl_i4"), "klasa-6": (6, "pl_i6"), "klasa-7": (7, "pl_i6"), "klasa-8": (8, "pl_i8"), "liceum-1": (11, "pl_i8")}
+GR = {"klasa-4": (4, "pl_i4"), "klasa-5": (5, "pl_i4"), "klasa-6": (6, "pl_i6"), "klasa-7": (7, "pl_i6"), "klasa-8": (8, "pl_i8"), "liceum-1": (11, "pl_i8"), "liceum-2": (12, "pl_i11"), "liceum-3": (13, "pl_i11")}
 DOM = {"I": "Rozumienie, analizowanie i rozwiązywanie problemów",
        "II": "Programowanie i rozwiązywanie problemów z wykorzystaniem komputera i innych urządzeń cyfrowych",
        "III": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi",
@@ -85,8 +85,8 @@ def build(grade, u, sort):
         scode = "Podstawa programowa, informatyka (liceum, zakres podstawowy) · %s. %s" % (u["dom"], dom)
         stext = std + " (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, informatyka, zakres podstawowy, dział %s)" % u["dom"]
         url = pl_common.STD_URL_LO
-        gname = "w liceum (klasa 1)"
-        seo = "%s – informatyka, liceum klasa 1: karty pracy z odpowiedziami" % short
+        gname = "w liceum (klasa %d)" % (n - 10)
+        seo = "%s – informatyka, liceum klasa %d: karty pracy z odpowiedziami" % (short, n - 10)
     write_unit("pl", "informatyka", grade, {
         "slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": dom,
         "standard_code": scode, "standard_url": url, "standard_text": stext,

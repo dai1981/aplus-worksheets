@@ -1,0 +1,1157 @@
+{
+ "slug": "zapytania-sql-z-laczeniem-tabel",
+ "title": "Zapytania SQL z łączeniem tabel",
+ "seo_title": "Łączenie tabel w SQL – informatyka, liceum klasa 3: karty pracy z odpowiedziami",
+ "short_title": "Łączenie tabel w SQL",
+ "domain": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi",
+ "standard_code": "Podstawa programowa, informatyka (liceum, zakres podstawowy) · III. Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi",
+ "standard_url": "https://eli.gov.pl/eli/DU/2024/1019/ogl/pol/pdf",
+ "standard_text": "Uczeń projektuje relacyjną bazę danych z kilku tabel i formułuje zapytania SQL z łączeniem tabel, grupowaniem i funkcjami agregującymi. (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, informatyka, zakres podstawowy, dział III)",
+ "meta_desc": "Ćwiczenia z informatyki w liceum (klasa 3): Łączenie tabel w SQL – relacje jeden do wielu, klucz główny i obcy, JOIN, GROUP BY, COUNT, MAX, WHERE i ORDER BY. 100 zadań online z wyjaśnieniami i karta pracy do wydruku z odpowiedziami.",
+ "key_big": "JOIN łączy wiersze o wspólnym kluczu",
+ "key_sub": "GROUP BY tworzy jeden wiersz dla każdej grupy, a COUNT liczy jej elementy.",
+ "body_html": "<h2>Jak to zrobić</h2><p>W bazie relacyjnej dane dzieli się na <b>tabele</b>; <b>klucz obcy</b> wskazuje <b>klucz główny</b> innej tabeli.</p><p><b>JOIN … ON</b> łączy wiersze dwóch tabel o tej samej wartości wspólnego pola.</p><p><b>GROUP BY</b> grupuje wiersze, a <b>COUNT</b>, <b>SUM</b>, <b>MAX</b> podsumowują każdą grupę.</p><div class='sn-ex'><span class='sn-ex-t'>Przykład</span><p class='sn-ex-q'>Jak policzyć uczniów w każdej klasie?</p><p class='sn-ex-s'>Grupujemy według klasy.</p><p class='sn-ex-s'>Liczymy wiersze w grupie.</p><p class='sn-ex-a'>Odpowiedź: SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</p></div><h2>Częste błędy</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Błąd</th><th>Tak jest dobrze</th></tr></thead><tbody><tr><td>Brak warunku ON w JOIN.</td><td>Bez niego każdy wiersz połączy się z każdym.</td></tr><tr><td>Mylenie WHERE z GROUP BY.</td><td>WHERE filtruje, GROUP BY grupuje.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Po co dzielić dane na kilka tabel?",
+   "a": "Żeby nie powtarzać tych samych danych i łatwo je poprawiać w jednym miejscu."
+  },
+  {
+   "q": "Czym różni się COUNT od SUM?",
+   "a": "COUNT liczy wiersze, a SUM dodaje wartości liczbowe w kolumnie."
+  }
+ ],
+ "sets": [
+  {
+   "title": "JOIN i GROUP BY",
+   "items": [
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Julia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Nowak",
+      "Zielińska",
+      "Kowalska",
+      "Wiśniewski"
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze o tej samej klasie: Julia jest w klasie 2b, wychowawca: Zielińska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Zuzia</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Nowak&#39;;</span>",
+     "c": [
+      "2",
+      "1",
+      "5",
+      "3"
+     ],
+     "a": 0,
+     "e": "Pasują uczniowie z klasy 1b: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Lena?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Zielińska",
+      "Kowalska",
+      "Wiśniewski",
+      "Nowak"
+     ],
+     "a": 2,
+     "e": "JOIN łączy wiersze o tej samej klasie: Lena jest w klasie 2a, wychowawca: Wiśniewski."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Lena</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Kowalska&#39;;</span>",
+     "c": [
+      "3",
+      "2",
+      "5",
+      "1"
+     ],
+     "a": 3,
+     "e": "Pasują uczniowie z klasy 1a: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Lena</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Nowak&#39;;</span>",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "5"
+     ],
+     "a": 0,
+     "e": "Pasują uczniowie z klasy 1b: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr></table>Jaka liczba pojawi się obok klasy 2a?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "GROUP BY liczy uczniów w każdej klasie osobno: w 2a jest 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr></table>Jaka liczba pojawi się obok klasy 2b?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 2,
+     "e": "GROUP BY liczy uczniów w każdej klasie osobno: w 2b jest 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Wiśniewski&#39;;</span>",
+     "c": [
+      "3",
+      "1",
+      "5",
+      "2"
+     ],
+     "a": 1,
+     "e": "Pasują uczniowie z klasy 2a: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Nowak&#39;;</span>",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "5"
+     ],
+     "a": 2,
+     "e": "Pasują uczniowie z klasy 1b: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Nowak&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "Pasują uczniowie z klasy 1b: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Zuzia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Wiśniewski",
+      "Nowak",
+      "Zielińska",
+      "Kowalska"
+     ],
+     "a": 3,
+     "e": "JOIN łączy wiersze o tej samej klasie: Zuzia jest w klasie 1a, wychowawca: Kowalska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Wiśniewski&#39;;</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 2,
+     "e": "Pasują uczniowie z klasy 2a: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Kowalska&#39;;</span>",
+     "c": [
+      "3",
+      "1",
+      "2",
+      "5"
+     ],
+     "a": 1,
+     "e": "Pasują uczniowie z klasy 1a: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Zuzia</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Zuzia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Zielińska",
+      "Kowalska",
+      "Wiśniewski",
+      "Nowak"
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze o tej samej klasie: Zuzia jest w klasie 1a, wychowawca: Kowalska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Zuzia</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Nowak&#39;;</span>",
+     "c": [
+      "2",
+      "5",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "Pasują uczniowie z klasy 1b: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Szymon?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Nowak",
+      "Zielińska",
+      "Kowalska",
+      "Wiśniewski"
+     ],
+     "a": 0,
+     "e": "JOIN łączy wiersze o tej samej klasie: Szymon jest w klasie 1b, wychowawca: Nowak."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Kuba?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Nowak",
+      "Zielińska",
+      "Wiśniewski",
+      "Kowalska"
+     ],
+     "a": 0,
+     "e": "JOIN łączy wiersze o tej samej klasie: Kuba jest w klasie 1b, wychowawca: Nowak."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Julia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Kowalska",
+      "Nowak",
+      "Wiśniewski",
+      "Zielińska"
+     ],
+     "a": 3,
+     "e": "JOIN łączy wiersze o tej samej klasie: Julia jest w klasie 2b, wychowawca: Zielińska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Kowalska&#39;;</span>",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "Pasują uczniowie z klasy 1a: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Kuba</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Kuba?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Kowalska",
+      "Wiśniewski",
+      "Nowak",
+      "Zielińska"
+     ],
+     "a": 2,
+     "e": "JOIN łączy wiersze o tej samej klasie: Kuba jest w klasie 1b, wychowawca: Nowak."
+    }
+   ]
+  },
+  {
+   "title": "Zapytania SELECT",
+   "items": [
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 70;</span>",
+     "c": [
+      "6",
+      "5",
+      "1",
+      "4"
+     ],
+     "a": 1,
+     "e": "Zostają tylko wiersze z co najmniej 70 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 75;</span>",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Zostają tylko wiersze z co najmniej 75 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1c&#39;;</span>",
+     "c": [
+      "74",
+      "65",
+      "2",
+      "139"
+     ],
+     "a": 0,
+     "e": "Największa liczba punktów w klasie 1c to 74."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1c&#39;;</span>",
+     "c": [
+      "2",
+      "74",
+      "65",
+      "139"
+     ],
+     "a": 1,
+     "e": "Największa liczba punktów w klasie 1c to 74."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT COUNT(DISTINCT klasa) FROM Uczen;</span>",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT liczy każdą klasę tylko raz."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1a&#39;;</span>",
+     "c": [
+      "81",
+      "166",
+      "85",
+      "2"
+     ],
+     "a": 2,
+     "e": "Największa liczba punktów w klasie 1a to 85."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Czyje imię będzie w pierwszym wierszu wyniku?<span class='code'>SELECT imie FROM Uczen ORDER BY punkty;</span>",
+     "c": [
+      "Filip",
+      "Julia",
+      "Antek",
+      "Kuba"
+     ],
+     "a": 2,
+     "e": "ORDER BY bez dodatkowych słów sortuje rosnąco."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr></table>Czyje imię będzie w pierwszym wierszu wyniku?<span class='code'>SELECT imie FROM Uczen ORDER BY punkty;</span>",
+     "c": [
+      "Filip",
+      "Lena",
+      "Kuba",
+      "Antek"
+     ],
+     "a": 3,
+     "e": "ORDER BY bez dodatkowych słów sortuje rosnąco."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1b&#39;;</span>",
+     "c": [
+      "3",
+      "96",
+      "70",
+      "244"
+     ],
+     "a": 1,
+     "e": "Największa liczba punktów w klasie 1b to 96."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Czyje imię będzie w pierwszym wierszu wyniku?<span class='code'>SELECT imie FROM Uczen ORDER BY punkty;</span>",
+     "c": [
+      "Filip",
+      "Lena",
+      "Antek",
+      "Szymon"
+     ],
+     "a": 2,
+     "e": "ORDER BY bez dodatkowych słów sortuje rosnąco."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT COUNT(DISTINCT klasa) FROM Uczen;</span>",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT liczy każdą klasę tylko raz."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 75;</span>",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "Zostają tylko wiersze z co najmniej 75 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1c&#39;;</span>",
+     "c": [
+      "2",
+      "65",
+      "139",
+      "74"
+     ],
+     "a": 3,
+     "e": "Największa liczba punktów w klasie 1c to 74."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT COUNT(DISTINCT klasa) FROM Uczen;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT liczy każdą klasę tylko raz."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 70;</span>",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "Zostają tylko wiersze z co najmniej 70 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 75;</span>",
+     "c": [
+      "5",
+      "4",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "Zostają tylko wiersze z co najmniej 75 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "a": 1,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    }
+   ]
+  },
+  {
+   "title": "Pojęcia",
+   "items": [
+    {
+     "q": "Które pojęcie pasuje do opisu: niepotrzebne powtarzanie tych samych danych?",
+     "c": [
+      "redundancja",
+      "COUNT",
+      "klucz główny",
+      "ORDER BY"
+     ],
+     "a": 0,
+     "e": "„redundancja”: niepotrzebne powtarzanie tych samych danych."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: filtruje wiersze według warunku?",
+     "c": [
+      "COUNT",
+      "ORDER BY",
+      "JOIN",
+      "WHERE"
+     ],
+     "a": 3,
+     "e": "„WHERE”: filtruje wiersze według warunku."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: zlicza wiersze?",
+     "c": [
+      "redundancja",
+      "COUNT",
+      "klucz obcy",
+      "GROUP BY"
+     ],
+     "a": 1,
+     "e": "„COUNT”: zlicza wiersze."
+    },
+    {
+     "q": "Co oznacza pojęcie „GROUP BY”?",
+     "c": [
+      "sortuje wynik zapytania",
+      "łączy wiersze dwóch tabel według wspólnego pola",
+      "grupuje wiersze o tej samej wartości",
+      "jeden rekord jednej tabeli odpowiada wielu rekordom drugiej"
+     ],
+     "a": 2,
+     "e": "„GROUP BY”: grupuje wiersze o tej samej wartości."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "klucz obcy – pole wskazujące klucz główny innej tabeli",
+      "WHERE – filtruje wiersze według warunku",
+      "GROUP BY – jeden rekord jednej tabeli odpowiada wielu rekordom drugiej",
+      "relacja jeden do wielu – jeden rekord jednej tabeli odpowiada wielu rekordom drugiej"
+     ],
+     "a": 2,
+     "e": "Do „GROUP BY” pasuje „grupuje wiersze o tej samej wartości”."
+    },
+    {
+     "q": "Co oznacza pojęcie „klucz główny”?",
+     "c": [
+      "pole jednoznacznie identyfikujące rekord",
+      "pole wskazujące klucz główny innej tabeli",
+      "niepotrzebne powtarzanie tych samych danych",
+      "sortuje wynik zapytania"
+     ],
+     "a": 0,
+     "e": "„klucz główny”: pole jednoznacznie identyfikujące rekord."
+    },
+    {
+     "q": "Która para pasuje do siebie?",
+     "c": [
+      "JOIN – baza złożona z tabel powiązanych kluczami",
+      "WHERE – filtruje wiersze według warunku",
+      "COUNT – grupuje wiersze o tej samej wartości",
+      "redundancja – baza złożona z tabel powiązanych kluczami"
+     ],
+     "a": 1,
+     "e": "„WHERE”: filtruje wiersze według warunku."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "WHERE – jeden rekord jednej tabeli odpowiada wielu rekordom drugiej",
+      "redundancja – niepotrzebne powtarzanie tych samych danych",
+      "JOIN – łączy wiersze dwóch tabel według wspólnego pola",
+      "relacja jeden do wielu – jeden rekord jednej tabeli odpowiada wielu rekordom drugiej"
+     ],
+     "a": 0,
+     "e": "Do „WHERE” pasuje „filtruje wiersze według warunku”."
+    },
+    {
+     "q": "Co oznacza pojęcie „relacyjna baza danych”?",
+     "c": [
+      "zlicza wiersze",
+      "baza złożona z tabel powiązanych kluczami",
+      "grupuje wiersze o tej samej wartości",
+      "niepotrzebne powtarzanie tych samych danych"
+     ],
+     "a": 1,
+     "e": "„relacyjna baza danych”: baza złożona z tabel powiązanych kluczami."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: baza złożona z tabel powiązanych kluczami?",
+     "c": [
+      "JOIN",
+      "ORDER BY",
+      "relacyjna baza danych",
+      "COUNT"
+     ],
+     "a": 2,
+     "e": "„relacyjna baza danych”: baza złożona z tabel powiązanych kluczami."
+    },
+    {
+     "q": "Co oznacza pojęcie „klucz obcy”?",
+     "c": [
+      "baza złożona z tabel powiązanych kluczami",
+      "pole wskazujące klucz główny innej tabeli",
+      "filtruje wiersze według warunku",
+      "zlicza wiersze"
+     ],
+     "a": 1,
+     "e": "„klucz obcy”: pole wskazujące klucz główny innej tabeli."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "GROUP BY – grupuje wiersze o tej samej wartości",
+      "redundancja – niepotrzebne powtarzanie tych samych danych",
+      "WHERE – zlicza wiersze",
+      "relacja jeden do wielu – jeden rekord jednej tabeli odpowiada wielu rekordom drugiej"
+     ],
+     "a": 2,
+     "e": "Do „WHERE” pasuje „filtruje wiersze według warunku”."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: jeden rekord jednej tabeli odpowiada wielu rekordom drugiej?",
+     "c": [
+      "GROUP BY",
+      "klucz główny",
+      "relacja jeden do wielu",
+      "relacyjna baza danych"
+     ],
+     "a": 2,
+     "e": "„relacja jeden do wielu”: jeden rekord jednej tabeli odpowiada wielu rekordom drugiej."
+    },
+    {
+     "q": "Która para pasuje do siebie?",
+     "c": [
+      "klucz obcy – pole wskazujące klucz główny innej tabeli",
+      "relacyjna baza danych – pole jednoznacznie identyfikujące rekord",
+      "relacja jeden do wielu – łączy wiersze dwóch tabel według wspólnego pola",
+      "WHERE – sortuje wynik zapytania"
+     ],
+     "a": 0,
+     "e": "„klucz obcy”: pole wskazujące klucz główny innej tabeli."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: sortuje wynik zapytania?",
+     "c": [
+      "relacja jeden do wielu",
+      "ORDER BY",
+      "redundancja",
+      "JOIN"
+     ],
+     "a": 1,
+     "e": "„ORDER BY”: sortuje wynik zapytania."
+    },
+    {
+     "q": "Co oznacza pojęcie „ORDER BY”?",
+     "c": [
+      "zlicza wiersze",
+      "filtruje wiersze według warunku",
+      "niepotrzebne powtarzanie tych samych danych",
+      "sortuje wynik zapytania"
+     ],
+     "a": 3,
+     "e": "„ORDER BY”: sortuje wynik zapytania."
+    },
+    {
+     "q": "Co oznacza pojęcie „relacja jeden do wielu”?",
+     "c": [
+      "pole jednoznacznie identyfikujące rekord",
+      "niepotrzebne powtarzanie tych samych danych",
+      "grupuje wiersze o tej samej wartości",
+      "jeden rekord jednej tabeli odpowiada wielu rekordom drugiej"
+     ],
+     "a": 3,
+     "e": "„relacja jeden do wielu”: jeden rekord jednej tabeli odpowiada wielu rekordom drugiej."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: grupuje wiersze o tej samej wartości?",
+     "c": [
+      "relacja jeden do wielu",
+      "klucz główny",
+      "COUNT",
+      "GROUP BY"
+     ],
+     "a": 3,
+     "e": "„GROUP BY”: grupuje wiersze o tej samej wartości."
+    },
+    {
+     "q": "Co oznacza pojęcie „JOIN”?",
+     "c": [
+      "łączy wiersze dwóch tabel według wspólnego pola",
+      "baza złożona z tabel powiązanych kluczami",
+      "sortuje wynik zapytania",
+      "niepotrzebne powtarzanie tych samych danych"
+     ],
+     "a": 0,
+     "e": "„JOIN”: łączy wiersze dwóch tabel według wspólnego pola."
+    },
+    {
+     "q": "Co oznacza pojęcie „WHERE”?",
+     "c": [
+      "pole wskazujące klucz główny innej tabeli",
+      "sortuje wynik zapytania",
+      "grupuje wiersze o tej samej wartości",
+      "filtruje wiersze według warunku"
+     ],
+     "a": 3,
+     "e": "„WHERE”: filtruje wiersze według warunku."
+    }
+   ]
+  },
+  {
+   "title": "Prawda czy fałsz?",
+   "items": [
+    {
+     "q": "Które zdanie o zapytaniach SQL jest prawdziwe?",
+     "c": [
+      "JOIN usuwa jedną z tabel.",
+      "Podział danych na tabele zmniejsza redundancję.",
+      "Klucz główny może się powtarzać.",
+      "WHERE sortuje wyniki."
+     ],
+     "a": 1,
+     "e": "Podział danych na tabele zmniejsza redundancję."
+    },
+    {
+     "q": "Co jest prawdą o bazach danych?",
+     "c": [
+      "Klucz główny może się powtarzać.",
+      "Klucz obcy wskazuje klucz główny innej tabeli.",
+      "COUNT sumuje wartości liczbowe.",
+      "WHERE sortuje wyniki."
+     ],
+     "a": 1,
+     "e": "Klucz obcy wskazuje klucz główny innej tabeli."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest prawdziwe?",
+     "c": [
+      "COUNT sumuje wartości liczbowe.",
+      "Klucz główny może się powtarzać.",
+      "JOIN usuwa jedną z tabel.",
+      "JOIN łączy wiersze dwóch tabel."
+     ],
+     "a": 3,
+     "e": "JOIN łączy wiersze dwóch tabel."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest fałszywe?",
+     "c": [
+      "JOIN łączy wiersze dwóch tabel.",
+      "COUNT sumuje wartości liczbowe.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny nie może się powtarzać."
+     ],
+     "a": 1,
+     "e": "„COUNT sumuje wartości liczbowe” – to nieprawda. COUNT zlicza wiersze; sumuje SUM."
+    },
+    {
+     "q": "Co jest prawdą o zapytaniach SQL?",
+     "c": [
+      "JOIN usuwa jedną z tabel.",
+      "COUNT sumuje wartości liczbowe.",
+      "JOIN łączy wiersze dwóch tabel.",
+      "Klucz główny może się powtarzać."
+     ],
+     "a": 2,
+     "e": "JOIN łączy wiersze dwóch tabel."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest prawdziwe?",
+     "c": [
+      "Klucz obcy wskazuje klucz główny innej tabeli.",
+      "Klucz główny może się powtarzać.",
+      "WHERE sortuje wyniki.",
+      "COUNT sumuje wartości liczbowe."
+     ],
+     "a": 0,
+     "e": "Klucz obcy wskazuje klucz główny innej tabeli."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest prawdziwe?",
+     "c": [
+      "COUNT sumuje wartości liczbowe.",
+      "Klucz główny może się powtarzać.",
+      "Klucz główny nie może się powtarzać.",
+      "WHERE sortuje wyniki."
+     ],
+     "a": 2,
+     "e": "Klucz główny nie może się powtarzać."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest prawdziwe?",
+     "c": [
+      "Podział danych na tabele zmniejsza redundancję.",
+      "COUNT sumuje wartości liczbowe.",
+      "WHERE sortuje wyniki.",
+      "JOIN usuwa jedną z tabel."
+     ],
+     "a": 0,
+     "e": "Podział danych na tabele zmniejsza redundancję."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest prawdziwe?",
+     "c": [
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny może się powtarzać.",
+      "COUNT sumuje wartości liczbowe.",
+      "JOIN usuwa jedną z tabel."
+     ],
+     "a": 0,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej grupy."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest fałszywe?",
+     "c": [
+      "Klucz główny nie może się powtarzać.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "JOIN łączy wiersze dwóch tabel.",
+      "JOIN usuwa jedną z tabel."
+     ],
+     "a": 3,
+     "e": "„JOIN usuwa jedną z tabel” – to nieprawda. JOIN łączy dane z tabel w wyniku zapytania."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest fałszywe?",
+     "c": [
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "JOIN łączy wiersze dwóch tabel.",
+      "Klucz obcy wskazuje klucz główny innej tabeli.",
+      "Klucz główny może się powtarzać."
+     ],
+     "a": 3,
+     "e": "„Klucz główny może się powtarzać” – to nieprawda. Musi być unikalny."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest fałszywe?",
+     "c": [
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny nie może się powtarzać.",
+      "WHERE sortuje wyniki.",
+      "Podział danych na tabele zmniejsza redundancję."
+     ],
+     "a": 2,
+     "e": "„WHERE sortuje wyniki” – to nieprawda. WHERE filtruje, sortuje ORDER BY."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest fałszywe?",
+     "c": [
+      "JOIN łączy wiersze dwóch tabel.",
+      "Podział danych na tabele zmniejsza redundancję.",
+      "WHERE sortuje wyniki.",
+      "Klucz obcy wskazuje klucz główny innej tabeli."
+     ],
+     "a": 2,
+     "e": "„WHERE sortuje wyniki” – to nieprawda. WHERE filtruje, sortuje ORDER BY."
+    },
+    {
+     "q": "Co NIE jest prawdą o bazach danych?",
+     "c": [
+      "Klucz główny może się powtarzać.",
+      "Klucz obcy wskazuje klucz główny innej tabeli.",
+      "Klucz główny nie może się powtarzać.",
+      "JOIN łączy wiersze dwóch tabel."
+     ],
+     "a": 0,
+     "e": "„Klucz główny może się powtarzać” – to nieprawda. Musi być unikalny."
+    },
+    {
+     "q": "Co NIE jest prawdą o zapytaniach SQL?",
+     "c": [
+      "JOIN łączy wiersze dwóch tabel.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny nie może się powtarzać.",
+      "Klucz główny może się powtarzać."
+     ],
+     "a": 3,
+     "e": "„Klucz główny może się powtarzać” – to nieprawda. Musi być unikalny."
+    },
+    {
+     "q": "Co jest prawdą o bazach danych?",
+     "c": [
+      "JOIN usuwa jedną z tabel.",
+      "WHERE sortuje wyniki.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny może się powtarzać."
+     ],
+     "a": 2,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej grupy."
+    },
+    {
+     "q": "Które zdanie o zapytaniach SQL jest fałszywe?",
+     "c": [
+      "Klucz główny nie może się powtarzać.",
+      "COUNT sumuje wartości liczbowe.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "JOIN łączy wiersze dwóch tabel."
+     ],
+     "a": 1,
+     "e": "„COUNT sumuje wartości liczbowe” – to nieprawda. COUNT zlicza wiersze; sumuje SUM."
+    },
+    {
+     "q": "Co jest prawdą o zapytaniach SQL?",
+     "c": [
+      "COUNT sumuje wartości liczbowe.",
+      "WHERE sortuje wyniki.",
+      "Klucz główny może się powtarzać.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy."
+     ],
+     "a": 3,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej grupy."
+    },
+    {
+     "q": "Co NIE jest prawdą o bazach danych?",
+     "c": [
+      "WHERE sortuje wyniki.",
+      "JOIN łączy wiersze dwóch tabel.",
+      "GROUP BY tworzy jeden wiersz dla każdej grupy.",
+      "Klucz główny nie może się powtarzać."
+     ],
+     "a": 0,
+     "e": "„WHERE sortuje wyniki” – to nieprawda. WHERE filtruje, sortuje ORDER BY."
+    },
+    {
+     "q": "Które zdanie o bazach danych jest prawdziwe?",
+     "c": [
+      "WHERE sortuje wyniki.",
+      "JOIN łączy wiersze dwóch tabel.",
+      "Klucz główny może się powtarzać.",
+      "JOIN usuwa jedną z tabel."
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze dwóch tabel."
+    }
+   ]
+  },
+  {
+   "title": "Ćwiczenia mieszane",
+   "items": [
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Antek?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Zielińska",
+      "Wiśniewski",
+      "Kowalska",
+      "Nowak"
+     ],
+     "a": 2,
+     "e": "JOIN łączy wiersze o tej samej klasie: Antek jest w klasie 1a, wychowawca: Kowalska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1b&#39;;</span>",
+     "c": [
+      "3",
+      "70",
+      "96",
+      "244"
+     ],
+     "a": 2,
+     "e": "Największa liczba punktów w klasie 1b to 96."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Kuba?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Wiśniewski",
+      "Nowak",
+      "Kowalska",
+      "Zielińska"
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze o tej samej klasie: Kuba jest w klasie 1b, wychowawca: Nowak."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Kuba?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Nowak",
+      "Wiśniewski",
+      "Zielińska",
+      "Kowalska"
+     ],
+     "a": 0,
+     "e": "JOIN łączy wiersze o tej samej klasie: Kuba jest w klasie 1b, wychowawca: Nowak."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Szymon</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Maja?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Nowak",
+      "Wiśniewski",
+      "Zielińska",
+      "Kowalska"
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze o tej samej klasie: Maja jest w klasie 2a, wychowawca: Wiśniewski."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1b&#39;;</span>",
+     "c": [
+      "78",
+      "2",
+      "148",
+      "70"
+     ],
+     "a": 0,
+     "e": "Największa liczba punktów w klasie 1b to 78."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Wiśniewski&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "Pasują uczniowie z klasy 2a: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Czyje imię będzie w pierwszym wierszu wyniku?<span class='code'>SELECT imie FROM Uczen ORDER BY punkty;</span>",
+     "c": [
+      "Antek",
+      "Lena",
+      "Szymon",
+      "Kuba"
+     ],
+     "a": 0,
+     "e": "ORDER BY bez dodatkowych słów sortuje rosnąco."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Zuzia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Zielińska",
+      "Kowalska",
+      "Nowak",
+      "Wiśniewski"
+     ],
+     "a": 1,
+     "e": "JOIN łączy wiersze o tej samej klasie: Zuzia jest w klasie 1a, wychowawca: Kowalska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 85;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "Zostają tylko wiersze z co najmniej 85 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Maja</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Wiśniewski&#39;;</span>",
+     "c": [
+      "1",
+      "5",
+      "3",
+      "2"
+     ],
+     "a": 3,
+     "e": "Pasują uczniowie z klasy 2a: 2."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Antek</td><td>1a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Zielińska&#39;;</span>",
+     "c": [
+      "5",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "Pasują uczniowie z klasy 2b: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Lena</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Kuba</td><td>1b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Szymon</td><td>1b</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT u.imie FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa WHERE k.wychowawca = &#39;Zielińska&#39;;</span>",
+     "c": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 2,
+     "e": "Pasują uczniowie z klasy 2b: 1."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT imie FROM Uczen WHERE punkty &gt;= 85;</span>",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "e": "Zostają tylko wiersze z co najmniej 85 punktami."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Szymon</td><td>1b</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Maja</td><td>2a</td></tr></table><b>Klasa</b><table class='sn-table'><tr><th>klasa</th><th>wychowawca</th></tr><tr><td>1a</td><td>Kowalska</td></tr><tr><td>1b</td><td>Nowak</td></tr><tr><td>2a</td><td>Wiśniewski</td></tr><tr><td>2b</td><td>Zielińska</td></tr></table>Jaki wychowawca pojawi się obok imienia Zuzia?<span class='code'>SELECT u.imie, k.wychowawca FROM Uczen u JOIN Klasa k ON u.klasa = k.klasa;</span>",
+     "c": [
+      "Wiśniewski",
+      "Nowak",
+      "Kowalska",
+      "Zielińska"
+     ],
+     "a": 2,
+     "e": "JOIN łączy wiersze o tej samej klasie: Zuzia jest w klasie 1a, wychowawca: Kowalska."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT MAX(punkty) FROM Uczen WHERE klasa = &#39;1b&#39;;</span>",
+     "c": [
+      "244",
+      "3",
+      "70",
+      "96"
+     ],
+     "a": 3,
+     "e": "Największa liczba punktów w klasie 1b to 96."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Maja</td><td>1a</td><td>81</td></tr><tr><td>Julia</td><td>1b</td><td>78</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr></table>Jaki jest wynik tego zapytania?<span class='code'>SELECT COUNT(DISTINCT klasa) FROM Uczen;</span>",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT liczy każdą klasę tylko raz."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th><th>punkty</th></tr><tr><td>Zuzia</td><td>1a</td><td>85</td></tr><tr><td>Filip</td><td>1b</td><td>96</td></tr><tr><td>Kuba</td><td>1b</td><td>70</td></tr><tr><td>Antek</td><td>1c</td><td>65</td></tr><tr><td>Szymon</td><td>1c</td><td>74</td></tr><tr><td>Lena</td><td>1a</td><td>92</td></tr></table>Ile wierszy zwróci to zapytanie?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "GROUP BY tworzy jeden wiersz dla każdej innej klasy."
+    },
+    {
+     "q": "<b>Uczen</b><table class='sn-table'><tr><th>imie</th><th>klasa</th></tr><tr><td>Maja</td><td>2a</td></tr><tr><td>Julia</td><td>2b</td></tr><tr><td>Zuzia</td><td>1a</td></tr><tr><td>Antek</td><td>1a</td></tr><tr><td>Kuba</td><td>1b</td></tr></table>Jaka liczba pojawi się obok klasy 1b?<span class='code'>SELECT klasa, COUNT(*) FROM Uczen GROUP BY klasa;</span>",
+     "c": [
+      "1",
+      "2",
+      "5",
+      "4"
+     ],
+     "a": 0,
+     "e": "GROUP BY liczy uczniów w każdej klasie osobno: w 1b jest 1."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "pl",
+ "subject": "informatyka",
+ "grade": "liceum-3"
+}

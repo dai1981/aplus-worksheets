@@ -21,7 +21,7 @@ SUBJ = {
     ("cn", "informatics"): {"name": "信息科技", "sort": 4,
                             "intro": "小学三年级到高中的信息科技练习题（附答案）：每个单元有简短讲解、100 道在线练习（即时批改、附详解）和可打印的 A4 练习单。依据义务教育信息科技课程标准（2022年版）第二至第四学段和普通高中信息技术课程标准（必修）编排：计算思维与算法、Python 编程、数据与编码、计算机系统与网络、物联网、信息安全、个人信息保护与著作权，以及人工智能。"},
     ("pl", "informatyka"): {"name": "Informatyka", "sort": 4,
-                            "intro": "Karty pracy z informatyki z odpowiedziami dla klas 4–8 szkoły podstawowej i 1. klasy liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
+                            "intro": "Karty pracy z informatyki z odpowiedziami dla klas 4–8 szkoły podstawowej i klas 1–3 liceum (zakres podstawowy), zgodne z podstawą programową: do każdego tematu krótkie wyjaśnienie, 100 zadań online z natychmiastową odpowiedzią i karta pracy A4 do wydruku. Myślenie komputacyjne i programowanie w Pythonie, reprezentacja danych, sprzęt i sieci, arkusz kalkulacyjny i bazy danych, bezpieczeństwo, prawo autorskie i RODO oraz sztuczna inteligencja."},
     ("be-vl", "informatica"): {"name": "Informatica", "sort": 4,
                                "intro": "Werkbladen informatica met oplossingen voor het 1ste tot en met het 4de jaar secundair (eindtermen digitale competentie en mediawijsheid): bij elk onderwerp een korte uitleg, 100 oefenvragen met directe feedback en een werkblad om af te drukken. Computationeel denken en programmeren in Python, data en binaire getallen, hardware en netwerken, spreadsheets en databases, privacy, cyberveiligheid en artificiële intelligentie."},
     ("be-fr", "informatique"): {"name": "Informatique", "sort": 4,
@@ -267,6 +267,8 @@ PLI = {
     "klasa-7": ("Klasa 7", 7, "Informatyka w klasie 7: grafy, kompresja i multimedia, bramki logiczne, protokoły i adresy IP, dane i statystyka, listy i słowniki, funkcje, debugowanie oraz prywatność i bezpieczne konta."),
     "klasa-8": ("Klasa 8", 8, "Informatyka w klasie 8: wyszukiwanie i sortowanie, stos i kolejka, drzewa i grafy, rekurencja, symulacje, robotyka i czujniki, obliczenia równoległe, jak działa internet i fałszywe informacje."),
     "liceum-1": ("Liceum, klasa 1", 9, "Informatyka w 1. klasie liceum (zakres podstawowy): bazy danych i SQL, cyberbezpieczeństwo, kryptografia, złożoność obliczeniowa, kod U2, automaty i logika, sztuczna inteligencja, prawo i etyka oraz projekty zespołowe."),
+    "liceum-2": ("Liceum, klasa 2", 10, "Informatyka w 2. klasie liceum (zakres podstawowy): NWD i algorytm Euklidesa, liczby pierwsze, systemy pozycyjne i schemat Hornera, sortowanie przez scalanie i szybkie, przetwarzanie napisów oraz analiza danych w arkuszu."),
+    "liceum-3": ("Liceum, klasa 3", 11, "Informatyka w 3. klasie liceum (zakres podstawowy): zapytania SQL z łączeniem tabel, strony WWW w HTML i CSS, grafika i multimedia, adresacja i usługi sieciowe, licencje oraz chmura, Internet rzeczy i AI."),
 }
 CHI = {
     "klasse-5": ("5. Klasse", 5, "Medien und Informatik 5. Klasse: das EVA-Prinzip, Algorithmen im Alltag, Programmieren mit dem Roboter, Dateien und Ordner, Bits und Codierung, sicher im Internet."),

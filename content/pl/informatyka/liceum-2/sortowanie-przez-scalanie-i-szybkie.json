@@ -1,0 +1,1157 @@
+{
+ "slug": "sortowanie-przez-scalanie-i-szybkie",
+ "title": "Sortowanie przez scalanie i sortowanie szybkie",
+ "seo_title": "Szybkie sortowanie – informatyka, liceum klasa 2: karty pracy z odpowiedziami",
+ "short_title": "Szybkie sortowanie",
+ "domain": "Rozumienie, analizowanie i rozwiązywanie problemów",
+ "standard_code": "Podstawa programowa, informatyka (liceum, zakres podstawowy) · I. Rozumienie, analizowanie i rozwiązywanie problemów",
+ "standard_url": "https://eli.gov.pl/eli/DU/2024/1019/ogl/pol/pdf",
+ "standard_text": "Uczeń opisuje i śledzi algorytmy sortowania przez scalanie i sortowania szybkiego oraz porównuje ich złożoność z sortowaniem bąbelkowym. (streszczenie wymagań podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, informatyka, zakres podstawowy, dział I)",
+ "meta_desc": "Ćwiczenia z informatyki w liceum (klasa 2): Szybkie sortowanie – metoda dziel i zwyciężaj, scalanie list, poziomy podziału, pivot, złożoność O(n log n) i O(n²). 100 zadań online z wyjaśnieniami i karta pracy do wydruku z odpowiedziami.",
+ "key_big": "Dziel na mniejsze części, potem łącz",
+ "key_sub": "Sortowanie przez scalanie ma złożoność O(n log n), więc dla dużych danych jest dużo szybsze niż bąbelkowe.",
+ "body_html": "<h2>Jak to zrobić</h2><p><b>Sortowanie przez scalanie</b> dzieli listę na połowy, sortuje je i <b>scala</b>, za każdym razem wybierając mniejszy z pierwszych elementów.</p><p><b>Sortowanie szybkie</b> wybiera <b>pivot</b> i dzieli listę na elementy mniejsze i większe od niego, a potem sortuje części.</p><p>Lista o n = 2 do potęgi k elementach ma k poziomów podziału.</p><div class='sn-ex'><span class='sn-ex-t'>Przykład</span><p class='sn-ex-q'>Scal [2, 7, 9] i [3, 4, 10].</p><p class='sn-ex-s'>Porównujemy pierwsze elementy.</p><p class='sn-ex-s'>2, 3, 4, 7, 9, 10.</p><p class='sn-ex-a'>Odpowiedź: [2, 3, 4, 7, 9, 10]</p></div><h2>Częste błędy</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Błąd</th><th>Tak jest dobrze</th></tr></thead><tbody><tr><td>Scalanie list nieposortowanych.</td><td>Scalamy tylko listy posortowane.</td></tr><tr><td>Mylenie O(n log n) z O(n²).</td><td>Bąbelkowe jest O(n²).</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Które sortowanie wybrać dla miliona liczb?",
+   "a": "Sortowanie przez scalanie lub szybkie; w Pythonie najlepiej wbudowane sorted()."
+  },
+  {
+   "q": "Czym jest metoda dziel i zwyciężaj?",
+   "a": "Dzieleniem problemu na mniejsze tego samego typu, rozwiązaniem ich i połączeniem wyników."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Scalanie i podział",
+   "items": [
+    {
+     "q": "Scalamy posortowane listy [26, 35, 48] i [2, 22, 45]. Jaki element znajdzie się na pozycji 4 (licząc od 1)?",
+     "c": [
+      "26",
+      "22",
+      "35",
+      "2"
+     ],
+     "a": 2,
+     "e": "Scalona lista: [2, 22, 26, 35, 45, 48]."
+    },
+    {
+     "q": "Sortowanie przez scalanie dzieli listę o 32 elementach na połowy. Ile poziomów podziału jest potrzebnych, aby dojść do list jednoelementowych?",
+     "c": [
+      "6",
+      "5",
+      "32",
+      "16"
+     ],
+     "a": 1,
+     "e": "Każdy poziom dzieli długość przez 2: 2 do potęgi 5 = 32."
+    },
+    {
+     "q": "Scalamy posortowane listy [4, 13, 20] i [1, 15, 43]. Jaki element znajdzie się na pozycji 2 (licząc od 1)?",
+     "c": [
+      "15",
+      "1",
+      "4",
+      "13"
+     ],
+     "a": 2,
+     "e": "Scalona lista: [1, 4, 13, 15, 20, 43]."
+    },
+    {
+     "q": "Scalamy posortowane listy [16, 22, 35] i [1, 33, 48]. Jaki element znajdzie się na pozycji 4 (licząc od 1)?",
+     "c": [
+      "22",
+      "33",
+      "16",
+      "1"
+     ],
+     "a": 1,
+     "e": "Scalona lista: [1, 16, 22, 33, 35, 48]."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 17 (pierwszy element) dzieli listę [17, 20, 10, 14, 16, 4]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[10, 14, 16, 4]",
+      "[20]",
+      "[4, 10, 14, 16, 20]",
+      "[20, 10, 14, 16]"
+     ],
+     "a": 0,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 17, w kolejności z listy."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 10 (pierwszy element) dzieli listę [10, 5, 22, 17, 2, 13]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[5, 22]",
+      "[22, 17, 13]",
+      "[5, 2]",
+      "[2, 5, 13]"
+     ],
+     "a": 2,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 10, w kolejności z listy."
+    },
+    {
+     "q": "Scalamy posortowane listy [19, 22, 34] i [5, 24, 40]. Jaki element znajdzie się na pozycji 4 (licząc od 1)?",
+     "c": [
+      "19",
+      "5",
+      "22",
+      "24"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [5, 19, 22, 24, 34, 40]."
+    },
+    {
+     "q": "Scalamy posortowane listy [14, 21, 43] i [12, 28, 34]. Jaki element znajdzie się na pozycji 5 (licząc od 1)?",
+     "c": [
+      "34",
+      "14",
+      "21",
+      "12"
+     ],
+     "a": 0,
+     "e": "Scalona lista: [12, 14, 21, 28, 34, 43]."
+    },
+    {
+     "q": "Scalamy posortowane listy [5, 8, 25] i [1, 2, 7]. Jaki element znajdzie się na pozycji 4 (licząc od 1)?",
+     "c": [
+      "7",
+      "1",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Scalona lista: [1, 2, 5, 7, 8, 25]."
+    },
+    {
+     "q": "Scalamy posortowane listy [18, 29, 36] i [16, 20, 44]. Jaki element znajdzie się na pozycji 3 (licząc od 1)?",
+     "c": [
+      "18",
+      "29",
+      "20",
+      "16"
+     ],
+     "a": 2,
+     "e": "Scalona lista: [16, 18, 20, 29, 36, 44]."
+    },
+    {
+     "q": "Sortowanie przez scalanie dzieli listę o 1024 elementach na połowy. Ile poziomów podziału jest potrzebnych, aby dojść do list jednoelementowych?",
+     "c": [
+      "10",
+      "11",
+      "512",
+      "1024"
+     ],
+     "a": 0,
+     "e": "Każdy poziom dzieli długość przez 2: 2 do potęgi 10 = 1024."
+    },
+    {
+     "q": "Scalamy posortowane listy [17, 22, 32] i [2, 4, 46]. Jaki element znajdzie się na pozycji 5 (licząc od 1)?",
+     "c": [
+      "4",
+      "2",
+      "17",
+      "32"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [2, 4, 17, 22, 32, 46]."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 16 (pierwszy element) dzieli listę [16, 19, 6, 18, 10, 17]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[6, 10, 17]",
+      "[6, 10]",
+      "[19, 18, 17]",
+      "[19, 6]"
+     ],
+     "a": 1,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 16, w kolejności z listy."
+    },
+    {
+     "q": "Scalamy posortowane listy [1, 27, 46] i [13, 23, 41]. Jaki element znajdzie się na pozycji 5 (licząc od 1)?",
+     "c": [
+      "1",
+      "23",
+      "13",
+      "41"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [1, 13, 23, 27, 41, 46]."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 3 (pierwszy element) dzieli listę [3, 25, 29, 27, 9, 1]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[1, 9]",
+      "[1]",
+      "[25]",
+      "[25, 29, 27, 9]"
+     ],
+     "a": 1,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 3, w kolejności z listy."
+    },
+    {
+     "q": "Scalamy posortowane listy [33, 42, 49] i [20, 40, 47]. Jaki element znajdzie się na pozycji 5 (licząc od 1)?",
+     "c": [
+      "40",
+      "20",
+      "33",
+      "47"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [20, 33, 40, 42, 47, 49]."
+    },
+    {
+     "q": "Scalamy posortowane listy [7, 18, 44] i [2, 12, 14]. Jaki element znajdzie się na pozycji 2 (licząc od 1)?",
+     "c": [
+      "12",
+      "2",
+      "14",
+      "7"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [2, 7, 12, 14, 18, 44]."
+    },
+    {
+     "q": "Sortowanie przez scalanie dzieli listę o 64 elementach na połowy. Ile poziomów podziału jest potrzebnych, aby dojść do list jednoelementowych?",
+     "c": [
+      "6",
+      "32",
+      "7",
+      "64"
+     ],
+     "a": 0,
+     "e": "Każdy poziom dzieli długość przez 2: 2 do potęgi 6 = 64."
+    },
+    {
+     "q": "Sortowanie przez scalanie dzieli listę o 8 elementach na połowy. Ile poziomów podziału jest potrzebnych, aby dojść do list jednoelementowych?",
+     "c": [
+      "6",
+      "3",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "e": "Każdy poziom dzieli długość przez 2: 2 do potęgi 3 = 8."
+    },
+    {
+     "q": "Sortowanie przez scalanie dzieli listę o 16 elementach na połowy. Ile poziomów podziału jest potrzebnych, aby dojść do list jednoelementowych?",
+     "c": [
+      "16",
+      "8",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "Każdy poziom dzieli długość przez 2: 2 do potęgi 4 = 16."
+    }
+   ]
+  },
+  {
+   "title": "Sortowanie bąbelkowe i przez wstawianie",
+   "items": [
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [10, 23, 35, 12, 1, 4]: ile zamian nastąpi w pierwszym przejściu?",
+     "c": [
+      "2",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "Policz zamienione pary sąsiadów: 3."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [22, 6, 23, 13, 11, 29]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[6, 11, 13, 22, 23, 29]",
+      "[6, 23, 13, 11, 29, 22]",
+      "[22, 6, 23, 13, 11, 29]",
+      "[6, 22, 13, 11, 23, 29]"
+     ],
+     "a": 3,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [34, 6, 15, 32, 4, 38]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[4, 6, 15, 32, 34, 38]",
+      "[6, 15, 32, 4, 38, 34]",
+      "[6, 15, 32, 4, 34, 38]",
+      "[34, 6, 15, 32, 4, 38]"
+     ],
+     "a": 2,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [7, 12, 34, 26, 2, 3]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 4?",
+     "c": [
+      "[2, 3, 7, 12, 26, 34]",
+      "[7, 12, 26, 34, 2, 3]",
+      "[2, 7, 12, 26, 34, 3]",
+      "[7, 12, 34, 26, 2, 3]"
+     ],
+     "a": 2,
+     "e": "Po 4 krokach pierwsze elementy (jest ich 5) są już uporządkowane."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [9, 38, 25, 15, 6, 27]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[6, 9, 15, 25, 27, 38]",
+      "[9, 38, 25, 15, 6, 27]",
+      "[38, 25, 15, 6, 27, 9]",
+      "[9, 25, 15, 6, 27, 38]"
+     ],
+     "a": 3,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [22, 7, 39, 8, 33, 17]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[22, 7, 39, 8, 33, 17]",
+      "[7, 22, 8, 33, 17, 39]",
+      "[7, 39, 8, 33, 17, 22]",
+      "[7, 8, 17, 22, 33, 39]"
+     ],
+     "a": 1,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [16, 12, 21, 35, 13, 18]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[16, 12, 21, 35, 13, 18]",
+      "[12, 16, 21, 13, 18, 35]",
+      "[12, 13, 16, 18, 21, 35]",
+      "[12, 21, 35, 13, 18, 16]"
+     ],
+     "a": 1,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [30, 26, 16, 36, 25, 17]: ile zamian nastąpi w pierwszym przejściu?",
+     "c": [
+      "4",
+      "5",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Policz zamienione pary sąsiadów: 4."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [29, 7, 17, 37, 10, 23]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[29, 7, 17, 37, 10, 23]",
+      "[7, 10, 17, 29, 37, 23]",
+      "[7, 17, 29, 37, 10, 23]",
+      "[7, 10, 17, 23, 29, 37]"
+     ],
+     "a": 2,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [18, 20, 12, 25, 14, 9]: jak wygląda lista po pierwszym przejściu?",
+     "c": [
+      "[9, 12, 14, 18, 20, 25]",
+      "[18, 20, 12, 25, 14, 9]",
+      "[20, 12, 25, 14, 9, 18]",
+      "[18, 12, 20, 14, 9, 25]"
+     ],
+     "a": 3,
+     "e": "Porównujemy sąsiadów i zamieniamy ich, gdy stoją w złej kolejności; po pierwszym przejściu największa wartość jest na końcu."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [19, 34, 25, 38, 21, 26]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[19, 21, 25, 34, 38, 26]",
+      "[19, 25, 34, 38, 21, 26]",
+      "[19, 21, 25, 26, 34, 38]",
+      "[19, 34, 25, 38, 21, 26]"
+     ],
+     "a": 1,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [26, 14, 13, 24, 33, 38]: ile zamian nastąpi w pierwszym przejściu?",
+     "c": [
+      "5",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "e": "Policz zamienione pary sąsiadów: 3."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [33, 4, 9, 12, 8, 17]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[4, 9, 12, 33, 8, 17]",
+      "[4, 8, 9, 12, 17, 33]",
+      "[4, 8, 9, 12, 33, 17]",
+      "[33, 4, 9, 12, 8, 17]"
+     ],
+     "a": 0,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [11, 16, 28, 20, 6, 12]: ile zamian nastąpi w pierwszym przejściu?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Policz zamienione pary sąsiadów: 3."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [29, 36, 2, 10, 23, 27]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[2, 10, 29, 36, 23, 27]",
+      "[2, 10, 23, 27, 29, 36]",
+      "[29, 36, 2, 10, 23, 27]",
+      "[2, 10, 23, 29, 36, 27]"
+     ],
+     "a": 0,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [35, 19, 13, 22, 31, 6]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 4?",
+     "c": [
+      "[13, 19, 22, 31, 35, 6]",
+      "[6, 13, 19, 22, 31, 35]",
+      "[13, 19, 22, 35, 31, 6]",
+      "[35, 19, 13, 22, 31, 6]"
+     ],
+     "a": 0,
+     "e": "Po 4 krokach pierwsze elementy (jest ich 5) są już uporządkowane."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [13, 1, 32, 38, 15, 22]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[1, 13, 15, 32, 38, 22]",
+      "[13, 1, 32, 38, 15, 22]",
+      "[1, 13, 15, 22, 32, 38]",
+      "[1, 13, 32, 38, 15, 22]"
+     ],
+     "a": 3,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [10, 2, 37, 9, 31, 23]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 3?",
+     "c": [
+      "[10, 2, 37, 9, 31, 23]",
+      "[2, 9, 10, 31, 37, 23]",
+      "[2, 9, 10, 23, 31, 37]",
+      "[2, 9, 10, 37, 31, 23]"
+     ],
+     "a": 3,
+     "e": "Po 3 krokach pierwsze elementy (jest ich 4) są już uporządkowane."
+    },
+    {
+     "q": "Sortowanie bąbelkowe (rosnąco) listy [34, 26, 4, 32, 25, 39]: ile zamian nastąpi w pierwszym przejściu?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "Policz zamienione pary sąsiadów: 4."
+    },
+    {
+     "q": "Sortujemy przez wstawianie listę [17, 3, 14, 7, 5, 4]. Jak wygląda lista po wstawieniu elementów o indeksach od 1 do 4?",
+     "c": [
+      "[3, 4, 5, 7, 14, 17]",
+      "[3, 7, 14, 17, 5, 4]",
+      "[3, 5, 7, 14, 17, 4]",
+      "[17, 3, 14, 7, 5, 4]"
+     ],
+     "a": 2,
+     "e": "Po 4 krokach pierwsze elementy (jest ich 5) są już uporządkowane."
+    }
+   ]
+  },
+  {
+   "title": "Pojęcia",
+   "items": [
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "O(n log n) – dzieli listę względem pivota na elementy mniejsze i większe",
+      "sortowanie bąbelkowe – zamienia sąsiednie elementy, które są w złej kolejności",
+      "pivot – element, względem którego sortowanie szybkie dzieli listę",
+      "stabilność sortowania – zachowanie kolejności równych elementów"
+     ],
+     "a": 0,
+     "e": "Do „O(n log n)” pasuje „złożoność sortowania przez scalanie”."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "sortowanie szybkie – dzieli listę względem pivota na elementy mniejsze i większe",
+      "scalanie – łączenie dwóch posortowanych list w jedną posortowaną",
+      "dziel i zwyciężaj – złożoność sortowania przez scalanie",
+      "sortowanie przez scalanie – dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę"
+     ],
+     "a": 2,
+     "e": "Do „dziel i zwyciężaj” pasuje „metoda dzielenia problemu na mniejsze podproblemy tego samego typu”."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "O(n log n) – złożoność sortowania przez scalanie",
+      "sortowanie szybkie – dzieli listę względem pivota na elementy mniejsze i większe",
+      "dziel i zwyciężaj – dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "pivot – element, względem którego sortowanie szybkie dzieli listę"
+     ],
+     "a": 2,
+     "e": "Do „dziel i zwyciężaj” pasuje „metoda dzielenia problemu na mniejsze podproblemy tego samego typu”."
+    },
+    {
+     "q": "Co oznacza pojęcie „stabilność sortowania”?",
+     "c": [
+      "metoda dzielenia problemu na mniejsze podproblemy tego samego typu",
+      "zachowanie kolejności równych elementów",
+      "element, względem którego sortowanie szybkie dzieli listę",
+      "złożoność sortowania przez scalanie"
+     ],
+     "a": 1,
+     "e": "„stabilność sortowania”: zachowanie kolejności równych elementów."
+    },
+    {
+     "q": "Co oznacza pojęcie „O(n log n)”?",
+     "c": [
+      "złożoność sortowania przez scalanie",
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "łączenie dwóch posortowanych list w jedną posortowaną",
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę"
+     ],
+     "a": 0,
+     "e": "„O(n log n)”: złożoność sortowania przez scalanie."
+    },
+    {
+     "q": "Co oznacza pojęcie „sortowanie szybkie”?",
+     "c": [
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "dzieli listę względem pivota na elementy mniejsze i większe",
+      "metoda dzielenia problemu na mniejsze podproblemy tego samego typu"
+     ],
+     "a": 2,
+     "e": "„sortowanie szybkie”: dzieli listę względem pivota na elementy mniejsze i większe."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę?",
+     "c": [
+      "scalanie",
+      "sortowanie przez scalanie",
+      "O(n log n)",
+      "stabilność sortowania"
+     ],
+     "a": 1,
+     "e": "„sortowanie przez scalanie”: dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: zamienia sąsiednie elementy, które są w złej kolejności?",
+     "c": [
+      "pivot",
+      "sortowanie bąbelkowe",
+      "stabilność sortowania",
+      "O(n log n)"
+     ],
+     "a": 1,
+     "e": "„sortowanie bąbelkowe”: zamienia sąsiednie elementy, które są w złej kolejności."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: dzieli listę względem pivota na elementy mniejsze i większe?",
+     "c": [
+      "dziel i zwyciężaj",
+      "stabilność sortowania",
+      "sortowanie szybkie",
+      "O(n log n)"
+     ],
+     "a": 2,
+     "e": "„sortowanie szybkie”: dzieli listę względem pivota na elementy mniejsze i większe."
+    },
+    {
+     "q": "Co oznacza pojęcie „scalanie”?",
+     "c": [
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "element, względem którego sortowanie szybkie dzieli listę",
+      "łączenie dwóch posortowanych list w jedną posortowaną"
+     ],
+     "a": 3,
+     "e": "„scalanie”: łączenie dwóch posortowanych list w jedną posortowaną."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "O(n log n) – dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "stabilność sortowania – zachowanie kolejności równych elementów",
+      "pivot – element, względem którego sortowanie szybkie dzieli listę",
+      "sortowanie bąbelkowe – zamienia sąsiednie elementy, które są w złej kolejności"
+     ],
+     "a": 0,
+     "e": "Do „O(n log n)” pasuje „złożoność sortowania przez scalanie”."
+    },
+    {
+     "q": "Co oznacza pojęcie „pivot”?",
+     "c": [
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "element, względem którego sortowanie szybkie dzieli listę",
+      "zachowanie kolejności równych elementów"
+     ],
+     "a": 2,
+     "e": "„pivot”: element, względem którego sortowanie szybkie dzieli listę."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: złożoność sortowania przez scalanie?",
+     "c": [
+      "sortowanie bąbelkowe",
+      "dziel i zwyciężaj",
+      "sortowanie szybkie",
+      "O(n log n)"
+     ],
+     "a": 3,
+     "e": "„O(n log n)”: złożoność sortowania przez scalanie."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: łączenie dwóch posortowanych list w jedną posortowaną?",
+     "c": [
+      "dziel i zwyciężaj",
+      "sortowanie przez scalanie",
+      "stabilność sortowania",
+      "scalanie"
+     ],
+     "a": 3,
+     "e": "„scalanie”: łączenie dwóch posortowanych list w jedną posortowaną."
+    },
+    {
+     "q": "Które pojęcie pasuje do opisu: metoda dzielenia problemu na mniejsze podproblemy tego samego typu?",
+     "c": [
+      "dziel i zwyciężaj",
+      "sortowanie szybkie",
+      "pivot",
+      "O(n log n)"
+     ],
+     "a": 0,
+     "e": "„dziel i zwyciężaj”: metoda dzielenia problemu na mniejsze podproblemy tego samego typu."
+    },
+    {
+     "q": "Co oznacza pojęcie „sortowanie bąbelkowe”?",
+     "c": [
+      "zachowanie kolejności równych elementów",
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "metoda dzielenia problemu na mniejsze podproblemy tego samego typu",
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę"
+     ],
+     "a": 1,
+     "e": "„sortowanie bąbelkowe”: zamienia sąsiednie elementy, które są w złej kolejności."
+    },
+    {
+     "q": "Co oznacza pojęcie „sortowanie przez scalanie”?",
+     "c": [
+      "łączenie dwóch posortowanych list w jedną posortowaną",
+      "metoda dzielenia problemu na mniejsze podproblemy tego samego typu",
+      "zachowanie kolejności równych elementów",
+      "dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę"
+     ],
+     "a": 3,
+     "e": "„sortowanie przez scalanie”: dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę."
+    },
+    {
+     "q": "Która para pasuje do siebie?",
+     "c": [
+      "stabilność sortowania – metoda dzielenia problemu na mniejsze podproblemy tego samego typu",
+      "sortowanie przez scalanie – dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "pivot – metoda dzielenia problemu na mniejsze podproblemy tego samego typu",
+      "dziel i zwyciężaj – złożoność sortowania przez scalanie"
+     ],
+     "a": 1,
+     "e": "„sortowanie przez scalanie”: dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę."
+    },
+    {
+     "q": "Która para NIE pasuje do siebie?",
+     "c": [
+      "stabilność sortowania – dzieli listę na połowy, sortuje je i scala w jedną uporządkowaną listę",
+      "scalanie – łączenie dwóch posortowanych list w jedną posortowaną",
+      "sortowanie bąbelkowe – zamienia sąsiednie elementy, które są w złej kolejności",
+      "dziel i zwyciężaj – metoda dzielenia problemu na mniejsze podproblemy tego samego typu"
+     ],
+     "a": 0,
+     "e": "Do „stabilność sortowania” pasuje „zachowanie kolejności równych elementów”."
+    },
+    {
+     "q": "Co oznacza pojęcie „dziel i zwyciężaj”?",
+     "c": [
+      "zachowanie kolejności równych elementów",
+      "łączenie dwóch posortowanych list w jedną posortowaną",
+      "zamienia sąsiednie elementy, które są w złej kolejności",
+      "metoda dzielenia problemu na mniejsze podproblemy tego samego typu"
+     ],
+     "a": 3,
+     "e": "„dziel i zwyciężaj”: metoda dzielenia problemu na mniejsze podproblemy tego samego typu."
+    }
+   ]
+  },
+  {
+   "title": "Prawda czy fałsz?",
+   "items": [
+    {
+     "q": "Które zdanie o sortowaniu jest fałszywe?",
+     "c": [
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Sortowanie przez scalanie ma złożoność O(n log n)."
+     ],
+     "a": 2,
+     "e": "„Sortowanie bąbelkowe jest najszybsze dla miliona liczb” – to nieprawda. Ma złożoność O(n²) i jest bardzo wolne."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest prawdziwe?",
+     "c": [
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Pivot musi być zawsze największym elementem."
+     ],
+     "a": 0,
+     "e": "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest fałszywe?",
+     "c": [
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Scalać można tylko listy nieposortowane.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+     ],
+     "a": 2,
+     "e": "„Scalać można tylko listy nieposortowane” – to nieprawda. Scala się listy posortowane."
+    },
+    {
+     "q": "Co jest prawdą o złożoności sortowania?",
+     "c": [
+      "Pivot musi być zawsze największym elementem.",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Scalać można tylko listy nieposortowane.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+     ],
+     "a": 3,
+     "e": "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest fałszywe?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+     ],
+     "a": 0,
+     "e": "„Sortowanie przez scalanie ma złożoność O(n²)” – to nieprawda. Ma złożoność O(n log n)."
+    },
+    {
+     "q": "Co jest prawdą o złożoności sortowania?",
+     "c": [
+      "Scalać można tylko listy nieposortowane.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Pivot musi być zawsze największym elementem."
+     ],
+     "a": 1,
+     "e": "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym."
+    },
+    {
+     "q": "Co NIE jest prawdą o sortowaniu?",
+     "c": [
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Pivot musi być zawsze największym elementem.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym."
+     ],
+     "a": 2,
+     "e": "„Pivot musi być zawsze największym elementem” – to nieprawda. Pivot może być dowolnym elementem."
+    },
+    {
+     "q": "Co jest prawdą o sortowaniu?",
+     "c": [
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Scalać można tylko listy nieposortowane.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Sortowanie przez scalanie ma złożoność O(n log n)."
+     ],
+     "a": 3,
+     "e": "Sortowanie przez scalanie ma złożoność O(n log n)."
+    },
+    {
+     "q": "Co jest prawdą o złożoności sortowania?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n log n).",
+      "Pivot musi być zawsze największym elementem.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 0,
+     "e": "Sortowanie przez scalanie ma złożoność O(n log n)."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest prawdziwe?",
+     "c": [
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 1,
+     "e": "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+    },
+    {
+     "q": "Co NIE jest prawdą o sortowaniu?",
+     "c": [
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Sortowanie przez scalanie ma złożoność O(n log n).",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 3,
+     "e": "„Scalać można tylko listy nieposortowane” – to nieprawda. Scala się listy posortowane."
+    },
+    {
+     "q": "Które zdanie o sortowaniu jest prawdziwe?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n log n).",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 0,
+     "e": "Sortowanie przez scalanie ma złożoność O(n log n)."
+    },
+    {
+     "q": "Które zdanie o sortowaniu jest fałszywe?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n log n).",
+      "Scalać można tylko listy nieposortowane.",
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym."
+     ],
+     "a": 1,
+     "e": "„Scalać można tylko listy nieposortowane” – to nieprawda. Scala się listy posortowane."
+    },
+    {
+     "q": "Co jest prawdą o sortowaniu?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Pivot musi być zawsze największym elementem.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 2,
+     "e": "Sortowanie szybkie korzysta z metody dziel i zwyciężaj."
+    },
+    {
+     "q": "Co NIE jest prawdą o złożoności sortowania?",
+     "c": [
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb."
+     ],
+     "a": 3,
+     "e": "„Sortowanie bąbelkowe jest najszybsze dla miliona liczb” – to nieprawda. Ma złożoność O(n²) i jest bardzo wolne."
+    },
+    {
+     "q": "Co jest prawdą o złożoności sortowania?",
+     "c": [
+      "Pivot musi być zawsze największym elementem.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 2,
+     "e": "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest prawdziwe?",
+     "c": [
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 1,
+     "e": "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym."
+    },
+    {
+     "q": "Co jest prawdą o sortowaniu?",
+     "c": [
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalać można tylko listy nieposortowane.",
+      "Pivot musi być zawsze największym elementem."
+     ],
+     "a": 0,
+     "e": "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest prawdziwe?",
+     "c": [
+      "Sortowanie bąbelkowe jest najszybsze dla miliona liczb.",
+      "Sortowanie przez scalanie ma złożoność O(n log n).",
+      "Sortowanie przez scalanie ma złożoność O(n²).",
+      "Scalać można tylko listy nieposortowane."
+     ],
+     "a": 1,
+     "e": "Sortowanie przez scalanie ma złożoność O(n log n)."
+    },
+    {
+     "q": "Które zdanie o złożoności sortowania jest fałszywe?",
+     "c": [
+      "Dla dużych danych sortowanie przez scalanie jest szybsze niż bąbelkowe.",
+      "Scalanie dwóch posortowanych list da się wykonać w czasie liniowym.",
+      "Sortowanie szybkie korzysta z metody dziel i zwyciężaj.",
+      "Pivot musi być zawsze największym elementem."
+     ],
+     "a": 3,
+     "e": "„Pivot musi być zawsze największym elementem” – to nieprawda. Pivot może być dowolnym elementem."
+    }
+   ]
+  },
+  {
+   "title": "Ćwiczenia mieszane",
+   "items": [
+    {
+     "q": "Jaka jest złożoność czasowa: <b>for i in range(n):<br>  for j in range(n): c = c + 1</b>?",
+     "c": [
+      "O(log n)",
+      "O(n)",
+      "O(n²)",
+      "O(1)"
+     ],
+     "a": 2,
+     "e": "Zobacz, jak liczba operacji rośnie razem z n: O(n²)."
+    },
+    {
+     "q": "Scalamy posortowane listy [17, 37, 42] i [3, 30, 49]. Jaki element znajdzie się na pozycji 3 (licząc od 1)?",
+     "c": [
+      "37",
+      "3",
+      "17",
+      "30"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [3, 17, 30, 37, 42, 49]."
+    },
+    {
+     "q": "Jaka jest złożoność czasowa: <b>x = t[0] + t[-1]</b>?",
+     "c": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+     ],
+     "a": 3,
+     "e": "Zobacz, jak liczba operacji rośnie razem z n: O(1)."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 7 (pierwszy element) dzieli listę [7, 25, 3, 29, 20, 23]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[3, 20]",
+      "[25]",
+      "[25, 29, 20, 23]",
+      "[3]"
+     ],
+     "a": 3,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 7, w kolejności z listy."
+    },
+    {
+     "q": "Jaka jest złożoność czasowa: <b>for i in range(n): s = s + i</b>?",
+     "c": [
+      "O(1)",
+      "O(n)",
+      "O(n log n)",
+      "O(log n)"
+     ],
+     "a": 1,
+     "e": "Zobacz, jak liczba operacji rośnie razem z n: O(n)."
+    },
+    {
+     "q": "Scalamy posortowane listy [2, 42, 46] i [14, 20, 34]. Jaki element znajdzie się na pozycji 4 (licząc od 1)?",
+     "c": [
+      "20",
+      "14",
+      "34",
+      "2"
+     ],
+     "a": 2,
+     "e": "Scalona lista: [2, 14, 20, 34, 42, 46]."
+    },
+    {
+     "q": "Sortowanie szybkie z pivotem 26 (pierwszy element) dzieli listę [26, 20, 27, 12, 8, 2]. Jakie elementy trafią do lewej części?",
+     "c": [
+      "[20, 12, 8, 2]",
+      "[27]",
+      "[20, 27, 12, 8]",
+      "[2, 8, 12, 20, 27]"
+     ],
+     "a": 0,
+     "e": "Do lewej części trafiają elementy mniejsze od pivota 26, w kolejności z listy."
+    },
+    {
+     "q": "Algorytm O(n²) działa 1 s dla n = 10 000. Ile sekund będzie działał mniej więcej dla n = 100 000?",
+     "c": [
+      "10 s",
+      "1000 s",
+      "20 s",
+      "100 s"
+     ],
+     "a": 3,
+     "e": "Gdy n rośnie 10 razy, czas rośnie 10² = 100 razy."
+    },
+    {
+     "q": "Jaka jest złożoność czasowa: <b>sortowanie przez wybieranie</b>?",
+     "c": [
+      "O(1)",
+      "O(n²)",
+      "O(log n)",
+      "O(n)"
+     ],
+     "a": 1,
+     "e": "Zobacz, jak liczba operacji rośnie razem z n: O(n²)."
+    },
+    {
+     "q": "Scalamy posortowane listy [7, 9, 37] i [8, 24, 38]. Jaki element znajdzie się na pozycji 2 (licząc od 1)?",
+     "c": [
+      "9",
+      "24",
+      "7",
+      "8"
+     ],
+     "a": 3,
+     "e": "Scalona lista: [7, 8, 9, 24, 37, 38]."
+    },
+    {
+     "q": "Jaka jest złożoność czasowa: <b>szukanie największej liczby w liście</b>?",
+     "c": [
+      "O(n log n)",
+      "O(1)",
+      "O(n)",
+      "O(log n)"
+     ],
+     "a": 2,
+     "e": "Zobacz, jak liczba operacji rośnie razem z n: O(n)."
+    },
+    {
+     "q": "Scalamy posortowane listy [18, 24, 35] i [3, 40, 41]. Jaki element znajdzie się na pozycji 2 (licząc od 1)?",
+     "c": [
+      "3",
+      "18",
+      "24",
+      "35"
+     ],
+     "a": 1,
+     "e": "Scalona lista: [3, 18, 24, 35, 40, 41]."
+    },
+    {
+     "q": "Algorytm O(n) działa 2 s dla n = 1000. Ile sekund będzie działał mniej więcej dla n = 10 000?",
+     "c": [
+      "200 s",
+      "20 s",
+      "10 s",
+      "12 s"
+     ],
+     "a": 1,
+     "e": "Przy złożoności liniowej czas rośnie proporcjonalnie do n: 10 · 2 = 20."
+    },
+    {
+     "q": "Scalamy posortowane listy [4, 25, 29] i [8, 41, 48]. Jaki element znajdzie się na pozycji 3 (licząc od 1)?",
+     "c": [
+      "25",
+      "29",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "Scalona lista: [4, 8, 25, 29, 41, 48]."
+    },
+    {
+     "q": "Algorytm O(n²) działa 1 s dla n = 10 000. Ile sekund będzie działał mniej więcej dla n = 20 000?",
+     "c": [
+      "8 s",
+      "2 s",
+      "4 s",
+      "3 s"
+     ],
+     "a": 2,
+     "e": "Gdy n rośnie 2 razy, czas rośnie 2² = 4 razy."
+    },
+    {
+     "q": "Algorytm O(n) działa 2 s dla n = 10 000. Ile sekund będzie działał mniej więcej dla n = 30 000?",
+     "c": [
+      "5 s",
+      "18 s",
+      "6 s",
+      "3 s"
+     ],
+     "a": 2,
+     "e": "Przy złożoności liniowej czas rośnie proporcjonalnie do n: 3 · 2 = 6."
+    },
+    {
+     "q": "Scalamy posortowane listy [6, 7, 30] i [28, 34, 42]. Jaki element znajdzie się na pozycji 3 (licząc od 1)?",
+     "c": [
+      "28",
+      "6",
+      "30",
+      "7"
+     ],
+     "a": 0,
+     "e": "Scalona lista: [6, 7, 28, 30, 34, 42]."
+    },
+    {
+     "q": "Algorytm O(n²) działa 1 s dla n = 1000. Ile sekund będzie działał mniej więcej dla n = 2000?",
+     "c": [
+      "4 s",
+      "2 s",
+      "3 s",
+      "8 s"
+     ],
+     "a": 0,
+     "e": "Gdy n rośnie 2 razy, czas rośnie 2² = 4 razy."
+    },
+    {
+     "q": "Algorytm O(n²) działa 1 s dla n = 1000. Ile sekund będzie działał mniej więcej dla n = 10 000?",
+     "c": [
+      "1000 s",
+      "100 s",
+      "10 s",
+      "20 s"
+     ],
+     "a": 1,
+     "e": "Gdy n rośnie 10 razy, czas rośnie 10² = 100 razy."
+    },
+    {
+     "q": "Scalamy posortowane listy [7, 13, 33] i [10, 17, 27]. Jaki element znajdzie się na pozycji 3 (licząc od 1)?",
+     "c": [
+      "13",
+      "10",
+      "7",
+      "17"
+     ],
+     "a": 0,
+     "e": "Scalona lista: [7, 10, 13, 17, 27, 33]."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 4,
+ "updated": "2026-12-07",
+ "country": "pl",
+ "subject": "informatyka",
+ "grade": "liceum-2"
+}
