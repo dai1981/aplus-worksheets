@@ -1195,6 +1195,28 @@ function topic_defs_deutsch_de() {
     );
 }
 
+/* Français (France): 単元 slug を列挙 */
+function topic_defs_francais_fr() {
+    return array(
+        'orthographe' => array('name' => 'Orthographe et homophones', 'in' => '/^(les-lettres-et-l-alphabet|les-syllabes|l-ordre-alphabetique|les-sons-s-et-z|a-ou-a-et-ou-est-on-ou-ont|son-sont-ces-ses-c-est-s-est|ou-ou-la-la-ce-se|orthographe-grammaticale-pour-le-brevet)$/', 'out' => '/^$/',
+            'blurb' => 'L’alphabet et les syllabes, l’ordre alphabétique, les sons s et z et les homophones grammaticaux : a ou à, et ou est, on ou ont, son ou sont, ces ou ses, où ou ou, là ou la.'),
+        'conjugaison' => array('name' => 'Conjugaison', 'in' => '/^(le-present-etre-avoir-et-verbes-en-er|le-present-de-l-indicatif|le-futur-et-l-imparfait|le-passe-compose|le-passe-simple|le-conditionnel-et-l-imperatif|les-temps-composes|le-present-des-verbes-du-3e-groupe|imparfait-et-passe-simple-dans-le-recit|le-subjonctif-present|les-valeurs-du-present-et-du-conditionnel|les-hypotheses-et-le-conditionnel)$/', 'out' => '/^$/',
+            'blurb' => 'Le présent, le futur, l’imparfait, le passé composé et le passé simple, les temps composés, le conditionnel, l’impératif et le subjonctif, avec la valeur des temps.'),
+        'grammaire' => array('name' => 'Grammaire et accords', 'in' => '/^(le-nom-et-le-determinant|masculin-et-feminin|singulier-et-pluriel|le-verbe-et-son-sujet|les-accords-dans-le-groupe-nominal|les-classes-de-mots|sujet-verbe-et-complements-d-objet|les-complements-circonstanciels|les-verbes-d-etat-et-l-attribut|l-accord-du-participe-passe-avec-etre|l-accord-du-participe-passe|les-pronoms-personnels|le-groupe-nominal-et-ses-expansions|voix-active-et-voix-passive|discours-direct-et-discours-indirect|l-interrogation|la-negation)$/', 'out' => '/^$/',
+            'blurb' => 'Nom et déterminant, genre et nombre, classes de mots, fonctions dans la phrase, accords dans le groupe nominal et du participe passé, pronoms, voix passive, discours rapporté, interrogation et négation.'),
+        'phrase' => array('name' => 'La phrase', 'in' => '/^(la-phrase|types-et-formes-de-phrases|la-phrase-simple-et-la-phrase-complexe|la-proposition-subordonnee-relative|les-subordonnees-circonstancielles|l-analyse-de-la-phrase-complexe|cause-consequence-but-concession|les-propositions-subordonnees)$/', 'out' => '/^$/',
+            'blurb' => 'Types et formes de phrases, phrase simple et phrase complexe, propositions subordonnées relatives, complétives et circonstancielles, et l’expression de la cause, de la conséquence, du but et de la concession.'),
+        'vocabulaire' => array('name' => 'Vocabulaire', 'in' => '/^(les-mots-qui-riment|synonymes-et-contraires|familles-de-mots-prefixes-et-suffixes|sens-propre-et-sens-figure|les-niveaux-de-langue|les-mots-d-origine-grecque-et-latine)$/', 'out' => '/^$/',
+            'blurb' => 'Rimes, synonymes et contraires, familles de mots, préfixes et suffixes, sens propre et sens figuré, niveaux de langue et mots d’origine grecque et latine.'),
+        'lecture-et-litterature' => array('name' => 'Lecture et littérature', 'in' => '/^(lire-et-comprendre|le-schema-narratif|les-genres-litteraires|fables-et-contes|la-mythologie-grecque-et-romaine|l-odyssee-d-homere|le-moyen-age-et-la-chevalerie|la-comedie-et-moliere|le-realisme-et-le-fantastique|l-autobiographie-et-l-ecriture-de-soi|la-litterature-engagee-et-les-guerres|la-tragedie-et-le-theatre-classique|le-roman-et-le-recit-du-xviiie-au-xxie-siecle|le-theatre-du-xviie-au-xxie-siecle|la-litterature-d-idees-et-la-presse|les-mouvements-litteraires|les-registres-litteraires|les-objets-d-etude-du-bac)$/', 'out' => '/^$/',
+            'blurb' => 'Lire et comprendre, schéma narratif, genres littéraires, contes et mythes, l’Odyssée, le Moyen Âge, Molière, réalisme et fantastique, autobiographie, tragédie, roman, théâtre, littérature d’idées et mouvements littéraires.'),
+        'poesie-et-figures' => array('name' => 'Poésie et figures de style', 'in' => '/^(poesie-comparaison-metaphore-personnification|les-figures-de-style|la-versification|la-poesie-du-moyen-age-au-xviiie-siecle|la-versification-et-l-analyse-du-poeme)$/', 'out' => '/^$/',
+            'blurb' => 'Comparaison, métaphore et personnification, figures de style, versification (syllabes, rimes, strophes) et poésie du Moyen Âge au XVIIIe siècle.'),
+        'ecrire-et-argumenter' => array('name' => 'Écrire et argumenter', 'in' => '/^(argumenter-these-arguments-exemples|le-commentaire-de-texte|la-dissertation)$/', 'out' => '/^$/',
+            'blurb' => 'Thèse, arguments et exemples, connecteurs logiques, et les exercices du bac de français : le commentaire de texte et la dissertation.'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1559,6 +1581,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
+    if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
     if ($subject === 'english' && ($country === 'de' || $country === 'at')) return topic_defs_english_de();
     if ($subject === 'english' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();

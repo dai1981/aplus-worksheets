@@ -3159,7 +3159,14 @@ I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets
 語彙は `tools/de_deu_lex.py`（Nomen・Verben・Adjektive）、問題関数は `tools/de_deu_gen.py`（Rechtschreibung・Wortarten・Zeitformen・Kasus・Komma・Passiv・Konjunktiv・Reim und Metrum・Zitieren など）、表は `tools/de_deu_tab.py`〜`de_deu_tab4.py`（Stilmittel、Epochen、Kommunikation、Rhetorik、Fehlschlüsse、Operatoren、Werke und Autoren、Erzähltheorie、Spracherwerb）。
 大文字小文字だけ違う選択肢は ela_common.item_cs。プールの数は scratchpad の ddpool.py（`python3 ddpool.py klasse-N [番号]` を tools で）。domain は R Richtig schreiben／S Sprache und Sprachgebrauch untersuchen／L Lesen／T Sich mit Texten und Medien auseinandersetzen／W Schreiben／Z Sprechen und Zuhören。
 catalog は `python3 tools/de_deu_catalog.py`、トピックは topics.php の `topic_defs_deutsch_de()`（単元 slug を ^(…)$ で列挙。単元を足したら入れる）、core.php の subject_standard・grade_standard に de/deutsch、アイコンは本（home_text.php・cards.py）。fields.php のランキングの教科には入れていない
-Klasse 1〜13（90 単元）✓。次は FR / Français → ES・MX・AR / Lengua → IT / Italiano → BR / Português → CN・TW / 语文・國語 → KR / 국어
+Klasse 1〜13（90 単元）✓
+
+FR / Français（programmes de français：cycle 2 は BO n° 41 du 31 octobre 2024、cycle 3（CM1・CM2・6e）は BO n° 16 du 17 avril 2025、cycle 4 は BO n° 10 du 5 mars 2026、lycée は seconde・première の programme。terminale は philosophie なのでなし）— country `fr`、subject `francais`（name「Français」、sort 0）、grade `cp`〜`premiere`、A4。問題はすべて自前のフランス語。
+生成は `python3 tools/fr_fra.py 学年 [slug|番号 …]`（seed は 165000 + 100 × n + sort、n は cp 1 … premiere 11）。単元は `tools/fr_ff1.py`（CP–CE2）・`fr_ff4.py`（CM1–CM2）・`fr_ff6.py`（6e–5e）・`fr_ff8.py`（4e–3e）・`fr_ff10.py`（seconde・première）の UNITS(grade)、I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: std5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・グループ・[(K.F(maker), n)]。小さな表は dict(match=True)）。
+活用は `tools/fr_fra_lex.py`（11 の時制・不規則動詞・助動詞と一致）、問題関数は `tools/fr_fra_gen.py`（アルファベット・音節・韻・限定詞・性数・活用・同音異義語・品詞と機能・受動態・過去分詞の一致・詩の音節と韻・関係代名詞・間接話法・否定など）。大文字小文字だけ違う選択肢は ela_common.item_cs。
+fr_sci.esc は que・de を縮約するので、「que est un pronom」「Parce que exprime」のような語の話は fr_fra.esc の _UNQ が元に戻す（新しい形が出たら _UNQ に足す）。プールの数は scratchpad の frpool.py（`python3 frpool.py 学年`）。
+domain は L Lecture et compréhension de l’écrit／E Écriture／G grammaire et conjugaison／O orthographe／V lexique／C Culture littéraire et artistique（lycée は DOM_LY）、standard_code は「Programme de français du cycle 4 · Étude de la langue : lexique」。catalog は `python3 tools/fr_fra_catalog.py`、トピックは topics.php の `topic_defs_francais_fr()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に fr/francais、アイコンは本
+CP〜première（78 単元）✓。次は ES・MX・AR / Lengua → IT / Italiano → BR / Português → CN・TW / 语文・國語 → KR / 국어
 
 ## 英語（外国語としての英語、subject `english`）
 
