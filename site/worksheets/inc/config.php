@@ -30,8 +30,8 @@ define('SITE_NAME', 'Aplus');
 define('SITE_HOME', 'https://www.apu2.com/');
 
 // --- 計測・広告（空のままなら出力しない）
-define('GA_ID', '');             // 例 G-XXXXXXXXXX
-define('ADSENSE_CLIENT', '');    // 例 ca-pub-3234684892462480
+define('GA_ID', 'G-JXYPVC45WC');           // 例 G-XXXXXXXXXX
+define('ADSENSE_CLIENT', 'ca-pub-3234684892462480');  // 例 ca-pub-3234684892462480
 
 // --- CSS/JS を更新したら数字を変える（ブラウザのキャッシュ対策）
 define('ASSET_VER', '20261209a');
