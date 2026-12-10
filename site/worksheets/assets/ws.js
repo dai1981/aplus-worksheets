@@ -836,9 +836,8 @@
     var p = String(nm).split("|"), li = geoLi();
     return p.length < 2 ? p[0] : ((c.nl || [0]).indexOf(li) >= 0 ? p[0] : p[1]);
   }
-  //  Every try is counted on the server (a=play): the first full try on this device (f), later full tries (r),
-  //  the missed questions again (m) and tries stopped part-way (p, sent when the page is closed).
-  //  Rankings and "top %" still use only the first full try (a=solo above). The same events go to GA4.
+  //  GA4 events for every try (nothing new is sent to the DB: rankings still use the first full try, a=solo above):
+  //  quiz_start, quiz_complete (first / repeat / miss) and quiz_abandon (the page was closed part-way).
   var QUIZZES = [];
   function gaEv(name, p) { try { if (window.gtag) window.gtag("event", name, p); } catch (e) { /* no GA */ } }
   Quiz.prototype.setName = function () { return this.mix ? "mix" : (this.root.getAttribute("data-quiz") || "set"); };
@@ -846,16 +845,11 @@
     if (this.logged || !this.started) return;
     this.logged = true;
     var n = part ? this.ans.length : this.items.length, ok = part ? this.ans.filter(function (x) { return x === "1"; }).length : this.ok, kind;
-    if (part) kind = "p";
-    else if (!this.full) kind = "m";
-    else { var pl = rd("ws:played", {}); kind = pl[this.key] ? "r" : "f"; pl[this.key] = (pl[this.key] || 0) + 1; wr("ws:played", pl); }
-    var b = { a: "play", page: location.pathname, set: this.setName(), kind: kind, n: n, ok: ok, ms: this.ms };
-    gaEv(part ? "quiz_abandon" : "quiz_complete", { quiz_set: b.set, quiz_kind: { f: "first", r: "repeat", m: "miss", p: "part" }[kind],
+    if (part) kind = "part";
+    else if (!this.full) kind = "miss";
+    else { var pl = rd("ws:played", {}); kind = pl[this.key] ? "repeat" : "first"; pl[this.key] = (pl[this.key] || 0) + 1; wr("ws:played", pl); }
+    gaEv(part ? "quiz_abandon" : "quiz_complete", { quiz_set: this.setName(), quiz_kind: kind,
          score: ok, questions: n, percent: n ? Math.round(ok / n * 100) : 0, transport_type: "beacon" });
-    if (!window.JSON) return;
-    var body = JSON.stringify(b);
-    try { if (part && navigator.sendBeacon && navigator.sendBeacon(SOLO_API, body)) return; } catch (e) { /* fall back */ }
-    if (window.fetch) fetch(SOLO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
   };
   function partAll() { QUIZZES.forEach(function (q) { if (!q.ended && q.ans && q.ans.length) q.logPlay(true); }); }
   window.addEventListener("pagehide", partAll);              // closing or leaving the page part-way
@@ -1072,7 +1066,7 @@
     }
     // the first round on this device also counts in the accuracy of the area / country (like the 20-question sets)
     var sb = { a: "solo", page: location.pathname, set: this.mix ? "mix" : this.root.getAttribute("data-quiz"), title: this.title, n: n, ok: ok, ms: this.ms, rec: 1, rg: rg };
-    if (!this.mix && this.ans.length === n) {                // a set: the answer to each question too (which questions are hard)
+    if (this.ans.length === n) {                             // the answer to each question too (the server counts only tries that send them)
       sb.ans = this.ans.join("");
       sb.qs = this.all.slice(0, 100).map(function (it) {
         return [plain(it.q).slice(0, 400), (it.c || []).slice(0, 8).map(function (c) { return plain(c).slice(0, 120); }),
