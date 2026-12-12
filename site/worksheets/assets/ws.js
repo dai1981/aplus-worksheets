@@ -95,10 +95,10 @@
       document.body.appendChild(wrap);
       later(wrap, 900);
     },
-    confetti: function (root) {
+    confetti: function (root, count) {
       if (reduced || !CONFIG.confetti) return;
       var wrap = el("div", "fx-confetti");
-      for (var i = 0; i < CONFIG.confetti; i++) {
+      for (var i = 0; i < (count || CONFIG.confetti); i++) {
         var p = el("i");
         p.style.left = Math.random() * 100 + "%";
         p.style.background = pick(CONFIG.color.confetti);
@@ -127,30 +127,62 @@
         if (w.parentNode) w.parentNode.removeChild(w);
       });
     },
-    // stars for a finished round: 3 = all correct, 2 = 80% or more, 1 = 60% or more
+    // stars for a finished round: 5 stars, one for every 20% (10 questions: one star for every 2 correct)
     stars: function (ok, total) {
-      var r = total ? ok / total * 100 : 0;
-      return r >= 100 ? 3 : r >= 80 ? 2 : r >= 60 ? 1 : 0;
+      return total ? Math.max(0, Math.min(5, Math.floor(ok / total * 5 + 1e-9))) : 0;
     },
     starRow: function (n) {
       var h = '<div class="sn-stars s' + n + '">';
-      for (var i = 0; i < 3; i++) h += '<i class="' + (i < n ? "on" : "") + '" style="animation-delay:' + (150 + i * 220) + 'ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.5 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg></i>';
+      for (var i = 0; i < 5; i++) h += '<i class="' + (i < n ? "on" : "") + '" style="animation-delay:' + (i < n ? 200 + i * 230 : 200 + n * 230 + (i - n) * 60) + 'ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.5 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg></i>';
       return h + "</div>";
     },
+    // the score counts up, each star lands with a sparkle, then the big finish by the number of stars
     finish: function (root, ok, total) {
       var n = FX.stars(ok, total), r = root.getBoundingClientRect(), W = window.innerWidth || 400, H = window.innerHeight || 600;
       function at(fx, fy) { return [Math.max(20, Math.min(W - 20, r.left + r.width * fx)), Math.max(40, Math.min(H - 40, r.top + Math.max(120, r.height * fy)))]; }
-      if (n === 3) {                                             // all correct: confetti and fireworks
-        FX.confetti(root); FX.word(root, t("perfect"), true);
-        [[.2, .25, 0], [.8, .2, 380], [.5, .15, 760], [.3, .35, 1150], [.72, .3, 1500]].forEach(function (f) {
-          setTimeout(function () { var p = at(f[0], f[1]); FX.burst(p[0], p[1], 30, CONFIG.color.confetti, 70); }, f[2]);
-        });
-      } else if (n === 2) {                                      // 8-9 of 10: gold sparkles from the stars
-        FX.word(root, t("good"), true);
-        [0, 300].forEach(function (d, i) { setTimeout(function () { var p = at(i ? .62 : .38, .2); FX.burst(p[0], p[1], 18, ["#f2c94c", "#ffe27a", "#006633"], 55); }, 500 + d); });
-      } else if (n === 1) {                                      // 6-7 of 10: a small sparkle
-        FX.word(root, T.nice6 ? t("nice6") : t("good"), true);
-        setTimeout(function () { var p = at(.5, .2); FX.burst(p[0], p[1], 12, ["#7fd3a0", "#006633"], 40); }, 400);
+      var sc = root.querySelector(".sn-score b");
+      if (sc && !reduced && ok > 1) {
+        var t0 = null, dur = Math.min(900, 120 * ok);
+        sc.textContent = "0";
+        var step = function (ts) {
+          if (t0 === null) t0 = ts;
+          var k = Math.min(1, (ts - t0) / dur);
+          sc.textContent = String(Math.round(ok * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step); else { sc.textContent = String(ok); sc.classList.add("sc-pop"); }
+        };
+        requestAnimationFrame(step);
+      }
+      var lit = root.querySelectorAll(".sn-stars i.on"), GOLD = ["#f2c94c", "#ffe27a", "#f5a623", "#fff3b0"];
+      Array.prototype.forEach.call(lit, function (s, i) {
+        setTimeout(function () {
+          var q = s.getBoundingClientRect(), last = i === lit.length - 1;
+          FX.burst(q.left + q.width / 2, q.top + q.height / 2, last ? 16 : 10, GOLD, last ? 38 : 26);
+        }, 200 + i * 230 + 320);
+      });
+      var end = 200 + n * 230 + 300;                             // after the last star lands
+      if (n === 5) {                                             // all correct: confetti, fireworks, the stars shine
+        setTimeout(function () {
+          FX.confetti(root); FX.word(root, t("perfect"), true);
+          var row = root.querySelector(".sn-stars"); if (row) row.classList.add("shine");
+          [[.2, .25, 0], [.8, .2, 330], [.5, .12, 660], [.3, .38, 990], [.72, .32, 1300], [.5, .28, 1650]].forEach(function (f) {
+            setTimeout(function () { var p = at(f[0], f[1]); FX.burst(p[0], p[1], 32, CONFIG.color.confetti, 75); }, f[2]);
+          });
+        }, end);
+      } else if (n === 4) {                                      // 8-9 of 10: gold fireworks and a little confetti
+        setTimeout(function () {
+          FX.word(root, t("good"), true);
+          FX.confetti(root, 28);
+          [[.3, .2, 0], [.7, .2, 300], [.5, .3, 600]].forEach(function (f) {
+            setTimeout(function () { var p = at(f[0], f[1]); FX.burst(p[0], p[1], 24, GOLD.concat(["#006633"]), 60); }, f[2]);
+          });
+        }, end);
+      } else if (n === 3) {                                      // 6-7 of 10: gold sparkles
+        setTimeout(function () {
+          FX.word(root, T.nice6 ? t("nice6") : t("good"), true);
+          [[.38, .2, 0], [.62, .2, 280]].forEach(function (f) {
+            setTimeout(function () { var p = at(f[0], f[1]); FX.burst(p[0], p[1], 18, GOLD.concat(["#7fd3a0"]), 48); }, f[2]);
+          });
+        }, end);
       }
     }
   };
