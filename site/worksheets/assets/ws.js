@@ -300,9 +300,23 @@
       { k: "grade",  x: 2 },    { k: "state", x: 3 },    { k: "nation", x: 4 }, { k: "world", x: 5 }
     ];
     var COLORS = ["#4f9a6a", "#1f7a4c", "#b4783f", "#8e9cab", "#d39b12", "#c0392b", "#2f6fc4"];
-    var FIRST_GOAL = 2, PER_SET = 20, RED = "#d6453b";
+    var FIRST_GOAL = 2, PER_SET = 20, RED = "#d6453b", EXAM = false;
+    //  exam sections (11+ …): stages towards the exam, a near first goal, no laps
+    var EXAM_TIERS = [
+      { k: "warm", x: 0.02 }, { k: "build", x: 0.05 }, { k: "track", x: 0.1 }, { k: "strong", x: 0.2 },
+      { k: "mock", x: 0.35 }, { k: "ready", x: 0.5 }, { k: "top", x: 1 }
+    ];
+    function examMode() {
+      if (EXAM || !T.tierExam) return;
+      EXAM = true; TIERS = EXAM_TIERS; FIRST_GOAL = 0;
+      T.tier = T.tierExam;
+      ["yourRank", "rankOf", "ranks", "how", "allDone", "moreAfter", "levelUp"].forEach(function (k) { if (T["ex_" + k]) T[k] = T["ex_" + k]; });
+    }
     function name(i) { return i < 0 ? t("start") : (T.tier && T.tier[TIERS[i].k]) || TIERS[i].k; }
-    function lapText(i) { var x = TIERS[i].x; return x >= 1 ? t(x === 1 ? "lap" : "laps", { n: x }) : ""; }
+    function lapText(i) {
+      if (EXAM) return t("ex_stage", { n: i + 1, m: TIERS.length });
+      var x = TIERS[i].x; return x >= 1 ? t(x === 1 ? "lap" : "laps", { n: x }) : "";
+    }
 
     function best(u) {
       var b = 0;
@@ -322,8 +336,9 @@
       }
       return { N: N, T: T2, got: got, total: capped(Math.max(1, Math.ceil(TIERS[goal].x))) };
     }
-    function st(g) { var s = rd("ws:lv", {}); return s[g] || { goal: FIRST_GOAL, got: 0, seen: 0 }; }
-    function save(g, v) { var s = rd("ws:lv", {}); s[g] = v; wr("ws:lv", s); }
+    function sk(g) { return EXAM ? g + "#ex" : g; }
+    function st(g) { var s = rd("ws:lv", {}); return s[sk(g)] || { goal: FIRST_GOAL, got: 0, seen: 0 }; }
+    function save(g, v) { var s = rd("ws:lv", {}); s[sk(g)] = v; wr("ws:lv", s); }
     function todayOf(g) { var d = rd("ws:day", {})[today()]; return (d && d[g]) || 0; }
 
     function starPath(cx, cy, R1, r) {
@@ -363,6 +378,10 @@
       h += '</div><span class="lv-flag' + (reached ? " got" : "") + '">' + medal(goal, 46) + "</span></div>";
       h += '<div class="lv-ends"><span>' + t("start") + '</span><span class="lv-goalname"><b>' + name(goal) + "</b><small>"
         + (lapText(goal) ? lapText(goal) + " · " : "") + fmt(top) + "</small></span></div>";
+      if (EXAM) {   // the big goal: Exam Ready
+        var R = m.T[5], pr = R ? Math.min(100, Math.floor(m.total / R * 100)) : 0;
+        h += '<p class="lv-exam"><span>' + t("ex_toReady", { t: name(5) }) + '</span><b>' + pr + '%</b><span class="lv-eb"><i style="width:' + pr + '%"></i></span></p>';
+      }
       if (!reached) h += '<p class="lv-rest">' + t("more", { n: fmt(top - m.total), t: name(goal) }) + "</p>";
       else if (goal + 1 < TIERS.length) h += '<button type="button" class="lv-up">' + t("reachedBtn") + "</button>";
       else h += '<p class="lv-rest"><b>' + t("allDone") + "</b></p>";
@@ -519,11 +538,14 @@
 
     var list = null;
     function refresh() {
-      if (!list) list = Array.prototype.map.call(document.querySelectorAll("[data-lv]"), ctxOf);
+      if (!list) {
+        if (document.querySelector('[data-lv-kind="exam"]')) examMode();
+        list = Array.prototype.map.call(document.querySelectorAll("[data-lv]"), ctxOf);
+      }
       list.forEach(draw);
     }
     function clear(g) {
-      var s = rd("ws:lv", {}); delete s[g]; wr("ws:lv", s);
+      var s = rd("ws:lv", {}); delete s[g]; delete s[g + "#ex"]; wr("ws:lv", s);
       var sum = rd("ws:sum", {});
       Object.keys(sum).forEach(function (k) { if (k.indexOf(g + "-") === 0) delete sum[k]; });
       wr("ws:sum", sum);

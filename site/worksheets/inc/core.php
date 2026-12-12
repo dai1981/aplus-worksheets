@@ -1048,6 +1048,15 @@ function js_text($lang) {
             'levelUp' => 'Level up!', 'keepGoing' => 'Keep going to {t}', 'yay' => 'Awesome',
             'achieved' => 'Goal reached!', 'ask' => 'Go for <b>{t}</b> next ({l})?',
             'goFor' => 'Go for it', 'later' => 'Later', 'notStarted' => 'Not started',
+            // exam sections (11+): stages towards the exam
+            'tierExam' => array('warm' => 'Warmed Up', 'build' => 'Building Skills', 'track' => 'On Track',
+                                'strong' => 'Strong Candidate', 'mock' => 'Mock Test Ready', 'ready' => 'Exam Ready',
+                                'top' => 'Top Scorer'),
+            'ex_stage' => 'Stage {n} of {m}', 'ex_toReady' => 'Road to {t}', 'ex_yourRank' => 'Your {name} progress', 'ex_rankOf' => '{name}',
+            'ex_ranks' => 'Road to the exam', 'ex_levelUp' => 'Stage cleared!',
+            'ex_allDone' => 'Every stage cleared. You are ready for test day!',
+            'ex_moreAfter' => 'More stages after {t}',
+            'ex_how' => 'Each correct answer moves you along. Every question type counts up to its 1,000 questions ({n} in this section), so practise all the types to reach Exam Ready.',
         ),
     );
     $J['zh-TW'] = array(
@@ -2151,12 +2160,14 @@ function preview_path($page_path) {
 /* 10-question round first and sets of 10 (trial: US Grade 3 math). Returns [sets, questions per set] */
 function ten_mode($c, $s, $g) { return true; }   // every page (US Grade 3 math first, 2026-12-06)
 function set_shape($c, $s, $g) { return ten_mode($c, $s, $g) ? array(10, 10) : array(5, 20); }
+function is_exam_subject($s) { return $s === '11-plus'; }   // 1000 questions per unit, exam-stage goals
 function rank_attrs($c, $s, $g, $units, $name, $mode) {
     list($sets, $per) = set_shape($c, $s, $g);
+    if (is_exam_subject($s)) $sets = 100;
     $list = array();
     foreach ($units as $u) $list[] = $per === 20 ? array(prog_key($c, $s, $g, $u['slug']), $sets) : array(prog_key($c, $s, $g, $u['slug']), $sets, $per);
     return ' data-lv="' . h(prog_key($c, $s, $g)) . '" data-lv-mode="' . h($mode) . '" data-lv-name="' . h($name)
-         . '" data-lv-units="' . h(json_encode($list)) . '"';
+         . '" data-lv-units="' . h(json_encode($list)) . '"' . (is_exam_subject($s) ? ' data-lv-kind="exam"' : '');
 }
 function prog_key($c, $s, $g, $u = '') {   // localStorage key prefix
     return $c . '-' . $s . '-' . $g . ($u !== '' ? '-' . $u : '');
