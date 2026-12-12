@@ -3571,4 +3571,6 @@ Non-verbal Reasoning（`tools/uk_11p_nvr.py`：series odd-one-out analogies simi
 odd-one-out・similarities は「3 対 1 に分かれる性質」がほかにないか odd_candidates で確かめる。cube-nets は 35 の hexomino を折って 11 の展開図を見つけ、面の記号は回しても同じもの（立体の向きは cross(前, 右) = 上 で判定）
 Maths（`tools/uk_11p_ma.py`：arithmetic place-value-and-rounding number-properties fractions decimals-and-percentages ratio-and-proportion、`uk_11p_ma2.py`：algebra sequences word-problems measures-and-time area-perimeter-and-volume angles-and-shapes data-and-probability）✓
 数は ma.f（1,000 区切り、負は −）、お金は ma.gb（£12・£12.50、1 ポンド未満は 45p）、分数は ma.fr。誤答はよくある間違い（BIDMAS を左から、分母どうしを足す、1 時間を 100 分など）。単数・複数（1 minute、1 day）に注意（check.py が見る）
-次：English
+English（`tools/uk_11p_en.py`：spelling punctuation grammar word-classes、`uk_11p_en2.py`：homophones prefixes-and-suffixes figurative-language、`uk_11p_en3.py`：comprehension-fiction comprehension-non-fiction）✓
+spelling の誤答は mis()（二重子音・ie/ei・語尾・最初の母音より後の母音・本当の黙字）で作り、uk_11p_lex.valid で本物の語を落とす。選択肢が大文字小文字だけ違う問題（capital letters・it's）は mcq(…, cs=True)。読解は短い文章を部品から組み立て（lost_story・contest_story・pet_story、notice・leaflet・letter・instructions）、1 問ずつ文章を q に入れる（.pas）。気持ちの問題の誤答は紛らわしい語（proud と thrilled など）を入れない
+UK 11+ は Verbal Reasoning・Non-verbal Reasoning・Maths・English の 4 分野（51 単元）で完了
