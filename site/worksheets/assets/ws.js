@@ -790,7 +790,8 @@
   };
   Quiz.prototype.tally = function (pop) {
     if (!this.eTo) return;
-    var on = this.ans.length > 0 && !this.ended;
+    var on = this.ans.length > 0 && !this.ended, hd = this.root.querySelector(".sn-quiz-h");
+    if (hd) { hd.style.boxSizing = on ? "border-box" : ""; hd.style.height = on ? (hd.style.height || hd.offsetHeight + "px") : ""; }   // while answering, the header keeps its height (nothing below jumps)
     this.eTl.hidden = !on;
     this.root.classList.toggle("sn-run", on);
     this.root.classList.toggle("sn-pre", !this.ans.length && !this.ended);   // before the first answer: the number of questions instead of "1 / 10"
