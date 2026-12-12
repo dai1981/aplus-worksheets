@@ -538,7 +538,8 @@
     var re = document.createElement("button");
     re.type = "button"; re.className = "sn-re"; re.hidden = true;
     re.title = t("rsReset"); re.setAttribute("aria-label", t("rsReset"));
-    re.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>';
+    re.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span></span>';
+    re.querySelector("span").textContent = t("rsReset");
     this.root.querySelector(".sn-quiz-h .n").insertAdjacentElement("afterend", re);
     re.addEventListener("click", function () { self.restart(); });
     this.eRe = re;
@@ -758,8 +759,7 @@
     this.eFb.hidden = true;
     this.eFb.className = "sn-fb";
     this.eFb.innerHTML = "";
-    var left = n - this.i;
-    this.eN.innerHTML = (this.i + 1) + " / " + n + (n >= 5 && left <= 3 ? ' <span class="lf">' + esc(t("left", { n: left })) + "</span>" : "");
+    this.eN.textContent = (this.i + 1) + " / " + n;
     this.eBar.style.width = (this.i / n * 100) + "%";
     this.seg(this.i, "cur");
     if (this.eRe) this.eRe.hidden = this.i === 0;
