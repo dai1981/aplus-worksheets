@@ -73,14 +73,21 @@
       root.appendChild(w);
       later(w, 1300);
     },
-    particles: function (target) {
+    particles: function (target, big) {
       if (reduced || !CONFIG.particles) return;
-      var r = target.getBoundingClientRect(), wrap = el("div", "fx-parts");
-      wrap.style.left = (r.left + r.width / 2) + "px";
-      wrap.style.top = (r.top + r.height / 2) + "px";
-      for (var i = 0; i < CONFIG.particles; i++) {
-        var p = el("i"), ang = (Math.PI * 2 / CONFIG.particles) * i, d = 40 + Math.random() * 40;
-        p.style.background = i % 2 ? CONFIG.color.ok : CONFIG.color.okLight;
+      var r = target.getBoundingClientRect();
+      FX.burst(r.left + r.width / 2, r.top + r.height / 2, big ? 26 : CONFIG.particles, big ? CONFIG.color.confetti : null, big ? 110 : 40);
+    },
+    // particles flying out from one point (x, y on the screen)
+    burst: function (x, y, n, colors, dist) {
+      if (reduced) return;
+      var wrap = el("div", "fx-parts");
+      wrap.style.left = x + "px";
+      wrap.style.top = y + "px";
+      for (var i = 0; i < n; i++) {
+        var p = el("i"), ang = (Math.PI * 2 / n) * i, d = dist + Math.random() * dist;
+        p.style.background = colors ? pick(colors) : i % 2 ? CONFIG.color.ok : CONFIG.color.okLight;
+        if (dist > 60) p.style.animationDuration = "900ms";
         p.style.setProperty("--dx", Math.cos(ang) * d + "px");
         p.style.setProperty("--dy", Math.sin(ang) * d + "px");
         wrap.appendChild(p);
@@ -102,14 +109,14 @@
       root.appendChild(wrap);
       later(wrap, 2800);
     },
-    answer: function (btn, ok, root, streak, quiet) {
+    answer: function (btn, ok, root, streak, quiet, first) {
       if (!CONFIG.on) return;
       if (!reduced) btn.classList.add(ok ? "fx-pop" : "fx-shake");
       FX.badge(btn, ok);
-      if (ok) FX.particles(btn);
+      if (ok) FX.particles(btn, first);
       if (quiet) return;
       var words = ok ? (T.okWords || ["Correct!"]) : (T.ngWords || ["Almost!"]);
-      var text = pick(words);
+      var text = first && T.fsWord ? T.fsWord : pick(words);
       if (ok && streak && CONFIG.streakAt.indexOf(streak) >= 0 && T.streak && T.streak[streak]) {
         text = T.streak[streak];
       }
@@ -120,10 +127,31 @@
         if (w.parentNode) w.parentNode.removeChild(w);
       });
     },
+    // stars for a finished round: 3 = all correct, 2 = 80% or more, 1 = 60% or more
+    stars: function (ok, total) {
+      var r = total ? ok / total * 100 : 0;
+      return r >= 100 ? 3 : r >= 80 ? 2 : r >= 60 ? 1 : 0;
+    },
+    starRow: function (n) {
+      var h = '<div class="sn-stars s' + n + '">';
+      for (var i = 0; i < 3; i++) h += '<i class="' + (i < n ? "on" : "") + '" style="animation-delay:' + (150 + i * 220) + 'ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.5 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg></i>';
+      return h + "</div>";
+    },
     finish: function (root, ok, total) {
-      var rate = total ? ok / total * 100 : 0;
-      if (rate >= 100) { FX.confetti(root); FX.word(root, t("perfect"), true); }
-      else if (rate >= CONFIG.goodLine) FX.word(root, t("good"), true);
+      var n = FX.stars(ok, total), r = root.getBoundingClientRect(), W = window.innerWidth || 400, H = window.innerHeight || 600;
+      function at(fx, fy) { return [Math.max(20, Math.min(W - 20, r.left + r.width * fx)), Math.max(40, Math.min(H - 40, r.top + Math.max(120, r.height * fy)))]; }
+      if (n === 3) {                                             // all correct: confetti and fireworks
+        FX.confetti(root); FX.word(root, t("perfect"), true);
+        [[.2, .25, 0], [.8, .2, 380], [.5, .15, 760], [.3, .35, 1150], [.72, .3, 1500]].forEach(function (f) {
+          setTimeout(function () { var p = at(f[0], f[1]); FX.burst(p[0], p[1], 30, CONFIG.color.confetti, 70); }, f[2]);
+        });
+      } else if (n === 2) {                                      // 8-9 of 10: gold sparkles from the stars
+        FX.word(root, t("good"), true);
+        [0, 300].forEach(function (d, i) { setTimeout(function () { var p = at(i ? .62 : .38, .2); FX.burst(p[0], p[1], 18, ["#f2c94c", "#ffe27a", "#006633"], 55); }, 500 + d); });
+      } else if (n === 1) {                                      // 6-7 of 10: a small sparkle
+        FX.word(root, T.nice6 ? t("nice6") : t("good"), true);
+        setTimeout(function () { var p = at(.5, .2); FX.burst(p[0], p[1], 12, ["#7fd3a0", "#006633"], 40); }, 400);
+      }
     }
   };
 
@@ -521,9 +549,10 @@
 
   Quiz.prototype.shell = function () {
     var self = this;
-    this.root.innerHTML = '<div class="sn-quiz-h"><span class="t"></span><span class="sn-done" hidden></span><span class="n"></span></div>'
-      + '<div class="sn-quiz-b"><div class="sn-prog"><div class="sn-bar"><i></i></div><div class="sn-tally">'
-      + '<span class="o">' + svgMark(true) + '<b>0</b></span><span class="x">' + svgMark(false) + '<b>0</b></span></div></div><div class="sn-stage">'
+    this.root.innerHTML = '<div class="sn-quiz-h"><span class="t"></span><span class="sn-done" hidden></span>'
+      + '<span class="sn-tally" hidden><span class="o">' + svgMark(true) + '<b>0</b></span><span class="x">' + svgMark(false) + '<b>0</b></span></span>'
+      + '<span class="n"></span></div>'
+      + '<div class="sn-quiz-b"><div class="sn-stage">'
       + '<div class="sn-q"></div><div class="sn-choices"></div></div><div class="sn-fb" hidden></div></div>';
     this.root.querySelector(".sn-quiz-h .t").textContent = this.title;
     // ranking button (class rankings by country and state; the country of this page, this unit)
@@ -553,7 +582,8 @@
     this.eN = this.root.querySelector(".sn-quiz-h .n");
     this.eDone = this.root.querySelector(".sn-done");
     this.mark();
-    this.eBar = this.root.querySelector(".sn-bar i");
+    this.eBar = this.root.querySelector(".sn-bar i") || document.createElement("i");
+    this.eTl = this.root.querySelector(".sn-tally");
     this.eTo = this.root.querySelector(".sn-tally .o b");
     this.eTx = this.root.querySelector(".sn-tally .x b");
     this.eStage = this.root.querySelector(".sn-stage");
@@ -708,10 +738,17 @@
     if (n > 20) return;
     for (var k = 0; k < n; k++) bar.appendChild(document.createElement("b"));
   };
-  Quiz.prototype.tally = function () {
+  Quiz.prototype.tally = function (pop) {
     if (!this.eTo) return;
+    var on = this.ans.length > 0 && !this.ended;
+    this.eTl.hidden = !on;
+    if (this.eDone) this.eDone.style.display = on ? "none" : "";
     this.eTo.textContent = this.ok;
     this.eTx.textContent = this.miss.length;
+    if (pop && !reduced) {
+      var e = pop === "o" ? this.eTo.parentNode : this.eTx.parentNode;
+      e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+    }
   };
   Quiz.prototype.seg = function (k, cls) {
     var b = this.root.querySelectorAll(".sn-bar b")[k];
@@ -814,11 +851,11 @@
     if (right) { this.ok++; this.streak++; }
     else { clicked.classList.add("ng"); this.streak = 0; this.miss.push(it); }
     this.seg(this.i, right ? "ok" : "ng");
-    this.tally();
+    this.tally(right ? "o" : "x");
     if (this.eRe) this.eRe.hidden = false;
     this.save();
     if (this.mix) this.liveRank(right);
-    FX.answer(clicked, right, this.root, this.streak, !right || F.expOnCorrect || !F.autoNext);
+    FX.answer(clicked, right, this.root, this.streak, !right || F.expOnCorrect || !F.autoNext, right && this.i === 0 && this.full);
     if (!right) {
       Array.prototype.forEach.call(btns, function (b, k) { if (self.opts[k].ok) FX.badge(b, true); });
     }
@@ -863,6 +900,7 @@
     clearTimeout(this.timer);
     if (n === this.all.length) put(this.key, this.ok, n);   // retrying only the misses is not recorded
     this.mark();
+    this.tally();
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
     if (this.cum) keepMiss(this.cum, this.items, this.miss);
     var cst = null;
@@ -874,7 +912,7 @@
     this.eBar.style.width = "100%";
     this.eFb.hidden = true;
     this.eFb.innerHTML = "";
-    this.eStage.innerHTML = '<div class="sn-result"><p class="sn-score">' + t("score", { o: this.ok, n: n }) + "</p>"
+    this.eStage.innerHTML = '<div class="sn-result">' + FX.starRow(FX.stars(this.ok, n)) + '<p class="sn-score">' + t("score", { o: this.ok, n: n }) + "</p>"
       + '<div class="sn-pos' + (cst ? " mx-pos" : "") + '" hidden></div>'
       + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
                        + (cst ? skLine(cst) : "") + "</p>" : "")
@@ -1165,12 +1203,13 @@
     mixPut(mix.key, st);
     record(mix.key + "-0", this.grade, ok, n);               // every correct answer counts toward the rank
     this.mark();
+    this.tally();
     this.eN.textContent = t("done");
     this.eBar.style.width = "100%";
     this.eFb.hidden = true;
     this.eFb.innerHTML = "";
     var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
-    this.eStage.innerHTML = '<div class="sn-result mx-res"><p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
+    this.eStage.innerHTML = '<div class="sn-result mx-res">' + FX.starRow(FX.stars(ok, n)) + '<p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
       + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r }))
                 + "<br>" + skLine(st) + "</p>" : "")
       + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "")
