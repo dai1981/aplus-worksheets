@@ -3563,4 +3563,6 @@ UK / 11+（グラマースクール入試）— country `uk`、subject `11-plus`
 生成は `python3 tools/uk_11p.py verbal-reasoning [slug|番号]`（seed は 700000 + 10000 × 分野 + sort）。共通部品は `tools/uk_11p.py`（Gen.sets([(重み, maker(R, lv))])：lv は 0〜1（セット 1〜50）、問題文＋正解で重複を落とす、rude() でランダムな文字列・暗号が失礼な語にならないようにする。セット名は Starter・Core・Stretch・Challenge・Exam level）。
 domain は問題のまとまり（DOM：Sequences・Codes・Letter patterns・Number logic）、standard_code は「11+ Verbal Reasoning: Letter Series」、standard_url はなし。
 Verbal Reasoning（`tools/uk_11p_vr.py`）: letter-series number-series letter-codes number-codes letter-analogies number-connections letters-for-numbers complete-the-sum alphabet-positions ✓
-次：語彙の形式（hidden words・missing letter・move a letter・compound words・synonyms・antonyms・odd two out・word analogies・missing three letters・word ladders）。語のリストは手で作る（wordfreq だけでは人名・略語が混ざる）。その後 Non-verbal Reasoning（SVG）・Maths・English
+語の形式（`tools/uk_11p_vr2.py`、sort 10〜19）: hidden-words missing-letter move-a-letter compound-words synonyms antonyms odd-two-out word-analogies missing-three-letters word-ladders ✓
+語のデータ：`tools/uk_11p_lex.py`（VALID＝hunspell en_US の語幹＋wordfreq zipf ≥ 2.5（人名は除く）で「答えが1つだけ」かを調べる、common(n, z) は答えに使える語、BAD・JUNK・american() で子どもに不向きな語・略語・米国式を落とす、badspan() はランダムな文字列用）、`tools/uk_11p_vr2data.py`（手で作った SYN・ANT・CAT（同じ語を2つのグループに入れない）・REL（類推）・COMP（複合語））。答えは uk_11p_vr2.KID（子どもの語）から
+次：Non-verbal Reasoning（SVG）・Maths・English

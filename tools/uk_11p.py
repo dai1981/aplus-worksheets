@@ -13,13 +13,16 @@ from sci_common import item, lesson   # noqa: F401
 from ws_common import write_unit
 
 UPDATED = "2026-12-12"
-SECT = {"verbal-reasoning": (1, "Verbal Reasoning", ["uk_11p_vr"]),
+SECT = {"verbal-reasoning": (1, "Verbal Reasoning", ["uk_11p_vr", "uk_11p_vr2"]),
         "non-verbal-reasoning": (2, "Non-verbal Reasoning", []),
         "maths": (3, "Maths", []),
         "english": (4, "English", [])}
 DOM = {"letter-series": "Sequences", "number-series": "Sequences", "letter-codes": "Codes", "number-codes": "Codes",
        "letter-analogies": "Letter patterns", "alphabet-positions": "Letter patterns",
-       "number-connections": "Number logic", "letters-for-numbers": "Number logic", "complete-the-sum": "Number logic"}
+       "number-connections": "Number logic", "letters-for-numbers": "Number logic", "complete-the-sum": "Number logic",
+       "hidden-words": "Spelling and words", "missing-letter": "Spelling and words", "move-a-letter": "Spelling and words",
+       "compound-words": "Spelling and words", "missing-three-letters": "Spelling and words", "word-ladders": "Spelling and words",
+       "synonyms": "Word meanings", "antonyms": "Word meanings", "odd-two-out": "Word meanings", "word-analogies": "Word meanings"}
 TIERS = ["Starter", "Core", "Stretch", "Challenge", "Exam level"]
 US = re.compile(r"\b(color|colors|favorite|behavior|center|liter|meter|gray|mom|math|program|organize|realize|recognize|theater|traveled|candy|cookie)\b", re.I)
 
