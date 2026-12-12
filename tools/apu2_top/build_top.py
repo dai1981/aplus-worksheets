@@ -241,7 +241,7 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
 
 CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
           ".card .ts-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}.card .ts-tabs button.on small{color:#fff;opacity:.85}"
-          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}</style>")
+          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}.mlead{margin:18px 0 0}#maths .head+.mh{margin-top:16px}</style>")
 
 
 def build_index(L):
@@ -337,11 +337,11 @@ def build_index(L):
     if L == "en":
         se += choice("/english/", t["e_all"], t["e_all_s"])
     se += "</div>\n</div></section>\n"
-    sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n  <p class="lead">%s</p>'
-          '%s<h3 class="mh">%s</h3><div class="choices">%s</div>\n</div></section>\n'
-          % (ICO["maths"], t["m_h"], t["m_sub"], t["m_lead"],
+    sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n'
+          '%s<h3 class="mh">%s</h3><div class="choices">%s</div>\n  <p class="lead mlead">%s</p>\n</div></section>\n'
+          % (ICO["maths"], t["m_h"], t["m_sub"],
              '<h3 class="mh">%s</h3><div class="choices">%s</div>' % (t["m_own"], math_cards(L, OWN[L])) if OWN[L] and t["m_own"] else "",
-             t["m_oth"], math_cards(L, others(L))))
+             t["m_oth"], math_cards(L, others(L)), t["m_lead"]))
     if L != "en" and OWN.get(L):
         # その国の算数・数学を 学年の一覧で
         # その国の 全教科を、アイコンつきの大きなタイル＋学年ボタンで（ほかの国は出さない）
