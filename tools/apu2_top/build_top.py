@@ -152,11 +152,11 @@ def others(L):
 
 
 FOR_YOU = """<script>
-/* その人の 国の 算数を 先に（ブラウザの ことばの 地域 en-US・de-CH など で えらぶ） */
+/* その人の 国の 算数を 先に（ブラウザの 第一言語の 地域 en-US・de-CH など で えらぶ） */
 (function(){try{
   var R={us:'us',gb:'uk',uk:'uk',ie:'ie',au:'au',nz:'nz',ca:'ca-on',sg:'sg',my:'my','in':'in',za:'za',ph:'ph',de:'de',at:'at',ch:'ch',fr:'fr',be:'fr',it:'it',es:'es',mx:'mx',br:'br',kr:'kr',cn:'cn',tw:'tw',id:'id',tr:'tr',se:'se',no:'no',dk:'dk',ng:'ng',vn:'vn',nl:'nl',pl:'pl',ar:'ar',th:'th'};
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
-  var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m)c=m[1]==='be'?(L[i].slice(0,2)==='nl'?'be-vl':'be-fr'):R[m[1]];}
+  var c=null;for(var i=0;i<1&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m)c=m[1]==='be'?(L[i].slice(0,2)==='nl'?'be-vl':'be-fr'):R[m[1]];}
   if(!c)return;
   var a=document.querySelector('#maths .choice[data-c="'+c+'"]');if(!a)return;
   a.classList.add('is-mine');var t=document.createElement('span');t.className='tag mine';t.textContent=%(mine)s;a.appendChild(t);
@@ -173,7 +173,7 @@ FOR_YOU_L = """<script>
 (function(){try{
   var R=%(r)s;
   var L=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
-  var c=null;for(var i=0;i<L.length&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m&&R[m[1]])c=R[m[1]];}
+  var c=null;for(var i=0;i<1&&!c;i++){var m=/^[a-z]{2,3}-([a-z]{2})(?:-|$)/.exec(L[i]);if(m&&R[m[1]])c=R[m[1]];}
   var a=c&&document.querySelector('#maths .mc[data-c="'+c+'"]');if(a)a.parentNode.insertBefore(a,a.parentNode.querySelector('.mc'));
   if(a)[].forEach.call(document.querySelectorAll('#pick a[data-t]'),function(b){var t=a.querySelector('.wt-'+b.getAttribute('data-t'));if(t)b.href='#'+t.id;});
 }catch(e){}})();
