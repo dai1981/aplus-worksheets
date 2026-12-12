@@ -774,6 +774,7 @@
     if (!this.eTo) return;
     var on = this.ans.length > 0 && !this.ended;
     this.eTl.hidden = !on;
+    this.root.classList.toggle("sn-run", on);       // while answering: no Quiz together / Ranking buttons, just the tally and n / 10
     if (this.eDone) this.eDone.style.display = on ? "none" : "";
     this.eTo.textContent = this.ok;
     this.eTx.textContent = this.miss.length;

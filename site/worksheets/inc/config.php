@@ -34,7 +34,7 @@ define('GA_ID', 'G-JXYPVC45WC');           // 例 G-XXXXXXXXXX
 define('ADSENSE_CLIENT', 'ca-pub-3234684892462480');  // 例 ca-pub-3234684892462480
 
 // --- CSS/JS を更新したら数字を変える（ブラウザのキャッシュ対策）
-define('ASSET_VER', '20261212k');
+define('ASSET_VER', '20261212l');
 
 // --- ページのキャッシュ（秒）。0 で無効
 define('PAGE_MAX_AGE', 3600);
