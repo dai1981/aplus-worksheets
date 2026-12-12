@@ -611,6 +611,24 @@
     this.root.querySelector(".sn-quiz-h .n").insertAdjacentElement("afterend", re);
     re.addEventListener("click", function () { self.restart(); });
     this.eRe = re;
+    if (this.mix) {                                             // the number of questions (10; tap to pick another)
+      var ns = document.createElement("label"), sel = document.createElement("select");
+      ns.className = "sn-nq";
+      sel.setAttribute("aria-label", t("nq", { n: "" }).replace(/\s+/g, " ").trim());
+      MIX_NS.forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = nqText(v); sel.appendChild(o); });
+      sel.value = String(this.mix.cnt || 10);
+      sel.addEventListener("change", function () {
+        var v = +sel.value;
+        wr("ws:mxn", v); self.mix.cnt = v;
+        self.root.querySelector(".sn-quiz-h .t").textContent = n10(self.title, v);
+        gaEv("quiz_count", { questions: v });
+        self.restart();
+      });
+      ns.appendChild(sel);
+      this.root.querySelector(".sn-quiz-h .t").textContent = n10(this.title, this.mix.cnt || 10);
+      re.insertAdjacentElement("afterend", ns);
+      this.eNs = sel;
+    }
     this.eN = this.root.querySelector(".sn-quiz-h .n");
     this.eDone = this.root.querySelector(".sn-done");
     this.mark();
@@ -723,7 +741,7 @@
   }
   function skEst(v) { return Math.max(1, Math.min(99, Math.round(100 * (1 - ncdf((v - 620) / 130))))); }
   Quiz.prototype.liveRank = function (right) {
-    if (!this.mix || !this.full || !this.root.querySelector(".sn-quiz-h .sn-rk")) return;
+    if (!this.mix || !this.full || this.items.length !== 10 || !this.root.querySelector(".sn-quiz-h .sn-rk")) return;
     var st = mixGet(this.cum), n = this.items.length, done = this.i + 1, left = n - done;
     if (!st.p || st.sk < 0) {                                 // first time: questions to go, then "counting"
       if (left <= 0) this.rkWaiting = true;
@@ -774,7 +792,9 @@
     if (!this.eTo) return;
     var on = this.ans.length > 0 && !this.ended;
     this.eTl.hidden = !on;
-    this.root.classList.toggle("sn-run", on);       // while answering: no Quiz together / Ranking buttons, just the tally and n / 10
+    this.root.classList.toggle("sn-run", on);
+    this.root.classList.toggle("sn-pre", !this.ans.length && !this.ended);   // before the first answer: the number of questions instead of "1 / 10"
+    if (this.eNs && this.full && MIX_NS.indexOf(this.items.length) >= 0) this.eNs.value = String(this.items.length);       // while answering: no Quiz together / Ranking buttons, just the tally and n / 10
     if (this.eDone) this.eDone.style.display = on ? "none" : "";
     this.eTo.textContent = this.ok;
     this.eTx.textContent = this.miss.length;
@@ -1120,6 +1140,15 @@
   //                     sk: skill score the server counts (‰, -1 = not yet), cr: area it is counted in }
   //  Skill score = (correct in the last 50 answers + 12) / (answers + 20): a guess of 60% for 20 answers is mixed in,
   //  so one perfect round gives 730‰ (not the top). Five perfect rounds in a row give 886‰, and a mistake brings it down.
+  // how many questions in a round: 10 unless the student picks another number (one choice for the whole site)
+  var MIX_NS = [3, 5, 10, 20, 30, 50, 100];
+  function mixN() { var v = rd("ws:mxn", 10); return MIX_NS.indexOf(v) >= 0 ? v : 10; }
+  function plFix(s, n) {
+    if (/^pl/.test(document.documentElement.lang || "") && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) s = s.replace("pytań", "pytania");
+    return s;
+  }
+  function nqText(n) { return plFix(t("nq", { n: n }), n); }
+  function n10(s, n) { return n === 10 ? s : plFix(String(s).replace(/10/, n), n); }   // "Next 10 questions" -> "Next 5 questions"
   function mixGet(k) {
     var d = rd("wsm:" + k, null) || {};
     return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, h: d.h || [], sk: d.sk == null ? -1 : d.sk, cr: d.cr || "", d: d.d || 0 };
@@ -1174,12 +1203,12 @@
     });
   }
   function mixPick(mix) {
-    var st = mixGet(mix.key), S = {}, M = {}, L = {}, out = [], n = mix.sets.length, per = Math.floor(10 / n), extra = 10 - per * n;
+    var st = mixGet(mix.key), S = {}, M = {}, L = {}, out = [], n = mix.sets.length, N = mix.cnt || 10;
     st.s.forEach(function (x) { S[x] = 1; }); st.m.forEach(function (x) { M[x] = 1; }); st.l.forEach(function (x) { L[x] = 1; });
     // back after a break (30 min or more): last time's misses first, even from the last round
     var back = st.d && Date.now() - st.d >= 30 * 60000;
     mix.sets.forEach(function (items, k) {
-      var need = per + (k >= n - extra ? 1 : 0);
+      var need = Math.floor((k + 1) * N / n) - Math.floor(k * N / n);     // N questions spread over the sets (easy to hard)
       var list = shuffle(items.slice()).map(function (it) {
         var id = it.id, w = M[id] && (back || !L[id]) ? 0 : L[id] ? 3 : !S[id] ? 1 : 2;
         return [w, it];
@@ -1204,7 +1233,7 @@
       } catch (e) {}
     }
     if (!sets.length) return;
-    var mix = { key: key, sets: sets };
+    var mix = { key: key, sets: sets, cnt: mixN() };
     // Quiz together: all questions as one quiz "all". When the host picks 10, mq.js gives the whole
     // room the same 10 questions, one from each set (easy to hard), a new pick for each room.
     root.setAttribute("data-quiz", "all");
@@ -1238,10 +1267,11 @@
     this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
     st.m = M;
     st.d = Date.now();
+    var ten = full && n === 10;                               // the best score and the ranking are for rounds of 10
     if (full) {
-      st.r++;
+      if (ten) st.r++;
       if (this.ms >= SOLO_FAST_MS * n) addRound(st, ok, n);   // too fast (guessing): not counted, as on the server
-      if (ok > st.b) st.b = ok;
+      if (ten && ok > st.b) st.b = ok;
       this.items.forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
       st.l = this.items.map(function (it) { return it.id; });
     }
@@ -1255,19 +1285,19 @@
     this.eFb.innerHTML = "";
     var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
     this.eStage.innerHTML = '<div class="sn-result mx-res">' + FX.starRow(FX.stars(ok, n)) + '<p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
-      + (full ? '<div class="sn-pos mx-pos" hidden></div>' : "")
+      + (ten ? '<div class="sn-pos mx-pos" hidden></div>' : "")
       + '<div class="mx-btns">'
       + (this.miss.length ? '<button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
-      + '<button type="button" class="sn-again mx-go' + (this.miss.length ? "" : " p") + '" data-m="2">' + t("mixNext") + "</button></div>"
+      + '<button type="button" class="sn-again mx-go' + (this.miss.length ? "" : " p") + '" data-m="2">' + n10(t("mixNext"), mix.cnt || 10) + "</button></div>"
       + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "")
       + '<div class="sn-after">'
-      + (full ? '<p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "<br>" + skLine(st) + "</p>" : "")
+      + (ten ? '<p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "<br>" + skLine(st) + "</p>" : full && skLine(st) ? '<p class="sn-best">' + skLine(st) + "</p>" : "")
       + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + "</div></div>";
     FX.finish(this.root, ok, n);
     redraw();
     var note = this.root.previousElementSibling;
     if (note && note.className === "rv-note") note.hidden = true;   // "missed questions first" was for the first round
-    if (full) this.mixStand(n);
+    if (ten) this.mixStand(n);
     Array.prototype.forEach.call(this.eStage.querySelectorAll(".sn-again"), function (btn) {
       btn.addEventListener("click", function () {
         self.eStage.innerHTML = '<div class="sn-q"></div><div class="sn-choices"></div>';

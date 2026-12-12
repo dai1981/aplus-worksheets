@@ -1740,7 +1740,9 @@ function js_text($lang) {
     ));
     foreach (mix_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     foreach (review_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
-    return isset($J[$lang]) ? $J[$lang] : $J['en'];
+    $r = isset($J[$lang]) ? $J[$lang] : $J['en'];
+    $r['nq'] = str_replace('%d', '{n}', T('total_q'));          // "{n} questions": the number of questions in the round
+    return $r;
 }
 
 /* ---------------------------------------------------------------- layout */
