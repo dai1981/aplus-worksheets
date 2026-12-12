@@ -433,11 +433,14 @@ def punctuation(G):
 
 
 # ============================================================ 3. grammar
-PLU_SUBJ = ["The children", "My friends", "The players", "The puppies", "Those boxes", "The trees", "We", "They", "The twins", "Our neighbours"]
-SIN_SUBJ = ["The teacher", "My brother", "The dog", "This box", "The tree", "She", "He", "The baby", "Our neighbour", "Each of the boys",
-            "Every pupil", "The box of pencils", "One of the girls", "Nobody"]
-REST_BE = ["very tired after the race", "in the garden all afternoon", "happy with the result", "late for school", "ready for the trip",
-           "excited about the holiday", "hungry after the walk", "too noisy last night", "in the hall at nine o'clock"]
+AGR_SUBJ = {"P": (["The teacher", "My brother", "She", "He", "Our neighbour", "Each of the boys", "Every pupil", "One of the girls", "Nobody"],
+                   ["The children", "My friends", "The players", "We", "They", "The twins", "Our neighbours"]),
+            "A": (["The dog", "The kitten", "The pony", "Each of the puppies"], ["The puppies", "The ducks", "Our cats"]),
+            "T": (["This box", "The tree", "The box of pencils", "The old shed"], ["Those boxes", "The trees", "The windows"])}
+AGR_REST = {"P": [("very tired after yesterday's race", "past"), ("in the garden all afternoon", None), ("happy with the result", None), ("late for school yesterday", "past"),
+                  ("ready for the trip now", "pres"), ("excited about the holiday", None), ("too noisy last night", "past"), ("in the hall at nine o'clock yesterday", "past")],
+            "A": [("hungry after the walk", None), ("too noisy last night", "past"), ("asleep in the basket now", "pres"), ("in the garden all afternoon", None)],
+            "T": [("covered in snow last winter", "past"), ("very old", None), ("in the way", None), ("covered in snow now", "pres")]}
 REST_HAVE = ["a new bike", "lost the key", "finished the puzzle", "a cold", "seen the film", "a big garden", "eaten all the grapes"]
 IRR = [("go", "went", "gone"), ("see", "saw", "seen"), ("eat", "ate", "eaten"), ("write", "wrote", "written"), ("bring", "brought", "brought"),
        ("buy", "bought", "bought"), ("catch", "caught", "caught"), ("teach", "taught", "taught"), ("think", "thought", "thought"),
@@ -510,23 +513,27 @@ CONJ = [("I wanted to play outside, ____ it was pouring with rain.", "but", ["be
 
 def grammar(G):
     def agree(R, lv):
-        if R.random() < 0.5:
-            s = R.choice(PLU_SUBJ)
-            good, wr = ("were", ["was", "is", "be"]) if R.random() < 0.5 else ("are", ["is", "was", "am"])
-            rest = R.choice(REST_BE)
+        typ = R.choice("PPPAT")
+        plural = R.random() < 0.5
+        s = R.choice(AGR_SUBJ[typ][1 if plural else 0])
+        if R.random() < 0.35 and typ == "P":
+            rest = R.choice(REST_HAVE)
+            good, wr = ("have", ["has", "haves", "having"]) if plural else ("has", ["have", "haves", "had of"])
+            e = "<b>%s</b> is %s, so use <b>%s</b>." % (s, "plural" if plural else "singular", good)
+            return mcq("Choose the word that completes the sentence: %s <b>____</b> %s." % (s, rest), good, wr, e)
+        rest, when = R.choice(AGR_REST[typ])
+        past = when == "past" or (when is None and R.random() < 0.5)
+        if plural:
+            good, wr = ("were", ["was", "is", "be"]) if past else ("are", ["is", "was", "am"])
             e = "<b>%s</b> is plural, so the verb is <b>%s</b>." % (s, good)
         else:
-            s = R.choice(SIN_SUBJ)
-            good, wr = ("was", ["were", "are", "be"]) if R.random() < 0.5 else ("is", ["are", "were", "be"])
-            rest = R.choice(REST_BE)
+            good, wr = ("was", ["were", "are", "be"]) if past else ("is", ["are", "were", "be"])
             e = "<b>%s</b> is singular (just one), so the verb is <b>%s</b>." % (s, good)
             if s.startswith(("Each", "Every", "One of", "The box", "Nobody")):
                 e += " Watch out: the main word is %s, not the plural noun after it." % s.split()[0].lower()
-        if R.random() < 0.35:
-            sg = s in SIN_SUBJ
-            good, wr = ("has", ["have", "haves", "had of"]) if sg else ("have", ["has", "haves", "having"])
-            rest = R.choice(REST_HAVE)
-            e = "<b>%s</b> is %s, so use <b>%s</b>." % (s, "singular" if sg else "plural", good)
+        if when:
+            mk_ = re.search(r"yesterday|last night|last winter|now", rest).group(0)
+            e += " %s '%s' tell%s us it is in the %s." % ("The words" if " " in mk_ else "The word", mk_, "" if " " in mk_ else "s", "past" if when == "past" else "present")
         return mcq("Choose the word that completes the sentence: %s <b>____</b> %s." % (s, rest), good, wr, e)
 
     def irr(R, lv):
