@@ -534,6 +534,14 @@
       rk.addEventListener("pointerenter", pre); rk.addEventListener("focus", pre);
       try { rk.addEventListener("touchstart", pre, { passive: true }); } catch (e) { rk.addEventListener("touchstart", pre); }
     }
+    // start over at any time (shown once a question is answered)
+    var re = document.createElement("button");
+    re.type = "button"; re.className = "sn-re"; re.hidden = true;
+    re.title = t("rsReset"); re.setAttribute("aria-label", t("rsReset"));
+    re.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>';
+    this.root.querySelector(".sn-quiz-h .n").insertAdjacentElement("afterend", re);
+    re.addEventListener("click", function () { self.restart(); });
+    this.eRe = re;
     this.eN = this.root.querySelector(".sn-quiz-h .n");
     this.eDone = this.root.querySelector(".sn-done");
     this.mark();
@@ -701,6 +709,21 @@
     wr("wsr:" + this.key, { ids: this.items.map(function (it) { return it.id; }), i: this.i + 1, ok: this.ok, st: this.streak,
        ans: this.ans, miss: this.miss.map(function (it) { return it.id; }), ms: this.ms, full: this.full ? 1 : 0, at: Date.now() });
   };
+  Quiz.prototype.restart = function () {
+    if (this.rsNote && this.rsNote.parentNode) this.rsNote.parentNode.removeChild(this.rsNote);
+    if (this.started && !this.ended && this.ans.length) this.logPlay(true);
+    clearTimeout(this.timer);
+    this.unsave();
+    if (!this.eStage.querySelector(".sn-q")) {
+      this.eStage.innerHTML = '<div class="sn-q"></div><div class="sn-choices"></div>';
+      if (this.minH) this.eStage.style.minHeight = this.minH + "px";
+    }
+    this.eQ = this.eStage.querySelector(".sn-q");
+    this.eC = this.eStage.querySelector(".sn-choices");
+    if (this.mix) this.all = mixPick(this.mix);
+    this.begin(this.all);
+    gaEv("quiz_restart", { quiz_set: this.setName() });
+  };
   Quiz.prototype.unsave = function () { try { localStorage.removeItem("wsr:" + this.key); } catch (e) {} };
   Quiz.prototype.resume = function () {
     var d = rd("wsr:" + this.key, null), self = this;
@@ -719,12 +742,7 @@
     note.className = "rs-note";
     note.innerHTML = '<span>' + t("rsNote", { i: this.i + 1, n: items.length }) + '</span><button type="button">' + t("rsReset") + "</button>";
     this.root.parentNode.insertBefore(note, this.root);
-    note.querySelector("button").addEventListener("click", function () {
-      if (note.parentNode) note.parentNode.removeChild(note);
-      self.unsave();
-      if (self.mix) self.all = mixPick(self.mix);
-      self.begin(self.all);
-    });
+    note.querySelector("button").addEventListener("click", function () { self.restart(); });
     this.rsNote = note;
     gaEv("quiz_resume", { quiz_set: this.setName(), questions: items.length, at: this.i });
     if (this.mix) { this.i--; this.liveRank(this.ans[this.i] === "1"); this.i++; }
@@ -744,6 +762,7 @@
     this.eN.innerHTML = (this.i + 1) + " / " + n + (n >= 5 && left <= 3 ? ' <span class="lf">' + esc(t("left", { n: left })) + "</span>" : "");
     this.eBar.style.width = (this.i / n * 100) + "%";
     this.seg(this.i, "cur");
+    if (this.eRe) this.eRe.hidden = this.i === 0;
     this.eQ.innerHTML = it.q;
     this.eC.className = "sn-choices" + cols(it.c);
     this.eC.innerHTML = "";
@@ -779,6 +798,7 @@
     if (right) { this.ok++; this.streak++; }
     else { clicked.classList.add("ng"); this.streak = 0; this.miss.push(it); }
     this.seg(this.i, right ? "ok" : "ng");
+    if (this.eRe) this.eRe.hidden = false;
     this.save();
     if (this.mix) this.liveRank(right);
     FX.answer(clicked, right, this.root, this.streak, !right || F.expOnCorrect || !F.autoNext);
@@ -817,6 +837,7 @@
 
   Quiz.prototype.done = function () {
     this.unsave();
+    if (this.eRe) this.eRe.hidden = true;
     if (this.rsNote && this.rsNote.parentNode) this.rsNote.parentNode.removeChild(this.rsNote);
     this.logPlay();
     if (this.mix) return this.mixDone();
