@@ -101,6 +101,17 @@ function fill_sheet($sets, $sources, $cap, $max_each) {
     return $out;
 }
 
+/* choices that name a picture (A-D, Net 1) keep their order so they match the picture (as on screen) */
+function label_order($it) {
+    foreach ($it['c'] as $c) if (!preg_match('/^\s*(?:[A-H]|[A-Za-z]+ [A-H1-9])\s*$/', strip_tags($c))) return $it;
+    $ans = $it['c'][$it['a']];
+    $c = $it['c'];
+    usort($c, function ($x, $y) { return strnatcmp(trim(strip_tags($x)), trim(strip_tags($y))); });
+    $it['c'] = $c;
+    $it['a'] = array_search($ans, $c, true);
+    return $it;
+}
+
 $small = $letter ? 0 : 12;                     // A4 is 12mm taller than Letter
 $small -= (mb_strlen($u['title']) > 34) ? 9 : 0;   // a long title takes two lines
 $plan = array(
@@ -114,7 +125,7 @@ foreach ($plan as $pg) {
     $qs = array();
     foreach (fill_sheet($sets, $pg['src'], $pg['cap'], $pg['max']) as $it) {
         $it['no'] = ++$no;
-        $qs[] = $it;
+        $qs[] = label_order($it);
     }
     $pages[] = array('label' => $pg['label'], 'qs' => $qs);
 }

@@ -3565,4 +3565,8 @@ domain は問題のまとまり（DOM：Sequences・Codes・Letter patterns・Nu
 Verbal Reasoning（`tools/uk_11p_vr.py`）: letter-series number-series letter-codes number-codes letter-analogies number-connections letters-for-numbers complete-the-sum alphabet-positions ✓
 語の形式（`tools/uk_11p_vr2.py`、sort 10〜19）: hidden-words missing-letter move-a-letter compound-words synonyms antonyms odd-two-out word-analogies missing-three-letters word-ladders ✓
 語のデータ：`tools/uk_11p_lex.py`（VALID＝hunspell en_US の語幹＋wordfreq zipf ≥ 2.5（人名は除く）で「答えが1つだけ」かを調べる、common(n, z) は答えに使える語、BAD・JUNK・american() で子どもに不向きな語・略語・米国式を落とす、badspan() はランダムな文字列用）、`tools/uk_11p_vr2data.py`（手で作った SYN・ANT・CAT（同じ語を2つのグループに入れない）・REL（類推）・COMP（複合語））。答えは uk_11p_vr2.KID（子どもの語）から
-次：Non-verbal Reasoning（SVG）・Maths・English
+Non-verbal Reasoning（`tools/uk_11p_nvr.py`：series odd-one-out analogies similarities complete-the-grid、`uk_11p_nvr2.py`：reflections rotations codes cube-nets fold-and-punch）✓
+図の部品は `tools/uk_11p_nvrg.py`（100 × 100 のセルに図形を部品（P 多角形・C 円・L 線・D 点線）で置き、turn・flip で正確に回す・裏返す。same() は許容誤差つきで「同じ絵か」を調べる（対称な図形の誤答の重なりを防ぐ）。board() は行ごとのセルとラベルを1つの SVG（class='nv'、data-pf='xl'、qfig の中。ws.css で最大 600px）にする。座標は整数、多角形は短い path で、1単元 1.4〜2.5MB）。
+図の問題は Gen の重複判定に it["key"]（絵の中身）を使う（uk_11p.Gen が pop する）。選択肢 A〜D は画面でも印刷でも順番どおり（print.php の label_order）。
+odd-one-out・similarities は「3 対 1 に分かれる性質」がほかにないか odd_candidates で確かめる。cube-nets は 35 の hexomino を折って 11 の展開図を見つけ、面の記号は回しても同じもの（立体の向きは cross(前, 右) = 上 で判定）
+次：Maths・English

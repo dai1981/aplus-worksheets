@@ -14,7 +14,7 @@ from ws_common import write_unit
 
 UPDATED = "2026-12-12"
 SECT = {"verbal-reasoning": (1, "Verbal Reasoning", ["uk_11p_vr", "uk_11p_vr2"]),
-        "non-verbal-reasoning": (2, "Non-verbal Reasoning", []),
+        "non-verbal-reasoning": (2, "Non-verbal Reasoning", ["uk_11p_nvr", "uk_11p_nvr2"]),
         "maths": (3, "Maths", []),
         "english": (4, "English", [])}
 DOM = {"letter-series": "Sequences", "number-series": "Sequences", "letter-codes": "Codes", "number-codes": "Codes",
@@ -22,6 +22,9 @@ DOM = {"letter-series": "Sequences", "number-series": "Sequences", "letter-codes
        "number-connections": "Number logic", "letters-for-numbers": "Number logic", "complete-the-sum": "Number logic",
        "hidden-words": "Spelling and words", "missing-letter": "Spelling and words", "move-a-letter": "Spelling and words",
        "compound-words": "Spelling and words", "missing-three-letters": "Spelling and words", "word-ladders": "Spelling and words",
+       "series": "Patterns and sequences", "complete-the-grid": "Patterns and sequences", "analogies": "Patterns and sequences",
+       "odd-one-out": "Shared features", "similarities": "Shared features", "codes": "Shared features",
+       "reflections": "Spatial reasoning", "rotations": "Spatial reasoning", "cube-nets": "Spatial reasoning", "fold-and-punch": "Spatial reasoning",
        "synonyms": "Word meanings", "antonyms": "Word meanings", "odd-two-out": "Word meanings", "word-analogies": "Word meanings"}
 TIERS = ["Starter", "Core", "Stretch", "Challenge", "Exam level"]
 US = re.compile(r"\b(color|colors|favorite|behavior|center|liter|meter|gray|mom|math|program|organize|realize|recognize|theater|traveled|candy|cookie)\b", re.I)
@@ -68,7 +71,7 @@ class Gen:
                 it = fn(self.R, lv)
                 if not it or rude(it):
                     continue
-                k = plain(it["q"]).strip() + "|" + str(it["c"][0])
+                k = plain(it["q"]).strip() + "|" + it.pop("key", "") + "|" + str(it["c"][0])
                 k = re.sub(r"\s+", " ", k)
                 if k in self.seen:
                     continue
