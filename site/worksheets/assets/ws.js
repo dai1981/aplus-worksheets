@@ -53,7 +53,13 @@
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13 L35 35 M35 13 L13 35" fill="none" stroke="'
       + c + '" stroke-width="6" stroke-linecap="round"/></svg>';
   }
-  function svgMark(ok) { return ok ? ringSvg(CONFIG.color.ok) : crossSvg(CONFIG.color.ng); }
+  // right answer: a ring in Japan, a check mark everywhere else
+  var JA = /^ja/i.test(document.documentElement.lang || "");
+  function checkSvg(c) {
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25 L20 34 L37 14" fill="none" stroke="'
+      + c + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function svgMark(ok) { return ok ? (JA ? ringSvg : checkSvg)(CONFIG.color.ok) : crossSvg(CONFIG.color.ng); }
 
   var FX = {
     badge: function (target, ok) {
@@ -516,7 +522,8 @@
   Quiz.prototype.shell = function () {
     var self = this;
     this.root.innerHTML = '<div class="sn-quiz-h"><span class="t"></span><span class="sn-done" hidden></span><span class="n"></span></div>'
-      + '<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage">'
+      + '<div class="sn-quiz-b"><div class="sn-prog"><div class="sn-bar"><i></i></div><div class="sn-tally">'
+      + '<span class="o">' + svgMark(true) + '<b>0</b></span><span class="x">' + svgMark(false) + '<b>0</b></span></div></div><div class="sn-stage">'
       + '<div class="sn-q"></div><div class="sn-choices"></div></div><div class="sn-fb" hidden></div></div>';
     this.root.querySelector(".sn-quiz-h .t").textContent = this.title;
     // ranking button (class rankings by country and state; the country of this page, this unit)
@@ -547,6 +554,8 @@
     this.eDone = this.root.querySelector(".sn-done");
     this.mark();
     this.eBar = this.root.querySelector(".sn-bar i");
+    this.eTo = this.root.querySelector(".sn-tally .o b");
+    this.eTx = this.root.querySelector(".sn-tally .x b");
     this.eStage = this.root.querySelector(".sn-stage");
     this.eQ = this.root.querySelector(".sn-q");
     this.eC = this.root.querySelector(".sn-choices");
@@ -686,6 +695,7 @@
     this.liveP = 0; this.rkHold = false; this.rkWaiting = false;
     if (this.mix && this.eDone) this.mark();
     this.segs();
+    this.tally();
     if (!restoring) { this.unsave(); this.draw(); }
   };
   var restoring = false;
@@ -697,6 +707,11 @@
     bar.className = "sn-bar" + (n > 1 && n <= 20 ? " seg" : "");
     if (n > 20) return;
     for (var k = 0; k < n; k++) bar.appendChild(document.createElement("b"));
+  };
+  Quiz.prototype.tally = function () {
+    if (!this.eTo) return;
+    this.eTo.textContent = this.ok;
+    this.eTx.textContent = this.miss.length;
   };
   Quiz.prototype.seg = function (k, cls) {
     var b = this.root.querySelectorAll(".sn-bar b")[k];
@@ -739,6 +754,7 @@
     this.miss = (d.miss || []).map(function (id) { return pool[id]; }).filter(Boolean);
     this.started = true;
     for (k = 0; k < this.i; k++) this.seg(k, this.ans[k] === "1" ? "ok" : "ng");
+    this.tally();
     var note = document.createElement("p");
     note.className = "rs-note";
     note.innerHTML = '<span>' + t("rsNote", { i: this.i + 1, n: items.length }) + '</span><button type="button">' + t("rsReset") + "</button>";
@@ -798,6 +814,7 @@
     if (right) { this.ok++; this.streak++; }
     else { clicked.classList.add("ng"); this.streak = 0; this.miss.push(it); }
     this.seg(this.i, right ? "ok" : "ng");
+    this.tally();
     if (this.eRe) this.eRe.hidden = false;
     this.save();
     if (this.mix) this.liveRank(right);
