@@ -1750,6 +1750,16 @@ function is_noindex_path($p) {
     $c = strtok(ltrim((string)$p, '/'), '/');
     return in_array($c, NOINDEX_COUNTRIES, true);
 }
+/* GA4 content_group = the view that drew the page (unit, grade, print, topic …),
+   so quiz_start / quiz_complete can be compared with the people who opened a unit page */
+function ga_group() {
+    foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $f) {
+        if (!empty($f['file']) && strpos($f['file'], DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR) !== false)
+            return ",{content_group:'" . preg_replace('/[^a-z]/', '', basename($f['file'], '.php')) . "'}";
+    }
+    return '';
+}
+
 function page_head($o) {
     // $o: lang, title, desc, canonical(path), og_type, hreflang, alternates(hreflang => path), body_class, noindex, image(path)
     $lang = isset($o['lang']) ? $o['lang'] : 'en';
@@ -1790,7 +1800,7 @@ function page_head($o) {
     if (!empty($o['head'])) echo $o['head'];
     if (GA_ID) {
         echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . h(GA_ID) . "\"></script>\n";
-        echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . h(GA_ID) . "');</script>\n";
+        echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . h(GA_ID) . "'" . ga_group() . ");</script>\n";
     }
     if (ADSENSE_CLIENT) {
         echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . h(ADSENSE_CLIENT) . "\" crossorigin=\"anonymous\"></script>\n";
