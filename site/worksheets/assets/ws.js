@@ -500,7 +500,7 @@
     this.minH = 0;
     this.timer = null;
     this.shell();
-    this.begin(this.all);
+    if (!this.resume()) this.begin(this.all);
     // the round on top is measured at once; the sets further down when the page is idle
     if (this.mix || !window.requestIdleCallback) setTimeout(function () { self.lock(); }, 0);
     else requestIdleCallback(function () { self.lock(); }, { timeout: 2000 });
@@ -675,8 +675,63 @@
     this.started = false; this.logged = false;                  // every try is counted (a=play), see logPlay
     if (QUIZZES.indexOf(this) < 0) QUIZZES.push(this);
     this.liveP = 0; this.rkHold = false; this.rkWaiting = false;
+    // first round on this unit: a short break after 5 questions ("5 done, 5 to go")
+    this.cp = this.mix && this.full && items.length === 10 && !mixGet(this.cum).r ? 5 : 0;
     if (this.mix && this.eDone) this.mark();
+    this.segs();
+    if (!restoring) { this.unsave(); this.draw(); }
+  };
+  var restoring = false;
+  // the progress bar as one block per question: green right, red wrong, the current one light
+  Quiz.prototype.segs = function () {
+    var bar = this.root.querySelector(".sn-bar"), n = this.items.length;
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll("b"), function (b) { b.parentNode.removeChild(b); });
+    bar.className = "sn-bar" + (n > 1 && n <= 20 ? " seg" : "");
+    if (n > 20) return;
+    for (var k = 0; k < n; k++) bar.appendChild(document.createElement("b"));
+  };
+  Quiz.prototype.seg = function (k, cls) {
+    var b = this.root.querySelectorAll(".sn-bar b")[k];
+    if (b) b.className = cls;
+  };
+  // ------------------------------------------------------------ carry on later
+  //  wsr:<key> = { ids, i, ok, ans, miss, ms, full, at }: a round left part-way is there again for a day
+  var RESUME_MS = 24 * 3600000;
+  Quiz.prototype.save = function () {
+    if (!this.items.length || !this.items[0].id || this.i + 1 >= this.items.length) return this.unsave();
+    wr("wsr:" + this.key, { ids: this.items.map(function (it) { return it.id; }), i: this.i + 1, ok: this.ok, st: this.streak,
+       ans: this.ans, miss: this.miss.map(function (it) { return it.id; }), ms: this.ms, full: this.full ? 1 : 0, cp: this.cp, at: Date.now() });
+  };
+  Quiz.prototype.unsave = function () { try { localStorage.removeItem("wsr:" + this.key); } catch (e) {} };
+  Quiz.prototype.resume = function () {
+    var d = rd("wsr:" + this.key, null), self = this;
+    if (!d || !d.ids || !(d.i > 0) || d.i >= d.ids.length || Date.now() - (d.at || 0) > RESUME_MS) return false;
+    var pool = {}, items = [];
+    (this.lockAll || this.all).concat(this.all).forEach(function (it) { if (it.id) pool[it.id] = it; });
+    for (var k = 0; k < d.ids.length; k++) { if (!pool[d.ids[k]]) return false; items.push(pool[d.ids[k]]); }
+    if (d.full) this.all = items;
+    restoring = true;
+    try { this.begin(d.full ? this.all : items); } finally { restoring = false; }
+    this.i = d.i; this.ok = d.ok || 0; this.streak = d.st || 0; this.ans = d.ans || []; this.ms = d.ms || 0; this.cp = d.cp || 0;
+    this.miss = (d.miss || []).map(function (id) { return pool[id]; }).filter(Boolean);
+    this.started = true;
+    for (k = 0; k < this.i; k++) this.seg(k, this.ans[k] === "1" ? "ok" : "ng");
+    var note = document.createElement("p");
+    note.className = "rs-note";
+    note.innerHTML = '<span>' + t("rsNote", { i: this.i + 1, n: items.length }) + '</span><button type="button">' + t("rsReset") + "</button>";
+    this.root.parentNode.insertBefore(note, this.root);
+    note.querySelector("button").addEventListener("click", function () {
+      if (note.parentNode) note.parentNode.removeChild(note);
+      self.unsave();
+      if (self.mix) self.all = mixPick(self.mix);
+      self.begin(self.all);
+    });
+    this.rsNote = note;
+    gaEv("quiz_resume", { quiz_set: this.setName(), questions: items.length, at: this.i });
+    if (this.mix) { this.i--; this.liveRank(this.ans[this.i] === "1"); this.i++; }
     this.draw();
+    return true;
   };
 
   Quiz.prototype.draw = function () {
@@ -687,8 +742,10 @@
     this.eFb.hidden = true;
     this.eFb.className = "sn-fb";
     this.eFb.innerHTML = "";
-    this.eN.textContent = (this.i + 1) + " / " + n;
+    var left = n - this.i;
+    this.eN.innerHTML = (this.i + 1) + " / " + n + (n >= 5 && left <= 3 ? ' <span class="lf">' + esc(t("left", { n: left })) + "</span>" : "");
     this.eBar.style.width = (this.i / n * 100) + "%";
+    this.seg(this.i, "cur");
     this.eQ.innerHTML = it.q;
     this.eC.className = "sn-choices" + cols(it.c);
     this.eC.innerHTML = "";
@@ -723,6 +780,8 @@
     });
     if (right) { this.ok++; this.streak++; }
     else { clicked.classList.add("ng"); this.streak = 0; this.miss.push(it); }
+    this.seg(this.i, right ? "ok" : "ng");
+    this.save();
     if (this.mix) this.liveRank(right);
     FX.answer(clicked, right, this.root, this.streak, !right || F.expOnCorrect || !F.autoNext);
     if (!right) {
@@ -755,10 +814,30 @@
     clearTimeout(this.timer);
     if (this.ended) return;
     this.i++;
+    if (this.cp && this.i === this.cp) return this.half();
     this.draw();
+  };
+  // halfway on the first round: what you got so far, and one big button for the rest
+  Quiz.prototype.half = function () {
+    var self = this, n = this.items.length, rest = n - this.i;
+    this.cp = 0;
+    FX.clear(this.root);
+    this.eFb.hidden = true; this.eFb.innerHTML = "";
+    this.eN.textContent = this.i + " / " + n;
+    this.eBar.style.width = (this.i / n * 100) + "%";
+    this.eQ.innerHTML = '<div class="sn-half"><p class="h">' + t("cpTitle", { n: this.i }) + '</p><p class="s">'
+      + t("score", { o: this.ok, n: this.i }) + '</p><p class="l">' + t("cpLine", { n: rest }) + "</p></div>";
+    this.eC.className = "sn-choices sn-half-go";
+    this.eC.innerHTML = '<button type="button" class="sn-again p">' + t("cpGo", { n: rest }) + "</button>";
+    var b = this.eC.querySelector("button");
+    b.addEventListener("click", function () { self.draw(); });
+    try { b.focus({ preventScroll: true }); } catch (e) {}
+    gaEv("quiz_half", { quiz_set: this.setName(), score: this.ok, questions: this.i });
   };
 
   Quiz.prototype.done = function () {
+    this.unsave();
+    if (this.rsNote && this.rsNote.parentNode) this.rsNote.parentNode.removeChild(this.rsNote);
     this.logPlay();
     if (this.mix) return this.mixDone();
     var self = this, n = this.items.length, rate = n ? Math.round(this.ok / n * 100) : 0, prev = get(this.key);
@@ -1039,7 +1118,7 @@
       if (!sessionStorage.getItem(hk)) sessionStorage.setItem(hk, JSON.stringify({ cnt: 10 }));
     } catch (e) { /* storage blocked */ }
     var pick = mixPick(mix), st0 = mixGet(key), back = pick.filter(function (it) { return st0.m.indexOf(it.id) >= 0; }).length;
-    if (back && root.parentNode) {                           // a returning student: last time's misses come first
+    if (back && root.parentNode && !rd("wsr:" + key + "-mix", null)) {                           // a returning student: last time's misses come first
       var note = document.createElement("p");
       note.className = "rv-note"; note.innerHTML = t("rvNote", { n: back });
       root.parentNode.insertBefore(note, root);
