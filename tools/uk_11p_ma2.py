@@ -241,8 +241,10 @@ def word_problems(G):
             return mcq("Stickers cost %dp each. What is the greatest number of stickers %s can buy with £%d?" % (p, nm, m), str(n), [str(n + 1), str(round(m * 100.0 / p)) if round(m * 100.0 / p) != n else str(n - 1), str(m * 100 - n * p)],
                        "£%d = %dp. %d ÷ %d = %d remainder %d. There is not enough left for another sticker, so <b>%d</b>." % (m, m * 100, m * 100, p, n, m * 100 - n * p, n))
         if k == "share":
-            per = R.randint(4, 12)
+            per = R.randint(2, 6)
             ppl = R.randint(3, 9)
+            if per * ppl % 12 == 0:
+                return None
             have = R.randint(per * ppl - 3 * per, per * ppl - 1)
             if have <= 0:
                 return None
@@ -262,7 +264,8 @@ def word_problems(G):
                 "%s still needed: %s − %s = %s. %s ÷ %s = %s, so it takes <b>%d weeks</b> (round up)." % ("Money", gb(target / 100.0), gb(start / 100.0), gb((target - start) / 100.0),
                                                                                                          gb((target - start) / 100.0), gb(w / 100.0), f(round((target - start) / float(w), 2)), weeks))
         if k == "tickets":
-            a, c = R.randint(8, 30), R.randint(3, 15)
+            a = R.randint(8, 30)
+            c = R.randint(3, a - 2)
             na, nc = R.randint(1, 4), R.randint(1, 5)
             tot = a * na + c * nc
             if R.random() < 0.5:
@@ -282,7 +285,7 @@ def word_problems(G):
                 return None
             return mcq("%d pens and a ruler cost %s. %d pens and the same ruler cost %s. How much does one pen cost?" % (n1, gb(t1 / 100.0), n2, gb(t2 / 100.0)), gb(x / 100.0),
                        [gb(abs(t2 - t1) / 100.0) if abs(n2 - n1) != 1 else gb((x + 5) / 100.0), gb(t1 / 100.0 / n1), gb(y / 100.0), gb((x - 10) / 100.0)],
-                       "The difference is %d pens, costing %s − %s = %s. One pen: %s ÷ %d = <b>%s</b>." % (abs(n2 - n1), gb(max(t1, t2) / 100.0), gb(min(t1, t2) / 100.0), gb(abs(t2 - t1) / 100.0), gb(abs(t2 - t1) / 100.0), abs(n2 - n1), gb(x / 100.0)))
+                       "The difference is %d pen%s, costing %s − %s = %s. One pen: %s ÷ %d = <b>%s</b>." % (abs(n2 - n1), "" if abs(n2 - n1) == 1 else "s", gb(max(t1, t2) / 100.0), gb(min(t1, t2) / 100.0), gb(abs(t2 - t1) / 100.0), gb(abs(t2 - t1) / 100.0), abs(n2 - n1), gb(x / 100.0)))
         if k == "avg":
             n = R.randint(3, 5)
             sc = [R.randint(40, 95) for _ in range(n)]
@@ -599,8 +602,8 @@ def angles(G):
             n = R.choice((5, 6, 8, 9, 10, 12))
             s = (n - 2) * 180
             if R.random() < 0.5:
-                return mcq("What is the sum of the interior angles of a %s?" % POLY[n], "%s°" % f(s), ["%s°" % f(n * 180), "%s°" % f(s // n), "%s°" % f(s + 180)],
-                           "A %s splits into %d triangles from one corner: %d × 180 = <b>%s°</b>." % (POLY[n], n - 2, n - 2, f(s)))
+                return mcq("What is the sum of the interior angles of %s %s?" % ("an" if POLY[n][0] in "aeiou" else "a", POLY[n]), "%s°" % f(s), ["%s°" % f(n * 180), "%s°" % f(s // n), "%s°" % f(s + 180)],
+                           "%s %s splits into %d triangles from one corner: %d × 180 = <b>%s°</b>." % ("An" if POLY[n][0] in "aeiou" else "A", POLY[n], n - 2, n - 2, f(s)))
             return mcq("What is the size of each interior angle of a regular %s?" % POLY[n], "%s°" % f(s / float(n)), ["%s°" % f(360 / float(n)), "%s°" % f(s), "%s°" % f(180 - 360 / float(n) + 10)],
                        "Sum = %d × 180 = %s°. Each angle = %s ÷ %d = <b>%s°</b>." % (n - 2, f(s), f(s), n, f(s / float(n))))
         if k == "ext":

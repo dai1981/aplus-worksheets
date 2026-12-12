@@ -680,7 +680,7 @@ def ratio(G):
             red = R.choice(("red", "blue", "green"))
             return mcq("In a bag, the ratio of %s beads to white beads is %d : %d. There are %d %s beads. How many white beads are there?" % (red, a, b, n, red),
                        str(n // a * b), [str(n + b), str(n * b), str(n // a * (a + b)), str(n // a * b + 1)],
-                       "%d %s beads is %d parts, so one part is %d. White: %d × %d = <b>%d</b>." % (n, red, a, n // a, b, n // a, n // a * b))
+                       "%d %s beads is %d part%s, so one part is %d. White: %d × %d = <b>%d</b>." % (n, red, a, "" if a == 1 else "s", n // a, b, n // a, n // a * b))
         if k == "best":
             items = []
             for _ in range(3):
@@ -722,7 +722,7 @@ def ratio(G):
             n1, n2 = R.sample(NAMES, 2)
             return mcq("The ratio of %s's stickers to %s's stickers is %d : %d. %s has %d more stickers than %s. How many stickers does %s have?" % (n1, n2, a, b, n1 if a > b else n2, (hi - lo) * u, n2 if a > b else n1, n1),
                        str(a * u), [str(b * u), str((a + b) * u), str(a * (hi - lo)), str(a * u + hi - lo)],
-                       "The difference is %d − %d = %d parts, which is %d, so one part is %d. %s has %d × %d = <b>%d</b>." % (hi, lo, hi - lo, (hi - lo) * u, u, n1, a, u, a * u))
+                       "The difference is %d − %d = %d part%s, which is %d, so one part is %d. %s has %d × %d = <b>%d</b>." % (hi, lo, hi - lo, "" if hi - lo == 1 else "s", (hi - lo) * u, u, n1, a, u, a * u))
         w = R.choice((2, 3, 4, 5, 6))
         d = R.choice((4, 6, 8, 10, 12, 15))
         w2 = R.choice([x for x in (2, 3, 4, 5, 6, 8, 10, 12) if x != w and w * d % x == 0])
