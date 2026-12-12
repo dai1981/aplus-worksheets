@@ -675,8 +675,6 @@
     this.started = false; this.logged = false;                  // every try is counted (a=play), see logPlay
     if (QUIZZES.indexOf(this) < 0) QUIZZES.push(this);
     this.liveP = 0; this.rkHold = false; this.rkWaiting = false;
-    // first round on this unit: a short break after 5 questions ("5 done, 5 to go")
-    this.cp = this.mix && this.full && items.length === 10 && !mixGet(this.cum).r ? 5 : 0;
     if (this.mix && this.eDone) this.mark();
     this.segs();
     if (!restoring) { this.unsave(); this.draw(); }
@@ -701,7 +699,7 @@
   Quiz.prototype.save = function () {
     if (!this.items.length || !this.items[0].id || this.i + 1 >= this.items.length) return this.unsave();
     wr("wsr:" + this.key, { ids: this.items.map(function (it) { return it.id; }), i: this.i + 1, ok: this.ok, st: this.streak,
-       ans: this.ans, miss: this.miss.map(function (it) { return it.id; }), ms: this.ms, full: this.full ? 1 : 0, cp: this.cp, at: Date.now() });
+       ans: this.ans, miss: this.miss.map(function (it) { return it.id; }), ms: this.ms, full: this.full ? 1 : 0, at: Date.now() });
   };
   Quiz.prototype.unsave = function () { try { localStorage.removeItem("wsr:" + this.key); } catch (e) {} };
   Quiz.prototype.resume = function () {
@@ -713,7 +711,7 @@
     if (d.full) this.all = items;
     restoring = true;
     try { this.begin(d.full ? this.all : items); } finally { restoring = false; }
-    this.i = d.i; this.ok = d.ok || 0; this.streak = d.st || 0; this.ans = d.ans || []; this.ms = d.ms || 0; this.cp = d.cp || 0;
+    this.i = d.i; this.ok = d.ok || 0; this.streak = d.st || 0; this.ans = d.ans || []; this.ms = d.ms || 0;
     this.miss = (d.miss || []).map(function (id) { return pool[id]; }).filter(Boolean);
     this.started = true;
     for (k = 0; k < this.i; k++) this.seg(k, this.ans[k] === "1" ? "ok" : "ng");
@@ -814,25 +812,7 @@
     clearTimeout(this.timer);
     if (this.ended) return;
     this.i++;
-    if (this.cp && this.i === this.cp) return this.half();
     this.draw();
-  };
-  // halfway on the first round: what you got so far, and one big button for the rest
-  Quiz.prototype.half = function () {
-    var self = this, n = this.items.length, rest = n - this.i;
-    this.cp = 0;
-    FX.clear(this.root);
-    this.eFb.hidden = true; this.eFb.innerHTML = "";
-    this.eN.textContent = this.i + " / " + n;
-    this.eBar.style.width = (this.i / n * 100) + "%";
-    this.eQ.innerHTML = '<div class="sn-half"><p class="h">' + t("cpTitle", { n: this.i }) + '</p><p class="s">'
-      + t("score", { o: this.ok, n: this.i }) + '</p><p class="l">' + t("cpLine", { n: rest }) + "</p></div>";
-    this.eC.className = "sn-choices sn-half-go";
-    this.eC.innerHTML = '<button type="button" class="sn-again p">' + t("cpGo", { n: rest }) + "</button>";
-    var b = this.eC.querySelector("button");
-    b.addEventListener("click", function () { self.draw(); });
-    try { b.focus({ preventScroll: true }); } catch (e) {}
-    gaEv("quiz_half", { quiz_set: this.setName(), score: this.ok, questions: this.i });
   };
 
   Quiz.prototype.done = function () {
