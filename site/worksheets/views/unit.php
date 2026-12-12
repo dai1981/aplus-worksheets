@@ -41,6 +41,7 @@ if ($MIX) {                                      // sets of 10 (each set of 20 i
     }
     $sets = $s10;
 }
+$BIG = $MIX && count($sets) > 10;                // exam sections: 1000 questions = 100 sets of 10, played in one box
 $JF = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 
 page_head(array(
@@ -60,7 +61,10 @@ site_header($crumbs);
 <?php if ($MIX): ?>
   <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"></div>
   <nav class="mx-tabs" aria-label="<?= h(T('quiz100')) ?>">
+<?php if ($BIG): ?>    <details class="mx-big"><summary><?= h(rtrim(T('mix_sets'), ': ')) ?>: 1–<?= count($sets) ?></summary><p class="mx-sets"><?php foreach ($sets as $i => $s): ?><a href="#set<?= $i + 1 ?>" data-set-k="<?= h($pkey . '-' . ($i + 1)) ?>" title="<?= h($s['title']) ?>"><?= $i + 1 ?></a><?php endforeach; ?></p></details>
+<?php else: ?>
     <p class="mx-sets"><span><?= h(T('mix_sets')) ?></span><?php foreach ($sets as $i => $s): ?><a href="#set<?= $i + 1 ?>" data-set-k="<?= h($pkey . '-' . ($i + 1)) ?>" title="<?= h($s['title']) ?>"><?= $i + 1 ?></a><?php endforeach; ?></p>
+<?php endif; ?>
     <a href="#lesson"><?= h(T('mix_lesson')) ?></a>
     <a href="<?= url($path . 'print/') ?>"><?= h(T('print')) ?></a>
 <?php if ($next): ?>    <a class="nx" href="<?= url($gbase . $next['slug'] . '/') ?>"><?= h(T('mix_next')) ?><small><?= h($next['short_title']) ?></small></a>
@@ -95,9 +99,15 @@ site_header($crumbs);
   <p><?= h(T($MIX ? 'quiz_lead10' : 'quiz_lead')) ?></p>
   <div class="sp-wrap"><div class="h"><span><?= h(T('your_score')) ?></span></div>
     <div class="sp-bar" data-prog="<?= h($pkey) ?>" data-sets="<?= count($sets) ?>" data-per="<?= $PER ?>"></div></div>
+<?php if ($BIG): ?>
+  <h3 id="set1" class="px-h">1. <?= h($sets[0]['title']) ?></h3>
+  <div class="sn-quiz" data-quiz="s1" data-player="1"></div>
+<?php endif; ?>
 <?php foreach ($sets as $i => $s): $n = $i + 1; ?>
+<?php if (!$BIG): ?>
   <h3<?= $MIX ? ' id="set' . $n . '"' : '' ?>><?= $n ?>. <?= h($s['title']) ?></h3>
   <div class="sn-quiz" data-quiz="s<?= $n ?>"></div>
+<?php endif; ?>
   <script type="application/json" data-quiz-for="s<?= $n ?>"><?= json_encode(array('title' => $s['title'], 'key' => $pkey . '-' . $n, 'grade' => prog_key($seg[0], $seg[1], $seg[2]), 'items' => $s['items']), $JF) ?></script>
 <?php endforeach; ?>
 

@@ -1223,7 +1223,7 @@
   }
   function bootMix(root) {
     var key = root.getAttribute("data-key"), sets = [];
-    for (var k = 1; k < 20; k++) {
+    for (var k = 1; k < 400; k++) {
       var src = document.querySelector('script[data-quiz-for="s' + k + '"]');
       if (!src) break;
       try {
@@ -1427,6 +1427,34 @@
       if (ch) wr("ws:sent", sent);
     });
   }
+  // Exam sections (100 sets of 10): one quiz box; the set numbers load a set into it
+  function bindPlayer() {
+    var root = document.querySelector(".sn-quiz[data-player]");
+    if (!root) return;
+    var mixEl = document.querySelector(".sn-quiz[data-mix]");
+    function play(n, scroll) {
+      var src = document.querySelector('script[data-quiz-for="s' + n + '"]'), data;
+      if (!src) return false;
+      try { data = JSON.parse(src.textContent); } catch (e) { return false; }
+      var cur = document.querySelector(".sn-quiz[data-player]"), box = document.createElement("div");
+      box.className = "sn-quiz"; box.setAttribute("data-quiz", "s" + n); box.setAttribute("data-player", "1");
+      cur.parentNode.replaceChild(box, cur);
+      var hd = document.querySelector(".px-h");
+      if (hd) { hd.textContent = n + ". " + data.title; hd.id = "set" + n; }
+      if (mixEl) data.cum = mixEl.getAttribute("data-key");
+      new Quiz(box, data);
+      if (scroll && hd) try { hd.scrollIntoView({ block: "start" }); } catch (e) { /* old browsers */ }
+      return true;
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#set"]');
+      if (!a) return;
+      var m = /^#set(\d+)$/.exec(a.getAttribute("href"));
+      if (m && play(+m[1], true)) { ev.preventDefault(); try { history.replaceState(null, "", "#set" + m[1]); } catch (e) { /* file: */ } }
+    });
+    var m0 = /^#set(\d+)$/.exec(location.hash);
+    if (m0 && +m0[1] > 1) play(+m0[1], true);
+  }
   function boot() {
     migrate();
     var mixEl = document.querySelector(".sn-quiz[data-mix]");
@@ -1441,6 +1469,7 @@
       if (mixEl) data.cum = mixEl.getAttribute("data-key");   // sets of 10: count toward the correct answers on this skill
       if (data.items && data.items.length) new Quiz(root, data);
     });
+    bindPlayer();
     bindClear();
     redraw();
     reviewBox();

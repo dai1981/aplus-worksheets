@@ -54,7 +54,7 @@ def main():
             errs.append("%s: duplicate of %s" % (rel, seen[key]))
         seen[key] = rel
         sets = u.get("sets") or []
-        if len(sets) != 5:
+        if len(sets) not in (5, 50):                     # 50 sets = an exam section (1000 questions)
             errs.append("%s: needs 5 sets (has %d)" % (rel, len(sets)))
         allq = []
         for si, s in enumerate(sets):

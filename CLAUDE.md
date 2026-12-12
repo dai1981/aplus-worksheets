@@ -3555,3 +3555,12 @@ DK / Matematik・Naturfag・Engelsk・Programmering（Danmark：folkeskolens fag
 **nordic.py の SEP は `<p>zzsep</p>`**（`<hr>` だと nob-dan が区切りをまたいで語を動かし、先頭の語が前の文に移る）。数式の語（x²、2ab）は _MATH で守る。
 英語：`python3 tools/nordic_en.py dk` が en_nb.py → en_da.py、en_no_<N>_trinn.py → en_dk_<N−1>_klasse.py、en_no_vgN → en_dk_Ng を訳し、直した後の norsk T を訳して en_da_tda.py を作る。en_da_data.py（手で書いた dansk の語彙、falske venner、phrasal verbs、TSET（kvart i）、FIX）が上書きする。1 語だけの文字列は訳されないので nordic_en.SINGLE に足す。`python3 tools/en_run.py dk 7-klasse`
 catalog は `python3 tools/dk_catalog.py`。slug は `tools/nordic_slugs_dk.json` で固定（nordic_port と en_dk_units が自動で足す）。ノルウェーの生成スクリプト・content/no を直したら、nordic_port dk・nordic_en dk・en_run dk も実行する
+
+## 試験（1単元 = 1000問）
+
+UK / 11+（グラマースクール入試）— country `uk`、subject `11-plus`（name「11+」、sort 6）、grade は試験の分野：`verbal-reasoning`（sort 1）・`non-verbal-reasoning`・`maths`・`english`。gs() は「11+ Verbal Reasoning」。
+1 単元 = 1 つの問題形式で **1000 問（50 セット × 20 問、やさしい → 試験レベル）**。check.py はセットが 5 か 50 を受け付ける。unit.php は 10 セットを超えると（100 セット × 10 問）、セット番号を折りたたみ（.mx-big）にして、問題は 1 つの箱（data-player）で解く（ws.js の bindPlayer が #setN で入れかえる）。10問チャレンジは 100 セットから均等に出す。
+生成は `python3 tools/uk_11p.py verbal-reasoning [slug|番号]`（seed は 700000 + 10000 × 分野 + sort）。共通部品は `tools/uk_11p.py`（Gen.sets([(重み, maker(R, lv))])：lv は 0〜1（セット 1〜50）、問題文＋正解で重複を落とす、rude() でランダムな文字列・暗号が失礼な語にならないようにする。セット名は Starter・Core・Stretch・Challenge・Exam level）。
+domain は問題のまとまり（DOM：Sequences・Codes・Letter patterns・Number logic）、standard_code は「11+ Verbal Reasoning: Letter Series」、standard_url はなし。
+Verbal Reasoning（`tools/uk_11p_vr.py`）: letter-series number-series letter-codes number-codes letter-analogies number-connections letters-for-numbers complete-the-sum alphabet-positions ✓
+次：語彙の形式（hidden words・missing letter・move a letter・compound words・synonyms・antonyms・odd two out・word analogies・missing three letters・word ladders）。語のリストは手で作る（wordfreq だけでは人名・略語が混ざる）。その後 Non-verbal Reasoning（SVG）・Maths・English
