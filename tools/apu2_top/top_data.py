@@ -1375,7 +1375,7 @@ A["th"] = dict(
 # ------------------------------------------------------------------ 2026-12-08：算数だけでなく 理科・英語・情報も
 # (title, desc の置き換え (古い, 新しい), 学習帳の名前（m_h・f_m・ld_m・about の見出し）)
 SCHOOL = {
- "en": ("aplus | Free learning made for you: Japanese, English and school worksheets",
+ "en": ("aplus | Free learning made for you: school worksheets, English and Japanese",
         ("and maths worksheets for", "and worksheets in maths, science, English and computing for"), "School worksheets"),
  "vi": ("aplus | Học miễn phí: toán, khoa học, tiếng Anh, tin học và tiếng Nhật",
         ("Bài tập toán miễn phí", "Bài tập toán, khoa học, tiếng Anh và tin học miễn phí"), "Phiếu bài tập"),

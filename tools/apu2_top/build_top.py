@@ -165,7 +165,7 @@ FOR_YOU = """<script>
 </script>"""
 FOR_YOU_EN = """
   if(box!==document.querySelector('#maths .choices'))return;
-  var sec=document.getElementById('maths'),jp=document.getElementById('japanese');if(sec&&jp)jp.parentNode.insertBefore(sec,jp);
+  var sec=document.getElementById('maths'),f=sec&&sec.parentNode.querySelector('section.lang');if(sec&&f&&f!==sec)f.parentNode.insertBefore(sec,f);
   var p=document.querySelector('#pick a[data-k="ma"]');
   if(p){p.href=a.getAttribute('href');p.classList.add('me');p.querySelector('.pk-t>span').textContent=a.getAttribute('data-r')||'';p.parentNode.insertBefore(p,p.parentNode.firstChild);}"""
 FOR_YOU_L = """<script>
@@ -239,6 +239,11 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
        "nb": ("Arbeidsark", "Arbeidsark"), "da": ("Arbejdsark", "Arbejdsark")}
 
 
+CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
+          ".card .ts-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}.card .ts-tabs button.on small{color:#fff;opacity:.85}"
+          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}</style>")
+
+
 def build_index(L):
     t = tx(L, T[L])
     # ---- ld+json
@@ -256,22 +261,24 @@ def build_index(L):
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
     ld = {"@context": "https://schema.org", "@graph": graph}
     extra = '<meta name="p:domain_verify" content="e37548685e3ef4a809ffe9ee5c966e11"/>\n' + REDIRECT if L == "en" else ""
-    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n" + CSS_X + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
+    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n" + CSS_TS + "\n" + CSS_X + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
     h += header(L, "index.html", t)
     # ---- hero
     h += '\n<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n' % t["h1"]
+    jsearch = ""  # 日本語辞書の検索は 下の 日本語の節へ（自作の教科を前に）
     if L in DICT_J:
         tabs = ('<button type="button" role="tab" class="on" aria-selected="true" data-d="j" data-v="20261109a" data-ph="%s" data-all="%s">%s<small>%s</small></button>'
                 % (html.escape(t["s_jph"]), html.escape(t["s_all"].replace("›", "&rsaquo;")), t["s_j"], t["s_words"].replace("{n}", n(JW, L))))
         if L in DICT_E:
             tabs += ('<button type="button" role="tab" data-d="e" data-v="20261016b" data-ph="%s" data-all="%s">%s<small>%s</small></button>'
                      % (html.escape(t["s_eph"]), html.escape(t["s_all"].replace("›", "&rsaquo;")), t["s_e"], t["s_words"].replace("{n}", n(EW, L))))
-        h += ('  <form class="ts" data-lang="%s" data-empty="%s" role="search"><div class="ts-tabs" role="tablist">%s</div><div class="ts-box"><input type="search" name="q" placeholder="%s" aria-label="%s"><button type="submit">%s</button></div><a class="ts-all" href="%s">%s</a></form>\n'
+        jsearch = ('  <form class="ts" data-lang="%s" data-empty="%s" role="search"><div class="ts-tabs" role="tablist">%s</div><div class="ts-box"><input type="search" name="q" placeholder="%s" aria-label="%s"><button type="submit">%s</button></div><a class="ts-all" href="%s">%s</a></form>\n'
               % (L, html.escape(t["s_empty"]), tabs, html.escape(t["s_jph"]), html.escape(t["s_jph"]), t["s_btn"], jdict(L), t["s_all"].replace("›", "&rsaquo;")))
     pj = cards.pbtn("#japanese", "kana", "pk-ja", t["p_j"], "JLPT N5–N1", ' data-k="ja"')
     pe = cards.pbtn("#english", "english", "pk-en", t["p_e"], "IELTS · TOEFL", ' data-k="en"')
     pm = cards.pbtn("#maths", "sheet" if L != "en" else "math", "pk-ma", t["p_m"], t["p_my"], ' data-k="ma"')
-    order = t.get("order", "jem" if L == "en" else "mje")
+    order = t.get("order", "mej")
+    order = "".join(k for k in "mej" if k in order)  # 自作の教科 → 英語 → 日本語
     if L != "en":
         # その言語の内容がある教科だけ
         has_e = bool(L in LV_E or t.get("e_c") or t["e_dict"] or t.get("e_more"))
@@ -302,7 +309,7 @@ def build_index(L):
     else:
         h += '  <div class="pick" id="pick">%s</div>\n</div></div>\n<main class="wrap">\n' % "".join({"j": pj, "e": pe, "m": pm + pc}[k] for k in order)
     # ---- sections
-    sj = '<section class="lang" id="japanese"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s</h2></div>\n  <p class="lead">%s</p>%s<div class="choices">' % (ICO["japanese"], t["j_h"], t["j_lead"],
+    sj = '<section class="lang" id="japanese"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s</h2></div>\n  <p class="lead">%s</p>%s%s<div class="choices">' % (ICO["japanese"], t["j_h"], t["j_lead"], jsearch,
         lvls([("/japanese/%s/jlpt/n%dindex.html" % (LV_J[L][0], 5 - i), "N%d" % (5 - i), LV_J[L][1][i]) for i in range(5)]) if L in LV_J else "")
     if L == "en":
         sj += (choice("/japanese/vi/", "Tiếng Việt", "Học tiếng Nhật", "vi") + choice("/japanese/id/", "Bahasa Indonesia", "Belajar bahasa Jepang", "id")
