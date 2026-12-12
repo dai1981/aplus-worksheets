@@ -707,4 +707,7 @@ UNITS = [
          ("How do I spot a change in feelings?", "Compare what a character says or does at the start with the end."),
          ("Can I compare two different texts?", "Domain 2h is about comparing within one text, which is what these questions practise.")]), "Reading"),
 ]
-UNITS = [(s, n, f, d) for s, n, f, d in UNITS]
+DOM_OF = {1: "Words and facts (2a, 2b)", 2: "Words and facts (2a, 2b)", 3: "Summarising, inference and prediction (2c–2e)",
+          4: "Summarising, inference and prediction (2c–2e)", 5: "Summarising, inference and prediction (2c–2e)",
+          6: "How texts are written (2f–2h)", 7: "How texts are written (2f–2h)", 8: "How texts are written (2f–2h)"}
+UNITS = [(s, n, f, DOM_OF[n]) for s, n, f, d in UNITS]
