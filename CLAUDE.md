@@ -3355,6 +3355,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 単元JSONは今までどおり5セット×20問。ページ（unit.php）が各セットを前半・後半に分けて 10問×10セットにする（core.php の ten_mode・set_shape）
 - 順位は「実力スコア」：最近の50問（ラウンドとセット）の正解 ＋ 仮の20問（60%）で計算（ws.js の skOf、端末の wsm:<単元>）。mq.php の a=mix（v=2）が qz_mskill の分布で上位◯%を返す。20人そろうまでは目安
 - 文言は inc/mix_text.php（全言語。T と js_text に足す）
+- 復習（2026-12-12）：セットや10問チャレンジでまちがえた問題は端末の wsm:<単元> の m に残る（セットの問題も「セット番号-番号」の id）。30分以上あけて来たら、10問チャレンジは m の問題から出す（上に .rv-note）。解き終わりは「まちがえた問題をもう一度」を緑のボタンに。学年ページの上の .rv-box に復習がある単元（古い順に5つ）。印刷ページの上に「画面で解く」（.pr-quiz）。文言は inc/review_text.php。GA4 に review_round・review_open・print_to_quiz
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 

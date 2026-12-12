@@ -493,6 +493,8 @@
     this.grade = data.grade || "";
     this.all = data.items || [];
     this.mix = data.mix || null;
+    var sm = !this.mix && /^s(\d+)$/.exec(root.getAttribute("data-quiz") || "");
+    if (sm) this.all.forEach(function (it, i) { if (!it.id) it.id = sm[1] + "-" + i; });   // so missed questions in a set come back first in the round
     this.cum = data.cum || (this.mix ? this.mix.key : "");     // unit key: every round adds to the correct answers on this skill                              // 10-question round (picked from every set)
     this.lockAll = data.lockAll || null;                      // measure these for the card height
     this.minH = 0;
@@ -765,6 +767,7 @@
     if (n === this.all.length) put(this.key, this.ok, n);   // retrying only the misses is not recorded
     this.mark();
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
+    if (this.cum) keepMiss(this.cum, this.items, this.miss);
     var cst = null;
     if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
       cst = mixGet(this.cum);
@@ -779,7 +782,7 @@
       + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
                        + (cst ? skLine(cst) : "") + "</p>" : "")
       + '<p class="sn-msg">' + t(rate === 100 ? "m100" : rate >= 80 ? "m80" : "mlow") + "</p>"
-      + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + '</p><button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again" data-m="0">' + t("redoAll") + "</button></div>";
     FX.finish(this.root, this.ok, n);
     redraw();
@@ -939,7 +942,7 @@
   //  so one perfect round gives 730‰ (not the top). Five perfect rounds in a row give 886‰, and a mistake brings it down.
   function mixGet(k) {
     var d = rd("wsm:" + k, null) || {};
-    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, h: d.h || [], sk: d.sk == null ? -1 : d.sk, cr: d.cr || "" };
+    return { b: d.b || 0, r: d.r || 0, s: d.s || [], m: d.m || [], l: d.l || [], p: d.p || 0, h: d.h || [], sk: d.sk == null ? -1 : d.sk, cr: d.cr || "", d: d.d || 0 };
   }
   var SK_LAST = 50, SK_PRIOR = 20, SK_P0 = 0.6;
   function addRound(st, ok, n) {
@@ -961,13 +964,44 @@
     return v < 0 ? "" : t("mixSk", { s: Math.round(v / 10), n: Math.min(a, SK_LAST) });
   }
   function mixPut(k, d) { wr("wsm:" + k, d); }
+  // questions missed in a set of 10 come back first in the next round (and count on the review box of the grade page)
+  function keepMiss(k, items, miss) {
+    if (!items.length || !items[0].id) return;
+    var st = mixGet(k), bad = {}, M;
+    miss.forEach(function (it) { bad[it.id] = 1; });
+    M = st.m.filter(function (x) { return bad[x] || !items.some(function (it) { return it.id === x; }); });
+    items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
+    st.m = M; st.d = Date.now();
+    mixPut(k, st);
+  }
+  // grade page: units with questions to review, the oldest try first
+  function reviewBox() {
+    var box = document.querySelector(".rv-box");
+    if (!box) return;
+    var list = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".mx-st[data-mx]"), function (el) {
+      var st = mixGet(el.getAttribute("data-mx")), li = el.closest ? el.closest("li") : null, a = li && li.querySelector("a.t");
+      if (st.m.length && a) list.push({ n: st.m.length, d: st.d, t: a.textContent, h: a.getAttribute("href") });
+    });
+    if (!list.length) { box.hidden = true; return; }
+    list.sort(function (x, y) { return x.d - y.d; });
+    box.innerHTML = '<p class="rv-h">' + t("rvTitle") + "</p><ul>" + list.slice(0, 5).map(function (x) {
+      return '<li><a href="' + esc(x.h) + '">' + esc(x.t) + "</a><span>" + t("rvLine", { n: x.n }) + "</span></li>";
+    }).join("") + "</ul>";
+    box.hidden = false;
+    Array.prototype.forEach.call(box.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () { gaEv("review_open", { transport_type: "beacon" }); });
+    });
+  }
   function mixPick(mix) {
     var st = mixGet(mix.key), S = {}, M = {}, L = {}, out = [], n = mix.sets.length, per = Math.floor(10 / n), extra = 10 - per * n;
     st.s.forEach(function (x) { S[x] = 1; }); st.m.forEach(function (x) { M[x] = 1; }); st.l.forEach(function (x) { L[x] = 1; });
+    // back after a break (30 min or more): last time's misses first, even from the last round
+    var back = st.d && Date.now() - st.d >= 30 * 60000;
     mix.sets.forEach(function (items, k) {
       var need = per + (k >= n - extra ? 1 : 0);
       var list = shuffle(items.slice()).map(function (it) {
-        var id = it.id, w = L[id] ? 3 : M[id] ? 0 : !S[id] ? 1 : 2;
+        var id = it.id, w = M[id] && (back || !L[id]) ? 0 : L[id] ? 3 : !S[id] ? 1 : 2;
         return [w, it];
       });
       list.sort(function (a, b) { return a[0] - b[0]; });
@@ -1004,8 +1038,15 @@
       var hk = "mq:h:" + location.pathname + ":all";
       if (!sessionStorage.getItem(hk)) sessionStorage.setItem(hk, JSON.stringify({ cnt: 10 }));
     } catch (e) { /* storage blocked */ }
+    var pick = mixPick(mix), st0 = mixGet(key), back = pick.filter(function (it) { return st0.m.indexOf(it.id) >= 0; }).length;
+    if (back && root.parentNode) {                           // a returning student: last time's misses come first
+      var note = document.createElement("p");
+      note.className = "rv-note"; note.innerHTML = t("rvNote", { n: back });
+      root.parentNode.insertBefore(note, root);
+      gaEv("review_round", { questions: back });
+    }
     new Quiz(root, { title: root.getAttribute("data-title") || t("practice"), key: key + "-mix",
-                     grade: root.getAttribute("data-grade") || "", items: mixPick(mix),
+                     grade: root.getAttribute("data-grade") || "", items: pick,
                      lockAll: [].concat.apply([], sets), mix: mix });
   }
   Quiz.prototype.mixDone = function () {
@@ -1016,6 +1057,7 @@
     var M = st.m.filter(function (x) { return !self.items.some(function (it) { return it.id === x; }) || bad[x]; });
     this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
     st.m = M;
+    st.d = Date.now();
     if (full) {
       st.r++;
       if (this.ms >= SOLO_FAST_MS * n) addRound(st, ok, n);   // too fast (guessing): not counted, as on the server
@@ -1034,12 +1076,15 @@
     this.eStage.innerHTML = '<div class="sn-result mx-res"><p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
       + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r }))
                 + "<br>" + skLine(st) + "</p>" : "")
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "")
       + '<div class="mx-btns">'
-      + (this.miss.length ? '<button type="button" class="sn-again" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
-      + '<button type="button" class="sn-again mx-go" data-m="2">' + t("mixNext") + "</button></div>"
+      + (this.miss.length ? '<button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
+      + '<button type="button" class="sn-again mx-go' + (this.miss.length ? "" : " p") + '" data-m="2">' + t("mixNext") + "</button></div>"
       + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "") + "</div>";
     FX.finish(this.root, ok, n);
     redraw();
+    var note = this.root.previousElementSibling;
+    if (note && note.className === "rv-note") note.hidden = true;   // "missed questions first" was for the first round
     if (full) this.mixStand(n);
     Array.prototype.forEach.call(this.eStage.querySelectorAll(".sn-again"), function (btn) {
       btn.addEventListener("click", function () {
@@ -1184,6 +1229,7 @@
     });
     bindClear();
     redraw();
+    reviewBox();
     // Quiz together is not needed to start: load it when the page is idle (at once when joining a room)
     if (/[?&]mq=/.test(location.search)) loadMQ();
     else {

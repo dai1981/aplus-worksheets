@@ -35,7 +35,7 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <h1><?= h(gws($grade['name'], $subject['name'])) ?></h1>
-<?php if ($MIX): ?><div class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></div><?php endif; ?>
+<?php if ($MIX): ?><div class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></div><div class="rv-box" hidden></div><?php endif; ?>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
 

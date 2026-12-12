@@ -3,6 +3,7 @@
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/mix_text.php';
+require __DIR__ . '/review_text.php';
 
 /* ---------------------------------------------------------------- DB */
 function db() {
@@ -919,6 +920,7 @@ function T($key = null) {
     );
     if (!isset($T['en']['mix_title'])) {               // words of the 10-question round (inc/mix_text.php)
         foreach (mix_texts_php() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
+        foreach (review_texts_php() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);   // inc/review_text.php
     }
     // British English (UK pages): same as 'en' except these words
     if (!isset($T['en-GB'])) {
@@ -957,6 +959,7 @@ function T($key = null) {
     ));
     if (!isset($T['en-CA'])) $T['en-CA'] = array_merge($T['en'], array('hook_go' => 'Start practising'));   // Canada: grades like the US, British -ise verbs
     if ($T['en-CA']['mix_go'] === $T['en']['mix_go']) foreach (mix_texts_php_extra() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
+    if ($T['es-AR']['pr_quiz'] === $T['es']['pr_quiz']) foreach (review_texts_php_extra() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
     static $lang = 'en';
     if (is_array($key)) { $lang = isset($T[$key[0]]) ? $key[0] : 'en'; $GLOBALS['ZH_CN'] = ($lang === 'zh-CN'); $GLOBALS['UI_LANG'] = $lang; return null; } // set language
     if ($key === null) return $T[$lang];
@@ -1691,6 +1694,7 @@ function js_text($lang) {
             'goFor' => '도전', 'later' => '나중에', 'notStarted' => '아직 시작 전',
     );
     foreach (mix_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // 10-question round (inc/mix_text.php)
+    foreach (review_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // review (inc/review_text.php)
     $J['en-GB'] = array_merge($J['en'], array(
         'confirm' => 'Clear all saved scores for this year?',
         'tier' => array('above' => 'Above Average', 'sight' => 'Top in Sight', 'class' => 'Top of the Class',
@@ -1735,6 +1739,7 @@ function js_text($lang) {
                         'nation' => 'Top in the Country', 'world' => 'Top in the World'),
     ));
     foreach (mix_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
+    foreach (review_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     return isset($J[$lang]) ? $J[$lang] : $J['en'];
 }
 

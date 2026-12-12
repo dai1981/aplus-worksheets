@@ -149,6 +149,7 @@ page_head(array(
   <a href="<?= url($gbase) ?>"><?= h($kind) ?></a>
   <a href="<?= url($upath) ?>"><?= h(T('lesson_link')) ?><?= T('colon') === 'colon' ? ':' : T('colon') ?> <?= h($u['short_title']) ?></a>
   <span class="sp"></span>
+  <a class="pr-quiz" href="<?= url($upath) ?>" onclick="if(window.gtag)gtag('event','print_to_quiz',{transport_type:'beacon'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><?= h(T('pr_quiz')) ?></a>
   <span class="pr-note"><?= h(T('print_note')) ?></span>
   <?php if ($u['pdf_url']): ?><a class="pr-dl" href="<?= h($u['pdf_url']) ?>" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM4 19h16v2H4v-2z"/></svg><?= h(T('pdf_btn')) ?></a><?php endif; ?>
   <?= pin_link($upath, sprintf(T('pr_pin'), $grade['name'], lc($u['short_title'])), 'pr-pin') ?>
