@@ -85,8 +85,8 @@ def header(L, page, t):
         opts += '<option value="%s" data-l="%s"%s>%s</option>' % (v, k, " selected" if k == L else "", lab)
     sel = ('<select id="langSel" aria-label="%s" onchange="try{localStorage.setItem(\'aplus_lang\',this.options[this.selectedIndex].getAttribute(\'data-l\'))}catch(e){}location.href=this.value">%s</select>'
            % (t["lang"], opts))
-    return ('<body>\n<header class="top">\n  <div class="wrap">\n    %s\n    <span class="tr">%s<a class="small" href="%sabout.html">%s</a></span>\n  </div>\n</header>\n'
-            % (LOGO.replace('href="/"', 'href="%s"' % pre(L), 1), sel, pre(L), t["about"]))
+    return ('<body>\n<header class="top">\n  <div class="wrap">\n    %s\n    <span class="tr">%s</span>\n  </div>\n</header>\n'
+            % (LOGO.replace('href="/"', 'href="%s"' % pre(L), 1), sel))
 
 
 def footer(L, t, games):
@@ -167,7 +167,7 @@ FOR_YOU_EN = """
   if(box!==document.querySelector('#maths .choices'))return;
   var sec=document.getElementById('maths'),jp=document.getElementById('japanese');if(sec&&jp)jp.parentNode.insertBefore(sec,jp);
   var p=document.querySelector('#pick a[data-k="ma"]');
-  if(p){p.href=a.getAttribute('href');p.classList.add('me');p.querySelector('span').textContent=a.getAttribute('data-r')||'';p.parentNode.insertBefore(p,p.parentNode.firstChild);}"""
+  if(p){p.href=a.getAttribute('href');p.classList.add('me');p.querySelector('.pk-t>span').textContent=a.getAttribute('data-r')||'';p.parentNode.insertBefore(p,p.parentNode.firstChild);}"""
 FOR_YOU_L = """<script>
 /* 国が 2 つ以上あるときは、ブラウザの地域の国を 先に */
 (function(){try{
