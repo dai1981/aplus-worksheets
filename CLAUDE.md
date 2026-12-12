@@ -3569,4 +3569,6 @@ Non-verbal Reasoning（`tools/uk_11p_nvr.py`：series odd-one-out analogies simi
 図の部品は `tools/uk_11p_nvrg.py`（100 × 100 のセルに図形を部品（P 多角形・C 円・L 線・D 点線）で置き、turn・flip で正確に回す・裏返す。same() は許容誤差つきで「同じ絵か」を調べる（対称な図形の誤答の重なりを防ぐ）。board() は行ごとのセルとラベルを1つの SVG（class='nv'、data-pf='xl'、qfig の中。ws.css で最大 600px）にする。座標は整数、多角形は短い path で、1単元 1.4〜2.5MB）。
 図の問題は Gen の重複判定に it["key"]（絵の中身）を使う（uk_11p.Gen が pop する）。選択肢 A〜D は画面でも印刷でも順番どおり（print.php の label_order）。
 odd-one-out・similarities は「3 対 1 に分かれる性質」がほかにないか odd_candidates で確かめる。cube-nets は 35 の hexomino を折って 11 の展開図を見つけ、面の記号は回しても同じもの（立体の向きは cross(前, 右) = 上 で判定）
-次：Maths・English
+Maths（`tools/uk_11p_ma.py`：arithmetic place-value-and-rounding number-properties fractions decimals-and-percentages ratio-and-proportion、`uk_11p_ma2.py`：algebra sequences word-problems measures-and-time area-perimeter-and-volume angles-and-shapes data-and-probability）✓
+数は ma.f（1,000 区切り、負は −）、お金は ma.gb（£12・£12.50、1 ポンド未満は 45p）、分数は ma.fr。誤答はよくある間違い（BIDMAS を左から、分母どうしを足す、1 時間を 100 分など）。単数・複数（1 minute、1 day）に注意（check.py が見る）
+次：English

@@ -15,7 +15,7 @@ from ws_common import write_unit
 UPDATED = "2026-12-12"
 SECT = {"verbal-reasoning": (1, "Verbal Reasoning", ["uk_11p_vr", "uk_11p_vr2"]),
         "non-verbal-reasoning": (2, "Non-verbal Reasoning", ["uk_11p_nvr", "uk_11p_nvr2"]),
-        "maths": (3, "Maths", []),
+        "maths": (3, "Maths", ["uk_11p_ma", "uk_11p_ma2"]),
         "english": (4, "English", [])}
 DOM = {"letter-series": "Sequences", "number-series": "Sequences", "letter-codes": "Codes", "number-codes": "Codes",
        "letter-analogies": "Letter patterns", "alphabet-positions": "Letter patterns",
@@ -25,6 +25,11 @@ DOM = {"letter-series": "Sequences", "number-series": "Sequences", "letter-codes
        "series": "Patterns and sequences", "complete-the-grid": "Patterns and sequences", "analogies": "Patterns and sequences",
        "odd-one-out": "Shared features", "similarities": "Shared features", "codes": "Shared features",
        "reflections": "Spatial reasoning", "rotations": "Spatial reasoning", "cube-nets": "Spatial reasoning", "fold-and-punch": "Spatial reasoning",
+       "arithmetic": "Number", "place-value-and-rounding": "Number", "number-properties": "Number",
+       "fractions": "Fractions, decimals and percentages", "decimals-and-percentages": "Fractions, decimals and percentages",
+       "ratio-and-proportion": "Ratio and algebra", "algebra": "Ratio and algebra", "sequences": "Ratio and algebra",
+       "word-problems": "Problem solving", "measures-and-time": "Measures and geometry", "area-perimeter-and-volume": "Measures and geometry",
+       "angles-and-shapes": "Measures and geometry", "data-and-probability": "Statistics",
        "synonyms": "Word meanings", "antonyms": "Word meanings", "odd-two-out": "Word meanings", "word-analogies": "Word meanings"}
 TIERS = ["Starter", "Core", "Stretch", "Challenge", "Exam level"]
 US = re.compile(r"\b(color|colors|favorite|behavior|center|liter|meter|gray|mom|math|program|organize|realize|recognize|theater|traveled|candy|cookie)\b", re.I)
