@@ -141,8 +141,8 @@ def math_cards(L, codes):
     for c in codes:
         m = MATH_D[c]
         la = "" if m[2] == L or (L == "en" and m[2] == "en") else ' lang="%s"' % m[2]
-        r += '<a class="choice" href="%s" data-c="%s"%s><div><b>%s</b><span%s>%s</span></div>%s</a>' % (
-            math_href(L, c), c, ' data-r="%s"' % SHORT[c] if L == "en" and c in SHORT else "", CC[L][c], la, html.escape(MATH_DESC[c]), ARR)
+        r += '<a class="choice" href="%s" data-c="%s"%s><div><b>%s%s</b><span%s>%s</span></div>%s</a>' % (
+            math_href(L, c), c, ' data-r="%s"' % SHORT[c] if L == "en" and c in SHORT else "", cards.flag(c), CC[L][c], la, html.escape(MATH_DESC[c]), ARR)
     return r
 
 
@@ -241,7 +241,7 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
 
 CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
           ".card .ts-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}.card .ts-tabs button.on small{color:#fff;opacity:.85}"
-          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}.mlead{margin:18px 0 0}#maths .head+.mh{margin-top:16px}</style>")
+          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}.mlead{margin:18px 0 0}.choice b .fl{margin-right:9px}.fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;vertical-align:-3px}#maths .head+.mh{margin-top:16px}</style>")
 
 
 def build_index(L):
@@ -350,7 +350,7 @@ def build_index(L):
             _, _, cc, subj = MATH_D[c][1].rstrip("/").split("/")
             std = [x for x in cards.CAT["countries"] if x["code"] == cc][0]["standard"]
             blocks += ('<div class="mc" data-c="%s">%s%s</div>'
-                       % (c, cards.cty_head(CC[L][c], std) if len(OWN[L]) > 1 else "", cards.tiles(cc, L)))
+                       % (c, cards.cty_head(CC[L][c], std, c) if len(OWN[L]) > 1 else "", cards.tiles(cc, L)))
         sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n%s\n</div></section>\n'
               % (ICO["maths"], WSL[L][0] if L in WSL else t["m_h"], t["m_sub"], blocks))
     h += "".join({"j": sj, "e": se, "m": sm}[k] for k in order)

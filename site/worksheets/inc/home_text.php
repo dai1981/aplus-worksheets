@@ -280,9 +280,15 @@ function subject_icon($kind) {
 }
 
 /* One country: big subject tiles (icon + name) with every grade as a button. Used by the home and the country page. */
+// 国旗（assets/flags/{国}.svg。なければ ピンのアイコン）
+function flag_img($cc) {
+    if (!preg_match('/^[a-z-]+$/', $cc) || !is_file(__DIR__ . '/../assets/flags/' . $cc . '.svg')) return subject_icon('pin');
+    return '<img class="fl" src="' . url('assets/flags/' . $cc . '.svg') . '" width="24" height="18" alt="" loading="lazy">';
+}
+
 function home_country($c, $subs, $gr, $on) {
     echo '<section class="hm-cty" id="c-' . h($c['code']) . '" data-cc="' . h($c['code']) . '"' . ($on ? '' : ' hidden') . '>';
-    echo '<p class="hm-std">' . subject_icon('pin') . '<b>' . h($c['name']) . '</b><span>' . h($c['standard']) . '</span></p>';
+    echo '<p class="hm-std">' . flag_img($c['code']) . '<b>' . h($c['name']) . '</b><span>' . h($c['standard']) . '</span></p>';
     echo '<div class="hm-subj">';
     foreach ($subs as $s) {
         $k = subject_kind($s['slug']);

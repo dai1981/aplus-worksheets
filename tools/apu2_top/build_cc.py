@@ -116,7 +116,7 @@ def build(c):
     for cc in ccs:
         crow = [x for x in cards.CAT["countries"] if x["code"] == cc][0]
         if len(ccs) > 1:
-            body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc not in ("us", "us-tx") else "")
+            body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc not in ("us", "us-tx") else "", cc)
         body += cards.tiles(cc, "en")
         for sb in cards.subjects(cc):
             for slug, name, us in cards.grades(cc, sb["slug"]):

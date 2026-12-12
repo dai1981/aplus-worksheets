@@ -52,7 +52,7 @@ site_header(array());
 
 <?php if (count($feat) > 1) { ?>
 <div class="hm-tabs" role="tablist">
-<?php foreach ($feat as $n => $c) { ?>  <button type="button" role="tab" data-cc="<?= h($c['code']) ?>" aria-selected="<?= $n ? 'false' : 'true' ?>"><?= subject_icon('pin') ?><span><?= h($c['name']) ?></span></button>
+<?php foreach ($feat as $n => $c) { ?>  <button type="button" role="tab" data-cc="<?= h($c['code']) ?>" aria-selected="<?= $n ? 'false' : 'true' ?>"><?= flag_img($c['code']) ?><span><?= h($c['name']) ?></span></button>
 <?php } ?></div>
 <?php } ?>
 <?php foreach ($feat as $n => $c) home_country($c, $by[$c['code']], $gr, $n === 0); ?>

@@ -112,6 +112,7 @@ CSS_T = ("<style>.wtiles{display:grid;grid-template-columns:repeat(auto-fill,min
          ".wt-computing{--c:#6b46c1;--bg:#f3efff}.wt-japanese{--c:#b83280;--bg:#fdeef6}.wt-social{--c:#2c7a7b;--bg:#e8f7f7}"
          ".wt-health{--c:#c53030;--bg:#fdecec}.wt-home{--c:#b7791f;--bg:#fdf5e6}"
          ".wt-cty{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:18px 0 8px;font-size:13.5px;color:var(--sub)}.wt-cty:first-child{margin-top:4px}"
+         ".fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;flex:0 0 auto;vertical-align:-3px}"
          ".wt-cty b{font-size:17px;color:var(--green-d)}.wt-cty .wt-ic{width:18px;height:18px;color:var(--green)}"
          ".pick a .wt-ic{width:20px;height:20px;vertical-align:-4px;margin-right:4px}"
          "@media (max-width:560px){.wtiles{grid-template-columns:1fr}.wt-n{font-size:19px}}</style>")
@@ -132,8 +133,12 @@ def tiles(cc, L):
     return '<div class="wtiles">%s</div>' % r
 
 
-def cty_head(name, std):
-    return '<p class="wt-cty">%s<b>%s</b><span>%s</span></p>' % (icon("pin"), html.escape(name), html.escape(std))
+def flag(c):
+    return '<img class="fl" src="/worksheets/assets/flags/%s.svg" width="24" height="18" alt="" loading="lazy">' % c
+
+
+def cty_head(name, std, c=None):
+    return '<p class="wt-cty">%s<b>%s</b><span>%s</span></p>' % (flag(c) if c else icon("pin"), html.escape(name), html.escape(std))
 
 
 # ヒーローの 大きなボタン（学習単・日本語・英語）に つける アイコン
