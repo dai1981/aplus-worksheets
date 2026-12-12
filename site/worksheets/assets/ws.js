@@ -914,11 +914,13 @@
     this.eFb.innerHTML = "";
     this.eStage.innerHTML = '<div class="sn-result">' + FX.starRow(FX.stars(this.ok, n)) + '<p class="sn-score">' + t("score", { o: this.ok, n: n }) + "</p>"
       + '<div class="sn-pos' + (cst ? " mx-pos" : "") + '" hidden></div>'
+      + '<p class="sn-msg">' + t(rate === 100 ? "m100" : rate >= 80 ? "m80" : "mlow") + "</p>"
+      + (this.miss.length ? '<button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
+      + '<button type="button" class="sn-again" data-m="0">' + t("redoAll") + "</button>"
+      + '<div class="sn-after">'
       + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
                        + (cst ? skLine(cst) : "") + "</p>" : "")
-      + '<p class="sn-msg">' + t(rate === 100 ? "m100" : rate >= 80 ? "m80" : "mlow") + "</p>"
-      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + '</p><button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
-      + '<button type="button" class="sn-again" data-m="0">' + t("redoAll") + "</button></div>";
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + "</div></div>";
     FX.finish(this.root, this.ok, n);
     redraw();
     if (n === this.all.length) { if (cst) this.mixStand(n); else this.stand(n); }
@@ -933,6 +935,15 @@
     });
   };
 
+  // the "choose your area" line goes under the buttons (the rank line stays above)
+  function afterRg(el) {
+    var g = el.querySelector(".sn-rg"), r = el.parentNode, box = r && r.querySelector(".sn-after");
+    if (!g || !box) return;
+    var old = box.querySelector(".sn-rg");
+    if (old) box.removeChild(old);
+    box.insertBefore(g, box.firstChild);
+    if (!el.textContent.replace(/\s+/g, "")) el.hidden = true;
+  }
   // ------------------------------------------------------------ where do I stand
   //  A finished full set is sent once per device (no name, no account): score, time and the answer to each question.
   //  The server answers how many students did this set and how many scored higher.
@@ -1053,6 +1064,7 @@
           el.innerHTML = h;
           el.hidden = false;
           var sel = el.querySelector(".sn-rg select");
+          afterRg(el);
           if (sel) sel.addEventListener("change", function () {
             var v = sel.value;
             wr("mq:area", { cc: j.cc, rg: v });
@@ -1210,13 +1222,14 @@
     this.eFb.innerHTML = "";
     var rk = window.WS_RK ? window.WS_RK + (/[?&]fd=/.test(window.WS_RK) ? "" : "&k=" + encodeURIComponent("https://www.apu2.com" + location.pathname)) + "&src=b" : "";
     this.eStage.innerHTML = '<div class="sn-result mx-res">' + FX.starRow(FX.stars(ok, n)) + '<p class="sn-score">' + t("mixScore", { o: ok, n: n }) + "</p>"
-      + (full ? '<div class="sn-pos mx-pos" hidden></div><p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r }))
-                + "<br>" + skLine(st) + "</p>" : "")
-      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "")
+      + (full ? '<div class="sn-pos mx-pos" hidden></div>' : "")
       + '<div class="mx-btns">'
       + (this.miss.length ? '<button type="button" class="sn-again p" data-m="1">' + t("redoMiss", { n: this.miss.length }) + "</button>" : "")
       + '<button type="button" class="sn-again mx-go' + (this.miss.length ? "" : " p") + '" data-m="2">' + t("mixNext") + "</button></div>"
-      + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "") + "</div>";
+      + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "")
+      + '<div class="sn-after">'
+      + (full ? '<p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "<br>" + skLine(st) + "</p>" : "")
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + "</div></div>";
     FX.finish(this.root, ok, n);
     redraw();
     var note = this.root.previousElementSibling;
@@ -1301,6 +1314,7 @@
           el.innerHTML = h;
           el.hidden = !h;
           var sel = el.querySelector(".sn-rg select");
+          afterRg(el);
           if (sel) sel.addEventListener("change", function () {
             var v = sel.value, st = mixGet(key);
             wr("mq:area", { cc: j.cc, rg: v });
