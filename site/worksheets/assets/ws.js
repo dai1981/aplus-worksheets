@@ -678,6 +678,8 @@
   };
 
   // 高さは 組ごと（下の groupH）。図の ない ふつうの 問題は 低い まま（スマホで「次へ」が 見える）
+  // long passages (SAT, reading) read better left-aligned; short questions stay centred
+  function qCls(q) { return String(q).replace(/<svg[\s\S]*?<\/svg>|<table[\s\S]*?<\/table>|<[^>]+>/gi, "").replace(/\s+/g, " ").length > 140 ? "sn-q sn-long" : "sn-q"; }
   function figOf(it) { return /<svg|<img|<table|qfig/i.test(it.q + " " + (it.c || []).join(" ")); }
   // 3つの 組：図の ある 問題（hF）、文が 長くて 高い 問題（hT：ふつうの 問題の まん中の 高さの 1.35倍 より 高い）、ふつう（hP）。
   // 組ごとに いちばん 高い ものに そろえる。ふつうの 問題どうしは 高さが 変わらない
@@ -718,7 +720,7 @@
     for (var i = 0; i < L.length; i++) {
       var it = L[i], html = "";
       for (var k = 0; k < it.c.length; k++) html += '<button type="button">' + it.c[k] + "</button>";
-      out.push('<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage"><div class="sn-q">'
+      out.push('<div class="sn-quiz-b"><div class="sn-bar"><i></i></div><div class="sn-stage"><div class="' + qCls(it.q) + '">'
         + it.q + '</div><div class="sn-choices' + cols(it.c) + '">' + html + "</div></div></div>"
         + '<div class="sn-quiz-b"><div class="sn-fb ng" style="position:static"><div class="sn-fb-in"><div class="sn-fb-body">'
         + '<div class="sn-fb-mk">' + mk + '</div><p class="sn-fb-t">' + t("ng") + '</p><p class="sn-fb-a">'
@@ -917,6 +919,7 @@
     this.seg(this.i, "cur");
     if (this.eRe) this.eRe.hidden = this.i === 0;
     this.eQ.innerHTML = it.q;
+    this.eQ.className = qCls(it.q);
     this.eC.className = "sn-choices" + cols(it.c);
     this.eC.innerHTML = "";
     var opts = it.c.map(function (s, k) { return { t: s, ok: k === it.a, k: k }; });
