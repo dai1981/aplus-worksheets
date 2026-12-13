@@ -376,3 +376,6 @@ def thesis(r):
 
 from us_sat_rw_bank2 import REC2 as _REC2
 REC += _REC2
+
+from us_sat_rw_bank3 import REC3 as _REC3
+REC += _REC3
