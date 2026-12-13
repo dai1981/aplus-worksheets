@@ -643,6 +643,10 @@ WIC += [
     ("The scholar's translation is {b} to the original poem, keeping its rhythm as well as its meaning.", "faithful", ["unrelated", "superior", "hostile"], "it stays true to the original")]
 
 
+from us_sat_rw_bank2 import TPAIRS2, WIC2   # 2026-12-14: more sentences, fewer repeats
+TPAIRS += TPAIRS2
+WIC += WIC2
+
 UNITS = [("words-in-context", 5, words_in_context, CRAFT, "Words in Context"),
          ("transitions", 9, transitions, EXP, "Transitions"),
          ("boundaries", 10, boundaries, SEC, "Boundaries"),

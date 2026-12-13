@@ -372,3 +372,7 @@ REC = [
 
 def thesis(r):
     return r["hyp"]
+
+
+from us_sat_rw_bank2 import REC2 as _REC2
+REC += _REC2
