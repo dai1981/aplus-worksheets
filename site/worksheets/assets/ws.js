@@ -868,12 +868,7 @@
     this.started = true;
     for (k = 0; k < this.i; k++) this.seg(k, this.ans[k] === "1" ? "ok" : "ng");
     this.tally();
-    var note = document.createElement("p");
-    note.className = "rs-note";
-    note.innerHTML = '<span>' + t("rsNote", { i: this.i + 1, n: items.length }) + '</span><button type="button">' + t("rsReset") + "</button>";
-    this.root.parentNode.insertBefore(note, this.root);
-    note.querySelector("button").addEventListener("click", function () { self.restart(); });
-    this.rsNote = note;
+    // no note above the quiz: the header already shows 2 / 10 and Start over
     gaEv("quiz_resume", { quiz_set: this.setName(), questions: items.length, at: this.i });
     if (this.mix) { this.i--; this.liveRank(this.ans[this.i] === "1"); this.i++; }
     this.draw();
