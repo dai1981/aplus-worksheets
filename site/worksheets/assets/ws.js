@@ -738,7 +738,7 @@
     else if (live && live.p) { h = (live.up ? UPA : "") + bnum(t("rkLive", { p: live.p })); on = true; }
     else if (live && live.left > 0 && !p) h = bnum(t("rkLeft", { n: live.left }));
     else if (p) { h = (T.rkNow ? "<small>" + esc(t("rkNow")) + "</small>" : "") + bnum(t("mixCardP", { p: p })); on = true; }
-    else h = esc(T.rkFirst ? t("rkFirst") : T.rkQ ? t("rkQ") : t("rankBtn"));
+    else h = esc(t("rankBtn"));                              // no rank yet: just "Ranking" (the header is one row)
     if (sp.innerHTML !== h) sp.innerHTML = h;
     a.title = t("mixRank");
     a.setAttribute("aria-live", "polite");
