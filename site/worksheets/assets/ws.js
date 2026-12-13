@@ -677,6 +677,29 @@
     });
   };
 
+  // 高さは 組ごと（下の groupH）。図の ない ふつうの 問題は 低い まま（スマホで「次へ」が 見える）
+  function figOf(it) { return /<svg|<img|<table|qfig/i.test(it.q + " " + (it.c || []).join(" ")); }
+  // 3つの 組：図の ある 問題（hF）、文が 長くて 高い 問題（hT：ふつうの 問題の まん中の 高さの 1.35倍 より 高い）、ふつう（hP）。
+  // 組ごとに いちばん 高い ものに そろえる。ふつうの 問題どうしは 高さが 変わらない
+  Quiz.prototype.groupH = function (A, H) {
+    var P = [], k;
+    for (k = 0; k < A.length; k++) if (!figOf(A[k])) P.push(H[k]);
+    P.sort(function (a, b) { return a - b; });
+    var med = P.length ? P[Math.floor(P.length / 2)] : 0, g = this.grp = {};
+    for (k = 0; k < A.length; k++) {
+      var key = figOf(A[k]) ? "hF" : H[k] > med * 1.35 ? "hT" : "hP";
+      g[A[k].q] = key;
+      if (H[k] > (this[key] || 0)) this[key] = H[k];
+    }
+  };
+  Quiz.prototype.fitH = function (it) {
+    if (!it) return;
+    var g = (this.grp && this.grp[it.q]) || (figOf(it) ? "hF" : "hP"), h0 = this[g] || 0;
+    this.eStage.style.minHeight = h0 ? h0 + "px" : "";
+    var h = this.eStage.scrollHeight;
+    if (h > h0) { this[g] = h; this.eStage.style.minHeight = h + "px"; }
+    if ((this[g] || 0) > this.minH) this.minH = this[g];
+  };
   // measure every question once so the card height never jumps
   Quiz.prototype.lock = function (reset) {
     var L = this.lockAll || this.all;
@@ -703,11 +726,17 @@
         + '</div><button type="button" class="sn-next">' + t("next") + "</button></div></div></div>");
     }
     probe.innerHTML = out.join("");
-    var E = probe.querySelectorAll(".sn-stage,.sn-fb");
-    for (var j = 0; j < E.length; j++) if (E[j].offsetHeight > max) max = E[j].offsetHeight;
+    var E = probe.querySelectorAll(".sn-stage,.sn-fb"), H = [];
+    for (var j = 0; j < L.length; j++) {             // the taller of the question and its answer box
+      H.push(Math.max(E[2 * j].offsetHeight, E[2 * j + 1].offsetHeight));
+      if (H[j] > max) max = H[j];
+    }
     probe.parentNode.removeChild(probe);
-    max = Math.max(max, this.eStage.scrollHeight);
-    if (max > this.minH) { this.minH = max; this.eStage.style.minHeight = max + "px"; }
+    if (reset) { this.hP = 0; this.hT = 0; this.hF = 0; }
+    this.groupH(L, H);
+    if (max > this.minH) this.minH = max;
+    if (this.items && this.items[this.i] && !this.ended) this.fitH(this.items[this.i]);
+    else if (!this.eStage.style.minHeight) this.eStage.style.minHeight = this.hP + "px";
   };
 
   // done mark on the header: a check and the best score (gold when all correct)
@@ -904,8 +933,7 @@
       b.addEventListener("click", function () { self.hit(o.ok, b, o.k); });
       self.eC.appendChild(b);
     });
-    var h = this.eStage.scrollHeight;
-    if (h > this.minH) { this.minH = h; this.eStage.style.minHeight = h + "px"; }
+    this.fitH(this.items[this.i]);
     this.shown = Date.now();
   };
 
