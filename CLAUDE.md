@@ -3262,6 +3262,13 @@ G の問いは「Który wyraz należy do grupy: {g}?」の形にする（「Któ
 catalog は `python3 tools/pl_pol_catalog.py`、トピックは topics.php の `topic_defs_polski_pl()`、core.php の subject_standard・grade_standard に pl/polski、アイコンは本
 klasa 1〜8（41 単元）✓
 
+VN / Tiếng Việt – Ngữ văn（Chương trình môn Ngữ văn, GDPT 2018。lớp 1–5 は Tiếng Việt、lớp 6–9 は Ngữ văn）— country `vn`、subject `tieng-viet`（name「Tiếng Việt – Ngữ văn」、sort 0）、grade `lop-N`、A4。問題はすべて自前のベトナム語。
+生成は `python3 tools/vn_tv.py lop-N [slug|番号 …]`（seed は 390000 + 1000 × lớp + sort）。単元は `tools/vn_tv1.py`（lớp 1–3）・`vn_tv4.py`（4–5）・`vn_tv6.py`（6–7）・`vn_tv8.py`（8–9）の UNITS(grade)、エンジンは pl_pol と同じ形（I・S5・K（vn_sci.K に F））。
+問題関数は `tools/vn_tv_gen.py`（chu_sau・thanh・fill_ck（c/k・g/gh・ng/ngh。誤答は反対側の綴り 3 つ）・mark_find（誤答は同じ文の他の印 2 つ＋他の文の別ラベルの印。[語|xx] の印を足すと同じ文から誤答が出せる）・mark_name・gap・sent_right/sent_wrong・variants（tr/ch・s/x・d/gi/r・l/n・語尾・hỏi/ngã の入れ替えを音節ごとに組み合わせる）・spell・luc_bat）。
+例題の答えに「,」「?」だけを書かない（vn_sci.ok_text が「 ,」で止める。「dấu phẩy」と書く）。mix は他のセットで使い切った問題関数を避けて明示する。domain は R Đọc／W Viết／S Nói và nghe／L Kiến thức tiếng Việt／V Kiến thức văn học、standard_code は「Lớp 7 · Ngữ văn · Kiến thức tiếng Việt」。
+catalog は `python3 tools/vn_tv_catalog.py`、トピックは topics.php の `topic_defs_tieng_viet_vn()`、core.php の subject_standard に vn/tieng-viet、アイコンは本
+lớp 1〜9（45 単元）✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。

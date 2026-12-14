@@ -1474,6 +1474,23 @@ function topic_defs_svenska_se() {
     );
 }
 
+function topic_defs_tieng_viet_vn() {
+    return array(
+        'chu-viet-va-chinh-ta' => array('name' => 'Chữ viết, chính tả và dấu câu', 'in' => '/^(bang-chu-cai|thanh-dieu|c-k-g-gh-ng-ngh|van|viet-hoa-va-dau-cau|dau-cham-dau-phay|chinh-ta-tr-ch-s-x|chinh-ta-d-gi-r|chinh-ta-l-n)$/', 'out' => '/^$/',
+            'blurb' => 'Bảng chữ cái, thanh điệu, vần, quy tắc c/k, g/gh, ng/ngh, viết hoa, dấu câu và chính tả tr/ch, s/x, d/gi/r, l/n.'),
+        'tu-va-tu-loai' => array('name' => 'Từ và từ loại', 'in' => '/^(tu-chi-su-vat-hoat-dong-dac-diem|danh-tu|dong-tu|tinh-tu|dai-tu|ket-tu|tu-don-tu-ghep-tu-lay|so-tu-va-pho-tu|tro-tu-than-tu-tinh-thai-tu|tu-han-viet)$/', 'out' => '/^$/',
+            'blurb' => 'Từ chỉ sự vật, hoạt động, đặc điểm, danh từ, động từ, tính từ, đại từ, kết từ, từ đơn, từ ghép, từ láy, số từ, phó từ, trợ từ, thán từ và từ Hán Việt.'),
+        'nghia-cua-tu' => array('name' => 'Nghĩa của từ', 'in' => '/^(tu-trai-nghia|tu-dong-nghia|tu-dong-am-va-tu-nhieu-nghia|nghia-tuong-minh-va-ham-y)$/', 'out' => '/^$/',
+            'blurb' => 'Từ trái nghĩa, từ đồng nghĩa, từ đồng âm, từ nhiều nghĩa, nghĩa tường minh và hàm ý.'),
+        'cau' => array('name' => 'Câu và thành phần câu', 'in' => '/^(cau-gioi-thieu-hoat-dong-dac-diem|cau-ke-hoi-cam-khien|chu-ngu-vi-ngu|trang-ngu|cau-ghep|thanh-phan-biet-lap|loi-dan-truc-tiep-va-gian-tiep|cac-phuong-cham-hoi-thoai)$/', 'out' => '/^$/',
+            'blurb' => 'Các kiểu câu, chủ ngữ, vị ngữ, trạng ngữ, câu ghép, thành phần biệt lập, lời dẫn và phương châm hội thoại.'),
+        'bien-phap-tu-tu' => array('name' => 'Biện pháp tu từ', 'in' => '/^(bien-phap-so-sanh|bien-phap-nhan-hoa|an-du-hoan-du|noi-qua-va-noi-giam-noi-tranh|bien-phap-tu-tu)$/', 'out' => '/^$/',
+            'blurb' => 'So sánh, nhân hóa, ẩn dụ, hoán dụ, nói quá, nói giảm nói tránh, điệp ngữ, liệt kê, chơi chữ, đảo ngữ và câu hỏi tu từ.'),
+        'van-hoc-va-tao-lap-van-ban' => array('name' => 'Văn học và tạo lập văn bản', 'in' => '/^(truyen-dan-gian|tho-luc-bat|tuc-ngu|tho-duong-luat|van-nghi-luan|nghi-luan-xa-hoi|tac-gia-tac-pham-lop-[6-9])$/', 'out' => '/^$/',
+            'blurb' => 'Truyện dân gian, thơ lục bát, tục ngữ, thơ Đường luật, văn nghị luận và tác giả, tác phẩm lớp 6–9.'),
+    );
+}
+
 function topic_defs_polski_pl() {
     return array(
         'ortografia-i-interpunkcja' => array('name' => 'Ortografia i interpunkcja', 'in' => '/^(alfabet|gloski-i-sylaby|wielka-litera-i-kropka|pisownia-o-z-kreska-i-u|pisownia-rz-i-z-z-kropka|pisownia-ch-i-h|pisownia-nie|interpunkcja-przecinek)$/', 'out' => '/^$/',
@@ -1787,6 +1804,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
     if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
     if ($subject === 'polski' && $country === 'pl') return topic_defs_polski_pl();
+    if ($subject === 'tieng-viet' && $country === 'vn') return topic_defs_tieng_viet_vn();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
