@@ -1275,6 +1275,21 @@ function topic_defs_portugues_br() {
     );
 }
 
+function topic_defs_yuwen_cn() {
+    return array(
+        'pinyin-and-characters' => array('name' => '拼音、识字和写字', 'in' => '/^(hanyu-pinyin|pinyin-and-words|strokes|radicals|alphabetical-lookup|radical-lookup|similar-characters|polyphonic-characters)$/', 'out' => '/^$/',
+            'blurb' => '汉语拼音、笔画和笔顺、偏旁部首、音序和部首查字法、形近字和多音字。'),
+        'words-and-idioms' => array('name' => '词语和成语', 'in' => '/^(antonyms|measure-words|synonyms|reduplicated-words|word-collocations|de-di-de|idioms|idiom-completion|xiehouyu|famous-sayings-and-proverbs)$/', 'out' => '/^$/',
+            'blurb' => '近义词和反义词、量词、ABB式词语、词语搭配、“的地得”、成语、歇后语、名言警句和谚语。'),
+        'sentences-and-punctuation' => array('name' => '句子和标点', 'in' => '/^(end-punctuation|colons-and-quotation-marks|punctuation|conjunctions|sentence-errors|shortening-sentences|transforming-sentences|similes-and-personification|rhetorical-devices)$/', 'out' => '/^$/',
+            'blurb' => '句末标点、冒号和引号、分号省略号破折号书名号、关联词、病句、缩句、句式转换和修辞手法。'),
+        'poems-and-classical-chinese' => array('name' => '古诗词和文言文', 'in' => '/^(ancient-poems|classical-chinese)$/', 'out' => '/^$/',
+            'blurb' => '小学必背古诗：诗句接龙、补全诗句、诗人和朝代，以及《司马光》《学弈》等文言文的字词和内容。'),
+        'reading-and-literature' => array('name' => '阅读和文学常识', 'in' => '/^(fables|myths|four-classic-novels|explanatory-methods|authors-and-works)$/', 'out' => '/^$/',
+            'blurb' => '寓言故事、神话故事、四大名著、说明方法和中外作家作品。'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1642,6 +1657,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
     if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
     if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();
+    if ($subject === 'yuwen' && $country === 'cn') return topic_defs_yuwen_cn();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
