@@ -662,7 +662,7 @@ def UNITS(grade):
           [("«Érase una vez un pastor…»", ["Presenta al personaje."], "planteamiento"), ("«Aquel verano aprendí a nadar.»", ["Cuenta con yo."], "primera persona")],
           [("Confundir el narrador con el autor.", "El narrador es la voz que cuenta; el autor escribe el libro."), ("Poner el problema en el desenlace.", "El problema es el nudo.")],
           [("¿Qué es el protagonista?", "El personaje principal de la historia."), ("¿Dónde está el problema del cuento?", "En el nudo.")],
-          lambda K: std5(K, [("Los elementos", NARR, "¿Qué es {k} en una narración?", "¿Cómo se llama {v}?", dict(fe="{k}: {v}")),
+          lambda K: std5(K, [("Los elementos", NARR, "En una narración, ¿qué significa «{k}»?", "¿Cómo se llama {v}?", dict(fe="{k}: {v}")),
                              ("Las partes", FRAG, "¿A qué parte del cuento pertenece este fragmento? {k}", "¿Qué fragmento pertenece al {v}?", dict(extra=("es el título del cuento",))),
                              ("El narrador", VOZ, "¿Quién cuenta esta historia? {k}", "¿Qué oración está contada por un {v}?", dict(extra=("el autor del libro", "un personaje que no habla")))],
                          ["El nudo es la parte en la que aparece el problema.", "El desenlace resuelve el problema.", "El narrador es la voz que cuenta la historia.",

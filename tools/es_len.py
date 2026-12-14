@@ -64,6 +64,8 @@ def _part(K_, t):
     kw = dict(t[4]) if len(t) > 4 else {}
     if "match" not in kw and any(str(r[0]).rstrip().endswith((".", "?", "!", "»")) for r in t[1]):
         kw["match"] = False           # oraciones: sin «¿Qué pareja es correcta?»
+    if "fe" not in kw and any(str(r[0]).rstrip().endswith((".", "?", "!", "»")) for r in t[1]):
+        kw["fe"] = "{v}: {k}"
     return [(K_.P(t[1], t[2], t[3], **kw), 20)]
 
 
