@@ -140,7 +140,8 @@ CITY = [("Madrid", "Ciudad de México"), ("Sevilla", "Puebla"), ("Toledo", "Tolu
 
 
 def pv(s):
-    for a, b in CITY:
+    s = s.replace("¡callad!", "¡callen!")
+    for a, b in CITY + [(x.lower(), y.lower()) for x, y in CITY]:
         s = re.sub(r"(?<![\wáéíóúñ])" + a + r"(?![\wáéíóúñ])", b, s)
     s = s.replace("en un piso.", "en un departamento.")
     for a, b in (("vosotros", "ustedes"), ("vosotras", "ustedes"), ("Vosotros", "Ustedes"), ("Vosotras", "Ustedes")):

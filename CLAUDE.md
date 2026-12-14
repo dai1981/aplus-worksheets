@@ -3166,7 +3166,7 @@ FR / Français（programmes de français：cycle 2 は BO n° 41 du 31 octobre 2
 活用は `tools/fr_fra_lex.py`（11 の時制・不規則動詞・助動詞と一致）、問題関数は `tools/fr_fra_gen.py`（アルファベット・音節・韻・限定詞・性数・活用・同音異義語・品詞と機能・受動態・過去分詞の一致・詩の音節と韻・関係代名詞・間接話法・否定など）。大文字小文字だけ違う選択肢は ela_common.item_cs。
 fr_sci.esc は que・de を縮約するので、「que est un pronom」「Parce que exprime」のような語の話は fr_fra.esc の _UNQ が元に戻す（新しい形が出たら _UNQ に足す）。プールの数は scratchpad の frpool.py（`python3 frpool.py 学年`）。
 domain は L Lecture et compréhension de l’écrit／E Écriture／G grammaire et conjugaison／O orthographe／V lexique／C Culture littéraire et artistique（lycée は DOM_LY）、standard_code は「Programme de français du cycle 4 · Étude de la langue : lexique」。catalog は `python3 tools/fr_fra_catalog.py`、トピックは topics.php の `topic_defs_francais_fr()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に fr/francais、アイコンは本
-CP〜première（78 単元）✓。次は AR / Lengua → IT / Italiano → BR / Português → CN・TW / 语文・國語 → KR / 국어
+CP〜première（78 単元）✓。次は IT / Italiano → BR / Português → CN・TW / 语文・國語 → KR / 국어
 
 ES / Lengua Castellana y Literatura（LOMLOE：RD 157/2022 Primaria、RD 217/2022 ESO、RD 243/2022 Bachillerato（Lengua Castellana y Literatura I・II））— country `es`、subject `lengua`（name「Lengua Castellana y Literatura」、sort 0）、grade は算数と同じ 1-primaria〜2-bachillerato、A4。問題はすべて自前のスペイン語。
 生成は `python3 tools/es_len.py 学年 [slug|番号 …]`（seed は 168000 + 100 × n + sort）。単元は `tools/es_ll1.py`（1.º・2.º）・`es_ll3.py`（3.º・4.º）・`es_ll5.py`（5.º・6.º）・`es_ll7.py`（1.º・2.º ESO）・`es_ll9.py`（3.º・4.º ESO）・`es_ll11.py`（Bachillerato）の UNITS(grade)。
@@ -3181,6 +3181,12 @@ MX / Español（Nueva Escuela Mexicana: campo formativo Lenguajes, Programas sin
 vosotros は使わない：L.conj が vosotros で None、imperativo の複数は ustedes（= subjuntivo）、es_ll5.imper_fill を差し替え。vosotros の活用形（VOS）・España の語（LEN_LEAKS：zumo・ordenador・móvil・piso・coger・euro など）が残る問題は落とす（ortografía や sílabas の答えが変わるので語は置き換えない）。
 置き換えるのは都市名（CITY：Madrid → Ciudad de México など）・tarta → pastel（EXACT でデータごと）・本文の PATCH だけ。mx_text（数・時制の書き換え）は使わない。トピックは topic_defs_lengua_es() を共用。es_ll* を直したら mx_len.py も実行する
 1.º〜6.º de primaria（48 単元）・1.º〜3.º de secundaria（24）・Lengua y Comunicación I〜III（10）✓
+
+AR / Lengua（NAP de Lengua（primaria, primer y segundo ciclo）・Lengua（secundaria, ciclo básico）・Lengua y Literatura（ciclo orientado））— country `ar`、subject `lengua`（name「Lengua」、sort 0）、grade は 1-grado〜6-grado・1-ano〜6-ano、A4。
+`python3 tools/ar_len.py [学年 [slug|番号 …]]`（引数なしは学年ごとに別のプロセス。seed は 188000 + 100 × n + 番号、足りないときは +7）。España の Lengua の単元（es_ll*）を ar_len.GRADES で割り当てる（1〜6-grado ← 1〜6 primaria（las-lenguas-de-espana は除く）、1・2-ano ← 1・2 ESO、3-ano ← 3 ESO の 4＋4 ESO の 2、4-ano ← 4 ESO の 2＋1 Bach の 3、5・6-ano ← 2 Bach の文法と comentario・literatura hispanoamericana）。
+voseo：L.conj の vos は presente だけ vos の形（cantás・sos・vas）、vosotros は None、命令形は vos（cantá・andá・sé）、問題文・本文の文頭の命令形も imp() で Completá・Leé・Elegí に。España の語・vosotros の形（VOS_ALL）が残る問題は落とす。tarta → torta はデータごと、都市は CITY（Madrid → Buenos Aires など）。
+standard_code は「NAP Lengua, primer ciclo de la primaria · …」、standard_url は educ.ar の NAP。catalog は `python3 tools/ar_len_catalog.py`、トピックは topic_defs_lengua_es() を共用。es_ll* を直したら ar_len.py も実行する
+1.er〜6.º grado（48 単元）・1.er〜6.º año（34）✓
 
 ## 英語（外国語としての英語、subject `english`）
 
