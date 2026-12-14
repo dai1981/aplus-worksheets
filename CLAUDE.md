@@ -3195,7 +3195,16 @@ I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets
 K は it_sci.K（P の back は同じ値の行を誤答にしない。match=False の表は 1 行 1 問なので、足りないときは別の表と合わせる）。it_sci.esc が「a il → al」に縮約する（大文字の冠詞 Il・I は縮約しない）ので、作品名の前に前置詞を書くときは小文字の冠詞か「Quale descrizione corrisponde a {k}?」の形に。「Che cos’è {k}?」は複数の語（le Satire）に使わない。入れ子の «» は “ ” に。
 ページ上部は classe prima・seconda が title・kb ≤ 40、ks ≤ 100、ほかは 60・60・150。プールの確認は scratchpad の itpool.py・itdbg.py。
 domain は Indicazioni の 5 つ（Ascolto e parlato／Lettura／Scrittura／Acquisizione ed espansione del lessico／Elementi di grammatica esplicita）、liceo は Lingua／Letteratura。catalog は `python3 tools/it_ita_catalog.py`、トピックは topics.php の `topic_defs_italiano_it()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に it/italiano、アイコンは本
-classe prima〜quinta liceo（86 単元）✓。次は BR / Português → CN・TW / 语文・國語 → KR / 국어
+classe prima〜quinta liceo（86 単元）✓
+
+BR / Língua Portuguesa（BNCC Língua Portuguesa（Ensino Fundamental）と Linguagens e suas Tecnologias – Língua Portuguesa（Ensino Médio））— country `br`、subject `portugues`（name「Língua Portuguesa」、sort 0）、grade は算数と同じ 1-ano〜9-ano・1-serie〜3-serie、A4。問題はすべて自前のポルトガル語。
+生成は `python3 tools/br_por.py 学年 [slug|番号 …]`（seed は 238000 + 100 × n + sort）。単元は `tools/br_pp1.py`（1º・2º）・`br_pp3.py`（3º〜5º）・`br_pp6.py`（6º・7º）・`br_pp8.py`（8º・9º）・`br_pp10.py`（1ª〜3ª série）の UNITS(grade)。
+I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: std5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・グループ・("名", [(maker, n)])）。br_pp10 は U(…, parts, tft, tff, topic) で部分に lambda K を書ける。K は br_por.KF（br_sci.K に F(fn, *args) と G2(groups, pos, neg, ex)）。
+活用・名詞・音節は `tools/br_por_lex.py`、問題関数は `tools/br_por_gen.py`（音節・強勢・韻・活用・lacuna（穴うめ。半分は「Qual frase está correta?」）・escrita（綴り）・tagq）、印つきの文は `tools/br_por_bank.py`。
+br_pp6 の _cls(rows, ex, q, back)（分類：値は 4 種類以上）・_back(rows, ex, q)（「Qual destas … tem {v}?」だけ）・qual（[trecho|função] の文）、br_pp8 の marca(bank, labs)・certa(rows, good_q, bad_q)（正しい文と誤りの文の組）。
+domain は L Leitura/escuta／P Produção de textos／O Oralidade／A Análise linguística/semiótica／C Campo artístico-literário（Ensino Médio だけ）。esc は de/em/por/a ＋冠詞を縮約するので「Qual é a união de de + o」のような文を書かない。大文字小文字だけ違う選択肢は ela_common.item_cs。プールの確認は scratchpad の brdbg.py・brlen.py・brshow.py
+catalog は `python3 tools/br_por_catalog.py`、トピックは topics.php の `topic_defs_portugues_br()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に br/portugues、アイコンは本（home_text.php・cards.py）
+1º〜9º ano（66 単元）・1ª〜3ª série（22）✓。次は CN・TW / 语文・國語 → KR / 국어
 
 ## 英語（外国語としての英語、subject `english`）
 

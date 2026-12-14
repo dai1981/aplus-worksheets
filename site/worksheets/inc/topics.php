@@ -1256,6 +1256,25 @@ function topic_defs_italiano_it() {
     );
 }
 
+function topic_defs_portugues_br() {
+    return array(
+        'ortografia-e-pontuacao' => array('name' => 'Ortografia, acentuação e pontuação', 'in' => '/^(alfabeto|vogais-e-consoantes|silabas|letra-maiuscula|ordem-alfabetica|digrafos|m-antes-de-p-e-b|r-rr-s-ss-c-e-c-cedilha|silaba-tonica|acentuacao|ortografia-x-ch-g-j-s-z|acentuacao-grafica|mal-mau-mas-mais-e-porques|crase|emprego-da-virgula|pontuacao)$/', 'out' => '/^$/',
+            'blurb' => 'Alfabeto e sílabas, dígrafos, r e rr, s, ss, c e ç, x e ch, g e j, sílaba tônica e acentuação, mal e mau, os porquês, crase, pontuação e vírgula.'),
+        'classes-de-palavras' => array('name' => 'Classes de palavras', 'in' => '/^(masculino-feminino-singular-e-plural|substantivos|adjetivos|pronomes-pessoais|pronomes|genero-numero-e-grau|classes-de-palavras|substantivos-e-adjetivos|numerais|preposicoes-e-contracoes|adverbios-e-adjuntos-adverbiais)$/', 'out' => '/^$/',
+            'blurb' => 'Substantivos e adjetivos, gênero, número e grau, numerais, pronomes, advérbios, preposições e as dez classes de palavras.'),
+        'verbos' => array('name' => 'Verbos', 'in' => '/^(verbos-presente-passado-e-futuro|verbos-conjugacoes-e-tempos|modos-verbais|verbos-regulares|verbos-irregulares|vozes-verbais|formas-nominais-e-locucoes-verbais)$/', 'out' => '/^$/',
+            'blurb' => 'Presente, passado e futuro, as três conjugações, tempos e modos verbais, verbos irregulares, vozes verbais, formas nominais e locuções verbais.'),
+        'sintaxe' => array('name' => 'Sintaxe, concordância e regência', 'in' => '/^(frase-oracao-e-periodo|sujeito-e-predicado|tipos-de-predicado|transitividade-verbal|termos-integrantes|termos-acessorios-e-vocativo|periodo-composto-por-coordenacao|oracoes-subordinadas-substantivas|oracoes-subordinadas-adjetivas|oracoes-subordinadas-adverbiais|concordancia|concordancia-verbal-e-nominal|regencia-verbal-e-nominal|colocacao-pronominal|revisao-gramatical)$/', 'out' => '/^$/',
+            'blurb' => 'Frase, oração e período, sujeito e predicado, transitividade, termos da oração, orações coordenadas e subordinadas, concordância, regência e colocação pronominal.'),
+        'vocabulario-e-sentido' => array('name' => 'Vocabulário e sentido das palavras', 'in' => '/^(sinonimos-e-antonimos|prefixos-e-sufixos|linguagem-figurada|figuras-de-linguagem|denotacao-conotacao-e-paronimos|variacao-linguistica|funcoes-da-linguagem)$/', 'out' => '/^$/',
+            'blurb' => 'Sinônimos e antônimos, prefixos e sufixos, sentido figurado e figuras de linguagem, parônimos, variação linguística e funções da linguagem.'),
+        'leitura-e-producao-de-textos' => array('name' => 'Leitura e produção de textos', 'in' => '/^(palavras-e-frases|textos-do-dia-a-dia|generos-textuais|discurso-direto-e-dialogo|fabulas-e-contos|discurso-direto-e-indireto|conjuncoes-e-coesao|noticia-e-reportagem|coesao-textual|fato-e-opiniao|texto-dissertativo-argumentativo|coesao-e-coerencia|generos-argumentativos|redacao-do-enem|interpretacao-de-textos)$/', 'out' => '/^$/',
+            'blurb' => 'Gêneros textuais, fábulas e contos, discurso direto e indireto, notícia, coesão e coerência, fato e opinião, texto dissertativo-argumentativo e redação do ENEM.'),
+        'literatura' => array('name' => 'Literatura', 'in' => '/^(rimas|generos-literarios-e-versificacao|trovadorismo-humanismo-e-classicismo|quinhentismo-e-barroco|arcadismo|romantismo-poesia|romantismo-prosa|realismo-e-naturalismo|parnasianismo-e-simbolismo|pre-modernismo|semana-de-22-e-primeira-geracao-modernista|segunda-geracao-modernista|geracao-de-45-e-literatura-contemporanea|literaturas-de-lingua-portuguesa)$/', 'out' => '/^$/',
+            'blurb' => 'Rimas e versificação, do Trovadorismo ao Arcadismo, Romantismo, Realismo, Parnasianismo e Simbolismo, Modernismo, literatura contemporânea e literaturas de língua portuguesa.'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1622,6 +1641,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
     if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
+    if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
