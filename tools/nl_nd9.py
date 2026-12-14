@@ -48,7 +48,7 @@ ZOL = {"ow": "onderwerp", "pv": "persoonsvorm", "wg": "werkwoordelijk gezegde (r
 TREMA = [("ideeën", ["ideeen", "idee’en", "idee-en"]), ("zeeën", ["zeeen", "zee’en", "zee-en"]), ("België", ["Belgie", "Belgïe", "Belgie’"]),
          ("knieën", ["knieen", "knie’en", "knie-en"]), ("geïnteresseerd", ["geinteresseerd", "ge-interesseerd", "geïntresseerd"]),
          ("beïnvloeden", ["beinvloeden", "be-invloeden", "beïnfloeden"]), ("naïef", ["naief", "na-ief", "naiëf"]), ("zee-egel", ["zeeëgel", "zeeegel", "zee egel"]),
-         ("na-apen", ["naäpen", "naapen", "na apen"]), ("auto-ongeluk", ["auto’ongeluk", "autoongeluk", "auto ongeluk"]), ("drieënhalf", ["drieenhalf", "drie-en-half", "drie en half"]),
+         ("na-apen", ["na’apen", "naapen", "na apen"]), ("auto-ongeluk", ["auto’ongeluk", "autoongeluk", "auto ongeluk"]), ("drieënhalf", ["drieenhalf", "drie-en-half", "drie en half"]),
          ("cafés", ["café’s", "cafe’s", "café-s"]), ("foto’s", ["fotos", "foto-s", "fotoos"]), ("skiën", ["skieën", "skien", "ski-en"]),
          ("Indiaas", ["Indisch", "Indiaans", "indiaas"]), ("Europese", ["europese", "Europesche", "Europeeze"]), ("Nederlandse", ["nederlandse", "Nederlandsche", "Neederlandse"]),
          ("de Noordzee", ["de noordzee", "de Noord-zee", "de noord zee"]), ("Zuid-Holland", ["zuid-Holland", "Zuid Holland", "zuidholland"]),

@@ -128,6 +128,62 @@ VL_LEAKS = ["Nederland", "groep 3", "groep 4", "groep 5", "groep 6", "groep 7", 
             "Friesland", "AMS-IX", "Autoriteit Persoonsgegevens", "BSN", "Auteurswet", "computervredebreuk", "Kindertelefoon", "Fraudehelpdesk", "Helpwanted", "Gelderland", "Holland", "Zeeland", "Limburg (NL)", "Drenthe", "Overijssel", "Flevoland", "pinnen", "gulden", "kwartje", "dubbeltje"]
 
 
+# ------------------------------------------------------------ Vlaanderen: Nederlands（nl_ned の単元。語の問題の答えを変えないよう、事実の文と地名だけを直す）
+NED_PRE = [
+    ("Nederlandse literatuurgeschiedenis", "Nederlandstalige literatuurgeschiedenis"), ("Nederlandse literatuur", "Nederlandstalige literatuur"),
+    ("Nederland, Nederlandse, Zuid-Holland", "België, Belgische, West-Vlaanderen"),
+    ("Koningsdag is het gezelligste feest", "De nationale feestdag is het gezelligste feest"), ("Op 27 april is het Koningsdag", "Op 21 juli is het de nationale feestdag"),
+    ("Nederland ligt voor een groot deel onder zeeniveau. Daarom zijn er dijken en gemalen. Zonder die dijken zou veel land onder water staan.",
+     "De Belgische kust ligt laag. Daarom zijn er duinen en dijken. Zonder die bescherming zouden de polders onder water staan."),
+    ("Nederland ligt voor een groot deel onder zeeniveau.", "De Belgische kust ligt laag."), ("Daarom zijn er dijken en gemalen.", "Daarom zijn er duinen en dijken."),
+    ("Zonder die dijken zou veel land onder water staan.", "Zonder die bescherming zouden de polders onder water staan."), ("Gemalen zijn molens.", "Duinen zijn van zand."),
+    ("Het Waddengebied is uniek. Twee keer per dag valt de zeebodem droog. Daardoor leven er dieren die je nergens anders vindt.",
+     "Het Zwin is uniek. Twee keer per dag stroomt er zeewater binnen. Daardoor leven er planten en vogels die je nergens anders vindt."),
+    ("Het Waddengebied is uniek.", "Het Zwin is uniek."), ("Twee keer per dag valt de zeebodem droog.", "Twee keer per dag stroomt er zeewater binnen."),
+    ("Daardoor leven er dieren die je nergens anders vindt.", "Daardoor leven er planten en vogels die je nergens anders vindt."),
+    ("Zeehonden zijn schattig.", "Ooievaars zijn groot."), ("Je kunt er wadlopen.", "Je kunt er vogels kijken."),
+    ("De Waddenzee: het ontstaan, de dieren, het toerisme en de bescherming.", "Het Zwin: het ontstaan, de vogels, het toerisme en de bescherming."),
+    ("De Rijn stroomt door Nederland", "De Schelde stroomt door België"), ("De Rijn, een grote rivier, stroomt door Arnhem", "De Schelde, een grote rivier, stroomt door Antwerpen"),
+    ("In 1940 viel Duitsland Nederland binnen, in 1945 werd het land bevrijd.", "In 1940 viel Duitsland België binnen, in 1944 werd het land bevrijd."),
+    ("Volgens de GGD", "Volgens de Hoge Gezondheidsraad"),
+    ("In Nederland spreken mensen ook dialecten en het Fries, een officiële taal in Friesland.",
+     "In Vlaanderen spreken mensen ook dialecten, zoals het West-Vlaams. In België zijn Nederlands, Frans en Duits de officiële talen."),
+    ("zoals Twents", "zoals West-Vlaams"), ("een officiële tweede taal in Nederland", "een van de drie officiële talen in België"),
+    ("Fries is een officiële taal in Nederland.", "Duits is een officiële taal in België."), ("Fries is een dialect van het Nederlands.", "Duits is een dialect van het Nederlands."),
+    ("Fries is een aparte taal.", "Duits is een aparte taal."), ("Fries is een aparte, officiële taal.", "Duits is een aparte, officiële taal in België."),
+    ("Fries", "Duits"),
+    ("Amsterdam is de mooiste stad van Nederland", "Brugge is de mooiste stad van België"), ("Amsterdam, de hoofdstad van Nederland", "Brussel, de hoofdstad van België"),
+    ("Amsterdam is de hoofdstad van Nederland", "Brussel is de hoofdstad van België"), ("Amsterdam, de hoofdstad", "Brussel, de hoofdstad"),
+    ("Zuid-Holland", "West-Vlaanderen"), ("zuid-Holland", "west-Vlaanderen"), ("Zuid Holland", "West Vlaanderen"), ("zuidholland", "westvlaanderen"),
+    ("bij Texel", "bij Oostende"), ("op Texel", "in Oostende"), ("op Schiphol", "in Zaventem"), ("Schiphol", "Zaventem"),
+    ("de doorstroomtoets", "de Vlaamse toetsen"), ("doorstroomtoets", "Vlaamse toetsen"), ("Cito-toets", "Vlaamse toets"),
+]
+NED_CITY = [(r"\bAmsterdam\b", "Brussel"), (r"\bUtrecht\b", "Leuven"), (r"\bGroningen\b", "Gent"), (r"\bRotterdam\b", "Antwerpen"), (r"\bArnhem\b", "Hasselt"),
+            (r"\bDen Haag\b", "Brugge"), (r"\bEindhoven\b", "Mechelen")]
+NED_DROP = ["Waddenzee", "Friesland", "Twente", "polderwater"]
+NED_LEAKS = VL_LEAKS + ["Amsterdam", "Utrecht", "Groningen", "Rotterdam", "Texel", "Schiphol", "GGD", "Koningsdag", "doorstroomtoets", "Twents", "Fries", "Waddengebied", "Arnhem", "SLO"]
+
+
+def _ned_node(s):
+    for a, b in NED_PRE:
+        s = s.replace(a, b)
+    s = re.sub(r"\b[Gg]roep 1[–-]2\b|\b[Gg]roep 1 en 2\b", "de kleuterklas", s)
+    s = re.sub(r"\b([Ii]n |[Uu]it |[Vv]oor |[Vv]an )?[Gg]roep ([3-8])\b", lambda m: (m.group(1) or "") + ("het " if m.group(1) else "") + _ORD[int(m.group(2)) - 2] + " leerjaar", s)
+    s = re.sub(r"\b([Ii]n |[Uu]it |[Vv]oor |[Vv]an )?[Kk]las ([1-3])\b(?! *[–-] *\d)", lambda m: (m.group(1) or "") + ("het " if m.group(1) else "") + _ORD[int(m.group(2))] + " jaar", s)
+    s = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", NB, s)
+    for a, b in NED_CITY:
+        s = re.sub(a, b, s)
+    s = re.sub(r"\bin Nederland\b", "in België", s)
+    s = re.sub(r"\bvan Nederland\b", "van België", s)
+    s = re.sub(r"\bNederland\b", "België", s)
+    for a, b in [(r"\bbasisschool\b", "lagere school"), (r"\bBasisschool\b", "Lagere school"), (r"\bprimair onderwijs\b", "lager onderwijs"),
+                 (r"\bonderbouw van het voortgezet onderwijs\b", "eerste graad van het secundair onderwijs"), (r"\bonderbouw vo\b", "secundair onderwijs"),
+                 (r"\bvoortgezet onderwijs\b", "secundair onderwijs"), (r"\bbrugklas\b", "1ste jaar"), (r"\bconceptkerndoelen\b", "eindtermen"),
+                 (r"\bkerndoelen\b", "minimumdoelen"), (r"\bKerndoelen\b", "Minimumdoelen"), (r"\bSLO\b", "Vlaamse overheid")]:
+        s = re.sub(a, b, s)
+    return s
+
+
 # ------------------------------------------------------------ Fédération Wallonie-Bruxelles
 FR_VILLES = {"Paris": "Bruxelles", "Lyon": "Liège", "Marseille": "Charleroi", "Toulouse": "Namur", "Bordeaux": "Mons", "Lille": "Tournai",
              "Nantes": "Louvain-la-Neuve", "Strasbourg": "Arlon", "Nice": "Wavre", "Rennes": "Verviers", "Montpellier": "Mouscron",

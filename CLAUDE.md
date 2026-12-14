@@ -3232,6 +3232,8 @@ I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets
 domain は S Spelling／G Taalbeschouwing en grammatica／W Woordenschat／L Lezen／C Schrijven／M Mondelinge taalvaardigheid／T Literatuur、standard_code は「Kerndoelen Nederlands · Spelling」「Conceptkerndoelen Nederlands onderbouw vo · …」。
 catalog は `python3 tools/nl_ned_catalog.py`、トピックは topics.php の `topic_defs_nederlands_nl()`（単元 slug を ^(…)$ で列挙。be-vl も共用）、core.php の subject_standard・grade_standard に nl/nederlands、アイコンは本
 groep 3〜klas 3（45 単元）✓
+BE-VL / Nederlands（minimumdoelen Nederlands basisonderwijs、eindtermen Nederlands eerste en tweede graad）— subject `nederlands`（sort 0）、grade leerjaar-1〜6・secundair-1〜3。`python3 tools/be_run.py vl ned [leerjaar-1 …]`（kind nlf：groep-N → leerjaar-(N−2)、klas-N → secundair-N）、catalog は `python3 tools/bevl_ned_catalog.py`。
+語の問題の答えを変えないよう、be_common の _ned_node は事実の文と地名だけを直す（NED_PRE：Koningsdag → nationale feestdag、Waddengebied → het Zwin、Fries → Duits（officiële taal in België）、Amsterdam → Brussel、Zuid-Holland → West-Vlaanderen など、Nederlandse literatuur → Nederlandstalige literatuur。stoep・Nederlandse などの語は変えない）。NED_LEAKS が残ると止まる。nl_nd* を直したら be_run.py vl ned も実行する。45 単元 ✓
 
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。

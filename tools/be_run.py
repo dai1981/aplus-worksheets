@@ -46,6 +46,7 @@ FR_INF = [("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"), ("seconde", "s
 FR_FRA = [("cp", "p1"), ("ce1", "p2"), ("ce2", "p3"), ("cm1", "p4"), ("cm2", "p5"), ("6e", "p6"), ("5e", "s1"), ("4e", "s2"), ("3e", "s3"),
           ("seconde", "s4"), ("premiere", "s5")]
 FR_STD_FRA = "https://ifpc.cfwb.be/v5/documents/tc/refFRALA.pdf"
+VL_NED = [("groep-%d" % g, "leerjaar-%d" % (g - 2)) for g in range(3, 9)] + [("klas-%d" % k, "secundair-%d" % k) for k in (1, 2, 3)]
 SKIP = {("vl", "science", "water-in-nederland")}
 SLUG = {("vl", "dieren-in-nederland"): "dieren-in-belgie", ("fr", "orthographe-grammaticale-pour-le-brevet"): "orthographe-grammaticale-pour-le-ce1d"}
 
@@ -78,11 +79,11 @@ def one(comm, kind, sgrade, src, bgrade, off):
     import be_common as B
     global REAL_WRITE
     REAL_WRITE = ws_common.write_unit
-    node = B._vl_node if comm == "vl" else (B._fra_node if kind == "frf" else B._fr_node)
-    lk = B.VL_LEAKS if comm == "vl" else (B.FRA_LEAKS if kind == "frf" else B.FR_LEAKS)
+    node = B._ned_node if kind == "nlf" else B._vl_node if comm == "vl" else (B._fra_node if kind == "frf" else B._fr_node)
+    lk = B.NED_LEAKS if kind == "nlf" else B.VL_LEAKS if comm == "vl" else (B.FRA_LEAKS if kind == "frf" else B.FR_LEAKS)
     got = []
 
-    drop = B.VL_DROP if comm == "vl" else (B.FRA_DROP if kind == "frf" else B.FR_DROP)
+    drop = B.NED_DROP if kind == "nlf" else B.VL_DROP if comm == "vl" else (B.FRA_DROP if kind == "frf" else B.FR_DROP)
 
     def fix_item(itm):
         if not itm:
@@ -97,7 +98,7 @@ def one(comm, kind, sgrade, src, bgrade, off):
         itm["c"] = [B.apply(c, node) for c in itm["c"]]
         if B.leaks(itm["q"] + " " + " ".join(itm["c"]) + " " + itm["e"], lk):
             return None
-        if len({re.sub(r"\s+", " ", c).strip() if kind == "frf" else re.sub(r"\s+", " ", c).strip().lower() for c in itm["c"]}) != 4:
+        if len({re.sub(r"\s+", " ", c).strip() if kind in ("frf", "nlf") else re.sub(r"\s+", " ", c).strip().lower() for c in itm["c"]}) != 4:
             return None
         return itm
 
@@ -114,7 +115,7 @@ def one(comm, kind, sgrade, src, bgrade, off):
         om = fr_common.mcq
         fr_common.mcq = lambda *a, **k: fix_item(om(*a, **k))
         fr_common.write_unit = cap
-    if kind == "frf":
+    if kind in ("frf", "nlf"):
         import sci_common
         ot = sci_common.Unit.take
 
@@ -125,10 +126,15 @@ def one(comm, kind, sgrade, src, bgrade, off):
                 return (g, c) if c is not None else g
             return ot(self, [wrap(m) for m in makers], n, **kw)
         sci_common.Unit.take = take
-        import fr_fra
-        fr_fra.write_unit = cap
-        us = fr_fra.units(sgrade)
-        fr_fra.build(sgrade, us[int(src) - 1], int(src))
+        if kind == "nlf":
+            import nl_ned
+            nl_ned.write_unit = cap
+            nl_ned.build(sgrade, nl_ned.units(sgrade)[int(src) - 1], int(src))
+        else:
+            import fr_fra
+            fr_fra.write_unit = cap
+            us = fr_fra.units(sgrade)
+            fr_fra.build(sgrade, us[int(src) - 1], int(src))
     elif kind in ("nli", "fri"):
         orig = B.apply
         B.apply = lambda t, nd: "".join(p if p.startswith("<span class='code'>") else orig(p, nd) for p in CODE_RE.split(t)) if isinstance(t, str) else t
@@ -174,6 +180,7 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
     sci = kind in ("nls", "frs")
     inf = kind in ("nli", "fri")
     fra = kind == "frf"
+    ned = kind == "nlf"
     u = dict(u)
     slug = SLUG.get((comm, u["slug"]), u["slug"])
     for k in ("title", "short_title", "meta_desc", "key_big", "key_sub", "body_html", "domain"):
@@ -183,7 +190,15 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
     summ = B.apply(_strip_paren(u["standard_text"]), node)
     gn = gname(comm, bgrade)
     dom = u["domain"]
-    if fra:
+    if ned:
+        if bgrade.startswith("leerjaar-"):
+            code = "Minimumdoelen Nederlands · %s" % dom
+            url, std = VL_STD_BASIS, "%s (samenvatting; minimumdoelen Nederlands voor het basisonderwijs, Vlaanderen, %s)." % (summ, gn)
+        else:
+            code = "Eindtermen eerste graad · Nederlands · %s" % dom if bgrade in ("secundair-1", "secundair-2") else "Eindtermen tweede graad · Nederlands · %s" % dom
+            url, std = VL_STD_SEC, "%s (samenvatting; eindtermen Nederlands secundair onderwijs, Vlaanderen, %s)." % (summ, gn)
+        seo = "%s – Nederlands %s: werkbladen met oplossingen" % (u["short_title"], gn)
+    elif fra:
         if bgrade[0] == "s" and int(bgrade[1]) >= 4:
             code = "Compétences terminales · Français · %s" % dom
             std = "%s (résumé ; compétences terminales en français, humanités générales et technologiques, dans le prolongement du référentiel de français et de langues anciennes du tronc commun, Fédération Wallonie-Bruxelles, %s)." % (summ, gn)
@@ -252,13 +267,21 @@ def write_be(comm, kind, sgrade, bgrade, u, node, lk):
         assert not B.leaks(s["title"], lk), (slug, s["title"])
     for k in ("country", "subject", "grade"):
         u.pop(k, None)
-    subj = "francais" if fra else ("informatica" if comm == "vl" else "informatique") if inf else "science" if sci else ("wiskunde" if comm == "vl" else "maths")
+    subj = "nederlands" if ned else "francais" if fra else ("informatica" if comm == "vl" else "informatique") if inf else "science" if sci else ("wiskunde" if comm == "vl" else "maths")
     REAL_WRITE("be-" + comm, subj, bgrade, u)
 
 
 # ------------------------------------------------------------ alles
 def jobs(comm, only):
     out = []
+    if comm == "vl" and only and only[0] == "ned":
+        import nl_ned
+        for s, b in VL_NED:
+            if only[1:] and b not in only[1:]:
+                continue
+            for i in range(1, len(nl_ned.units(s)) + 1):
+                out.append(("nlf", s, str(i), b))
+        return out
     if comm == "vl":
         import nl_run
         import nl_sci
