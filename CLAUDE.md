@@ -3747,4 +3747,8 @@ EGen は maker ごとに分け前の約 2 倍まで（表の問題は合わせ�
 BR / ENEM（INEP の Matrizes de Referência。Matemática・Ciências da Natureza・Linguagens。Redação・Ciências Humanas はなし）— country `br`、subject `enem`（name「ENEM」、sort 6）、grade は área：`matematica`（sort 1）・`ciencias-da-natureza`（2）・`linguagens`（3）。is_exam_subject に enem、core.php の $J['pt-BR'] に tierExam・ex_*。
 生成は `python3 tools/br_enem.py matematica [slug|番号] [--dry]`（seed は 880000 + 10000 × área + sort、エンジンは in_exam.EGen）。単元は `tools/br_enem_units.py` の U(slug, dom, title, short, kb, ks, std, src)、src は BR の単元（数学は gen_br_matematica_* を mix・unit を横取りして maker を取り出す、理科は br_sci の単元の sets、Linguagens は br_por の単元）。本文は最初の元の単元、FAQ は元の単元から BNCC・コード・学年の行を除いて集める。standard_code は「ENEM Matemática: Funções」
 Matemática 16・Ciências da Natureza 11・Linguagens 6（33 単元）✓
-次の試験: 수능（kr）、YKS・LGS（tr）、UTBK（id）
+KR / 수능（대학수학능력시험。2028학년도 수능부터 2022 개정 교육과정：국어・수학（대수・미적분Ⅰ・확률과 통계）・영어は選択なし、탐구は통합과학。한국사・통합사회はなし）— country `kr`、subject `suneung`（name「수능」、sort 5）、grade は영역：`korean`（sort 1）・`math`・`english`・`integrated-science`。is_exam_subject に suneung、gs() は「수능 수학」、core.php の $J['ko'] に tierExam・ex_*。
+生成は `python3 tools/kr_suneung.py math [slug|番号] [--dry]`（seed は 890000 + 10000 × 영역 + sort、エンジンは in_exam.EGen）。単元は `tools/kr_suneung_units.py` の U(slug, dom, title, short, kb, ks, std, what, src)。src は 수학 [(kr_h3/h4/h5/h1, build のキー)]（module.unit を横取りして spec、module.R を差し替え）、통합과학 [(grade, slug)]（kr_sci、物理学・化学・생명과학・지구과학・중학교の単元も足して 13 前後）、국어 [(grade, slug)]（kr_kor、초등 4〜중3）、영어 [(grade, slug)]（en_ko_grade_9〜12）。
+「다음 중 짝 지은 것이 옳은/옳지 않은 것은?」は単元で 150 問まで（足りなければ 220・300…と上げる）。in_exam.NAMES を韓国の名前に替えて重複を判定
+국어 5・수학 14・영어 7・통합과학 4（30 単元）✓
+次の試験: YKS・LGS（tr）、UTBK（id）
