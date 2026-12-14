@@ -92,7 +92,7 @@ site_header($crumbs);
 <h1><?= h($subject['name']) ?><?= zt('學習單：依主題找') ?></h1>
 <div class="sx-hero"><p><?= zt('每個主題頁收錄這個主題的所有單元，從最早學到的年級排到最後的年級，依照') ?><?= h($country['standard']) ?>。</p></div>
 <?php else: ?>
-<h1><?= h($subject['name']) ?> Quiz &amp; Worksheets by Topic</h1>
+<h1><?= h($subject['name']) ?> Quizzes &amp; Worksheets by Topic</h1>
 <div class="sx-hero"><p>Each topic page collects every skill on that topic, from the first <?= h(strtolower(rtrim(T('grades'), 's'))) ?> it is taught to the last, aligned to the <?= h($country['standard']) ?>.</p></div>
 <?php endif; ?>
 <ul class="sx-list">

@@ -1421,7 +1421,7 @@ T["en"]["m_lead"] = ("Maths, science, English and computing. Each topic follows 
                      "100 practice questions and a printable worksheet. Free for home and the classroom.")
 A["en"]["desc"] = A["en"]["desc"].replace("maths worksheets for", "maths, science, English and computing quizzes & worksheets for")
 A["en"]["mw"] = (A["en"]["mw"][0], A["en"]["mw"][1], "Maths, science, English and computing. " + A["en"]["mw"][2])
-T["en"]["p_m"] = "Quiz & Worksheets"
+T["en"]["p_m"] = "Quizzes & Worksheets"
 # 「何を学べる？」の答えにも 理科・英語・情報
 for _L, (_a, _b) in {
  "vi": ("Toán theo", "Toán, khoa học, tiếng Anh và tin học theo"),

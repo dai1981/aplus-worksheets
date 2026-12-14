@@ -14,7 +14,7 @@ FREE = ("A short lesson with worked examples and common mistakes, 100 practice q
 # 国ごと：教科（id, 見出し, 説明, [(サブ見出し, 国コード, 教科, 基準)]）
 C = {
  "us": dict(
-  title="Free Math, ELA, Science and Computer Science Quiz & Worksheets, Kindergarten to High School | aplus",
+  title="Free Math, ELA, Science and Computer Science Quizzes & Worksheets, Kindergarten to High School | aplus",
   desc="Free math, English language arts, science and computer science worksheets from Kindergarten to high school, matched to Common Core, TEKS, NGSS and the CSTA standards: Algebra 1 to Precalculus, Biology, Chemistry, Physics and AP Computer Science. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for every grade.</em>",
   hp="Matched to Common Core, TEKS and NGSS. A short lesson, 100 practice questions and a printable PDF for every topic.",
@@ -30,7 +30,7 @@ C = {
        ("Which grade should my child start with?", "Start with your child's current grade. If it feels hard, go back one grade for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "uk": dict(
-  title="Free Maths, English, Science and Computing Quiz & Worksheets, Year 1 to Year 13 (GCSE, A Level) | aplus",
+  title="Free Maths, English, Science and Computing Quizzes & Worksheets, Year 1 to Year 13 (GCSE, A Level) | aplus",
   desc="Free maths, English, science and computing worksheets for Year 1 to Year 13, matched to the National Curriculum in England, with KS2 SATs (SPaG), GCSE and A level practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
   h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the National Curriculum, GCSE and A level. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
@@ -46,7 +46,7 @@ C = {
        ("Which year should my child start with?", "Start with your child's current year. If it feels hard, go back one year for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "au": dict(
-  title="Free Maths, English, Science and Digital Technologies Quiz & Worksheets, Foundation to Year 12 | aplus",
+  title="Free Maths, English, Science and Digital Technologies Quizzes & Worksheets, Foundation to Year 12 | aplus",
   desc="Free maths, English, science and Digital Technologies worksheets matched to the Australian Curriculum v9.0, from Foundation to Year 12, with NAPLAN practice. Each topic has a short lesson, 100 questions with answers and a printable A4 PDF. No sign-up.",
   h1="Free worksheets<br><em>for every year.</em>",
   hp="Matched to the Australian Curriculum v9.0. A short lesson, 100 practice questions and a printable A4 PDF for every topic.",
@@ -62,7 +62,7 @@ C = {
        ("Which year should my child start with?", "Start with your child's current year. If it feels hard, go back one year for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "ca": dict(
-  title="Free Math, Language, Science and Computer Science Quiz & Worksheets for Canada: Ontario and BC | aplus",
+  title="Free Math, Language, Science and Computer Science Quizzes & Worksheets for Canada: Ontario and BC | aplus",
   desc="Free math, language and English, science and computer science worksheets matched to the Ontario and British Columbia curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for your province and grade.</em>",
   hp="Matched to the Ontario and BC curricula. A short lesson, 100 practice questions and a printable PDF for every topic.",
@@ -78,7 +78,7 @@ C = {
        ("Which grade should my child start with?", "Start with your child's current grade. If it feels hard, go back one grade for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "sg": dict(
-  title="Free Maths, English, Science and Computing Quiz & Worksheets, Primary 1 to JC 2 (PSLE, O-Level) | aplus",
+  title="Free Maths, English, Science and Computing Quizzes & Worksheets, Primary 1 to JC 2 (PSLE, O-Level) | aplus",
   desc="Free maths, English, science and computing worksheets for Primary 1 to JC 2, matched to the Singapore MOE syllabus, with PSLE, O-Level and A-Level practice. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for your level.</em>",
   hp="Matched to the MOE syllabus. A short lesson, 100 practice questions and a printable PDF for every topic.",
@@ -123,7 +123,7 @@ def build(c):
                 tot += len(us)
                 items.append(("%s%s %s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc") else "", name, sb["name"].lower()),
                               "%s/worksheets/%s/%s/%s/" % (SITE, cc, sb["slug"], slug)))
-    h2w = "Quiz & worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
+    h2w = "Quizzes & worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s topics</small></h2></div>\n'
             '%s\n</div></section>\n' % (ICO_M, h2w, "{:,}".format(tot), body))
@@ -153,7 +153,7 @@ def build(c):
             g["about"] = [x["name"] for x in cards.subjects(ccs[0])]
             g.pop("educationalAlignment", None)
         if g["@type"] == "ItemList":
-            g["name"] = "Quiz & worksheets by grade"
+            g["name"] = "Quizzes & worksheets by grade"
             g["itemListElement"] = [{"@type": "ListItem", "position": k + 1, "name": a, "url": b} for k, (a, b) in enumerate(items)]
         if g["@type"] == "FAQPage":
             g["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]
