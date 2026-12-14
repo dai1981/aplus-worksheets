@@ -1697,6 +1697,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
     if ($subject === 'deutsch' && ($country === 'at' || $country === 'ch')) return topic_defs_deutsch_dach($country);
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
+    if ($subject === 'francais' && $country === 'be-fr') { $t = topic_defs_francais_fr(); foreach ($t as $k => $v) { $t[$k]['in'] = str_replace('pour-le-brevet', 'pour-le-ce1d', $v['in']); $t[$k]['blurb'] = str_replace(array('du brevet', 'au brevet', 'brevet', ' du bac', ' bac'), array('du CE1D', 'au CE1D', 'CE1D', ' des examens', ' examens'), $v['blurb']); } return $t; }
     if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
     if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();
     if ($subject === 'yuwen' && $country === 'cn') return topic_defs_yuwen_cn();

@@ -191,6 +191,33 @@ FR_LEAKS = ["3018", "NSI", "SNT", "CNIL", "Éducation nationale", "collège", "l
             " CP", "CE1", "CE2", "CM1", "CM2", "soixante-dix", "quatre-vingt-dix", "soixante et onze", "SNCF", "La Poste", "francs"]
 
 
+# Français（国語）：文学の事実（France・Paris など）は変えない。学年・試験の名前だけ
+FRA_DROP = ["dictée au brevet", "points au brevet", "épreuve du brevet", "épreuve anticipée", "oral du bac", "écrit du bac", "coefficient"]
+FRA_PRE = [(r"Combien de points vaut la dictée au brevet(\s?)\?", r"L’orthographe compte-t-elle au CE1D\1?"),
+           (r"La dictée fait partie de l’épreuve de français", "Oui : l’orthographe fait partie de l’épreuve de français"),
+           (r"\bau brevet\b", "au CE1D"), (r"\bdu brevet\b", "du CE1D"), (r"\ble brevet\b", "le CE1D"), (r"\bbrevet\b", "CE1D"),
+           (r"\bau bac\b", "aux examens"), (r"\bdu bac\b", "des examens"), (r"\ble bac\b", "les examens"), (r"\bLe bac\b", "Les examens"),
+           (r"\bAu bac\b", "Aux examens"), (r"\bbac de français\b", "examen de français"), (r"\bbac\b", "examens"),
+           (r"\bprogramme de français du cycle [234]\b", "référentiel de français"), (r"\bau collège\b", "dans le secondaire"), (r"\bau lycée\b", "dans le secondaire supérieur"),
+           (r"\bdu collège\b", "du secondaire"), (r"\bdu lycée\b", "du secondaire supérieur"), (r"\bcollégiens?\b", "élèves"), (r"\blycéens?\b", "élèves"),
+           (r"\bcycle [234]\b", "tronc commun")]
+FRA_LEAKS = ["Éducation nationale", "collège", "lycée", "brevet", "baccalauréat", " bac ", "cycle 2", "cycle 3", "cycle 4", "BO ", "eduscol", "Eduscol",
+             " CP", "CE1", "CE2", "CM1", "CM2", "soixante-dix", "quatre-vingt-dix", "soixante et onze"]
+
+
+def _fra_node(s):
+    for a, b in FRA_PRE:
+        s = re.sub(a, b, s)
+    s = septante(s)
+    s = re.sub(r"\bdîner(s?)\b", r"souper\1", s)
+    s = re.sub(r"\b(CP|CE1|CE2|CM1|CM2)\b", lambda m: GRADE_FR[m.group(1)], s)
+    s = re.sub(r"\((6e|5e|4e|3e|seconde|première|terminale)\)", lambda m: "(" + {"6e": "P6", "5e": "S1", "4e": "S2", "3e": "S3", "seconde": "S4", "première": "S5", "terminale": "S6"}[m.group(1)] + ")", s)
+    s = re.sub(r"\b(en|de) (6e|5e|4e|3e)\b(?=\s*[,.;:)!?]|\s*$)", lambda m: m.group(1) + " " + {"6e": "P6", "5e": "S1", "4e": "S2", "3e": "S3"}[m.group(2)], s)
+    s = re.sub(r"\b(en|de) (seconde|première|terminale)(?=\s*[,.;:)!?]|\s*$)",
+               lambda m: m.group(1) + " " + {"seconde": "S4", "première": "S5", "terminale": "S6"}[m.group(2)], s)
+    return s
+
+
 # ------------------------------------------------------------ gemeinsam
 def apply(s, node):
     if not isinstance(s, str):

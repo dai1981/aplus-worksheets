@@ -3221,6 +3221,9 @@ AT / CH Deutsch（Österreich: Lehrplan der Volksschule・Mittelschule/AHS-Unter
 AT: Schulstufe 1–11 ← DE Klasse 1–11、12 ← DE 12 + 13。CH: 1.–9. Klasse ← DE 1–9（s-laute は除く）、Gymnasium 1–4 ← DE 10–13。CH は ß → ss・„“ → «»、ß をなくすと選択肢が重なる・ß という文字を話題にする問題は作り直す（NoSZ。daß の誤答は「das,」に）。
 standard_code は「Lehrplan der Volksschule · Deutsch · Schreiben」「Lehrplan 21 · Deutsch · D.5 Sprache(n) im Fokus」。トピックは topic_defs_deutsch_dach()。de_dd* を直したら dach_deu.py も実行する
 AT Deutsch 90 単元・CH Deutsch 89 単元 ✓
+BE-FR / Français（référentiel de français et de langues anciennes du tronc commun（refFRALA）、S4–S5 は compétences terminales）— subject `francais`（sort 0）、grade p1〜s5。`python3 tools/be_run.py fr fra [p1 …]`（kind frf：France の fr_fra の単元を cp→p1 … premiere→s5 で作る）、catalog は `python3 tools/befr_fra_catalog.py`。
+国語なので文学の事実（France・Paris・Notre-Dame de Paris）は変えない：be_common._fra_node は学年・試験（brevet → CE1D、bac → examens）・septante・souper だけ、FRA_LEAKS・FRA_DROP。slug の pour-le-brevet → pour-le-ce1d。fr_fra を直したら be_run.py fr fra も実行する。78 単元 ✓
+
 
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
