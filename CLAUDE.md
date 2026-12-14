@@ -3207,12 +3207,13 @@ catalog は `python3 tools/br_por_catalog.py`、トピックは topics.php の `
 1º〜9º ano（66 単元）・1ª〜3ª série（22）✓
 
 CN / 语文（义务教育语文课程标准（2022年版）。単元は統編版の内容）— country `cn`、subject `yuwen`（name「语文」、sort 0）、grade `grade-N`、A4。问题はすべて自前の简体中文。
-生成は `python3 tools/cn_yw.py 学年 [slug|番号 …]`（seed は 170000 + 100 × 学年 + sort）。単元は `tools/cn_yw1.py`（一・二年级）・`cn_yw3.py`（三・四）・`cn_yw5.py`（五・六）の UNITS(g)（cn_yw.module_of）。
+生成は `python3 tools/cn_yw.py 学年 [slug|番号 …]`（seed は 170000 + 100 × 学年 + sort）。単元は `tools/cn_yw1.py`（一・二年级）・`cn_yw3.py`（三・四）・`cn_yw5.py`（五・六）・`cn_yw7.py`（七〜九）の UNITS(g)（cn_yw.module_of）。
 U(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: std5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・{グループ: [...]}・[(K.F(maker), n)]）。dom は S 识字与写字／R 阅读与鉴赏／E 表达与交流／T 梳理与探究。
 部品：`cn_yw_gen.py`（pypinyin・cnradical・strokes で拼音・声调・笔画・部首の問題。部首の名前は NAMEABLE だけ）、`cn_yw_poems.py`（古诗 P と poem_q・poem_fill）、データは `cn_yw_data.py`（多音字・的地得・成语・修辞・关联词・病句・寓言・神话・歇后语）と `cn_yw_data5.py`（文言文 WY・四大名著・说明方法・缩句・标点・作家作品・名言・句式转换）。
 cn_yw.build は入れ子の引用符を “‘…’” に直す（nest）。cn_sci.LATIN を外して拼音を許す。一・二年级は title・kb ≤ 40、ks ≤ 90。プールの確認は scratchpad の dbg5.py（`python3 dbg5.py 学年 番号` を tools で）。
 catalog は `python3 tools/cn_yw_catalog.py`、トピックは topics.php の `topic_defs_yuwen_cn()`、core.php の subject_standard に cn/yuwen、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
-一年级〜六年级（40 単元）✓。次は七〜九年级（初中）、そのあと TW 國語 → KR 국어
+初中（七〜九年级）のデータは `cn_yw_data7.py`（文言文 WY7〜WY9 を cn_yw_data5.WY に足す、词性・表达方式・描写・短语・病句类型・说明顺序・句子成分・复句・论证方法・通假字・古今异义・词类活用・文言句式・名著 MZ79）、古诗词は cn_yw_poems.P2（max(学年) ≥ 7 のときだけ使うので小学の問題は変わらない）。cn_yw7.same(rows, q) は「同じ種類の別の例を選ぶ」問題
+一年级〜九年级（59 単元）✓。次は TW 國語 → KR 국어（高中语文は必要なら後で）
 
 ## 英語（外国語としての英語、subject `english`）
 

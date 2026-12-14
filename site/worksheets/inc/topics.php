@@ -1279,14 +1279,14 @@ function topic_defs_yuwen_cn() {
     return array(
         'pinyin-and-characters' => array('name' => '拼音、识字和写字', 'in' => '/^(hanyu-pinyin|pinyin-and-words|strokes|radicals|alphabetical-lookup|radical-lookup|similar-characters|polyphonic-characters)$/', 'out' => '/^$/',
             'blurb' => '汉语拼音、笔画和笔顺、偏旁部首、音序和部首查字法、形近字和多音字。'),
-        'words-and-idioms' => array('name' => '词语和成语', 'in' => '/^(antonyms|measure-words|synonyms|reduplicated-words|word-collocations|de-di-de|idioms|idiom-completion|xiehouyu|famous-sayings-and-proverbs)$/', 'out' => '/^$/',
-            'blurb' => '近义词和反义词、量词、ABB式词语、词语搭配、“的地得”、成语、歇后语、名言警句和谚语。'),
-        'sentences-and-punctuation' => array('name' => '句子和标点', 'in' => '/^(end-punctuation|colons-and-quotation-marks|punctuation|conjunctions|sentence-errors|shortening-sentences|transforming-sentences|similes-and-personification|rhetorical-devices)$/', 'out' => '/^$/',
-            'blurb' => '句末标点、冒号和引号、分号省略号破折号书名号、关联词、病句、缩句、句式转换和修辞手法。'),
-        'poems-and-classical-chinese' => array('name' => '古诗词和文言文', 'in' => '/^(ancient-poems|classical-chinese)$/', 'out' => '/^$/',
-            'blurb' => '小学必背古诗：诗句接龙、补全诗句、诗人和朝代，以及《司马光》《学弈》等文言文的字词和内容。'),
-        'reading-and-literature' => array('name' => '阅读和文学常识', 'in' => '/^(fables|myths|four-classic-novels|explanatory-methods|authors-and-works)$/', 'out' => '/^$/',
-            'blurb' => '寓言故事、神话故事、四大名著、说明方法和中外作家作品。'),
+        'words-and-idioms' => array('name' => '词语和成语', 'in' => '/^(antonyms|measure-words|synonyms|reduplicated-words|word-collocations|de-di-de|idioms|idiom-completion|xiehouyu|famous-sayings-and-proverbs|parts-of-speech|phrase-types)$/', 'out' => '/^$/',
+            'blurb' => '近义词和反义词、量词、ABB式词语、词语搭配、“的地得”、成语、歇后语、名言警句和谚语，以及词性和短语的结构。'),
+        'sentences-and-punctuation' => array('name' => '句子和标点', 'in' => '/^(end-punctuation|colons-and-quotation-marks|punctuation|conjunctions|sentence-errors|shortening-sentences|transforming-sentences|similes-and-personification|rhetorical-devices|types-of-sentence-errors|sentence-components|complex-sentences)$/', 'out' => '/^$/',
+            'blurb' => '句末标点、冒号和引号、分号省略号破折号书名号、关联词、病句、缩句、句式转换、修辞手法、句子成分和复句。'),
+        'poems-and-classical-chinese' => array('name' => '古诗词和文言文', 'in' => '/^(ancient-poems|classical-chinese|classical-chinese-grammar)$/', 'out' => '/^$/',
+            'blurb' => '小学和初中必背古诗词：诗句接龙、补全诗句、诗人和朝代，以及《司马光》《桃花源记》《岳阳楼记》等文言文的字词、内容和文言知识。'),
+        'reading-and-literature' => array('name' => '阅读和文学常识', 'in' => '/^(fables|myths|four-classic-novels|explanatory-methods|authors-and-works|famous-books|expression-and-narration|description-methods|expository-writing|argumentative-writing)$/', 'out' => '/^$/',
+            'blurb' => '寓言故事、神话故事、四大名著、中外作家作品、名著导读，以及表达方式、描写方法、说明文和议论文。'),
     );
 }
 
