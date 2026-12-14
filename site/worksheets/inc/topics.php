@@ -1237,6 +1237,25 @@ function topic_defs_francais_fr() {
     );
 }
 
+function topic_defs_italiano_it() {
+    return array(
+        'ortografia' => array('name' => 'Ortografia', 'in' => '/^(alfabeto-vocali-e-consonanti|le-sillabe|c-e-g-dolci-e-duri|gn-gl-e-sc|le-doppie|maiuscole-e-punto|l-h-del-verbo-avere|e-o-e-c-e-o-ci-sono|l-apostrofo|cu-qu-e-cqu|l-accento|dubbi-ortografici|fonologia-e-ortografia)$/', 'out' => '/^$/',
+            'blurb' => 'Alfabeto e sillabe, c e g dolci e duri, gn, gl e sc, le doppie, maiuscole e punteggiatura, l’h del verbo avere, è ed e, l’apostrofo, l’accento e i dubbi ortografici.'),
+        'morfologia' => array('name' => 'Grammatica e verbi', 'in' => '/^(l-articolo|maschile-e-femminile|singolare-e-plurale|i-nomi|gli-aggettivi-qualificativi|il-presente-indicativo|passato-presente-e-futuro|le-parti-del-discorso|i-pronomi|i-tempi-dell-indicativo|avverbi-e-preposizioni|congiuntivo-e-condizionale|forma-attiva-passiva-e-riflessiva|l-analisi-grammaticale|il-verbo-modi-e-tempi|aggettivi-e-pronomi|i-tempi-composti-e-il-passato-remoto|pronomi-relativi-e-particelle|la-morfologia-del-verbo)$/', 'out' => '/^$/',
+            'blurb' => 'Articoli, nomi e aggettivi, genere e numero, le parti del discorso, i pronomi e tutti i modi e tempi del verbo, con l’analisi grammaticale.'),
+        'analisi-logica-e-del-periodo' => array('name' => 'Analisi logica e del periodo', 'in' => '/^(soggetto-e-predicato|complemento-oggetto-e-complementi|l-analisi-logica|l-analisi-del-periodo|le-proposizioni-subordinate|il-periodo-ipotetico|discorso-diretto-e-indiretto)$/', 'out' => '/^$/',
+            'blurb' => 'Soggetto, predicato e complementi, coordinate e subordinate, il periodo ipotetico e il discorso diretto e indiretto.'),
+        'lessico' => array('name' => 'Lessico', 'in' => '/^(sinonimi-e-contrari|nomi-alterati-derivati-e-composti|lessico-e-dizionario|formazione-delle-parole|la-storia-della-lingua-italiana)$/', 'out' => '/^$/',
+            'blurb' => 'Sinonimi e contrari, nomi alterati, derivati e composti, prefissi e suffissi, l’uso del dizionario e la storia della lingua italiana.'),
+        'testi-e-scrittura' => array('name' => 'Testi e scrittura', 'in' => '/^(il-testo-narrativo-e-descrittivo|i-tipi-di-testo|il-testo-espositivo|il-testo-argomentativo|connettivi-e-coesione|la-favola-e-la-fiaba|il-mito-e-l-epica|la-narrativa-fabula-e-intreccio|la-comunicazione-e-i-registri|le-tipologie-della-prima-prova)$/', 'out' => '/^$/',
+            'blurb' => 'Testo narrativo, descrittivo, espositivo e argomentativo, favole, fiabe e miti, fabula e intreccio, comunicazione e registri e la prima prova dell’esame di Stato.'),
+        'poesia-e-figure' => array('name' => 'Poesia e figure retoriche', 'in' => '/^(la-poesia|le-figure-retoriche|il-testo-poetico-e-la-metrica|il-testo-poetico|la-poesia-del-novecento|ungaretti-montale-e-la-poesia-del-novecento)$/', 'out' => '/^$/',
+            'blurb' => 'Versi, rime e strofe, metrica, sonetto e canzone, similitudine, metafora e le altre figure retoriche, la poesia del Novecento.'),
+        'letteratura' => array('name' => 'Letteratura italiana', 'in' => '/^(la-letteratura-dalle-origini-al-settecento|la-letteratura-dell-ottocento-e-del-novecento|l-epica-classica|i-promessi-sposi|le-origini-della-letteratura-italiana|dante-e-l-inferno|petrarca|boccaccio-e-il-decameron|umanesimo-e-rinascimento|machiavelli-ariosto-e-tasso|il-purgatorio|il-seicento-barocco-e-galileo|l-illuminismo-goldoni-parini|foscolo-e-il-neoclassicismo|manzoni-e-il-romanticismo|leopardi|il-paradiso|verga-e-il-verismo|pascoli-e-d-annunzio|pirandello-e-svevo|il-romanzo-del-novecento)$/', 'out' => '/^$/',
+            'blurb' => 'Dalle origini a Dante, Petrarca e Boccaccio, Umanesimo e Rinascimento, Manzoni, Leopardi, Verga, Pascoli, Pirandello e il romanzo del Novecento.'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1602,6 +1621,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
+    if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
