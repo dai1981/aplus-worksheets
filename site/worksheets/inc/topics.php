@@ -1195,6 +1195,17 @@ function topic_defs_deutsch_de() {
     );
 }
 
+/* Deutsch (Österreich, Schweiz): Deutschland と同じ単元。Matura の slug、スイスは ss */
+function topic_defs_deutsch_dach($country) {
+    $t = topic_defs_deutsch_de();
+    foreach ($t as $k => $v) {
+        $t[$k]['in'] = str_replace(array('operatoren-im-abitur', 'rhetorik-im-abitur'), array('operatoren-bei-der-matura', 'rhetorik-bei-der-matura'), $v['in']);
+        $t[$k]['blurb'] = str_replace('Abituraufsätze', 'Maturaaufsätze', $v['blurb']);
+        if ($country === 'ch') { $t[$k]['name'] = str_replace('ß', 'ss', $t[$k]['name']); $t[$k]['blurb'] = str_replace(array('ß', 's-Laute, '), array('ss', ''), $t[$k]['blurb']); }
+    }
+    return $t;
+}
+
 /* Français (France): 単元 slug を列挙 */
 /* Lengua Castellana y Literatura (España): slug は単元 slug を列挙 */
 function topic_defs_lengua_es() {
@@ -1684,6 +1695,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && $country === 'it') return topic_defs_english_it();
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
+    if ($subject === 'deutsch' && ($country === 'at' || $country === 'ch')) return topic_defs_deutsch_dach($country);
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
     if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
     if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();

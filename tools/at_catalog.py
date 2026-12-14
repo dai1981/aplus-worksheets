@@ -8,6 +8,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 import at_common as A
 
 SUBJ = {
+    "deutsch": ("Deutsch", 0,
+                "Deutsch-Arbeitsblätter mit Lösungen von der 1. Klasse Volksschule bis zur Matura: Rechtschreibung, Grammatik, Zeichensetzung, Wortschatz, Lesen und Literatur, Schreiben sowie Sprechen und Zuhören. Zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zu den österreichischen Lehrplänen für Deutsch und zur standardisierten Reifeprüfung."),
     "mathematik": ("Mathematik", 1,
                    "Mathematik-Arbeitsblätter mit Lösungen von der 1. Klasse Volksschule bis zur 8. Klasse AHS: zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Passend zum Lehrplan der Volksschule, zum Lehrplan der Mittelschule und AHS-Unterstufe (2023) und zu den Grundkompetenzen der standardisierten Reifeprüfung."),
     "science": ("Naturwissenschaften", 2,
@@ -17,7 +19,8 @@ SUBJ = {
     "informatik": ("Informatik", 4,
                    "Arbeitsblätter mit Lösungen für Digitale Grundbildung (Mittelschule und AHS-Unterstufe) und Informatik (AHS-Oberstufe): zu jedem Thema eine kurze Erklärung, 100 Übungsaufgaben mit sofortiger Rückmeldung und ein Arbeitsblatt zum Ausdrucken (A4). Algorithmen und Programmieren mit Python, Codierung, Netzwerke, Datenbanken, Datenschutz und Sicherheit."),
 }
-LP = {"mathematik": ("Mathematik %s nach dem Lehrplan der Volksschule", "Mathematik %s nach dem Lehrplan der Sekundarstufe I", "Mathematik %s nach dem Lehrplan der AHS-Oberstufe"),
+LP = {"deutsch": ("Deutsch %s nach dem Lehrplan der Volksschule", "Deutsch %s nach dem Lehrplan der Sekundarstufe I", "Deutsch %s nach dem Lehrplan der AHS-Oberstufe"),
+      "mathematik": ("Mathematik %s nach dem Lehrplan der Volksschule", "Mathematik %s nach dem Lehrplan der Sekundarstufe I", "Mathematik %s nach dem Lehrplan der AHS-Oberstufe"),
       "science": ("Sachunterricht %s nach dem Lehrplan der Volksschule", "Biologie, Physik und Chemie %s nach dem Lehrplan der Sekundarstufe I", "Biologie, Chemie und Physik %s nach dem Lehrplan der AHS-Oberstufe"),
       "english": ("Englisch %s nach dem Lehrplan der Volksschule", "Englisch %s nach dem Lehrplan der Sekundarstufe I", "Englisch %s nach dem Lehrplan der AHS-Oberstufe"),
       "informatik": ("Informatik %s", "Digitale Grundbildung %s nach dem Lehrplan der Sekundarstufe I", "Informatik %s nach dem Lehrplan der AHS-Oberstufe")}

@@ -3215,6 +3215,13 @@ catalog は `python3 tools/cn_yw_catalog.py`、トピックは topics.php の `t
 初中（七〜九年级）のデータは `cn_yw_data7.py`（文言文 WY7〜WY9 を cn_yw_data5.WY に足す、词性・表达方式・描写・短语・病句类型・说明顺序・句子成分・复句・论证方法・通假字・古今异义・词类活用・文言句式・名著 MZ79）、古诗词は cn_yw_poems.P2（max(学年) ≥ 7 のときだけ使うので小学の問題は変わらない）。cn_yw7.same(rows, q) は「同じ種類の別の例を選ぶ」問題
 一年级〜九年级（59 単元）✓。次は KR 국어（高中语文は必要なら後で）
 
+AT / CH Deutsch（Österreich: Lehrplan der Volksschule・Mittelschule/AHS-Unterstufe・AHS-Oberstufe、Schweiz: Lehrplan 21 Deutsch と Rahmenlehrplan Gymnasiale Maturitätsschulen）— subject `deutsch`（sort 0）。
+`python3 tools/dach_deu.py at|ch [grade [n …]]`、catalog は AT が `python3 tools/at_catalog.py`、CH が `python3 tools/dach_deu.py catalog`。Deutschland の Deutsch の単元（de_deu）を新しい seed（AT 930000・CH 950000 + 1000 × 学年 + 番号）で作り、国の言い方に直す。
+語の問題の答えが変わらないよう語彙（Jänner・Velo など）は置き換えない。直すのは Abitur → Matura（slug の im-abitur → bei-der-matura）、Grundschule → Volksschule/Primarschule、Klasse N、例文の都市（Berlin → Wien/Bern、Zugspitze → Großglockner/Dufourspitze）、CH の Euro → Franken。
+AT: Schulstufe 1–11 ← DE Klasse 1–11、12 ← DE 12 + 13。CH: 1.–9. Klasse ← DE 1–9（s-laute は除く）、Gymnasium 1–4 ← DE 10–13。CH は ß → ss・„“ → «»、ß をなくすと選択肢が重なる・ß という文字を話題にする問題は作り直す（NoSZ。daß の誤答は「das,」に）。
+standard_code は「Lehrplan der Volksschule · Deutsch · Schreiben」「Lehrplan 21 · Deutsch · D.5 Sprache(n) im Fokus」。トピックは topic_defs_deutsch_dach()。de_dd* を直したら dach_deu.py も実行する
+AT Deutsch 90 単元・CH Deutsch 89 単元 ✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。
