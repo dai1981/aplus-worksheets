@@ -3744,4 +3744,7 @@ IN / JEE Main・NEET (UG)（NTA の全国入試。JEE Main は Physics・Chemist
 問題の元：Class 11–12 の数学（gen_in_maths_c11_*・c12_* を in_sr.U を横取りして spec を取り出す。tidy・mid_ok・in_common.make と同じ直し）と理科（in_s11p/c/b・in_s12p/c/b の UNITS の sets。in_sci.build と同じ直し）。章の 5 セットはやさしい → 難しいなので、試験のセットの段階に近い章のセットを多く出す（level_w）。
 表（pairs の rows・OD の groups を maker の closure から取り出す）から試験形式の問題を作る：Match List I with List II、Which pair is (not) correctly matched、How many of the following are …（全体の約 30%、生物は 45%。tw で変える）。章の問題が少ない単元は自前の maker：`tools/in_exam_phys.py`（仕事とエネルギー・回転・重力・熱力学・気体分子運動論・振動と波・原子と原子核・論理回路と整流）、`in_exam_chem.py`（電子配置・量子数・光子・周期表の傾向・VSEPR と MO の結合次数・酸化数・当量・炭化水素・錯体）、`in_exam_math.py`（二項定理・数え上げ）。数は広く散らす（1 つの maker が数百問作れるように）。
 EGen は maker ごとに分け前の約 2 倍まで（表の問題は合わせて share + 8% まで）しか出さない（行き詰まったら外す）。名前と代名詞を除いた問題文＋正解で重複を落とす。p-block 元素・実験の単元はまだない（NCERT 2023 で p-block が外れたため元がない）
-次の試験: ENEM（br）、수능（kr）、YKS・LGS（tr）、UTBK（id）
+BR / ENEM（INEP の Matrizes de Referência。Matemática・Ciências da Natureza・Linguagens。Redação・Ciências Humanas はなし）— country `br`、subject `enem`（name「ENEM」、sort 6）、grade は área：`matematica`（sort 1）・`ciencias-da-natureza`（2）・`linguagens`（3）。is_exam_subject に enem、core.php の $J['pt-BR'] に tierExam・ex_*。
+生成は `python3 tools/br_enem.py matematica [slug|番号] [--dry]`（seed は 880000 + 10000 × área + sort、エンジンは in_exam.EGen）。単元は `tools/br_enem_units.py` の U(slug, dom, title, short, kb, ks, std, src)、src は BR の単元（数学は gen_br_matematica_* を mix・unit を横取りして maker を取り出す、理科は br_sci の単元の sets、Linguagens は br_por の単元）。本文は最初の元の単元、FAQ は元の単元から BNCC・コード・学年の行を除いて集める。standard_code は「ENEM Matemática: Funções」
+Matemática 16・Ciências da Natureza 11・Linguagens 6（33 単元）✓
+次の試験: 수능（kr）、YKS・LGS（tr）、UTBK（id）
