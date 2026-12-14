@@ -1290,6 +1290,21 @@ function topic_defs_yuwen_cn() {
     );
 }
 
+function topic_defs_korean_kr() {
+    return array(
+        'hangul-and-sounds' => array('name' => '한글과 소리', 'in' => '/^(consonants-and-vowels|making-syllables|sounds-and-spelling|phonological-changes|speech-sound-system|hangul-creation)$/', 'out' => '/^$/',
+            'blurb' => '자음과 모음, 글자의 짜임과 받침, 소리와 글자가 다른 낱말, 음운의 변동, 자음과 모음의 체계, 한글의 창제 원리.'),
+        'words-and-vocabulary' => array('name' => '낱말과 어휘', 'in' => '/^(imitative-words|opposite-words|similar-words|confusing-words|describing-words|dictionary-skills|proverbs|homonyms|idioms|four-character-idioms|word-structure|polysemy-and-homonyms|parts-of-speech|word-formation)$/', 'out' => '/^$/',
+            'blurb' => '흉내 내는 말, 반대말과 비슷한 말, 국어사전, 속담, 관용 표현, 사자성어, 낱말의 짜임, 다의어와 동음이의어, 품사.'),
+        'sentences-and-grammar' => array('name' => '문장과 문법', 'in' => '/^(punctuation-marks|making-sentences|honorifics|spacing|sentence-types|connecting-words|time-expressions|spelling-rules|sentence-agreement|sentence-components|sentence-structure|honorific-system|passive-and-causative)$/', 'out' => '/^$/',
+            'blurb' => '문장 부호, 띄어쓰기, 높임 표현, 이어 주는 말, 시간 표현, 맞춤법, 문장의 호응, 문장 성분과 문장의 짜임, 피동과 사동.'),
+        'reading-and-writing' => array('name' => '읽기와 쓰기', 'in' => '/^(fact-and-opinion|explanation-methods|claims-and-evidence|debate|media-literacy|argumentation)$/', 'out' => '/^$/',
+            'blurb' => '사실과 의견, 설명하는 방법, 주장과 근거, 토론, 매체 자료 읽기, 논증 방법과 오류.'),
+        'literature' => array('name' => '문학', 'in' => '/^(figurative-language|story-structure|poetic-expressions|narrative-point-of-view|classical-poetry)$/', 'out' => '/^$/',
+            'blurb' => '비유하는 표현, 이야기의 구성, 시의 표현과 심상, 소설의 시점과 갈등, 고전 시가의 갈래.'),
+    );
+}
+
 function topic_defs_guoyu_tw() {
     return array(
         'pinyin-and-characters' => array('name' => '注音、識字和寫字', 'in' => '/^(zhuyin-symbols|zhuyin-and-tones|dictionary-skills|hanyu-pinyin|pinyin-and-words|strokes|radicals|alphabetical-lookup|radical-lookup|similar-characters|polyphonic-characters)$/', 'out' => '/^$/',
@@ -1674,6 +1689,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();
     if ($subject === 'yuwen' && $country === 'cn') return topic_defs_yuwen_cn();
     if ($subject === 'guoyu' && $country === 'tw') return topic_defs_guoyu_tw();
+    if ($subject === 'korean' && $country === 'kr') return topic_defs_korean_kr();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();

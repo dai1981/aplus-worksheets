@@ -3221,6 +3221,14 @@ TW / 國語文（十二年國教課綱 語文領域—國語文）— country `t
 簡體字の検査は s2tw で変わる字（台・著・里・采・岳・后（后羿）・干（干戈）などは許可）。domain は 標音符號與運用／識字與寫字／文字篇章／閱讀／寫作。topics.php の `topic_defs_guoyu_tw()`。cn_yw* を直したら tw_yw.py も実行する
 國小一年級〜國中九年級（54 単元）✓
 
+KR / 국어（2022 개정 국어과 교육과정。単元は国定教科書の内容）— country `kr`、subject `korean`（name「국어」、sort 0）、grade `grade-1`〜`grade-9`（초등 1학년〜중학교 3학년）、A4。問題はすべて自前の韓国語。
+生成は `python3 tools/kr_kor.py grade-N [slug|番号 …]`（seed は 260000 + 1000 × 学年 + sort）。単元は `tools/kr_k1.py`（1〜3학년）・`kr_k4.py`（4〜6학년）・`kr_k7.py`（중학교）の UNITS(grade)。
+I(dom L/R/W/G/T/M, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: S5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・{그룹: [...]}・[(K.F(maker), n)]。TF の文は「…다.」で終える（polite で ‘…니다.’ に））。
+kr_kor.fix は tidy・fix_josa・pct のあと、‘ㄱ’・‘ㄱ, ㄷ, ㅂ’ のように자모で終わる引用の後の助詞を読み（기역・비읍）に合わせ、「다.: 」を「다: 」にする。助詞は ‘{k}’ の直後なら自動、引用符のない {v} の後に助詞を書かない。kr_kor.K.P は問題文の ‘…’ に出た語を選択肢に入れない。
+domain は 듣기·말하기／읽기／쓰기／문법／문학／매체、standard_code は「초등학교 3~4학년군 · 문법」、seo「… | 초등 4학년 국어 학습지 (정답 포함)」。1〜2학년は title・kb ≤ 40、ks ≤ 90。プールの確認は scratchpad の kdbg.py（`python3 kdbg.py grade-4 2` を tools で）。
+catalog は `python3 tools/kr_kor_catalog.py`、トピックは topics.php の `topic_defs_korean_kr()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard に kr/korean、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
+초등 1학년〜중학교 3학년（44 単元）✓
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。
