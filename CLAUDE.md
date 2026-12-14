@@ -3292,6 +3292,13 @@ domain は 듣기·말하기／읽기／쓰기／문법／문학／매체、stan
 catalog は `python3 tools/kr_kor_catalog.py`、トピックは topics.php の `topic_defs_korean_kr()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard に kr/korean、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
 초등 1학년〜중학교 3학년（44 単元）✓
 
+NO / Norsk・DK / Dansk（LK20 læreplan i norsk (NOR01-07)、Fagplan for dansk）— subject `norsk`（name「Norsk」、sort 0、grade `1-trinn`〜`10-trinn`）と `dansk`（name「Dansk」、sort 0、grade `1-klasse`〜`9-klasse`）、A4。問題はすべて自前。
+生成は `python3 tools/nm.py no|dk [学年] [slug|番号 …]`（seed は no 350000・dk 360000 + 1000 × 学年 + 番号）。エンジンは `tools/nm.py`（LANGS に言語ごとの文言・domain・standard_code、I・S5・K（se_sci.K を包み、スウェーデン語の問いをその言語に）・mark_find・mark_name・spell・gap・abc_first・rhyme・count_syll・forms）。
+単元は `tools/nm_no1.py`（1–4）・`nm_no5.py`（5–7）・`nm_no8.py`（8–10）・`nm_dk1.py`（1–3）・`nm_dk4.py`（4–6）・`nm_dk7.py`（7–9）の UNITS(n)。ok_text は ä・ö・” を止める（Oehlenschläger は可）、slug は ASCII。
+小さい例の表（1 行 1 問の match=False）は問題が足りなくなるので、グループ（G）か自前の maker（rimmønster など）にする。domain は no が LK20 の kjerneelementer（Tekst i kontekst／Kritisk tilnærming til tekst／Muntlig kommunikasjon／Skriftlig tekstskaping／Språket som system og mulighet／Språklig mangfold）、dk が Læsning／Fremstilling／Fortolkning／Kommunikation。
+catalog は `python3 tools/no_catalog.py`・`python3 tools/dk_catalog.py`、トピックは topics.php の `topic_defs_norsk_no()`・`topic_defs_dansk_dk()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard に no/norsk・dk/dansk、アイコンは本
+Norsk 1.–10. trinn（48 単元）・Dansk 1.–9. klasse（42 単元）✓
+
 ## 英語（外国語としての英語、subject `english`）
 
 国ごとの英語教育の基準に沿って、説明と指示はその国のことば、問題文は英語（イギリス英語、アポストロフィは ’、空欄は ____）。聞き取りはまだない。英語圏の国語（ELA）は後で。

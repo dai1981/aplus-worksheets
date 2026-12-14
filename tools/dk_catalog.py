@@ -6,15 +6,16 @@ import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 COUNTRY = {"code": "dk", "name": "Danmark", "lang": "da", "hreflang": "da-dk", "paper": "a4", "standard": "Fagplaner",
-           "intro": "Gratis arbejdsark efter folkeskolens fagplaner og stx-læreplanerne i matematik, naturfag, engelsk og programmering. Hvert emne har en kort gennemgang, 100 øvelsesopgaver, der rettes med det samme online, og et arbejdsark med facit til udskrift.",
+           "intro": "Gratis arbejdsark efter folkeskolens fagplaner og stx-læreplanerne i dansk, matematik, naturfag, engelsk og programmering. Hvert emne har en kort gennemgang, 100 øvelsesopgaver, der rettes med det samme online, og et arbejdsark med facit til udskrift.",
            "sort": 38}
 SUBJ = {
+    "dansk": ("Dansk", 0, "Gratis arbejdsark i dansk fra 1. til 9. klasse: bogstaver og lyde, retskrivning, grammatik, genrer, litteratur, retorik og sproghistorie. Hvert emne har en kort gennemgang, 100 øvelsesopgaver, der rettes med det samme, og et A4-arbejdsark med facit."),
     "matematik": ("Matematik", 1, "Gratis arbejdsark i matematik fra 0. klasse til gymnasiet: kort gennemgang, 100 øvelsesopgaver online og et A4-arbejdsark med facit til hvert emne. Følger fagplanen for matematik og læreplanerne for matematik B og A (stx) og passer til repetition derhjemme og øvelse i klassen."),
     "science": ("Naturfag", 2, "Gratis arbejdsark i naturfag fra 1. klasse til gymnasiet: natur/teknologi, fysik/kemi og biologi i folkeskolen og biologi, fysik og kemi B og A i gymnasiet. Hvert emne har en kort gennemgang, 100 øvelsesopgaver og et arbejdsark med facit."),
     "english": ("Engelsk", 3, "Gratis arbejdsark i engelsk fra 1. klasse til gymnasiet: grammatik, ordforråd, læseforståelse og kommunikation. Hvert emne har en kort gennemgang på dansk, 100 øvelsesopgaver, der rettes med det samme, og et A4-arbejdsark med facit."),
     "programmering": ("Programmering", 4, "Gratis arbejdsark i programmering til udskolingen (valgfaget teknologiforståelse) og gymnasiet (informatik C): algoritmer, Python, data, digitale systemer og netværk. Hvert emne har en kort gennemgang, 100 øvelsesopgaver og et arbejdsark med facit."),
 }
-WORD = {"matematik": "matematik", "science": "naturfag", "english": "engelsk", "programmering": "programmering"}
+WORD = {"dansk": "dansk", "matematik": "matematik", "science": "naturfag", "english": "engelsk", "programmering": "programmering"}
 GRADES = ["%d-klasse" % i for i in range(0, 10)] + ["1g", "2g", "3g"]
 
 

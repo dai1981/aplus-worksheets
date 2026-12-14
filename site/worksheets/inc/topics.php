@@ -1457,6 +1457,40 @@ function topic_defs_english_pl() {
     );
 }
 
+function topic_defs_norsk_no() {
+    return array(
+        'rettskriving' => array('name' => 'Rettskriving og tegnsetting', 'in' => '/^(bokstaver-og-lyder|alfabetet|stor-forbokstav-og-punktum|dobbel-konsonant|stumme-bokstaver|kj-og-skj-lyd|og-eller-a|direkte-tale|komma|sprakriktighet)$/', 'out' => '/^$/',
+            'blurb' => 'Bokstaver og lyder, alfabetet, dobbel konsonant, stumme bokstaver, kj- og skj-lyd, og eller å, komma, direkte tale og vanlige språkfeil.'),
+        'grammatikk' => array('name' => 'Grammatikk', 'in' => '/^(en-eller-et|entall-og-flertall|ordklasser|natid-og-fortid|bestemt-og-ubestemt-form|gradboying-av-adjektiv|personlige-pronomen|verbets-tider|sterke-og-svake-verb|setningsledd|helsetning-og-leddsetning|de-ti-ordklassene|nynorsk-grammatikk)$/', 'out' => '/^$/',
+            'blurb' => 'Kjønn og tall, ordklasser, verbets tider, sterke og svake verb, pronomen, gradbøying, setningsledd og leddsetninger og nynorsk grammatikk.'),
+        'ord-og-uttrykk' => array('name' => 'Ord og uttrykk', 'in' => '/^(rim-og-stavelser|motsetninger|sammensatte-ord|synonymer|ordlaging|lanord)$/', 'out' => '/^$/',
+            'blurb' => 'Rim og stavelser, motsetninger og synonymer, sammensatte ord, ordlaging og lånord.'),
+        'tekster-og-skriving' => array('name' => 'Tekster og skriving', 'in' => '/^(fagtekster|bindeord|skjonnlitteratur-og-sakprosa|argumenterende-tekst|kildekritikk|retorikk|sakprosasjangre|film-og-sammensatte-tekster|utgreiing-og-droefting)$/', 'out' => '/^$/',
+            'blurb' => 'Fagtekster, bindeord, sakprosasjangrer, argumentasjon og retorikk, kildekritikk, sammensatte tekster og utgreiing.'),
+        'litteratur' => array('name' => 'Litteratur', 'in' => '/^(eventyr-og-fabler|bildesprak|novellen|lyrikk|dramaturgi|fortellerteknikk|litteraturhistorie)$/', 'out' => '/^$/',
+            'blurb' => 'Eventyr og fabler, bildespråk, novellen, lyrikk, dramaturgi, fortellerteknikk og norsk litteraturhistorie.'),
+        'sprak-i-samfunnet' => array('name' => 'Språket i samfunnet', 'in' => '/^(nynorsk-og-bokmal|sprak-i-norge|sprakhistorie)$/', 'out' => '/^$/',
+            'blurb' => 'Bokmål og nynorsk, dialekter, samisk og andre språk i Norge og norsk språkhistorie.'),
+    );
+}
+
+function topic_defs_dansk_dk() {
+    return array(
+        'retskrivning' => array('name' => 'Retskrivning og tegnsætning', 'in' => '/^(bogstaver-og-lyde|alfabetet|stort-begyndelsesbogstav-og-punktum|dobbeltkonsonant|nutids-r|stumme-bogstaver|at-eller-og|direkte-tale|komma|sprogrigtighed)$/', 'out' => '/^$/',
+            'blurb' => 'Bogstaver og lyde, alfabetet, dobbeltkonsonant, nutids-r, stumme bogstaver, at eller og, komma, direkte tale og typiske fejl.'),
+        'grammatik' => array('name' => 'Grammatik', 'in' => '/^(en-eller-et|ental-og-flertal|ordklasser|nutid-og-datid|bestemt-og-ubestemt-form|gradbojning-af-tillaegsord|personlige-stedord|udsagnsordenes-tider|staerke-og-svage-udsagnsord|saetningsled|hovedsaetning-og-ledsaetning)$/', 'out' => '/^$/',
+            'blurb' => 'Køn og tal, ordklasser, udsagnsordenes tider, stærke og svage udsagnsord, stedord, gradbøjning, sætningsled og ledsætninger.'),
+        'ord-og-udtryk' => array('name' => 'Ord og udtryk', 'in' => '/^(rim-og-stavelser|modsaetninger|sammensatte-ord|synonymer|laaneord)$/', 'out' => '/^$/',
+            'blurb' => 'Rim og stavelser, modsætninger og synonymer, sammensatte ord og låneord.'),
+        'tekster-og-fremstilling' => array('name' => 'Tekster og fremstilling', 'in' => '/^(faglige-tekster|bindeord|fiktion-og-fakta|argumenterende-tekst|kildekritik|retorik|sagprosagenrer|film-og-multimodale-tekster)$/', 'out' => '/^$/',
+            'blurb' => 'Faglige tekster, bindeord, fiktion og fakta, argumentation og retorik, kildekritik, sagprosagenrer og film.'),
+        'litteratur' => array('name' => 'Litteratur', 'in' => '/^(eventyr-og-fabler|billedsprog|novellen|lyrik|fortaelleteknik|litteraturhistorie)$/', 'out' => '/^$/',
+            'blurb' => 'Eventyr og fabler, billedsprog, novellen, lyrik, fortælleteknik og dansk litteraturhistorie.'),
+        'sprog-i-samfundet' => array('name' => 'Sproget i samfundet', 'in' => '/^(dialekter-og-sprog-i-danmark|sproghistorie)$/', 'out' => '/^$/',
+            'blurb' => 'Dialekter, rigsdansk, sprogene i Rigsfællesskabet og dansk sproghistorie.'),
+    );
+}
+
 function topic_defs_svenska_se() {
     return array(
         'stavning-och-skiljetecken' => array('name' => 'Stavning och skiljetecken', 'in' => '/^(ljud-och-bokstaver|vokaler-och-konsonanter|stor-bokstav-och-punkt|alfabetet|dubbelteckning|skiljetecken|sj-och-tj-ljud|och-eller-att|dialog-och-citattecken|kommatering|sprakriktighet)$/', 'out' => '/^$/',
@@ -1818,6 +1852,8 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'korean' && $country === 'kr') return topic_defs_korean_kr();
     if ($subject === 'nederlands' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_nederlands_nl();
     if ($subject === 'svenska' && $country === 'se') return topic_defs_svenska_se();
+    if ($subject === 'norsk' && $country === 'no') return topic_defs_norsk_no();
+    if ($subject === 'dansk' && $country === 'dk') return topic_defs_dansk_dk();
     if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
     if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
     if ($subject === 'polski' && $country === 'pl') return topic_defs_polski_pl();

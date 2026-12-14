@@ -6,15 +6,16 @@ import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 COUNTRY = {"code": "no", "name": "Norge", "lang": "nb", "hreflang": "nb-no", "paper": "a4", "standard": "LK20",
-           "intro": "Gratis arbeidsark etter LK20 i matematikk, naturfag, engelsk og programmering. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver som rettes med en gang på nett og et arbeidsark med fasit til utskrift.",
+           "intro": "Gratis arbeidsark etter LK20 i norsk, matematikk, naturfag, engelsk og programmering. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver som rettes med en gang på nett og et arbeidsark med fasit til utskrift.",
            "sort": 37}
 SUBJ = {
+    "norsk": ("Norsk", 0, "Gratis arbeidsark i norsk fra 1. til 10. trinn: bokstaver og lyder, rettskriving, grammatikk, sjangre, litteratur, nynorsk og språkhistorie. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver som rettes med en gang og et A4-arbeidsark med fasit."),
     "matematikk": ("Matematikk", 1, "Gratis arbeidsark i matematikk fra 1. trinn til videregående: kort gjennomgang, 100 øvingsoppgaver på nett og et A4-arbeidsark med fasit for hvert emne. Følger læreplanen i matematikk (LK20) og passer til repetisjon hjemme og øving i klasserommet."),
     "science": ("Naturfag", 2, "Gratis arbeidsark i naturfag fra 2. trinn til videregående: kropp og helse, natur og miljø, materialer og stoffer, krefter, energi, universet og programfagene biologi, fysikk og kjemi. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark med fasit."),
     "english": ("Engelsk", 3, "Gratis arbeidsark i engelsk fra 2. trinn til videregående: grammatikk, ordforråd, leseforståelse og kommunikasjon. Hvert emne har en kort gjennomgang på norsk, 100 øvingsoppgaver som rettes med en gang og et A4-arbeidsark med fasit."),
     "programmering": ("Programmering", 4, "Gratis arbeidsark i programmering for ungdomsskolen (valgfag programmering) og videregående (programmering og modellering X): algoritmer, Python, data, digitale systemer og nettverk. Hvert emne har en kort gjennomgang, 100 øvingsoppgaver og et arbeidsark med fasit."),
 }
-WORD = {"matematikk": "matematikk", "science": "naturfag", "english": "engelsk", "programmering": "programmering"}
+WORD = {"norsk": "norsk", "matematikk": "matematikk", "science": "naturfag", "english": "engelsk", "programmering": "programmering"}
 GRADES = ["%d-trinn" % i for i in range(1, 11)] + ["vg1", "vg2", "vg3"]
 
 
