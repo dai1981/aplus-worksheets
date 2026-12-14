@@ -5,4 +5,5 @@ _RE = re.compile(r"(?<![/\w@.-])aplus(?![\w/@-]|\.[A-Za-z])")
 
 
 def fix(html):
-    return _RE.sub("Aplus", html)
+    # the lower-case spelling stays in the alternateName list (["えいぷら Aplus", "aplus"])
+    return _RE.sub("Aplus", html).replace('"えいぷら Aplus", "Aplus"]', '"えいぷら Aplus", "aplus"]')

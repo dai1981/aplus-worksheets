@@ -1375,8 +1375,8 @@ A["th"] = dict(
 # ------------------------------------------------------------------ 2026-12-08：算数だけでなく 理科・英語・情報も
 # (title, desc の置き換え (古い, 新しい), 学習帳の名前（m_h・f_m・ld_m・about の見出し）)
 SCHOOL = {
- "en": ("aplus | Free learning made for you: school quizzes & worksheets, English and Japanese",
-        ("and maths worksheets for", "and quizzes & worksheets in maths, science, English and computing for"), "School quizzes & worksheets"),
+ "en": ("aplus | Free learning made for you: quizzes & worksheets for school and exams, English and Japanese",
+        ("and maths worksheets for", "and quizzes & worksheets in maths, science, English and computing for"), "Quizzes & Worksheets"),
  "vi": ("aplus | Học miễn phí: toán, khoa học, tiếng Anh, tin học và tiếng Nhật",
         ("Bài tập toán miễn phí", "Bài tập toán, khoa học, tiếng Anh và tin học miễn phí"), "Phiếu bài tập"),
  "id": ("aplus | Belajar gratis: matematika, IPA, bahasa Inggris, informatika dan bahasa Jepang",
@@ -1482,3 +1482,7 @@ QUIZ_WS = {"vi": "Trắc nghiệm và phiếu bài tập", "id": "Kuis dan lemba
 for _L, _w in QUIZ_WS.items():
     T[_L]["m_h"] = T[_L]["f_m"] = T[_L]["ld_m"] = _w
     A[_L]["mw"] = (_w,) + tuple(A[_L]["mw"][1:])
+
+# 英語: メニューは短く、見出しは学校と試験の両方
+T["en"]["m_h"] = T["en"]["ld_m"] = "Quizzes & worksheets for school and exams"
+A["en"]["mw"] = (T["en"]["m_h"],) + tuple(A["en"]["mw"][1:])
