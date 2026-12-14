@@ -3292,6 +3292,12 @@ domain は 듣기·말하기／읽기／쓰기／문법／문학／매체、stan
 catalog は `python3 tools/kr_kor_catalog.py`、トピックは topics.php の `topic_defs_korean_kr()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard に kr/korean、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
 초등 1학년〜중학교 3학년（44 単元）✓
 
+MY / Bahasa Melayu（DSKP KSSR Bahasa Melayu（Tahun 1–6）と DSKP KSSM Bahasa Melayu（Tingkatan 1–5））— country `my`、subject `bahasa-melayu`（name「Bahasa Melayu」、sort 0）、grade `year-1`〜`year-6`・`form-1`〜`form-5`、A4。問題はすべて自前のマレー語。
+生成は `python3 tools/bm.py year-4 [slug|nombor …]`（seed は 370000 + 1000 × n + nombor、n は year-N が N、form-N が 6 + N）。単元は `tools/bm_y1.py`（Tahun 1–3）・`bm_y4.py`（4–6）・`bm_f1.py`（Tingkatan 1–5）の UNITS(grade)、エンジンは id_bin と同じ形（I・S5・K（id_sci.K、問いはマレー語に ms() で直す））。
+部品は bm.py の pick4・mark_find・mark_name・gap・spell(cs=)・sent・abjad_*・suku。BAD でインドネシア語の語（kalimat・kata benda・jawaban）を止める。domain は L Mendengar dan Bertutur／R Membaca／W Menulis／S Aspek Seni Bahasa／G Aspek Tatabahasa、standard_code は「DSKP KSSM Bahasa Melayu · Tingkatan 3 · Aspek Tatabahasa」。
+catalog は `python3 tools/my_catalog.py`（SUBJ に bahasa-melayu、学年の説明はマレー語）、トピックは topics.php の `topic_defs_bahasa_melayu_my()`、core.php の subject_standard に my/bahasa-melayu、アイコンは本。プールの確認は scratchpad の bmdbg.py
+Tahun 1〜Tingkatan 5（44 単元）✓
+
 NO / Norsk・DK / Dansk（LK20 læreplan i norsk (NOR01-07)、Fagplan for dansk）— subject `norsk`（name「Norsk」、sort 0、grade `1-trinn`〜`10-trinn`）と `dansk`（name「Dansk」、sort 0、grade `1-klasse`〜`9-klasse`）、A4。問題はすべて自前。
 生成は `python3 tools/nm.py no|dk [学年] [slug|番号 …]`（seed は no 350000・dk 360000 + 1000 × 学年 + 番号）。エンジンは `tools/nm.py`（LANGS に言語ごとの文言・domain・standard_code、I・S5・K（se_sci.K を包み、スウェーデン語の問いをその言語に）・mark_find・mark_name・spell・gap・abc_first・rhyme・count_syll・forms）。
 単元は `tools/nm_no1.py`（1–4）・`nm_no5.py`（5–7）・`nm_no8.py`（8–10）・`nm_dk1.py`（1–3）・`nm_dk4.py`（4–6）・`nm_dk7.py`（7–9）の UNITS(n)。ok_text は ä・ö・” を止める（Oehlenschläger は可）、slug は ASCII。

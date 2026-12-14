@@ -1587,6 +1587,21 @@ function topic_defs_bahasa_indonesia_id() {
     );
 }
 
+function topic_defs_bahasa_melayu_my() {
+    return array(
+        'ejaan-dan-tanda-baca' => array('name' => 'Huruf, Ejaan dan Tanda Baca', 'in' => '/^(huruf-dan-abjad|suku-kata|tanda-baca|kata-pinjaman-dan-ejaan)$/', 'out' => '/^$/',
+            'blurb' => 'Huruf dan abjad, suku kata, tanda baca, kata pinjaman dan ejaan baku.'),
+        'golongan-kata' => array('name' => 'Golongan Kata dan Imbuhan', 'in' => '/^(kata-nama-am-dan-khas|kata-ganti-nama-diri|kata-kerja-dan-kata-adjektif|penjodoh-bilangan|kata-hubung|kata-sendi-nama|kata-tanya-dan-kata-perintah|imbuhan-awalan|imbuhan-akhiran-dan-apitan|kata-ganda|kata-majmuk|golongan-kata|kata-ganda-dan-majmuk-lanjutan)$/', 'out' => '/^$/',
+            'blurb' => 'Kata nama, kata ganti nama, kata kerja, kata adjektif, kata tugas, penjodoh bilangan, imbuhan, kata ganda dan kata majmuk.'),
+        'ayat' => array('name' => 'Ayat dan Kesalahan Bahasa', 'in' => '/^(jenis-ayat|ayat-tunggal-dan-ayat-majmuk|ayat-aktif-dan-ayat-pasif|cakap-ajuk-dan-cakap-pindah|jenis-ayat-majmuk|ayat-songsang|frasa-dan-pola-ayat|kesalahan-tatabahasa|kesalahan-bahasa-spm)$/', 'out' => '/^$/',
+            'blurb' => 'Jenis ayat, ayat tunggal dan majmuk, ayat aktif dan pasif, cakap ajuk, ayat songsang, pola ayat dan kesalahan bahasa lazim.'),
+        'seni-bahasa' => array('name' => 'Seni Bahasa dan Kesusasteraan', 'in' => '/^(simpulan-bahasa|peribahasa|pantun|syair-dan-gurindam|bahasa-istana|gaya-bahasa|unsur-prosa|peribahasa-lanjutan|kesusasteraan-melayu-klasik|sasterawan-negara|peribahasa-dan-ungkapan-spm|unsur-sastera-dan-gaya-bahasa)$/', 'out' => '/^$/',
+            'blurb' => 'Simpulan bahasa, peribahasa, pantun, syair, gurindam, gaya bahasa, unsur prosa dan kesusasteraan Melayu.'),
+        'penulisan' => array('name' => 'Penulisan dan Laras Bahasa', 'in' => '/^(penanda-wacana|surat-kiriman-rasmi|jenis-karangan|karangan-berformat-spm|laras-bahasa|sejarah-bahasa-melayu)$/', 'out' => '/^$/',
+            'blurb' => 'Penanda wacana, surat kiriman, jenis karangan, karangan berformat, laras bahasa dan sejarah bahasa Melayu.'),
+    );
+}
+
 function topic_defs_english_se() {
     return array(
         'tenses' => array('name' => 'Tempus', 'in' => '/^(present|past|framtid|future|tempus|verbet-to-be|have-got$|personliga-pronomen)/', 'out' => '/^$/',
@@ -1855,6 +1870,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'norsk' && $country === 'no') return topic_defs_norsk_no();
     if ($subject === 'dansk' && $country === 'dk') return topic_defs_dansk_dk();
     if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
+    if ($subject === 'bahasa-melayu' && $country === 'my') return topic_defs_bahasa_melayu_my();
     if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
     if ($subject === 'polski' && $country === 'pl') return topic_defs_polski_pl();
     if ($subject === 'tieng-viet' && $country === 'vn') return topic_defs_tieng_viet_vn();

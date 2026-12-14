@@ -10,12 +10,13 @@ COUNTRY = {"code": "my", "name": "Malaysia", "lang": "en", "hreflang": "en-my", 
            "intro": "Free printable worksheets with answers and online practice for Malaysian schools, from Year 1 to Form 6, following KSSR, KSSM and STPM. Short lessons, 100 practice questions per topic and answer keys.",
            "sort": 36}
 SUBJ = {
+    "bahasa-melayu": ("Bahasa Melayu", 0, "Lembaran kerja Bahasa Melayu dengan jawapan dari Tahun 1 hingga Tingkatan 5: tatabahasa, ejaan, peribahasa, puisi, karangan dan kesusasteraan. Setiap topik ada pelajaran ringkas, 100 soalan latihan dan lembaran kerja A4, mengikut DSKP KSSR dan KSSM Bahasa Melayu."),
     "maths": ("Maths", 1, "Maths worksheets with answers from Year 1 to Form 6: for every topic a short lesson, 100 practice questions with instant feedback and a printable A4 worksheet. Following KSSR Mathematics, KSSM Mathematics and Additional Mathematics, and STPM Mathematics (T)."),
     "english": ("English", 2, "English worksheets with answers from Year 1 to Form 6: grammar, punctuation, spelling, vocabulary, reading and writing. For every topic a short lesson, 100 practice questions with instant feedback and a printable A4 worksheet, following KSSR and KSSM English Language and MUET."),
     "science": ("Science", 3, "Science worksheets with answers from Year 3 to Form 5: living things, materials, energy, forces and the Earth, and SPM Physics, Chemistry and Biology. For every topic a short lesson, 100 practice questions and a printable A4 worksheet, following KSSR Science and KSSM."),
     "computer-science": ("Computer Science", 4, "Computer Science worksheets with answers from Form 1 to Form 5: computational thinking, algorithms, Python programming, data representation, computer systems and networks, databases, web pages and digital citizenship. For every topic a short lesson, 100 practice questions and a printable A4 worksheet, following KSSM Asas Sains Komputer (Form 1–3) and KSSM Computer Science (Form 4–5)."),
 }
-WORD = {"maths": "maths", "english": "English", "science": "science", "computer-science": "computer science"}
+WORD = {"bahasa-melayu": "Bahasa Melayu", "maths": "maths", "english": "English", "science": "science", "computer-science": "computer science"}
 GRADES = ["year-%d" % i for i in range(1, 7)] + ["form-%d" % i for i in range(1, 7)]
 
 
@@ -49,8 +50,13 @@ def main():
             if not fs:
                 continue
             us = sorted((json.load(open(f)) for f in fs), key=lambda u: u["sort"])
-            gi = "%s %s worksheets following %s: %s. 100 practice questions per topic with answers, ready to print." % (
-                gname(g), WORD[s], curr(s, g), ", ".join(u["short_title"] for u in us))
+            if s == "bahasa-melayu":
+                k, n = g.split("-")
+                gi = "Lembaran kerja Bahasa Melayu %s %s mengikut DSKP %s: %s. 100 soalan latihan bagi setiap topik dengan jawapan, sedia untuk dicetak." % (
+                    "Tahun" if k == "year" else "Tingkatan", n, "KSSR" if k == "year" else "KSSM", ", ".join(u["short_title"] for u in us))
+            else:
+                gi = "%s %s worksheets following %s: %s. 100 practice questions per topic with answers, ready to print." % (
+                    gname(g), WORD[s], curr(s, g), ", ".join(u["short_title"] for u in us))
             c["grades"].append({"country": "my", "subject": s, "slug": g, "name": gname(g), "intro": gi, "sort": i})
     json.dump(c, open(p, "w"), ensure_ascii=False, indent=1)
 
