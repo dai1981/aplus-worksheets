@@ -1375,8 +1375,8 @@ A["th"] = dict(
 # ------------------------------------------------------------------ 2026-12-08：算数だけでなく 理科・英語・情報も
 # (title, desc の置き換え (古い, 新しい), 学習帳の名前（m_h・f_m・ld_m・about の見出し）)
 SCHOOL = {
- "en": ("aplus | Free learning made for you: school worksheets, English and Japanese",
-        ("and maths worksheets for", "and worksheets in maths, science, English and computing for"), "School worksheets"),
+ "en": ("aplus | Free learning made for you: school quizzes & worksheets, English and Japanese",
+        ("and maths worksheets for", "and quizzes & worksheets in maths, science, English and computing for"), "School quizzes & worksheets"),
  "vi": ("aplus | Học miễn phí: toán, khoa học, tiếng Anh, tin học và tiếng Nhật",
         ("Bài tập toán miễn phí", "Bài tập toán, khoa học, tiếng Anh và tin học miễn phí"), "Phiếu bài tập"),
  "id": ("aplus | Belajar gratis: matematika, IPA, bahasa Inggris, informatika dan bahasa Jepang",
@@ -1419,9 +1419,9 @@ for _L, (_t, (_a, _b), _w) in SCHOOL.items():
     A[_L]["mw"] = (_w,) + tuple(A[_L]["mw"][1:])
 T["en"]["m_lead"] = ("Maths, science, English and computing. Each topic follows your country's curriculum and has a short lesson, "
                      "100 practice questions and a printable worksheet. Free for home and the classroom.")
-A["en"]["desc"] = A["en"]["desc"].replace("maths worksheets for", "maths, science, English and computing worksheets for")
+A["en"]["desc"] = A["en"]["desc"].replace("maths worksheets for", "maths, science, English and computing quizzes & worksheets for")
 A["en"]["mw"] = (A["en"]["mw"][0], A["en"]["mw"][1], "Maths, science, English and computing. " + A["en"]["mw"][2])
-T["en"]["p_m"] = "Worksheets"
+T["en"]["p_m"] = "Quiz & Worksheets"
 # 「何を学べる？」の答えにも 理科・英語・情報
 for _L, (_a, _b) in {
  "vi": ("Toán theo", "Toán, khoa học, tiếng Anh và tin học theo"),
@@ -1447,4 +1447,4 @@ for _L, (_a, _b) in {
     T[_L]["faq"][1] = (_q, _ans.replace(_a, _b, 1))
 _q, _ans = T["en"]["faq"][1]
 assert "We also have maths worksheets for" in _ans
-T["en"]["faq"][1] = (_q, _ans.replace("We also have maths worksheets for", "We also have maths, science, English and computing worksheets for"))
+T["en"]["faq"][1] = (_q, _ans.replace("We also have maths worksheets for", "We also have maths, science, English and computing quizzes & worksheets for"))

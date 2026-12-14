@@ -17,13 +17,13 @@ function home_text($l) {
     static $X = null;
     if ($X === null) $X = array(
 'en' => array('name' => 'English', 'feat' => array('us', 'uk', 'ie', 'au', 'nz', 'my', 'ca-on', 'ca-bc', 'in', 'sg', 'ph', 'za', 'ng', 'us-tx'),
-    'title' => 'Free Printable Worksheets by Country and Grade | Aplus',
-    'desc' => 'Free worksheets that follow your country\'s curriculum: a short lesson, 100 practice questions and a printable worksheet with an answer key for every skill.',
-    'h1' => 'Free worksheets for your curriculum',
+    'title' => 'Free Quiz & Printable Worksheets by Country and Grade | Aplus',
+    'desc' => 'Free quizzes and worksheets that follow your country\'s curriculum: a short lesson, 100 practice questions and a printable worksheet with an answer key for every skill.',
+    'h1' => 'Free quizzes & worksheets for your curriculum',
     'f' => array('All free', 'Quizzes', 'Printable', 'Answer keys'),
     'yours' => 'Choose your country', 'others' => 'Other countries', 'lang' => 'Language',
-    'about_h' => 'About these worksheets',
-    'about' => array('Aplus worksheets follow the official curriculum of each country, so every skill matches what children learn at school in that grade. Each skill page has a short lesson, 100 practice questions in 5 sets of 20 with instant feedback, and a 4-page printable worksheet with an answer key.',
+    'about_h' => 'About these quizzes & worksheets',
+    'about' => array('Aplus quizzes and worksheets follow the official curriculum of each country, so every skill matches what children learn at school in that grade. Each skill page has a short lesson, 100 practice questions in 5 sets of 20 with instant feedback, and a 4-page printable worksheet with an answer key.',
                      'Choose your country, then a subject and a grade. Parents can use the worksheets for homework help, and teachers can print and copy them for the classroom. Everything is free and needs no sign-up.'),
     'faq' => array(array('Are the worksheets really free?', 'Yes. Every lesson, quiz and printable worksheet is free to use, print and copy for home and classroom use. No account is needed.'),
                    array('Which curriculum do the worksheets follow?', 'Each country follows its own official curriculum, for example the Common Core State Standards in the United States and the National Curriculum in England. The standard is shown on every page.'),

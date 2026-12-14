@@ -113,7 +113,7 @@ site_header(array());
 </script>
 <?php
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'WebSite', 'inLanguage' => $hl,
-                  'name' => SITE_NAME . ' Worksheets', 'url' => abs_url('')));
+                  'name' => SITE_NAME . ' Quiz & Worksheets', 'url' => abs_url('')));
 $fq = array();
 foreach ($X['faq'] as $f) $fq[] = array('@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $f[1]));
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'inLanguage' => $hl, 'mainEntity' => $fq));

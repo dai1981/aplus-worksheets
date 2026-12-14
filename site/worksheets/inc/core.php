@@ -49,7 +49,7 @@ function has_fig($html) { return strpos($html, "<div class='qfig'>") !== false; 
 function T($key = null) {
     static $T = array(
         'en' => array(
-            'home' => 'Worksheets', 'grades' => 'Grades', 'units' => 'skills',
+            'home' => 'Quiz & Worksheets', 'grades' => 'Grades', 'units' => 'skills',
             'questions' => 'questions', 'points' => 'Key idea', 'quiz100' => '100-Question Practice',
             'quiz_lead' => '5 sets of 20 questions. You get the answer and a hint right away.',
             'learn_quiz' => 'Lesson + 100 questions', 'print' => 'Printable', 'pdf' => 'PDF',
@@ -69,23 +69,23 @@ function T($key = null) {
             'circle' => 'Circle the number of the correct answer.', 'total_q' => '%d questions',
             'for_check' => 'For checking',
             'license' => 'Free to print and copy for home and classroom use.',
-            'worksheets' => 'Worksheets', 'grade_ws' => '%s %s Worksheets',
-            'notfound' => 'Page not found', 'back_home' => 'Back to all worksheets',
+            'worksheets' => 'Quiz & Worksheets', 'grade_ws' => '%s %s Quiz & Worksheets',
+            'notfound' => 'Page not found', 'back_home' => 'Back to all quizzes & worksheets',
             'skills_count' => '%d skills', 'free' => 'Free · no sign-up',
             'by_grade' => 'by Grade', 'pin_save' => 'Save to Pinterest',
             // sentences built with sprintf (each language puts the words in its own order)
             'grade_title_sfx' => ': Free PDF with Answers',
             'grade_desc' => 'Free %1$s %2$s worksheets aligned to the %3$s: %4$s. Every topic has 100 practice questions and a printable PDF worksheet with answers.',
             'list_sep' => ', ', 'paren' => ' (%s)', 'topics_all' => 'Topics across all %s', 'pages4' => '4 pages',
-            'subj_title' => 'Free %1$s Worksheets %2$s (%3$s)', 'subj_h1' => '%s Worksheets', 'browse_topic' => 'Browse by topic',
-            'country_title' => 'Free %1$s Worksheets (%2$s)', 'country_h1' => '%s Worksheets',
-            'topic_ws' => '%1$s worksheets: %2$s', 'topic_h1' => '%s Worksheets',
+            'subj_title' => 'Free %1$s Quiz & Worksheets %2$s (%3$s)', 'subj_h1' => '%s Quiz & Worksheets', 'browse_topic' => 'Browse by topic',
+            'country_title' => 'Free %1$s Quiz & Worksheets (%2$s)', 'country_h1' => '%s Quiz & Worksheets',
+            'topic_ws' => '%1$s worksheets: %2$s', 'topic_h1' => '%s Quiz & Worksheets',
             'pin_unit' => 'Free %1$s %2$s %3$s worksheet: short lesson, 100 practice questions and a printable answer key.',
             'date_fmt' => 'F j, Y',
             'pr_title' => '%1$s %2$s Worksheet with Answer Key (Printable, %3$s)',
             'pr_desc' => 'Free printable %1$s %2$s worksheet%3$s: %4$d questions on 3 pages plus an answer key. Print it or save it as a PDF.',
             'pr_h' => '%1$s Worksheet (%2$s)', 'pr_pin' => 'Free printable %1$s %2$s worksheet with answer key.',
-            'pv_brand' => '%s Worksheets', 'pv_cta_unit' => 'FREE · Lesson + 100 questions + answer key',
+            'pv_brand' => '%s Quiz & Worksheets', 'pv_cta_unit' => 'FREE · Lesson + 100 questions + answer key',
             'pv_cta_grade' => 'FREE · %d printable worksheets', 'pv_cta_topic' => 'FREE · %d skills with answer keys',
             'pv_skills' => '%d skills', 'pv_100each' => '100 questions each', 'pv_keys' => 'Answer keys',
             'pv_lesson' => 'Lesson', 'pv_lessons' => 'Lessons', 'pv_100' => '100 questions', 'pv_print' => 'Printable %s',
@@ -1774,9 +1774,19 @@ function ga_group() {
     return '';
 }
 
+/* English pages are "Quiz & Worksheets": every page has a quiz and printable worksheets.
+   The first "Worksheet(s)" in a title gets "Quiz & " in front (not on the printable sheet itself). */
+function quiz_brand($t) {
+    if (stripos($t, 'quiz') !== false) return $t;
+    return preg_replace_callback('/\\b([Ww])orksheets?\\b/', function ($m) {
+        return ($m[1] === 'W' ? 'Quiz & ' : 'quiz & ') . $m[0];
+    }, $t, 1);
+}
+
 function page_head($o) {
     // $o: lang, title, desc, canonical(path), og_type, hreflang, alternates(hreflang => path), body_class, noindex, image(path)
     $lang = isset($o['lang']) ? $o['lang'] : 'en';
+    if (substr($lang, 0, 2) === 'en' && empty($o['sheet'])) $o['title'] = quiz_brand($o['title']);
     if (is_noindex_path($o['canonical'])) { $o['noindex'] = true; $o['hreflang'] = ''; }
     $can = abs_url($o['canonical']);
     if (PAGE_MAX_AGE > 0) header('Cache-Control: public, max-age=' . PAGE_MAX_AGE);
