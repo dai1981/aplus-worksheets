@@ -3242,6 +3242,12 @@ domain は L Läsa och skriva／T Berättande texter och faktatexter／S Tala, l
 catalog は `python3 tools/se_sve_catalog.py`、トピックは topics.php の `topic_defs_svenska_se()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に se/svenska、アイコンは本。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py arskurs-5 1,2,3,4,5 se_sve`）
 årskurs 1〜9（45 単元）✓
 
+ID / Bahasa Indonesia（Capaian Pembelajaran Bahasa Indonesia, Kurikulum Merdeka：kelas 1–2 Fase A、3–4 Fase B、5–6 Fase C、7–9 Fase D）— country `id`、subject `bahasa-indonesia`（name「Bahasa Indonesia」、sort 0）、grade `kelas-1`〜`kelas-9`、A4。問題はすべて自前のインドネシア語。
+生成は `python3 tools/id_bin.py kelas-N [slug|番号 …]`（seed は 350000 + 1000 × kelas + sort）。単元は `tools/id_bi1.py`（kelas 1–3）・`id_bi4.py`（4–6）・`id_bi7.py`（7–9）の UNITS(grade)、エンジンは se_sve と同じ形（I・S5・K（id_sci.K に F と、複数語を ‘…’ で引く G））。
+問題関数は `tools/id_bin_gen.py`（huruf・suku kata（SUKU）・imbuhan meN-（men() の規則、1 音節は menge-）・ber-・pe-an（pean()）、kata baku、di/ke（DI・KE）、huruf kapital（item_cs）、印つきの文 [kata|label] の mark_find・mark_name、ide pokok（deduktif/induktif）、pantun・syair の suku kata と sajak、kalimat langsung）。build は q・e の先頭を大文字に、「!.」「?.」を直す。G のグループ名を「bukan …」で始めない（「Manakah yang bukan bukan」になる）。
+domain は M Menyimak／B Membaca dan Memirsa／P Berbicara dan Mempresentasikan／T Menulis、standard_code は「Capaian Pembelajaran Bahasa Indonesia · Fase C · Menulis」。catalog は `python3 tools/id_bin_catalog.py`、トピックは topics.php の `topic_defs_bahasa_indonesia_id()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に id/bahasa-indonesia、アイコンは本。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py kelas-5 1,2,3,4,5 id_bin`）
+Kelas 1〜9（45 単元）✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。

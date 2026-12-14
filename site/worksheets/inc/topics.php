@@ -1474,6 +1474,21 @@ function topic_defs_svenska_se() {
     );
 }
 
+function topic_defs_bahasa_indonesia_id() {
+    return array(
+        'huruf-dan-ejaan' => array('name' => 'Huruf, Ejaan, dan Tanda Baca', 'in' => '/^(huruf-vokal-dan-konsonan|suku-kata|huruf-kapital-dan-tanda-titik|tanda-baca|kata-baku|penulisan-di-dan-ke|pemakaian-huruf-kapital|ejaan-dan-tanda-baca)$/', 'out' => '/^$/',
+            'blurb' => 'Huruf vokal dan konsonan, suku kata, huruf kapital, tanda baca, kata baku, penulisan di dan ke, serta ejaan sesuai EYD.'),
+        'kata-dan-kalimat' => array('name' => 'Kata dan Kalimat', 'in' => '/^(kata-benda-kerja-dan-sifat|kata-tanya|imbuhan-me|imbuhan-ber|kata-ulang|imbuhan-pe-an-dan-ke-an|subjek-predikat-objek-dan-keterangan|kata-hubung|kalimat-perintah-ajakan-dan-larangan|kalimat-langsung-dan-tidak-langsung|kalimat-majemuk)$/', 'out' => '/^$/',
+            'blurb' => 'Kelas kata, kata tanya, imbuhan me-, ber-, pe-an dan ke-an, kata ulang, unsur kalimat, kata hubung, kalimat langsung, dan kalimat majemuk.'),
+        'kosakata' => array('name' => 'Kosakata', 'in' => '/^(kosakata-di-sekitarku|lawan-kata|sinonim|ungkapan-santun|kata-serapan|majas)$/', 'out' => '/^$/',
+            'blurb' => 'Kosakata sehari-hari, lawan kata, sinonim, ungkapan santun, kata serapan, dan majas.'),
+        'membaca-dan-menulis-teks' => array('name' => 'Membaca dan Menulis Teks', 'in' => '/^(ide-pokok-dan-kalimat-utama|teks-eksplanasi|wawancara|fakta-dan-opini|iklan-dan-teks-persuasi|teks-deskripsi|teks-prosedur|teks-berita|teks-eksposisi|teks-ulasan|pidato-persuasif|teks-laporan-percobaan|teks-tanggapan|teks-diskusi)$/', 'out' => '/^$/',
+            'blurb' => 'Ide pokok, fakta dan opini, wawancara, iklan, serta teks deskripsi, prosedur, berita, eksposisi, ulasan, eksplanasi, laporan, tanggapan, diskusi, dan pidato.'),
+        'sastra' => array('name' => 'Sastra', 'in' => '/^(dongeng-nusantara|pantun|puisi|puisi-rakyat|teks-narasi-dan-cerita-fantasi|cerpen-dan-unsur-intrinsik)$/', 'out' => '/^$/',
+            'blurb' => 'Dongeng Nusantara, pantun, syair, gurindam, puisi, cerita fantasi, dan unsur intrinsik cerpen.'),
+    );
+}
+
 function topic_defs_english_se() {
     return array(
         'tenses' => array('name' => 'Tempus', 'in' => '/^(present|past|framtid|future|tempus|verbet-to-be|have-got$|personliga-pronomen)/', 'out' => '/^$/',
@@ -1739,6 +1754,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'korean' && $country === 'kr') return topic_defs_korean_kr();
     if ($subject === 'nederlands' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_nederlands_nl();
     if ($subject === 'svenska' && $country === 'se') return topic_defs_svenska_se();
+    if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
