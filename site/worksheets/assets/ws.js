@@ -359,6 +359,40 @@
         + '<circle cx="32" cy="41" r="20" fill="' + c + '"/><circle cx="32" cy="41" r="15.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>'
         + inner + "</svg>";
     }
+    // the cube that walks along the bar (Aplus logo as a character)
+    var CUBE = '<svg class="lv-cube" width="44" height="52" viewBox="0 0 34 40" aria-hidden="true" focusable="false">'
+      + '<g class="lg"><rect class="l1" x="9" y="31" width="5" height="8" rx="2.5" fill="#0b4d2c"/><rect class="l2" x="20" y="31" width="5" height="8" rx="2.5" fill="#0b4d2c"/></g>'
+      + '<g class="bd"><path d="M17 2 31 9v16L17 32 3 25V9z" fill="#1f7a4c"/><path d="M17 2 31 9 17 16 3 9z" fill="#5cc98a"/><path d="M17 16v16l14-7V9z" fill="#006633"/>'
+      + '<g class="ey"><ellipse cx="8.6" cy="18.2" rx="1.9" ry="2.4" fill="#fff"/><ellipse cx="13" cy="20.4" rx="1.9" ry="2.4" fill="#fff"/>'
+      + '<circle cx="9" cy="18.7" r="1.05" fill="#13202a"/><circle cx="13.4" cy="20.9" r="1.05" fill="#13202a"/></g>'
+      + '<path d="M8.4 23.4q2.6 2.6 5.2 1.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g></svg>';
+    function chest(open) {   // a treasure chest on each rank of the bar; open once reached
+      return '<svg class="lv-chest" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true" focusable="false">'
+        + (open ? '<path d="M3 10 6 2h16l3 8z" fill="#c98a2e"/><path d="M3 10h22" stroke="#7a4f14" stroke-width="1.5"/><circle cx="14" cy="9" r="5" fill="#ffd34d" opacity=".9"/>'
+                : '<path d="M3 11q0-8 11-8t11 8z" fill="#b8742a"/>')
+        + '<rect x="3" y="11" width="22" height="13" rx="2" fill="' + (open ? "#d89b3c" : "#a8661f") + '"/>'
+        + '<path d="M3 15h22" stroke="#7a4f14" stroke-width="1.5"/><rect x="11.5" y="13" width="5" height="6" rx="1" fill="#ffd34d" stroke="#7a4f14" stroke-width="1"/></svg>';
+    }
+    var STAR = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#ffc83d" stroke="#d39b12" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+    //  small stars close to the start: the first one is only a few questions away
+    function stopsOf(m, goal) {
+      var top = m.T[goal], a = [10, 30, 60, 100, 150, 200, 300, 400, 500, 650, 800, 1000, 1300, 1600, 2000];
+      return a.filter(function (x) {
+        if (x >= top) return false;
+        for (var i = 0; i < goal; i++) if (Math.abs(m.T[i] - x) < top * 0.04) return false;
+        return true;
+      });
+    }
+    function nextStop(m, goal, n) {
+      var a = stopsOf(m, goal);
+      for (var i = 0; i < a.length; i++) if (a[i] > n) return a[i];
+      return 0;
+    }
+    function say(m, goal, n) {
+      var x = nextStop(m, goal, n), go = x ? "★ " + t("toGoShort", { n: fmt(x - n) }) : "";
+      if (!n) return (t("letsGo") || "Let’s go!") + (go ? " " + go : "");
+      return go || fmt(n);
+    }
     var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     // ---------- the big card (grade page)
@@ -369,10 +403,12 @@
         + t("correct") + "</span>" + (tn ? "<i>" + t("todayPlus", { n: fmt(tn) }) + "</i>" : "") + "</p></div>";
       var p0 = top ? Math.min(100, from / top * 100) : 0;
       h += '<div class="lv-track"><div class="lv-in"><div class="lv-bar"><i class="lv-fill" style="width:' + p0.toFixed(1) + '%"></i></div>'
-        + '<span class="lv-pin" style="left:' + p0.toFixed(1) + '%"><b></b></span>';
+        + '<span class="lv-pin' + (p0 < 12 ? " l" : p0 > 82 ? " r" : "") + '" style="left:' + p0.toFixed(1) + '%"><b></b>' + CUBE + '</span>';
+      var ns = nextStop(m, goal, m.total);
+      if (ns && ns / top * 100 - p0 > 4) h += '<span class="lv-st" style="left:' + (ns / top * 100).toFixed(1) + '%">' + STAR + '</span>';
       for (var i = goal === FIRST_GOAL ? 0 : FIRST_GOAL; i < goal; i++) {
         var at = m.T[i] / top * 100;
-        h += '<span class="lv-mk' + (m.total >= m.T[i] ? " on" : "") + (i % 2 ? " lo" : "") + '" style="left:' + at.toFixed(1) + '%"><em></em><small>'
+        h += '<span class="lv-mk' + (m.total >= m.T[i] ? " on" : "") + (i % 2 ? " lo" : "") + '" style="left:' + at.toFixed(1) + '%"><em>' + chest(m.total >= m.T[i]) + '</em><small>'
           + name(i) + '<span class="c"><br>' + fmt(m.T[i]) + "</span></small></span>";
       }
       h += '</div><span class="lv-flag' + (reached ? " got" : "") + '">' + medal(goal, 46) + "</span></div>";
@@ -486,7 +522,7 @@
           ctx.sig = sig;
           var from = Math.min(m.total, s.seen || 0);
           ctx.el.innerHTML = cardHTML(ctx, m, s, from);
-          grow(ctx.el, from, m.total, m.T[s.goal]);
+          grow(ctx.el, from, m.total, m.T[s.goal], m, s.goal);
           var up = ctx.el.querySelector(".lv-up");
           if (up) up.onclick = function () { popGoal(s.goal, function () { next(ctx); }); };
         }
@@ -514,14 +550,22 @@
       ctx.sig = "";
       draw(ctx);
     }
-    function grow(root, from, to, top) {
+    function grow(root, from, to, top, m, goal) {
       var fill = root.querySelector(".lv-fill"), pin = root.querySelector(".lv-pin"), tag = pin && pin.querySelector("b"),
           num = root.querySelector(".lv-num"), pct = (top ? Math.min(100, to / top * 100) : 0).toFixed(1) + "%";
-      if (tag) tag.textContent = to > from ? "+" + fmt(to - from) : fmt(to);
+      var end = say(m, goal, to), moved = to > from && !reduced;
+      if (tag) tag.textContent = to > from ? "+" + fmt(to - from) : end;
       setTimeout(function () {
         if (fill) fill.style.width = pct;
-        if (pin) pin.style.left = pct;
+        if (pin) { pin.style.left = pct; if (moved) pin.classList.add("walk"); }
         if (tag) tag.className = "show";
+        if (pin) setTimeout(function () {   // arrived: hop, and say how far the next star is
+          pin.classList.remove("walk");
+          var p = top ? to / top * 100 : 0;
+          pin.classList.toggle("l", p < 12); pin.classList.toggle("r", p > 82);
+          if (moved) { pin.classList.add("hop"); setTimeout(function () { pin.classList.remove("hop"); }, 700); }
+          if (tag) tag.textContent = end;
+        }, moved ? 1450 : 0);
         if (!num) return;
         if (reduced || to === from) { num.textContent = fmt(to); return; }
         var t0 = null;
@@ -530,7 +574,7 @@
           var k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
           num.textContent = fmt(Math.round(from + (to - from) * e));
           if (k < 1) requestAnimationFrame(step);
-          else { num.className = "lv-num pop"; if (tag) tag.textContent = fmt(to); }
+          else num.className = "lv-num pop";
         }
         requestAnimationFrame(step);
       }, 250);

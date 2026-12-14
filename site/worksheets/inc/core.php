@@ -1713,6 +1713,12 @@ function js_text($lang) {
     );
     foreach (mix_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // 10-question round (inc/mix_text.php)
     foreach (review_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // review (inc/review_text.php)
+    // what the cube on the progress bar says before the first correct answer
+    foreach (array('en' => 'Let’s go!', 'zh-TW' => '出發吧！', 'zh-CN' => '出发吧！', 'de' => 'Los geht’s!', 'tr' => 'Hadi başlayalım!',
+                   'vi' => 'Bắt đầu nào!', 'th' => 'ไปกันเลย!', 'nl' => 'Daar gaan we!', 'pl' => 'Zaczynamy!', 'sv' => 'Nu kör vi!',
+                   'nb' => 'Nå kjører vi!', 'da' => 'Så kører vi!', 'id' => 'Ayo mulai!', 'fr' => 'C’est parti !', 'pt-BR' => 'Vamos lá!',
+                   'es' => '¡Vamos!', 'it' => 'Si parte!', 'ja' => 'さあ、行こう！', 'ko' => '출발!') as $l => $v)
+        if (isset($J[$l])) $J[$l]['letsGo'] = $v;
     $J['en-GB'] = array_merge($J['en'], array(
         'confirm' => 'Clear all saved scores for this year?',
         'tier' => array('above' => 'Above Average', 'sight' => 'Top in Sight', 'class' => 'Top of the Class',
