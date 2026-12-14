@@ -3235,6 +3235,13 @@ groep 3〜klas 3（45 単元）✓
 BE-VL / Nederlands（minimumdoelen Nederlands basisonderwijs、eindtermen Nederlands eerste en tweede graad）— subject `nederlands`（sort 0）、grade leerjaar-1〜6・secundair-1〜3。`python3 tools/be_run.py vl ned [leerjaar-1 …]`（kind nlf：groep-N → leerjaar-(N−2)、klas-N → secundair-N）、catalog は `python3 tools/bevl_ned_catalog.py`。
 語の問題の答えを変えないよう、be_common の _ned_node は事実の文と地名だけを直す（NED_PRE：Koningsdag → nationale feestdag、Waddengebied → het Zwin、Fries → Duits（officiële taal in België）、Amsterdam → Brussel、Zuid-Holland → West-Vlaanderen など、Nederlandse literatuur → Nederlandstalige literatuur。stoep・Nederlandse などの語は変えない）。NED_LEAKS が残ると止まる。nl_nd* を直したら be_run.py vl ned も実行する。45 単元 ✓
 
+SE / Svenska（Lgr22 kursplanen i svenska、åk 1–3・4–6・7–9 の centralt innehåll）— country `se`、subject `svenska`（name「Svenska」、sort 0）、grade `arskurs-1`〜`arskurs-9`、A4。問題はすべて自前のスウェーデン語。
+生成は `python3 tools/se_sve.py arskurs-N [slug|nummer …]`（seed は 340000 + 1000 × åk + nummer）。単元は `tools/se_sv1.py`（åk 1–3）・`se_sv4.py`（4–6）・`se_sv7.py`（7–9）の UNITS(grade)、エンジンは nl_ned と同じ形（I・S5・K（se_sci.K に F(fn, *a) と TF））。
+問題関数は `tools/se_sve_gen.py`（VERB・STRONG の verbform・verbtyp、NOUN の genus・plural・bestamd、ADJ の kompar、印つきの文 [ord|etikett] の mark_find・mark_name(extra=)、spell・gap・abc・rhyme・count_syll）。se_sci.ok_text が同じ語の繰り返し（「ett ett-ord」「och och」）・まっすぐな引用符・「 .」を止めるので、文と表の並びに注意。
+domain は L Läsa och skriva／T Berättande texter och faktatexter／S Tala, lyssna och samtala／K Informationssökning och källkritik／R Språkbruk／G Grammatik och ordkunskap／H Språk och litteratur i samhället、standard_code は「Lgr22 Svenska åk 4–6 · Grammatik och ordkunskap」。
+catalog は `python3 tools/se_sve_catalog.py`、トピックは topics.php の `topic_defs_svenska_se()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に se/svenska、アイコンは本。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py arskurs-5 1,2,3,4,5 se_sve`）
+årskurs 1〜9（45 単元）✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。

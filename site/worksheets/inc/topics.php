@@ -1457,6 +1457,23 @@ function topic_defs_english_pl() {
     );
 }
 
+function topic_defs_svenska_se() {
+    return array(
+        'stavning-och-skiljetecken' => array('name' => 'Stavning och skiljetecken', 'in' => '/^(ljud-och-bokstaver|vokaler-och-konsonanter|stor-bokstav-och-punkt|alfabetet|dubbelteckning|skiljetecken|sj-och-tj-ljud|och-eller-att|dialog-och-citattecken|kommatering|sprakriktighet)$/', 'out' => '/^$/',
+            'blurb' => 'Ljud och bokstäver, alfabetet, dubbelteckning, sj- och tj-ljud, och eller att, stor bokstav, punkt, komma och citattecken samt vanliga språkfel.'),
+        'grammatik' => array('name' => 'Grammatik', 'in' => '/^(en-eller-ett|plural|ordklasser|presens-och-preteritum|substantivets-former|adjektivets-komparation|pronomen|starka-och-svaga-verb|verbens-tempus|satsdelar|huvudsats-och-bisats|satsdelar-fordjupning)$/', 'out' => '/^$/',
+            'blurb' => 'En- och ett-ord, plural, ordklasser, verbens former och tempus, pronomen, komparation, satsdelar och bisatser.'),
+        'ordkunskap' => array('name' => 'Ordkunskap', 'in' => '/^(rim|motsatsord-och-synonymer|sammansatta-ord|ordbildning|lanord)$/', 'out' => '/^$/',
+            'blurb' => 'Rim, motsatsord och synonymer, sammansatta ord, prefix och suffix, särskrivning och lånord.'),
+        'texter-och-skrivande' => array('name' => 'Texter och skrivande', 'in' => '/^(faktatexter|texttyper|sambandsord|argumenterande-text|debattartikel-och-insandare|retorik-och-stilfigurer|kallkritik|utredande-text-och-kallhanvisning)$/', 'out' => '/^$/',
+            'blurb' => 'Faktatexter och texttyper, sambandsord, argumenterande text, debattartiklar, retorik, källkritik och utredande text.'),
+        'litteratur' => array('name' => 'Litteratur', 'in' => '/^(sagor-och-fabler|bildsprak|berattarperspektiv-och-berattarteknik|lyrik|novellen-och-dramaturgi|litteraturhistoria)$/', 'out' => '/^$/',
+            'blurb' => 'Sagor och fabler, bildspråk, berättarperspektiv, lyrik, novellen och dramaturgin samt svensk litteraturhistoria.'),
+        'spraket-i-samhallet' => array('name' => 'Språket i samhället', 'in' => '/^(sprakhistoria|sprak-i-sverige-och-norden)$/', 'out' => '/^$/',
+            'blurb' => 'Svenskans historia, nationella minoritetsspråk, språkfamiljer och grannspråken i Norden.'),
+    );
+}
+
 function topic_defs_english_se() {
     return array(
         'tenses' => array('name' => 'Tempus', 'in' => '/^(present|past|framtid|future|tempus|verbet-to-be|have-got$|personliga-pronomen)/', 'out' => '/^$/',
@@ -1721,6 +1738,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'guoyu' && $country === 'tw') return topic_defs_guoyu_tw();
     if ($subject === 'korean' && $country === 'kr') return topic_defs_korean_kr();
     if ($subject === 'nederlands' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_nederlands_nl();
+    if ($subject === 'svenska' && $country === 'se') return topic_defs_svenska_se();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
