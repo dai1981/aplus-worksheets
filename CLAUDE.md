@@ -3751,4 +3751,8 @@ KR / 수능（대학수학능력시험。2028학년도 수능부터 2022 개정 
 生成は `python3 tools/kr_suneung.py math [slug|番号] [--dry]`（seed は 890000 + 10000 × 영역 + sort、エンジンは in_exam.EGen）。単元は `tools/kr_suneung_units.py` の U(slug, dom, title, short, kb, ks, std, what, src)。src は 수학 [(kr_h3/h4/h5/h1, build のキー)]（module.unit を横取りして spec、module.R を差し替え）、통합과학 [(grade, slug)]（kr_sci、物理学・化学・생명과학・지구과학・중학교の単元も足して 13 前後）、국어 [(grade, slug)]（kr_kor、초등 4〜중3）、영어 [(grade, slug)]（en_ko_grade_9〜12）。
 「다음 중 짝 지은 것이 옳은/옳지 않은 것은?」は単元で 150 問まで（足りなければ 220・300…と上げる）。in_exam.NAMES を韓国の名前に替えて重複を判定
 국어 5・수학 14・영어 7・통합과학 4（30 単元）✓
-次の試験: YKS・LGS（tr）、UTBK（id）
+TR / LGS・YKS（LGS は MEB ODSGM の 8. sınıf 入試、YKS は ÖSYM の大学入試：TYT・AYT・YDT）— country `tr`、subject `lgs`（name「LGS」、sort 5）・`yks`（name「YKS」、sort 6）。grade は alan：lgs は `turkce`・`matematik`・`fen-bilimleri`・`ingilizce`、yks は `turkce`（TYT）・`temel-matematik`（TYT）・`matematik`（AYT）・`fizik`・`kimya`・`biyoloji`（TYT ve AYT）・`ingilizce`（YDT）。is_exam_subject に lgs・yks、gs() は「LGS Matematik」、core.php の $J['tr'] に tierExam・ex_*。
+生成は `python3 tools/tr_exam.py lgs matematik [slug|番号] [--dry]`（seed は 900000（lgs）・950000（yks）+ 10000 × alan + sort、エンジンは in_exam.EGen）。単元は `tools/tr_exam_units.py` の U(slug, sec, dom, title, short, kb, ks, std, what, src)、src は [(種類, 学年, slug)]：m = 算数（tr_run の単元関数を tr_g・tr_sNa… を EGen の R で setup して呼ぶ）、s = 理科（tr_sci）、t = Türkçe（tr_tur）、e = 英語（en_tr_N_sinif）。
+「Aşağıdaki eşleştirmelerden hangisi …」は単元で 150 問まで（足りなければ 220・300…）。理科は元の単元の問題が少ないので、1 単元に 10 前後の元を入れる（LGS Fen は 5〜8. sınıf、YKS Kimya・Biyoloji は 2 単元）。title ≤ 50
+LGS Türkçe 3・Matematik 8・Fen Bilimleri 3・İngilizce 5、YKS Türkçe 3・Temel Matematik 12・Matematik 11・Fizik 3・Kimya 2・Biyoloji 2・İngilizce 7（59 単元）✓
+次の試験: UTBK（id）
