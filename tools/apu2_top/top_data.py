@@ -1448,3 +1448,37 @@ for _L, (_a, _b) in {
 _q, _ans = T["en"]["faq"][1]
 assert "We also have maths worksheets for" in _ans
 T["en"]["faq"][1] = (_q, _ans.replace("We also have maths worksheets for", "We also have maths, science, English and computing quizzes & worksheets for"))
+
+# 問い合わせのカード（Discord・LINE の上）: (k, h, p, b)
+CONTACT = {
+ "en": ("Contact", "Questions or ideas? Write to us", "Found a mistake, want a new subject or have a request? Send us a message in any language. We usually reply within a few days.", "Contact us"),
+ "de": ("Kontakt", "Fragen oder Ideen? Schreib uns", "Einen Fehler gefunden, ein neues Fach gewünscht oder eine Bitte? Schreib uns in jeder Sprache. Wir antworten meist innerhalb weniger Tage.", "Nachricht senden"),
+ "fr": ("Contact", "Une question, une idée ? Écris-nous", "Tu as trouvé une erreur, tu veux une nouvelle matière ou tu as une demande ? Écris-nous dans n’importe quelle langue. Nous répondons en général en quelques jours.", "Nous écrire"),
+ "it": ("Contatti", "Domande o idee? Scrivici", "Hai trovato un errore, vuoi una nuova materia o hai una richiesta? Scrivici in qualsiasi lingua. Di solito rispondiamo in pochi giorni.", "Scrivici"),
+ "es": ("Contacto", "¿Preguntas o ideas? Escríbenos", "¿Has encontrado un error, quieres una asignatura nueva o tienes una petición? Escríbenos en cualquier idioma. Solemos responder en pocos días.", "Escríbenos"),
+ "pt": ("Contato", "Dúvidas ou ideias? Fale com a gente", "Achou um erro, quer uma nova matéria ou tem um pedido? Escreva em qualquer idioma. Costumamos responder em poucos dias.", "Enviar mensagem"),
+ "tr": ("İletişim", "Soruların ya da fikirlerin mi var? Bize yaz", "Bir hata mı buldun, yeni bir ders mi istiyorsun ya da bir isteğin mi var? Bize istediğin dilde yaz. Genellikle birkaç gün içinde yanıt veriyoruz.", "Mesaj gönder"),
+ "ja": ("お問い合わせ", "ご質問・ご要望はこちらから", "まちがいを見つけた、新しい教科がほしい、こんな機能がほしい。どの言語でも送れます。ふつうは数日以内にお返事します。", "お問い合わせフォーム"),
+ "vi": ("Liên hệ", "Có câu hỏi hay ý tưởng? Hãy viết cho chúng tôi", "Bạn thấy lỗi, muốn có môn học mới hay có yêu cầu? Hãy gửi tin nhắn bằng bất kỳ ngôn ngữ nào. Chúng tôi thường trả lời trong vài ngày.", "Gửi tin nhắn"),
+ "id": ("Kontak", "Ada pertanyaan atau ide? Tulis ke kami", "Menemukan kesalahan, ingin mata pelajaran baru, atau punya permintaan? Kirim pesan dalam bahasa apa pun. Biasanya kami membalas dalam beberapa hari.", "Kirim pesan"),
+ "zh": ("联系我们", "有问题或建议？欢迎来信", "发现错误、想要新科目或有其他需求？可以用任何语言给我们留言。我们通常会在几天内回复。", "联系我们"),
+ "tw": ("聯絡我們", "有問題或建議？歡迎來信", "發現錯誤、想要新科目或有其他需求？可以用任何語言留言給我們。我們通常會在幾天內回覆。", "聯絡我們"),
+ "ko": ("문의", "질문이나 아이디어가 있나요? 보내 주세요", "틀린 곳을 찾았거나 새 과목이 필요하거나 요청이 있나요? 어떤 언어로든 보내 주세요. 보통 며칠 안에 답장합니다.", "문의하기"),
+ "sv": ("Kontakt", "Frågor eller idéer? Skriv till oss", "Har du hittat ett fel, vill du ha ett nytt ämne eller har du en önskan? Skriv till oss på vilket språk som helst. Vi svarar oftast inom några dagar.", "Skicka meddelande"),
+ "nb": ("Kontakt", "Spørsmål eller ideer? Skriv til oss", "Har du funnet en feil, vil du ha et nytt fag eller har du et ønske? Skriv til oss på hvilket som helst språk. Vi svarer som regel innen noen dager.", "Send melding"),
+ "da": ("Kontakt", "Spørgsmål eller idéer? Skriv til os", "Har du fundet en fejl, vil du have et nyt fag, eller har du et ønske? Skriv til os på et hvilket som helst sprog. Vi svarer som regel inden for et par dage.", "Send besked"),
+ "nl": ("Contact", "Vragen of ideeën? Schrijf ons", "Een fout gevonden, een nieuw vak gewenst of een verzoek? Stuur ons een bericht in elke taal. We antwoorden meestal binnen een paar dagen.", "Stuur een bericht"),
+ "pl": ("Kontakt", "Pytania lub pomysły? Napisz do nas", "Znalazłeś błąd, chcesz nowego przedmiotu albo masz prośbę? Napisz do nas w dowolnym języku. Zwykle odpowiadamy w ciągu kilku dni.", "Napisz do nas"),
+ "th": ("ติดต่อเรา", "มีคำถามหรือไอเดีย? เขียนถึงเรา", "พบข้อผิดพลาด อยากได้วิชาใหม่ หรือมีคำขอ? ส่งข้อความถึงเราได้ทุกภาษา โดยปกติเราจะตอบภายในไม่กี่วัน", "ส่งข้อความ"),
+}
+for _L, (_k, _h, _p, _b) in CONTACT.items():
+    T[_L].update(ct_k=_k, ct_h=_h, ct_p=_p, ct_b=_b)
+
+# 学校の教科の見出し: どのページにもクイズと印刷プリントがあるので「クイズとプリント」
+QUIZ_WS = {"vi": "Trắc nghiệm và phiếu bài tập", "id": "Kuis dan lembar kerja", "zh": "测验与练习题", "tw": "測驗與學習單",
+           "ko": "퀴즈와 학습지", "de": "Quiz und Arbeitsblätter", "fr": "Quiz et fiches d’exercices", "it": "Quiz e schede didattiche",
+           "es": "Quiz y fichas", "pt": "Quiz e atividades", "tr": "Test ve çalışma kâğıtları", "sv": "Quiz och arbetsblad",
+           "nl": "Quizzen en werkbladen", "pl": "Quizy i karty pracy", "th": "แบบทดสอบและใบงาน", "nb": "Quiz og arbeidsark", "da": "Quiz og arbejdsark"}
+for _L, _w in QUIZ_WS.items():
+    T[_L]["m_h"] = T[_L]["f_m"] = T[_L]["ld_m"] = _w
+    A[_L]["mw"] = (_w,) + tuple(A[_L]["mw"][1:])

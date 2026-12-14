@@ -960,6 +960,12 @@ function T($key = null) {
     if (!isset($T['en-CA'])) $T['en-CA'] = array_merge($T['en'], array('hook_go' => 'Start practising'));   // Canada: grades like the US, British -ise verbs
     if ($T['en-CA']['mix_go'] === $T['en']['mix_go']) foreach (mix_texts_php_extra() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
     if ($T['es-AR']['pr_quiz'] === $T['es']['pr_quiz']) foreach (review_texts_php_extra() as $l => $a) if (isset($T[$l])) $T[$l] = array_merge($T[$l], $a);
+    if (empty($T['en']['_qb'])) {   // the name of the site's pages: quizzes and worksheets in every language
+        foreach ($T as $l => $a) foreach (array('home', 'worksheets', 'grade_ws', 'subj_title', 'subj_h1', 'country_title', 'country_h1',
+                                                  'topic_ws', 'topic_h1', 'pv_brand', 'back_home') as $k)
+            if (isset($a[$k])) $T[$l][$k] = quiz_brand($a[$k], $l);
+        $T['en']['_qb'] = 1;
+    }
     static $lang = 'en';
     if (is_array($key)) { $lang = isset($T[$key[0]]) ? $key[0] : 'en'; $GLOBALS['ZH_CN'] = ($lang === 'zh-CN'); $GLOBALS['UI_LANG'] = $lang; return null; } // set language
     if ($key === null) return $T[$lang];
@@ -1774,20 +1780,53 @@ function ga_group() {
     return '';
 }
 
-/* English pages are "Quizzes & Worksheets": every page has a quiz and printable worksheets.
-   The first "Worksheet(s)" in a title gets "Quizzes & " (singular: "Quiz & ") in front (not on the printable sheet itself). */
-function quiz_brand($t) {
-    if (stripos($t, 'quiz') !== false) return $t;
-    return preg_replace_callback('/\\b([Ww])orksheets?\\b/', function ($m) {
-        $q = substr($m[0], -1) === 's' ? 'uizzes & ' : 'uiz & ';   // Quizzes & Worksheets / Quiz & Worksheet
-        return ($m[1] === 'W' ? 'Q' : 'q') . $q . $m[0];
-    }, $t, 1);
+/* Every page has a quiz and printable worksheets, so the name says both ("Quizzes & Worksheets").
+   quiz_brand() puts the quiz word in front of the first worksheet word of a title (once; not when a quiz word is already there).
+   Not on the printable sheet itself. */
+function quiz_rules($lang) {
+    static $R = array(
+        'en'    => array('quiz', array('/\bWorksheets\b/' => 'Quizzes & Worksheets', '/\bworksheets\b/' => 'quizzes & worksheets',
+                                       '/\bWorksheet\b/' => 'Quiz & Worksheet', '/\bworksheet\b/' => 'quiz & worksheet')),
+        'de'    => array('quiz', array('/\bArbeitsblättern\b/u' => 'Quiz und Arbeitsblättern', '/(?<=-)Arbeitsblätter\b/u' => 'Quiz und -Arbeitsblätter',
+                                       '/\bArbeitsblätter\b/u' => 'Quiz und Arbeitsblätter')),
+        'fr'    => array('quiz', array('/\bfiches et exercices\b/u' => 'quiz, fiches et exercices', '/\btoutes les fiches\b/u' => 'tous les quiz et fiches',
+                                       '/\bFiches\b/u' => 'Quiz et fiches', '/\bfiches\b/u' => 'quiz et fiches')),
+        'it'    => array('quiz', array('/\bschede ed esercizi\b/u' => 'quiz, schede ed esercizi', '/\btutte le schede\b/u' => 'tutti i quiz e le schede',
+                                       '/\bSchede\b/u' => 'Quiz e schede', '/\bschede\b/u' => 'quiz e schede')),
+        'es'    => array('quiz', array('/\btodas las fichas\b/u' => 'todos los quiz y fichas', '/\bFichas\b/u' => 'Quiz y fichas', '/\bfichas\b/u' => 'quiz y fichas', '/\bejercicios con respuestas\b/u' => 'quiz y ejercicios con respuestas')),
+        'pt'    => array('quiz', array('/\btodas as atividades\b/u' => 'todos os quiz e atividades', '/\bAtividades\b/u' => 'Quiz e atividades', '/\batividades\b/u' => 'quiz e atividades')),
+        'nl'    => array('quiz', array('/\bWerkbladen\b/u' => 'Quizzen en werkbladen', '/\b(\w+)werkbladen\b/u' => '$1quizzen en -werkbladen', '/\bwerkbladen\b/u' => 'quizzen en werkbladen')),
+        'pl'    => array('quiz', array('/\bKarty pracy\b/u' => 'Quizy i karty pracy', '/\bkarty pracy\b/u' => 'quizy i karty pracy', '/\bkart pracy\b/u' => 'quizów i kart pracy')),
+        'sv'    => array('quiz', array('/\bArbetsblad\b/u' => 'Quiz och arbetsblad', '/\barbetsblad\b/u' => 'quiz och arbetsblad', '/\buppgifter med facit\b/u' => 'quiz och uppgifter med facit')),
+        'nb'    => array('quiz', array('/\bArbeidsark\b/u' => 'Quiz og arbeidsark', '/\barbeidsark\b/u' => 'quiz og arbeidsark', '/\boppgaver med fasit\b/u' => 'quiz og oppgaver med fasit')),
+        'da'    => array('quiz', array('/\bArbejdsark\b/u' => 'Quiz og arbejdsark', '/\barbejdsark\b/u' => 'quiz og arbejdsark', '/\bopgaver med facit\b/u' => 'quiz og opgaver med facit')),
+        'tr'    => array('test', array('/Çalışma Kâğıtları/u' => 'Test ve Çalışma Kâğıtları', '/çalışma kâğıtları/u' => 'test ve çalışma kâğıtları', '/çalışma kağıtları/u' => 'test ve çalışma kağıtları')),
+        'vi'    => array('trắc nghiệm', array('/Phiếu bài tập/u' => 'Trắc nghiệm và phiếu bài tập', '/phiếu bài tập/u' => 'trắc nghiệm và phiếu bài tập')),
+        'th'    => array('แบบทดสอบ', array('/แบบฝึกหัด/u' => 'แบบทดสอบและแบบฝึกหัด', '/ใบงาน/u' => 'แบบทดสอบและใบงาน')),
+        'id'    => array('kuis', array('/Lembar Kerja/u' => 'Kuis dan Lembar Kerja', '/lembar kerja/u' => 'kuis dan lembar kerja', '/Latihan Soal/u' => 'Kuis dan Latihan Soal')),
+        'zh-CN' => array('测验', array('/练习题/u' => '测验与练习题')),
+        'zh-TW' => array('測驗', array('/學習單/u' => '測驗與學習單', '/練習題/u' => '測驗與練習題')),
+        'ko'    => array('퀴즈', array('/학습지/u' => '퀴즈와 학습지')),
+        'ja'    => array('クイズ', array('/練習問題/u' => '', '/プリント/u' => 'クイズ＆プリント')),
+    );
+    if (isset($R[$lang])) return $R[$lang];
+    $b = substr($lang, 0, 2);
+    return isset($R[$b]) ? $R[$b] : null;
+}
+function quiz_brand($t, $lang = 'en') {
+    $r = quiz_rules($lang);
+    if (!$r || mb_stripos($t, $r[0]) !== false) return $t;
+    foreach ($r[1] as $re => $to) {
+        if (!preg_match($re, $t)) continue;
+        return $to === '' ? $t : preg_replace($re, $to, $t, 1);   // '' = this title already names the quiz
+    }
+    return $t;
 }
 
 function page_head($o) {
     // $o: lang, title, desc, canonical(path), og_type, hreflang, alternates(hreflang => path), body_class, noindex, image(path)
     $lang = isset($o['lang']) ? $o['lang'] : 'en';
-    if (substr($lang, 0, 2) === 'en' && empty($o['sheet'])) $o['title'] = quiz_brand($o['title']);
+    if (empty($o['sheet'])) $o['title'] = quiz_brand($o['title'], isset($GLOBALS['UI_LANG']) ? $GLOBALS['UI_LANG'] : $lang);
     if (is_noindex_path($o['canonical'])) { $o['noindex'] = true; $o['hreflang'] = ''; }
     $can = abs_url($o['canonical']);
     if (PAGE_MAX_AGE > 0) header('Cache-Control: public, max-age=' . PAGE_MAX_AGE);

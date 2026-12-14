@@ -7,6 +7,7 @@ require __DIR__ . '/../inc/home_text.php';
 $hl = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
 if (!in_array($hl, home_langs(), true)) $hl = 'en';
 $X = home_text($hl);
+foreach (array('title', 'h1', 'about_h') as $__k) $X[$__k] = quiz_brand($X[$__k], $hl);   // quizzes & worksheets
 T(array($hl));                                                    // header and footer words
 
 $countries = qa('SELECT * FROM ws_country ORDER BY sort, name');

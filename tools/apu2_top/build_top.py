@@ -20,6 +20,8 @@ LOGO = re.search(r"<a class=\"brand\".*?</a>", SRC_I, re.S).group(0)
 ICO = dict(re.findall(r"<section class=\"lang\" id=\"(\w+)\">.*?<div class=\"ico\" aria-hidden=\"true\">(<svg.*?</svg>)", SRC_I, re.S))
 FEAT_SVG = re.findall(r"<div class=\"feat\">(<svg.*?</svg>)", SRC_I, re.S)
 DC_SVG = re.search(r"<a class=\"btn-dc\"[^>]*>(<svg.*?</svg>)", SRC_I, re.S).group(1)
+CT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+CT_CSS = ".ct{margin:24px 0 0;padding:24px;border-radius:20px;background:#f3f5f9;border:2px solid #475569;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.ct .k{display:inline-block;background:#475569;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}.ct h2{margin:8px 0 4px;font-size:22px;color:#1e293b}.ct p{margin:0;color:#3f4a56;font-size:14.5px}.btn-ct{display:inline-flex;align-items:center;gap:8px;background:#475569;color:#fff;font-weight:800;border-radius:12px;padding:12px 20px;white-space:nowrap}.btn-ct svg{width:20px;height:20px}@media (max-width:760px){.ct{grid-template-columns:1fr}}.ct + .dc{margin-top:16px}"
 LN_SVG = re.search(r"<a class=\"btn-line\"[^>]*>(<svg.*?</svg>)", SRC_I, re.S).group(1)
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 assert len(FEAT_SVG) == 4 and set(ICO) == {"japanese", "english", "maths"}
@@ -237,6 +239,7 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
        "tr": ("Çalışma kâğıtları", "Çalışma kâğıtları"), "sv": ("Arbetsblad", "Arbetsblad"), "nl": ("Werkbladen", "Werkbladen"),
        "pl": ("Karty pracy", "Karty pracy"), "th": ("ใบงาน", "ใบงาน"),
        "nb": ("Arbeidsark", "Arbeidsark"), "da": ("Arbejdsark", "Arbejdsark")}
+WSL = {k: (QUIZ_WS.get(k, v[0]), v[1]) for k, v in WSL.items()}   # 見出しは「クイズとプリント」
 
 
 CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
@@ -261,7 +264,7 @@ def build_index(L):
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
     ld = {"@context": "https://schema.org", "@graph": graph}
     extra = '<meta name="p:domain_verify" content="e37548685e3ef4a809ffe9ee5c966e11"/>\n' + REDIRECT if L == "en" else ""
-    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n" + CSS_TS + "\n" + CSS_X + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
+    h = head(L, t["title"], t["desc"], "", ld, CSS_I + "\n<style>" + CT_CSS + "</style>\n" + CSS_TS + "\n" + CSS_X + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + ("\n" + CSS_LV if L in LV_J else "") + ("\n" + cards.CSS_G + "\n" + cards.CSS_T if L != "en" else ""), extra)
     h += header(L, "index.html", t)
     # ---- hero
     h += '\n<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n' % t["h1"]
@@ -357,6 +360,8 @@ def build_index(L):
     # ---- feats, faq, community
     h += '\n  <div class="feats">' + "".join('<div class="feat">%s<b>%s</b><span>%s</span></div>' % (FEAT_SVG[i], b, s) for i, (b, s) in enumerate(t["feats"])) + "</div>\n"
     h += '  <section class="faq"><h2>%s</h2>%s</section>\n' % (t["faq_h"], "".join("<details><summary>%s</summary><p>%s</p></details>" % qa for qa in t["faq"]))
+    h += ('<div class="ct"><div><span class="k">%s</span><h2>%s</h2><p>%s</p></div>\n    <a class="btn-ct" href="/mailform/">%s%s</a></div>\n'
+          % (t["ct_k"], t["ct_h"], t["ct_p"], CT_SVG, t["ct_b"]))
     h += ('<div class="dc"><div><span class="k">%s</span><h2>%s</h2><p>%s</p></div>\n    <a class="btn-dc" href="%s" target="_blank" rel="noopener">%s%s</a></div>\n'
           % (t["dc_k"], t["dc_h"], t["dc_p"], DISCORD, DC_SVG, t["dc_b"]))
     h += ('<div class="line"><div><span class="k">%s</span><h2>%s</h2><p>%s</p></div>\n    <a class="btn-line" href="%s" target="_blank" rel="noopener">%s%s</a></div>\n'
