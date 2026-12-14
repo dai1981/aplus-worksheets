@@ -3248,6 +3248,13 @@ ID / Bahasa Indonesia（Capaian Pembelajaran Bahasa Indonesia, Kurikulum Merdeka
 domain は M Menyimak／B Membaca dan Memirsa／P Berbicara dan Mempresentasikan／T Menulis、standard_code は「Capaian Pembelajaran Bahasa Indonesia · Fase C · Menulis」。catalog は `python3 tools/id_bin_catalog.py`、トピックは topics.php の `topic_defs_bahasa_indonesia_id()`（単元 slug を ^(…)$ で列挙）、core.php の subject_standard・grade_standard に id/bahasa-indonesia、アイコンは本。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py kelas-5 1,2,3,4,5 id_bin`）
 Kelas 1〜9（45 単元）✓
 
+TR / Türkçe（Türkiye Yüzyılı Maarif Modeli Türkçe Dersi Öğretim Programı：İlkokul 1–4・Ortaokul 5–8）— country `tr`、subject `turkce`（name「Türkçe」、sort 0）、grade `1-sinif`〜`8-sinif`、A4。問題はすべて自前のトルコ語。
+生成は `python3 tools/tr_tur.py N-sinif [slug|番号 …]`（seed は 360000 + 1000 × sınıf + sort）。単元は `tools/tr_tu1.py`（1–3）・`tr_tu4.py`（4–6）・`tr_tu7.py`（7–8）の UNITS(grade)、エンジンは id_bin と同じ形（I・S5・K（tr_sci.K に F と G の「‘{g}’ grubundadır」））。
+問題関数は `tools/tr_tur_gen.py`（harf・alfabe・hece（2 母音の間の最後の子音は次の音節へ）・büyük ünlü uyumu・çoğul・bulunma eki、印つきの文 [kelime|etiket] の mark_find・mark_name、gap・spell・sent_right/sent_wrong（誤答はほかの行の間違った文）、büyük harf（item_cs）、zaman・kip・ek-fiil・birleşik zaman の活用（FIIL・EKFIIL・BIRLESIK））。
+**‘{k}’ の直後に接尾辞を付けない**（tr_sci と同じ）。mark_find の文は誤答の語が 3 つ以上あるよう長めに、印以外に同じ品詞の語を入れない。domain は D Dinleme/İzleme・K Konuşma・O Okuma・Y Yazma、standard_code は「Türkçe Dersi Öğretim Programı · 5. Sınıf · Okuma」。
+catalog は `python3 tools/tr_tur_catalog.py`、トピックは topics.php の `topic_defs_turkce_tr()`、core.php の subject_standard・grade_standard に tr/turkce、アイコンは本。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py 5-sinif 1,2,3,4,5 tr_tur`）
+1. sınıf〜8. sınıf（40 単元）✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。

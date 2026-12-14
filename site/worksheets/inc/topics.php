@@ -1474,6 +1474,21 @@ function topic_defs_svenska_se() {
     );
 }
 
+function topic_defs_turkce_tr() {
+    return array(
+        'ses-ve-yazim' => array('name' => 'Ses, Yazım ve Noktalama', 'in' => '/^(harfler-ve-sesler|heceler|alfabe-sirasi|buyuk-harf-ve-nokta|noktalama-isaretleri|buyuk-harf-ve-kesme-isareti|de-ki-ve-mi-nin-yazimi|ses-olaylari|yazim-kurallari)$/', 'out' => '/^$/',
+            'blurb' => 'Harfler ve sesler, heceler, alfabe sırası, büyük harf, noktalama işaretleri, kesme işareti, ‘de’, ‘ki’ ve ‘mi’nin yazımı, ses olayları ve yazım kuralları.'),
+        'sozcuk-turleri-ve-ekler' => array('name' => 'Sözcük Türleri ve Ekler', 'in' => '/^(cogul-eki|kok-ve-ek|isimler|sifatlar|fiiller-ve-zamanlar|yapim-ve-cekim-ekleri|zamirler|isim-ve-sifat-tamlamalari|zarflar|edat-baglac-ve-unlem|fiillerde-anlam|haber-kipleri|dilek-kipleri|ek-fiil-ve-birlesik-zamanlar|fiilimsiler|fiilde-cati)$/', 'out' => '/^$/',
+            'blurb' => 'Çoğul eki, kök ve ek, isim, sıfat, zamir, zarf, edat, bağlaç ve ünlem, tamlamalar, fiiller, kipler, ek-fiil, fiilimsiler ve fiilde çatı.'),
+        'sozcukte-anlam' => array('name' => 'Sözcükte Anlam', 'in' => '/^(kelimeler-ve-nezaket-ifadeleri|es-anlamli-kelimeler|zit-anlamli-kelimeler|es-sesli-kelimeler|gercek-mecaz-ve-terim-anlam|deyimler|atasozleri)$/', 'out' => '/^$/',
+            'blurb' => 'Nezaket ifadeleri, eş ve zıt anlamlı kelimeler, eş sesli kelimeler, gerçek, mecaz ve terim anlam, deyimler ve atasözleri.'),
+        'cumle-bilgisi' => array('name' => 'Cümle Bilgisi', 'in' => '/^(soru-kelimeleri|cumlenin-ogeleri|cumle-turleri|anlatim-bozukluklari)$/', 'out' => '/^$/',
+            'blurb' => 'Soru kelimeleri, cümlenin ögeleri, cümle türleri ve anlatım bozuklukları.'),
+        'metin-ve-edebiyat' => array('name' => 'Metin ve Edebiyat', 'in' => '/^(hikaye-unsurlari|konu-ana-fikir-ve-baslik|soz-sanatlari|metin-turleri)$/', 'out' => '/^$/',
+            'blurb' => 'Hikâye unsurları, konu, ana fikir ve başlık, söz sanatları ve metin türleri.'),
+    );
+}
+
 function topic_defs_bahasa_indonesia_id() {
     return array(
         'huruf-dan-ejaan' => array('name' => 'Huruf, Ejaan, dan Tanda Baca', 'in' => '/^(huruf-vokal-dan-konsonan|suku-kata|huruf-kapital-dan-tanda-titik|tanda-baca|kata-baku|penulisan-di-dan-ke|pemakaian-huruf-kapital|ejaan-dan-tanda-baca)$/', 'out' => '/^$/',
@@ -1755,6 +1770,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'nederlands' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_nederlands_nl();
     if ($subject === 'svenska' && $country === 'se') return topic_defs_svenska_se();
     if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
+    if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
