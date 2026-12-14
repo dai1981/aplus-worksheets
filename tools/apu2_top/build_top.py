@@ -350,7 +350,7 @@ def build_index(L):
             _, _, cc, subj = MATH_D[c][1].rstrip("/").split("/")
             std = [x for x in cards.CAT["countries"] if x["code"] == cc][0]["standard"]
             blocks += ('<div class="mc" data-c="%s">%s%s</div>'
-                       % (c, cards.cty_head(CC[L][c], std, c) if len(OWN[L]) > 1 else "", cards.tiles(cc, L)))
+                       % (c, cards.cty_head(CC[L][c], std, c) if len(OWN[L]) > 1 or L == "pt" else "", cards.tiles(cc, L)))
         sm = ('<section class="lang" id="maths"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s</small></h2></div>\n%s\n</div></section>\n'
               % (ICO["maths"], WSL[L][0] if L in WSL else t["m_h"], t["m_sub"], blocks))
     h += "".join({"j": sj, "e": se, "m": sm}[k] for k in order)
