@@ -1316,6 +1316,23 @@ function topic_defs_korean_kr() {
     );
 }
 
+function topic_defs_nederlands_nl() {
+    return array(
+        'spelling' => array('name' => 'Spelling', 'in' => '/^(klanken-en-letters|klankgroepen|rijmen|hoofdletter-en-punt|het-alfabet-en-het-woordenboek|meervoud|verkleinwoorden|ei-ij-au-ou|open-en-gesloten-klankgroep|trema-koppelteken-en-hoofdletters|komma-en-leestekens|directe-rede)$/', 'out' => '/^$/',
+            'blurb' => 'Klanken en letters, klankgroepen, hoofdletters en leestekens, meervoud en verkleinwoorden, ei of ij, au of ou, open en gesloten klankgroepen, trema, koppelteken en de komma.'),
+        'werkwoordspelling' => array('name' => 'Werkwoordspelling', 'in' => '/^(werkwoorden-tegenwoordige-tijd|werkwoorden-verleden-tijd|voltooid-deelwoord|d-of-t|werkwoordspelling-alles-op-een-rij|werkwoordspelling-lastige-gevallen)$/', 'out' => '/^$/',
+            'blurb' => 'Tegenwoordige en verleden tijd, ’t kofschip, het voltooid deelwoord, d of t, en lastige vormen zoals gedownload, verbaast en verbaasd.'),
+        'grammatica' => array('name' => 'Grammatica en zinsontleding', 'in' => '/^(de-of-het|woordsoorten|persoonsvorm-en-onderwerp|persoonsvorm-onderwerp-gezegde|lijdend-en-meewerkend-voorwerp|verwijswoorden|hoofdzinnen-en-bijzinnen|woordsoorten-en-voornaamwoorden|zinsontleding|naamwoordelijk-gezegde)$/', 'out' => '/^$/',
+            'blurb' => 'De of het, woordsoorten en voornaamwoorden, persoonsvorm, onderwerp en gezegde, lijdend en meewerkend voorwerp, hoofd- en bijzinnen en het naamwoordelijk gezegde.'),
+        'woordenschat' => array('name' => 'Woordenschat', 'in' => '/^(tegenstellingen-en-synoniemen|samenstellingen|spreekwoorden-en-gezegden|voorvoegsels-en-achtervoegsels|taalvariatie-en-leenwoorden|stijl-en-register)$/', 'out' => '/^$/',
+            'blurb' => 'Tegenstellingen en synoniemen, samenstellingen, spreekwoorden en gezegden, voor- en achtervoegsels, leenwoorden, stijl en register.'),
+        'lezen-en-schrijven' => array('name' => 'Lezen en schrijven', 'in' => '/^(signaalwoorden|tekstsoorten-en-tekstdoelen|feit-en-mening|kernzinnen-en-samenvatten|betogen-en-drogredenen|tekststructuren|formele-brief-en-e-mail)$/', 'out' => '/^$/',
+            'blurb' => 'Signaalwoorden, tekstsoorten en tekstdoelen, feit en mening, kernzinnen en samenvatten, tekststructuren, betogen en drogredenen, en de formele brief.'),
+        'literatuur' => array('name' => 'Literatuur', 'in' => '/^(beeldspraak|vertelperspectief-en-verhaalopbouw|poezie|literatuurgeschiedenis)$/', 'out' => '/^$/',
+            'blurb' => 'Beeldspraak, vertelperspectief en verhaalopbouw, poëzie en de Nederlandse literatuurgeschiedenis van de middeleeuwen tot na 1945.'),
+    );
+}
+
 function topic_defs_guoyu_tw() {
     return array(
         'pinyin-and-characters' => array('name' => '注音、識字和寫字', 'in' => '/^(zhuyin-symbols|zhuyin-and-tones|dictionary-skills|hanyu-pinyin|pinyin-and-words|strokes|radicals|alphabetical-lookup|radical-lookup|similar-characters|polyphonic-characters)$/', 'out' => '/^$/',
@@ -1703,6 +1720,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'yuwen' && $country === 'cn') return topic_defs_yuwen_cn();
     if ($subject === 'guoyu' && $country === 'tw') return topic_defs_guoyu_tw();
     if ($subject === 'korean' && $country === 'kr') return topic_defs_korean_kr();
+    if ($subject === 'nederlands' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_nederlands_nl();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();

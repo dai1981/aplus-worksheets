@@ -3225,6 +3225,14 @@ BE-FR / Français（référentiel de français et de langues anciennes du tronc 
 国語なので文学の事実（France・Paris・Notre-Dame de Paris）は変えない：be_common._fra_node は学年・試験（brevet → CE1D、bac → examens）・septante・souper だけ、FRA_LEAKS・FRA_DROP。slug の pour-le-brevet → pour-le-ce1d。fr_fra を直したら be_run.py fr fra も実行する。78 単元 ✓
 
 
+NL / Nederlands（kerndoelen Nederlands primair onderwijs（SLO）と conceptkerndoelen Nederlands onderbouw vo）— country `nl`、subject `nederlands`（name「Nederlands」、sort 0）、grade `groep-3`〜`groep-8`・`klas-1`〜`klas-3`、A4。問題はすべて自前のオランダ語。
+生成は `python3 tools/nl_ned.py 学年 [slug|番号 …]`（seed は 330000 + 1000 × n + sort、n は groep-N が N、klas-N が 8 + N）。単元は `tools/nl_nd3.py`（groep 3–5）・`nl_nd6.py`（6–8）・`nl_nd9.py`（klas 1–3）の UNITS(grade)。
+I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: S5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・{groep: [...]}・("名", [(K.F(maker, *args), n)])）。K は nl_ned.K（nl_sci.K に F(fn, *a) と 3 通りの文の TF）。
+問題関数は `tools/nl_ned_gen.py`（弱変化動詞 VERBS と ’t kofschip の ww_pres・ww_past・ww_vd・ww_dt、印つきの文 [stuk|label] の mark_find・mark_name、spell・gap・音節・ABC・韻）。大文字小文字だけ違う選択肢は item_cs。プールの確認は scratchpad の ndbg.py（`python3 ndbg.py klas-2` を tools で）。
+domain は S Spelling／G Taalbeschouwing en grammatica／W Woordenschat／L Lezen／C Schrijven／M Mondelinge taalvaardigheid／T Literatuur、standard_code は「Kerndoelen Nederlands · Spelling」「Conceptkerndoelen Nederlands onderbouw vo · …」。
+catalog は `python3 tools/nl_ned_catalog.py`、トピックは topics.php の `topic_defs_nederlands_nl()`（単元 slug を ^(…)$ で列挙。be-vl も共用）、core.php の subject_standard・grade_standard に nl/nederlands、アイコンは本
+groep 3〜klas 3（45 単元）✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。
