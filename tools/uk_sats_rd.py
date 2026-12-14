@@ -457,7 +457,7 @@ def diary(R):
     paras = ["<b>%s</b>" % dt,
              "Today %s took me and %s to %s. Honestly, I did not want to go. I thought it would be boring, and %s." % (who, sib, trip, hy[0]),
              "But I was wrong. First we explored %s, which was the best part of the whole day. Then I %s. I could hardly believe it!" % (best, act),
-             "Before we left, I spent my pocket money on %s. I am going to keep it on my shelf so that I always remember today. I hope we can go again soon."]
+             "Before we left, I spent my pocket money on %s. I am going to keep it on my shelf so that I always remember today. I hope we can go again soon." % buy]
     T = P(paras)
     Q = []
     Q.append(("vocab", "'I could hardly believe it!' What does this tell you?", "I was amazed.", ["I did not believe in it.", "I could not see it.", "I was bored."],

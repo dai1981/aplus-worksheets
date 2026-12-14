@@ -286,7 +286,7 @@ def build():
         "<p>The acute angles of a right triangle add to 90°.</p>",
         [("A triangle has angles (2<i>x</i> + 10)°, (3<i>x</i>)° and (<i>x</i> + 20)°. Find the largest angle.",
           ["6<i>x</i> + 30 = 180, so <i>x</i> = 25", "Angles: 60°, 75°, 45°"], "75°"),
-         ("An isosceles triangle has a vertex angle of 40°. Find each base angle.", ["180 %s 40 = 140", "140 ÷ 2 = 70"], "70°")],
+         ("An isosceles triangle has a vertex angle of 40°. Find each base angle.", ["180 − 40 = 140", "140 ÷ 2 = 70"], "70°")],
         ["Using 360° instead of 180° for the angles of a triangle.",
          "Adding the interior angle next to the exterior angle. Use the two remote angles.",
          "Treating the vertex angle as a base angle. The base angles are opposite the congruent sides.",
