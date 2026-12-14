@@ -245,7 +245,7 @@ def pct(R, lv):
         d = R.choice((10, 20, 25))
         t = R.choice((5, 6, 8, 10))
         ans = n * F(100 - d, 100) * F(100 + t, 100)
-        return QN("A game costs %s. It is on sale for %d%% off, and then a %d%% sales tax is added to the sale price. What is the total cost?" % (money(n), d, t), ans,
+        return QN("A game costs %s. It is on sale for %d%% off, and then %s %d%% sales tax is added to the sale price. What is the total cost?" % (money(n), d, "an" if t in (8, 11, 18) or 80 <= t < 90 else "a", t), ans,
                   [n * F(100 - d + t, 100), n * F(100 - d, 100), n * F(100 + d + t, 100) / 1, n - d + t],
                   "Sale price: %s × %s = %s. With tax: × %s = <b>%s</b>." % (money(n), D(F(100 - d, 100)), money(n * F(100 - d, 100)), D(F(100 + t, 100)), money(ans)), f=money)
     if k == "of2":
