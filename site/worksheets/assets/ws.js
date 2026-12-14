@@ -359,13 +359,6 @@
         + '<circle cx="32" cy="41" r="20" fill="' + c + '"/><circle cx="32" cy="41" r="15.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>'
         + inner + "</svg>";
     }
-    // the cube that walks along the bar (Aplus logo as a character)
-    var CUBE = '<svg class="lv-cube" width="44" height="52" viewBox="0 0 34 40" aria-hidden="true" focusable="false">'
-      + '<g class="lg"><rect class="l1" x="9" y="31" width="5" height="8" rx="2.5" fill="#0b4d2c"/><rect class="l2" x="20" y="31" width="5" height="8" rx="2.5" fill="#0b4d2c"/></g>'
-      + '<g class="bd"><path d="M17 2 31 9v16L17 32 3 25V9z" fill="#1f7a4c"/><path d="M17 2 31 9 17 16 3 9z" fill="#5cc98a"/><path d="M17 16v16l14-7V9z" fill="#006633"/>'
-      + '<g class="ey"><ellipse cx="8.6" cy="18.2" rx="1.9" ry="2.4" fill="#fff"/><ellipse cx="13" cy="20.4" rx="1.9" ry="2.4" fill="#fff"/>'
-      + '<circle cx="9" cy="18.7" r="1.05" fill="#13202a"/><circle cx="13.4" cy="20.9" r="1.05" fill="#13202a"/></g>'
-      + '<path d="M8.4 23.4q2.6 2.6 5.2 1.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g></svg>';
     function chest(open) {   // a treasure chest on each rank of the bar; open once reached
       return '<svg class="lv-chest" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true" focusable="false">'
         + (open ? '<path d="M3 10 6 2h16l3 8z" fill="#c98a2e"/><path d="M3 10h22" stroke="#7a4f14" stroke-width="1.5"/><circle cx="14" cy="9" r="5" fill="#ffd34d" opacity=".9"/>'
@@ -403,7 +396,7 @@
         + t("correct") + "</span>" + (tn ? "<i>" + t("todayPlus", { n: fmt(tn) }) + "</i>" : "") + "</p></div>";
       var p0 = top ? Math.min(100, from / top * 100) : 0;
       h += '<div class="lv-track"><div class="lv-in"><div class="lv-bar"><i class="lv-fill" style="width:' + p0.toFixed(1) + '%"></i></div>'
-        + '<span class="lv-pin' + (p0 < 12 ? " l" : p0 > 82 ? " r" : "") + '" style="left:' + p0.toFixed(1) + '%"><b></b>' + CUBE + '</span>';
+        + '<span class="lv-pin' + (p0 < 12 ? " l" : p0 > 82 ? " r" : "") + '" style="left:' + p0.toFixed(1) + '%"><b></b></span>';
       var ns = nextStop(m, goal, m.total);
       if (ns && ns / top * 100 - p0 > 4) h += '<span class="lv-st" style="left:' + (ns / top * 100).toFixed(1) + '%">' + STAR + '</span>';
       for (var i = goal === FIRST_GOAL ? 0 : FIRST_GOAL; i < goal; i++) {
