@@ -1,6 +1,7 @@
 """us/uk/au/ca/sg のトップと About（手で作ったページ）の言語メニュー・hreflang・フッターをそろえる。
 使い方: python3 patch_en.py 元のファイル... （canonical から国とページを判断し、out/{国}/ に書く）"""
 import os, re, sys
+import brand
 from top_data import SEL as _SEL, HREFLANG
 
 CC = ["us", "uk", "au", "ca", "sg"]
@@ -32,7 +33,7 @@ def patch(path):
     assert (n1, n2, n3) == (1, 1, 1), (path, n1, n2, n3)
     os.makedirs(os.path.join(OUT, c), exist_ok=True)
     dst = os.path.join(OUT, c, page or "index.html")
-    open(dst, "w", encoding="utf-8").write(s)
+    open(dst, "w", encoding="utf-8").write(brand.fix(s))
     return dst
 
 if __name__ == "__main__":

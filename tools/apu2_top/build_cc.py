@@ -2,6 +2,7 @@
 """英語圏の国別トップ（/us/ /uk/ /au/ /ca/ /sg/）：その国の全教科を学年の一覧で。
 もとのページ（cc_src/）の head・header・footer はそのまま、中身だけ作り直す → out/{国}/index.html"""
 import os, re, json, html
+import brand
 import cards
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -169,7 +170,7 @@ def build(c):
 if __name__ == "__main__":
     for c in C:
         os.makedirs(os.path.join(HERE, "out", c), exist_ok=True)
-        open(os.path.join(HERE, "out", c, "index.html"), "w", encoding="utf-8").write(build(c))
+        open(os.path.join(HERE, "out", c, "index.html"), "w", encoding="utf-8").write(brand.fix(build(c)))
     print("ok")
 
 
@@ -225,4 +226,4 @@ def build_about(c):
 
 
 for _c in C:
-    open(os.path.join(HERE, "out", _c, "about.html"), "w", encoding="utf-8").write(build_about(_c))
+    open(os.path.join(HERE, "out", _c, "about.html"), "w", encoding="utf-8").write(brand.fix(build_about(_c)))

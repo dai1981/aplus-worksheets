@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """apu2.com の トップ（index.html）と About（about.html）を 英語と 6 言語で 作る → out/"""
 import json, os, re, html
+import brand
 from top_data import *
 import cards
 
@@ -420,6 +421,6 @@ if __name__ == "__main__":
         d = OUT if L == "en" else os.path.join(OUT, L)
         os.makedirs(d, exist_ok=True)
         if True:
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_index(L))
-        open(os.path.join(d, "about.html"), "w", encoding="utf-8").write(build_about(L))
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(brand.fix(build_index(L)))
+        open(os.path.join(d, "about.html"), "w", encoding="utf-8").write(brand.fix(build_about(L)))
     print("ok")

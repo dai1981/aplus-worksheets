@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """privacypolicy.html に de fr it es pt tr sv nl pl th nb da を 足す → out/privacypolicy.html"""
 import os, re
+import brand
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "en_privacy.html"), encoding="utf-8").read()
 LINE = "https://line.me/ti/g2/bNMNEcyFfTX1-QEg9Jv48UjSb-_U2iFtuk_90g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default"
@@ -221,5 +222,5 @@ s = s.replace(a, "var ORDER=['en', 'ja', 'vi', 'id', 'zh', 'tw', 'ko', 'de', 'fr
 s = s.replace("(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]", "(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]")
 assert s.count("<article") == 19
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-open(os.path.join(HERE, "out", "privacypolicy.html"), "w", encoding="utf-8").write(s)
+open(os.path.join(HERE, "out", "privacypolicy.html"), "w", encoding="utf-8").write(brand.fix(s))
 print("ok")
