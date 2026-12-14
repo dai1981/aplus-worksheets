@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Indonesia / Bahasa Indonesia（国語）。country `id`、subject `bahasa-indonesia`（name「Bahasa Indonesia」）、grade `kelas-1`〜`kelas-9`。
+Indonesia / Bahasa Indonesia（国語）。country `id`、subject `bahasa-indonesia`（name「Bahasa Indonesia」）、grade `kelas-1`〜`kelas-12`。
 Capaian Pembelajaran Bahasa Indonesia, Kurikulum Merdeka（BSKAP No. 046/H/KR/2025）。Fase A（1–2）, B（3–4）, C（5–6）, D（7–9）。
   elemen: M Menyimak・B Membaca dan Memirsa・P Berbicara dan Mempresentasikan・T Menulis
   I(dom, slug, title, short, std, what, kb, ks, think[], ex[(q, [langkah], a)], mist[(salah, benar)], faq[(q, a)], sets)
   sets = lambda K: S5(K, [3 bagian], benar[], [(salah, penjelasan)], topik, mix=)
-  単元は id_bi1（kelas 1–3）・id_bi4（4–6）・id_bi7（7–9）の UNITS(grade)。問題関数は id_bin_gen
+  単元は id_bi1（kelas 1–3）・id_bi4（4–6）・id_bi7（7–9）・id_bi10〜12 の UNITS(grade)。問題関数は id_bin_gen
   python3 id_bin.py kelas-4 [slug|nomor …]   seed は 350000 + 1000 × kelas + nomor
 """
 import sys
@@ -17,14 +17,14 @@ import id_sci
 from id_sci import it, esc
 
 UPDATED = "2026-12-14"
-GRADES = {"kelas-%d" % n: n for n in range(1, 10)}
-MODULE = {g: ("id_bi1" if n <= 3 else "id_bi4" if n <= 6 else "id_bi7") for g, n in GRADES.items()}
+GRADES = {"kelas-%d" % n: n for n in range(1, 13)}
+MODULE = {g: ("id_bi1" if n <= 3 else "id_bi4" if n <= 6 else "id_bi7" if n <= 9 else "id_bi%d" % n) for g, n in GRADES.items()}
 DOM = {"M": "Menyimak", "B": "Membaca dan Memirsa", "P": "Berbicara dan Mempresentasikan", "T": "Menulis"}
 STD_URL = id_common.STD_URL
 
 
 def fase(n):
-    return "Fase A" if n <= 2 else "Fase B" if n <= 4 else "Fase C" if n <= 6 else "Fase D"
+    return "Fase A" if n <= 2 else "Fase B" if n <= 4 else "Fase C" if n <= 6 else "Fase D" if n <= 9 else "Fase E" if n == 10 else "Fase F"
 
 
 def I(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets):
@@ -114,7 +114,7 @@ def build(grade, u, sort):
     lim = (50, 45, 110) if n <= 2 else (60, 60, 150)
     assert len(u["title"]) <= lim[0] and len(u["kb"]) <= lim[1] and len(u["ks"]) <= lim[2], (u["slug"], len(u["title"]), len(u["kb"]), len(u["ks"]))
     dom = DOM[u["dom"]]
-    sch = "SD" if n <= 6 else "SMP"
+    sch = "SD" if n <= 6 else "SMP" if n <= 9 else "SMA"
     write_unit("id", "bahasa-indonesia", grade, {
         "slug": u["slug"], "title": u["title"],
         "seo_title": "%s – Bahasa Indonesia Kelas %d %s: Latihan Soal dengan Kunci Jawaban" % (u["short"], n, sch),

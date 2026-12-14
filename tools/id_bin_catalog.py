@@ -4,7 +4,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "content", "catalog.json")
 SUBJ = {"country": "id", "slug": "bahasa-indonesia", "name": "Bahasa Indonesia",
-        "intro": "Penjelasan singkat, 100 soal latihan dengan koreksi langsung, dan lembar kerja siap cetak, dari Kelas 1 sampai Kelas 9.\nLatihan soal Bahasa Indonesia dengan kunci jawaban: huruf dan suku kata, imbuhan, kata baku, huruf kapital dan tanda baca, kalimat, majas, pantun, puisi, serta teks deskripsi, narasi, prosedur, berita, eksposisi, ulasan, diskusi, dan cerpen. Setiap materi berisi penjelasan singkat, 100 soal latihan, dan lembar kerja A4, sesuai Capaian Pembelajaran Bahasa Indonesia Kurikulum Merdeka.",
+        "intro": "Penjelasan singkat, 100 soal latihan dengan koreksi langsung, dan lembar kerja siap cetak, dari Kelas 1 sampai Kelas 12.\nLatihan soal Bahasa Indonesia dengan kunci jawaban: huruf dan suku kata, imbuhan, kata baku, huruf kapital dan tanda baca, kalimat, majas, pantun, puisi, serta teks deskripsi, narasi, prosedur, berita, eksposisi, ulasan, diskusi, cerpen, hikayat, negosiasi, debat, karya ilmiah, editorial, dan sejarah sastra. Setiap materi berisi penjelasan singkat, 100 soal latihan, dan lembar kerja A4, sesuai Capaian Pembelajaran Bahasa Indonesia Kurikulum Merdeka.",
         "sort": 0}
 INTRO = {
     1: "Bahasa Indonesia Kelas 1: huruf vokal dan konsonan, suku kata, huruf kapital dan tanda titik, kosakata di sekitar, dan ungkapan santun.",
@@ -16,6 +16,9 @@ INTRO = {
     7: "Bahasa Indonesia Kelas 7: teks deskripsi, teks narasi dan cerita fantasi, teks prosedur, pantun, syair, dan gurindam, serta ejaan dan tanda baca.",
     8: "Bahasa Indonesia Kelas 8: teks berita, teks eksposisi, kalimat majemuk, teks ulasan, dan pidato persuasif.",
     9: "Bahasa Indonesia Kelas 9: teks laporan percobaan, teks tanggapan, teks diskusi, cerpen dan unsur intrinsik, serta kata serapan.",
+    10: "Bahasa Indonesia Kelas 10 SMA: laporan hasil observasi, anekdot, hikayat, negosiasi, debat, biografi, serta majas dan puisi.",
+    11: "Bahasa Indonesia Kelas 11 SMA: teks eksplanasi, ceramah, proposal, karya ilmiah, resensi, drama, dan kalimat efektif.",
+    12: "Bahasa Indonesia Kelas 12 SMA: surat lamaran, novel sejarah, angkatan sastra, editorial, penalaran, kritik dan esai, serta kata baku dan penyuntingan.",
 }
 c = json.load(open(P, encoding="utf-8"))
 if any(s["country"] == "id" and s["slug"] == "bahasa-indonesia" for s in c["subjects"]):
@@ -24,7 +27,7 @@ else:
     c["subjects"].append(SUBJ)
 have = {g["slug"] for g in c["grades"] if g["country"] == "id" and g["subject"] == "bahasa-indonesia"}
 base = os.path.join(HERE, "..", "content", "id", "bahasa-indonesia")
-for n in range(1, 10):
+for n in range(1, 13):
     slug = "kelas-%d" % n
     if slug not in have and os.path.isdir(os.path.join(base, slug)):
         c["grades"].append({"country": "id", "subject": "bahasa-indonesia", "slug": slug, "name": "Kelas %d" % n, "intro": INTRO[n], "sort": n})
