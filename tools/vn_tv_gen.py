@@ -100,7 +100,7 @@ def chunks(s):
     return [(m.group(1), m.group(2)) for m in MARK.finditer(s)]
 
 
-def mark_find(R, rows, ask, stem="Tìm %s trong câu sau:<br>%s"):
+def mark_find(R, rows, ask, stem="Tìm %s trong câu sau:<br>%s", fe="“%s” là %s."):
     s = R.choice(rows)
     ch = chunks(s)
     labs = [l for _, l in ch if l in ask]
@@ -119,10 +119,10 @@ def mark_find(R, rows, ask, stem="Tìm %s trong câu sau:<br>%s"):
     ws = o + R.sample(pool, 3 - len(o))
     if not ws:
         return None
-    return it(stem % (ask[lab], strip(s)), ans, ws, "“%s” là %s." % (ans, ask[lab]))
+    return it(stem % (ask[lab], strip(s)), ans, ws, fe % (ans, ask[lab]))
 
 
-def mark_name(R, rows, labels, stem="Bộ phận được gạch chân trong câu sau là gì?<br>%s", extra=()):
+def mark_name(R, rows, labels, stem="Bộ phận được gạch chân trong câu sau là gì?<br>%s", extra=(), fe="“%s” là %s."):
     s = R.choice(rows)
     ch = [(t, l) for t, l in chunks(s) if l in labels]
     if not ch:
@@ -139,7 +139,7 @@ def mark_name(R, rows, labels, stem="Bộ phận được gạch chân trong câ
     ws = pick4(R, labels[l], [labels[x] for x in labels if labels[x] != labels[l]] + [x for x in extra if x != labels[l]])
     if not ws:
         return None
-    return it(stem % q, labels[l], ws, "“%s” là %s." % (t, labels[l]))
+    return it(stem % q, labels[l], ws, fe % (t, labels[l]))
 
 
 def gap(R, rows):

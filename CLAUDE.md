@@ -3269,6 +3269,15 @@ VN / Tiếng Việt – Ngữ văn（Chương trình môn Ngữ văn, GDPT 2018�
 catalog は `python3 tools/vn_tv_catalog.py`、トピックは topics.php の `topic_defs_tieng_viet_vn()`、core.php の subject_standard に vn/tieng-viet、アイコンは本
 lớp 1〜9（45 単元）✓
 
+TH / ภาษาไทย（หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 ฉบับปรับปรุง พ.ศ. 2560 กลุ่มสาระการเรียนรู้ภาษาไทย）— country `th`、subject `phasa-thai`（name「ภาษาไทย」、sort 0）、grade `prathom-1`〜`prathom-6`・`matthayom-1`〜`matthayom-3`、A4。問題はすべて自前のタイ語。
+生成は `python3 tools/th_tt.py 学年 [slug|番号 …]`（seed は 430000 + 1000 × n + sort、n は ป.N が N、ม.N が 6 + N）。単元は `tools/th_tt1.py`（ป.1–3）・`th_tt4.py`（ป.4–6）・`th_tt7.py`（ม.1–3）の UNITS(grade)、エンジンは vn_tv と同じ形（I・S5・K（th_sci.K に F と、名前に「ไม่」がある群では「ไม่ใช่」を聞かない G））。
+問題関数は `tools/th_tt_gen.py`（CONS 44 字と名前、อักษรสามหมู่（MID・HIGH）、รูปวรรณยุกต์ mark_q、พจนานุกรム順 dict_first・dict_seq、vn_tv_gen の mark_find・mark_name・gap をタイ語の文で）、th_tt4 の rhyme_q・rhyme_pair（สัมผัสสระ）、th_tt7 の spell_ok・spell_bad（つづり）・facts（手書きの 4 択）・read_ok・read_pick・read_bad（読み方）。
+タイ語の文は「.」で終えない。表の値が 3 種類以下なら extra で誤答を足す。文字列の set を回さない。domain は R การอ่าน／W การเขียน／S การฟัง การดู และการพูด／L หลักการใช้ภาษาไทย／V วรรณคดีและวรรณกรรม、standard_code は「หลักสูตรแกนกลางฯ ภาษาไทย · ป.4 · หลักการใช้ภาษาไทย」。
+catalog は `python3 tools/th_tt_catalog.py`、トピックは topics.php の `topic_defs_phasa_thai_th()`、core.php の subject_standard に th/phasa-thai、アイコンは本
+ป.1: phayanchana sara rup-wannayuk matra-tua-sakot kham-trongkham ✓／ป.2: akson-sam-mu tua-sakot-mai-trong-matra kham-khuap-klam kham-sam-kham-son khrueangmai-watton ✓／ป.3: akson-nam kan-phan-wannayuk kham-nam-kham-kriya kham-prasom kan-chai-photchananukrom ✓
+ป.4: chanit-khong-kham kham-rachasap samnuan-suphasit phak-prathan-phak-sadaeng kan-an-jap-jai-khwam ✓／ป.5: kham-santhan-kham-uthan rachasap-phra-song kham-yuem klon-suphap chanit-khong-prayok ✓／ป.6: kham-sam-son-prasom kham-phong kap-yani samnuan-thai phasa-phut-phasa-khian ✓
+ม.1: kham-yuem-bali-sanskrit-khmer kap-chabang-surangkhanang kham-rachasap-phra-maha-kasat prayok-tam-jutprasong phap-phot ✓／ม.2: kham-samat kham-son-thi khlong-si-suphap kham-thi-mak-khian-phit kho-thet-jing-lae-kho-khit-hen ✓／ม.3: kham-thap-sap radap-phasa riang-khwam-lae-yo-khwam kan-an-kham-yak kawi-lae-wannakhadi-thai ✓
+
 TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
 `python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
 拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。

@@ -1474,6 +1474,23 @@ function topic_defs_svenska_se() {
     );
 }
 
+function topic_defs_phasa_thai_th() {
+    return array(
+        'akson-lae-kan-sakot' => array('name' => 'พยัญชนะ สระ วรรณยุกต์ และการสะกดคำ', 'in' => '/^(phayanchana|sara|rup-wannayuk|matra-tua-sakot|akson-sam-mu|tua-sakot-mai-trong-matra|kham-khuap-klam|akson-nam|kan-phan-wannayuk|kan-chai-photchananukrom|kham-thi-mak-khian-phit|kham-thap-sap|kan-an-kham-yak|khrueangmai-watton)$/', 'out' => '/^$/',
+            'blurb' => 'พยัญชนะ สระ รูปและเสียงวรรณยุกต์ มาตราตัวสะกด อักษรสามหมู่ คำควบกล้ำ อักษรนำ เครื่องหมายวรรคตอน การเรียงคำ การอ่านและเขียนคำยาก'),
+        'chanit-lae-kan-sang-kham' => array('name' => 'ชนิดของคำและการสร้างคำ', 'in' => '/^(kham-sam-kham-son|kham-prasom|kham-sam-son-prasom|kham-nam-kham-kriya|chanit-khong-kham|kham-santhan-kham-uthan|kham-yuem|kham-yuem-bali-sanskrit-khmer|kham-samat|kham-son-thi|kham-phong)$/', 'out' => '/^$/',
+            'blurb' => 'คำนาม คำกริยา คำสรรพนาม คำวิเศษณ์ คำบุพบท คำสันธาน คำอุทาน คำซ้ำ คำซ้อน คำประสม คำพ้อง คำยืม คำสมาส และคำสนธิ'),
+        'khwam-mai-lae-kan-chai-kham' => array('name' => 'ความหมายและการใช้คำ', 'in' => '/^(kham-trongkham|kham-rachasap|rachasap-phra-song|kham-rachasap-phra-maha-kasat|samnuan-suphasit|samnuan-thai|phasa-phut-phasa-khian|radap-phasa)$/', 'out' => '/^$/',
+            'blurb' => 'คำตรงข้าม คำราชาศัพท์ คำที่ใช้กับพระสงฆ์ สำนวน สุภาษิต ภาษาพูด ภาษาเขียน และระดับภาษา'),
+        'prayok' => array('name' => 'ประโยค', 'in' => '/^(phak-prathan-phak-sadaeng|chanit-khong-prayok|prayok-tam-jutprasong)$/', 'out' => '/^$/',
+            'blurb' => 'ภาคประธาน ภาคแสดง ประโยคความเดียว ความรวม ความซ้อน และประโยคตามเจตนาของผู้ส่งสาร'),
+        'roi-krong' => array('name' => 'ร้อยกรองและฉันทลักษณ์', 'in' => '/^(klon-suphap|kap-yani|kap-chabang-surangkhanang|khlong-si-suphap)$/', 'out' => '/^$/',
+            'blurb' => 'กลอนสุภาพ กาพย์ยานี 11 กาพย์ฉบัง 16 กาพย์สุรางคนางค์ 28 โคลงสี่สุภาพ และคำที่สัมผัสกัน'),
+        'kan-an-kan-khian-lae-wannakhadi' => array('name' => 'การอ่าน การเขียน และวรรณคดี', 'in' => '/^(kan-an-jap-jai-khwam|kho-thet-jing-lae-kho-khit-hen|riang-khwam-lae-yo-khwam|phap-phot|kawi-lae-wannakhadi-thai)$/', 'out' => '/^$/',
+            'blurb' => 'การอ่านจับใจความ ข้อเท็จจริงและข้อคิดเห็น เรียงความ ย่อความ ภาพพจน์ และกวีกับวรรณคดีไทย'),
+    );
+}
+
 function topic_defs_tieng_viet_vn() {
     return array(
         'chu-viet-va-chinh-ta' => array('name' => 'Chữ viết, chính tả và dấu câu', 'in' => '/^(bang-chu-cai|thanh-dieu|c-k-g-gh-ng-ngh|van|viet-hoa-va-dau-cau|dau-cham-dau-phay|chinh-ta-tr-ch-s-x|chinh-ta-d-gi-r|chinh-ta-l-n)$/', 'out' => '/^$/',
@@ -1805,6 +1822,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
     if ($subject === 'polski' && $country === 'pl') return topic_defs_polski_pl();
     if ($subject === 'tieng-viet' && $country === 'vn') return topic_defs_tieng_viet_vn();
+    if ($subject === 'phasa-thai' && $country === 'th') return topic_defs_phasa_thai_th();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
