@@ -3213,7 +3213,13 @@ U(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets
 cn_yw.build は入れ子の引用符を “‘…’” に直す（nest）。cn_sci.LATIN を外して拼音を許す。一・二年级は title・kb ≤ 40、ks ≤ 90。プールの確認は scratchpad の dbg5.py（`python3 dbg5.py 学年 番号` を tools で）。
 catalog は `python3 tools/cn_yw_catalog.py`、トピックは topics.php の `topic_defs_yuwen_cn()`、core.php の subject_standard に cn/yuwen、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
 初中（七〜九年级）のデータは `cn_yw_data7.py`（文言文 WY7〜WY9 を cn_yw_data5.WY に足す、词性・表达方式・描写・短语・病句类型・说明顺序・句子成分・复句・论证方法・通假字・古今异义・词类活用・文言句式・名著 MZ79）、古诗词は cn_yw_poems.P2（max(学年) ≥ 7 のときだけ使うので小学の問題は変わらない）。cn_yw7.same(rows, q) は「同じ種類の別の例を選ぶ」問題
-一年级〜九年级（59 単元）✓。次は TW 國語 → KR 국어（高中语文は必要なら後で）
+一年级〜九年级（59 単元）✓。次は KR 국어（高中语文は必要なら後で）
+
+TW / 國語文（十二年國教課綱 語文領域—國語文）— country `tw`、subject `guoyu`（name「國語文」、sort 0）、grade `grade-1`〜`grade-9`、A4。seo は國小「國語」、國中「國文」。
+`python3 tools/tw_yw.py 学年 [slug|番号 …]`：中国の语文の単元（cn_yw*）を cn の seed ＋ 40000 で作り、cn_yw.write_unit を横取りして OpenCC s2twp と TERMS（刪節號・驚嘆號・誇飾・代名詞・連接詞・國中、s2twp の誤変換 型別・彆・物件 を戻す）で台灣の言葉に、引號は「」『』。
+拼音・簡體字の筆畫と部首・音序・形近字・多音字・名著導讀（tw_yw.DROP）は使わず、自前の `tools/tw_yw_own.py`（繁體字で直接書く。pypinyin の注音（輕聲 ˙ は前に）・strokes・cnradical：zhuyin-symbols・zhuyin-and-tones・strokes（一年級）、radicals・dictionary-skills（二年級、部首は水部・人部の形、部首外の筆畫は氵3・亻2・扌3）、polyphonic-characters（三年級、台灣の讀音の破音字 PY））を各学年の最初に置く。
+簡體字の検査は s2tw で変わる字（台・著・里・采・岳・后（后羿）・干（干戈）などは許可）。domain は 標音符號與運用／識字與寫字／文字篇章／閱讀／寫作。topics.php の `topic_defs_guoyu_tw()`。cn_yw* を直したら tw_yw.py も実行する
+國小一年級〜國中九年級（54 単元）✓
 
 ## 英語（外国語としての英語、subject `english`）
 

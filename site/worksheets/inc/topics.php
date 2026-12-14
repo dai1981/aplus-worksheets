@@ -1290,6 +1290,21 @@ function topic_defs_yuwen_cn() {
     );
 }
 
+function topic_defs_guoyu_tw() {
+    return array(
+        'pinyin-and-characters' => array('name' => '注音、識字和寫字', 'in' => '/^(zhuyin-symbols|zhuyin-and-tones|dictionary-skills|hanyu-pinyin|pinyin-and-words|strokes|radicals|alphabetical-lookup|radical-lookup|similar-characters|polyphonic-characters)$/', 'out' => '/^$/',
+            'blurb' => '注音符號、拼讀和聲調、筆畫、部首、注音查字法和部首查字法、破音字。'),
+        'words-and-idioms' => array('name' => '詞語和成語', 'in' => '/^(antonyms|measure-words|synonyms|reduplicated-words|word-collocations|de-di-de|idioms|idiom-completion|xiehouyu|famous-sayings-and-proverbs|parts-of-speech|phrase-types)$/', 'out' => '/^$/',
+            'blurb' => '近義詞和反義詞、量詞、ABB式詞語、詞語搭配、「的地得」、成語、歇後語、名言佳句和諺語，以及詞性和短語的結構。'),
+        'sentences-and-punctuation' => array('name' => '句子和標點', 'in' => '/^(end-punctuation|colons-and-quotation-marks|punctuation|conjunctions|sentence-errors|shortening-sentences|transforming-sentences|similes-and-personification|rhetorical-devices|types-of-sentence-errors|sentence-components|complex-sentences)$/', 'out' => '/^$/',
+            'blurb' => '句末標點、頓號冒號和引號、分號刪節號破折號書名號、關聯詞、病句、縮句、句式轉換、修辭、句子成分和複句。'),
+        'poems-and-classical-chinese' => array('name' => '古詩詞和文言文', 'in' => '/^(ancient-poems|classical-chinese|classical-chinese-grammar)$/', 'out' => '/^$/',
+            'blurb' => '國小和國中必背古詩詞：詩句接龍、補全詩句、詩人和朝代，以及《司馬光》《桃花源記》《岳陽樓記》等文言文的字詞、內容和文言知識。'),
+        'reading-and-literature' => array('name' => '閱讀和文學常識', 'in' => '/^(fables|myths|four-classic-novels|explanatory-methods|authors-and-works|famous-books|expression-and-narration|description-methods|expository-writing|argumentative-writing)$/', 'out' => '/^$/',
+            'blurb' => '寓言故事、神話故事、四大名著、中外作家作品，以及表達方式、描寫方法、說明文和議論文。'),
+    );
+}
+
 function topic_defs_english_de() {
     return array(
         'tenses' => array('name' => 'Zeitformen', 'in' => '/(present|past|future|zeitformen|going-to|will-future|^will-|to-be|have-got)/', 'out' => '/(passiv|indirekte)/',
@@ -1658,6 +1673,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'italiano' && $country === 'it') return topic_defs_italiano_it();
     if ($subject === 'portugues' && $country === 'br') return topic_defs_portugues_br();
     if ($subject === 'yuwen' && $country === 'cn') return topic_defs_yuwen_cn();
+    if ($subject === 'guoyu' && $country === 'tw') return topic_defs_guoyu_tw();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
