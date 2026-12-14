@@ -1474,6 +1474,21 @@ function topic_defs_svenska_se() {
     );
 }
 
+function topic_defs_polski_pl() {
+    return array(
+        'ortografia-i-interpunkcja' => array('name' => 'Ortografia i interpunkcja', 'in' => '/^(alfabet|gloski-i-sylaby|wielka-litera-i-kropka|pisownia-o-z-kreska-i-u|pisownia-rz-i-z-z-kropka|pisownia-ch-i-h|pisownia-nie|interpunkcja-przecinek)$/', 'out' => '/^$/',
+            'blurb' => 'Alfabet, głoski i sylaby, wielka litera, pisownia ó i u, rz i ż, ch i h, pisownia nie oraz przecinek w zdaniu.'),
+        'czesci-mowy' => array('name' => 'Części mowy', 'in' => '/^(rzeczownik-czasownik-przymiotnik|liczba-pojedyncza-i-mnoga|czasy-czasownika|przypadki-rzeczownika|stopniowanie-przymiotnika|osoba-i-liczba-czasownika|przyslowek|liczebnik|zaimek|nieodmienne-czesci-mowy|strona-czynna-i-bierna|tryby-czasownika|imieslowy)$/', 'out' => '/^$/',
+            'blurb' => 'Rzeczownik i przypadki, czasownik (osoba, czas, tryb, strona), przymiotnik, przysłówek, liczebnik, zaimek, nieodmienne części mowy i imiesłowy.'),
+        'skladnia' => array('name' => 'Zdanie i składnia', 'in' => '/^(rodzaje-zdan|podmiot-i-orzeczenie|czesci-zdania|zdanie-pojedyncze-i-zlozone|rodzaje-zdan-podrzednych|imieslowowy-rownowaznik-zdania|mowa-zalezna-i-niezalezna)$/', 'out' => '/^$/',
+            'blurb' => 'Rodzaje zdań, podmiot i orzeczenie, części zdania, zdania złożone i podrzędne, imiesłowowy równoważnik zdania i mowa zależna.'),
+        'slownictwo' => array('name' => 'Słownictwo i słowotwórstwo', 'in' => '/^(wyrazy-o-przeciwnym-znaczeniu|zdrobnienia|wyrazy-bliskoznaczne|wyrazy-pokrewne|zwiazki-frazeologiczne|slowotworstwo|zapozyczenia-archaizmy-i-neologizmy)$/', 'out' => '/^$/',
+            'blurb' => 'Wyrazy przeciwne i bliskoznaczne, zdrobnienia, wyrazy pokrewne, frazeologizmy, słowotwórstwo, zapożyczenia i archaizmy.'),
+        'literatura-i-wypowiedzi' => array('name' => 'Literatura i formy wypowiedzi', 'in' => '/^(list-zaproszenie-i-ogloszenie|epitet-porownanie-i-uosobienie|rodzaje-i-gatunki-literackie|srodki-stylistyczne|lektury-i-ich-autorzy|rozprawka-i-argumentacja)$/', 'out' => '/^$/',
+            'blurb' => 'List i zaproszenie, środki stylistyczne, rodzaje i gatunki literackie, lektury oraz rozprawka.'),
+    );
+}
+
 function topic_defs_turkce_tr() {
     return array(
         'ses-ve-yazim' => array('name' => 'Ses, Yazım ve Noktalama', 'in' => '/^(harfler-ve-sesler|heceler|alfabe-sirasi|buyuk-harf-ve-nokta|noktalama-isaretleri|buyuk-harf-ve-kesme-isareti|de-ki-ve-mi-nin-yazimi|ses-olaylari|yazim-kurallari)$/', 'out' => '/^$/',
@@ -1771,6 +1786,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'svenska' && $country === 'se') return topic_defs_svenska_se();
     if ($subject === 'bahasa-indonesia' && $country === 'id') return topic_defs_bahasa_indonesia_id();
     if ($subject === 'turkce' && $country === 'tr') return topic_defs_turkce_tr();
+    if ($subject === 'polski' && $country === 'pl') return topic_defs_polski_pl();
     if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'espanol' && $country === 'mx') return topic_defs_lengua_es();
     if ($subject === 'lengua' && $country === 'ar') return topic_defs_lengua_es();
