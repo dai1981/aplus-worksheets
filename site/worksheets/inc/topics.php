@@ -1196,6 +1196,26 @@ function topic_defs_deutsch_de() {
 }
 
 /* Français (France): 単元 slug を列挙 */
+/* Lengua Castellana y Literatura (España): slug は単元 slug を列挙 */
+function topic_defs_lengua_es() {
+    return array(
+        'ortografia' => array('name' => 'Ortografía', 'in' => '/^(el-abecedario|mayusculas-y-punto|el-orden-alfabetico|c-qu-g-gu|la-r-y-la-rr|la-b-y-la-v|la-g-y-la-j|la-h|la-ll-y-la-y|los-signos-de-puntuacion|palabras-homofonas|porque-por-que-porque-y-por-que)$/', 'out' => '/^$/',
+            'blurb' => 'Letras y sonidos (c, qu, g, gu, r, rr, b, v, g, j, h, ll, y), mayúsculas, signos de puntuación, palabras homófonas y los cuatro porqués.'),
+        'acentuacion' => array('name' => 'Sílabas y acentuación', 'in' => '/^(las-silabas|la-silaba-tonica|reglas-de-acentuacion|diptongo-e-hiato|la-tilde-diacritica|la-acentuacion|la-tilde-en-casos-especiales)$/', 'out' => '/^$/',
+            'blurb' => 'Sílabas, sílaba tónica, reglas generales de acentuación, diptongos e hiatos, tilde diacrítica, interrogativos y casos especiales.'),
+        'gramatica' => array('name' => 'Clases de palabras y el verbo', 'in' => '/^(el-nombre-y-el-articulo|singular-y-plural|masculino-y-femenino|el-adjetivo|el-verbo|el-sustantivo|el-adjetivo-y-sus-grados|los-determinantes|los-pronombres-personales|el-verbo-persona-numero-y-tiempo|tiempos-simples-y-compuestos|adverbios-y-preposiciones|los-modos-verbales|los-verbos-irregulares|las-conjunciones|las-categorias-gramaticales|formas-no-personales-del-verbo|las-perifrasis-verbales|los-valores-de-se|los-valores-de-que)$/', 'out' => '/^$/',
+            'blurb' => 'Sustantivo, artículo, adjetivo, determinantes, pronombres, adverbios, preposiciones y conjunciones; el verbo, sus tiempos y modos, perífrasis y los valores de se y que.'),
+        'sintaxis' => array('name' => 'La oración', 'in' => '/^(la-oracion|tipos-de-oraciones|sujeto-y-predicado|los-complementos-del-verbo|oraciones-copulativas-y-predicativas|voz-activa-y-pasiva|el-sintagma|el-sujeto-y-sus-tipos|clasificacion-de-la-oracion-simple|oraciones-impersonales-y-pasivas-reflejas|las-oraciones-coordinadas|yuxtaposicion-coordinacion-y-subordinacion|las-subordinadas-sustantivas|las-subordinadas-de-relativo|las-subordinadas-adverbiales|la-oracion-compuesta|las-funciones-de-las-proposiciones)$/', 'out' => '/^$/',
+            'blurb' => 'Sujeto y predicado, complementos del verbo, el sintagma, la oración simple, impersonales y pasivas, coordinadas, yuxtapuestas y subordinadas.'),
+        'lexico' => array('name' => 'Vocabulario y significado', 'in' => '/^(sinonimos-y-antonimos|prefijos-y-sufijos|palabras-derivadas-y-compuestas|la-formacion-de-palabras|relaciones-semanticas|el-significado-y-el-lexico)$/', 'out' => '/^$/',
+            'blurb' => 'Sinónimos y antónimos, prefijos y sufijos, palabras derivadas y compuestas, formación de palabras, relaciones semánticas y cambios de significado.'),
+        'textos' => array('name' => 'Textos y comunicación', 'in' => '/^(comprension-lectora|el-cuento-y-la-narracion|los-tipos-de-textos|la-comunicacion-y-las-funciones-del-lenguaje|el-texto-argumentativo|la-cohesion-y-los-marcadores|las-variedades-de-la-lengua|las-lenguas-de-espana|los-textos-periodisticos|las-propiedades-del-texto|las-formas-del-discurso|el-comentario-de-texto|los-textos-academicos-y-la-argumentacion)$/', 'out' => '/^$/',
+            'blurb' => 'Comprensión lectora, la narración, tipos de textos, la comunicación, cohesión y marcadores, variedades de la lengua, textos periodísticos, argumentación y comentario de texto.'),
+        'literatura' => array('name' => 'Literatura', 'in' => '/^(el-poema-verso-estrofa-y-rima|los-generos-literarios|los-recursos-literarios|las-figuras-literarias|la-metrica|los-subgeneros-literarios|la-literatura-medieval|el-renacimiento|el-barroco|la-ilustracion-y-el-romanticismo|el-realismo-y-el-naturalismo|el-modernismo-y-la-generacion-del-98|la-generacion-del-27-y-la-posguerra|la-poesia-del-siglo-de-oro|el-teatro-del-siglo-de-oro-y-cervantes|la-literatura-del-siglo-xix|la-novela-espanola-del-siglo-xx|la-poesia-espanola-del-siglo-xx|el-teatro-espanol-del-siglo-xx|la-literatura-hispanoamericana)$/', 'out' => '/^$/',
+            'blurb' => 'El poema, los géneros y recursos literarios, la métrica y la literatura española e hispanoamericana desde la Edad Media hasta el siglo XX.'),
+    );
+}
+
 function topic_defs_francais_fr() {
     return array(
         'orthographe' => array('name' => 'Orthographe et homophones', 'in' => '/^(les-lettres-et-l-alphabet|les-syllabes|l-ordre-alphabetique|les-sons-s-et-z|a-ou-a-et-ou-est-on-ou-ont|son-sont-ces-ses-c-est-s-est|ou-ou-la-la-ce-se|orthographe-grammaticale-pour-le-brevet)$/', 'out' => '/^$/',
@@ -1582,6 +1602,7 @@ function topic_defs($country = null, $subject = null) {
     if ($subject === 'english' && ($country === 'fr' || $country === 'be-fr')) return topic_defs_english_fr();
     if ($subject === 'deutsch' && $country === 'de') return topic_defs_deutsch_de();
     if ($subject === 'francais' && $country === 'fr') return topic_defs_francais_fr();
+    if ($subject === 'lengua' && $country === 'es') return topic_defs_lengua_es();
     if ($subject === 'english' && ($country === 'de' || $country === 'at')) return topic_defs_english_de();
     if ($subject === 'english' && ($country === 'nl' || $country === 'be-vl')) return topic_defs_english_nl();
     if ($subject === 'english' && $country === 'pl') return topic_defs_english_pl();

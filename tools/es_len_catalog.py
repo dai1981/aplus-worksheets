@@ -12,12 +12,12 @@ G = [("1-primaria", "1.º de Primaria", 1, "Lengua 1.º de Primaria: el abecedar
      ("4-primaria", "4.º de Primaria", 4, "Lengua 4.º de Primaria: sujeto y predicado, tiempos simples y compuestos, reglas de acentuación, la g y la j, la h, adverbios y preposiciones, palabras derivadas y compuestas y la narración."),
      ("5-primaria", "5.º de Primaria", 5, "Lengua 5.º de Primaria: los modos verbales, verbos irregulares, diptongo e hiato, la tilde diacrítica, la ll y la y, signos de puntuación, palabras homófonas, el poema y los géneros literarios."),
      ("6-primaria", "6.º de Primaria", 6, "Lengua 6.º de Primaria: los complementos del verbo, oraciones copulativas y predicativas, voz activa y pasiva, conjunciones, porque y por qué, recursos literarios, tipos de textos y las lenguas de España."),
-     ("1-eso", "1.º de ESO", 7, "Lengua 1.º de ESO: categorías gramaticales, el sintagma, formas no personales del verbo, sujeto y tipos de sujeto, acentuación, formación de palabras, la comunicación y los géneros literarios."),
-     ("2-eso", "2.º de ESO", 8, "Lengua 2.º de ESO: los complementos del verbo, oraciones impersonales, clasificación de la oración simple, la métrica, relaciones semánticas, tilde diacrítica y textos."),
-     ("3-eso", "3.º de ESO", 9, "Lengua 3.º de ESO: oraciones coordinadas y yuxtapuestas, subordinadas sustantivas, de relativo y adverbiales, literatura medieval, Renacimiento y Barroco, figuras retóricas."),
-     ("4-eso", "4.º de ESO", 10, "Lengua 4.º de ESO: propiedades del texto y conectores, variedades de la lengua, literatura de los siglos XVIII, XIX y XX: Romanticismo, Realismo, Modernismo, 98, 27 y posguerra."),
-     ("1-bachillerato", "1.º de Bachillerato", 11, "Lengua Castellana y Literatura I: análisis sintáctico, la oración compuesta, cohesión textual, la argumentación y la literatura de la Edad Media al siglo XIX."),
-     ("2-bachillerato", "2.º de Bachillerato", 12, "Lengua Castellana y Literatura II (PAU): valores de se y de que, análisis sintáctico, el comentario de texto y la literatura del siglo XX y XXI.")]
+     ("1-eso", "1.º de ESO", 7, "Lengua 1.º de ESO: categorías gramaticales, el sintagma, formas no personales del verbo, el sujeto, la acentuación, la formación de palabras, las funciones del lenguaje y las figuras literarias."),
+     ("2-eso", "2.º de ESO", 8, "Lengua 2.º de ESO: los complementos del verbo, impersonales y pasivas reflejas, la oración simple, la métrica, relaciones semánticas, casos especiales de tilde, el texto argumentativo y los subgéneros literarios."),
+     ("3-eso", "3.º de ESO", 9, "Lengua 3.º de ESO: coordinadas, yuxtapuestas y subordinadas, perífrasis verbales, cohesión y marcadores, variedades de la lengua y la literatura medieval, renacentista y barroca."),
+     ("4-eso", "4.º de ESO", 10, "Lengua 4.º de ESO: subordinadas sustantivas, de relativo y adverbiales, textos periodísticos y la literatura desde la Ilustración hasta la Generación del 27 y la posguerra."),
+     ("1-bachillerato", "1.º de Bachillerato", 11, "Lengua Castellana y Literatura I: la oración compuesta, los valores de se y de que, propiedades del texto, formas del discurso y la literatura del Siglo de Oro y del siglo XIX."),
+     ("2-bachillerato", "2.º de Bachillerato", 12, "Lengua Castellana y Literatura II (PAU): funciones de las subordinadas, el comentario de texto, el significado y el léxico, la argumentación y la literatura del siglo XX en España e Hispanoamérica.")]
 c = json.load(open(P, encoding="utf-8"))
 if any(s["country"] == "es" and s["slug"] == "lengua" for s in c["subjects"]):
     c["subjects"] = [SUBJ if (s["country"] == "es" and s["slug"] == "lengua") else s for s in c["subjects"]]
