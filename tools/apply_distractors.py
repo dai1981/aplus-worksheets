@@ -36,6 +36,9 @@ def apply_item(it, m):
     if new.lower().rstrip(".") in low:
         return False
     others = [i for i in range(len(it["c"])) if i != a]
+    q = re.sub(r"<[^>]+>", "", it.get("q", ""))
+    if sum(1 for i in others if len(it["c"][i]) > 3 and re.sub(r"<[^>]+>", "", it["c"][i]) in q) >= 2:
+        return False  # the choices are listed in the question
     wn = W(new)
     sub = [i for i in others if W(it["c"][i]) and W(it["c"][i]) <= wn]
     k = sub[0] if sub else min(others, key=lambda i: len(it["c"][i]))
