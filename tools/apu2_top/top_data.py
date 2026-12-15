@@ -17,6 +17,7 @@ DICT_E = {"de", "fr", "es", "pt"}         # 英語辞書が その言語で あ�
 
 
 def n(x, L):
+    L = VAR_BASE.get(L, L)
     s = "{:,}".format(x)
     if L in ("fr", "es", "nb"):
         return s.replace(",", " ")
@@ -1486,3 +1487,32 @@ for _L, _w in QUIZ_WS.items():
 # 英語: メニューは短く、見出しは学校と試験の両方
 T["en"]["m_h"] = T["en"]["ld_m"] = "Quizzes & worksheets for school and exams"
 A["en"]["mw"] = (T["en"]["m_h"],) + tuple(A["en"]["mw"][1:])
+
+
+# ---- スペイン語の国別トップ（英語の /us/ /uk/ と同じ）：/es-es/ /es-mx/ /es-ar/。中身は T["es"]、その国の教科だけ
+VAR = {"es-es": ("es", "es", "es-ES", "es_ES", "Español (España)"),
+       "es-mx": ("es", "mx", "es-MX", "es_MX", "Español (México)"),
+       "es-ar": ("es", "ar", "es-AR", "es_AR", "Español (Argentina)")}
+VAR_BASE = {k: v[0] for k, v in VAR.items()}
+_VT = {
+ "es-es": dict(title="aplus España | Fichas gratis de matemáticas, lengua, ciencias, inglés y tecnología (LOMLOE)",
+               desc="Fichas gratis según la LOMLOE, de 1.º de Primaria a 2.º de Bachillerato: matemáticas, lengua, ciencias, inglés y tecnología, con práctica para la PAU. Cada tema tiene una lección corta, preguntas con respuestas y una ficha para imprimir. Sin registro.",
+               h1="Fichas gratis<br><em>para cada curso.</em>"),
+ "es-mx": dict(title="aplus México | Fichas gratis de matemáticas, español, ciencias, inglés y cultura digital (NEM)",
+               desc="Fichas gratis según la Nueva Escuela Mexicana, de preescolar a bachillerato: matemáticas, español, ciencias, inglés y cultura digital, con práctica para el EXANI-II. Cada tema tiene una lección corta, preguntas con respuestas y una ficha para imprimir. Sin registro.",
+               h1="Fichas gratis<br><em>para cada grado.</em>"),
+ "es-ar": dict(title="aplus Argentina | Fichas gratis de matemática, lengua, ciencias, inglés y educación digital (NAP)",
+               desc="Fichas gratis según los NAP, de 1.er grado a 6.º año: matemática, lengua, ciencias naturales, inglés y educación digital. Cada tema tiene una lección corta, preguntas con respuestas y una ficha para imprimir. Sin registro.",
+               h1="Fichas gratis<br><em>para cada grado y año.</em>"),
+}
+for _v, (_b, _c, _hl, _loc, _lab) in VAR.items():
+    T[_v] = dict(T[_b], **_VT[_v])
+    A[_v] = A[_b]
+    OWN[_v] = [_c]
+    CC[_v] = CC[_b]
+    HREFLANG[_v] = _hl
+    LOCALE[_v] = _loc
+    if _b in DICT_J: DICT_J.add(_v)
+    if _b in DICT_E: DICT_E.add(_v)
+_i = [k for k, _ in SEL].index("es") + 1
+SEL[_i:_i] = [(_v, VAR[_v][4]) for _v in VAR]

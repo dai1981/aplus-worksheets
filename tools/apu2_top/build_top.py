@@ -57,13 +57,17 @@ def tx_list(L, v):
     return r
 
 
+def base(L):
+    return VAR_BASE.get(L, L)
+
+
 def pre(L):
     return "/" if L == "en" else "/%s/" % L
 
 
 def head(L, title, desc, path, ld, css, extra=""):
     canon = SITE + pre(L) + path
-    alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s%s">\n' % (HREFLANG[k], SITE, pre(k), path) for k in LANGS)
+    alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s%s">\n' % (HREFLANG[k], SITE, pre(k), path) for k in LANGS + (list(VAR) if path == "" else []))
     alts += '<link rel="alternate" hreflang="x-default" href="%s/%s">\n' % (SITE, path)
     e = html.escape
     return ('<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="UTF-8">\n' % HREFLANG[L] + extra +
@@ -84,7 +88,7 @@ def head(L, title, desc, path, ld, css, extra=""):
 def header(L, page, t):
     opts = ""
     for k, lab in SEL:
-        v = ("/" if k == "en" else "/%s/" % k) + ("" if page == "index.html" else page)
+        v = ("/" if k == "en" else "/%s/" % k) + ("" if page == "index.html" or k in VAR else page)
         opts += '<option value="%s" data-l="%s"%s>%s</option>' % (v, k, " selected" if k == L else "", lab)
     sel = ('<select id="langSel" aria-label="%s" onchange="try{localStorage.setItem(\'aplus_lang\',this.options[this.selectedIndex].getAttribute(\'data-l\'))}catch(e){}location.href=this.value">%s</select>'
            % (t["lang"], opts))
@@ -97,9 +101,9 @@ def footer(L, t, games):
     if games:
         nav += '<a href="/game/">%s</a>' % t["f_g"]
     nav += ('<a href="/worksheets/">%s</a><a href="%sabout.html">%s</a><a href="/privacypolicy.html%s">%s</a><a href="/mailform/">%s</a>'
-            % (t["f_m"], pre(L), t["f_a"], "" if L == "en" else "?lang=" + L, t["f_p"], t["f_c"]))
+            % (t["f_m"], pre(base(L)), t["f_a"], "" if L == "en" else "?lang=" + base(L), t["f_p"], t["f_c"]))
     langs = "".join('<a href="%s%s" lang="%s">%s</a>' % (pre(k), "" if games is False else "about.html", HREFLANG[k], lab)
-                    for k, lab in SEL if k in LANGS and k != L)
+                    for k, lab in SEL if k in LANGS and k != base(L))
     return ('<footer>\n  <div class="wrap">\n    <div>&copy; Aplus Inc.</div>\n    <nav>%s</nav>\n    <div class="langs">%s</div>\n  </div>\n</footer>\n'
             % (nav, langs))
 
@@ -184,12 +188,12 @@ FOR_YOU_L = """<script>
 REDIRECT = """<script>
 /* 初めて来た人は、ブラウザの言語のトップへ。英語を選んだ人・サイト内から来た人はそのまま */
 (function(){try{
-  var P={sv:'/sv/',nl:'/nl/',pl:'/pl/',th:'/th/',ja:'/ja/',vi:'/vi/',id:'/id/',zh:'/zh/',tw:'/tw/',ko:'/ko/',de:'/de/',fr:'/fr/',it:'/it/',es:'/es/',pt:'/pt/',tr:'/tr/',us:'/us/',uk:'/uk/',au:'/au/',ca:'/ca/',sg:'/sg/'},k=null,saved=null;
+  var P={'es-es':'/es-es/','es-mx':'/es-mx/','es-ar':'/es-ar/',sv:'/sv/',nl:'/nl/',pl:'/pl/',th:'/th/',ja:'/ja/',vi:'/vi/',id:'/id/',zh:'/zh/',tw:'/tw/',ko:'/ko/',de:'/de/',fr:'/fr/',it:'/it/',es:'/es/',pt:'/pt/',tr:'/tr/',us:'/us/',uk:'/uk/',au:'/au/',ca:'/ca/',sg:'/sg/'},k=null,saved=null;
   try{saved=localStorage.getItem('aplus_lang')}catch(e){}
   if(saved){if(P[saved])k=saved}
   else if(!document.referrer||document.referrer.indexOf(location.host)<0){
     var n=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
-    for(var i=0;i<n.length;i++){var a=n[i];if(/^zh-(tw|hk|mo|hant)/.test(a)){k='tw';break}var c=a.slice(0,2);if(c==='in')c='id';if(c==='en'){var r=/^en-(us|gb|au|ca|sg)/.exec(a);if(r)k={us:'us',gb:'uk',au:'au',ca:'ca',sg:'sg'}[r[1]];break}if(P[c]){k=c;break}}
+    for(var i=0;i<n.length;i++){var a=n[i];if(/^zh-(tw|hk|mo|hant)/.test(a)){k='tw';break}var c=a.slice(0,2);if(c==='in')c='id';if(c==='es'){var e=/^es-(es|mx|ar)/.exec(a);if(e){k='es-'+e[1];break}}if(c==='en'){var r=/^en-(us|gb|au|ca|sg)/.exec(a);if(r)k={us:'us',gb:'uk',au:'au',ca:'ca',sg:'sg'}[r[1]];break}if(P[c]){k=c;break}}
   }
   if(k)location.replace(P[k]+location.search+location.hash);
 }catch(e){}})();
@@ -204,12 +208,14 @@ def org():
 
 
 def jdict(L):
+    L = base(L)
     if L in ("vi", "zh", "tw", "ko", "id"):
         return "/japanese/%s/word/" % L
     return "/japanese/%s/word/" % L if L in DICT_J else ("/japanese/en/word/" if L in ("it", "tr", "sv", "nl", "pl", "nb", "da") else "/japanese/")
 
 
 def edict(L):
+    L = base(L)
     if L in ("vi", "zh", "tw", "ko", "id"):
         return "/english/%s/word/" % L
     return "/english/%s/word/" % L if L in DICT_E else "/english/"
@@ -241,6 +247,9 @@ WSL = {"ko": ("학습지", "학습지"), "zh": ("练习题", "练习题"), "tw":
        "pl": ("Karty pracy", "Karty pracy"), "th": ("ใบงาน", "ใบงาน"),
        "nb": ("Arbeidsark", "Arbeidsark"), "da": ("Arbejdsark", "Arbejdsark")}
 WSL = {k: (QUIZ_WS.get(k, v[0]), v[1]) for k, v in WSL.items()}   # 見出しは「クイズとプリント」
+for _v in VAR:
+    WSL[_v] = WSL[base(_v)]
+    cards.TOPICS[_v] = cards.TOPICS[base(_v)]
 
 
 CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
@@ -259,7 +268,7 @@ def build_index(L):
     graph = []
     if L == "en":
         graph.append({"@type": "WebSite", "name": "aplus", "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}})
-    graph += [{"@type": "WebPage", "name": t["title"], "url": SITE + pre(L), "inLanguage": L, "description": t["desc"], "publisher": {"@id": SITE + "/#org"}},
+    graph += [{"@type": "WebPage", "name": t["title"], "url": SITE + pre(L), "inLanguage": HREFLANG[L], "description": t["desc"], "publisher": {"@id": SITE + "/#org"}},
               org(),
               {"@type": "ItemList", "name": t["ld_list"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a, "url": b} for i, (a, b) in enumerate(items)]},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
@@ -277,7 +286,7 @@ def build_index(L):
             tabs += ('<button type="button" role="tab" data-d="e" data-v="20261016b" data-ph="%s" data-all="%s">%s<small>%s</small></button>'
                      % (html.escape(t["s_eph"]), html.escape(t["s_all"].replace("›", "&rsaquo;")), t["s_e"], t["s_words"].replace("{n}", n(EW, L))))
         jsearch = ('  <form class="ts" data-lang="%s" data-empty="%s" role="search"><div class="ts-tabs" role="tablist">%s</div><div class="ts-box"><input type="search" name="q" placeholder="%s" aria-label="%s"><button type="submit">%s</button></div><a class="ts-all" href="%s">%s</a></form>\n'
-              % (L, html.escape(t["s_empty"]), tabs, html.escape(t["s_jph"]), html.escape(t["s_jph"]), t["s_btn"], jdict(L), t["s_all"].replace("›", "&rsaquo;")))
+              % (base(L), html.escape(t["s_empty"]), tabs, html.escape(t["s_jph"]), html.escape(t["s_jph"]), t["s_btn"], jdict(L), t["s_all"].replace("›", "&rsaquo;")))
     pj = cards.pbtn("#japanese", "kana", "pk-ja", t["p_j"], "JLPT N5–N1", ' data-k="ja"')
     pe = cards.pbtn("#english", "english", "pk-en", t["p_e"], "IELTS · TOEFL", ' data-k="en"')
     pm = cards.pbtn("#maths", "sheet" if L != "en" else "math", "pk-ma", t["p_m"], t["p_my"], ' data-k="ma"')
@@ -295,11 +304,11 @@ def build_index(L):
     if L != "en" and OWN.get(L) and "m" in order:
         # 理科・英語・情報の教科があれば、学習帳の となりに ボタン（下の教科タイルへ）
         _cc = OWN[L][0]
-        for _k in ("science", "english", "computing"):
+        for _k in ("science", "english", "computing", "exam"):
             for _s in cards.subjects(_cc):
                 if cards.kind(_s["slug"]) == _k and cards.count(_cc, _s["slug"]):
                     pc += cards.pbtn("#s-%s-%s" % (_cc, _s["slug"]), _k, "pk-" + _k, html.escape(_s["name"]),
-                                     cards.tl(L, cards.count(_cc, _s["slug"])), ' data-k="%s" data-t="%s"' % ({"science": "sc", "english": "ew", "computing": "cs"}[_k], _k))
+                                     cards.tl(L, cards.count(_cc, _s["slug"])), ' data-k="%s" data-t="%s"' % ({"science": "sc", "english": "ew", "computing": "cs", "exam": "ex"}[_k], _k))
                     break
     if L == "ja":
         pk = "".join('<a href="%s"><small>%s</small><b>%s</b><span>%s</span></a>' % (u, "英語漬け.com", b, sub) for b, sub, u in JA_SUBJ[:4])
@@ -319,7 +328,7 @@ def build_index(L):
         sj += (choice("/japanese/vi/", "Tiếng Việt", "Học tiếng Nhật", "vi") + choice("/japanese/id/", "Bahasa Indonesia", "Belajar bahasa Jepang", "id")
                + choice("/japanese/zh/", "简体中文", "学日语", "zh-Hans") + choice("/japanese/ko/", "한국어", "일본어 공부", "ko"))
     if t.get("j_c"):
-        sj += choice("/japanese/%s/" % L, t["j_c"], t["j_c_s"])
+        sj += choice("/japanese/%s/" % base(L), t["j_c"], t["j_c_s"])
     sj += choice(jdict(L) if L != "en" else "/japanese/en/word/", t["j_dict"], t["j_dict_s"])
     if L in GAME:
         sj += choice("/game/?lang=%s" % GAME[L][0], GAME[L][1], GAME[L][2])
@@ -335,7 +344,7 @@ def build_index(L):
     for href, b, sub in t.get("e_more", []):
         se += choice(href, b, sub)
     if t.get("e_c"):
-        se += choice("/english/%s/" % L, t["e_c"], t["e_c_s"])
+        se += choice("/english/%s/" % base(L), t["e_c"], t["e_c_s"])
     if t["e_dict"]:
         se += choice(edict(L), t["e_dict"], t["e_dict_s"])
     if L == "en":
@@ -423,4 +432,8 @@ if __name__ == "__main__":
         if True:
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(brand.fix(build_index(L)))
         open(os.path.join(d, "about.html"), "w", encoding="utf-8").write(brand.fix(build_about(L)))
+    for L in VAR:
+        d = os.path.join(OUT, L)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(brand.fix(build_index(L)))
     print("ok")

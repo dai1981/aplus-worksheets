@@ -251,6 +251,7 @@ function home_text($l) {
 /* Subject picture: one small SVG per kind of subject (math, science, english, computing, japanese, social, health, home). */
 function subject_kind($slug) {
     if (preg_match('/^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$/', $slug)) return 'math';
+    if (is_exam_subject($slug)) return 'exam';
     if ($slug === 'science') return 'science';
     if ($slug === 'english') return 'english';
     if (in_array($slug, array('ela', 'language', 'english-language-arts', 'deutsch', 'francais', 'italiano', 'lengua', 'espanol', 'portugues', 'yuwen', 'guoyu', 'korean', 'nederlands', 'svenska', 'bahasa-indonesia', 'turkce', 'polski', 'tieng-viet', 'phasa-thai', 'norsk', 'dansk', 'bahasa-melayu'), true)) return 'japanese';   // native-language arts: the book icon
@@ -269,6 +270,7 @@ function subject_icon($kind) {
         'social' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
         'health' => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
         'home' => '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+        'exam' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l1.5 1.5L13 9M9 15.5l1.5 1.5L13 14.5M15 10.5h0M15 16h0"/>',
         'lesson' => '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h12"/>',
         'free' => '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
         'quiz' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6-7"/>',

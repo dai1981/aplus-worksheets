@@ -18,7 +18,7 @@ def patch(path):
         return None
     c, page = m.group(1), m.group(2) or ""
     # 言語メニュー
-    opts = "".join('<option value="/%s%s" data-l="%s">%s</option>' % ("" if k == "en" else k + "/", page, k, n) for k, n in SEL)
+    opts = "".join('<option value="/%s%s" data-l="%s">%s</option>' % ("" if k == "en" else k + "/", "" if "-" in k else page, k, n) for k, n in SEL)
     opts += "".join('<option value="/%s/%s" data-l="%s"%s>%s</option>' % (k, page, k, " selected" if k == c else "", EN[k]) for k in CC)
     s, n1 = re.subn(r'(<select id="langSel"[^>]*>).*?(</select>)', lambda x: x.group(1) + opts + x.group(2), s, flags=re.S)
     # hreflang（英語の国別ページどうし）
@@ -28,7 +28,7 @@ def patch(path):
     # フッター：ほかの国 → International → ほかの言語
     langs = "".join('<a href="/%s/">%s</a>' % (k, FOOT[k]) for k in CC if k != c)
     langs += '<a href="/">aplus (International)</a>'
-    langs += "".join('<a href="/%s/" lang="%s">%s</a>' % (k, HREFLANG[k], n) for k, n in SEL if k != "en")
+    langs += "".join('<a href="/%s/" lang="%s">%s</a>' % (k, HREFLANG[k], n) for k, n in SEL if k != "en" and "-" not in k)
     s, n3 = re.subn(r'<div class="langs">.*?</div>', '<div class="langs">%s</div>' % langs, s, count=1)
     assert (n1, n2, n3) == (1, 1, 1), (path, n1, n2, n3)
     os.makedirs(os.path.join(OUT, c), exist_ok=True)

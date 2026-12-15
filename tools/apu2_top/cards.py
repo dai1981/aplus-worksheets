@@ -79,6 +79,7 @@ _P = {
     "social": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
     "health": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    "exam": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l1.5 1.5L13 9M9 15.5l1.5 1.5L13 14.5M15 10.5h0M15 16h0"/>',
     "pin": '<path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
 }
 import re as _re
@@ -86,6 +87,7 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
+    if _re.match(r"^(11-plus|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura)$", slug): return "exam"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
     if slug in ("ela", "language", "english-language-arts", "deutsch", "francais", "italiano", "lengua", "espanol", "portugues", "yuwen", "guoyu", "korean", "nederlands", "svenska", "bahasa-indonesia", "turkce", "polski", "tieng-viet", "phasa-thai", "norsk", "dansk", "bahasa-melayu"): return "japanese"  # 国語（英語圏の Language Arts）：本のアイコン
     if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics)$", slug): return "computing"
@@ -110,7 +112,7 @@ CSS_T = ("<style>.wtiles{display:grid;grid-template-columns:repeat(auto-fill,min
          ".wt-g a:hover{border-color:var(--c);color:var(--c)}"
          ".wt-math{--c:#2b6cb0;--bg:#ebf4ff}.wt-science{--c:#2f855a;--bg:#ecf8f0}.wt-english{--c:#c05621;--bg:#fff3e8}"
          ".wt-computing{--c:#6b46c1;--bg:#f3efff}.wt-japanese{--c:#b83280;--bg:#fdeef6}.wt-social{--c:#2c7a7b;--bg:#e8f7f7}"
-         ".wt-health{--c:#c53030;--bg:#fdecec}.wt-home{--c:#b7791f;--bg:#fdf5e6}"
+         ".wt-health{--c:#c53030;--bg:#fdecec}.wt-exam{--c:#9b2c2c;--bg:#fdf0ec}.wt-home{--c:#b7791f;--bg:#fdf5e6}"
          ".wt-cty{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:18px 0 8px;font-size:13.5px;color:var(--sub)}.wt-cty:first-child{margin-top:4px}"
          ".fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;flex:0 0 auto;vertical-align:-3px}"
          ".wt-cty b{font-size:17px;color:var(--green-d)}.wt-cty .wt-ic{width:18px;height:18px;color:var(--green)}"
@@ -146,7 +148,7 @@ _P["kana"] = '<path d="M4 5h16v14H4z"/><path d="M8.5 8.5h5M11 7v6.5c0 1.5-1 2.5-
 _P["sheet"] = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/>'
 CSS_PK = ("<style>.pk-i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;margin-bottom:8px;color:#fff;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.35)}"
           ".pk-i svg{width:24px;height:24px}.pk-ma{background:#2b6cb0}.pk-ja{background:#b83280}.pk-en{background:#c05621}.pk-sc{background:#38a169}.pk-cs{background:#6b46c1}"
-          ".pk-math{background:#2b6cb0}.pk-science{background:#38a169}.pk-computing{background:#6b46c1}.pk-english{background:#c05621}.pk-japanese{background:#b83280}"
+          ".pk-math{background:#2b6cb0}.pk-science{background:#38a169}.pk-computing{background:#6b46c1}.pk-english{background:#c05621}.pk-japanese{background:#b83280}.pk-exam{background:#9b2c2c}"
           ".pick a .pk-i+small{display:block}</style>")
 
 
