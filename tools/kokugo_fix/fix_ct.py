@@ -1,8 +1,11 @@
-"""python3 fix_ct.py <chiritankyu フォルダ> <出力フォルダ>：正解だけが長い問題の誤答を置きかえる"""
+"""python3 fix_ct.py <フォルダ> <出力フォルダ> [データ（data_ct_long.py か .txt）]：正解だけが長い問題の誤答を置きかえる"""
 import os, re, sys
 from engine import load, save, plain
-from data_ct_long import DATA
 src, out = sys.argv[1], sys.argv[2]
+if len(sys.argv) > 3 and sys.argv[3].endswith(".txt"):
+    DATA = open(sys.argv[3], encoding="utf-8").read()
+else:
+    from data_ct_long import DATA
 by = {}
 for line in DATA.strip().splitlines():
     p, s, n, *w = line.split("|")
