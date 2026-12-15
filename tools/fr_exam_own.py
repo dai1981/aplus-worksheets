@@ -1208,3 +1208,142 @@ def f_transfo(R, lv):
     wr = ["%s %s %s." % (p.capitalize(), f, w2), "%s %s%s." % (p.capitalize(), ne, f), "%s ne %s %s." % (p.capitalize(), w2, f)]
     return it("Mets la phrase « %s %s. » à la forme négative avec « %s »." % (p.capitalize(), f, neg), a, wr,
               "La négation encadre le verbe conjugué : <b>%s</b>%s." % (a, " (élision : n’)" if ne == "n’" else ""))
+
+
+# ============================================================ générateurs pour les unités encore riches en associations
+@mk("p_ondes3")
+def p_ondes3(R, lv):
+    k = R.choice(["verg", "verg2", "gamma", "doppler", "retard"])
+    if k == "verg":
+        f = R.choice([0.05, 0.1, 0.125, 0.2, 0.25, 0.4, 0.5, 1])
+        return nq("Une lentille convergente a une distance focale de %s cm. Quelle est sa vergence ?" % num(f * 100), 1 / f, [f, f * 100, 1 / (f * 100)], "δ",
+                  "C = 1 ÷ f′ (en m) = 1 ÷ %s = <b>%s δ</b>." % (num(f), num(1 / f)))
+    if k == "verg2":
+        C = R.choice([2, 4, 5, 8, 10, 20, 25, 40])
+        return nq("Une lentille a une vergence de %d δ. Quelle est sa distance focale ?" % C, 100 / C, [C, C / 100, 1000 / C], "cm",
+                  "f′ = 1 ÷ C = 1 ÷ %d = %s m = <b>%s cm</b>." % (C, num(1 / C), num(100 / C)))
+    if k == "gamma":
+        ab = R.choice([1, 2, 3, 4, 5])
+        g = R.choice([-0.5, -2, -3, -4, 2, 3, 0.25, -0.25])
+        return nq("Un objet de %d cm donne une image de grandissement γ = %s. Quelle est la taille de l’image (en valeur absolue) ?" % (ab, num(g)), abs(g) * ab, [ab / abs(g), ab + abs(g), abs(g)], "cm",
+                  "A′B′ = |γ| × AB = %s × %d = <b>%s cm</b>%s." % (num(abs(g)), ab, num(abs(g) * ab), " ; γ négatif : image renversée" if g < 0 else ""))
+    if k == "doppler":
+        f = R.choice([400, 500, 600, 800, 1000])
+        vs = R.choice([10, 17, 20, 34, 40])
+        ap = R.random() < 0.5
+        fr = f * 340 / (340 - vs) if ap else f * 340 / (340 + vs)
+        return nq("Une source émet un son de %d Hz et %s d’un observateur immobile à %d m/s (son : 340 m/s). Quelle fréquence perçoit-il (f′ = f × v ÷ (v %s vs)) ?" % (f, "se rapproche" if ap else "s’éloigne", vs, "−" if ap else "+"),
+                  fr, [f * 340 / (340 + vs) if ap else f * 340 / (340 - vs), f, f * vs / 340], "Hz", "f′ = %d × 340 ÷ %d = <b>%s Hz</b>." % (f, 340 - vs if ap else 340 + vs, num(fr)))
+    v = R.choice([340, 1500])
+    d = R.choice([17, 34, 68, 102, 150, 300, 750, 1500])
+    return nq("Une onde se propage à %d m/s. Quel est le retard entre deux points distants de %d m ?" % (v, d), d / v, [d * v, v / d, d / v * 1000], "s",
+              "τ = d ÷ v = %d ÷ %d = <b>%s s</b>." % (d, v, num(d / v)))
+
+
+@mk("s_eco2")
+def s_eco2(R, lv):
+    k = R.choice(["rend", "albedo", "albedo2", "rdt"])
+    if k == "rend":
+        b1 = R.choice([2000, 5000, 8000, 10000, 20000, 40000])
+        r = R.choice([0.05, 0.08, 0.1, 0.12, 0.15, 0.2])
+        b2 = b1 * r
+        return nq("Les végétaux d’une prairie produisent %s kg de biomasse par an et les herbivores %s kg. Quel est le rendement écologique de ce transfert ?" % (num(b1, 6), num(b2, 6)), r * 100,
+                  [b1 / b2, (1 - r) * 100, r], "%", "Rendement = %s ÷ %s = %s, soit <b>%s %%</b>." % (num(b2, 6), num(b1, 6), num(r), num(r * 100)))
+    if k in ("albedo", "albedo2"):
+        E = R.choice([340, 342, 1000, 500, 800])
+        a, surf = R.choice([(0.85, "de la neige fraîche"), (0.6, "d’un glacier"), (0.3, "d’une prairie"), (0.15, "d’une forêt"), (0.06, "de l’océan"), (0.35, "d’un désert de sable")])
+        if k == "albedo":
+            return nq("Une surface %s (albédo %s) reçoit %d W/m². Quelle puissance réfléchit-elle par m² ?" % (surf, num(a), E), a * E, [(1 - a) * E, E / a, a], "W/m²",
+                      "Puissance réfléchie = albédo × puissance reçue = %s × %d = <b>%s W/m²</b>." % (num(a), E, num(a * E)))
+        return nq("Une surface %s (albédo %s) reçoit %d W/m². Quelle puissance absorbe-t-elle par m² ?" % (surf, num(a), E), (1 - a) * E, [a * E, E, E * (1 + a)], "W/m²",
+                  "Absorbée = (1 − albédo) × reçue = %s × %d = <b>%s W/m²</b>." % (num(1 - a), E, num((1 - a) * E)))
+    s = R.choice([10, 20, 25, 50, 100, 150])
+    y = R.choice([5, 6, 7, 8, 9, 10])
+    return nq("Un agriculteur récolte %s tonnes de blé sur %d hectares. Quel est le rendement ?" % (num(s * y), s), y, [s * y * s, s / (s * y), s * y], "t/ha",
+              "Rendement = %s t ÷ %d ha = <b>%s t/ha</b>." % (num(s * y), s, num(y)))
+
+
+@mk("b_vivant2")
+def b_vivant2(R, lv):
+    k = R.choice(["bact", "bact", "punnett", "o2"])
+    if k == "bact":
+        t = R.choice([20, 30])
+        n0 = R.choice([1, 10, 100, 1000])
+        h = R.choice([1, 2, 3])
+        n = h * 60 // t
+        N = n0 * 2 ** n
+        return nq("Une population de %s bactéries se divise toutes les %d min. Combien y a-t-il de bactéries au bout de %d h (si rien ne limite la croissance) ?" % (num(n0, 6), t, h), N,
+                  [n0 * 2 * n, n0 * n * n, n0 * 2 ** (n - 1)], "bactéries", "%d h = %d divisions : %s × 2^%d = <b>%s</b>." % (h, n, num(n0, 6), n, num(N, 9)), d=9)
+    if k == "punnett":
+        cas = R.choice([("Aa", "Aa", 25, "aa"), ("Aa", "aa", 50, "aa"), ("AA", "aa", 0, "aa"), ("Aa", "AA", 0, "aa")])
+        p1, p2, pc, g = cas
+        return it("Un parent %s et un parent %s ont un enfant (a : allèle récessif d’une maladie). Quelle est la probabilité que l’enfant soit %s, donc malade ?" % (p1, p2, g),
+                  "%d %%" % pc, ["%d %%" % x for x in [0, 25, 50, 75, 100] if x != pc][:3],
+                  "Tableau de croisement : %s × %s → probabilité d’avoir %s = <b>%d %%</b>." % (p1, p2, g, pc))
+    v = R.choice([0.2, 0.25, 0.3, 0.5, 1, 1.5, 2])
+    t = R.choice([5, 10, 15, 20, 30, 60])
+    return nq("Un animal consomme %s mL de dioxygène par minute. Combien en consomme-t-il en %d min ?" % (num(v), t), v * t, [v / t, v + t, v * t * 60], "mL",
+              "%s × %d = <b>%s mL</b> : la respiration consomme du dioxygène en continu." % (num(v), t, num(v * t)))
+
+
+@mk("b_corps2")
+def b_corps2(R, lv):
+    k = R.choice(["kj", "kj", "part"])
+    if k == "kj":
+        g, l, p = R.choice([10, 20, 30, 40, 50, 60]), R.choice([2, 5, 8, 10, 15, 20]), R.choice([3, 5, 8, 10, 12])
+        E = 17 * g + 38 * l + 17 * p
+        return nq("Un repas apporte %d g de glucides, %d g de lipides et %d g de protéines (glucides et protéines : 17 kJ/g ; lipides : 38 kJ/g). Quelle énergie apporte-t-il ?" % (g, l, p), E,
+                  [17 * (g + l + p), 38 * (g + l + p), g + l + p], "kJ", "17 × %d + 38 × %d + 17 × %d = <b>%s kJ</b>." % (g, l, p, num(E, 6)), d=6)
+    besoin = R.choice([8000, 9000, 10000, 11000, 12000])
+    e = R.choice([2000, 2500, 3000, 3600, 4000])
+    return nq("Un adolescent a besoin d’environ %s kJ par jour. Quel pourcentage de ce besoin couvre un repas de %s kJ ?" % (num(besoin, 6), num(e, 6)), e / besoin * 100,
+              [besoin / e, e / besoin, (besoin - e) / besoin * 100], "%", "%s ÷ %s = <b>%s %%</b>." % (num(e, 6), num(besoin, 6), num(e / besoin * 100)))
+
+
+@mk("p_ondes4")
+def p_ondes4(R, lv):
+    k = R.choice(["radio", "ev", "T"])
+    if k == "radio":
+        f = R.choice([88, 90, 95.5, 100, 104, 107.5, 2400, 5000, 900, 1800]) * 1e6
+        lam = 3e8 / f
+        return nq("Une antenne émet une onde électromagnétique de fréquence %s MHz. Quelle est sa longueur d’onde (c = 3,0 × 10⁸ m/s) ?" % num(f / 1e6), lam, [f / 3e8, 3e8 * f, lam * 1000], "m",
+                  "λ = c ÷ f = 3,0 × 10⁸ ÷ %s = <b>%s m</b>." % (num(f), num(lam)))
+    if k == "ev":
+        lam = R.choice([380, 400, 420, 450, 480, 500, 520, 550, 580, 600, 620, 650, 680, 700, 750]) * 1e-9
+        E = 6.63e-34 * 3e8 / lam / 1.6e-19
+        return nq("Quelle est l’énergie, en électronvolts, d’un photon de longueur d’onde %s nm (h c = 1,99 × 10⁻²⁵ J·m ; 1 eV = 1,6 × 10⁻¹⁹ J) ?" % num(lam * 1e9), E,
+                  [E * 1.6e-19, 1 / E, E * 2], "eV", "E = h c ÷ λ = %s J, soit <b>%s eV</b>." % (num(E * 1.6e-19), num(E)))
+    f = R.choice([50, 100, 250, 440, 500, 1000, 2000, 5000, 10000, 20000])
+    return nq("Quelle est la période d’un signal de fréquence %s Hz ?" % num(f, 6), 1 / f, [f, 1000 / f, 1 / f * 1000], "s", "T = 1 ÷ f = 1 ÷ %s = <b>%s s</b>." % (num(f, 6), num(1 / f)))
+
+
+@mk("s_eco3")
+def s_eco3(R, lv):
+    k = R.choice(["flux", "flux", "co2"])
+    if k == "flux":
+        a = R.choice([1, 1.5, 2, 2.5, 3, 4, 5])
+        s = R.choice([50, 100, 200, 500, 1000, 2000, 5000])
+        return nq("Une forêt stocke environ %s tonnes de carbone par hectare et par an. Combien en stocke-t-elle chaque année sur %s ha ?" % (num(a), num(s, 6)), a * s,
+                  [a + s, s / a, a * s * 10], "t", "%s × %s = <b>%s t de carbone</b> par an." % (num(a), num(s, 6), num(a * s, 6)), d=6)
+    c = R.choice([1, 2, 5, 10, 12, 20, 50, 100])
+    return nq("La combustion de %s t de carbone produit combien de tonnes de CO₂ (M(C) = 12 g/mol, M(CO₂) = 44 g/mol) ?" % num(c), c * 44 / 12, [c * 12 / 44, c, c * 44], "t",
+              "Chaque C donne un CO₂ : %s × 44 ÷ 12 = <b>%s t</b>." % (num(c), num(c * 44 / 12)))
+
+
+@mk("b_vivant3")
+def b_vivant3(R, lv):
+    k = R.choice(["micro", "micro", "taille", "o2air"])
+    if k == "micro":
+        ob = R.choice([4, 10, 40, 100])
+        oc = R.choice([5, 10, 15, 20])
+        return nq("Un microscope a un objectif ×%d et un oculaire ×%d. Quel est le grossissement total ?" % (ob, oc), ob * oc, [ob + oc, ob * oc * 10, abs(ob - oc) or ob + oc + 1], "fois",
+                  "Grossissement = objectif × oculaire = %d × %d = <b>%d</b>." % (ob, oc, ob * oc))
+    if k == "taille":
+        g = R.choice([40, 100, 400, 1000])
+        im = R.choice([2, 4, 5, 8, 10, 20, 40])
+        real = im / g * 1000
+        return nq("Au grossissement ×%d, une cellule mesure %d mm sur l’image. Quelle est sa taille réelle ?" % (g, im), real, [im * g, real * 10, im / g], "µm",
+                  "Taille réelle = %d mm ÷ %d = %s mm = <b>%s µm</b>." % (im, g, num(im / g), num(real)))
+    v = R.choice([0.5, 1, 2, 5, 6, 8, 10, 12, 15])
+    return nq("L’air contient environ 21 %% de dioxygène. Quel volume de dioxygène y a-t-il dans %s L d’air ?" % num(v), v * 0.21, [v * 0.79, v / 0.21, v * 21], "L",
+              "%s × 0,21 = <b>%s L</b>." % (num(v), num(v * 0.21)))

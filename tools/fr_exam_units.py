@@ -403,7 +403,10 @@ UNITS = {("brevet", "mathematiques"): BREVET_MATHS, ("brevet", "francais"): BREV
 
 
 # exercices propres et moins d’associations pour les unités de sciences et de français
-EXTRA = {'brevet|matiere-atomes-et-transformations': 'b_masse_vol b_atome b_ph', 'brevet|mouvement-forces-et-energie': 'b_vitesse b_poids b_energie', 'brevet|electricite-lumiere-et-signaux': 'b_elec b_ondes', 'brevet|corps-humain-et-sante': 'b_svt b_corps b_ventil', 'brevet|vivant-genetique-et-evolution': 'b_genetique b_svt s_eco b_ventil', 'brevet|planete-terre-et-environnement': 'b_svt b_terre b_seisme s_strati', 'bac|constitution-et-transformations-de-la-matiere': 'p_quantite p_acide', 'bac|oxydoreduction-piles-et-synthese': 'p_quantite p_acide', 'bac|mouvement-et-interactions': 'p_meca p_meca2', 'bac|energie-conversions-et-transferts': 'p_energie', 'bac|ondes-et-signaux': 'p_ondes p_ondes2 p_son', 'bac|genetique-et-evolution': 's_adn s_genet', 'bac|corps-humain-et-sante': 's_notions s_immun s_enzyme', 'bac|geologie-et-histoire-de-la-terre': 's_genet s_notions s_geol s_strati', 'bac|ecosystemes-plantes-et-climat': 's_notions s_eco s_climat s_photo', 'bac|grammaire-pour-l-epreuve-anticipee': 'f_langue f_gram f_fonctions f_transfo', 'bac|objets-d-etude-et-mouvements-litteraires': 'f_oeuvres f_notions', 'bac|poesie-versification-et-figures': 'f_figures f_notions', 'bac|commentaire-et-dissertation': 'f_oeuvres f_figures f_notions', 'brevet|grammaire-et-analyse-de-la-phrase': 'f_langue', 'brevet|litterature-et-genres': 'f_oeuvres f_notions', 'brevet|poesie-figures-et-argumentation': 'f_figures f_notions'}
+EXTRA = {'brevet|matiere-atomes-et-transformations': 'b_masse_vol b_atome b_ph', 'brevet|mouvement-forces-et-energie': 'b_vitesse b_poids b_energie', 'brevet|electricite-lumiere-et-signaux': 'b_elec b_ondes', 'brevet|corps-humain-et-sante': 'b_svt b_corps b_ventil b_corps2', 'brevet|vivant-genetique-et-evolution': 'b_genetique b_svt s_eco b_ventil b_vivant2 b_vivant3', 'brevet|planete-terre-et-environnement': 'b_svt b_terre b_seisme s_strati', 'bac|constitution-et-transformations-de-la-matiere': 'p_quantite p_acide', 'bac|oxydoreduction-piles-et-synthese': 'p_quantite p_acide', 'bac|mouvement-et-interactions': 'p_meca p_meca2', 'bac|energie-conversions-et-transferts': 'p_energie', 'bac|ondes-et-signaux': 'p_ondes p_ondes2 p_son p_ondes3 p_ondes4', 'bac|genetique-et-evolution': 's_adn s_genet', 'bac|corps-humain-et-sante': 's_notions s_immun s_enzyme', 'bac|geologie-et-histoire-de-la-terre': 's_genet s_notions s_geol s_strati', 'bac|ecosystemes-plantes-et-climat': 's_notions s_eco s_climat s_photo s_eco2 s_eco3', 'bac|grammaire-pour-l-epreuve-anticipee': 'f_langue f_gram f_fonctions f_transfo', 'bac|objets-d-etude-et-mouvements-litteraires': 'f_oeuvres f_notions', 'bac|poesie-versification-et-figures': 'f_figures f_notions', 'bac|commentaire-et-dissertation': 'f_oeuvres f_figures f_notions', 'brevet|grammaire-et-analyse-de-la-phrase': 'f_langue', 'brevet|litterature-et-genres': 'f_oeuvres f_notions', 'brevet|poesie-figures-et-argumentation': 'f_figures f_notions'}
+
+# unités riches en connaissances : plus de poids pour les exercices propres
+HEAVY = {"bac|ondes-et-signaux": 45, "bac|ecosystemes-plantes-et-climat": 45, "brevet|vivant-genetique-et-evolution": 45, "brevet|corps-humain-et-sante": 45}
 
 
 def _extra():
@@ -411,7 +414,7 @@ def _extra():
         for u in us:
             names = EXTRA.get("%s|%s" % (ex, u["slug"]))
             if names and not any(k == "x" for k, _, _ in u["src"]):
-                u["src"] = u["src"] + x(30, *names.split())
+                u["src"] = u["src"] + x(HEAVY.get("%s|%s" % (ex, u["slug"]), 30), *names.split())
                 u["tab"] = (0.12, 0.14)
 
 
