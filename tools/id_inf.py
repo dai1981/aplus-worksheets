@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 Indonesia / Informatika（Kurikulum Merdeka、Capaian Pembelajaran Informatika、Keputusan Kepala BSKAP No. 046/H/KR/2025）。
-  country `id`、subject `informatika`（name「Informatika」）、grade kelas-7〜kelas-9（SMP、Fase D）・kelas-10（SMA、Fase E）。
+  country `id`、subject `informatika`（name「Informatika」）、grade kelas-7〜kelas-9（SMP、Fase D）・kelas-10（SMA、Fase E）・kelas-11〜12（SMA、Fase F、pilihan）。
   domain は CP の elemen：BK Berpikir Komputasional／TIK Teknologi Informasi dan Komunikasi／SK Sistem Komputer／
   JKI Jaringan Komputer dan Internet／AD Analisis Data／AP Algoritma dan Pemrograman／DSI Dampak Sosial Informatika／PLB Praktik Lintas Bidang
-  単元は id_i7（kelas 7・8）・id_i9（kelas 9・10）の UNITS(grade)
+  単元は id_i7（kelas 7・8）・id_i9（kelas 9・10）・id_i11（kelas 11・12）の UNITS(grade)
   I(dom, slug, title, short, std, what, kb, ks, think[], ex[(soal, [langkah], jawaban)], mist[(kesalahan, yang benar)], faq[], sets=lambda K: [(judul, [(maker, n)])] × 5)
   K は id_sci.K（P・G・TF・B・F）、問題は id_inf_gen。python3 id_inf.py kelas-8 [slug|番号]   seed は 280000 + 1000 × kelas + 番号
 """
@@ -25,7 +25,8 @@ class K(_K):
 
 UPDATED = "2026-12-07"
 GR = {"kelas-7": (7, "Fase D", "SMP", "id_i7"), "kelas-8": (8, "Fase D", "SMP", "id_i7"),
-      "kelas-9": (9, "Fase D", "SMP", "id_i9"), "kelas-10": (10, "Fase E", "SMA", "id_i9")}
+      "kelas-9": (9, "Fase D", "SMP", "id_i9"), "kelas-10": (10, "Fase E", "SMA", "id_i9"),
+      "kelas-11": (11, "Fase F", "SMA", "id_i11"), "kelas-12": (12, "Fase F", "SMA", "id_i11")}
 DOM = {"BK": "Berpikir Komputasional", "TIK": "Teknologi Informasi dan Komunikasi", "SK": "Sistem Komputer",
        "JKI": "Jaringan Komputer dan Internet", "AD": "Analisis Data", "AP": "Algoritma dan Pemrograman",
        "DSI": "Dampak Sosial Informatika", "PLB": "Praktik Lintas Bidang"}

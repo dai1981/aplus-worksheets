@@ -1,0 +1,1157 @@
+{
+ "slug": "basis-data-relasional",
+ "title": "Basis Data Relasional dan SQL Lanjut",
+ "seo_title": "Basis data relasional – Informatika Kelas 12 SMA: Latihan Soal dengan Kunci Jawaban",
+ "short_title": "Basis data relasional",
+ "domain": "Analisis Data",
+ "standard_code": "Capaian Pembelajaran Informatika · Fase F · Analisis Data",
+ "standard_url": "https://internal-portal.kemdikbud.go.id/download/file/1933",
+ "standard_text": "Merancang tabel berelasi dan menulis kueri SQL dengan JOIN, fungsi agregat, GROUP BY, dan HAVING. (ringkasan Capaian Pembelajaran Informatika Kurikulum Merdeka, Fase F, elemen Analisis Data)",
+ "meta_desc": "Latihan soal Informatika Kelas 12 SMA tentang Basis data relasional: kunci primer dan kunci tamu, relasi, ERD, normalisasi, JOIN, COUNT, SUM, AVG, GROUP BY, dan HAVING. 100 soal online dengan pembahasan dan lembar kerja siap cetak dengan kunci jawaban.",
+ "key_big": "JOIN lewat kolom yang sama",
+ "key_sub": "Kunci tamu di satu tabel merujuk kunci primer di tabel lain sehingga data dapat digabung dengan JOIN.",
+ "body_html": "<h2>Cara berpikir</h2><p>Tabel dihubungkan lewat <b>kunci tamu</b> yang merujuk <b>kunci primer</b>. Hubungannya digambar dengan <b>ERD</b>.</p><p><b>JOIN</b> menggabungkan baris yang nilainya cocok. <b>GROUP BY</b> mengelompokkan, lalu <b>COUNT</b>, <b>SUM</b>, atau <b>AVG</b> menghitung per kelompok.</p><p><b>WHERE</b> menyaring baris sebelum dikelompokkan; <b>HAVING</b> menyaring hasil kelompok.</p><div class='sn-ex'><span class='sn-ex-t'>Contoh</span><p class='sn-ex-q'>SELECT kelas, COUNT(*) FROM Siswa GROUP BY kelas; pada siswa dari 3 kelas. Berapa baris hasilnya?</p><p class='sn-ex-s'>Satu baris untuk tiap kelas.</p><p class='sn-ex-a'>Jawaban: 3</p></div><h2>Kesalahan yang sering terjadi</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Kesalahan</th><th>Yang benar</th></tr></thead><tbody><tr><td>Memakai WHERE untuk menyaring hasil AVG.</td><td>Pakai HAVING.</td></tr><tr><td>Kunci primer berulang.</td><td>Kunci primer harus unik.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Mengapa data dipisah ke beberapa tabel?",
+   "a": "Agar data tidak berulang dan mudah diperbarui; misalnya nama wali kelas cukup ditulis sekali di tabel Kelas."
+  },
+  {
+   "q": "Apa beda WHERE dan HAVING?",
+   "a": "WHERE bekerja pada baris sebelum dikelompokkan; HAVING bekerja pada hasil pengelompokan."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Istilah basis data",
+   "items": [
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "kunci primer – kolom yang nilainya unik untuk setiap baris",
+      "HAVING – menyaring hasil pengelompokan",
+      "COUNT – fungsi untuk menghitung banyak baris",
+      "DBMS – objek yang datanya disimpan, misalnya siswa atau buku"
+     ],
+     "a": 3,
+     "e": "Pasangan yang benar untuk ‘DBMS’ adalah ‘perangkat lunak pengelola basis data’."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "kunci tamu – kolom yang merujuk kunci primer tabel lain",
+      "AVG – fungsi untuk menghitung rata-rata",
+      "HAVING – kolom yang merujuk kunci primer tabel lain",
+      "kunci primer – kolom yang nilainya unik untuk setiap baris"
+     ],
+     "a": 2,
+     "e": "Pasangan yang benar untuk ‘HAVING’ adalah ‘menyaring hasil pengelompokan’."
+    },
+    {
+     "q": "Apa arti istilah ‘DBMS’?",
+     "c": [
+      "menyaring hasil pengelompokan",
+      "perangkat lunak pengelola basis data",
+      "kolom yang nilainya unik untuk setiap baris",
+      "menata tabel agar tidak ada data berulang yang tidak perlu"
+     ],
+     "a": 1,
+     "e": "‘DBMS’: perangkat lunak pengelola basis data."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: fungsi untuk menghitung banyak baris?",
+     "c": [
+      "normalisasi",
+      "entitas",
+      "COUNT",
+      "GROUP BY"
+     ],
+     "a": 2,
+     "e": "‘COUNT’: fungsi untuk menghitung banyak baris."
+    },
+    {
+     "q": "Apa arti istilah ‘ERD’?",
+     "c": [
+      "diagram yang menggambarkan entitas dan hubungannya",
+      "objek yang datanya disimpan, misalnya siswa atau buku",
+      "mengelompokkan baris yang nilainya sama",
+      "satu baris di tabel A berhubungan dengan banyak baris di tabel B"
+     ],
+     "a": 0,
+     "e": "‘ERD’: diagram yang menggambarkan entitas dan hubungannya."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: diagram yang menggambarkan entitas dan hubungannya?",
+     "c": [
+      "COUNT",
+      "kunci tamu",
+      "ERD",
+      "relasi satu ke banyak"
+     ],
+     "a": 2,
+     "e": "‘ERD’: diagram yang menggambarkan entitas dan hubungannya."
+    },
+    {
+     "q": "Apa arti istilah ‘entitas’?",
+     "c": [
+      "objek yang datanya disimpan, misalnya siswa atau buku",
+      "perangkat lunak pengelola basis data",
+      "menyaring hasil pengelompokan",
+      "menggabungkan baris dari dua tabel yang berhubungan"
+     ],
+     "a": 0,
+     "e": "‘entitas’: objek yang datanya disimpan, misalnya siswa atau buku."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: menggabungkan baris dari dua tabel yang berhubungan?",
+     "c": [
+      "entitas",
+      "JOIN",
+      "DBMS",
+      "normalisasi"
+     ],
+     "a": 1,
+     "e": "‘JOIN’: menggabungkan baris dari dua tabel yang berhubungan."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: kolom yang merujuk kunci primer tabel lain?",
+     "c": [
+      "GROUP BY",
+      "AVG",
+      "COUNT",
+      "kunci tamu"
+     ],
+     "a": 3,
+     "e": "‘kunci tamu’: kolom yang merujuk kunci primer tabel lain."
+    },
+    {
+     "q": "Apa arti istilah ‘HAVING’?",
+     "c": [
+      "mengelompokkan baris yang nilainya sama",
+      "kolom yang nilainya unik untuk setiap baris",
+      "perangkat lunak pengelola basis data",
+      "menyaring hasil pengelompokan"
+     ],
+     "a": 3,
+     "e": "‘HAVING’: menyaring hasil pengelompokan."
+    },
+    {
+     "q": "Apa arti istilah ‘kunci primer’?",
+     "c": [
+      "kolom yang nilainya unik untuk setiap baris",
+      "objek yang datanya disimpan, misalnya siswa atau buku",
+      "perangkat lunak pengelola basis data",
+      "satu baris di tabel A berhubungan dengan banyak baris di tabel B"
+     ],
+     "a": 0,
+     "e": "‘kunci primer’: kolom yang nilainya unik untuk setiap baris."
+    },
+    {
+     "q": "Apa arti istilah ‘normalisasi’?",
+     "c": [
+      "objek yang datanya disimpan, misalnya siswa atau buku",
+      "fungsi untuk menghitung rata-rata",
+      "perangkat lunak pengelola basis data",
+      "menata tabel agar tidak ada data berulang yang tidak perlu"
+     ],
+     "a": 3,
+     "e": "‘normalisasi’: menata tabel agar tidak ada data berulang yang tidak perlu."
+    },
+    {
+     "q": "Manakah pasangan yang benar?",
+     "c": [
+      "GROUP BY – fungsi untuk menghitung rata-rata",
+      "ERD – diagram yang menggambarkan entitas dan hubungannya",
+      "entitas – menyaring hasil pengelompokan",
+      "HAVING – kolom yang merujuk kunci primer tabel lain"
+     ],
+     "a": 1,
+     "e": "‘ERD’: diagram yang menggambarkan entitas dan hubungannya."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "HAVING – kolom yang nilainya unik untuk setiap baris",
+      "COUNT – fungsi untuk menghitung banyak baris",
+      "ERD – diagram yang menggambarkan entitas dan hubungannya",
+      "normalisasi – menata tabel agar tidak ada data berulang yang tidak perlu"
+     ],
+     "a": 0,
+     "e": "Pasangan yang benar untuk ‘HAVING’ adalah ‘menyaring hasil pengelompokan’."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "DBMS – diagram yang menggambarkan entitas dan hubungannya",
+      "GROUP BY – mengelompokkan baris yang nilainya sama",
+      "AVG – fungsi untuk menghitung rata-rata",
+      "ERD – diagram yang menggambarkan entitas dan hubungannya"
+     ],
+     "a": 0,
+     "e": "Pasangan yang benar untuk ‘DBMS’ adalah ‘perangkat lunak pengelola basis data’."
+    },
+    {
+     "q": "Apa arti istilah ‘GROUP BY’?",
+     "c": [
+      "menata tabel agar tidak ada data berulang yang tidak perlu",
+      "menyaring hasil pengelompokan",
+      "satu baris di tabel A berhubungan dengan banyak baris di tabel B",
+      "mengelompokkan baris yang nilainya sama"
+     ],
+     "a": 3,
+     "e": "‘GROUP BY’: mengelompokkan baris yang nilainya sama."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: menyaring hasil pengelompokan?",
+     "c": [
+      "COUNT",
+      "HAVING",
+      "kunci primer",
+      "GROUP BY"
+     ],
+     "a": 1,
+     "e": "‘HAVING’: menyaring hasil pengelompokan."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "kunci tamu – kolom yang merujuk kunci primer tabel lain",
+      "AVG – fungsi untuk menghitung banyak baris",
+      "relasi satu ke banyak – satu baris di tabel A berhubungan dengan banyak baris di tabel B",
+      "entitas – objek yang datanya disimpan, misalnya siswa atau buku"
+     ],
+     "a": 1,
+     "e": "Pasangan yang benar untuk ‘AVG’ adalah ‘fungsi untuk menghitung rata-rata’."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: mengelompokkan baris yang nilainya sama?",
+     "c": [
+      "entitas",
+      "kunci primer",
+      "GROUP BY",
+      "COUNT"
+     ],
+     "a": 2,
+     "e": "‘GROUP BY’: mengelompokkan baris yang nilainya sama."
+    },
+    {
+     "q": "Apa arti istilah ‘JOIN’?",
+     "c": [
+      "menata tabel agar tidak ada data berulang yang tidak perlu",
+      "kolom yang merujuk kunci primer tabel lain",
+      "menggabungkan baris dari dua tabel yang berhubungan",
+      "perangkat lunak pengelola basis data"
+     ],
+     "a": 2,
+     "e": "‘JOIN’: menggabungkan baris dari dua tabel yang berhubungan."
+    }
+   ]
+  },
+  {
+   "title": "JOIN dan agregasi",
+   "items": [
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 75;</span>",
+     "c": [
+      "6",
+      "3",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 75 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "139",
+      "74",
+      "69,5",
+      "65"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7C = 139 ÷ 2 = 69,5."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 75;</span>",
+     "c": [
+      "6",
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 1,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 75 ada 1."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Bu Rina</td></tr><tr><td>7C</td><td>Pak Adi</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Bu Rina&#39;;</span>",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "Bu Rina adalah wali kelas 7B, yang berisi 3 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Pak Adi</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Siti&#39;;</span>",
+     "c": [
+      "Pak Joko",
+      "Bu Rina",
+      "Bu Sari",
+      "Pak Adi"
+     ],
+     "a": 2,
+     "e": "Kelas Siti berada di kelas 7A, dan wali kelas 7A adalah Bu Sari."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "65",
+      "69,5",
+      "139",
+      "74"
+     ],
+     "a": 1,
+     "e": "Rata-rata nilai kelas 7C = 139 ÷ 2 = 69,5."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "2",
+      "6",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 70;</span>",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "1"
+     ],
+     "a": 1,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 70 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Bu Rina</td></tr><tr><td>7C</td><td>Pak Joko</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Budi&#39;;</span>",
+     "c": [
+      "Bu Sari",
+      "Bu Rina",
+      "Pak Joko",
+      "Pak Adi"
+     ],
+     "a": 1,
+     "e": "Kelas Budi berada di kelas 7B, dan wali kelas 7B adalah Bu Rina."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7B&#39;;</span>",
+     "c": [
+      "174",
+      "96",
+      "87",
+      "78"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7B = 174 ÷ 2 = 87."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 70;</span>",
+     "c": [
+      "2",
+      "6",
+      "3",
+      "1"
+     ],
+     "a": 0,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 70 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Rina</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Bu Sari</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Pak Joko&#39;;</span>",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "Pak Joko adalah wali kelas 7B, yang berisi 2 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Rina</td></tr><tr><td>7B</td><td>Bu Sari</td></tr><tr><td>7C</td><td>Pak Joko</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Pak Joko&#39;;</span>",
+     "c": [
+      "1",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Pak Joko adalah wali kelas 7C, yang berisi 1 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Pak Joko&#39;;</span>",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Pak Joko adalah wali kelas 7B, yang berisi 2 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "74",
+      "65",
+      "69,5",
+      "139"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7C = 139 ÷ 2 = 69,5."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Adi</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Putri&#39;;</span>",
+     "c": [
+      "Bu Sari",
+      "Bu Rina",
+      "Pak Joko",
+      "Pak Adi"
+     ],
+     "a": 3,
+     "e": "Kelas Putri berada di kelas 7A, dan wali kelas 7A adalah Pak Adi."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Rina</td></tr><tr><td>7B</td><td>Pak Adi</td></tr><tr><td>7C</td><td>Pak Joko</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Dewi&#39;;</span>",
+     "c": [
+      "Bu Rina",
+      "Bu Sari",
+      "Pak Adi",
+      "Pak Joko"
+     ],
+     "a": 2,
+     "e": "Kelas Dewi berada di kelas 7B, dan wali kelas 7B adalah Pak Adi."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "65",
+      "69,5",
+      "139",
+      "74"
+     ],
+     "a": 1,
+     "e": "Rata-rata nilai kelas 7C = 139 ÷ 2 = 69,5."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "1",
+      "6",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 1."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 70;</span>",
+     "c": [
+      "3",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 70 ada 2."
+    }
+   ]
+  },
+  {
+   "title": "Kueri SQL",
+   "items": [
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7B&#39;;</span>",
+     "c": [
+      "96",
+      "70",
+      "83",
+      "166"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7B = 166 ÷ 2 = 83."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, COUNT(*) FROM Siswa GROUP BY kelas;</span>",
+     "c": [
+      "4",
+      "2",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "e": "GROUP BY membuat satu baris untuk setiap kelas yang berbeda."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7B&#39;;</span>",
+     "c": [
+      "244",
+      "81,33",
+      "96",
+      "70"
+     ],
+     "a": 1,
+     "e": "Rata-rata nilai kelas 7B = 244 ÷ 3 = 81,33."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Joko</td></tr><tr><td>7B</td><td>Bu Rina</td></tr><tr><td>7C</td><td>Pak Adi</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Andi&#39;;</span>",
+     "c": [
+      "Pak Adi",
+      "Bu Rina",
+      "Pak Joko",
+      "Bu Sari"
+     ],
+     "a": 0,
+     "e": "Kelas Andi berada di kelas 7C, dan wali kelas 7C adalah Pak Adi."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT MAX(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "65",
+      "2",
+      "139",
+      "74"
+     ],
+     "a": 3,
+     "e": "Nilai tertinggi di kelas 7C adalah 74."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT MAX(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "65",
+      "74",
+      "2",
+      "139"
+     ],
+     "a": 1,
+     "e": "Nilai tertinggi di kelas 7C adalah 74."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Adi</td></tr><tr><td>7B</td><td>Bu Sari</td></tr><tr><td>7C</td><td>Pak Joko</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Budi&#39;;</span>",
+     "c": [
+      "Pak Joko",
+      "Pak Adi",
+      "Bu Sari",
+      "Bu Rina"
+     ],
+     "a": 2,
+     "e": "Kelas Budi berada di kelas 7B, dan wali kelas 7B adalah Bu Sari."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT COUNT(DISTINCT kelas) FROM Siswa;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT menghitung setiap kelas hanya sekali."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, COUNT(*) FROM Siswa GROUP BY kelas;</span>",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "GROUP BY membuat satu baris untuk setiap kelas yang berbeda."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "3",
+      "6",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Budi&#39;;</span>",
+     "c": [
+      "Pak Adi",
+      "Bu Sari",
+      "Bu Rina",
+      "Pak Joko"
+     ],
+     "a": 3,
+     "e": "Kelas Budi berada di kelas 7B, dan wali kelas 7B adalah Pak Joko."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT nama FROM Siswa WHERE nilai &gt;= 75;</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Yang tersisa hanya nilai yang lebih besar atau sama dengan 75."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Nama siapa yang muncul di baris pertama hasilnya?<span class='code'>SELECT nama FROM Siswa ORDER BY nilai;</span>",
+     "c": [
+      "Putri",
+      "Andi",
+      "Rizky",
+      "Fajar"
+     ],
+     "a": 1,
+     "e": "ORDER BY mengurutkan dari kecil ke besar jika tidak ada keterangan lain."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Pak Adi</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Bu Rina&#39;;</span>",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Bu Rina adalah wali kelas 7C, yang berisi 1 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT COUNT(DISTINCT kelas) FROM Siswa;</span>",
+     "c": [
+      "2",
+      "3",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "DISTINCT menghitung setiap kelas hanya sekali."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 75;</span>",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 75 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7C&#39;;</span>",
+     "c": [
+      "139",
+      "69,5",
+      "65",
+      "74"
+     ],
+     "a": 1,
+     "e": "Rata-rata nilai kelas 7C = 139 ÷ 2 = 69,5."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Joko</td></tr><tr><td>7B</td><td>Bu Sari</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Rizky&#39;;</span>",
+     "c": [
+      "Bu Rina",
+      "Pak Joko",
+      "Pak Adi",
+      "Bu Sari"
+     ],
+     "a": 0,
+     "e": "Kelas Rizky berada di kelas 7C, dan wali kelas 7C adalah Bu Rina."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT COUNT(DISTINCT kelas) FROM Siswa;</span>",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "3"
+     ],
+     "a": 3,
+     "e": "DISTINCT menghitung setiap kelas hanya sekali."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT MAX(nilai) FROM Siswa WHERE kelas = &#39;7B&#39;;</span>",
+     "c": [
+      "166",
+      "70",
+      "96",
+      "2"
+     ],
+     "a": 2,
+     "e": "Nilai tertinggi di kelas 7B adalah 96."
+    }
+   ]
+  },
+  {
+   "title": "Benar atau salah?",
+   "items": [
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang basis data relasional?",
+     "c": [
+      "Normalisasi mengurangi pengulangan data.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "Kunci primer tidak boleh kembar.",
+      "Kunci primer boleh kembar."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘Kunci primer boleh kembar’ salah. Kunci primer harus unik."
+    },
+    {
+     "q": "Pernyataan yang benar tentang basis data relasional adalah …",
+     "c": [
+      "HAVING dipakai sebelum FROM.",
+      "Kunci primer tidak boleh kembar.",
+      "COUNT menghitung jumlah nilai.",
+      "Normalisasi menambah pengulangan data."
+     ],
+     "a": 1,
+     "e": "Kunci primer tidak boleh kembar."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang SQL?",
+     "c": [
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "Normalisasi menambah pengulangan data.",
+      "Kunci primer boleh kembar.",
+      "HAVING dipakai sebelum FROM."
+     ],
+     "a": 0,
+     "e": "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak."
+    },
+    {
+     "q": "Pernyataan yang benar tentang basis data relasional adalah …",
+     "c": [
+      "COUNT menghitung jumlah nilai.",
+      "Kunci primer boleh kembar.",
+      "HAVING dipakai sebelum FROM.",
+      "AVG menghitung rata-rata."
+     ],
+     "a": 3,
+     "e": "AVG menghitung rata-rata."
+    },
+    {
+     "q": "Pernyataan yang benar tentang SQL adalah …",
+     "c": [
+      "HAVING dipakai sebelum FROM.",
+      "Kunci primer boleh kembar.",
+      "Normalisasi menambah pengulangan data.",
+      "JOIN menghubungkan tabel lewat kolom yang sama."
+     ],
+     "a": 3,
+     "e": "JOIN menghubungkan tabel lewat kolom yang sama."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang basis data relasional?",
+     "c": [
+      "Normalisasi mengurangi pengulangan data.",
+      "HAVING menyaring hasil GROUP BY.",
+      "HAVING dipakai sebelum FROM.",
+      "AVG menghitung rata-rata."
+     ],
+     "a": 2,
+     "e": "Pernyataan ‘HAVING dipakai sebelum FROM’ salah. HAVING dipakai setelah GROUP BY."
+    },
+    {
+     "q": "Pernyataan yang salah tentang basis data relasional adalah …",
+     "c": [
+      "Normalisasi menambah pengulangan data.",
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "AVG menghitung rata-rata.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak."
+     ],
+     "a": 0,
+     "e": "Pernyataan ‘Normalisasi menambah pengulangan data’ salah. Normalisasi mengurangi pengulangan."
+    },
+    {
+     "q": "Pernyataan yang salah tentang basis data relasional adalah …",
+     "c": [
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "Kunci primer tidak boleh kembar.",
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "COUNT menghitung jumlah nilai."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘COUNT menghitung jumlah nilai’ salah. COUNT menghitung banyak baris; SUM menjumlahkan."
+    },
+    {
+     "q": "Pernyataan yang benar tentang SQL adalah …",
+     "c": [
+      "Normalisasi menambah pengulangan data.",
+      "HAVING dipakai sebelum FROM.",
+      "HAVING menyaring hasil GROUP BY.",
+      "COUNT menghitung jumlah nilai."
+     ],
+     "a": 2,
+     "e": "HAVING menyaring hasil GROUP BY."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang SQL?",
+     "c": [
+      "Normalisasi mengurangi pengulangan data.",
+      "COUNT menghitung jumlah nilai.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "AVG menghitung rata-rata."
+     ],
+     "a": 1,
+     "e": "Pernyataan ‘COUNT menghitung jumlah nilai’ salah. COUNT menghitung banyak baris; SUM menjumlahkan."
+    },
+    {
+     "q": "Pernyataan yang benar tentang SQL adalah …",
+     "c": [
+      "Normalisasi menambah pengulangan data.",
+      "Kunci primer boleh kembar.",
+      "AVG menghitung rata-rata.",
+      "HAVING dipakai sebelum FROM."
+     ],
+     "a": 2,
+     "e": "AVG menghitung rata-rata."
+    },
+    {
+     "q": "Pernyataan yang salah tentang SQL adalah …",
+     "c": [
+      "Normalisasi menambah pengulangan data.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "AVG menghitung rata-rata.",
+      "Kunci primer tidak boleh kembar."
+     ],
+     "a": 0,
+     "e": "Pernyataan ‘Normalisasi menambah pengulangan data’ salah. Normalisasi mengurangi pengulangan."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang SQL?",
+     "c": [
+      "Kunci primer boleh kembar.",
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "HAVING dipakai sebelum FROM.",
+      "COUNT menghitung jumlah nilai."
+     ],
+     "a": 1,
+     "e": "JOIN menghubungkan tabel lewat kolom yang sama."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang SQL?",
+     "c": [
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "AVG menghitung rata-rata.",
+      "Kunci primer boleh kembar.",
+      "JOIN menghubungkan tabel lewat kolom yang sama."
+     ],
+     "a": 2,
+     "e": "Pernyataan ‘Kunci primer boleh kembar’ salah. Kunci primer harus unik."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang SQL?",
+     "c": [
+      "Kunci primer tidak boleh kembar.",
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "HAVING dipakai sebelum FROM.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak."
+     ],
+     "a": 2,
+     "e": "Pernyataan ‘HAVING dipakai sebelum FROM’ salah. HAVING dipakai setelah GROUP BY."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang basis data relasional?",
+     "c": [
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "Kunci primer boleh kembar.",
+      "COUNT menghitung jumlah nilai.",
+      "Normalisasi menambah pengulangan data."
+     ],
+     "a": 0,
+     "e": "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak."
+    },
+    {
+     "q": "Pernyataan yang salah tentang SQL adalah …",
+     "c": [
+      "Kunci primer tidak boleh kembar.",
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "Normalisasi mengurangi pengulangan data.",
+      "HAVING dipakai sebelum FROM."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘HAVING dipakai sebelum FROM’ salah. HAVING dipakai setelah GROUP BY."
+    },
+    {
+     "q": "Pernyataan yang salah tentang SQL adalah …",
+     "c": [
+      "Normalisasi mengurangi pengulangan data.",
+      "COUNT menghitung jumlah nilai.",
+      "Satu wali kelas dapat membimbing banyak siswa: relasi satu ke banyak.",
+      "AVG menghitung rata-rata."
+     ],
+     "a": 1,
+     "e": "Pernyataan ‘COUNT menghitung jumlah nilai’ salah. COUNT menghitung banyak baris; SUM menjumlahkan."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang basis data relasional?",
+     "c": [
+      "COUNT menghitung jumlah nilai.",
+      "Kunci primer tidak boleh kembar.",
+      "Kunci primer boleh kembar.",
+      "Normalisasi menambah pengulangan data."
+     ],
+     "a": 1,
+     "e": "Kunci primer tidak boleh kembar."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang basis data relasional?",
+     "c": [
+      "JOIN menghubungkan tabel lewat kolom yang sama.",
+      "HAVING dipakai sebelum FROM.",
+      "Normalisasi menambah pengulangan data.",
+      "COUNT menghitung jumlah nilai."
+     ],
+     "a": 0,
+     "e": "JOIN menghubungkan tabel lewat kolom yang sama."
+    }
+   ]
+  },
+  {
+   "title": "Latihan campuran",
+   "items": [
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "3",
+      "1",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Sari</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Pak Adi</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Budi&#39;;</span>",
+     "c": [
+      "Bu Rina",
+      "Bu Sari",
+      "Pak Adi",
+      "Pak Joko"
+     ],
+     "a": 3,
+     "e": "Kelas Budi berada di kelas 7B, dan wali kelas 7B adalah Pak Joko."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7A&#39;;</span>",
+     "c": [
+      "92",
+      "85",
+      "88,5",
+      "177"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7A = 177 ÷ 2 = 88,5."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "entitas – objek yang datanya disimpan, misalnya siswa atau buku",
+      "ERD – mengelompokkan baris yang nilainya sama",
+      "GROUP BY – mengelompokkan baris yang nilainya sama",
+      "JOIN – menggabungkan baris dari dua tabel yang berhubungan"
+     ],
+     "a": 1,
+     "e": "Pasangan yang benar untuk ‘ERD’ adalah ‘diagram yang menggambarkan entitas dan hubungannya’."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 1,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7A&#39;;</span>",
+     "c": [
+      "166",
+      "81",
+      "83",
+      "85"
+     ],
+     "a": 2,
+     "e": "Rata-rata nilai kelas 7A = 166 ÷ 2 = 83."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Bu Rina</td></tr><tr><td>7B</td><td>Pak Joko</td></tr><tr><td>7C</td><td>Bu Sari</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT s.nama FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE k.wali = &#39;Pak Joko&#39;;</span>",
+     "c": [
+      "2",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "Pak Joko adalah wali kelas 7B, yang berisi 2 siswa."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, AVG(nilai) FROM Siswa GROUP BY kelas HAVING AVG(nilai) &gt; 80;</span>",
+     "c": [
+      "1",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 3,
+     "e": "HAVING menyaring kelompok: kelas dengan rata-rata di atas 80 ada 2."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, COUNT(*) FROM Siswa GROUP BY kelas;</span>",
+     "c": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "a": 3,
+     "e": "GROUP BY membuat satu baris untuk setiap kelas yang berbeda."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT MAX(nilai) FROM Siswa WHERE kelas = &#39;7B&#39;;</span>",
+     "c": [
+      "70",
+      "78",
+      "148",
+      "2"
+     ],
+     "a": 1,
+     "e": "Nilai tertinggi di kelas 7B adalah 78."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT nama FROM Siswa WHERE nilai &gt;= 80;</span>",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "Yang tersisa hanya nilai yang lebih besar atau sama dengan 80."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table>Berapa baris yang dihasilkan kueri ini?<span class='code'>SELECT kelas, COUNT(*) FROM Siswa GROUP BY kelas;</span>",
+     "c": [
+      "3",
+      "2",
+      "6",
+      "1"
+     ],
+     "a": 1,
+     "e": "GROUP BY membuat satu baris untuk setiap kelas yang berbeda."
+    },
+    {
+     "q": "Apa arti istilah ‘kunci tamu’?",
+     "c": [
+      "kolom yang merujuk kunci primer tabel lain",
+      "satu baris di tabel A berhubungan dengan banyak baris di tabel B",
+      "menggabungkan baris dari dua tabel yang berhubungan",
+      "diagram yang menggambarkan entitas dan hubungannya"
+     ],
+     "a": 0,
+     "e": "‘kunci tamu’: kolom yang merujuk kunci primer tabel lain."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: perangkat lunak pengelola basis data?",
+     "c": [
+      "DBMS",
+      "COUNT",
+      "kunci tamu",
+      "ERD"
+     ],
+     "a": 0,
+     "e": "‘DBMS’: perangkat lunak pengelola basis data."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT COUNT(DISTINCT kelas) FROM Siswa;</span>",
+     "c": [
+      "3",
+      "6",
+      "4",
+      "2"
+     ],
+     "a": 0,
+     "e": "DISTINCT menghitung setiap kelas hanya sekali."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Adi</td></tr><tr><td>7B</td><td>Bu Rina</td></tr><tr><td>7C</td><td>Pak Joko</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Andi&#39;;</span>",
+     "c": [
+      "Bu Sari",
+      "Pak Adi",
+      "Bu Rina",
+      "Pak Joko"
+     ],
+     "a": 3,
+     "e": "Kelas Andi berada di kelas 7C, dan wali kelas 7C adalah Pak Joko."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Rizky</td><td>7C</td><td>74</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Dewi</td><td>7B</td><td>78</td></tr></table><table class='sn-table'><tr><th>kelas</th><th>wali</th></tr><tr><td>7A</td><td>Pak Joko</td></tr><tr><td>7B</td><td>Bu Sari</td></tr><tr><td>7C</td><td>Bu Rina</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT k.wali FROM Siswa s JOIN Kelas k ON s.kelas = k.kelas WHERE s.nama = &#39;Rizky&#39;;</span>",
+     "c": [
+      "Pak Joko",
+      "Pak Adi",
+      "Bu Rina",
+      "Bu Sari"
+     ],
+     "a": 2,
+     "e": "Kelas Rizky berada di kelas 7C, dan wali kelas 7C adalah Bu Rina."
+    },
+    {
+     "q": "<b>Siswa</b><table class='sn-table'><tr><th>nama</th><th>kelas</th><th>nilai</th></tr><tr><td>Putri</td><td>7A</td><td>81</td></tr><tr><td>Budi</td><td>7B</td><td>70</td></tr><tr><td>Fajar</td><td>7B</td><td>96</td></tr><tr><td>Andi</td><td>7C</td><td>65</td></tr><tr><td>Rina</td><td>7A</td><td>92</td></tr><tr><td>Siti</td><td>7A</td><td>85</td></tr></table>Apa hasil kueri ini?<span class='code'>SELECT AVG(nilai) FROM Siswa WHERE kelas = &#39;7A&#39;;</span>",
+     "c": [
+      "81",
+      "86",
+      "92",
+      "258"
+     ],
+     "a": 1,
+     "e": "Rata-rata nilai kelas 7A = 258 ÷ 3 = 86."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: kolom yang nilainya unik untuk setiap baris?",
+     "c": [
+      "HAVING",
+      "entitas",
+      "kunci primer",
+      "JOIN"
+     ],
+     "a": 2,
+     "e": "‘kunci primer’: kolom yang nilainya unik untuk setiap baris."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "normalisasi – menata tabel agar tidak ada data berulang yang tidak perlu",
+      "GROUP BY – mengelompokkan baris yang nilainya sama",
+      "DBMS – menggabungkan baris dari dua tabel yang berhubungan",
+      "kunci primer – kolom yang nilainya unik untuk setiap baris"
+     ],
+     "a": 2,
+     "e": "Pasangan yang benar untuk ‘DBMS’ adalah ‘perangkat lunak pengelola basis data’."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 1,
+ "updated": "2026-12-07",
+ "country": "id",
+ "subject": "informatika",
+ "grade": "kelas-12"
+}

@@ -37,7 +37,7 @@ def dq(q, ans, wrongs, unit, e):
 
 # ------------------------------------------------------------ OOP
 CLS = [("Akun", "saldo", "setor", "tarik"), ("Tabungan", "uang", "simpan", "ambil"), ("Tangki", "air", "isi", "buang"), ("Dompet", "isi", "tambah", "kurang")]
-WARIS = [("Hewan", "Kucing", "suara", "...", "Meong"), ("Hewan", "Anjing", "suara", "...", "Guk"), ("Kendaraan", "Sepeda", "roda", "4", "2"),
+WARIS = [("Hewan", "Kucing", "suara", "bersuara", "Meong"), ("Hewan", "Anjing", "suara", "bersuara", "Guk"), ("Kendaraan", "Sepeda", "roda", "4", "2"),
          ("Bentuk", "Segitiga", "sisi", "0", "3"), ("Pegawai", "Guru", "tugas", "bekerja", "mengajar"), ("Alat", "Printer", "fungsi", "alat", "mencetak")]
 
 

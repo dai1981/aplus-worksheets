@@ -1,0 +1,1157 @@
+{
+ "slug": "penelusuran-graf-dan-jalur-terpendek",
+ "title": "Penelusuran Graf dan Jalur Terpendek",
+ "seo_title": "Graf: BFS, DFS, Dijkstra – Informatika Kelas 11 SMA: Latihan Soal dengan Kunci Jawaban",
+ "short_title": "Graf: BFS, DFS, Dijkstra",
+ "domain": "Berpikir Komputasional",
+ "standard_code": "Capaian Pembelajaran Informatika · Fase F · Berpikir Komputasional",
+ "standard_url": "https://internal-portal.kemdikbud.go.id/download/file/1933",
+ "standard_text": "Menelusuri graf dengan BFS dan DFS serta mencari jalur terpendek dengan algoritma Dijkstra. (ringkasan Capaian Pembelajaran Informatika Kurikulum Merdeka, Fase F, elemen Berpikir Komputasional)",
+ "meta_desc": "Latihan soal Informatika Kelas 11 SMA tentang Graf: BFS, DFS, Dijkstra: simpul, sisi, derajat, BFS dengan queue, DFS dengan stack, graf berbobot, dan algoritma Dijkstra. 100 soal online dengan pembahasan dan lembar kerja siap cetak dengan kunci jawaban.",
+ "key_big": "BFS melebar, DFS mendalam",
+ "key_sub": "Dijkstra selalu memperbarui jarak terpendek dari simpul awal ke simpul terdekat yang belum dikunjungi.",
+ "body_html": "<h2>Cara berpikir</h2><p><b>BFS</b> mengunjungi semua tetangga dulu, lalu tetangga dari tetangga, memakai <b>queue</b>.</p><p><b>DFS</b> masuk sedalam mungkin sebelum mundur, memakai <b>stack</b> atau rekursi.</p><p><b>Dijkstra</b> mencari jarak terpendek pada <b>graf berbobot</b>: pilih simpul dengan jarak sementara terkecil, lalu perbarui jarak tetangganya.</p><div class='sn-ex'><span class='sn-ex-t'>Contoh</span><p class='sn-ex-q'>A–B (2), A–C (5), B–C (1). Jarak terpendek A ke C?</p><p class='sn-ex-s'>Langsung: 5.</p><p class='sn-ex-s'>Lewat B: 2 + 1 = 3.</p><p class='sn-ex-a'>Jawaban: 3</p></div><h2>Kesalahan yang sering terjadi</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Kesalahan</th><th>Yang benar</th></tr></thead><tbody><tr><td>Mengira jalur langsung selalu terpendek.</td><td>Jalur memutar bisa lebih pendek.</td></tr><tr><td>Tertukar BFS dan DFS.</td><td>BFS memakai queue, DFS memakai stack.</td></tr></tbody></table></div>",
+ "faq": [
+  {
+   "q": "Di mana Dijkstra dipakai?",
+   "a": "Pada aplikasi peta dan navigasi, serta penentuan rute paket di jaringan komputer."
+  },
+  {
+   "q": "Kapan BFS dipakai?",
+   "a": "Untuk mencari lintasan dengan sisi paling sedikit, misalnya jumlah perpindahan paling sedikit di jejaring pertemanan."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Istilah graf",
+   "items": [
+    {
+     "q": "Apa arti istilah ‘BFS’?",
+     "c": [
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "titik pada graf",
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "penelusuran graf sedalam mungkin dengan bantuan stack"
+     ],
+     "a": 0,
+     "e": "‘BFS’: penelusuran graf tingkat demi tingkat dengan bantuan queue."
+    },
+    {
+     "q": "Apa arti istilah ‘DFS’?",
+     "c": [
+      "penelusuran graf sedalam mungkin dengan bantuan stack",
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "graf yang sisinya memiliki nilai seperti jarak atau biaya"
+     ],
+     "a": 0,
+     "e": "‘DFS’: penelusuran graf sedalam mungkin dengan bantuan stack."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: urutan simpul yang dilalui dari satu simpul ke simpul lain?",
+     "c": [
+      "simpul",
+      "algoritma Dijkstra",
+      "graf berarah",
+      "lintasan"
+     ],
+     "a": 3,
+     "e": "‘lintasan’: urutan simpul yang dilalui dari satu simpul ke simpul lain."
+    },
+    {
+     "q": "Apa arti istilah ‘tetangga’?",
+     "c": [
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "simpul yang terhubung langsung",
+      "urutan simpul yang dilalui dari satu simpul ke simpul lain",
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue"
+     ],
+     "a": 1,
+     "e": "‘tetangga’: simpul yang terhubung langsung."
+    },
+    {
+     "q": "Apa arti istilah ‘graf berbobot’?",
+     "c": [
+      "mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot",
+      "graf yang sisinya memiliki nilai seperti jarak atau biaya",
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "urutan simpul yang dilalui dari satu simpul ke simpul lain"
+     ],
+     "a": 1,
+     "e": "‘graf berbobot’: graf yang sisinya memiliki nilai seperti jarak atau biaya."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: titik pada graf?",
+     "c": [
+      "sisi",
+      "lintasan",
+      "BFS",
+      "simpul"
+     ],
+     "a": 3,
+     "e": "‘simpul’: titik pada graf."
+    },
+    {
+     "q": "Apa arti istilah ‘sisi’?",
+     "c": [
+      "graf yang sisinya memiliki arah",
+      "titik pada graf",
+      "garis yang menghubungkan dua simpul",
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue"
+     ],
+     "a": 2,
+     "e": "‘sisi’: garis yang menghubungkan dua simpul."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot?",
+     "c": [
+      "tetangga",
+      "algoritma Dijkstra",
+      "derajat",
+      "graf berbobot"
+     ],
+     "a": 1,
+     "e": "‘algoritma Dijkstra’: mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot."
+    },
+    {
+     "q": "Apa arti istilah ‘siklus’?",
+     "c": [
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "penelusuran graf sedalam mungkin dengan bantuan stack",
+      "lintasan yang kembali ke simpul awal",
+      "titik pada graf"
+     ],
+     "a": 2,
+     "e": "‘siklus’: lintasan yang kembali ke simpul awal."
+    },
+    {
+     "q": "Apa arti istilah ‘graf berarah’?",
+     "c": [
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "simpul yang terhubung langsung",
+      "graf yang sisinya memiliki arah",
+      "titik pada graf"
+     ],
+     "a": 2,
+     "e": "‘graf berarah’: graf yang sisinya memiliki arah."
+    },
+    {
+     "q": "Apa arti istilah ‘algoritma Dijkstra’?",
+     "c": [
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "graf yang sisinya memiliki nilai seperti jarak atau biaya",
+      "mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot",
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue"
+     ],
+     "a": 2,
+     "e": "‘algoritma Dijkstra’: mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot."
+    },
+    {
+     "q": "Apa arti istilah ‘simpul’?",
+     "c": [
+      "mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot",
+      "titik pada graf",
+      "penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "garis yang menghubungkan dua simpul"
+     ],
+     "a": 1,
+     "e": "‘simpul’: titik pada graf."
+    },
+    {
+     "q": "Apa arti istilah ‘lintasan’?",
+     "c": [
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "urutan simpul yang dilalui dari satu simpul ke simpul lain",
+      "mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot",
+      "garis yang menghubungkan dua simpul"
+     ],
+     "a": 1,
+     "e": "‘lintasan’: urutan simpul yang dilalui dari satu simpul ke simpul lain."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "graf berbobot – graf yang sisinya memiliki nilai seperti jarak atau biaya",
+      "derajat – banyak sisi yang terhubung ke sebuah simpul",
+      "sisi – garis yang menghubungkan dua simpul",
+      "DFS – simpul yang terhubung langsung"
+     ],
+     "a": 3,
+     "e": "Pasangan yang benar untuk ‘DFS’ adalah ‘penelusuran graf sedalam mungkin dengan bantuan stack’."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: penelusuran graf tingkat demi tingkat dengan bantuan queue?",
+     "c": [
+      "graf berbobot",
+      "siklus",
+      "simpul",
+      "BFS"
+     ],
+     "a": 3,
+     "e": "‘BFS’: penelusuran graf tingkat demi tingkat dengan bantuan queue."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: graf yang sisinya memiliki nilai seperti jarak atau biaya?",
+     "c": [
+      "graf berbobot",
+      "lintasan",
+      "sisi",
+      "simpul"
+     ],
+     "a": 0,
+     "e": "‘graf berbobot’: graf yang sisinya memiliki nilai seperti jarak atau biaya."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: simpul yang terhubung langsung?",
+     "c": [
+      "tetangga",
+      "derajat",
+      "algoritma Dijkstra",
+      "graf berarah"
+     ],
+     "a": 0,
+     "e": "‘tetangga’: simpul yang terhubung langsung."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "tetangga – simpul yang terhubung langsung",
+      "BFS – penelusuran graf tingkat demi tingkat dengan bantuan queue",
+      "simpul – titik pada graf",
+      "lintasan – mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot"
+     ],
+     "a": 3,
+     "e": "Pasangan yang benar untuk ‘lintasan’ adalah ‘urutan simpul yang dilalui dari satu simpul ke simpul lain’."
+    },
+    {
+     "q": "Apa arti istilah ‘derajat’?",
+     "c": [
+      "banyak sisi yang terhubung ke sebuah simpul",
+      "graf yang sisinya memiliki nilai seperti jarak atau biaya",
+      "mencari jarak terpendek dari satu simpul ke simpul lain pada graf berbobot",
+      "penelusuran graf sedalam mungkin dengan bantuan stack"
+     ],
+     "a": 0,
+     "e": "‘derajat’: banyak sisi yang terhubung ke sebuah simpul."
+    },
+    {
+     "q": "Istilah apa yang sesuai dengan deskripsi ini: garis yang menghubungkan dua simpul?",
+     "c": [
+      "DFS",
+      "graf berbobot",
+      "sisi",
+      "derajat"
+     ],
+     "a": 2,
+     "e": "‘sisi’: garis yang menghubungkan dua simpul."
+    }
+   ]
+  },
+  {
+   "title": "BFS dan DFS",
+   "items": [
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–E, B–C, B–D, C–E, D–F, E–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, D, E, F",
+      "A, F, E, D, C, B",
+      "A, B, E, C, D, F",
+      "A, B, C, E, F, D"
+     ],
+     "a": 2,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, E, C, D, F."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–D, A–E, B–C, D–F, E–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, B, D, E, C, F",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E"
+     ],
+     "a": 3,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, D, F, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, B–D, B–E, C–D, C–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, C, D, E",
+      "A, E, D, C, B",
+      "A, E, C, D, B",
+      "A, B, D, C, E"
+     ],
+     "a": 3,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, D, C, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, C–F, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, F, D, E",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E",
+      "A, F, E, D, C, B"
+     ],
+     "a": 2,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, D, F, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, B–C, C–F, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, F, D, E",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E",
+      "A, F, E, D, C, B"
+     ],
+     "a": 2,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, D, F, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–F, B–F, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, F, C, D, E",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E",
+      "A, F, E, D, C, B"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, F, C, D, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, B–E, C–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, B, E, C, F, D",
+      "A, B, C, D, E, F",
+      "A, D, F, C, E, B"
+     ],
+     "a": 1,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, E, C, F, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, B–C, B–E, C–D, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, D, E, C, B",
+      "A, B, C, E, D",
+      "A, B, C, D, E",
+      "A, E, D, C, B"
+     ],
+     "a": 1,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, E, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–D, A–F, B–C, B–F, C–E, E–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, B, C, E, F, D",
+      "A, B, C, D, E, F",
+      "A, B, D, F, C, E"
+     ],
+     "a": 3,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, D, F, C, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–E, B–D, B–F, C–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, D, F, C, E",
+      "A, B, C, E, D, F",
+      "A, F, E, D, C, B",
+      "A, B, C, D, E, F"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, D, F, C, E."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–E, B–D, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, D, E, C",
+      "A, B, C, D, E",
+      "A, B, C, E, D",
+      "A, E, D, C, B"
+     ],
+     "a": 2,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, E, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–E, B–C, B–E, C–D, C–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, D, E",
+      "A, B, E, C, D",
+      "A, E, D, C, B",
+      "A, D, C, E, B"
+     ],
+     "a": 1,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, E, C, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–D, A–E, B–C, B–D. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, D, E, C",
+      "A, C, E, D, B",
+      "A, E, D, C, B",
+      "A, B, C, D, E"
+     ],
+     "a": 0,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, D, E, C."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–E, C–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, C, E, D",
+      "A, B, C, D, E",
+      "A, E, D, C, B",
+      "A, D, E, C, B"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, E, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–D, B–C, B–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, D, C, E",
+      "A, B, C, E, D",
+      "A, E, D, C, B",
+      "A, B, C, D, E"
+     ],
+     "a": 1,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, E, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–F, C–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, B, C, E, D, F",
+      "A, B, C, D, F, E",
+      "A, B, C, D, E, F"
+     ],
+     "a": 1,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, E, D, F."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–E, B–C, B–D, C–E, C–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, C, D, E, F",
+      "A, B, C, E, D, F",
+      "A, F, E, D, C, B",
+      "A, B, C, E, F, D"
+     ],
+     "a": 3,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, E, F, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–D, A–E, B–C, B–F, C–D. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, B, C, D, F, E",
+      "A, B, D, E, C, F",
+      "A, B, C, D, E, F"
+     ],
+     "a": 2,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, D, E, C, F."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, B–C, B–D, C–E, D–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, C, E, D, F",
+      "A, B, C, D, E, F",
+      "A, F, E, D, C, B",
+      "A, F, D, E, C, B"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, E, D, F."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–E, B–C, C–F, D–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, F, E, D, C, B",
+      "A, E, D, F, C, B",
+      "A, B, C, D, E, F",
+      "A, B, C, F, D, E"
+     ],
+     "a": 3,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, F, D, E."
+    }
+   ]
+  },
+  {
+   "title": "Jalur terpendek",
+   "items": [
+    {
+     "q": "Jalan antarkota: A–B (2), A–C (4), B–E (8), C–D (2), C–E (9). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "25 km",
+      "7 km",
+      "8 km",
+      "6 km"
+     ],
+     "a": 3,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 6 km."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, A–E, B–C, B–D, B–E, C–F. Berapa banyak sisinya?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "12"
+     ],
+     "a": 1,
+     "e": "Hitung pasangan dalam daftar: 6."
+    },
+    {
+     "q": "Jalan antarkota: A–B (9), B–C (5), C–D (3), D–E (3). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "19 km",
+      "18 km",
+      "17 km",
+      "20 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 17 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (3), A–C (7), B–E (1), C–D (2). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "5 km",
+      "6 km",
+      "13 km",
+      "4 km"
+     ],
+     "a": 3,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 4 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (9), A–D (4), A–E (7), B–C (5), C–D (6), C–E (4). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "5 km",
+      "35 km",
+      "6 km",
+      "4 km"
+     ],
+     "a": 3,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 4 km."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, A–C, A–D, B–C, D–E. Berapa banyak sisinya?",
+     "c": [
+      "6",
+      "5",
+      "4",
+      "10"
+     ],
+     "a": 1,
+     "e": "Hitung pasangan dalam daftar: 5."
+    },
+    {
+     "q": "Jalan antarkota: A–B (8), A–E (6), B–C (8), C–D (7). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "7 km",
+      "6 km",
+      "8 km",
+      "29 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 6 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (1), A–C (7), B–D (4), C–D (3), C–E (5). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "20 km",
+      "12 km",
+      "13 km",
+      "14 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 12 km."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, A–C, A–D, B–E, C–D. Berapa banyak sisinya?",
+     "c": [
+      "6",
+      "10",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "Hitung pasangan dalam daftar: 5."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, B–C, C–D, C–E. Berapa banyak sisinya?",
+     "c": [
+      "4",
+      "5",
+      "3",
+      "8"
+     ],
+     "a": 0,
+     "e": "Hitung pasangan dalam daftar: 4."
+    },
+    {
+     "q": "Jalan antarkota: A–B (8), B–C (3), B–D (3), C–D (8), C–E (2). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "13 km",
+      "24 km",
+      "14 km",
+      "15 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 13 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (6), A–C (3), C–D (1), D–E (2). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "6 km",
+      "5 km",
+      "4 km",
+      "12 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 4 km."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, A–C, A–D, B–E, D–E. Berapa jumlah derajat semua simpulnya?",
+     "c": [
+      "5",
+      "11",
+      "10",
+      "6"
+     ],
+     "a": 2,
+     "e": "Setiap sisi dihitung dua kali, sekali di tiap ujungnya: 2 × 5 = 10."
+    },
+    {
+     "q": "Jalan antarkota: A–B (3), A–C (9), A–D (7), B–D (8), B–E (8), C–E (2), D–E (8). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "7 km",
+      "45 km",
+      "8 km",
+      "9 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 7 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (4), A–D (8), B–C (1), B–E (2), C–E (5), D–E (4). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "24 km",
+      "9 km",
+      "8 km",
+      "10 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 8 km."
+    },
+    {
+     "q": "Sebuah graf tak berarah memiliki sisi: A–B, A–E, A–F, B–C, B–D, D–E, E–F. Berapa jumlah derajat semua simpulnya?",
+     "c": [
+      "6",
+      "15",
+      "7",
+      "14"
+     ],
+     "a": 3,
+     "e": "Setiap sisi dihitung dua kali, sekali di tiap ujungnya: 2 × 7 = 14."
+    },
+    {
+     "q": "Jalan antarkota: A–B (6), A–C (7), A–E (7), B–E (3), C–D (2), D–E (8). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "9 km",
+      "11 km",
+      "33 km",
+      "10 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 9 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (2), A–C (3), A–D (1), B–C (7), B–E (9). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "11 km",
+      "22 km",
+      "12 km",
+      "13 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 11 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (9), B–C (7), B–D (4), C–D (5), D–E (2). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "15 km",
+      "13 km",
+      "14 km",
+      "27 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 13 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (5), A–C (5), A–D (8), B–C (3), B–D (6), B–E (4), D–E (7). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "9 km",
+      "38 km",
+      "8 km",
+      "10 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 8 km."
+    }
+   ]
+  },
+  {
+   "title": "Benar atau salah?",
+   "items": [
+    {
+     "q": "Pernyataan yang salah tentang penelusuran graf adalah …",
+     "c": [
+      "DFS memakai stack atau rekursi.",
+      "Jumlah derajat semua simpul sama dengan dua kali banyak sisi.",
+      "DFS mengunjungi semua tetangga lebih dulu.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot."
+     ],
+     "a": 2,
+     "e": "Pernyataan ‘DFS mengunjungi semua tetangga lebih dulu’ salah. Itu BFS; DFS masuk sedalam mungkin."
+    },
+    {
+     "q": "Pernyataan yang benar tentang penelusuran graf adalah …",
+     "c": [
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "BFS memakai stack.",
+      "BFS memakai queue.",
+      "DFS mengunjungi semua tetangga lebih dulu."
+     ],
+     "a": 2,
+     "e": "BFS memakai queue."
+    },
+    {
+     "q": "Pernyataan yang salah tentang algoritma Dijkstra adalah …",
+     "c": [
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot.",
+      "BFS memakai stack.",
+      "Jumlah derajat semua simpul sama dengan dua kali banyak sisi.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek."
+     ],
+     "a": 1,
+     "e": "Pernyataan ‘BFS memakai stack’ salah. BFS memakai queue."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang penelusuran graf?",
+     "c": [
+      "DFS memakai stack atau rekursi.",
+      "BFS memakai stack.",
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "Dijkstra mencari jarak terjauh."
+     ],
+     "a": 0,
+     "e": "DFS memakai stack atau rekursi."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang algoritma Dijkstra?",
+     "c": [
+      "Jumlah derajat semua simpul sama dengan dua kali banyak sisi.",
+      "DFS memakai stack atau rekursi.",
+      "BFS memakai queue.",
+      "Graf berbobot tidak memiliki nilai pada sisinya."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘Graf berbobot tidak memiliki nilai pada sisinya’ salah. Sisinya punya bobot."
+    },
+    {
+     "q": "Pernyataan yang benar tentang penelusuran graf adalah …",
+     "c": [
+      "Dijkstra mencari jarak terjauh.",
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot.",
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "BFS memakai stack."
+     ],
+     "a": 1,
+     "e": "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang penelusuran graf?",
+     "c": [
+      "BFS memakai stack.",
+      "DFS memakai stack atau rekursi.",
+      "Jumlah derajat semua simpul sama dengan dua kali banyak sisi.",
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot."
+     ],
+     "a": 0,
+     "e": "Pernyataan ‘BFS memakai stack’ salah. BFS memakai queue."
+    },
+    {
+     "q": "Pernyataan yang salah tentang algoritma Dijkstra adalah …",
+     "c": [
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot.",
+      "DFS memakai stack atau rekursi.",
+      "Dijkstra mencari jarak terjauh."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘Dijkstra mencari jarak terjauh’ salah. Dijkstra mencari jarak terpendek."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang algoritma Dijkstra?",
+     "c": [
+      "BFS memakai stack.",
+      "BFS memakai queue.",
+      "Dijkstra mencari jarak terjauh.",
+      "DFS mengunjungi semua tetangga lebih dulu."
+     ],
+     "a": 1,
+     "e": "BFS memakai queue."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang algoritma Dijkstra?",
+     "c": [
+      "Dijkstra mencari jarak terjauh.",
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot.",
+      "DFS memakai stack atau rekursi.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek."
+     ],
+     "a": 0,
+     "e": "Pernyataan ‘Dijkstra mencari jarak terjauh’ salah. Dijkstra mencari jarak terpendek."
+    },
+    {
+     "q": "Pernyataan yang salah tentang penelusuran graf adalah …",
+     "c": [
+      "BFS memakai queue.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot.",
+      "Dijkstra mencari jarak terjauh."
+     ],
+     "a": 3,
+     "e": "Pernyataan ‘Dijkstra mencari jarak terjauh’ salah. Dijkstra mencari jarak terpendek."
+    },
+    {
+     "q": "Pernyataan yang salah tentang algoritma Dijkstra adalah …",
+     "c": [
+      "DFS memakai stack atau rekursi.",
+      "DFS mengunjungi semua tetangga lebih dulu.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "BFS memakai queue."
+     ],
+     "a": 1,
+     "e": "Pernyataan ‘DFS mengunjungi semua tetangga lebih dulu’ salah. Itu BFS; DFS masuk sedalam mungkin."
+    },
+    {
+     "q": "Pernyataan yang benar tentang penelusuran graf adalah …",
+     "c": [
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "DFS mengunjungi semua tetangga lebih dulu.",
+      "Dijkstra mencari jarak terjauh.",
+      "DFS memakai stack atau rekursi."
+     ],
+     "a": 3,
+     "e": "DFS memakai stack atau rekursi."
+    },
+    {
+     "q": "Pernyataan yang benar tentang algoritma Dijkstra adalah …",
+     "c": [
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "Dijkstra mencari jarak terjauh.",
+      "BFS memakai queue.",
+      "DFS mengunjungi semua tetangga lebih dulu."
+     ],
+     "a": 2,
+     "e": "BFS memakai queue."
+    },
+    {
+     "q": "Pernyataan yang benar tentang algoritma Dijkstra adalah …",
+     "c": [
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot.",
+      "BFS memakai stack.",
+      "Dijkstra mencari jarak terjauh.",
+      "Graf berbobot tidak memiliki nilai pada sisinya."
+     ],
+     "a": 0,
+     "e": "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot."
+    },
+    {
+     "q": "Pernyataan yang salah tentang penelusuran graf adalah …",
+     "c": [
+      "Graf berbobot tidak memiliki nilai pada sisinya.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "BFS memakai queue.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot."
+     ],
+     "a": 0,
+     "e": "Pernyataan ‘Graf berbobot tidak memiliki nilai pada sisinya’ salah. Sisinya punya bobot."
+    },
+    {
+     "q": "Pernyataan yang salah tentang penelusuran graf adalah …",
+     "c": [
+      "DFS memakai stack atau rekursi.",
+      "Jumlah derajat semua simpul sama dengan dua kali banyak sisi.",
+      "BFS memakai stack.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot."
+     ],
+     "a": 2,
+     "e": "Pernyataan ‘BFS memakai stack’ salah. BFS memakai queue."
+    },
+    {
+     "q": "Manakah pernyataan yang tidak benar tentang algoritma Dijkstra?",
+     "c": [
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "BFS memakai stack.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot.",
+      "BFS menemukan lintasan dengan sisi paling sedikit pada graf tak berbobot."
+     ],
+     "a": 1,
+     "e": "Pernyataan ‘BFS memakai stack’ salah. BFS memakai queue."
+    },
+    {
+     "q": "Manakah pernyataan yang benar tentang algoritma Dijkstra?",
+     "c": [
+      "DFS mengunjungi semua tetangga lebih dulu.",
+      "BFS memakai stack.",
+      "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek.",
+      "Graf berbobot tidak memiliki nilai pada sisinya."
+     ],
+     "a": 2,
+     "e": "Dijkstra dipakai pada aplikasi peta untuk mencari rute terpendek."
+    },
+    {
+     "q": "Pernyataan yang benar tentang penelusuran graf adalah …",
+     "c": [
+      "BFS memakai stack.",
+      "Dijkstra mencari jarak terjauh.",
+      "DFS mengunjungi semua tetangga lebih dulu.",
+      "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot."
+     ],
+     "a": 3,
+     "e": "Jaringan jalan antarkota dapat dimodelkan sebagai graf berbobot."
+    }
+   ]
+  },
+  {
+   "title": "Latihan campuran",
+   "items": [
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–F, B–E, C–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, E, C, F, D",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E",
+      "A, F, E, D, C, B"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, E, C, F, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, B–D, B–E, B–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, B, D, E, F, C",
+      "A, C, F, E, D, B",
+      "A, B, C, D, E, F",
+      "A, F, E, D, C, B"
+     ],
+     "a": 0,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, D, E, F, C."
+    },
+    {
+     "q": "Jalan antarkota: A–B (7), B–C (9), B–D (2), C–D (1), C–E (2). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "13 km",
+      "14 km",
+      "12 km",
+      "21 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 12 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (4), A–E (1), B–C (9), B–E (9), C–D (8). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "21 km",
+      "31 km",
+      "23 km",
+      "22 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 21 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (6), B–C (7), B–E (2), C–D (5), C–E (5). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "25 km",
+      "8 km",
+      "9 km",
+      "10 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 8 km."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, B–C, B–E, B–F, C–D, D–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, D, E, F",
+      "A, D, F, E, C, B",
+      "A, F, E, D, C, B",
+      "A, B, C, E, F, D"
+     ],
+     "a": 3,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, E, F, D."
+    },
+    {
+     "q": "Jalan antarkota: A–B (8), A–C (8), A–D (5), A–E (6), D–E (3). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "5 km",
+      "7 km",
+      "30 km",
+      "6 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 5 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (8), B–C (2), B–D (5), B–E (2), C–D (6). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "23 km",
+      "10 km",
+      "11 km",
+      "12 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 10 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (4), A–C (7), A–D (9), B–C (2), C–E (9). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "17 km",
+      "31 km",
+      "16 km",
+      "15 km"
+     ],
+     "a": 3,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 15 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (1), B–C (5), B–D (3), C–D (4), C–E (7), D–E (1). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "6 km",
+      "21 km",
+      "4 km",
+      "5 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 4 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (6), A–D (9), A–E (9), B–C (6), C–D (7), C–E (6). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke D?",
+     "c": [
+      "10 km",
+      "11 km",
+      "9 km",
+      "43 km"
+     ],
+     "a": 2,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke D adalah 9 km."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–E, B–E, B–F, D–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, C, D, F, E, B",
+      "A, F, E, D, C, B",
+      "A, B, E, F, D, C",
+      "A, B, C, D, E, F"
+     ],
+     "a": 2,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, E, F, D, C."
+    },
+    {
+     "q": "Jalan antarkota: A–B (1), A–C (5), A–E (4), B–C (9), C–D (7). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "26 km",
+      "4 km",
+      "6 km",
+      "5 km"
+     ],
+     "a": 1,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 4 km."
+    },
+    {
+     "q": "Jalan antarkota: A–B (8), A–C (3), A–D (4), B–C (4), B–E (1), D–E (8). Angka dalam kurung adalah jarak dalam km. Berapa jarak terpendek dari A ke E?",
+     "c": [
+      "8 km",
+      "28 km",
+      "9 km",
+      "10 km"
+     ],
+     "a": 0,
+     "e": "Dengan algoritma Dijkstra, jarak terpendek A ke E adalah 8 km."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "sisi – garis yang menghubungkan dua simpul",
+      "siklus – lintasan yang kembali ke simpul awal",
+      "graf berbobot – penelusuran graf sedalam mungkin dengan bantuan stack",
+      "DFS – penelusuran graf sedalam mungkin dengan bantuan stack"
+     ],
+     "a": 2,
+     "e": "Pasangan yang benar untuk ‘graf berbobot’ adalah ‘graf yang sisinya memiliki nilai seperti jarak atau biaya’."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–E, A–F, B–C, B–D, C–D. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, D, F, E, C, B",
+      "A, B, C, E, F, D",
+      "A, F, E, D, C, B",
+      "A, B, C, D, E, F"
+     ],
+     "a": 1,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, E, F, D."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, B–C, B–E, C–D, D–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, C, D, F, E",
+      "A, B, C, D, E, F",
+      "A, F, E, D, C, B",
+      "A, B, C, E, D, F"
+     ],
+     "a": 3,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, E, D, F."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, A–D, A–F, B–D, B–E. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan BFS (penelusuran melebar) mulai dari A?",
+     "c": [
+      "A, B, D, E, C, F",
+      "A, F, E, D, C, B",
+      "A, B, C, D, E, F",
+      "A, B, C, D, F, E"
+     ],
+     "a": 3,
+     "e": "BFS mengunjungi semua tetangga A dulu (memakai queue): A, B, C, D, F, E."
+    },
+    {
+     "q": "Manakah pasangan yang salah?",
+     "c": [
+      "siklus – lintasan yang kembali ke simpul awal",
+      "derajat – banyak sisi yang terhubung ke sebuah simpul",
+      "DFS – penelusuran graf sedalam mungkin dengan bantuan stack",
+      "graf berarah – lintasan yang kembali ke simpul awal"
+     ],
+     "a": 3,
+     "e": "Pasangan yang benar untuk ‘graf berarah’ adalah ‘graf yang sisinya memiliki arah’."
+    },
+    {
+     "q": "Graf tak berarah memiliki sisi: A–B, A–C, C–D, C–E, D–F. Jika ada beberapa tetangga, kunjungi menurut urutan abjad. Bagaimana urutan kunjungan DFS (penelusuran mendalam) mulai dari A?",
+     "c": [
+      "A, E, F, D, C, B",
+      "A, B, C, D, F, E",
+      "A, B, C, D, E, F",
+      "A, F, E, D, C, B"
+     ],
+     "a": 1,
+     "e": "DFS masuk sedalam mungkin sebelum mundur (memakai stack): A, B, C, D, F, E."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 3,
+ "updated": "2026-12-07",
+ "country": "id",
+ "subject": "informatika",
+ "grade": "kelas-11"
+}
