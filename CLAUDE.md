@@ -67,6 +67,7 @@ FTP は上書きのみ（`--delete` を絶対に付けない）。DB は ws_ の
 - `body_html` は「考え方 → 例 → よくある間違い」の順で、短い文で
 - 絵文字は使わない（必要ならSVG）
 - 正解だけが長い選択肢にしない（誤答も同じくらいの長さの「よくある間違い」に）。英語圏の理科・情報は `python3 tools/trim_answers.py`（長すぎる正解を理由の前で切り、全文は解説へ）と `python3 tools/apply_distractors.py`（tools/distractors/*.json：正解の文 → 同じくらい長い誤答）を、単元を作り直したあとにも実行する。調べるのは scratchpad の give.py のように「正解が誤答の 1.5 倍以上・5 語以上」の割合で
+- 長い正解の一覧は `python3 tools/long_answers.py`（国/教科ごとの数）と `python3 tools/long_answers.py us/sat out.json`（まだ誤答のない正解・例の問題・誤答）。新しい誤答は tools/distractors/<名前>.json（{正解: 誤答}）に書いて apply_distractors.py。試験（50 セット）にも当たる。ws_common.balance() も同じ表を当てるので、試験の生成スクリプトで作り直しても残る。自前の balance を持つ生成スクリプトで作り直して消えたときは check.py がエラーにする（apply_distractors.py を実行）
 
 ## ロードマップ（効果の高い順）
 

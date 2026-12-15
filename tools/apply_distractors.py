@@ -4,19 +4,23 @@
 tools/distractors/*.json maps a correct answer (plain text) to one new, wrong
 choice of about the same length. In every unit where that answer appears, the
 new choice replaces the distractor it expands (or else the shortest one), so the
-answer is no longer the only long choice. Run after regenerating a unit, after
+answer is no longer the only long choice. ws_common.balance() also applies the
+map, so exam units (50 sets) and other regenerated units keep the new choices.
+Run after regenerating a unit that does not use balance(), and after
 tools/trim_answers.py.
 
   python3 tools/apply_distractors.py [--dry]
 """
-import glob, json, re, sys
+import glob, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 W = lambda t: set(re.findall(r"[a-z]{3,}", t.lower()))
 
 
 def load():
     m = {}
-    for f in sorted(glob.glob("tools/distractors/*.json")):
+    for f in sorted(glob.glob(os.path.join(HERE, "distractors", "*.json"))):
         m.update(json.load(open(f)))
     return m
 
@@ -39,6 +43,17 @@ def apply_item(it, m):
     return True
 
 
+_MAP = None
+
+
+def apply_sets(sets):
+    """Apply the map to a unit's sets (used by ws_common.balance)."""
+    global _MAP
+    if _MAP is None:
+        _MAP = load()
+    return sum(apply_item(it, _MAP) for s in sets for it in s["items"])
+
+
 def main():
     dry = "--dry" in sys.argv
     m = load()
@@ -47,8 +62,6 @@ def main():
         if f.startswith("content/jp/"):
             continue
         d = json.load(open(f))
-        if len(d["sets"]) > 5:
-            continue
         n = sum(apply_item(it, m) for s in d["sets"] for it in s["items"])
         if n:
             tot += n; files += 1

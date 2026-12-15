@@ -112,7 +112,17 @@ def nums(vs, style="d", unit=""):
 
 
 def balance(sets, rnd):
-    """Spread the correct answers evenly over the 4 positions in every set."""
+    """Spread the correct answers evenly over the 4 positions in every set.
+
+    First gives long correct answers a distractor of similar length
+    (tools/distractors/*.json, see apply_distractors.py)."""
+    import importlib.util, os
+    global _AD
+    if "_AD" not in globals():
+        path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "apply_distractors.py")
+        spec = importlib.util.spec_from_file_location("apply_distractors", path)
+        _AD = importlib.util.module_from_spec(spec); spec.loader.exec_module(_AD)
+    _AD.apply_sets(sets)
     for s in sets:
         assert len(s["items"]) == 20, (s["title"], len(s["items"]))
         targets = [0, 1, 2, 3] * 5

@@ -24,6 +24,9 @@ def text(s):
 
 def main():
     errs, warns = [], []
+    sys.path.insert(0, HERE)
+    import copy, apply_distractors as AD             # tools/distractors/*.json
+    dmap, nodist = AD.load(), []
     cat = json.load(open(os.path.join(CONTENT, "catalog.json"), encoding="utf-8"))
     grades = {(g["country"], g["subject"], g["slug"]) for g in cat["grades"]}
     seen = {}
@@ -78,10 +81,16 @@ def main():
                 for rx, name in BAD:
                     if name and rx.search(allq[-1]):
                         warns.append("%s: %s" % (where, name))
+        if not rel.startswith("jp" + os.sep) and any(
+                AD.apply_item(copy.deepcopy(it), dmap) for s in sets for it in (s.get("items") or [])):
+            nodist.append(rel)
         qs = [json.dumps([it.get("q"), it.get("c")]) for s in sets for it in (s.get("items") or [])]
         dup = len(qs) - len(set(qs))
         if dup:
             warns.append("%s: %d repeated question(s)" % (rel, dup))
+    if nodist:   # a regenerated unit lost its longer distractors
+        errs.append("%d unit(s) without the longer distractors (e.g. %s): run python3 tools/apply_distractors.py"
+                    % (len(nodist), nodist[0]))
     # the app (api/app.php) finds units by a fixed number; a unit without one is not in the app
     app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_ids.json")
     pub = os.path.join(os.path.dirname(CONTENT), "site", "worksheets", "inc", "app-ids.json")
