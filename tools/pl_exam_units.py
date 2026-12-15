@@ -1,0 +1,526 @@
+# -*- coding: utf-8 -*-
+"""Jednostki egzaminów dla pl_exam.py: U(slug, dom, title, short, kb, ks, std, what, src[, tab]).
+src: [(rodzaj, grade, slug)]  m = pl_run（matematyka）, s = pl_sci, l = pl_pol, e = en_pl_<grade>, x = pl_exam_own（waga）."""
+
+
+def U(slug, dom, title, short, kb, ks, std, what, src, tab=None, lesson=None):
+    return dict(slug=slug, dom=dom, title=title, short=short, kb=kb, ks=ks, std=std, what=what, src=src, tab=tab, lesson=lesson)
+
+
+def m(g, *slugs):
+    return [("m", g, s) for s in slugs]
+
+
+def s(g, *slugs):
+    return [("s", g, x) for x in slugs]
+
+
+def l(g, *slugs):  # noqa: E741
+    return [("l", g, x) for x in slugs]
+
+
+def e(g, *slugs):
+    return [("e", g, x) for x in slugs]
+
+
+def x(w, *names):
+    return [("x", w, n) for n in names]
+
+
+K3, K4, K5, K6, K7, K8 = ("klasa-%d" % i for i in range(3, 9))
+L1, L2, L3, L4 = ("liceum-%d" % i for i in range(1, 5))
+
+# ============================================================ egzamin ósmoklasisty
+E8_MAT = [
+    U("liczby-i-dzialania", "Liczby i działania", "Liczby naturalne, całkowite i wymierne", "Liczby i działania",
+      "Najpierw nawiasy, potem mnożenie i dzielenie.",
+      "Kolejność działań, liczby całkowite, dzielniki i wielokrotności, system rzymski i liczby wymierne na osi.",
+      "Uczeń wykonuje działania na liczbach całkowitych i wymiernych, stosuje kolejność działań, korzysta z podzielności i zapisuje liczby w systemie rzymskim.",
+      "kolejność działań, liczby całkowite, podzielność, system rzymski",
+      m(K4, "kolejnosc-wykonywania-dzialan", "system-rzymski") + m(K5, "dzielniki-i-wielokrotnosci", "liczby-calkowite") +
+      m(K6, "dzialania-na-liczbach-calkowitych") + m(K7, "liczby-wymierne-i-rozwiniecia-dziesietne")),
+    U("ulamki-zwykle-i-dziesietne", "Liczby i działania", "Ułamki zwykłe i dziesiętne", "Ułamki",
+      "Przed dodawaniem sprowadź ułamki do wspólnego mianownika.",
+      "Skracanie i rozszerzanie, dodawanie, odejmowanie, mnożenie i dzielenie ułamków zwykłych i dziesiętnych oraz zamiana jednych na drugie.",
+      "Uczeń wykonuje cztery działania na ułamkach zwykłych i dziesiętnych, zamienia ułamki zwykłe na dziesiętne i odwrotnie.",
+      "działania na ułamkach zwykłych i dziesiętnych",
+      m(K4, "ulamki-zwykle", "ulamki-dziesietne") + m(K5, "dzialania-na-ulamkach-zwyklych", "ulamki-dziesietne") +
+      m(K6, "ulamki-zwykle-i-dziesietne", "dzielenie-ulamkow")),
+    U("potegi-i-pierwiastki", "Liczby i działania", "Potęgi, pierwiastki i notacja wykładnicza", "Potęgi i pierwiastki",
+      "Mnożąc potęgi o tej samej podstawie, dodaj wykładniki.",
+      "Działania na potęgach o wykładniku naturalnym, pierwiastki kwadratowe i sześcienne, szacowanie i zapis w notacji wykładniczej.",
+      "Uczeń stosuje prawa działań na potęgach i pierwiastkach, szacuje pierwiastki i zapisuje liczby w notacji wykładniczej.",
+      "potęgi, pierwiastki, notacja wykładnicza",
+      m(K7, "potegi", "pierwiastki", "notacja-wykladnicza")),
+    U("procenty", "Procenty", "Procenty w zadaniach", "Procenty",
+      "1% to jedna setna całości.",
+      "Obliczanie procentu liczby, liczby z danego procentu, podwyżki i obniżki, punkty procentowe i procenty w praktyce.",
+      "Uczeń oblicza procent danej liczby, liczbę na podstawie jej procentu, stosuje procenty do podwyżek, obniżek i odsetek.",
+      "procent liczby, podwyżki, obniżki, odsetki",
+      m(K6, "procenty") + m(K7, "procenty") + m(K8, "procenty-w-praktyce")),
+    U("wyrazenia-algebraiczne-i-rownania", "Wyrażenia algebraiczne i równania", "Wyrażenia algebraiczne i równania", "Wyrażenia i równania",
+      "Co robisz z jedną stroną równania, zrób też z drugą.",
+      "Upraszczanie wyrażeń, mnożenie sum algebraicznych, rozwiązywanie równań pierwszego stopnia, zadania tekstowe i przekształcanie wzorów.",
+      "Uczeń upraszcza wyrażenia algebraiczne, rozwiązuje równania pierwszego stopnia z jedną niewiadomą, układa równania do zadań i przekształca wzory.",
+      "wyrażenia algebraiczne, równania, zadania tekstowe, wzory",
+      m(K6, "wyrazenia-algebraiczne", "rownania") + m(K7, "wyrazenia-algebraiczne", "rownania", "rownania-w-zadaniach") +
+      m(K8, "przeksztalcanie-wzorow")),
+    U("proporcjonalnosc-predkosc-i-skala", "Zadania praktyczne", "Proporcjonalność, prędkość, skala i czas", "Proporcje, prędkość i skala",
+      "Droga = prędkość · czas.",
+      "Wielkości wprost i odwrotnie proporcjonalne, prędkość, droga i czas, skala na mapie i planie, obliczenia kalendarzowe i zegarowe.",
+      "Uczeń rozwiązuje zadania z proporcjonalnością, prędkością, skalą i czasem, zamienia jednostki.",
+      "proporcjonalność, prędkość, skala, czas, jednostki",
+      m(K4, "kalendarz-i-czas", "jednostki-dlugosci-i-masy") + m(K5, "skala-i-plan") + m(K6, "predkosc-droga-i-czas") + m(K7, "proporcjonalnosc")),
+    U("figury-plaskie", "Geometria", "Kąty, trójkąty, czworokąty i koło", "Figury płaskie",
+      "Suma kątów w trójkącie wynosi 180°.",
+      "Rodzaje kątów, własności trójkątów i czworokątów, pola i obwody wielokątów, koło i okrąg, trójkąty szczególne i symetrie.",
+      "Uczeń korzysta z własności kątów, trójkątów i czworokątów, oblicza pola i obwody wielokątów oraz koła, rozpoznaje figury symetryczne.",
+      "kąty, trójkąty, czworokąty, pola, koło, symetria",
+      m(K5, "katy", "trojkaty-i-czworokaty", "pole-wielokatow") + m(K7, "trojkaty-i-czworokaty") +
+      m(K8, "trojkaty-szczegolne", "kolo-i-okrag", "symetrie")),
+    U("twierdzenie-pitagorasa-i-uklad-wspolrzednych", "Geometria", "Twierdzenie Pitagorasa i układ współrzędnych", "Pitagoras i układ współrzędnych",
+      "a² + b² = c², gdzie c to przeciwprostokątna.",
+      "Twierdzenie Pitagorasa w trójkątach i figurach, punkty w układzie współrzędnych, długość i środek odcinka.",
+      "Uczeń stosuje twierdzenie Pitagorasa, odczytuje i zaznacza punkty w układzie współrzędnych, oblicza długość odcinka i współrzędne jego środka.",
+      "twierdzenie Pitagorasa, układ współrzędnych, odcinki",
+      m(K7, "uklad-wspolrzednych") + m(K8, "twierdzenie-pitagorasa", "odcinki-w-ukladzie-wspolrzednych")),
+    U("bryly", "Geometria", "Graniastosłupy i ostrosłupy", "Bryły",
+      "Objętość graniastosłupa = pole podstawy · wysokość.",
+      "Prostopadłościan i sześcian, graniastosłupy i ostrosłupy: siatki, liczba krawędzi i wierzchołków, pole powierzchni i objętość.",
+      "Uczeń rozpoznaje graniastosłupy i ostrosłupy, oblicza ich pole powierzchni i objętość, zamienia jednostki objętości.",
+      "graniastosłupy, ostrosłupy, pole powierzchni, objętość",
+      m(K5, "prostopadloscian-i-szescian") + m(K6, "graniastoslupy") + m(K8, "graniastoslupy-objetosc-i-pole", "ostroslupy")),
+    U("statystyka-i-prawdopodobienstwo", "Statystyka i prawdopodobieństwo", "Diagramy, średnia i prawdopodobieństwo", "Statystyka i prawdopodobieństwo",
+      "Średnia = suma wyników : liczba wyników.",
+      "Odczytywanie danych z diagramów i tabel, średnia arytmetyczna, mediana i prawdopodobieństwo prostych zdarzeń.",
+      "Uczeń odczytuje i interpretuje dane, oblicza średnią arytmetyczną, wyznacza prawdopodobieństwo w prostych doświadczeniach losowych.",
+      "diagramy, średnia, prawdopodobieństwo",
+      m(K5, "diagramy-i-srednia") + m(K8, "statystyka", "prawdopodobienstwo")),
+]
+
+E8_ANG = [
+    U("czasy-terazniejsze-i-przeszle", "Środki językowe", "Present simple, present continuous i past simple", "Czasy teraźniejsze i przeszłe",
+      "Present simple – zwyczaj, present continuous – teraz.",
+      "Present simple i present continuous, past simple czasowników regularnych i nieregularnych, past continuous, pytania i przeczenia.",
+      "Uczeń stosuje czasy present simple, present continuous, past simple i past continuous w zdaniach twierdzących, pytaniach i przeczeniach.",
+      "present simple, present continuous, past simple, past continuous",
+      e(K3, "present-simple", "present-simple-pytania-i-przeczenia") +
+      e(K5, "present-continuous", "present-simple-czy-present-continuous", "past-simple-czasownika-to-be", "past-simple-czasowniki-regularne",
+        "past-simple-czasowniki-nieregularne", "past-simple-pytania-i-przeczenia") + e(K6, "past-continuous")),
+    U("present-perfect", "Środki językowe", "Present perfect i present perfect continuous", "Present perfect",
+      "Present perfect łączy przeszłość z teraźniejszością.",
+      "Present perfect, since i for, present perfect czy past simple, present perfect continuous.",
+      "Uczeń stosuje czas present perfect i present perfect continuous oraz odróżnia je od past simple.",
+      "present perfect, since, for, past simple",
+      e(K6, "present-perfect", "present-perfect-since-i-for", "present-perfect-czy-past-simple") + e(K7, "present-perfect-continuous", "past-perfect")),
+    U("przyszlosc-i-okresy-warunkowe", "Środki językowe", "Przyszłość i okresy warunkowe", "Przyszłość i warunki",
+      "If + present simple, will + bezokolicznik.",
+      "Will i going to, pierwszy i drugi okres warunkowy.",
+      "Uczeń wyraża przyszłość za pomocą will i going to oraz stosuje pierwszy i drugi okres warunkowy.",
+      "will, going to, okresy warunkowe",
+      e(K5, "przyszlosc-will-i-going-to") + e(K6, "pierwszy-okres-warunkowy") + e(K7, "drugi-okres-warunkowy")),
+    U("czasowniki-modalne-strona-bierna-i-mowa-zalezna", "Środki językowe", "Czasowniki modalne, strona bierna i mowa zależna", "Modalne, bierna, mowa zależna",
+      "Strona bierna: be + trzecia forma czasownika.",
+      "Can, must, have to, should, strona bierna w czasie teraźniejszym i przeszłym oraz mowa zależna.",
+      "Uczeń stosuje czasowniki modalne, tworzy zdania w stronie biernej i relacjonuje wypowiedzi w mowie zależnej.",
+      "czasowniki modalne, strona bierna, mowa zależna",
+      e(K6, "czasowniki-modalne") + e(K7, "strona-bierna", "mowa-zalezna")),
+    U("konstrukcje-gramatyczne", "Środki językowe", "Przymiotniki, zaimki, przedimki i inne konstrukcje", "Konstrukcje gramatyczne",
+      "Krótkie przymiotniki: -er, długie: more.",
+      "Stopniowanie przymiotników, some, any, much, many, zaimki, zdania względne, przysłówki sposobu, question tags, gerund i bezokolicznik.",
+      "Uczeń stosuje stopniowanie przymiotników, określniki ilości, zaimki, zdania względne, question tags oraz formy gerund i bezokolicznik.",
+      "przymiotniki, zaimki, some i any, zdania względne, question tags",
+      e(K5, "stopniowanie-przymiotnikow", "some-any-much-many", "zaimki-w-dopelnieniu-i-dzierzawcze") +
+      e(K6, "zdania-wzgledne", "przyslowki-sposobu", "zaimki-zwrotne-i-inne") + e(K7, "question-tags", "gerund-czy-bezokolicznik")),
+    U("slownictwo", "Znajomość słownictwa", "Słownictwo z tematów egzaminacyjnych", "Słownictwo",
+      "Ucz się słów w całych zwrotach, nie pojedynczo.",
+      "Słownictwo: jedzenie, zakupy, miasto, transport, podróże, zdrowie, media, zawody, środowisko oraz fałszywi przyjaciele.",
+      "Uczeń zna podstawowy zasób słownictwa z tematów: człowiek, dom, szkoła, praca, żywienie, zakupy, podróżowanie, zdrowie, nauka i technika, świat przyrody.",
+      "słownictwo z tematów egzaminacyjnych",
+      e(K4, "slownictwo-dom-i-czas-wolny", "slownictwo-szkola-i-rodzina") + e(K5, "slownictwo-jedzenie-ubrania-zakupy", "slownictwo-miasto-i-transport") +
+      e(K6, "slownictwo-media-i-zawody", "slownictwo-podroze-zdrowie-uczucia") + e(K7, "slownictwo-srodowisko-i-przyroda", "falszywi-przyjaciele")),
+    U("czytanie-i-reagowanie", "Rozumienie i reagowanie", "Czytanie i reagowanie w sytuacjach", "Czytanie i reagowanie",
+      "Szukaj w tekście słów z pytania lub ich synonimów.",
+      "Rozumienie krótkich tekstów, znajdowanie informacji, reagowanie w typowych sytuacjach: w sklepie, w kawiarni, w podróży, przez telefon.",
+      "Uczeń rozumie proste wypowiedzi pisemne, znajduje w tekście informacje i reaguje językowo w typowych sytuacjach.",
+      "czytanie, dialogi, reakcje językowe",
+      e(K4, "czytanie", "dialogi-na-co-dzien") + e(K5, "czytanie-wakacje-i-czas-wolny", "dialogi-sklep-kawiarnia-podroz") +
+      e(K6, "czytanie", "rozmowy-droga-telefon-zaproszenia") + e(K7, "czytanie", "przetwarzanie-tekstu")),
+]
+
+E8_POL = [
+    U("czesci-mowy", "Kształcenie językowe", "Części mowy i ich formy", "Części mowy",
+      "Części mowy odmienne odmieniają się, nieodmienne nie.",
+      "Przypadki rzeczownika, osoba, liczba, tryb i strona czasownika, stopniowanie, liczebnik, zaimek, przysłówek, imiesłowy i nieodmienne części mowy.",
+      "Uczeń rozpoznaje części mowy i ich formy gramatyczne, określa przypadek, osobę, liczbę, tryb i stronę.",
+      "części mowy, przypadki, tryby, strony, imiesłowy",
+      l(K4, "przypadki-rzeczownika", "osoba-i-liczba-czasownika", "stopniowanie-przymiotnika") +
+      l(K5, "liczebnik", "nieodmienne-czesci-mowy", "przyslowek", "zaimek") + l(K6, "tryby-czasownika", "strona-czynna-i-bierna") + l(K7, "imieslowy")),
+    U("skladnia", "Kształcenie językowe", "Części zdania i rodzaje zdań", "Składnia",
+      "Orzeczenie mówi, co robi podmiot.",
+      "Podmiot, orzeczenie, przydawka, dopełnienie, okolicznik, zdania pojedyncze i złożone, rodzaje zdań podrzędnych i imiesłowowy równoważnik zdania.",
+      "Uczeń rozpoznaje części zdania, odróżnia zdania pojedyncze od złożonych, nazywa rodzaje zdań podrzędnie złożonych i przekształca konstrukcje składniowe.",
+      "części zdania, zdania złożone, równoważniki",
+      l(K5, "podmiot-i-orzeczenie") + l(K6, "czesci-zdania", "zdanie-pojedyncze-i-zlozone") + l(K7, "rodzaje-zdan-podrzednych") +
+      l(K8, "imieslowowy-rownowaznik-zdania") + x(15, "e_przecinek")),
+    U("slowotworstwo-i-slownictwo", "Kształcenie językowe", "Słowotwórstwo, frazeologia i zapożyczenia", "Słowotwórstwo i słownictwo",
+      "Wyraz pochodny = podstawa słowotwórcza + formant.",
+      "Wyraz podstawowy i pochodny, formanty, rodzina wyrazów, związki frazeologiczne, zapożyczenia, archaizmy i neologizmy.",
+      "Uczeń rozpoznaje wyraz podstawowy i pochodny, formant i rodzinę wyrazów, rozumie związki frazeologiczne, rozpoznaje zapożyczenia, archaizmy i neologizmy.",
+      "słowotwórstwo, frazeologia, zapożyczenia",
+      l(K7, "slowotworstwo") + l(K4, "zwiazki-frazeologiczne") + l(K8, "zapozyczenia-archaizmy-i-neologizmy") + x(20, "p_fraz")),
+    U("ortografia-i-interpunkcja", "Kształcenie językowe", "Pisownia i interpunkcja", "Ortografia i interpunkcja",
+      "„Nie” z czasownikami piszemy osobno.",
+      "Pisownia „nie” z różnymi częściami mowy, przecinek w zdaniu pojedynczym i złożonym, mowa zależna i niezależna, cudzysłów.",
+      "Uczeń stosuje zasady pisowni „nie”, poprawnie stawia przecinki i przekształca mowę niezależną w zależną.",
+      "pisownia „nie”, przecinek, mowa zależna",
+      l(K6, "pisownia-nie") + l(K8, "interpunkcja-przecinek", "mowa-zalezna-i-niezalezna") + x(30, "e_pis", "e_nie", "e_wielka", "e_przecinek", "e_pisownia_tf")),
+    U("srodki-stylistyczne", "Kształcenie literackie i kulturowe", "Środki stylistyczne", "Środki stylistyczne",
+      "Porównanie ma słówko „jak”, przenośnia go nie ma.",
+      "Epitet, porównanie, przenośnia, uosobienie, ożywienie, wyraz dźwiękonaśladowczy, apostrofa, pytanie retoryczne, anafora, powtórzenie i inne środki.",
+      "Uczeń rozpoznaje środki stylistyczne w utworze i określa ich funkcję.",
+      "epitet, porównanie, przenośnia, uosobienie",
+      l(K4, "epitet-porownanie-i-uosobienie") + l(K7, "srodki-stylistyczne") + x(30, "p_srodek", "p_srodek_def")),
+    U("lektury-i-gatunki", "Kształcenie literackie i kulturowe", "Lektury obowiązkowe, rodzaje i gatunki", "Lektury i gatunki",
+      "Rodzaje literackie to epika, liryka i dramat.",
+      "Lektury obowiązkowe ze szkoły podstawowej, ich autorzy i bohaterowie, rodzaje i gatunki literackie.",
+      "Uczeń zna lektury obowiązkowe, ich autorów i bohaterów, przyporządkowuje utwór do rodzaju i gatunku literackiego.",
+      "lektury, autorzy, bohaterowie, rodzaje i gatunki",
+      l(K7, "lektury-i-ich-autorzy", "rodzaje-i-gatunki-literackie") + x(30, "e_lektura", "p_gatunek")),
+    U("tworzenie-wypowiedzi", "Tworzenie wypowiedzi", "Rozprawka i formy wypowiedzi", "Tworzenie wypowiedzi",
+      "Rozprawka: teza, argumenty, przykłady, wniosek.",
+      "Rozprawka, teza i hipoteza, argumenty i przykłady oraz formy: zaproszenie, ogłoszenie, list, charakterystyka, przemówienie.",
+      "Uczeń tworzy wypowiedzi argumentacyjne i formy użytkowe, odróżnia tezę od argumentu i przykładu.",
+      "rozprawka, argumenty, formy wypowiedzi",
+      l(K8, "rozprawka-i-argumentacja") + x(30, "p_argument", "p_forma", "e_teza", "p_erystyka", "p_retoryka_tf")),
+]
+
+# ============================================================ matura
+M_MAT = [
+    U("liczby-rzeczywiste-i-logarytmy", "Liczby rzeczywiste", "Liczby rzeczywiste, potęgi i logarytmy", "Liczby rzeczywiste",
+      "log_a b = c, gdy a^c = b.",
+      "Potęgi i pierwiastki, przedziały, wartość bezwzględna, procenty i logarytmy.",
+      "Zdający wykonuje działania na liczbach rzeczywistych, stosuje prawa działań na potęgach, pierwiastkach i logarytmach, posługuje się przedziałami i wartością bezwzględną.",
+      "potęgi, pierwiastki, przedziały, wartość bezwzględna, logarytmy",
+      m(L1, "liczby-rzeczywiste", "logarytmy", "przedzialy-i-wartosc-bezwzgledna") + m(K7, "potegi", "pierwiastki")),
+    U("wyrazenia-algebraiczne-i-wielomiany", "Wyrażenia algebraiczne", "Wielomiany i wyrażenia wymierne", "Wyrażenia i wielomiany",
+      "(a + b)² = a² + 2ab + b².",
+      "Wzory skróconego mnożenia, działania na wielomianach, rozkład na czynniki, wyrażenia i równania wymierne.",
+      "Zdający stosuje wzory skróconego mnożenia, wykonuje działania na wielomianach, rozkłada je na czynniki i rozwiązuje proste równania wymierne.",
+      "wzory skróconego mnożenia, wielomiany, wyrażenia wymierne",
+      m(L1, "wzory-skroconego-mnozenia") + m(L2, "wielomiany", "wyrazenia-i-rownania-wymierne")),
+    U("rownania-i-nierownosci", "Równania i nierówności", "Równania, nierówności i układy równań", "Równania i nierówności",
+      "Mnożąc nierówność przez liczbę ujemną, zmień zwrot.",
+      "Równania i nierówności liniowe, układy równań, równania i nierówności kwadratowe.",
+      "Zdający rozwiązuje równania i nierówności liniowe oraz kwadratowe, układy równań liniowych i interpretuje rozwiązania.",
+      "równania, nierówności, układy równań",
+      m(L1, "rownania-i-nierownosci-liniowe", "uklady-rownan") + m(L2, "rownania-i-nierownosci-kwadratowe")),
+    U("funkcje", "Funkcje", "Funkcje i ich własności", "Funkcje",
+      "Miejsce zerowe to argument, dla którego f(x) = 0.",
+      "Dziedzina, zbiór wartości, monotoniczność, funkcja liniowa, przesuwanie wykresów i funkcja wykładnicza.",
+      "Zdający odczytuje własności funkcji z wykresu i wzoru, wyznacza wzór funkcji liniowej, przekształca wykresy i posługuje się funkcją wykładniczą.",
+      "własności funkcji, funkcja liniowa, wykresy, funkcja wykładnicza",
+      m(L1, "wlasnosci-funkcji", "funkcja-liniowa") + m(L2, "przeksztalcenia-wykresow-funkcji") + m(L3, "funkcja-wykladnicza")),
+    U("funkcja-kwadratowa", "Funkcje", "Funkcja kwadratowa", "Funkcja kwadratowa",
+      "Wierzchołek paraboli: p = −b/2a.",
+      "Postać ogólna, kanoniczna i iloczynowa, wierzchołek, miejsca zerowe, wartość najmniejsza i największa, nierówności kwadratowe.",
+      "Zdający wyznacza postać kanoniczną i iloczynową, wierzchołek i miejsca zerowe funkcji kwadratowej oraz jej wartość najmniejszą i największą.",
+      "funkcja kwadratowa, wierzchołek, miejsca zerowe",
+      m(L2, "funkcja-kwadratowa", "rownania-i-nierownosci-kwadratowe")),
+    U("ciagi", "Ciągi", "Ciągi arytmetyczne i geometryczne", "Ciągi",
+      "W ciągu arytmetycznym aₙ = a₁ + (n − 1)r.",
+      "Wzór ogólny ciągu, ciąg arytmetyczny i geometryczny, suma n początkowych wyrazów i procent składany.",
+      "Zdający wyznacza wyrazy ciągu, stosuje wzory na n-ty wyraz i sumę ciągu arytmetycznego i geometrycznego.",
+      "ciągi, ciąg arytmetyczny, ciąg geometryczny, suma wyrazów",
+      m(L3, "ciagi-liczbowe", "ciag-arytmetyczny", "ciag-geometryczny")),
+    U("trygonometria", "Trygonometria", "Trygonometria", "Trygonometria",
+      "sin²α + cos²α = 1.",
+      "Funkcje trygonometryczne w trójkącie prostokątnym, wartości dla kątów 30°, 45° i 60°, kąty do 180° i tożsamości.",
+      "Zdający wyznacza wartości funkcji trygonometrycznych kątów ostrych i rozwartych, stosuje podstawowe tożsamości trygonometryczne.",
+      "sinus, cosinus, tangens, tożsamości",
+      m(L1, "trygonometria-w-trojkacie-prostokatnym") + m(L3, "trygonometria-katy-do-180") + m(K8, "trojkaty-szczegolne", "twierdzenie-pitagorasa")),
+    U("planimetria", "Planimetria", "Planimetria", "Planimetria",
+      "Kąt wpisany jest połową kąta środkowego.",
+      "Podobieństwo i twierdzenie Talesa, kąty w okręgu, wielokąty i pola figur płaskich.",
+      "Zdający korzysta z podobieństwa, twierdzenia Talesa, własności kątów w okręgu i wielokątów oraz oblicza pola figur płaskich.",
+      "podobieństwo, Tales, kąty w okręgu, pola figur",
+      m(L1, "podobienstwo-i-twierdzenie-talesa") + m(L2, "katy-w-okregu-i-wielokaty", "pola-figur-plaskich")),
+    U("geometria-analityczna", "Geometria analityczna", "Geometria analityczna", "Geometria analityczna",
+      "Proste równoległe mają równe współczynniki kierunkowe.",
+      "Równanie prostej, proste równoległe i prostopadłe, długość i środek odcinka, okrąg w układzie współrzędnych.",
+      "Zdający wyznacza równanie prostej, bada równoległość i prostopadłość, oblicza długość i środek odcinka.",
+      "prosta, równoległość, prostopadłość, odcinek",
+      m(L3, "geometria-analityczna") + m(K8, "odcinki-w-ukladzie-wspolrzednych")),
+    U("stereometria", "Stereometria", "Stereometria", "Stereometria",
+      "Objętość ostrosłupa = ⅓ · pole podstawy · wysokość.",
+      "Graniastosłupy, ostrosłupy i bryły obrotowe: przekątne, kąty, pola powierzchni i objętości.",
+      "Zdający rozpoznaje graniastosłupy, ostrosłupy, walce, stożki i kule, oblicza ich pola powierzchni i objętości.",
+      "graniastosłupy, ostrosłupy, bryły obrotowe",
+      m(L4, "stereometria") + m(K8, "ostroslupy", "graniastoslupy-objetosc-i-pole")),
+    U("kombinatoryka-i-prawdopodobienstwo", "Kombinatoryka i prawdopodobieństwo", "Kombinatoryka i rachunek prawdopodobieństwa", "Kombinatoryka i prawdopodobieństwo",
+      "P(A) = zdarzenia sprzyjające : wszystkie zdarzenia.",
+      "Reguła mnożenia i dodawania, permutacje, zdarzenia losowe i klasyczna definicja prawdopodobieństwa.",
+      "Zdający zlicza obiekty kombinatoryczne i oblicza prawdopodobieństwo w modelu klasycznym.",
+      "reguła mnożenia, permutacje, prawdopodobieństwo",
+      m(L4, "kombinatoryka", "rachunek-prawdopodobienstwa") + m(K8, "prawdopodobienstwo")),
+    U("statystyka", "Statystyka", "Statystyka opisowa", "Statystyka",
+      "Mediana to środkowa wartość uporządkowanych danych.",
+      "Średnia arytmetyczna i ważona, mediana, dominanta, odchylenie standardowe i odczytywanie danych.",
+      "Zdający oblicza średnią, medianę, dominantę i odchylenie standardowe oraz interpretuje dane statystyczne.",
+      "średnia, mediana, dominanta, odchylenie standardowe",
+      m(L4, "statystyka-opisowa") + m(K8, "statystyka")),
+]
+
+M_ANG = [
+    U("czasy-i-strona-bierna", "Środki językowe", "Czasy gramatyczne i strona bierna", "Czasy i strona bierna",
+      "Wybieraj czas po wyrażeniach czasu w zdaniu.",
+      "Czasy teraźniejsze, przeszłe i przyszłe, future perfect i future continuous, strona bierna we wszystkich czasach i z czasownikami relacjonującymi.",
+      "Zdający stosuje czasy gramatyczne i stronę bierną adekwatnie do sytuacji.",
+      "czasy, future perfect, strona bierna",
+      e(L1, "przeglad-czasow") + e(L2, "future-perfect-i-future-continuous") + e(K8, "strona-bierna-we-wszystkich-czasach") +
+      e(L4, "czasy-i-okresy-warunkowe-przed-matura") + e(L3, "strona-bierna-z-czasownikami-relacjonujacymi")),
+    U("okresy-warunkowe-mowa-zalezna-i-modalne", "Środki językowe", "Okresy warunkowe, mowa zależna i czasowniki modalne", "Warunki, mowa zależna, modalne",
+      "If I had known, I would have come.",
+      "Okresy warunkowe (także mieszane), I wish, if only, it’s time, I’d rather, had better, mowa zależna i czasowniki modalne w przeszłości.",
+      "Zdający stosuje okresy warunkowe, konstrukcje wyrażające życzenia i żal, mowę zależną oraz czasowniki modalne w odniesieniu do przeszłości.",
+      "okresy warunkowe, I wish, mowa zależna, modalne w przeszłości",
+      e(K8, "trzeci-okres-warunkowy", "pytania-i-polecenia-w-mowie-zaleznej") + e(L1, "okresy-warunkowe-w-pigulce", "i-wish-i-if-only", "czasowniki-modalne-w-przeszlosci") +
+      e(L2, "mieszane-okresy-warunkowe", "it-s-time-i-d-rather-had-better", "czasowniki-relacjonujace") + e(L4, "mowa-zalezna-i-strona-bierna-przed-matura")),
+    U("srodki-jezykowe", "Środki językowe", "Słowotwórstwo, kolokacje i zaawansowane struktury", "Środki językowe",
+      "Słowotwórstwo: sprawdź, jakiej części mowy brakuje.",
+      "Słowotwórstwo, kolokacje, phrasal verbs, inwersja, zdania wyróżniające, konstrukcje imiesłowowe, gerund i bezokolicznik oraz typowe błędy.",
+      "Zdający poprawnie stosuje środki leksykalno-gramatyczne: słowotwórstwo, kolokacje, czasowniki frazowe i struktury zaawansowane.",
+      "słowotwórstwo, kolokacje, phrasal verbs, inwersja",
+      e(K8, "slowotworstwo", "phrasal-verbs", "konstrukcje-imieslowowe") + e(L1, "kolokacje-i-phrasal-verbs", "typowe-bledy-polakow") +
+      e(L3, "inwersja", "zdania-wyrozniajace") + e(L4, "typowe-bledy-na-maturze", "budowa-zdania-i-styl") +
+      e(K7, "gerund-czy-bezokolicznik", "question-tags", "falszywi-przyjaciele")),
+    U("slownictwo", "Znajomość słownictwa", "Słownictwo maturalne", "Słownictwo",
+      "Ucz się słów w kolokacjach.",
+      "Słownictwo z tematów: praca, społeczeństwo, nauka i technika, globalizacja, migracja, gospodarka, środowisko.",
+      "Zdający posługuje się zasobem słownictwa z tematów maturalnych.",
+      "słownictwo maturalne",
+      e(K8, "slownictwo-praca-i-spoleczenstwo") + e(L1, "slownictwo-nauka-technika-spoleczenstwo") + e(L2, "slownictwo-globalizacja-i-migracja") +
+      e(L3, "slownictwo-gospodarka-i-praca") + e(L4, "slownictwo-maturalne") + e(K7, "slownictwo-srodowisko-i-przyroda")),
+    U("czytanie-i-pisanie", "Rozumienie tekstów i wypowiedź pisemna", "Czytanie, przetwarzanie tekstu i pisanie", "Czytanie i pisanie",
+      "Odpowiedź musi wynikać z tekstu, a nie z twojej wiedzy.",
+      "Główna myśl tekstu, informacje szczegółowe, intencje autora, wyrażenia łączące, e-maile i listy formalne, przetwarzanie tekstu i styl.",
+      "Zdający rozumie teksty pisane, przetwarza tekst, stosuje wyrażenia łączące i dostosowuje styl wypowiedzi.",
+      "czytanie, wyrażenia łączące, przetwarzanie tekstu, styl",
+      e(K8, "czytanie-teksty-informacyjne", "e-maile-i-listy-formalne", "spojniki-i-wyrazenia-laczace") + e(L1, "czytanie-opinie-i-argumenty", "przetwarzanie-tekstu-i-styl-formalny") +
+      e(L2, "wyrazenia-laczace-w-rozprawce") + e(L3, "czytanie-trudniejsze-teksty", "przetwarzanie-tekstu-i-teksty-formalne") +
+      e(L4, "przetwarzanie-tekstu-i-pisanie-na-maturze")),
+]
+
+M_POL = [
+    U("epoki-literackie", "Kształcenie literackie i kulturowe", "Epoki literackie", "Epoki literackie",
+      "Każda epoka ma swoje ramy czasowe, idee i twórców.",
+      "Ramy czasowe, idee, prądy, twórcy i dzieła epok od antyku do współczesności.",
+      "Zdający rozpoznaje konwencje literackie, przyporządkowuje utwory i twórców do epok, zna idee i prądy epok.",
+      "epoki, idee, prądy, twórcy",
+      x(30, "p_epoka_dzielo", "p_epoka_autor", "p_epoka_cecha", "p_epoka_rok", "p_epoka_tf")),
+    U("lektury-obowiazkowe", "Kształcenie literackie i kulturowe", "Lektury obowiązkowe", "Lektury obowiązkowe",
+      "Autor, epoka, gatunek i bohaterowie – to podstawa.",
+      "Lektury obowiązkowe ze szkoły ponadpodstawowej: autorzy, gatunki, bohaterowie i motywy.",
+      "Zdający zna treść lektur obowiązkowych, ich autorów, gatunki, bohaterów i motywy.",
+      "autorzy, gatunki, bohaterowie, motywy",
+      x(30, "p_dzielo_autor", "p_dzielo_gatunek", "p_bohater", "p_chrono", "p_lektury_tf")),
+    U("teoria-literatury", "Kształcenie literackie i kulturowe", "Rodzaje, gatunki i środki stylistyczne", "Teoria literatury",
+      "Gatunek przypisuj do rodzaju: epika, liryka, dramat.",
+      "Rodzaje i gatunki literackie, środki stylistyczne, wersyfikacja, typy narracji i liryki.",
+      "Zdający rozpoznaje rodzaje i gatunki literackie, środki stylistyczne i ich funkcje, typy liryki i narracji.",
+      "gatunki, środki stylistyczne, wersyfikacja, narracja",
+      l(K7, "rodzaje-i-gatunki-literackie", "srodki-stylistyczne") + l(K4, "epitet-porownanie-i-uosobienie") +
+      x(30, "p_termin", "p_wers", "p_srodek", "p_srodek_def", "p_gatunek", "p_teoria_tf")),
+    U("kultura-jezyka", "Kształcenie językowe", "Język, style i kultura języka", "Kultura języka",
+      "Norma wzorcowa w tekstach oficjalnych, użytkowa na co dzień.",
+      "Funkcje języka, style wypowiedzi, akty mowy, słowotwórstwo, zapożyczenia, frazeologia, błędy językowe.",
+      "Zdający rozpoznaje funkcje języka i style, wyjaśnia znaczenia wyrazów i związków frazeologicznych, rozpoznaje błędy językowe.",
+      "funkcje języka, style, frazeologia, błędy językowe",
+      l(K8, "zapozyczenia-archaizmy-i-neologizmy") + l(K7, "slowotworstwo") + l(K4, "zwiazki-frazeologiczne") +
+      x(30, "p_funkcja", "p_styl", "p_blad", "p_fraz", "p_jezyk_tf")),
+    U("retoryka-i-argumentacja", "Tworzenie wypowiedzi", "Retoryka i argumentacja", "Retoryka i argumentacja",
+      "Argument uzasadnia tezę, przykład ilustruje argument.",
+      "Teza, argumenty i przykłady, rodzaje argumentów, chwyty erystyczne, perswazja i manipulacja, formy wypowiedzi.",
+      "Zdający tworzy wypowiedź argumentacyjną, rozpoznaje rodzaje argumentów, chwyty erystyczne i techniki manipulacji.",
+      "teza, argumenty, erystyka, perswazja",
+      l(K8, "rozprawka-i-argumentacja") + x(30, "p_argument", "p_erystyka", "p_forma", "e_teza", "p_retoryka_tf")),
+]
+
+M_BIO = [
+    U("komorka-i-metabolizm", "Biologia", "Chemiczne podstawy życia, komórka i metabolizm", "Komórka i metabolizm",
+      "Enzymy obniżają energię aktywacji reakcji.",
+      "Biocząsteczki, budowa komórki prokariotycznej i eukariotycznej, organelle, enzymy, ATP, oddychanie komórkowe i fotosynteza.",
+      "Zdający opisuje budowę i funkcje związków chemicznych w organizmach, budowę organelli, działanie enzymów, oddychanie komórkowe i fotosyntezę.",
+      "biocząsteczki, organelle, enzymy, oddychanie, fotosynteza",
+      s(L1, "chemiczne-podstawy-zycia", "budowa-komorki") + s(L2, "metabolizm-enzymy-i-oddychanie") + x(25, "g_komorka", "b_mikroskop", "b_tf")),
+    U("genetyka", "Biologia", "DNA, podziały komórki i dziedziczenie", "Genetyka",
+      "Allel dominujący ujawnia się już w heterozygocie.",
+      "Budowa i replikacja DNA, kod genetyczny, mitoza i mejoza, prawa Mendla, dziedziczenie cech i mutacje.",
+      "Zdający opisuje budowę DNA, przebieg podziałów komórki, rozwiązuje zadania z genetyki i opisuje mutacje.",
+      "DNA, mitoza, mejoza, prawa Mendla",
+      s(L2, "dna-kod-genetyczny-i-podzialy-komorki") + s(L3, "genetyka-klasyczna-i-dziedziczenie") + s(K8, "genetyka") + x(25, "b_dna", "b_krzyzowka", "b_tf")),
+    U("organizm-czlowieka", "Biologia", "Budowa i funkcjonowanie organizmu człowieka", "Organizm człowieka",
+      "Każdy układ narządów ma swoją funkcję.",
+      "Układ pokarmowy, oddechowy, krążenia, nerwowy i narządy zmysłów, odżywianie i zdrowie.",
+      "Zdający opisuje budowę i funkcje układów narządów człowieka i ich współdziałanie.",
+      "układy narządów, odżywianie, zdrowie",
+      s(K7, "uklad-pokarmowy-i-odzywianie", "uklad-krazenia-i-oddechowy", "uklad-nerwowy-i-zmysly") + x(25, "g_czlowiek", "b_czlowiek", "b_tf")),
+    U("ekologia-i-ewolucja", "Biologia", "Ekologia, ewolucja i ochrona przyrody", "Ekologia i ewolucja",
+      "Dobór naturalny faworyzuje osobniki lepiej przystosowane.",
+      "Populacja, biocenoza, ekosystem, zależności międzygatunkowe, łańcuchy pokarmowe, ewolucja, różnorodność biologiczna i jej ochrona.",
+      "Zdający opisuje zależności w ekosystemach, mechanizmy ewolucji i formy ochrony przyrody.",
+      "ekosystem, ewolucja, ochrona przyrody",
+      s(L3, "ekologia-ewolucja-i-ochrona-przyrody") + s(K8, "ewolucja-i-ekologia", "ochrona-przyrody-i-roznorodnosc") + x(25, "g_ekologia", "b_ekologia", "b_tf")),
+]
+
+M_CHE = [
+    U("budowa-atomu-i-wiazania", "Chemia", "Budowa atomu, układ okresowy i wiązania", "Atom i wiązania",
+      "Liczba protonów = liczba atomowa Z.",
+      "Budowa atomu, izotopy, konfiguracja elektronowa, układ okresowy, elektroujemność, wiązania jonowe, kowalencyjne i metaliczne.",
+      "Zdający opisuje budowę atomu, korzysta z układu okresowego i określa rodzaj wiązania chemicznego.",
+      "atom, izotopy, układ okresowy, wiązania",
+      s(L1, "budowa-atomu-i-uklad-okresowy", "wiazania-chemiczne") + s(K7, "budowa-atomu-i-uklad-okresowy") + x(25, "c_atom", "c_ox", "g_chemia", "c_tf")),
+    U("stechiometria-i-roztwory", "Chemia", "Mol, stechiometria i roztwory", "Stechiometria i roztwory",
+      "n = m : M.",
+      "Masa molowa, liczba moli, obliczenia stechiometryczne, stężenie procentowe i molowe, rozpuszczalność.",
+      "Zdający wykonuje obliczenia stechiometryczne i oblicza stężenia roztworów.",
+      "mol, masa molowa, stężenia",
+      s(L2, "mol-i-stechiometria", "roztwory-kwasy-zasady-i-ph") + s(K7, "substancje-i-ich-wlasciwosci") + x(25, "c_mol", "c_stezenie", "c_wydajnosc", "c_tf")),
+    U("reakcje-kwasy-zasady-i-sole", "Chemia", "Reakcje chemiczne, kwasy, zasady i sole", "Kwasy, zasady i sole",
+      "Kwas + zasada → sól + woda.",
+      "Typy reakcji, tlenki, kwasy, wodorotlenki i sole, dysocjacja, pH, reakcje zobojętniania i strącania.",
+      "Zdający pisze równania reakcji, opisuje właściwości kwasów, zasad i soli, określa odczyn roztworu.",
+      "reakcje, kwasy, zasady, sole, pH",
+      s(K8, "kwasy-i-wodorotlenki", "sole-i-reakcje-chemiczne") + s(K7, "tlen-wodor-i-powietrze") + s(L2, "roztwory-kwasy-zasady-i-ph") + x(25, "c_ph", "c_ox", "g_chemia", "c_stezenie")),
+    U("chemia-organiczna", "Chemia", "Chemia organiczna", "Chemia organiczna",
+      "Alkany mają wzór CₙH₂ₙ₊₂.",
+      "Węglowodory nasycone i nienasycone, alkohole, kwasy karboksylowe, estry, tłuszcze, cukry i białka.",
+      "Zdający rozpoznaje grupy związków organicznych, podaje ich nazwy, wzory i właściwości.",
+      "węglowodory, alkohole, kwasy karboksylowe, estry",
+      s(L3, "weglowodory", "pochodne-weglowodorow-i-zwiazki-w-zywnosci") + s(K8, "zwiazki-wegla") + x(25, "c_organiczna", "g_chemia", "c_tf")),
+]
+
+M_FIZ = [
+    U("kinematyka-i-dynamika", "Fizyka", "Kinematyka i dynamika", "Kinematyka i dynamika",
+      "F = m · a.",
+      "Ruch jednostajny i jednostajnie zmienny, prędkość i przyspieszenie, zasady dynamiki Newtona, siły i tarcie.",
+      "Zdający opisuje ruch, oblicza prędkość, przyspieszenie i drogę, stosuje zasady dynamiki Newtona.",
+      "ruch, prędkość, przyspieszenie, zasady Newtona",
+      s(L1, "kinematyka", "dynamika-i-zasady-newtona") + s(K7, "ruch-i-predkosc", "sily-i-zasady-dynamiki") + x(25, "f_ruch", "f_sila", "f_tf", "g_fizyka")),
+    U("energia-i-grawitacja", "Fizyka", "Praca, energia i grawitacja", "Energia i grawitacja",
+      "Ek = mv²/2, Ep = mgh.",
+      "Praca, moc, energia kinetyczna i potencjalna, zasada zachowania energii, prawo grawitacji i ruch planet.",
+      "Zdający stosuje pojęcia pracy, mocy i energii, zasadę zachowania energii i prawo powszechnego ciążenia.",
+      "praca, moc, energia, grawitacja",
+      s(L2, "praca-moc-i-energia", "grawitacja-i-astronomia") + s(K7, "praca-moc-i-energia") + x(25, "f_energia", "f_grawitacja", "f_cieplo", "f_tf")),
+    U("elektrycznosc-i-magnetyzm", "Fizyka", "Elektryczność i magnetyzm", "Elektryczność i magnetyzm",
+      "U = R · I.",
+      "Ładunek, prąd elektryczny, prawo Ohma, łączenie oporników, moc prądu, pole magnetyczne i indukcja.",
+      "Zdający stosuje prawo Ohma, oblicza opór zastępczy i moc prądu, opisuje zjawiska magnetyczne i indukcję.",
+      "prąd, prawo Ohma, moc, magnetyzm",
+      s(L3, "prad-elektryczny-i-magnetyzm") + s(K8, "prad-elektryczny") + x(25, "f_prad", "g_fizyka", "f_tf")),
+    U("fale-optyka-i-fizyka-jadrowa", "Fizyka", "Drgania, fale, optyka i fizyka jądrowa", "Fale, optyka, jądro",
+      "v = λ · f.",
+      "Drgania i fale, dźwięk, odbicie i załamanie światła, soczewki, promieniowanie jądrowe i rozpad promieniotwórczy.",
+      "Zdający opisuje drgania i fale, zjawiska optyczne, budowę jądra atomowego i rozpady promieniotwórcze.",
+      "fale, optyka, soczewki, promieniotwórczość",
+      s(L3, "fale-swiatlo-i-fizyka-jadrowa") + s(K8, "drgania-i-fale", "optyka") + x(25, "f_fale", "f_jadro", "g_fizyka", "f_tf")),
+]
+
+M_GEO = [
+    U("mapa-i-ziemia", "Geografia", "Mapa, Ziemia we Wszechświecie i atmosfera", "Mapa, Ziemia i atmosfera",
+      "Skala 1 : 100 000 – 1 cm na mapie to 1 km w terenie.",
+      "Skala i odwzorowania, współrzędne geograficzne, ruchy Ziemi, czas strefowy, atmosfera, klimat i strefy klimatyczne.",
+      "Zdający posługuje się mapą, określa skutki ruchów Ziemi i opisuje procesy w atmosferze oraz strefy klimatyczne.",
+      "mapa, skala, ruchy Ziemi, klimat",
+      s(L1, "mapa-i-ziemia-we-wszechswiecie", "atmosfera-i-klimaty-swiata") + s(K8, "klimat-i-strefy-swiata") + x(25, "g_skala", "g_czas", "g_slonce", "g_klimat", "g_strefy", "g_tf")),
+    U("litosfera-i-hydrosfera", "Geografia", "Litosfera i hydrosfera", "Litosfera i hydrosfera",
+      "Skały dzielimy na magmowe, osadowe i przeobrażone.",
+      "Skały i minerały, procesy endogeniczne i egzogeniczne, rzeźba terenu, wody powierzchniowe i podziemne, kontynenty i oceany.",
+      "Zdający opisuje budowę wnętrza Ziemi, procesy kształtujące rzeźbę oraz obieg wody i zasoby wodne.",
+      "skały, rzeźba terenu, wody",
+      s(L2, "litosfera-i-hydrosfera") + s(K8, "kontynenty-i-regiony-swiata") + x(25, "g_skaly", "g_tf")),
+    U("ludnosc-i-gospodarka", "Geografia", "Ludność, urbanizacja i gospodarka świata", "Ludność i gospodarka",
+      "Przyrost naturalny = urodzenia − zgony.",
+      "Rozmieszczenie ludności, przyrost naturalny, migracje, urbanizacja, rolnictwo, przemysł i usługi.",
+      "Zdający opisuje procesy demograficzne, urbanizację i czynniki rozwoju rolnictwa, przemysłu i usług.",
+      "ludność, migracje, urbanizacja, gospodarka",
+      s(L2, "ludnosc-i-urbanizacja") + s(L3, "rolnictwo-przemysl-i-uslugi") + x(25, "g_ludnosc", "g_surowce", "g_tf")),
+    U("geografia-polski", "Geografia", "Środowisko przyrodnicze i gospodarka Polski", "Geografia Polski",
+      "Polska leży w strefie klimatu umiarkowanego przejściowego.",
+      "Położenie, rzeźba, klimat, wody i gleby Polski, ludność i gospodarka, ochrona środowiska.",
+      "Zdający opisuje środowisko przyrodnicze Polski, jego zasoby oraz strukturę ludności i gospodarki.",
+      "środowisko Polski, ludność, gospodarka",
+      s(L3, "srodowisko-i-gospodarka-polski") + s(K7, "srodowisko-przyrodnicze-polski", "ludnosc-i-gospodarka-polski") + x(25, "g_polska", "g_surowce", "g_skala", "g_tf")),
+]
+
+UNITS = {("egzamin-osmoklasisty", "jezyk-polski"): E8_POL, ("egzamin-osmoklasisty", "matematyka"): E8_MAT,
+         ("egzamin-osmoklasisty", "jezyk-angielski"): E8_ANG,
+         ("matura", "jezyk-polski"): M_POL, ("matura", "matematyka"): M_MAT, ("matura", "jezyk-angielski"): M_ANG,
+         ("matura", "biologia"): M_BIO, ("matura", "chemia"): M_CHE, ("matura", "fizyka"): M_FIZ, ("matura", "geografia"): M_GEO}
+
+
+def _L(think, ex, mist, faq):
+    return dict(think=think, ex=ex, mist=mist, faq=faq)
+
+
+LESSONS = {
+    "epoki-literackie": _L(
+        ["Każdą epokę zapamiętaj w trzech krokach: ramy czasowe, najważniejsze idee i hasła, twórcy z ich utworami.",
+         "Pojęcia filozoficzne i estetyczne (np. teocentryzm, humanizm, mesjanizm, scjentyzm) wiążą się zwykle z jedną epoką – to najlepsza wskazówka w zadaniu.",
+         "Gdy porządkujesz utwory chronologicznie, najpierw przypisz je do epok, a dopiero potem porównaj daty w obrębie jednej epoki."],
+        [("Z którą epoką wiąże się hasło „praca u podstaw”?", ["To hasło programu społecznego drugiej połowy XIX wieku.", "Propagowali je pisarze po powstaniu styczniowym."], "z pozytywizmem"),
+         ("Uporządkuj: „Lalka”, „Treny”, „Wesele”, „Pan Tadeusz”.", ["„Treny” – renesans (1580), „Pan Tadeusz” – romantyzm (1834).", "„Lalka” – pozytywizm (1890), „Wesele” – Młoda Polska (1901)."],
+          "„Treny” → „Pan Tadeusz” → „Lalka” → „Wesele”")],
+        [("Mylenie renesansowego antropocentryzmu ze średniowiecznym teocentryzmem.", "W średniowieczu w centrum jest Bóg, w renesansie – człowiek."),
+         ("Przypisywanie sarmatyzmu do oświecenia.", "Sarmatyzm to ideologia baroku; oświeceniowi pisarze go krytykowali.")],
+        [("Ile epok literackich trzeba znać na maturze?", "Od antyku i Biblii przez średniowiecze, renesans, barok, oświecenie, romantyzm, pozytywizm, Młodą Polskę, dwudziestolecie międzywojenne, literaturę wojenną aż po współczesność."),
+         ("Jak szybko rozpoznać epokę utworu?", "Szukaj charakterystycznych idei i motywów: memento mori (średniowiecze), carpe diem (renesans), vanitas (barok), mesjanizm (romantyzm), praca organiczna (pozytywizm), dekadentyzm (Młoda Polska).")]),
+    "lektury-obowiazkowe": _L(
+        ["Do każdej lektury przygotuj krótką kartę: autor, epoka, gatunek, czas i miejsce akcji, najważniejsi bohaterowie i problem utworu.",
+         "Pytania o bohaterów łatwo rozwiązać, kojarząc imię z miejscem akcji (np. Oran – „Dżuma”, Bronowice – „Wesele”).",
+         "Daty wydania pomagają w zadaniach na chronologię, ale ważniejsze jest przypisanie utworu do epoki."],
+        [("Kto jest autorem „Przedwiośnia” i kto jest jego bohaterem?", ["Powieść z 1924 roku napisał Stefan Żeromski.", "Głównym bohaterem jest Cezary Baryka."], "Stefan Żeromski; Cezary Baryka"),
+         ("Jakim gatunkiem jest „Pan Tadeusz”?", ["To obszerny utwór wierszowany ukazujący dzieje szlachty na tle historii.", "Taki utwór nazywamy epopeją."], "epopeja")],
+        [("Mylenie „Dziadów” cz. III z „Kordianem”.", "„Dziady” cz. III napisał Mickiewicz (bohater Konrad), „Kordiana” – Słowacki."),
+         ("Uznawanie „Lalki” za powieść historyczną.", "„Lalka” to powieść realistyczna o współczesnej Prusowi Warszawie; powieścią historyczną jest np. „Potop”.")],
+        [("Czy na maturze trzeba znać szczegóły fabuły?", "Tak: najważniejsze wydarzenia, bohaterów, czas i miejsce akcji oraz problematykę lektur obowiązkowych."),
+         ("Jak zapamiętać autorów lektur?", "Łącz autora z epoką i gatunkiem, np. Prus – pozytywizm – powieść realistyczna („Lalka”), Wyspiański – Młoda Polska – dramat („Wesele”).")]),
+    "teoria-literatury": _L(
+        ["Najpierw ustal rodzaj literacki (epika, liryka, dramat), potem gatunek – gatunki należą do konkretnych rodzajów.",
+         "Środek stylistyczny rozpoznasz po budowie: porównanie ma „jak”, „niby”, „jakby”; uosobienie nadaje cechy ludzkie; oksymoron łączy przeciwieństwa.",
+         "W wersyfikacji liczy się liczba wersów (sonet – 14), układ rymów (abab – krzyżowe, abba – okalające, aabb – parzyste) i typ wiersza."],
+        [("Jaki środek zastosowano w zdaniu „Gorący lód paraliżował mu palce”?", ["„Gorący” i „lód” mają przeciwstawne znaczenia.", "Połączenie przeciwieństw to oksymoron."], "oksymoron"),
+         ("Jak nazywa się układ rymów abba?", ["Pierwszy wers rymuje się z czwartym, drugi z trzecim.", "Rymy „otaczają” środek strofy."], "rymy okalające")],
+        [("Utożsamianie podmiotu lirycznego z narratorem.", "W liryce mówi podmiot liryczny, w epice – narrator."),
+         ("Mylenie symbolu z alegorią.", "Alegoria ma jedno ustalone znaczenie, symbol – wiele znaczeń.")],
+        [("Ile wersów ma sonet?", "Czternaście: dwa czterowiersze i dwa trójwiersze."),
+         ("Czym różni się nowela od opowiadania?", "Nowela ma zwartą, jednowątkową akcję z wyraźnym punktem kulminacyjnym; opowiadanie ma swobodniejszą budowę.")]),
+    "kultura-jezyka": _L(
+        ["Funkcję wypowiedzi określ po tym, czemu ona służy: przekazaniu informacji, wyrażeniu emocji, wpłynięciu na odbiorcę, podtrzymaniu kontaktu czy mówieniu o języku.",
+         "Styl rozpoznasz po słownictwie: urzędowy – formuły i bezosobowość, naukowy – terminy, publicystyczny – ocena i pytania do czytelnika, potoczny – swoboda.",
+         "Błąd językowy nazwij precyzyjnie: pleonazm powtarza znaczenie, błąd fleksyjny dotyczy formy wyrazu, frazeologiczny – zniekształconego związku."],
+        [("Jaką funkcję pełni wypowiedź „Zamknij, proszę, okno.”?", ["Nadawca chce, aby odbiorca coś zrobił.", "To funkcja impresywna (konatywna)."], "impresywna"),
+         ("Jaki błąd jest w wyrażeniu „cofnąć się do tyłu”?", ["Cofać się można tylko do tyłu.", "Wyrażenie powtarza tę samą treść."], "pleonazm")],
+        [("Uznawanie każdego wykrzyknienia za funkcję impresywną.", "Wykrzyknienie wyrażające uczucia to funkcja ekspresywna; impresywna wpływa na odbiorcę."),
+         ("Używanie „bynajmniej” w znaczeniu „przynajmniej”.", "„Bynajmniej” wzmacnia przeczenie: „bynajmniej nie”.")],
+        [("Czym jest norma wzorcowa?", "To staranna odmiana polszczyzny stosowana w tekstach oficjalnych, naukowych i w szkole."),
+         ("Skąd pochodzą związki frazeologiczne?", "Wiele z nich ma źródło w mitologii (syzyfowa praca), Biblii (hiobowa wieść) albo w obserwacji codziennego życia.")]),
+    "retoryka-i-argumentacja": _L(
+        ["W wypowiedzi argumentacyjnej rozróżnij tezę (stanowisko), argument (uzasadnienie) i przykład (ilustrację argumentu).",
+         "Rodzaj argumentu rozpoznasz po źródle: fakty i badania, autorytet, emocje, doświadczenie lub wnioskowanie logiczne.",
+         "Chwyty erystyczne mają wygrać spór bez rzetelnych argumentów: atak na osobę, odwołanie do większości, groźba, litość, fałszywa alternatywa."],
+        [("Jaki chwyt zastosowano w zdaniu „Wszyscy tak robią, więc to musi być dobre”?", ["Mówiący nie podaje uzasadnienia, tylko odwołuje się do większości.", "To argumentum ad populum."], "argumentum ad populum"),
+         ("Czym w rozprawce jest zdanie „Czy warto mieć marzenia?”?", ["To pytanie, na które wypowiedź ma odpowiedzieć.", "Takie pytanie to hipoteza."], "hipoteza")],
+        [("Mylenie argumentu z przykładem.", "Argument to uzasadnienie tezy; przykład (np. z lektury) ilustruje argument."),
+         ("Uznawanie opinii sławnej osoby spoza dziedziny za argument z autorytetu.", "To fałszywy autorytet (argumentum ad verecundiam).")],
+        [("Z jakich części składa się rozprawka?", "Ze wstępu z tezą lub hipotezą, rozwinięcia z argumentami i przykładami oraz zakończenia z wnioskiem."),
+         ("Czym perswazja różni się od manipulacji?", "Perswazja jawnie przekonuje argumentami; manipulacja ukrywa cele i nieuczciwie wpływa na odbiorcę.")]),
+}
+for _u in M_POL:
+    _u["lesson"] = LESSONS.get(_u["slug"])
+
+for _k, _us in UNITS.items():
+    if _k[1] in ("jezyk-polski", "biologia", "chemia", "fizyka", "geografia"):
+        for _u in _us:
+            _u["tab"] = _u["tab"] or (0.12, 0.14)
