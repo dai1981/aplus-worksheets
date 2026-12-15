@@ -24,11 +24,13 @@ EXAM = {
                  area={"pengetahuan-kuantitatif": (1, "Pengetahuan Kuantitatif"), "penalaran-matematika": (2, "Penalaran Matematika"),
                        "pemahaman-bacaan-dan-menulis": (3, "Pemahaman Bacaan dan Menulis"),
                        "literasi-bahasa-indonesia": (4, "Literasi dalam Bahasa Indonesia"),
-                       "literasi-bahasa-inggris": (5, "Literasi dalam Bahasa Inggris")}),
+                       "literasi-bahasa-inggris": (5, "Literasi dalam Bahasa Inggris"), "penalaran-umum": (6, "Penalaran Umum"),
+                       "pengetahuan-dan-pemahaman-umum": (7, "Pengetahuan dan Pemahaman Umum")}),
     "tka": dict(base=980000, name="TKA", url="https://pusmendik.kemendikdasmen.go.id/",
                 area={"matematika": (1, "Matematika"), "bahasa-indonesia": (2, "Bahasa Indonesia"), "bahasa-inggris": (3, "Bahasa Inggris"),
                       "matematika-tingkat-lanjut": (4, "Matematika Tingkat Lanjut"), "fisika": (5, "Fisika"), "kimia": (6, "Kimia"),
-                      "biologi": (7, "Biologi")}),
+                      "biologi": (7, "Biologi"), "bahasa-indonesia-tingkat-lanjut": (8, "Bahasa Indonesia Tingkat Lanjut"),
+                      "bahasa-inggris-tingkat-lanjut": (9, "Bahasa Inggris Tingkat Lanjut")}),
 }
 in_exam.NAMES = re.compile(r"\b(%s)\b" % "|".join(sorted(set(id_common.NAMES), key=len, reverse=True)))
 
@@ -215,8 +217,38 @@ def eng_texts(g, slug):
     return en_id_units.lesson(u.think, u.ex, u.mist), list(u.faq)
 
 
+# ------------------------------------------------------------------ buatan sendiri (id_exam_own)
+def own_makers(w, name, G):
+    import id_exam_own
+    from id_sci import esc
+    f = id_exam_own.MAKERS[name]
+
+    def fn(R, lv):
+        x = f(R, lv)
+        if not x:
+            return None
+        x = dict(x)
+        x["q"], x["e"] = esc(x["q"]), esc(x["e"])
+        x["c"] = [esc(c) for c in x["c"]]
+        return x if four(x) else None
+    return [(w, fn)]
+
+
+def own_texts(w, name):
+    return None, []
+
+
+def lesson_texts(_, key):
+    import id_exam_own
+    from id_sci import esc
+    think, ex, mist, faq = id_exam_own.TEXTS[key]
+    body = id_common.lesson([esc(t) for t in think], [id_common.example(esc(q), [esc(t) for t in st], esc(a)) for q, st, a in ex], [(esc(a), esc(b)) for a, b in mist])
+    return body, [(esc(q), esc(a)) for q, a in faq]
+
+
 # ------------------------------------------------------------------ units
-KINDS = {"m": (mat_makers, mat_texts), "s": (sci_makers, sci_texts), "b": (bin_makers, bin_texts), "e": (eng_makers, eng_texts)}
+KINDS = {"m": (mat_makers, mat_texts), "s": (sci_makers, sci_texts), "b": (bin_makers, bin_texts), "e": (eng_makers, eng_texts),
+         "x": (own_makers, own_texts), "t": (lambda g, s, G: [], lesson_texts)}
 
 
 def makers_of(src, G):
@@ -232,6 +264,10 @@ def texts_of(src):
         if kind == "m":
             mat_unit(g, slug)
         b, f = KINDS[kind][1](g, slug)
+        if kind == "t":
+            body = b
+            faq = f + faq
+            continue
         body = body or b
         faq += f
     return body, faq

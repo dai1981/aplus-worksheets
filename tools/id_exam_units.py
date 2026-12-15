@@ -25,6 +25,16 @@ def e(g, *slugs):
     return [("e", g, x) for x in slugs]
 
 
+def x(w, *names):
+    """soal buatan sendiri (id_exam_own), bobot w setara satu set sumber"""
+    return [("x", w, n) for n in names]
+
+
+def t(key):
+    """teks pelajaran dari id_exam_own.TEXTS (dipakai sebagai isi halaman)"""
+    return [("t", None, key)]
+
+
 # ============================================================ UTBK: Pengetahuan Kuantitatif (TPS)
 PK = [
     U("bilangan-dan-operasi", "TPS", "Bilangan", "Bilangan, Pangkat, dan Bentuk Akar", "Bilangan",
@@ -123,14 +133,14 @@ PBM = [
       "Menyunting tulisan sesuai kaidah ejaan, tanda baca, kata baku, kata serapan, dan pembentukan kata berimbuhan.",
       "kata baku, di sebagai awalan atau kata depan, huruf kapital, tanda baca, kata serapan, imbuhan pe-an dan ke-an",
       b(4, "kata-baku", "penulisan-di-dan-ke", "pemakaian-huruf-kapital") + b(7, "ejaan-dan-tanda-baca")
-      + b(9, "kata-serapan") + b(6, "imbuhan-pe-an-dan-ke-an")),
+      + b(9, "kata-serapan") + b(6, "imbuhan-pe-an-dan-ke-an") + b(12, "kata-baku-dan-penyuntingan")),
     U("kalimat-efektif-dan-paragraf", "TPS", "Kebahasaan", "Kalimat, Kata Hubung, dan Paragraf", "Kalimat dan paragraf",
       "Cari subjek dan predikat dulu, lalu periksa hubungannya.",
       "Unsur kalimat, kata hubung, kalimat majemuk, kalimat langsung dan tidak langsung, ide pokok, fakta dan opini.",
       "Menyusun kalimat yang efektif, memilih kata hubung yang tepat, dan menemukan ide pokok serta fakta dalam paragraf.",
       "subjek, predikat, objek, keterangan, konjungsi, kalimat majemuk, kalimat langsung, ide pokok, fakta dan opini",
       b(5, "subjek-predikat-objek-dan-keterangan", "kata-hubung") + b(8, "kalimat-majemuk")
-      + b(6, "kalimat-langsung-dan-tidak-langsung", "fakta-dan-opini") + b(4, "ide-pokok-dan-kalimat-utama")),
+      + b(6, "kalimat-langsung-dan-tidak-langsung", "fakta-dan-opini") + b(4, "ide-pokok-dan-kalimat-utama") + b(11, "kalimat-efektif") + b(12, "penalaran-dalam-paragraf")),
 ]
 
 # ============================================================ UTBK: Literasi dalam Bahasa Indonesia
@@ -140,15 +150,29 @@ LBI = [
       "Teks deskripsi, prosedur, eksplanasi, berita, eksposisi, ulasan, laporan, tanggapan, diskusi, iklan, dan wawancara.",
       "Memahami isi, struktur, dan kaidah kebahasaan teks informasi dan argumentasi serta menilai gagasan di dalamnya.",
       "struktur dan ciri teks, unsur berita 5W+1H, tesis dan argumen, ulasan, laporan percobaan, teks diskusi",
-      b(7, "teks-deskripsi", "teks-prosedur") + b(5, "teks-eksplanasi", "wawancara") + b(8, "teks-berita", "teks-eksposisi", "teks-ulasan")
+      b(10, "teks-laporan-hasil-observasi") + b(11, "teks-eksplanasi", "karya-ilmiah", "proposal-kegiatan", "teks-resensi")
+      + b(7, "teks-deskripsi", "teks-prosedur") + b(5, "teks-eksplanasi", "wawancara") + b(8, "teks-berita", "teks-eksposisi", "teks-ulasan")
       + b(9, "teks-laporan-percobaan", "teks-tanggapan", "teks-diskusi") + b(6, "iklan-dan-teks-persuasi")),
     U("teks-sastra-dan-majas", "Literasi", "Membaca", "Teks Sastra: Cerpen, Puisi, Pantun, dan Majas", "Teks sastra",
       "Tafsirkan makna dari kata dan peristiwa dalam teks.",
       "Cerpen dan unsur intrinsik, teks narasi dan fantasi, puisi, puisi rakyat, pantun, majas, dan pidato persuasif.",
       "Memahami unsur, makna, dan gaya bahasa karya sastra serta teks persuasif.",
       "tema, tokoh, alur, latar, amanat, rima dan bait, pantun dan syair, majas, pidato persuasif",
-      b(9, "cerpen-dan-unsur-intrinsik") + b(7, "teks-narasi-dan-cerita-fantasi", "puisi-rakyat") + b(6, "puisi")
-      + b(4, "pantun") + b(5, "majas") + b(8, "pidato-persuasif")),
+      b(9, "cerpen-dan-unsur-intrinsik") + b(10, "majas-dan-puisi", "teks-anekdot", "teks-biografi") + b(11, "teks-drama")
+      + b(7, "teks-narasi-dan-cerita-fantasi", "puisi-rakyat") + b(6, "puisi") + b(4, "pantun") + b(5, "majas") + b(8, "pidato-persuasif")),
+    U("teks-argumentasi-dan-penalaran", "Literasi", "Membaca", "Teks Argumentasi, Editorial, dan Penalaran", "Teks argumentasi",
+      "Pisahkan klaim, alasan, dan bukti.",
+      "Editorial, eksposisi, diskusi, debat, negosiasi, ceramah, kritik dan esai, fakta dan opini, serta pola penalaran paragraf.",
+      "Menilai gagasan dan argumen dalam teks, membedakan fakta dan opini, serta mengenali pola penalaran deduktif dan induktif.",
+      "struktur editorial, argumen kuat dan lemah, kesalahan berpikir, fakta dan opini, penalaran deduktif dan induktif, kritik dan esai",
+      b(12, "teks-editorial", "penalaran-dalam-paragraf", "kritik-dan-esai") + b(10, "debat", "teks-negosiasi") + b(11, "teks-ceramah")
+      + b(8, "teks-eksposisi") + b(9, "teks-diskusi") + b(6, "fakta-dan-opini")),
+    U("sastra-lama-dan-sejarah-sastra", "Literasi", "Sastra", "Sastra Lama, Novel Sejarah, dan Angkatan Sastra", "Sastra Indonesia",
+      "Kenali ciri zaman dari bahasa dan temanya.",
+      "Hikayat dan kata arkais, pantun, syair, gurindam, novel sejarah, angkatan sastra Indonesia, dan teks drama.",
+      "Memahami ciri, nilai, dan konteks sejarah karya sastra Indonesia dari sastra lama sampai sastra modern.",
+      "ciri hikayat, kata arkais, nilai dalam hikayat, pantun dan syair, novel sejarah, angkatan sastra, pengarang dan karyanya",
+      b(10, "hikayat") + b(12, "novel-sejarah", "angkatan-sastra-indonesia") + b(7, "puisi-rakyat") + b(11, "teks-drama") + b(4, "pantun")),
 ]
 
 # ============================================================ UTBK: Literasi dalam Bahasa Inggris
@@ -276,14 +300,30 @@ TBI = [
       "Menyunting teks sesuai kaidah ejaan, pembentukan kata, dan struktur kalimat bahasa Indonesia.",
       "kata baku, huruf kapital, tanda baca, kata serapan, imbuhan, unsur kalimat, kalimat majemuk",
       b(4, "kata-baku", "pemakaian-huruf-kapital", "penulisan-di-dan-ke") + b(9, "kata-serapan") + b(7, "ejaan-dan-tanda-baca")
-      + b(6, "imbuhan-pe-an-dan-ke-an", "kalimat-langsung-dan-tidak-langsung") + b(5, "subjek-predikat-objek-dan-keterangan", "kata-hubung") + b(8, "kalimat-majemuk")),
+      + b(6, "imbuhan-pe-an-dan-ke-an", "kalimat-langsung-dan-tidak-langsung") + b(5, "subjek-predikat-objek-dan-keterangan", "kata-hubung") + b(8, "kalimat-majemuk")
+      + b(11, "kalimat-efektif") + b(12, "kata-baku-dan-penyuntingan")),
     U("memahami-teks", "TKA", "Membaca", "Memahami Teks Informasi dan Sastra", "Memahami teks",
       "Tentukan jenis teks, lalu cari gagasan utamanya.",
       "Ide pokok, fakta dan opini, teks berita, eksposisi, ulasan, diskusi, tanggapan, cerpen, puisi, dan majas.",
       "Memahami gagasan, struktur, dan unsur kebahasaan teks informasi maupun teks sastra.",
       "ide pokok, fakta dan opini, struktur teks, unsur intrinsik cerpen, puisi, majas",
       b(4, "ide-pokok-dan-kalimat-utama") + b(6, "fakta-dan-opini", "puisi") + b(8, "teks-berita", "teks-eksposisi", "teks-ulasan")
-      + b(9, "teks-diskusi", "teks-tanggapan", "cerpen-dan-unsur-intrinsik") + b(5, "majas", "teks-eksplanasi")),
+      + b(9, "teks-diskusi", "teks-tanggapan", "cerpen-dan-unsur-intrinsik") + b(5, "majas", "teks-eksplanasi")
+      + b(10, "teks-laporan-hasil-observasi", "majas-dan-puisi") + b(11, "teks-eksplanasi")),
+    U("teks-fungsional-dan-argumentatif", "TKA", "Membaca", "Teks Fungsional dan Argumentatif", "Teks fungsional",
+      "Kenali tujuan teks dari bagian-bagiannya.",
+      "Surat lamaran, proposal, negosiasi, debat, editorial, ceramah, dan iklan, beserta struktur dan kebahasaannya.",
+      "Memahami tujuan, struktur, dan kebahasaan teks fungsional dan argumentatif yang dipakai dalam kehidupan sehari-hari.",
+      "surat lamaran, proposal, negosiasi, debat, editorial, ceramah, iklan, pidato",
+      b(12, "surat-lamaran-pekerjaan", "teks-editorial") + b(11, "proposal-kegiatan", "teks-ceramah") + b(10, "teks-negosiasi", "debat")
+      + b(6, "iklan-dan-teks-persuasi") + b(8, "pidato-persuasif")),
+    U("teks-sastra", "TKA", "Sastra", "Teks Sastra: Cerpen, Puisi, Hikayat, dan Drama", "Teks sastra",
+      "Hubungkan unsur cerita dengan amanatnya.",
+      "Unsur intrinsik cerpen, puisi dan majas, anekdot, hikayat, biografi, drama, dan novel sejarah.",
+      "Memahami unsur, nilai, dan gaya bahasa karya sastra Indonesia, baik lama maupun modern.",
+      "tema, tokoh, alur, latar, amanat, majas, hikayat dan kata arkais, anekdot, biografi, drama, novel sejarah",
+      b(9, "cerpen-dan-unsur-intrinsik") + b(10, "hikayat", "teks-anekdot", "teks-biografi", "majas-dan-puisi") + b(11, "teks-drama") + b(12, "novel-sejarah")
+      + b(7, "puisi-rakyat")),
 ]
 
 # ============================================================ TKA: Bahasa Inggris (wajib)
@@ -387,12 +427,115 @@ TB = [
       "Menjelaskan pewarisan sifat, perubahan materi genetik, evolusi, bioteknologi, serta interaksi dalam ekosistem.",
       "DNA dan RNA, mitosis dan meiosis, persilangan Mendel, mutasi, seleksi alam, bioteknologi, ekosistem",
       s(12, "dna-dan-sintesis-protein", "pembelahan-sel", "pola-pewarisan-sifat", "mutasi", "evolusi")
-      + s(9, "kromosom-dna-dan-gen", "pewarisan-sifat", "bioteknologi", "isu-isu-lingkungan") + s(7, "ekologi-dan-interaksi") + s(10, "perubahan-iklim")),
+      + s(9, "kromosom-dna-dan-gen", "pewarisan-sifat", "bioteknologi", "isu-isu-lingkungan") + s(7, "ekologi-dan-interaksi") + s(10, "perubahan-iklim")
+      + x(30, "genetika", "golongan_darah", "hardy", "kromosom") + x(15, "piramida")),
+]
+
+# ============================================================ UTBK: Penalaran Umum (TPS)
+PU = [
+    U("penalaran-deduktif", "TPS", "Penalaran deduktif", "Penalaran Deduktif: Silogisme dan Implikasi", "Penalaran deduktif",
+      "Simpulan harus pasti benar dari premisnya.",
+      "Silogisme dengan kata semua, sebagian, dan tidak ada, modus ponens, modus tollens, kontraposisi, negasi implikasi, dan simpulan paragraf.",
+      "Menarik simpulan yang sah dari premis dan mengenali simpulan yang tidak dapat ditarik.",
+      "silogisme, premis umum dan khusus, implikasi, modus ponens dan tollens, kontraposisi, negasi, simpulan tidak pasti",
+      t("deduktif") + x(60, "silogisme") + x(25, "implikasi") + b(12, "penalaran-dalam-paragraf")),
+    U("penalaran-induktif", "TPS", "Penalaran induktif", "Penalaran Induktif: Pola Bilangan, Huruf, dan Analogi", "Penalaran induktif",
+      "Cari polanya dulu: selisih, rasio, atau selang-seling.",
+      "Pola bilangan bertingkat dan selang-seling, pola huruf, analogi kata, barisan aritmetika dan geometri.",
+      "Menemukan pola dari beberapa contoh dan memperkirakan kelanjutannya, serta menemukan hubungan yang sama pada pasangan kata.",
+      "pola bilangan, pola huruf, analogi, barisan aritmetika dan geometri, generalisasi",
+      t("induktif") + x(70, "pola_bilangan") + x(20, "pola_huruf") + x(20, "analogi") + m(9, "pola-bilangan-dan-barisan") + m(10, "barisan-dan-deret")),
+    U("penalaran-kuantitatif", "TPS", "Penalaran kuantitatif", "Penalaran Kuantitatif: Membandingkan P dan Q, Urutan", "Penalaran kuantitatif",
+      "Bandingkan dulu, hitung seperlunya.",
+      "Perbandingan nilai P dan Q, persen, pecahan, pangkat, rata-rata, urutan dan posisi, serta rasio.",
+      "Membandingkan dua besaran, menentukan hubungan yang pasti, dan menyusun urutan dari informasi yang tersedia.",
+      "hubungan P dan Q, persen, pecahan, pangkat, rata-rata, urutan, rasio dan proporsi",
+      t("kuantitatif") + x(60, "pq") + x(40, "urutan") + m(7, "rasio-dan-proporsi", "aritmetika-sosial")),
+]
+
+# ============================================================ UTBK: Pengetahuan dan Pemahaman Umum (TPS)
+PPU = [
+    U("kosakata-sinonim-dan-antonim", "TPS", "Kosakata", "Kosakata: Sinonim, Antonim, dan Hubungan Makna", "Kosakata",
+      "Pilih kata yang semakna, bukan sekadar berkaitan.",
+      "Sinonim dan antonim kata ilmiah populer, hubungan makna (hiponimi, homonim, homofon), kata baku, dan kata serapan.",
+      "Memahami makna kata, padanan, lawan kata, dan hubungan makna antarkata dalam bahasa Indonesia.",
+      "sinonim, antonim, hiponimi, homonim, homofon, kata baku, kata serapan, istilah",
+      t("kosakata") + x(40, "sinonim", "antonim") + x(20, "hubungan") + b(3, "sinonim") + b(2, "lawan-kata") + b(9, "kata-serapan")
+      + b(4, "kata-baku") + b(12, "kata-baku-dan-penyuntingan")),
+    U("makna-kata-dalam-konteks", "TPS", "Kosakata", "Makna Kata dalam Konteks, Ungkapan, dan Majas", "Makna dalam konteks",
+      "Baca seluruh kalimat sebelum menentukan makna.",
+      "Polisemi, ungkapan, majas, kata arkais, istilah, dan kalimat efektif dalam teks.",
+      "Menentukan makna kata dan ungkapan sesuai konteks kalimat serta memahami bahasa kiasan.",
+      "polisemi, ungkapan, majas, kata arkais, makna kontekstual, istilah",
+      t("kosakata") + x(40, "konteks") + x(20, "analogi") + b(5, "majas") + b(10, "majas-dan-puisi", "hikayat", "teks-laporan-hasil-observasi") + b(11, "kalimat-efektif")),
+]
+
+# ============================================================ TKA: Bahasa Indonesia Tingkat Lanjut (pilihan)
+TBIL = [
+    U("teks-akademik-dan-ilmiah", "TKA", "Teks akademik", "Teks Akademik: Karya Ilmiah, Proposal, dan Resensi", "Teks akademik",
+      "Sumber dan data menentukan mutu tulisan ilmiah.",
+      "Sistematika karya ilmiah, kutipan dan daftar pustaka, proposal, resensi, laporan hasil observasi, dan teks eksplanasi.",
+      "Memahami dan menyusun teks akademik dengan struktur, kutipan, dan bahasa yang tepat.",
+      "karya ilmiah, kutipan, daftar pustaka, plagiarisme, proposal, resensi, laporan hasil observasi, eksplanasi",
+      b(11, "karya-ilmiah", "proposal-kegiatan", "teks-resensi", "teks-eksplanasi") + b(10, "teks-laporan-hasil-observasi") + b(9, "teks-laporan-percobaan", "teks-diskusi")
+      + b(5, "teks-eksplanasi") + b(7, "teks-deskripsi")),
+    U("argumentasi-dan-penalaran", "TKA", "Argumentasi", "Argumentasi, Editorial, dan Penalaran", "Argumentasi",
+      "Argumen kuat punya klaim, alasan, dan bukti.",
+      "Editorial, debat, kesalahan berpikir, penalaran deduktif dan induktif, silogisme, kritik dan esai.",
+      "Menilai argumen, menarik simpulan yang sah, dan menulis teks argumentatif yang logis.",
+      "editorial, fakta dan opini, debat, kesalahan berpikir, silogisme, implikasi, kritik dan esai",
+      b(12, "teks-editorial", "penalaran-dalam-paragraf", "kritik-dan-esai") + b(10, "debat") + x(25, "silogisme", "implikasi")),
+    U("sastra-indonesia", "TKA", "Sastra", "Sastra Indonesia dari Hikayat sampai Novel Modern", "Sastra Indonesia",
+      "Hubungkan karya dengan zamannya.",
+      "Hikayat, puisi rakyat, angkatan sastra, novel sejarah, drama, anekdot, majas, serta pengarang dan karyanya.",
+      "Memahami perkembangan sastra Indonesia, ciri setiap periode, dan unsur karya sastra.",
+      "hikayat, kata arkais, angkatan sastra, novel sejarah, drama, anekdot, majas, pengarang dan karya",
+      b(10, "hikayat", "teks-anekdot", "majas-dan-puisi") + b(12, "novel-sejarah", "angkatan-sastra-indonesia") + b(11, "teks-drama") + b(7, "puisi-rakyat")),
+    U("kebahasaan-lanjut", "TKA", "Kebahasaan", "Kebahasaan Lanjut: Kalimat Efektif, EYD, dan Kosakata", "Kebahasaan lanjut",
+      "Hemat, tepat, dan sesuai kaidah.",
+      "Kalimat efektif, penyuntingan sesuai EYD, kata baku, kata serapan, surat resmi, sinonim, antonim, dan makna kontekstual.",
+      "Menyunting kalimat dan memilih kata yang tepat sesuai kaidah bahasa Indonesia baku.",
+      "kalimat efektif, ejaan, kata baku, kata serapan, surat lamaran, sinonim, antonim, makna kontekstual",
+      b(11, "kalimat-efektif") + b(12, "kata-baku-dan-penyuntingan", "surat-lamaran-pekerjaan") + b(9, "kata-serapan") + x(25, "sinonim", "antonim", "konteks", "hubungan")
+      + b(7, "ejaan-dan-tanda-baca") + b(4, "pemakaian-huruf-kapital", "penulisan-di-dan-ke") + b(5, "kata-hubung")),
+]
+
+# ============================================================ TKA: Bahasa Inggris Tingkat Lanjut (pilihan)
+TBEL = [
+    U("advanced-grammar", "TKA", "Grammar", "Advanced Grammar: Inversion, Cleft, and Conditionals", "Advanced grammar",
+      "Struktur lanjut mengubah urutan kata untuk menekankan.",
+      "Inversion, cleft sentences, mixed conditionals, modal perfects, future perfect, reporting verbs, dan passive with reporting verbs.",
+      "Memahami dan memakai struktur kalimat bahasa Inggris tingkat lanjut secara tepat.",
+      "inversion, cleft sentences, mixed conditionals, modal perfects, reporting verbs, passive with reporting verbs",
+      e(12, "inversion", "cleft-sentences", "passive-with-reporting-verbs", "sentence-structure-and-style") + e(11, "mixed-conditionals", "modal-perfects", "reporting-verbs", "future-perfect-and-future-continuous")),
+    U("academic-vocabulary", "TKA", "Vocabulary", "Academic Vocabulary and Collocations", "Academic vocabulary",
+      "Kata yang tepat bergantung pada pasangannya.",
+      "Kosakata ekonomi, sains dan teknologi, globalisasi, kolokasi, phrasal verbs, dan pembentukan kata.",
+      "Menguasai kosakata akademik dan kolokasi untuk memahami teks tingkat lanjut.",
+      "vocabulary economy, science and technology, globalisation, collocations, phrasal verbs, word formation",
+      e(12, "vocabulary-economy-and-work", "vocabulary-for-the-exam") + e(11, "vocabulary-science-technology-and-society", "vocabulary-globalisation-and-migration", "collocations-and-phrasal-verbs")
+      + e(10, "word-formation")),
+    U("critical-reading", "TKA", "Reading", "Critical Reading of Complex Texts", "Critical reading",
+      "Bedakan klaim penulis dan bukti yang dipakainya.",
+      "Teks argumentatif dan kompleks: ide pokok, makna tersirat, sikap penulis, dan penghubung antargagasan.",
+      "Membaca kritis teks argumentatif dan kompleks dalam bahasa Inggris.",
+      "argumentative texts, complex texts, main idea, inference, writer’s attitude, linking words in essays",
+      e(12, "reading-complex-texts") + e(11, "reading-argumentative-texts", "linking-words-in-essays") + e(10, "reading-articles-and-stories")),
+    U("formal-writing-and-accuracy", "TKA", "Writing", "Formal Writing and Accuracy", "Formal writing",
+      "Tulisan formal: tepat, ringkas, dan tanpa kesalahan umum.",
+      "Bahasa formal dan informal, surat dan argumen formal, kesalahan umum, it’s time, would rather, had better, dan I wish.",
+      "Menulis teks formal yang akurat dan menghindari kesalahan bahasa Inggris yang umum.",
+      "formal and informal English, formal letters and arguments, common mistakes, it’s time, would rather, I wish",
+      e(12, "formal-letters-and-argument", "writing-for-the-exam", "mistakes-to-avoid-in-the-exam") + e(11, "formal-and-informal-english", "common-mistakes", "its-time-id-rather-and-had-better", "i-wish-and-if-only")
+      + e(10, "formal-letters-and-emails", "linking-words", "confusing-words", "question-tags") + e(11, "review-of-tenses", "conditionals-review")
+      + e(12, "tenses-and-conditionals-for-the-exam", "reported-speech-and-passive-for-the-exam")),
 ]
 
 UNITS = {
     "utbk": {"pengetahuan-kuantitatif": PK, "penalaran-matematika": PM, "pemahaman-bacaan-dan-menulis": PBM,
-             "literasi-bahasa-indonesia": LBI, "literasi-bahasa-inggris": LBE},
+             "literasi-bahasa-indonesia": LBI, "literasi-bahasa-inggris": LBE, "penalaran-umum": PU,
+             "pengetahuan-dan-pemahaman-umum": PPU},
     "tka": {"matematika": TM, "bahasa-indonesia": TBI, "bahasa-inggris": TBE, "matematika-tingkat-lanjut": TML,
-            "fisika": TF, "kimia": TK, "biologi": TB},
+            "fisika": TF, "kimia": TK, "biologi": TB, "bahasa-indonesia-tingkat-lanjut": TBIL,
+            "bahasa-inggris-tingkat-lanjut": TBEL},
 }
