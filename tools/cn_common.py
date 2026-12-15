@@ -294,6 +294,9 @@ def unit(g, slug, sort, dom, std, title, short, meta, key_big, key_sub, body, fa
         dname = DOMAIN_JH[dom] if g >= 7 else ((DOMAIN_LOW.get(dom) if g <= 2 else None) or DOMAIN[dom])
         gslug, seo = "grade-%d" % g, "%s｜%s数学练习题（附答案）" % (title, GRADE_ZH[g])
         code, url = "%s · %s" % (STAGE[g], dname), STD_URL
+    if len(faq) < 2:                          # FAQ が少ないときは本文の「常见错误」の表から足す
+        rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", body)
+        faq = list(faq) + [("“%s”错在哪里？" % plain(a), plain(b)) for a, b in rows[:2]]
     write_unit("cn", "math", gslug, {
         "slug": slug, "title": title,
         "seo_title": seo,

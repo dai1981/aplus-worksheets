@@ -275,7 +275,7 @@ P8 = [("penicillin", "the first antibiotic, discovered by Alexander Fleming from
       ("lipases", "enzymes used in detergents to remove oily stains"), ("pectinases and proteases", "enzymes used to clear fruit juices"), ("Bt toxin", "a protein from Bacillus thuringiensis that kills insect larvae")]
 B8 = [("Which microbe turns milk into curd?", "Lactobacillus (lactic acid bacteria)", ["Saccharomyces", "Rhizobium", "Aspergillus"], "LAB also increase vitamin B₁₂ in curd."),
       ("Why does dough rise when yeast is added?", "yeast produces carbon dioxide by fermentation", ["yeast produces oxygen", "yeast heats the dough", "yeast removes water"], "Used in making bread and idli."),
-      ("What gives Swiss cheese its large holes?", "CO₂ produced by Propionibacterium shermanii", ["air pumped in", "fungus growth", "water bubbles"], ""),
+      ("What gives Swiss cheese its large holes?", "CO₂ produced by Propionibacterium shermanii", ["air pumped in", "fungus growth", "water bubbles"], "The bacterium Propionibacterium shermanii releases CO₂ gas while the cheese ripens; the trapped gas makes the large holes."),
       ("What is the main gas in biogas?", "methane", ["carbon dioxide", "hydrogen", "nitrogen"], "Made by methanogens from cattle dung."),
       ("What is BOD (biochemical oxygen demand)?", "the amount of oxygen used if all organic matter in a litre of water is oxidised by bacteria", ["the oxygen in air", "the oxygen in blood", "the boiling point of water"], "A high BOD means polluted water."),
       ("In sewage treatment, what are flocs?", "masses of bacteria and fungal filaments in the secondary (biological) treatment", ["stones and grit", "large floating objects", "chlorine tablets"], "They break down organic matter."),

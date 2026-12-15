@@ -284,8 +284,8 @@ def _cls(rows, ex, q, back=None):
         if back and R.random() < 0.4:
             good = s
             bad = [x for x, v in rows if v != a]
-            return it(back.format(v=a), good, R.sample(bad, 3), "%s %s" % (cap1(a), ex[a]) if ex else "")
-        return it(q.format(k=s), a, R.sample([v for v in vals if v != a], 3), ex[a] if ex else "")
+            return it(back.format(v=a), good, R.sample(bad, 3), "%s %s" % (cap1(a), ex[a]) if ex else "Na frase “%s”, o termo destacado indica <b>%s</b>." % (good, a))
+        return it(q.format(k=s), a, R.sample([v for v in vals if v != a], 3), ex[a] if ex else "Na frase “%s”, o termo destacado indica <b>%s</b>." % (s, a))
     return mk
 
 

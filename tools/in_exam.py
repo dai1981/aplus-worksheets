@@ -3,8 +3,6 @@
 India entrance exams: JEE Main (subject `jee-main`: physics, chemistry, mathematics) and NEET (UG) (subject `neet`: physics,
 chemistry, biology). One unit = one unit of the NTA syllabus with 1000 questions (50 sets x 20, easy -> exam level).
 Questions come from the Class 11-12 makers of this site (NCERT chapters: gen_in_maths_c11_*/c12_*, in_s11p/c/b, in_s12p/c/b),
-import random as _rnd
-from ws_common import balance as _bal
 from exam-style questions built from their tables (Match List I with List II, which pair is (not) matched, how many of the
 following ...), and from extra makers in in_exam_phys / in_exam_chem / in_exam_math.
 Each source chapter's five sets run from easy to hard, so the level of the exam set picks mostly from the matching chapter set.
@@ -12,6 +10,8 @@ Runner:  python3 in_exam.py jee-main physics [slug|number ...] [--dry]
          seed: 840000 (JEE) / 870000 (NEET) + 10000 x section + sort
 Units are in in_exam_units (JEE[section], NEET[section]).
 """
+import random as _rnd
+from ws_common import balance as _bal
 import glob
 import importlib
 import math
