@@ -124,7 +124,56 @@ def english10():
     return out
 
 
+def sci12(mod):
+    import in_exam as E
+    import importlib
+    try:
+        import cbse_d12
+        DATA = cbse_d12.DATA
+    except ImportError:
+        DATA = {}
+    m = importlib.import_module(mod)
+    out = []
+    E.sci_unit(mod, None) if False else None
+    for x in sorted(E._SCI.get(mod, {}).values(), key=lambda t: t[0]["sort"]) if mod in E._SCI else []:
+        pass
+    E.sci_unit(mod, m.UNITS()[0]["slug"]) if mod not in E._SCI else None
+    for x, _ in sorted(E._SCI[mod].values(), key=lambda t: t[0]["sort"]):
+        title = " ".join(w if w in ("and", "of", "to", "in") else w[0].upper() + w[1:] for w in x["slug"].split("-"))
+        title = {"the-d-and-f-block-elements": "The d- and f-Block Elements", "atoms": "Atoms", "nuclei": "Nuclei"}.get(x["slug"], title)
+        kb = x["kb"] if len(x["kb"]) <= 60 else DATA.get(x["slug"], {}).get("KB", title)
+        ks = x["ks"] if len(x["ks"]) <= 150 else x["ks"][:x["ks"].rfind(";", 0, 150)] + "."
+        out.append(U(x["slug"], x["unit_name"], title, title.lower(), kb, ks, x["std"],
+                     [("s12", mod, x["slug"])], data=DATA.get(x["slug"], {}), topic=x["short"].lower(), chapter=x["chapter"]))
+    return out
+
+
+def maths12():
+    import in_exam as E, glob, re as _re
+    import cbse_m12
+    DATA = cbse_m12.DATA_M
+    E.maths_spec(12, "matrices")
+    out = []
+    for slug, a in sorted(E._MATHS[12].items(), key=lambda t: int(t[1][1])):
+        t = E.maths_texts(12, slug)
+        import in_common
+        dom = in_common.UNITS.get(a[4], a[4])
+        if a[4] == "II" or slug in ("matrices", "determinants"):
+            dom = "Algebra"
+        title = " ".join(w if w in ("and", "of", "to") else w[0].upper() + w[1:] for w in slug.split("-"))
+        d = dict(DATA.get(slug, {}))
+        d.setdefault("SHARE", 0.12)
+        kb = d.get("KB", a[9]) if len(a[9]) > 60 else a[9]
+        ks = a[10] if len(a[10]) <= 150 else a[10][:a[10].rfind(";", 0, 150)] + "."
+        out.append(U(slug, dom, title, title.lower(), kb, ks, a[7], [("m12", slug)], data=d, topic=title.lower(), chapter=int(a[1])))
+    return out
+
+
 def units(exam, sect):
+    if exam == "cbse-class-12":
+        if sect == "mathematics":
+            return maths12()
+        return sci12({"physics": "in_s12p", "chemistry": "in_s12c", "biology": "in_s12b"}[sect])
     if exam == "cbse-class-10" and sect == "english":
         return english10()
     if exam == "cbse-class-10" and sect == "science":

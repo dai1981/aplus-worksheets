@@ -328,6 +328,18 @@ def _texts(u):
             mm = re.search(r"<h2>Common mistakes</h2><ul>(.*?)</ul>", body, re.S)
             mist += re.findall(r"<li>(.*?)</li>", mm.group(1), re.S) if mm else []
             faq += faq0
+        elif s[0] == "m12":
+            t = E.maths_texts(12, s[1])
+            think += t["think"]
+            ex += t["ex"]
+            mist += t["mist"]
+            faq += t["faq"]
+        elif s[0] == "s12":
+            x, _ = E.sci_unit(s[1], s[2])
+            think += x["think"]
+            ex += x["ex"]
+            mist += x["mist"]
+            faq += x["faq"]
         elif s[0] == "s10":
             x, _ = s10_unit(s[1])
             think += x["think"]
@@ -345,6 +357,31 @@ def unit_makers(u):
             makers += [((lambda lv, w=w: w), f) for w, f in s[1]]
         elif s[0] == "m10":
             makers += m10_makers(s[1], s[2] if len(s) > 2 else 1.0)
+        elif s[0] == "m12":
+            makers += E.maths_makers(12, s[1], s[2] if len(s) > 2 else 1.0)
+            tspec = E.maths_spec(12, s[1])
+            t = E.tables(tspec)
+            for rows in t["rows"]:
+                for mk in (E.match_list(rows), pair_maker(rows, True), pair_maker(rows, False)):
+                    if mk:
+                        mk.table = True
+                        tabs.append((lambda lv: 0.5 + lv, mk))
+        elif s[0] == "s12":
+            mk, spec, m = E.sci_makers(s[1], s[2], s[3] if len(s) > 3 else 1.0)
+            makers += mk
+            t = E.tables(spec)
+            fams = getattr(m, "FAM", {})
+            for rows in t["rows"]:
+                for mk2 in (E.match_list(rows), pair_maker(rows, True), pair_maker(rows, False)):
+                    if mk2:
+                        mk2.table = True
+                        tabs.append((lambda lv: 0.5 + lv, mk2))
+            for g in t["groups"]:
+                rows = E.group_rows(g)
+                for mk2 in (E.how_many(g, fams.get(id(g))), E.match_list(rows), pair_maker(rows, True)):
+                    if mk2:
+                        mk2.table = True
+                        tabs.append((lambda lv: 0.5 + lv, mk2))
         elif s[0] == "s10":
             mk, spec, m = s10_makers(s[1], s[2] if len(s) > 2 else 1.0)
             makers += mk

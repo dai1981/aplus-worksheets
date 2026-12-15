@@ -71,8 +71,8 @@ def one_dim(r):
         if p == m:
             return None
         q = "%s is %d × %d and %s is %d × %d. Is %s%s defined?" % (A_, m, n, B_, n, p, B_, A_)
-        right = "No, because %s has %d columns but %s has %d rows" % (B_, p, A_, m)
-        return T(q, right, ["Yes, it is %d × %d" % (n, n), "Yes, because %s%s is defined" % (A_, B_), "Yes, it is %d × %d" % (p, m)],
+        right = "No, %s has %d column%s but %s has %d row%s" % (B_, p, "" if p == 1 else "s", A_, m, "" if m == 1 else "s")
+        return T(q, right, ["Yes, it is a %d × %d matrix" % (n, n), "Yes, because %s%s is defined" % (A_, B_), "Yes, it is a %d × %d matrix" % (p, m)],
                  "For %s%s, the columns of %s (%d) must equal the rows of %s (%d). <b>%s</b>." % (B_, A_, B_, p, A_, m, right))
     x, y = r.choice([(2, 3), (3, 2), (2, 4), (4, 1), (1, 3)])
     u, w = r.choice([(3, 2), (2, 2), (4, 3), (1, 4), (2, 5)])
@@ -85,7 +85,7 @@ def one_dim(r):
         wr = ["Yes, %d × %d" % (x, w), "Yes, %d × %d" % (y, u), "Yes, %d × %d" % (x, u)]
     if len(set(wr + [right])) < 4:
         return None
-    return T(q, right, wr, "%s has %d columns and %s has %d rows. %s" % (A_, y, B_, u, "They match, so the product is %d × %d. <b>%s</b>." % (x, w, right) if y == u else "They do not match. <b>%s</b>." % right))
+    return T(q, right, wr, "%s has %d column%s and %s has %d row%s. %s" % (A_, y, "" if y == 1 else "s", B_, u, "" if u == 1 else "s", "They match, so the product is %d × %d. <b>%s</b>." % (x, w, right) if y == u else "They do not match. <b>%s</b>." % right))
 
 
 # ------------------------------------------------------------ set 4: multiplying
