@@ -72,11 +72,11 @@ def s_indet():
     if t == "00":
         a = R.randint(-4, 4)
         b = R.choice([x for x in range(-5, 6) if x != a])
-        c = R.choice([x for x in range(-5, 6) if x != a])
+        c = R.choice([x for x in range(-5, 6) if x != a and x != b])
         num_ = P2(1, -(a + b), a * b)
         den = P2(1, -(a + c), a * c)
         v = F(a - b, a - c)
-        return M("Calcula %s." % lim(sg(a), "(%s)/(%s)" % (num_, den)), nf(v), W(["0", "no existe", nf(F(b, c)) if c else "1", nf(-v) if v else "1"]), "0/0: factorizamos y simplificamos (x − %s): (%s − %s)/(%s − %s) = <b>%s</b>." % (sg(a), sg(a), "(%s)" % sg(b) if b < 0 else sg(b), sg(a), "(%s)" % sg(c) if c < 0 else sg(c), nf(v)))
+        return M("Calcula %s." % lim(sg(a), "(%s)/(%s)" % (num_, den)), nf(v), W(["0", "no existe", nf(F(b, c)) if c else "1", nf(-v) if v else "1"]), "0/0: factorizamos y simplificamos (x − %s): (%s − %s)/(%s − %s) = <b>%s</b>." % ("(%s)" % sg(a) if a < 0 else sg(a), sg(a), "(%s)" % sg(b) if b < 0 else sg(b), sg(a), "(%s)" % sg(c) if c < 0 else sg(c), nf(v)))
     if t == "conj":
         k = R.choice([1, 4, 9, 16, 25])
         r = int(math.isqrt(k))
