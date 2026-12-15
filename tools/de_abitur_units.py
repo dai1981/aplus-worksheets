@@ -24,6 +24,10 @@ def d(k, *slugs):
     return [("d", "klasse-%d" % k, x) for x in slugs]
 
 
+def x(w, *names):
+    return [("x", w, n) for n in names]
+
+
 def e(k, *slugs):
     return [("e", k, x) for x in slugs]
 
@@ -116,27 +120,28 @@ DEUTSCH = [
       "Epochenmerkmale, Autorinnen und Autoren, Metrum, Reimschema, Stilmittel, Dramenaufbau",
       d(9, "epochen-barock-bis-klassik", "drama-grundbegriffe") + d(10, "epochen-romantik-bis-nachkriegszeit", "lyrik-analysieren")
       + d(11, "aufklaerung-sturm-und-drang-und-klassik", "dramen-analysieren") + d(12, "romantik-realismus-und-moderne", "gedichte-im-epochenvergleich")
-      + d(13, "literatur-nach-1945")),
+      + d(13, "literatur-nach-1945") + x(40, "d_werke", "d_reim")),
     U("epik-sachtexte-und-rhetorik", SACH, "Erzähltexte, Sachtexte und Rhetorik", "Epik, Sachtexte, Rhetorik",
       "Wer spricht mit welchem Ziel zu wem?",
       "Erzählperspektive und Zeitgestaltung, Sachtext- und Argumentationsanalyse, Kommunikationsmodelle, Gesprächs- und Redeanalyse.",
       "Die Schülerinnen und Schüler analysieren Erzähltexte, pragmatische Texte, Gespräche und Reden.",
       "Erzählperspektive, Argumenttypen, Kommunikationsmodelle, rhetorische Mittel",
       d(10, "sachtexte-analysieren", "kommunikationsmodelle", "rhetorik-und-reden") + d(11, "erzaehltexte-analysieren", "argumentation-analysieren")
-      + d(12, "gespraeche-analysieren") + d(13, "rhetorik-im-abitur")),
+      + d(12, "gespraeche-analysieren") + d(13, "rhetorik-im-abitur") + x(30, "d_satz")),
     U("sprache-und-sprachreflexion", SPR, "Sprache und Sprachreflexion", "Sprachreflexion",
       "Sprache verändert sich und prägt das Denken.",
       "Sprachvarietäten, Sprachwandel und Sprachkritik, Spracherwerb, Sprache und Denken, Sprache in Medien und Gesellschaft.",
       "Die Schülerinnen und Schüler reflektieren Sprachvarietäten, Sprachwandel, Spracherwerb und den Zusammenhang von Sprache, Denken und Gesellschaft.",
       "Varietäten, Sprachwandel, Spracherwerb, Sapir-Whorf",
       d(9, "sprachvarietaeten") + d(10, "sprachwandel") + d(11, "sprache-denken-und-wirklichkeit")
-      + d(12, "spracherwerb", "sprachwandel-und-sprachkritik") + d(13, "sprache-medien-und-gesellschaft")),
+      + d(12, "spracherwerb", "sprachwandel-und-sprachkritik") + d(13, "sprache-medien-und-gesellschaft") + x(30, "d_konjunktiv")),
     U("operatoren-und-schreiben-im-abitur", SCHR, "Operatoren und Schreiben im Abitur", "Operatoren und Schreiben",
       "Der Operator sagt dir, was du tun sollst.",
       "Operatoren, Interpretation und Erörterung, Zitieren und Textbelege, Kommasetzung.",
       "Die Schülerinnen und Schüler verstehen Operatoren, belegen Aussagen mit Zitaten und schreiben normgerecht.",
       "Operatoren, Interpretation, Erörterung, Zitieren, Kommasetzung",
-      d(13, "operatoren-im-abitur", "interpretieren-und-eroertern") + d(9, "zitieren-und-textbelege", "kommasetzung-im-ueberblick")),
+      d(13, "operatoren-im-abitur", "interpretieren-und-eroertern") + d(9, "zitieren-und-textbelege", "kommasetzung-im-ueberblick")
+      + x(30, "d_satz", "d_konjunktiv")),
 ]
 
 EG, EW, EL, EK = "Grammatik", "Wortschatz", "Leseverstehen", "Sprachmittlung und Schreiben"
@@ -195,21 +200,22 @@ BIOLOGIE = [
       "Zellorganellen, Membrantransport, Enzymkinetik, Zellatmung, Fotosynthese",
       s(7, "fotosynthese-und-zellatmung") + s(8, "vom-einzeller-zum-vielzeller") + s(10, "stoffwechsel-und-enzyme")
       + s(11, "zellbiologie-und-biomembranen", "enzyme-und-enzymkinetik", "zellatmung-und-energiestoffwechsel")
-      + s(13, "fotosynthese-lichtreaktion-und-calvin-zyklus")),
+      + s(13, "fotosynthese-lichtreaktion-und-calvin-zyklus") + x(40, "b_zelle")),
     U("genetik", "Information und Kommunikation", "Genetik und Gentechnik", "Genetik",
       "DNA → mRNA → Protein.",
       "DNA und Zellteilung, Mendel, Proteinbiosynthese, Genregulation, molekulargenetische Methoden, Humangenetik und Gentechnik.",
       "Die Schülerinnen und Schüler erklären die Speicherung und Weitergabe genetischer Information und bewerten gentechnische Verfahren.",
       "Proteinbiosynthese, Genregulation, PCR, Stammbaumanalyse, Mendel",
       s(9, "genetik-dna-und-zellteilung", "vererbung-und-mendel") + s(10, "gentechnik-und-biotechnologie")
-      + s(12, "proteinbiosynthese-und-genregulation", "molekulargenetische-methoden", "humangenetik-und-stammbaumanalyse")),
+      + s(12, "proteinbiosynthese-und-genregulation", "molekulargenetische-methoden", "humangenetik-und-stammbaumanalyse")
+      + x(30, "b_dna", "b_mutation") + x(20, "b_mendel")),
     U("neurobiologie-hormone-und-immunsystem", "Information und Kommunikation", "Neurobiologie, Hormone und Immunsystem", "Neurobiologie",
       "Aktionspotenzial: Alles-oder-nichts.",
       "Nervenzelle, Ruhe- und Aktionspotenzial, Synapsen, Sinnesorgane, Hormone und Regelkreise, Immunsystem.",
       "Die Schülerinnen und Schüler erklären Erregungsleitung, synaptische Übertragung, hormonelle Regelung und Immunreaktionen.",
       "Aktionspotenzial, Synapse, Regelkreis, Immunantwort",
       s(8, "sinnesorgane", "nervensystem-und-gehirn", "infektionen-und-immunsystem") + s(9, "hormone-und-regelung")
-      + s(12, "neurobiologie-und-synapsen")),
+      + s(12, "neurobiologie-und-synapsen") + x(35, "b_neuro")),
     U("oekologie-und-evolution", "System und Entwicklung", "Ökologie und Evolution", "Ökologie und Evolution",
       "Energie fließt, Stoffe kreisen; Selektion passt an.",
       "Umweltfaktoren, Populationen, Energiefluss und Stoffkreisläufe, nachhaltige Nutzung, Evolutionsfaktoren und Artbildung.",
@@ -217,7 +223,7 @@ BIOLOGIE = [
       "Toleranzkurven, Populationswachstum, Kohlenstoffkreislauf, Selektion, Isolation",
       s(7, "oekosystem-wald", "oekosystem-see", "wirbellose-tiere") + s(9, "oekologie-und-stoffkreislaeufe") + s(10, "evolution")
       + s(11, "oekologie-populationen-und-umweltfaktoren")
-      + s(13, "energiefluss-und-stoffkreislaeufe", "oekosysteme-und-nachhaltigkeit", "evolutionstheorie-und-artbildung")),
+      + s(13, "energiefluss-und-stoffkreislaeufe", "oekosysteme-und-nachhaltigkeit", "evolutionstheorie-und-artbildung") + x(35, "b_population")),
 ]
 
 CHEMIE = [
@@ -227,21 +233,23 @@ CHEMIE = [
       "Die Schülerinnen und Schüler erklären Stoffeigenschaften mit Bindungen und beschreiben Reaktionsgeschwindigkeit und chemisches Gleichgewicht.",
       "Bindungsarten, Wasserstoffbrücken, Katalysator, Massenwirkungsgesetz, Le Chatelier",
       s(8, "atombau-und-periodensystem", "salze-und-ionenbindung") + s(9, "molekuele-und-elektronenpaarbindung")
-      + s(11, "molekuelstruktur-und-zwischenmolekulare-kraefte", "reaktionsgeschwindigkeit", "chemisches-gleichgewicht") + s(7, "chemische-reaktionen")),
+      + s(11, "molekuelstruktur-und-zwischenmolekulare-kraefte", "reaktionsgeschwindigkeit", "chemisches-gleichgewicht") + s(7, "chemische-reaktionen")
+      + x(40, "c_gleichgewicht") + x(25, "c_stoffmenge")),
     U("saeuren-basen-und-redox", "Donator-Akzeptor-Konzept", "Säuren, Basen, Redoxreaktionen und Elektrochemie", "Säure-Base und Redox",
       "Protonen bei Säure-Base, Elektronen bei Redox.",
       "Brønsted-Konzept, pH-Wert, Titration und Puffer, Oxidationszahlen, galvanische Zellen, Batterien und Elektrolyse.",
       "Die Schülerinnen und Schüler beschreiben Säure-Base- und Redoxreaktionen mit dem Donator-Akzeptor-Konzept und berechnen pH-Werte.",
       "pH-Wert, Titration, Puffer, Oxidationszahl, galvanische Zelle, Elektrolyse",
       s(8, "metalle-und-redoxreaktionen") + s(9, "saeuren-und-laugen", "neutralisation-und-stoffmenge")
-      + s(12, "saeure-base-gleichgewichte-und-ph-wert", "titration-und-puffer", "redoxreaktionen-und-elektrochemie", "batterien-akkus-und-elektrolyse")),
+      + s(12, "saeure-base-gleichgewichte-und-ph-wert", "titration-und-puffer", "redoxreaktionen-und-elektrochemie", "batterien-akkus-und-elektrolyse")
+      + x(40, "c_ph", "c_elektro")),
     U("organische-chemie", "Stoff-Teilchen-Beziehungen", "Organische Chemie, Kunststoffe und Naturstoffe", "Organische Chemie",
       "Die funktionelle Gruppe bestimmt die Stoffklasse.",
       "Kohlenwasserstoffe, Alkohole und Carbonsäuren, Isomerie, Reaktionsmechanismen, Aromaten, Kunststoffe und Naturstoffe.",
       "Die Schülerinnen und Schüler ordnen organische Stoffe Stoffklassen zu, beschreiben Reaktionsmechanismen und den Aufbau von Kunststoffen und Naturstoffen.",
       "Alkane, Alkohole, Isomerie, Substitution, Polymerisation, Kohlenhydrate, Proteine",
       s(10, "kohlenwasserstoffe", "alkohole-und-carbonsaeuren", "kunststoffe") + s(11, "funktionelle-gruppen-und-isomerie")
-      + s(13, "organische-reaktionsmechanismen", "aromaten-und-farbstoffe", "kunststoffe-und-polymerisation", "naturstoffe-kohlenhydrate-fette-und-proteine")),
+      + s(13, "organische-reaktionsmechanismen", "aromaten-und-farbstoffe", "kunststoffe-und-polymerisation", "naturstoffe-kohlenhydrate-fette-und-proteine") + x(35, "c_organik")),
 ]
 
 PHYSIK = [
@@ -252,7 +260,7 @@ PHYSIK = [
       "Würfe, Newtonsche Gesetze, Impulserhaltung, Zentripetalkraft, Interferenz",
       s(8, "arbeit-energie-und-leistung") + s(10, "beschleunigte-bewegung", "newtonsche-gesetze")
       + s(11, "kinematik-und-wurfbewegungen", "impuls-und-stoesse", "kreisbewegung-und-gravitation", "mechanische-schwingungen")
-      + s(12, "wellen-und-interferenz")),
+      + s(12, "wellen-und-interferenz") + x(25, "p_wurf", "p_kreis", "p_schwingung", "p_welle", "p_mechanik") + x(15, "p_gravitation")),
     U("elektrizitaet-und-felder", "Elektrizität und Felder", "Elektrizität, Felder und Induktion", "Elektrizität und Felder",
       "Lorentzkraft: bewegte Ladung im Magnetfeld.",
       "Widerstand und Leistung, elektrisches Feld und Kondensator, Magnetfeld, Lorentzkraft, Induktion und elektromagnetische Schwingungen.",
@@ -260,14 +268,14 @@ PHYSIK = [
       "Ohmsches Gesetz, Kondensator, Lorentzkraft, Induktion, Schwingkreis",
       s(9, "elektrischer-widerstand-und-ohmsches-gesetz", "elektrische-energie-und-leistung", "elektromagnetismus") + s(10, "induktion-und-generator")
       + s(12, "elektrisches-feld-und-kondensator", "magnetfeld-und-lorentzkraft", "elektromagnetische-induktion")
-      + s(13, "elektromagnetische-schwingungen-und-wellen")),
+      + s(13, "elektromagnetische-schwingungen-und-wellen") + x(40, "p_kondensator", "p_magnet")),
     U("quanten-atom-und-kernphysik", "Quanten- und Atomphysik", "Quanten-, Atom- und Kernphysik", "Quanten- und Kernphysik",
       "Licht besteht aus Photonen mit E = h · f.",
       "Photoeffekt, Quantenobjekte, Atomhülle und Spektren, Atomkern, Radioaktivität und Kernenergie.",
       "Die Schülerinnen und Schüler erklären Quantenphänomene, Atomspektren, Radioaktivität und Kernreaktionen.",
       "Photoeffekt, Energieniveaus, Zerfallsarten, Halbwertszeit",
       s(10, "radioaktivitaet", "kernenergie-und-energieversorgung")
-      + s(13, "quantenobjekte-und-photoeffekt", "atomhuelle-und-spektren", "atomkern-und-radioaktivitaet")),
+      + s(13, "quantenobjekte-und-photoeffekt", "atomhuelle-und-spektren", "atomkern-und-radioaktivitaet") + x(45, "p_quanten", "p_zerfall")),
 ]
 
 UNITS = {"mathematik": MATHEMATIK, "deutsch": DEUTSCH, "englisch": ENGLISCH, "biologie": BIOLOGIE, "chemie": CHEMIE, "physik": PHYSIK}

@@ -331,15 +331,48 @@ def eng_texts(k, slug):
     return D.lesson(u.think, [D.example(q, st, a) for q, st, a in u.ex], u.mist), list(u.faq)
 
 
+# ------------------------------------------------------------------ x: eigene Rechen- und Wissensaufgaben (de_abitur_own), Gewicht statt Klasse
+def own_makers(w, name, G):
+    import de_abitur_own
+    import de_sci
+    f = de_abitur_own.MAKERS[name]
+
+    def fn(R, lv):
+        it = f(R, lv)
+        if not it:
+            return None
+        it = dict(it)
+        it["q"], it["e"] = de_sci.esc(it["q"]), de_sci.esc(it["e"])
+        it["c"] = [de_sci.esc(c) for c in it["c"]]
+        for t_ in [it["q"], it["e"]] + it["c"]:
+            de_sci.ok_text(t_, name)
+        return it if four(it) else None
+    return [(lambda lv, w=w: w * (0.6 + 0.8 * lv), fn)]
+
+
+def own_texts(w, name):
+    return None, []
+
+
 # ------------------------------------------------------------------ units
-KINDS = {"m": (gen_makers, gen_texts), "o": (ober_makers, ober_texts), "s": (sci_makers, sci_texts),
+KINDS = {"x": (own_makers, own_texts), "m": (gen_makers, gen_texts), "o": (ober_makers, ober_texts), "s": (sci_makers, sci_texts),
          "d": (deu_makers, deu_texts), "e": (eng_makers, eng_texts)}
 
 
+TABLE_SHARE = 0.22
+
+
 def makers_of(src, G):
+    """Zuordnungs- und Zählaufgaben bekommen zusammen etwa TABLE_SHARE der Gewichte"""
     out = []
     for kind, g, slug in src:
         out += KINDS[kind][0](g, slug, G)
+    avg = lambda w: sum((w(i / 10) if callable(w) else w) for i in range(11)) / 11
+    tab = sum(avg(w) for w, f in out if getattr(f, "table", False))
+    reg = sum(avg(w) for w, f in out if not getattr(f, "table", False))
+    if tab:
+        k = TABLE_SHARE / (1 - TABLE_SHARE) * reg / tab
+        out = [((lambda lv, w=w, k=k: w(lv) * k) if getattr(f, "table", False) else w, f) for w, f in out]
     return out
 
 
