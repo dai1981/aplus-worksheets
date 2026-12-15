@@ -76,8 +76,8 @@ def longq(kinds):
                        "The last sentence states the conclusion the passage supports: <b>%s</b> The other choices repeat the old view, go too far or change the topic." % ans)
         if k == "inf":
             ans = cap(r["inf"]) + "."
-            return mcq("%s<br><br>It can most reasonably be inferred from the passage that:" % show(s, order), ans, [cap(w) + "." for w in r["infw"]],
-                       "This follows directly from the finding: <b>%s</b> The other choices are not supported by the passage." % ans)
+            return mcq("%s<br><br>It can most reasonably be inferred from the passage that:" % show(s, order), ans, [cap(max(r["infw"], key=len)) + ".", cap(r["old"]) + ".", cap(r["over"]) + "."],
+                       "This follows directly from the finding: <b>%s</b> The other choices repeat the earlier view the passage challenges, go further than the evidence, or are not supported by the passage." % ans)
         if k == "func":
             m = R.choice(order)
             return mcq("%s<br><br>The underlined sentence mainly serves to:" % show(s, order, m), FN[m][3].lower() + FN[m][4:-1] if FN[m].startswith("It ") else FN[m],

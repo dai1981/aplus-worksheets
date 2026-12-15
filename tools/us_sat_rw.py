@@ -240,7 +240,10 @@ def infer(R, lv):
         text = " ".join(passage(R, r, p, ("bg", "meth", "find")))
         text = text.replace("To test this idea, %s" % p["they"], "%s" % p["team"])
         q = "%s This suggests that ______<br><br>Which choice most logically completes the text?" % text
-        return mcq(q, r["inf"] + ".", [w + "." for w in r["infw"]], "The finding (%s) leads most directly to this conclusion: <b>%s.</b> The other choices are not supported or contradict the text." % (
+        ws = [max(r["infw"], key=len), r["old"], r["over"]]
+        if len(r["inf"]) > 1.4 * max(len(w) for w in ws):
+            ws[ws.index(min(ws, key=len))] = other(R, r, "inf")
+        return mcq(q, r["inf"] + ".", [w + "." for w in ws], "The finding (%s) leads most directly to this conclusion: <b>%s.</b> The other choices contradict the finding, go further than the evidence, or are not supported by the text." % (
             r["find"], r["inf"]))
     text = "For years, many researchers assumed that %s. However, %s %s. %s found that %s. Taken together, these findings suggest that ______" % (
         r["old"], p["team"][0].lower() + p["team"][1:], r["meth"], cap(p["they"]), r["find"])
@@ -350,7 +353,8 @@ def cross(R, lv):
                    "Text 1 states that %s; Text 2 reports that %s, which goes against it. <b>%s</b>" % (r["old"], r["find"], ans))
     if k == "respond":
         ans = "By arguing that the finding that %s challenges that view" % r["find"]
-        wr = ["By agreeing that %s" % r["old"], "By claiming that %s" % r["over"], "By noting that %s" % r["weak"]]
+        wr = ["By agreeing that %s, since the finding in Text 2 supports that view" % r["old"], "By claiming that the finding in Text 2 proves that %s" % r["over"],
+              "By noting that %s, which shows that the view in Text 1 is correct" % r["weak"]]
         return mcq("%s<br><br>%s<br><br>Based on the texts, how would %s most likely respond to the view of the %ss in Text 1?" % (t1, t2, nm, r["role"]), ans, wr,
                    "Text 2's result contradicts Text 1's conclusion, so the response would point to it: <b>%s</b>." % (ans[0].lower() + ans[1:]))
     ans = "Text 1 and Text 2 are both concerned with %s." % r["sub"]

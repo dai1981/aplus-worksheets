@@ -53,33 +53,33 @@ SETTINGS = [
 IMPRESS_WRONG = ["bright and busy", "new and modern", "warm and welcoming", "noisy and crowded", "clean and tidy"]
 OBJECTS = [("a rusty tin box", "box"), ("a leather notebook", "notebook"), ("a small wooden chest", "chest"), ("a folded map", "map"),
            ("a glass bottle with a note inside", "bottle"), ("an old brass key", "key"), ("a bundle of old photographs", "photographs")]
-MOVE = [("trudged", "trudged up the overgrown path", "walked slowly and heavily", ["ran quickly", "skipped happily", "crawled on hands and knees"]),
-        ("ventured", "ventured through a gap in the fence", "went somewhere that might be risky", ["ran away quickly", "looked through a window", "called for help"]),
-        ("crept", "crept slowly forward", "moved slowly and quietly", ["jumped up and down", "moved noisily", "raced ahead"]),
-        ("clambered", "clambered over a pile of fallen branches", "climbed awkwardly, using hands and feet", ["jumped easily", "walked round", "slid down"]),
-        ("edged", "edged closer to the doorway", "moved slowly and carefully, a little at a time", ["sprinted", "marched loudly", "turned away"]),
-        ("tiptoed", "tiptoed forward", "walked quietly on the tips of their toes", ["stamped heavily", "ran very fast", "hopped on one foot"])]
-LOOK = [("peered", "peered into the gloom", "looked closely, trying hard to see", ["shouted loudly", "closed both eyes", "walked away"]),
-        ("scanned", "scanned every corner with the torch", "looked quickly across the whole area", ["switched off", "drew a picture of", "cleaned"]),
-        ("squinted", "squinted into the darkness", "looked with eyes partly closed to see better", ["smiled", "shouted", "laughed"]),
-        ("gazed", "gazed around in wonder", "looked steadily for a long time", ["glanced for a second", "ran around", "shouted out"]),
-        ("rummaging", "was already rummaging through a pile of rubbish", "searching by moving things around", ["sleeping", "sitting quietly", "throwing stones"])]
-HOLD = [("grasped", "grasped it firmly", "took hold of it tightly", ["kicked it", "dropped it", "looked at it"]),
-        ("prised", "prised it free with a stick", "forced it out by levering it", ["painted it", "threw it away", "hid it again"]),
-        ("tugged", "tugged at it with both hands", "pulled hard", ["pushed gently", "tapped", "stroked"]),
-        ("eased", "eased it out", "moved it gently and carefully", ["yanked it roughly", "smashed it", "ignored it"])]
+MOVE = [("trudged", "trudged up the overgrown path", "walked slowly and heavily", ["ran quickly and lightly", "skipped happily along", "crawled on hands and knees"]),
+        ("ventured", "ventured through a gap in the fence", "went somewhere that might be risky", ["ran away as fast as they could", "looked in through a window", "called loudly for help"]),
+        ("crept", "crept slowly forward", "moved slowly and quietly", ["jumped up and down with joy", "moved noisily and quickly", "raced ahead of the others"]),
+        ("clambered", "clambered over a pile of fallen branches", "climbed awkwardly, using hands and feet", ["jumped over it easily in one go", "walked all the way round it", "slid down it on their backs"]),
+        ("edged", "edged closer to the doorway", "moved slowly and carefully, a little at a time", ["ran towards it as fast as possible", "marched loudly up to it", "turned away and went back"]),
+        ("tiptoed", "tiptoed forward", "walked quietly on the tips of their toes", ["stamped heavily on their heels", "ran forward very fast", "hopped along on one foot"])]
+LOOK = [("peered", "peered into the gloom", "looked closely, trying hard to see", ["shouted loudly into the dark", "closed both eyes tightly", "walked away without looking"]),
+        ("scanned", "scanned every corner with the torch", "looked quickly across the whole area", ["switched off the torch", "drew a careful picture of", "cleaned every surface of"]),
+        ("squinted", "squinted into the darkness", "looked with eyes partly closed to see better", ["smiled with wide-open eyes", "shouted as loudly as possible", "laughed with eyes shut"]),
+        ("gazed", "gazed around in wonder", "looked steadily for a long time", ["glanced for just a second", "ran around in circles", "shouted out in surprise"]),
+        ("rummaging", "was already rummaging through a pile of rubbish", "searching by moving things around", ["sleeping on top of the pile", "sitting quietly and watching", "throwing stones at it"])]
+HOLD = [("grasped", "grasped it firmly", "took hold of it tightly", ["kicked it out of the way", "dropped it on the floor", "looked at it without touching"]),
+        ("prised", "prised it free with a stick", "forced it out by levering it", ["painted it a bright colour", "threw it far away", "hid it again under the stones"]),
+        ("tugged", "tugged at it with both hands", "pulled hard", ["pushed it gently away", "tapped it lightly", "stroked it softly"]),
+        ("eased", "eased it out", "moved it gently and carefully", ["yanked it out roughly", "smashed it to pieces", "ignored it completely"])]
 SIMS = [("The door creaked open like a groan from someone very old.", "simile", "The door was old and stiff.",
-         ["The door was brand new.", "The door was made of glass.", "Someone was standing behind the door."]),
+         ["The door was brand new and opened easily.", "The door was made of glass and let in the light.", "Someone old was standing behind the door."]),
         ("Silence wrapped around them like a thick blanket.", "simile", "It was completely quiet.",
-         ["It was very warm.", "It was very noisy.", "They were feeling sleepy."]),
+         ["It was very warm, like being under a blanket.", "It was very noisy, so they covered their ears.", "They were feeling sleepy and wanted to rest."]),
         ("Dust hung in the air like a fine grey mist.", "simile", "There was a lot of dust floating in the air.",
-         ["It was raining outside.", "The air was fresh and clean.", "Someone had lit a fire."]),
+         ["It was raining hard outside the window.", "The air was fresh, clean and easy to breathe.", "Someone had lit a fire, and smoke filled the room."]),
         ("Shadows crept across the floor towards them.", "personification", "The shadows seemed to move, making the place feel creepy.",
-         ["The shadows were very small.", "It was a bright sunny day.", "Somebody was walking towards them."]),
+         ["The shadows were very small and hard to notice.", "It was a bright sunny day with no shadows at all.", "Somebody was walking slowly towards them."]),
         ("The wind moaned through the gaps in the walls.", "personification", "The wind made a low, sad, eerie sound.",
-         ["The wind was completely still.", "Someone was crying.", "The wind was warm and gentle."]),
+         ["The wind had stopped and the air was completely still.", "Someone was crying quietly in the next room.", "The wind was warm and gentle, like a summer breeze."]),
         ("Their torch beam trembled like a frightened animal.", "simile", "The torch was shaking because the person holding it was nervous.",
-         ["The torch was very bright.", "An animal was in the room.", "The battery was running out."])]
+         ["The torch was very bright and lit up the whole room.", "A frightened animal was hiding somewhere in the room.", "The battery was running out, so the light flickered."])]
 FEAR = [("hung back near the entrance", "nervous"), ("pulled {his} coat tightly around {him}", "uneasy"), ("glanced nervously over {his} shoulder", "nervous"),
         ("stopped and listened, hardly daring to breathe", "frightened")]
 FQUOTE = ["Maybe we should go back", "I don't like this", "What if someone sees us?", "It's getting dark"]
@@ -91,33 +91,33 @@ WHERE = {"trudged": "boc", "ventured": "bo", "clambered": "bo", "edged": "ba", "
 INSIDE = ("box", "chest", "notebook", "bottle")
 ALL = ("box", "chest", "notebook", "bottle", "map", "key", "photographs")
 ENDINGS = [("Inside was a hand-drawn map with a red cross beside the old well. {h} looked at {f} and grinned.",
-            "They will go and search near the old well.", ["They will throw the map away.", "They will go home and forget about it.", "They will draw their own map."],
+            "They will go and search near the old well.", ["They will throw the map away and go home.", "They will go home and forget about it.", "They will draw their own map of the town."],
             "They find a map that leads somewhere new.", False, "The map shows a red cross beside the well, and {h} grins at {f}, so they are likely to go and look.", INSIDE),
            ("Just then, footsteps crunched on the path outside. Someone was coming.",
-            "Someone will find them there.", ["They will find a second treasure.", "It will start to snow.", "They will fall asleep."],
+            "Someone will find them there.", ["They will find a second treasure in the dark.", "It will start to snow very heavily.", "They will both lie down and fall asleep."],
             "They hear someone coming.", True, "Footsteps outside tell us that someone is about to arrive.", ALL),
            ("A label on the back read: 'Property of Mrs Hale, Rose Cottage.' {h} knew exactly where Rose Cottage was.",
-            "They will take it back to Mrs Hale at Rose Cottage.", ["They will sell it at the market.", "They will hide it again.", "They will post it to the museum."],
+            "They will take it back to Mrs Hale at Rose Cottage.", ["They will sell it at the market on Saturday.", "They will hide it again where they found it.", "They will post it to the museum in London."],
             "They find out who it belongs to.", False, "The label names the owner, and {h} knows where she lives, so they will probably return it.", ALL),
            ("Thunder rumbled overhead, and the first fat drops of rain began to fall.",
-            "They will hurry home before the storm gets worse.", ["They will have a picnic.", "They will go for a swim.", "They will sunbathe."],
+            "They will hurry home before the storm gets worse.", ["They will sit down and have a picnic.", "They will go for a swim in the lake.", "They will lie in the sun until evening."],
             "A storm begins.", True, "Thunder and rain suggest a storm is coming, so they will probably hurry home.", ALL),
            ("Beneath it lay a second, much smaller key, tied with a red ribbon. {h} turned it over and over in {his} hand.",
-            "They will look for the lock that the small key opens.", ["They will throw the key into the lake.", "They will give up and go home.", "They will make a new key."],
+            "They will look for the lock that the small key opens.", ["They will throw the key into the lake.", "They will give up and go home for tea.", "They will make a copy of the new key."],
             "They find a second key.", True, "A mysterious key suggests they will try to find what it opens.", ALL),
            ("Then, from somewhere below them, came a loud thud.",
-            "They will go to find out what made the noise.", ["They will start singing.", "They will forget about the noise.", "They will fall asleep."],
+            "They will go to find out what made the noise.", ["They will start singing to feel braver.", "They will forget about the noise at once.", "They will both lie down and fall asleep."],
             "They hear a strange noise.", True, "A sudden noise usually makes characters go and investigate.", ALL),
            ("{h} glanced at {his} watch. It was ten to six, and Mum had said to be home by six.",
-            "They will hurry home with what they have found.", ["They will stay out all night.", "They will hide the watch.", "They will start exploring somewhere else."],
+            "They will hurry home with what they have found.", ["They will stay out exploring all night.", "They will hide the watch so Mum cannot see it.", "They will start exploring somewhere else."],
             "They must be home by six.", False, "They have only ten minutes to get home, so they will probably hurry home.", ALL),
            ("Then a beam of light swept across the walls. A torch was coming closer.",
-            "Someone with a torch will find them.", ["They will find a second treasure.", "It will start to snow.", "They will fall asleep."],
+            "Someone with a torch will find them.", ["They will find a second treasure in the dark.", "It will start to snow very heavily.", "They will both lie down and fall asleep."],
             "They see a torch coming closer.", True, "A torch coming closer means that someone is about to find them.", ALL),
            ("{h} tucked it carefully into {his} bag. 'Let's show Mr Patel at the museum tomorrow,' {he} said.",
-            "They will take it to the museum to show Mr Patel.", ["They will throw it in the bin.", "They will bury it again.", "They will forget about it."],
+            "They will take it to the museum to show Mr Patel.", ["They will throw it in the bin on the way home.", "They will bury it again where they found it.", "They will forget all about it by tomorrow."],
             "They decide to show it to someone at the museum.", False, "{h} says they will show Mr Patel at the museum tomorrow.", ALL)]
-TITLES_WRONG = ["The Lost Puppy", "Sports Day", "A Trip to the Shops", "The Birthday Cake", "My New Bike"]
+TITLES_WRONG = ["The Mystery of the Lost Puppy", "Sports Day at Oakfield School", "A Rainy Trip to the Shops", "The Birthday Cake Disaster", "My New Bike and the Big Hill"]
 
 
 def explore_story(R):
@@ -181,11 +181,11 @@ def explore_story(R):
     Q.append(("struct", "Which paragraph describes the setting in the most detail?", "paragraph 1", ["paragraph 2", "paragraph 3", "paragraph 4"],
               "Paragraph 1 tells us where they are and what it looks like: '%s'" % desc))
     Q.append(("struct", "Why does the writer use the short sentence 'Suddenly, %s stopped.'?" % h, "to build suspense and make the reader wonder what %s has seen" % h,
-              ["to show that %s was tired" % h, "to describe the weather", "to tell us the time"],
+              ["to show that %s was too tired to go on" % h, "to describe the weather outside the building", "to tell us what time it was when they arrived"],
               "A short sentence slows the reader down and creates <b>suspense</b>: we want to know why %s stopped." % h))
     if end[4]:
         Q.append(("struct", "Why does the writer end the story with: '%s'" % endt, "to leave the reader wondering what will happen next",
-                  ["to explain everything that happened", "to describe what the characters look like", "to tell us the story is over"],
+                  ["to explain everything that happened in the story", "to describe what the characters look like", "to tell us that the adventure is completely over"],
                   "Ending on a moment of suspense (a <b>cliffhanger</b>) keeps the reader wondering what will happen next."))
     Q.append(("struct", "In which paragraph does %s find the %s?" % (h, objn), "paragraph 3", ["paragraph 1", "paragraph 2", "paragraph 4"],
               "Paragraph 3 begins with 'Suddenly, %s stopped' and then tells us what %s found." % (h, ph["he"])))
@@ -201,7 +201,7 @@ def explore_story(R):
               ["%s is braver than %s." % (f, h), "%s wants to go home, but %s wants to stay." % (h, f), "They are both too frightened to go in."],
               "%s %s, while %s %s. So <b>%s is keen to explore, but %s is nervous</b>." % (h, lk[1], f, fa, h, f)))
     Q.append(("comp", "How do %s's feelings change during the story?" % f, "%s is nervous at first, but becomes excited when %s finds something." % (f, h),
-              ["%s is excited at first, but becomes bored." % f, "%s feels the same all the way through." % f, "%s is angry at first, but becomes sleepy." % f],
+              ["%s is excited at first, but becomes bored when nothing is found." % f, "%s feels calm and relaxed all the way through the story." % f, "%s is angry at first, but becomes sleepy as it gets late." % f],
               "At first %s %s, but in paragraph 3 '%s forgot to be scared and hurried over to look'." % (f, fa, f)))
     Q.append(("comp", "How is the mood of paragraph 2 different from the mood of paragraph 3?", "Paragraph 2 is tense; paragraph 3 is exciting.",
               ["Paragraph 2 is happy; paragraph 3 is sad.", "Paragraph 2 is exciting; paragraph 3 is boring.", "They are exactly the same."],
@@ -223,27 +223,27 @@ EVENTS = [("the school talent show", "practising {his} song every evening", "the
           ("the chess tournament", "playing chess with Grandpa every afternoon", "the chess table", "{He} thought carefully before every move, just as {he} had practised", "small silver cup",
            "rushed and lost a queen in the first five moves")]
 NERV = [("{his} knees felt like jelly", "simile", "{He} felt weak and wobbly because {he} was so nervous.",
-         ["{His} knees were cold.", "{He} had hurt {his} knees.", "{He} wanted something to eat."]),
+         ["{His} knees were cold because {he} was wearing shorts.", "{He} had hurt {his} knees while practising.", "{He} was hungry and wanted something to eat."]),
         ("{his} heart pounded like a drum", "simile", "{His} heart was beating very fast and hard because {he} was nervous.",
-         ["{He} was playing in a band.", "{He} was feeling calm and sleepy.", "{He} could hear music."]),
+         ["{He} was playing the drums in a band.", "{He} was feeling calm, relaxed and sleepy.", "{He} could hear loud music from the hall."]),
         ("butterflies fluttered in {his} stomach", "metaphor", "{He} had a nervous, fluttery feeling inside.",
-         ["{He} had eaten some butterflies.", "{He} was feeling hungry.", "{He} was watching butterflies in the garden."]),
+         ["{He} had eaten something that made {him} feel sick.", "{He} was feeling hungry because {he} had missed lunch.", "{He} was watching butterflies in the garden."]),
         ("the minutes crawled by", "personification", "The time seemed to pass very slowly while {he} waited.",
-         ["The clock was broken.", "Time passed very quickly.", "An insect was crawling on the clock."])]
-VFEEL = [("apprehensive", "worried about what might happen", ["very excited", "extremely bored", "fast asleep"]),
-         ("determined", "having made up {his} mind not to give up", ["ready to give up", "very sleepy", "feeling unwell"]),
-         ("composed", "calm and in control", ["shaking with fear", "very angry", "crying"]),
-         ("resolute", "firm and not willing to give up", ["confused", "careless", "uninterested"])]
+         ["The clock on the wall had stopped working.", "Time passed very quickly because {he} was having fun.", "An insect was crawling slowly across the clock."])]
+VFEEL = [("apprehensive", "worried about what might happen", ["very excited about what would happen", "extremely bored and wanting to leave", "fast asleep before it started"]),
+         ("determined", "having made up {his} mind not to give up", ["ready to give up and go home", "very sleepy after a long day", "feeling unwell and wanting to rest"]),
+         ("composed", "calm and in control", ["shaking with fear and unable to move", "very angry with everyone else", "crying because things went wrong"]),
+         ("resolute", "firm and not willing to give up", ["confused about what to do", "careless and not paying attention", "not interested in winning at all"])]
 BOAST = ["'This will be easy,' {r} boasted. 'I win every year.'", "'I don't even need to practise,' {r} bragged.", "'You may as well go home,' {r} said with a smirk. 'I'm going to win.'"]
 RESULT = [("first", "relieved and proud"), ("second", "proud"), ("first", "overjoyed")]
 EV_END = [("A poster on the wall said that the county final would be held next month. {h} smiled and picked up a leaflet.",
-           "{h} will take part in the county final.", ["{h} will never enter a competition again.", "{h} will throw away the leaflet.", "{h} will forget all about it."],
+           "{h} will take part in the county final.", ["{h} will never enter a competition again.", "{h} will throw the leaflet away at home.", "{h} will forget all about it by next week."],
            "{h} picks up a leaflet about the county final, so {he} will probably take part."),
           ("On the way out, {r} tapped {h} on the shoulder. 'Could you help me practise for next year?' {rhe} asked quietly.",
            "{h} will help {r} to practise.", ["{h} and {r} will have an argument.", "{r} will win next year without practising.", "{h} will move to another school."],
            "{r} asks for help, and {h} has been kind, so {h} will probably help {rhim}."),
           ("That night, {h} pinned the {prize} above {his} bed and opened a new notebook. On the first page {he} wrote: 'Next year's plan'.",
-           "{h} will start practising for next year's {event}.", ["{h} will stop practising.", "{h} will give the {prize} away.", "{h} will tear up the notebook."],
+           "{h} will start practising for next year's {event}.", ["{h} will stop practising for good.", "{h} will give the {prize} away to {r}.", "{h} will tear up the new notebook."],
            "Starting 'Next year's plan' shows that {h} will keep practising.")]
 
 
@@ -296,7 +296,7 @@ def event_story(R):
               "%s practised for %s weeks, so %s is <b>hard-working</b>." % (h, weeks, ph["he"])))
     Q.append(("pred", "What is most likely to happen next?", fill(end[1], **kw), [fill(x, **kw) for x in end[2]], fill(end[3], **kw)))
     Q.append(("struct", "Why does the writer tell us about %s's practice in the first paragraph?" % h, "to show how hard %s has worked before the big day" % h,
-              ["to describe the weather", "to introduce the judge", "to explain the rules of %s" % event],
+              ["to describe the weather on the day of %s" % event, "to introduce the judge before the result", "to explain the rules of %s" % event],
               "Telling us about the practice at the start helps us understand <b>how hard %s has worked</b>, so the ending makes sense." % h))
     Q.append(("struct", "In which paragraph do we find out the result?", "paragraph 4", ["paragraph 1", "paragraph 2", "paragraph 3"],
               "Paragraph 4 begins: 'At the end, the judge announced…'"))
@@ -305,7 +305,7 @@ def event_story(R):
     Q.append(("lang", "Which word in paragraph 2 tells us that %s was not taking %s seriously?" % (r, event), "hardly", ["walked", "finally", "arrived"],
               "'%s had <b>hardly</b> practised at all' – hardly means almost not." % r))
     Q.append(("comp", "How is %s different from %s?" % (h, r), "%s practised a lot, but %s hardly practised at all." % (h, r),
-              ["%s was more confident than %s." % (h, r), "%s practised more than %s." % (r, h), "They both made lots of mistakes."],
+              ["%s was more confident than %s before the start." % (h, r), "%s practised much more than %s did." % (r, h), "They both practised hard and made lots of mistakes."],
               "%s practised for %s weeks, while '%s had hardly practised at all'." % (h, weeks, r)))
     Q.append(("comp", "How do %s's feelings at the start compare with %s feelings at the end?" % (h, ph["his"]), "%s is nervous at the start and %s at the end." % (h, emo),
               ["%s is %s at the start and nervous at the end." % (h, emo), "%s feels the same all the way through." % h, "%s is bored at the start and angry at the end." % h],
@@ -475,10 +475,10 @@ def diary(R):
     Q.append(("inf", "Why will the writer keep %s on the shelf?" % buy, "to remember the happy day", ["because it is broken", "because it is too big to carry", "to sell it later"],
               "'So that I always remember today' – it will remind them of <b>a happy day</b>."))
     Q.append(("struct", "How can you tell that this text is a diary entry?", "It has a date and is written in the first person (I, me, my).",
-              ["It has subheadings and a fact box.", "It has a list of instructions.", "It is written in verses that rhyme."],
+              ["It has subheadings, a fact box and a glossary.", "It has a numbered list of instructions to follow.", "It is written in short verses that rhyme."],
               "Diary entries are dated and written in the <b>first person</b> about the writer's own day."))
     Q.append(("struct", "Why does paragraph 3 begin with 'But I was wrong'?", "to show that the writer's feelings changed",
-              ["to start a new story", "to give an instruction", "to describe the weather"],
+              ["to start a completely new story", "to give the reader an instruction", "to describe the weather that day"],
               "'But' signals a change: the writer's <b>feelings changed</b> from expecting boredom to enjoying the day."))
     Q.append(("lang", "The writer says '%s'. What does this mean?" % hy[0], hy[1], hy[2], "This is an exaggeration (hyperbole): <b>%s</b>" % hy[1]))
     Q.append(("comp", "How are the writer's feelings at the start different from the end?", "At the start they expected to be bored; at the end they want to go again.",
@@ -503,7 +503,7 @@ POEMS = [
       ("lang", "What are the 'pearls' on the cobwebs?", "drops of water left by the fog", ["real jewels", "spiders", "snowflakes"],
        "The fog leaves tiny drops of water that shine <b>like pearls</b>."),
       ("struct", "How is the second verse different from the first?", "The first verse is about the fog arriving; the second is about it leaving.",
-       ["Both verses are about the fog arriving.", "The second verse is about a storm.", "The first verse is about the sun."], "Verse 1: 'came creeping'. Verse 2: 'sun had chased it off'."),
+       ["Both verses are about the fog arriving in the lane.", "The second verse is about a storm that comes at night.", "The first verse is about the sun; the second is about the fog."], "Verse 1: 'came creeping'. Verse 2: 'sun had chased it off'."),
       ("retr", "What chased the fog away?", "the sun", ["the wind", "the rain", "a dog"], "'By morning, <b>sun</b> had chased it off.'"),
       ("inf", "How does the poet make the fog seem?", "like a sneaky creature", ["like a friendly visitor", "like a loud machine", "like a warm blanket"],
        "Words such as 'creeping', 'swallowed', 'licked' and 'slunk' make the fog seem <b>like a sneaky creature</b>.")]),
@@ -543,7 +543,7 @@ POEMS = [
       ("summ", "Which sentence best sums up the poem?", "Children enjoy a snowy day, but the snow begins to melt.",
        ["Children are stuck indoors all day.", "A family goes on holiday to the beach.", "A snowman comes to life."], "The poem starts with the snow and ends with the snowman melting."),
       ("struct", "How does the second verse move the poem on?", "It tells what the children did and what happened later in the day.",
-       ["It describes the night before.", "It repeats the first verse.", "It describes a different season."], "Verse 2 moves from morning to 'teatime'."),
+       ["It describes what happened the night before.", "It repeats the first verse in different words.", "It describes a different season of the year."], "Verse 2 moves from morning to 'teatime'."),
       ("vocab", "In the poem, what does <b>changed</b> suggest about the street?", "It looked completely different because of the snow.",
        ["It had been rebuilt.", "It had moved.", "It had been painted white."], "The snow made the world look <b>completely different</b>.")]),
 ]

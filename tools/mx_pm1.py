@@ -557,7 +557,7 @@ def p12(*ks):
                    ("El investigador decide quién recibe el tratamiento: es <b>un experimento</b>." if exp else "Solo se observa lo que las personas ya hacen: es <b>un estudio observacional</b>."))
     if t == "control":
         return opt("En un experimento para saber si %s influye en %s, %d personas se dividen al azar en dos grupos. ¿Cuál es el grupo control?" % (x, y, n),
-                   "el grupo que no recibe el tratamiento (o recibe un placebo)", ["el grupo que sí recibe el tratamiento", "el grupo con mejores resultados", "las personas que eligieron participar"],
+                   "el grupo que no recibe el tratamiento (o recibe un placebo)", ["el grupo que sí recibe el tratamiento que se quiere probar", "el grupo que obtuvo los mejores resultados al final", "las personas que eligieron participar por su cuenta"],
                    "El grupo control sirve para comparar: <b>no recibe el tratamiento</b> o recibe un placebo.")
     if t == "causa":
         exp = R.random() < .5
@@ -568,13 +568,13 @@ def p12(*ks):
         return opt(s + " ¿Se puede concluir que %s <b>causa</b> esa diferencia?" % x, a, w,
                    "Asignar al azar reparte por igual las demás variables; sin eso, otra variable podría explicar la diferencia." if exp else "En un estudio observacional los grupos pueden diferir en otras cosas (edad, dieta…).")
     items = [
-        ("¿Para qué se asigna al azar a los participantes de un experimento?", "para que los grupos sean parecidos en todo, salvo el tratamiento", ["para que el estudio sea más barato", "para elegir a los más sanos", "para que todos reciban el tratamiento"], "La aleatorización reparte por igual las demás variables entre los grupos."),
-        ("Un placebo es…", "una sustancia o tratamiento sin efecto que parece real", ["el medicamento que se prueba", "el grupo con más personas", "un error de medición"], "El placebo permite separar el efecto real del efecto de creer que te tratan."),
-        ("En un estudio doble ciego…", "ni los participantes ni quienes miden saben quién recibe el tratamiento", ["los participantes no ven bien", "solo el investigador sabe el resultado", "se repite el estudio dos veces"], "Así se evita que las expectativas influyan en los resultados."),
+        ("¿Para qué se asigna al azar a los participantes de un experimento?", "para que los grupos sean parecidos en todo, salvo el tratamiento", ["para que el estudio sea más barato y más rápido", "para elegir a los participantes más sanos", "para que todos reciban el mismo tratamiento"], "La aleatorización reparte por igual las demás variables entre los grupos."),
+        ("Un placebo es…", "una sustancia o tratamiento sin efecto que parece real", ["el medicamento nuevo que se quiere probar", "el grupo que tiene más personas", "un error de medición en los resultados"], "El placebo permite separar el efecto real del efecto de creer que te tratan."),
+        ("En un estudio doble ciego…", "ni los participantes ni quienes miden saben quién recibe el tratamiento", ["los participantes tienen los ojos vendados", "solo el investigador sabe cuál fue el resultado", "se repite el mismo estudio dos veces seguidas"], "Así se evita que las expectativas influyan en los resultados."),
         ("¿Cuál es una ventaja de un estudio observacional?", "se puede hacer cuando un experimento no sería ético o posible", ["demuestra causa y efecto", "no tiene variables de confusión", "no necesita datos"], "Por ejemplo, no se puede obligar a alguien a fumar: se observa a quienes ya fuman."),
         ("¿Cuál es una limitación de un estudio observacional?", "no permite concluir causa y efecto", ["no se pueden medir variables", "siempre usa pocas personas", "requiere un placebo"], "Puede haber variables de confusión que expliquen la relación."),
         ("¿Por qué no sería ético hacer un experimento para saber si fumar causa cáncer?", "porque habría que obligar a personas a fumar", ["porque es muy barato", "porque no hay fumadores", "porque los datos serían cualitativos"], "Cuando un tratamiento puede dañar, se usan estudios observacionales."),
-        ("Replicar un experimento significa…", "repetirlo con otros participantes para ver si se obtiene lo mismo", ["copiar los resultados de otro", "usar un placebo", "elegir una muestra sesgada"], "Si un resultado se repite en varios estudios, es más confiable."),
+        ("Replicar un experimento significa…", "repetirlo con otros participantes para ver si se obtiene lo mismo", ["copiar los resultados de otro estudio parecido", "usar un placebo en lugar del tratamiento", "elegir una muestra sesgada a propósito"], "Si un resultado se repite en varios estudios, es más confiable."),
     ]
     return from_bank(items)
 

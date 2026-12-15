@@ -495,9 +495,12 @@ def m_dau_tam_thuc():
     br = rel in ("≥", "≤")
     inside = iv(x1, x2, "[" if br else "(", "]" if br else ")")
     outside = "(−∞; %s%s ∪ %s%s; +∞)" % (sn(x1), "]" if br else ")", "[" if br else "(", sn(x2))
+    out = lambda u, v, b2: "(−∞; %s%s ∪ %s%s; +∞)" % (sn(u), "]" if b2 else ")", "[" if b2 else "(", sn(v))
+    ins = lambda u, v, b2: iv(u, v, "[" if b2 else "(", "]" if b2 else ")")
+    fam = out if pos else ins
     good = outside if pos else inside
     bad = inside if pos else outside
-    return M("Tập nghiệm của bất phương trình %s %s 0 là" % (f, rel), good, [bad, iv(-x2, -x1, "[" if br else "(", "]" if br else ")"), iv(x1, x2, "(" if br else "[", ")" if br else "]")],
+    return M("Tập nghiệm của bất phương trình %s %s 0 là" % (f, rel), good, [bad, fam(-x2, -x1, br), fam(x1, x2, not br)],
              "Tam thức có hai nghiệm %s và %s, a %s 0: %s." % (sn(x1), sn(x2), "&gt;" if a > 0 else "&lt;", "ngoài khoảng hai nghiệm cùng dấu a" if pos == (a > 0) or True else ""))
 
 
