@@ -4,6 +4,8 @@ SAT (Digital SAT, College Board) - country `us`, subject `sat`, grades = test se
 One unit = one SAT skill with 1000 questions (50 sets x 20, easy -> test level). All questions are written here.
 Runner:  python3 us_sat.py math [slug|number ...]   seed: 790000 + 10000 x section + sort
 """
+import random as _rnd
+from ws_common import balance as _bal
 import importlib
 import re
 import sys
@@ -39,6 +41,7 @@ def make(sect, slug, sort, short, title, meta, kb, ks, std, body, faq, sets, dom
             "standard_text": std + " (practice in the style of the Digital SAT, %s section, domain: %s)" % (sname, dom),
             "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
+    _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
     write_unit("us", "sat", sect, unit)
 
 

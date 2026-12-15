@@ -3,6 +3,8 @@
 India entrance exams: JEE Main (subject `jee-main`: physics, chemistry, mathematics) and NEET (UG) (subject `neet`: physics,
 chemistry, biology). One unit = one unit of the NTA syllabus with 1000 questions (50 sets x 20, easy -> exam level).
 Questions come from the Class 11-12 makers of this site (NCERT chapters: gen_in_maths_c11_*/c12_*, in_s11p/c/b, in_s12p/c/b),
+import random as _rnd
+from ws_common import balance as _bal
 from exam-style questions built from their tables (Match List I with List II, which pair is (not) matched, how many of the
 following ...), and from extra makers in in_exam_phys / in_exam_chem / in_exam_math.
 Each source chapter's five sets run from easy to hard, so the level of the exam set picks mostly from the matching chapter set.
@@ -474,6 +476,7 @@ def make(exam, sect, u, sort, dry):
             "meta_desc": meta, "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in u["faq"]], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
     if not dry:
+        _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
         write_unit("in", exam, sect, unit)
 
 

@@ -5,6 +5,8 @@ grades = test papers (arithmetic, maths-reasoning, reading, grammar-punctuation-
 One unit = one question type with 1000 questions (50 sets x 20, easy -> test level). All questions are written here.
 Runner:  python3 uk_sats.py arithmetic [slug|number ...]   seed: 780000 + 10000 x paper + sort
 """
+import random as _rnd
+from ws_common import balance as _bal
 import importlib
 import re
 import sys
@@ -43,6 +45,7 @@ def make(sect, slug, sort, short, title, meta, kb, ks, std, body, faq, sets, dom
             "standard_text": std + " (practice in the style of the key stage 2 national curriculum tests (SATs) taken in Year 6 in England)",
             "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
+    _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
     write_unit("uk", "ks2-sats", sect, unit)
 
 

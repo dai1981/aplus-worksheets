@@ -107,6 +107,19 @@ def ok_text(s, where):
     return s
 
 
+def auto_faq(u):
+    """자주 하는 실수와 예제로 FAQ 2개를 더한다"""
+    out = []
+    if u["mist"]:
+        out.append(("‘%s’에서 자주 하는 실수는 무엇인가요?" % u["title"],
+                    " ".join("%s: %s" % (w.rstrip("."), r if r.endswith(".") else r + ".") for w, r in u["mist"][:2])))
+    if u["ex"]:
+        q, st, a = u["ex"][0]
+        t = u["think"][0]
+        out.append(("‘%s’ 문제는 어떻게 풀면 되나요?" % u["title"], "%s 예: %s → 답: %s" % (t if t.endswith(".") else t + ".", q, a)))
+    return out
+
+
 def build(grade, u, sort):
     n, gname, _ = GR[grade]
     U_ = Unit(260000 + 1000 * n + sort)
@@ -119,7 +132,7 @@ def build(grade, u, sort):
             for t in [x["q"], x["e"]] + x["c"]:
                 ok_text(t, u["slug"])
     body = kr_common.lesson([fix(t) for t in u["think"]], [(fix(q), [fix(x) for x in st], fix(a)) for q, st, a in u["ex"]], [(fix(a), fix(b)) for a, b in u["mist"]])
-    faq = [(fix(q), fix(a)) for q, a in u["faq"]]
+    faq = [(fix(q), fix(a)) for q, a in list(u["faq"]) + auto_faq(u)]
     for s in (u["title"], u["short"], u["kb"], u["ks"], u["std"], u["what"], body) + tuple(a + b for a, b in faq):
         ok_text(s, u["slug"])
     for s in (u["title"], u["short"], u["kb"], u["ks"], u["what"]):

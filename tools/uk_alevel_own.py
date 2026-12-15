@@ -307,7 +307,7 @@ def sampling(r):
 
 
 def strat(r):
-    groups = r.sample([("Year 12", 120, 180), ("Year 13", 100, 160), ("staff", 30, 60)], 2)
+    groups = r.sample([("boys", 120, 180), ("girls", 100, 160), ("teachers", 30, 60)], 2)
     a, b = r.randint(groups[0][1] // 10, groups[0][2] // 10) * 10, r.randint(groups[1][1] // 10, groups[1][2] // 10) * 10
     s = r.choice([20, 25, 30, 40, 50])
     exact = F(a * s, a + b)

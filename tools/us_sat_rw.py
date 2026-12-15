@@ -167,6 +167,7 @@ def quant(R, lv):
     t = tbl([col, str(y1), str(y2)], rows)
     k = pick(R, TIER(lv, ("most2",), ("most2", "incr"), ("incr", "most2", "least1"), ("incr", "least1", "most2")))
     name = "%s %s" % (pick(R, FIRST), pick(R, LAST))
+    chg = lambda x: ("rose from %s to %s" if inc[x] > 0 else "fell from %s to %s") % (fmt(a[x]), fmt(b[x]))
     E = lambda i: ents[i] if col not in ("Species", "Club") else ("the " + ents[i] + (" club" if col == "Club" else ""))
     if k == "most2":
         i = b.index(max(b))
@@ -176,9 +177,9 @@ def quant(R, lv):
         j = [x for x in range(4) if x != i]
         ans = "In %d, %s had %s %s, while the highest number for any other was %s." % (y2, E(i), fmt(b[i]), unit, fmt(max(b[x] for x in j)))
         i2 = a.index(max(a))
-        wr = ["In %d, %s had %s %s." % (y1, E(i2), fmt(a[i2]), unit),
-              "In %d, %s had %s %s." % (y2, E(j[0]), fmt(b[j[0]]), unit),
-              "From %d to %d, the number for %s changed by %s." % (y1, y2, E(j[1]), fmt(abs(inc[j[1]])))]
+        wr = ["In %d, %s had %s %s, while the highest number for any other was %s." % (y1, E(i2), fmt(a[i2]), unit, fmt(max(a[x] for x in range(4) if x != i2))),
+              "In %d, %s had %s %s, while %s had %s." % (y2, E(i), fmt(b[i]), unit, E(j[0]), fmt(b[j[0]])),
+              "From %d to %d, %s %s, while %s %s." % (y1, y2, E(j[1]), chg(j[1]), E(i), chg(i))]
     elif k == "incr":
         i = inc.index(max(inc))
         j = [x for x in range(4) if x != i]
@@ -187,18 +188,20 @@ def quant(R, lv):
             cap(E(i)), fmt(a[i]), fmt(b[i]), unit, fmt(inc[i]), {"Park": "park", "Species": "species", "Dealership": "dealership", "Branch": "branch", "Club": "club",
                                                                   "Neighborhood": "neighborhood", "Farm": "farm", "Route": "route"}[col])
         big = b.index(max(b))
-        wr = ["In %d, %s had %s %s." % (y2, E(big), fmt(b[big]), unit) if big != i else "In %d, %s had %s %s." % (y1, E(j[0]), fmt(a[j[0]]), unit),
-              "%s had %s %s in %d." % (cap(E(i)), fmt(a[i]), unit, y1),
-              "%s rose from %s to %s %s." % (cap(E(j[0])), fmt(a[j[0]]), fmt(b[j[0]]), unit) if inc[j[0]] > 0 else "%s fell from %s to %s %s." % (cap(E(j[0])), fmt(a[j[0]]), fmt(b[j[0]]), unit)]
+        wr = ["In %d, %s had %s %s, while the highest number for any other was %s." % (y2, E(big), fmt(b[big]), unit, fmt(max(b[x] for x in range(4) if x != big)))
+              if big != i else "In %d, %s had %s %s, while %s had %s." % (y1, E(j[0]), fmt(a[j[0]]), unit, E(j[1]), fmt(a[j[1]])),
+              "From %d to %d, %s %s, while %s %s." % (y1, y2, E(i), chg(i), E(j[0]), chg(j[0])),
+              "In %d, %s had %s %s, which was %s than %s had in the same year." % (y1, cap(E(i)), fmt(a[i]), unit, "more" if a[i] > a[j[1]] else "fewer", E(j[1]))]
     else:
         i = a.index(min(a))
         j = [x for x in range(4) if x != i]
         claim = "In %d, %s had fewer %s than any of the other %s." % (y1, E(i), unit, {"Park": "parks", "Species": "species", "Dealership": "dealerships", "Branch": "branches",
                                                                                      "Club": "clubs", "Neighborhood": "neighborhoods", "Farm": "farms", "Route": "routes"}[col])
         ans = "In %d, %s had only %s %s, while every other had at least %s." % (y1, E(i), fmt(a[i]), unit, fmt(min(a[x] for x in j)))
-        wr = ["In %d, %s had %s %s." % (y2, E(i), fmt(b[i]), unit),
-              "In %d, %s had %s %s." % (y1, E(j[0]), fmt(a[j[0]]), unit),
-              "In %d, %s had %s %s." % (y2, E(b.index(min(b))), fmt(min(b)), unit) if b.index(min(b)) != i else "In %d, %s had %s %s." % (y2, E(j[1]), fmt(b[j[1]]), unit)]
+        i3 = b.index(min(b))
+        wr = ["In %d, %s had only %s %s, while every other had at least %s." % (y2, E(i3), fmt(b[i3]), unit, fmt(min(b[x] for x in range(4) if x != i3))),
+              "In %d, %s had %s %s, while %s had %s." % (y1, E(i), fmt(a[i]), unit, E(j[0]), fmt(a[j[0]])),
+              "From %d to %d, %s %s, while %s %s." % (y1, y2, E(i), chg(i), E(j[1]), chg(j[1]))]
     q = ("%s is preparing a presentation and has collected the data in the table.<br><b>%s</b>%s%s claims: &quot;%s&quot;<br><br>"
          "Which choice most effectively uses data from the table to support the claim?" % (name, title, t, name.split()[0], claim))
     return mcq(q, ans, wr, "The claim is that %s. Only this choice gives the numbers that show it: <b>%s</b> The other choices are accurate or inaccurate details that do not prove the claim." % (

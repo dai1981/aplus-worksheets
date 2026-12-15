@@ -99,11 +99,29 @@ def _nest_sets(sets):
     return sets
 
 
+def _end(t):
+    t = t.strip()
+    return t if t[-1:] in "。！？”" else t + "。"
+
+
+def auto_faq(u):
+    """常见错误と例题から FAQ を足す（单元の内容に沿った 2 問）"""
+    out = []
+    if u["mist"]:
+        out.append(("学习“%s”时最容易出什么错？" % u["title"],
+                    "；".join("%s——%s" % (w.rstrip("。"), r.rstrip("。")) for w, r in u["mist"][:2]) + "。"))
+    if u["ex"]:
+        q, st, a = u["ex"][0]
+        out.append(("“%s”的题目怎么做？" % u["title"], _end(u["think"][0]) + "例如：%s答案是“%s”。" % (q, a.rstrip("。"))))
+    return out
+
+
 def build(g, u, sort):
     cn_sci.LATIN[0] = False          # 拼音を使うのでラテン文字を許す
     U_ = Unit(170000 + 100 * g + sort)
     sets = _nest_sets(U_.sets(u["sets"](K(U_.R))))
     body = lesson(u["think"], u["ex"], u["mist"])
+    u = dict(u, faq=list(u["faq"]) + auto_faq(u))
     for s in (u["title"], u["short"], u["kb"], u["ks"], u["std"], u["what"], body) + tuple(a + b for a, b in u["faq"]):
         cn_sci._ok_text(s, u["slug"])
     for s in (u["title"], u["short"], u["kb"], u["ks"], u["what"]):

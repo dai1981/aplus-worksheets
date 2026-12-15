@@ -3212,7 +3212,7 @@ CN / 语文（义务教育语文课程标准（2022年版）。単元は統編�
 生成は `python3 tools/cn_yw.py 学年 [slug|番号 …]`（seed は 170000 + 100 × 学年 + sort）。単元は `tools/cn_yw1.py`（一・二年级）・`cn_yw3.py`（三・四）・`cn_yw5.py`（五・六）・`cn_yw7.py`（七〜九）の UNITS(g)（cn_yw.module_of）。
 U(dom, slug, title, short, std, what, kb, ks, think, ex, mist, faq, sets)、sets は lambda K: std5(K, [3 部分], 正しい文, [(間違い, 正しくは)], topic, mix=)（部分は表・{グループ: [...]}・[(K.F(maker), n)]）。dom は S 识字与写字／R 阅读与鉴赏／E 表达与交流／T 梳理与探究。
 部品：`cn_yw_gen.py`（pypinyin・cnradical・strokes で拼音・声调・笔画・部首の問題。部首の名前は NAMEABLE だけ）、`cn_yw_poems.py`（古诗 P と poem_q・poem_fill）、データは `cn_yw_data.py`（多音字・的地得・成语・修辞・关联词・病句・寓言・神话・歇后语）と `cn_yw_data5.py`（文言文 WY・四大名著・说明方法・缩句・标点・作家作品・名言・句式转换）。
-cn_yw.build は入れ子の引用符を “‘…’” に直す（nest）。cn_sci.LATIN を外して拼音を許す。一・二年级は title・kb ≤ 40、ks ≤ 90。プールの確認は scratchpad の dbg5.py（`python3 dbg5.py 学年 番号` を tools で）。
+cn_yw.build・kr_kor.build は auto_faq で「よくある間違い（mist の 2 つ）」「解き方（think の 1 文目＋例題）」の FAQ を足す（tw_yw も通る）。cn_yw.build は入れ子の引用符を “‘…’” に直す（nest）。cn_sci.LATIN を外して拼音を許す。一・二年级は title・kb ≤ 40、ks ≤ 90。プールの確認は scratchpad の dbg5.py（`python3 dbg5.py 学年 番号` を tools で）。
 catalog は `python3 tools/cn_yw_catalog.py`、トピックは topics.php の `topic_defs_yuwen_cn()`、core.php の subject_standard に cn/yuwen、アイコンは本。単元を足したら `python3 tools/build_cjk_font.py`
 初中（七〜九年级）のデータは `cn_yw_data7.py`（文言文 WY7〜WY9 を cn_yw_data5.WY に足す、词性・表达方式・描写・短语・病句类型・说明顺序・句子成分・复句・论证方法・通假字・古今异义・词类活用・文言句式・名著 MZ79）、古诗词は cn_yw_poems.P2（max(学年) ≥ 7 のときだけ使うので小学の問題は変わらない）。cn_yw7.same(rows, q) は「同じ種類の別の例を選ぶ」問題
 一年级〜九年级（59 単元）✓。次は KR 국어（高中语文は必要なら後で）
@@ -3700,6 +3700,8 @@ DK / Matematik・Naturfag・Engelsk・Programmering（Danmark：folkeskolens fag
 catalog は `python3 tools/dk_catalog.py`。slug は `tools/nordic_slugs_dk.json` で固定（nordic_port と en_dk_units が自動で足す）。ノルウェーの生成スクリプト・content/no を直したら、nordic_port dk・nordic_en dk・en_run dk も実行する
 
 ## 試験（1単元 = 1000問）
+
+正解の位置：uk_11p.Gen・in_exam.EGen の問題関数は正解を c[0] に置くので、書き出す前に必ず ws_common.balance（uk_11p・uk_sats・us_sat・us_act・au_naplan・in_exam・br_enem は write_unit の直前に `_bal(unit["sets"], _rnd.Random("pos:" + slug))`、id・kr・tr は build の中）。新しい試験の生成スクリプトも同じにする（印刷は選択肢を並べかえないので、しないと答えがすべて A になる）
 
 UK / 11+（グラマースクール入試）— country `uk`、subject `11-plus`（name「11+」、sort 6）、grade は試験の分野：`verbal-reasoning`（sort 1）・`non-verbal-reasoning`・`maths`・`english`。gs() は「11+ Verbal Reasoning」。
 1 単元 = 1 つの問題形式で **1000 問（50 セット × 20 問、やさしい → 試験レベル）**。check.py はセットが 5 か 50 を受け付ける。unit.php は 10 セットを超えると（100 セット × 10 問）、セット番号を折りたたみ（.mx-big）にして、問題は 1 つの箱（data-player）で解く（ws.js の bindPlayer が #setN で入れかえる）。10問チャレンジは 100 セットから均等に出す。

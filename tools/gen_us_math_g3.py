@@ -173,6 +173,15 @@ def mult_cands(a, b, rnd):
 
 
 # ============================================================ UNIT 1
+def draw2(rnd, used, a, b, c, d, ne=False):
+    """two numbers that were not drawn before in this set (no repeated question)"""
+    while True:
+        x, y = rnd.randint(a, b), rnd.randint(c, d)
+        if (x, y) not in used and not (ne and x == y):
+            used.add((x, y))
+            return x, y
+
+
 def gen_multiplication():
     rnd = random.Random(31)
     sets = []
@@ -291,6 +300,9 @@ def gen_multiplication():
 # ============================================================ UNIT 2
 def gen_division():
     rnd = random.Random(32)
+    used1 = set()
+    used2 = set()
+    used3 = set()
     sets = []
     its = []
     stories = [
@@ -300,7 +312,7 @@ def gen_division():
         ("%d pencils are packed into %d equal packs. How many pencils are in each pack?", "pencils"),
     ]
     for i in range(20):
-        d, q = rnd.randint(2, 9), rnd.randint(2, 9)
+        d, q = draw2(rnd, used1, 2, 9, 2, 9)
         p = d * q
         t, noun = stories[i % len(stories)]
         its.append(mcq(t % (p, d), "%d %s" % (q, noun),
@@ -326,7 +338,7 @@ def gen_division():
 
     its = []
     for _ in range(10):
-        a, b = rnd.randint(3, 9), rnd.randint(3, 9)
+        a, b = draw2(rnd, used2, 3, 9, 3, 9, ne=True)
         if a == b:
             b = a + 1 if a < 9 else a - 1
         p = a * b
@@ -338,7 +350,7 @@ def gen_division():
                        "The fact family of %d, %d and %d: %d × %d = %d, %d × %d = %d, %d ÷ %d = %d, %d ÷ %d = %d."
                        % (a, b, p, a, b, p, b, a, p, p, b, a, p, a, b), rnd))
     for _ in range(10):
-        d, q = rnd.randint(2, 9), rnd.randint(2, 9)
+        d, q = draw2(rnd, used3, 2, 9, 2, 9)
         p = d * q
         its.append(mcq("? ÷ %d = %d" % (d, q), p, num_cands(p, rnd, [d + q, p + d, p - d, q]),
                        "The missing number is the total. %d × %d = %d, so %d ÷ %d = %d."
@@ -537,6 +549,10 @@ def gen_rounding():
 # ============================================================ UNIT 4
 def gen_area():
     rnd = random.Random(34)
+    used1 = set()
+    used2 = set()
+    used3 = set()
+    used4 = set()
     sets = []
 
     its = []
@@ -553,7 +569,7 @@ def gen_area():
     its = []
     units = [("cm", "sq cm"), ("in", "sq in"), ("m", "sq m"), ("ft", "sq ft")]
     for i in range(20):
-        L, W = rnd.randint(3, 10), rnd.randint(2, 9)
+        L, W = draw2(rnd, used1, 3, 10, 2, 9, ne=True)
         if L == W:
             L += 1
         u, su = units[i % 4]
@@ -573,7 +589,7 @@ def gen_area():
         ("A sheet of paper is cut into a rectangle %d cm by %d cm. What is its area?", "sq cm"),
     ]
     for i in range(20):
-        L, W = rnd.randint(4, 10), rnd.randint(3, 9)
+        L, W = draw2(rnd, used2, 4, 10, 3, 9)
         t, su = stories[i % len(stories)]
         a = L * W
         its.append(mcq(t % (L, W), "%d %s" % (a, su),
@@ -583,7 +599,7 @@ def gen_area():
 
     its = []
     for i in range(20):
-        L, W = rnd.randint(3, 10), rnd.randint(2, 9)
+        L, W = draw2(rnd, used3, 3, 10, 2, 9)
         a = L * W
         u, su = units[i % 4]
         its.append(mcq("A rectangle has an area of %d %s. One side is %d %s long. How long is the other side?"
@@ -594,10 +610,9 @@ def gen_area():
     sets.append({"title": "Find the missing side", "items": its})
 
     its = []
-    for i in range(10):
-        w1 = rnd.randint(2, 3)
-        w2 = rnd.randint(w1 + 2, 6)
-        h1, h2 = rnd.randint(2, 3), rnd.randint(2, 3)
+    shapes = sorted({(w1, w2, h1, h2) for w1 in (2, 3) for w2 in range(w1 + 2, 7) for h1 in (2, 3) for h2 in (2, 3)})
+    rnd.shuffle(shapes)
+    for w1, w2, h1, h2 in shapes[:10]:
         a = w1 * h1 + w2 * h2
         its.append(mcq(fig(l_shape_svg(w1, h1, w2, h2)) +
                        "Each square is 1 square unit. What is the area of the whole shape?",

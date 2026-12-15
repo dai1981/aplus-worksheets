@@ -10,6 +10,8 @@ matching source set (in_exam.EGen).
 Runner:  python3 br_enem.py matematica [slug|number ...] [--dry]      seed: 880000 + 10000 x área + sort
 Units are in br_enem_units.
 """
+import random as _rnd
+from ws_common import balance as _bal
 import importlib
 import random
 import re
@@ -175,6 +177,7 @@ def build(area, u, sort, dry):
         BAD.append((u["slug"], "leak"))
         return
     if not dry:
+        _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
         write_unit("br", "enem", area, unit)
 
 

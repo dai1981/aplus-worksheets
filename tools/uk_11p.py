@@ -5,6 +5,8 @@ UK 11+ (grammar school entrance tests) - country `uk`, subject `11-plus`, grades
 questions (50 sets x 20, easy -> hard). All questions are generated here and written for this site.
 Runner:  python3 uk_11p.py verbal-reasoning [slug|number ...]   seed: 700000 + 10000 x section + sort
 """
+import random as _rnd
+from ws_common import balance as _bal
 import importlib
 import random
 import re
@@ -109,6 +111,7 @@ def make(sect, slug, sort, short, title, meta, kb, ks, std, body, faq, sets, dom
             "standard_text": std + " (practice in the style of the 11+ tests used for grammar school entry in England)",
             "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
+    _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
     write_unit("uk", "11-plus", sect, unit)
 
 

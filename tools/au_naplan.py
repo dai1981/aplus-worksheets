@@ -8,6 +8,8 @@ quotation marks, Standard Australian English) at the moment it is made; items ab
 thrown away and made again. Units only for NAPLAN (chance, money) are in au_naplan_nu.
 Runner:  python3 au_naplan.py numeracy [slug|number ...] [--dry]     seed: 820000 + 10000 x test + sort
 """
+import random as _rnd
+from ws_common import balance as _bal
 import importlib
 import re
 import sys
@@ -156,6 +158,7 @@ def make(sect, slug, sort, d, dom, dry):
             "standard_text": std + ". (Practice in the style of NAPLAN, the national tests taken in Years 3, 5, 7 and 9.)",
             "meta_desc": meta, "key_big": kb, "key_sub": ks, "body_html": body,
             "faq": [{"q": a, "a": b} for a, b in faq], "sets": d["sets"], "pdf_url": "", "sort": sort, "updated": UPDATED}
+    _bal(unit["sets"], _rnd.Random("pos:" + unit["slug"]))  # spread the correct answers over A-D
     write_unit("au", "naplan", sect, unit)
 
 

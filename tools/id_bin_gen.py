@@ -255,11 +255,32 @@ def tidakbaku_pick(R, rows=BAKU):
     return it("Manakah kata yang tidak baku?", a, [x[0] for x in p[1:]], "%s tidak baku. Yang baku adalah %s." % (cap(a), p[0][0]))
 
 
+def salah_eja(w):
+    """bentuk keliru yang mirip (untuk pengecoh): h di awal, kh/k, f/p, sy/s, z/j, ks/x, e/a, huruf ganda"""
+    out = set()
+    if w.startswith("h"):
+        out.add(w[1:])
+    elif w[0] in "aiueo":
+        out.add("h" + w)
+    for x, y in (("kh", "k"), ("f", "p"), ("p", "f"), ("sy", "s"), ("z", "j"), ("ks", "x"), ("ai", "e"), ("au", "o"),
+                 ("e", "a"), ("a", "e"), ("i", "e"), ("u", "o"), ("o", "u"), ("v", "f"), ("q", "k")):
+        i = w.find(x, 1)
+        if i > 0:
+            out.add(w[:i] + y + w[i + len(x):])
+    for i in range(1, len(w) - 1):
+        if w[i] not in "aiueo " and w[i - 1] in "aiueo" and w[i + 1] in "aiueo":
+            out.add(w[:i] + w[i] + w[i:])
+            break
+    return out
+
+
 def baku_of(R, rows=BAKU):
     g, bad = R.choice(rows)
-    other = [x[0] for x in rows if x[0] != g]
-    near = [bad]
-    ws = pick4(R, g, near + R.sample(other, 4))
+    real = {x for p in rows for x in p}
+    near = sorted(v for v in salah_eja(g) | salah_eja(bad) if v not in real and v != g and len(v) > 2)
+    if len(near) < 2:
+        return None
+    ws = pick4(R, g, [bad] + R.sample(near, 2))
     return it("Bentuk baku dari kata %s adalah …" % b(bad), g, ws, "Yang baku adalah %s, bukan %s." % (g, bad)) if ws else None
 
 

@@ -323,7 +323,7 @@ SINONIM = [("abstrak", "tidak berwujud"), ("akurat", "tepat"), ("ambigu", "berma
 ANTONIM = [("abstrak", "konkret"), ("absolut", "relatif"), ("agresif", "pasif"), ("ambigu", "jelas"), ("defisit", "surplus"), ("eksplisit", "implisit"), ("ekspor", "impor"),
            ("eksternal", "internal"), ("fiksi", "fakta"), ("heterogen", "homogen"), ("ilegal", "legal"), ("inflasi", "deflasi"), ("kontra", "pro"), ("makro", "mikro"),
            ("maksimum", "minimum"), ("mayoritas", "minoritas"), ("modern", "tradisional"), ("objektif", "subjektif"), ("optimis", "pesimis"), ("permanen", "sementara"),
-           ("positif", "negatif"), ("produsen", "konsumen"), ("rasional", "irasional"), ("sinonim", "antonim"), ("statis", "dinamis"), ("teoretis", "praktis"),
+           ("positif", "negatif"), ("produsen", "konsumen"), ("rasional", "irasional"), ("statis", "dinamis"), ("teoretis", "praktis"),
            ("transparan", "tertutup"), ("vertikal", "horizontal"), ("induktif", "deduktif"), ("konvergen", "divergen"), ("kuantitatif", "kualitatif"), ("aktif", "pasif"),
            ("ekstrovert", "introvert"), ("analog", "digital"), ("primer", "sekunder"), ("formal", "informal"), ("lazim", "janggal"), ("sukarela", "terpaksa"), ("hulu", "hilir"), ("pasang", "surut")]
 KONTEKS = [("Kaki gunung itu dipenuhi kebun teh.", "kaki", "bagian bawah", ["anggota tubuh untuk berjalan", "satuan panjang", "penopang meja"]),
