@@ -48,6 +48,10 @@ for p, fx in sorted(by.items()):
         s, sets = load(os.path.join(src, p))
         for si, n, w in fx:
             it = sets[si]["items"][n]
+            if os.environ.get("MRUBY"):
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "juken_fix"))
+                import mruby
+                w = [mruby.ruby(x) for x in w]
             fix(it, it["a"], list(w), (p, si, n))
         save(s, sets, dst)
 print(len(by), "files")
