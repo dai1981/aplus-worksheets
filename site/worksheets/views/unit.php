@@ -31,6 +31,7 @@ $tdefs = topic_defs($seg[0], $seg[1]);
 foreach (unit_topic_slugs($u['slug'], $seg[0], $seg[1]) as $tk) {
     if (isset($tall[$tk])) $utopics[$tk] = sprintf(T('topic_ws'), topic_name($tdefs[$tk], $seg[0]), topic_range($tall[$tk]));
 }
+if (is_exam_subject($seg[1])) foreach ($sets as $k_ => $s_) $sets[$k_]['title'] = exam_set_title($s_['title']);
 $MIX = ten_mode($seg[0], $seg[1], $seg[2]);   // 10-question round first (trial: US Grade 3)
 $PER = 20;
 if ($MIX) {                                      // sets of 10 (each set of 20 in two halves, easy half first)
