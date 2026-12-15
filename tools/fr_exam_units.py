@@ -64,7 +64,7 @@ BREVET_MATHS = [
       m("5e", "proportionnalite", "pourcentages-et-proportions") + m("4e", "proportionnalite-et-ratios", "pourcentages-et-coefficients-multiplicateurs")
       + m("3e", "pourcentages-ratios-et-echelles")),
     U("pythagore-thales-et-trigonometrie", GM, "Pythagore, Thalès et trigonométrie", "Pythagore, Thalès, trigo",
-      "Triangle rectangle : Pythagore et trigo. Parallèles : Thalès.",
+      "Rectangle : Pythagore et trigo ; parallèles : Thalès.",
       "Théorème de Pythagore et sa réciproque, cercle circonscrit, droite des milieux, théorème de Thalès, cosinus, sinus et tangente.",
       "Les élèves calculent des longueurs et des angles avec le théorème de Pythagore, le théorème de Thalès et la trigonométrie, et prouvent qu’un triangle est rectangle.",
       "Pythagore, réciproque, Thalès, cosinus, sinus, tangente",
@@ -369,7 +369,8 @@ BAC_ANGLAIS = [
       "Conditionnelles de type 1, 2 et 3, conditionnelles mixtes, I wish, if only, it’s time, I’d rather, had better.",
       "Les élèves expriment hypothèses, souhaits et regrets avec les conditionnelles et les structures I wish et if only.",
       "conditionnelles, I wish, if only, it’s time, I’d rather",
-      e("seconde", "les-conditionnelles-de-type-3") + e("premiere", "i-wish-et-if-only", "les-conditionnelles-en-revision")
+      e("4e", "les-conditionnelles-de-type-1") + e("3e", "les-conditionnelles-de-type-2")
+      + e("seconde", "les-conditionnelles-de-type-3") + e("premiere", "i-wish-et-if-only", "les-conditionnelles-en-revision")
       + e("terminale", "les-conditionnelles-mixtes", "it-s-time-i-d-rather-et-had-better")),
     U("structure-de-la-phrase-et-style", GR, "Structure de la phrase et style", "Phrase et style",
       "Never have I seen… : inversion après une négation.",
@@ -399,3 +400,19 @@ BAC_ANGLAIS = [
 UNITS = {("brevet", "mathematiques"): BREVET_MATHS, ("brevet", "francais"): BREVET_FRANCAIS, ("brevet", "sciences"): BREVET_SCIENCES,
          ("bac", "mathematiques"): BAC_MATHS, ("bac", "epreuve-anticipee-de-mathematiques"): BAC_ANTICIPEE, ("bac", "physique-chimie"): BAC_PC,
          ("bac", "svt"): BAC_SVT, ("bac", "francais"): BAC_FRANCAIS, ("bac", "anglais"): BAC_ANGLAIS}
+
+
+# exercices propres et moins d’associations pour les unités de sciences et de français
+EXTRA = {'brevet|matiere-atomes-et-transformations': 'b_masse_vol b_atome b_ph', 'brevet|mouvement-forces-et-energie': 'b_vitesse b_poids b_energie', 'brevet|electricite-lumiere-et-signaux': 'b_elec b_ondes', 'brevet|corps-humain-et-sante': 'b_svt b_corps b_ventil', 'brevet|vivant-genetique-et-evolution': 'b_genetique b_svt s_eco b_ventil', 'brevet|planete-terre-et-environnement': 'b_svt b_terre b_seisme s_strati', 'bac|constitution-et-transformations-de-la-matiere': 'p_quantite p_acide', 'bac|oxydoreduction-piles-et-synthese': 'p_quantite p_acide', 'bac|mouvement-et-interactions': 'p_meca p_meca2', 'bac|energie-conversions-et-transferts': 'p_energie', 'bac|ondes-et-signaux': 'p_ondes p_ondes2 p_son', 'bac|genetique-et-evolution': 's_adn s_genet', 'bac|corps-humain-et-sante': 's_notions s_immun s_enzyme', 'bac|geologie-et-histoire-de-la-terre': 's_genet s_notions s_geol s_strati', 'bac|ecosystemes-plantes-et-climat': 's_notions s_eco s_climat s_photo', 'bac|grammaire-pour-l-epreuve-anticipee': 'f_langue f_gram f_fonctions f_transfo', 'bac|objets-d-etude-et-mouvements-litteraires': 'f_oeuvres f_notions', 'bac|poesie-versification-et-figures': 'f_figures f_notions', 'bac|commentaire-et-dissertation': 'f_oeuvres f_figures f_notions', 'brevet|grammaire-et-analyse-de-la-phrase': 'f_langue', 'brevet|litterature-et-genres': 'f_oeuvres f_notions', 'brevet|poesie-figures-et-argumentation': 'f_figures f_notions'}
+
+
+def _extra():
+    for (ex, area), us in UNITS.items():
+        for u in us:
+            names = EXTRA.get("%s|%s" % (ex, u["slug"]))
+            if names and not any(k == "x" for k, _, _ in u["src"]):
+                u["src"] = u["src"] + x(30, *names.split())
+                u["tab"] = (0.12, 0.14)
+
+
+_extra()
