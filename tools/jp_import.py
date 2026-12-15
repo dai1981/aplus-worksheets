@@ -271,6 +271,10 @@ def unit(path, folder, sort, slug):
                 it["a"] = (it["a"] - 1) % len(it["c"])
                 k = json.dumps([it["q"], it["c"]], ensure_ascii=False)
             seen.add(k)
+    # 元のページが正解を 1 番目に置いている教科（算数・数学）は、印刷で答えが全部 A にならないよう散らす
+    if all(it["a"] == 0 for st in sets for it in st["items"]) and all(len(st["items"]) == 20 for st in sets):
+        import random as _r, ws_common as _W
+        _W.balance(sets, _r.Random("pos:" + slug))
     title = plain(h1)
     sn = subj_name(sub, school)
     if school == "高等学校" and sub not in ("health", "japanese", "home"):

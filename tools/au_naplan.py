@@ -170,8 +170,13 @@ def units(sect):
     return [(s, i + 1, o, fn, dom) for i, (s, o, fn, dom) in enumerate(out)]
 
 
+CAPPED = {"sentence-types", "clauses-and-conjunctions", "figurative-language", "spelling"}   # 同じ問いと正解が何度も出ないように
+
+
 def build(sect, slug, sort, fn, dom, dry=False, old=None):
     G = NGen(820000 + 10000 * SECT[sect][0] + sort)
+    if slug in CAPPED:
+        G.cap = 3
     d = fn(G)
     for a, b in FIX.get(old or slug, []):
         for k in ("meta", "kb", "ks", "body", "std", "title", "short"):

@@ -172,7 +172,8 @@ def conv_item(it):
 
 
 def key_of(x):
-    return re.sub(r"\s+", " ", x["q"]).strip() + "|" + "|".join(sorted(x["c"]))
+    # 問題文と正解で見る（同じ問題が誤答の違いだけで何度も入らないように。図の問題は図も含めた問題文で別になる）
+    return re.sub(r"\s+", " ", x["q"]).strip() + "|" + x["c"][x["a"]]
 
 
 ISSUES = []
@@ -209,6 +210,16 @@ def build_unit(subj, y, slug, check=False):
                         if x and key_of(x) not in seen and (key_of(x) not in lt or relax) and len(items) < 20:
                             seen.add(key_of(x))
                             items.append(x)
+        if len(items) < 20:                      # 最後の手: 誤答の違う同じ問題で埋める（選択肢の組で見る）
+            ok = {re.sub(r"\s+", " ", x["q"]).strip() + "|" + "|".join(sorted(x["c"])) for st2 in sets for x in st2["items"]} | {re.sub(r"\s+", " ", x["q"]).strip() + "|" + "|".join(sorted(x["c"])) for x in items}
+            for kk in range(k):
+                v = base if kk == 0 else variant(subj, y, slug, kk)
+                for it in (v["sets"][si]["items"] if v else []):
+                    x = conv_item(it)
+                    kx = re.sub(r"\s+", " ", x["q"]).strip() + "|" + "|".join(sorted(x["c"])) if x else None
+                    if x and kx not in ok and len(items) < 20:
+                        ok.add(kx)
+                        items.append(x)
         if len(items) < 20:
             ISSUES.append("%s %s/%s set %d: only %d items" % (subj, AUG(y), slug, si + 1, len(items)))
             return None

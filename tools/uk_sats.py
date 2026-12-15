@@ -56,8 +56,13 @@ def units(sect):
     return out
 
 
+CAPPED = {"sentence-types", "clauses-and-conjunctions", "figurative-language", "spelling"}   # 同じ問いと正解が何度も出ないように
+
+
 def build(sect, slug, sort, fn, dom):
     G = Gen(780000 + 10000 * SECT[sect][0] + sort)
+    if slug in CAPPED:
+        G.cap = 3
     d = fn(G)
     make(sect, slug, sort, d["short"], d["title"], d["meta"], d["kb"], d["ks"], d["std"], d["body"], d["faq"], d["sets"], dom)
 

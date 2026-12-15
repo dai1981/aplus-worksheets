@@ -219,6 +219,9 @@ def write_unit(country, subject, grade, unit):
     os.makedirs(out, exist_ok=True)
     unit = dict(unit)
     unit.update(country=country, subject=subject, grade=grade)
+    if country in ("no", "dk"):                       # Apertium の誤訳とスウェーデン語の残りを直す
+        import nordic_fix
+        unit = nordic_fix.fix_unit(json.loads(json.dumps(unit)), country)
     for s in unit["sets"]:
         assert len(s["items"]) == 20, (s["title"], len(s["items"]))
         for it in s["items"]:

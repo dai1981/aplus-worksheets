@@ -162,7 +162,7 @@ def conv_item(it):
 
 
 def key_of(x):
-    return re.sub(r"\s+", " ", x["q"]).strip() + "|" + "|".join(sorted(x["c"]))
+    return re.sub(r"\s+", " ", x["q"]).strip() + "|" + x["c"][x["a"]]   # 問題文と正解で見る
 
 
 ISSUES = []

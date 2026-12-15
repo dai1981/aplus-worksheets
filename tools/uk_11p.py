@@ -63,6 +63,8 @@ class Gen:
     def __init__(self, seed):
         self.R = random.Random(seed)
         self.seen = set()
+        self.cap = None          # 同じ問題文と正解の組を何回まで出すか（図の問題は数えない）。None は制限なし
+        self.rep = {}
 
     def sets(self, makers):
         """makers: [(weight, fn)] - each set mixes them; fn(R, lv) returns an item (or None to try again)."""
@@ -86,6 +88,11 @@ class Gen:
                 k = re.sub(r"\s+", " ", k)
                 if k in self.seen:
                     continue
+                if self.cap and "<svg" not in it["q"]:
+                    rk = re.sub(r"\s+", " ", plain(it["q"]).strip() + "|" + plain(str(it["c"][0])))
+                    if self.rep.get(rk, 0) >= self.cap + tries // 3000:
+                        continue
+                    self.rep[rk] = self.rep.get(rk, 0) + 1
                 self.seen.add(k)
                 items.append(it)
             out.append({"title": "%s %d" % (TIERS[si // 10], si % 10 + 1), "items": items})
@@ -122,8 +129,13 @@ def units(sect):
     return out
 
 
+CAPPED = {"sentence-types", "clauses-and-conjunctions", "figurative-language", "spelling"}   # 同じ問いと正解が何度も出ないように
+
+
 def build(sect, slug, sort, fn):
     G = Gen(700000 + 10000 * SECT[sect][0] + sort)
+    if slug in CAPPED:
+        G.cap = 3
     d = fn(G)
     make(sect, slug, sort, d["short"], d["title"], d["meta"], d["kb"], d["ks"], d["std"], d["body"], d["faq"], d["sets"], DOM[slug])
 

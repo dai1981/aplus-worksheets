@@ -9,8 +9,8 @@
  "standard_text": "Elevene forklarer og sporer enkle rekursive funksjoner og sammenlign dem med iterative løsninger. (sammendrag; LK20, læreplan i programmering og modellering X, Vg2)",
  "meta_desc": "Øve på rekursjon i programmering, Programmering og modellering X: basetilfelle og rekursivt anrop, anropstabelen, RecursionError, fakultet, potenser, tallsum og Fibonaccitalen. 100 øvelsesspørsmål online med forklaringer og et arbeidsblad til å skrive ut, med fasit.",
  "key_big": "Basetilfelle først",
- "key_sub": "En salgskursiv funksjon må nå et basetilfelle på tvers å gjøre problemet mindre i hvert anrop.",
- "body_html": "<h2>Slik tenker du</h2><p>En <b>salgskursiv funksjon</b> ringer seg selv med et mindre problem. <b>Basetilfellet returnerer</b> direkte.</p><p>Hvert anrop økes <b>anropstabelen</b>; når basetilfellet nås telles tilsvarene ut bakover.</p><p>En naiv salgskursiv Fibonaccifunktion ringer seg selv veldig mange ganger; en loop er ofte raskere.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>def s(n): if n &lt; 10: return n, ellers return n % 10 + s(n // 10). Hva er s(472)?</p><p class='sn-ex-s'>2 + s(47).</p><p class='sn-ex-s'>7 + s(4) = 7 + 4.</p><p class='sn-ex-a'>Svar: 13</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Å skrive basetilfellet etter det rekursive anropet.</td><td>Basetilfellet må prøves først.</td></tr><tr><td>Å tro at rekursjon ikke koster minne.</td><td>Hvert anrop tar plass på anropstabelen.</td></tr></tbody></table></div>",
+ "key_sub": "En rekursiv funksjon må nå et basetilfelle på tvers å gjøre problemet mindre i hvert anrop.",
+ "body_html": "<h2>Slik tenker du</h2><p>En <b>rekursiv funksjon</b> ringer seg selv med et mindre problem. <b>Basetilfellet returnerer</b> direkte.</p><p>Hvert anrop økes <b>anropstabelen</b>; når basetilfellet nås telles tilsvarene ut bakover.</p><p>En naiv rekursiv Fibonaccifunktion ringer seg selv veldig mange ganger; en loop er ofte raskere.</p><div class='sn-ex'><span class='sn-ex-t'>Eksempel</span><p class='sn-ex-q'>def s(n): if n &lt; 10: return n, ellers return n % 10 + s(n // 10). Hva er s(472)?</p><p class='sn-ex-s'>2 + s(47).</p><p class='sn-ex-s'>7 + s(4) = 7 + 4.</p><p class='sn-ex-a'>Svar: 13</p></div><h2>Vanlige feil</h2><div class='sn-tw'><table class='sn-table'><thead><tr><th>Feil</th><th>Riktig</th></tr></thead><tbody><tr><td>Å skrive basetilfellet etter det rekursive anropet.</td><td>Basetilfellet må prøves først.</td></tr><tr><td>Å tro at rekursjon ikke koster minne.</td><td>Hvert anrop tar plass på anropstabelen.</td></tr></tbody></table></div>",
  "faq": [
   {
    "q": "Hvilke problem passer for rekursjon?",
@@ -705,7 +705,7 @@
      "c": [
       "Hvert anrop spares på anropstabelen.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
-      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "Hver rekursiv funksjon trenger minst et basetilfelle.",
       "Rekursjon og looper kan aldri erstatte hverandre."
      ],
      "a": 3,
@@ -715,18 +715,18 @@
      "q": "Hvilken påstand om anropstabelen er usant?",
      "c": [
       "Flettesortering bygger på dele og herske.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Hvert anrop spares på anropstabelen."
      ],
      "a": 1,
-     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+     "e": "Setningen ”En rekursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
     },
     {
      "q": "Hvilken setning om rekursjon stemmer ikke?",
      "c": [
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
       "Basetilfellet ringer funksjonen igjen.",
       "Flettesortering bygger på dele og herske."
      ],
@@ -736,7 +736,7 @@
     {
      "q": "Hvilken setning om rekursjon stemmer ikke?",
      "c": [
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Flettesortering bygger på dele og herske.",
       "Rekursjon bruker intet minne."
@@ -749,7 +749,7 @@
      "c": [
       "Flettesortering bygger på dele og herske.",
       "Basetilfellet ringer funksjonen igjen.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Rekursjon bruker intet minne."
      ],
      "a": 0,
@@ -758,7 +758,7 @@
     {
      "q": "Hvilken setning om anropstabelen stemmer ikke?",
      "c": [
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
       "Basetilfellet ringer funksjonen igjen.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Hvert anrop spares på anropstabelen."
@@ -802,7 +802,7 @@
     {
      "q": "Hvilken påstand om anropstabelen er usant?",
      "c": [
-      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "Hver rekursiv funksjon trenger minst et basetilfelle.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Hvert anrop spares på anropstabelen.",
       "Basetilfellet ringer funksjonen igjen."
@@ -814,34 +814,34 @@
      "q": "Hvilken påstand om anropstabelen er sant?",
      "c": [
       "Rekursjon bruker intet minne.",
-      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "Hver rekursiv funksjon trenger minst et basetilfelle.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Rekursjon og looper kan aldri erstatte hverandre."
      ],
      "a": 1,
-     "e": "Hver salgskursiv funksjon trenger minst et basetilfelle."
+     "e": "Hver rekursiv funksjon trenger minst et basetilfelle."
     },
     {
      "q": "Hvilken påstand om rekursjon er sant?",
      "c": [
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Basetilfellet ringer funksjonen igjen.",
       "Rekursjon bruker intet minne."
      ],
      "a": 0,
-     "e": "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+     "e": "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop."
     },
     {
      "q": "Hvilken påstand om rekursjon er usant?",
      "c": [
       "Hvert anrop spares på anropstabelen.",
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop."
      ],
      "a": 2,
-     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+     "e": "Setningen ”En rekursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
     },
     {
      "q": "Hvilken setning om rekursjon stemmer?",
@@ -849,7 +849,7 @@
       "Flettesortering bygger på dele og herske.",
       "Rekursjon og looper kan aldri erstatte hverandre.",
       "Basetilfellet ringer funksjonen igjen.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang."
+      "En rekursiv funksjon må ringes med et større verdi hver gang."
      ],
      "a": 0,
      "e": "Flettesortering bygger på dele og herske."
@@ -859,22 +859,22 @@
      "c": [
       "Flettesortering bygger på dele og herske.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
       "Hvert anrop spares på anropstabelen."
      ],
      "a": 2,
-     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+     "e": "Setningen ”En rekursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
     },
     {
      "q": "Hvilken setning om rekursjon stemmer ikke?",
      "c": [
-      "En salgskursiv funksjon må ringes med et større verdi hver gang.",
-      "Hver salgskursiv funksjon trenger minst et basetilfelle.",
+      "En rekursiv funksjon må ringes med et større verdi hver gang.",
+      "Hver rekursiv funksjon trenger minst et basetilfelle.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop."
      ],
      "a": 0,
-     "e": "Setningen ”En salgskursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
+     "e": "Setningen ”En rekursiv funksjon må ringes med et større verdi hver gang” er falsk. Problemet må bli mindre for å nå basetilfellet."
     },
     {
      "q": "Hvilken påstand om rekursjon er usant?",
@@ -882,7 +882,7 @@
       "Flettesortering bygger på dele og herske.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Basetilfellet ringer funksjonen igjen.",
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop."
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop."
      ],
      "a": 2,
      "e": "Setningen ”Basetilfellet ringer funksjonen igjen” er falsk. Basetilfellet returnerer direkte."
@@ -893,7 +893,7 @@
       "Hvert anrop spares på anropstabelen.",
       "Rekursjon og looper kan aldri erstatte hverandre.",
       "Rekursjon bruker intet minne.",
-      "En salgskursiv funksjon må ringes med et større verdi hver gang."
+      "En rekursiv funksjon må ringes med et større verdi hver gang."
      ],
      "a": 0,
      "e": "Hvert anrop spares på anropstabelen."
@@ -901,7 +901,7 @@
     {
      "q": "Hvilken setning om anropstabelen stemmer ikke?",
      "c": [
-      "En naiv salgskursiv Fibonaccifunktion gjør mange unødvendige anrop.",
+      "En naiv rekursiv Fibonaccifunktion gjør mange unødvendige anrop.",
       "Python avbryter med RecursionError om det blir for mange nøstede anrop.",
       "Hvert anrop spares på anropstabelen.",
       "Rekursjon og looper kan aldri erstatte hverandre."

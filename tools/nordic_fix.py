@@ -1,0 +1,151 @@
+"""Norge / Danmark: Apertium の誤訳とスウェーデン語の残りを直す置き換え表（content/no・content/dk の文に直接かける）。
+  python3 tools/nordic_fix.py no|dk [--dry]
+コード（<span class='code'>）の中は変えない。英語の教科（english）は英文を壊さないよう SAFE の語だけ。
+nordic_port.py・nordic_en.py が書く前にも fix_unit を通す。"""
+import json, glob, os, re, sys
+
+# (正規表現, 置き換え)。\b は語の境界（æøå も語の文字）
+NO = [
+    # bio → kino（スウェーデン語の bio = 映画館）
+    (r"\bKinomolekyls\b", "Biomolekylers"), (r"\b([Kk])inomolekyl", lambda m: ("B" if m.group(1) == "K" else "b") + "iomolekyl"),
+    (r"\b([Kk])inogass", lambda m: ("B" if m.group(1) == "K" else "b") + "iogass"), (r"\b([Kk])inoplast", lambda m: ("B" if m.group(1) == "K" else "b") + "ioplast"),
+    (r"\bKino- og genteknologiske", "Bio- og genteknologiske"),
+    # UV → HUBRO
+    (r"\bHUBRO-strålning", "UV-stråling"), (r"\bHUBRO", "UV"),
+    # koppling → clutch
+    (r"\b([Ss])erieclutch", lambda m: m.group(1) + "eriekobling"), (r"\b([Pp])arallellclutch", lambda m: m.group(1) + "arallellkobling"),
+    (r"\bgjenclutch", "tilbakekobling"), (r"\bgenclutch", "tilbakekobling"), (r"\bclutchen mellom to nerveceller", "koblingen mellom to nerveceller"),
+    (r"\bHvilken clutch\b", "Hvilken kobling"), (r"\bclutchen\b", "koblingen"), (r"\bclutch\b", "kobling"),
+    # avfall → rask
+    (r"\b([Mm])atrask", lambda m: m.group(1) + "atavfall"), (r"\bKinnerask\b", "Atomavfall"), (r"\bkinnerask\b", "atomavfall"),
+    (r"\bfarlig rask\b", "farlig avfall"), (r"\bFarlig rask\b", "Farlig avfall"), (r"\bdet farlige rasket\b", "det farlige avfallet"),
+    (r"\brasket\b", "avfallet"), (r"\bhusholdningsrask(et|ene)?\b", "husholdningsavfallet"), (r"\blanglivet rask\b", "langlivet avfall"),
+    # rekursiv → salgskursiv
+    (r"\b([Ss])algskursiv", lambda m: ("R" if m.group(1) == "S" else "r") + "ekursiv"),
+    # groddjur → frødyr
+    (r"\bFrøet er et frødyr\b", "Frosken er et amfibium"), (r"\bfrødyr\b", "amfibier"), (r"\bFrødyr\b", "Amfibier"),
+    (r"\bFrøet er et kryp?dyr\b", "Frosken er et krypdyr"),
+    # svenske ord som er blitt stående
+    (r"\b([Gg])ammastrålning", lambda m: m.group(1) + "ammastråling"), (r"\b([Rr])øntgenstrålning", lambda m: m.group(1) + "øntgenstråling"),
+    (r"\bhavnestrålning\b", "betastråling"), (r"\bstrålningenergi\b", "strålingsenergi"), (r"\bstrålning\b", "stråling"), (r"\bStrålning\b", "Stråling"),
+    (r"\bfaktagranskning\b", "faktasjekk"), (r"\bkokning\b", "koking"), (r"\bslutet\b", "slutten"), (r"\bkliver\b", "går"),
+    (r"\btyngd\b", "tyngde"), (r"\b([Kk])olhydrat", lambda m: ("K" if m.group(1) == "K" else "k") + "arbohydrat"), (r"\bframben\b", "forbein"),
+    (r"\bskolverket\.se\b", "udir.no"), (r"\bmedurs\b", "med klokka"), (r"\bglasfiber\b", "glassfiber"), (r"\bfåtal\b", "fåtall"),
+    (r"\bsignalsubstans\b", "signalstoff"), (r"\bekologisk odling\b", "økologisk dyrking"), (r"\bdatorsystem\b", "datasystem"),
+    (r"\bkortlek\b", "kortstokk"), (r"\bur en kortstokk\b", "fra en kortstokk"), (r"\blånglivade\b", "langlivede"), (r"\btoarullar\b", "dorullkjerner"),
+    (r"\bluftstrupen\b", "luftrøret"), (r"\bmagsyran?\b", "magesyren"), (r"\brostning\b", "rusting"), (r"\bdatorkraft\b", "datakraft"),
+    (r"\bklyvs\b", "spaltes"), (r"\bomvandlingen\b", "omdanningen"), (r"\benergiomvandling\b", "energiomdanning"), (r"\bidentifiering\b", "identifisering"),
+    (r"\bjordlager\b", "jordlag"), (r"\bskokartong\b", "skoeske"), (r"\blängd\b", "lengde"), (r"\bmikroplaster\b", "mikroplast"),
+    (r"\bstapel- og linjediagram\b", "søyle- og linjediagram"), (r"\butåtriktade\b", "utadrettede"), (r"\bupphettning\b", "oppvarming"),
+    (r"\bmobila\b", "mobile"), (r"\buppkommer\b", "oppstår"), (r"\bkrocken\b", "kollisjonen"), (r"\bdominanta\b", "dominante"),
+    (r"\bsulan\b", "sålen"), (r"\bpausar\b", "pauser"), (r"\bGPU:dere\b", "GPU-er"), (r"\bfilterbubblor\b", "filterbobler"),
+    (r"\bskottår\b", "skuddår"), (r"\bintilliggande\b", "tilliggende"), (r"\bettusen\b", "ett tusen"), (r"\bstandardavvikelser\b", "standardavvik"),
+    (r"\bamortering\b", "avdrag"), (r"\bartificiell\b", "kunstig"), (r"\bvaliderar\b", "validerer"), (r"\bskalning\b", "skalering"),
+    (r"\bospecifikt\b", "uspesifikt"), (r"\bepigenetik\b", "epigenetikk"), (r"\bpolysackarider\b", "polysakkarider"), (r"\bpolarisation\b", "polarisering"),
+    (r"\bdatormodeller\b", "datamodeller"), (r"\bdatasalen\b", "datarommet"), (r"\bkaffesump\b", "kaffegrut"), (r"\bglasstrut\b", "iskremkjeks"),
+    (r"\bkolets\b", "karbonets"), (r"\bkroppstyper\b", "kroppsfasonger"),
+    # Apertium-feil (ord som finnes, men gir feil mening)
+    (r"\bleper sammen\b", "lever sammen"), (r"\bhjerte-beholdersykdom\b", "hjerte- og karsykdom"), (r"\bbeholdersykdom\b", "karsykdom"),
+    (r"\bde innlærte vandlene\b", "lært atferd"), (r"\bde medfødte vandlene\b", "medfødt atferd"), (r"\bden formidlede delen\b", "den opplyste delen"),
+    (r"\bkniven karver\b", "kniven skjærer"), (r"\bfallerer\b", "svikter"), (r"\bstilledon\b", "aktuatorer"), (r"\bfastner i plast\b", "setter seg fast i plast"),
+    (r"\bFlytter halven\b", "Flytter halvdelen"), (r"\bg trukken ned\b", "g rettet nedover"), (r"\bI en trukken graf\b", "I en rettet graf"), (r"\btrukken graf\b", "rettet graf"),
+    (r"\bkontaktyten\b", "kontaktflaten"), (r"\b([Tt])eppeyten\b", lambda m: ("M" if m.group(1) == "T" else "m") + "antelflaten"),
+    (r"\b([Tt])eppeyta\b", lambda m: ("M" if m.group(1) == "T" else "m") + "antelflate"), (r"\boksygenbrist\b", "oksygenmangel"), (r"\bvætegass\b", "hydrogengass"),
+    (r"\blysens\b", "lysets"), (r"\bregnede biler med strek\b", "talte biler med streker"),
+    (r"\b(AND|OR|NOT|XOR|NAND|NOR) - grind\b", r"\1-port"), (r"\b(AND|OR|NOT|XOR|NAND|NOR)-grind\b", r"\1-port"), (r"\bgrinder\b", "porter"), (r"\bgrinden\b", "porten"),
+    (r"\bAntall strikker\b", "Antall fyrstikker"), (r"\b(\d+) strikker\b", r"\1 fyrstikker"), (r"\bstrikker\b", "fyrstikker"),
+    (r"\bden positive flisen\b", "den positive platen"), (r"\bden negative flisen\b", "den negative platen"),
+]
+
+DK = [
+    (r"\b([Bb])iografgas", lambda m: m.group(1) + "iogas"), (r"\b([Bb])iografplastic", lambda m: m.group(1) + "ioplast"), (r"\b([Bb])iografmolekyle", lambda m: m.group(1) + "iomolekyle"),
+    (r"\bBiograf- og genteknologiske", "Bio- og genteknologiske"),
+    (r"\bHUBRO-strålning", "UV-stråling"), (r"\bHUBRO", "UV"),
+    (r"\b([Ss])erieclutch", lambda m: m.group(1) + "erieforbindelse"), (r"\b([Pp])arallelclutch", lambda m: m.group(1) + "arallelforbindelse"),
+    (r"\bgenclutch", "tilbagekobling"), (r"\bgjenclutch", "tilbagekobling"), (r"\bHvilken clutch\b", "Hvilken forbindelse"), (r"\bclutchen\b", "forbindelsen"), (r"\bclutch\b", "forbindelse"),
+    (r"\b([Mm])adrask", lambda m: m.group(1) + "adaffald"), (r"\bKærnerask\b", "Atomaffald"), (r"\bkærnerask\b", "atomaffald"),
+    (r"\bfarligt rask\b", "farligt affald"), (r"\bFarligt rask\b", "Farligt affald"), (r"\bdet farlige rask\b", "det farlige affald"), (r"\bhusholdningsrask(et|ene)?\b", "husholdningsaffaldet"),
+    (r"\blanglivet rask\b", "langlivet affald"),
+    (r"\b([Ss])algskursiv", lambda m: ("R" if m.group(1) == "S" else "r") + "ekursiv"),
+    (r"\bFrøet er et frødyr\b", "Frøen er et padde"), (r"\bFrøet er et krybdyr\b", "Frøen er et krybdyr"), (r"\bEr frøet et krybdyr\b", "Er frøen et krybdyr"),
+    (r"\bfrødyr\b", "padder"), (r"\bFrødyr\b", "Padder"),
+    (r"\b([Gg])ammastrålning", lambda m: m.group(1) + "ammastråling"), (r"\b([Rr])øntgenstrålning", lambda m: m.group(1) + "øntgenstråling"),
+    (r"\bhavnestrålning\b", "betastråling"), (r"\bstrålning\b", "stråling"), (r"\bStrålning\b", "Stråling"),
+    (r"\bskolverket\.se\b", "dr.dk"), (r"\bVand spjelkkase\b", "Vand spaltes"), (r"\braske frem og tilbake-rørelse\b", "hurtige frem- og tilbagegående bevægelser"),
+    # nob-dan: «gir» → «gear», «flate» → «yde» osv.
+    (r"\bgear\b", "giver"), (r"\bGear\b", "Giver"),
+    (r"\blyset studser mod en yde\b", "lyset kastes tilbage fra en overflade"), (r"\bstudser\b", "hopper"), (r"\ben yde\b", "en overflade"), (r"\byden\b", "overfladen"),
+    (r"\b([Tt])eppeyden\b", lambda m: ("K" if m.group(1) == "T" else "k") + "appen"), (r"\bkontaktyden\b", "kontaktfladen"),
+    (r"\ben bal\b", "en bold"), (r"\bEn bal\b", "En bold"), (r"\bbalden\b", "bolden"), (r"\bbal\b", "bold"), (r"\bhvilket bold\b", "hvilken bold"),
+    (r"\bsamme ophøje\b", "samme højde"), (r"\bat ophøje temperaturen\b", "at hæve temperaturen"), (r"\bat ophøje trykken\b", "at hæve trykket"), (r"\btrykken\b", "trykket"),
+    (r"\bomvandel\b", "omdanner"), (r"\btrænges\b", "kræves"), (r"\bnavnemåde\b", "navneform"), (r"\bpengeene\b", "pengene"), (r"\broderne\b", "rødderne"),
+    (r"\bgrundemne\b", "grundstof"), (r"\bgrundemner\b", "grundstoffer"), (r"\bopover\b", "opad"), (r"\bbredes med sporer\b", "spredes med sporer"),
+    (r"\bøgning\b", "stigning"), (r"\bdet fattes\b", "der mangler"), (r"\bHvor meget fattes\b", "Hvor meget mangler der"),
+    (r"\b(AND|OR|NOT|XOR|NAND|NOR) - grind\b", r"\1-gate"), (r"\b(AND|OR|NOT|XOR|NAND|NOR)-grind\b", r"\1-gate"), (r"\bgrinde\b", "gates"), (r"\bgrinden\b", "gaten"),
+    (r"\bAntal strikker\b", "Antal tændstikker"), (r"\b(\d+) strikker\b", r"\1 tændstikker"), (r"\bstrikker\b", "tændstikker"),
+    (r"\bden positive flise\b", "den positive plade"), (r"\bden negative flise\b", "den negative plade"),
+    (r"\bdresserer immunforsvaret\b", "træner immunforsvaret"), (r"\bI en trukken graf\b", "I en orienteret graf"), (r"\btrukken graf\b", "orienteret graf"),
+    (r"\bleper sammen\b", "lever sammen"), (r"\bde innlærte vandlene\b", "lært adfærd"), (r"\bde medfødte vandlene\b", "medfødt adfærd"),
+    (r"\boksygenbrist\b", "iltmangel"), (r"\bilbrist\b", "iltmangel"), (r"\bmedurs\b", "med uret"), (r"\bfaktagranskning\b", "faktatjek"),
+    (r"\bkolhydrat\b", "kulhydrat"), (r"\bKolhydrat\b", "Kulhydrat"),
+]
+
+# 英語・国語の教科（わざと間違えた形が誤答にある）でもかけてよい語（英語の文に出てこない長い語・誤訳だけ）
+SAFE_RE = re.compile(r"kino|biograf|HUBRO|clutch|rask|salgskursiv|frødyr|strålning|skolverket|spjelkkase|vandlene|beholdersykdom")
+
+
+def _split_code(s):
+    return re.split(r"(<span class='code'>.*?</span>|<pre.*?</pre>)", s, flags=re.S)
+
+
+def fix_text(s, table, english=False):
+    if not isinstance(s, str) or not s:
+        return s
+    parts = _split_code(s)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        for a, b in table:
+            if english and not SAFE_RE.search(a):
+                continue
+            t = re.sub(a, b, t)
+        parts[i] = t
+    return "".join(parts)
+
+
+def fix_unit(d, cc):
+    table = NO if cc == "no" else DK
+    eng = d.get("subject") in ("english", "norsk", "dansk") or re.search(r"/(english|norsk|dansk)/", d.get("_path", ""))
+    f = lambda s: fix_text(s, table, eng)
+    for k in ("title", "seo_title", "short_title", "meta_desc", "key_big", "key_sub", "body_html", "standard_text", "domain"):
+        if k in d:
+            d[k] = f(d[k])
+    for x in d.get("faq", []):
+        x["q"], x["a"] = f(x["q"]), f(x["a"])
+    for s in d.get("sets", []):
+        s["title"] = f(s["title"])
+        for it in s["items"]:
+            it["q"], it["e"] = f(it["q"]), f(it.get("e", ""))
+            it["c"] = [f(c) for c in it["c"]]
+    return d
+
+
+if __name__ == "__main__":
+    cc = sys.argv[1]
+    dry = "--dry" in sys.argv
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", cc)
+    n = 0
+    for p in sorted(glob.glob(os.path.join(root, "*", "*", "*.json"))):
+        raw = open(p, encoding="utf-8").read()
+        d = json.loads(raw)
+        d["_path"] = p
+        fix_unit(d, cc)
+        d.pop("_path")
+        out = json.dumps(d, ensure_ascii=False, indent=1)
+        if json.loads(out) != json.loads(raw):
+            n += 1
+            for s in d["sets"]:
+                for it in s["items"]:
+                    assert len(set(it["c"])) == len(it["c"]), (p, it["c"])
+            if not dry:
+                open(p, "w", encoding="utf-8").write(out)
+    print(cc, "changed", n)
