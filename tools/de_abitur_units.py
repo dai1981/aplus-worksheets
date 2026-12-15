@@ -134,7 +134,8 @@ DEUTSCH = [
       "Die Schülerinnen und Schüler reflektieren Sprachvarietäten, Sprachwandel, Spracherwerb und den Zusammenhang von Sprache, Denken und Gesellschaft.",
       "Varietäten, Sprachwandel, Spracherwerb, Sapir-Whorf",
       d(9, "sprachvarietaeten") + d(10, "sprachwandel") + d(11, "sprache-denken-und-wirklichkeit")
-      + d(12, "spracherwerb", "sprachwandel-und-sprachkritik") + d(13, "sprache-medien-und-gesellschaft") + x(30, "d_konjunktiv")),
+      + d(12, "spracherwerb", "sprachwandel-und-sprachkritik") + d(13, "sprache-medien-und-gesellschaft") + x(30, "d_konjunktiv")
+      + x(30, "d_varietaet", "d_wandel", "d_erwerb", "d_komm", "d_sprachaussage", "d_komm2")),
     U("operatoren-und-schreiben-im-abitur", SCHR, "Operatoren und Schreiben im Abitur", "Operatoren und Schreiben",
       "Der Operator sagt dir, was du tun sollst.",
       "Operatoren, Interpretation und Erörterung, Zitieren und Textbelege, Kommasetzung.",
@@ -215,7 +216,8 @@ BIOLOGIE = [
       "Die Schülerinnen und Schüler erklären Erregungsleitung, synaptische Übertragung, hormonelle Regelung und Immunreaktionen.",
       "Aktionspotenzial, Synapse, Regelkreis, Immunantwort",
       s(8, "sinnesorgane", "nervensystem-und-gehirn", "infektionen-und-immunsystem") + s(9, "hormone-und-regelung")
-      + s(12, "neurobiologie-und-synapsen") + x(35, "b_neuro")),
+      + s(12, "neurobiologie-und-synapsen") + x(35, "b_neuro")
+      + x(30, "b_nerv", "b_synapse", "b_hormon", "b_regel", "b_immun", "b_blut", "b_ablauf")),
     U("oekologie-und-evolution", "System und Entwicklung", "Ökologie und Evolution", "Ökologie und Evolution",
       "Energie fließt, Stoffe kreisen; Selektion passt an.",
       "Umweltfaktoren, Populationen, Energiefluss und Stoffkreisläufe, nachhaltige Nutzung, Evolutionsfaktoren und Artbildung.",

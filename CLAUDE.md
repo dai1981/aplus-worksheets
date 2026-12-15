@@ -3774,4 +3774,5 @@ DE / Abitur（KMK-Bildungsstandards für die Allgemeine Hochschulreife に沿っ
 理科と Deutsch は元の単元の問題が少ないので、元の単元の表（in_exam.tables）から自前の試験形式を作る：zuordnung（Liste I の A–D と Liste II の 1–4 を対応させる）・wie_viele（„Wie viele der folgenden passen zu …?“）。.table を付けて EGen の share で数を抑える。Richtig-oder-falsch の (誤った文, 訂正) の表は使わない。それでも 1 単元 1000 問に 7 つ前後の元の単元が要る（理科は 3〜4 単元にまとめた）。「Welches Paar passt」は 150 問まで
 自前の問題は `tools/de_abitur_own.py`（種類 x：x(重み, 名前…)。物理の計算 p_*（放物運動・円運動・人工衛星・振り子・波と干渉・コンデンサー・ローレンツ力と誘導・光電効果と水素原子・半減期・力学）、化学 c_*（物質量・pH と緩衝液と滴定・電池の電圧と電気分解・平衡定数と反応速度・有機化合物の分子式とモル質量）、生物 b_*（DNA と翻訳・突然変異・メンデル・ハーディー・ワインベルグと個体数・神経の伝導速度と平衡電位・酵素と顕微鏡）、Deutsch d_*（作品と作者と時代・押韻の形・間接話法の接続法 I・従属節とコンマ））。数は有効数字 3 桁に丸めてから誤答に使う。
 表から作る問題（zuordnung・wie_viele）は makers_of で重みを全体の TABLE_SHARE（22%）にそろえる（元の問題が尽きると増える。今は単元によって 22〜44%）
+neurobiologie-hormone-und-immunsystem・sprache-und-sprachreflexion は `tools/de_abitur_own2.py`（b_nerv・b_synapse・b_hormon・b_regel・b_immun・b_blut・b_ablauf、d_varietaet・d_wandel・d_erwerb・d_komm・d_komm2・d_sprachaussage：用語の両方向・正誤の文・順序・場面・血液型と遺伝）を足し、de_abitur.LOW_TABLE で表の問題を 12%（EGen の上限 14%）にした（約 22〜24%）
 Mathematik 12・Deutsch 4・Englisch 6・Biologie 4・Chemie 3・Physik 3（32 単元）✓

@@ -360,9 +360,11 @@ KINDS = {"x": (own_makers, own_texts), "m": (gen_makers, gen_texts), "o": (ober_
 
 
 TABLE_SHARE = 0.22
+# Einheiten mit vielen eigenen Wissensaufgaben: weniger Zuordnungs- und Zählaufgaben (Gewicht, Obergrenze in EGen)
+LOW_TABLE = {"neurobiologie-hormone-und-immunsystem": (0.12, 0.14), "sprache-und-sprachreflexion": (0.12, 0.14)}
 
 
-def makers_of(src, G):
+def makers_of(src, G, table_share=TABLE_SHARE):
     """Zuordnungs- und Zählaufgaben bekommen zusammen etwa TABLE_SHARE der Gewichte"""
     out = []
     for kind, g, slug in src:
@@ -371,7 +373,7 @@ def makers_of(src, G):
     tab = sum(avg(w) for w, f in out if getattr(f, "table", False))
     reg = sum(avg(w) for w, f in out if not getattr(f, "table", False))
     if tab:
-        k = TABLE_SHARE / (1 - TABLE_SHARE) * reg / tab
+        k = table_share / (1 - table_share) * reg / tab
         out = [((lambda lv, w=w, k=k: w(lv) * k) if getattr(f, "table", False) else w, f) for w, f in out]
     return out
 
@@ -406,11 +408,12 @@ def capped(makers, cap):
     return [(w, wrap(f)) for w, f in makers]
 
 
-def make_sets(src, seed):
+def make_sets(src, seed, slug=""):
+    ts, es = LOW_TABLE.get(slug, (TABLE_SHARE, 0.3))
     for cap in (150, 220, 300, 400, 10 ** 6):
-        G = EGen(seed, 0.3)
+        G = EGen(seed, es)
         try:
-            out = G, G.sets(capped(makers_of(src, G), cap))
+            out = G, G.sets(capped(makers_of(src, G, ts), cap))
             print("  pair cap", cap, flush=True)
             return out
         except AssertionError:
@@ -420,7 +423,7 @@ def make_sets(src, seed):
 
 def build(area, u, sort, dry):
     n, aname = AREA[area]
-    G, sets = make_sets(u["src"], 1100000 + 10000 * n + sort)
+    G, sets = make_sets(u["src"], 1100000 + 10000 * n + sort, u["slug"])
     balance(sets, G.R)
     body, faq = texts_of(u["src"])
     faq = [(q, a) for q, a in faq if not LEAK.search(plain(q + " " + a))][:5]

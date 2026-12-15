@@ -747,3 +747,5 @@ def b_zelle(R, lv):
     real = bild / V * 1000
     return nq("Im Mikroskop (Gesamtvergrößerung %d-fach) erscheint eine Zelle %d mm groß. Wie groß ist sie wirklich?" % (V, bild), real,
               [bild * V, bild / V, real * 10, real / 10], "µm", "Wirkliche Größe = Bildgröße : Vergrößerung = %d mm : %d = %s mm = <b>%s µm</b>." % (bild, V, num(bild / V), num(real)))
+
+import de_abitur_own2  # noqa: E402,F401  (weitere Wissensaufgaben)
