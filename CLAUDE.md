@@ -3796,3 +3796,8 @@ m = gen_mx_matematicas_<1s|2s|3s|pm1|pm2|pm3|ts1|ts2>_<slug>（mx_common.unit �
 自前の問題：アクセント（`tools/mx_exam_words.py` の 4 620 語（言語・理科の単元に小文字で 3 回以上出る語を wordfreq で選び、tilde の付け外しで別の語になるものは除いた）から l_acc_clase（aguda・grave (llana)・esdrújula）・l_acc_tilde・l_acc_silabas・l_acc_tonica）、人体（g_cuerpo・b_cuerpo・b_cuerpo_tf）。
 gen_es_matematicas_1bach_limites の s_indet で分子と分母が同じになる不具合（c == b）と「x − −1」を直し、ES・PAU・MX・AR の限界の単元を作り直した
 Pensamiento matemático 11・Comprensión lectora 4・Redacción indirecta 5・Inglés 7・Cálculo 5・Física 6・Química 7・Biología 7（52 単元）✓
+NL / Eindexamen（havo/vwo の centraal examen（CvTE、examenblad.nl）の分野ごとの選択式）— country `nl`、subject `eindexamen`（name「Eindexamen」、sort 5）、grade は vak：`nederlands`・`engels`・`wiskunde-a`・`wiskunde-b`・`biologie`・`natuurkunde`・`scheikunde`。is_exam_subject に eindexamen、gs() は「Eindexamen biologie」、core.php の $J['nl'] に tierExam・ex_*、exam_set_title に nl。
+生成は `python3 tools/nl_exam.py eindexamen biologie [slug|nummer] [--dry]`（seed は 1600000 + 10000 × vak + sort。in_exam.EGen、表の問題は「Combineer elk begrip uit kolom A …」「Hoeveel van de volgende begrippen …」「Welk paar hoort (NIET) bij elkaar?」（100 から上げる）。--dry で NLDUMP=フォルダ）。単元は `tools/nl_exam_units.py`：
+m = nl_run の単元（wiskunde-a・wiskunde-b・klas-3 など。問題ごとに nl_run.MODS の R・K.R を EGen の R に）、s = nl_sci、l = nl_ned、e = en_nl_<grade>（ref の DE の sets を en_nl.P で、_swap）、x = `tools/nl_exam_own.py`（n_*：beweging・kracht・energie・cirkel・elek・golf・straling・warmte（g = 9,81）、c_*：atoom・mol（BINAS の原子量）・ph・ox・organisch・rend、b_*：dna・kruising・populatie（Hardy-Weinberg・10% のピラミッド・倍加・顕微鏡）、l_ww（’t kofschip）、グループ g_*（項目を問題に並べる）と waar/onwaar の *_tf）。
+理科と Nederlands は tab=(0.12, 0.14) で表の問題を 30% 前後に
+Nederlands 5・Engels 7・wiskunde A 8・wiskunde B 10・biologie 4・natuurkunde 4・scheikunde 4（42 単元）✓
