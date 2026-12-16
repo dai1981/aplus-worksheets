@@ -98,6 +98,22 @@ C = {
 
 
 
+GENRES = [("school", "School subjects"), ("lang", "World languages"), ("exam", "Exam prep"), ("adult", "Adult and career tests")]
+ADULT = ("ged", "asvab", "comptia", "citizenship-test")
+CSS_GENRE = ("<style>.pick .pk-h{grid-column:1/-1;margin:10px 0 -2px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd84d}"
+             ".pick .pk-h:first-child{margin-top:0}.wt-gh{margin:22px 0 10px;font-size:18px}.wt-gh:first-of-type{margin-top:6px}</style>")
+
+
+def genre(slug):
+    if slug in ADULT:
+        return "adult"
+    if slug in ("spanish", "french", "german"):
+        return "lang"
+    if cards.kind(slug) == "exam":
+        return "exam"
+    return "school"
+
+
 def build(c):
     d = C[c]
     s = open(os.path.join(HERE, "cc_src", c + ".html"), encoding="utf-8").read()
@@ -118,7 +134,13 @@ def build(c):
         crow = [x for x in cards.CAT["countries"] if x["code"] == cc][0]
         if len(ccs) > 1:
             body += cards.cty_head(LBL.get(cc, crow["name"]), crow["standard"] if cc not in ("us", "us-tx") else "", cc)
-        body += cards.tiles(cc, "en")
+        subs = [sb for sb in cards.subjects(cc) if cards.grades(cc, sb["slug"])]
+        gl = [g for g in GENRES if any(genre(sb["slug"]) == g[0] for sb in subs)]
+        if len(gl) > 1:
+            for gk, gname in gl:
+                body += '<h3 class="wt-gh">%s</h3>' % gname + cards.tiles(cc, "en", only=[sb["slug"] for sb in subs if genre(sb["slug"]) == gk])
+        else:
+            body += cards.tiles(cc, "en")
         for sb in cards.subjects(cc):
             for slug, name, us in cards.grades(cc, sb["slug"]):
                 tot += len(us)
@@ -131,9 +153,15 @@ def build(c):
     secs = ('<section class="lang" id="worksheets"><div class="card">\n  <div class="head"><div class="ico" aria-hidden="true">%s</div><h2>%s<small>%s topics</small></h2></div>\n'
             '%s\n</div></section>\n' % (ICO_M, h2w, "{:,}".format(tot), body))
     picks = ""
-    for sb in cards.subjects(ccs[0]):
-        gs = cards.grades(ccs[0], sb["slug"])
-        if gs:
+    subs = [sb for sb in cards.subjects(ccs[0]) if cards.grades(ccs[0], sb["slug"])]
+    gl = [g for g in GENRES if any(genre(sb["slug"]) == g[0] for sb in subs)]
+    for gk, gname in gl:
+        if len(gl) > 1:
+            picks += '<p class="pk-h">%s</p>' % gname
+        for sb in subs:
+            if genre(sb["slug"]) != gk:
+                continue
+            gs = cards.grades(ccs[0], sb["slug"])
             k = cards.kind(sb["slug"])
             picks += cards.pbtn("#s-%s-%s" % (ccs[0], sb["slug"]), k, "pk-" + k, html.escape(sb["name"]), "%d topics" % sum(len(g[2]) for g in gs))
     hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  %s\n  <div class="pick">%s</div>\n</div></div>\n'
@@ -161,7 +189,7 @@ def build(c):
         if g["@type"] == "FAQPage":
             g["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False) + s[m.end(1):]
-    s = s.replace("</head>", cards.CSS_G + "\n" + cards.CSS_T + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + "\n</head>", 1)
+    s = s.replace("</head>", cards.CSS_G + "\n" + cards.CSS_T + "\n" + cards.CSS_PK + "\n" + cards.CSS_HERO + "\n" + CSS_GENRE + "\n</head>", 1)
     # フッターに理科
     sci = [p for x in d["subj"] if x[0] == "science" for p in x[3]]
     if sci and "Science worksheets</a>" not in s:

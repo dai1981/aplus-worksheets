@@ -123,12 +123,12 @@ CSS_T = ("<style>.wtiles{display:grid;grid-template-columns:repeat(auto-fill,min
 ARR_T = '<svg class="wt-ar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
 
 
-def tiles(cc, L):
+def tiles(cc, L, only=None):
     """その国の全教科：大きなアイコン＋教科名＋単元数、下に学年ボタン"""
     r = ""
     for s in subjects(cc):
         gs = grades(cc, s["slug"])
-        if not gs:
+        if not gs or (only is not None and s["slug"] not in only):
             continue
         k, n = kind(s["slug"]), sum(len(g[2]) for g in gs)
         r += ('<div class="wt wt-%s" id="s-%s-%s"><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
