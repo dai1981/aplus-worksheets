@@ -89,7 +89,7 @@ def build(grade, u, sort):
     for s in sets:
         for x in s["items"]:
             x["q"], x["e"] = esc(x["q"]), esc(x["e"])
-            x["c"] = [esc(c) for c in x["c"]]
+            x["c"] = [re.sub(r"^([\d,.]+) billion dollars$", r"$\1 billion", re.sub(r"^([\d,.]+) dollars$", r"$\1", esc(c))) for c in x["c"]]
             for t in [x["q"], x["e"]] + x["c"]:
                 ok_text(t, u["slug"])
             assert long_ok(x), (u["slug"], x["q"], x["c"])
