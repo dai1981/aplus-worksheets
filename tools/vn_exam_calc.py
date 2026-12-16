@@ -769,3 +769,140 @@ def t_space(R, lv):
 
 
 MAKERS.update({"t_pyth": t_pyth, "t_count": t_count, "t_trig": t_trig, "t_log": t_log, "t_space": t_space})
+
+
+# ============================================================ THỐNG KÊ (thêm dạng câu hỏi)
+def _grouped(R):
+    a, h = r1(R, 0, 40, 5), pick(R, [2, 5, 10])
+    k = r1(R, 4, 6)
+    f = [r1(R, 2, 15) for _ in range(k)]
+    groups = [(a + i * h, a + (i + 1) * h) for i in range(k)]
+    tab = "Nhóm: " + "; ".join("[%d; %d)" % g for g in groups) + "<br>Tần số: " + "; ".join(str(x) for x in f)
+    return groups, f, tab
+
+
+def t_stat(R, lv):
+    k = pick(R, ["mid", "medgrp", "modegrp", "rel", "sd", "shift", "scale", "range"])
+    if k in ("mid", "medgrp", "modegrp", "rel", "range"):
+        groups, f, tab = _grouped(R)
+        n = sum(f)
+        if k == "mid":
+            i = r1(R, 0, len(groups) - 1)
+            a, b = groups[i]
+            return nq("Cho mẫu số liệu ghép nhóm:<br>%s<br>Giá trị đại diện của nhóm [%d; %d) là" % (tab, a, b), (a + b) / 2, [b - a, a + b, b], "",
+                      "Giá trị đại diện là trung điểm của nhóm: (%d + %d)/2 = %s." % (a, b, N((a + b) / 2)))
+        if k == "medgrp":
+            cum, i = 0, 0
+            while cum + f[i] < n / 2:
+                cum += f[i]
+                i += 1
+            if cum + f[i] == n / 2:
+                return None
+            ans = "[%d; %d)" % groups[i]
+            wr = ["[%d; %d)" % g for j, g in enumerate(groups) if j != i]
+            return it("Cho mẫu số liệu ghép nhóm:<br>%s<br>Nhóm chứa trung vị là" % tab, ans, R.sample(wr, 3),
+                      "Cỡ mẫu n = %d, trung vị là giá trị thứ %s. Cộng dồn tần số, giá trị này nằm trong nhóm %s." % (n, N(n / 2), ans))
+        if k == "modegrp":
+            m = max(f)
+            if f.count(m) > 1:
+                return None
+            i = f.index(m)
+            ans = "[%d; %d)" % groups[i]
+            return it("Cho mẫu số liệu ghép nhóm:<br>%s<br>Nhóm chứa mốt là" % tab, ans, R.sample(["[%d; %d)" % g for j, g in enumerate(groups) if j != i], 3),
+                      "Mốt nằm trong nhóm có tần số lớn nhất (%d): %s." % (m, ans))
+        if k == "rel":
+            i = r1(R, 0, len(groups) - 1)
+            v = f[i] / n * 100
+            if abs(v * 10 - round(v * 10)) > 1e-9:
+                return None
+            return nq("Cho mẫu số liệu ghép nhóm:<br>%s<br>Tần số tương đối của nhóm [%d; %d) là" % (tab, groups[i][0], groups[i][1]), v, [f[i], v * 2, 100 - v], "%",
+                      "Tần số tương đối = %d/%d · 100%% = %s%%." % (f[i], n, N(v)))
+        return nq("Cho mẫu số liệu ghép nhóm:<br>%s<br>Khoảng biến thiên của mẫu số liệu ghép nhóm là" % tab, groups[-1][1] - groups[0][0],
+                  [groups[-1][0] - groups[0][0], groups[-1][1] - groups[0][1], max(f) - min(f)], "",
+                  "R = đầu mút phải của nhóm cuối − đầu mút trái của nhóm đầu = %d − %d = %d." % (groups[-1][1], groups[0][0], groups[-1][1] - groups[0][0]))
+    if k == "sd":
+        s = r1(R, 2, 12)
+        return nq("Một mẫu số liệu có phương sai bằng %d. Độ lệch chuẩn của mẫu số liệu là" % (s * s), s, [s * s / 2, s * s, 2 * s], "",
+                  "Độ lệch chuẩn = √(phương sai) = √%d = %d." % (s * s, s))
+    if k == "shift":
+        m, s, c = r1(R, 10, 60), r1(R, 2, 9), r1(R, 2, 15)
+        if R.random() < 0.5:
+            return nq("Mẫu số liệu có số trung bình %d. Cộng thêm %d vào mỗi giá trị. Số trung bình mới là" % (m, c), m + c, [m, m * c, m + 2 * c], "",
+                      "Cộng cùng một số vào mọi giá trị thì số trung bình tăng đúng số đó: %d + %d = %d." % (m, c, m + c))
+        return nq("Mẫu số liệu có độ lệch chuẩn %d. Cộng thêm %d vào mỗi giá trị. Độ lệch chuẩn mới là" % (s, c), s, [s + c, s * c, s + 2 * c], "",
+                  "Cộng cùng một số vào mọi giá trị không làm thay đổi độ phân tán: độ lệch chuẩn vẫn là %d." % s)
+    if k == "scale":
+        m, s, c = r1(R, 5, 40), r1(R, 2, 9), r1(R, 2, 5)
+        if R.random() < 0.5:
+            return nq("Mẫu số liệu có độ lệch chuẩn %d. Nhân mỗi giá trị với %d. Độ lệch chuẩn mới là" % (s, c), s * c, [s, s * c * c, s + c], "",
+                      "Nhân mọi giá trị với %d thì độ lệch chuẩn cũng nhân %d: %d · %d = %d." % (c, c, s, c, s * c))
+        return nq("Mẫu số liệu có phương sai %d. Nhân mỗi giá trị với %d. Phương sai mới là" % (s * s, c), s * s * c * c, [s * s * c, s * s, s * c], "",
+                  "Nhân mọi giá trị với %d thì phương sai nhân %d² = %d: %d · %d = %d." % (c, c, c * c, s * s, c * c, s * s * c * c))
+    xs = sorted(r1(R, 1, 30) for _ in range(r1(R, 6, 9)))
+    return nq("Khoảng biến thiên của mẫu số liệu %s là" % "; ".join(str(x) for x in xs), xs[-1] - xs[0], [xs[-1], xs[-1] + xs[0], xs[-2] - xs[1]], "",
+              "R = giá trị lớn nhất − giá trị nhỏ nhất = %d − %d = %d." % (xs[-1], xs[0], xs[-1] - xs[0]))
+
+
+def t_prob9(R, lv):
+    k = pick(R, ["dice", "coin", "ball", "card", "two"])
+    if k == "dice":
+        ev = pick(R, [("số chấm là số chẵn", 3), ("số chấm là số nguyên tố", 3), ("số chấm lớn hơn 4", 2), ("số chấm chia hết cho 3", 2), ("số chấm nhỏ hơn 3", 2)])
+        from fractions import Fraction as F
+        p = F(ev[1], 6)
+        return it("Gieo một con xúc xắc cân đối. Xác suất của biến cố “%s” là" % ev[0], "%d/%d" % (p.numerator, p.denominator),
+                  [s for s in ("%d/6" % (6 - ev[1]), "1/6", "%d/%d" % (ev[1], 5), "2/3", "1/2", "1/3") if s != "%d/%d" % (p.numerator, p.denominator)][:3],
+                  "Có %d kết quả thuận lợi trong 6 kết quả: P = %d/6 = %d/%d." % (ev[1], ev[1], p.numerator, p.denominator))
+    if k == "coin":
+        n = pick(R, [2, 3])
+        tot = 2 ** n
+        ev = pick(R, [("cả %d lần đều xuất hiện mặt sấp" % n, 1), ("có ít nhất một lần xuất hiện mặt ngửa" % (), tot - 1)])
+        return it("Gieo một đồng xu cân đối %d lần. Xác suất để %s là" % (n, ev[0]), "%d/%d" % (ev[1], tot),
+                  [s for s in ("1/%d" % n, "%d/%d" % (tot - ev[1], tot), "1/2", "%d/%d" % (ev[1], tot + 1)) if s != "%d/%d" % (ev[1], tot)][:3],
+                  "Không gian mẫu có 2^%d = %d kết quả, trong đó %d kết quả thuận lợi." % (n, tot, ev[1]))
+    if k == "ball":
+        a, b = r1(R, 2, 9), r1(R, 2, 9)
+        from fractions import Fraction as F
+        p = F(a, a + b)
+        return it("Một hộp có %d bi đỏ và %d bi xanh. Lấy ngẫu nhiên một viên bi. Xác suất lấy được bi đỏ là" % (a, b), "%d/%d" % (p.numerator, p.denominator),
+                  [s for s in ("%d/%d" % (a, b), "%d/%d" % (b, a + b), "1/%d" % a, "1/2") if s != "%d/%d" % (p.numerator, p.denominator)][:3],
+                  "P = %d/(%d + %d) = %d/%d." % (a, a, b, p.numerator, p.denominator))
+    if k == "card":
+        n = r1(R, 10, 30)
+        m = n // r1(R, 2, 5)
+        d = n // m
+        cnt = n // d
+        from fractions import Fraction as F
+        p = F(cnt, n)
+        return it("Một hộp có %d tấm thẻ đánh số từ 1 đến %d. Rút ngẫu nhiên một thẻ. Xác suất rút được thẻ ghi số chia hết cho %d là" % (n, n, d), "%d/%d" % (p.numerator, p.denominator),
+                  [s for s in ("1/%d" % d, "%d/%d" % (cnt + 1, n), "%d/%d" % (n - cnt, n), "%d/%d" % (cnt, n - 1)) if s != "%d/%d" % (p.numerator, p.denominator)][:3],
+                  "Từ 1 đến %d có %d số chia hết cho %d, nên P = %d/%d = %d/%d." % (n, cnt, d, cnt, n, p.numerator, p.denominator))
+    s = r1(R, 4, 11)
+    ways = sum(1 for i in range(1, 7) for j in range(1, 7) if i + j == s)
+    from fractions import Fraction as F
+    p = F(ways, 36)
+    return it("Gieo hai con xúc xắc cân đối. Xác suất để tổng số chấm bằng %d là" % s, "%d/%d" % (p.numerator, p.denominator),
+              [x for x in ("%d/36" % (ways + 1), "1/%d" % s, "%d/6" % ways if ways < 6 else "1/6", "1/36", "1/12") if x != "%d/%d" % (p.numerator, p.denominator)][:3],
+              "Có %d cặp (a; b) có tổng %d trong 36 kết quả: P = %d/36 = %d/%d." % (ways, s, ways, p.numerator, p.denominator))
+
+
+def t_solid9(R, lv):
+    k = pick(R, ["ratio", "cyl", "sph", "cone"])
+    r, h = r1(R, 2, 12), r1(R, 3, 15)
+    if k == "ratio":
+        c = r1(R, 2, 4)
+        if R.random() < 0.5:
+            return nq("Nếu tăng bán kính của một hình cầu lên %d lần thì thể tích của nó tăng lên bao nhiêu lần?" % c, c ** 3, [c, c * c, 3 * c], "",
+                      "V = 4/3·πr³ tỉ lệ với r³, nên thể tích tăng %d³ = %d lần." % (c, c ** 3))
+        return nq("Nếu tăng bán kính đáy của một hình trụ lên %d lần và giữ nguyên chiều cao thì thể tích tăng lên bao nhiêu lần?" % c, c * c, [c, c ** 3, 2 * c], "",
+                  "V = πr²h tỉ lệ với r², nên thể tích tăng %d² = %d lần." % (c, c * c))
+    if k == "cyl":
+        return it("Hình trụ có bán kính đáy %d cm và chiều cao %d cm. Diện tích xung quanh của hình trụ là" % (r, h), "%dπ cm²" % (2 * r * h),
+                  ["%dπ cm²" % (r * h), "%dπ cm²" % (2 * r * h + 2 * r * r), "%dπ cm²" % (r * r * h)], "S xq = 2πrh = 2π·%d·%d = %dπ cm²." % (r, h, 2 * r * h))
+    if k == "sph":
+        return it("Hình cầu có đường kính %d cm. Diện tích mặt cầu là" % (2 * r), "%dπ cm²" % (4 * r * r),
+                  ["%dπ cm²" % (16 * r * r), "%dπ cm²" % (2 * r * r), "%dπ cm²" % (4 * r)], "Bán kính %d cm, S = 4πr² = 4π·%d² = %dπ cm²." % (r, r, 4 * r * r))
+    tr = [t for t in TRIP if t[2] <= 30]
+    a, b, l = pick(R, tr)
+    return it("Hình nón có bán kính đáy %d cm và chiều cao %d cm. Độ dài đường sinh của hình nón là" % (a, b), "%d cm" % l,
+              ["%d cm" % (a + b), "%d cm" % (b - a if b > a else a - b + 1), "%d cm" % (l + 1)], "l = √(r² + h²) = √(%d² + %d²) = %d cm." % (a, b, l))
+MAKERS.update({"t_stat": t_stat, "t_prob9": t_prob9, "t_solid9": t_solid9})

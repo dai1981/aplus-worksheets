@@ -102,7 +102,7 @@ THPT_TOAN = [
       "Khoảng tứ phân vị = Q₃ − Q₁", "Tính số trung bình, trung vị, mốt, khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn của mẫu số liệu, kể cả ghép nhóm.",
       "Các số đặc trưng đo xu thế trung tâm và độ phân tán của mẫu số liệu không ghép nhóm và ghép nhóm.",
       "số trung bình, trung vị, mốt, khoảng biến thiên, tứ phân vị, phương sai, độ lệch chuẩn",
-      m(10, "cac-so-dac-trung-cua-mau-so-lieu") + m(11, "mau-so-lieu-ghep-nhom") + m(12, "khoang-bien-thien-khoang-tu-phan-vi-do-lech-chuan")),
+      m(10, "cac-so-dac-trung-cua-mau-so-lieu") + m(11, "mau-so-lieu-ghep-nhom") + m(12, "khoang-bien-thien-khoang-tu-phan-vi-do-lech-chuan") + x(60, "t_stat")),
     U("xac-suat", TK, "Xác suất", "Xác suất",
       "P(A | B) = P(AB) : P(B)", "Tính xác suất cổ điển, dùng quy tắc cộng và nhân xác suất, xác suất có điều kiện, công thức xác suất toàn phần và Bayes.",
       "Xác suất cổ điển, quy tắc cộng và nhân xác suất, xác suất có điều kiện, công thức xác suất toàn phần và công thức Bayes.",
@@ -328,7 +328,7 @@ L10_TOAN = [
       "V nón = 1/3 · πr²h", "Tính diện tích, thể tích hình trụ, nón, cầu; lập bảng tần số và tần số tương đối; tính xác suất trong các mô hình đơn giản.",
       "Hình trụ, hình nón, hình cầu; tần số và tần số tương đối; xác suất của biến cố trong một số mô hình xác suất đơn giản.",
       "thể tích hình trụ, nón, cầu, tần số tương đối, xác suất",
-      m(9, "hinh-tru-hinh-non-hinh-cau", "tan-so-va-tan-so-tuong-doi", "xac-suat-cua-bien-co-trong-mot-so-mo-hinh")),
+      m(9, "hinh-tru-hinh-non-hinh-cau", "tan-so-va-tan-so-tuong-doi", "xac-suat-cua-bien-co-trong-mot-so-mo-hinh") + x(40, "t_prob9", "t_solid9")),
 ]
 
 L10_ANH = [

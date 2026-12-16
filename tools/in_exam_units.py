@@ -206,7 +206,7 @@ def mathematics():
           [("m", 12, "integrals"), ("m", 12, "application-of-integrals")]),
         X("differential-equations", CA, "Differential Equations", "differential equations", "dy/dx + Py = Q: multiply by e^(∫P dx).", "Order and degree, forming equations, separation of variables, homogeneous and linear first-order equations.",
           "Ordinary differential equations, their order and degree, the solution of differential equations by the method of separation of variables, solution of homogeneous and linear differential equations of the type dy/dx + p(x)y = q(x).",
-          [("m", 12, "differential-equations")]),
+          [("m", 12, "differential-equations")], extra=MX["de"]),
         X("coordinate-geometry", CG, "Coordinate Geometry", "coordinate geometry", "Slope m = (y₂ − y₁)/(x₂ − x₁).", "Straight lines, distance and section formulae, circles, parabolas, ellipses and hyperbolas.",
           "Cartesian system of rectangular coordinates, the distance formula, section formula, locus and its equation, the slope of a line, parallel and perpendicular lines, intercepts of a line on the coordinate axes, various forms of equations of a line, intersection of lines, angles between two lines, conditions for concurrence of three lines, the distance of a point from a line, coordinates of the centroid, orthocentre and circumcentre of a triangle, circle and conic sections: standard form of the equation of a circle, general form, radius and centre, equation of a circle when the end points of a diameter are given, points of intersection of a line and a circle, sections of a cone, equations of conic sections (parabola, ellipse and hyperbola) in standard forms.",
           [("m", 11, "straight-lines"), ("m", 11, "conic-sections")]),

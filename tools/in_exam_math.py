@@ -141,8 +141,87 @@ def pc_count(R, lv):
     return N("How many diagonals does a polygon with %d sides have?" % m, comb(m, 2) - m, [comb(m, 2), m * (m - 3), comb(m, 2) + m], "%s − %d = <b>%s</b>." % (C(m, 2), m, num(comb(m, 2) - m)))
 
 
+# ------------------------------------------------------------ differential equations
+def de_order(R, lv):
+    o, d = R.randint(1, 3), R.randint(1, 3)
+    D = {1: "dy/dx", 2: "d²y/dx²", 3: "d³y/dx³"}
+    lower = D[o - 1] if o > 1 else "y"
+    extra = R.choice(["x", "sin x", "x²", "e<sup>x</sup>"])
+    eq = "(%s)<sup>%d</sup> + %d(%s) + y = %s" % (D[o], d, R.randint(2, 7), lower, extra) if d > 1 else "%s + %d(%s)<sup>%d</sup> + y = %s" % (D[o], R.randint(2, 7), lower, R.randint(2, 3), extra)
+    if R.random() < 0.5:
+        return tq("What is the order of the differential equation %s?" % eq, num(o), [num(x) for x in (1, 2, 3, 4) if x != o][:3],
+                  "The order is the highest derivative that appears: %s, so the order is <b>%d</b>." % (D[o], o))
+    return tq("What is the degree of the differential equation %s?" % eq, num(d), [num(x) for x in (1, 2, 3, 4) if x != d][:3],
+              "The degree is the power of the highest-order derivative (%s) once the equation is a polynomial in derivatives: <b>%d</b>." % (D[o], d))
+
+
+def de_if(R, lv):
+    k = R.choice([1, 2, 3, -1, -2, 4])
+    form = R.choice(("const", "x", "tan", "inv"))
+    if form == "const":
+        P, ans, wr = num(k), "e<sup>%s</sup>" % term(k, 1), ["e<sup>%s</sup>" % term(-k, 1), "e<sup>%s</sup>" % term(k, 2), term(k, 1)]
+    elif form == "x":
+        P, ans, wr = term(k, 1), "e<sup>%s</sup>" % ("x²/2" if k == 1 else "%s/2" % term(k, 2) if k % 2 else term(k // 2, 2)), ["e<sup>%s</sup>" % term(k, 1), "e<sup>%s</sup>" % term(k, 2), "e<sup>−%s</sup>" % ("x²/2" if k == 1 else term(abs(k), 2))]
+    elif form == "tan":
+        P, ans, wr = "tan x", "sec x", ["cos x", "e<sup>tan x</sup>", "log(sec x)"]
+    else:
+        k = abs(k)
+        P = "%s/x" % num(k) if k > 1 else "1/x"
+        ans = "x<sup>%d</sup>" % k if k > 1 else "x"
+        wr = ["x<sup>%d</sup>" % (k + 1), "1/x<sup>%d</sup>" % k if k > 1 else "1/x", "e<sup>%s</sup>" % ("x" if k == 1 else term(k, 1))]
+    Q = R.choice(["x", "x²", "sin x", "e<sup>x</sup>", "cos x", "1"])
+    return tq("What is the integrating factor of dy/dx + (%s)y = %s?" % (P, Q), ans, wr,
+              "For dy/dx + Py = Q the integrating factor is e<sup>∫P dx</sup>. Here ∫(%s) dx gives an integrating factor of <b>%s</b>." % (P, ans))
+
+
+def de_growth(R, lv):
+    k = R.choice([2, 3, 4, 5])
+    t = R.choice([2, 3, 4, 5, 10])
+    n = R.randint(2, 4)
+    if R.random() < 0.5:
+        return N("A population grows at a rate proportional to its size and doubles in %d years. How many times its starting size will it be after %d years?" % (t, t * n),
+                 2 ** n, [2 * n, 2 ** (n - 1), 2 ** (n + 1), n], "P = P<sub>0</sub>e<sup>kt</sup> doubles every %d years, so after %d years it has doubled %d times: 2<sup>%d</sup> = <b>%d</b>." % (t, t * n, n, n, 2 ** n))
+    return tq("The rate of change of y is proportional to y, with dy/dt = %dy and y = %d when t = 0. Which is y?" % (k, n),
+              "%de<sup>%dt</sup>" % (n, k), ["%de<sup>%dt</sup>" % (k, n), "e<sup>%dt</sup> + %d" % (k, n - 1), "%de<sup>t/%d</sup>" % (n, k)],
+              "Separate the variables: dy/y = %d dt, so ln y = %dt + c and y = Ce<sup>%dt</sup>. With y(0) = %d, <b>y = %de<sup>%dt</sup></b>." % (k, k, k, n, n, k))
+
+
+def de_check(R, lv):
+    k = R.randint(2, 12)
+    A = R.randint(2, 9)
+    kind = R.choice(("shm", "exp", "lin"))
+    if kind == "shm":
+        q = "Which function is a solution of d²y/dx² + %dy = 0?" % (k * k)
+        ans = "y = %d sin %dx" % (A, k)
+        wr = ["y = %de<sup>%dx</sup>" % (A, k), "y = %d sin %dx" % (A, k * k), "y = %dx<sup>2</sup>" % k]
+        e = "y = %d sin %dx gives y'' = −%d × %d sin %dx, so y'' + %dy = 0." % (A, k, k * k, A, k, k * k)
+    elif kind == "exp":
+        q = "Which function is a solution of dy/dx = %dy?" % k
+        ans = "y = %de<sup>%dx</sup>" % (A, k)
+        wr = ["y = %de<sup>x</sup>" % k, "y = %de<sup>x/%d</sup>" % (A, k), "y = %dx<sup>%d</sup>" % (A, k)]
+        e = "y = %de<sup>%dx</sup> gives dy/dx = %d × %de<sup>%dx</sup> = %dy." % (A, k, k, A, k, k)
+    else:
+        q = "Which function is a solution of x(dy/dx) = %dy?" % k
+        ans = "y = %dx<sup>%d</sup>" % (A, k)
+        wr = ["y = %de<sup>%dx</sup>" % (A, k), "y = %dx" % (A * k), "y = %dx<sup>%d</sup>" % (A, k + 1)]
+        e = "y = %dx<sup>%d</sup> gives x(dy/dx) = x × %dx<sup>%d</sup> = %dy." % (A, k, A * k, k - 1, k)
+    return tq(q, ans, wr, e + " The answer is <b>%s</b>." % ans)
+
+
+def de_form(R, lv):
+    n = R.randint(1, 4)
+    fams = {1: ("y = Ae<sup>3x</sup>", "y = mx (lines through the origin)", "y = Ax<sup>2</sup>"),
+            2: ("y = A cos x + B sin x", "y = Ae<sup>x</sup> + Be<sup>−x</sup>", "y = mx + c (all straight lines)"),
+            3: ("y = Ax<sup>2</sup> + Bx + C", "y = Ae<sup>x</sup> + Be<sup>2x</sup> + Ce<sup>3x</sup>", "all circles in a plane"),
+            4: ("y = Ax<sup>3</sup> + Bx<sup>2</sup> + Cx + D", "y = (A + Bx)e<sup>x</sup> + C cos x + D sin x", "y = Ae<sup>x</sup> + Be<sup>−x</sup> + C sin x + D cos x")}
+    f = R.choice(fams[n])
+    return tq("What is the order of the differential equation formed from the family %s, where the letters A, B, C, D, m, c are arbitrary constants?" % f,
+              num(n), [num(x) for x in (1, 2, 3, 4) if x != n],
+              "The order equals the number of arbitrary constants that must be removed: <b>%d</b>." % n)
+
+
 def L(*fs):
     return [(4.0, f) for f in fs]
 
 
-M = {"bin": L(bi_coef, bi_const, bi_misc), "pc": L(pc_count)}
+M = {"bin": L(bi_coef, bi_const, bi_misc), "pc": L(pc_count), "de": [(14.0, f) for f in (de_order, de_if, de_growth, de_check, de_form)]}
