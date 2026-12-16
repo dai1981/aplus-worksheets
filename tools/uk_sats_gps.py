@@ -376,6 +376,46 @@ SPEECH = [("Where are my trainers", "?"), ("I can't find my coat", "."), ("Watch
 VERBS = {"?": ["asked", "wondered"], ".": ["said", "explained", "replied", "whispered"], "!": ["shouted", "cried", "yelled"]}
 
 
+REPORT = [("I am tired", "{he} was tired"), ("I like football", "{he} liked football"), ("I can swim", "{he} could swim"),
+          ("I will help", "{he} would help"), ("I have lost my key", "{he} had lost {his} key"), ("I am going to the park", "{he} was going to the park"),
+          ("We are late", "they were late"), ("I want a drink", "{he} wanted a drink"), ("I saw a fox", "{he} had seen a fox"),
+          ("I don't know the answer", "{he} didn't know the answer"), ("I will be ten tomorrow", "{he} would be ten the next day"),
+          ("I live near the school", "{he} lived near the school"), ("I am reading a book", "{he} was reading a book")]
+
+
+def ic_more(R, lv):
+    from uk_sats_var import he as _he
+    n, m = R.sample(NAMES, 2)
+    k = R.choice(("who", "reported", "direct", "count"))
+    if k == "who":
+        s, e = R.choice(SPEECH)
+        v = R.choice(VERBS[e])
+        sent = "“%s%s” %s %s, looking at %s." % (s, "," if e == "." else e, v, n, m)
+        return mcq("Who is speaking in this sentence?%s" % q(sent), n, [m, "%s and %s" % (n, m), "nobody: it is reported speech"],
+                   "The reporting clause tells us who spoke: '%s %s'. <b>%s</b> is speaking." % (v, n, n))
+    d, r = R.choice(REPORT)
+    h = _he(n)
+    rr = r.format(he=h, his="her" if h == "she" else "his")
+    if k == "reported":
+        good = "%s said that %s." % (n, rr)
+        bad = ["%s said that “%s.”" % (n, d), "%s said, “%s.”" % (n, d), "%s said that %s." % (n, d[0].lower() + d[1:] if d.startswith("I ") is False else d)]
+        if bad[2] == good:
+            return None
+        return mcq("Which sentence is <b>reported speech</b>?", good, bad,
+                   "Reported speech has no inverted commas and changes the words (I → %s, present → past): <b>%s</b>" % (h, good))
+    if k == "direct":
+        good = "%s said, “%s.”" % (n, d)
+        bad = ["%s said that %s." % (n, rr), "%s said “%s”." % (n, d), "%s said, %s." % (n, d)]
+        return mcq("Which sentence is <b>direct speech</b> punctuated correctly?", good, bad,
+                   "Direct speech uses the exact words inside inverted commas, with a comma after the reporting clause: <b>%s</b>" % good)
+    s, e = R.choice(SPEECH)
+    v = R.choice(VERBS[e])
+    sent = "“%s%s” %s %s." % (s, "," if e == "." else e, v, n)
+    c = len(s.split())
+    return mcq("How many words are actually spoken in this sentence?%s" % q(sent), str(c), [str(c + 2), str(c + 1), str(c - 1)],
+               "Count only the words inside the inverted commas: <b>%d</b>." % c)
+
+
 def ic_new(R, lv):
     k = R.choice(TIER(lv, ("after", "before"), ("after", "before", "split"), ("after", "before", "split", "which")))
     s, e = R.choice(SPEECH)
@@ -677,7 +717,7 @@ def u_apostrophes(G):
 
 
 def u_speech(G):
-    sets = run(G, U(ic_new, 4), H("uk_eng_y6b", "u_speech", 2), H("uk_eng_y4a", "u_speech4", 2), H("uk_eng_y3a", "u_inverted_commas3", 1, hi=0.5),
+    sets = run(G, U(ic_new, 4), U(ic_more, 3), H("uk_eng_y6b", "u_speech", 2), H("uk_eng_y4a", "u_speech4", 2), H("uk_eng_y3a", "u_inverted_commas3", 1, hi=0.5),
                P11(E1.punctuation, ["speech"], 2))
     return dict(short="Inverted Commas", title="KS2 SATs GPS: Inverted Commas and Direct Speech",
                 meta="KS2 SATs punctuation practice: 1000 questions on punctuating direct speech with inverted commas, reporting clauses and split speech.",

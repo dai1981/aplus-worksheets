@@ -137,6 +137,29 @@ def _close_len(xs, ans, k=3):
     return sorted(xs, key=lambda c: (abs(len(c) - len(ans)), c))[:k]
 
 
+def summ_more(Q, S, R):
+    """two more summarising forms from the paragraph summaries S (in story order)"""
+    k = R.randrange(len(S))
+    Q.append(("summ", "Which paragraph is mainly about this? <i>%s</i>" % S[k], cap(para(k)), [cap(para(i)) for i in range(len(S)) if i != k],
+              "%s is mainly about this, so the answer is <b>%s</b>." % (cap(para(k)), cap(para(k)))))
+    idx = list(range(len(S)))
+    sh = idx[:]
+    while sh == idx:
+        R.shuffle(sh)
+    lab = "ABCD"
+    lst = "<br>".join("%s. %s" % (lab[j], S[sh[j]]) for j in range(len(S)))
+    good = ", ".join(lab[sh.index(i)] for i in idx)
+    bad = set()
+    while len(bad) < 3:
+        p2 = idx[:]
+        R.shuffle(p2)
+        b = ", ".join(lab[sh.index(i)] for i in p2)
+        if b != good:
+            bad.add(b)
+    Q.append(("summ", "Put these events in the order they happen in the story.<br>%s" % lst, good, sorted(bad),
+              "In the story: " + " → ".join(S) + " So the order is <b>%s</b>." % good))
+
+
 def explore_story(R):
     h, f = R.sample(NAMES, 2)
     ph, pf = pr(h), pr(f)
@@ -181,6 +204,7 @@ def explore_story(R):
     k = R.randrange(4)
     Q.append(("summ", "Which sentence best summarises %s?" % para(k), S[k], [s for i, s in enumerate(S) if i != k],
               "%s is mainly about this: <b>%s</b>" % (cap(para(k)), S[k])))
+    summ_more(Q, S, R)
     Q.append(("summ", "Which would be the best title for this story?", ttl, R.sample(TITLES_WRONG, 3),
               "The whole story is about exploring %s and finding something hidden there, so <b>%s</b> fits best." % (place, ttl)))
     # 2d inference
@@ -307,6 +331,7 @@ def event_story(R):
          "%s comes %s, and %s is not pleased." % (h, place, r)]
     k = R.randrange(4)
     Q.append(("summ", "Which sentence best summarises %s?" % para(k), S[k], [s for i, s in enumerate(S) if i != k], "%s is mainly about this: <b>%s</b>" % (cap(para(k)), S[k])))
+    summ_more(Q, S, R)
     Q.append(("summ", "What is the main message of this story?", "Hard work and practice pay off.",
               ["Winning is the only thing that matters.", "You should never enter competitions.", "Being confident is all you need."],
               "%s practised for weeks and did well; %s boasted, did not practise and made mistakes. The message is that <b>hard work pays off</b>." % (h, r)))
