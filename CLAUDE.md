@@ -3726,6 +3726,12 @@ DK / Matematik・Naturfag・Engelsk・Programmering（Danmark：folkeskolens fag
 英語：`python3 tools/nordic_en.py dk` が en_nb.py → en_da.py、en_no_<N>_trinn.py → en_dk_<N−1>_klasse.py、en_no_vgN → en_dk_Ng を訳し、直した後の norsk T を訳して en_da_tda.py を作る。en_da_data.py（手で書いた dansk の語彙、falske venner、phrasal verbs、TSET（kvart i）、FIX）が上書きする。1 語だけの文字列は訳されないので nordic_en.SINGLE に足す。`python3 tools/en_run.py dk 7-klasse`
 catalog は `python3 tools/dk_catalog.py`。slug は `tools/nordic_slugs_dk.json` で固定（nordic_port と en_dk_units が自動で足す）。ノルウェーの生成スクリプト・content/no を直したら、nordic_port dk・nordic_en dk・en_run dk も実行する
 
+US / GED・ASVAB（大人向けの試験、1 単元 1000 問）と Citizenship Test・CompTIA（1 単元 100 問の普通の教科）— country `us`。
+GED（subject `ged`、sort 8、grade math・reasoning-through-language-arts・science・social-studies）と ASVAB（`asvab`、sort 9、8 つの subtest）は `python3 tools/us_adult.py ged|asvab <area> [slug|n …] [--dry]`（seed は 2200000・2300000 + 1000 × area + sort）。
+us_ap の pool（sandbox /tmp/claude-0/us_ap_sb で US の生成スクリプトを seed をずらして集める、cap= で同じ形の上限）を使う。単元は `tools/us_ged_units.py`・`us_asvab_units.py`、自前の問題は `tools/us_adult_own.py`（修正条項・最高裁判例・年表・文書・権限・データ）、`us_civics.py`（市民権テストの事実 FACTS と原則の場面）、`us_asvab_own.py`（AR の文章題、電子（オームの法則・色の帯）、自動車・工具、てこ・流体と本文 TEXT）。
+Citizenship Test（`citizenship-test`、grade civics、7 単元）は `python3 tools/us_citizen.py`（seed 2400000 + sort、FACTS を先に、残りは pool）。
+CompTIA（`comptia`、sort 11、grade a-plus-core-1・a-plus-core-2・network-plus・security-plus、18 単元）は `python3 tools/us_comptia.py [grade [slug|n]] [--dry]`（seed 2500000 + 1000 × grade + sort）。問題は `tools/us_comptia_own.py`（ポート・サブネット計算・アドレス・RAID・chmod・リスク計算・トラブルの症状と原因・攻撃）と `us_comptia_terms.py`（用語の表、両方向）と us_comptia.py の backup（復元に要るバックアップ）。足りないセットは単元の全部の問題関数で埋める
+
 ## 試験（1単元 = 1000問）
 
 正解の位置：uk_11p.Gen・in_exam.EGen の問題関数は正解を c[0] に置くので、書き出す前に必ず ws_common.balance（uk_11p・uk_sats・us_sat・us_act・au_naplan・in_exam・br_enem は write_unit の直前に `_bal(unit["sets"], _rnd.Random("pos:" + slug))`、id・kr・tr は build の中）。新しい試験の生成スクリプトも同じにする（印刷は選択肢を並べかえないので、しないと答えがすべて A になる）

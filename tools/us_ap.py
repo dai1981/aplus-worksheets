@@ -161,12 +161,12 @@ def ph_sci_bad(t):
     return bool(_BRIT.search(t))
 
 
-def pool(srcs, need, step=8, kmax=64, own=None):
+def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
     sandbox()
     got = {s: [] for s in srcs}
     seen = set()
     shp = {}
-    cap = max(12, need // 40)
+    cap = cap or max(12, need // 40)
     k = 1
     while True:
         with ThreadPoolExecutor(max_workers=min(8, max(1, len(srcs)))) as ex:

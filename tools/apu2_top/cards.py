@@ -87,11 +87,11 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
-    if _re.match(r"^(11-plus|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap)$", slug): return "exam"
-    if slug in ("social-studies", "history", "geography"): return "social"
+    if _re.match(r"^(11-plus|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab)$", slug): return "exam"
+    if slug in ("social-studies", "history", "geography", "citizenship-test"): return "social"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
     if slug in ("ela", "language", "english-language-arts", "deutsch", "francais", "italiano", "lengua", "espanol", "portugues", "yuwen", "guoyu", "korean", "nederlands", "svenska", "bahasa-indonesia", "turkce", "polski", "tieng-viet", "phasa-thai", "norsk", "dansk", "bahasa-melayu"): return "japanese"  # 国語（英語圏の Language Arts）：本のアイコン
-    if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics)$", slug): return "computing"
+    if _re.match(r"^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics|comptia)$", slug): return "computing"
     return "math"
 
 
