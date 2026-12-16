@@ -84,7 +84,7 @@ UNITS = [
     dict(slug="modals", dom="Grammar", title="Modals", short="modals",
          kb="Modal + base form, no ‘to’", ks="Choose the modal by its meaning: must (duty), should (advice), can (ability), may (permission or possibility), need not (no need).",
          std="Modals: can, could, may, might, must, should, ought to, will, would, shall, need and dare used for ability, permission, obligation, advice and possibility.",
-         src=W((2.5, C.modal_fill), (2, C.modal_func), (2, C.modal_form), (1.5, "modal_fill"), (0.3, "modal_perfect"), (0.2, "wish")),
+         src=W((2.5, C.modal_fill), (2, C.modal_func), (1, C.modal_form), (1.2, C.modal_same), (0.7, C.modal_err), (1.5, "modal_fill"), (0.3, "modal_perfect"), (0.2, "wish")),
          data={"AR": [("“You must not smoke in the hospital” expresses prohibition.", "“You must not smoke in the hospital” expresses permission.",
                        "‘must not’ is used to say that something is not allowed.", "‘must not’ is used to say that something is not necessary."),
                       ("“You need not bring a pen” means a pen is not necessary.", "“You need not bring a pen” means bringing a pen is not allowed.",

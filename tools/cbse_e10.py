@@ -967,3 +967,44 @@ def rep_reverse(R, lv):
     if len(set(ws + [good])) < 4:
         return None
     return item("Change into direct speech: %s" % rep, good, ws, "Going back to direct speech, the tense and the words move forward again: %s." % rule)
+
+
+# ------------------------------------------------------------------ modals: same meaning, error correction
+MSAME = [("It is not necessary for you to come early.", "You need not come early.", ["You must not come early.", "You should not come early.", "You cannot come early."]),
+         ("You are not allowed to use your phone in the exam.", "You must not use your phone in the exam.", ["You need not use your phone in the exam.", "You might not use your phone in the exam.", "You would not use your phone in the exam."]),
+         ("It is a good idea for you to see a doctor.", "You should see a doctor.", ["You must see a doctor.", "You can see a doctor.", "You may see a doctor."]),
+         ("I am sure he is at home; his car is outside.", "He must be at home; his car is outside.", ["He should be at home; his car is outside.", "He can be at home; his car is outside.", "He need be at home; his car is outside."]),
+         ("Perhaps it will rain this evening.", "It may rain this evening.", ["It must rain this evening.", "It should rain this evening.", "It need rain this evening."]),
+         ("She was able to swim when she was five.", "She could swim when she was five.", ["She can swim when she was five.", "She might swim when she was five.", "She should swim when she was five."]),
+         ("Do you want me to carry your bag?", "Shall I carry your bag?", ["Must I carry your bag?", "Need I carry your bag?", "Might I carry your bag?"]),
+         ("It was a mistake that you did not tell me.", "You should have told me.", ["You must tell me.", "You could tell me.", "You would tell me."]),
+         ("I am sure she did not take the money.", "She cannot have taken the money.", ["She must have taken the money.", "She should not take the money.", "She need not take the money."]),
+         ("Please open the window.", "Would you open the window, please?", ["Must you open the window, please?", "Should you open the window, please?", "Need you open the window, please?"]),
+         ("Students have a duty to wear the school uniform.", "Students must wear the school uniform.", ["Students may wear the school uniform.", "Students could wear the school uniform.", "Students might wear the school uniform."]),
+         ("It is possible that the train is late.", "The train might be late.", ["The train must be late.", "The train should be late.", "The train needs be late."]),
+         ("You have permission to leave now.", "You may leave now.", ["You must leave now.", "You should leave now.", "You need leave now."]),
+         ("It was not necessary for him to buy a ticket, but he bought one.", "He need not have bought a ticket.", ["He must not have bought a ticket.", "He could not buy a ticket.", "He should not buy a ticket."]),
+         ("I think it would be right for us to help the old man.", "We ought to help the old man.", ["We must not help the old man.", "We need not help the old man.", "We might help the old man."]),
+         ("He has the ability to speak four languages.", "He can speak four languages.", ["He must speak four languages.", "He may speak four languages.", "He should speak four languages."])]
+
+
+def modal_same(R, lv):
+    a, good, wr = R.choice(MSAME)
+    return item("Choose the sentence that has the same meaning: “%s”" % a, good, wr, "The modal that matches the meaning is used in: %s" % good)
+
+
+def modal_err(R, lv):
+    subj, p = R.choice(subjects(R))
+    if p == "2":
+        return None
+    m = R.choice(MD)
+    v, obj = R.choice(MV)
+    bad_v = R.choice(["to " + v, s3(v) if s3(v) != v else ing(v), past(v), ing(v)])
+    sent = "%s %s <u>%s</u> %s." % (cap(subj), m, bad_v, obj)
+    opts = [v, "to " + v, s3(v) if s3(v) != v else past(v), ing(v), past(v)]
+    good = "%s → %s" % (bad_v, v)
+    ws = ["%s → %s" % (bad_v, o) for o in opts if o not in (v, bad_v)]
+    if len(set(ws)) < 3:
+        return None
+    return item("Choose the correction for the underlined part: %s" % sent, good, list(dict.fromkeys(ws))[:3],
+                "After the modal ‘%s’ we use the base form: %s %s %s." % (m, cap(subj), m, v + " " + obj))
