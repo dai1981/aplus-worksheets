@@ -122,7 +122,9 @@ def build(c):
         for sb in cards.subjects(cc):
             for slug, name, us in cards.grades(cc, sb["slug"]):
                 tot += len(us)
-                items.append(("%s%s %s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc") else "", name, sb["name"].lower()),
+                sl = sb["name"] if (sb["slug"] in ("spanish", "french", "german") or any(ch.isupper() for ch in sb["name"][1:])) else sb["name"].lower()
+                label = name if sb["name"].lower() in name.lower() else "%s %s" % (name, sl)
+                items.append(("%s%s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc") else "", label),
                               "%s/worksheets/%s/%s/%s/" % (SITE, cc, sb["slug"], slug)))
     h2w = "Quizzes & worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")

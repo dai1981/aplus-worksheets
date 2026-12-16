@@ -3732,6 +3732,16 @@ us_ap の pool（sandbox /tmp/claude-0/us_ap_sb で US の生成スクリプト�
 Citizenship Test（`citizenship-test`、grade civics、7 単元）は `python3 tools/us_citizen.py`（seed 2400000 + sort、FACTS を先に、残りは pool）。
 CompTIA（`comptia`、sort 11、grade a-plus-core-1・a-plus-core-2・network-plus・security-plus、18 単元）は `python3 tools/us_comptia.py [grade [slug|n]] [--dry]`（seed 2500000 + 1000 × grade + sort）。問題は `tools/us_comptia_own.py`（ポート・サブネット計算・アドレス・RAID・chmod・リスク計算・トラブルの症状と原因・攻撃）と `us_comptia_terms.py`（用語の表、両方向）と us_comptia.py の backup（復元に要るバックアップ）。足りないセットは単元の全部の問題関数で埋める
 
+## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
+
+説明と問題文は英語（US は米国式、UK は英国式）、学ぶ言語は必ず <b>…</b>・<i>…</i>・<span lang='es'>…</span> の中か、選択肢そのもの。1 単元 100 問（5 × 20）。
+エンジンは `tools/fl_core.py`：item(q, ans, wrongs, e, en=False)（en=True は選択肢が英語＝UK で英国式に直す）、near（正解と同じくらいの長さの誤答を選ぶ）、bank_maker・pairs_maker、build_sets（単元全体で問題文＋正解の重複を落とす）、to_uk（米国式 → 英国式。<b>/<i>/<span lang> の中は変えない。color → colour、soccer → football、apartment → flat、cell phone → mobile phone など US2UK）、localize（残った綴りを US_BAD・UK_BAD で止める）、tidy（「..」「?</b>?」を直す）、finish（balance して write_unit）。
+動詞の活用表は `tools/fl_data/es_verbs.json`・`fr_verbs.json`（`python3 tools/fl_dump_verbs.py es|fr` で verbecc から作った。pip install verbecc --break-system-packages。直しは FIXES）。
+生成は `python3 tools/fl_run.py es us|uk [grade [slug|番号 …]] [--dry]`（seed は 3000000 + 100000 × 言語 + 10000 × 国 + 1000 × 学年 + sort。--dry で FLDUMP=フォルダ に JSON）。学年と単元の並びは fl_run.COURSES、standard_code は US「World-Readiness Standards · Spanish 1 · Grammar」（ACTFL）、UK は Year 7–9「KS3 languages · Spanish · …」、Year 10–11「GCSE Spanish (DfE subject content) · …」。
+US / Spanish（grade spanish-1〜3、Latin American Spanish、vosotros なし）と UK / Spanish（grade year-7〜year-11、Spain Spanish、vosotros あり）。fl_es.setup("la"|"es")。語彙は `tools/fl_es_vocab.py`（"Spain|LatAm" の形、13 テーマ）、問題関数は `fl_es.py`（活用 conj_maker・tense_id・person_id・冠詞・性・複数・形容詞の一致・語彙）、`fl_es2.py`（あいさつ・数・曜日・月・日付・時刻・ser/estar・gustar・tener・ir a・疑問詞・所有・指示）、`fl_es3.py`（再帰動詞・現在分詞・過去分詞・目的格代名詞・比較・点過去と線過去・命令・por/para・saber/conocer・接続法・si 節・false friends・翻訳・読解）、単元は `fl_es_units.py`（53 単元を共有）。
+Spanish 1: greetings numbers-0-to-100 days-months-and-dates telling-the-time nouns-gender-and-articles plurals-and-adjective-agreement subject-pronouns-and-ser regular-ar/er-ir verbs tener ser-and-estar gustar question-words ir-a family school food weather free-time ✓／Spanish 2（23）・Spanish 3（15）✓、UK Year 7（11）・8（12）・9（10）・10（12）・11（11）✓
+トピックは topics.php の topic_defs_foreign_lang()（present-tense・past-tenses・future-conditional-and-subjunctive・grammar・vocabulary）。core.php の gs()（Spanish 1 はそのまま）・grade_standard・subject_standard、home_text の subject_kind・cards.kind は english（吹き出し）のアイコン。ランキングの分野には入れていない。次は French（fr_verbs.json あり）と German
+
 ## 試験（1単元 = 1000問）
 
 正解の位置：uk_11p.Gen・in_exam.EGen の問題関数は正解を c[0] に置くので、書き出す前に必ず ws_common.balance（uk_11p・uk_sats・us_sat・us_act・au_naplan・in_exam・br_enem は write_unit の直前に `_bal(unit["sets"], _rnd.Random("pos:" + slug))`、id・kr・tr は build の中）。新しい試験の生成スクリプトも同じにする（印刷は選択肢を並べかえないので、しないと答えがすべて A になる）

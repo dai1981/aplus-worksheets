@@ -1842,6 +1842,7 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($country === 'jp' || $country === 'no' || $country === 'dk') return array();   // Japan, Norway, Denmark: no topic pages yet
     if ($subject === 'social-studies') return topic_defs_social_us();
+    if (in_array($subject, array('spanish', 'french', 'german'), true) && in_array($country, array('us', 'uk'), true)) return topic_defs_foreign_lang($country, $subject);
     if ($country === 'uk' && $subject === 'history') return topic_defs_history_uk();
     if ($country === 'uk' && $subject === 'geography') return topic_defs_geography_uk();
     if ($subject === 'ela' || (in_array($country, array('ca-on', 'ca-bc', 'ph'), true) && in_array($subject, array('language', 'english', 'english-language-arts'), true))) return topic_defs_ela();
@@ -2529,6 +2530,22 @@ function topic_defs_english_uk() {
             'blurb' => 'Figurative and literary devices, narrative perspective, poetic forms and devices, tone and mood, structure, characterisation, drama terms, Shakespeare’s language and genre conventions.'),
         'writing' => array('name' => 'Writing', 'in' => '/(formal-and-informal|discourse-markers|persuasive|sentence-openers|rhetorical|argument-structure|forms-of-non-fiction|sensory-description|classified|notices|letters-articles|fallac)/', 'out' => '/^$/',
             'blurb' => 'Formal and informal language, discourse markers, persuasive and rhetorical techniques, sentence openers and structuring an argument.'),
+    );
+}
+
+function topic_defs_foreign_lang($country, $subject) {
+    $L = ucfirst($subject);
+    return array(
+        'present-tense' => array('name' => 'Verbs in the present', 'in' => '/(present|ser$|^subject-pronouns|tener|-verbs-present|stem-changing|irregular-yo|ir-and-ir-a|reflexive|progressive)/', 'out' => '/(perfect|subjunctive)/',
+            'blurb' => "Regular and irregular verbs in the present tense, stem-changing verbs, reflexive verbs and the near future in $L."),
+        'past-tenses' => array('name' => 'Past tenses', 'in' => '/(preterite|imperfect|present-perfect|pluperfect|passe|perfekt|praeteritum)/', 'out' => '/subjunctive/',
+            'blurb' => "The preterite, the imperfect, the present perfect and the pluperfect in $L, and when to use each one."),
+        'future-conditional-and-subjunctive' => array('name' => 'Future, conditional and subjunctive', 'in' => '/(future|conditional|subjunctive|si-clauses|commands)/', 'out' => '/^$/',
+            'blurb' => "The future and conditional, commands, the subjunctive and if-clauses in $L."),
+        'grammar' => array('name' => 'Grammar', 'in' => '/(gender|articles|plurals|adjective|ser-and-estar|gustar|question-words|possessive|demonstratives|object-pronouns|comparatives|por-and-para|saber-and-conocer|cases|word-order)/', 'out' => '/^$/',
+            'blurb' => "Nouns and articles, adjective agreement, pronouns, comparisons, possessives and other key points of $L grammar."),
+        'vocabulary' => array('name' => 'Vocabulary and communication', 'in' => '/(greetings|numbers|days-months|telling-the-time|family|school|food|house|town|free-time|clothes|weather|body|holidays|jobs|environment|technology|false-friends|reading|translation)/', 'out' => '/^$/',
+            'blurb' => "Everyday words and phrases by topic, numbers, dates and time, false friends, reading and translation in $L."),
     );
 }
 

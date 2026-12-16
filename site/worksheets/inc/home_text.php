@@ -253,7 +253,7 @@ function subject_kind($slug) {
     if (preg_match('/^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$/', $slug)) return 'math';
     if (is_exam_subject($slug)) return 'exam';
     if ($slug === 'science') return 'science';
-    if ($slug === 'english') return 'english';
+    if ($slug === 'english' || in_array($slug, array('spanish', 'french', 'german'), true)) return 'english';   // foreign languages: speech bubble
     if (in_array($slug, array('ela', 'language', 'english-language-arts', 'deutsch', 'francais', 'italiano', 'lengua', 'espanol', 'portugues', 'yuwen', 'guoyu', 'korean', 'nederlands', 'svenska', 'bahasa-indonesia', 'turkce', 'polski', 'tieng-viet', 'phasa-thai', 'norsk', 'dansk', 'bahasa-melayu'), true)) return 'japanese';   // native-language arts: the book icon
     if (preg_match('/^(computing|computer-science|informatik|informatique|informatica|informatika|informatyka|computacao|informatics|digital-technologies|tecnologia-y-digitalizacion|cultura-digital|educacion-digital|bilisim|programmering|tin-hoc|coding-and-robotics|comptia)$/', $slug)) return 'computing';
     if (in_array($slug, array('social-studies', 'history', 'geography', 'citizenship-test'), true)) return 'social';

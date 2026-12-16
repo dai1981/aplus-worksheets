@@ -1,0 +1,99 @@
+# -*- coding: utf-8 -*-
+"""
+Foreign-language units for English speakers.
+  python3 tools/fl_run.py es us [grade [slug|n …]] [--dry]
+US: subject spanish, grades spanish-1 … spanish-3 (ACTFL World-Readiness Standards).
+UK: subject spanish, grades year-7 … year-9 (KS3 languages programme of study) and year-10, year-11 (GCSE subject content).
+seed: 3000000 + 100000 × language + 10000 × country + 1000 × grade + sort.
+"""
+import os, random, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fl_core as F
+
+LANGS = {"es": ("spanish", "Spanish", 0)}
+ACTFL = "https://www.actfl.org/educator-resources/world-readiness-standards-for-learning-languages"
+KS3 = "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study"
+GCSE = "https://www.gov.uk/government/publications/gcse-french-german-and-spanish"
+
+COURSES = {
+ ("es", "us"): [
+  ("spanish-1", "Spanish 1", ["greetings-and-introductions", "numbers-0-to-100", "days-months-and-dates", "telling-the-time", "nouns-gender-and-articles",
+                              "plurals-and-adjective-agreement", "subject-pronouns-and-ser", "regular-ar-verbs-present", "regular-er-and-ir-verbs-present",
+                              "tener-and-tener-expressions", "ser-and-estar", "gustar-and-similar-verbs", "question-words", "ir-and-ir-a-infinitive",
+                              "family-and-descriptions", "school-and-subjects", "food-and-drink", "weather-and-seasons", "free-time-and-sports"]),
+  ("spanish-2", "Spanish 2", ["stem-changing-verbs", "irregular-yo-verbs", "possessive-adjectives", "demonstratives", "reflexive-verbs-and-daily-routine",
+                              "present-progressive", "direct-object-pronouns", "indirect-object-pronouns", "comparatives-and-superlatives",
+                              "preterite-regular-verbs", "preterite-irregular-verbs", "the-imperfect", "preterite-or-imperfect", "affirmative-commands",
+                              "negative-commands", "por-and-para", "saber-and-conocer", "numbers-100-and-above", "house-and-home", "town-and-directions",
+                              "clothes-and-shopping", "the-body-and-health", "holidays-and-travel"]),
+  ("spanish-3", "Spanish 3", ["the-future-tense", "the-conditional", "the-present-perfect", "the-pluperfect", "present-subjunctive-forms",
+                              "subjunctive-wishes-and-emotions", "double-object-pronouns", "si-clauses", "the-imperfect-subjunctive", "false-friends",
+                              "jobs-and-future-plans", "the-environment", "technology-and-media", "reading-comprehension", "translation-practice"]),
+ ],
+ ("es", "uk"): [
+  ("year-7", "Year 7", ["greetings-and-introductions", "numbers-0-to-100", "days-months-and-dates", "telling-the-time", "nouns-gender-and-articles",
+                        "plurals-and-adjective-agreement", "subject-pronouns-and-ser", "regular-ar-verbs-present", "tener-and-tener-expressions",
+                        "family-and-descriptions", "school-and-subjects"]),
+  ("year-8", "Year 8", ["regular-er-and-ir-verbs-present", "ser-and-estar", "gustar-and-similar-verbs", "question-words", "ir-and-ir-a-infinitive",
+                        "possessive-adjectives", "demonstratives", "food-and-drink", "weather-and-seasons", "free-time-and-sports", "house-and-home",
+                        "town-and-directions"]),
+  ("year-9", "Year 9", ["stem-changing-verbs", "irregular-yo-verbs", "reflexive-verbs-and-daily-routine", "present-progressive",
+                        "comparatives-and-superlatives", "preterite-regular-verbs", "preterite-irregular-verbs", "clothes-and-shopping",
+                        "the-body-and-health", "holidays-and-travel"]),
+  ("year-10", "Year 10", ["the-imperfect", "preterite-or-imperfect", "direct-object-pronouns", "indirect-object-pronouns", "affirmative-commands",
+                          "negative-commands", "por-and-para", "saber-and-conocer", "numbers-100-and-above", "the-future-tense", "the-conditional",
+                          "jobs-and-future-plans"]),
+  ("year-11", "Year 11", ["the-present-perfect", "the-pluperfect", "present-subjunctive-forms", "subjunctive-wishes-and-emotions",
+                          "double-object-pronouns", "si-clauses", "false-friends", "the-environment", "technology-and-media", "reading-comprehension",
+                          "translation-practice"]),
+ ],
+}
+
+
+def std(lang, country, grade, gname, u):
+    L = LANGS[lang][1]
+    if country == "us":
+        code = "World-Readiness Standards · %s %s · %s" % (L, gname[-1], u["dom"])
+        text = "Students %s in %s (aligned with the ACTFL World-Readiness Standards for Learning Languages: Communication and Comparisons)." % (u["std"], L)
+        return code, ACTFL, text
+    if grade in ("year-10", "year-11"):
+        code = "GCSE %s (DfE subject content) · %s" % (L, u["dom"])
+        text = "Pupils %s in %s (summary of the DfE GCSE %s subject content: grammar and vocabulary, Foundation and Higher tiers)." % (u["std"], L, L)
+        return code, GCSE, text
+    code = "KS3 languages · %s · %s" % (L, u["dom"])
+    text = "Pupils %s in %s (summary of the national curriculum in England: languages programme of study, key stage 3)." % (u["std"], L)
+    return code, KS3, text
+
+
+def run(lang, country, want_grade=None, want=(), dry=False):
+    subj, L, li = LANGS[lang]
+    mod = __import__("fl_%s" % lang)
+    mod.setup("es" if country == "uk" else "la")
+    units = __import__("fl_%s_units" % lang).UNITS
+    for gi, (grade, gname, slugs) in enumerate(COURSES[(lang, country)], 1):
+        if want_grade and grade != want_grade:
+            continue
+        for sort, slug in enumerate(slugs, 1):
+            if want and slug not in want and str(sort) not in want:
+                continue
+            u = units[slug]
+            seed = 3000000 + 100000 * li + 10000 * (1 if country == "uk" else 0) + 1000 * gi + sort
+            R = random.Random(seed)
+            try:
+                sets = F.build_sets(u["sets"](), R)
+            except SystemExit as e:
+                print("FAIL", grade, slug, e)
+                if dry:
+                    continue
+                raise
+            code, url, text = std(lang, country, grade, gname, u)
+            lvl = gname if country == "us" else gname + (" (GCSE)" if grade in ("year-10", "year-11") else " (KS3)")
+            seo = "%s – %s %s Worksheets and Quiz with Answers" % (u["title"], lvl, L) if country == "us" else "%s – %s %s Worksheets with Answers" % (u["title"], lvl, L)
+            meta = "Free %s %s practice: %s 100 questions with answers and short explanations." % (gname, L, u["ks"][0].lower() + u["ks"][1:])
+            F.finish(u, sets, country, subj, grade, sort, code, url, text, seo, meta, R, dry=dry)
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if x != "--dry"]
+    run(a[0], a[1], a[2] if len(a) > 2 else None, a[3:], "--dry" in sys.argv)
