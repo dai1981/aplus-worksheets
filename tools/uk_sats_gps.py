@@ -449,7 +449,9 @@ def ic_new(R, lv):
                    "When speech is split, close the inverted commas before the reporting clause and open them again after it. The second part does not need a capital letter: <b>%s</b>" % good)
     if k == "which":
         good = "“%s%s” %s %s." % (s, "," if e == "." else e, v, n)
-        return mcq("In this sentence, which words are the exact words spoken?%s" % q(good), s, ["%s %s" % (v, n), n, s.split()[0] + " " + v], "The words inside the inverted commas are the spoken words: <b>%s</b>." % s)
+        w = s.split()
+        return mcq("In this sentence, which words are the exact words spoken?%s" % q(good), s, ["%s %s %s" % (s, v, n), " ".join(w[1:]) + " " + v, "%s %s %s" % (" ".join(w[:-2]), v, n)],
+                   "The words inside the inverted commas are the spoken words: <b>%s</b>." % s)
     return None
 
 

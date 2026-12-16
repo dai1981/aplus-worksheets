@@ -199,7 +199,7 @@ def explore_story(R):
               [d[3:] if d.startswith("On ") else d[0].lower() + d[1:] for d in TIME_DAY if d != day],
               "The story begins: '<b>%s</b>, %s and %s set off…'" % (day, h, f)))
     # 2c summarising
-    S = ["%s and %s set off to explore %s." % (h, f, place), "%s feels nervous, but %s keeps going." % (f, h), "%s finds %s." % (h, obj),
+    S = ["%s and %s set off together to go exploring." % (h, f), "%s feels nervous, but %s keeps going." % (f, h), "%s finds %s hidden %s." % (h, obj, spot),
          fill(end[3], h=h, f=f)]
     k = R.randrange(4)
     Q.append(("summ", "Which sentence best summarises %s?" % para(k), S[k], [s for i, s in enumerate(S) if i != k],
