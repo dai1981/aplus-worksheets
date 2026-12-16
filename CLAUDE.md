@@ -3598,6 +3598,12 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 日本語辞書は /japanese/sitemap-{言語}.xml。jp（noindex）は載せない
 - 言語版がある PHP のページは page_head の alternates（hreflang => パス）で hreflang を出す
 
+## 国別の同じ単元を hreflang でつなぐ（2026-12-17）
+
+- ほかの国の単元から作った単元（UK→IE・AU・NZ・MY、DE→AT・CH、ES→MX・AR、FR→BE-FR、NL→BE-VL、US→US-TX・CA・PH、CN→TW など）は Google に重複と見られるので、単元ページの head とサイトマップ（xhtml:link）で hreflang を付ける
+- `python3 tools/build_hreflang.py` が `site/worksheets/inc/hreflang/{国}.json`（subject/grade/slug → {hreflang: パス}）を作る。同じ言語（zh-cn と zh-tw は同じ扱い、OpenCC で簡体字にして比べる）・同じ slug で、本文・要点・FAQ の 3 語の並びの重なりが 0.5 以上なら同じページ。1 つのまとまりに hreflang コードは 1 ページだけ（us と us-tx、ca-on と ca-bc は us・ca-on が優先）
+- Actions が FTP の前に毎回実行する（deploy.yml）。手元でもコミットしておく。core.php の unit_alternates() を unit.php と sitemap.php が使う
+
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）

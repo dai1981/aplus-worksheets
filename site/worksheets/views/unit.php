@@ -50,6 +50,7 @@ page_head(array(
     'title' => $u['seo_title'] . ' | ' . SITE_NAME,
     'desc' => $u['meta_desc'], 'canonical' => $path, 'og_type' => 'article',
     'image' => preview_path($path),
+    'alternates' => unit_alternates($seg[0], $seg[1], $seg[2], $u['slug']),
 ));
 site_header($crumbs);
 ?>

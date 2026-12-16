@@ -53,6 +53,7 @@ if ($SM === 'pages') {                              // home and the ranking in e
 if (!in_array($SM, $countries, true)) { http_response_code(404); echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'; return; }
 
 $cc = $SM;
+$country_hl = (string)get_country($cc)['hreflang'];
 $urls = array(array($cc . '/', $UP[$cc]));
 foreach (qa('SELECT slug FROM ws_subject WHERE country=? ORDER BY sort', array($cc)) as $s) {
     $k = $cc . '/' . $s['slug'];
@@ -74,7 +75,9 @@ foreach (qa('SELECT subject, slug FROM ws_grade WHERE country=? ORDER BY subject
 }
 foreach (qa('SELECT subject, grade, slug, updated FROM ws_unit WHERE country=? ORDER BY subject, grade, sort', array($cc)) as $u) {
     $p = $cc . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
-    $urls[] = array($p, $u['updated'], preview_path($p));
+    $alt = unit_alternates($cc, $u['subject'], $u['grade'], $u['slug']);
+    if ($alt) $alt = array($country_hl => $p) + $alt;     // the same unit in other countries, and this page
+    $urls[] = array($p, $u['updated'], preview_path($p), $alt);
     // print pages are not listed: they are reached from each lesson page
 }
 sm_urlset($urls);

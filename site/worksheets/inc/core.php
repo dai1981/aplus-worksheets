@@ -2389,6 +2389,17 @@ function share_tools($cc, $page_path, $title, $extra = '') {
     return $r;
 }
 
+/* the same unit in other countries (tools/build_hreflang.py): array(hreflang => path), without the page itself */
+function unit_alternates($cc, $subject, $grade, $slug) {
+    static $map = array();
+    if (!isset($map[$cc])) {
+        $f = __DIR__ . '/hreflang/' . basename($cc) . '.json';
+        $map[$cc] = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: array()) : array();
+    }
+    $k = $subject . '/' . $grade . '/' . $slug;
+    return isset($map[$cc][$k]) ? $map[$cc][$k] : array();
+}
+
 /* path of the preview picture for a page path ('' when this server cannot draw it) */
 function preview_path($page_path) {
     static $ok = null;
