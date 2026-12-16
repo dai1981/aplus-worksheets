@@ -3,7 +3,7 @@
 fn(R) -> item o None. El código Python se ejecuta para obtener la respuesta."""
 import math
 from es_sci import it, nq as _nq, _es
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 OUT = "¿Qué muestra este programa en pantalla?"
 
@@ -55,6 +55,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "es")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

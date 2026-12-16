@@ -187,6 +187,54 @@ BDT9 = [("Nếu a &gt; b thì a + c … b + c", "&gt;", ["&lt;", "=", "≤"], "C
         ("Nếu a &lt; b thì −2a … −2b", "&gt;", ["&lt;", "=", "≤"], "Nhân với −2 (số âm) thì đổi chiều.")]
 
 
+def m_bpt_nghiem():
+    """Số nào là nghiệm? / nghiệm nguyên lớn nhất, nhỏ nhất."""
+    a, b = ri(-6, 6), ri(-15, 15)
+    if a == 0:
+        return None
+    x0 = ri(-8, 8)
+    c = a * x0 + b
+    rel = ch(["&gt;", "&lt;", "≥", "≤"])
+    flip = {"&gt;": "&lt;", "&lt;": "&gt;", "≥": "≤", "≤": "≥"}
+    r = rel if a > 0 else flip[rel]
+    ok = lambda x: {"&gt;": x > x0, "&lt;": x < x0, "≥": x >= x0, "≤": x <= x0}[r]
+    bpt = "%s %s %s" % (poly([a, b]), rel, sn(c))
+    k = ri(0, 2)
+    if k == 0:
+        good = [x for x in range(x0 - 6, x0 + 7) if ok(x)]
+        bad = [x for x in range(x0 - 6, x0 + 7) if not ok(x)]
+        if len(bad) < 3:
+            return None
+        g = ch(good)
+        return M("Số nào sau đây là một nghiệm của bất phương trình %s?" % bpt, sn(g), [sn(x) for x in R_sample(bad, 3)],
+                 "Giải được x %s %s; chỉ %s thỏa mãn." % (r, sn(x0), sn(g)))
+    if r in ("&gt;", "≥"):
+        ans = x0 + 1 if r == "&gt;" else x0
+        return M("Tìm nghiệm nguyên nhỏ nhất của bất phương trình %s." % bpt, sn(ans), [sn(ans - 1), sn(ans + 1), sn(-ans) if ans else "1"],
+                 "x %s %s nên nghiệm nguyên nhỏ nhất là %s." % (r, sn(x0), sn(ans)))
+    ans = x0 - 1 if r == "&lt;" else x0
+    return M("Tìm nghiệm nguyên lớn nhất của bất phương trình %s." % bpt, sn(ans), [sn(ans + 1), sn(ans - 1), sn(-ans) if ans else "−1"],
+             "x %s %s nên nghiệm nguyên lớn nhất là %s." % (r, sn(x0), sn(ans)))
+
+
+_BPT_LOI = [("Bạn {n} có {m} nghìn đồng, mua bút giá {p} nghìn đồng một chiếc và một quyển vở giá {b} nghìn đồng. Bạn {n} mua được nhiều nhất bao nhiêu chiếc bút?", "bút"),
+            ("Một thang máy chở tối đa {m} kg. Một người nặng {b} kg đi cùng các thùng hàng, mỗi thùng nặng {p} kg. Có thể chở nhiều nhất bao nhiêu thùng hàng?", "thùng"),
+            ("Bạn {n} có {m} nghìn đồng, đã tiêu {b} nghìn đồng. Mỗi vé xe buýt giá {p} nghìn đồng. Bạn {n} mua được nhiều nhất bao nhiêu vé?", "vé")]
+
+
+def m_bpt_loi():
+    t, _ = ch(_BPT_LOI)
+    p, b = ri(3, 12), ri(5, 30)
+    m = b + p * ri(3, 12) + ri(0, p - 1)
+    if "thang máy" in t:
+        p, b = ri(15, 40), ri(45, 80)
+        m = ch([300, 350, 400, 450, 500])
+    n_ = (m - b) // p
+    q = t.format(n=name(), m=m, p=p, b=b)
+    return M(q, sn(n_), [sn(n_ + 1), sn(n_ - 1), sn(m // p)],
+             "Gọi số cần tìm là x: %d + %dx ≤ %d ⇒ x ≤ %s. Số tự nhiên lớn nhất là %d." % (b, p, m, fq(Fr(m - b, p)), n_))
+
+
 def u4():
     return U("bat-phuong-trinh-bac-nhat-mot-an", "S",
              "Nhận biết bất đẳng thức và tính chất (liên hệ với phép cộng, phép nhân, tính chất bắc cầu); bất phương trình bậc nhất một ẩn và cách giải.",
@@ -203,10 +251,10 @@ def u4():
              [("Bất phương trình có thể vô số nghiệm không?", "Có, tập nghiệm thường là một khoảng."),
               ("Biểu diễn nghiệm trên trục số thế nào?", "Gạch bỏ phần không là nghiệm, dùng ngoặc tròn hoặc vuông ở đầu mút.")],
              [S("Tính chất bất đẳng thức", (mkn(bank(BDT9), "bdt9"), 5), (mkn(m_bpt, "bpt"), 15)),
-              S("Giải bất phương trình", (mkn(m_bpt, "bpt"), 20)),
-              S("Hệ số âm", (mkn(m_bpt, "bpt"), 20)),
-              S("Luyện tập", (mkn(m_bpt, "bpt"), 20)),
-              S("Luyện tập chung", (mkn(m_bpt, "bpt"), 20))])
+              S("Giải bất phương trình", (mkn(m_bpt, "bpt"), 14), (mkn(m_bpt_nghiem, "bpt_nghiem"), 6)),
+              S("Hệ số âm", (mkn(m_bpt, "bpt"), 14), (mkn(m_bpt_nghiem, "bpt_nghiem"), 6)),
+              S("Nghiệm nguyên", (mkn(m_bpt_nghiem, "bpt_nghiem"), 14), (mkn(m_bpt, "bpt"), 6)),
+              S("Giải toán bằng bất phương trình", (mkn(m_bpt_loi, "bpt_loi"), 12), (mkn(m_bpt, "bpt"), 4), (mkn(m_bpt_nghiem, "bpt_nghiem"), 4))])
 
 
 # ------------------------------------------------------------ 5–6. Căn bậc hai, căn bậc ba

@@ -126,7 +126,7 @@ FIX = [(r"\bLondon Underground map\b", "subway map"), (r"\badverts\b", "ads"), (
        (r"; GCSE pseudocode uses arrays\.", "; Java and many other languages use arrays."), (r"\bGCSE (exam )?pseudocode\b", "pseudocode"),
        (r"\bkerb\b", "curb"), (r"\b([Ll])ook right and left\b", r"\1ook left and right"), (r"\btill in a shop\b", "checkout in a store"),
        (r"\bshops\b", "stores"), (r"\bshop\b", "store"), (r"\bShops\b", "Stores"), (r"\bShop\b", "Store"), (r"\btravellers\b", "travelers"),
-       (r"(?<!quotation |question |speech |exclamation )\bmarks\b", "scores"), (r"\bfortnight\b", "two weeks"), (r"\btrolley\b", "cart"), (r"\bhalf term\b", "spring break"), (r"\bdenary\b", "decimal"), (r"\b([Gg])eneralisation", r"\1eneralization"), (r"\bsanitisation", "sanitization"), (r"\bneighbour", "neighbor"), (r"\bNeighbour", "Neighbor"), (r"\bDenary\b", "Decimal"),
+       (r"(?<!quotation )(?<!question )(?<!speech )(?<!exclamation )\bmarks\b", "scores"), (r"\bfortnight\b", "two weeks"), (r"\btrolley\b", "cart"), (r"\bhalf term\b", "spring break"), (r"\bdenary\b", "decimal"), (r"\b([Gg])eneralisation", r"\1eneralization"), (r"\bsanitisation", "sanitization"), (r"\bneighbour", "neighbor"), (r"\bNeighbour", "Neighbor"), (r"\bDenary\b", "Decimal"),
        (r"GCSE specifications use 1,000 for a kilobyte; 1,024 is usually also accepted\.", "Many courses use 1,000 for a kilobyte (the SI prefix); 1,024 bytes is called a kibibyte and is also used.")]
 
 

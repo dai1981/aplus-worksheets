@@ -4,7 +4,7 @@ fn(R) -> item 或 None。Python 程式會實際執行以求得答案。"""
 import math
 from sci_common import item
 from tw_common import num
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 OUT = "這個程式會輸出什麼？"
 
@@ -65,6 +65,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "tw")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

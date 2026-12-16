@@ -4,7 +4,7 @@ fn(R) -> item albo None. Kod w Pythonie jest uruchamiany, żeby ustalić odpowie
 import math
 from pl_sci import it, num
 from pl_common import pl
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 OUT = "Co wyświetli ten program?"
 NB = " "
@@ -66,6 +66,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "pl")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

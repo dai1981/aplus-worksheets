@@ -35,6 +35,99 @@ def run(lines):
     return buf.getvalue().strip()
 
 
+BLANK_Q = {
+    "fr": ("Quel nombre faut-il écrire à la place de ____ pour que le programme affiche <b>{t}</b> ?",
+           "Avec {v}, le programme affiche {t}. Les autres nombres donnent un autre résultat."),
+    "br": ("Que número deve ocupar o lugar de ____ para que o programa mostre <b>{t}</b> na tela?",
+           "Com {v}, o programa mostra {t}. Os outros números dão outro resultado."),
+    "es": ("¿Qué número debe ir en lugar de ____ para que el programa muestre <b>{t}</b>?",
+           "Con {v}, el programa muestra {t}. Los otros números dan otro resultado."),
+    "id": ("Bilangan berapa yang harus mengisi ____ agar program menampilkan <b>{t}</b>?",
+           "Dengan {v}, program menampilkan {t}. Bilangan lain memberi hasil yang berbeda."),
+    "it": ("Quale numero va scritto al posto di ____ perché il programma stampi <b>{t}</b>?",
+           "Con {v} il programma stampa {t}. Gli altri numeri danno un risultato diverso."),
+    "kr": ("____에 들어갈 수로 알맞은 것은? (실행 결과: <b>{t}</b>)",
+           "{v}을 넣으면 {t}이 출력됩니다. 다른 수를 넣으면 다른 결과가 나옵니다."),
+    "nl": ("Welk getal moet op de plaats van ____ staan, zodat het programma <b>{t}</b> laat zien?",
+           "Met {v} laat het programma {t} zien. De andere getallen geven een andere uitkomst."),
+    "pl": ("Jaką liczbę trzeba wpisać w miejsce ____, aby program wyświetlił <b>{t}</b>?",
+           "Dla liczby {v} program wyświetli {t}. Inne liczby dają inny wynik."),
+    "se": ("Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>{t}</b>?",
+           "Med {v} skriver programmet ut {t}. De andra talen ger ett annat resultat."),
+    "th": ("ต้องใส่จำนวนใดแทน ____ โปรแกรมจึงจะแสดงผล <b>{t}</b>",
+           "เมื่อใส่ {v} โปรแกรมแสดงผล {t} ส่วนจำนวนอื่นให้ผลต่างออกไป"),
+    "tw": ("____ 中應填入哪個數，程式才會輸出 <b>{t}</b>？",
+           "填入 {v} 時，程式輸出 {t}；填入其他數，結果都不同。"),
+    "vn": ("Cần điền số nào vào chỗ ____ để chương trình in ra <b>{t}</b>?",
+           "Điền {v} thì chương trình in ra {t}. Các số khác cho kết quả khác."),
+}
+BLANK_RATE = 0.3
+
+
+class _TooLong(Exception):
+    pass
+
+
+def _safe_run(lines, limit=20000):
+    """run with a step limit (a changed number can make a loop endless)"""
+    import sys as _sys
+    n = [0]
+
+    def tr(frame, event, arg):
+        n[0] += 1
+        if n[0] > limit:
+            raise _TooLong()
+        return tr
+    old = _sys.gettrace()
+    _sys.settrace(tr)
+    try:
+        return run(lines)
+    finally:
+        _sys.settrace(old)
+
+
+def blank_form(lines, target, lang):
+    """Replace one number in the code by ____ (deterministic by the code): (question, answer, wrongs, explanation) or None."""
+    import hashlib
+    import random as _random
+    import re as _re
+    if lang not in BLANK_Q:
+        return None
+    src = "\n".join(lines)
+    R = _random.Random(hashlib.md5(src.encode("utf-8")).hexdigest())
+    if R.random() >= BLANK_RATE:
+        return None
+    spots = []
+    for li, ln in enumerate(lines):
+        for m in _re.finditer(r"(?<![\w.])\d+(?![\w.])", ln):
+            before = ln[:m.start()]
+            if before.count("'") % 2 or before.count('"') % 2 or "#" in before:
+                continue
+            spots.append((li, m.start(), m.end(), int(m.group())))
+    R.shuffle(spots)
+    for li, a, z, v in spots[:6]:
+        def put(x):
+            ls = list(lines)
+            ls[li] = ls[li][:a] + str(x) + ls[li][z:]
+            return ls
+        wr = []
+        for c in (v + 1, v - 1, v + 2, v * 2, v - 2, v + 3, v + 10):
+            if c == v or c < 0 or c in wr:
+                continue
+            try:
+                o = _safe_run(put(c))
+            except BaseException:
+                continue
+            if o != str(target) and o:
+                wr.append(c)
+        if len(wr) < 3:
+            continue
+        shown = code(put("____"))
+        q, e = BLANK_Q[lang]
+        return shown + q.format(t=esc(str(target))), v, wr, e.format(v=v, t=esc(str(target)))
+    return None
+
+
 def pyout(R, lines, wrongs, e, q=SORTIE):
     try:
         a = run(lines)
@@ -48,6 +141,9 @@ def pynum(R, lines, wrongs, e, q=SORTIE):
         a = int(run(lines))
     except Exception:
         return None
+    bf = blank_form(lines, a, "fr")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

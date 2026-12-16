@@ -3,7 +3,7 @@
 fn(R) -> item o None. Il codice Python viene eseguito per ottenere la risposta."""
 import math
 from it_sci import it, nq
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 NB = " "
 OUT = "Che cosa stampa questo programma?"
@@ -33,6 +33,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "it")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 
@@ -335,7 +338,7 @@ def complessita(R):
     if k == 1:
         return nq("Un algoritmo di complessità O(n) impiega 2 secondi con n = %s. Quanti secondi circa con n = %s?" % (mil(n), mil(n * f)), 2 * f, [2 * f * f, f, 2 + f, 4 * f], "s",
                   "Con complessità lineare il tempo cresce come n: %d × 2 = %d s." % (f, 2 * f))
-    xs = [("for i in range(n): s = s + i", "O(n)"), ("for i in range(n):<br>  for j in range(n): c = c + 1", "O(n²)"), ("x = t[0] + t[-1]", "O(1)"),
+    xs = [("for i in range(n): s = s + i", "O(n)"), ("for i in range(n):<br>\u00a0\u00a0for j in range(n): c = c + 1", "O(n²)"), ("x = t[0] + t[-1]", "O(1)"),
           ("ricerca binaria in un array ordinato", "O(log n)"), ("ordinamento per selezione", "O(n²)"), ("merge sort", "O(n log n)"), ("ricerca del massimo in un array", "O(n)")]
     c, a = R.choice(xs)
     return sq("Qual è la complessità temporale di: <b>%s</b>?" % c, a, [x for x in ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)"] if x != a], "Si conta come cresce il numero di operazioni con n: %s." % a)

@@ -44,6 +44,8 @@ def ex(e, d, p=0):
     if isinstance(e, float):
         return repr(e)
     k = e[0]
+    if k == "blank":
+        return "____"
     if k == "s":
         return '"%s"' % e[1]
     if k == "b":

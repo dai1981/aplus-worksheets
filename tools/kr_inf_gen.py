@@ -4,7 +4,7 @@ Python 코드는 실제로 실행해서 답을 만든다（run）。助詞は数
 import math
 from kr_sci import it, num
 from kr_common import josa
-from fr_inf_gen import code, run, lst, b, NB
+from fr_inf_gen import code, run, lst, b, blank_form as _blank, NB
 
 OUT = "다음 프로그램을 실행했을 때 출력되는 결과는?"
 
@@ -63,6 +63,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "kr")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

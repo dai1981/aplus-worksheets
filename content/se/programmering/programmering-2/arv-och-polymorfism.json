@@ -26,92 +26,37 @@
    "title": "Program med arv",
    "items": [
     {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 6<br>class Hund(Djur):<br>  pass<br>x = Hund()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(2, 5), Kvadrat(5)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
      "c": [
-      "12",
+      "25",
+      "15",
+      "35",
+      "10"
+     ],
+     "a": 2,
+     "e": "Polymorfism: varje objekt använder sin egen area-metod: 2 · 5 + 5 · 5 = 35."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(4, ____), Kvadrat(7)]<br>print(sum(f.area() for f in former))</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>77</b>?",
+     "c": [
       "6",
       "8",
+      "9",
       "7"
      ],
-     "a": 1,
-     "e": "Hund ärver konstruktorn och därmed attributet antal från Djur."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(4, 9), Kvadrat(9)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "36",
-      "45",
-      "117",
-      "81"
-     ],
-     "a": 2,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 4 · 9 + 9 · 9 = 117."
-    },
-    {
-     "q": "<span class='code'>class Instrument:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Trumma(Instrument):<br>  def ljud(self):<br>    return &#39;Bom&#39;<br>x = Trumma()<br>print(x.ljud())</span>Vad skriver programmet ut?",
-     "c": [
-      "None",
-      "tyst",
-      "Bom",
-      "Bomtyst"
-     ],
-     "a": 2,
-     "e": "Trumma skriver över (överskuggar) metoden ljud i superklassen Instrument, så den nya metoden används."
+     "a": 3,
+     "e": "Med 7 skriver programmet ut 77. De andra talen ger ett annat resultat."
     },
     {
      "q": "<span class='code'>class Fordon:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Bil(Fordon):<br>  def ljud(self):<br>    return &#39;Tut&#39;<br>x = Bil()<br>print(x.ljud())</span>Vad skriver programmet ut?",
      "c": [
-      "None",
+      "tyst",
       "Tuttyst",
       "Tut",
-      "tyst"
+      "None"
      ],
      "a": 2,
      "e": "Bil skriver över (överskuggar) metoden ljud i superklassen Fordon, så den nya metoden används."
-    },
-    {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 7<br>class Ko(Djur):<br>  pass<br>x = Ko()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "8",
-      "7",
-      "14",
-      "9"
-     ],
-     "a": 1,
-     "e": "Ko ärver konstruktorn och därmed attributet antal från Djur."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(7, 3), Kvadrat(3)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "21",
-      "30",
-      "9",
-      "24"
-     ],
-     "a": 1,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 7 · 3 + 3 · 3 = 30."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(4, 7), Kvadrat(7)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "28",
-      "77",
-      "35",
-      "49"
-     ],
-     "a": 1,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 4 · 7 + 7 · 7 = 77."
-    },
-    {
-     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = 2<br>class Cykel(Fordon):<br>  pass<br>x = Cykel()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "2",
-      "1",
-      "4",
-      "3"
-     ],
-     "a": 0,
-     "e": "Cykel ärver konstruktorn och därmed attributet antal från Fordon."
     },
     {
      "q": "Klassen <b>Tag</b> ärver från <b>Fordon</b>. Vilket påstående stämmer?",
@@ -125,92 +70,15 @@
      "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
     },
     {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 2<br>class Hund(Djur):<br>  pass<br>x = Hund()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "3",
-      "2",
-      "1",
-      "4"
-     ],
-     "a": 1,
-     "e": "Hund ärver konstruktorn och därmed attributet antal från Djur."
-    },
-    {
-     "q": "<span class='code'>class Fordon:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Cykel(Fordon):<br>  def ljud(self):<br>    return &#39;Pling&#39;<br>x = Cykel()<br>print(x.ljud())</span>Vad skriver programmet ut?",
-     "c": [
-      "None",
-      "tyst",
-      "Plingtyst",
-      "Pling"
-     ],
-     "a": 3,
-     "e": "Cykel skriver över (överskuggar) metoden ljud i superklassen Fordon, så den nya metoden används."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(2, 5), Kvadrat(5)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "15",
-      "25",
-      "10",
-      "35"
-     ],
-     "a": 3,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 2 · 5 + 5 · 5 = 35."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(6, 8), Kvadrat(8)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "112",
-      "56",
-      "48",
-      "64"
-     ],
-     "a": 0,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 6 · 8 + 8 · 8 = 112."
-    },
-    {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 2<br>class Katt(Djur):<br>  pass<br>x = Katt()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "3",
-      "1",
-      "4",
-      "2"
-     ],
-     "a": 3,
-     "e": "Katt ärver konstruktorn och därmed attributet antal från Djur."
-    },
-    {
-     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.antal = 4<br>class Klocka(Instrument):<br>  pass<br>x = Klocka()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "4",
-      "5",
-      "8",
-      "6"
-     ],
-     "a": 0,
-     "e": "Klocka ärver konstruktorn och därmed attributet antal från Instrument."
-    },
-    {
      "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(5, 3), Kvadrat(3)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
      "c": [
+      "24",
       "18",
       "15",
-      "9",
-      "24"
+      "9"
      ],
-     "a": 3,
+     "a": 0,
      "e": "Polymorfism: varje objekt använder sin egen area-metod: 5 · 3 + 3 · 3 = 24."
-    },
-    {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 7<br>class Katt(Djur):<br>  pass<br>x = Katt()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "9",
-      "8",
-      "14",
-      "7"
-     ],
-     "a": 3,
-     "e": "Katt ärver konstruktorn och därmed attributet antal från Djur."
     },
     {
      "q": "Klassen <b>Far</b> ärver från <b>Djur</b>. Vilket påstående stämmer?",
@@ -224,26 +92,158 @@
      "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
     },
     {
-     "q": "Klassen <b>Klocka</b> ärver från <b>Instrument</b>. Vilket påstående stämmer?",
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 7<br>class Katt(Djur):<br>  pass<br>x = Katt()<br>print(x.antal)</span>Vad skriver programmet ut?",
      "c": [
-      "Klasserna har inget med varandra att göra.",
-      "Instrument ärver alla metoder från Klocka.",
-      "Klocka är subklass och Instrument är superklass.",
-      "Instrument är subklass och Klocka är superklass."
+      "14",
+      "7",
+      "8",
+      "9"
+     ],
+     "a": 1,
+     "e": "Katt ärver konstruktorn och därmed attributet antal från Djur."
+    },
+    {
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 2<br>class Hund(Djur):<br>  pass<br>x = Hund()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "e": "Hund ärver konstruktorn och därmed attributet antal från Djur."
+    },
+    {
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 2<br>class Katt(Djur):<br>  pass<br>x = Katt()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
      ],
      "a": 2,
+     "e": "Katt ärver konstruktorn och därmed attributet antal från Djur."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.antal = 4<br>class Klocka(Instrument):<br>  pass<br>x = Klocka()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "5",
+      "6",
+      "4",
+      "8"
+     ],
+     "a": 2,
+     "e": "Klocka ärver konstruktorn och därmed attributet antal från Instrument."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(4, 9), Kvadrat(9)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
+     "c": [
+      "36",
+      "45",
+      "81",
+      "117"
+     ],
+     "a": 3,
+     "e": "Polymorfism: varje objekt använder sin egen area-metod: 4 · 9 + 9 · 9 = 117."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(6, ____), Kvadrat(6)]<br>print(sum(f.area() for f in former))</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>72</b>?",
+     "c": [
+      "8",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 3,
+     "e": "Med 6 skriver programmet ut 72. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 7<br>class Ko(Djur):<br>  pass<br>x = Ko()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "7",
+      "9",
+      "14",
+      "8"
+     ],
+     "a": 0,
+     "e": "Ko ärver konstruktorn och därmed attributet antal från Djur."
+    },
+    {
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = ____<br>class Hund(Djur):<br>  pass<br>x = Hund()<br>print(x.antal)</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>6</b>?",
+     "c": [
+      "8",
+      "6",
+      "7",
+      "5"
+     ],
+     "a": 1,
+     "e": "Med 6 skriver programmet ut 6. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = 2<br>class Cykel(Fordon):<br>  pass<br>x = Cykel()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "a": 3,
+     "e": "Cykel ärver konstruktorn och därmed attributet antal från Fordon."
+    },
+    {
+     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = ____<br>class Tag(Fordon):<br>  pass<br>x = Tag()<br>print(x.antal)</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>3</b>?",
+     "c": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "e": "Med 3 skriver programmet ut 3. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Trumma(Instrument):<br>  def ljud(self):<br>    return &#39;Bom&#39;<br>x = Trumma()<br>print(x.ljud())</span>Vad skriver programmet ut?",
+     "c": [
+      "Bom",
+      "Bomtyst",
+      "tyst",
+      "None"
+     ],
+     "a": 0,
+     "e": "Trumma skriver över (överskuggar) metoden ljud i superklassen Instrument, så den nya metoden används."
+    },
+    {
+     "q": "Klassen <b>Klocka</b> ärver från <b>Instrument</b>. Vilket påstående stämmer?",
+     "c": [
+      "Instrument är subklass och Klocka är superklass.",
+      "Instrument ärver alla metoder från Klocka.",
+      "Klasserna har inget med varandra att göra.",
+      "Klocka är subklass och Instrument är superklass."
+     ],
+     "a": 3,
      "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
     },
     {
-     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = 3<br>class Tag(Fordon):<br>  pass<br>x = Tag()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "q": "<span class='code'>class Fordon:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Cykel(Fordon):<br>  def ljud(self):<br>    return &#39;Pling&#39;<br>x = Cykel()<br>print(x.ljud())</span>Vad skriver programmet ut?",
      "c": [
-      "3",
-      "5",
-      "6",
-      "4"
+      "Pling",
+      "tyst",
+      "Plingtyst",
+      "None"
      ],
      "a": 0,
-     "e": "Tag ärver konstruktorn och därmed attributet antal från Fordon."
+     "e": "Cykel skriver över (överskuggar) metoden ljud i superklassen Fordon, så den nya metoden används."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(6, 8), Kvadrat(____)]<br>print(sum(f.area() for f in former))</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>112</b>?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "10"
+     ],
+     "a": 1,
+     "e": "Med 8 skriver programmet ut 112. De andra talen ger ett annat resultat."
     }
    ]
   },
@@ -251,12 +251,12 @@
    "title": "Är-en eller har-en?",
    "items": [
     {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
      "c": [
       "Klass – Elev",
+      "Sparkonto – Konto",
       "Lärare – Person",
-      "Cykel – Fordon",
-      "Sparkonto – Konto"
+      "Cirkel – Form"
      ],
      "a": 0,
      "e": "”Klass – Elev” hör till har-en-relationer (komposition)."
@@ -265,210 +265,210 @@
      "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
      "c": [
       "Cykel – Fordon",
+      "Bok – Sida",
+      "Cirkel – Form",
+      "Hund – Djur"
+     ],
+     "a": 1,
+     "e": "”Bok – Sida” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
       "Hund – Djur",
       "Lärare – Person",
+      "Bil – Motor",
+      "Cirkel – Form"
+     ],
+     "a": 2,
+     "e": "”Bil – Motor” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
+     "c": [
+      "Bok – Sida",
+      "Cirkel – Form",
+      "Bil – Motor",
+      "Skola – Klassrum"
+     ],
+     "a": 1,
+     "e": "”Cirkel – Form” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
+      "Lärare – Person",
+      "Hus – Dörr",
+      "Cirkel – Form",
+      "Cykel – Fordon"
+     ],
+     "a": 1,
+     "e": "”Hus – Dörr” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
+     "c": [
+      "Bok – Sida",
+      "Sparkonto – Konto",
+      "Skola – Klassrum",
+      "Dator – Hårddisk"
+     ],
+     "a": 1,
+     "e": "”Sparkonto – Konto” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
+     "c": [
+      "Cykel – Fordon",
+      "Sparkonto – Konto",
+      "Kvadrat – Rektangel",
+      "Dator – Hårddisk"
+     ],
+     "a": 3,
+     "e": "”Dator – Hårddisk” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
+     "c": [
+      "Bok – Sida",
+      "Hus – Dörr",
+      "Kvadrat – Rektangel",
+      "Skola – Klassrum"
+     ],
+     "a": 2,
+     "e": "”Kvadrat – Rektangel” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
+      "Lärare – Person",
+      "Cykel – Fordon",
+      "Dator – Hårddisk",
+      "Sparkonto – Konto"
+     ],
+     "a": 2,
+     "e": "”Dator – Hårddisk” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
+     "c": [
+      "Bil – Motor",
+      "Hund – Djur",
+      "Skola – Klassrum",
+      "Hus – Dörr"
+     ],
+     "a": 1,
+     "e": "”Hund – Djur” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
+      "Sparkonto – Konto",
+      "Lärare – Person",
+      "Klass – Elev",
+      "Cykel – Fordon"
+     ],
+     "a": 2,
+     "e": "”Klass – Elev” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
+      "Bok – Sida",
+      "Hund – Djur",
+      "Cirkel – Form",
+      "Kvadrat – Rektangel"
+     ],
+     "a": 0,
+     "e": "”Bok – Sida” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
+     "c": [
+      "Hus – Dörr",
+      "Bil – Motor",
+      "Bok – Sida",
+      "Cirkel – Form"
+     ],
+     "a": 3,
+     "e": "”Cirkel – Form” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
+     "c": [
+      "Hund – Djur",
+      "Kvadrat – Rektangel",
+      "Hus – Dörr",
+      "Cykel – Fordon"
+     ],
+     "a": 2,
+     "e": "”Hus – Dörr” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
+     "c": [
+      "Skola – Klassrum",
+      "Hund – Djur",
+      "Lärare – Person",
+      "Cykel – Fordon"
+     ],
+     "a": 0,
+     "e": "”Skola – Klassrum” hör till har-en-relationer (komposition)."
+    },
+    {
+     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "c": [
+      "Hund – Djur",
+      "Cirkel – Form",
+      "Cykel – Fordon",
       "Skola – Klassrum"
      ],
      "a": 3,
      "e": "”Skola – Klassrum” hör till har-en-relationer (komposition)."
     },
     {
-     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
-     "c": [
-      "Bok – Sida",
-      "Cykel – Fordon",
-      "Skola – Klassrum",
-      "Dator – Hårddisk"
-     ],
-     "a": 1,
-     "e": "”Cykel – Fordon” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
-     "c": [
-      "Lärare – Person",
-      "Dator – Hårddisk",
-      "Hus – Dörr",
-      "Skola – Klassrum"
-     ],
-     "a": 0,
-     "e": "”Lärare – Person” hör till är-en-relationer (arv)."
-    },
-    {
      "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
      "c": [
       "Bil – Motor",
-      "Dator – Hårddisk",
-      "Cirkel – Form",
-      "Bok – Sida"
-     ],
-     "a": 2,
-     "e": "”Cirkel – Form” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
-     "c": [
-      "Cykel – Fordon",
       "Bok – Sida",
-      "Lärare – Person",
-      "Kvadrat – Rektangel"
-     ],
-     "a": 1,
-     "e": "”Bok – Sida” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
-     "c": [
-      "Bil – Motor",
-      "Cirkel – Form",
-      "Hund – Djur",
-      "Kvadrat – Rektangel"
-     ],
-     "a": 0,
-     "e": "”Bil – Motor” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
-     "c": [
-      "Cykel – Fordon",
-      "Hund – Djur",
-      "Skola – Klassrum",
-      "Cirkel – Form"
-     ],
-     "a": 2,
-     "e": "”Skola – Klassrum” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
-     "c": [
       "Dator – Hårddisk",
-      "Bil – Motor",
-      "Bok – Sida",
       "Sparkonto – Konto"
      ],
      "a": 3,
      "e": "”Sparkonto – Konto” hör till är-en-relationer (arv)."
     },
     {
-     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
+     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
      "c": [
-      "Hus – Dörr",
-      "Dator – Hårddisk",
       "Bil – Motor",
+      "Kvadrat – Rektangel",
+      "Cirkel – Form",
       "Hund – Djur"
      ],
-     "a": 3,
-     "e": "”Hund – Djur” hör till är-en-relationer (arv)."
+     "a": 0,
+     "e": "”Bil – Motor” hör till har-en-relationer (komposition)."
     },
     {
      "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
      "c": [
       "Klass – Elev",
-      "Skola – Klassrum",
       "Bil – Motor",
+      "Skola – Klassrum",
       "Kvadrat – Rektangel"
      ],
      "a": 3,
      "e": "”Kvadrat – Rektangel” hör till är-en-relationer (arv)."
     },
     {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
+     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
      "c": [
-      "Bil – Motor",
-      "Cirkel – Form",
-      "Sparkonto – Konto",
-      "Cykel – Fordon"
-     ],
-     "a": 0,
-     "e": "”Bil – Motor” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
-     "c": [
-      "Dator – Hårddisk",
+      "Hund – Djur",
       "Hus – Dörr",
-      "Sparkonto – Konto",
+      "Dator – Hårddisk",
       "Bil – Motor"
      ],
-     "a": 2,
-     "e": "”Sparkonto – Konto” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
-     "c": [
-      "Bok – Sida",
-      "Hus – Dörr",
-      "Skola – Klassrum",
-      "Cirkel – Form"
-     ],
-     "a": 3,
-     "e": "”Cirkel – Form” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
-     "c": [
-      "Hus – Dörr",
-      "Hund – Djur",
-      "Skola – Klassrum",
-      "Bok – Sida"
-     ],
-     "a": 1,
-     "e": "”Hund – Djur” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
-     "c": [
-      "Sparkonto – Konto",
-      "Bok – Sida",
-      "Kvadrat – Rektangel",
-      "Hund – Djur"
-     ],
-     "a": 1,
-     "e": "”Bok – Sida” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
-     "c": [
-      "Sparkonto – Konto",
-      "Dator – Hårddisk",
-      "Cykel – Fordon",
-      "Lärare – Person"
-     ],
-     "a": 1,
-     "e": "”Dator – Hårddisk” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör inte till är-en-relationer (arv)?",
-     "c": [
-      "Kvadrat – Rektangel",
-      "Hund – Djur",
-      "Dator – Hårddisk",
-      "Cykel – Fordon"
-     ],
-     "a": 2,
-     "e": "”Dator – Hårddisk” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör till har-en-relationer (komposition)?",
-     "c": [
-      "Hus – Dörr",
-      "Cykel – Fordon",
-      "Lärare – Person",
-      "Cirkel – Form"
-     ],
      "a": 0,
-     "e": "”Hus – Dörr” hör till har-en-relationer (komposition)."
-    },
-    {
-     "q": "Vilket av dessa hör till är-en-relationer (arv)?",
-     "c": [
-      "Skola – Klassrum",
-      "Hus – Dörr",
-      "Kvadrat – Rektangel",
-      "Bok – Sida"
-     ],
-     "a": 2,
-     "e": "”Kvadrat – Rektangel” hör till är-en-relationer (arv)."
+     "e": "”Hund – Djur” hör till är-en-relationer (arv)."
     }
    ]
   },
@@ -476,114 +476,70 @@
    "title": "Begrepp",
    "items": [
     {
-     "q": "Vad betyder begreppet ”gränssnitt (interface)”?",
+     "q": "Vad betyder begreppet ”inkapsling”?",
      "c": [
-      "anger vilka metoder en klass måste ha",
+      "attribut döljs och ändras bara via metoder",
       "anropar en metod i superklassen",
-      "en klass tar över attribut och metoder från en annan klass",
-      "ett objekt innehåller andra objekt"
+      "klass som man inte skapar objekt av, bara subklasser",
+      "en klass tar över attribut och metoder från en annan klass"
      ],
      "a": 0,
-     "e": "”gränssnitt (interface)”: anger vilka metoder en klass måste ha."
+     "e": "”inkapsling”: attribut döljs och ändras bara via metoder."
     },
     {
      "q": "Vad betyder begreppet ”subklass”?",
      "c": [
+      "en subklass skriver en ny version av en ärvd metod",
       "samma metodanrop ger olika beteende beroende på objektets klass",
-      "klassen som ärver",
       "anropar en metod i superklassen",
-      "en subklass skriver en ny version av en ärvd metod"
+      "klassen som ärver"
      ],
-     "a": 1,
+     "a": 3,
      "e": "”subklass”: klassen som ärver."
     },
     {
      "q": "Vilket begrepp passar till beskrivningen: anger vilka metoder en klass måste ha?",
      "c": [
-      "superklass",
       "överskuggning",
       "gränssnitt (interface)",
-      "abstrakt klass"
+      "abstrakt klass",
+      "superklass"
      ],
-     "a": 2,
+     "a": 1,
      "e": "”gränssnitt (interface)”: anger vilka metoder en klass måste ha."
     },
     {
-     "q": "Vilket par stämmer?",
+     "q": "Vad betyder begreppet ”överskuggning”?",
      "c": [
-      "arv – klassen som ärver",
-      "överskuggning – klassen som det ärvs från",
-      "super() – anropar en metod i superklassen",
-      "gränssnitt (interface) – anropar en metod i superklassen"
-     ],
-     "a": 2,
-     "e": "”super()”: anropar en metod i superklassen."
-    },
-    {
-     "q": "Vilket begrepp passar till beskrivningen: attribut döljs och ändras bara via metoder?",
-     "c": [
-      "överskuggning",
-      "polymorfism",
-      "inkapsling",
-      "komposition"
-     ],
-     "a": 2,
-     "e": "”inkapsling”: attribut döljs och ändras bara via metoder."
-    },
-    {
-     "q": "Vilket begrepp passar till beskrivningen: ett objekt innehåller andra objekt?",
-     "c": [
-      "subklass",
-      "inkapsling",
-      "super()",
-      "komposition"
-     ],
-     "a": 3,
-     "e": "”komposition”: ett objekt innehåller andra objekt."
-    },
-    {
-     "q": "Vad betyder begreppet ”komposition”?",
-     "c": [
-      "ett objekt innehåller andra objekt",
-      "anger vilka metoder en klass måste ha",
-      "attribut döljs och ändras bara via metoder",
-      "samma metodanrop ger olika beteende beroende på objektets klass"
-     ],
-     "a": 0,
-     "e": "”komposition”: ett objekt innehåller andra objekt."
-    },
-    {
-     "q": "Vad betyder begreppet ”polymorfism”?",
-     "c": [
-      "samma metodanrop ger olika beteende beroende på objektets klass",
+      "en subklass skriver en ny version av en ärvd metod",
       "klassen som ärver",
-      "attribut döljs och ändras bara via metoder",
-      "klassen som det ärvs från"
+      "ett objekt innehåller andra objekt",
+      "attribut döljs och ändras bara via metoder"
      ],
      "a": 0,
-     "e": "”polymorfism”: samma metodanrop ger olika beteende beroende på objektets klass."
-    },
-    {
-     "q": "Vilket begrepp passar till beskrivningen: klassen som ärver?",
-     "c": [
-      "subklass",
-      "abstrakt klass",
-      "inkapsling",
-      "arv"
-     ],
-     "a": 0,
-     "e": "”subklass”: klassen som ärver."
+     "e": "”överskuggning”: en subklass skriver en ny version av en ärvd metod."
     },
     {
      "q": "Vad betyder begreppet ”arv”?",
      "c": [
-      "en subklass skriver en ny version av en ärvd metod",
-      "en klass tar över attribut och metoder från en annan klass",
       "klassen som ärver",
-      "ett objekt innehåller andra objekt"
+      "ett objekt innehåller andra objekt",
+      "en klass tar över attribut och metoder från en annan klass",
+      "anger vilka metoder en klass måste ha"
+     ],
+     "a": 2,
+     "e": "”arv”: en klass tar över attribut och metoder från en annan klass."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: ett objekt innehåller andra objekt?",
+     "c": [
+      "inkapsling",
+      "komposition",
+      "subklass",
+      "super()"
      ],
      "a": 1,
-     "e": "”arv”: en klass tar över attribut och metoder från en annan klass."
+     "e": "”komposition”: ett objekt innehåller andra objekt."
     },
     {
      "q": "Vad betyder begreppet ”super()”?",
@@ -597,32 +553,21 @@
      "e": "”super()”: anropar en metod i superklassen."
     },
     {
-     "q": "Vilket par stämmer?",
+     "q": "Vilket begrepp passar till beskrivningen: klass som man inte skapar objekt av, bara subklasser?",
      "c": [
-      "abstrakt klass – en klass tar över attribut och metoder från en annan klass",
-      "gränssnitt (interface) – anger vilka metoder en klass måste ha",
-      "komposition – anger vilka metoder en klass måste ha",
-      "superklass – klassen som ärver"
-     ],
-     "a": 1,
-     "e": "”gränssnitt (interface)”: anger vilka metoder en klass måste ha."
-    },
-    {
-     "q": "Vilket par stämmer?",
-     "c": [
-      "superklass – klass som man inte skapar objekt av, bara subklasser",
-      "överskuggning – ett objekt innehåller andra objekt",
-      "subklass – klassen som ärver",
-      "arv – attribut döljs och ändras bara via metoder"
+      "super()",
+      "gränssnitt (interface)",
+      "abstrakt klass",
+      "inkapsling"
      ],
      "a": 2,
-     "e": "”subklass”: klassen som ärver."
+     "e": "”abstrakt klass”: klass som man inte skapar objekt av, bara subklasser."
     },
     {
      "q": "Vad betyder begreppet ”abstrakt klass”?",
      "c": [
-      "en subklass skriver en ny version av en ärvd metod",
       "en klass tar över attribut och metoder från en annan klass",
+      "en subklass skriver en ny version av en ärvd metod",
       "ett objekt innehåller andra objekt",
       "klass som man inte skapar objekt av, bara subklasser"
      ],
@@ -630,70 +575,125 @@
      "e": "”abstrakt klass”: klass som man inte skapar objekt av, bara subklasser."
     },
     {
-     "q": "Vad betyder begreppet ”superklass”?",
+     "q": "Vad betyder begreppet ”polymorfism”?",
      "c": [
-      "klassen som ärver",
       "attribut döljs och ändras bara via metoder",
-      "klassen som det ärvs från",
-      "en klass tar över attribut och metoder från en annan klass"
+      "anropar en metod i superklassen",
+      "klassen som ärver",
+      "samma metodanrop ger olika beteende beroende på objektets klass"
      ],
-     "a": 2,
-     "e": "”superklass”: klassen som det ärvs från."
+     "a": 3,
+     "e": "”polymorfism”: samma metodanrop ger olika beteende beroende på objektets klass."
     },
     {
-     "q": "Vilket par är fel?",
+     "q": "Vilket begrepp passar till beskrivningen: anropar en metod i superklassen?",
      "c": [
-      "super() – anropar en metod i superklassen",
-      "komposition – klassen som det ärvs från",
-      "gränssnitt (interface) – anger vilka metoder en klass måste ha",
-      "polymorfism – samma metodanrop ger olika beteende beroende på objektets klass"
+      "komposition",
+      "superklass",
+      "polymorfism",
+      "super()"
      ],
-     "a": 1,
-     "e": "Rätt par är: komposition – ett objekt innehåller andra objekt."
+     "a": 3,
+     "e": "”super()”: anropar en metod i superklassen."
     },
     {
-     "q": "Vilket begrepp passar till beskrivningen: en subklass skriver en ny version av en ärvd metod?",
+     "q": "Vilket begrepp passar till beskrivningen: klassen som ärver?",
      "c": [
       "subklass",
-      "super()",
-      "abstrakt klass",
-      "överskuggning"
+      "inkapsling",
+      "arv",
+      "abstrakt klass"
      ],
-     "a": 3,
-     "e": "”överskuggning”: en subklass skriver en ny version av en ärvd metod."
+     "a": 0,
+     "e": "”subklass”: klassen som ärver."
     },
     {
-     "q": "Vad betyder begreppet ”inkapsling”?",
+     "q": "Vad betyder begreppet ”gränssnitt (interface)”?",
      "c": [
-      "en klass tar över attribut och metoder från en annan klass",
-      "attribut döljs och ändras bara via metoder",
-      "klass som man inte skapar objekt av, bara subklasser",
-      "anropar en metod i superklassen"
+      "en subklass skriver en ny version av en ärvd metod",
+      "anropar en metod i superklassen",
+      "anger vilka metoder en klass måste ha",
+      "klassen som det ärvs från"
      ],
-     "a": 1,
-     "e": "”inkapsling”: attribut döljs och ändras bara via metoder."
-    },
-    {
-     "q": "Vilket par är fel?",
-     "c": [
-      "gränssnitt (interface) – anger vilka metoder en klass måste ha",
-      "inkapsling – attribut döljs och ändras bara via metoder",
-      "arv – en klass tar över attribut och metoder från en annan klass",
-      "superklass – samma metodanrop ger olika beteende beroende på objektets klass"
-     ],
-     "a": 3,
-     "e": "Rätt par är: superklass – klassen som det ärvs från."
+     "a": 2,
+     "e": "”gränssnitt (interface)”: anger vilka metoder en klass måste ha."
     },
     {
      "q": "Vilket begrepp passar till beskrivningen: samma metodanrop ger olika beteende beroende på objektets klass?",
      "c": [
       "gränssnitt (interface)",
-      "super()",
       "abstrakt klass",
+      "super()",
       "polymorfism"
      ],
      "a": 3,
      "e": "”polymorfism”: samma metodanrop ger olika beteende beroende på objektets klass."
+    },
+    {
+     "q": "Vilket par stämmer?",
+     "c": [
+      "inkapsling – anger vilka metoder en klass måste ha",
+      "subklass – klassen som ärver",
+      "super() – en subklass skriver en ny version av en ärvd metod",
+      "abstrakt klass – anropar en metod i superklassen"
+     ],
+     "a": 1,
+     "e": "”subklass”: klassen som ärver."
+    },
+    {
+     "q": "Vad betyder begreppet ”superklass”?",
+     "c": [
+      "en klass tar över attribut och metoder från en annan klass",
+      "klassen som det ärvs från",
+      "attribut döljs och ändras bara via metoder",
+      "klassen som ärver"
+     ],
+     "a": 1,
+     "e": "”superklass”: klassen som det ärvs från."
+    },
+    {
+     "q": "Vad betyder begreppet ”komposition”?",
+     "c": [
+      "attribut döljs och ändras bara via metoder",
+      "ett objekt innehåller andra objekt",
+      "anger vilka metoder en klass måste ha",
+      "samma metodanrop ger olika beteende beroende på objektets klass"
+     ],
+     "a": 1,
+     "e": "”komposition”: ett objekt innehåller andra objekt."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: attribut döljs och ändras bara via metoder?",
+     "c": [
+      "polymorfism",
+      "arv",
+      "inkapsling",
+      "gränssnitt (interface)"
+     ],
+     "a": 2,
+     "e": "”inkapsling”: attribut döljs och ändras bara via metoder."
+    },
+    {
+     "q": "Vilket par är fel?",
+     "c": [
+      "super() – attribut döljs och ändras bara via metoder",
+      "polymorfism – samma metodanrop ger olika beteende beroende på objektets klass",
+      "komposition – ett objekt innehåller andra objekt",
+      "arv – en klass tar över attribut och metoder från en annan klass"
+     ],
+     "a": 0,
+     "e": "Rätt par är: super() – anropar en metod i superklassen."
+    },
+    {
+     "q": "Vilket begrepp passar till beskrivningen: en subklass skriver en ny version av en ärvd metod?",
+     "c": [
+      "superklass",
+      "abstrakt klass",
+      "överskuggning",
+      "arv"
+     ],
+     "a": 2,
+     "e": "”överskuggning”: en subklass skriver en ny version av en ärvd metod."
     }
    ]
   },
@@ -701,142 +701,186 @@
    "title": "Sant eller falskt?",
    "items": [
     {
-     "q": "Vilken mening om arv stämmer inte?",
+     "q": "Vilket påstående om arv är falskt?",
      "c": [
+      "En bil är en motor, så Bil ska ärva från Motor.",
       "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "Gemensam kod i superklassen minskar upprepningar.",
-      "Inkapsling betyder att alla attribut är publika.",
-      "Arv beskriver en är-en-relation."
-     ],
-     "a": 2,
-     "e": "Meningen ”Inkapsling betyder att alla attribut är publika” är falsk. Inkapsling döljer attributen."
-    },
-    {
-     "q": "Vilken mening om polymorfism stämmer?",
-     "c": [
-      "Inkapsling betyder att alla attribut är publika.",
-      "En bil är en motor, så Bil ska ärva från Motor.",
-      "Man skapar inga objekt av en abstrakt klass.",
-      "Superklassen ärver från subklassen."
-     ],
-     "a": 2,
-     "e": "Man skapar inga objekt av en abstrakt klass."
-    },
-    {
-     "q": "Vilken mening om polymorfism stämmer?",
-     "c": [
-      "En subklass kan skriva över en ärvd metod.",
-      "En bil är en motor, så Bil ska ärva från Motor.",
-      "Inkapsling betyder att alla attribut är publika.",
-      "Superklassen ärver från subklassen."
+      "Arv beskriver en är-en-relation.",
+      "En subklass kan skriva över en ärvd metod."
      ],
      "a": 0,
+     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
+    },
+    {
+     "q": "Vilken mening om arv stämmer?",
+     "c": [
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "En subklass kan inte ha egna metoder.",
+      "Inkapsling betyder att alla attribut är publika."
+     ],
+     "a": 1,
+     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
+    },
+    {
+     "q": "Vilken mening om polymorfism stämmer?",
+     "c": [
+      "En subklass kan inte ha egna metoder.",
+      "Inkapsling betyder att alla attribut är publika.",
+      "En subklass kan skriva över en ärvd metod.",
+      "En bil är en motor, så Bil ska ärva från Motor."
+     ],
+     "a": 2,
      "e": "En subklass kan skriva över en ärvd metod."
     },
     {
-     "q": "Vilket påstående om polymorfism är sant?",
+     "q": "Vilket påstående om arv är sant?",
      "c": [
-      "En bil är en motor, så Bil ska ärva från Motor.",
+      "Inkapsling betyder att alla attribut är publika.",
       "En subklass kan inte ha egna metoder.",
-      "Gemensam kod i superklassen minskar upprepningar.",
-      "Inkapsling betyder att alla attribut är publika."
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "Superklassen ärver från subklassen."
      ],
      "a": 2,
+     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
+    },
+    {
+     "q": "Vilken mening om arv stämmer inte?",
+     "c": [
+      "Gemensam kod i superklassen minskar upprepningar.",
+      "Man skapar inga objekt av en abstrakt klass.",
+      "En subklass kan inte ha egna metoder.",
+      "En subklass kan skriva över en ärvd metod."
+     ],
+     "a": 2,
+     "e": "Meningen ”En subklass kan inte ha egna metoder” är falsk. Den kan både lägga till och skriva över metoder."
+    },
+    {
+     "q": "Vilken mening om polymorfism stämmer?",
+     "c": [
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "Inkapsling betyder att alla attribut är publika.",
+      "En subklass kan inte ha egna metoder.",
+      "Arv beskriver en är-en-relation."
+     ],
+     "a": 3,
+     "e": "Arv beskriver en är-en-relation."
+    },
+    {
+     "q": "Vilken mening om polymorfism stämmer?",
+     "c": [
+      "Gemensam kod i superklassen minskar upprepningar.",
+      "Superklassen ärver från subklassen.",
+      "En subklass kan inte ha egna metoder.",
+      "En bil är en motor, så Bil ska ärva från Motor."
+     ],
+     "a": 0,
      "e": "Gemensam kod i superklassen minskar upprepningar."
     },
     {
      "q": "Vilket påstående om arv är falskt?",
      "c": [
-      "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "En subklass kan skriva över en ärvd metod.",
-      "Arv beskriver en är-en-relation.",
-      "En bil är en motor, så Bil ska ärva från Motor."
-     ],
-     "a": 3,
-     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
-    },
-    {
-     "q": "Vilken mening om arv stämmer inte?",
-     "c": [
       "En subklass kan inte ha egna metoder.",
-      "Man skapar inga objekt av en abstrakt klass.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
       "Gemensam kod i superklassen minskar upprepningar.",
-      "Arv beskriver en är-en-relation."
+      "Man skapar inga objekt av en abstrakt klass."
      ],
      "a": 0,
      "e": "Meningen ”En subklass kan inte ha egna metoder” är falsk. Den kan både lägga till och skriva över metoder."
     },
     {
-     "q": "Vilket påstående om polymorfism är sant?",
+     "q": "Vilken mening om polymorfism stämmer inte?",
      "c": [
-      "Superklassen ärver från subklassen.",
+      "En subklass kan inte ha egna metoder.",
+      "En subklass kan skriva över en ärvd metod.",
       "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "En subklass kan inte ha egna metoder.",
-      "Inkapsling betyder att alla attribut är publika."
-     ],
-     "a": 1,
-     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
-    },
-    {
-     "q": "Vilken mening om polymorfism stämmer?",
-     "c": [
-      "Inkapsling betyder att alla attribut är publika.",
-      "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "En subklass kan inte ha egna metoder.",
-      "En bil är en motor, så Bil ska ärva från Motor."
-     ],
-     "a": 1,
-     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
-    },
-    {
-     "q": "Vilken mening om arv stämmer?",
-     "c": [
-      "Superklassen ärver från subklassen.",
-      "En bil är en motor, så Bil ska ärva från Motor.",
-      "En subklass kan inte ha egna metoder.",
       "Gemensam kod i superklassen minskar upprepningar."
      ],
-     "a": 3,
-     "e": "Gemensam kod i superklassen minskar upprepningar."
+     "a": 0,
+     "e": "Meningen ”En subklass kan inte ha egna metoder” är falsk. Den kan både lägga till och skriva över metoder."
     },
     {
-     "q": "Vilket påstående om arv är sant?",
+     "q": "Vilken mening om polymorfism stämmer inte?",
      "c": [
-      "En subklass kan inte ha egna metoder.",
-      "Man skapar inga objekt av en abstrakt klass.",
-      "Superklassen ärver från subklassen.",
-      "En bil är en motor, så Bil ska ärva från Motor."
-     ],
-     "a": 1,
-     "e": "Man skapar inga objekt av en abstrakt klass."
-    },
-    {
-     "q": "Vilket påstående om polymorfism är falskt?",
-     "c": [
-      "En subklass kan skriva över en ärvd metod.",
-      "Arv beskriver en är-en-relation.",
-      "Gemensam kod i superklassen minskar upprepningar.",
-      "Inkapsling betyder att alla attribut är publika."
-     ],
-     "a": 3,
-     "e": "Meningen ”Inkapsling betyder att alla attribut är publika” är falsk. Inkapsling döljer attributen."
-    },
-    {
-     "q": "Vilket påstående om polymorfism är falskt?",
-     "c": [
-      "En subklass kan skriva över en ärvd metod.",
       "Arv beskriver en är-en-relation.",
       "En bil är en motor, så Bil ska ärva från Motor.",
-      "Polymorfism gör att samma anrop fungerar för olika objekt."
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "Man skapar inga objekt av en abstrakt klass."
      ],
-     "a": 2,
+     "a": 1,
      "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
     },
     {
      "q": "Vilken mening om arv stämmer inte?",
      "c": [
-      "Man skapar inga objekt av en abstrakt klass.",
+      "En bil är en motor, så Bil ska ärva från Motor.",
       "En subklass kan skriva över en ärvd metod.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "Gemensam kod i superklassen minskar upprepningar."
+     ],
+     "a": 0,
+     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
+    },
+    {
+     "q": "Vilket påstående om arv är falskt?",
+     "c": [
+      "Man skapar inga objekt av en abstrakt klass.",
+      "Superklassen ärver från subklassen.",
+      "Arv beskriver en är-en-relation.",
+      "En subklass kan skriva över en ärvd metod."
+     ],
+     "a": 1,
+     "e": "Meningen ”Superklassen ärver från subklassen” är falsk. Subklassen ärver från superklassen."
+    },
+    {
+     "q": "Vilket påstående om polymorfism är falskt?",
+     "c": [
+      "En subklass kan skriva över en ärvd metod.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "Man skapar inga objekt av en abstrakt klass."
+     ],
+     "a": 2,
+     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
+    },
+    {
+     "q": "Vilket påstående om polymorfism är sant?",
+     "c": [
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "En subklass kan inte ha egna metoder.",
+      "Inkapsling betyder att alla attribut är publika.",
+      "En subklass kan skriva över en ärvd metod."
+     ],
+     "a": 3,
+     "e": "En subklass kan skriva över en ärvd metod."
+    },
+    {
+     "q": "Vilken mening om polymorfism stämmer?",
+     "c": [
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "En subklass kan inte ha egna metoder.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
+      "Inkapsling betyder att alla attribut är publika."
+     ],
+     "a": 2,
+     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
+    },
+    {
+     "q": "Vilket påstående om arv är falskt?",
+     "c": [
+      "Gemensam kod i superklassen minskar upprepningar.",
+      "Inkapsling betyder att alla attribut är publika.",
+      "Arv beskriver en är-en-relation.",
+      "En subklass kan skriva över en ärvd metod."
+     ],
+     "a": 1,
+     "e": "Meningen ”Inkapsling betyder att alla attribut är publika” är falsk. Inkapsling döljer attributen."
+    },
+    {
+     "q": "Vilken mening om arv stämmer inte?",
+     "c": [
+      "En subklass kan skriva över en ärvd metod.",
+      "Polymorfism gör att samma anrop fungerar för olika objekt.",
       "Arv beskriver en är-en-relation.",
       "Superklassen ärver från subklassen."
      ],
@@ -844,81 +888,37 @@
      "e": "Meningen ”Superklassen ärver från subklassen” är falsk. Subklassen ärver från superklassen."
     },
     {
-     "q": "Vilket påstående om polymorfism är falskt?",
+     "q": "Vilken mening om polymorfism stämmer inte?",
      "c": [
-      "En subklass kan inte ha egna metoder.",
-      "Man skapar inga objekt av en abstrakt klass.",
       "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "Gemensam kod i superklassen minskar upprepningar."
-     ],
-     "a": 0,
-     "e": "Meningen ”En subklass kan inte ha egna metoder” är falsk. Den kan både lägga till och skriva över metoder."
-    },
-    {
-     "q": "Vilken mening om arv stämmer inte?",
-     "c": [
-      "En bil är en motor, så Bil ska ärva från Motor.",
-      "Arv beskriver en är-en-relation.",
-      "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "Man skapar inga objekt av en abstrakt klass."
-     ],
-     "a": 0,
-     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
-    },
-    {
-     "q": "Vilken mening om arv stämmer?",
-     "c": [
-      "Inkapsling betyder att alla attribut är publika.",
-      "En subklass kan inte ha egna metoder.",
-      "Polymorfism gör att samma anrop fungerar för olika objekt.",
-      "En bil är en motor, så Bil ska ärva från Motor."
-     ],
-     "a": 2,
-     "e": "Polymorfism gör att samma anrop fungerar för olika objekt."
-    },
-    {
-     "q": "Vilken mening om arv stämmer?",
-     "c": [
-      "Inkapsling betyder att alla attribut är publika.",
-      "Arv beskriver en är-en-relation.",
-      "En bil är en motor, så Bil ska ärva från Motor.",
-      "En subklass kan inte ha egna metoder."
-     ],
-     "a": 1,
-     "e": "Arv beskriver en är-en-relation."
-    },
-    {
-     "q": "Vilket påstående om polymorfism är falskt?",
-     "c": [
-      "Gemensam kod i superklassen minskar upprepningar.",
       "Superklassen ärver från subklassen.",
-      "En subklass kan skriva över en ärvd metod.",
-      "Man skapar inga objekt av en abstrakt klass."
+      "Man skapar inga objekt av en abstrakt klass.",
+      "En subklass kan skriva över en ärvd metod."
      ],
      "a": 1,
      "e": "Meningen ”Superklassen ärver från subklassen” är falsk. Subklassen ärver från superklassen."
     },
     {
-     "q": "Vilken mening om polymorfism stämmer inte?",
+     "q": "Vilket påstående om arv är sant?",
      "c": [
+      "Inkapsling betyder att alla attribut är publika.",
+      "Superklassen ärver från subklassen.",
       "En subklass kan inte ha egna metoder.",
-      "En subklass kan skriva över en ärvd metod.",
-      "Gemensam kod i superklassen minskar upprepningar.",
       "Man skapar inga objekt av en abstrakt klass."
      ],
-     "a": 0,
-     "e": "Meningen ”En subklass kan inte ha egna metoder” är falsk. Den kan både lägga till och skriva över metoder."
+     "a": 3,
+     "e": "Man skapar inga objekt av en abstrakt klass."
     },
     {
-     "q": "Vilken mening om polymorfism stämmer inte?",
+     "q": "Vilket påstående om arv är sant?",
      "c": [
-      "Man skapar inga objekt av en abstrakt klass.",
-      "En subklass kan skriva över en ärvd metod.",
-      "Gemensam kod i superklassen minskar upprepningar.",
-      "En bil är en motor, så Bil ska ärva från Motor."
+      "En subklass kan inte ha egna metoder.",
+      "Inkapsling betyder att alla attribut är publika.",
+      "En bil är en motor, så Bil ska ärva från Motor.",
+      "Gemensam kod i superklassen minskar upprepningar."
      ],
      "a": 3,
-     "e": "Meningen ”En bil är en motor, så Bil ska ärva från Motor” är falsk. En bil har en motor; det är komposition."
+     "e": "Gemensam kod i superklassen minskar upprepningar."
     }
    ]
   },
@@ -926,224 +926,224 @@
    "title": "Blandade uppgifter",
    "items": [
     {
-     "q": "Klassen <b>Anka</b> ärver från <b>Djur</b>. Vilket påstående stämmer?",
+     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 3<br>class Anka(Djur):<br>  pass<br>x = Anka()<br>print(x.antal)</span>Vad skriver programmet ut?",
      "c": [
-      "Klasserna har inget med varandra att göra.",
-      "Anka är subklass och Djur är superklass.",
-      "Djur ärver alla metoder från Anka.",
-      "Djur är subklass och Anka är superklass."
-     ],
-     "a": 1,
-     "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
-    },
-    {
-     "q": "<span class='code'>class Rektangel:<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>r = Rektangel(3, 6)<br>print(r.area())</span>Vad skriver programmet ut?",
-     "c": [
+      "5",
+      "6",
       "3",
-      "9",
-      "18",
-      "19"
+      "4"
      ],
      "a": 2,
-     "e": "Metoden area använder objektets attribut: 3 · 6 = 18."
-    },
-    {
-     "q": "<span class='code'>class Konto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def insattning(self, x):<br>    self.saldo = self.saldo + x<br>k = Konto(79)<br>k.insattning(30)<br>k.insattning(30)<br>print(k.saldo)</span>Vad skriver programmet ut?",
-     "c": [
-      "60",
-      "79",
-      "109",
-      "139"
-     ],
-     "a": 3,
-     "e": "Konstruktorn sätter saldot till 79 och varje anrop av insattning lägger till 30."
-    },
-    {
-     "q": "<span class='code'>class Stack:<br>  def __init__(self):<br>    self.t = []<br>  def push(self, x):<br>    self.t.append(x)<br>  def pop(self):<br>    return self.t.pop()<br>s = Stack()<br>s.push(56)<br>s.push(27)<br>print(s.pop())</span>Vad skriver programmet ut?",
-     "c": [
-      "56",
-      "83",
-      "27",
-      "2"
-     ],
-     "a": 2,
-     "e": "En stack ger tillbaka det element som lades in sist."
-    },
-    {
-     "q": "Klassen <b>Hund</b> ärver från <b>Djur</b>. Vilket påstående stämmer?",
-     "c": [
-      "Klasserna har inget med varandra att göra.",
-      "Djur är subklass och Hund är superklass.",
-      "Hund är subklass och Djur är superklass.",
-      "Djur ärver alla metoder från Hund."
-     ],
-     "a": 2,
-     "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
-    },
-    {
-     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = 7<br>class Bil(Fordon):<br>  pass<br>x = Bil()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "7",
-      "14",
-      "9",
-      "8"
-     ],
-     "a": 0,
-     "e": "Bil ärver konstruktorn och därmed attributet antal från Fordon."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(8, 4), Kvadrat(4)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "48",
-      "16",
-      "36",
-      "32"
-     ],
-     "a": 0,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 8 · 4 + 4 · 4 = 48."
-    },
-    {
-     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
-     "c": [
-      "Klass – Elev",
-      "Cykel – Fordon",
-      "Hus – Dörr",
-      "Skola – Klassrum"
-     ],
-     "a": 1,
-     "e": "”Cykel – Fordon” hör till är-en-relationer (arv)."
-    },
-    {
-     "q": "<span class='code'>class Konto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def insattning(self, x):<br>    self.saldo = self.saldo + x<br>k = Konto(19)<br>k.insattning(23)<br>k.insattning(23)<br>print(k.saldo)</span>Vad skriver programmet ut?",
-     "c": [
-      "42",
-      "65",
-      "46",
-      "19"
-     ],
-     "a": 1,
-     "e": "Konstruktorn sätter saldot till 19 och varje anrop av insattning lägger till 23."
-    },
-    {
-     "q": "<span class='code'>class Djur:<br>  def __init__(self):<br>    self.antal = 8<br>class Anka(Djur):<br>  pass<br>x = Anka()<br>print(x.antal)</span>Vad skriver programmet ut?",
-     "c": [
-      "16",
-      "9",
-      "10",
-      "8"
-     ],
-     "a": 3,
      "e": "Anka ärver konstruktorn och därmed attributet antal från Djur."
     },
     {
-     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.antal = 3<br>class Klocka(Instrument):<br>  pass<br>x = Klocka()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "q": "<span class='code'>class Stack:<br>  def __init__(self):<br>    self.t = []<br>  def push(self, x):<br>    self.t.append(x)<br>  def pop(self):<br>    return self.t.pop()<br>s = Stack()<br>s.push(81)<br>s.push(30)<br>print(s.pop())</span>Vad skriver programmet ut?",
      "c": [
-      "3",
-      "4",
-      "6",
-      "5"
-     ],
-     "a": 0,
-     "e": "Klocka ärver konstruktorn och därmed attributet antal från Instrument."
-    },
-    {
-     "q": "<span class='code'>class Rektangel:<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>r = Rektangel(10, 4)<br>print(r.area())</span>Vad skriver programmet ut?",
-     "c": [
-      "41",
-      "28",
-      "14",
-      "40"
-     ],
-     "a": 3,
-     "e": "Metoden area använder objektets attribut: 10 · 4 = 40."
-    },
-    {
-     "q": "<span class='code'>class Stack:<br>  def __init__(self):<br>    self.t = []<br>  def push(self, x):<br>    self.t.append(x)<br>  def pop(self):<br>    return self.t.pop()<br>s = Stack()<br>s.push(60)<br>s.push(22)<br>print(s.pop())</span>Vad skriver programmet ut?",
-     "c": [
-      "60",
-      "82",
-      "22",
-      "2"
-     ],
-     "a": 2,
-     "e": "En stack ger tillbaka det element som lades in sist."
-    },
-    {
-     "q": "<span class='code'>class Rektangel:<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>r = Rektangel(7, 8)<br>print(r.area())</span>Vad skriver programmet ut?",
-     "c": [
-      "56",
-      "15",
+      "81",
+      "2",
       "30",
-      "57"
-     ],
-     "a": 0,
-     "e": "Metoden area använder objektets attribut: 7 · 8 = 56."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(8, 3), Kvadrat(3)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "27",
-      "24",
-      "33",
-      "9"
+      "111"
      ],
      "a": 2,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 8 · 3 + 3 · 3 = 33."
-    },
-    {
-     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(5, 2), Kvadrat(2)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
-     "c": [
-      "4",
-      "14",
-      "12",
-      "10"
-     ],
-     "a": 1,
-     "e": "Polymorfism: varje objekt använder sin egen area-metod: 5 · 2 + 2 · 2 = 14."
-    },
-    {
-     "q": "<span class='code'>class Raknare:<br>  def __init__(self):<br>    self.n = 0<br>  def oka(self):<br>    self.n = self.n + 1<br>r1 = Raknare()<br>r2 = Raknare()<br>for i in range(5):<br>  r1.oka()<br>r2.oka()<br>print(r1.n, r2.n)</span>Vad skriver programmet ut?",
-     "c": [
-      "6 6",
-      "1 1",
-      "5 5",
-      "5 1"
-     ],
-     "a": 3,
-     "e": "r1 och r2 är två olika objekt; r1.oka() anropas 5 gånger och r2.oka() en gång."
-    },
-    {
-     "q": "<span class='code'>class Stack:<br>  def __init__(self):<br>    self.t = []<br>  def push(self, x):<br>    self.t.append(x)<br>  def pop(self):<br>    return self.t.pop()<br>s = Stack()<br>s.push(14)<br>s.push(27)<br>print(s.pop())</span>Vad skriver programmet ut?",
-     "c": [
-      "27",
-      "41",
-      "14",
-      "2"
-     ],
-     "a": 0,
      "e": "En stack ger tillbaka det element som lades in sist."
     },
     {
-     "q": "Klassen <b>Trumma</b> ärver från <b>Instrument</b>. Vilket påstående stämmer?",
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def flytta(self, dx):<br>    self.x = self.x + dx<br>p = Punkt(22, 18)<br>q = Punkt(____, 22)<br>p.flytta(5)<br>print(p.x + q.x)</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>45</b>?",
      "c": [
-      "Instrument är subklass och Trumma är superklass.",
+      "18",
+      "19",
+      "20",
+      "17"
+     ],
+     "a": 0,
+     "e": "Med 18 skriver programmet ut 45. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "<span class='code'>class Stack:<br>  def __init__(self):<br>    self.t = []<br>  def push(self, x):<br>    self.t.append(x)<br>  def pop(self):<br>    return self.t.pop()<br>s = Stack()<br>s.push(56)<br>s.push(____)<br>print(s.pop())</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>13</b>?",
+     "c": [
+      "15",
+      "14",
+      "13",
+      "12"
+     ],
+     "a": 2,
+     "e": "Med 13 skriver programmet ut 13. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "Klassen <b>Bil</b> ärver från <b>Fordon</b>. Vilket påstående stämmer?",
+     "c": [
+      "Fordon är subklass och Bil är superklass.",
       "Klasserna har inget med varandra att göra.",
-      "Instrument ärver alla metoder från Trumma.",
-      "Trumma är subklass och Instrument är superklass."
+      "Fordon ärver alla metoder från Bil.",
+      "Bil är subklass och Fordon är superklass."
      ],
      "a": 3,
      "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(6, 3), Kvadrat(3)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
+     "c": [
+      "27",
+      "21",
+      "18",
+      "9"
+     ],
+     "a": 0,
+     "e": "Polymorfism: varje objekt använder sin egen area-metod: 6 · 3 + 3 · 3 = 27."
+    },
+    {
+     "q": "<span class='code'>class Rektangel:<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>r = Rektangel(2, 6)<br>print(r.area())</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "12",
+      "13",
+      "8"
+     ],
+     "a": 1,
+     "e": "Metoden area använder objektets attribut: 2 · 6 = 12."
+    },
+    {
+     "q": "Klassen <b>Katt</b> ärver från <b>Djur</b>. Vilket påstående stämmer?",
+     "c": [
+      "Klasserna har inget med varandra att göra.",
+      "Katt är subklass och Djur är superklass.",
+      "Djur ärver alla metoder från Katt.",
+      "Djur är subklass och Katt är superklass."
+     ],
+     "a": 1,
+     "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
+    },
+    {
+     "q": "<span class='code'>class Punkt:<br>  def __init__(self, x, y):<br>    self.x = x<br>    self.y = y<br>  def flytta(self, dx):<br>    self.x = self.x + dx<br>p = Punkt(66, 27)<br>q = Punkt(27, 66)<br>p.flytta(5)<br>print(p.x + q.x)</span>Vad skriver programmet ut?",
+     "c": [
+      "93",
+      "71",
+      "32",
+      "98"
+     ],
+     "a": 3,
+     "e": "Varje objekt har sina egna attribut: bara p flyttas."
+    },
+    {
+     "q": "<span class='code'>class Instrument:<br>  def __init__(self):<br>    self.antal = 3<br>class Trumma(Instrument):<br>  pass<br>x = Trumma()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "e": "Trumma ärver konstruktorn och därmed attributet antal från Instrument."
+    },
+    {
+     "q": "<span class='code'>class Konto:<br>  def __init__(self, saldo):<br>    self.saldo = saldo<br>  def insattning(self, x):<br>    self.saldo = self.saldo + x<br>k = Konto(____)<br>k.insattning(1)<br>k.insattning(1)<br>print(k.saldo)</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>69</b>?",
+     "c": [
+      "69",
+      "68",
+      "66",
+      "67"
+     ],
+     "a": 3,
+     "e": "Med 67 skriver programmet ut 69. De andra talen ger ett annat resultat."
+    },
+    {
+     "q": "<span class='code'>class Fordon:<br>  def __init__(self):<br>    self.antal = 8<br>class Cykel(Fordon):<br>  pass<br>x = Cykel()<br>print(x.antal)</span>Vad skriver programmet ut?",
+     "c": [
+      "16",
+      "9",
+      "8",
+      "10"
+     ],
+     "a": 2,
+     "e": "Cykel ärver konstruktorn och därmed attributet antal från Fordon."
     },
     {
      "q": "<span class='code'>class Raknare:<br>  def __init__(self):<br>    self.n = 0<br>  def oka(self):<br>    self.n = self.n + 1<br>r1 = Raknare()<br>r2 = Raknare()<br>for i in range(2):<br>  r1.oka()<br>r2.oka()<br>print(r1.n, r2.n)</span>Vad skriver programmet ut?",
      "c": [
-      "3 3",
-      "2 1",
       "1 1",
-      "2 2"
+      "3 3",
+      "2 2",
+      "2 1"
+     ],
+     "a": 3,
+     "e": "r1 och r2 är två olika objekt; r1.oka() anropas 2 gånger och r2.oka() en gång."
+    },
+    {
+     "q": "<span class='code'>class Raknare:<br>  def __init__(self):<br>    self.n = 0<br>  def oka(self):<br>    self.n = self.n + 1<br>r1 = Raknare()<br>r2 = Raknare()<br>for i in range(3):<br>  r1.oka()<br>r2.oka()<br>print(r1.n, r2.n)</span>Vad skriver programmet ut?",
+     "c": [
+      "3 1",
+      "1 1",
+      "4 4",
+      "3 3"
+     ],
+     "a": 0,
+     "e": "r1 och r2 är två olika objekt; r1.oka() anropas 3 gånger och r2.oka() en gång."
+    },
+    {
+     "q": "Vilket av dessa hör inte till har-en-relationer (komposition)?",
+     "c": [
+      "Lärare – Person",
+      "Klass – Elev",
+      "Skola – Klassrum",
+      "Dator – Hårddisk"
+     ],
+     "a": 0,
+     "e": "”Lärare – Person” hör till är-en-relationer (arv)."
+    },
+    {
+     "q": "<span class='code'>class Form:<br>  def area(self):<br>    return 0<br>class Rektangel(Form):<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>class Kvadrat(Rektangel):<br>  def __init__(self, s):<br>    super().__init__(s, s)<br>former = [Rektangel(2, 6), Kvadrat(6)]<br>print(sum(f.area() for f in former))</span>Vad skriver programmet ut?",
+     "c": [
+      "12",
+      "18",
+      "48",
+      "36"
+     ],
+     "a": 2,
+     "e": "Polymorfism: varje objekt använder sin egen area-metod: 2 · 6 + 6 · 6 = 48."
+    },
+    {
+     "q": "<span class='code'>class Raknare:<br>  def __init__(self):<br>    self.n = 0<br>  def oka(self):<br>    self.n = self.n + 1<br>r1 = Raknare()<br>r2 = Raknare()<br>for i in range(5):<br>  r1.oka()<br>r2.oka()<br>print(r1.n, r2.n)</span>Vad skriver programmet ut?",
+     "c": [
+      "5 5",
+      "5 1",
+      "1 1",
+      "6 6"
      ],
      "a": 1,
-     "e": "r1 och r2 är två olika objekt; r1.oka() anropas 2 gånger och r2.oka() en gång."
+     "e": "r1 och r2 är två olika objekt; r1.oka() anropas 5 gånger och r2.oka() en gång."
+    },
+    {
+     "q": "<span class='code'>class Djur:<br>  def ljud(self):<br>    return &#39;tyst&#39;<br>class Katt(Djur):<br>  def ljud(self):<br>    return &#39;Mjau&#39;<br>x = Katt()<br>print(x.ljud())</span>Vad skriver programmet ut?",
+     "c": [
+      "tyst",
+      "Mjau",
+      "Mjautyst",
+      "None"
+     ],
+     "a": 1,
+     "e": "Katt skriver över (överskuggar) metoden ljud i superklassen Djur, så den nya metoden används."
+    },
+    {
+     "q": "Klassen <b>Ko</b> ärver från <b>Djur</b>. Vilket påstående stämmer?",
+     "c": [
+      "Ko är subklass och Djur är superklass.",
+      "Djur är subklass och Ko är superklass.",
+      "Klasserna har inget med varandra att göra.",
+      "Djur ärver alla metoder från Ko."
+     ],
+     "a": 0,
+     "e": "Klassen som ärver kallas subklass; den tar över attribut och metoder från superklassen."
+    },
+    {
+     "q": "<span class='code'>class Rektangel:<br>  def __init__(self, b, h):<br>    self.b = b<br>    self.h = h<br>  def area(self):<br>    return self.b * self.h<br>r = Rektangel(____, 8)<br>print(r.area())</span>Vilket tal ska stå i stället för ____ för att programmet ska skriva ut <b>56</b>?",
+     "c": [
+      "9",
+      "8",
+      "6",
+      "7"
+     ],
+     "a": 3,
+     "e": "Med 7 skriver programmet ut 56. De andra talen ger ett annat resultat."
     }
    ]
   }

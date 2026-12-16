@@ -28,12 +28,12 @@
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "4",
-      "37",
       "36",
-      "1"
+      "4",
+      "1",
+      "37"
      ],
-     "a": 1,
+     "a": 3,
      "e": "total is static, so every Coin adds to the same shared total: 1 + 25 + 10 + 1 = 37."
     },
     {
@@ -41,32 +41,32 @@
      "c": [
       "4",
       "10",
-      "16",
-      "41"
+      "41",
+      "16"
      ],
-     "a": 3,
+     "a": 2,
      "e": "total is static, so every Coin adds to the same shared total: 25 + 1 + 5 + 10 = 41."
     },
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(25);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(10);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "60",
-      "35",
       "10",
-      "3"
+      "3",
+      "60",
+      "35"
      ],
-     "a": 0,
+     "a": 2,
      "e": "total is static, so every Coin adds to the same shared total: 25 + 25 + 10 = 60."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>System.out.println(Ticket.getMade());</span>What is printed?",
      "c": [
-      "6",
-      "1",
       "4",
-      "5"
+      "5",
+      "6",
+      "1"
      ],
-     "a": 3,
+     "a": 1,
      "e": "made is static, so there is one copy shared by every Ticket. Each constructor call adds 1: 5."
     },
     {
@@ -83,10 +83,10 @@
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>System.out.println(Ticket.getMade());</span>What is printed?",
      "c": [
-      "1",
-      "2",
       "0",
-      "3"
+      "2",
+      "3",
+      "1"
      ],
      "a": 1,
      "e": "made is static, so there is one copy shared by every Ticket. Each constructor call adds 1: 2."
@@ -94,10 +94,10 @@
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>System.out.println(t2.getNumber());</span>What is printed?",
      "c": [
-      "1",
       "3",
+      "0",
       "2",
-      "0"
+      "1"
      ],
      "a": 2,
      "e": "When t2 was made, made had just become 2, and that value was stored in its own number."
@@ -105,31 +105,31 @@
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>System.out.println(t4.getNumber());</span>What is printed?",
      "c": [
-      "5",
-      "1",
       "4",
-      "3"
+      "3",
+      "1",
+      "5"
      ],
-     "a": 2,
+     "a": 0,
      "e": "When t4 was made, made had just become 4, and that value was stored in its own number."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>Ticket t6 = new Ticket();<br>System.out.println(Ticket.getMade());</span>What is printed?",
      "c": [
-      "6",
       "5",
       "7",
-      "1"
+      "1",
+      "6"
      ],
-     "a": 0,
+     "a": 3,
      "e": "made is static, so there is one copy shared by every Ticket. Each constructor call adds 1: 6."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>System.out.println(t5.getNumber());</span>What is printed?",
      "c": [
       "4",
-      "6",
       "1",
+      "6",
       "5"
      ],
      "a": 3,
@@ -138,9 +138,9 @@
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(10);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "3",
-      "36",
       "35",
+      "36",
+      "3",
       "10"
      ],
      "a": 1,
@@ -149,45 +149,45 @@
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(25);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "12",
-      "1",
       "37",
-      "4"
+      "12",
+      "4",
+      "1"
      ],
-     "a": 2,
+     "a": 0,
      "e": "total is static, so every Coin adds to the same shared total: 25 + 1 + 10 + 1 = 37."
     },
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(5);<br>Coin c5 = new Coin(25);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "66",
       "5",
-      "65",
-      "25"
+      "25",
+      "66",
+      "65"
      ],
-     "a": 0,
+     "a": 2,
      "e": "total is static, so every Coin adds to the same shared total: 1 + 25 + 10 + 5 + 25 = 66."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>System.out.println(t1.getNumber());</span>What is printed?",
      "c": [
-      "0",
       "2",
-      "3",
-      "1"
+      "1",
+      "0",
+      "3"
      ],
-     "a": 3,
+     "a": 1,
      "e": "When t1 was made, made had just become 1, and that value was stored in its own number."
     },
     {
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(5);<br>Coin c4 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "5",
-      "45",
       "35",
-      "4"
+      "4",
+      "5",
+      "45"
      ],
-     "a": 1,
+     "a": 3,
      "e": "total is static, so every Coin adds to the same shared total: 10 + 25 + 5 + 5 = 45."
     },
     {
@@ -204,21 +204,21 @@
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>System.out.println(Ticket.getMade());</span>What is printed?",
      "c": [
-      "1",
-      "3",
       "4",
-      "5"
+      "1",
+      "5",
+      "3"
      ],
-     "a": 2,
+     "a": 0,
      "e": "made is static, so there is one copy shared by every Ticket. Each constructor call adds 1: 4."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>System.out.println(t3.getNumber());</span>What is printed?",
      "c": [
-      "1",
+      "2",
       "3",
       "4",
-      "2"
+      "1"
      ],
      "a": 1,
      "e": "When t3 was made, made had just become 3, and that value was stored in its own number."
@@ -238,8 +238,8 @@
      "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(1);<br>Coin c4 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
       "37",
-      "4",
       "27",
+      "4",
       "1"
      ],
      "a": 0,
@@ -251,224 +251,224 @@
    "title": "Methods that return",
    "items": [
     {
-     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 2;<br>}<br>System.out.println(score(1) + score(2));</span>What is printed when this code runs?",
-     "c": [
-      "11",
-      "9",
-      "13",
-      "14"
-     ],
-     "a": 2,
-     "e": "score(1) = 5 and score(2) = 8, so the sum is 13."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 4 + 8;<br>}<br>System.out.println(process(process(2)));</span>What is printed when this code runs?",
-     "c": [
-      "80",
-      "72",
-      "40",
-      "16"
-     ],
-     "a": 1,
-     "e": "process(2) = 2 × 4 + 8 = 16, then process(16) = 72."
-    },
-    {
-     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 3 + 8;<br>}<br>System.out.println(calc(calc(3)));</span>What is printed when this code runs?",
-     "c": [
-      "35",
-      "67",
-      "17",
-      "59"
-     ],
-     "a": 3,
-     "e": "calc(3) = 3 × 3 + 8 = 17, then calc(17) = 59."
-    },
-    {
-     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 9;<br>}<br>System.out.println(f(3) + f(5));</span>What is printed when this code runs?",
-     "c": [
-      "42",
-      "43",
-      "33",
-      "24"
-     ],
-     "a": 0,
-     "e": "f(3) = 18 and f(5) = 24, so the sum is 42."
-    },
-    {
-     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 2 + 6;<br>}<br>System.out.println(calc(calc(5)));</span>What is printed when this code runs?",
-     "c": [
-      "38",
-      "26",
-      "16",
-      "44"
-     ],
-     "a": 0,
-     "e": "calc(5) = 5 × 2 + 6 = 16, then calc(16) = 38."
-    },
-    {
-     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 2;<br>}<br>System.out.println(score(score(2)));</span>What is printed when this code runs?",
-     "c": [
-      "20",
-      "26",
-      "28",
-      "8"
-     ],
-     "a": 1,
-     "e": "score(2) = 2 × 3 + 2 = 8, then score(8) = 26."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + 3;<br>}<br>System.out.println(process(4) + process(4));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int update(int n) {<br>    return n * 2 + 2;<br>}<br>System.out.println(update(3) + update(6));</span>What is printed when this code runs?",
      "c": [
       "23",
       "22",
-      "16",
-      "19"
+      "18",
+      "20"
      ],
      "a": 1,
-     "e": "process(4) = 11 and process(4) = 11, so the sum is 22."
+     "e": "update(3) = 8 and update(6) = 14, so the sum is 22."
     },
     {
-     "q": "<span class='code'>public static int update(int n) {<br>    return n * 3 + 9;<br>}<br>System.out.println(update(5) + update(6));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 3 + 2;<br>}<br>System.out.println(calc(3) + calc(3));</span>What is printed when this code runs?",
      "c": [
-      "42",
-      "51",
-      "33",
-      "52"
+      "23",
+      "18",
+      "20",
+      "22"
+     ],
+     "a": 3,
+     "e": "calc(3) = 11 and calc(3) = 11, so the sum is 22."
+    },
+    {
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 4 + ____;<br>}<br>System.out.println(calc(calc(5)));</span>Which number should go in the blank (____) so that the program prints <b>115</b>?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "6"
+     ],
+     "a": 2,
+     "e": "With 7 in the blank the program prints 115. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 3 + 3;<br>}<br>System.out.println(calc(calc(____)));</span>Which number should go in the blank (____) so that the program prints <b>57</b>?",
+     "c": [
+      "7",
+      "5",
+      "6",
+      "4"
      ],
      "a": 1,
-     "e": "update(5) = 24 and update(6) = 27, so the sum is 51."
+     "e": "With 5 in the blank the program prints 57. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 3 + ____;<br>}<br>System.out.println(calc(calc(1)));</span>Which number should go in the blank (____) so that the program prints <b>29</b>?",
+     "c": [
+      "5",
+      "4",
+      "6",
+      "7"
+     ],
+     "a": 0,
+     "e": "With 5 in the blank the program prints 29. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public static int update(int n) {<br>    return n * 4 + 3;<br>}<br>System.out.println(update(3) + update(5));</span>What is printed when this code runs?",
+     "c": [
+      "38",
+      "35",
+      "39",
+      "32"
+     ],
+     "a": 0,
+     "e": "update(3) = 15 and update(5) = 23, so the sum is 38."
+    },
+    {
+     "q": "<span class='code'>public static int score(int n) {<br>    return n * ____ + 2;<br>}<br>System.out.println(score(score(2)));</span>Which number should go in the blank (____) so that the program prints <b>26</b>?",
+     "c": [
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "With 3 in the blank the program prints 26. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public static int score(int n) {<br>    return n * 2 + 5;<br>}<br>System.out.println(score(score(1)));</span>What is printed when this code runs?",
+     "c": [
+      "24",
+      "19",
+      "7",
+      "9"
+     ],
+     "a": 1,
+     "e": "score(1) = 1 × 2 + 5 = 7, then score(7) = 19."
+    },
+    {
+     "q": "<span class='code'>public static int process(int n) {<br>    return n * 3 + ____;<br>}<br>System.out.println(process(3) + process(6));</span>Which number should go in the blank (____) so that the program prints <b>35</b>?",
+     "c": [
+      "5",
+      "6",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "With 4 in the blank the program prints 35. Each of the other numbers gives a different result."
     },
     {
      "q": "<span class='code'>public static int calc(int n) {<br>    return n * 2 + 9;<br>}<br>System.out.println(calc(5) + calc(3));</span>What is printed when this code runs?",
      "c": [
-      "25",
-      "35",
+      "34",
       "16",
-      "34"
+      "25",
+      "35"
      ],
-     "a": 3,
+     "a": 0,
      "e": "calc(5) = 19 and calc(3) = 15, so the sum is 34."
     },
     {
-     "q": "<span class='code'>public static int change(int n) {<br>    return n * 3 + 7;<br>}<br>System.out.println(change(change(1)));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 6;<br>}<br>System.out.println(score(4) + score(3));</span>What is printed when this code runs?",
      "c": [
-      "37",
-      "16",
-      "10",
-      "44"
-     ],
-     "a": 0,
-     "e": "change(1) = 1 × 3 + 7 = 10, then change(10) = 37."
-    },
-    {
-     "q": "<span class='code'>public static int change(int n) {<br>    return n * 2 + 1;<br>}<br>System.out.println(change(5) + change(4));</span>What is printed when this code runs?",
-     "c": [
+      "34",
+      "33",
       "21",
-      "19",
-      "18",
-      "20"
-     ],
-     "a": 3,
-     "e": "change(5) = 11 and change(4) = 9, so the sum is 20."
-    },
-    {
-     "q": "<span class='code'>public static int f(int n) {<br>    return n * 4 + 8;<br>}<br>System.out.println(f(6) + f(5));</span>What is printed when this code runs?",
-     "c": [
-      "52",
-      "61",
-      "60",
-      "44"
-     ],
-     "a": 2,
-     "e": "f(6) = 32 and f(5) = 28, so the sum is 60."
-    },
-    {
-     "q": "<span class='code'>public static int change(int n) {<br>    return n * 2 + 5;<br>}<br>System.out.println(change(change(1)));</span>What is printed when this code runs?",
-     "c": [
-      "7",
-      "9",
-      "24",
-      "19"
-     ],
-     "a": 3,
-     "e": "change(1) = 1 × 2 + 5 = 7, then change(7) = 19."
-    },
-    {
-     "q": "<span class='code'>public static int update(int n) {<br>    return n * 2 + 6;<br>}<br>System.out.println(update(update(1)));</span>What is printed when this code runs?",
-     "c": [
-      "10",
-      "8",
-      "28",
-      "22"
-     ],
-     "a": 3,
-     "e": "update(1) = 1 × 2 + 6 = 8, then update(8) = 22."
-    },
-    {
-     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 2;<br>}<br>System.out.println(score(score(6)));</span>What is printed when this code runs?",
-     "c": [
-      "62",
-      "20",
-      "56",
-      "64"
-     ],
-     "a": 0,
-     "e": "score(6) = 6 × 3 + 2 = 20, then score(20) = 62."
-    },
-    {
-     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 6;<br>}<br>System.out.println(f(f(6)));</span>What is printed when this code runs?",
-     "c": [
-      "60",
-      "24",
-      "78",
-      "84"
-     ],
-     "a": 2,
-     "e": "f(6) = 6 × 3 + 6 = 24, then f(24) = 78."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + 8;<br>}<br>System.out.println(process(process(1)));</span>What is printed when this code runs?",
-     "c": [
-      "28",
-      "12",
-      "36",
-      "10"
-     ],
-     "a": 0,
-     "e": "process(1) = 1 × 2 + 8 = 10, then process(10) = 28."
-    },
-    {
-     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 2 + 3;<br>}<br>System.out.println(calc(calc(1)));</span>What is printed when this code runs?",
-     "c": [
-      "5",
-      "7",
-      "13",
-      "16"
-     ],
-     "a": 2,
-     "e": "calc(1) = 1 × 2 + 3 = 5, then calc(5) = 13."
-    },
-    {
-     "q": "<span class='code'>public static int update(int n) {<br>    return n * 3 + 4;<br>}<br>System.out.println(update(2) + update(2));</span>What is printed when this code runs?",
-     "c": [
-      "16",
-      "20",
-      "12",
-      "21"
+      "27"
      ],
      "a": 1,
-     "e": "update(2) = 10 and update(2) = 10, so the sum is 20."
+     "e": "score(4) = 18 and score(3) = 15, so the sum is 33."
     },
     {
-     "q": "<span class='code'>public static int update(int n) {<br>    return n * 3 + 3;<br>}<br>System.out.println(update(1) + update(4));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int change(int n) {<br>    return n * 2 + 7;<br>}<br>System.out.println(change(4) + change(6));</span>What is printed when this code runs?",
      "c": [
+      "35",
+      "20",
+      "34",
+      "27"
+     ],
+     "a": 2,
+     "e": "change(4) = 15 and change(6) = 19, so the sum is 34."
+    },
+    {
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 4 + 9;<br>}<br>System.out.println(calc(calc(5)));</span>What is printed when this code runs?",
+     "c": [
+      "89",
+      "134",
+      "29",
+      "125"
+     ],
+     "a": 3,
+     "e": "calc(5) = 5 × 4 + 9 = 29, then calc(29) = 125."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n) {<br>    return n * 2 + 1;<br>}<br>System.out.println(f(5) + f(1));</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "12",
       "15",
-      "22",
+      "13"
+     ],
+     "a": 0,
+     "e": "f(5) = 11 and f(1) = 3, so the sum is 14."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 9;<br>}<br>System.out.println(f(3) + f(5));</span>What is printed when this code runs?",
+     "c": [
+      "43",
+      "24",
+      "42",
+      "33"
+     ],
+     "a": 2,
+     "e": "f(3) = 18 and f(5) = 24, so the sum is 42."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 3;<br>}<br>System.out.println(f(2) + f(4));</span>What is printed when this code runs?",
+     "c": [
+      "25",
       "21",
+      "24",
       "18"
      ],
      "a": 2,
-     "e": "update(1) = 6 and update(4) = 15, so the sum is 21."
+     "e": "f(2) = 9 and f(4) = 15, so the sum is 24."
+    },
+    {
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 2 + 6;<br>}<br>System.out.println(calc(5) + calc(5));</span>What is printed when this code runs?",
+     "c": [
+      "26",
+      "33",
+      "20",
+      "32"
+     ],
+     "a": 3,
+     "e": "calc(5) = 16 and calc(5) = 16, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n) {<br>    return n * 2 + 7;<br>}<br>System.out.println(f(f(5)));</span>What is printed when this code runs?",
+     "c": [
+      "27",
+      "41",
+      "17",
+      "48"
+     ],
+     "a": 1,
+     "e": "f(5) = 5 × 2 + 7 = 17, then f(17) = 41."
+    },
+    {
+     "q": "<span class='code'>public static int change(int n) {<br>    return n * 2 + 4;<br>}<br>System.out.println(change(change(5)));</span>What is printed when this code runs?",
+     "c": [
+      "14",
+      "36",
+      "24",
+      "32"
+     ],
+     "a": 3,
+     "e": "change(5) = 5 × 2 + 4 = 14, then change(14) = 32."
+    },
+    {
+     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + 7;<br>}<br>System.out.println(process(process(1)));</span>What is printed when this code runs?",
+     "c": [
+      "9",
+      "11",
+      "25",
+      "32"
+     ],
+     "a": 2,
+     "e": "process(1) = 1 × 2 + 7 = 9, then process(9) = 25."
     }
    ]
   },
@@ -476,155 +476,166 @@
    "title": "Class words",
    "items": [
     {
+     "q": "Which sentence about static and scope is NOT correct?",
+     "c": [
+      "If no constructor is written, Java provides a default one.",
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "A static variable has a separate copy in every object.",
+      "A class can have more than one constructor."
+     ],
+     "a": 2,
+     "e": "That statement is false. There is only one copy, shared by all objects."
+    },
+    {
+     "q": "Which sentence about static and scope is correct?",
+     "c": [
+      "A constructor has the same name as its class.",
+      "A constructor has a return type of void.",
+      "A static variable has a separate copy in every object.",
+      "this refers to the class, not to an object."
+     ],
+     "a": 0,
+     "e": "A constructor has the same name as its class."
+    },
+    {
      "q": "What is public?",
      "c": [
-      "one of several constructors with different parameter lists",
       "can be used from any other class",
       "one variable shared by every object of the class",
-      "can only be used inside the class itself"
+      "can only be used inside the class itself",
+      "one of several constructors with different parameter lists"
      ],
-     "a": 1,
+     "a": 0,
      "e": "Public: can be used from any other class."
     },
     {
      "q": "Which sentence about static and scope is correct?",
      "c": [
+      "A constructor has a return type of void.",
+      "An accessor method always changes the object's state.",
+      "Each object has its own copy of the instance variables.",
+      "Private instance variables can be changed from any class."
+     ],
+     "a": 2,
+     "e": "Each object has its own copy of the instance variables."
+    },
+    {
+     "q": "Which term is described here: can only be used inside the class itself?",
+     "c": [
+      "public",
+      "encapsulation",
+      "a local variable",
+      "private"
+     ],
+     "a": 3,
+     "e": "Private: can only be used inside the class itself."
+    },
+    {
+     "q": "Which statement about static and scope is false?",
+     "c": [
+      "A mutator method is often void.",
+      "Encapsulation lets a class check values before changing its data.",
+      "A constructor has the same name as its class.",
+      "A constructor has a return type of void."
+     ],
+     "a": 3,
+     "e": "That statement is false. Constructors have no return type at all."
+    },
+    {
+     "q": "What is a static variable?",
+     "c": [
+      "keeping instance variables private and giving access through methods",
+      "changes the value of an instance variable",
+      "one of several constructors with different parameter lists",
+      "one variable shared by every object of the class"
+     ],
+     "a": 3,
+     "e": "A static variable: one variable shared by every object of the class."
+    },
+    {
+     "q": "Which term is described here: one of several constructors with different parameter lists?",
+     "c": [
+      "this",
+      "public",
+      "an overloaded constructor",
+      "a local variable"
+     ],
+     "a": 2,
+     "e": "An overloaded constructor: one of several constructors with different parameter lists."
+    },
+    {
+     "q": "What is an accessor method?",
+     "c": [
+      "one variable shared by every object of the class",
+      "returns the value of an instance variable without changing it",
+      "changes the value of an instance variable",
+      "can be used from any other class"
+     ],
+     "a": 1,
+     "e": "An accessor method: returns the value of an instance variable without changing it."
+    },
+    {
+     "q": "Which sentence about static and scope is correct?",
+     "c": [
       "Private instance variables can be changed from any class.",
-      "A local variable keeps its value after the method ends.",
+      "this.x = x; sets the instance variable x to the parameter x.",
       "this refers to the class, not to an object.",
+      "An accessor method always changes the object's state."
+     ],
+     "a": 1,
+     "e": "this.x = x; sets the instance variable x to the parameter x."
+    },
+    {
+     "q": "Which sentence about static and scope is correct?",
+     "c": [
+      "this refers to the class, not to an object.",
+      "An accessor method always changes the object's state.",
+      "A static variable has a separate copy in every object.",
       "A mutator method is often void."
      ],
      "a": 3,
      "e": "A mutator method is often void."
     },
     {
-     "q": "Which sentence about static and scope is NOT correct?",
-     "c": [
-      "A constructor has the same name as its class.",
-      "A class can have more than one constructor.",
-      "Private instance variables can be changed from any class.",
-      "Instance variables are usually declared private."
-     ],
-     "a": 2,
-     "e": "That statement is false. Only code inside the class can use them."
-    },
-    {
      "q": "Which sentence about static and scope is correct?",
      "c": [
-      "this refers to the class, not to an object.",
       "An accessor method always changes the object's state.",
-      "Encapsulation lets a class check values before changing its data.",
+      "A local variable keeps its value after the method ends.",
+      "A class can have more than one constructor.",
       "Private instance variables can be changed from any class."
      ],
      "a": 2,
-     "e": "Encapsulation lets a class check values before changing its data."
-    },
-    {
-     "q": "Which sentence about static and scope is correct?",
-     "c": [
-      "Private instance variables can be changed from any class.",
-      "this refers to the class, not to an object.",
-      "An accessor method always changes the object's state.",
-      "this.x = x; sets the instance variable x to the parameter x."
-     ],
-     "a": 3,
-     "e": "this.x = x; sets the instance variable x to the parameter x."
-    },
-    {
-     "q": "Which pair is NOT matched correctly?",
-     "c": [
-      "an overloaded constructor – one of several constructors with different parameter lists",
-      "encapsulation – keeping instance variables private and giving access through methods",
-      "an accessor method – refers to the object whose method or constructor is running",
-      "a static variable – one variable shared by every object of the class"
-     ],
-     "a": 2,
-     "e": "An accessor method: returns the value of an instance variable without changing it."
-    },
-    {
-     "q": "What is an accessor method?",
-     "c": [
-      "can be used from any other class",
-      "changes the value of an instance variable",
-      "one variable shared by every object of the class",
-      "returns the value of an instance variable without changing it"
-     ],
-     "a": 3,
-     "e": "An accessor method: returns the value of an instance variable without changing it."
-    },
-    {
-     "q": "Which sentence about static and scope is correct?",
-     "c": [
-      "A local variable keeps its value after the method ends.",
-      "A static variable has a separate copy in every object.",
-      "A constructor has a return type of void.",
-      "A constructor has the same name as its class."
-     ],
-     "a": 3,
-     "e": "A constructor has the same name as its class."
-    },
-    {
-     "q": "Which statement about static and scope is true?",
-     "c": [
-      "this.x = x; sets the instance variable x to the parameter x.",
-      "A local variable keeps its value after the method ends.",
-      "A constructor has a return type of void.",
-      "this refers to the class, not to an object."
-     ],
-     "a": 0,
-     "e": "this.x = x; sets the instance variable x to the parameter x."
-    },
-    {
-     "q": "Which pair is NOT matched correctly?",
-     "c": [
-      "encapsulation – one of several constructors with different parameter lists",
-      "a mutator method – changes the value of an instance variable",
-      "public – can be used from any other class",
-      "an overloaded constructor – one of several constructors with different parameter lists"
-     ],
-     "a": 0,
-     "e": "Encapsulation: keeping instance variables private and giving access through methods."
-    },
-    {
-     "q": "Which statement about static and scope is false?",
-     "c": [
-      "Encapsulation lets a class check values before changing its data.",
-      "A constructor has the same name as its class.",
-      "A constructor has a return type of void.",
-      "A mutator method is often void."
-     ],
-     "a": 2,
-     "e": "That statement is false. Constructors have no return type at all."
+     "e": "A class can have more than one constructor."
     },
     {
      "q": "Which sentence about static and scope is NOT correct?",
      "c": [
       "A static method cannot use instance variables directly.",
-      "A local variable keeps its value after the method ends.",
+      "If no constructor is written, Java provides a default one.",
       "A class can have more than one constructor.",
-      "If no constructor is written, Java provides a default one."
+      "A local variable keeps its value after the method ends."
      ],
-     "a": 1,
+     "a": 3,
      "e": "That statement is false. It only exists while the method runs."
     },
     {
-     "q": "Which statement about static and scope is false?",
+     "q": "Which term is described here: one variable shared by every object of the class?",
      "c": [
-      "Instance variables are usually declared private.",
-      "A class can have more than one constructor.",
-      "A static variable has a separate copy in every object.",
-      "Accessor methods usually start with get."
+      "this",
+      "a static variable",
+      "a local variable",
+      "public"
      ],
-     "a": 2,
-     "e": "That statement is false. There is only one copy, shared by all objects."
+     "a": 1,
+     "e": "A static variable: one variable shared by every object of the class."
     },
     {
      "q": "Which statement about static and scope is false?",
      "c": [
-      "A constructor has the same name as its class.",
+      "A static method cannot use instance variables directly.",
       "An accessor method always changes the object's state.",
-      "If no constructor is written, Java provides a default one.",
-      "A static method cannot use instance variables directly."
+      "A constructor has the same name as its class.",
+      "If no constructor is written, Java provides a default one."
      ],
      "a": 1,
      "e": "That statement is false. An accessor only returns a value; a mutator changes it."
@@ -632,68 +643,57 @@
     {
      "q": "Which sentence about static and scope is correct?",
      "c": [
-      "Each object has its own copy of the instance variables.",
-      "An accessor method always changes the object's state.",
       "Private instance variables can be changed from any class.",
-      "A constructor has a return type of void."
+      "Encapsulation lets a class check values before changing its data.",
+      "An accessor method always changes the object's state.",
+      "this refers to the class, not to an object."
      ],
-     "a": 0,
-     "e": "Each object has its own copy of the instance variables."
+     "a": 1,
+     "e": "Encapsulation lets a class check values before changing its data."
     },
     {
      "q": "What is a mutator method?",
      "c": [
-      "keeping instance variables private and giving access through methods",
       "changes the value of an instance variable",
       "returns the value of an instance variable without changing it",
+      "keeping instance variables private and giving access through methods",
       "a variable declared inside a method that only exists while the method runs"
      ],
-     "a": 1,
+     "a": 0,
      "e": "A mutator method: changes the value of an instance variable."
     },
     {
-     "q": "Which term is described here: returns the value of an instance variable without changing it?",
+     "q": "Which pair is NOT matched correctly?",
      "c": [
-      "an accessor method",
-      "a mutator method",
-      "a static variable",
-      "this"
+      "an accessor method – refers to the object whose method or constructor is running",
+      "a static variable – one variable shared by every object of the class",
+      "an overloaded constructor – one of several constructors with different parameter lists",
+      "encapsulation – keeping instance variables private and giving access through methods"
      ],
      "a": 0,
      "e": "An accessor method: returns the value of an instance variable without changing it."
     },
     {
-     "q": "What is this?",
+     "q": "Which statement about static and scope is true?",
      "c": [
-      "changes the value of an instance variable",
-      "returns the value of an instance variable without changing it",
-      "can be used from any other class",
-      "refers to the object whose method or constructor is running"
-     ],
-     "a": 3,
-     "e": "This: refers to the object whose method or constructor is running."
-    },
-    {
-     "q": "What is encapsulation?",
-     "c": [
-      "keeping instance variables private and giving access through methods",
-      "refers to the object whose method or constructor is running",
-      "one variable shared by every object of the class",
-      "a variable declared inside a method that only exists while the method runs"
+      "this.x = x; sets the instance variable x to the parameter x.",
+      "An accessor method always changes the object's state.",
+      "this refers to the class, not to an object.",
+      "A static variable has a separate copy in every object."
      ],
      "a": 0,
-     "e": "Encapsulation: keeping instance variables private and giving access through methods."
+     "e": "this.x = x; sets the instance variable x to the parameter x."
     },
     {
-     "q": "Which term is described here: one of several constructors with different parameter lists?",
+     "q": "What is this?",
      "c": [
-      "a local variable",
-      "an overloaded constructor",
-      "this",
-      "public"
+      "one variable shared by every object of the class",
+      "keeping instance variables private and giving access through methods",
+      "refers to the object whose method or constructor is running",
+      "can be used from any other class"
      ],
-     "a": 1,
-     "e": "An overloaded constructor: one of several constructors with different parameter lists."
+     "a": 2,
+     "e": "This: refers to the object whose method or constructor is running."
     }
    ]
   },
@@ -701,224 +701,224 @@
    "title": "Objects and methods",
    "items": [
     {
-     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>System.out.println(t1.getNumber());</span>What is printed?",
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>c.add(3);<br>c.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
      "c": [
-      "0",
-      "1",
-      "2",
-      "5"
-     ],
-     "a": 1,
-     "e": "When t1 was made, made had just become 1, and that value was stored in its own number."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "10",
-      "11",
       "6",
-      "4"
-     ],
-     "a": 0,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 10."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "15",
-      "9",
-      "14",
-      "5"
-     ],
-     "a": 2,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 14."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "7",
-      "4",
-      "11",
-      "12"
-     ],
-     "a": 2,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 11."
-    },
-    {
-     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>Ticket t6 = new Ticket();<br>System.out.println(t6.getNumber());</span>What is printed?",
-     "c": [
-      "7",
-      "1",
-      "6",
-      "5"
-     ],
-     "a": 2,
-     "e": "When t6 was made, made had just become 6, and that value was stored in its own number."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>c.add(4);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "5",
-      "8",
-      "10",
-      "9"
-     ],
-     "a": 3,
-     "e": "count starts at 4, then add(4) and add(1) give 9."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(5);<br>c.add(9);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "15",
-      "10",
-      "16",
-      "14"
-     ],
-     "a": 0,
-     "e": "count starts at 5, then add(9) and add(1) give 15."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(1);<br>c.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "10",
-      "4",
-      "14",
-      "13"
-     ],
-     "a": 3,
-     "e": "count starts at 9, then add(1) and add(3) give 13."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(1);<br>c.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
       "13",
-      "12",
-      "3",
+      "14",
       "10"
      ],
      "a": 1,
-     "e": "count starts at 9, then add(1) and add(2) give 12."
+     "e": "count starts at 7, then add(3) and add(3) give 13."
     },
     {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(9);<br>System.out.println(c.getCount());</span>What is printed?",
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>c.add(3);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
      "c": [
-      "4",
+      "10",
       "9",
+      "4",
+      "11"
+     ],
+     "a": 0,
+     "e": "count starts at 6, then add(3) and add(1) give 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>c.add(1);<br>c.add(4);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "9",
+      "5",
       "14",
       "13"
      ],
      "a": 3,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 9 through d changes the count that c sees: 13."
+     "e": "count starts at 8, then add(1) and add(4) give 13."
     },
     {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = new Counter(4);<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
+      "16",
       "5",
-      "0",
-      "9",
+      "26",
       "4"
      ],
-     "a": 3,
-     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 4."
+     "a": 2,
+     "e": "total is static, so every Coin adds to the same shared total: 10 + 1 + 10 + 5 = 26."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(2);<br>Counter d = new Counter(2);<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "2",
+      "8",
+      "6",
+      "0"
+     ],
+     "a": 0,
+     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 2."
+    },
+    {
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(10);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "c": [
+      "3",
+      "10",
+      "16",
+      "11"
+     ],
+     "a": 2,
+     "e": "total is static, so every Coin adds to the same shared total: 5 + 1 + 10 = 16."
+    },
+    {
+     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>Ticket t6 = new Ticket();<br>System.out.println(t2.getNumber());</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "When t2 was made, made had just become 2, and that value was stored in its own number."
+    },
+    {
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "c": [
+      "30",
+      "5",
+      "35",
+      "3"
+     ],
+     "a": 2,
+     "e": "total is static, so every Coin adds to the same shared total: 5 + 25 + 5 = 35."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = c;<br>d.add(6);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "14",
+      "6",
+      "8",
+      "15"
+     ],
+     "a": 0,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 6 through d changes the count that c sees: 14."
     },
     {
      "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>System.out.println(Ticket.getMade());</span>What is printed?",
      "c": [
       "4",
-      "2",
+      "3",
       "1",
-      "3"
+      "2"
      ],
-     "a": 3,
+     "a": 1,
      "e": "made is static, so there is one copy shared by every Ticket. Each constructor call adds 1: 3."
     },
     {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
      "c": [
-      "0",
-      "2",
-      "9",
+      "7",
+      "3",
+      "11",
+      "10"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 10."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(4);<br>Counter d = c;<br>d.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "7",
+      "12",
       "11"
+     ],
+     "a": 3,
+     "e": "d = c copies the reference, so c and d are the same object. Adding 7 through d changes the count that c sees: 11."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(3);<br>c.add(1);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "4",
+      "7",
+      "6",
+      "8"
+     ],
+     "a": 1,
+     "e": "count starts at 3, then add(3) and add(1) give 7."
+    },
+    {
+     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>System.out.println(t2.getNumber());</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "0",
+      "1"
+     ],
+     "a": 1,
+     "e": "When t2 was made, made had just become 2, and that value was stored in its own number."
+    },
+    {
+     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>Ticket t6 = new Ticket();<br>System.out.println(t3.getNumber());</span>What is printed?",
+     "c": [
+      "1",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "When t3 was made, made had just become 3, and that value was stored in its own number."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>c.add(7);<br>c.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "24",
+      "15",
+      "16",
+      "25"
+     ],
+     "a": 0,
+     "e": "count starts at 9, then add(7) and add(8) give 24."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>c.add(5);<br>c.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "11",
+      "10",
+      "17",
+      "16"
+     ],
+     "a": 3,
+     "e": "count starts at 6, then add(5) and add(5) give 16."
+    },
+    {
+     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(9);<br>Counter d = new Counter(9);<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
+     "c": [
+      "8",
+      "17",
+      "9",
+      "0"
      ],
      "a": 2,
      "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 9."
     },
     {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(7);<br>Counter d = c;<br>d.add(5);<br>System.out.println(c.getCount());</span>What is printed?",
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(5);<br>Coin c4 = new Coin(25);<br>Coin c5 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "12",
-      "13",
-      "7",
-      "5"
-     ],
-     "a": 0,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 5 through d changes the count that c sees: 12."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(3);<br>c.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "13",
-      "14",
-      "10",
-      "6"
-     ],
-     "a": 0,
-     "e": "count starts at 3, then add(3) and add(7) give 13."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(6);<br>Counter d = new Counter(6);<br>d.add(8);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "8",
-      "6",
-      "14",
-      "0"
+      "5",
+      "57",
+      "1",
+      "56"
      ],
      "a": 1,
-     "e": "c and d are separate objects, each with its own count. Changing d does not change c, so c's count is still 6."
+     "e": "total is static, so every Coin adds to the same shared total: 1 + 25 + 5 + 25 + 1 = 57."
     },
     {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(1);<br>Counter d = c;<br>d.add(3);<br>System.out.println(c.getCount());</span>What is printed?",
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(5);<br>Coin c3 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "4",
+      "6",
       "1",
-      "5",
-      "3"
-     ],
-     "a": 0,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 3 through d changes the count that c sees: 4."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(3);<br>c.add(9);<br>c.add(7);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
       "16",
-      "20",
-      "19",
-      "12"
+      "3"
      ],
      "a": 2,
-     "e": "count starts at 3, then add(9) and add(7) give 19."
-    },
-    {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(10);<br>Coin c3 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
-     "c": [
-      "15",
-      "20",
-      "5",
-      "3"
-     ],
-     "a": 1,
-     "e": "total is static, so every Coin adds to the same shared total: 5 + 10 + 5 = 20."
-    },
-    {
-     "q": "<span class='code'>public class Counter<br>{<br>    private int count;<br><br>    public Counter(int start)<br>    {<br>        count = start;<br>    }<br><br>    public void add(int n)<br>    {<br>        count += n;<br>    }<br><br>    public int getCount()<br>    {<br>        return count;<br>    }<br>}</span><span class='code'>Counter c = new Counter(8);<br>Counter d = c;<br>d.add(2);<br>System.out.println(c.getCount());</span>What is printed?",
-     "c": [
-      "8",
-      "10",
-      "11",
-      "2"
-     ],
-     "a": 1,
-     "e": "d = c copies the reference, so c and d are the same object. Adding 2 through d changes the count that c sees: 10."
+     "e": "total is static, so every Coin adds to the same shared total: 10 + 5 + 1 = 16."
     }
    ]
   },
@@ -926,220 +926,220 @@
    "title": "Mixed practice",
    "items": [
     {
-     "q": "Which term is described here: can be used from any other class?",
+     "q": "<span class='code'>public static int change(int n) {<br>    return n * 4 + 9;<br>}<br>System.out.println(change(change(3)));</span>What is printed when this code runs?",
      "c": [
-      "private",
-      "encapsulation",
-      "an overloaded constructor",
-      "public"
-     ],
-     "a": 3,
-     "e": "Public: can be used from any other class."
-    },
-    {
-     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 1;<br>}<br>System.out.println(f(f(4)));</span>What is printed when this code runs?",
-     "c": [
-      "37",
-      "13",
-      "41",
-      "40"
-     ],
-     "a": 3,
-     "e": "f(4) = 4 × 3 + 1 = 13, then f(13) = 40."
-    },
-    {
-     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>System.out.println(t3.getNumber());</span>What is printed?",
-     "c": [
-      "5",
-      "4",
-      "3",
-      "1"
-     ],
-     "a": 2,
-     "e": "When t3 was made, made had just become 3, and that value was stored in its own number."
-    },
-    {
-     "q": "What is a local variable?",
-     "c": [
-      "one of several constructors with different parameter lists",
-      "a variable declared inside a method that only exists while the method runs",
-      "can be used from any other class",
-      "one variable shared by every object made from the same class in the program"
-     ],
-     "a": 1,
-     "e": "A local variable: a variable declared inside a method that only exists while the method runs."
-    },
-    {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(5);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
-     "c": [
-      "16",
-      "1",
+      "93",
       "21",
-      "4"
-     ],
-     "a": 2,
-     "e": "total is static, so every Coin adds to the same shared total: 5 + 5 + 10 + 1 = 21."
-    },
-    {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(5);<br>Coin c3 = new Coin(1);<br>Coin c4 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
-     "c": [
-      "21",
-      "11",
-      "4",
-      "5"
+      "57",
+      "102"
      ],
      "a": 0,
-     "e": "total is static, so every Coin adds to the same shared total: 10 + 5 + 1 + 5 = 21."
+     "e": "change(3) = 3 × 4 + 9 = 21, then change(21) = 93."
     },
     {
-     "q": "Which term is described here: can only be used inside the class itself?",
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(5);<br>Coin c3 = new Coin(1);<br>Coin c4 = new Coin(25);<br>System.out.println(Coin.getTotal());</span>What is printed?",
      "c": [
-      "encapsulation",
+      "31",
+      "25",
+      "4",
+      "36"
+     ],
+     "a": 3,
+     "e": "total is static, so every Coin adds to the same shared total: 5 + 5 + 1 + 25 = 36."
+    },
+    {
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "3"
+     ],
+     "a": 2,
+     "e": "total is static, so every Coin adds to the same shared total: 1 + 1 + 5 = 7."
+    },
+    {
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(10);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(25);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "c": [
+      "50",
+      "60",
+      "25",
+      "3"
+     ],
+     "a": 1,
+     "e": "total is static, so every Coin adds to the same shared total: 10 + 25 + 25 = 60."
+    },
+    {
+     "q": "Which term is described here: returns the value of an instance variable without changing it?",
+     "c": [
+      "public",
+      "an accessor method",
       "private",
-      "a local variable",
       "a static variable"
      ],
      "a": 1,
-     "e": "Private: can only be used inside the class itself."
+     "e": "An accessor method: returns the value of an instance variable without changing it."
     },
     {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(1);<br>Coin c2 = new Coin(10);<br>Coin c3 = new Coin(25);<br>Coin c4 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "q": "<span class='code'>public static int update(int n) {<br>    return n * 3 + 2;<br>}<br>System.out.println(update(update(4)));</span>What is printed when this code runs?",
      "c": [
-      "4",
-      "37",
-      "36",
-      "1"
+      "14",
+      "44",
+      "38",
+      "46"
      ],
      "a": 1,
-     "e": "total is static, so every Coin adds to the same shared total: 1 + 10 + 25 + 1 = 37."
+     "e": "update(4) = 4 × 3 + 2 = 14, then update(14) = 44."
     },
     {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(10);<br>Coin c4 = new Coin(5);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "q": "<span class='code'>public static int calc(int n) {<br>    return n * 2 + 4;<br>}<br>System.out.println(calc(calc(4)));</span>What is printed when this code runs?",
      "c": [
-      "4",
-      "16",
-      "21",
-      "5"
+      "28",
+      "20",
+      "32",
+      "12"
      ],
-     "a": 2,
-     "e": "total is static, so every Coin adds to the same shared total: 5 + 1 + 10 + 5 = 21."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + 3;<br>}<br>System.out.println(process(2) + process(4));</span>What is printed when this code runs?",
-     "c": [
-      "15",
-      "12",
-      "19",
-      "18"
-     ],
-     "a": 3,
-     "e": "process(2) = 7 and process(4) = 11, so the sum is 18."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 3 + 7;<br>}<br>System.out.println(process(3) + process(6));</span>What is printed when this code runs?",
-     "c": [
-      "34",
-      "41",
-      "42",
-      "27"
-     ],
-     "a": 1,
-     "e": "process(3) = 16 and process(6) = 25, so the sum is 41."
-    },
-    {
-     "q": "What is an overloaded constructor?",
-     "c": [
-      "keeping instance variables private and giving access through methods",
-      "one of several constructors with different parameter lists",
-      "returns the value of an instance variable without changing it",
-      "one variable shared by every object of the class"
-     ],
-     "a": 1,
-     "e": "An overloaded constructor: one of several constructors with different parameter lists."
-    },
-    {
-     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + 9;<br>}<br>System.out.println(process(process(1)));</span>What is printed when this code runs?",
-     "c": [
-      "40",
-      "11",
-      "31",
-      "13"
-     ],
-     "a": 2,
-     "e": "process(1) = 1 × 2 + 9 = 11, then process(11) = 31."
-    },
-    {
-     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 6;<br>}<br>System.out.println(score(score(1)));</span>What is printed when this code runs?",
-     "c": [
-      "9",
-      "39",
-      "33",
-      "15"
-     ],
-     "a": 2,
-     "e": "score(1) = 1 × 3 + 6 = 9, then score(9) = 33."
+     "a": 0,
+     "e": "calc(4) = 4 × 2 + 4 = 12, then calc(12) = 28."
     },
     {
      "q": "Which pair is NOT matched correctly?",
      "c": [
-      "a static variable – one of several constructors with different parameter lists",
       "this – refers to the object whose method or constructor is running",
-      "a mutator method – changes the value of an instance variable",
-      "a local variable – a variable declared inside a method that only exists while the method runs"
+      "encapsulation – one of several constructors with different parameter lists",
+      "a static variable – one variable shared by every object of the class",
+      "private – can only be used inside the class itself"
      ],
-     "a": 0,
-     "e": "A static variable: one variable shared by every object of the class."
+     "a": 1,
+     "e": "Encapsulation: keeping instance variables private and giving access through methods."
     },
     {
-     "q": "<span class='code'>public static int change(int n) {<br>    return n * 3 + 4;<br>}<br>System.out.println(change(change(1)));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int process(int n) {<br>    return n * 4 + 5;<br>}<br>System.out.println(process(process(5)));</span>What is printed when this code runs?",
      "c": [
       "25",
-      "7",
-      "13",
-      "29"
+      "110",
+      "105",
+      "85"
      ],
-     "a": 0,
-     "e": "change(1) = 1 × 3 + 4 = 7, then change(7) = 25."
+     "a": 2,
+     "e": "process(5) = 5 × 4 + 5 = 25, then process(25) = 105."
     },
     {
-     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(1);<br>Coin c3 = new Coin(25);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "q": "Which pair is matched correctly?",
      "c": [
-      "3",
-      "25",
-      "26",
-      "31"
+      "encapsulation – changes the value of an instance variable",
+      "an accessor method – returns the value of an instance variable without changing it",
+      "a local variable – refers to the object whose method or constructor is running",
+      "this – can only be used inside the class itself"
+     ],
+     "a": 1,
+     "e": "An accessor method: returns the value of an instance variable without changing it."
+    },
+    {
+     "q": "<span class='code'>public class Coin<br>{<br>    private static int total = 0;<br>    private int value;<br><br>    public Coin(int v)<br>    {<br>        value = v;<br>        total += v;<br>    }<br><br>    public static int getTotal() { return total; }<br>}</span><span class='code'>Coin c1 = new Coin(5);<br>Coin c2 = new Coin(25);<br>Coin c3 = new Coin(5);<br>Coin c4 = new Coin(25);<br>Coin c5 = new Coin(1);<br>System.out.println(Coin.getTotal());</span>What is printed?",
+     "c": [
+      "56",
+      "1",
+      "61",
+      "5"
+     ],
+     "a": 2,
+     "e": "total is static, so every Coin adds to the same shared total: 5 + 25 + 5 + 25 + 1 = 61."
+    },
+    {
+     "q": "<span class='code'>public static int update(int n) {<br>    return n * 4 + 2;<br>}<br>System.out.println(update(update(1)));</span>What is printed when this code runs?",
+     "c": [
+      "6",
+      "28",
+      "18",
+      "26"
      ],
      "a": 3,
-     "e": "total is static, so every Coin adds to the same shared total: 5 + 1 + 25 = 31."
+     "e": "update(1) = 1 × 4 + 2 = 6, then update(6) = 26."
     },
     {
-     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>Ticket t6 = new Ticket();<br>System.out.println(t1.getNumber());</span>What is printed?",
-     "c": [
-      "1",
-      "2",
-      "0",
-      "6"
-     ],
-     "a": 0,
-     "e": "When t1 was made, made had just become 1, and that value was stored in its own number."
-    },
-    {
-     "q": "<span class='code'>public static int f(int n) {<br>    return n * 4 + 3;<br>}<br>System.out.println(f(f(6)));</span>What is printed when this code runs?",
+     "q": "<span class='code'>public static int score(int n) {<br>    return n * 3 + 4;<br>}<br>System.out.println(score(1) + score(5));</span>What is printed when this code runs?",
      "c": [
       "27",
-      "114",
-      "99",
-      "111"
+      "22",
+      "18",
+      "26"
      ],
      "a": 3,
-     "e": "f(6) = 6 × 4 + 3 = 27, then f(27) = 111."
+     "e": "score(1) = 7 and score(5) = 19, so the sum is 26."
+    },
+    {
+     "q": "<span class='code'>public static int change(int n) {<br>    return n * 4 + 9;<br>}<br>System.out.println(change(5) + change(2));</span>What is printed when this code runs?",
+     "c": [
+      "47",
+      "37",
+      "28",
+      "46"
+     ],
+     "a": 3,
+     "e": "change(5) = 29 and change(2) = 17, so the sum is 46."
+    },
+    {
+     "q": "<span class='code'>public static int process(int n) {<br>    return n * 3 + 5;<br>}<br>System.out.println(process(6) + process(1));</span>What is printed when this code runs?",
+     "c": [
+      "31",
+      "32",
+      "26",
+      "21"
+     ],
+     "a": 0,
+     "e": "process(6) = 23 and process(1) = 8, so the sum is 31."
+    },
+    {
+     "q": "<span class='code'>public static int f(int n) {<br>    return n * 3 + 6;<br>}<br>System.out.println(f(f(____)));</span>Which number should go in the blank (____) so that the program prints <b>42</b>?",
+     "c": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "e": "With 2 in the blank the program prints 42. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public static int change(int n) {<br>    return n * 3 + 5;<br>}<br>System.out.println(change(5) + change(1));</span>What is printed when this code runs?",
+     "c": [
+      "29",
+      "23",
+      "28",
+      "18"
+     ],
+     "a": 2,
+     "e": "change(5) = 20 and change(1) = 8, so the sum is 28."
+    },
+    {
+     "q": "<span class='code'>public static int process(int n) {<br>    return n * 2 + ____;<br>}<br>System.out.println(process(1) + process(5));</span>Which number should go in the blank (____) so that the program prints <b>16</b>?",
+     "c": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "e": "With 2 in the blank the program prints 16. Each of the other numbers gives a different result."
+    },
+    {
+     "q": "<span class='code'>public class Ticket<br>{<br>    private static int made = 0;<br>    private int number;<br><br>    public Ticket()<br>    {<br>        made++;<br>        number = made;<br>    }<br><br>    public int getNumber() { return number; }<br>    public static int getMade() { return made; }<br>}</span><span class='code'>Ticket t1 = new Ticket();<br>Ticket t2 = new Ticket();<br>Ticket t3 = new Ticket();<br>Ticket t4 = new Ticket();<br>Ticket t5 = new Ticket();<br>System.out.println(t3.getNumber());</span>What is printed?",
+     "c": [
+      "1",
+      "4",
+      "5",
+      "3"
+     ],
+     "a": 3,
+     "e": "When t3 was made, made had just become 3, and that value was stored in its own number."
     },
     {
      "q": "Which term is described here: keeping instance variables private and giving access through methods?",
      "c": [
       "encapsulation",
-      "an accessor method",
-      "public",
+      "a static variable",
+      "a local variable",
       "a mutator method"
      ],
      "a": 0,

@@ -25,6 +25,64 @@ def ask(prog, d, q="What is printed when this code runs?"):
     return "%s%s" % (code(prog, d), q.replace("printed", "displayed" if d == "csp" else "printed"))
 
 
+BLANK_RATE = 0.3
+
+
+def _int_paths(x, path=()):
+    """paths to the integer literals in a program"""
+    if isinstance(x, bool):
+        return []
+    if isinstance(x, int):
+        return [path]
+    if isinstance(x, (list, tuple)):
+        out = []
+        for i, y in enumerate(x):
+            out += _int_paths(y, path + (i,))
+        return out
+    return []
+
+
+def _put(x, path, v):
+    if not path:
+        return v
+    i = path[0]
+    ys = list(x)
+    ys[i] = _put(x[i], path[1:], v)
+    return tuple(ys) if isinstance(x, tuple) else ys
+
+
+def blank_q(R, prog, d, target):
+    """Which number goes in the blank so that the program prints target?"""
+    paths = _int_paths(prog)
+    R.shuffle(paths)
+    for pth in paths[:6]:
+        v = prog
+        for i in pth:
+            v = v[i]
+        try:
+            shown = code(_put(prog, pth, ("blank",)), d)
+        except Exception:
+            continue
+        if shown.count("____") != 1:
+            continue
+        wr = []
+        for c in (v + 1, v - 1, v + 2, v * 2, v - 2, v + 3, v + 10):
+            if c == v or c < 0 or c in wr:
+                continue
+            try:
+                o = C.run(_put(prog, pth, c), d)
+            except Exception:
+                continue
+            if o and o[-1] != target:
+                wr.append(c)
+        if len(wr) < 3:
+            continue
+        what = "displays" if d == "csp" else "prints"
+        return nq("%sWhich number should go in the blank (____) so that the program %s <b>%s</b>?" % (shown, what, target), v, wr, "",
+                  "With %d in the blank the program %s %s. Each of the other numbers gives a different result." % (v, what, target))
+    return None
+
+
 def nums_q(R, prog, d, wrongs, e, q=None):
     a = out1(prog, d)
     if a is None:
@@ -33,6 +91,10 @@ def nums_q(R, prog, d, wrongs, e, q=None):
         av = int(a)
     except ValueError:
         return None
+    if R.random() < BLANK_RATE:
+        it2 = blank_q(R, prog, d, a)
+        if it2:
+            return it2
     return nq(ask(prog, d, q or "What is printed when this code runs?"), av, wrongs, "", e)
 
 

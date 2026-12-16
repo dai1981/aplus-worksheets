@@ -3,7 +3,7 @@
 บล็อก（ป.4–6）เขียนเป็นข้อความในวงเล็บเหลี่ยม、Python（ม.1–4）รันจริงเพื่อหาคำตอบ"""
 import math
 from sci_common import item
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 OUT = "โปรแกรมนี้แสดงผลอะไร"
 
@@ -66,6 +66,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "th")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

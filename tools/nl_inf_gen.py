@@ -3,7 +3,7 @@
 fn(R) -> item of None. Python-code wordt uitgevoerd om het antwoord te bepalen."""
 import math
 from nl_sci import it, num
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 
 OUT = "Wat laat dit programma op het scherm zien?"
 
@@ -60,6 +60,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "nl")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 

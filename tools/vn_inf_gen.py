@@ -3,7 +3,7 @@
 Khối lệnh (lớp 3–5) viết trong ngoặc vuông; Python (lớp 6–10) được chạy thật để lấy đáp án."""
 import math
 from sci_common import item
-from fr_inf_gen import code, run, lst, b
+from fr_inf_gen import code, run, lst, b, blank_form as _blank
 from vn_common import num
 
 OUT = "Chương trình này in ra gì?"
@@ -65,6 +65,9 @@ def pynum(lines, wrongs, e, q=OUT):
         a = int(run(lines))
     except Exception:
         return None
+    bf = _blank(lines, a, "vn")
+    if bf:
+        return nq(bf[0], bf[1], bf[2], "", bf[3])
     return nq(code(lines) + q, a, wrongs, "", e, neg=a < 0)
 
 
