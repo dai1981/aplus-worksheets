@@ -2938,6 +2938,20 @@ th_sci.H は vn_sci.H と同じ形（「ข้อใดจับคู่ถู�
 ม.4: chemistry-of-life-and-cells atoms-and-periodic-table chemical-bonding motion-and-newtons-laws earth-structure-and-plate-tectonics ✓／ม.5: genetics-and-evolution plant-biology moles-and-stoichiometry gases-and-reaction-rates work-energy-momentum-and-waves atmosphere-and-oceans ✓／ม.6: human-systems-and-immunity acids-bases-and-electrochemistry organic-chemistry-and-polymers electricity-magnetism-and-modern-physics stars-galaxies-and-the-universe ✓
 TH / วิทยาศาสตร์ は ป.1〜ม.6 まで完了（57 単元）
 
+## 社会（Social Studies）
+
+US / Social Studies（NCSS C3 Framework for Social Studies State Standards 2013）— country `us`、subject `social-studies`（name「Social Studies」、sort 4）、grade `grade-3`〜`grade-8`（sort 3〜8）と高校の科目 `us-history`（9）・`us-government`（10）・`world-history`（11）・`world-geography`（12）・`economics`（13）。gs() は高校の科目名をそのまま。問題はすべて自前の英語。
+生成は `python3 tools/us_ss.py <grade> [slug|番号]`（seed は 3100000 + 1000 × GRADES の順番 + sort）。単元は `tools/us_ss_<grade の - を _>.py` の UNITS()、部品は `tools/us_ss_common.py`（unit(dom H/C/G/E, C3 コード, slug, title, short, std, what, kb, ks, think, ex, mist, faq, [3 つの表], 正しい文, [(誤り, 正しくは)], topic, tp)、表は YEARS（年は文字列、同じ年を 2 行に書かない：「Which of these happened in 1774?」が 2 つ正解になる）・WHO・TERM・PLACE、または (名前, rows, fwd, back[, extra]) の自前の表）。
+エンジンは tx_own の H を包んだもので、SK が「正解が 4 語以上で誤答の最長の 1.3 倍を超える」問題を捨て、build が assert する（長い正解で答えが分からないように）。表の値の長さはそろえる。fwd の問題文に答えが出ないように（「The War of 1812 began. In what year…」は不可）。
+standard_code は「C3 Framework: D2.His.1.6-8」、standard_url は socialstudies.org/standards/c3、domain は History／Civics／Geography／Economics。トピックは topics.php の `topic_defs_social_us()`（history・civics-and-government・geography・economics）、home_text の subject_kind で地球のアイコン
+Grade 3: maps-and-globes landforms-and-bodies-of-water communities local-state-and-national-government needs-wants-goods-and-services american-symbols-and-holidays ✓
+Grade 4: regions-of-the-united-states states-and-capitals natural-resources-and-the-economy native-american-cultures three-branches-of-government famous-americans ✓
+Grade 5: early-civilizations-of-the-americas european-explorers thirteen-colonies road-to-revolution american-revolution the-constitution the-new-nation ✓
+Grade 6: early-humans-and-mesopotamia ancient-egypt ancient-india ancient-china ancient-greece ancient-rome ✓
+Grade 7: the-islamic-world medieval-africa medieval-china-and-japan medieval-europe mesoamerica-and-the-andes renaissance-and-reformation ✓
+Grade 8: the-early-republic the-age-of-jackson westward-expansion sectionalism-and-slavery the-civil-war reconstruction ✓
+高校: U.S. History 12・U.S. Government 10・World History 10・World Geography 10・Economics 8 ✓（US Social Studies は 87 単元）
+
 ## 情報（Computing / Computer Science）
 
 教科は uk `computing`（name「Computing」、sort 3）と us `computer-science`（name「Computer Science」、sort 3）。問題はすべて自前の英語。コードは国の試験に合わせる：KS1–2 はブロック（blk）、KS3 は Python（py）、GCSE・A level は OCR Exam Reference Language（erl）、US AP CSP は College Board の疑似コード（csp）、AP CSA は Java（java）。
