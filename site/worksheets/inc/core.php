@@ -71,7 +71,7 @@ function T($key = null) {
             'license' => 'Free to print and copy for home and classroom use.',
             'worksheets' => 'Quizzes & Worksheets', 'grade_ws' => '%s %s Quizzes & Worksheets',
             'notfound' => 'Page not found', 'back_home' => 'Back to all quizzes & worksheets',
-            'skills_count' => '%d skills', 'free' => 'Free · no sign-up',
+            'skills_count' => '%d skills', 'free' => 'Free · no sign‑up',
             'by_grade' => 'by Grade', 'pin_save' => 'Save to Pinterest',
             // sentences built with sprintf (each language puts the words in its own order)
             'grade_title_sfx' => ': Free PDF with Answers',
