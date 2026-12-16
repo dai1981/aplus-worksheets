@@ -1022,6 +1022,91 @@ def m_bieu_do():
              [num(vals[i] + vals[j]), num(vals[i]), num(vals[i] - vals[j] + 1)], "%d − %d = %d." % (vals[i], vals[j], vals[i] - vals[j])) if vals[i] > vals[j] else None
 
 
+def _tbl(head, rows):
+    return ("<div class='sn-tw'><table class='sn-table'><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>"
+            % ("".join("<th>%s</th>" % c for c in head), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows)))
+
+
+def _icons(n, half):
+    """Một hàng biểu tượng (hình tròn); half = có nửa biểu tượng ở cuối."""
+    w = 26 * (n + (1 if half else 0)) + 6
+    s = "".join("<circle cx='%d' cy='13' r='10' fill='#3b82f6'/>" % (16 + 26 * i) for i in range(n))
+    if half:
+        x = 16 + 26 * n
+        s += "<path d='M%d 3 A10 10 0 0 0 %d 23 Z' fill='#3b82f6'/>" % (x, x)
+    return "<svg viewBox='0 0 %d 26' width='%d' height='26' role='img' aria-label='%d%s biểu tượng'>%s</svg>" % (w, w, n, ",5" if half else "", s)
+
+
+def m_bd_tranh():
+    """Biểu đồ tranh: mỗi biểu tượng ứng với k học sinh."""
+    names = R_sample(ch([MON, QUA]), 4)
+    k = ch([2, 4, 5, 10])
+    cnt = [ri(1, 7) for _ in names]
+    half = [k % 2 == 0 and ri(0, 2) == 0 for _ in names]
+    vals = [c * k + (k // 2 if h else 0) for c, h in zip(cnt, half)]
+    if len(set(vals)) < 4:
+        return None
+    rows = [[n, _icons(c, h)] for n, c, h in zip(names, cnt, half)]
+    pre = "Biểu đồ tranh cho biết số học sinh lớp 6B chọn %s yêu thích (mỗi hình tròn ứng với %d học sinh).%s" % (
+        "môn học" if names[0] in MON else "loại quả", k, _tbl(["", "Số học sinh"], rows))
+    t = ri(0, 2)
+    i, j = R_sample(range(4), 2)
+    if t == 0:
+        return M(pre + " Có bao nhiêu học sinh chọn %s?" % names[i], num(vals[i]), [num(cnt[i] + (1 if half[i] else 0)), num(vals[i] + k), num(cnt[i] * k + k) if half[i] else num(vals[i] - k), num(vals[i] * 2)],
+                 "%s: %s hình tròn × %d = %d học sinh." % (names[i], num(cnt[i]) + (",5" if half[i] else ""), k, vals[i]))
+    if t == 1:
+        return M(pre + " Lớp 6B có tất cả bao nhiêu học sinh?", num(sum(vals)), [num(sum(cnt)), num(sum(vals) + k), num(sum(vals) - k), num(sum(c * k for c in cnt))],
+                 "Cộng số học sinh của mỗi hàng: %s = %d." % (" + ".join(map(str, vals)), sum(vals)))
+    if vals[i] < vals[j]:
+        i, j = j, i
+    return M(pre + " Số học sinh chọn %s nhiều hơn số học sinh chọn %s là bao nhiêu?" % (names[i], names[j]), num(vals[i] - vals[j]),
+             [num(vals[i] + vals[j]), num(abs(cnt[i] - cnt[j]) or 1), num(vals[i] - vals[j] + k)], "%d − %d = %d." % (vals[i], vals[j], vals[i] - vals[j]))
+
+
+THANG = ["Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12", "Tháng 1", "Tháng 2"]
+
+
+def m_bang_tk():
+    """Bảng thống kê / cột kép (nam – nữ)."""
+    names = R_sample(MON, 4)
+    nam = [ri(2, 12) for _ in names]
+    nu = [ri(2, 12) for _ in names]
+    tbl = _tbl(["Môn học"] + names, [["Nam"] + [num(x) for x in nam], ["Nữ"] + [num(x) for x in nu]])
+    pre = "Bảng thống kê số học sinh nam và nữ của lớp 6C chọn môn học yêu thích:%s" % tbl
+    t = ri(0, 3)
+    i = ri(0, 3)
+    if t == 0:
+        a = nam[i] + nu[i]
+        return M(pre + " Có tất cả bao nhiêu học sinh chọn %s?" % names[i], num(a), [num(nam[i]), num(nu[i]), num(abs(nam[i] - nu[i])), num(a + 1)],
+                 "%d + %d = %d." % (nam[i], nu[i], a))
+    if t == 1:
+        return M(pre + " Lớp 6C có bao nhiêu học sinh nữ?", num(sum(nu)), [num(sum(nam)), num(sum(nam) + sum(nu)), num(sum(nu) + 2), num(sum(nu) - 3)],
+                 "Cộng hàng Nữ: %s = %d." % (" + ".join(map(str, nu)), sum(nu)))
+    if t == 2:
+        d = [a - b for a, b in zip(nu, nam)]
+        if len(set(d)) < 4 or max(d) <= 0:
+            return None
+        k = d.index(max(d))
+        return M(pre + " Ở môn nào số học sinh nữ nhiều hơn số học sinh nam nhiều nhất?", names[k], [n for n in names if n != names[k]],
+                 "Hiệu nữ − nam: %s. Lớn nhất ở môn %s." % (", ".join("%s: %d" % (n, x) for n, x in zip(names, d)), names[k]))
+    tot = [a + b for a, b in zip(nam, nu)]
+    if len(set(tot)) < 4:
+        return None
+    k = tot.index(min(tot))
+    return M(pre + " Môn nào được ít học sinh chọn nhất?", names[k], [n for n in names if n != names[k]],
+             "Tổng mỗi môn: %s. Ít nhất: %s." % (", ".join("%s: %d" % (n, x) for n, x in zip(names, tot)), names[k]))
+
+
+DL6 = [("Dữ liệu nào sau đây là số liệu?", "Chiều cao của các bạn trong lớp", ["Tên các bạn trong lớp", "Môn học yêu thích của các bạn", "Màu áo của các bạn"], "Chiều cao được ghi bằng số nên là số liệu."),
+       ("Dữ liệu nào sau đây không phải là số liệu?", "Nơi sinh của các bạn trong lớp", ["Cân nặng của các bạn", "Số anh chị em của mỗi bạn", "Điểm kiểm tra môn Toán"], "Nơi sinh là dữ liệu không phải số."),
+       ("Bạn An ghi chiều cao các bạn lớp 6A: 1,45 m; 1,50 m; 14,8 m; 1,52 m. Dữ liệu nào không hợp lí?", "14,8 m", ["1,45 m", "1,50 m", "1,52 m"], "Không có học sinh lớp 6 cao 14,8 m."),
+       ("Muốn biết món ăn sáng yêu thích của các bạn trong lớp, cách thu thập dữ liệu phù hợp nhất là", "Lập phiếu hỏi từng bạn", ["Đo chiều cao các bạn", "Xem điểm thi của lớp", "Đếm số bàn trong lớp"], "Hỏi trực tiếp (phiếu hỏi) là cách thu thập phù hợp."),
+       ("Để so sánh số học sinh nam và nữ ở từng môn học yêu thích, nên dùng biểu đồ nào?", "Biểu đồ cột kép", ["Biểu đồ tranh một hàng", "Bảng có một cột", "Không cần biểu đồ"], "Biểu đồ cột kép so sánh hai bộ dữ liệu cùng loại."),
+       ("Kết quả đo nhiệt độ của một tuần: 28°C, 29°C, 31°C, 120°C, 30°C. Giá trị nào không hợp lí?", "120°C", ["28°C", "31°C", "30°C"], "Nhiệt độ không khí không thể là 120°C."),
+       ("Trong biểu đồ cột, chiều cao của mỗi cột cho biết điều gì?", "Số lượng của đối tượng đó", ["Tên của đối tượng", "Thứ tự của đối tượng", "Màu của đối tượng"], "Cột càng cao thì số lượng càng lớn."),
+       ("Dữ liệu «xếp loại học lực: Tốt, Khá, Đạt» thuộc loại nào?", "Dữ liệu không phải là số", ["Số liệu", "Dữ liệu không hợp lí", "Biểu đồ cột"], "Xếp loại là chữ, không phải số.")]
+
+
 def m_xs_tn():
     k = ri(0, 2)
     n = ch([20, 25, 30, 40, 50, 60, 80, 100])
@@ -1060,11 +1145,11 @@ def u15():
               ("Quên một cột khi tính tổng", "Cộng đủ tất cả các cột.")],
              [("Biểu đồ cột kép dùng khi nào?", "Khi so sánh hai bộ dữ liệu cùng loại, ví dụ số học sinh nam và nữ."),
               ("Dữ liệu nào không hợp lí?", "Ví dụ chiều cao học sinh lớp 6 là 3 m — cần kiểm tra lại.")],
-             [S("Đọc biểu đồ cột", (mkn(m_bieu_do, "bieu_do"), 20)),
-              S("Tính toán từ biểu đồ", (mkn(m_bieu_do, "bieu_do"), 20)),
-              S("Luyện tập", (mkn(m_bieu_do, "bieu_do"), 20)),
-              S("Luyện tập (tiếp)", (mkn(m_bieu_do, "bieu_do"), 20)),
-              S("Luyện tập chung", (mkn(m_bieu_do, "bieu_do"), 20))])
+             [S("Thu thập và phân loại dữ liệu", (mkn(bank(DL6), "dl6"), 5), (mkn(m_bang_tk, "bang_tk"), 15)),
+              S("Biểu đồ tranh", (mkn(m_bd_tranh, "bd_tranh"), 20)),
+              S("Đọc biểu đồ cột", (mkn(m_bieu_do, "bieu_do"), 20)),
+              S("Bảng thống kê", (mkn(m_bang_tk, "bang_tk"), 12), (mkn(m_bd_tranh, "bd_tranh"), 8)),
+              S("Luyện tập chung", (mkn(m_bieu_do, "bieu_do"), 10), (mkn(m_bd_tranh, "bd_tranh"), 5), (mkn(m_bang_tk, "bang_tk"), 3), (mkn(bank(DL6), "dl6"), 2))])
 
 
 def u16():

@@ -2613,3 +2613,60 @@ class En:
 
 import en_adv as _adv
 _adv.install(En)
+
+
+# ---------------------------------------------------------------------- “Which sentence is correct?”
+# Gap-fill makers sometimes ask for the whole correct sentence instead (same options, put into the sentence).
+CHOOSE_RATE = 0.3
+CHOOSE = ["if1", "if2", "if3", "past_prog", "pp_progressive", "presperf_form", "since_for", "pp_or_past", "simple_or_prog", "will",
+          "going_to", "future_mix", "obj_pron", "poss_pron", "poss_det", "reflexive", "some_any", "much_many", "adverb", "wish",
+          "past_perfect", "when_while", "linking"]
+
+
+def _to_sentence(self, it):
+    fill = self.t("fill")
+    q = it["q"]
+    if not q.startswith(fill):
+        return None
+    body = q[len(fill):].strip()
+    if body.count(BL) != 1 or "<" in body or "„" in body or "“" in body:
+        return None
+    opts = it["c"]
+    if any(re.search(r"[/–—…]", o) for o in opts):
+        return None
+    ans = opts[it["a"]]
+    b = re.sub(re.escape(BL) + r" \([^)]*\)", BL, body, count=1)
+    b = re.sub(r" \([^)]*\)([.?!])$", r"\1", b)
+    if "(" in b:
+        return None
+
+    def put(o):
+        s = b.replace(BL, o, 1)
+        s = re.sub(r"\s+", " ", s).strip()
+        return s[0].upper() + s[1:]
+    good = put(ans)
+    return self.mk(self.t("adv_choose"), good, [put(o) for o in opts if o != ans], it["e"])
+
+
+def _wrap(name):
+    orig = getattr(En, name)
+
+    def meth(self, *a, **k):
+        mk = orig(self, *a, **k)
+
+        def f():
+            it = mk()
+            if it and self.R.random() < CHOOSE_RATE:
+                it2 = _to_sentence(self, it)
+                if it2:
+                    return it2
+            return it
+        f.__name__ = getattr(mk, "__name__", name)
+        return f
+    meth.__name__ = name
+    setattr(En, name, meth)
+
+
+for _n in CHOOSE:
+    if hasattr(En, _n):
+        _wrap(_n)
