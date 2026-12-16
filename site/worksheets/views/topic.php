@@ -290,7 +290,7 @@ site_header($crumbs);
 
 <?php foreach ($groups as $g => $list): $gbase = $sbase . $g . '/'; $tgp = topic_grade_path($country, $seg[1], $tk, $g); ?>
 <h2 id="<?= h($g) ?>"><?= h($pl ? $name . ' – ' . mb_strtolower($gnames[$g]) : ($nl ? $name . ' in ' . mb_strtolower($gnames[$g]) : ($vi ? $name . ' – ' . mb_strtolower($gnames[$g]) : ($th ? $name . ' – ' . $gnames[$g] : ($sv ? $name . ' i ' . mb_strtolower($gnames[$g]) : ($trk ? $gnames[$g] . ': ' . $name : ($idn ? $name . ' di ' . $gnames[$g] : ($ko ? $gnames[$g] . ' ' . $name : ($es ? $name . ' en ' . $gnames[$g] : ($pt ? $name . ' – ' . $gnames[$g] : ($it ? $name . ' in ' . strtolower($gnames[$g]) : ($fr ? $name . ' en ' . $gnames[$g] : $gnames[$g] . ($zh ? '' : ($de ? ': ' : ' ')) . $name)))))))))))) ?></h2>
-<?php if ($tgp !== ''): ?><p class="tg-more"><a href="<?= url($tgp) ?>"><?= h($gnames[$g] . ' ' . $name . ' worksheets: lessons and sample questions') ?></a></p><?php endif; ?>
+<?php if ($tgp !== ''): ?><p class="tg-more"><a href="<?= url($tgp) ?>"><?php $tgl = tg_lang($country); ?><?= h($tgl === 'en' ? $gnames[$g] . ' ' . $name . ' worksheets: lessons and sample questions' : tg('more', array('t' => $name, 'g' => $gnames[$g], 'gl' => tg_lcf($gnames[$g], $tgl)), $tgl)) ?></a></p><?php endif; ?>
 <ul class="sx-list">
 <?php foreach ($list as $u): $up = $gbase . $u['slug'] . '/'; ?>
 <li><div class="m"><span class="t"><?= h($u['title']) ?></span>

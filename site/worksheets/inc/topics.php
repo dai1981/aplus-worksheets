@@ -2628,9 +2628,10 @@ function topic_defs_computing() {
 
 /* ---------------------------------------------------------------- topic in one grade
    /worksheets/us/math/topics/fractions/grade-4/ : the page for searches like "grade 4 fractions worksheets".
-   English-language countries only, and only when the grade has at least TOPIC_GRADE_MIN units of the topic. */
+   Languages with a text set in inc/tg_text.php, and only when the grade has at least TOPIC_GRADE_MIN units of the topic. */
+require_once __DIR__ . '/tg_text.php';
 define('TOPIC_GRADE_MIN', 2);
-function topic_grade_lang_ok($country) { return strpos($country['lang'], 'en') === 0; }
+function topic_grade_lang_ok($country) { return tg_lang($country) !== ''; }
 /* grade => units of one topic, only grades with enough units */
 function topic_grade_groups($units) {
     $g = array();

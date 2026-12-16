@@ -3606,7 +3606,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 ## 検索の入口（2026-12-17）
 
-- トピック×学年のページ `/{国}/{教科}/topics/{topic}/{grade}/`（views/topic_grade.php）：英語の国だけ、その学年にトピックの単元が TOPIC_GRADE_MIN（2）以上あるとき。各単元の要点と例題 1 問（図のない問題）と答え、FAQ（FAQPage）。トピックページの学年見出しと学年ページのトピックのチップからリンク、サイトマップに入る（topics.php の topic_grade_path・topic_grade_groups）
+- トピック×学年のページ `/{国}/{教科}/topics/{topic}/{grade}/`（views/topic_grade.php）：英語の国と、`inc/tg_text.php` に文がある言語（de fr it es es-MX es-AR pt-BR nl pl sv tr id vi th ko zh-CN zh-TW。ja・nb・da はなし。新しい言語は tg_texts() に足す）、その学年にトピックの単元が TOPIC_GRADE_MIN（2）以上あるとき。各単元の要点と例題 1 問（図のない問題）と答え、FAQ（FAQPage）。トピックページの学年見出しと学年ページのトピックのチップからリンク、サイトマップに入る（topics.php の topic_grade_path・topic_grade_groups）
 - 学年ページ（英語の国）：h1 の下に短い説明、FAQ（FAQPage）。試験（is_exam_subject）は「SAT Math Practice Questions: 19,000 Free Questions with Answers」の形の title・h1、問題数は 1,000
 - gs() に ACT・GCSE・NAPLAN・JEE Main・NEET・CBSE・WAEC・JAMB（「GCSE Mathematics」）。英語の gws() は gs() が特別な名前のとき「GCSE Mathematics Quizzes & Worksheets」
 

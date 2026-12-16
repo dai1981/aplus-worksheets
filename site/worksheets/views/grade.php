@@ -25,7 +25,7 @@ $names = array();
 foreach ($units as $u) { $names[] = $u['short_title']; }
 
 // English-language pages: a short intro and FAQ, and exam pages named for the searches people make ("SAT Math practice questions")
-$EN = topic_grade_lang_ok($country) && isset($GLOBALS['UI_LANG']) && strpos($GLOBALS['UI_LANG'], 'en') === 0;
+$EN = strpos($country['lang'], 'en') === 0 && isset($GLOBALS['UI_LANG']) && strpos($GLOBALS['UI_LANG'], 'en') === 0;
 $EXAM = is_exam_subject($seg[1]);
 $gfull = gs($grade['name'], $subject['name']);
 $nU = count($units);
@@ -109,7 +109,7 @@ if ($gtopics): ?>
 <h2 id="topics"><?= h($EN ? $gfull . ' by topic' : sprintf(T('topics_all'), lc(T('grades')))) ?></h2>
 <ul class="tp-chips">
 <?php foreach ($gtopics as $tk => $tn): ?>
-  <li><?php $tgp = topic_grade_path($country, $seg[1], $tk, $seg[2]); ?><a href="<?= url($tgp !== '' ? $tgp : $seg[0] . '/' . $seg[1] . '/topics/' . $tk . '/') ?>"><?= h($tgp !== '' ? $grade['name'] . ' ' . $tn : $tn) ?></a></li>
+  <li><?php $tgp = topic_grade_path($country, $seg[1], $tk, $seg[2]); ?><a href="<?= url($tgp !== '' ? $tgp : $seg[0] . '/' . $seg[1] . '/topics/' . $tk . '/') ?>"><?= h($tgp !== '' ? ($EN ? $grade['name'] . ' ' . $tn : tg('chip', array('t' => $tn, 'g' => $grade['name'], 'gl' => tg_lcf($grade['name'], tg_lang($country))), tg_lang($country))) : $tn) ?></a></li>
 <?php endforeach; ?>
 </ul>
 <?php endif; ?>
