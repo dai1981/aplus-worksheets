@@ -4,6 +4,7 @@
 require __DIR__ . '/config.php';
 require __DIR__ . '/mix_text.php';
 require __DIR__ . '/review_text.php';
+require __DIR__ . '/flash_text.php';
 
 /* ---------------------------------------------------------------- DB */
 function db() {
@@ -1823,6 +1824,7 @@ function js_text($lang) {
     );
     foreach (mix_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // 10-question round (inc/mix_text.php)
     foreach (review_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // review (inc/review_text.php)
+    foreach (flash_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // flashcards (inc/flash_text.php)
     // what the cube on the progress bar says before the first correct answer
     foreach (array('en' => 'Let’s go!', 'zh-TW' => '出發吧！', 'zh-CN' => '出发吧！', 'de' => 'Los geht’s!', 'tr' => 'Hadi başlayalım!',
                    'vi' => 'Bắt đầu nào!', 'th' => 'ไปกันเลย!', 'nl' => 'Daar gaan we!', 'pl' => 'Zaczynamy!', 'sv' => 'Nu kör vi!',
@@ -1878,6 +1880,7 @@ function js_text($lang) {
     ));
     foreach (mix_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     foreach (review_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
+    foreach (flash_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     $r = isset($J[$lang]) ? $J[$lang] : $J['en'];
     $r['nq'] = str_replace('%d', '{n}', T('total_q'));          // "{n} questions": the number of questions in the round
     return $r;

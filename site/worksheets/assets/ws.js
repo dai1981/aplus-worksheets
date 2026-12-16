@@ -1540,6 +1540,44 @@
     var m0 = /^#set(\d+)$/.exec(location.hash);
     if (m0 && +m0[1] > 1) play(+m0[1], true);
   }
+  // ------------------------------------------------------------ Flashcards (fc.js is loaded when opened)
+  function flashBtn() {
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("script[data-quiz-for]"), function (s) {
+      if (!/^s\d+$/.test(s.getAttribute("data-quiz-for"))) return;
+      try { n += (JSON.parse(s.textContent).items || []).length; } catch (e) {}
+    });
+    if (!n) return;
+    var a = el("a", "fc-open");
+    a.href = "#flashcards";
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>'
+      + "<span>" + esc(t("fcBtn")) + "<small>" + esc(t("fcSub", { n: fmt(n) })) + "</small></span>";
+    var tabs = document.querySelector(".mx-tabs"), les = tabs && tabs.querySelector('a[href="#lesson"]');
+    if (les) tabs.insertBefore(a, les);
+    else if (tabs) tabs.appendChild(a);
+    else {
+      var hook = document.querySelector(".qz-hook");
+      if (!hook) return;
+      a.className = "fc-open fc-solo";
+      hook.parentNode.insertBefore(a, hook.nextSibling);
+    }
+    a.addEventListener("click", function (e) { e.preventDefault(); openFlash(); });
+    if (location.hash === "#flashcards") openFlash();
+    window.addEventListener("hashchange", function () { if (location.hash === "#flashcards") openFlash(); });
+  }
+  var fcLoading = false;
+  function openFlash() {
+    var api = { t: t, fmt: fmt, gaEv: gaEv };
+    if (window.WSFC) { window.WSFC.open(api); return; }
+    if (fcLoading) return;
+    fcLoading = true;
+    var me = document.querySelector('script[src*="ws.js"]');
+    var sc = document.createElement("script");
+    sc.src = me ? me.src.replace(/ws\.js/, "fc.js") : "/worksheets/assets/fc.js";
+    sc.onload = function () { fcLoading = false; if (window.WSFC) window.WSFC.open(api); };
+    sc.onerror = function () { fcLoading = false; };
+    document.head.appendChild(sc);
+  }
   function boot() {
     migrate();
     var mixEl = document.querySelector(".sn-quiz[data-mix]");
@@ -1554,6 +1592,7 @@
       if (mixEl) data.cum = mixEl.getAttribute("data-key");   // sets of 10: count toward the correct answers on this skill
       if (data.items && data.items.length) new Quiz(root, data);
     });
+    flashBtn();
     bindPlayer();
     bindClear();
     redraw();

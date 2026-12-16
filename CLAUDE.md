@@ -3525,6 +3525,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 復習（2026-12-12）：セットや10問チャレンジでまちがえた問題は端末の wsm:<単元> の m に残る（セットの問題も「セット番号-番号」の id）。30分以上あけて来たら、10問チャレンジは m の問題から出す（上に .rv-note）。解き終わりは「まちがえた問題をもう一度」を緑のボタンに。学年ページの上の .rv-box に復習がある単元（古い順に5つ）。印刷ページの上に「画面で解く」（.pr-quiz）。文言は inc/review_text.php。GA4 に review_round・review_open・print_to_quiz
 - 続きから・残り（2026-12-12）：解いている途中の状態を端末の wsr:<key>（問題の id・何問目・点・答え）に1日残し、次に開くと続きから（上に .rs-note「はじめから」）。解いている途中は見出しの「3 / 10」の右に「はじめから」のボタン（.sn-re、restart()、GA4 に quiz_restart。340px 以下は矢印だけ）。進み具合のバーはなし。解いている間は見出しに正解数・まちがい数（.sn-tally、ベストの印の代わり）。1問目の正解は大きな花火と fsWord。解き終わりは星5つ（FX.stars：2割ごとに1つ、10問なら2問で1つ。点数が数え上がり、星が1つずつ金の火花で付く。5 は紙吹雪・花火・星が光る、4 は金の花火と少しの紙吹雪、3 は金の火花と nice6）。正解の印は日本語のページ（html lang ja）だけ〇、ほかの国は ✓（svgMark）。文言は inc/review_text.php（rsNote・rsReset）。GA4 に quiz_resume
 
+- 暗記カード（2026-12-16）：ws.js が .mx-tabs（なければ .qz-hook の後）に「暗記カード」のボタン（.fc-open）を足し、押すか #flashcards で assets/fc.js を読む。カードはページの全セットの問題（表：問題、裏：正解と解説、「選択肢を見る」）。「わかった／まだ」で端末の wsf:<単元>（Leitner の箱）に記録、1ラウンド20枚（まだ・新しい順）。文言は inc/flash_text.php。GA4 に flashcards_open・flashcards_round
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - ページの形は英語漬け.com の /mq/ranking.html に合わせる（views/ranking.php：見出しを低く・操作をぎゅっと、まだ解いていない人への箱 rk-start（その言語の国の教科へのリンク）、下の説明 rk-about、「上位 ◯%」を大きく＋ゲージ、この問題をもう一度。文言は inc/rank_text.php の 15 言語）
