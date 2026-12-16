@@ -120,6 +120,23 @@ ENDINGS = [("Inside was a hand-drawn map with a red cross beside the old well. {
 TITLES_WRONG = ["The Mystery of the Lost Puppy", "Sports Day at Oakfield School", "A Rainy Trip to the Shops", "The Birthday Cake Disaster", "My New Bike and the Big Hill"]
 
 
+
+def _snips(paras, ans, R, k=3):
+    """sentences or pairs of sentences from the text, about as long as the answer"""
+    txt = re.sub(r"<[^>]+>", "", " ".join(paras))
+    ss = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", txt) if x.strip()]
+    cands = set(ss) | {ss[i] + " " + ss[i + 1] for i in range(len(ss) - 1)}
+    cands = [c for c in cands if c != ans and c not in ans and ans not in c]
+    cands.sort(key=lambda c: (abs(len(c) - len(ans)), c))
+    pool = cands[:8]
+    R.shuffle(pool)
+    return pool[:k]
+
+
+def _close_len(xs, ans, k=3):
+    return sorted(xs, key=lambda c: (abs(len(c) - len(ans)), c))[:k]
+
+
 def explore_story(R):
     h, f = R.sample(NAMES, 2)
     ph, pf = pr(h), pr(f)
@@ -177,13 +194,13 @@ def explore_story(R):
               "%s keeps exploring even when %s is nervous, so %s is <b>adventurous</b>." % (h, f, ph["he"])))
     # 2e prediction
     Q.append(("pred", "What is most likely to happen next?", end[1], end[2], fill(end[5], h=h, f=f) + " So the most likely answer is <b>%s</b>" % end[1]))
-    sents = [x.strip() + "." for x in re.sub(r"<[^>]+>", "", " ".join(paras[:3])).split(".") if len(x.split()) > 4]
-    Q.append(("pred", "Which part of the story is the best clue about what will happen next?", "'%s.'" % re.sub(r"<[^>]+>", "", endt).strip().split(". ")[0].rstrip("."),
-              ["'%s'" % x for x in R.sample(sents, min(3, len(sents)))],
+    clue = re.sub(r"<[^>]+>", "", endt).strip()
+    Q.append(("pred", "Which part of the story is the best clue about what will happen next?", clue, _snips(paras[:3], clue, R),
               "The last paragraph sets up what comes next: %s" % fill(end[5], h=h, f=f)))
-    other = [fill(e[5], h=h, f=f) for e in ENDINGS if e[1] != end[1]]
+    why = fill(end[5], h=h, f=f)
+    other = _close_len([fill(e[5], h=h, f=f) for e in ENDINGS if e[1] != end[1]], why, 5)
     Q.append(("pred", "The most likely thing to happen next is that %s. Why?" % (end[1].rstrip(".")[0].lower() + end[1].rstrip(".")[1:]),
-              fill(end[5], h=h, f=f), R.sample(other, 3), "The clue is in the last paragraph: <b>%s</b>" % fill(end[5], h=h, f=f)))
+              why, R.sample(other, 3), "The clue is in the last paragraph: <b>%s</b>" % why))
     # 2f structure
     Q.append(("struct", "Which paragraph describes the setting in the most detail?", "paragraph 1", ["paragraph 2", "paragraph 3", "paragraph 4"],
               "Paragraph 1 tells us where they are and what it looks like: '%s'" % desc))
@@ -302,12 +319,11 @@ def event_story(R):
     Q.append(("inf", "Which word best describes %s?" % h, "hard-working", ["lazy", "boastful", "careless", "rude"],
               "%s practised for %s weeks, so %s is <b>hard-working</b>." % (h, weeks, ph["he"])))
     Q.append(("pred", "What is most likely to happen next?", fill(end[1], **kw), [fill(x, **kw) for x in end[2]], fill(end[3], **kw)))
-    sents = [x.strip() + "." for x in re.sub(r"<[^>]+>", "", " ".join(paras[:3])).split(".") if len(x.split()) > 4]
-    Q.append(("pred", "Which part of the story is the best clue about what will happen next?", "'%s.'" % re.sub(r"<[^>]+>", "", endt).strip().split(". ")[0].rstrip("."),
-              ["'%s'" % x for x in R.sample(sents, min(3, len(sents)))], fill(end[3], **kw)))
+    clue = re.sub(r"<[^>]+>", "", endt).strip()
+    Q.append(("pred", "Which part of the story is the best clue about what will happen next?", clue, _snips(paras[:4], clue, R), fill(end[3], **kw)))
     a1 = fill(end[1], **kw).rstrip(".")
     Q.append(("pred", "The most likely thing to happen next is: %s. Why?" % a1, fill(end[3], **kw),
-              R.sample([fill(e[3], **kw) for e in EV_END if e[1] != end[1]], min(3, len(EV_END) - 1)), fill(end[3], **kw)))
+              _close_len([fill(e[3], **kw) for e in EV_END if e[1] != end[1]], fill(end[3], **kw)), fill(end[3], **kw)))
     Q.append(("struct", "Why does the writer tell us about %s's practice in the first paragraph?" % h, "to show how hard %s has worked before the big day" % h,
               ["to describe the weather on the day of %s" % event, "to introduce the judge before the result", "to explain the rules of %s" % event],
               "Telling us about the practice at the start helps us understand <b>how hard %s has worked</b>, so the ending makes sense." % h))

@@ -556,11 +556,22 @@ def letters_numbers(G):
         fq = R.random()
         if fq < 0.25:                                   # which calculation equals a given letter
             other = []
-            for _ in range(40):
-                x, y = R.sample(L, 2)
-                for ex2, v2 in (("%s + %s" % (x, y), val[x] + val[y]), ("%s × %s" % (x, y), val[x] * val[y]), ("%s − %s" % (x, y), val[x] - val[y])):
-                    if v2 != v and ex2 not in other and ex2 != ex:
-                        other.append(ex2)
+            lets = [c for c in ex if c in L]
+            for _ in range(60):
+                perm = R.sample(L, len(lets))
+                ex2 = ex
+                for c, d in zip(lets, perm):
+                    ex2 = ex2.replace(c, d.lower())
+                ex2 = ex2.upper()
+                w2 = ex2
+                for k2 in L:
+                    w2 = w2.replace(k2, str(val[k2]))
+                try:
+                    v2 = eval(w2.replace("×", "*").replace("÷", "/").replace("−", "-"))
+                except ZeroDivisionError:
+                    continue
+                if v2 != v and ex2 not in other and ex2 != ex:
+                    other.append(ex2)
             if len(other) < 3:
                 return None
             R.shuffle(other)
