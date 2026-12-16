@@ -2532,13 +2532,13 @@ function topic_defs_english_uk() {
 
 function topic_defs_social_us() {
     return array(
-        'history' => array('name' => 'History', 'in' => '/(revolution|republic|expansion|civil-war|immigration|progressive|world-war|depression|cold-war|civil-rights-movement|modern-america|ancient|empire|middle-ages|renaissance|reformation|exploration|enlightenment|revolutions|industrial|imperialism|colon|history|thirteen-colonies|explorers|native)/', 'out' => '/(civil-liberties|geography)/',
+        'history' => array('name' => 'History', 'in' => '/(revolution|republic|expansion|civil-war|immigration|progressive|world-war|depression|cold-war|civil-rights-movement|modern-america|ancient|empire|middle-ages|renaissance|reformation|exploration|enlightenment|revolutions|industrial|imperialism|colon|history|thirteen-colonies|explorers|native|civilizations|new-nation|mesopotamia|islamic|medieval|mesoamerica|age-of-jackson|sectionalism|reconstruction|famous-americans|symbols|classical)/', 'out' => '/(civil-liberties|geography)/',
             'blurb' => 'From the first colonies and the Revolution to the Civil War, the world wars, the Cold War and the civil rights movement, plus ancient and world history.'),
-        'civics-and-government' => array('name' => 'Civics and government', 'in' => '/(government|constitution|bill-of-rights|federalism|congress|presidency|courts|liberties|elections|citizenship|civic|rights)/', 'out' => '/^$/',
+        'civics-and-government' => array('name' => 'Civics and government', 'in' => '/(government|constitution|bill-of-rights|federalism|congress|presidency|courts|liberties|elections|citizenship|civic|rights|communities|three-branches)/', 'out' => '/^$/',
             'blurb' => 'The Constitution and the Bill of Rights, the three branches, checks and balances, federalism, elections and voting, and the rights and duties of citizens.'),
-        'geography' => array('name' => 'Geography', 'in' => '/(geograph|maps|regions|continents|climate|population|landforms|physical|states-and-capitals)/', 'out' => '/^$/',
+        'geography' => array('name' => 'Geography', 'in' => '/(geograph|maps|regions|continents|climate|population|landforms|physical|states-and-capitals|africa-and|asia-and|europe-and|^the-americas$)/', 'out' => '/^$/',
             'blurb' => 'Maps and globes, latitude and longitude, landforms and climate, regions of the United States and the world, and population and resources.'),
-        'economics' => array('name' => 'Economics', 'in' => '/(econom|supply|demand|money|market|trade|banking|personal-finance|scarcity)/', 'out' => '/^$/',
+        'economics' => array('name' => 'Economics', 'in' => '/(econom|supply|demand|money|market|trade|banking|personal-finance|scarcity|goods-and-services|business|gdp|inflation|fiscal)/', 'out' => '/^$/',
             'blurb' => 'Scarcity and choices, supply and demand, markets and money, banks and the Federal Reserve, trade and personal finance.'),
     );
 }
