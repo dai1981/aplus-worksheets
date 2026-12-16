@@ -546,6 +546,131 @@ def m_ung_dung_tp():
              "s = ∫₀^%d (%s) dt = %s m." % (t, poly([a, v0], "t"), show(s)))
 
 
+def _pi(v):
+    return ("π" if v == 1 else "%sπ" % show(v))
+
+
+def m_dt_hp():
+    """Diện tích hình phẳng: nhiều dạng."""
+    k = ri(0, 5)
+    if k == 0:
+        a = ri(1, 8)
+        f = lin(a, 0) if a > 1 else "x"
+        return M("Diện tích hình phẳng giới hạn bởi y = x² và y = %s là" % f, show(Fr(a ** 3, 6)),
+                 [show(x) for x in (Fr(a ** 3, 3), Fr(a ** 3, 2), Fr(a ** 2, 6))],
+                 "Hoành độ giao điểm x = 0, x = %d; S = ∫₀^%d (%s − x²) dx = %s." % (a, a, f, show(Fr(a ** 3, 6))))
+    if k == 1:
+        c = ri(1, 7)
+        v = Fr(4 * c ** 3, 3)
+        return M("Diện tích hình phẳng giới hạn bởi parabol y = x² và đường thẳng y = %d là" % (c * c), show(v),
+                 [show(x) for x in (Fr(2 * c ** 3, 3), Fr(c ** 3, 3), Fr(2 * c ** 3, 1), Fr(4 * c ** 3, 1))],
+                 "Giao tại x = ±%d; S = ∫₋%d^%d (%d − x²) dx = %s." % (c, c, c, c * c, show(v)))
+    if k == 2:
+        c = ri(1, 7)
+        v = Fr(4 * c ** 3, 3)
+        return M("Diện tích hình phẳng giới hạn bởi đồ thị y = %d − x² và trục hoành là" % (c * c), show(v),
+                 [show(x) for x in (Fr(2 * c ** 3, 3), Fr(c ** 3, 3), Fr(2 * c ** 3, 1), Fr(8 * c ** 3, 3))],
+                 "Đồ thị cắt Ox tại x = ±%d; S = ∫₋%d^%d (%d − x²) dx = %s." % (c, c, c, c * c, show(v)))
+    if k == 3:
+        a = ri(1, 6)
+        v = Fr(a ** 4, 4)
+        return M("Diện tích hình phẳng giới hạn bởi y = x³, trục hoành và hai đường thẳng x = 0, x = %d là" % a, show(v),
+                 [show(x) for x in (Fr(a ** 4, 3), Fr(a ** 3, 3), Fr(3 * a ** 2), Fr(a ** 4, 2))],
+                 "S = ∫₀^%d x³ dx = [x⁴/4]₀^%d = %s." % (a, a, show(v)))
+    if k == 4:
+        m, n = ri(1, 5), ri(0, 6)
+        p, q = sorted(R_sample(range(0, 7), 2))
+        v = Fr(m * (q * q - p * p), 2) + n * (q - p)
+        f = lin(m, n) if (m, n) != (1, 0) else "x"
+        return M("Diện tích hình phẳng giới hạn bởi đường thẳng y = %s, trục hoành và các đường x = %d, x = %d là" % (f, p, q), show(v),
+                 [show(x) for x in (m * (q * q - p * p) + n * (q - p), Fr(m * q * q, 2) + n * q, v + q - p, Fr(m, 2) * (q - p) + n)],
+                 "S = ∫_%d^%d (%s) dx = %s (hình thang vuông)." % (p, q, f, show(v)))
+    a = ri(1, 6)
+    v = Fr(a ** 3, 6)
+    return M("Diện tích hình phẳng giới hạn bởi đồ thị y = x² − %s và trục hoành là" % (lin(a, 0) if a > 1 else "x"), show(v),
+             [show(x) for x in (Fr(a ** 3, 3), -v, Fr(a ** 3, 2), Fr(a ** 2, 6))],
+             "Giao Ox tại x = 0, x = %d; hàm âm trên (0; %d) nên S = ∫₀^%d |x² − %s| dx = %s." % (a, a, a, lin(a, 0) if a > 1 else "x", show(v)))
+
+
+def m_v_tx():
+    """Thể tích khối tròn xoay quanh Ox."""
+    k = ri(0, 5)
+    a = ri(1, 9)
+    if k == 0:
+        v = Fr(a ** 3, 3)
+        return M("Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi y = x, y = 0, x = 0, x = %d quanh trục Ox là" % a, _pi(v),
+                 [_pi(x) for x in (Fr(a ** 2, 2), Fr(a ** 3, 1), Fr(a ** 3, 6))], "V = π∫₀^%d x² dx = %s." % (a, _pi(v)))
+    if k == 1:
+        v = Fr(a * a, 2)
+        return M("Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi y = √x, y = 0, x = %d quanh trục Ox là" % a, _pi(v),
+                 [_pi(x) for x in (Fr(2 * a ** 3, 3), Fr(a * a, 1), Fr(a, 2), Fr(a * a, 3))], "V = π∫₀^%d x dx = %s." % (a, _pi(v)))
+    if k == 2:
+        v = Fr(a ** 5, 5)
+        return M("Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi y = x², y = 0, x = 0, x = %d quanh trục Ox là" % a, _pi(v),
+                 [_pi(x) for x in (Fr(a ** 3, 3), Fr(a ** 4, 4), Fr(a ** 5, 3))], "V = π∫₀^%d x⁴ dx = %s." % (a, _pi(v)))
+    if k == 3:
+        r, h = ri(1, 9), ri(2, 12)
+        return M("Quay hình chữ nhật giới hạn bởi y = %d, y = 0, x = 0, x = %d quanh trục Ox được một hình trụ. Thể tích hình trụ là" % (r, h), _pi(Fr(r * r * h)),
+                 [_pi(x) for x in (Fr(r * h), Fr(r * r * h, 3), Fr(2 * r * h))], "V = π∫₀^%d %d² dx = %s." % (h, r, _pi(Fr(r * r * h))))
+    if k == 4:
+        m, h = ri(1, 4), ri(1, 6)
+        v = Fr(m * m * h ** 3, 3)
+        f = lin(m, 0) if m > 1 else "x"
+        return M("Quay tam giác giới hạn bởi y = %s, y = 0, x = %d quanh trục Ox được một hình nón. Thể tích hình nón là" % (f, h), _pi(v),
+                 [_pi(x) for x in (Fr(m * m * h ** 3), Fr(m * h * h, 2), Fr(m * h ** 3, 3))],
+                 "V = π∫₀^%d (%s)² dx = %s (bằng ⅓πr²h với r = %d, h = %d)." % (h, f, _pi(v), m * h, h))
+    r = ri(1, 6)
+    v = Fr(4 * r ** 3, 3)
+    return M("Quay nửa hình tròn giới hạn bởi y = √(%d − x²) và trục hoành quanh trục Ox được một khối cầu. Thể tích khối cầu là" % (r * r), _pi(v),
+             [_pi(x) for x in (Fr(2 * r ** 3, 3), Fr(4 * r ** 2), Fr(r ** 3, 3), Fr(4 * r ** 3))],
+             "V = π∫₋%d^%d (%d − x²) dx = %s = ⁴⁄₃πr³ với r = %d." % (r, r, r * r, _pi(v), r))
+
+
+def m_qd():
+    """Quãng đường từ vận tốc."""
+    k = ri(0, 3)
+    if k == 0:
+        v0, a, t = ri(2, 20), ri(1, 5), ri(2, 8)
+        s_ = v0 * t + Fr(a * t * t, 2)
+        return M("Một vật chuyển động với vận tốc v(t) = %s (m/s). Quãng đường vật đi được từ t = 0 đến t = %d giây là" % (poly([a, v0], "t"), t),
+                 "%s m" % show(s_), ["%s m" % show(x) for x in (v0 * t + a * t * t, Fr(v0 + a * t), v0 * t)],
+                 "s = ∫₀^%d (%s) dt = %s m." % (t, poly([a, v0], "t"), show(s_)))
+    if k == 1:
+        a = ch([2, 4, 5, 8, 10])
+        t0 = ri(2, 6)
+        v0 = a * t0
+        s_ = Fr(v0 * t0, 2)
+        return M("Một ô tô đang chạy với vận tốc %d m/s thì hãm phanh, từ đó chuyển động chậm dần với v(t) = %d − %dt (m/s). Từ lúc hãm phanh đến khi dừng hẳn, ô tô đi thêm được bao nhiêu mét?" % (v0, v0, a),
+                 "%s m" % show(s_), ["%s m" % show(x) for x in (v0 * t0, Fr(v0, a), Fr(v0 * v0, a), s_ + t0)],
+                 "Ô tô dừng khi v = 0 ⇒ t = %d s. s = ∫₀^%d (%d − %dt) dt = %s m." % (t0, t0, v0, a, show(s_)))
+    if k == 2:
+        c, t = ri(1, 4), ri(1, 5)
+        s_ = c * t ** 3
+        return M("Một vật chuyển động với vận tốc v(t) = %st² (m/s). Quãng đường vật đi được trong %d giây đầu là" % (sn(3 * c), t),
+                 "%s m" % num(s_), ["%s m" % num(x) for x in (3 * c * t * t, 6 * c * t, Fr(3 * c * t ** 3, 2), c * t * t)],
+                 "s = ∫₀^%d %dt² dt = %dt³ |₀^%d = %s m." % (t, 3 * c, c, t, num(s_)))
+    v0, a = ri(2, 12), ri(1, 4)
+    t1, t2 = sorted(R_sample(range(1, 9), 2))
+    s_ = v0 * (t2 - t1) + Fr(a * (t2 * t2 - t1 * t1), 2)
+    return M("Một vật chuyển động với vận tốc v(t) = %s (m/s). Quãng đường vật đi được từ giây thứ %d đến giây thứ %d là" % (poly([a, v0], "t"), t1, t2),
+             "%s m" % show(s_), ["%s m" % show(x) for x in (v0 * t2 + Fr(a * t2 * t2, 2), v0 * (t2 - t1) + a * (t2 * t2 - t1 * t1), Fr(v0 + a * t2) - Fr(v0 + a * t1), s_ + v0)],
+             "s = ∫_%d^%d (%s) dt = %s m." % (t1, t2, poly([a, v0], "t"), show(s_)))
+
+
+UDTP = [("Diện tích hình phẳng giới hạn bởi y = f(x), y = g(x), x = a, x = b được tính bằng công thức nào?", "S = ∫ₐᵇ |f(x) − g(x)| dx",
+         ["S = ∫ₐᵇ (f(x) − g(x)) dx", "S = π∫ₐᵇ |f(x) − g(x)| dx", "S = ∫ₐᵇ (f(x) + g(x)) dx"], "Diện tích luôn dương nên lấy trị tuyệt đối của hiệu."),
+        ("Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi y = f(x), y = 0, x = a, x = b quanh Ox là", "V = π∫ₐᵇ f²(x) dx",
+         ["V = ∫ₐᵇ f²(x) dx", "V = π∫ₐᵇ f(x) dx", "V = 2π∫ₐᵇ f(x) dx"], "Mỗi lát cắt là hình tròn bán kính |f(x)|, diện tích πf²(x)."),
+        ("Vật có vận tốc v(t). Quãng đường đi được từ t = a đến t = b (v(t) ≥ 0) là", "∫ₐᵇ v(t) dt",
+         ["v(b) − v(a)", "v'(b) − v'(a)", "∫ₐᵇ v'(t) dt"], "Quãng đường là tích phân của vận tốc."),
+        ("Vật thể có diện tích thiết diện vuông góc với Ox tại x là S(x), a ≤ x ≤ b. Thể tích vật thể là", "V = ∫ₐᵇ S(x) dx",
+         ["V = π∫ₐᵇ S(x) dx", "V = ∫ₐᵇ S²(x) dx", "V = S(b) − S(a)"], "Cộng các lát cắt mỏng: V = ∫S(x) dx."),
+        ("Nếu f(x) ≤ 0 trên [a; b] thì diện tích hình phẳng giới hạn bởi y = f(x), Ox, x = a, x = b bằng", "−∫ₐᵇ f(x) dx",
+         ["∫ₐᵇ f(x) dx", "π∫ₐᵇ f(x) dx", "0"], "Tích phân âm, diện tích là số đối của nó."),
+        ("Muốn tìm cận khi tính diện tích giữa hai đồ thị y = f(x) và y = g(x), ta giải phương trình nào?", "f(x) = g(x)",
+         ["f(x) = 0", "f'(x) = g'(x)", "f(x) + g(x) = 0"], "Cận là hoành độ giao điểm của hai đồ thị.")]
+
+
 def u8():
     return U("nguyen-ham", "S",
              "Nhận biết khái niệm nguyên hàm; tính nguyên hàm của hàm số lũy thừa, lượng giác, mũ; các tính chất cơ bản; tìm nguyên hàm thỏa mãn điều kiện cho trước.",
@@ -605,11 +730,11 @@ def u10():
               ("Quên bình phương f khi tính thể tích", "V = π∫f²(x) dx.")],
              [("Tích phân dùng tính thể tích như thế nào?", "Cộng các lát cắt mỏng có diện tích S(x): V = ∫S(x) dx."),
               ("Quãng đường liên quan gì đến tích phân?", "Quãng đường là tích phân của vận tốc theo thời gian.")],
-             [S("Diện tích hình phẳng", (mkn(m_ung_dung_tp, "ung_dung_tp"), 20)),
-              S("Thể tích khối tròn xoay", (mkn(m_ung_dung_tp, "ung_dung_tp"), 20)),
-              S("Quãng đường", (mkn(m_ung_dung_tp, "ung_dung_tp"), 20)),
-              S("Luyện tập", (mkn(m_ung_dung_tp, "ung_dung_tp"), 20)),
-              S("Luyện tập chung", (mkn(m_ung_dung_tp, "ung_dung_tp"), 20))])
+             [S("Diện tích hình phẳng", (mkn(m_dt_hp, "dt_hp"), 18), (mkn(bank([UDTP[0], UDTP[4], UDTP[5]]), "udtp1"), 2)),
+              S("Thể tích khối tròn xoay", (mkn(m_v_tx, "v_tx"), 17), (mkn(bank([UDTP[1], UDTP[3]]), "udtp2"), 1), (mkn(m_dt_hp, "dt_hp"), 2)),
+              S("Quãng đường", (mkn(m_qd, "qd"), 18), (mkn(bank(UDTP[2:3]), "udtp3"), 1), (mkn(m_v_tx, "v_tx"), 1)),
+              S("Luyện tập", (mkn(m_dt_hp, "dt_hp"), 7), (mkn(m_v_tx, "v_tx"), 7), (mkn(m_qd, "qd"), 6)),
+              S("Luyện tập chung", (mkn(m_dt_hp, "dt_hp"), 7), (mkn(m_v_tx, "v_tx"), 6), (mkn(m_qd, "qd"), 7))])
 
 
 # ------------------------------------------------------------ 11–12. Mặt phẳng, đường thẳng, mặt cầu
@@ -783,6 +908,57 @@ def m_bayes():
              s.replace(".", ","), [("%.2f" % float(x)).replace(".", ",") for x in (sens, 1 - fp, prev * sens)], "P = %s · %s / (%s · %s + %s · %s) ≈ %s." % (dz(prev), dz(sens), dz(prev), dz(sens), dz(1 - prev), dz(fp), s.replace(".", ",")))
 
 
+_URN = [("Hộp I có %d bi đỏ và %d bi xanh, hộp II có %d bi đỏ và %d bi xanh. Chọn ngẫu nhiên một hộp (mỗi hộp có xác suất ½) rồi lấy ngẫu nhiên một bi.", "bi đỏ", "hộp I"),
+        ("Túi I có %d viên kẹo cam và %d viên kẹo chanh, túi II có %d viên kẹo cam và %d viên kẹo chanh. Chọn ngẫu nhiên một túi (mỗi túi có xác suất ½) rồi lấy ngẫu nhiên một viên.", "kẹo cam", "túi I"),
+        ("Lớp A có %d bạn nữ và %d bạn nam, lớp B có %d bạn nữ và %d bạn nam. Chọn ngẫu nhiên một lớp (mỗi lớp có xác suất ½) rồi chọn ngẫu nhiên một bạn.", "bạn nữ", "lớp A")]
+
+
+def m_bayes2():
+    """Hộp bi, ba nhà máy, cây xác suất."""
+    k = ri(0, 4)
+    if k <= 1:
+        t, what, first = ch(_URN)
+        r1, g1, r2, g2 = ri(1, 8), ri(1, 8), ri(1, 8), ri(1, 8)
+        p1, p2 = Fr(r1, r1 + g1), Fr(r2, r2 + g2)
+        if p1 == p2:
+            return None
+        tot = (p1 + p2) / 2
+        q = t % (r1, g1, r2, g2)
+        if k == 0:
+            return M(q + " Xác suất lấy được %s là" % what, fq(tot), [fq(x) for x in (p1 + p2, Fr(r1 + r2, r1 + g1 + r2 + g2) if Fr(r1 + r2, r1 + g1 + r2 + g2) != tot else p1 * p2, p1, p2)],
+                     "P = ½ · %s + ½ · %s = %s." % (fq(p1), fq(p2), fq(tot)))
+        post = p1 / 2 / tot
+        return M(q + " Biết kết quả lấy được là %s. Xác suất đã chọn %s là" % (what, first), fq(post), [fq(x) for x in (p1, p1 / 2, tot, 1 - post)],
+                 "P(%s) = %s; Bayes: (½ · %s) : %s = %s." % (what, fq(tot), fq(p1), fq(tot), fq(post)))
+    if k <= 3:
+        sh = ch([(50, 30, 20), (40, 35, 25), (45, 30, 25), (60, 25, 15), (20, 30, 50), (30, 30, 40)])
+        df = sorted(R_sample([1, 2, 3, 4, 5, 6], 3))
+        R_sh = [Fr(x, 100) for x in sh]
+        D = [Fr(x, 100) for x in df]
+        tot = sum(a * b for a, b in zip(R_sh, D))
+        q = "Ba máy A, B, C sản xuất lần lượt %d%%, %d%%, %d%% sản phẩm của một xưởng, với tỉ lệ phế phẩm lần lượt %d%%, %d%%, %d%%. " % (sh + tuple(df))
+        if k == 2:
+            return M(q + "Lấy ngẫu nhiên một sản phẩm. Xác suất đó là phế phẩm là", dz(tot), [dz(x) for x in (sum(D), D[0] * R_sh[0], tot * 10, tot + Fr(1, 100)) if x < 1],
+                     "P = %s = %s." % (" + ".join("%s · %s" % (dz(a), dz(b)) for a, b in zip(R_sh, D)), dz(tot)))
+        i = ri(0, 2)
+        post = R_sh[i] * D[i] / tot
+        s_ = ("%.2f" % float(post)).replace(".", ",")
+        return M(q + "Lấy được một phế phẩm. Xác suất phế phẩm đó do máy %s sản xuất (làm tròn đến hàng phần trăm) là" % "ABC"[i], s_,
+                 [("%.2f" % float(x)).replace(".", ",") for x in (R_sh[i], D[i] / sum(D), R_sh[i] * D[i], 1 - post)],
+                 "P(phế phẩm) = %s; P(%s | phế phẩm) = %s · %s : %s ≈ %s." % (dz(tot), "ABC"[i], dz(R_sh[i]), dz(D[i]), dz(tot), s_))
+    pb = Fr(ri(2, 8), 10)
+    pa_b, pa_nb = Fr(ri(5, 9), 10), Fr(ri(1, 4), 10)
+    which = ri(0, 2)
+    if which == 0:
+        v, txt, e = (1 - pb) * pa_nb, "P(A ∩ B̄)", "P(A ∩ B̄) = P(B̄) · P(A | B̄) = %s · %s" % (dz(1 - pb), dz(pa_nb))
+    elif which == 1:
+        v, txt, e = pb * (1 - pa_b), "P(Ā ∩ B)", "P(Ā ∩ B) = P(B) · P(Ā | B) = %s · %s" % (dz(pb), dz(1 - pa_b))
+    else:
+        v, txt, e = pb * (1 - pa_b) + (1 - pb) * (1 - pa_nb), "P(Ā)", "P(Ā) = %s · %s + %s · %s" % (dz(pb), dz(1 - pa_b), dz(1 - pb), dz(1 - pa_nb))
+    return M("Cho P(B) = %s, P(A | B) = %s, P(A | B̄) = %s. Tính %s." % (dz(pb), dz(pa_b), dz(pa_nb), txt), dz(v),
+             [dz(x) for x in (pb * pa_b, (1 - pb) * pa_b, 1 - v, pa_nb, pb * pa_nb + Fr(1, 100))], e + " = %s." % dz(v))
+
+
 def pct(f):
     return dz(f * 100)
 
@@ -824,11 +1000,11 @@ def u14():
               ("Nhầm P(B | A) với P(A | B)", "Bayes dùng để «đảo» điều kiện.")],
              [("Vì sao xét nghiệm dương tính chưa chắc là mắc bệnh?", "Khi bệnh hiếm, số người dương tính giả có thể nhiều hơn người bệnh thật."),
               ("Bayes dùng ở đâu?", "Lọc thư rác, chẩn đoán y tế, trí tuệ nhân tạo…")],
-             [S("Xác suất toàn phần", (mkn(m_bayes, "bayes"), 20)),
-              S("Công thức Bayes", (mkn(m_bayes, "bayes"), 20)),
-              S("Xét nghiệm y tế", (mkn(m_bayes, "bayes"), 20)),
-              S("Luyện tập", (mkn(m_bayes, "bayes"), 20)),
-              S("Luyện tập chung", (mkn(m_bayes, "bayes"), 20))])
+             [S("Xác suất toàn phần", (mkn(m_bayes, "bayes"), 10), (mkn(m_bayes2, "bayes2"), 10)),
+              S("Công thức Bayes", (mkn(m_bayes, "bayes"), 10), (mkn(m_bayes2, "bayes2"), 10)),
+              S("Sơ đồ hình cây", (mkn(m_bayes2, "bayes2"), 14), (mkn(m_bayes, "bayes"), 6)),
+              S("Luyện tập", (mkn(m_bayes, "bayes"), 10), (mkn(m_bayes2, "bayes2"), 10)),
+              S("Luyện tập chung", (mkn(m_bayes, "bayes"), 8), (mkn(m_bayes2, "bayes2"), 12))])
 
 
 UNITS = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14]

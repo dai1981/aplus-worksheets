@@ -467,6 +467,144 @@ def m_tron():
                "S = r × r × 3,14 = %s × %s × 3,14 = %s (cm²)." % (sd(r), sd(r), sd(S)))
 
 
+def _ok(d):
+    """小数 2 桁までで割り切れる数だけ"""
+    return d == d.quantize(Dm("0.01"))
+
+
+def _c(xs, u):
+    return ["%s %s" % (sd(x), u) for x in xs if _ok(Dm(x)) and Dm(x) > 0]
+
+
+def m_tg_h():
+    """Biết diện tích và đáy → tìm chiều cao (hoặc đáy)."""
+    a, h = ri(3, 24), ri(2, 18)
+    S = Dm(a * h) / 2
+    if ri(0, 1):
+        return mcq("Hình tam giác có diện tích %s cm² và độ dài đáy %d cm. Chiều cao của hình tam giác là bao nhiêu?" % (sd(S), a),
+                   "%d cm" % h, _c([S / a, S * 2, S - a if S > a else S + a, h * 2], "cm"),
+                   "Chiều cao = diện tích × 2 : đáy = %s × 2 : %d = %d (cm)." % (sd(S), a, h))
+    return mcq("Hình tam giác có diện tích %s cm² và chiều cao %d cm. Độ dài đáy là bao nhiêu?" % (sd(S), h),
+               "%d cm" % a, _c([S / h, S * 2, S + h, a * 2], "cm"),
+               "Đáy = diện tích × 2 : chiều cao = %s × 2 : %d = %d (cm)." % (sd(S), h, a))
+
+
+_PYTH = [(3, 4, 5), (6, 8, 10), (5, 12, 13), (9, 12, 15), (8, 15, 17), (12, 16, 20), (7, 24, 25), (15, 20, 25), (10, 24, 26), (20, 21, 29)]
+
+
+def m_tg_vuong():
+    """Tam giác vuông: chọn đúng hai cạnh góc vuông."""
+    a, b, c = ch(_PYTH)
+    k = ri(1, 3)
+    a, b, c = a * k, b * k, c * k
+    if c > 60:
+        return None
+    S = Dm(a * b) / 2
+    return mcq("Tam giác vuông ABC (góc A vuông) có AB = %d cm, AC = %d cm, BC = %d cm. Diện tích tam giác ABC là bao nhiêu?" % (a, b, c),
+               "%s cm²" % sd(S), ["%s cm²" % sd(Dm(a * c) / 2), "%s cm²" % num(a * b), "%s cm²" % sd(Dm(b * c) / 2), "%s cm²" % num(a + b + c)],
+               "Hai cạnh góc vuông AB và AC là đáy và chiều cao: %d × %d : 2 = %s (cm²). BC là cạnh huyền, không dùng." % (a, b, sd(S)))
+
+
+_TG_CTX = [("Một mảnh đất", "m"), ("Một lá cờ", "dm"), ("Một tấm biển báo", "dm"), ("Một mảnh vườn", "m"), ("Một miếng bìa", "cm"), ("Một cánh buồm", "dm")]
+
+
+def m_tg_loi():
+    """Bài toán có lời: chiều cao bằng một phần đáy."""
+    ctx, u = ch(_TG_CTX)
+    p, q = ch([(1, 2), (2, 3), (3, 4), (3, 5), (4, 5), (1, 3)])
+    a = q * ri(2, 9 if u == "m" else 6)
+    h = a * p // q
+    S = Dm(a * h) / 2
+    return mcq("%s hình tam giác có đáy %d %s, chiều cao bằng %s đáy. Tính diện tích %s đó." % (ctx, a, u, fr(p, q), ctx.split(" ", 1)[1]),
+               "%s %s²" % (sd(S), u), ["%s %s²" % (num(a * h), u), "%s %s²" % (sd(Dm(a * a) / 2), u), "%s %s²" % (sd(Dm(a + h) * 2), u)],
+               "Chiều cao: %d × %s = %d (%s). Diện tích: %d × %d : 2 = %s (%s²)." % (a, fr(p, q), h, u, a, h, sd(S), u))
+
+
+def m_tg_dv():
+    """Đáy và chiều cao khác đơn vị."""
+    a_dm, h_cm = ri(2, 9), ri(11, 45)
+    S = Dm(a_dm * 10 * h_cm) / 2
+    return mcq("Hình tam giác có đáy %d dm và chiều cao %d cm. Diện tích là bao nhiêu xăng-ti-mét vuông?" % (a_dm, h_cm),
+               "%s cm²" % sd(S), ["%s cm²" % sd(Dm(a_dm * h_cm) / 2), "%s cm²" % num(a_dm * 10 * h_cm), "%s cm²" % sd(Dm(a_dm + h_cm) * 10)],
+               "Đổi %d dm = %d cm. Diện tích: %d × %d : 2 = %s (cm²)." % (a_dm, a_dm * 10, a_dm * 10, h_cm, sd(S)))
+
+
+def m_tg_ss():
+    """Tam giác nào có diện tích lớn nhất?"""
+    xs = set()
+    while len(xs) < 4:
+        xs.add((ri(3, 15), ri(3, 15)))
+    xs = sorted(xs)
+    S = [x[0] * x[1] for x in xs]
+    if len(set(S)) < 4:
+        return None
+    i = S.index(max(S))
+    opt = ["đáy %d cm, cao %d cm" % x for x in xs]
+    j = [x[0] + x[1] for x in xs].index(max(x[0] + x[1] for x in xs))
+    return mcq("Trong bốn hình tam giác sau, hình nào có diện tích lớn nhất? (1) %s; (2) %s; (3) %s; (4) %s." % tuple(opt), opt[i], [o for k, o in enumerate(opt) if k != i],
+               "Diện tích lần lượt: %s. Lớn nhất: %s." % ("; ".join("%s cm²" % sd(Dm(s) / 2) for s in S), opt[i]))
+
+
+def m_thang_h():
+    """Biết diện tích và hai đáy → chiều cao; biết diện tích, chiều cao, một đáy → đáy kia."""
+    a, b, h = ri(6, 30), ri(2, 20), ri(2, 16)
+    if a <= b:
+        return None
+    S = Dm((a + b) * h) / 2
+    if ri(0, 1):
+        return mcq("Hình thang có diện tích %s m², hai đáy %d m và %d m. Chiều cao của hình thang là bao nhiêu?" % (sd(S), a, b),
+                   "%d m" % h, _c([S / (a + b), S * 2 / a, S * 2 / b, S * 2 / (a - b), h * 2], "m")[:3],
+                   "Chiều cao = diện tích × 2 : (tổng hai đáy) = %s × 2 : %d = %d (m)." % (sd(S), a + b, h))
+    return mcq("Hình thang có diện tích %s m², chiều cao %d m và đáy lớn %d m. Đáy bé dài bao nhiêu?" % (sd(S), h, a),
+               "%d m" % b, _c([a + b, S / h - a, S * 2 / h, a - b], "m")[:3],
+               "Tổng hai đáy = %s × 2 : %d = %d (m). Đáy bé = %d − %d = %d (m)." % (sd(S), h, a + b, a + b, a, b))
+
+
+def m_thang_loi():
+    """Thửa ruộng hình thang: tính thu hoạch."""
+    b = ri(3, 12) * 5
+    a = b + ri(2, 8) * 5
+    h = ri(2, 10) * 5
+    S = (a + b) * h // 2
+    if (a + b) * h % 2:
+        return None
+    kg = ch([50, 60, 64, 70, 75, 80])
+    tot = S * kg // 100
+    if S * kg % 100:
+        return None
+    return mcq("Một thửa ruộng hình thang có đáy lớn %d m, đáy bé %d m, chiều cao %d m. Cứ 100 m² thu được %d kg thóc. "
+               "Cả thửa ruộng thu được bao nhiêu ki-lô-gam thóc?" % (a, b, h, kg),
+               "%s kg" % num(tot), ["%s kg" % num(S * kg), "%s kg" % num(tot * 2), "%s kg" % sd(Dm(S) * kg / 1000)],
+               "Diện tích: (%d + %d) × %d : 2 = %s (m²). Thóc: %s : 100 × %d = %s (kg)." % (a, b, h, num(S), num(S), kg, num(tot)))
+
+
+def m_thang_tb():
+    """Đáy bé bằng một phần đáy lớn, chiều cao bằng trung bình cộng hai đáy…"""
+    q, p = ch([(3, 2), (4, 3), (5, 3), (5, 4), (2, 1)])
+    a = q * ri(2, 8)
+    b = a * p // q
+    h = (a + b) // 2 if (a + b) % 2 == 0 else None
+    if h is None:
+        return None
+    S = Dm((a + b) * h) / 2
+    return mcq("Hình thang có đáy lớn %d cm, đáy bé bằng %s đáy lớn, chiều cao bằng trung bình cộng của hai đáy. Tính diện tích hình thang." % (a, fr(p, q)),
+               "%s cm²" % sd(S), ["%s cm²" % num((a + b) * h), "%s cm²" % sd(Dm(a * b) / 2), "%s cm²" % sd(Dm(a + b) * a / 2)],
+               "Đáy bé: %d × %s = %d (cm). Chiều cao: (%d + %d) : 2 = %d (cm). Diện tích: (%d + %d) × %d : 2 = %s (cm²)." % (
+                   a, fr(p, q), b, a, b, h, a, b, h, sd(S)))
+
+
+def m_thang_tp():
+    """Hai đáy là số thập phân."""
+    a, b = Dm(ri(30, 120)) / 10, Dm(ri(10, 90)) / 10
+    h = ri(2, 12)
+    if a <= b:
+        return None
+    S = (a + b) * h / 2
+    return mcq("Tính diện tích hình thang có đáy lớn %s dm, đáy bé %s dm, chiều cao %d dm." % (sd(a), sd(b), h), "%s dm²" % sd(S),
+               ["%s dm²" % sd((a + b) * h), "%s dm²" % sd(a * b * h / 2), "%s dm²" % sd(a + b + h)],
+               "S = (%s + %s) × %d : 2 = %s (dm²)." % (sd(a), sd(b), h, sd(S)))
+
+
 HH5 = [("Hình tam giác có ba góc nhọn gọi là gì?", "Tam giác nhọn", ["Tam giác tù", "Tam giác vuông", "Tam giác đều có góc vuông"], "Ba góc đều nhọn: tam giác nhọn."),
        ("Hình tam giác có một góc vuông gọi là gì?", "Tam giác vuông", ["Tam giác nhọn", "Tam giác tù", "Tam giác bẹt"], "Có một góc vuông: tam giác vuông."),
        ("Hình tam giác có một góc tù gọi là gì?", "Tam giác tù", ["Tam giác nhọn", "Tam giác vuông", "Tam giác đều"], "Có một góc tù: tam giác tù."),
@@ -494,11 +632,11 @@ def u8():
               ("Lấy cạnh bên làm chiều cao", "Chiều cao phải vuông góc với đáy.")],
              [("Vì sao phải chia 2?", "Ghép hai tam giác giống nhau được hình bình hành có diện tích đáy × chiều cao."),
               ("Tam giác tù có chiều cao ở đâu?", "Chiều cao có thể nằm ngoài tam giác, kẻ đến phần kéo dài của đáy.")],
-             [("Diện tích hình tam giác", [(named(m_dt_tg, "dt_tg"), 20)]),
-              ("Các loại tam giác", [(named(_bank_h(HH5[:3] + HH5[7:9]), "hh5"), 5), (named(m_dt_tg, "dt_tg"), 15)]),
-              ("Luyện tập", [(named(m_dt_tg, "dt_tg"), 20)]),
-              ("Luyện tập (tiếp)", [(named(m_dt_tg, "dt_tg"), 20)]),
-              ("Luyện tập chung", [(named(m_dt_tg, "dt_tg"), 20)])])
+             [("Diện tích hình tam giác", [(named(m_dt_tg, "dt_tg"), 14), (named(m_tg_ss, "tg_ss"), 6)]),
+              ("Các loại tam giác", [(named(_bank_h(HH5[:3] + HH5[7:9]), "hh5"), 5), (named(m_tg_vuong, "tg_vuong"), 8), (named(m_dt_tg, "dt_tg"), 7)]),
+              ("Tìm đáy và chiều cao", [(named(m_tg_h, "tg_h"), 14), (named(m_dt_tg, "dt_tg"), 6)]),
+              ("Đổi đơn vị", [(named(m_tg_dv, "tg_dv"), 12), (named(m_dt_tg, "dt_tg"), 8)]),
+              ("Giải toán có lời văn", [(named(m_tg_loi, "tg_loi"), 10), (named(m_tg_h, "tg_h"), 4), (named(m_tg_vuong, "tg_vuong"), 3), (named(m_tg_ss, "tg_ss"), 3)])])
 
 
 def u9():
@@ -516,11 +654,11 @@ def u9():
               ("Nhân đáy lớn với đáy bé", "Phải cộng hai đáy rồi nhân chiều cao.")],
              [("Hình chữ nhật có phải hình thang không?", "Có, vì có hai cạnh đối diện song song (thường có hai cặp)."),
               ("Mảnh ruộng hình thang thường gặp ở đâu?", "Ruộng bậc thang, mái nhà, mặt cắt bờ đê…")],
-             [("Diện tích hình thang", [(named(m_dt_thang, "dt_thang"), 20)]),
-              ("Hình thang", [(named(_bank_h(HH5[3:5]), "hh5b"), 2), (named(m_dt_thang, "dt_thang"), 18)]),
-              ("Luyện tập", [(named(m_dt_thang, "dt_thang"), 20)]),
-              ("Tam giác và hình thang", [(named(m_dt_tg, "dt_tg"), 10), (named(m_dt_thang, "dt_thang"), 10)]),
-              ("Luyện tập chung", [(named(m_dt_thang, "dt_thang"), 14), (named(m_dt_tg, "dt_tg"), 6)])])
+             [("Diện tích hình thang", [(named(m_dt_thang, "dt_thang"), 14), (named(m_thang_tp, "thang_tp"), 6)]),
+              ("Hình thang", [(named(_bank_h(HH5[3:5]), "hh5b"), 2), (named(m_dt_thang, "dt_thang"), 10), (named(m_thang_tp, "thang_tp"), 8)]),
+              ("Tìm chiều cao và đáy", [(named(m_thang_h, "thang_h"), 14), (named(m_dt_thang, "dt_thang"), 6)]),
+              ("Tam giác và hình thang", [(named(m_dt_tg, "dt_tg"), 6), (named(m_thang_tb, "thang_tb"), 8), (named(m_tg_h, "tg_h"), 6)]),
+              ("Giải toán có lời văn", [(named(m_thang_loi, "thang_loi"), 10), (named(m_thang_tb, "thang_tb"), 4), (named(m_thang_h, "thang_h"), 6)])])
 
 
 def u10():

@@ -1428,3 +1428,207 @@ def zit_zeile(R):
     s = R.randint(5, 250)
     return it("Ein Zitat steht auf Seite %d in Zeile %d. Wie gibst du die Stelle an?" % (s, z), "(S. %d, Z. %d)" % (s, z),
               ["(Z. %d, S. %d)" % (s, z), "(%d/%d)" % (s, z), "(S. %d)" % z], "Bei Büchern gibt man Seite und Zeile an.")
+
+
+# ================================================================ Mehrzahl: weitere Aufgabenformen
+ZAHLW = ["zwei", "drei", "vier", "fünf", "sechs", "viele"]
+ORT_MZ = ["Im Bild", "Auf dem Foto", "Im Bilderbuch", "Auf dem Plakat", "Auf der Seite", "Auf der Zeichnung"]
+
+
+def mz_luecke(R):
+    """Ergänze: ein Hund, zwei ___"""
+    n = R.choice([x for x in NOMEN if x[2] != x[0]])
+    bad = _bad_plurals(n)
+    if len(bad) < 3:
+        return None
+    z = R.choice(ZAHLW[:5])
+    e = UNBEST[n[1]] if isinstance(UNBEST, dict) and n[1] in UNBEST else ("eine" if n[1] == "f" else "ein")
+    return it("Ergänze: %s %s, %s ___" % (e, b(n[0]), z), n[2], R.sample(bad, 3),
+              "%s %s – %s %s. Nach einer Zahl steht die Mehrzahl." % (e, n[0], z, n[2]))
+
+
+def mz_satz(R):
+    """Im Garten sind drei ___ (Baum)."""
+    n = R.choice([x for x in NOMEN if x[2] != x[0]])
+    bad = _bad_plurals(n)
+    if len(bad) < 3:
+        return None
+    o, z = R.choice(ORT_MZ), R.choice(ZAHLW[1:])
+    v = "sind" if z != "viele" else "gibt es"
+    q = "%s %s %s ___. (%s)" % (o, v, z, n[0]) if v == "sind" else "%s gibt es viele ___. (%s)" % (o, n[0])
+    return it("Setze das Wort in der Mehrzahl ein: " + q, n[2], R.sample(bad, 3),
+              "%s → die %s: %s" % (n[0], n[2], q.split(" (")[0].replace("___", n[2])))
+
+
+def mz_welches(R, plural=True):
+    """Welches Wort steht in der Mehrzahl? / in der Einzahl?"""
+    xs = R.sample([x for x in NOMEN if x[2] != x[0] and x[0] not in [y[2] for y in NOMEN]], 4)
+    if plural:
+        right = "die " + xs[0][2]
+        w = ["%s %s" % (ART[x[1]], x[0]) for x in xs[1:]]
+        return it("Welches Wort steht in der <b>Mehrzahl</b>?", right, w,
+                  "%s ist Mehrzahl (viele). Die anderen Wörter stehen in der Einzahl." % right)
+    right = "%s %s" % (ART[xs[0][1]], xs[0][0])
+    w = ["die " + x[2] for x in xs[1:]]
+    return it("Welches Wort steht in der <b>Einzahl</b>?", right, w,
+              "%s ist Einzahl (ein Ding). Die anderen Wörter stehen in der Mehrzahl." % right)
+
+
+def mz_welches_e(R):
+    return mz_welches(R, False)
+
+
+MZ_ENDE = {"e": "-e", "en": "-en/-n", "er": "-er", "s": "-s", "0": "keine Endung"}
+
+
+def _ende(n):
+    s, p = n[0], n[2]
+    base = umlaut(s) if p.startswith(umlaut(s)) and umlaut(s) != s else s
+    if p == s or p == base:
+        return "0"
+    rest = p[len(base):] if p.startswith(base) else None
+    if rest in ("en", "n"):
+        return "en"
+    if rest in ("e", "er", "s"):
+        return rest
+    return None
+
+
+def mz_endung(R):
+    """Welche Endung bekommt das Wort in der Mehrzahl?"""
+    n = R.choice(NOMEN)
+    k = _ende(n)
+    if k is None:
+        return None
+    right = MZ_ENDE[k]
+    w = [v for kk, v in MZ_ENDE.items() if kk != k]
+    R.shuffle(w)
+    um = " Dazu kommt ein Umlaut." if umlaut(n[0]) != n[0] and n[2].startswith(umlaut(n[0])) else ""
+    return it("Welche Endung bekommt %s in der Mehrzahl?" % b("%s %s" % (ART[n[1]], n[0])), right, w[:3],
+              "%s %s – die %s: %s.%s" % (ART[n[1]], n[0], n[2], right, um))
+
+
+def mz_umlaut(R):
+    """Welches Wort bekommt in der Mehrzahl einen Umlaut?"""
+    yes = [x for x in NOMEN if umlaut(x[0]) != x[0] and x[2].startswith(umlaut(x[0]))]
+    no = [x for x in NOMEN if umlaut(x[0]) != x[0] and not x[2].startswith(umlaut(x[0]))] + \
+         [x for x in NOMEN if umlaut(x[0]) == x[0]]
+    a = R.choice(yes)
+    w = R.sample(no, 3)
+    return it("Welches Wort bekommt in der Mehrzahl einen <b>Umlaut</b> (ä, ö, ü, äu)?", "%s %s" % (ART[a[1]], a[0]),
+              ["%s %s" % (ART[x[1]], x[0]) for x in w],
+              "%s %s – die %s. %s" % (ART[a[1]], a[0], a[2], "; ".join("%s – %s" % (x[0], x[2]) for x in w) + "."))
+
+
+def mz_falsch(R):
+    """Welches Paar ist falsch?"""
+    xs = R.sample([x for x in NOMEN if x[2] != x[0]], 4)
+    bad = _bad_plurals(xs[0])
+    if not bad:
+        return None
+    wb = R.choice(bad)
+    right = "%s %s – die %s" % (ART[xs[0][1]], xs[0][0], wb)
+    w = ["%s %s – die %s" % (ART[x[1]], x[0], x[2]) for x in xs[1:]]
+    return it("Bei welchem Paar ist die Mehrzahl <b>falsch</b>?", right, w,
+              "Richtig heißt es: %s %s – die %s." % (ART[xs[0][1]], xs[0][0], xs[0][2]))
+
+
+def mz_gleich(R):
+    """Welches Wort sieht in der Mehrzahl gleich aus?"""
+    same = [x for x in NOMEN if x[2] == x[0]]
+    diff = [x for x in NOMEN if x[2] != x[0]]
+    a = R.choice(same)
+    w = R.sample(diff, 3)
+    return it("Bei welchem Wort ändert sich in der Mehrzahl nur der Begleiter?", "%s %s" % (ART[a[1]], a[0]),
+              ["%s %s" % (ART[x[1]], x[0]) for x in w],
+              "%s %s – die %s: Nur der Begleiter wird zu die." % (ART[a[1]], a[0], a[2]))
+
+
+# ================================================================ Wörtliche Rede: weitere Aufgabenformen
+def _rede(R):
+    s, z = R.choice(REDE)
+    sp = R.choice(NAMES)
+    vb = R.choice(REDE_V[z])
+    if vb == "will wissen":
+        vb = "fragt"
+    return s, z, sp, vb
+
+
+def rede_zeichen(R):
+    """Welches Zeichen gehört an die Lücke?"""
+    s, z, sp, vb = _rede(R)
+    k = R.choice(["dp", "komma", "ende"])
+    if k == "dp":
+        q = "%s %s ___ „%s%s“" % (sp, vb, s, z)
+        right, w, e = ":", [",", ".", "–"], "Der Begleitsatz steht vorn. Danach kommt ein Doppelpunkt."
+    elif k == "komma":
+        q = "„%s%s“ ___ %s %s." % (s, "" if z == "." else z, vb, sp)
+        right, w, e = ",", [":", ".", "!"], "Der Begleitsatz steht hinten. Nach dem Anführungszeichen kommt ein Komma."
+    else:
+        if z == ".":
+            return None
+        q = "%s %s: „%s ___“" % (sp, vb, s)
+        right = z
+        w = [x for x in (".", "?", "!", ",") if x != z]
+        e = "Das ist eine %s. Das Zeichen steht vor dem schließenden Anführungszeichen." % ("Frage" if z == "?" else "Aufforderung oder ein Ausruf")
+    return it("Welches Zeichen gehört in die Lücke? " + q, right, w, e)
+
+
+def rede_wer(R):
+    """Was sagt die Person wörtlich?"""
+    s, z, sp, vb = _rede(R)
+    others = [x for x, _ in REDE if x != s]
+    w = R.sample(others, 2) + ["%s %s" % (sp, vb)]
+    if R.random() < 0.5:
+        sent = "%s %s: „%s%s“" % (sp, vb, s, z)
+    else:
+        sent = "„%s%s“, %s %s." % (s, "" if z == "." else z, vb, sp)
+    return it("Was sagt %s wörtlich? %s" % (sp, sent), s, w,
+              "Die wörtliche Rede steht zwischen den Anführungszeichen: „%s“." % s)
+
+
+def rede_begleit(R):
+    """Wo steht der Begleitsatz?"""
+    s, z, sp, vb = _rede(R)
+    if R.random() < 0.5:
+        sent, right = "%s %s: „%s%s“" % (sp, vb, s, z), "vor der wörtlichen Rede"
+    else:
+        sent, right = "„%s%s“, %s %s." % (s, "" if z == "." else z, vb, sp), "nach der wörtlichen Rede"
+    w = [x for x in ("vor der wörtlichen Rede", "nach der wörtlichen Rede", "in der Mitte der Rede", "Es gibt keinen Begleitsatz.") if x != right]
+    return it("Wo steht der Begleitsatz? %s" % sent, right, w,
+              "Der Begleitsatz ist „%s %s“. Er steht %s." % (sp, vb, right))
+
+
+def rede_umstellen(R):
+    """Stelle um: Begleitsatz nach hinten / nach vorn."""
+    s, z, sp, vb = _rede(R)
+    zv = "" if z == "." else z
+    if R.random() < 0.5:
+        src = "%s %s: „%s%s“" % (sp, vb, s, z)
+        right = "„%s%s“, %s %s." % (s, zv, vb, sp)
+        w = ["„%s%s“, %s %s." % (s, z if z == "." else "", vb, sp) if z == "." else "„%s“%s %s %s." % (s, z, vb, sp),
+             "„%s%s“ %s %s." % (s, zv, vb, sp), "%s „%s%s“, %s." % (vb.capitalize(), s, zv, sp)]
+        q = "Stelle den Begleitsatz nach hinten: %s" % src
+    else:
+        src = "„%s%s“, %s %s." % (s, zv, vb, sp)
+        right = "%s %s: „%s%s“" % (sp, vb, s, z)
+        w = ["%s %s, „%s%s“" % (sp, vb, s, z), "%s %s „%s%s“" % (sp, vb, s, z), "%s %s: „%s“%s" % (sp, vb, s, z)]
+        q = "Stelle den Begleitsatz nach vorn: %s" % src
+    if len(set(w + [right])) < 4:
+        return None
+    return it(q, right, w, "Richtig: %s" % right)
+
+
+def rede_falsch(R):
+    """Welcher Satz ist falsch geschrieben?"""
+    good = []
+    while len(good) < 3:
+        x = woertl_rede(R)
+        if x and x["c"][x["a"]] not in good:
+            good.append(x["c"][x["a"]])
+    y = woertl_rede(R)
+    if not y:
+        return None
+    bad = [c for i, c in enumerate(y["c"]) if i != y["a"]][0]
+    return it("Welcher Satz ist <b>falsch</b> geschrieben?", bad, good,
+              "Falsch ist: %s – Richtig wäre: %s" % (bad, y["c"][y["a"]]))
