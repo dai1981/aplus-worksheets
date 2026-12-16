@@ -162,7 +162,10 @@ def arithmetic(G):
         return mcq("Work out %s + %s" % (f(a), f(b)), f(ans), [f(round(ans + 1, 2)), f(round(ans - 0.1, 2)), f(round(ans * 10, 1)), f(round(ans + 0.01, 2))],
                    "Line up the decimal points. %s + %s = <b>%s</b>." % (f(a), f(b), f(ans)))
 
-    sets = G.sets([(1, one)])
+    import uk_sats_var as V
+    gm = lambda R, lv: (R.randint(12, 999), R.randint(3, 9) if lv < 0.5 else R.randint(12, 49))
+    gd = lambda R, lv: (lambda b: (R.randint(12, 400) * b, b))(R.randint(3, 9) if lv < 0.5 else R.randint(11, 25))
+    sets = G.sets([(8, one)] + V.whole("mul", gm)[:3] + V.whole("div", gd)[:3] + V.addsub()[:2] + V.orderops()[:1])
     body = lesson(
         "<p>11+ tests expect quick, accurate written methods: column addition and subtraction, short and long multiplication, "
         "and short division. Always <b>estimate first</b> so you can spot an answer that is far too big or too small.</p>"

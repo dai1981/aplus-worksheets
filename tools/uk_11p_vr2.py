@@ -104,6 +104,11 @@ def hidden_words(G):
         q = ("A <b>%d-letter word</b> is hidden at the end of one word and the start of the next. Which word is it?"
              "<br><i>%s</i>" % (n, s))
         e = "%s → <b>%s</b>. The other letter groups are not words." % (" ".join(hl), ans)
+        if R.random() < 0.35:
+            pl = [" ".join(w.strip(".,") for w in orig[j:j + 2]) for j in range(len(orig) - 1)]
+            good = pl[i]
+            return mcq("A <b>%d-letter word</b> is hidden across two words that are next to each other. Which two words hide it?<br><i>%s</i>" % (n, s),
+                       good, [x for x in pl if x != good], e)
         return mcq(q, ans, wr, e)
 
     sets = G.sets([(1, one)])
@@ -156,6 +161,10 @@ def missing_letter(G):
         q = ("Find the <b>one letter</b> that ends the first word and starts the second word in <b>both</b> pairs."
              "<br><b>%s [ ? ] %s &nbsp; &nbsp; %s [ ? ] %s</b>" % (pa, sb, pc, sd))
         e = "With <b>%s</b>: %s and %s, %s and %s." % (x, a, b, c, d)
+        if R.random() < 0.3:
+            alt = [pa + y for y in wr if not V(pa + y)][:3] if True else []
+            return mcq("The same letter completes all four words.<br><b>%s [ ? ] %s &nbsp; &nbsp; %s [ ? ] %s</b><br>Which word does it make at the start of the first pair?" % (pa, sb, pc, sd),
+                       a, alt, e)
         return mcq(q, x, wr, e)
 
     sets = G.sets([(1, one)])
@@ -218,6 +227,17 @@ def move_letter(G):
              "<br><b>%s &nbsp; &nbsp; %s</b>" % (w1.upper(), w2.upper()))
         e = "Take <b>%s</b> out of %s to make <b>%s</b>, and put it into %s to make <b>%s</b>." % (
             c.upper(), w1.upper(), r1.upper(), w2.upper(), n2.upper())
+        if R.random() < 0.3:
+            good = "%s and %s" % (r1.upper(), n2.upper())
+            bad = []
+            for y in opts:
+                if y in w1:
+                    i = w1.index(y)
+                    r = w1[:i] + w1[i + 1:]
+                    bad.append("%s and %s" % (r.upper(), (w2[:1] + y + w2[1:]).upper()))
+            bad.append("%s and %s" % (w1.upper(), n2.upper()))
+            return mcq("Move <b>one letter</b> from the first word to the second word to make <b>two new words</b>. Which two words do you make?"
+                       "<br><b>%s &nbsp; &nbsp; %s</b>" % (w1.upper(), w2.upper()), good, bad, e)
         return mcq(q, c.upper(), [y.upper() for y in opts], e)
 
     sets = G.sets([(1, one)])
@@ -339,7 +359,33 @@ def _close(rel, R, lv, name):
         return None
     y = R.choice(good)
     k = R.random()
-    if lv < 0.2 or k < 0.45:
+    if k < 0.15 and rel is syn and len(good) >= 3:          # which is NOT a synonym
+        three = R.sample(good, 3)
+        bad = [w for w in sorted(OPP.get(x, ())) + R.sample(ALLW, 12) if w != x and not syn(x, w) and w not in three]
+        if not bad:
+            return None
+        odd = bad[0]
+        return mcq("Which word does <b>not</b> mean the same as <b>%s</b>?" % x, odd, three,
+                   "%s all mean nearly the same as %s. <b>%s</b> does not." % (", ".join(three), x, odd))
+    if k < 0.3:                                              # which pair
+        pairs, tries = [], 0
+        while len(pairs) < 3 and tries < 60:
+            tries += 1
+            a, b = R.sample(ALLW, 2)
+            if not rel(a, b) and not syn(a, b) and not opp(a, b) and (a, b) not in pairs:
+                pairs.append((a, b))
+        if rel is syn:
+            trap = sorted(OPP.get(x, ()))
+            if trap:
+                pairs[0] = (x, trap[0])
+        else:
+            trap = [w for w in ALLW if syn(x, w)]
+            if trap:
+                pairs[0] = (x, trap[0])
+        good_p = "%s – %s" % (x, y)
+        return mcq("Which pair of words %s?" % ("mean the same" if rel is syn else "are opposites"), good_p,
+                   ["%s – %s" % p for p in pairs], "<b>%s</b> %s %s." % (y, "means nearly the same as" if rel is syn else "is the opposite of", x))
+    if lv < 0.2 or k < 0.55:
         wr = [w for w in R.sample(ALLW, 15) if w != x and not rel(x, w) and not syn(x, w) and w != y]
         if rel is syn:     # an opposite is a good trap
             wr = sorted(OPP.get(x, ()))[:1] + wr
@@ -465,6 +511,21 @@ def odd_two(G):
         R.shuffle(wr)
         q = "Three of these words are related in some way. Which <b>two</b> do not belong?<br><b>%s</b>" % " &nbsp; ".join(allw)
         e = "%s are all %s. <b>%s</b> are %s." % (", ".join(_show(w, A) for w in a3), A, ans, B)
+        if R.random() < 0.35:
+            four = [w for w in D.CAT[A] if w not in a3 and B not in MEM[w] and len(MEM[w]) == 1]
+            if not four:
+                return None
+            g = _show(R.choice(four), A)
+            others = [c for c in cats if c != A]
+            bad = [_show(w, B) for w in b2]
+            for c in R.sample(others, len(others)):
+                ws = [w for w in D.CAT[c] if A not in MEM[w] and len(MEM[w]) == 1]
+                if ws:
+                    bad.append(_show(R.choice(ws), c))
+                if len(bad) == 4:
+                    break
+            return mcq("Which word belongs with these three?<br><b>%s</b>" % " &nbsp; ".join(_show(w, A) for w in a3), g, bad,
+                       "%s are all %s, and so is <b>%s</b>." % (", ".join(_show(w, A) for w in a3), A, g))
         return mcq(q, ans, wr, e)
 
     sets = G.sets([(1, one)])
@@ -568,6 +629,9 @@ def missing_three(G):
         shown = " ".join(list(pre.upper())) + (" " if pre else "") + "_ _ _" + (" " if suf else "") + " ".join(list(suf.upper()))
         q = "Three letters next to each other are missing from this word. They spell a <b>three-letter word</b>. Which one?<br><b>%s</b>" % shown
         e = "%s + <b>%s</b> + %s = <b>%s</b>." % (pre.upper() or "–", t.upper(), suf.upper() or "–", w.upper())
+        if R.random() < 0.3:
+            return mcq("A three-letter word fits in the gap to make a longer word. Which longer word is it?<br><b>%s</b>" % shown,
+                       w.upper(), [(pre + x + suf).upper() for x in wr], e)
         return mcq(q, t.upper(), [x.upper() for x in wr], e)
 
     sets = G.sets([(1, one)])
@@ -629,6 +693,11 @@ def word_ladders(G):
         q = ("Change <b>one letter</b> at a time to turn the first word into the last word. Each step must make a real word. "
              "Which word goes in the middle?<br><b>%s → ? → %s</b>" % (a.upper(), b.upper()))
         e = "%s → <b>%s</b> → %s: one letter changes each time." % (a.upper(), m.upper(), b.upper())
+        if R.random() < 0.3:
+            good = "%s → %s → %s" % (a.upper(), m.upper(), b.upper())
+            bad = ["%s → %s → %s" % (a.upper(), x.upper(), b.upper()) for x in wr[:3]]
+            return mcq("Which of these is a correct word ladder? Only one letter may change at each step, and every step must be a real word.",
+                       good, bad, e)
         return mcq(q, m.upper(), [x.upper() for x in wr], e)
 
     sets = G.sets([(1, one)])

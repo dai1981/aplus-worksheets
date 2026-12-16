@@ -248,7 +248,7 @@ def series(G):
         opts, L = got
         row = [("?",) if i == miss else ("f", pics[i], "") for i in range(N)]
         e = "Look at what changes: %s. So the missing figure is <b>%s</b>." % ("; ".join(says), L)
-        return mk("Which figure completes the series?", [row, options(opts)], "series of figures, answers A to D",
+        return mk(("Which figure comes next in the series?" if miss == N - 1 else "Which figure should go at the start of the series?" if miss == 0 else "Which figure is missing from the series?"), [row, options(opts)], "series of figures, answers A to D",
                   L, e, "|".join(key(p) for p in pics))
 
     sets = G.sets([(1, one)])

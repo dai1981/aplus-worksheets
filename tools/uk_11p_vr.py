@@ -71,6 +71,18 @@ def letter_series(G):
             e = "First letters move %s (%s), second letters move %s (%s), so the next pair is <b>%s</b>." % (
                 sg(k1), " ".join(p[0] for p in seq[:-1]), sg(k2), " ".join(p[1] for p in seq[:-1]), ans)
             q = "Find the next pair of letters in the series.<br><b>%s ?</b>" % " ".join(seq[:-1])
+            f = R.random()
+            if f < 0.3:                                          # a missing pair in the middle
+                g = R.randint(1, n - 1)
+                x, y = seq[g]
+                wr = [sh(x, 1) + y, x + sh(y, 1), sh(x, -1) + y, x + sh(y, -1), y + x]
+                return mcq("Find the missing pair of letters in the series.<br><b>%s</b>" % " ".join("?" if i == g else p for i, p in enumerate(seq)),
+                           seq[g], wr, "First letters move %s and second letters move %s, so the missing pair is <b>%s</b>." % (sg(k1), sg(k2), seq[g]))
+            if f < 0.45:                                         # which pair would come two places later
+                a2 = A[(a + k1 * (n + 1)) % 26] + A[(b + k2 * (n + 1)) % 26]
+                wr = [ans, sh(a2[0], 1) + a2[1], a2[0] + sh(a2[1], -1), a2[::-1]]
+                return mcq("The series carries on in the same way. Which pair comes <b>two places</b> after the last pair shown?<br><b>%s</b>" % " ".join(seq[:-1]),
+                           a2, wr, "The next pair is %s, and the one after that is <b>%s</b>." % (ans, a2))
             return mcq(q, ans, wr, e)
         # growing steps (+1, +2, +3 ...) or a two-letter pair where one letter grows
         a, b = A.index(R.choice(A)), A.index(R.choice(A))
@@ -174,6 +186,29 @@ def number_series(G):
             wr = [seq[-1] + 1, seq[-2] * 2, seq[-1] - 1, seq[-2] + (seq[-2] - seq[-3])]
         if min(seq) < 0:
             return None
+        form = R.random()
+        if form < 0.2 and len(seq) >= 6:                       # a gap in the middle
+            g = R.randint(2, len(seq) - 3)
+            show = ", ".join("?" if i == g else str(x) for i, x in enumerate(seq))
+            v = seq[g]
+            wr = [v + 1, v - 1, seq[g - 1] + seq[g + 1] - v + 2 if seq[g - 1] + seq[g + 1] - v + 2 != v else v + 2, v + (seq[g + 1] - seq[g - 1])]
+            return mcq("What is the missing number in this series?<br><b>%s</b>" % show, v, [x for x in wr if x >= 0],
+                       "%s So the missing number is <b>%d</b>." % (why, v))
+        if form < 0.35:                                         # the next two numbers
+            nxt = seq[-1]
+            q = "What are the next two numbers in the series?<br><b>%s, ?, ?</b>" % ", ".join(str(x) for x in seq[:-2])
+            ans = "%d, %d" % (seq[-2], nxt)
+            wr = ["%d, %d" % (seq[-2], x) for x in wr if x >= 0 and x != nxt][:2] + ["%d, %d" % (seq[-2] + 1, nxt + 1), "%d, %d" % (nxt, seq[-2])]
+            return mcq(q, ans, wr, "%s The next two numbers are <b>%s</b>." % (why, ans))
+        if form < 0.5 and len(seq) >= 6:                       # one number is wrong
+            g = R.randint(1, len(seq) - 2)
+            bad = seq[g] + R.choice((1, -1, 2, -2, 10))
+            if bad < 0 or bad in seq:
+                return None
+            show = seq[:g] + [bad] + seq[g + 1:]
+            return mcq("One number in this series is wrong. Which one?<br><b>%s</b>" % ", ".join(str(x) for x in show), bad,
+                       [x for i, x in enumerate(show) if i != g and i not in (0,)][:5],
+                       "%s So <b>%d</b> should be %d." % (why, bad, seq[g]))
         q = "What number comes next?<br><b>%s, ?</b>" % ", ".join(str(x) for x in seq[:-1])
         e = "%s The answer is <b>%d</b>." % (why, seq[-1])
         return mcq(q, seq[-1], [x for x in wr if x >= 0], e)
@@ -343,6 +378,19 @@ def letter_analogies(G):
         R.shuffle(wr)
         q = "Find the letters that complete the sentence in the best way.<br><b>%s</b> is to <b>%s</b> as <b>%s</b> is to <b>?</b>" % (a, fa, b)
         e = "From %s to %s %s. Do the same to %s: <b>%s</b>." % (a, fa, why, b, fb)
+        fq = R.random()
+        if fq < 0.3:                                            # the third part is missing
+            back = [x for x in ["".join(sh(c, 1) for c in b), b[::-1], b[:-1] + sh(b[-1], 1), sh(b[0], -1) + b[1:], fb] if x != b]
+            if any(f(x) == fb for x in back):
+                return None
+            return mcq("Find the letters that complete the sentence in the best way.<br><b>%s</b> is to <b>%s</b> as <b>?</b> is to <b>%s</b>" % (a, fa, fb),
+                       b, back, "From %s to %s %s. Which letters change in the same way to make %s? <b>%s</b>." % (a, fa, why, fb, b))
+        if fq < 0.45:                                           # which pair follows the same rule
+            c = "".join(R.choice(A) for _ in range(L))
+            good = "%s → %s" % (c, f(c))
+            bad = ["%s → %s" % (c, x) for x in ("".join(sh(ch, 1) for ch in c), c[::-1], "".join(mirror(ch) for ch in c) if f(c) != "".join(mirror(ch) for ch in c) else c[1:] + c[0], f(c)[:-1] + sh(f(c)[-1], 1)) if x != f(c)]
+            return mcq("Which pair follows the same rule as <b>%s → %s</b>?" % (a, fa), good, bad,
+                       "In %s → %s, %s. Only <b>%s</b> does the same." % (a, fa, why, good))
         return mcq(q, fb, wr, e)
 
     sets = G.sets([(1, one)])
@@ -410,6 +458,26 @@ def number_connections(G):
         R.shuffle(wr)
         wr = [v3 + 1, v3 - 1] + wr if lv < 0.3 else wr + [v3 + 1]
         rule = name.replace("a", "first").replace("b", "second")
+        fq = R.random()
+        if fq < 0.25:
+            others = [nm.replace("a", "first").replace("b", "second") for nm, g, _ in RULES
+                      if nm != name and not all(g(x, y) == v for x, y, v in rows)]
+            R.shuffle(others)
+            return mcq("In each group the number in brackets is made from the two outside numbers in the same way.<br><b>%d (%d) %d &nbsp; %d (%d) %d &nbsp; %d (%d) %d</b><br>Which rule is used?" % (
+                a1, v1, b1, a2, v2, b2, a3, v3, b3), rule, others,
+                "Test each rule on every group: %s. The rule is <b>%s</b>." % ("; ".join(name.replace("a", str(x)).replace("b", str(y)) + " = %d" % v for x, y, v in rows), rule))
+        if fq < 0.4:
+            bad = v3 + R.choice((1, -1, 2, 3))
+            if bad < 0:
+                return None
+            gs = ["%d (%d) %d" % (a1, v1, b1), "%d (%d) %d" % (a2, v2, b2), "%d (%d) %d" % (a3, bad, b3)]
+            a4, b4 = R.randint(2, 12), R.randint(1, 10)
+            v4 = f(a4, b4)
+            if v4 is None or v4 < 0 or "−" in name and a4 <= b4:
+                return None
+            gs.append("%d (%d) %d" % (a4, v4, b4))
+            return mcq("Three of these groups follow the same rule. Which group does <b>not</b>?", gs[2], [gs[0], gs[1], gs[3]],
+                       "The rule is %s. For %d and %d it gives %d, not %d, so <b>%s</b> is the odd one out." % (rule, a3, b3, v3, bad, gs[2]))
         e = "The middle number is %s: %s. So %s = <b>%d</b>." % (rule, "; ".join(
             name.replace("a", str(a)).replace("b", str(b)) + " = %d" % v for a, b, v in rows[:2]), name.replace("a", str(a3)).replace("b", str(b3)), v3)
         return mcq(q, v3, wr, e)
@@ -485,6 +553,26 @@ def letters_numbers(G):
         for k in L:
             work = work.replace(k, str(val[k]))
         e = "%s = %d, and %d is the value of <b>%s</b>." % (work, v, v, a)
+        fq = R.random()
+        if fq < 0.25:                                   # which calculation equals a given letter
+            other = []
+            for _ in range(40):
+                x, y = R.sample(L, 2)
+                for ex2, v2 in (("%s + %s" % (x, y), val[x] + val[y]), ("%s × %s" % (x, y), val[x] * val[y]), ("%s − %s" % (x, y), val[x] - val[y])):
+                    if v2 != v and ex2 not in other and ex2 != ex:
+                        other.append(ex2)
+            if len(other) < 3:
+                return None
+            R.shuffle(other)
+            return mcq("%s.<br>Which calculation is equal to <b>%s</b>?" % (key, a), ex, other[:3],
+                       "%s = %d = %s, so the answer is <b>%s</b>." % (work, v, a, ex))
+        if fq < 0.4:                                    # a letter has an unknown value
+            hide = R.choice([k for k in L if k in ex and ex.count(k) == 1 and k != a])
+            key2 = ", ".join("%s = %d" % (k, val[k]) for k in L if k != hide)
+            q2 = "%s.<br><b>%s = %s</b>. What number is <b>%s</b>?" % (key2, ex, a, hide)
+            wr2 = [val[hide] + 1, val[hide] - 1, val[hide] + 2, val[hide] * 2, v]
+            return mcq(q2, val[hide], [w for w in wr2 if w > 0 and w != val[hide]],
+                       "%s = %d, so %s must be <b>%d</b>: %s = %d." % (a, v, hide, val[hide], work, v))
         return mcq(q, a, wr, e)
 
     sets = G.sets([(1, one)])
@@ -549,6 +637,32 @@ def complete_sum(G):
             return None
         q = "Find the number that completes the sum.<br><b>%s = %s</b>" % (left, right)
         e = "%s = %d, so %s must also equal %d. The missing number is <b>%d</b>." % (left, v, right, v, x)
+        fq = R.random()
+        if fq < 0.2:                                   # which sign
+            sign = right.replace("?", str(x))
+            opts = []
+            for op in ("+", "−", "×", "÷"):
+                cand = sign.replace(kind, op, 1) if kind in sign else sign
+                opts.append(cand)
+            num = right.replace("?", str(x)).replace(kind, " ").split()
+            if len(num) != 2:
+                return None
+            p1, p2 = int(num[0]), int(num[1])
+            vals = {"+": p1 + p2, "−": p1 - p2, "×": p1 * p2, "÷": p1 / p2}
+            if sum(1 for o in vals if vals[o] == v) != 1:
+                return None
+            return mcq("Which sign makes this correct?<br><b>%s = %d ▢ %d</b>" % (left, p1, p2), kind, [o for o in "+−×÷" if o != kind],
+                       "%s = %d, and %d %s %d = %d. The sign is <b>%s</b>." % (left, v, p1, kind, p2, v, kind))
+        if fq < 0.35:                                  # true or false
+            wrongv = x + R.choice((1, -1, 2))
+            if wrongv <= 0:
+                return None
+            good = "%s = %s" % (left, right.replace("?", str(x)))
+            bads = ["%s = %s" % (left, right.replace("?", str(wrongv)))]
+            for d in (2, 3, -2, 5):
+                if x + d > 0 and x + d != wrongv:
+                    bads.append("%s = %s" % (left, right.replace("?", str(x + d))))
+            return mcq("Which of these is correct?", good, bads[:3], "%s = %d, and only <b>%s</b> balances." % (left, v, good))
         wr = [v, x + 1, x - 1, x + 2, x * 2]
         R.shuffle(wr)
         return mcq(q, x, [w for w in wr if w > 0], e)

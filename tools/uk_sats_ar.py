@@ -241,7 +241,7 @@ def add_sub(G):
             e = "Use the inverse: %s + %s = <b>%s</b>." % (ds(a), ds(b), ds(a + b))
         return mcq("What number goes in the box?<br><b>%s</b>" % q, ds(ans), W(wr), e)
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.addsub())
     body = lesson(
         "<p>The arithmetic paper always starts with additions and subtractions of whole numbers, some small enough to do in your head and "
         "some that need the <b>column method</b>. Line up the ones, add or subtract from the right, and carry or exchange carefully.</p>"
@@ -346,7 +346,7 @@ def tens(G):
         return mcq("What number goes in the box?<br><b>%s</b>" % q, ds(ans), W(wr),
                    "Count how many places the digits move, or use the inverse. The missing number is <b>%s</b>." % ds(ans))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.tens())
     body = lesson(
         "<p>Multiplying by 10, 100 or 1,000 moves every digit 1, 2 or 3 places to the <b>left</b>, so the number gets bigger. "
         "Dividing moves the digits to the <b>right</b>. The decimal point does not move; zeros fill empty places.</p>"
@@ -638,7 +638,7 @@ def order_ops(G):
             "powers (² means × itself, ³ means × itself three times), then " if sq else "", s, ds(v))
         return mcq(B(s), ds(v), W(wr), e)
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.orderops())
     body = lesson(
         "<p>When a calculation has more than one operation, the order matters. Use <b>BIDMAS</b>: Brackets, Indices (powers), "
         "Division and Multiplication, then Addition and Subtraction.</p>"
@@ -782,7 +782,7 @@ def add_frac(G):
             return None
         return mcq(B(s), fs(ans), FW(wr, ans), e)
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.frac_as())
     body = lesson(
         "<p>You can only add or subtract fractions when the <b>denominators are the same</b>. If they are different, change them into "
         "equivalent fractions with a common denominator, then add or subtract the numerators. The denominator stays the same.</p>"
@@ -942,7 +942,7 @@ def of_amounts(G):
             how = "1%% of %s is %s, so %s%% is %s × %s" % (ds(n), ds(Fr(n, 100)), ps, ds(Fr(n, 100)), ps)
         return mcq(B("%s%% of %s" % (ps, ds(n))), ds(ans), W(wr), "%s = <b>%s</b>." % (how, ds(ans)))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.of_amounts())
     body = lesson(
         "<p>To find a <b>fraction of an amount</b>, divide by the denominator and multiply by the numerator: 3/8 of 480 = 480 ÷ 8 × 3 = 180.</p>"
         "<p>To find a <b>percentage</b>, build it from easy parts: 10% (divide by 10), 5% (half of 10%), 1% (divide by 100), "
@@ -1026,7 +1026,7 @@ def decimals(G):
         return mcq(B("%s ÷ %d" % (ds(a), n)), ds(q), W(wr),
                    "Use short division and keep the decimal point in line: %s ÷ %d = <b>%s</b>. Check: %s × %d = %s." % (ds(a), n, ds(q), ds(q), n, ds(a)))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.decimals())
     body = lesson(
         "<p>When adding or subtracting decimals, always <b>line up the decimal points</b> and fill empty places with zeros: 6.3 + 2.81 is 6.30 + 2.81. "
         "When subtracting from a whole number, write it with zeros: 15 − 3.47 is 15.00 − 3.47.</p>"
