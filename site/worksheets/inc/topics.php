@@ -1842,6 +1842,8 @@ function topic_defs_english_kr() {
 function topic_defs($country = null, $subject = null) {
     if ($country === 'jp' || $country === 'no' || $country === 'dk') return array();   // Japan, Norway, Denmark: no topic pages yet
     if ($subject === 'social-studies') return topic_defs_social_us();
+    if ($country === 'uk' && $subject === 'history') return topic_defs_history_uk();
+    if ($country === 'uk' && $subject === 'geography') return topic_defs_geography_uk();
     if ($subject === 'ela' || (in_array($country, array('ca-on', 'ca-bc', 'ph'), true) && in_array($subject, array('language', 'english', 'english-language-arts'), true))) return topic_defs_ela();
     if ($subject === 'english' && in_array($country, array('uk', 'au', 'sg', 'in', 'za', 'ng', 'ie', 'nz', 'my'), true)) return topic_defs_english_uk();
     if ($subject === 'english' && $country === 'kr') return topic_defs_english_kr();
@@ -2540,6 +2542,36 @@ function topic_defs_social_us() {
             'blurb' => 'Maps and globes, latitude and longitude, landforms and climate, regions of the United States and the world, and population and resources.'),
         'economics' => array('name' => 'Economics', 'in' => '/(econom|supply|demand|money|market|trade|banking|personal-finance|scarcity|goods-and-services|business|gdp|inflation|fiscal)/', 'out' => '/^$/',
             'blurb' => 'Scarcity and choices, supply and demand, markets and money, banks and the Federal Reserve, trade and personal finance.'),
+    );
+}
+
+function topic_defs_history_uk() {
+    return array(
+        'ancient-civilisations' => array('name' => 'Ancient and world civilisations', 'in' => '/^(ancient-egypt|the-first-civilisations|the-roman-empire|ancient-greece|early-islamic-civilisation|the-maya|the-kingdom-of-benin)$/', 'out' => '/^$/',
+            'blurb' => 'Ancient Egypt, Sumer, the Indus Valley and Shang China, the Roman Empire, ancient Greece, Baghdad and early Islamic civilisation, the Maya and the kingdom of Benin.'),
+        'britain-before-1066' => array('name' => 'Britain before 1066', 'in' => '/^(stone-age-britain|bronze-and-iron-age-britain|roman-britain|anglo-saxons-and-scots|vikings-and-anglo-saxons)$/', 'out' => '/^$/',
+            'blurb' => 'Stone Age, Bronze Age and Iron Age Britain, Roman Britain, the Anglo-Saxons and Scots, and the Viking and Anglo-Saxon struggle for England.'),
+        'medieval-britain' => array('name' => 'Medieval Britain 1066–1509', 'in' => '/^(the-norman-conquest|medieval-life-and-the-feudal-system|the-medieval-church-and-the-crusades|magna-carta-and-the-first-parliaments|the-black-death-and-the-peasants-revolt|the-hundred-years-war-and-the-wars-of-the-roses|crime-and-punishment-through-time)$/', 'out' => '/^$/',
+            'blurb' => 'The Norman Conquest, the feudal system and castles, the medieval Church, Magna Carta and parliament, the Black Death, the Wars of the Roses, and crime and punishment through time.'),
+        'early-modern-britain' => array('name' => 'Tudors and Stuarts 1509–1745', 'in' => '/^(the-tudors-and-the-reformation|elizabeth-i|the-english-civil-war|restoration-revolution-and-union)$/', 'out' => '/^$/',
+            'blurb' => 'Henry VIII and the Reformation, Elizabeth I and the Armada, the English Civil War, the Glorious Revolution and the union of England and Scotland.'),
+        'industry-and-empire' => array('name' => 'Industry and empire 1745–1901', 'in' => '/^(the-industrial-revolution|the-transatlantic-slave-trade-and-abolition|the-british-empire|victorian-britain-and-reform)$/', 'out' => '/^$/',
+            'blurb' => 'The Industrial Revolution, the transatlantic slave trade and its abolition, the British Empire, and Victorian reform and the vote.'),
+        'the-twentieth-century' => array('name' => 'The twentieth century', 'in' => '/^(britain-in-the-second-world-war|the-first-world-war|votes-for-women|the-rise-of-the-dictators|the-second-world-war|the-holocaust|britain-since-1945|the-end-of-empire|the-cold-war)$/', 'out' => '/^$/',
+            'blurb' => 'The First World War, votes for women, the dictators, the Second World War and the Holocaust, Britain since 1945, the end of empire and the Cold War.'),
+    );
+}
+
+function topic_defs_geography_uk() {
+    return array(
+        'locational-knowledge' => array('name' => 'Places and locational knowledge', 'in' => '/^(countries-and-cities-of-the-uk|the-countries-of-europe|north-and-south-america|the-geography-of-africa|the-geography-of-asia)$/', 'out' => '/^$/',
+            'blurb' => 'The countries, capitals and features of the UK, Europe, North and South America, Africa and Asia.'),
+        'map-skills' => array('name' => 'Maps and geographical skills', 'in' => '/^(compass-points-and-map-symbols|latitude-longitude-and-time-zones|ordnance-survey-map-skills)$/', 'out' => '/^$/',
+            'blurb' => 'Compass points, map keys and symbols, four- and six-figure grid references, scale, contour lines, latitude, longitude and time zones.'),
+        'physical-geography' => array('name' => 'Physical geography', 'in' => '/^(volcanoes-and-earthquakes|rivers-and-the-water-cycle|biomes-and-climate-zones|mountains|weather-and-climate|rocks-weathering-and-soils|rivers-and-flooding|coasts|glaciation|plate-tectonics|ecosystems-and-biomes|climate-change)$/', 'out' => '/^$/',
+            'blurb' => 'Volcanoes and earthquakes, rivers and flooding, coasts and glaciers, weather and climate, rocks and soils, biomes and ecosystems, and climate change.'),
+        'human-geography' => array('name' => 'Human geography', 'in' => '/^(settlements-and-land-use|natural-resources-and-energy|trade-and-economic-activity|food-and-farming|population-and-urbanisation|development-and-inequality|economic-activity-and-globalisation|resources-and-sustainability)$/', 'out' => '/^$/',
+            'blurb' => 'Settlements and land use, natural resources and energy, farming, trade and globalisation, population and cities, and development and inequality.'),
     );
 }
 
