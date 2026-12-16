@@ -6,6 +6,7 @@
 나머지は「29 ÷ 4 = 7 … 1」と書く。誤答は「나머지가 나누는 수보다 크다」「몫과 나머지を逆にする」「몫의 0を落とす（312 ÷ 3 = 14）」から作る。
 """
 import random
+import calc_var as CV
 from kr_common import mcq, num, unit, Names, josa
 
 R = random.Random(82312)
@@ -180,7 +181,7 @@ def build(which):
                 [("(세 자리 수) ÷ (한 자리 수)에서 몫이 몇 자리 수인지 어떻게 알 수 있나요?", "백의 자리 숫자가 나누는 수보다 크거나 같으면 몫은 세 자리 수, 작으면 두 자리 수예요."),
                  ("어림으로 확인하려면?", "259 ÷ 4는 240 ÷ 4 = 60과 280 ÷ 4 = 70 사이여야 해요.")],
                 [("(몇백몇십) ÷ (몇)", [(three("hund"), 20)]),
-                 ("나머지가 없는 나눗셈", [(three("norem"), 20)]),
-                 ("나머지가 있는 나눗셈", [(three("rem"), 20)]),
-                 ("몫에 0이 있는 나눗셈", [(three("zero"), 20)]),
+                 ("나머지가 없는 나눗셈", [(three("norem"), 14), (CV.wrap(mcq, CV.maker(R, "kr", "div", lambda R: (R.randint(112, 999), R.randint(2, 9)), num, ("operand", "check", "digit"))), 6)]),
+                 ("나머지가 있는 나눗셈", [(three("rem"), 14), (CV.wrap(mcq, CV.maker(R, "kr", "div", lambda R: (R.randint(112, 999), R.randint(2, 9)), num, ("right", "check", "estimate"))), 6)]),
+                 ("몫에 0이 있는 나눗셈", [(three("zero"), 14), (CV.wrap(mcq, CV.maker(R, "kr", "div", lambda R: (R.randint(112, 999), R.randint(2, 9)), num, ("digit", "right"))), 6)]),
                  ("문장제", [(story(True), 20)])], 82313)

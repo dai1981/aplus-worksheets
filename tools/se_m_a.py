@@ -432,15 +432,19 @@ def mult(lv):
         return M("En buss kör %d km varje dag. Hur långt kör den på 6 dagar?" % a, num(6 * a) + " km", [num(x) + " km" for x in (a + 6, 6 * a - 100, 6 * a + 60)],
                  "6 × %d = <b>%s km</b>." % (a, num(6 * a)))
 
+    import calc_var as CV
+    hi1 = 999 if lv == 4 else 9999
+    cv1 = CV.wrap(M, CV.maker(S.R, "se", "mul", lambda R: (R.randint(23, hi1), R.randint(3, 9)), num))
+    cv2 = CV.wrap(M, CV.maker(S.R, "se", "mul", lambda R: (R.randint(12, 99 if lv == 5 else 999), R.randint(12, 99)), num))
     if lv == 4:
-        sets = [("Tabellerna", [(tabell, 20)]), ("Gånger 10 och 100", [(tio, 20)]), ("Multiplikation med ensiffrigt tal", [(en_siffra, 20)]),
-                ("Blandat", [(en_siffra, 10), (tio, 5), (tabell, 5)]), ("Textuppgifter", [(text_, 20)])]
+        sets = [("Tabellerna", [(tabell, 20)]), ("Gånger 10 och 100", [(tio, 20)]), ("Multiplikation med ensiffrigt tal", [(en_siffra, 14), (cv1, 6)]),
+                ("Blandat", [(en_siffra, 6), (cv1, 6), (tio, 4), (tabell, 4)]), ("Textuppgifter", [(text_, 20)])]
     elif lv == 5:
-        sets = [("Gånger 10, 100 och 1 000", [(tio, 20)]), ("Multiplikation med ensiffrigt tal", [(en_siffra, 20)]), ("Tvåsiffriga faktorer", [(tva_siffror, 20)]),
+        sets = [("Gånger 10, 100 och 1 000", [(tio, 20)]), ("Multiplikation med ensiffrigt tal", [(en_siffra, 14), (cv1, 6)]), ("Tvåsiffriga faktorer", [(tva_siffror, 14), (cv2, 6)]),
                 ("Decimaltal gånger heltal", [(dec_mul, 20)]), ("Textuppgifter", [(text_, 20)])]
     else:
-        sets = [("Gånger 10, 100 och 1 000", [(tio, 20)]), ("Större multiplikationer", [(tva_siffror, 20)]), ("Decimaltal gånger heltal", [(dec_mul, 20)]),
-                ("Blandat", [(en_siffra, 10), (tva_siffror, 10)]), ("Textuppgifter", [(text_, 20)])]
+        sets = [("Gånger 10, 100 och 1 000", [(tio, 20)]), ("Större multiplikationer", [(tva_siffror, 14), (cv2, 6)]), ("Decimaltal gånger heltal", [(dec_mul, 20)]),
+                ("Blandat", [(en_siffra, 6), (tva_siffror, 6), (cv1, 4), (cv2, 4)]), ("Textuppgifter", [(text_, 20)])]
     return unit("multiplikation", "T", "Multiplikation: uppställning och gånger 10, 100 och 1 000", "Multiplikation",
                 "Metoder för beräkningar med naturliga tal%s vid huvudräkning och skriftliga metoder. De fyra räknesättens egenskaper och samband." % (" och enkla tal i decimalform" if lv >= 5 else ""),
                 "Arbetsblad om multiplikation för årskurs %d: tabellerna, gånger 10, 100 och 1 000, uppställning%s och textuppgifter. 100 uppgifter med facit." % (lv, ", tvåsiffriga faktorer och decimaltal" if lv >= 5 else " med ensiffrigt tal"),

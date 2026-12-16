@@ -6,6 +6,7 @@
 誤答：試商が1ずれる、餘數が除數以上、商の 0 を落とす、整十の0を消し忘れる。
 """
 import random
+import calc_var as CV
 from tw_common import mcq, num, lesson, example, make_unit, pick_unique, Names
 
 R = random.Random(41003)
@@ -95,11 +96,17 @@ def word():
     return mk
 
 
+def cv(op, gen, kinds=("digit", "operand", "right", "estimate", "check")):
+    return CV.wrap(mcq, CV.maker(R, "tw", op, gen, num, kinds))
+
+
 def main():
     seen = set()
     sets = [("整十的除法", pick_unique(R, tens_q(), 20, seen)),
-            ("除以二位數（商是一位數）", pick_unique(R, div_q(60, 999, 11, 98, 2, 9), 20, seen)),
-            ("三位數 ÷ 二位數（商是二位數）", pick_unique(R, div_q(200, 999, 11, 49, 10, 89), 20, seen)),
+            ("除以二位數（商是一位數）", pick_unique(R, div_q(60, 999, 11, 98, 2, 9), 14, seen)
+                                    + pick_unique(R, cv("div", lambda R: (R.randint(60, 999), R.randint(11, 98)), ("right", "check", "digit")), 6, seen)),
+            ("三位數 ÷ 二位數（商是二位數）", pick_unique(R, div_q(200, 999, 11, 49, 10, 89), 12, seen)
+                                      + pick_unique(R, cv("div", lambda R: (R.randint(200, 999), R.randint(11, 49))), 8, seen)),
             ("四位數 ÷ 二位數", pick_unique(R, div_q(1000, 9999, 12, 98, 100, 999, need0=True), 10, seen)
                             + pick_unique(R, div_q(1000, 9999, 12, 98, 20, 99), 10, seen)),
             ("應用問題", pick_unique(R, word(), 20, seen))]

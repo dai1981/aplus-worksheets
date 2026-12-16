@@ -6,6 +6,8 @@ Zehnerzahlen addieren, Einer dazu (mit und ohne Zehnerübergang), zweistellige Z
 Fehler: Einer zu den Zehnern gerechnet (34 + 5 = 84), Zehnerübergang vergessen (38 + 47 = 75), um 10 verrechnet.
 """
 import random
+import calc_var as CV
+from de_common import num
 from de_common import mcq, lesson, example, make_unit, mix, Kids, dienes
 
 R = random.Random(49204)
@@ -88,8 +90,8 @@ def main():
     sets = [
         ("Mit Zehnerzahlen", mix(R, seen, [(zehner, 20)])),
         ("Einer dazu", mix(R, seen, [(einer, 20)])),
-        ("Ohne Zehnerübergang", mix(R, seen, [(zwei(False), 20)])),
-        ("Mit Zehnerübergang", mix(R, seen, [(zwei(True), 20)])),
+        ("Ohne Zehnerübergang", mix(R, seen, [(zwei(False), 14), (CV.wrap(mcq, CV.maker(R, "de", "add", lambda R: (lambda x: (x, R.randint(11, 99 - x)))(R.randint(12, 77)), num, ("digit", "operand", "check"))), 6)])),
+        ("Mit Zehnerübergang", mix(R, seen, [(zwei(True), 14), (CV.wrap(mcq, CV.maker(R, "de", "add", lambda R: (lambda x: (x, R.randint(11, 99 - x)))(R.randint(12, 77)), num, ("right", "operand", "digit"))), 6)])),
         ("Sachaufgaben", mix(R, seen, [(sache, 20)])),
     ]
     body = lesson(

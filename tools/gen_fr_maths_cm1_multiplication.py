@@ -7,6 +7,7 @@ CM2 : entier × entier à 3 chiffres, décimal × entier (1 ou 2 chiffres).
 Erreurs : oublier le décalage (0) de la deuxième ligne, oublier la retenue, mal placer la virgule du produit.
 """
 import random
+import calc_var as CV
 from fr_c3 import mcq, num, lesson, example, unit, mix, Kids, GN, dz, posee, FOIS
 
 R = K = None
@@ -129,8 +130,8 @@ def build(lv):
     setup(lv)
     seen = set()
     sets = [
-        ("3 chiffres × 2 chiffres", mix(R, seen, [(s1, 20)])),
-        ("4 chiffres × 2 chiffres" if lv == 1 else "3 chiffres × 3 chiffres", mix(R, seen, [(s2, 20)])),
+        ("3 chiffres × 2 chiffres", mix(R, seen, [(s1, 14), (CV.wrap(mcq, CV.maker(R, "fr", "mul", lambda R: (R.randint(102, 989), R.randint(12, 98)), num, ("digit", "operand", "check"))), 6)])),
+        ("4 chiffres × 2 chiffres" if lv == 1 else "3 chiffres × 3 chiffres", mix(R, seen, [(s2, 12), (CV.wrap(mcq, CV.maker(R, "fr", "mul", (lambda R: (R.randint(1012, 9989), R.randint(12, 79))) if lv == 1 else (lambda R: (R.randint(112, 989), R.randint(102, 789))), num, ("right", "estimate", "digit", "check"))), 8)])),
         ("Un décimal × un entier à 1 chiffre", mix(R, seen, [(s3, 20)])),
         ("Ordre de grandeur et multiples de 10" if lv == 1 else "Un décimal × un entier à 2 chiffres", mix(R, seen, [(s4, 20)])),
         ("Problèmes", mix(R, seen, [(s5, 20)])),

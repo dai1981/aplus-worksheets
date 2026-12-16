@@ -10,6 +10,7 @@
 誤答は「자리를 하나 틀리게 센다」「만 단위로 끊지 않고 읽는다」「(×십)の 0 を落とす」「몫を一桁間違える」から作る。
 """
 import random
+import calc_var as CV
 from kr_common import mcq, num, unit, Names, josa, read_num
 from kr_pics import fig, svg_wrap, text, line, INK, LIGHT, GREEN
 
@@ -468,8 +469,8 @@ def build(which):
                      ("어림으로 확인하는 방법은?", "254 × 36은 250 × 40 = 10000 가까이 나와야 해요.")],
                     [("(몇백) × (몇십)", [(mul_q("h0"), 20)]),
                      ("(세 자리 수) × (몇십)", [(mul_q("x0"), 20)]),
-                     ("(세 자리 수) × (두 자리 수) 1", [(mul_q("xx"), 20)]),
-                     ("(세 자리 수) × (두 자리 수) 2", [(mul_q("xx"), 20)]),
+                     ("(세 자리 수) × (두 자리 수) 1", [(mul_q("xx"), 14), (CV.wrap(mcq, CV.maker(R, "kr", "mul", lambda R: (R.randint(102, 987), R.randint(12, 98)), num, ("digit", "operand", "check"))), 6)]),
+                     ("(세 자리 수) × (두 자리 수) 2", [(mul_q("xx"), 12), (CV.wrap(mcq, CV.maker(R, "kr", "mul", lambda R: (R.randint(102, 987), R.randint(12, 98)), num, ("right", "estimate", "digit"))), 8)]),
                      ("문장제", [(mul_story, 20)])], 82405)
     if which == "div":
         return unit(G, "divide-by-two-digit-numbers", 6, "[4수01-07]",

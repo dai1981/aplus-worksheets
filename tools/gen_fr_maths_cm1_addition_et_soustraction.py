@@ -7,6 +7,7 @@ Erreurs : aligner les chiffres à droite au lieu d’aligner les virgules, oubli
 oublier les zéros (12 − 3,45).
 """
 import random
+import calc_var as CV
 from fr_c3 import mcq, num, lesson, example, unit, mix, Kids, GN, dz, posee
 
 R = K = None
@@ -159,8 +160,8 @@ def build(lv):
     setup(lv)
     seen = set()
     sets = [
-        ("Addition posée de grands nombres", mix(R, seen, [(s1, 20)])),
-        ("Soustraction posée de grands nombres", mix(R, seen, [(s2, 20)])),
+        ("Addition posée de grands nombres", mix(R, seen, [(s1, 13), (CV.wrap(mcq, CV.maker(R, "fr", "add", lambda R: (R.randint(1200, 99999 if lv == 1 else 999999), R.randint(1200, 99999 if lv == 1 else 999999)), num)), 7)])),
+        ("Soustraction posée de grands nombres", mix(R, seen, [(s2, 13), (CV.wrap(mcq, CV.maker(R, "fr", "sub", lambda R: (lambda a: (a, R.randint(1000, a - 100)))(R.randint(5000, 99999 if lv == 1 else 999999)), num)), 7)])),
         ("Additionner des décimaux", mix(R, seen, [(s3, 20)])),
         ("Soustraire des décimaux", mix(R, seen, [(s4, 20)])),
         ("Problèmes", mix(R, seen, [(s5, 20)])),

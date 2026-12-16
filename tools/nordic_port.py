@@ -40,6 +40,9 @@ def leftover(s, cfg):
 SEEN = {}
 
 
+ONLY = set(filter(None, os.environ.get("NORDIC_ONLY", "").split(",")))   # write only these source slugs
+
+
 def main(cc, subjects):
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
@@ -69,7 +72,7 @@ def main(cc, subjects):
             sets = []
             for st in v["sets"]:
                 for it in st["items"]:
-                    if len(set(it["c"])) != 4:
+                    if len(set(it["c"])) != 4 and (not ONLY or u["slug"] in ONLY):
                         dups.append((u["slug"], it["c"]))
                     for w in leftover(it["q"] + " " + " ".join(it["c"]) + " " + it["e"], cfg):
                         left[w] = left.get(w, 0) + 1
@@ -101,6 +104,7 @@ def main(cc, subjects):
                 "meta_desc": v["meta_desc"], "key_big": v["key_big"], "key_sub": v["key_sub"], "body_html": v["body_html"], "faq": v["faq"],
                 "sets": sets, "pdf_url": "", "sort": 0, "updated": cfg["UPDATED"],
             }
+            nu["_src"] = u["slug"]
             out[key] = (list(cfg["GRADES"][se_subj]).index(g), u["sort"], nu)
         if dups:
             print("DUPS", se_subj, len(dups))
@@ -113,7 +117,9 @@ def main(cc, subjects):
             rs.sort(key=lambda r: (r[0], r[1]))
             for i, (_gi, _so, nu) in enumerate(rs, 1):
                 nu["sort"] = i
-                write_unit(cc, subj, ng, nu)
+                src_slug = nu.pop("_src")
+                if not ONLY or src_slug in ONLY:
+                    write_unit(cc, subj, ng, nu)
         print("built", cc, subj, sum(len(r) for r in by.values()), flush=True)
     json.dump(sorted(left.items(), key=lambda x: -x[1]), open("/tmp/claude-0/left_%s.json" % cc, "w"), ensure_ascii=False)
     lk = dict(lock)

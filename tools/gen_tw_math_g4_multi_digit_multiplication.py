@@ -6,6 +6,7 @@
 誤答：十位の部分積を左にずらさない（34×26→34×6＋34×2）、進位を忘れる、0 の数を数え間違える。
 """
 import random
+import calc_var as CV
 from tw_common import mcq, num, lesson, example, make_unit, pick_unique, Names
 
 R = random.Random(41002)
@@ -86,10 +87,16 @@ def word():
     return mk
 
 
+def cv(op, gen, kinds=("digit", "operand", "right", "estimate", "check")):
+    return CV.wrap(mcq, CV.maker(R, "tw", op, gen, num, kinds))
+
+
 def main():
     seen = set()
-    sets = [("二位數 × 二位數", pick_unique(R, mul_q(12, 98, 12, 98), 20, seen)),
-            ("三位數 × 二位數", pick_unique(R, mul_q(102, 987, 12, 98), 20, seen)),
+    sets = [("二位數 × 二位數", pick_unique(R, mul_q(12, 98, 12, 98), 14, seen)
+                            + pick_unique(R, cv("mul", lambda R: (R.randint(12, 98), R.randint(12, 98)), ("digit", "operand", "check")), 6, seen)),
+            ("三位數 × 二位數", pick_unique(R, mul_q(102, 987, 12, 98), 12, seen)
+                             + pick_unique(R, cv("mul", lambda R: (R.randint(102, 987), R.randint(12, 98))), 8, seen)),
             ("尾巴有 0 的乘法", pick_unique(R, zeros_q(), 20, seen)),
             ("三位數 × 三位數", pick_unique(R, mul_q(102, 987, 102, 987), 20, seen)),
             ("應用問題", pick_unique(R, word(), 20, seen))]

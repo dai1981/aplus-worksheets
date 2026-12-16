@@ -6,6 +6,7 @@
 誤答：進位を足し忘れる（47×3→121）、各位の積を並べる（23×4→812）、かける数が1つずれる。
 """
 import random
+import calc_var as CV
 from tw_common import mcq, num, lesson, example, make_unit, pick_unique, Names
 
 R = random.Random(31003)
@@ -100,13 +101,20 @@ def s5(seen):
     return pick_unique(R, mk, 14, seen) + pick_unique(R, cmp_, 6, seen)
 
 
+def cv(op, gen, kinds=("digit", "operand", "right", "estimate", "check")):
+    return CV.wrap(mcq, CV.maker(R, "tw", op, gen, num, kinds))
+
+
 def main():
     seen = set()
     sets = [
         ("整十、整百乘一位數", pick_unique(R, tens_q(), 20, seen)),
-        ("二位數 × 一位數（進位一次）", pick_unique(R, mul_q(12, 98, exact=1), 20, seen)),
-        ("二位數 × 一位數（連續進位）", pick_unique(R, mul_q(23, 99, 3, 9, exact=2), 20, seen)),
-        ("三位數 × 一位數", pick_unique(R, mul_q(105, 989, 2, 9, need=2), 20, seen)),
+        ("二位數 × 一位數（進位一次）", pick_unique(R, mul_q(12, 98, exact=1), 14, seen)
+                                    + pick_unique(R, cv("mul", lambda R: (R.randint(12, 98), R.randint(2, 9)), ("digit", "operand", "check")), 6, seen)),
+        ("二位數 × 一位數（連續進位）", pick_unique(R, mul_q(23, 99, 3, 9, exact=2), 14, seen)
+                                    + pick_unique(R, cv("mul", lambda R: (R.randint(23, 99), R.randint(3, 9)), ("right", "estimate", "digit")), 6, seen)),
+        ("三位數 × 一位數", pick_unique(R, mul_q(105, 989, 2, 9, need=2), 12, seen)
+                          + pick_unique(R, cv("mul", lambda R: (R.randint(105, 989), R.randint(2, 9))), 8, seen)),
         ("應用問題", s5(seen)),
     ]
     body = lesson(

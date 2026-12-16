@@ -6,6 +6,7 @@
 誤答：商の0を書き忘れる（618÷3→26）、餘數が除數以上、商が1ずれる、など。
 """
 import random
+import calc_var as CV
 from tw_common import mcq, num, lesson, example, make_unit, pick_unique, Names
 
 R = random.Random(31005)
@@ -87,12 +88,18 @@ def s5(seen):
     return pick_unique(R, mk, 20, seen)
 
 
+def cv(op, gen, kinds=("digit", "operand", "right", "estimate", "check")):
+    return CV.wrap(mcq, CV.maker(R, "tw", op, gen, num, kinds))
+
+
 def main():
     seen = set()
     sets = [
         ("整十、整百和二位數除以一位數", pick_unique(R, round_q(), 8, seen) + pick_unique(R, div_q(24, 98, False), 12, seen)),
-        ("二位數除以一位數（有餘數）", pick_unique(R, div_q(25, 99, True), 20, seen)),
-        ("三位數除以一位數", pick_unique(R, div_q(112, 999, False), 20, seen)),
+        ("二位數除以一位數（有餘數）", pick_unique(R, div_q(25, 99, True), 14, seen)
+                                  + pick_unique(R, cv("div", lambda R: (R.randint(25, 99), R.randint(2, 9)), ("right", "check", "digit")), 6, seen)),
+        ("三位數除以一位數", pick_unique(R, div_q(112, 999, False), 12, seen)
+                           + pick_unique(R, cv("div", lambda R: (R.randint(112, 999), R.randint(2, 9))), 8, seen)),
         ("有餘數和商中間有0", pick_unique(R, div_q(205, 999, True, need_zero=True), 10, seen)
                              + pick_unique(R, div_q(112, 999, True, dmin=3), 10, seen)),
         ("應用問題", s5(seen)),
