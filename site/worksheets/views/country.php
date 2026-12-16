@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../inc/home_text.php';
+require_once __DIR__ . '/../inc/home_text.php';
 $country = get_country($seg[0]);
 if (!$country) not_found();
 T(array($country['lang']));

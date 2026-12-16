@@ -1992,18 +1992,26 @@ function page_head($o) {
     echo "</head>\n<body class=\"" . h(isset($o['body_class']) ? $o['body_class'] : 'ws-page') . "\">\n";
 }
 
+function home_link() {        // the home page in this page's language (/worksheets/?lang=de), so the breadcrumb does not switch language
+    require_once __DIR__ . '/home_text.php';
+    $l = isset($GLOBALS['UI_LANG']) ? $GLOBALS['UI_LANG'] : 'en';
+    $ls = home_langs();
+    if (!in_array($l, $ls, true)) { $b = strtolower(strtok($l, '-')); $l = in_array($b, $ls, true) ? $b : 'en'; }
+    return url('') . ($l === 'en' ? '?lang=en' : '?lang=' . $l);
+}
+
 function site_header($crumbs) {
     // $crumbs: array of [label, path] ; the last one is the current page
     echo '<header class="ws-top"><div class="ws-top-in">';
     echo '<a class="ws-brand" href="' . h(SITE_HOME) . '">' . brand_svg() . '<span>' . h(SITE_NAME) . '</span></a>';
-    echo '<a class="ws-top-link" href="' . url('') . '">' . h(T('worksheets')) . '</a>';
+    echo '<a class="ws-top-link" href="' . h(home_link()) . '">' . h(T('worksheets')) . '</a>';
     echo "</div></header>\n";
     if ($crumbs) {
         echo '<nav class="ws-crumb" aria-label="Breadcrumb"><ol>';
         $n = count($crumbs);
         foreach ($crumbs as $i => $c) {
             if ($i === $n - 1) echo '<li aria-current="page">' . h($c[0]) . '</li>';
-            else echo '<li><a href="' . url($c[1]) . '">' . h($c[0]) . '</a></li>';
+            else echo '<li><a href="' . ($c[1] === '' ? h(home_link()) : url($c[1])) . '">' . h($c[0]) . '</a></li>';
         }
         echo "</ol></nav>\n";
     }
@@ -2021,7 +2029,7 @@ function breadcrumb_ld($crumbs) {
 
 function site_footer($lang = 'en', $with_js = true) {
     echo '<footer class="ws-foot"><div class="ws-foot-in">';
-    echo '<p><a href="' . url('') . '">' . h(T('worksheets')) . '</a> · <a href="' . h(SITE_HOME) . '">' . h(SITE_NAME) . '</a></p>';
+    echo '<p><a href="' . h(home_link()) . '">' . h(T('worksheets')) . '</a> · <a href="' . h(SITE_HOME) . '">' . h(SITE_NAME) . '</a></p>';
     echo '<p class="c">&copy; ' . date('Y') . ' ' . h(SITE_NAME) . '. ' . h(T('license')) . '</p>';
     echo "</div></footer>\n";
     if ($with_js) {

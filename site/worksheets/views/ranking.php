@@ -115,7 +115,7 @@ $rk_go = qa('SELECT slug, name FROM ws_subject WHERE country=? ORDER BY sort, na
   </ol>
   <div class="rk-go">
 <?php foreach ($rk_go as $x) { ?>    <a href="<?= h(url($RK_CC[$lang] . '/' . $x['slug'] . '/')) ?>"><?= h($x['name']) ?></a>
-<?php } ?>    <a class="sub" href="<?= h(url('')) ?>"><?= h($rx['all']) ?></a>
+<?php } ?>    <a class="sub" href="<?= h(home_link()) ?>"><?= h($rx['all']) ?></a>
   </div>
 </div>
 <section class="rk-about">

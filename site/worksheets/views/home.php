@@ -2,7 +2,7 @@
 /* Worksheets home: /worksheets/ (English) and /worksheets/?lang=xx (one version per language, linked by hreflang).
    A visitor on /worksheets/ is sent to the version in their browser language (script at the end); the choice in the
    language menu is remembered. Words: inc/home_text.php */
-require __DIR__ . '/../inc/home_text.php';
+require_once __DIR__ . '/../inc/home_text.php';
 
 $hl = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
 if (!in_array($hl, home_langs(), true)) $hl = 'en';
