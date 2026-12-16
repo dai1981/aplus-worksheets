@@ -50,6 +50,12 @@ FR = {
  "dormir": "to sleep", "courir": "to run", "ouvrir": "to open", "offrir": "to offer", "recevoir": "to receive", "croire": "to believe",
  "vivre": "to live", "suivre": "to follow", "naître": "to be born", "mourir": "to die", "monter": "to go up", "conduire": "to drive",
  "recycler": "to recycle", "protéger": "to protect", "économiser": "to save", "habiller": "to dress", "amuser": "to amuse", "dépêcher": "to hurry",
+ "fermer": "to close", "préparer": "to prepare", "ranger": "to tidy", "nettoyer": "to clean", "inviter": "to invite", "brosser": "to brush",
+ "doucher": "to shower", "reposer": "to rest", "aider": "to help", "gagner": "to win", "marcher": "to walk", "cuisiner": "to cook",
+ "dessiner": "to draw", "rencontrer": "to meet", "utiliser": "to use", "téléphoner": "to phone", "quitter": "to leave (a place)",
+ "passer": "to spend / pass", "montrer": "to show", "expliquer": "to explain", "demander": "to ask", "raconter": "to tell (a story)",
+ "rendre": "to give back", "construire": "to build", "découvrir": "to discover", "servir": "to serve", "sentir": "to feel / smell",
+ "écrire": "to write", "essayer": "to try", "nettoyer": "to clean", "plaire": "to please", "sourire": "to smile", "rire": "to laugh",
 }
 IT = {}
 LISTS = {"es": ES, "fr": FR}
@@ -124,6 +130,12 @@ def main(lang):
             pc = d["moods"]["indicatif"]["passé-composé"]
             first = [x for x in pc if x.get("p") == "3" and x.get("n") == "s" and x.get("g", "m") == "m"][0]["c"][0]
             e["aux"] = "être" if " est " in " " + first + " " else "avoir"
+            try:
+                ip = d["moods"]["imperatif"]["imperatif-présent"]
+                ip = [x["c"][0] if isinstance(x, dict) else x for x in ip]
+                e["imper"] = ip[:3]
+            except Exception as ex:
+                print("no imper", v, ex)
         e.update(FIXES.get(lang, {}).get(v, {}))
         res[v] = e
     out = os.path.join(HERE, "fl_data", lang + "_verbs.json")

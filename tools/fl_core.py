@@ -28,7 +28,8 @@ US2UK = [
     ("eraser", "rubber"), ("sneakers", "trainers"), ("sweater", "jumper"), ("pants", "trousers"), ("store", "shop"), ("stores", "shops"),
     ("elevator", "lift"), ("subway", "underground"), ("trash", "rubbish"), ("garbage", "rubbish"), ("sidewalk", "pavement"),
     ("restroom", "toilet"), ("parking lot", "car park"),
-    ("downtown", "town centre"), ("zip code", "postcode"), ("homework assignment", "piece of homework"),
+    ("downtown", "town centre"), ("trash can", "bin"), ("mail carrier", "postman"), ("public transportation", "public transport"),
+    ("round-trip ticket", "return ticket"), ("zip code", "postcode"), ("homework assignment", "piece of homework"),
 ]
 _US2UK = sorted(US2UK, key=lambda x: -len(x[0]))
 _SKIP = re.compile(r"(<(b|i)\b[^>]*>.*?</\2>|<span lang=[^>]*>.*?</span>|<[^>]+>)", re.S)

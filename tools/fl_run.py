@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fl_core as F
 
-LANGS = {"es": ("spanish", "Spanish", 0)}
+LANGS = {"es": ("spanish", "Spanish", 0), "fr": ("french", "French", 1)}
 ACTFL = "https://www.actfl.org/educator-resources/world-readiness-standards-for-learning-languages"
 KS3 = "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study"
 GCSE = "https://www.gov.uk/government/publications/gcse-french-german-and-spanish"
@@ -49,6 +49,37 @@ COURSES = {
                           "translation-practice"]),
  ],
 }
+COURSES[("fr", "us")] = [
+  ("french-1", "French 1", ["greetings-and-introductions", "numbers-0-to-100", "days-months-and-dates", "telling-the-time", "nouns-gender-and-articles",
+                            "plurals-and-adjective-agreement", "subject-pronouns-and-etre", "avoir-and-avoir-expressions", "regular-er-verbs-present",
+                            "aller-and-the-near-future", "faire-and-common-irregular-verbs", "negation", "question-words-and-questions", "likes-and-opinions",
+                            "family-and-descriptions", "school-and-subjects", "food-and-drink", "weather-and-seasons", "free-time-and-sports"]),
+  ("french-2", "French 2", ["regular-ir-and-re-verbs-present", "spelling-change-er-verbs", "modal-verbs", "possessive-adjectives", "demonstratives",
+                            "partitive-articles", "prepositions-with-places", "reflexive-verbs-and-daily-routine", "passe-compose-with-avoir",
+                            "passe-compose-with-etre", "the-imperfect", "passe-compose-or-imperfect", "direct-object-pronouns", "indirect-object-pronouns",
+                            "comparatives-and-superlatives", "the-imperative", "venir-de-and-depuis", "numbers-100-and-above", "house-and-home",
+                            "town-and-directions", "clothes-and-shopping", "the-body-and-health", "holidays-and-travel"]),
+  ("french-3", "French 3", ["the-future-tense", "the-conditional", "the-pluperfect", "y-and-en", "object-pronouns-in-compound-tenses", "relative-pronouns",
+                            "savoir-and-connaitre", "present-subjunctive-forms", "subjunctive-triggers", "si-clauses", "false-friends", "jobs-and-future-plans",
+                            "the-environment", "technology-and-media", "reading-comprehension", "translation-practice"]),
+]
+COURSES[("fr", "uk")] = [
+  ("year-7", "Year 7", ["greetings-and-introductions", "numbers-0-to-100", "days-months-and-dates", "telling-the-time", "nouns-gender-and-articles",
+                        "plurals-and-adjective-agreement", "subject-pronouns-and-etre", "avoir-and-avoir-expressions", "regular-er-verbs-present",
+                        "family-and-descriptions", "school-and-subjects"]),
+  ("year-8", "Year 8", ["regular-ir-and-re-verbs-present", "aller-and-the-near-future", "faire-and-common-irregular-verbs", "negation",
+                        "question-words-and-questions", "likes-and-opinions", "possessive-adjectives", "partitive-articles", "food-and-drink",
+                        "weather-and-seasons", "free-time-and-sports", "house-and-home"]),
+  ("year-9", "Year 9", ["spelling-change-er-verbs", "modal-verbs", "demonstratives", "prepositions-with-places", "reflexive-verbs-and-daily-routine",
+                        "passe-compose-with-avoir", "passe-compose-with-etre", "town-and-directions", "clothes-and-shopping", "the-body-and-health",
+                        "holidays-and-travel"]),
+  ("year-10", "Year 10", ["the-imperfect", "passe-compose-or-imperfect", "direct-object-pronouns", "indirect-object-pronouns", "comparatives-and-superlatives",
+                          "the-imperative", "venir-de-and-depuis", "numbers-100-and-above", "the-future-tense", "the-conditional", "savoir-and-connaitre",
+                          "jobs-and-future-plans"]),
+  ("year-11", "Year 11", ["the-pluperfect", "y-and-en", "object-pronouns-in-compound-tenses", "relative-pronouns", "present-subjunctive-forms",
+                          "subjunctive-triggers", "si-clauses", "false-friends", "the-environment", "technology-and-media", "reading-comprehension",
+                          "translation-practice"]),
+]
 
 
 def std(lang, country, grade, gname, u):
