@@ -59,7 +59,9 @@ jobs:
           for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
             if [ -z "${!v}" ]; then echo "Secret $v is empty"; exit 1; fi
           done
+          # 一時ファイルに送ってから名前を変える（送っている間に CSS・JS・PHP が消えてページが崩れないように）
           lftp -c "set ftp:ssl-allow true; set ssl:verify-certificate no; set net:max-retries 2; set net:timeout 30;
+                   set xfer:use-temp-file yes; set xfer:temp-file-name .in.*;
                    open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
                    mirror -R --no-perms --parallel=4 --verbose=1 ./site/worksheets/ /aplus/worksheets/"
 
