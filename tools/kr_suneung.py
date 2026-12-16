@@ -197,6 +197,10 @@ def eng_texts(grade, slug):
 def makers_of(area, src, G):
     out = []
     for s in src:
+        if s[0] == "own":
+            import kr_suneung_own
+            out += kr_suneung_own.OWN[s[1]]
+            continue
         if area == "math":
             out += mat_makers(*s)
         elif area == "integrated-science":
@@ -211,6 +215,8 @@ def makers_of(area, src, G):
 def texts_of(area, src):
     body, faq = None, []
     for s in src:
+        if s[0] == "own":
+            continue
         if area == "math":
             m = mat_source(*s)
             b, f = kr_common.lesson(m["think"], m["ex"], m["mist"]), m["faq"]
