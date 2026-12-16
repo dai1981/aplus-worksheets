@@ -29,7 +29,8 @@ US2UK = [
     ("elevator", "lift"), ("subway", "underground"), ("trash", "rubbish"), ("garbage", "rubbish"), ("sidewalk", "pavement"),
     ("restroom", "toilet"), ("parking lot", "car park"),
     ("downtown", "town centre"), ("trash can", "bin"), ("mail carrier", "postman"), ("public transportation", "public transport"),
-    ("round-trip ticket", "return ticket"), ("zip code", "postcode"), ("homework assignment", "piece of homework"),
+    ("round-trip ticket", "return ticket"), ("streetcar", "tram"), ("band-aid", "plaster"), ("résumé, CV", "CV"), ("résumé", "CV"), ("cozy", "cosy"),
+    ("the check", "the bill"), ("The check", "The bill"), ("the movies", "the cinema"), ("movie", "film"), ("movies", "films"), ("movie theaters", "cinemas"), ("zip code", "postcode"), ("homework assignment", "piece of homework"),
 ]
 _US2UK = sorted(US2UK, key=lambda x: -len(x[0]))
 _SKIP = re.compile(r"(<(b|i)\b[^>]*>.*?</\2>|<span lang=[^>]*>.*?</span>|<[^>]+>)", re.S)
