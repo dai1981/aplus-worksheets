@@ -86,7 +86,7 @@ def one_size(r):
     a, b = r.sample([2, 4, 8], 2)
     thing = r.choice(["pizza", "sandwich", "tortilla", "pan of cornbread"])
     big = a if a < b else b
-    return mcq("Two same-size %ss are cut into equal parts. One is cut into %s, the other into %s. Which has the bigger pieces?" % (thing, NAME[a][1], NAME[b][1]), "The one cut into %s" % NAME[big][1],
+    return mcq("Two same-size %s are cut into equal parts. One is cut into %s, the other into %s. Which has the bigger pieces?" % ({"sandwich": "sandwiches", "pan of cornbread": "pans of cornbread"}.get(thing, thing + "s"), NAME[a][1], NAME[b][1]), "The one cut into %s" % NAME[big][1],
                ["The one cut into %s" % NAME[max(a, b)][1], "The pieces are the same size", "You cannot tell"],
                "<b>Fewer parts</b> means bigger parts. %s are bigger than %s." % (NAME[big][1].capitalize(), NAME[max(a, b)][1]))
 

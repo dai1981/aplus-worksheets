@@ -101,8 +101,8 @@ def ar_motion(R, lv):
         a, b = R.sample([30, 35, 40, 45, 50, 55, 60, 65, 70], 2)
         t = R.choice([2, 3, 4, 5])
         d = (a + b) * t
-        return uq("Two %ss leave the same place at the same time and drive in opposite directions, one at %d mph and the other at %d mph. "
-                  "How far apart are they after %d hours?" % (v if v not in ("cyclist", "convoy", "train") else "car", a, b, t), d,
+        return uq("Two %s leave the same place at the same time and drive in opposite directions, one at %d mph and the other at %d mph. "
+                  "How far apart are they after %d hours?" % ({"bus": "buses"}.get(v, v + "s") if v not in ("cyclist", "convoy", "train") else "cars", a, b, t), d,
                   [abs(a - b) * t, a * t, (a + b) / t, d / 2], "miles",
                   "They separate at %d + %d = %d mph; %d × %d = %d miles." % (a, b, a + b, a + b, t, d))
     if k == 3:

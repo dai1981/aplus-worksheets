@@ -16,6 +16,10 @@ NAMES = ["Amy", "Ben", "Chloe", "Dev", "Ella", "Finn", "Grace", "Harry", "Isla",
 GIRLS = {"Amy", "Chloe", "Ella", "Grace", "Isla", "Lily", "Nia", "Priya", "Ruby", "Zara", "Mia", "Aisha", "Freya", "Poppy"}
 
 
+
+def _pl(w):
+    return w + ("es" if re.search(r"(ch|sh|s|x)$", w) else "s")
+
 def he(n):
     return "she" if n in GIRLS else "he"
 
@@ -549,8 +553,8 @@ def ps_new(R, lv):
         na, nb = R.randint(2, 5), R.randint(2, 4)
         tot = a * na + b * nb
         paid = (tot // 1000 + 1) * 1000 if tot % 1000 else tot + 1000
-        return mcq("%s buys %d %ss at %s each and %d %ss at %s each. %s pays with %s. How much change does %s get?" % (
-            nm, na, ia, money(a), nb, ib, money(b), he(nm).capitalize(), money(paid), he(nm)),
+        return mcq("%s buys %d %s at %s each and %d %s at %s each. %s pays with %s. How much change does %s get?" % (
+            nm, na, _pl(ia), money(a), nb, _pl(ib), money(b), he(nm).capitalize(), money(paid), he(nm)),
                    money(paid - tot), [money(x) for x in ok_list((paid - a - b, paid - tot + b, paid - (a * na + b), abs(paid - tot - 100) or 5))],
                    "%d × %s = %s and %d × %s = %s. Total: %s. Change: %s − %s = <b>%s</b>." % (
                        na, money(a), money(a * na), nb, money(b), money(b * nb), money(tot), money(paid), money(tot), money(paid - tot)))

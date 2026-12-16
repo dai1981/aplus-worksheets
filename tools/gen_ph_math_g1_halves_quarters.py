@@ -35,16 +35,16 @@ def one_hq(r):
     kind = r.choice(["cmp", "count_h", "count_q", "whole"])
     what = r.choice(["pizza", "bibingka", "sandwich", "watermelon", "cake", "puto"])
     if kind == "cmp":
-        q = "Two %ss are the same size. Ana eats 1/2 of one. Ben eats 1/4 of the other. Who eats more?" % what
+        q = "Two %s are the same size. Ana eats 1/2 of one. Ben eats 1/4 of the other. Who eats more?" % (what + ("es" if what == "sandwich" else "s"))
         q = q.replace("1/2", fr(1, 2)).replace("1/4", fr(1, 4))
         return mcq(q, "Ana", ["Ben", "They eat the same", "No one"], "%s is bigger than %s: 1 half is the same as 2 quarters. <b>Ana</b> eats more." % (fr(1, 2), fr(1, 4)))
     if kind == "count_h":
         n = r.randint(2, 8)
-        return mcq("How many halves make %d whole %s%s?" % (n, what, "s" if n > 1 else ""), 2 * n, [n, n + 2, 4 * n],
+        return mcq("How many halves make %d whole %s%s?" % (n, what, ("es" if what == "sandwich" else "s") if n > 1 else ""), 2 * n, [n, n + 2, 4 * n],
                    "Each whole has 2 halves. %d wholes have <b>%d</b> halves." % (n, 2 * n))
     if kind == "count_q":
         n = r.randint(1, 4)
-        return mcq("How many quarters make %d whole %s%s?" % (n, what, "s" if n > 1 else ""), 4 * n, [2 * n, n, 4 * n + 4],
+        return mcq("How many quarters make %d whole %s%s?" % (n, what, ("es" if what == "sandwich" else "s") if n > 1 else ""), 4 * n, [2 * n, n, 4 * n + 4],
                    "Each whole has 4 quarters. %d whole%s %s <b>%d</b> quarters." % (n, "s" if n > 1 else "", "have" if n > 1 else "has", 4 * n))
     k = r.choice([2, 4])
     return mcq("How many %s make 1 whole?" % ("halves" if k == 2 else "quarters"), k, [6 - k, 1, 8], "<b>%d</b> %s make 1 whole." % (k, "halves" if k == 2 else "quarters"))

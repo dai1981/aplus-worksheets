@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """NAPLAN Numeracy: units that the KS2 SATs makers do not cover (Australian content written here):
 chance, money and financial maths, time and timetables, and the Year 7-9 algebra (equations, indices, expressions)."""
+import re
 from fractions import Fraction as F
 from math import gcd
 from sci_common import lesson
@@ -264,8 +265,8 @@ def ch_two(R, lv):
         return it4(q, fr(p), [w for w in wrong if w != fr(p)], e)
     a, b = R.randint(2, 6), R.randint(2, 6)
     menu = pick(R, [("mains", "desserts", "meal"), ("shirts", "pairs of shorts", "outfit"), ("breads", "fillings", "sandwich"), ("bikes", "helmets", "bike-and-helmet choice")])
-    q = "A café offers %d %s and %d %s. How many different %ss of one of each are possible?" % (a, menu[0], b, menu[1], menu[2]) if menu[2] in ("meal", "sandwich") else \
-        "%s has %d %s and %d %s. How many different %ss can be made by choosing one of each?" % (pick(R, NAMES), a, menu[0], b, menu[1], menu[2])
+    q = "A café offers %d %s and %d %s. How many different %s of one of each are possible?" % (a, menu[0], b, menu[1], _pl(menu[2])) if menu[2] in ("meal", "sandwich") else \
+        "%s has %d %s and %d %s. How many different %s can be made by choosing one of each?" % (pick(R, NAMES), a, menu[0], b, menu[1], _pl(menu[2]))
     ans = str(a * b)
     e = "Each of the %d %s can go with each of the %d %s: %d × %d = <b>%d</b>." % (a, menu[0], b, menu[1], a, b, a * b)
     return it4(q, ans, [str(a + b), str(a * b + a), str(a * b - 1) if a * b > 4 else str(a * b + b)], e)
@@ -435,12 +436,18 @@ def mo_pct(R, lv):
     return it4(q, money(sv), [money(w * s // 100), money(w * weeks), money(sv + w)], e)
 
 
+def _pl(w):
+    if w.startswith("bottle of "):
+        return "bottles of " + w[10:]
+    return w + ("es" if re.search(r"(ch|sh|s|x)$", w) else "s")
+
+
 def mo_unit(R, lv):
     nm, lo, hi = pick(R, ITEMS)
     n = R.randint(2, TIER(lv, 5, 8, 12, 24))
     p = five(R, lo, hi)
     k = R.randrange(2)
-    plural = nm.split(" ", 1)[1] + "s"
+    plural = _pl(nm.split(" ", 1)[1])
     if k == 0:
         q = "One %s costs %s. How much do %d %s cost?" % (nm.split(" ", 1)[1], money(p), n, plural)
         e = "%d × %s = <b>%s</b>." % (n, money(p), money(n * p))
