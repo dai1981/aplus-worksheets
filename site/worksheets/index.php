@@ -8,6 +8,7 @@
    /worksheets/us/math/grade-3/area/print/    -> printable worksheet
    /worksheets/us/math/topics/                -> topic list
    /worksheets/us/math/topics/fractions/      -> every skill on one topic (inc/topics.php)
+   /worksheets/us/math/topics/fractions/grade-4/ -> one topic in one grade (English-language countries)
    /worksheets/us/math/grade-3/area/preview.png -> preview picture (also grade and topic pages)
    /worksheets/us/math/grade-3/area/pin.png     -> tall picture for Pinterest (also grade and topic pages)
    /worksheets/sitemap.xml                    -> sitemap index (sitemap-pages.xml + sitemap-{country}.xml)
@@ -90,6 +91,7 @@ try {
             if ($seg[2] === 'topics') { require __DIR__ . '/views/topic.php'; break; }
             require __DIR__ . '/views/unit.php'; break;
         case 5:
+            if ($seg[2] === 'topics') { require __DIR__ . '/views/topic_grade.php'; break; }   // one topic in one grade
             if ($seg[4] !== 'print') not_found();
             require __DIR__ . '/views/print.php';
             break;

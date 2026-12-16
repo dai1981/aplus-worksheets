@@ -2625,3 +2625,27 @@ function topic_defs_computing() {
             'blurb' => 'Keeping personal information private, strong passwords, being kind online, reliable information, cyber security threats and protection, encryption and the legal, ethical and environmental impacts of computing.'),
     );
 }
+
+/* ---------------------------------------------------------------- topic in one grade
+   /worksheets/us/math/topics/fractions/grade-4/ : the page for searches like "grade 4 fractions worksheets".
+   English-language countries only, and only when the grade has at least TOPIC_GRADE_MIN units of the topic. */
+define('TOPIC_GRADE_MIN', 2);
+function topic_grade_lang_ok($country) { return strpos($country['lang'], 'en') === 0; }
+/* grade => units of one topic, only grades with enough units */
+function topic_grade_groups($units) {
+    $g = array();
+    foreach ($units as $u) $g[$u['grade']][] = $u;
+    foreach ($g as $k => $list) if (count($list) < TOPIC_GRADE_MIN) unset($g[$k]);
+    return $g;
+}
+/* path of the topic-in-grade page, or '' when there is none */
+function topic_grade_path($country, $subject, $tk, $grade) {
+    static $cache = array();
+    if (!topic_grade_lang_ok($country)) return '';
+    $key = $country['code'] . '/' . $subject . '/' . $tk;
+    if (!isset($cache[$key])) {
+        $all = topics_for($country['code'], $subject);
+        $cache[$key] = isset($all[$tk]) ? topic_grade_groups($all[$tk]) : array();
+    }
+    return isset($cache[$key][$grade]) ? $country['code'] . '/' . $subject . '/topics/' . $tk . '/' . $grade . '/' : '';
+}

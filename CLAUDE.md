@@ -3604,6 +3604,12 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - `python3 tools/build_hreflang.py` が `site/worksheets/inc/hreflang/{国}.json`（subject/grade/slug → {hreflang: パス}）を作る。同じ言語（zh-cn と zh-tw は同じ扱い、OpenCC で簡体字にして比べる）・同じ slug で、本文・要点・FAQ の 3 語の並びの重なりが 0.5 以上なら同じページ。1 つのまとまりに hreflang コードは 1 ページだけ（us と us-tx、ca-on と ca-bc は us・ca-on が優先）
 - Actions が FTP の前に毎回実行する（deploy.yml）。手元でもコミットしておく。core.php の unit_alternates() を unit.php と sitemap.php が使う
 
+## 検索の入口（2026-12-17）
+
+- トピック×学年のページ `/{国}/{教科}/topics/{topic}/{grade}/`（views/topic_grade.php）：英語の国だけ、その学年にトピックの単元が TOPIC_GRADE_MIN（2）以上あるとき。各単元の要点と例題 1 問（図のない問題）と答え、FAQ（FAQPage）。トピックページの学年見出しと学年ページのトピックのチップからリンク、サイトマップに入る（topics.php の topic_grade_path・topic_grade_groups）
+- 学年ページ（英語の国）：h1 の下に短い説明、FAQ（FAQPage）。試験（is_exam_subject）は「SAT Math Practice Questions: 19,000 Free Questions with Answers」の形の title・h1、問題数は 1,000
+- gs() に ACT・GCSE・NAPLAN・JEE Main・NEET・CBSE・WAEC・JAMB（「GCSE Mathematics」）。英語の gws() は gs() が特別な名前のとき「GCSE Mathematics Quizzes & Worksheets」
+
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）

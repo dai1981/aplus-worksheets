@@ -1003,6 +1003,7 @@ function gs($grade, $subject) {
     if ($subject === '11+') return '11+ ' . $grade;                     // 11+ Verbal Reasoning
     if ($subject === 'KS2 SATs') return 'KS2 SATs ' . $grade;           // KS2 SATs Arithmetic
     if ($subject === 'SAT') return 'SAT ' . $grade;                     // SAT Math
+    if (in_array($subject, array('ACT', 'GCSE', 'NAPLAN', 'JEE Main', 'NEET', 'CBSE Class 10', 'CBSE Class 12', 'WAEC', 'JAMB'), true)) return $subject . ' ' . $grade;   // GCSE Mathematics, JEE Main Physics
     if ($subject === 'AP') return 'AP ' . $grade;                       // AP Biology
     if ($subject === 'GED') return 'GED ' . $grade;                     // GED Social Studies
     if ($subject === 'ASVAB') return 'ASVAB ' . $grade;                 // ASVAB Word Knowledge
@@ -1030,6 +1031,7 @@ function gs($grade, $subject) {
 /* 学年ページの見出し（日本は「小学3年生の算数プリント」「中学地理プリント」） */
 function gws($grade, $subject) {
     if (isset($GLOBALS['UI_LANG']) && $GLOBALS['UI_LANG'] === 'ja') return gs($grade, $subject) . 'プリント';
+    if (isset($GLOBALS['UI_LANG']) && strpos($GLOBALS['UI_LANG'], 'en') === 0 && ($g = gs($grade, $subject)) !== $grade . ' ' . $subject) return $g . ' Quizzes & Worksheets';   // SAT Math, GCSE Mathematics, Biology
     return fr_elide(sprintf(T('grade_ws'), $grade, $subject));
 }
 function fr_elide($s) { return (isset($GLOBALS['UI_LANG']) && $GLOBALS['UI_LANG'] === 'fr') ? preg_replace('/\b([Dd])e ([AEIOUYÉÈaeiouyéè])/u', '$1’$2', $s) : $s; }

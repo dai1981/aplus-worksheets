@@ -66,6 +66,11 @@ foreach (qa('SELECT slug FROM ws_subject WHERE country=? ORDER BY sort', array($
             $up = null;
             foreach ($list as $x) if ($up === null || $x['updated'] > $up) $up = $x['updated'];
             $urls[] = array($k . '/topics/' . $t . '/', $up);
+            if (topic_grade_lang_ok(get_country($cc))) foreach (topic_grade_groups($list) as $tg => $tl) {   // one topic in one grade
+                $tup = null;
+                foreach ($tl as $x) if ($tup === null || $x['updated'] > $tup) $tup = $x['updated'];
+                $urls[] = array($k . '/topics/' . $t . '/' . $tg . '/', $tup);
+            }
         }
     }
 }
