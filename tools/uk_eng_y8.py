@@ -180,7 +180,7 @@ CON = [("Don’t ___ your ticket on the way home.", "lose", ["loose", "loss", "l
        ("He felt ___ after the race.", "weak", ["week", "wake", "wick"], "<b>weak</b> = not strong."),
        ("We have a test next ___.", "week", ["weak", "wake", "wick"], "<b>week</b> = seven days."),
        ("The house was ___ quiet.", "quite", ["quiet", "quit", "quiete"], "<b>quite</b> = fairly."),
-       ("Please be ___ in the exam hall.", "quiet", ["quite", "quit", "quieter"], "<b>quiet</b> = not noisy.")]
+       ("Please be ___ in the exam hall.", "quiet", ["quite", "quit", "quiete"], "<b>quiet</b> = not noisy.")]
 CON = [c for c in CON if c[1] not in ("calm", "lights")]
 
 UNITS = [

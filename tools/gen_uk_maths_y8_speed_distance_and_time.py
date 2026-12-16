@@ -79,7 +79,7 @@ def one_units(r):
         right = hm(h)
         whole = int(h)
         dec = num(h - whole).replace("0.", "")
-        wrong1 = "%d hour%s %s minutes" % (whole, "" if whole == 1 else "s", dec) if whole else "%s minutes" % dec
+        wrong1 = "%d hour%s %s minute%s" % (whole, "" if whole == 1 else "s", dec, "" if str(dec) == "1" else "s") if whole else "%s minute%s" % (dec, "" if str(dec) == "1" else "s")
         wrong1 = wrong1 if wrong1 != right else hm(h + F(1, 10))
         e = "%s of an hour = %s × 60 = %s minutes. So <b>%s</b>." % (num(h - whole), num(h - whole), num((h - whole) * 60), right)
         return T(q, right, [wrong1, hm(h + F(1, 4)), hm(h - F(1, 10)) if h > F(1, 2) else hm(h + F(1, 2))], e)
