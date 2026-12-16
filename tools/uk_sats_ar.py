@@ -403,7 +403,7 @@ def short_mul(G):
                    "Short multiplication from the ones: " + "; ".join(parts) + (", and write the final %d in front" % c if c else "")
                    + ". The answer is <b>%s</b>." % ds(ans))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.whole('mul', lambda R, lv: (R.randint(10 ** (TIER(lv, 2, 3, 3, 4, 4) - 1) + 1, 10 ** TIER(lv, 2, 3, 3, 4, 4) - 1), R.randint(3, 9))))
     body = lesson(
         "<p>Short multiplication multiplies a number by a single digit in one row. Start with the <b>ones</b>, write the ones digit of each answer "
         "and carry the tens into the next column. Add the carry <b>after</b> you multiply.</p>"
@@ -439,7 +439,7 @@ def long_mul(G):
                    "Long multiplication: %s × %d = %s. %s × %d0 = %s (remember the zero). Add the two rows: %s + %s = <b>%s</b>." % (
                        ds(a), u, ds(p1), ds(a), t, ds(p2), ds(p1), ds(p2), ds(ans)))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.whole('mul', lambda R, lv: (R.randint(10 ** (TIER(lv, 2, 3, 3, 4, 4) - 1) + 1, 10 ** TIER(lv, 2, 3, 3, 4, 4) - 1), R.randint(12, TIER(lv, 29, 49, 79, 99, 99)))))
     body = lesson(
         "<p>Long multiplication multiplies by a two-digit number in two rows. First multiply by the <b>ones</b> digit. "
         "Then multiply by the <b>tens</b> digit: write a 0 in the ones column first, because you are really multiplying by a multiple of 10. "
@@ -504,7 +504,7 @@ def short_div(G):
                    "%s ÷ %d = %s remainder %d. Carry on dividing into the tenths: %d ÷ %d = %s, so the answer is <b>%s</b>. It is not %s." % (
                        ds(a), b, ds(q), r, r, b, ds(Fr(r, b)), ds(ans), ds(Fr(q) + Fr(r, 10))))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.whole('div', lambda R, lv: (lambda b: (R.randint(TIER(lv, 12, 21, 101, 101, 201), 9999 // b) * b, b))(R.randint(TIER(lv, 2, 3, 4, 5, 6), TIER(lv, 6, 9, 9, 12, 12)))))
     body = lesson(
         "<p>Short division divides by a single digit (or by 11 or 12). Work from the <b>left</b>: how many times does the divisor go into the first digit? "
         "Write that above, and carry any remainder to the next digit.</p>"
@@ -556,7 +556,7 @@ def long_div(G):
                    "%s ÷ %d = %s remainder %d. The remainder is %d out of %d, so the fraction is %s%s. The answer is <b>%s</b>." % (
                        ds(a), b, ds(q), r, r, b, frp(r, b), " = %s" % fr(fx) if fx.denominator != b else "", ans))
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.whole('div', lambda R, lv: (lambda b: (R.randint(TIER(lv, 11, 21, 41, 101, 101), 9999 // b) * b, b))(R.randint(TIER(lv, 11, 12, 13, 15, 18), TIER(lv, 19, 29, 39, 59, 99)))))
     body = lesson(
         "<p>Long division divides by a two-digit number. It helps to write a short list of <b>multiples</b> of the divisor first "
         "(for 24: 24, 48, 72, 96, 120 ...). Then work from the left: divide, multiply, subtract, bring down the next digit.</p>"
@@ -854,7 +854,7 @@ def mul_frac(G):
                 aw, n, aw * n, frp(an, ad), n, fs(Fr(an * n, ad)), fs(ans))
         return mcq(B(s), fs(ans), FW(wr, ans), e)
 
-    sets = G.sets([(1, one)])
+    sets = G.sets([(6, one)] + V.frac_md())
     body = lesson(
         "<p>To <b>multiply two fractions</b>, multiply the numerators and multiply the denominators, then simplify. "
         "To multiply a fraction by a whole number, multiply the numerator only.</p>"
@@ -1048,6 +1048,8 @@ def decimals(G):
                      ("How do I check a decimal answer?", "Estimate: 3.25 × 6 is about 3 × 6 = 18, so 19.5 is sensible and 1.95 or 195 are not."),
                      ("Should I write 19.50 or 19.5?", "Both are correct. In money questions write 2 decimal places, such as £19.50.")])
 
+
+import uk_sats_var as V  # noqa: E402
 
 UNITS = [("addition-and-subtraction", 1, add_sub, "Whole numbers"),
          ("multiplying-and-dividing-by-10-100-and-1000", 2, tens, "Whole numbers"),
