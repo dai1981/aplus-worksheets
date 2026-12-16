@@ -26,224 +26,224 @@
    "title": "Rows and columns",
    "items": [
     {
-     "q": "<span class='code'>int[][] grid = {{7, 13, 5}, {3, 6, 14}, {19, 6, 8}, {18, 18, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{5, 20, 9}, {1, 17, 4}, {7, 13, 5}, {3, 6, 14}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 7)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "9",
-      "23",
-      "43",
-      "128"
+      "4",
+      "6",
+      "5",
+      "7"
+     ],
+     "a": 2,
+     "e": "The nested loops visit every element in row-major order and count those greater than 7: 5."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{9, 16, 1}, {4, 9, 15}, {16, 5, 8}, {3, 7, 6}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "30",
+      "24",
+      "99",
+      "29"
+     ],
+     "a": 0,
+     "e": "The loop goes down column 2: 1 + 15 + 8 + 6 = 30."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{15, 2, 20}, {13, 1, 6}, {5, 11, 5}};</span>Which expression has the value 13?",
+     "c": [
+      "grid[0][1]",
+      "grid[2][0]",
+      "grid[1][0]",
+      "grid[1][1]"
+     ],
+     "a": 2,
+     "e": "13 is in row 1 and column 0 (both counted from 0), so it is grid[1][0]."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{4, 14, 2}, {15, 20, 14}, {2, 6, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "35",
+      "49",
+      "88",
+      "40"
      ],
      "a": 1,
-     "e": "The loop adds every element of row 1: 3 + 6 + 14 = 23."
+     "e": "The loop adds every element of row 1: 15 + 20 + 14 = 49."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{9, 11, 14}, {17, 8, 20}, {5, 2, 4}, {9, 3, 9}};<br>System.out.println(grid[2][2]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{14, 20, 9, 3}, {1, 7, 18, 14}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "4",
-      "2",
-      "20",
-      "5"
+      "27",
+      "86",
+      "40",
+      "26"
      ],
-     "a": 0,
-     "e": "The first index is the row and the second is the column, both from 0: row 2, column 2 is 4."
+     "a": 2,
+     "e": "The loop adds every element of row 1: 1 + 7 + 18 + 14 = 40."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{18, 9, 3}, {11, 19, 14}};<br>System.out.println(grid[1][0]);</span>What is printed?",
-     "c": [
-      "9",
-      "18",
-      "19",
-      "11"
-     ],
-     "a": 3,
-     "e": "The first index is the row and the second is the column, both from 0: row 1, column 0 is 11."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{14, 3, 10, 8}, {4, 14, 2, 15}, {20, 14, 2, 6}, {11, 12, 10, 8}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "37",
-      "153",
-      "29",
-      "41"
-     ],
-     "a": 0,
-     "e": "The loop goes down column 3: 8 + 15 + 6 + 8 = 37."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{2, 6, 6, 10}, {9, 6, 17, 5}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{4, 10, 18}, {14, 4, 7}, {8, 15, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
       "14",
-      "61",
-      "11",
-      "24"
+      "26",
+      "91",
+      "32"
      ],
      "a": 3,
-     "e": "The loop adds every element of row 0: 2 + 6 + 6 + 10 = 24."
+     "e": "The loop adds every element of row 0: 4 + 10 + 18 = 32."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{20, 9, 19}, {18, 20, 16}, {4, 19, 5}, {9, 2, 15}};<br>System.out.println(grid[3][0]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{4, 10, 17}, {11, 18, 4}, {3, 15, 1}, {5, 13, 3}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "10",
-      "2",
-      "9",
-      "4"
+      "29",
+      "104",
+      "56",
+      "33"
      ],
-     "a": 2,
-     "e": "The first index is the row and the second is the column, both from 0: row 3, column 0 is 9."
+     "a": 3,
+     "e": "The loop adds every element of row 1: 11 + 18 + 4 = 33."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{1, 16, 6, 14}, {7, 16, 3, 2}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{13, 4, 1}, {15, 3, 17}, {14, 17, 13}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 15)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "65",
-      "10",
-      "9",
-      "6"
-     ],
-     "a": 2,
-     "e": "The loop goes down column 2: 6 + 3 = 9."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{7, 6, 14}, {17, 5, 10}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 13)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "4",
+      "7",
       "2",
       "1",
       "3"
      ],
      "a": 1,
-     "e": "The nested loops visit every element in row-major order and count those greater than 13: 2."
+     "e": "The nested loops visit every element in row-major order and count those greater than 15: 2."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{10, 20, 6, 2}, {15, 15, 4, 12}, {16, 16, 20, 17}, {9, 8, 13, 1}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{5, 3, 3}, {16, 13, 17}, {19, 9, 13}, {7, 3, 3}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "43",
-      "69",
-      "184",
+      "111",
+      "41",
+      "33",
+      "36"
+     ],
+     "a": 3,
+     "e": "The loop goes down column 2: 3 + 17 + 13 + 3 = 36."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{1, 16, 6, 14}, {7, 16, 3, 2}};<br>grid[1][2] = 2;<br>int sum = 0;<br>for (int v : grid[1])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "27",
+      "28",
+      "29",
       "30"
      ],
      "a": 0,
-     "e": "The loop goes down column 2: 6 + 4 + 20 + 13 = 43."
+     "e": "After the assignment, row 1 is 7, 16, 2, 2, so the sum is 27."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{11, 2, 4}, {17, 6, 16}};<br>System.out.println(grid[0][2]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{8, 16, 2, 6}, {6, 10, 9, 6}, {17, 5, 10, 3}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 14)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "5",
       "2",
-      "4",
-      "16"
+      "1",
+      "3",
+      "10"
+     ],
+     "a": 0,
+     "e": "The nested loops visit every element in row-major order and count those greater than 14: 2."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{13, 17, 3}, {11, 2, 2}, {9, 19, 12}};<br>grid[0][1] = 9;<br>int sum = 0;<br>for (int v : grid[0])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "34",
+      "33",
+      "25",
+      "42"
      ],
      "a": 2,
-     "e": "The first index is the row and the second is the column, both from 0: row 0, column 2 is 4."
+     "e": "After the assignment, row 0 is 13, 9, 3, so the sum is 25."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{3, 1, 11, 14}, {7, 13, 19, 7}, {13, 4, 1, 15}};<br>System.out.println(grid[2][3]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{3, 11, 19, 14}, {4, 10, 2, 9}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "16",
-      "15",
-      "1",
-      "7"
+      "47",
+      "7",
+      "3",
+      "72"
      ],
      "a": 1,
-     "e": "The first index is the row and the second is the column, both from 0: row 2, column 3 is 15."
+     "e": "The loop goes down column 0: 3 + 4 = 7."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{11, 5, 10}, {4, 14, 4}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{19, 18, 4, 7}, {11, 2, 4, 17}};<br>System.out.println(grid[0].length);</span>What is printed?",
      "c": [
-      "18",
-      "48",
-      "19",
-      "22"
-     ],
-     "a": 3,
-     "e": "The loop adds every element of row 1: 4 + 14 + 4 = 22."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{11, 2, 2}, {9, 19, 12}, {8, 11, 19}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "28",
-      "32",
-      "40",
-      "93"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 1: 9 + 19 + 12 = 40."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{8, 7, 19, 2}, {7, 16, 12, 20}};<br>System.out.println(grid[0].length);</span>What is printed?",
-     "c": [
-      "3",
       "4",
+      "3",
       "2",
       "8"
      ],
-     "a": 1,
+     "a": 0,
      "e": "grid[0] is the first row, and its length is the number of columns: 4."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{2, 1, 16, 17}, {9, 6, 2, 15}, {16, 11, 8, 13}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "32",
-      "116",
-      "7",
-      "18"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 1: 1 + 6 + 11 = 18."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{14, 20, 9, 3}, {1, 7, 18, 14}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "86",
-      "27",
-      "26",
-      "40"
-     ],
-     "a": 3,
-     "e": "The loop adds every element of row 1: 1 + 7 + 18 + 14 = 40."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{7, 20, 5}, {14, 13, 7}, {14, 6, 4}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[2].length; c++)<br>{<br>    sum += grid[2][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "16",
-      "20",
-      "24",
-      "90"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 2: 14 + 6 + 4 = 24."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{9, 2, 7}, {17, 2, 15}, {8, 20, 1}, {6, 9, 13}};<br>System.out.println(grid[0].length);</span>What is printed?",
-     "c": [
-      "3",
-      "12",
-      "4",
-      "2"
-     ],
-     "a": 0,
-     "e": "grid[0] is the first row, and its length is the number of columns: 3."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{7, 8, 15}, {11, 11, 5}, {7, 5, 20}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "25",
-      "30",
-      "89",
-      "15"
-     ],
-     "a": 1,
-     "e": "The loop adds every element of row 0: 7 + 8 + 15 = 30."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{5, 3, 13, 17}, {20, 19, 6, 20}, {14, 17, 11, 5}, {7, 13, 9, 4}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 7)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{10, 8, 11, 8}, {10, 1, 7, 8}};<br>System.out.println(grid[0][1]);</span>What is printed?",
      "c": [
       "10",
-      "9",
-      "11",
-      "6"
+      "8",
+      "1",
+      "9"
+     ],
+     "a": 1,
+     "e": "The first index is the row and the second is the column, both from 0: row 0, column 1 is 8."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{17, 3, 5, 13}, {8, 7, 19, 2}};<br>System.out.println(grid[0].length);</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "8",
+      "4"
+     ],
+     "a": 3,
+     "e": "grid[0] is the first row, and its length is the number of columns: 4."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{7, 2, 14}, {20, 17, 19}};</span>Which expression has the value 20?",
+     "c": [
+      "grid[1][0]",
+      "grid[0][1]",
+      "grid[1][1]",
+      "grid[0][0]"
      ],
      "a": 0,
-     "e": "The nested loops visit every element in row-major order and count those greater than 7: 10."
+     "e": "20 is in row 1 and column 0 (both counted from 0), so it is grid[1][0]."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{6, 18, 18, 13}, {10, 20, 6, 2}, {15, 15, 4, 12}, {16, 16, 20, 17}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "36",
+      "208",
+      "69",
+      "38"
+     ],
+     "a": 3,
+     "e": "The loop adds every element of row 1: 10 + 20 + 6 + 2 = 38."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{20, 9, 19}, {18, 20, 16}};<br>System.out.println(grid[0][2]);</span>What is printed?",
+     "c": [
+      "16",
+      "19",
+      "20",
+      "9"
+     ],
+     "a": 1,
+     "e": "The first index is the row and the second is the column, both from 0: row 0, column 2 is 19."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{13, 10, 20, 4}, {7, 20, 5, 14}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "46",
+      "10",
+      "30",
+      "93"
+     ],
+     "a": 2,
+     "e": "The loop goes down column 1: 10 + 20 = 30."
     }
    ]
   },
@@ -251,147 +251,37 @@
    "title": "Sums of rows and columns",
    "items": [
     {
-     "q": "<span class='code'>int[][] grid = {{6, 16, 17, 16}, {15, 2, 6, 13}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{3, 8, 20}, {2, 7, 14}, {14, 17, 15}, {7, 20, 12}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[3].length; c++)<br>{<br>    sum += grid[3][c];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
       "39",
-      "21",
-      "55",
-      "91"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 0: 6 + 16 + 17 + 16 = 55."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{10, 16, 17, 18}, {6, 10, 6, 19}};<br>System.out.println(grid[1][0]);</span>What is printed?",
-     "c": [
-      "6",
-      "10",
-      "7",
-      "16"
+      "27",
+      "40",
+      "139"
      ],
      "a": 0,
-     "e": "The first index is the row and the second is the column, both from 0: row 1, column 0 is 6."
+     "e": "The loop adds every element of row 3: 7 + 20 + 12 = 39."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{1, 6, 6, 8}, {8, 15, 15, 5}, {16, 1, 3, 12}, {2, 11, 20, 6}};<br>System.out.println(grid[1][0]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{16, 15, 13}, {9, 2, 1}, {6, 6, 3}, {8, 19, 16}};<br>System.out.println(grid[0].length);</span>What is printed?",
      "c": [
-      "6",
-      "15",
-      "8",
-      "1"
-     ],
-     "a": 2,
-     "e": "The first index is the row and the second is the column, both from 0: row 1, column 0 is 8."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{3, 12, 17, 20}, {17, 6, 2, 10}, {8, 15, 17, 17}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 7)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "8",
-      "9",
-      "3",
-      "10"
-     ],
-     "a": 1,
-     "e": "The nested loops visit every element in row-major order and count those greater than 7: 9."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{7, 3, 20, 16}, {9, 3, 4, 13}, {7, 9, 16, 3}, {2, 4, 10, 20}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 9)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "7",
-      "10",
-      "6",
-      "5"
-     ],
-     "a": 2,
-     "e": "The nested loops visit every element in row-major order and count those greater than 9: 6."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{16, 5, 8, 1}, {12, 20, 9, 18}, {5, 17, 14, 12}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "8",
-      "10",
-      "3",
-      "9"
-     ],
-     "a": 3,
-     "e": "The nested loops visit every element in row-major order and count those greater than 6: 9."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{10, 6, 20, 8}, {11, 10, 17, 16}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "6",
-      "1",
-      "8",
-      "7"
-     ],
-     "a": 3,
-     "e": "The nested loops visit every element in row-major order and count those greater than 6: 7."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{14, 20, 8, 12}, {15, 8, 20, 15}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 7)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "0",
-      "8",
-      "7",
-      "9"
-     ],
-     "a": 1,
-     "e": "The nested loops visit every element in row-major order and count those greater than 7: 8."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{14, 17, 15, 7}, {20, 12, 12, 14}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "111",
-      "53",
-      "14",
-      "34"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 0: 14 + 20 = 34."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{11, 15, 18, 8}, {10, 2, 9, 14}, {2, 16, 16, 16}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "35",
-      "33",
-      "137",
-      "21"
-     ],
-     "a": 0,
-     "e": "The loop adds every element of row 1: 10 + 2 + 9 + 14 = 35."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{15, 10, 14}, {16, 6, 6}, {17, 16, 8}, {15, 5, 6}};<br>System.out.println(grid[0].length);</span>What is printed?",
-     "c": [
-      "3",
+      "2",
       "12",
       "4",
-      "2"
+      "3"
      ],
-     "a": 0,
+     "a": 3,
      "e": "grid[0] is the first row, and its length is the number of columns: 3."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{8, 16, 9, 2}, {2, 4, 2, 19}, {8, 11, 12, 2}, {20, 14, 3, 8}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{18, 6, 8}, {12, 12, 14}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "140",
-      "38",
-      "35",
-      "33"
+      "8",
+      "23",
+      "70",
+      "22"
      ],
-     "a": 2,
-     "e": "The loop adds every element of row 0: 8 + 16 + 9 + 2 = 35."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{13, 2, 6}, {16, 19, 10}, {1, 2, 11}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 5)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "7",
-      "6",
-      "5",
-      "3"
-     ],
-     "a": 1,
-     "e": "The nested loops visit every element in row-major order and count those greater than 5: 6."
+     "a": 3,
+     "e": "The loop goes down column 2: 8 + 14 = 22."
     },
     {
      "q": "<span class='code'>int[][] grid = {{7, 14, 5, 6}, {7, 11, 6, 4}, {13, 14, 5, 5}, {2, 20, 6, 1}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 10)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
@@ -405,70 +295,180 @@
      "e": "The nested loops visit every element in row-major order and count those greater than 10: 5."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{15, 2, 1, 6}, {7, 10, 2, 2}, {4, 13, 16, 8}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "24",
-      "26",
-      "22",
-      "86"
-     ],
-     "a": 1,
-     "e": "The loop goes down column 0: 15 + 7 + 4 = 26."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{18, 6, 12, 17}, {10, 18, 12, 2}, {18, 17, 4, 9}, {17, 6, 14, 5}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "48",
-      "185",
-      "28",
-      "42"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 2: 12 + 12 + 4 + 14 = 42."
-    },
-    {
      "q": "<span class='code'>int[][] grid = {{5, 17, 15, 17}, {6, 7, 9, 10}, {16, 20, 17, 11}, {18, 20, 3, 7}};<br>System.out.println(grid[2][2]);</span>What is printed?",
      "c": [
-      "17",
+      "18",
       "20",
       "9",
-      "18"
+      "17"
      ],
-     "a": 0,
+     "a": 3,
      "e": "The first index is the row and the second is the column, both from 0: row 2, column 2 is 17."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{4, 7, 12}, {14, 15, 8}, {18, 7, 20}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{11, 10, 17}, {16, 18, 4}, {20, 15, 18}, {6, 12, 17}};<br>grid[2][2] = 5;<br>int sum = 0;<br>for (int v : grid[2])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "22",
-      "105",
-      "37",
-      "29"
+      "40",
+      "58",
+      "53",
+      "54"
+     ],
+     "a": 0,
+     "e": "After the assignment, row 2 is 20, 15, 5, so the sum is 40."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{12, 11, 18, 16}, {1, 6, 6, 8}, {8, 15, 15, 5}, {16, 1, 3, 12}};</span>Which expression has the value 18?",
+     "c": [
+      "grid[1][2]",
+      "grid[2][0]",
+      "grid[0][3]",
+      "grid[0][2]"
      ],
      "a": 3,
-     "e": "The loop goes down column 1: 7 + 15 + 7 = 29."
+     "e": "18 is in row 0 and column 2 (both counted from 0), so it is grid[0][2]."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{15, 9, 10}, {2, 4, 8}, {17, 8, 16}, {15, 13, 9}};<br>System.out.println(grid[0][0]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{4, 17, 13, 6}, {16, 17, 16, 15}, {2, 6, 13, 11}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 7)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "2",
-      "15",
-      "16",
+      "7",
+      "4",
+      "8",
       "9"
      ],
-     "a": 1,
-     "e": "The first index is the row and the second is the column, both from 0: row 0, column 0 is 15."
+     "a": 2,
+     "e": "The nested loops visit every element in row-major order and count those greater than 7: 8."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{5, 15, 15}, {2, 11, 4}, {10, 7, 7}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{7, 9, 10}, {3, 5, 15}, {15, 2, 11}, {4, 10, 7}};<br>System.out.println(grid.length);</span>What is printed?",
      "c": [
-      "17",
-      "20",
+      "5",
+      "4",
+      "3",
+      "12"
+     ],
+     "a": 1,
+     "e": "grid.length is the number of rows: 4."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{8, 16, 9, 2}, {2, 4, 2, 19}, {8, 11, 12, 2}, {20, 14, 3, 8}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "140",
+      "33",
       "35",
-      "76"
+      "38"
      ],
      "a": 2,
-     "e": "The loop adds every element of row 0: 5 + 15 + 15 = 35."
+     "e": "The loop adds every element of row 0: 8 + 16 + 9 + 2 = 35."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{8, 10, 14, 2}, {13, 2, 6, 16}, {19, 10, 1, 2}, {11, 19, 1, 2}};<br>System.out.println(grid[0][1]);</span>What is printed?",
+     "c": [
+      "2",
+      "10",
+      "8",
+      "13"
+     ],
+     "a": 1,
+     "e": "The first index is the row and the second is the column, both from 0: row 0, column 1 is 10."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{15, 2, 1, 6}, {7, 10, 2, 2}, {4, 13, 16, 8}, {14, 1, 8, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "21",
+      "19",
+      "120",
+      "26"
+     ],
+     "a": 0,
+     "e": "The loop adds every element of row 1: 7 + 10 + 2 + 2 = 21."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{12, 14, 15}, {8, 18, 7}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 11)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "The nested loops visit every element in row-major order and count those greater than 11: 4."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{7, 3, 20, 16}, {9, 3, 4, 13}, {7, 9, 16, 3}, {2, 4, 10, 20}};<br>grid[2][3] = 6;<br>int sum = 0;<br>for (int v : grid[2])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "41",
+      "36",
+      "35",
+      "38"
+     ],
+     "a": 3,
+     "e": "After the assignment, row 2 is 7, 9, 16, 6, so the sum is 38."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{16, 5, 8, 1}, {12, 20, 9, 18}, {5, 17, 14, 12}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "10",
+      "9",
+      "8",
+      "3"
+     ],
+     "a": 1,
+     "e": "The nested loops visit every element in row-major order and count those greater than 6: 9."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{8, 15, 10}, {14, 16, 6}, {6, 17, 16}};</span>Which expression has the value 15?",
+     "c": [
+      "grid[0][1]",
+      "grid[0][2]",
+      "grid[1][1]",
+      "grid[1][0]"
+     ],
+     "a": 0,
+     "e": "15 is in row 0 and column 1 (both counted from 0), so it is grid[0][1]."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{7, 12, 7}, {15, 9, 10}};<br>grid[0][0] = 3;<br>int sum = 0;<br>for (int v : grid[0])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "27",
+      "26",
+      "22",
+      "29"
+     ],
+     "a": 2,
+     "e": "After the assignment, row 0 is 3, 12, 7, so the sum is 22."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{10, 16, 17, 18}, {6, 10, 6, 19}};<br>System.out.println(grid[1][0]);</span>What is printed?",
+     "c": [
+      "10",
+      "6",
+      "16",
+      "7"
+     ],
+     "a": 1,
+     "e": "The first index is the row and the second is the column, both from 0: row 1, column 0 is 6."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{9, 17, 6}, {14, 5, 15}};<br>grid[1][1] = 3;<br>int sum = 0;<br>for (int v : grid[1])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "34",
+      "35",
+      "32",
+      "37"
+     ],
+     "a": 2,
+     "e": "After the assignment, row 1 is 14, 3, 15, so the sum is 32."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{16, 3, 13, 20}, {16, 17, 17, 18}, {8, 18, 9, 11}};<br>grid[2][1] = 6;<br>int sum = 0;<br>for (int v : grid[2])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "52",
+      "34",
+      "47",
+      "46"
+     ],
+     "a": 1,
+     "e": "After the assignment, row 2 is 8, 6, 9, 11, so the sum is 34."
     }
    ]
   },
@@ -476,224 +476,224 @@
    "title": "Traversing a 2D array",
    "items": [
     {
-     "q": "<span class='code'>int[][] grid = {{12, 11, 18}, {7, 3, 13}, {1, 3, 20}, {8, 20, 5}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[3].length; c++)<br>{<br>    sum += grid[3][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{16, 19, 9, 2}, {1, 13, 11, 10}};<br>grid[1][0] = 8;<br>int sum = 0;<br>for (int v : grid[1])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "33",
-      "28",
-      "34",
-      "121"
-     ],
-     "a": 0,
-     "e": "The loop adds every element of row 3: 8 + 20 + 5 = 33."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{19, 11, 1, 12}, {1, 19, 16, 16}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "95",
-      "19",
       "43",
-      "20"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 0: 19 + 1 = 20."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{2, 6, 9, 5}, {8, 3, 7, 15}, {12, 11, 13, 4}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "18",
-      "20",
-      "95",
-      "33"
-     ],
-     "a": 3,
-     "e": "The loop adds every element of row 1: 8 + 3 + 7 + 15 = 33."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{14, 16, 20, 11}, {17, 14, 15, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "61",
-      "118",
-      "31",
-      "50"
-     ],
-     "a": 0,
-     "e": "The loop adds every element of row 0: 14 + 16 + 20 + 11 = 61."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{1, 3, 5}, {9, 10, 17}, {18, 20, 20}, {14, 9, 10}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "136",
-      "36",
-      "33",
-      "42"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 1: 3 + 10 + 20 + 9 = 42."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{20, 19, 19, 20}, {17, 20, 16, 14}, {1, 5, 14, 14}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 9)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "10",
-      "9",
-      "11",
-      "2"
-     ],
-     "a": 0,
-     "e": "The nested loops visit every element in row-major order and count those greater than 9: 10."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{16, 11, 16}, {4, 4, 12}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "27",
-      "20",
-      "63",
-      "43"
-     ],
-     "a": 3,
-     "e": "The loop adds every element of row 0: 16 + 11 + 16 = 43."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{11, 16, 13, 4}, {15, 5, 18, 11}, {18, 11, 2, 18}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "21",
-      "142",
-      "32",
-      "49"
+      "35",
+      "42",
+      "36"
      ],
      "a": 2,
-     "e": "The loop goes down column 1: 16 + 5 + 11 = 32."
+     "e": "After the assignment, row 1 is 8, 13, 11, 10, so the sum is 42."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{20, 13, 20}, {1, 1, 18}, {12, 12, 16}, {16, 10, 12}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{11, 10, 1}, {4, 6, 6}, {4, 14, 8}};</span>Which expression has the value 10?",
      "c": [
-      "151",
-      "49",
-      "53",
-      "33"
+      "grid[0][2]",
+      "grid[0][1]",
+      "grid[1][1]",
+      "grid[1][0]"
      ],
      "a": 1,
-     "e": "The loop goes down column 0: 20 + 1 + 12 + 16 = 49."
+     "e": "10 is in row 0 and column 1 (both counted from 0), so it is grid[0][1]."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{14, 19, 15}, {1, 16, 20}, {13, 5, 18}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{15, 7, 12}, {12, 2, 14}, {4, 7, 8}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "121",
-      "35",
-      "40",
-      "37"
-     ],
-     "a": 2,
-     "e": "The loop goes down column 1: 19 + 16 + 5 = 40."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{13, 2, 2, 15}, {14, 10, 7, 10}};<br>System.out.println(grid.length);</span>What is printed?",
-     "c": [
-      "3",
+      "6",
       "2",
       "8",
-      "4"
+      "7"
+     ],
+     "a": 3,
+     "e": "The nested loops visit every element in row-major order and count those greater than 6: 7."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{5, 18, 13, 16}, {12, 17, 5, 20}, {11, 5, 19, 16}, {14, 16, 4, 9}};<br>System.out.println(grid[1][2]);</span>What is printed?",
+     "c": [
+      "13",
+      "5",
+      "6",
+      "17"
      ],
      "a": 1,
-     "e": "grid.length is the number of rows: 2."
+     "e": "The first index is the row and the second is the column, both from 0: row 1, column 2 is 5."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{6, 15, 16, 7}, {6, 11, 3, 17}, {7, 19, 11, 11}, {11, 17, 13, 9}};<br>System.out.println(grid[0][2]);</span>What is printed?",
+     "c": [
+      "16",
+      "3",
+      "15",
+      "7"
+     ],
+     "a": 0,
+     "e": "The first index is the row and the second is the column, both from 0: row 0, column 2 is 16."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{14, 1, 5, 14}, {14, 17, 10, 7}, {3, 16, 11, 16}, {4, 4, 12, 10}};<br>System.out.println(grid[1][1]);</span>What is printed?",
+     "c": [
+      "1",
+      "14",
+      "17",
+      "18"
+     ],
+     "a": 2,
+     "e": "The first index is the row and the second is the column, both from 0: row 1, column 1 is 17."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{12, 1, 19}, {16, 16, 15}, {18, 2, 9}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "32",
+      "108",
+      "46",
+      "28"
+     ],
+     "a": 2,
+     "e": "The loop goes down column 0: 12 + 16 + 18 = 46."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{6, 5, 11, 14}, {16, 20, 11, 17}, {14, 15, 11, 9}, {4, 13, 11, 20}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 14)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "5",
+      "11",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "The nested loops visit every element in row-major order and count those greater than 14: 5."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{19, 16, 13, 8}, {5, 7, 7, 8}, {3, 12, 10, 17}, {4, 4, 16, 4}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "42",
+      "30",
+      "153",
+      "46"
+     ],
+     "a": 3,
+     "e": "The loop goes down column 2: 13 + 7 + 10 + 16 = 46."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{3, 13, 8}, {1, 16, 14}, {18, 4, 10}, {6, 19, 14}};<br>System.out.println(grid[2][1]);</span>What is printed?",
+     "c": [
+      "14",
+      "16",
+      "18",
+      "4"
+     ],
+     "a": 3,
+     "e": "The first index is the row and the second is the column, both from 0: row 2, column 1 is 4."
     },
     {
      "q": "<span class='code'>int[][] grid = {{14, 20, 2}, {6, 17, 19}, {12, 13, 18}, {1, 19, 15}};<br>System.out.println(grid[0][1]);</span>What is printed?",
      "c": [
       "20",
-      "14",
       "17",
+      "14",
       "6"
      ],
      "a": 0,
      "e": "The first index is the row and the second is the column, both from 0: row 0, column 1 is 20."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{15, 12, 3}, {15, 7, 12}, {12, 2, 14}, {4, 7, 8}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{11, 16, 13, 4}, {15, 5, 18, 11}, {18, 11, 2, 18}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "10",
-      "3",
-      "9",
-      "8"
-     ],
-     "a": 2,
-     "e": "The nested loops visit every element in row-major order and count those greater than 6: 9."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{1, 1, 17, 8}, {2, 18, 18, 17}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "38",
-      "82",
-      "19",
-      "55"
+      "142",
+      "21",
+      "49",
+      "32"
      ],
      "a": 3,
-     "e": "The loop adds every element of row 1: 2 + 18 + 18 + 17 = 55."
+     "e": "The loop goes down column 1: 16 + 5 + 11 = 32."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{1, 3, 9}, {16, 20, 12}, {13, 9, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[2].length; c++)<br>{<br>    sum += grid[2][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{17, 1, 9, 1}, {15, 1, 14, 7}, {1, 4, 8, 8}};</span>Which expression has the value 17?",
      "c": [
-      "32",
-      "33",
-      "22",
-      "94"
-     ],
-     "a": 1,
-     "e": "The loop adds every element of row 2: 13 + 9 + 11 = 33."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{20, 11, 5}, {19, 16, 14}, {16, 4, 9}};<br>System.out.println(grid[2][2]);</span>What is printed?",
-     "c": [
-      "9",
-      "10",
-      "14",
-      "4"
+      "grid[0][0]",
+      "grid[1][0]",
+      "grid[1][1]",
+      "grid[0][1]"
      ],
      "a": 0,
-     "e": "The first index is the row and the second is the column, both from 0: row 2, column 2 is 9."
+     "e": "17 is in row 0 and column 0 (both counted from 0), so it is grid[0][0]."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{20, 13, 16}, {3, 10, 17}, {8, 18, 5}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{13, 9, 19}, {20, 6, 3}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "110",
-      "31",
-      "38",
-      "33"
+      "33",
+      "41",
+      "13",
+      "70"
+     ],
+     "a": 0,
+     "e": "The loop goes down column 0: 13 + 20 = 33."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{1, 3, 5}, {9, 10, 17}, {18, 20, 20}, {14, 9, 10}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "33",
+      "36",
+      "42",
+      "136"
      ],
      "a": 2,
-     "e": "The loop goes down column 2: 16 + 17 + 5 = 38."
+     "e": "The loop goes down column 1: 3 + 10 + 20 + 9 = 42."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{11, 6, 5, 20}, {11, 2, 15, 5}, {17, 14, 11, 15}, {18, 16, 14, 19}};<br>System.out.println(grid[0][3]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{14, 5, 2, 6}, {6, 1, 5, 11}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][0];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "5",
+      "50",
       "20",
-      "18",
-      "21"
+      "14",
+      "27"
      ],
      "a": 1,
-     "e": "The first index is the row and the second is the column, both from 0: row 0, column 3 is 20."
+     "e": "The loop goes down column 0: 14 + 6 = 20."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{6, 15, 16, 7}, {6, 11, 3, 17}, {7, 19, 11, 11}, {11, 17, 13, 9}};<br>System.out.println(grid[0][2]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{20, 13, 16}, {3, 10, 17}, {8, 18, 5}};</span>Which expression has the value 18?",
      "c": [
+      "grid[2][2]",
+      "grid[2][1]",
+      "grid[1][1]",
+      "grid[1][2]"
+     ],
+     "a": 1,
+     "e": "18 is in row 2 and column 1 (both counted from 0), so it is grid[2][1]."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{5, 8, 3, 7}, {15, 12, 11, 13}};<br>System.out.println(grid[1][3]);</span>What is printed?",
+     "c": [
+      "11",
+      "13",
       "7",
-      "3",
-      "16",
-      "15"
+      "14"
+     ],
+     "a": 1,
+     "e": "The first index is the row and the second is the column, both from 0: row 1, column 3 is 13."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{14, 19, 3, 4}, {20, 13, 7, 13}, {13, 2, 2, 15}, {14, 10, 7, 10}};<br>grid[1][1] = 8;<br>int sum = 0;<br>for (int v : grid[1])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "61",
+      "53",
+      "54",
+      "48"
+     ],
+     "a": 3,
+     "e": "After the assignment, row 1 is 20, 8, 7, 13, so the sum is 48."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{12, 11, 18}, {7, 3, 13}, {1, 3, 20}, {8, 20, 5}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[3].length; c++)<br>{<br>    sum += grid[3][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "121",
+      "28",
+      "33",
+      "34"
      ],
      "a": 2,
-     "e": "The first index is the row and the second is the column, both from 0: row 0, column 2 is 16."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{16, 19, 9, 2}, {1, 13, 11, 10}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "44",
-      "46",
-      "81",
-      "17"
-     ],
-     "a": 1,
-     "e": "The loop adds every element of row 0: 16 + 19 + 9 + 2 = 46."
+     "e": "The loop adds every element of row 3: 8 + 20 + 5 = 33."
     }
    ]
   },
@@ -701,109 +701,175 @@
    "title": "Arrays",
    "items": [
     {
-     "q": "<span class='code'>int[][] grid = {{16, 15, 13, 1}, {6, 14, 12, 20}, {17, 11, 2, 15}, {4, 20, 17, 13}};<br>System.out.println(grid[2][2]);</span>What is printed?",
+     "q": "<span class='code'>int[] nums = {17, 24, 11, 13};<br>System.out.println(nums.length);</span>What is printed?",
      "c": [
-      "12",
-      "11",
-      "2",
-      "3"
+      "4",
+      "3",
+      "5",
+      "13"
      ],
-     "a": 2,
-     "e": "The first index is the row and the second is the column, both from 0: row 2, column 2 is 2."
+     "a": 0,
+     "e": "length is the number of elements: 4. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{17, 16, 8, 5}, {18, 4, 5, 3}, {2, 16, 14, 2}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "8",
+      "10",
+      "110",
+      "11"
+     ],
+     "a": 1,
+     "e": "The loop goes down column 3: 5 + 3 + 2 = 10."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {20, 17, 13, 24};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "24",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 4. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[] nums = {1, 18, 27, 23};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "c": [
+      "1",
+      "46",
+      "2",
+      "0"
+     ],
+     "a": 0,
+     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 1."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {2, 1, 18, 27, 4, 27};<br>System.out.println(nums.length);</span>What is printed?",
+     "c": [
+      "7",
+      "5",
+      "27",
+      "6"
+     ],
+     "a": 3,
+     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{17, 17, 9, 18}, {19, 20, 3, 1}, {10, 2, 19, 4}};</span>Which expression has the value 10?",
+     "c": [
+      "grid[1][0]",
+      "grid[0][2]",
+      "grid[2][1]",
+      "grid[2][0]"
+     ],
+     "a": 3,
+     "e": "10 is in row 2 and column 0 (both counted from 0), so it is grid[2][0]."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {15, 26, 16, 28, 20, 4, 19};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "c": [
+      "3",
+      "6",
+      "28",
+      "4"
+     ],
+     "a": 0,
+     "e": "m keeps the index of the largest element so far. The largest is 28, at index 3."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{9, 20, 16, 5}, {13, 13, 3, 14}, {5, 7, 12, 20}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "40",
+      "39",
+      "19",
+      "137"
+     ],
+     "a": 1,
+     "e": "The loop goes down column 3: 5 + 14 + 20 = 39."
     },
     {
      "q": "<span class='code'>int[][] grid = {{1, 4, 15, 20}, {10, 6, 11, 13}};<br>System.out.println(grid[0].length);</span>What is printed?",
      "c": [
       "3",
+      "2",
       "4",
-      "8",
-      "2"
+      "8"
      ],
-     "a": 1,
+     "a": 2,
      "e": "grid[0] is the first row, and its length is the number of columns: 4."
     },
     {
-     "q": "<span class='code'>int[] nums = {30, 16, 24, 12, 9, 20};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
-     "c": [
-      "20",
-      "16",
-      "9",
-      "30"
-     ],
-     "a": 3,
-     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 30, spreads to every position."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{13, 3, 14, 5}, {7, 12, 20, 14}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "5",
-      "19",
-      "88",
-      "20"
-     ],
-     "a": 1,
-     "e": "The loop goes down column 3: 5 + 14 = 19."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{19, 20, 12, 8}, {3, 7, 12, 14}, {1, 16, 14, 18}, {14, 20, 2, 10}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "36",
-      "190",
-      "22",
-      "63"
-     ],
-     "a": 0,
-     "e": "The loop adds every element of row 1: 3 + 7 + 12 + 14 = 36."
-    },
-    {
-     "q": "<span class='code'>int[] nums = {28, 28, 7, 8};<br>int m = 0;<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    if (nums[i] &gt; nums[m])<br>    {<br>        m = i;<br>    }<br>}<br>System.out.println(m);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{15, 3, 3, 11}, {3, 1, 16, 6}, {1, 7, 18, 6}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 15)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
       "1",
-      "28",
-      "0",
+      "10",
+      "2",
       "3"
      ],
      "a": 2,
-     "e": "m keeps the index of the largest element so far. The largest is 28, at index 0."
+     "e": "The nested loops visit every element in row-major order and count those greater than 15: 2."
     },
     {
-     "q": "<span class='code'>int[] nums = {18, 19, 20, 21, 3, 25};<br>for (int v : nums)<br>{<br>    v = v * 2;<br>}<br>System.out.println(nums[0]);</span>What is printed?",
+     "q": "<span class='code'>int[] nums = {27, 7, 12, 18, 10};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
      "c": [
-      "36",
-      "50",
+      "27",
       "18",
-      "0"
-     ],
-     "a": 2,
-     "e": "In an enhanced for loop, v is a copy of each element. Changing v does not change the array, so nums[0] is still 18."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{6, 6, 1}, {5, 11, 14}};<br>System.out.println(grid[1][2]);</span>What is printed?",
-     "c": [
-      "14",
-      "15",
-      "11",
-      "1"
+      "7",
+      "10"
      ],
      "a": 0,
-     "e": "The first index is the row and the second is the column, both from 0: row 1, column 2 is 14."
+     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 27, spreads to every position."
     },
     {
-     "q": "<span class='code'>int[] nums = {11, 27, 1, 12};<br>System.out.println(nums[3]);</span>What is printed?",
+     "q": "<span class='code'>int[] nums = {6, 4, 6, 18, 15, 17};<br>System.out.println(nums[nums.length]);</span>What happens?",
      "c": [
-      "1",
-      "11",
-      "3",
-      "12"
+      "17 is printed",
+      "null is printed",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "0 is printed"
+     ],
+     "a": 2,
+     "e": "The last index is nums.length − 1 = 5, so index 6 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[] nums = {16, 7, 18, 5, 13, 26, 5};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "c": [
+      "0 is printed",
+      "null is printed",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "5 is printed"
+     ],
+     "a": 2,
+     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{5, 13, 12}, {5, 17, 15}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "67",
+      "10",
+      "18",
+      "30"
      ],
      "a": 3,
-     "e": "Indexes start at 0, so nums[3] is the element in position 4: 12."
+     "e": "The loop adds every element of row 0: 5 + 13 + 12 = 30."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{6, 4, 16, 18}, {1, 13, 11, 10}};<br>grid[0][3] = 9;<br>int sum = 0;<br>for (int v : grid[0])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "44",
+      "35",
+      "53",
+      "45"
+     ],
+     "a": 1,
+     "e": "After the assignment, row 0 is 6, 4, 16, 9, so the sum is 35."
     },
     {
      "q": "<span class='code'>int[][] grid = {{14, 6, 8, 7}, {4, 9, 2, 19}, {4, 1, 10, 3}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "16",
       "87",
+      "16",
       "15",
       "34"
      ],
@@ -811,70 +877,37 @@
      "e": "The loop adds every element of row 1: 4 + 9 + 2 + 19 = 34."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{2, 19, 4, 18}, {1, 9, 6, 4}};<br>System.out.println(grid[0].length);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{19, 2, 11}, {1, 11, 3}, {20, 13, 9}};<br>grid[2][2] = 5;<br>int sum = 0;<br>for (int v : grid[2])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "4",
-      "3",
-      "8",
-      "2"
+      "38",
+      "47",
+      "43",
+      "42"
      ],
      "a": 0,
-     "e": "grid[0] is the first row, and its length is the number of columns: 4."
+     "e": "After the assignment, row 2 is 20, 13, 5, so the sum is 38."
     },
     {
-     "q": "<span class='code'>int[] nums = {27, 15, 19, 25, 16, 2};<br>System.out.println(nums.length);</span>What is printed?",
+     "q": "<span class='code'>int[] nums = {11, 27, 1, 12};<br>System.out.println(nums[3]);</span>What is printed?",
      "c": [
-      "2",
-      "7",
-      "5",
-      "6"
-     ],
-     "a": 3,
-     "e": "length is the number of elements: 6. (No brackets after length for arrays.)"
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{17, 16, 8, 5}, {18, 4, 5, 3}, {2, 16, 14, 2}, {14, 16, 4, 1}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 11)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
-     "c": [
-      "7",
-      "8",
-      "9",
-      "6"
-     ],
-     "a": 0,
-     "e": "The nested loops visit every element in row-major order and count those greater than 11: 7."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{3, 13, 8}, {1, 16, 14}, {18, 4, 10}, {6, 19, 14}};<br>System.out.println(grid[2][1]);</span>What is printed?",
-     "c": [
-      "4",
-      "14",
-      "18",
-      "16"
-     ],
-     "a": 0,
-     "e": "The first index is the row and the second is the column, both from 0: row 2, column 1 is 4."
-    },
-    {
-     "q": "<span class='code'>int[] nums = {26, 16, 28, 20, 4, 19, 19};<br>System.out.println(nums[nums.length]);</span>What happens?",
-     "c": [
-      "0 is printed",
-      "19 is printed",
-      "An ArrayIndexOutOfBoundsException is thrown",
-      "null is printed"
+      "11",
+      "1",
+      "12",
+      "3"
      ],
      "a": 2,
-     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+     "e": "Indexes start at 0, so nums[3] is the element in position 4: 12."
     },
     {
-     "q": "<span class='code'>int[] nums = {7, 18, 5, 13, 26, 5, 10};<br>System.out.println(nums[nums.length]);</span>What happens?",
+     "q": "<span class='code'>int[][] grid = {{19, 20, 12, 8}, {3, 7, 12, 14}, {1, 16, 14, 18}, {14, 20, 2, 10}};<br>grid[2][1] = 9;<br>int sum = 0;<br>for (int v : grid[2])<br>{<br>    sum += v;<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "null is printed",
-      "An ArrayIndexOutOfBoundsException is thrown",
-      "0 is printed",
-      "10 is printed"
+      "58",
+      "42",
+      "50",
+      "49"
      ],
      "a": 1,
-     "e": "The last index is nums.length − 1 = 6, so index 7 is outside the array."
+     "e": "After the assignment, row 2 is 1, 9, 14, 18, so the sum is 42."
     },
     {
      "q": "<span class='code'>int[] nums = {26, 19, 11, 12};<br>System.out.println(nums[3]);</span>What is printed?",
@@ -886,39 +919,6 @@
      ],
      "a": 1,
      "e": "Indexes start at 0, so nums[3] is the element in position 4: 12."
-    },
-    {
-     "q": "<span class='code'>int[] nums = {28, 19, 16, 13, 8, 5, 24};<br>System.out.println(nums[1]);</span>What is printed?",
-     "c": [
-      "28",
-      "19",
-      "16",
-      "1"
-     ],
-     "a": 1,
-     "e": "Indexes start at 0, so nums[1] is the element in position 2: 19."
-    },
-    {
-     "q": "<span class='code'>int[] nums = {27, 7, 12, 18, 10};<br>for (int i = 1; i &lt; nums.length; i++)<br>{<br>    nums[i] = nums[i - 1];<br>}<br>System.out.println(nums[nums.length - 1]);</span>What is printed?",
-     "c": [
-      "10",
-      "18",
-      "7",
-      "27"
-     ],
-     "a": 3,
-     "e": "Each element is copied from the one before it, which has already been changed, so the first value, 27, spreads to every position."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{11, 1, 11}, {3, 20, 13}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "59",
-      "23",
-      "36",
-      "21"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 1: 3 + 20 + 13 = 36."
     }
    ]
   },
@@ -926,7 +926,62 @@
    "title": "Mixed practice",
    "items": [
     {
-     "q": "<span class='code'>boolean[] a = new boolean[3];<br>System.out.println(a[2]);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{6, 12, 8}, {8, 7, 2}, {8, 19, 14}, {14, 20, 20}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 12)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "4",
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "e": "The nested loops visit every element in row-major order and count those greater than 12: 5."
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[7];<br>System.out.println(a[6]);</span>What is printed?",
+     "c": [
+      "null",
+      "false",
+      "0",
+      "0.0"
+     ],
+     "a": 2,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{19, 1, 11}, {9, 11, 5}, {16, 6, 4}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[0].length; c++)<br>{<br>    sum += grid[0][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "20",
+      "82",
+      "31",
+      "44"
+     ],
+     "a": 2,
+     "e": "The loop adds every element of row 0: 19 + 1 + 11 = 31."
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[7];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "0",
+      "0.0",
+      "false",
+      "null"
+     ],
+     "a": 0,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{17, 14, 8}, {13, 19, 20}, {18, 4, 9}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "32",
+      "52",
+      "37",
+      "122"
+     ],
+     "a": 1,
+     "e": "The loop adds every element of row 1: 13 + 19 + 20 = 52."
+    },
+    {
+     "q": "<span class='code'>boolean[] a = new boolean[4];<br>System.out.println(a[1]);</span>What is printed?",
      "c": [
       "false",
       "0",
@@ -937,213 +992,158 @@
      "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{4, 11, 6}, {14, 4, 4}, {3, 11, 3}, {19, 11, 6}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{18, 7, 10, 12}, {19, 7, 3, 6}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
-      "26",
-      "37",
-      "96",
-      "22"
+      "18",
+      "19",
+      "82",
+      "12"
+     ],
+     "a": 0,
+     "e": "The loop goes down column 3: 12 + 6 = 18."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{7, 18, 11, 19}, {18, 16, 10, 17}, {8, 1, 17, 20}, {18, 13, 20, 11}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 5)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "c": [
+      "16",
+      "15",
+      "1",
+      "14"
      ],
      "a": 1,
-     "e": "The loop goes down column 1: 11 + 4 + 11 + 11 = 37."
+     "e": "The nested loops visit every element in row-major order and count those greater than 5: 15."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{2, 1, 2, 15}, {15, 13, 5, 4}, {15, 20, 9, 7}, {1, 19, 1, 16}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][3];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "145",
-      "26",
-      "37",
-      "42"
-     ],
-     "a": 3,
-     "e": "The loop goes down column 3: 15 + 4 + 7 + 16 = 42."
-    },
-    {
-     "q": "<span class='code'>int[] a = new int[5];<br>System.out.println(a[0]);</span>What is printed?",
+     "q": "<span class='code'>boolean[] a = new boolean[5];<br>System.out.println(a[0]);</span>What is printed?",
      "c": [
       "0",
       "null",
+      "false",
+      "0.0"
+     ],
+     "a": 2,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>String[] a = new String[8];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "null",
       "0.0",
+      "0",
       "false"
      ],
      "a": 0,
      "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
     },
     {
-     "q": "<span class='code'>int[] a = new int[5];<br>System.out.println(a[1]);</span>What is printed?",
+     "q": "<span class='code'>double[] a = new double[7];<br>System.out.println(a[4]);</span>What is printed?",
      "c": [
       "false",
       "0.0",
       "null",
       "0"
-     ],
-     "a": 3,
-     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
-    },
-    {
-     "q": "<span class='code'>int[] a = new int[4];<br>System.out.println(a[1]);</span>What is printed?",
-     "c": [
-      "null",
-      "0.0",
-      "false",
-      "0"
-     ],
-     "a": 3,
-     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{10, 11, 7}, {1, 7, 8}, {12, 11, 18}, {12, 11, 2}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "16",
-      "110",
-      "40",
-      "8"
-     ],
-     "a": 0,
-     "e": "The loop adds every element of row 1: 1 + 7 + 8 = 16."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{20, 19, 9}, {1, 10, 9}, {15, 12, 14}, {16, 15, 8}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "41",
-      "40",
-      "32",
-      "148"
      ],
      "a": 1,
-     "e": "The loop goes down column 2: 9 + 9 + 14 + 8 = 40."
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{14, 20, 17, 2}, {5, 13, 12, 5}, {2, 7, 4, 8}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 10)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{17, 17, 18, 1}, {10, 1, 6, 18}, {5, 4, 17, 5}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 14)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
-      "7",
-      "6",
       "5",
-      "4"
-     ],
-     "a": 2,
-     "e": "The nested loops visit every element in row-major order and count those greater than 10: 5."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{6, 3, 16, 17}, {7, 20, 20, 20}, {4, 17, 3, 7}, {16, 18, 7, 10}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "47",
-      "191",
-      "67",
-      "58"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 1: 7 + 20 + 20 + 20 = 67."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{1, 17, 20}, {18, 13, 20}, {11, 20, 1}, {17, 20, 8}};<br>System.out.println(grid[0].length);</span>What is printed?",
-     "c": [
-      "3",
       "4",
-      "2",
-      "12"
+      "6",
+      "7"
      ],
      "a": 0,
-     "e": "grid[0] is the first row, and its length is the number of columns: 3."
+     "e": "The nested loops visit every element in row-major order and count those greater than 14: 5."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{13, 19, 20}, {18, 4, 9}, {9, 14, 11}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>String[] a = new String[3];<br>System.out.println(a[0]);</span>What is printed?",
+     "c": [
+      "0",
+      "false",
+      "0.0",
+      "null"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{18, 4, 15}, {16, 20, 5}, {13, 17, 19}};</span>Which expression has the value 18?",
+     "c": [
+      "grid[1][1]",
+      "grid[1][0]",
+      "grid[0][0]",
+      "grid[0][1]"
+     ],
+     "a": 2,
+     "e": "18 is in row 0 and column 0 (both counted from 0), so it is grid[0][0]."
+    },
+    {
+     "q": "<span class='code'>int[] a = new int[5];<br>System.out.println(a[3]);</span>What is printed?",
+     "c": [
+      "0.0",
+      "null",
+      "false",
+      "0"
+     ],
+     "a": 3,
+     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{1, 10, 9, 15}, {12, 14, 16, 15}, {8, 16, 18, 13}, {18, 20, 18, 15}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "c": [
+      "55",
+      "43",
+      "218",
+      "61"
+     ],
+     "a": 3,
+     "e": "The loop goes down column 2: 9 + 16 + 18 + 18 = 61."
+    },
+    {
+     "q": "<span class='code'>int[][] grid = {{7, 10, 20}, {18, 11, 16}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][2];<br>}<br>System.out.println(sum);</span>What is printed?",
      "c": [
       "37",
-      "117",
-      "31",
-      "22"
-     ],
-     "a": 2,
-     "e": "The loop adds every element of row 1: 18 + 4 + 9 = 31."
-    },
-    {
-     "q": "<span class='code'>double[] a = new double[3];<br>System.out.println(a[1]);</span>What is printed?",
-     "c": [
-      "false",
-      "null",
-      "0.0",
-      "0"
-     ],
-     "a": 2,
-     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{6, 17, 11}, {15, 9, 6}, {18, 12, 20}, {12, 8, 13}};<br>System.out.println(grid.length);</span>What is printed?",
-     "c": [
-      "5",
-      "3",
-      "12",
-      "4"
-     ],
-     "a": 3,
-     "e": "grid.length is the number of rows: 4."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{13, 2, 6, 9}, {11, 15, 7, 19}, {16, 20, 15, 2}, {11, 20, 11, 7}};<br>System.out.println(grid[0][1]);</span>What is printed?",
-     "c": [
-      "11",
-      "2",
-      "13",
-      "15"
+      "36",
+      "82",
+      "20"
      ],
      "a": 1,
-     "e": "The first index is the row and the second is the column, both from 0: row 0, column 1 is 2."
+     "e": "The loop goes down column 2: 20 + 16 = 36."
     },
     {
-     "q": "<span class='code'>int[][] grid = {{12, 5, 17, 15}, {10, 2, 3, 17}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{9, 9, 8}, {2, 9, 10}, {17, 3, 8}};</span>Which expression has the value 10?",
      "c": [
-      "81",
-      "7",
-      "15",
-      "32"
+      "grid[0][2]",
+      "grid[2][1]",
+      "grid[2][2]",
+      "grid[1][2]"
      ],
      "a": 3,
-     "e": "The loop adds every element of row 1: 10 + 2 + 3 + 17 = 32."
+     "e": "10 is in row 1 and column 2 (both counted from 0), so it is grid[1][2]."
     },
     {
-     "q": "<span class='code'>String[] a = new String[7];<br>System.out.println(a[4]);</span>What is printed?",
-     "c": [
-      "null",
-      "0.0",
-      "false",
-      "0"
-     ],
-     "a": 0,
-     "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{10, 7, 18}, {11, 19, 18}};<br>int sum = 0;<br>for (int r = 0; r &lt; grid.length; r++)<br>{<br>    sum += grid[r][1];<br>}<br>System.out.println(sum);</span>What is printed?",
+     "q": "<span class='code'>int[][] grid = {{6, 18, 13, 6}, {19, 14, 9, 20}};<br>int count = 0;<br>for (int[] row : grid)<br>{<br>    for (int v : row)<br>    {<br>        if (v &gt; 6)<br>        {<br>            count++;<br>        }<br>    }<br>}<br>System.out.println(count);</span>What is printed?",
      "c": [
       "7",
-      "48",
-      "26",
-      "83"
+      "2",
+      "5",
+      "6"
      ],
-     "a": 2,
-     "e": "The loop goes down column 1: 7 + 19 = 26."
+     "a": 3,
+     "e": "The nested loops visit every element in row-major order and count those greater than 6: 6."
     },
     {
-     "q": "<span class='code'>int[] a = new int[7];<br>System.out.println(a[1]);</span>What is printed?",
+     "q": "<span class='code'>String[] a = new String[6];<br>System.out.println(a[1]);</span>What is printed?",
      "c": [
-      "false",
       "0",
       "null",
+      "false",
       "0.0"
      ],
      "a": 1,
      "e": "A new array is filled with default values: 0 for int, 0.0 for double, false for boolean and null for objects such as String."
-    },
-    {
-     "q": "<span class='code'>int[][] grid = {{15, 16, 20}, {5, 13, 17}, {19, 1, 2}, {4, 12, 16}};<br>int sum = 0;<br>for (int c = 0; c &lt; grid[1].length; c++)<br>{<br>    sum += grid[1][c];<br>}<br>System.out.println(sum);</span>What is printed?",
-     "c": [
-      "18",
-      "35",
-      "140",
-      "42"
-     ],
-     "a": 1,
-     "e": "The loop adds every element of row 1: 5 + 13 + 17 = 35."
     }
    ]
   }

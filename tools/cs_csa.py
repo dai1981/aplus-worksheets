@@ -34,7 +34,19 @@ def divcast(R):
     b = R.choice([2, 4, 5, 8])
     if a % b == 0:
         a += 1
-    kind = R.randrange(7)
+    kind = R.randrange(9)
+    if kind >= 7:
+        exprs = {"%d / %d" % (a, b): str(a // b), "%d %% %d" % (a, b): str(a % b), "(double) %d / %d" % (a, b): jd(a / b),
+                 "(double) (%d / %d)" % (a, b): jd(a // b), "%d / %d * 1.0" % (a, b): jd(a // b * 1.0), "%d.0 / %d" % (a, b): jd(a / b)}
+        target = R.choice([str(a // b), str(a % b), jd(a // b)] if kind == 7 else [jd(a / b)])
+        good = [e for e, v in exprs.items() if v == target]
+        bad = [e for e, v in exprs.items() if v != target]
+        if not good or len(bad) < 3:
+            return None
+        g = R.choice(good)
+        R.shuffle(bad)
+        return sq("Which statement prints <b>%s</b>?" % target, P(g), [P(x) for x in bad[:3]],
+                  "%s: %s." % (P(g), target))
     if kind == 0:
         return sq(code([P("%d / %d" % (a, b))]) + "What is printed?", str(a // b), [jd(a / b), str(a // b + 1), str(a % b)],
                   "Both operands are int, so this is integer division: the decimal part is dropped and %d / %d is %d." % (a, b, a // b))
@@ -127,7 +139,30 @@ WORDS = ["COMPUTER", "SCIENCE", "PROGRAM", "KEYBOARD", "NETWORK", "VARIABLE", "B
 def string_q(R):
     w = R.choice(WORDS)
     n = len(w)
-    kind = R.randrange(6)
+    kind = R.randrange(8)
+    if kind == 6:
+        a = R.randint(0, n - 3)
+        b = R.randint(a + 2, n)
+        t = w[a:b]
+        opts = ["s.substring(%d, %d)" % (a, b)]
+        for x, y in ((a, b + 1), (a + 1, b + 1), (a - 1, b), (a, b - 1), (a + 1, b), (a - 1, b - 1)):
+            if 0 <= x < y <= n and w[x:y] != t and "s.substring(%d, %d)" % (x, y) not in opts:
+                opts.append("s.substring(%d, %d)" % (x, y))
+        if len(opts) < 4:
+            return None
+        return sq(code(['String s = "%s";' % w]) + "Which expression gives the string “%s”?" % t, opts[0], opts[1:],
+                  "“%s” starts at index %d and ends just before index %d, so it is s.substring(%d, %d)." % (t, a, b, a, b))
+    if kind == 7:
+        ch = R.choice(sorted(set(w)))
+        i = w.index(ch)
+        ex = 's.indexOf("%s")' % ch
+        others = []
+        for c2 in sorted(set(w) - {ch}):
+            others.append('s.indexOf("%s")' % c2)
+        R.shuffle(others)
+        good = [o for o in others if w.index(o[11]) != i][:2] + ["s.length()" if n != i else "s.substring(%d)" % i]
+        return sq(code(['String s = "%s";' % w]) + "Which expression has the value %d?" % i, ex, good,
+                  "indexOf gives the first index of “%s”: %d (counting from 0)." % (ch, i))
     if kind == 0:
         return sq(code(['String s = "%s";' % w, P("s.length()")]) + "What is printed?", str(n), [str(n - 1), str(n + 1), w[-1]],
                   "length() counts the characters: %d." % n)
@@ -448,7 +483,28 @@ def grid_q(R):
     r, c = R.randint(2, 4), R.randint(3, 4)
     g = [[R.randint(1, 20) for _ in range(c)] for _ in range(r)]
     dec = "int[][] grid = {" + ", ".join(arr(row) for row in g) + "};"
-    kind = R.randrange(5)
+    kind = R.randrange(7)
+    if kind == 5:
+        i, j = R.randint(0, r - 1), R.randint(0, c - 1)
+        v = g[i][j]
+        if sum(row.count(v) for row in g) != 1:
+            return None
+        opts = []
+        for x, y in ((j, i), (i + 1, j), (i, j + 1), (i - 1, j), (i, j - 1), (i + 1, j + 1)):
+            if 0 <= x < r and 0 <= y < c and (x, y) != (i, j) and "grid[%d][%d]" % (x, y) not in opts:
+                opts.append("grid[%d][%d]" % (x, y))
+        if len(opts) < 3:
+            return None
+        return sq(code([dec]) + "Which expression has the value %d?" % v, "grid[%d][%d]" % (i, j), opts,
+                  "%d is in row %d and column %d (both counted from 0), so it is grid[%d][%d]." % (v, i, j, i, j))
+    if kind == 6:
+        i, j = R.randint(0, r - 1), R.randint(0, c - 1)
+        nv = R.randint(0, 9)
+        s0 = sum(g[i])
+        s1 = s0 - g[i][j] + nv
+        lines = [dec, "grid[%d][%d] = %d;" % (i, j, nv), "int sum = 0;", "for (int v : grid[%d])" % i, "{", IND + "sum += v;", "}", P("sum")]
+        return nq(code(lines) + "What is printed?", s1, [s0, s0 + nv, s1 + g[i][j] - nv + 1 if s0 + 1 != s1 else s1 - 1], "",
+                  "After the assignment, row %d is %s, so the sum is %d." % (i, ", ".join(str(nv if k == j else x) for k, x in enumerate(g[i])), s1))
     if kind == 0:
         i, j = R.randint(0, r - 1), R.randint(0, c - 1)
         w = [g[j][i] if j < r and i < c else None, g[i][j - 1] if j else g[i][j + 1], g[i - 1][j] if i else g[i + 1][j] if i + 1 < r else None]
