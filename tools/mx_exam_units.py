@@ -389,7 +389,7 @@ BIOLOGIA = [
       "Ecosistemas, cadenas y redes tróficas, ciclos biogeoquímicos, relaciones entre especies, poblaciones, impacto ambiental y sustentabilidad.",
       "El sustentante explica cómo funcionan los ecosistemas y evalúa el impacto humano en el ambiente.",
       "ecosistemas, cadenas tróficas, ciclos, poblaciones, impacto ambiental",
-      s("4-eso", "ecologia-y-medio-ambiente") + s(B1, "ecologia-y-sostenibilidad") + s(B2, "recursos-naturales-y-sostenibilidad")),
+      s("4-eso", "ecologia-y-medio-ambiente") + s(B1, "ecologia-y-sostenibilidad") + s(B2, "recursos-naturales-y-sostenibilidad") + x(30, "b_eco") + x(8, "b_eco_calc", "g_eco")),
 ]
 
 

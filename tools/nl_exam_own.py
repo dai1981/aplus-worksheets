@@ -751,3 +751,66 @@ grouper("g_taal", {
      "argumentatiefouten": ["cirkelredenering", "persoonlijke aanval", "vals dilemma", "overhaaste generalisatie", "beroep op autoriteit"]},
     {"tekstdoelen": ["informeren", "overtuigen", "activeren", "amuseren"],
      "tekstverbanden": ["chronologisch verband", "oorzaak-gevolgverband", "tegenstellend verband", "vergelijkend verband"]})
+
+
+# ------------------------------------------------------------------ wiskunde B: integreren
+def _poly(cs):
+    """cs = {macht: coëfficiënt} → '3x² − 2x + 5'"""
+    out = []
+    for p in sorted(cs, reverse=True):
+        c = cs[p]
+        if not c:
+            continue
+        a = abs(c)
+        t = ("" if a == 1 and p else str(a)) + ("x" if p else "") + ({0: "", 1: ""}.get(p, "<sup>%d</sup>" % p))
+        out.append(("− " if c < 0 else "+ ") + t)
+    s = " ".join(out)
+    return s[2:] if s.startswith("+ ") else "−" + s[2:]
+
+
+def _int(cs, a, b):
+    return sum(F(c, p + 1) * (F(b) ** (p + 1) - F(a) ** (p + 1)) for p, c in cs.items())
+
+
+def _fs(x):
+    x = F(x)
+    return num(float(x)) if x.denominator in (1, 2, 4, 5, 8, 10) else "%d/%d" % (x.numerator, x.denominator)
+
+
+@reg("w_int")
+def w_int(R, lv):
+    k = R.choice(["bep", "opp", "gem", "omw", "prim", "prim"])
+    if k == "bep":
+        cs = {2: R.choice([1, 2, 3, -1]), 1: R.randint(-4, 4), 0: R.randint(-5, 6)}
+        a, b = sorted(R.sample(range(0, 5), 2))
+        v = _int(cs, a, b)
+        f = _poly(cs)
+        wr = [_int({p + 1: c for p, c in cs.items()}, a, b) if False else v + 1, v * 2, sum(F(c) * (F(b) ** p - F(a) ** p) for p, c in cs.items())]
+        return it("Bereken ∫ van %d tot %d van (%s) dx." % (a, b, f), _fs(v), [_fs(w) for w in wr if F(w) != v] + [_fs(v - 2)],
+                  "Een primitieve is F(x); F(%d) − F(%d) = %s." % (b, a, _fs(v)))
+    if k == "opp":
+        p = R.randint(1, 9)
+        q = R.randint(1, 4)
+        cs = {2: -q, 1: p * q, 0: 0}
+        v = _int(cs, 0, p)
+        return it("De grafiek van f(x) = %s sluit met de x-as een vlakdeel in. Hoe groot is de oppervlakte daarvan?" % _poly(cs), _fs(v),
+                  [_fs(v * 2), _fs(F(q * p ** 2, 2)), _fs(v + F(1, 2))], "Snijpunten x = 0 en x = %d; ∫ van 0 tot %d van f(x) dx = %s." % (p, p, _fs(v)))
+    if k == "gem":
+        c = R.randint(1, 9)
+        b = R.randint(2, 9)
+        cs = {2: c, 1: R.randint(0, 6), 0: 0}
+        v = _int(cs, 0, b) / b
+        return it("Wat is de gemiddelde waarde van f(x) = %s op het interval [0, %d]?" % (_poly(cs), b), _fs(v),
+                  [_fs(_int(cs, 0, b)), _fs(F(c * b * b, 2)), _fs(v * 2)], "Gemiddelde = (1/%d) · ∫ van 0 tot %d van f(x) dx = %s." % (b, b, _fs(v)))
+    if k == "omw":
+        m, b = R.randint(1, 7), R.randint(2, 9)
+        v = F(m * m * b ** 3, 3)
+        return it("Het vlakdeel onder y = %sx op [0, %d] wentelt om de x-as. Wat is de inhoud van het omwentelingslichaam?" % ("" if m == 1 else m, b),
+                  "%sπ" % _fs(v), ["%sπ" % _fs(v * 3), "%sπ" % _fs(F(m * b * b, 2)), "%sπ" % _fs(v * 2)],
+                  "I = π ∫ van 0 tot %d van (%sx)² dx = π · %d · %d³/3 = %sπ." % (b, "" if m == 1 else m, m * m, b, _fs(v)))
+    n = R.randint(2, 9)
+    c = R.randint(1, 9) * (n + 1)
+    good = "%sx<sup>%d</sup>" % ("" if c // (n + 1) == 1 else c // (n + 1), n + 1)
+    return it("Welke functie is een primitieve van f(x) = %sx<sup>%d</sup>?" % (c, n), "F(x) = " + good,
+              ["F(x) = %dx<sup>%d</sup>" % (c * n, n - 1), "F(x) = %dx<sup>%d</sup>" % (c, n + 1), "F(x) = %sx<sup>%d</sup>" % ("" if c // n == 1 else c // n if c % n == 0 else "%d/%d" % (c, n), n)],
+              "Verhoog de exponent met 1 en deel door de nieuwe exponent: %d : %d = %d, dus F(x) = %s (+ c)." % (c, n + 1, c // (n + 1), good))

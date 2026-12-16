@@ -116,7 +116,7 @@ WISKUNDE_B = [
       "Primitieven, bepaalde integralen, oppervlakte onder en tussen grafieken en inhoud van omwentelingslichamen.",
       "De kandidaat bepaalt primitieven en berekent oppervlakten met integralen.",
       "primitieve, bepaalde integraal, oppervlakte",
-      m(WB, "integreren-en-oppervlakte")),
+      m(WB, "integreren-en-oppervlakte") + x(60, "w_int")),
     U("goniometrische-functies", "Goniometrie", "Goniometrische functies", "Goniometrische functies",
       "y = a sin(b(x − c)) + d: periode 2π : b.",
       "Eenheidscirkel en radialen, sinus en cosinus, periode, amplitude, evenwichtsstand en sinusoïden.",

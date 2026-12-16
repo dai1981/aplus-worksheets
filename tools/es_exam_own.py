@@ -1812,3 +1812,78 @@ grouper("l_obr", {
      "las obras de Valle-Inclán": ["«Luces de bohemia»", "«Sonatas»", "«Divinas palabras»", "«Tirano Banderas»"],
      "las obras de Juan Ramón Jiménez": ["«Platero y yo»", "«Diario de un poeta recién casado»", "«Eternidades»", "«Piedra y cielo»"],
      "las obras de Rafael Alberti": ["«Marinero en tierra»", "«Sobre los ángeles»", "«Cal y canto»"]})
+
+
+# ============================================================ ecología
+@mk("b_eco_calc")
+def b_eco_calc(R, lv):
+    return b_eco(R, lv, "calc")
+
+
+@mk("b_eco")
+def b_eco(R, lv, k=None):
+    k = k or R.choice(["rel", "rel", "niv", "ciclo", "imp", "tf"])
+    if k == "rel":
+        return tab(R, [("el mutualismo", "las dos especies se benefician"), ("el comensalismo", "una especie se beneficia y la otra no se ve afectada"),
+                       ("el parasitismo", "una especie vive a costa de otra y la perjudica"), ("la depredación", "una especie caza y se come a otra"),
+                       ("la competencia", "dos especies usan el mismo recurso escaso"), ("la simbiosis", "relación íntima y duradera con beneficio mutuo")],
+                   "¿Qué ocurre en %s?", "¿Cómo se llama la relación en la que %s?", "%s: %s.")
+    if k == "niv":
+        return tab(R, [("los productores", "fabrican materia orgánica mediante fotosíntesis"), ("los consumidores primarios", "se alimentan de productores"),
+                       ("los consumidores secundarios", "se alimentan de herbívoros"), ("los descomponedores", "transforman la materia orgánica muerta en inorgánica"),
+                       ("los consumidores terciarios", "se alimentan de carnívoros")],
+                   "¿Qué hacen %s?", "¿Qué nivel trófico %s?", "%s: %s.")
+    if k == "ciclo":
+        return tab(R, [("la fotosíntesis", "retira CO₂ de la atmósfera"), ("la respiración", "devuelve CO₂ a la atmósfera"), ("la fijación del nitrógeno", "convierte el N₂ en compuestos que usan las plantas"),
+                       ("la desnitrificación", "devuelve N₂ a la atmósfera"), ("la combustión de combustibles fósiles", "libera CO₂ que estaba almacenado"),
+                       ("la evapotranspiración", "devuelve vapor de agua a la atmósfera")],
+                   "¿Qué papel tiene %s en los ciclos de la materia?", "¿Qué proceso %s?", "%s: %s.")
+    if k == "imp":
+        return tab(R, [("el efecto invernadero intensificado", "aumento de la temperatura media del planeta"), ("la lluvia ácida", "daña bosques y acidifica lagos"),
+                       ("la eutrofización", "exceso de nutrientes que agota el oxígeno del agua"), ("la deforestación", "pérdida de hábitat y de biodiversidad"),
+                       ("las especies invasoras", "desplazan a las especies nativas"), ("la destrucción de la capa de ozono", "más radiación ultravioleta llega a la superficie")],
+                   "¿Qué consecuencia tiene %s?", "¿Qué problema ambiental produce esta consecuencia: %s?", "%s: %s.")
+    if k == "calc":
+        t = R.choice(("diez", "diez", "dens", "crec", "crec"))
+        if t == "diez":
+            e0 = R.choice([1000, 5000, 10000, 20000, 50000, 80000])
+            n = R.randint(2, 3)
+            v = e0 / 10 ** n
+            nivel = {2: "los consumidores secundarios", 3: "los consumidores terciarios"}[n]
+            return nq("Los productores de un ecosistema fijan %s kJ. Si a cada nivel trófico pasa el 10 %%, ¿cuánta energía llega a %s?" % (_mil(e0), nivel), v,
+                      [e0 / 10 ** (n - 1), e0 / 10 ** (n + 1), e0 * 0.9 ** n], "kJ",
+                      "Cada paso conserva el 10 %%: %s · 0,1^%d = %s kJ." % (_mil(e0), n, _mil(v)))
+        if t == "dens":
+            a, ha = R.randint(20, 900), R.choice([2, 4, 5, 10, 20])
+            return nq("En %d ha de bosque se han contado %d árboles de una especie. ¿Cuál es su densidad de población?" % (ha, a), a / ha, [a * ha, ha / a, a / ha * 10], "árboles/ha",
+                      "Densidad = individuos / superficie = %d / %d = %s árboles/ha." % (a, ha, _mil(a / ha)))
+        n0, r, t2 = R.choice([100, 200, 500, 1000]), R.choice([2, 3]), R.randint(2, 4)
+        return nq("Una población de bacterias de %d individuos se multiplica por %d cada hora. ¿Cuántos individuos habrá después de %d horas?" % (n0, r, t2), n0 * r ** t2,
+                  [n0 * r * t2, n0 * r ** (t2 - 1), n0 + r * t2], "", "N = %d · %d^%d = %s." % (n0, r, t2, _mil(n0 * r ** t2)))
+    return tf(R, ["En una cadena trófica la energía se pierde en cada nivel.", "Los descomponedores cierran el ciclo de la materia.",
+                  "La materia se recicla en el ecosistema y la energía no.", "Una red trófica está formada por varias cadenas tróficas relacionadas."],
+              [("La energía se recicla en el ecosistema.", "la energía fluye y se pierde como calor; lo que se recicla es la materia."),
+               ("Los herbívoros son productores.", "son consumidores primarios."),
+               ("En cada nivel trófico pasa a nivel siguiente el 90 % de la energía.", "pasa aproximadamente el 10 %."),
+               ("El comensalismo perjudica a las dos especies.", "una se beneficia y la otra no se ve afectada.")],
+              "los ecosistemas")
+
+
+def _mil(x):
+    if abs(x - round(x)) < 1e-9:
+        x = int(round(x))
+        s = "{:,}".format(x).replace(",", " ")
+        return s if x >= 10000 else str(x)
+    return ("%g" % x).replace(".", ",")
+
+
+grouper("g_eco", {
+    "los productores": ["el fitoplancton", "las algas", "el pino", "la hierba", "las cianobacterias"],
+    "los consumidores primarios": ["el conejo", "el saltamontes", "la vaca", "el zooplancton", "el ciervo"],
+    "los consumidores secundarios": ["el zorro", "la rana", "la araña", "el pez que come zooplancton"],
+    "los descomponedores": ["los hongos del suelo", "las bacterias del suelo", "las lombrices de tierra"]},
+    {"los gases de efecto invernadero": ["el dióxido de carbono", "el metano", "el óxido nitroso", "el vapor de agua"],
+     "las fuentes de energía renovables": ["la energía solar", "la energía eólica", "la energía hidráulica", "la energía geotérmica"],
+     "los combustibles fósiles": ["el carbón", "el petróleo", "el gas natural"]},
+    {"los biomas terrestres": ["la selva tropical", "el desierto", "la tundra", "la sabana", "el bosque templado"],
+     "los ecosistemas acuáticos": ["el arrecife de coral", "el manglar", "el estuario", "el lago", "el humedal"]})
