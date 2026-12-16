@@ -233,7 +233,7 @@ DATA_M = {
                ("Intersection points give the limits of integration.", "The limits are always 0 and 1."),
                ("∫₀² x dx = 2.", "∫₀² x dx = 4."),
                ("A region symmetric about the y-axis has twice the area of one half.", "A symmetric region has half the area of one half.")], "SHARE": 0.3},
-    "differential-equations": {"OWN": __import__("in_exam_math").M["de"], "KB": "Order = highest derivative; degree = its power", "AR": [
+    "differential-equations": {"OWN": [(2.5, f) for _, f in __import__("in_exam_math").M["de"]], "KB": "Order = highest derivative; degree = its power", "AR": [
         AR("dy/dx = y has the solution y = Ceˣ.", "dy/dx = y has the solution y = x + C.", "Separating gives log|y| = x + c.", "Integrating gives y = x²/2."),
         AR("The order of d²y/dx² + y = 0 is 2.", "The order of d²y/dx² + y = 0 is 1.", "The highest derivative is the second derivative.", "The highest power of y is 1."),
         AR("The degree of (y″)³ + y′ = 0 is 3.", "The degree of (y″)³ + y′ = 0 is 2.", "The highest derivative y″ is raised to the power 3.", "The degree is the order."),
