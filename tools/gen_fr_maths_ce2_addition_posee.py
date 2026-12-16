@@ -122,12 +122,19 @@ def s5_prob():
                "On arrondit à la centaine : %s + %s = <b>%s</b> (le résultat exact est %s)." % (num(round(a, -2)), num(round(b, -2)), num(est), num(a + b)))
 
 
+import calc_var as CV
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "fr", "add", lambda R: (R.randint(105, 4999), R.randint(105, 2999)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("Sans retenue", mix(R, seen, [(s1, 20)])),
-        ("Avec une retenue", mix(R, seen, [(s2, 20)])),
-        ("Avec plusieurs retenues", mix(R, seen, [(s3, 14), (s3b, 6)])),
+        ("Avec une retenue", mix(R, seen, [(s2, 14), (cv(), 6)])),
+        ("Avec plusieurs retenues", mix(R, seen, [(s3, 10), (s3b, 4), (cv(), 6)])),
         ("Trois nombres et chiffres manquants", mix(R, seen, [(s4_trois, 12), (s4_manquant, 8)])),
         ("Problèmes", mix(R, seen, [(s5_prob, 20)])),
     ]

@@ -120,12 +120,20 @@ def s5_problema():
                "%d %s %d = <b>%s</b>." % (a, FOIS, b, sfx(r) if u in ("€", "km") else num(r) + " " + u))
 
 
+import calc_var as CV
+GENS = {"g": (lambda R: (R.randint(12, 249), R.randint(2, 9)))}
+
+
+def cv(g):
+    return CV.wrap(mcq, CV.maker(R, "it", "mul", GENS[g], num))
+
+
 def main():
     seen = set()
     sets = [
         ("Senza riporto", mix(R, seen, [(s1, 20)])),
-        ("Con il riporto", mix(R, seen, [(s2, 20)])),
-        ("Numeri di tre cifre per una cifra", mix(R, seen, [(s3, 20)])),
+        ("Con il riporto", mix(R, seen, [(s2, 14), (cv("g"), 6)])),
+        ("Numeri di tre cifre per una cifra", mix(R, seen, [(s3, 13), (cv("g"), 7)])),
         ("Per due cifre, per le decine e stima", mix(R, seen, [(s4_due, 8), (s4_decine, 6), (s4_stima, 6)])),
         ("Problemi", mix(R, seen, [(s5_problema, 20)])),
     ]

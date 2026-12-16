@@ -114,11 +114,61 @@ def u11():
         return mcq("Sebuah bilangan dibagi %d, hasilnya %d. Berapa bilangan itu?" % (a, n), num(p), [str(n - a) if n > a else str(a + n), str(a + n), num(p + a)],
                    "%s : %d = %d, jadi %s = %d × %d = %s." % (BOX, a, n, BOX, n, a, num(p)))
 
-    sets = [("Kotak pada perkalian", [(kali, 20)]),
-            ("Kotak pada pembagian", [(bagi, 20)]),
-            ("Kedua ruas sama", [(campur, 12), (sifat, 8)]),
-            ("Sifat-sifat operasi", [(sifat, 12), (kali, 4), (bagi, 4)]),
-            ("Soal cerita", [(model, 10), (selesai, 10)])]
+    def tanda():
+        a, b = ri(3, 25), ri(4, 40)
+        p = a * b
+        if p > 1000:
+            return None
+        k = ri(0, 2)
+        if k == 0:
+            e, g = "%d ○ %d = %s" % (a, b, num(p)), "×"
+        elif k == 1:
+            e, g = "%s ○ %d = %d" % (num(p), a, b), ":"
+        else:
+            c = ri(10, 400)
+            e, g = "%s ○ %s = %s" % (num(p), num(c), num(p + c)), "+"
+        W = {"×": "kali (×)", ":": "bagi (:)", "+": "tambah (+)", "−": "kurang (−)"}
+        return mcq("Tanda operasi yang tepat untuk mengganti ○ adalah …<br>" + e, W[g], [W[x] for x in "×:+−" if x != g],
+                   "Coba setiap tanda; hanya %s yang membuat kedua ruas sama: %s." % (g, e.replace("○", g)))
+
+    def nilai_sama():
+        a, b = ri(3, 25), ri(4, 40)
+        p = a * b
+        if p > 1000:
+            return None
+        g = "%d × %d" % (a, b)
+        bad = ["%d + %d" % (a, b), "%d × %d" % (a, b + 1), "%s : %d" % (num(p), a) if False else "%d × %d" % (a + 1, b)]
+        if ri(0, 1):
+            g = "%s : %d" % (num(p * 2), 2 * a) if (p * 2) <= 1000 else g
+        return mcq("Kalimat matematika yang nilainya sama dengan %s adalah …" % num(b if ":" in g else p), g, bad,
+                   "%s = %s." % (g, num(b if ":" in g else p)))
+
+    def lanjut():
+        a, n = ri(3, 25), ri(4, 40)
+        p = a * n
+        if p > 1000:
+            return None
+        c = ri(5, 60)
+        if ri(0, 1):
+            return mcq("Jika %s × %d = %s, berapakah %s + %d?" % (BOX, a, num(p), BOX, c), num(n + c), [num(x) for x in (n, n + c + 1, p + c, n + c - 10) if x > 0],
+                       "%s = %s : %d = %d, lalu %d + %d = %d." % (BOX, num(p), a, n, n, c, n + c))
+        return mcq("Jika %s : %d = %d, berapakah %s − %d?" % (BOX, a, n, BOX, c), num(p - c), [num(x) for x in (p, p + c, n - c if n > c else n + c, p - c + 10)],
+                   "%s = %d × %d = %s, lalu %s − %d = %s." % (BOX, n, a, num(p), num(p), c, num(p - c)))
+
+    import calc_var as CV
+    cvm = CV.wrap(mcq, CV.maker(CV.LiveR(A), "id", "mul", lambda R: (R.randint(12, 99), R.randint(3, 9)), num, ("operand", "check", "right")))
+
+    def cv_div():
+        d, q = R().randint(3, 9), R().randint(12, 99)
+        mk = CV.maker(R(), "id", "div", lambda _: (d * q, d), num, ("operand", "check", "right"))
+        x = mk()
+        return mcq(*x) if x else None
+
+    sets = [("Kotak pada perkalian", [(kali, 12), (cvm, 4), (lanjut, 4)]),
+            ("Kotak pada pembagian", [(bagi, 12), (cv_div, 4), (tanda, 4)]),
+            ("Kedua ruas sama", [(campur, 10), (sifat, 6), (nilai_sama, 4)]),
+            ("Sifat-sifat operasi", [(sifat, 10), (kali, 3), (bagi, 3), (tanda, 4)]),
+            ("Soal cerita", [(model, 8), (selesai, 8), (lanjut, 4)])]
     body = lesson(
         ["Kalimat matematika memakai tanda = yang berarti kedua ruas sama nilainya.",
          "Cari bilangan di kotak dengan operasi kebalikannya: perkalian ↔ pembagian, penjumlahan ↔ pengurangan.",

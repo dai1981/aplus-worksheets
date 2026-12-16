@@ -128,12 +128,20 @@ def s5_problema():
                "%s + %s = <b>%s</b> mele." % (num(a), num(b), num(r)))
 
 
+import calc_var as CV
+GENS = {"g": (lambda R: (R.randint(105, 699), R.randint(105, 299)))}
+
+
+def cv(g):
+    return CV.wrap(mcq, CV.maker(R, "it", "add", GENS[g], num))
+
+
 def main():
     seen = set()
     sets = [
         ("Senza riporto", mix(R, seen, [(s1, 20)])),
-        ("Con un riporto", mix(R, seen, [(s2, 20)])),
-        ("Con due riporti", mix(R, seen, [(s3, 14), (s3b, 6)])),
+        ("Con un riporto", mix(R, seen, [(s2, 14), (cv("g"), 6)])),
+        ("Con due riporti", mix(R, seen, [(s3, 10), (s3b, 4), (cv("g"), 6)])),
         ("Tre addendi, cifre mancanti e stima", mix(R, seen, [(s4_tre, 8), (s4_mancante, 6), (s4_stima, 6)])),
         ("Problemi", mix(R, seen, [(s5_problema, 20)])),
     ]

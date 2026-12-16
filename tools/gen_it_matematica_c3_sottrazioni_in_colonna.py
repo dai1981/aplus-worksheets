@@ -106,12 +106,20 @@ def s5_problema():
                "%d − %d = <b>%d</b> anni." % (a, b, a - b))
 
 
+import calc_var as CV
+GENS = {"g1": (lambda R: (lambda a, b: (a, b) if b < a and borrows(a, b) == 0 else None)(R.randint(250, 999), R.randint(11, 249))), "g2": (lambda R: (lambda a, b: (a, b) if b < a and borrows(a, b) == 1 else None)(R.randint(250, 999), R.randint(15, 499))), "g3": (lambda R: (lambda a, b: (a, b) if b < a and borrows(a, b) == 2 else None)(R.randint(300, 999), R.randint(105, 599)))}
+
+
+def cv(g):
+    return CV.wrap(mcq, CV.maker(R, "it", "sub", GENS[g], num))
+
+
 def main():
     seen = set()
     sets = [
-        ("Senza cambio", mix(R, seen, [(s1, 20)])),
-        ("Con un cambio", mix(R, seen, [(s2, 20)])),
-        ("Con due cambi", mix(R, seen, [(s3, 20)])),
+        ("Senza cambio", mix(R, seen, [(s1, 14), (cv("g1"), 6)])),
+        ("Con un cambio", mix(R, seen, [(s2, 13), (cv("g2"), 7)])),
+        ("Con due cambi", mix(R, seen, [(s3, 13), (cv("g3"), 7)])),
         ("Con gli zeri e la prova", mix(R, seen, [(s4_zero, 12), (s4_prova, 8)])),
         ("Problemi", mix(R, seen, [(s5_problema, 20)])),
     ]

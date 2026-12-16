@@ -11,6 +11,12 @@ from th_common import (ri, ch, name, two_names, num, say, mcq, pic, fig, svg_wra
 from th_p import (add, sub, missing_add, missing_sub, mul, div, div_rem, find_factor, word_add, word_sub, word_mul, word_div,
                   place_value, expand, read_num, compare, rounding)
 from th_run import U
+import calc_var as CV
+import th_common as _TC
+
+
+def cv(op, gen, kinds=("digit", "operand", "right", "estimate", "check")):
+    return named(CV.wrap(mcq, CV.maker(CV.LiveR(_TC), "th", op, gen, num, kinds)), "cv_" + op)
 
 
 # ------------------------------------------------------------ 1. จำนวนนับที่มากกว่า 100,000
@@ -329,10 +335,10 @@ def u6():
              [("ลืมบวกตัวทด", "เขียนตัวทดไว้แล้วบวกทุกครั้ง"), ("คูณหลักสิบแล้วไม่เลื่อนหลัก", "ผลคูณจากหลักสิบต้องเลื่อนไปทางซ้ายหนึ่งหลัก (เติม 0)")],
              [("สมบัติการสลับที่ของการคูณคืออะไร", "a × b = b × a เช่น 6 × 25 = 25 × 6"),
               ("คูณ 25 × 4 ทำไมง่าย", "25 × 4 = 100 จึงจับคู่กันก่อนเพื่อคิดเร็ว")],
-             [("คูณจำนวนหนึ่งหลัก", [(mul(100, 9999, 2, 9, swap=False), 20)]),
-              ("คูณจำนวนสองหลัก", [(mul(10, 99, 11, 99, swap=False), 20)]),
+             [("คูณจำนวนหนึ่งหลัก", [(mul(100, 9999, 2, 9, swap=False), 13), (cv("mul", lambda R: (R.randint(100, 9999), R.randint(2, 9))), 7)]),
+              ("คูณจำนวนสองหลัก", [(mul(10, 99, 11, 99, swap=False), 12), (cv("mul", lambda R: (R.randint(10, 99), R.randint(11, 99))), 8)]),
               ("คูณด้วย 10 100 1,000 และสมบัติการคูณ", [(named(m_mul10, "mul10"), 12), (named(m_mul_prop, "mul_prop"), 8)]),
-              ("คูณจำนวนสามหลัก", [(mul(100, 999, 11, 99, swap=False), 12), (mul(100, 999, 100, 999, swap=False), 8)]),
+              ("คูณจำนวนสามหลัก", [(mul(100, 999, 11, 99, swap=False), 8), (mul(100, 999, 100, 999, swap=False), 6), (cv("mul", lambda R: (R.randint(100, 999), R.randint(11, 99)), ("digit", "right", "estimate", "check")), 6)]),
               ("โจทย์ปัญหาการคูณ", [(word_mul(12, 999, 2, 50), 20)])])
 
 

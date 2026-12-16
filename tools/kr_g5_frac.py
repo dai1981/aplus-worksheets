@@ -465,8 +465,31 @@ def build(which):
                  ("0.1을 곱하면 커진다고 생각한다", "0.1을 곱하면 10분의 1이 돼요.")],
                 [("소수의 곱셈은 언제 배우나요?", "초등 5학년 2학기 「소수의 곱셈」 단원에서 배워요."),
                  ("답이 맞는지 확인하는 방법은?", "어림해 보세요. 2.4 × 1.3은 약 2 × 1 = 2보다 조금 크니 3.12가 알맞아요.")],
-                [("(소수) × (자연수)", [(dmul("dw"), 20)]),
-                 ("(소수) × (소수)", [(dmul("dd1"), 20)]),
+                [("(소수) × (자연수)", [(dmul("dw"), 13), (_kcv(_kg1), 7)]),
+                 ("(소수) × (소수)", [(dmul("dd1"), 13), (_kcv(_kg2), 7)]),
                  ("곱의 소수점의 위치", [(dmul("p10"), 12), (dmul_point, 8)]),
-                 ("자리 수가 많은 소수", [(dmul("dd2"), 20)]),
+                 ("자리 수가 많은 소수", [(dmul("dd2"), 14), (_kcv(_kg3), 6)]),
                  ("문장제", [(dmul_story, 20)])], 82516)
+
+
+import calc_var as CV
+
+
+def _kcv(gen):
+    return CV.wrap(mcq, CV.dmaker(R, "kr", "mul", gen, num))
+
+
+def _kg1(R):
+    a, p = R.randint(12, 999), R.choice([1, 2])
+    return None if a % 10 == 0 else (F(a, 10 ** p), F(R.randint(2, 30)))
+
+
+def _kg2(R):
+    a, b = R.randint(2, 99), R.randint(2, 99)
+    return None if a % 10 == 0 or b % 10 == 0 else (F(a, 10), F(b, 10))
+
+
+def _kg3(R):
+    a, b = R.randint(11, 999), R.randint(11, 99)
+    pa, pb = R.choice([1, 2]), R.choice([1, 2])
+    return None if a % 10 == 0 or b % 10 == 0 or pa + pb > 4 else (F(a, 10 ** pa), F(b, 10 ** pb))

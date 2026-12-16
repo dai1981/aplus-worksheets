@@ -104,12 +104,19 @@ def s5_prob():
                "%s − %s = <b>%s €</b>." % (num(a), num(b), num(r)))
 
 
+import calc_var as CV
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "fr", "sub", lambda R: (lambda a, b: (a, b) if b < a - 9 else None)(R.randint(205, 4999), R.randint(105, 2999)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("Sans retenue", mix(R, seen, [(s1, 20)])),
-        ("Avec une retenue", mix(R, seen, [(s2, 20)])),
-        ("Avec plusieurs retenues", mix(R, seen, [(s3, 20)])),
+        ("Avec une retenue", mix(R, seen, [(s2, 14), (cv(), 6)])),
+        ("Avec plusieurs retenues", mix(R, seen, [(s3, 13), (cv(), 7)])),
         ("Avec des zéros et vérification", mix(R, seen, [(s4_zero, 12), (s4_verif, 8)])),
         ("Problèmes", mix(R, seen, [(s5_prob, 20)])),
     ]

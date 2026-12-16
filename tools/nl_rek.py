@@ -607,8 +607,19 @@ def delen(lv):
                    num(q), nums([q + 1, a - d, q * 10 if q * 10 < a else q + 2]),
                    "%s : %d = <b>%s</b>." % (num(a), d, num(q)))
 
-    sets = [("Delen door 10 en 100", [(nul, 20)]), ("Deelsommen", [(som, 20)]), ("Delen met rest", [(rest, 20)]),
-            ("Controleren", [(check, 12), (som, 8)]), ("Verhaaltjessommen", [(verhaal, 16), (rest, 4)])]
+    import sys
+    import calc_var as CV
+
+    def cv(rest_, kinds):
+        def gen(_):
+            d, q, r = ab(rest_)
+            return d * q + r, d
+        return CV.wrap(mcq, CV.maker(CV.LiveR(sys.modules[__name__]), "nl", "div", gen, num, kinds))
+
+    cv0 = cv(False, ("digit", "operand", "right", "estimate", "check"))
+    cv1 = cv(True, ("digit", "right", "check"))
+    sets = [("Delen door 10 en 100", [(nul, 20)]), ("Deelsommen", [(som, 13), (cv0, 7)]), ("Delen met rest", [(rest, 13), (cv1, 7)]),
+            ("Controleren", [(check, 10), (som, 4), (cv0, 6)]), ("Verhaaltjessommen", [(verhaal, 16), (rest, 4)])]
     if lv == 4:
         sets[0] = ("Delen door 10 en met rest", [(nul, 10), (rest, 10)])
     T = {4: ("Delen en verdelen", "Delen", "Delen als eerlijk verdelen en als passen; deelsommen bij de tafels, delen met rest en verhaaltjessommen."),

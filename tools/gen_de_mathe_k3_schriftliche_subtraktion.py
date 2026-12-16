@@ -150,12 +150,19 @@ def s5_sache():
                "%s − %s = <b>%s %s</b>. Probe: %s + %s = %s." % (num(a), num(b), num(r), u, num(r), num(b), num(a)))
 
 
+import calc_var as CV
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "de", "sub", lambda R: (lambda a, b: (a, b) if b < a - 9 else None)(R.randint(205, 999), R.randint(105, 799)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("Ohne Entbündeln", mix(R, seen, [(s1, 20)])),
-        ("Einmal entbündeln", mix(R, seen, [(s2, 20)])),
-        ("Zweimal entbündeln", mix(R, seen, [(s3, 20)])),
+        ("Einmal entbündeln", mix(R, seen, [(s2, 14), (cv(), 6)])),
+        ("Zweimal entbündeln", mix(R, seen, [(s3, 13), (cv(), 7)])),
         ("Nullen, Probe und fehlende Ziffern", mix(R, seen, [(s4_null, 10), (s4_probe, 5), (s4_luecke, 5)])),
         ("Sachaufgaben", mix(R, seen, [(s5_sache, 20)])),
     ]

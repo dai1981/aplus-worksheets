@@ -30,6 +30,30 @@ def shift(x, k):
     return Dm(x) * (Dm(10) ** k)
 
 
+import calc_var as CV
+from fractions import Fraction as Fr
+
+
+def cvd(gen):
+    return CV.wrap(mcq, CV.dmaker(R, "tw", "mul", gen, num))
+
+
+def g1(R):
+    a, p = R.randint(12, 999), R.choice([1, 2])
+    return None if a % 10 == 0 else (Fr(a, 10 ** p), Fr(R.randint(2, 30)))
+
+
+def g2(R):
+    a, b = R.randint(2, 99), R.randint(2, 99)
+    return None if a % 10 == 0 or b % 10 == 0 else (Fr(a, 10 ** R.choice([1, 1, 2])), Fr(b, 10))
+
+
+def g3(R):
+    a, b = R.randint(11, 999), R.randint(11, 99)
+    pa, pb = R.choice([1, 2]), R.choice([1, 2])
+    return None if a % 10 == 0 or b % 10 == 0 or pa + pb > 4 else (Fr(a, 10 ** pa), Fr(b, 10 ** pb))
+
+
 def s1(seen):
     def mk():
         a = R.randint(12, 999)
@@ -43,7 +67,7 @@ def s1(seen):
         q = ("%s × %d ＝" % (D(x), n)) if order else ("%d × %s ＝" % (n, D(x)))
         return mcq(q, D(v), [D(shift(v, 1)), D(shift(v, -1)), D(a * n), D(v + 1)],
                    "先當整數算：%d × %d ＝ %s，小數有 %d 位，答案也要 %d 位小數：%s。" % (a, n, num(a * n), p, p, D(v)))
-    return pick_unique(R, mk, 20, seen)
+    return pick_unique(R, mk, 13, seen) + pick_unique(R, cvd(g1), 7, seen)
 
 
 def s2(seen):
@@ -57,7 +81,7 @@ def s2(seen):
         q = "%s × %s ＝" % (D(x), D(y))
         return mcq(q, D(v), [D(shift(v, 1)), D(shift(v, -1)), D(a * b), D(shift(v, 2)) if pa + pb > 2 else D(v + Dm("0.1"))],
                    "先算 %d × %d ＝ %s，兩個數的小數一共 %d 位，答案點 %d 位小數：%s。" % (a, b, num(a * b), pa + pb, pa + pb, D(v)))
-    return pick_unique(R, mk, 20, seen)
+    return pick_unique(R, mk, 13, seen) + pick_unique(R, cvd(g2), 7, seen)
 
 
 def s3(seen):
@@ -72,7 +96,7 @@ def s3(seen):
         q = "%s × %s ＝" % (D(x), D(y))
         return mcq(q, D(v), [D(shift(v, 1)), D(shift(v, -1)), D(shift(v, 2)), D(x + y)],
                    "整數乘法 %d × %d ＝ %s，小數位數 %d ＋ %d ＝ %d 位：%s。" % (a, b, num(a * b), pa, pb, pa + pb, D(v)))
-    return pick_unique(R, mk, 20, seen)
+    return pick_unique(R, mk, 13, seen) + pick_unique(R, cvd(g3), 7, seen)
 
 
 def s4(seen):

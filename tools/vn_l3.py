@@ -794,6 +794,131 @@ def m_bieu_thuc(kind):
     return named(mk, "bieu_thuc_" + kind)
 
 
+def _ev(ex):
+    v = eval(ex.replace("×", "*").replace(":", "//").replace("−", "-"))
+    return v
+
+
+def _rand_ex(kind):
+    """biểu thức có hai phép tính, giá trị là số tự nhiên"""
+    if kind == "mix":
+        a, b, c = ri(10, 200), ri(2, 9), ri(2, 9)
+        o = ch(["+", "−"])
+        ex = "%d %s %d × %d" % (a, o, b, c)
+    elif kind == "par":
+        a, b, c = ri(10, 90), ri(2, 40), ri(2, 9)
+        o = ch(["+", "−"])
+        ex = "(%d %s %d) × %d" % (a, o, b, c)
+    elif kind == "div":
+        b, q = ri(2, 9), ri(2, 12)
+        a = ri(10, 200)
+        ex = "%d + %d : %d" % (a, b * q, b) if ri(0, 1) else "%d : %d + %d" % (b * q, b, a)
+    else:
+        a, b, c = ri(100, 500), ri(10, 300), ri(10, 200)
+        ex = "%d %s %d %s %d" % (a, ch(["+", "−"]), b, ch(["+", "−"]), c)
+    v = _ev(ex)
+    if v < 0 or v > 999 or ("//" in ex):
+        return None
+    if ":" in ex:
+        parts = ex.replace("(", "").replace(")", "").split()
+        i = parts.index(":")
+        if int(parts[i - 1]) % int(parts[i + 1]):
+            return None
+    return ex, v
+
+
+def _wrong_ex(ex):
+    """tính sai thứ tự: từ trái sang phải, bỏ ngoặc"""
+    t = ex.replace("(", "").replace(")", "").split()
+    if len(t) != 5:
+        return None
+    x = _ev(" ".join(t[:3]))
+    w = _ev("%d %s %s" % (x, t[3], t[4]))
+    return w
+
+
+def m_bt_more(kind):
+    def mk():
+        r = _rand_ex(ch(["mix", "par", "div", "pm"]) if kind != "box" else ch(["mix", "div"]))
+        if not r:
+            return None
+        ex, v = r
+        if kind == "first":
+            t = ex.replace("(", "( ").replace(")", " )").split()
+            if "(" in t:
+                i = t.index("(")
+                first = " ".join(t[i + 1:i + 4])
+            else:
+                ops = [j for j, x in enumerate(t) if x in ("×", ":")]
+                j = ops[0] if ops else 1
+                first = " ".join(t[j - 1:j + 2])
+            t2 = [x for x in t if x not in "()"]
+            cands = [" ".join(t2[0:3]), " ".join(t2[2:5])]
+            wr = [c for c in cands if c != first]
+            if not wr:
+                return None
+            wr += [" ".join([t2[0], t2[3], t2[4]]), " ".join([t2[2], t2[3], t2[0]])]
+            return mcq("Trong biểu thức %s, phép tính nào phải làm trước?" % ex, first, wr,
+                       "Ngoặc trước; nhân, chia trước cộng, trừ; còn lại từ trái sang phải. Làm %s trước, %s = %s." % (first, ex, num(v)))
+        if kind == "right":
+            w = _wrong_ex(ex)
+            if w is None or w == v or w < 0:
+                return None
+            A = name()
+            if ri(0, 1):
+                shown = w
+                good = "Sai, kết quả đúng là %s" % num(v)
+                bad = ["Đúng", "Sai, kết quả đúng là %s" % num(w + 10), "Sai, kết quả đúng là %s" % num(v + 1)]
+            else:
+                shown = v
+                good = "Đúng"
+                bad = ["Sai, kết quả đúng là %s" % num(w), "Sai, kết quả đúng là %s" % num(v + 10), "Sai, kết quả đúng là %s" % num(v + 1)]
+            return mcq("%s tính: %s = %s. %s tính đúng hay sai?" % (A, ex, num(shown), A), good, bad,
+                       "Theo đúng thứ tự thực hiện: %s = %s." % (ex, num(v)))
+        if kind == "value":
+            others = []
+            for _ in range(30):
+                r2 = _rand_ex(ch(["mix", "par", "div", "pm"]))
+                if r2 and r2[1] != v and r2[0] not in others:
+                    others.append(r2[0])
+                if len(others) == 3:
+                    break
+            t = ex.replace("(", "").replace(")", "")
+            if "(" in ex and _ev(t) != v:
+                others.insert(0, t)
+            return mcq("Biểu thức nào có giá trị bằng %s?" % num(v), ex, others[:4],
+                       "%s = %s." % (ex, num(v)))
+        if kind == "cmp":
+            exs = [r]
+            for _ in range(40):
+                r2 = _rand_ex(ch(["mix", "par", "div", "pm"]))
+                if r2 and all(r2[1] != y for _, y in exs):
+                    exs.append(r2)
+                if len(exs) == 4:
+                    break
+            if len(exs) < 4:
+                return None
+            big = max(exs, key=lambda z: z[1])
+            sm = min(exs, key=lambda z: z[1])
+            if ri(0, 1):
+                big, word = sm, "bé nhất"
+            else:
+                word = "lớn nhất"
+            return mcq("Trong các biểu thức %s, biểu thức nào có giá trị %s?" % ("; ".join(z[0] for z in exs), word), big[0], [z[0] for z in exs if z is not big],
+                       "Tính giá trị từng biểu thức: " + "; ".join("%s = %s" % (z[0], num(z[1])) for z in exs) + ".")
+        # box: tìm số trong ô
+        t = ex.split()
+        idx = [0, 2, 4]
+        k = ch(idx)
+        ans = int(t[k])
+        t[k] = "□"
+        e = " ".join(t)
+        wr = [ans + 1, ans - 1, ans + 10, ans * 2]
+        return mcq("Số thích hợp điền vào ô □ là: %s = %s" % (e, num(v)), num(ans), [num(x) for x in wr if x > 0 and x != ans],
+                   "Thay số vào: %s = %s." % (ex, num(v)))
+    return named(mk, "bt_more_" + kind)
+
+
 def m_bt_bai():
     A = name()
     a, b, c = ri(2, 6), ri(3, 9) * 1000, ri(5, 20) * 1000
@@ -817,11 +942,11 @@ def u13():
               ("Bỏ qua dấu ngoặc", "Luôn tính trong ngoặc trước.")],
              [("Vì sao phải có quy tắc thứ tự?", "Để mọi người tính cùng một biểu thức đều ra một kết quả."),
               ("Dấu ngoặc dùng khi nào?", "Khi muốn một phép cộng, trừ được làm trước phép nhân, chia.")],
-             [("Chỉ có cộng, trừ", [(m_bieu_thuc("pm"), 20)]),
-              ("Chỉ có nhân, chia", [(m_bieu_thuc("md"), 20)]),
-              ("Nhân, chia trước", [(m_bieu_thuc("mix"), 20)]),
-              ("Biểu thức có ngoặc", [(m_bieu_thuc("par"), 20)]),
-              ("Bài toán", [(named(m_bt_bai, "bt_bai"), 20)])])
+             [("Chỉ có cộng, trừ", [(m_bieu_thuc("pm"), 14), (m_bt_more("right"), 6)]),
+              ("Chỉ có nhân, chia", [(m_bieu_thuc("md"), 14), (m_bt_more("first"), 6)]),
+              ("Nhân, chia trước", [(m_bieu_thuc("mix"), 12), (m_bt_more("first"), 4), (m_bt_more("box"), 4)]),
+              ("Biểu thức có ngoặc", [(m_bieu_thuc("par"), 12), (m_bt_more("value"), 4), (m_bt_more("cmp"), 4)]),
+              ("Bài toán", [(named(m_bt_bai, "bt_bai"), 14), (m_bt_more("right"), 3), (m_bt_more("box"), 3)])])
 
 
 # ------------------------------------------------------------ 14. So sánh số lớn gấp mấy lần số bé

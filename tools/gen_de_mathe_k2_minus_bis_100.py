@@ -103,13 +103,21 @@ def sache():
     return mcq("%s hat %d Murmeln, %s hat %d Murmeln. Wie viele Murmeln hat %s mehr?" % (n1, a, n2, b, n1), str(r), w, e)
 
 
+import calc_var as CV
+from de_common import num
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "de", "sub", lambda R: (lambda a, b: (a, b) if b < a - 9 and a % 10 < b % 10 else None)(R.randint(31, 99), R.randint(12, 69)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("Mit Zehnerzahlen", mix(R, seen, [(zehner, 20)])),
         ("Einer weg", mix(R, seen, [(einer, 20)])),
-        ("Ohne Zehnerübergang", mix(R, seen, [(zwei(False), 20)])),
-        ("Mit Zehnerübergang", mix(R, seen, [(zwei(True), 14), (umkehr, 6)])),
+        ("Ohne Zehnerübergang", mix(R, seen, [(zwei(False), 15), (cv(), 5)])),
+        ("Mit Zehnerübergang", mix(R, seen, [(zwei(True), 9), (umkehr, 5), (cv(), 6)])),
         ("Sachaufgaben", mix(R, seen, [(sache, 20)])),
     ]
     body = lesson(

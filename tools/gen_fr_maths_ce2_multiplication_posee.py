@@ -92,12 +92,19 @@ def s5_prob():
     return mcq(q, num(r) + u, [num(x) + u for x in w if x > 0 and x != r], "%d %s %d = <b>%s%s</b>." % (a, FOIS, b, num(r), u))
 
 
+import calc_var as CV
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "fr", "mul", lambda R: (R.randint(12, 489), R.randint(2, 9)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("2 chiffres × 1 chiffre", mix(R, seen, [(s1, 20)])),
-        ("Avec des retenues", mix(R, seen, [(s2, 20)])),
-        ("3 chiffres × 1 chiffre", mix(R, seen, [(s3, 20)])),
+        ("Avec des retenues", mix(R, seen, [(s2, 14), (cv(), 6)])),
+        ("3 chiffres × 1 chiffre", mix(R, seen, [(s3, 13), (cv(), 7)])),
         ("Multiplier par un nombre à 2 chiffres", mix(R, seen, [(s4_two, 14), (s4_dix, 6)])),
         ("Problèmes", mix(R, seen, [(s5_prob, 20)])),
     ]

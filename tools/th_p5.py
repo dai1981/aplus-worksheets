@@ -11,6 +11,8 @@ from th_common import (ri, ch, name, two_names, num, mcq, pic, svg_wrap, text, l
 from th_p import mul, word_mul
 from th_run import U
 import th_p4 as P4
+import calc_var as CV
+import th_common as _TC
 
 
 def lcm(a, b):
@@ -409,13 +411,15 @@ def m_dmul_word():
     k = ri(0, 2)
     if k == 0:
         p, n = ri(105, 995) / 100, ri(2, 9)
-        if round(p * 100) % 5:
+        if round(p * 100) % 5 or round(p * 100) % 100 == 0:
             return None
         r = p * n
         return mcq("ปากการาคาด้ามละ %s บาท %sซื้อ %d ด้าม ต้องจ่ายเงินกี่บาท" % (dec(p, 2), A, n), "%s บาท" % dec(r, 2),
                    ["%s บาท" % dec(x, 2) for x in (r * 10, p + n, r + p)], "%s × %d = %s" % (dec(p, 2), n, dec(r, 2)))
     if k == 1:
         kg, pr = ri(12, 49) / 10, ri(25, 90)
+        if round(kg * 10) % 10 == 0:
+            return None
         r = kg * pr
         return mcq("มะม่วงกิโลกรัมละ %d บาท ซื้อ %s กิโลกรัม ต้องจ่ายเงินกี่บาท" % (pr, dec(kg, 1)), "%s บาท" % dfix(r, 1),
                    ["%s บาท" % dfix(x, 1) for x in (r * 10, r / 10, kg + pr, r + pr)], "%s × %d = %s" % (dec(kg, 1), pr, dfix(r, 1)))
@@ -423,6 +427,25 @@ def m_dmul_word():
     r = L * n
     return mcq("ผ้าผืนละ %s เมตร %d ผืนยาวรวมกี่เมตร" % (dec(L, 1), n), "%s เมตร" % dfix(r, 1),
                ["%s เมตร" % dfix(x, 1) for x in (r * 10, r / 10, L + n, r + 1)], "%s × %d = %s" % (dec(L, 1), n, dfix(r, 1)))
+
+
+def _gd0(R):
+    p = R.randint(1, 2)
+    a = R.randint(11, 999) if p == 2 else R.randint(11, 99)
+    if a % 10 == 0:
+        return None
+    return F(a, 10 ** p), F(R.randint(2, 15))
+
+
+def _gd1(R):
+    a, b = R.randint(2, 99), R.randint(2, 9)
+    if a % 10 == 0:
+        return None
+    return F(a, 10), F(b, 10)
+
+
+def dcv(gen, kinds=("digit", "right", "point", "estimate", "check")):
+    return named(CV.wrap(mcq, CV.dmaker(CV.LiveR(_TC), "th", "mul", gen, num, kinds)), "dcv")
 
 
 def u5():
@@ -439,10 +462,10 @@ def u5():
               ("คิดว่าผลคูณต้องมากขึ้นเสมอ", "คูณด้วยทศนิยมที่น้อยกว่า 1 ผลคูณจะน้อยลง")],
              [("ประมาณผลคูณก่อนได้ไหม", "ได้ เช่น 4.9 × 3 ≈ 5 × 3 = 15 ช่วยตรวจตำแหน่งจุด"),
               ("ทำไมคูณ 10 แล้วเลื่อนจุด", "เพราะค่าของแต่ละหลักเพิ่มขึ้น 10 เท่า")],
-             [("ทศนิยมคูณจำนวนนับ", [(m_dmul(0), 20)]),
-              ("ทศนิยมคูณทศนิยม", [(m_dmul(1), 20)]),
+             [("ทศนิยมคูณจำนวนนับ", [(m_dmul(0), 12), (dcv(_gd0), 8)]),
+              ("ทศนิยมคูณทศนิยม", [(m_dmul(1), 12), (dcv(_gd1), 8)]),
               ("คูณด้วย 10, 100, 1,000", [(m_dmul(2), 20)]),
-              ("ฝึกรวม", [(m_dmul(0), 7), (m_dmul(1), 7), (m_dmul(2), 6)]),
+              ("ฝึกรวม", [(m_dmul(0), 5), (m_dmul(1), 5), (m_dmul(2), 4), (dcv(_gd0), 3), (dcv(_gd1), 3)]),
               ("โจทย์ปัญหา", [(named(m_dmul_word, "dmul_word"), 20)])])
 
 

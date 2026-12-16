@@ -142,12 +142,19 @@ def s5_sache():
                                                                        num((a + 50) // 100 * 100 + (b + 50) // 100 * 100)))
 
 
+import calc_var as CV
+
+
+def cv():
+    return CV.wrap(mcq, CV.maker(R, "de", "add", lambda R: (lambda a, b: (a, b) if a + b < 1000 else None)(R.randint(105, 699), R.randint(105, 499)), num))
+
+
 def main():
     seen = set()
     sets = [
         ("Ohne Übertrag", mix(R, seen, [(s1, 20)])),
-        ("Mit einem Übertrag", mix(R, seen, [(s2, 20)])),
-        ("Mit zwei Überträgen", mix(R, seen, [(s3, 20)])),
+        ("Mit einem Übertrag", mix(R, seen, [(s2, 14), (cv(), 6)])),
+        ("Mit zwei Überträgen", mix(R, seen, [(s3, 13), (cv(), 7)])),
         ("Drei Zahlen und fehlende Ziffern", mix(R, seen, [(s4_drei, 12), (s4_luecke, 8)])),
         ("Sachaufgaben", mix(R, seen, [(s5_sache, 20)])),
     ]
