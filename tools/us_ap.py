@@ -139,6 +139,13 @@ def shape(it):
 
 
 DROP = None
+HIST = False
+YRC = re.compile(r"(?<![\d,])([129]),(\d{3})(?![\d,])")
+
+
+def _yr(m):
+    v = int(m.group(1) + m.group(2))
+    return str(v) if v <= 2099 or m.group(0) == "9,066" else m.group(0)
 
 
 NEG = re.compile(r"(^|[\s(\[,=;:{]|<sub>|<sup>)-(?=\d)")
@@ -150,6 +157,11 @@ def ok_item(it):
         if it.get(kk):
             it[kk] = NEG.sub(r"\1−", it[kk])
     it["c"] = [NEG.sub(r"\1−", c) for c in it["c"]]
+    if HIST:
+        for kk in ("q", "e"):
+            if it.get(kk):
+                it[kk] = YRC.sub(_yr, it[kk]).replace("D.C..", "D.C.")
+        it["c"] = [YRC.sub(_yr, c) for c in it["c"]]
     if re.search(r"\byears?\b|\bwhen did\b|came first", plain(it["q"]), re.I):
         it["c"] = [re.sub(r"^(1\d),(\d{2})$", r"\1\2", re.sub(r"^1,(\d{3})$", r"1\1", c)) for c in it["c"]]
     if DROP and DROP.search(plain(it["q"])):
@@ -207,10 +219,10 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
 
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
-    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych, us_ap_gov, us_ap_hug, us_adult_own
+    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych, us_ap_gov, us_ap_hug, us_ap_ush, us_ap_wh, us_adult_own
     out = []
     for n, name in spec:
-        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS.get(name) or us_ap_gov.MAKERS.get(name) or us_ap_hug.MAKERS.get(name) or us_adult_own.MAKERS[name]
+        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS.get(name) or us_ap_gov.MAKERS.get(name) or us_ap_hug.MAKERS.get(name) or us_ap_ush.MAKERS.get(name) or us_ap_wh.MAKERS.get(name) or us_adult_own.MAKERS[name]
         R = random.Random("ap-own:" + name)
         got = 0
         for t in range(tries):
@@ -304,7 +316,8 @@ if __name__ == "__main__":
     dry = "--dry" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--dry"]
     sect, want = args[0], args[1:]
-    if sect == "human-geography":
+    HIST = sect in ("us-history", "world-history")
+    if sect in ("human-geography", "us-history", "world-history"):
         LEAK = re.compile(LEAK.pattern.replace("Australian?|Australia|India|Indian|", ""))
     us = UN.units(sect)
     for i, u in enumerate(us, 1):

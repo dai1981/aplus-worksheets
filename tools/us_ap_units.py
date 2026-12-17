@@ -19,16 +19,18 @@ SECT = {
     "us-government-and-politics": ("U.S. Government and Politics", CB + "ap-united-states-government-and-politics",
                                    "practice in the style of the AP U.S. Government and Politics exam, College Board Course and Exam Description (2023)"),
     "human-geography": ("Human Geography", CB + "ap-human-geography", "practice in the style of the AP Human Geography exam, College Board Course and Exam Description"),
+    "world-history": ("World History: Modern", CB + "ap-world-history-modern", "practice in the style of the AP World History: Modern exam, College Board Course and Exam Description"),
+    "us-history": ("U.S. History", CB + "ap-united-states-history", "practice in the style of the AP U.S. History exam, College Board Course and Exam Description"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography", "us-history", "world-history"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
     if text:
         import us_ap_own, us_ap_econ, us_ap_psych
-        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT.get(text) or __import__("us_ap_gov").TEXT.get(text) or __import__("us_ap_hug").TEXT[text]
+        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT.get(text) or __import__("us_ap_gov").TEXT.get(text) or __import__("us_ap_hug").TEXT.get(text) or __import__("us_ap_ush").TEXT.get(text) or __import__("us_ap_wh").TEXT[text]
         return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
                     kb=kb, ks=ks, std=std, src=src, own=own, body=b, faq=f, drop=drop)
     return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
@@ -614,7 +616,101 @@ def hug():
           own=[T(7), (20, "hug_weber"), (56, "hug_sectors"), (56, "hug_hdi"), (64, "hug_jobs"), (120, "opp_cost")], text="h7", short="Industrial and Economic Development"),
     ]
 
+def ush():
+    def H(*sl):
+        return ["us/social-studies/us-history/%s@us_ss.py us-history" % x for x in sl]
+
+    def O(p, ev=300, extra=()):
+        return [(900, "ush_terms%d" % p), (ev, "ush_events%d" % p), (80, "ush_cause%d" % p), (60, "ush_people%d" % p),
+                (40, "ush_period%d" % p)] + ([(20, "ush_quotes%d" % p)] if p > 1 else []) + list(extra)
+    return [
+        U("period-1-1491-1607", 1, "Period 1: 1491–1607", "Period 1: 1491–1607", "Contact changed both hemispheres",
+          "Native societies, European exploration, the Columbian Exchange and Spanish colonization.",
+          "Native American societies before European contact, European exploration in the Americas, the Columbian Exchange, labor, slavery and caste in the Spanish colonial system, cultural interactions between Europeans, Native Americans and Africans",
+          [], own=O(1, 420), text="h1", short="Period 1: 1491–1607"),
+        U("period-2-1607-1754", 2, "Period 2: 1607–1754", "Period 2: 1607–1754", "Colonies grew in different ways",
+          "Colonial regions, labor and slavery, Native relations, religion and British imperial policy.",
+          "European colonization, the regions of British colonies, transatlantic trade, interactions between American Indians and Europeans, slavery in the British colonies, colonial society and culture",
+          H("colonial-america-and-the-revolution"), own=O(2, 360), text="h2", short="Period 2: 1607–1754"),
+        U("period-3-1754-1800", 3, "Period 3: 1754–1800", "Period 3: 1754–1800", "Taxes led to independence",
+          "The French and Indian War, the Revolution, the Articles, the Constitution and the early republic.",
+          "The Seven Years’ War, taxation without representation, philosophical foundations of the American Revolution, the American Revolution, the influence of revolutionary ideals, the Articles of Confederation, the Constitutional Convention and debates over ratification, the Constitution, shaping a new republic, developing an American identity, movement in the early republic",
+          H("colonial-america-and-the-revolution", "the-constitution-and-the-early-republic"), own=O(3, 260), text="h3", short="Period 3: 1754–1800"),
+        U("period-4-1800-1848", 4, "Period 4: 1800–1848", "Period 4: 1800–1848", "Markets and democracy expanded",
+          "Jeffersonian and Jacksonian politics, the market revolution, reform, westward expansion and slavery.",
+          "The rise of political parties and the era of Jefferson, politics and regional interests, America on the world stage, market revolution, expanding democracy, Jackson and federal power, the development of an American culture, the Second Great Awakening, reform movements, African Americans in the early republic, the society of the South in the early republic",
+          H("the-constitution-and-the-early-republic", "westward-expansion-and-reform"), own=O(4, 260), text="h4", short="Period 4: 1800–1848"),
+        U("period-5-1844-1877", 5, "Period 5: 1844–1877", "Period 5: 1844–1877", "Expansion split the nation",
+          "Manifest Destiny, the sectional crisis, the Civil War and Reconstruction.",
+          "Manifest Destiny, the Mexican–American War, the Compromise of 1850, sectional conflict, failure of compromise, election of 1860 and secession, military conflict in the Civil War, government policies during the Civil War, Reconstruction, failure of Reconstruction",
+          H("westward-expansion-and-reform", "civil-war-and-reconstruction"), own=O(5, 260), text="h5", short="Period 5: 1844–1877"),
+        U("period-6-1865-1898", 6, "Period 6: 1865–1898", "Period 6: 1865–1898", "Industry remade the nation",
+          "Industry and big business, labor, immigration and cities, the West and Native Americans, the Gilded Age and Populism.",
+          "Westward expansion: economic development, social and cultural development, the New South, technological innovation, the rise of industrial capitalism, labor in the Gilded Age, immigration and migration, responses to immigration, development of the middle class, reform in the Gilded Age, controversies over the role of government, politics in the Gilded Age",
+          H("industrialization-and-immigration", "civil-war-and-reconstruction"), own=O(6, 260), text="h6", short="Period 6: 1865–1898"),
+        U("period-7-1890-1945", 7, "Period 7: 1890–1945", "Period 7: 1890–1945", "Government grew to meet crises",
+          "The Progressive Era, imperialism, World War I, the 1920s, the Depression, the New Deal and World War II.",
+          "Imperialism, the Spanish–American War, the Progressives, World War I, the 1920s: innovations, cultures and migration, the Great Depression, the New Deal, interwar foreign policy, World War II: mobilization and military, postwar diplomacy",
+          H("progressive-era-and-imperialism", "world-war-i-and-the-1920s", "great-depression-and-the-new-deal", "world-war-ii"), own=O(7, 180), text="h7", short="Period 7: 1890–1945"),
+        U("period-8-1945-1980", 8, "Period 8: 1945–1980", "Period 8: 1945–1980", "Containment and civil rights",
+          "The Cold War, civil rights movements, postwar society, the Great Society, Vietnam and the 1970s.",
+          "The Cold War from 1945 to 1980, the Red Scare, economy after 1945, culture after 1945, early steps in the civil rights movement, America as a world power, the Vietnam War, the Great Society, the African American civil rights movement, the civil rights movement expands, youth culture of the 1960s, the environment and natural resources, society in transition",
+          H("the-cold-war", "the-civil-rights-movement", "modern-america"), own=O(8, 220), text="h8", short="Period 8: 1945–1980"),
+        U("period-9-1980-present", 9, "Period 9: 1980–Present", "Period 9: 1980–Present", "Conservatism and globalization",
+          "The conservative resurgence, the end of the Cold War, the War on Terror, globalization and demographic change.",
+          "Reagan and conservatism, the end of the Cold War, a changing economy, migration and immigration in the 1990s and 2000s, challenges of the twenty-first century",
+          H("modern-america", "the-cold-war"), own=O(9, 360), text="h9", short="Period 9: 1980–Present"),
+    ]
+
+
+def wh():
+    def W(*sl):
+        return ["us/social-studies/world-history/%s@us_ss.py world-history" % x for x in sl]
+
+    def O(p, ev=300):
+        return [(900, "wh_terms%d" % p), (ev, "wh_events%d" % p), (80, "wh_cause%d" % p), (60, "wh_people%d" % p),
+                (40, "wh_period%d" % p)] + ([(20, "wh_quotes%d" % p)] if p in (5, 6, 7, 8, 9) else [])
+    return [
+        U("the-global-tapestry", 1, "The Global Tapestry (c. 1200–1450)", "The Global Tapestry", "States grew in every region",
+          "Song China, Dar al-Islam, South and Southeast Asia, the Americas, Africa and Europe from 1200 to 1450.",
+          "Developments in East Asia, Dar al-Islam, South and Southeast Asia, state building in the Americas, state building in Africa, developments in Europe, comparison in the period from c. 1200 to c. 1450",
+          W("the-middle-ages", "classical-asia-and-world-religions"), own=O(1, 300), text="w1"),
+        U("networks-of-exchange", 2, "Networks of Exchange (c. 1200–1450)", "Networks of Exchange", "Trade carried goods and ideas",
+          "The Silk Roads, the Mongol Empire, Indian Ocean and trans-Saharan trade and the effects of exchange.",
+          "The Silk Roads, the Mongol Empire and the making of the modern world, exchange in the Indian Ocean, trans-Saharan trade routes, cultural consequences of connectivity, environmental consequences of connectivity, comparison of economic exchange",
+          W("the-middle-ages", "classical-asia-and-world-religions"), own=O(2, 420), text="w2"),
+        U("land-based-empires", 3, "Land-Based Empires (c. 1450–1750)", "Land-Based Empires", "Gunpowder built empires",
+          "The Ottoman, Safavid and Mughal empires, Qing China, Tokugawa Japan and Russia and how rulers held power.",
+          "Empires expand, empires: administration, empires: belief systems, comparison in land-based empires",
+          W("renaissance-and-reformation", "exploration-and-empires"), own=O(3, 420), text="w3"),
+        U("transoceanic-interconnections", 4, "Transoceanic Interconnections (c. 1450–1750)", "Transoceanic Interconnections", "Oceans linked the world",
+          "Maritime exploration, the Columbian Exchange, maritime empires, the Atlantic slave trade and resistance.",
+          "Technological innovations, exploration: causes and events, the Columbian Exchange, maritime empires established, maritime empires maintained and developed, internal and external challenges to state power, changing social hierarchies, continuity and change",
+          W("exploration-and-empires", "renaissance-and-reformation"), own=O(4, 380), text="w4"),
+        U("revolutions", 5, "Revolutions (c. 1750–1900)", "Revolutions", "New ideas sparked revolutions",
+          "The Enlightenment, the Atlantic revolutions, nationalism and the Industrial Revolution and its effects.",
+          "The Enlightenment, nationalism and revolutions, industrial revolution begins, industrialization spreads, technology of the industrial age, industrialization: government’s role, economic developments and innovations, reactions to the industrial economy, society and the industrial age, continuity and change",
+          W("enlightenment-and-revolutions", "industrial-revolution-and-imperialism"), own=O(5, 360), text="w5"),
+        U("consequences-of-industrialization", 6, "Consequences of Industrialization (c. 1750–1900)", "Consequences of Industrialization", "Industry drove empire",
+          "Imperialism, resistance, export economies and global migration.",
+          "Rationales for imperialism, state expansion, indigenous responses to state expansion, global economic development, economic imperialism, causes of migration, effects of migration, causation in the imperial age",
+          W("industrial-revolution-and-imperialism"), own=O(6, 300), text="w6", short="Consequences of Industrialization"),
+        U("global-conflict", 7, "Global Conflict (c. 1900–present)", "Global Conflict", "Total war reshaped the world",
+          "World War I, revolutions, the Depression, the interwar years, World War II and mass atrocities.",
+          "Shifting power after 1900, causes of World War I, conducting World War I, economy in the interwar period, unresolved tensions after World War I, causes of World War II, conducting World War II, mass atrocities, causation in global conflict",
+          W("the-world-wars"), own=O(7, 380), text="w7"),
+        U("cold-war-and-decolonization", 8, "Cold War and Decolonization (c. 1900–present)", "Cold War and Decolonization", "Superpowers and new nations",
+          "The Cold War, decolonization, newly independent states, communist China and the end of the Cold War.",
+          "Setting the stage for the Cold War and decolonization, the Cold War, effects of the Cold War, spread of communism after 1900, decolonization after 1900, newly independent states, global resistance to established power structures, end of the Cold War",
+          W("the-cold-war-and-the-modern-world", "the-world-wars"), own=O(8, 400), text="w8", short="Cold War and Decolonization"),
+        U("globalization", 9, "Globalization (c. 1900–present)", "Globalization", "The world grew more connected",
+          "Science and the environment, economic globalization, global institutions, rights movements and culture.",
+          "Advances in technology and exchange after 1900, technological advances and limitations after 1900: disease, technology and the environment, economics in the global age, calls for reform and responses after 1900, globalized culture after 1900, resistance to globalization after 1900, institutions developing in a globalized world",
+          W("the-cold-war-and-the-modern-world"), own=O(9, 400), text="w9"),
+    ]
+
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
             "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
-            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug}[sect]()
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug, "us-history": ush, "world-history": wh}[sect]()
