@@ -37,10 +37,15 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     for c in re.findall(r'/worksheets/([a-z]{2}(?:-[a-z]{2})?)/', s):
         if c not in cc: cc.append(c)
     if d == '': cc = []                                   # the international page links to every country: search its links only
-    X = J(code) if code else {'ph': '教科をさがす（例：数学、英検）', 'none': '見つかりませんでした。短いことばで試してください。'}
-    find = ('<div class="apf" data-cc="%s" data-none="%s"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
-            '<input type="search" placeholder="%s" aria-label="%s" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>'
-            % (h(','.join(cc[:4])), h(X['none']), h(X['ph']), h(X['ph'])))
+    X = J(code) if code else {'ph': '教科をさがす（例：数学、英検）', 'none': '見つかりませんでした。短いことばで試してください。', 'all': '一覧', 'btn': '便利ツール'}
+    find = ('<div class="apf" data-cc="%s" data-none="%s"><div class="apf-r"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+            '<input type="search" placeholder="%s" aria-label="%s" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label>'
+            '<button type="button" class="apf-x" aria-label="×" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button type="button" class="apf-a" aria-controls="apf-l">%s</button></div><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>'
+            % (h(','.join(cc[:4])), h(X['none']), h(X['ph']), h(X['ph']), h(X['all'])))
+    g0 = [g for g in (ALIAS.get(c, c) for c in cc[:1]) if g in G and (not LIVE_CC or g in LIVE_CC)]
+    names = ([G[g]['n'] for g in g0] + [t['n'] for t in X['tools'].values()])[:3] if code else ['タイマー', '計算', 'プリント作成']
+    find += ('\n<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
+             % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
     s = re.sub(r'<!-- ap-find -->.*?<!-- /ap-find -->\n?', '', s, flags=re.S)
     hero = s.index('<div class="hero">'); pos = s.find('<div class="pick', hero)

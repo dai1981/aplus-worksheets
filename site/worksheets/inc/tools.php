@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261217a');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218a');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-17');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -43,6 +43,7 @@ function grade_tool_country($cc) {
 }
 function tool_icon($slug) {
     static $P = array(
+        'tools' => '<path d="M14.7 6.3a4 4 0 0 0-5.3 5L3 17.7 6.3 21l6.4-6.4a4 4 0 0 0 5-5.3l-2.6 2.6-2.6-.8-.8-2.6z"/>',
         'timer' => '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 2.500h5M12 2.500v3.500"/>',
         'stopwatch' => '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500l3-3M9.500 2.500h5M12 2.500V6M18.500 6l1.500 1.500"/>',
         'random-name-picker' => '<circle cx="12" cy="13" r="8.500"/><path d="M12 13V4.500M12 13l7.500 4M12 13l-7.500 4M9.800 1.800h4.400L12 5z"/>',
@@ -82,13 +83,17 @@ function tools_section($lang, $ccs = array()) {
     foreach ($cards as $c) if ($c[3] !== '') $n++;
     return '<section class="apt-s" id="tools"><h2><a href="' . url('tools/' . $code . '/') . '">' . h($X['btn']) . '</a></h2>' . tool_cards_html($cards, $n > 1) . "</section>\n";
 }
-/* search bar: subjects, grades, skills (api/find.php, loaded when the box is used) and tools */
+/* search bar (a click opens the list of everything on the page, typing narrows it) and the button to the tools: subjects, grades, skills (api/find.php, loaded when the box is used) and tools */
 function finder_box($lang, $ccs) {
     $code = tool_lang_of($lang);
     if (!tools_live($code) && TOOLS_LIVE_LANG !== '') return '';
-    $X = $code ? tool_text($code) : array('ph' => '単元・学年・教科をさがす', 'none' => '見つかりませんでした。短いことばで試してください。');
-    return '<div class="apf" data-cc="' . h(implode(',', $ccs)) . '" data-none="' . h($X['none']) . '"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
-         . '<input type="search" placeholder="' . h($X['ph']) . '" aria-label="' . h($X['ph']) . '" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>' . "\n";
+    $X = $code ? tool_text($code) : array('ph' => '単元・学年・教科をさがす', 'none' => '見つかりませんでした。短いことばで試してください。', 'all' => '一覧');
+    $o = '<div class="apf" data-cc="' . h(implode(',', $ccs)) . '" data-none="' . h($X['none']) . '"><div class="apf-r"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+       . '<input type="search" placeholder="' . h($X['ph']) . '" aria-label="' . h($X['ph']) . '" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label>'
+       . '<button type="button" class="apf-x" aria-label="×" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button type="button" class="apf-a" aria-controls="apf-l">' . h($X['all']) . '</button></div><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>' . "\n";
+    if (!$code || !$ccs) return $o;
+    $n = array(); foreach (array_slice(tool_cards_of($code, array_slice($ccs, 0, 1)), 0, 3) as $c) $n[] = $c[2];      // button that goes down to the tools
+    return $o . '<a class="apf-t" href="#tools"><span class="apf-ti">' . tool_icon('tools') . '</span><span class="apf-tt"><b>' . h($X['btn']) . '</b><span>' . h(implode(' · ', $n)) . '</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>' . "\n";
 }
 /* with a language: nothing on the pages where the tools are not live */
 function tools_css($lang = null) { if ($lang !== null && finder_box($lang, array()) === '') return ''; return '<link rel="stylesheet" href="' . url('assets/find.css') . '?v=' . TOOLS_VER . "\">\n"; }

@@ -3938,4 +3938,5 @@ Egzamin ósmoklasisty: Język polski 7・Matematyka 10・Język angielski 7、Ma
 - find.css / find.js / tools.css / tools.js を変えたら `inc/tools.php` の `TOOLS_VER` を上げ、`patch_tools.py` も流す（静的トップの `?v=` がそろう）。
 - ツールを足す手順：`text_a.txt` `text_b.txt` の全18言語に1行ずつ → `build.py` → `inc/tools.php` の `tool_icon()` にアイコン → `assets/tools.js` に `G["slug"]` → `patch_tools.py` → `TOOLS_UPDATED` の日付。sitemap には自動で入る。
 - 日本語（/ja/・jp）にはツールのページを作らない。英語漬け.com の `/teach/toolindex.html` へ案内する（同じ内容を2サイトに置かない）。
+- **検索バーの動き**（英語漬け.com のトップと同じ）：タップすると教科ごとの一覧が開き、打つと絞りこむ。右の「All」で開閉、×で消す。一覧はページ内のリンクから自動で作るので、教科や学年を足しても直す所は無い。その下の学習ツールのボタン（`.apf-t`）は `#tools` へ移動する。
 - **国をまたいで出さないもの**：英検・内申点・評定平均・原稿用紙・敬語・和暦・都道府県・漢字の筆順・はがきの宛名など、日本の制度や日本語だけのツール。海外版は「その国の制度」で作り直す（例：内申点 → Meritvärde・PSLE）。

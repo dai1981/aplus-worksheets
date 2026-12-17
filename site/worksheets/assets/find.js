@@ -1,34 +1,56 @@
 /* Search bar of the country and home pages (inc/tools.php finder_box and the pages in site/top).
-   Links on the page are searched at once; the skills of the country come from api/find.php when the box is first used. */
+   A click opens a list of everything on the page, by subject; typing narrows it. The list is made from the links of the page,
+   so it needs no change when a link is added. The skills of the country come from api/find.php when the box is first used. */
 (function () {
   var B = document.querySelector(".apf"); if (!B) return;
-  var I = B.querySelector("input"), L = B.querySelector(".apf-l"), P = "/worksheets/", D = {}, cur = [], at = -1;
+  var I = B.querySelector("input"), L = B.querySelector(".apf-l"), X = B.querySelector(".apf-x"), AL = B.querySelector(".apf-a"), P = "/worksheets/", D = {}, at = -1, MAX = 40;
   function nz(s) { s = String(s).toLowerCase().replace(/đ/g, "d").replace(/ł/g, "l").replace(/ø/g, "o").replace(/ı/g, "i").replace(/ß/g, "ss").replace(/æ/g, "ae"); return /[\u0e00-\u0e7f\uac00-\ud7af]/.test(s) ? s.normalize("NFC") : s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘'`]/g, ""); }
-  function page() {                                   // links that are on the page: tools, subjects, grades
-    var o = [], seen = {};
-    Array.prototype.forEach.call(document.querySelectorAll(".apt a"), function (a) { add(a, 1); });
-    Array.prototype.forEach.call(document.querySelectorAll('main a[href^="/"], .hero .pick a[href^="/"], .also a, a.scard'), function (a) { add(a, 0); });
-    function add(a, tool) {
-      var h = a.getAttribute("href"), b = a.querySelector("b,.hm-tn"), t = (b ? b.textContent : a.textContent).replace(/\s+/g, " ").trim(), m = "";
-      if (!t || t.length > 70 || seen[h] || h.indexOf("/mailform") === 0) return; seen[h] = 1;
-      if (tool) { var fi = a.querySelector("i"); if (fi) m = fi.textContent.trim(); } else { var box = a.closest && a.closest(".hm-t,.wt,.sb"), hd = box && box.querySelector(".hm-tn,h3,h4,b"); if (hd && hd.textContent.trim() !== t && !hd.contains(a)) m = hd.childNodes[0] ? String(hd.childNodes[0].textContent).trim() : ""; }
-      o.push({ t: t, m: m, h: h, k: tool ? 1 : 0, n: nz(t), a: nz(t + " " + m + (tool ? "" : " " + a.textContent.slice(0, 220))) });
-    }
+  function tx(e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function first(e) {                                 // words of a heading without its <small>
+    if (!e) return ""; var s = ""; for (var n = e.firstChild; n; n = n.nextSibling) if (!(n.nodeType === 1 && n.nodeName === "SMALL")) s += n.textContent; return s.replace(/\s+/g, " ").trim();
+  }
+  var base = null, G = [];                            // G: [{t: heading, h: link, a: [items]}] in the order of the page
+  function page() {
+    var o = [], seen = {}, by = {}, head = first(document.querySelector("main h1")), c1 = null, cn = "";
+    function group(k, t, h, c) { if (!by[k]) { by[k] = { t: t, h: h, c: c, a: [] }; G.push(by[k]); } return by[k]; }
+    Array.prototype.forEach.call(document.querySelectorAll("main h2, main h3, main a[href], main .wt-cty b, main .hm-std b"), function (a) {
+      if (a.nodeName === "B") { cn = tx(a); if (c1 === null) c1 = cn; return; }      // name of the country or state above its subjects
+      if (a.nodeName !== "A") { head = first(a); return; }
+      var h = a.getAttribute("href");
+      if (!/^\/(?!\/)/.test(h) && !/\bscard\b/.test(a.className) || h.indexOf("/mailform") === 0 || B.contains(a)) return;
+      var tile = a.closest(".wt,.hm-t"), tool = !!a.closest(".apt"), it, g;
+      if (tile) {                                     // a subject with its grades
+        var cty = tile.closest(".mc,.hm-cty"), th = tile.querySelector(".wt-h,.hm-th"), sn = first(tile.querySelector(".wt-n,.hm-tn"));
+        var gt = sn + (cn && cn !== c1 ? " · " + cn : "");
+        g = group(th.getAttribute("href"), gt, th.getAttribute("href"), cty);
+        it = a === th ? { t: gt, m: "", c: "", hd: 1 } : { t: tx(a), m: "", c: gt };
+      } else {
+        var b = a.querySelector("b"), sp = b && b.parentNode.querySelector("span:not(.apf-tt)"), t = b ? tx(b) : tx(a);
+        if (a.closest("h2,h3") || !t || t.length > 80) return;
+        if (tool) sp = a.querySelector("i");
+        g = group("h:" + head, head, ""); it = { t: t, m: tx(sp), c: head };
+      }
+      if (seen[h]) return; seen[h] = 1;
+      it.h = h; it.k = tool ? 1 : 0; it.n = nz(it.t); it.a = nz(it.t + " " + it.c + " " + it.m); o.push(it); if (!it.hd) g.a.push(it);
+    });
     return o;
   }
-  var base = null;
+  function init() { if (!base) base = page(); }
   function load(cc) {
     if (!cc || D[cc]) return; D[cc] = [];
     fetch(P + "api/find.php?c=" + encodeURIComponent(cc)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return; var o = [];
-      Object.keys(j.g).forEach(function (p) { o.push({ t: j.g[p], m: "", h: P + p, k: 0, n: nz(j.g[p]), a: nz(j.g[p]) }); });
-      j.u.forEach(function (x) { var m = j.g[x[1]] || ""; o.push({ t: x[0], m: m, h: P + x[1] + x[2] + "/", k: 2, n: nz(x[0]), a: nz(x[0] + " " + m) }); });
-      D[cc] = o; if (document.activeElement === I) show();
+      Object.keys(j.g).forEach(function (p) { o.push({ t: j.g[p], m: "", c: "", h: P + p, k: 0, n: nz(j.g[p]), a: nz(j.g[p]) }); });
+      j.u.forEach(function (x) {                      // x: [title, path of the grade, slug]
+        var m = j.g[x[1]] || "", s = j.g[x[1].split("/").slice(0, 2).join("/") + "/"] || "", e = " · " + s;
+        o.push({ t: x[0], m: s && m.slice(-e.length) === e ? m.slice(0, -e.length) : m, c: s, h: P + x[1] + x[2] + "/", k: 2, n: nz(x[0]), a: nz(x[0] + " " + m) });
+      });
+      D[cc] = o; if (!L.hidden && I.value.trim()) show();
     }).catch(function () { delete D[cc]; });
   }
   function find(q) {
     var T = nz(q).split(/[\s·,]+/).filter(Boolean), c0 = (B.getAttribute("data-cc") || "").split(","); if (!T.length) return [];
-    if (!base) base = page();
+    init();
     var A = base.concat(D[B.getAttribute("data-cc")] || []), seen = {}, o = [];
     function has(x, w) { return x.a.indexOf(w) >= 0 || (w.length > 4 && /s$/.test(w) && x.a.indexOf(w.slice(0, -1)) >= 0); }
     for (var i = 0; i < A.length; i++) {
@@ -40,27 +62,54 @@
       o.push([s, x]);
     }
     o.sort(function (a, b) { return a[0] - b[0]; });
-    return o.map(function (y) { return y[1]; }).filter(function (y) { if (seen[y.h]) return false; return seen[y.h] = 1; }).slice(0, 20);
+    return o.map(function (y) { return y[1]; }).filter(function (y) { if (seen[y.h]) return false; return seen[y.h] = 1; });
   }
   window.apFind = find;
+  var no = 0;
+  function el(n, c, t) { var e = document.createElement(n); if (c) e.className = c; if (t !== undefined) e.textContent = t; return e; }
+  function opt(a, h) { a.href = h; a.id = "apf-" + no++; a.setAttribute("role", "option"); a.tabIndex = -1; return a; }
+  function row(x, w, chip) {
+    var a = opt(el("a", "apf-i"), x.h), s = el("span"), b = el("b"), p = w && x.n.length === x.t.length ? x.n.indexOf(w) : -1;
+    if (p >= 0) { b.appendChild(document.createTextNode(x.t.slice(0, p))); b.appendChild(el("mark", "", x.t.slice(p, p + w.length))); b.appendChild(document.createTextNode(x.t.slice(p + w.length))); } else b.textContent = x.t;
+    s.appendChild(b); if (x.m) s.appendChild(el("small", "", x.m)); a.appendChild(s);
+    if (chip && x.c && x.c !== x.t) a.appendChild(el("em", "", x.c)); return a;
+  }
+  function hits(q) {
+    var r = find(q), w = nz(q).split(/[\s·,]+/).filter(Boolean)[0] || "", g = el("div", "apf-g w");
+    if (!r.length) { L.appendChild(el("p", "", B.getAttribute("data-none"))); return; }
+    L.appendChild(el("p", "n", r.length > MAX ? "1–" + MAX + " / " + r.length : String(r.length)));
+    r.slice(0, MAX).forEach(function (x) { g.appendChild(row(x, w, 1)); }); L.appendChild(g);
+  }
+  function all() {
+    init();
+    G.forEach(function (g) {
+      if (!g.a.length && !g.h || g.c && !g.c.offsetParent) return;      // only the country that is open; typing searches the others too
+      var d = el("div", "apf-h"), t = g.h ? opt(el("a"), g.h) : el("span"), w = g.a.some(function (x) { return x.m || x.t.length > 26; });
+      t.appendChild(document.createTextNode(g.t)); if (g.h) t.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
+      d.appendChild(t); L.appendChild(d); if (!g.a.length) return;
+      var l = el("div", "apf-g" + (w ? " w" : "")); g.a.forEach(function (x) { l.appendChild(row(x, "", 0)); }); L.appendChild(l);
+    });
+    if (!L.firstChild) L.appendChild(el("p", "", B.getAttribute("data-none")));
+  }
   function close() { L.hidden = true; I.setAttribute("aria-expanded", "false"); I.removeAttribute("aria-activedescendant"); at = -1; }
   function show() {
-    var q = I.value.trim(); if (!q) { close(); return; }
-    cur = find(q); at = -1; L.textContent = "";
-    if (!cur.length) { var p = document.createElement("p"); p.textContent = B.getAttribute("data-none"); L.appendChild(p); }
-    cur.forEach(function (x, i) {
-      var a = document.createElement("a"), b = document.createElement("b"); a.href = x.h; a.id = "apf-" + i; a.setAttribute("role", "option"); a.tabIndex = -1; b.textContent = x.t; a.appendChild(b);
-      if (x.m) { var s = document.createElement("span"); s.textContent = x.m; a.appendChild(s); } L.appendChild(a);
-    });
+    var q = I.value.trim(), was = L.hidden; at = -1; no = 0; L.textContent = ""; X.hidden = !I.value; I.removeAttribute("aria-activedescendant");
+    load(B.getAttribute("data-cc")); if (q) hits(q); else all();
     L.hidden = false; I.setAttribute("aria-expanded", "true"); L.scrollTop = 0;
+    if (was && innerWidth < 700) { var y = B.getBoundingClientRect().top; if (y > 60) scrollTo({ top: scrollY + y - 10, behavior: "smooth" }); }      // phone: room for the list above the keyboard
   }
-  function mark(n) { var A = L.querySelectorAll("a"); if (!A.length) return; if (at >= 0) A[at].removeAttribute("aria-selected"); at = (n + A.length) % A.length; A[at].setAttribute("aria-selected", "true"); A[at].scrollIntoView({ block: "nearest" }); I.setAttribute("aria-activedescendant", A[at].id); }
-  I.addEventListener("focus", function () { load(B.getAttribute("data-cc")); if (I.value.trim()) show(); });
-  I.addEventListener("input", function () { load(B.getAttribute("data-cc")); show(); });
-  I.addEventListener("keydown", function (e) {
-    if (e.isComposing) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); if (L.hidden) show(); else mark(at + 1); } else if (e.key === "ArrowUp") { e.preventDefault(); mark(at - 1); }
-    else if (e.key === "Enter") { e.preventDefault(); var x = cur[at < 0 ? 0 : at]; if (x && !L.hidden) location.href = x.h; } else if (e.key === "Escape") close();
+  function mark(n) { var A = L.querySelectorAll("a"); if (!A.length) return; if (at >= 0) A[at].removeAttribute("aria-selected"); at = (n + A.length) % A.length; A[at].setAttribute("aria-selected", "true"); A[at].scrollIntoView({ block: "nearest", behavior: "instant" }); I.setAttribute("aria-activedescendant", A[at].id); }
+  I.addEventListener("focus", function () { if (L.hidden) show(); });
+  I.addEventListener("click", function () { if (L.hidden) show(); });
+  I.addEventListener("input", show);
+  AL.addEventListener("click", function () { if (!L.hidden && !I.value) { close(); return; } I.value = ""; show(); });      // no focus: the keyboard of a phone stays closed
+  X.addEventListener("click", function () { I.value = ""; show(); I.focus(); });
+  B.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); return; }
+    if (e.target !== I || e.isComposing) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); if (L.hidden) show(); else mark(at + 1); } else if (e.key === "ArrowUp") { e.preventDefault(); mark(at < 0 ? -1 : at - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); var A = L.querySelectorAll("a"), x = at >= 0 ? A[at] : I.value.trim() ? A[0] : null; if (x && !L.hidden) location.href = x.href; }
   });
   document.addEventListener("click", function (e) { if (!B.contains(e.target)) close(); });
+  B.addEventListener("focusout", function (e) { if (e.relatedTarget && !B.contains(e.relatedTarget)) close(); });
 })();
