@@ -398,7 +398,8 @@
       h += '<div class="lv-track"><div class="lv-in"><div class="lv-bar"><i class="lv-fill" style="width:' + p0.toFixed(1) + '%"></i></div>'
         + '<span class="lv-pin' + (p0 < 12 ? " l" : p0 > 82 ? " r" : "") + '" style="left:' + p0.toFixed(1) + '%"><b></b></span>';
       var ns = nextStop(m, goal, m.total);
-      if (ns && ns / top * 100 - p0 > 4) h += '<span class="lv-st" style="left:' + (ns / top * 100).toFixed(1) + '%">' + STAR + '</span>';
+      //  the next star is always shown; close to the dot it sits a little to the right so the two do not overlap
+      if (ns) h += '<span class="lv-st" style="left:' + Math.min(96, Math.max(ns / top * 100, p0 + 5)).toFixed(1) + '%">' + STAR + '</span>';
       for (var i = goal === FIRST_GOAL ? 0 : FIRST_GOAL; i < goal; i++) {
         var at = m.T[i] / top * 100;
         h += '<span class="lv-mk' + (m.total >= m.T[i] ? " on" : "") + (i % 2 ? " lo" : "") + '" style="left:' + at.toFixed(1) + '%"><em>' + chest(m.total >= m.T[i]) + '</em><small>'
