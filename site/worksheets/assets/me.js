@@ -55,12 +55,14 @@
   }
 
   // ------------------------------------------------------------ the page
+  var DATA = null;
   function draw(d, me) {
+    DATA = d;
     var h = "";
     if (!d || !d.units.length) {
       h += '<div class="me-empty"><p>' + esc(t("empty")) + '</p><p><a class="me-btn" href="' + esc(M.home || "/worksheets/") + '">' + esc(t("find")) + "</a></p></div>";
     } else {
-      h += stats(d) + chart(d) + weak(d) + (d.units.length > 3 ? recent(d) : "") + byGrade(d);
+      h += stats(d) + charts(d) + weak(d) + (d.units.length > 3 ? recent(d) : "") + byGrade(d);
     }
     if (me && me.c) h += codeBox(me.c);
     h += linkForm();
@@ -92,28 +94,134 @@
     return n;
   }
   function tile(v, k) { return '<div class="me-tile"><b>' + esc(v) + "</b><span>" + esc(t(k)) + "</span></div>"; }
-  function stats(d) {
-    var U = units(d), ok = 0, m = dayMap(d), td = m[ymd(new Date())];
-    U.forEach(function (s) { ok += s.ok; });
-    return '<div class="me-tiles">' + tile(num(ok), "total") + tile(num(U.length), "skills")
-         + tile(num(streak(d)), "streak") + tile(num(td ? td[1] : 0), "today") + "</div>";
+  function dur(sec, short) {
+    var m = Math.round(sec / 60), h = Math.floor(m / 60);
+    if (h) return t("hm", { h: num(h), m: num(m % 60) });
+    return t("mm", { m: num(m) });
   }
-  function chart(d) {
-    var m = dayMap(d), bars = [], max = 1, i, dt;
-    for (i = 29; i >= 0; i--) {
-      dt = new Date(); dt.setDate(dt.getDate() - i);
-      var v = m[ymd(dt)] ? m[ymd(dt)][1] : 0;
-      bars.push([dt, v]); if (v > max) max = v;
+  function stats(d) {
+    var q = 0, okq = 0, qq = 0, sec = 0;
+    (d.sub || []).forEach(function (r) { q += r[3] + (r[5] || 0); sec += r[4]; okq += r[2]; qq += r[3]; });
+    return '<div class="me-tiles">' + tile(num(q), "tq") + tile(qq ? pct(okq, qq) + "%" : "–", "tacc")
+         + tile(dur(sec), "tt") + tile(num(streak(d)), "streak") + "</div>";
+  }
+
+  // ------------------------------------------------------------ the two charts: by subject, per day / week / month
+  var COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"], GREY = "#a8a8a8";
+  var PER = "d";
+  try { PER = localStorage.getItem("ws:mep") || "d"; } catch (e) {}
+  if (!/^[dwm]$/.test(PER)) PER = "d";
+  function buckets(per) {
+    var B = [], i, a, b, now = new Date();
+    now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (per === "d") for (i = 6; i >= 0; i--) {
+      a = new Date(now); a.setDate(a.getDate() - i); b = new Date(a); b.setDate(b.getDate() + 1);
+      B.push({ a: ymd(a), b: ymd(b), lab: i ? numDate(a) : t("today"), tip: shortDate(a) });
     }
-    var W0 = 600, H0 = 120, bw = W0 / 30, svg = '<svg class="me-chart" viewBox="0 0 ' + W0 + " " + (H0 + 26) + '" role="img" aria-label="' + esc(t("days30")) + '">';
-    bars.forEach(function (b, j) {
-      var hh = b[1] ? Math.max(3, Math.round(b[1] / max * H0)) : 0;
-      if (hh) svg += '<rect x="' + (j * bw + 2).toFixed(1) + '" y="' + (H0 - hh) + '" width="' + (bw - 4).toFixed(1) + '" height="' + hh + '" rx="3"><title>' + esc(shortDate(b[0]) + ": " + num(b[1])) + "</title></rect>";
+    if (per === "w") {
+      var mon = new Date(now); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+      for (i = 7; i >= 0; i--) {
+        a = new Date(mon); a.setDate(a.getDate() - 7 * i); b = new Date(a); b.setDate(b.getDate() + 7);
+        B.push({ a: ymd(a), b: ymd(b), lab: numDate(a) + "–", tip: shortDate(a) + "–" });
+      }
+    }
+    if (per === "m") for (i = 5; i >= 0; i--) {
+      a = new Date(now.getFullYear(), now.getMonth() - i, 1); b = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      var lab; try { lab = a.toLocaleDateString(L, { month: "short" }); } catch (e) { lab = String(a.getMonth() + 1); }
+      B.push({ a: ymd(a), b: ymd(b), lab: lab, tip: lab });
+    }
+    return B;
+  }
+  // subjects in a fixed order (most questions ever first): the colour stays with the subject
+  function subjects(d) {
+    var tot = {}, many = {}, cs = {};
+    (d.sub || []).forEach(function (r) { var k = r[1] || "~"; tot[k] = (tot[k] || 0) + r[3] + (r[5] || 0); });
+    Object.keys(d.subs || {}).forEach(function (k) { cs[d.subs[k][1]] = 1; });
+    var multi = Object.keys(cs).length > 1;
+    var K = Object.keys(tot).filter(function (k) { return k !== "~" && d.subs && d.subs[k]; })
+                            .sort(function (x, y) { return tot[y] - tot[x] || (x < y ? -1 : 1); });
+    var S = {}, list = [];
+    K.forEach(function (k, i) {
+      if (i < COLORS.length) { S[k] = list.length; list.push({ k: k, c: COLORS[i], n: d.subs[k][0] + (multi ? " · " + d.subs[k][1] : "") }); }
     });
-    svg += '<line x1="0" y1="' + (H0 + 0.5) + '" x2="' + W0 + '" y2="' + (H0 + 0.5) + '"/>';
-    svg += '<text x="2" y="' + (H0 + 22) + '">' + esc(shortDate(bars[0][0])) + '</text><text x="' + (W0 - 2) + '" y="' + (H0 + 22) + '" text-anchor="end">' + esc(t("today")) + "</text>";
-    svg += '<text x="2" y="16">' + esc(num(max)) + "</text></svg>";
-    return '<section class="me-sec"><h2>' + esc(t("days30")) + "</h2>" + svg + "</section>";
+    var oth = list.length;
+    list.push({ k: "~", c: GREY, n: t("other") });
+    return { of: function (k) { return S[k] != null ? S[k] : oth; }, list: list };
+  }
+  function agg(d, S, B) {
+    var A = B.map(function () { return S.list.map(function () { return { ok: 0, q: 0, okq: 0, qq: 0, sec: 0 }; }); });
+    (d.sub || []).forEach(function (r) {
+      for (var i = 0; i < B.length; i++) if (r[0] >= B[i].a && r[0] < B[i].b) {
+        var c = A[i][S.of(r[1])];
+        c.ok += r[2]; c.q += r[3] + (r[5] || 0); c.sec += r[4]; c.okq += r[2]; c.qq += r[3];
+        break;
+      }
+    });
+    return A;
+  }
+  function numDate(d) {
+    try { return d.toLocaleDateString(L, { month: "numeric", day: "numeric" }); } catch (e) { return (d.getMonth() + 1) + "/" + d.getDate(); }
+  }
+  function bars(B, A, S, val, top, sub, aria) {
+    // drawn at the width of the page, so the words are the same size on a phone and on a computer
+    var W0 = Math.max(300, Math.min(760, app.clientWidth || 600)), H0 = W0 < 500 ? 140 : 180, T0 = 40, n = B.length, bw = W0 / n, max = 0, i;
+    A.forEach(function (col) { var v = 0; col.forEach(function (c) { v += val(c); }); if (v > max) max = v; });
+    var svg = '<svg class="me-chart" viewBox="0 0 ' + W0 + " " + (T0 + H0 + 30) + '" role="img" aria-label="' + esc(aria) + '">';
+    for (i = 0; i < n; i++) {
+      var col = A[i], tot = 0, y = T0 + H0, x = i * bw + bw * 0.24, w = bw * 0.52;
+      col.forEach(function (c) { tot += val(c); });
+      if (tot && max) {
+        var hh = Math.max(4, tot / max * H0), segs = [];
+        col.forEach(function (c, j) { if (val(c)) segs.push([j, val(c) / tot * hh]); });
+        segs.forEach(function (sg, k) {
+          var h1 = sg[1], last = k === segs.length - 1, top1 = y - h1;
+          var tip = S.list[sg[0]].n + ": " + sub(col[sg[0]]);
+          svg += '<path fill="' + S.list[sg[0]].c + '" d="' + seg(x, top1, w, h1, last) + '"><title>' + esc(B[i].tip + " · " + tip) + "</title></path>";
+          y = top1;
+        });
+        var lab = top(col, tot);
+        svg += '<text class="me-v" x="' + (x + w / 2).toFixed(1) + '" y="' + (y - (lab[1] ? 19 : 6)).toFixed(1) + '" text-anchor="middle">' + esc(lab[0]) + "</text>";
+        if (lab[1]) svg += '<text class="me-v2" x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle">' + esc(lab[1]) + "</text>";
+      }
+      svg += '<text x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (T0 + H0 + 22) + '" text-anchor="middle">' + esc(B[i].lab) + "</text>";
+    }
+    svg += '<line x1="0" y1="' + (T0 + H0 + 0.5) + '" x2="' + W0 + '" y2="' + (T0 + H0 + 0.5) + '"/></svg>';
+    return svg;
+  }
+  // one segment of a stacked bar: a 2px gap between segments, round corners only at the top
+  function seg(x, y, w, h, top) {
+    var g = Math.min(2, h / 2), hh = h - g, r = top ? Math.min(4, hh, w / 2) : 0, b = y + h;
+    if (hh <= 0) return "";
+    var yt = b - hh;
+    return "M" + x.toFixed(1) + " " + b.toFixed(1) + "V" + (yt + r).toFixed(1) + (r ? "Q" + x.toFixed(1) + " " + yt.toFixed(1) + " " + (x + r).toFixed(1) + " " + yt.toFixed(1) : "")
+         + "H" + (x + w - r).toFixed(1) + (r ? "Q" + (x + w).toFixed(1) + " " + yt.toFixed(1) + " " + (x + w).toFixed(1) + " " + (yt + r).toFixed(1) : "") + "V" + b.toFixed(1) + "Z";
+  }
+  function legend(S, A, fmt) {
+    var T = S.list.map(function () { return { ok: 0, q: 0, okq: 0, qq: 0, sec: 0 }; });
+    A.forEach(function (col) { col.forEach(function (c, j) { for (var k in c) T[j][k] += c[k]; }); });
+    var h = "";
+    S.list.forEach(function (s, j) {
+      if (!T[j].q && !T[j].sec) return;
+      h += '<li><i style="background:' + s.c + '"></i><span>' + esc(s.n) + "</span><b>" + esc(fmt(T[j])) + "</b></li>";
+    });
+    return h ? '<ul class="me-legend">' + h + "</ul>" : "";
+  }
+  function charts(d) {
+    var S = subjects(d), B = buckets(PER), A = agg(d, S, B);
+    var acc = function (c) { return c.qq ? pct(c.okq, c.qq) + "%" : ""; };
+    var tabs = '<div class="me-per" role="tablist">' + ["d", "w", "m"].map(function (p) {
+      return '<button type="button" role="tab" data-per="' + p + '" aria-selected="' + (p === PER) + '"' + (p === PER ? ' class="on"' : "") + ">" + esc(t({ d: "pD", w: "pW", m: "pM" }[p])) + "</button>";
+    }).join("") + "</div>";
+    var qsvg = bars(B, A, S, function (c) { return c.q; }, function (col, tot) {
+      var okq = 0, qq = 0; col.forEach(function (c) { okq += c.okq; qq += c.qq; });
+      return [num(tot), qq ? pct(okq, qq) + "%" : ""];
+    }, function (c) { return num(c.q) + (c.qq ? " · " + t("acc", { p: pct(c.okq, c.qq) }) : ""); }, t("qH"));
+    var tsvg = bars(B, A, S, function (c) { return c.sec; }, function (col, tot) { return [dur(tot), ""]; },
+      function (c) { return dur(c.sec); }, t("tH"));
+    return '<section class="me-sec me-charts">' + tabs
+         + "<h2>" + esc(t("qH")) + "</h2>" + qsvg + legend(S, A, function (c) { return num(c.q) + (c.qq ? " · " + pct(c.okq, c.qq) + "%" : ""); })
+         + "<h2>" + esc(t("tH")) + "</h2>" + tsvg + legend(S, A, function (c) { return dur(c.sec); })
+         + '<p class="me-p me-note">' + esc(t("tNote")) + "</p></section>";
   }
   function href(p) { return "/worksheets/" + p + "/"; }
   function row(s) {
@@ -165,7 +273,16 @@
   }
 
   // ------------------------------------------------------------ buttons
-  function bind(me) {
+  function bind(me, only) {
+    Array.prototype.forEach.call(app.querySelectorAll("[data-per]"), function (b) {
+      b.addEventListener("click", function () {
+        PER = b.getAttribute("data-per");
+        try { localStorage.setItem("ws:mep", PER); } catch (e) {}
+        var box = app.querySelector(".me-charts");
+        if (box && DATA) { box.outerHTML = charts(DATA); bind(me, true); }
+      });
+    });
+    if (only) return;
     var cp = app.querySelector("[data-copy]");
     if (cp) cp.addEventListener("click", function () {
       var v = cp.getAttribute("data-copy");

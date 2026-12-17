@@ -17,7 +17,6 @@ site_header(array(array(T('worksheets'), ''), array($M['title'], 'me/')));
 ?>
 <main class="sn-wrap me">
   <h1><?= h($M['title']) ?></h1>
-  <p class="me-lead"><?= h($M['lead']) ?></p>
   <div id="me-app"><p class="me-load"><?= h($M['loading']) ?></p></div>
   <noscript><p><?= h($M['err']) ?></p></noscript>
   <p class="me-about"><?= h($M['about']) ?></p>

@@ -291,11 +291,35 @@ function me_texts() {
     );
 }
 /* the words for one page language (es-MX → es, en-GB → en; voseo for Argentina, -ise for British English) */
+/* the two charts (questions and % correct, study time) and their tiles */
+function me_texts_chart() {
+    return array(
+        'en' => array('qH' => 'Questions answered and % correct', 'tH' => 'Study time', 'tNote' => 'An estimate from the time you spent on the questions and the explanations.', 'pD' => 'Days', 'pW' => 'Weeks', 'pM' => 'Months', 'other' => 'Other', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Questions answered', 'tt' => 'Study time', 'tacc' => 'Correct', 'tot' => 'Total'),
+        'ja' => array('qH' => '解いた問題数と正解率', 'tH' => '勉強時間', 'tNote' => '問題と解説にかかった時間から計算した目安です。', 'pD' => '日', 'pW' => '週', 'pM' => '月', 'other' => 'その他', 'hm' => '{h}時間{m}分', 'mm' => '{m}分', 'tq' => '解いた問題', 'tt' => '勉強時間', 'tacc' => '正解率', 'tot' => '合計'),
+        'zh-TW' => array('qH' => '作答題數與答對率', 'tH' => '學習時間', 'tNote' => '依照作答與看解說的時間估算。', 'pD' => '日', 'pW' => '週', 'pM' => '月', 'other' => '其他', 'hm' => '{h} 小時 {m} 分', 'mm' => '{m} 分', 'tq' => '作答題數', 'tt' => '學習時間', 'tacc' => '答對率', 'tot' => '合計'),
+        'zh-CN' => array('qH' => '答题数和正确率', 'tH' => '学习时间', 'tNote' => '根据答题和看解析的时间估算。', 'pD' => '日', 'pW' => '周', 'pM' => '月', 'other' => '其他', 'hm' => '{h} 小时 {m} 分', 'mm' => '{m} 分', 'tq' => '答题数', 'tt' => '学习时间', 'tacc' => '正确率', 'tot' => '合计'),
+        'ko' => array('qH' => '푼 문제 수와 정답률', 'tH' => '공부 시간', 'tNote' => '문제와 해설에 쓴 시간으로 계산한 대략의 시간입니다.', 'pD' => '일', 'pW' => '주', 'pM' => '월', 'other' => '기타', 'hm' => '{h}시간 {m}분', 'mm' => '{m}분', 'tq' => '푼 문제', 'tt' => '공부 시간', 'tacc' => '정답률', 'tot' => '합계'),
+        'de' => array('qH' => 'Gelöste Aufgaben und Anteil richtig', 'tH' => 'Lernzeit', 'tNote' => 'Geschätzt aus der Zeit für die Aufgaben und die Erklärungen.', 'pD' => 'Tage', 'pW' => 'Wochen', 'pM' => 'Monate', 'other' => 'Sonstiges', 'hm' => '{h} Std. {m} Min.', 'mm' => '{m} Min.', 'tq' => 'Gelöste Aufgaben', 'tt' => 'Lernzeit', 'tacc' => 'Richtig', 'tot' => 'Gesamt'),
+        'fr' => array('qH' => 'Questions faites et taux de réussite', 'tH' => 'Temps de travail', 'tNote' => 'Estimation à partir du temps passé sur les questions et les corrections.', 'pD' => 'Jours', 'pW' => 'Semaines', 'pM' => 'Mois', 'other' => 'Autres', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Questions faites', 'tt' => 'Temps de travail', 'tacc' => 'Réussite', 'tot' => 'Total'),
+        'it' => array('qH' => 'Domande svolte e percentuale corretta', 'tH' => 'Tempo di studio', 'tNote' => 'Stima calcolata dal tempo passato sulle domande e sulle spiegazioni.', 'pD' => 'Giorni', 'pW' => 'Settimane', 'pM' => 'Mesi', 'other' => 'Altro', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Domande svolte', 'tt' => 'Tempo di studio', 'tacc' => 'Corrette', 'tot' => 'Totale'),
+        'es' => array('qH' => 'Preguntas respondidas y porcentaje de aciertos', 'tH' => 'Tiempo de estudio', 'tNote' => 'Estimación a partir del tiempo dedicado a las preguntas y las explicaciones.', 'pD' => 'Días', 'pW' => 'Semanas', 'pM' => 'Meses', 'other' => 'Otros', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Preguntas respondidas', 'tt' => 'Tiempo de estudio', 'tacc' => 'Aciertos', 'tot' => 'Total'),
+        'pt-BR' => array('qH' => 'Questões respondidas e porcentagem de acertos', 'tH' => 'Tempo de estudo', 'tNote' => 'Estimativa feita a partir do tempo gasto nas questões e nas explicações.', 'pD' => 'Dias', 'pW' => 'Semanas', 'pM' => 'Meses', 'other' => 'Outros', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Questões respondidas', 'tt' => 'Tempo de estudo', 'tacc' => 'Acertos', 'tot' => 'Total'),
+        'nl' => array('qH' => 'Gemaakte vragen en percentage goed', 'tH' => 'Studietijd', 'tNote' => 'Een schatting op basis van de tijd voor de vragen en de uitleg.', 'pD' => 'Dagen', 'pW' => 'Weken', 'pM' => 'Maanden', 'other' => 'Overig', 'hm' => '{h} u {m} min', 'mm' => '{m} min', 'tq' => 'Gemaakte vragen', 'tt' => 'Studietijd', 'tacc' => 'Goed', 'tot' => 'Totaal'),
+        'pl' => array('qH' => 'Rozwiązane zadania i odsetek poprawnych', 'tH' => 'Czas nauki', 'tNote' => 'Szacunek na podstawie czasu spędzonego nad zadaniami i wyjaśnieniami.', 'pD' => 'Dni', 'pW' => 'Tygodnie', 'pM' => 'Miesiące', 'other' => 'Inne', 'hm' => '{h} godz. {m} min', 'mm' => '{m} min', 'tq' => 'Rozwiązane zadania', 'tt' => 'Czas nauki', 'tacc' => 'Poprawne', 'tot' => 'Razem'),
+        'sv' => array('qH' => 'Besvarade frågor och andel rätt', 'tH' => 'Studietid', 'tNote' => 'En uppskattning utifrån tiden på frågorna och förklaringarna.', 'pD' => 'Dagar', 'pW' => 'Veckor', 'pM' => 'Månader', 'other' => 'Övrigt', 'hm' => '{h} h {m} min', 'mm' => '{m} min', 'tq' => 'Besvarade frågor', 'tt' => 'Studietid', 'tacc' => 'Rätt', 'tot' => 'Totalt'),
+        'nb' => array('qH' => 'Besvarte oppgaver og andel riktige', 'tH' => 'Studietid', 'tNote' => 'Et anslag ut fra tiden brukt på oppgavene og forklaringene.', 'pD' => 'Dager', 'pW' => 'Uker', 'pM' => 'Måneder', 'other' => 'Annet', 'hm' => '{h} t {m} min', 'mm' => '{m} min', 'tq' => 'Besvarte oppgaver', 'tt' => 'Studietid', 'tacc' => 'Riktig', 'tot' => 'Totalt'),
+        'da' => array('qH' => 'Besvarede opgaver og andel rigtige', 'tH' => 'Studietid', 'tNote' => 'Et skøn ud fra tiden brugt på opgaverne og forklaringerne.', 'pD' => 'Dage', 'pW' => 'Uger', 'pM' => 'Måneder', 'other' => 'Andet', 'hm' => '{h} t {m} min', 'mm' => '{m} min', 'tq' => 'Besvarede opgaver', 'tt' => 'Studietid', 'tacc' => 'Rigtige', 'tot' => 'I alt'),
+        'vi' => array('qH' => 'Số câu đã làm và tỉ lệ đúng', 'tH' => 'Thời gian học', 'tNote' => 'Ước tính từ thời gian làm bài và đọc lời giải.', 'pD' => 'Ngày', 'pW' => 'Tuần', 'pM' => 'Tháng', 'other' => 'Khác', 'hm' => '{h} giờ {m} phút', 'mm' => '{m} phút', 'tq' => 'Số câu đã làm', 'tt' => 'Thời gian học', 'tacc' => 'Tỉ lệ đúng', 'tot' => 'Tổng'),
+        'th' => array('qH' => 'จำนวนข้อที่ทำและร้อยละที่ถูก', 'tH' => 'เวลาเรียน', 'tNote' => 'ประมาณจากเวลาที่ใช้ทำโจทย์และอ่านเฉลย', 'pD' => 'วัน', 'pW' => 'สัปดาห์', 'pM' => 'เดือน', 'other' => 'อื่น ๆ', 'hm' => '{h} ชม. {m} นาที', 'mm' => '{m} นาที', 'tq' => 'ข้อที่ทำ', 'tt' => 'เวลาเรียน', 'tacc' => 'ถูก', 'tot' => 'รวม'),
+        'id' => array('qH' => 'Soal yang dikerjakan dan persentase benar', 'tH' => 'Waktu belajar', 'tNote' => 'Perkiraan dari waktu mengerjakan soal dan membaca pembahasan.', 'pD' => 'Hari', 'pW' => 'Minggu', 'pM' => 'Bulan', 'other' => 'Lainnya', 'hm' => '{h} jam {m} menit', 'mm' => '{m} menit', 'tq' => 'Soal dikerjakan', 'tt' => 'Waktu belajar', 'tacc' => 'Benar', 'tot' => 'Total'),
+        'tr' => array('qH' => 'Çözülen soru ve doğru oranı', 'tH' => 'Çalışma süresi', 'tNote' => 'Sorulara ve açıklamalara harcanan süreden yapılan bir tahmindir.', 'pD' => 'Gün', 'pW' => 'Hafta', 'pM' => 'Ay', 'other' => 'Diğer', 'hm' => '{h} sa {m} dk', 'mm' => '{m} dk', 'tq' => 'Çözülen soru', 'tt' => 'Çalışma süresi', 'tacc' => 'Doğru', 'tot' => 'Toplam'),
+    );
+}
 function me_tx($lang) {
-    $all = me_texts();
-    if (isset($all[$lang])) return $all[$lang];
+    $all = me_texts(); $ch = me_texts_chart();
     $b = strtok($lang, '-');
-    $t = isset($all[$b]) ? $all[$b] : $all['en'];
+    $k = isset($all[$lang]) ? $lang : (isset($all[$b]) ? $b : 'en');
+    $t = array_merge($all[$k], isset($ch[$k]) ? $ch[$k] : $ch['en']);
     if ($lang === 'es-AR') $t = array_merge($t, array(
         'lead' => 'Cada quiz que terminás se guarda acá. No hace falta nombre ni correo.',
         'empty' => 'Todavía no hay nada. Terminá un quiz y acá va a aparecer tu progreso.',

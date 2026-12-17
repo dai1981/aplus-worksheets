@@ -1043,7 +1043,7 @@
     this.tally();
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
     var skm = /^(.+)-(\d+)$/.exec(this.key);
-    if (skm) meSave(skm[1], +skm[2], this.ok, n, n === this.all.length);
+    if (skm) meSave(skm[1], +skm[2], this.ok, n, n === this.all.length, this.ms);
     if (this.cum) keepMiss(this.cum, this.items, this.miss);
     var cst = null;
     if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
@@ -1285,12 +1285,10 @@
         else if ((m = /^wsm:(.+)$/.exec(k)) && (v = mixGet(m[1])).r > 0) s.push([m[1], 0, v.b, 10, v.r]);
       }
     } catch (e) { /* storage blocked */ }
-    Object.keys(day).forEach(function (dt) {
-      var n = 0;
-      Object.keys(day[dt] || {}).forEach(function (g) { n += +day[dt][g] || 0; });
-      if (n) d.push([dt, n]);
+    Object.keys(day).forEach(function (dt) {                      // [day, correct, grade key]
+      Object.keys(day[dt] || {}).forEach(function (g) { var n = +day[dt][g] || 0; if (n) d.push([dt, n, g]); });
     });
-    return { s: s.slice(0, 3000), d: d.slice(-120) };
+    return { s: s.slice(0, 3000), d: d.slice(-600) };
   }
   function meHasLocal() { var x = meImport(); return x.s.length > 0 || x.d.length > 0; }
   // the key of this device; a new learner is made when force is set or there are scores on the device
@@ -1324,10 +1322,10 @@
   }
   // a finished quiz: unit key, set (0 = 10-question challenge), correct, questions, whole set (counts as the best)
   function meLinkHtml() { return T.meLink ? '<p class="me-res"><a href="' + esc(T.meUrl || "/worksheets/me/") + '">' + esc(T.meLink) + "</a></p>" : ""; }
-  function meSave(pkey, set, ok, n, full) {
+  function meSave(pkey, set, ok, n, full, ms) {
     if (!pkey || !n) return;
     var q = rd("ws:meq", []);
-    q.push([pkey, set, ok, n, full ? 1 : 0, today()]);
+    q.push([pkey, set, ok, n, full ? 1 : 0, today(), Math.max(0, Math.round(ms || 0))]);
     wr("ws:meq", q.slice(-500));
     meFlush();
   }
@@ -1498,7 +1496,7 @@
     }
     mixPut(mix.key, st);
     record(mix.key + "-0", this.grade, ok, n);               // every correct answer counts toward the rank
-    meSave(mix.key, 0, ok, n, ten);
+    meSave(mix.key, 0, ok, n, ten, this.ms);
     this.mark();
     this.tally();
     this.eN.textContent = t("done");

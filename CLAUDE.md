@@ -3540,7 +3540,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - ログインなし。端末に秘密の鍵（localStorage の ws:me = {k, c}）、サーバーは鍵の SHA-256 だけを持つ。名前・メールは受け取らない
 - 引き継ぎコード（12 文字、0 O 1 I なし、表示は K7QM-4XPA-9TRD）を別の端末の成績ページで入れると、その端末も同じ学習者になる（その端末の成績は足される）。QR コードは me/?code=… を開く（cdnjs の qrcode-generator）
 - 保存：ws.js の meSave がクイズを解き終わるたびに ws:meq に入れ、api/me.php の a=save で送る（セット番号、0 は10問チャレンジ。best は丸ごと解いたときだけ）。最初の1回で端末の記録（wsq:・wsm:・ws:day）も送る（a=new の imp）
-- 表は ws_user（id・code）・ws_device（dkey・user_id）・ws_score（user_id・unit（app-ids.json の番号）・setno・best・plays・ok_sum・n_sum…）・ws_day（user_id・day・ok・q）。api/me.php が初回に CREATE TABLE IF NOT EXISTS
+- 表は ws_user（id・code）・ws_device（dkey・user_id）・ws_score（user_id・unit（app-ids.json の番号）・setno・best・plays・ok_sum・n_sum…）・ws_day（user_id・day・ok・q）・ws_day_sub（user_id・day・subj（国/教科）・ok・q（0 は端末から取り込んだ正解数だけ）・sec）。api/me.php が初回に CREATE TABLE IF NOT EXISTS
+- グラフ（Studyplus ふう、2026-12-17）：「解いた問題数と正解率」「勉強時間」の 2 つ、日（7 日）・週（8 週）・月（6 か月）の切り替え（端末の ws:mep）、教科ごとの積み上げ（色は全期間で多い順の 8 教科、残りは「その他」）。時間は ws.js の this.ms（1 問 60 秒まで）＋1 問 5 秒（解説）、時間がない記録は 1 問 25 秒の目安（me_sec）。ws_day にあって ws_day_sub にない分は「その他」
 - あとでログインを足すときは ws_login（provider・sub・user_id）を新しく作り、ログインした端末の ws_device をその user_id に向ける（今の表は変えない）
 - ページは views/me.php（noindex、?lang= で言語）と assets/me.js、文言は inc/me_text.php（19 言語＋es-AR・es-MX・en-GB）。ヘッダーの「成績」ボタン（site_header）と、クイズの結果の下のリンク（WS_T.meLink）から開く
 
@@ -3630,7 +3631,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）
-- DB は ws_ で始まるテーブルと jd_word 以外を変更しない（`api/sync.php` は ws_country・ws_subject・ws_grade・ws_unit、`api/jd_sync.php` は jd_word、`api/me.php` は成績の ws_user・ws_device・ws_score・ws_day だけを書く。成績の表は INSERT と UPDATE だけで、DELETE・DROP・ALTER は書かない）
+- DB は ws_ で始まるテーブルと jd_word 以外を変更しない（`api/sync.php` は ws_country・ws_subject・ws_grade・ws_unit、`api/jd_sync.php` は jd_word、`api/me.php` は成績の ws_user・ws_device・ws_score・ws_day・ws_day_sub だけを書く。成績の表は INSERT と UPDATE だけで、DELETE・DROP・ALTER は書かない）
 - `/aplus/` の他のフォルダ（sitemap.php は site/top/ で管理する）
 
 ## 国語（英語圏の Language Arts）
