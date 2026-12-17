@@ -1,0 +1,285 @@
+# -*- coding: utf-8 -*-
+"""AP African American Studies (CED units 1–4). Same row formats as us_ap_wh_data1:
+T (group, term, definition, [example]), E (event, year), C (cause, effect, year, year), P (person, known for), Q (excerpt, source (year), idea, unit)."""
+
+T1 = [
+    ("emp", "Ghana Empire", "a West African empire that grew rich by taxing the trade in gold and salt", ["Traders pay a tax on every load of salt that enters the kingdom."]),
+    ("emp", "Mali Empire", "a West African empire founded by Sundiata that controlled gold fields and trade cities", ["Timbuktu becomes a center of trade and Islamic learning under its rulers."]),
+    ("emp", "Songhai Empire", "the largest West African empire, centered on Gao, that fell to a Moroccan invasion in 1591", ["Askia Muhammad expands schools and government."]),
+    ("emp", "Aksum", "an ancient kingdom in present-day Ethiopia and Eritrea that adopted Christianity in the fourth century", ["Its king Ezana converts and mints coins with a cross."]),
+    ("emp", "Kingdom of Kongo", "a Central African kingdom whose rulers converted to Christianity and corresponded with Portugal", ["King Afonso I writes to the Portuguese king about the slave trade."]),
+    ("emp", "Kingdom of Benin", "a West African kingdom famous for its brass plaques and its powerful oba", ["Artists cast plaques showing the oba and his court."]),
+    ("emp", "Great Zimbabwe", "a southern African city of stone enclosures linked to Indian Ocean trade", ["Its rulers trade gold for Chinese porcelain and Persian glass."]),
+    ("emp", "Swahili coast", "East African trading city-states that blended African, Arab and Persian cultures", ["Kilwa and Mombasa trade gold and ivory across the Indian Ocean."]),
+    ("emp", "Nubia (Kush)", "an ancient kingdom on the Nile south of Egypt known for its pyramids at Meroë", ["Kushite kings rule Egypt as its 25th dynasty."]),
+    ("cul", "griot", "a West African storyteller, musician and historian who preserves oral tradition", ["A singer recites the deeds of Sundiata to a crowd."]),
+    ("cul", "oral tradition", "history and knowledge passed down by speaking, song and performance", ["Elders teach family history through stories, not books."]),
+    ("cul", "Bantu migrations", "the long spread of Bantu-speaking peoples across central and southern Africa", ["Farming and iron working spread with new settlers."]),
+    ("cul", "matrilineal society", "a society that traces descent through the mother’s line", ["A child inherits from the mother’s brother."]),
+    ("cul", "Timbuktu manuscripts", "written works on law, science and religion produced and collected in Timbuktu", ["Scholars copy books on astronomy and Islamic law."]),
+    ("cul", "Sankore Mosque", "a mosque and center of learning in Timbuktu", ["Students travel from across West Africa to study there."]),
+    ("cul", "trans-Saharan trade", "camel caravan trade across the Sahara linking West Africa and North Africa", ["Caravans carry gold north and salt south."]),
+    ("cul", "Indian Ocean trade", "sea trade linking East Africa with Arabia, India and China", ["Monsoon winds carry ships from India to Kilwa."]),
+    ("dia", "African diaspora", "the dispersal of people of African descent around the world", ["Communities of African descent in Brazil, Haiti and the United States."]),
+    ("dia", "Atlantic slave trade", "the forced transport of millions of Africans to the Americas between the 1500s and the 1800s", ["Ships carry captives from West Central Africa to Brazil."]),
+    ("dia", "ladinos", "Africans who were Christian and Spanish-speaking, some of whom came to the Americas with early expeditions", ["Juan Garrido arrives with Spanish conquistadors."]),
+    ("dia", "Afro-Iberians", "people of African descent living in Spain and Portugal in the 1400s and 1500s", ["Free and enslaved Africans live in Seville and Lisbon."]),
+    ("dia", "royal power and the slave trade", "the role of some African rulers in selling captives to European traders", ["A coastal king trades war captives for guns and cloth."]),
+    ("cul", "Mansa", "the title of the rulers of the Mali Empire", ["Mansa Musa travels to Mecca."]),
+    ("cul", "Queen Mother", "a royal woman with political power in some African kingdoms such as Benin", ["Queen Idia advises her son, the oba."]),
+]
+
+E1 = [
+    ("Ezana of Aksum adopts Christianity", 330), ("the Ghana Empire reaches its height", 1000),
+    ("Sundiata founds the Mali Empire", 1235), ("Mansa Musa makes his pilgrimage to Mecca", 1324),
+    ("Ibn Battuta visits Mali", 1352), ("Sonni Ali begins expanding the Songhai Empire", 1464),
+    ("Portuguese traders reach the Kingdom of Kongo", 1483), ("Askia Muhammad takes power in Songhai", 1493),
+    ("Afonso I becomes king of Kongo", 1509), ("Afonso I writes to the king of Portugal to protest the slave trade", 1526),
+    ("a Moroccan army defeats Songhai at Tondibi", 1591), ("Portuguese sailors reach the coast of West Africa below the Sahara", 1444),
+    ("Juan Garrido arrives in the Caribbean with Spanish colonizers", 1502), ("Estevanico explores the North American Southwest", 1528),
+    ("Great Zimbabwe is at the height of its power", 1350), ("Kilwa’s Great Mosque is expanded", 1300),
+    ("the first enslaved Africans are taken directly from Africa to the Americas", 1525),
+    ("Queen Njinga begins her rule of Ndongo and Matamba", 1624), ("the Kingdom of Benin’s brass plaques are cast for the oba’s palace", 1550),
+]
+
+C1 = [
+    ("control of gold and salt trade", "the wealth of the Ghana and Mali empires", 900, 1300),
+    ("Mansa Musa’s lavish pilgrimage", "Mali’s fame spreading to North Africa and Europe", 1324, 1375),
+    ("trans-Saharan trade", "the spread of Islam into West Africa", 800, 1100),
+    ("Indian Ocean trade", "the growth of Swahili city-states", 900, 1300),
+    ("the Moroccan invasion with firearms", "the collapse of the Songhai Empire", 1591, 1600),
+    ("Portuguese demand for captives", "the growth of the Atlantic slave trade from Kongo and Angola", 1500, 1600),
+    ("Kongo’s conversion to Christianity", "close diplomatic ties with Portugal", 1491, 1520),
+    ("Islamic scholarship in Timbuktu", "the creation of thousands of manuscripts", 1400, 1600),
+]
+
+P1 = [
+    ("Sundiata Keita", "founding the Mali Empire"), ("Mansa Musa", "his wealthy pilgrimage from Mali to Mecca"),
+    ("Askia Muhammad", "expanding Songhai and supporting Islamic learning"), ("Sonni Ali", "building the Songhai Empire by conquest"),
+    ("Afonso I of Kongo", "protesting the slave trade in letters to Portugal"), ("Queen Njinga", "resisting Portuguese expansion in Ndongo and Matamba"),
+    ("Queen Idia", "advising the oba of Benin and being honored in ivory masks"), ("Ezana of Aksum", "making Christianity the religion of Aksum"),
+    ("Juan Garrido", "being one of the first Africans to arrive in North America with Spanish expeditions"),
+    ("Estevanico", "exploring the American Southwest as an enslaved African guide"), ("Ibn Battuta", "describing his travels to Mali"),
+    ("Leo Africanus", "writing a famous description of Timbuktu and West Africa"),
+]
+
+T2 = [
+    ("sla", "Middle Passage", "the forced voyage of enslaved Africans across the Atlantic to the Americas", ["Captives are chained below deck for weeks at sea."]),
+    ("sla", "chattel slavery", "a system in which enslaved people were treated as property for life and their children were born enslaved", ["A law declares that a child follows the status of the mother."]),
+    ("sla", "slave codes", "laws that controlled enslaved people and denied them basic rights", ["A law forbids enslaved people to learn to read."]),
+    ("sla", "partus sequitur ventrem", "the legal rule that a child inherited the status of the mother", ["Virginia’s 1662 law makes children of enslaved women enslaved."]),
+    ("sla", "domestic slave trade", "the buying and selling of enslaved people within the United States", ["Families are separated as people are sold to cotton plantations in the Deep South."]),
+    ("sla", "task system", "a labor system in which enslaved people had a daily task and some free time after", ["Rice plantations in the Lowcountry assign set work for each day."]),
+    ("sla", "gang system", "a labor system in which enslaved people worked in groups under constant supervision from dawn to dusk", ["Cotton field workers labor in groups watched by drivers."]),
+    ("res", "maroon community", "a settlement of people who escaped slavery and lived independently", ["Escaped people live in the Great Dismal Swamp."]),
+    ("res", "everyday resistance", "small acts that resisted slavery, such as slowing work or breaking tools", ["Workers pretend to be sick to avoid labor."]),
+    ("res", "Underground Railroad", "a network of people and safe houses that helped enslaved people escape to freedom", ["Harriet Tubman guides people north at night."]),
+    ("res", "abolitionism", "the movement to end slavery", ["Activists publish newspapers calling for immediate emancipation."]),
+    ("res", "slave narrative", "a written account of life in slavery by a formerly enslaved person", ["Frederick Douglass publishes the story of his life."]),
+    ("res", "Haitian Revolution", "the 1791–1804 revolt in which enslaved people overthrew French rule and founded Haiti", ["Toussaint Louverture leads armies against the French."]),
+    ("res", "Stono Rebellion", "a 1739 uprising of enslaved people in South Carolina", ["Rebels march south toward Spanish Florida."]),
+    ("res", "Nat Turner’s Rebellion", "an 1831 revolt in Virginia that led to harsher slave laws", ["States ban teaching enslaved people to read after the revolt."]),
+    ("res", "spirituals", "religious songs created by enslaved people that carried hope and hidden messages", ["“Steal Away to Jesus” is sung in the fields."]),
+    ("fre", "free Black communities", "communities of free African Americans, mostly in cities and in the North", ["Free Black families in Philadelphia found churches and schools."]),
+    ("fre", "African Methodist Episcopal Church", "an independent Black church founded by Richard Allen", ["Black worshippers leave a white-led church to found their own."]),
+    ("fre", "Prince Hall Freemasons", "a Black fraternal organization founded in Boston", ["Members organize mutual aid and petition for rights."]),
+    ("fre", "Fugitive Slave Act of 1850", "a law that required people in free states to help return people who had escaped slavery", ["A man living in Boston is seized and sent back to Virginia."]),
+    ("fre", "Dred Scott v. Sandford", "the 1857 Supreme Court ruling that Black Americans were not citizens", ["The Court rules against a man who had lived in free territory."]),
+    ("fre", "Emancipation Proclamation", "Lincoln’s 1863 order freeing enslaved people in Confederate-held areas", ["People in rebelling states are declared free."]),
+    ("fre", "United States Colored Troops", "Black regiments that fought for the Union in the Civil War", ["The 54th Massachusetts attacks Fort Wagner."]),
+    ("fre", "Thirteenth Amendment", "the 1865 amendment that abolished slavery except as punishment for a crime", ["Slavery becomes illegal across the United States."]),
+    ("fre", "colonization movement", "the idea of resettling free Black Americans in Africa, which many Black leaders opposed", ["The American Colonization Society founds Liberia."]),
+    ("fre", "gradual emancipation", "laws in Northern states that ended slavery slowly over time", ["Children born after a certain date are to be freed as adults."]),
+]
+
+E2 = [
+    ("the first recorded Africans arrive in English Virginia", 1619), ("Virginia passes a law that children follow the status of their mother", 1662),
+    ("the Stono Rebellion takes place in South Carolina", 1739), ("Crispus Attucks is killed in the Boston Massacre", 1770),
+    ("Phillis Wheatley publishes her book of poems", 1773), ("Elizabeth Freeman wins her freedom in court in Massachusetts", 1781),
+    ("Olaudah Equiano publishes his narrative", 1789), ("the Haitian Revolution begins", 1791),
+    ("Haiti declares independence", 1804), ("Congress bans the importation of enslaved Africans", 1808),
+    ("Richard Allen founds the African Methodist Episcopal Church", 1816), ("Denmark Vesey’s planned revolt is discovered in Charleston", 1822),
+    ("David Walker publishes his Appeal", 1829), ("Nat Turner leads a revolt in Virginia", 1831),
+    ("Frederick Douglass publishes his Narrative", 1845), ("Harriet Tubman escapes slavery", 1849),
+    ("the Fugitive Slave Act is passed", 1850), ("Sojourner Truth speaks at the women’s rights convention in Akron", 1851),
+    ("the Supreme Court decides Dred Scott v. Sandford", 1857), ("John Brown raids Harpers Ferry", 1859),
+    ("the Emancipation Proclamation takes effect", 1863), ("the 54th Massachusetts attacks Fort Wagner", 1863),
+    ("the Thirteenth Amendment is ratified", 1865), ("the Amistad captives win their case before the Supreme Court", 1841),
+    ("Harriet Jacobs publishes Incidents in the Life of a Slave Girl", 1861), ("Gabriel’s planned rebellion is discovered in Virginia", 1800),
+]
+
+C2 = [
+    ("the invention of the cotton gin", "the spread of slavery into the Deep South", 1793, 1830),
+    ("the ban on importing enslaved Africans", "the growth of the domestic slave trade", 1808, 1830),
+    ("Nat Turner’s Rebellion", "harsher slave codes across the South", 1831, 1835),
+    ("the Fugitive Slave Act", "more Northern support for abolition", 1850, 1855),
+    ("the Haitian Revolution", "fear of slave revolts among American slaveholders", 1791, 1805),
+    ("the Stono Rebellion", "South Carolina’s Negro Act restricting enslaved people", 1739, 1740),
+    ("the Dred Scott decision", "deeper division between North and South", 1857, 1860),
+    ("Black soldiers’ service in the Union army", "stronger demands for citizenship and rights", 1863, 1866),
+    ("discrimination in white-led churches", "the founding of independent Black churches", 1787, 1816),
+]
+
+P2 = [
+    ("Phillis Wheatley", "becoming the first African American to publish a book of poetry"), ("Olaudah Equiano", "writing an influential narrative of his enslavement"),
+    ("Toussaint Louverture", "leading the Haitian Revolution"), ("Richard Allen", "founding the African Methodist Episcopal Church"),
+    ("Frederick Douglass", "his autobiography and his speeches against slavery"), ("Harriet Tubman", "guiding enslaved people to freedom on the Underground Railroad"),
+    ("Sojourner Truth", "speaking for abolition and women’s rights"), ("David Walker", "his Appeal calling for resistance to slavery"),
+    ("Nat Turner", "leading an 1831 revolt in Virginia"), ("Elizabeth Freeman", "suing for her freedom in Massachusetts"),
+    ("Crispus Attucks", "being killed in the Boston Massacre"), ("Harriet Jacobs", "writing about the sexual abuse of enslaved women"),
+    ("Denmark Vesey", "planning a large revolt in Charleston"), ("Robert Smalls", "sailing a Confederate ship to freedom"),
+    ("Benjamin Banneker", "writing almanacs and challenging Jefferson’s views on race"), ("Maria W. Stewart", "being one of the first American women to speak publicly against slavery"),
+]
+
+T3 = [
+    ("rec", "Reconstruction", "the period after the Civil War when the South was rebuilt and Black Americans gained new rights", ["Black men vote and hold office in Southern states."]),
+    ("rec", "Freedmen’s Bureau", "a federal agency that helped formerly enslaved people with schools, food and contracts", ["The agency opens schools across the South."]),
+    ("rec", "Fourteenth Amendment", "the 1868 amendment granting citizenship and equal protection of the laws", ["People born in the United States are declared citizens."]),
+    ("rec", "Fifteenth Amendment", "the 1870 amendment that barred denying the vote because of race", ["Black men gain the legal right to vote."]),
+    ("rec", "Black Codes", "Southern laws after 1865 that restricted the freedom of Black Americans", ["A law fines Black workers who leave their employers."]),
+    ("rec", "sharecropping", "farming land owned by someone else in exchange for a share of the crop, often leading to debt", ["A family pays half its cotton to the landowner."]),
+    ("rec", "Exodusters", "Black Southerners who moved to Kansas around 1879 to escape oppression", ["Families travel west to build new towns."]),
+    ("jc", "Jim Crow", "laws and customs that enforced racial segregation in the South", ["Signs mark separate waiting rooms."]),
+    ("jc", "Plessy v. Ferguson", "the 1896 Supreme Court ruling that allowed “separate but equal” segregation", ["The Court upholds separate railroad cars."]),
+    ("jc", "disenfranchisement", "taking away the right to vote through poll taxes, literacy tests and violence", ["A clerk gives a Black voter an impossible test."]),
+    ("jc", "lynching", "murder by a mob without legal trial, used to terrorize Black communities", ["Ida B. Wells investigates and reports these killings."]),
+    ("jc", "Tulsa Race Massacre", "the 1921 white mob attack that destroyed Tulsa’s Greenwood district", ["A prosperous Black business district is burned."]),
+    ("ins", "Atlanta Compromise", "Booker T. Washington’s 1895 speech urging economic progress before political equality", ["A leader advises Black Southerners to focus on trades and property."]),
+    ("ins", "Niagara Movement", "a 1905 group led by W. E. B. Du Bois demanding full civil rights", ["Activists meet in Canada because hotels will not host them in New York."]),
+    ("ins", "NAACP", "the civil rights organization founded in 1909 that fought segregation through the courts", ["Lawyers challenge unequal schools."]),
+    ("ins", "historically Black colleges and universities", "colleges founded to educate Black students, many after the Civil War", ["Howard University and Fisk University."]),
+    ("ins", "Black women’s club movement", "organizations of Black women that worked for education, suffrage and community uplift", ["The National Association of Colored Women adopts the motto Lifting as We Climb."]),
+    ("ins", "Universal Negro Improvement Association", "Marcus Garvey’s organization promoting Black pride and Pan-Africanism", ["Members buy shares in the Black Star Line."]),
+    ("ins", "Pan-Africanism", "the idea that people of African descent around the world share common interests and should unite", ["Delegates from Africa and the Americas meet in congresses."]),
+    ("mig", "Great Migration", "the movement of millions of Black Southerners to Northern and Western cities", ["Families move from Mississippi to Chicago for factory jobs."]),
+    ("mig", "Harlem Renaissance", "a flowering of Black literature, art and music centered in Harlem in the 1920s", ["Langston Hughes and Zora Neale Hurston publish new work."]),
+    ("mig", "New Negro", "the idea of a proud, assertive Black identity in the 1920s", ["Alain Locke edits a famous anthology with this title."]),
+    ("mig", "jazz and the blues", "musical forms created by Black Americans that shaped world music", ["Louis Armstrong and Bessie Smith record hit songs."]),
+    ("mig", "double consciousness", "Du Bois’s idea of seeing oneself through both one’s own eyes and the eyes of a prejudiced society", ["A writer describes always measuring himself by others’ contempt."]),
+    ("mig", "Negro History Week", "the celebration started by Carter G. Woodson in 1926 that became Black History Month", ["Schools study Black history every February."]),
+    ("mig", "redlining", "refusing loans or insurance in Black neighborhoods, marked in red on maps", ["A bank denies mortgages to families in a Black district."]),
+]
+
+E3 = [
+    ("the Freedmen’s Bureau is created", 1865), ("the Fourteenth Amendment is ratified", 1868), ("the Fifteenth Amendment is ratified", 1870),
+    ("Hiram Revels becomes the first Black U.S. senator", 1870), ("the Compromise of 1877 ends Reconstruction", 1877),
+    ("the Exoduster migration to Kansas begins", 1879), ("Booker T. Washington founds the Tuskegee Institute", 1881),
+    ("Ida B. Wells publishes Southern Horrors", 1892), ("Booker T. Washington gives the Atlanta Compromise speech", 1895),
+    ("the Supreme Court decides Plessy v. Ferguson", 1896), ("the National Association of Colored Women is founded", 1896),
+    ("W. E. B. Du Bois publishes The Souls of Black Folk", 1903), ("the Niagara Movement holds its first meeting", 1905),
+    ("the NAACP is founded", 1909), ("the Great Migration begins", 1916), ("the Harlem Hellfighters fight in France", 1918),
+    ("the Red Summer of racial violence takes place", 1919), ("the Tulsa Race Massacre destroys the Greenwood district", 1921),
+    ("Alain Locke publishes The New Negro", 1925), ("Carter G. Woodson starts Negro History Week", 1926),
+    ("Zora Neale Hurston publishes Their Eyes Were Watching God", 1937), ("Marian Anderson sings at the Lincoln Memorial", 1939),
+    ("the Scottsboro Boys are arrested in Alabama", 1931), ("Mary McLeod Bethune founds the National Council of Negro Women", 1935),
+]
+
+C3 = [
+    ("the Compromise of 1877", "the end of federal protection for Black rights in the South", 1877, 1880),
+    ("Plessy v. Ferguson", "the legal spread of Jim Crow segregation", 1896, 1910),
+    ("lynching and Jim Crow in the South", "the Great Migration to Northern cities", 1890, 1916),
+    ("factory jobs during World War I", "Black migration to Chicago, Detroit and New York", 1914, 1920),
+    ("Black migration to Harlem", "the Harlem Renaissance", 1910, 1925),
+    ("the sharecropping system", "cycles of debt for Black farmers", 1866, 1900),
+    ("poll taxes and literacy tests", "the loss of Black voting rights in the South", 1890, 1910),
+    ("the Niagara Movement", "the founding of the NAACP", 1905, 1909),
+    ("Ida B. Wells’s reporting", "a national campaign against lynching", 1892, 1900),
+]
+
+P3 = [
+    ("Hiram Revels", "being the first Black U.S. senator"), ("Ida B. Wells", "investigating and exposing lynching"),
+    ("Booker T. Washington", "founding Tuskegee and the Atlanta Compromise speech"), ("W. E. B. Du Bois", "writing The Souls of Black Folk and helping found the NAACP"),
+    ("Marcus Garvey", "leading the Universal Negro Improvement Association"), ("Madam C. J. Walker", "building a hair-care business and becoming a self-made millionaire"),
+    ("Langston Hughes", "his poetry of the Harlem Renaissance"), ("Zora Neale Hurston", "writing Their Eyes Were Watching God"),
+    ("Mary Church Terrell", "leading the National Association of Colored Women"), ("Carter G. Woodson", "founding Negro History Week"),
+    ("Mary McLeod Bethune", "founding a college and advising President Franklin Roosevelt"), ("Alain Locke", "editing The New Negro"),
+    ("Anna Julia Cooper", "writing A Voice from the South about Black women"), ("Claude McKay", "writing the poem “If We Must Die”"),
+    ("Bessie Smith", "being a leading blues singer"), ("Arturo Schomburg", "collecting books and records on the African diaspora"),
+]
+
+T4 = [
+    ("cr", "Double V campaign", "the call for victory over fascism abroad and racism at home during World War II", ["A newspaper urges Black readers to fight for two victories."]),
+    ("cr", "Executive Order 9981", "Truman’s 1948 order to desegregate the armed forces", ["Black and white soldiers serve in the same units."]),
+    ("cr", "Brown v. Board of Education", "the 1954 Supreme Court ruling that segregated public schools were unconstitutional", ["The Court overturns separate but equal in education."]),
+    ("cr", "Montgomery Bus Boycott", "the 1955–1956 boycott of Montgomery’s segregated buses", ["People walk to work for over a year."]),
+    ("cr", "sit-in", "a protest in which activists sit in a segregated place and refuse to leave", ["Students sit at a whites-only lunch counter in Greensboro."]),
+    ("cr", "Freedom Rides", "1961 bus trips that tested desegregation of interstate travel", ["Riders are attacked when their bus arrives in Alabama."]),
+    ("cr", "nonviolent direct action", "peaceful protest that deliberately confronts injustice", ["Marchers accept arrest without fighting back."]),
+    ("cr", "Civil Rights Act of 1964", "the law banning segregation in public places and discrimination in employment", ["Restaurants can no longer refuse service because of race."]),
+    ("cr", "Voting Rights Act of 1965", "the law banning literacy tests and adding federal protection for Black voters", ["Federal examiners register voters in Mississippi."]),
+    ("cr", "Freedom Summer", "the 1964 campaign to register Black voters in Mississippi", ["College students teach in freedom schools."]),
+    ("org", "SNCC", "the Student Nonviolent Coordinating Committee, a youth civil rights group founded in 1960", ["Young activists organize sit-ins and voter drives."]),
+    ("org", "SCLC", "the Southern Christian Leadership Conference, led by Martin Luther King Jr.", ["Ministers organize the Birmingham campaign."]),
+    ("org", "CORE", "the Congress of Racial Equality, which organized the Freedom Rides", ["A group tests segregation on interstate buses."]),
+    ("org", "Black Panther Party", "a 1966 organization that promoted self-defense and community programs", ["Members run free breakfast programs for children."]),
+    ("bp", "Black Power", "a movement stressing self-determination, pride and political and economic power", ["Activists call for Black control of Black communities."]),
+    ("bp", "Black Arts Movement", "the artistic wing of Black Power in the 1960s and 1970s", ["Poets publish work for Black audiences."]),
+    ("bp", "Black studies", "academic programs on the history and culture of Black people, first created in the late 1960s", ["San Francisco State students strike for a new department."]),
+    ("bp", "Black feminism", "thought and activism addressing the combined effects of racism and sexism", ["The Combahee River Collective publishes a statement."]),
+    ("bp", "intersectionality", "Kimberlé Crenshaw’s term for how race, gender and other identities overlap to shape discrimination", ["A lawsuit shows Black women face harms that neither race nor sex alone explains."]),
+    ("bp", "Afrofuturism", "art and writing that imagines Black futures through science fiction and technology", ["Octavia Butler writes speculative fiction."]),
+    ("con", "affirmative action", "policies that consider race to increase opportunity in jobs and schools", ["A university seeks to admit more underrepresented students."]),
+    ("con", "mass incarceration", "the sharp rise in imprisonment in the United States since the 1970s, affecting Black communities heavily", ["Prison populations grow during the war on drugs."]),
+    ("con", "reparations", "proposals to compensate descendants of enslaved people for slavery and its legacy", ["A city studies payments to Black residents."]),
+    ("con", "Black Lives Matter", "a movement begun in 2013 against police violence and systemic racism", ["Protests spread after police killings."]),
+    ("con", "Black conservatism", "political views among Black Americans stressing self-help, limited government and traditional values", ["A writer argues against race-based policies."]),
+    ("con", "hip-hop", "a culture of rap, DJing, breaking and graffiti that began in the Bronx in the 1970s", ["DJs mix records at block parties."]),
+]
+
+E4 = [
+    ("the Double V campaign begins", 1942), ("Jackie Robinson joins the Brooklyn Dodgers", 1947), ("Truman desegregates the armed forces", 1948),
+    ("the Supreme Court decides Brown v. Board of Education", 1954), ("Emmett Till is murdered in Mississippi", 1955),
+    ("the Montgomery Bus Boycott begins", 1955), ("the Little Rock Nine integrate Central High School", 1957),
+    ("students hold sit-ins in Greensboro", 1960), ("SNCC is founded", 1960), ("the Freedom Rides begin", 1961),
+    ("Martin Luther King Jr. writes his Letter from Birmingham Jail", 1963), ("the March on Washington takes place", 1963),
+    ("the Civil Rights Act is passed", 1964), ("Freedom Summer takes place in Mississippi", 1964),
+    ("Malcolm X is assassinated", 1965), ("marchers are attacked at the Edmund Pettus Bridge in Selma", 1965),
+    ("the Voting Rights Act is passed", 1965), ("the Black Panther Party is founded", 1966),
+    ("Martin Luther King Jr. is assassinated", 1968), ("San Francisco State creates a Black studies department", 1969),
+    ("Shirley Chisholm runs for president", 1972), ("the Combahee River Collective Statement is published", 1977),
+    ("Barack Obama is elected president", 2008), ("the Black Lives Matter movement begins", 2013),
+    ("the National Museum of African American History and Culture opens", 2016), ("Juneteenth becomes a federal holiday", 2021),
+]
+
+C4 = [
+    ("Black service in World War II", "stronger demands for civil rights at home", 1945, 1948),
+    ("Rosa Parks’s arrest", "the Montgomery Bus Boycott", 1955, 1955),
+    ("Brown v. Board of Education", "battles over school integration such as Little Rock", 1954, 1957),
+    ("televised violence against marchers in Selma", "passage of the Voting Rights Act", 1965, 1965),
+    ("the March on Washington and the Birmingham campaign", "passage of the Civil Rights Act of 1964", 1963, 1964),
+    ("frustration with the slow pace of nonviolent change", "the rise of Black Power", 1964, 1966),
+    ("student strikes for Black studies", "new Black studies programs at universities", 1968, 1970),
+    ("the Voting Rights Act", "a large rise in Black voter registration and Black elected officials", 1965, 1975),
+    ("police killings of unarmed Black Americans", "the growth of Black Lives Matter protests", 2013, 2020),
+]
+
+P4 = [
+    ("Rosa Parks", "refusing to give up her bus seat in Montgomery"), ("Martin Luther King Jr.", "leading nonviolent protest and the “I Have a Dream” speech"),
+    ("Malcolm X", "calling for Black self-determination and self-defense"), ("Ella Baker", "helping found SNCC and building grassroots leadership"),
+    ("Fannie Lou Hamer", "challenging the Democratic Party for Mississippi’s Black voters"), ("John Lewis", "leading SNCC and marching at Selma"),
+    ("Thurgood Marshall", "arguing Brown v. Board and becoming the first Black Supreme Court justice"), ("Shirley Chisholm", "being the first Black woman elected to Congress"),
+    ("Angela Davis", "activism on prisons and Black feminism"), ("Huey P. Newton", "co-founding the Black Panther Party"),
+    ("Stokely Carmichael (Kwame Ture)", "popularizing the slogan Black Power"), ("Audre Lorde", "writing poetry and essays on race, gender and sexuality"),
+    ("James Baldwin", "writing The Fire Next Time"), ("Lorraine Hansberry", "writing A Raisin in the Sun"),
+    ("Toni Morrison", "writing Beloved and winning the Nobel Prize in Literature"), ("Barack Obama", "being the first Black president of the United States"),
+    ("Kimberlé Crenshaw", "coining the term intersectionality"), ("Bayard Rustin", "organizing the March on Washington"),
+]
+
+Q = [
+    ("“Some view our sable race with scornful eye.”", "Phillis Wheatley, “On Being Brought from Africa to America” (1773)", "Africans are equal before God despite prejudice", 2),
+    ("“What, to the American slave, is your Fourth of July?”", "Frederick Douglass, a speech in Rochester (1852)", "the nation’s celebration of liberty is hypocritical while slavery exists", 2),
+    ("“Ain’t I a woman?”", "Sojourner Truth, as reported from her Akron speech (1851)", "Black women deserve the rights of both women and free people", 2),
+    ("“America is more our country than it is the whites — we have enriched it with our blood and tears.”", "David Walker, Appeal to the Coloured Citizens of the World (1829)", "Black Americans have the strongest claim to the country they built", 2),
+    ("“The problem of the twentieth century is the problem of the color-line.”", "W. E. B. Du Bois, The Souls of Black Folk (1903)", "racial division is the central problem of the age", 3),
+    ("“In all things that are purely social we can be as separate as the fingers, yet one as the hand in all things essential to mutual progress.”", "Booker T. Washington, the Atlanta Compromise speech (1895)", "Black Americans should seek economic progress before social equality", 3),
+    ("“If we must die, let it not be like hogs.”", "Claude McKay, “If We Must Die” (1919)", "Black people should resist violence with courage", 3),
+    ("“I, too, sing America.”", "Langston Hughes, “I, Too” (1926)", "Black Americans are fully part of the nation", 3),
+    ("“A Winchester rifle should have a place of honor in every black home.”", "Ida B. Wells, Southern Horrors (1892)", "Black families have a right to defend themselves against lynch mobs", 3),
+    ("“Injustice anywhere is a threat to justice everywhere.”", "Martin Luther King Jr., Letter from Birmingham Jail (1963)", "injustice in one place endangers justice in all places", 4),
+    ("“We declare our right on this earth to be a man, to be a human being, to be respected as a human being.”", "Malcolm X, a speech in New York (1964)", "Black Americans should claim their human rights by any means necessary", 4),
+    ("“I am sick and tired of being sick and tired.”", "Fannie Lou Hamer, a speech in Harlem (1964)", "Black Southerners would no longer accept oppression", 4),
+    ("“We are actively committed to struggling against racial, sexual, heterosexual, and class oppression.”", "the Combahee River Collective Statement (1977)", "systems of oppression are linked and must be fought together", 4),
+    ("“Unbought and unbossed.”", "Shirley Chisholm, her campaign slogan (1968)", "a Black woman can lead independently of party bosses", 4),
+]
+
+ALL = {1: (T1, E1, C1, P1), 2: (T2, E2, C2, P2), 3: (T3, E3, C3, P3), 4: (T4, E4, C4, P4)}

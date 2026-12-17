@@ -146,6 +146,7 @@ def shape(it):
 DROP = None
 HIST = False
 YRC = re.compile(r"(?<![\d,$])([129]),(\d{3})(?!\d)")
+BCE = re.compile(r"(?<![\d,$])([1-9]),(\d{3})(?=\s*(?:–\s*[\d,]+\s*)?B?CE\b|–\d)")
 
 
 def _yr(m):
@@ -153,6 +154,7 @@ def _yr(m):
     return str(v) if v <= 2099 or m.group(0) == "9,066" else m.group(0)
 
 
+DOT2 = re.compile(r"(D\.C|[ap]\.m|U\.S|Jr|St)\.\.(?!\.)")
 NEG = re.compile(r"(^|[\s(\[,=;:{]|<sub>|<sup>)-(?=\d)")
 
 
@@ -162,11 +164,15 @@ def ok_item(it):
         if it.get(kk):
             it[kk] = NEG.sub(r"\1−", it[kk])
     it["c"] = [NEG.sub(r"\1−", c) for c in it["c"]]
+    for kk in ("q", "e"):
+        if it.get(kk):
+            it[kk] = DOT2.sub(r"\1.", it[kk])
+    it["c"] = [DOT2.sub(r"\1.", c) for c in it["c"]]
     if HIST:
         for kk in ("q", "e"):
             if it.get(kk):
-                it[kk] = YRC.sub(_yr, it[kk]).replace("D.C..", "D.C.")
-        it["c"] = [YRC.sub(_yr, c) for c in it["c"]]
+                it[kk] = BCE.sub(r"\1\2", YRC.sub(_yr, it[kk])).replace("D.C..", "D.C.")
+        it["c"] = [BCE.sub(r"\1\2", YRC.sub(_yr, c)) for c in it["c"]]
     if re.search(r"\byears?\b|\bwhen did\b|came first", plain(it["q"]), re.I):
         it["c"] = [re.sub(r"^(1\d),(\d{2})$", r"\1\2", re.sub(r"^1,(\d{3})$", r"1\1", c)) for c in it["c"]]
     if DROP and DROP.search(plain(it["q"])):
@@ -222,16 +228,17 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None, k0=0):
             return {s: v for s, v in got.items() if v}, tot
 
 
-OWN_MODS = ["us_ap_own", "us_ap_own2", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit"]
+OWN_MODS = ["us_ap_own", "us_ap_own2", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit", "us_ap_cogo", "us_ap_euro", "us_ap_music", "us_ap_arth", "us_ap_aas"]
 
 
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
     import us_ap_own, us_adult_own
     out = []
-    for n, name in spec:
+    for n, name0 in spec:
+        name = name0.split("@")[0]
         mk = next((m.MAKERS[name] for m in map(__import__, OWN_MODS) if name in m.MAKERS), None) or us_adult_own.MAKERS[name]
-        R = random.Random("ap-own:" + name)
+        R = random.Random("ap-own:" + name0)
         got = 0
         for t in range(tries):
             if got >= n:
@@ -251,7 +258,7 @@ def own_items(spec, seen, shp, cap, tries=60000):
             out.append((min(4, int(lv * 5)), it))
             got += 1
         if got < n:
-            print("  own %s: only %d of %d" % (name, got, n), flush=True)
+            print("  own %s: only %d of %d" % (name0, got, n), flush=True)
     return out
 
 
@@ -324,8 +331,8 @@ if __name__ == "__main__":
     dry = "--dry" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--dry"]
     sect, want = args[0], args[1:]
-    HIST = sect in ("us-history", "world-history")
-    if sect in ("human-geography", "us-history", "world-history"):
+    HIST = sect in ("us-history", "world-history", "european-history", "art-history", "african-american-studies")
+    if sect in ("human-geography", "us-history", "world-history", "european-history", "comparative-government-and-politics", "art-history", "african-american-studies"):
         LEAK = re.compile(LEAK.pattern.replace("Australian?|Australia|India|Indian|", ""))
     us = UN.units(sect)
     for i, u in enumerate(us, 1):

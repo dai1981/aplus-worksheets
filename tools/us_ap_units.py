@@ -37,13 +37,19 @@ SECT = {
                         "practice in the style of the AP French Language and Culture exam, College Board Course and Exam Description"),
     "german-language": ("German Language and Culture", CB + "ap-german-language-and-culture",
                         "practice in the style of the AP German Language and Culture exam, College Board Course and Exam Description"),
+    "comparative-government-and-politics": ("Comparative Government and Politics", CB + "ap-comparative-government-and-politics",
+                                            "practice in the style of the AP Comparative Government and Politics exam, College Board Course and Exam Description"),
+    "european-history": ("European History", CB + "ap-european-history", "practice in the style of the AP European History exam, College Board Course and Exam Description"),
+    "african-american-studies": ("African American Studies", CB + "ap-african-american-studies", "practice in the style of the AP African American Studies exam, College Board Course and Exam Description"),
+    "art-history": ("Art History", CB + "ap-art-history", "practice in the style of the AP Art History exam, College Board Course and Exam Description"),
+    "music-theory": ("Music Theory", CB + "ap-music-theory", "practice in the style of the AP Music Theory exam, College Board Course and Exam Description"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography", "us-history", "world-history", "computer-science-principles", "computer-science-a", "physics-c-mechanics", "physics-c-electricity-and-magnetism", "english-language", "english-literature", "spanish-language", "french-language", "german-language"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography", "us-history", "world-history", "computer-science-principles", "computer-science-a", "physics-c-mechanics", "physics-c-electricity-and-magnetism", "english-language", "english-literature", "spanish-language", "french-language", "german-language", "comparative-government-and-politics", "european-history", "music-theory", "art-history", "african-american-studies"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
 
 
-TEXT_MODS = ["us_ap_own", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit"]
+TEXT_MODS = ["us_ap_own", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit", "us_ap_cogo", "us_ap_euro", "us_ap_music", "us_ap_arth", "us_ap_aas"]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
@@ -928,8 +934,9 @@ def eng_lit():
         US("poetry-structure-and-sound", 2, "Structure", "Poetry: Structure, Meter and Sound", "Name the foot, then count the feet",
            "Lines and stanzas, meter, rhyme schemes, sound devices and forms such as the sonnet, villanelle, ode and blank verse.",
            "Explain the function of structure in a text, including line, stanza, meter, rhyme and the forms of poetry",
-           ELA("grade-7", "sound-devices-in-poetry") + UKE(7, "poetic-forms") + UKE(9, "poetic-devices"),
-           [(58, "lit_meter"), (10, "lit_rhyme"), (140, "lit_poem")], "t2"),
+           ELA("grade-7", "sound-devices-in-poetry") + UKE(7, "poetic-forms") + UKE(9, "poetic-devices", "advanced-literary-devices") + ELA("grade-4", "poems-drama-and-prose")
+           + ELA("grade-5", "figurative-language"),
+           [(58, "lit_meter"), (10, "lit_rhyme"), (140, "lit_poem"), (250, "lit_all")], "t2"),
         US("figurative-language", 3, "Figurative Language", "Figurative Language", "Explain what the comparison suggests",
            "Metaphor, simile, personification, symbol, imagery, conceit, apostrophe, paradox and allusion, and their effects.",
            "Explain the function of specific words and phrases, comparisons, metaphors, symbols and imagery in a text",
@@ -1025,7 +1032,215 @@ def fl_lang(sect):
     return out
 
 
+def cogo():
+    def S(*sl):
+        return ["us/social-studies/us-government/%s@us_ss.py us-government" % x for x in sl]
+
+    def W(*sl):
+        return ["us/social-studies/world-geography/%s@us_ss.py world-geography" % x for x in sl]
+
+    def E(*sl):
+        return ["us/social-studies/economics/%s@us_ss.py economics" % x for x in sl]
+
+    def O(n, *extra):
+        return [(220, "cg_terms%d" % n), (170, "cg_country%d" % n), (260, "cg_near%d" % n)] + list(extra)
+    return [
+        U("political-systems-regimes-and-governments", 1, "Political Systems, Regimes, and Governments", "Political Systems and Regimes",
+          "A regime outlasts any government", "States, nations, regimes and governments, legitimacy, democracy and authoritarianism, and federal and unitary systems.",
+          "Political systems, regimes and governments, power and authority, legitimacy and stability, democratization, internal and external forces, federal and unitary systems",
+          S("foundations-of-american-government", "federalism") + W("culture-and-political-geography"), own=O(1, (300, "hug_terms4")), text="cg1",
+          short="Political Systems, Regimes, and Governments"),
+        U("political-institutions", 2, "Political Institutions", "Political Institutions", "Who checks the executive?",
+          "Parliamentary, presidential and semi-presidential systems, legislatures, courts and bureaucracies in the six course countries.",
+          "Parliamentary, presidential and semi-presidential systems, executive systems, removal of executives, legislative systems, independence of the judiciary",
+          S("congress-and-the-legislative-branch", "the-presidency-and-the-executive-branch", "the-courts-and-the-judicial-branch", "principles-of-the-constitution"),
+          own=O(2), text="cg2"),
+        U("political-culture-and-participation", 3, "Political Culture and Participation", "Political Culture and Participation", "Civil society acts outside the state",
+          "Political culture, socialization, ideologies, civil liberties and civil rights, civil society, social movements and cleavages.",
+          "Civil society, political culture, political socialization, political ideologies, political beliefs and values, nature and role of political participation, forms of participation, civil liberties and civil rights, social cleavages",
+          S("citizenship-and-civic-participation", "civil-liberties-and-civil-rights") + E("economic-systems"), own=O(3, (300, "gov_terms4")), text="cg3"),
+        U("party-and-electoral-systems-and-citizen-organizations", 4, "Party and Electoral Systems and Citizen Organizations", "Party and Electoral Systems",
+          "Rules shape how many parties win", "Single-member districts, proportional representation, mixed systems, party systems, interest groups, pluralism and corporatism.",
+          "Electoral systems, party systems, interest groups, pluralist and corporatist interests, social movements, election rules and types of elections",
+          S("elections-parties-and-voting"), own=O(4, (28, "cg_seats"), (300, "gov_terms5")), text="cg4", short="Party and Electoral Systems"),
+        U("political-and-economic-changes-and-development", 5, "Political and Economic Changes and Development", "Political and Economic Change",
+          "Oil wealth can weaken a state", "Globalization, privatization and nationalization, development strategies, social policy and the resource curse.",
+          "Impact of global economic forces, economic liberalization, policy and economic changes, social policy and welfare, resource curse, globalization",
+          E("economic-systems", "gdp-inflation-and-fiscal-policy") + W("resources-and-economic-geography", "population-and-migration"),
+          own=O(5, (200, "hug_terms7"), (56, "hug_hdi")), text="cg5", short="Political and Economic Change"),
+    ]
+
+
+def aas():
+    def H(*sl):
+        return ["us/social-studies/%s@us_ss.py %s" % (x, x.split("/")[0]) for x in sl]
+
+    def K(y, *sl):
+        return ["uk/history/year-%d/%s@uk_ss.py history year-%d" % (y, x, y) for x in sl]
+
+    def O(p, ev=440):
+        return [(220, "aa_terms%d" % p), (ev, "aa_events%d" % p), (36, "aa_cause%d" % p), (54, "aa_people%d" % p), (26, "aa_period%d" % p),
+                (15, "aa_quotes%d" % p)]
+    return [
+        U("origins-of-the-african-diaspora", 1, "Origins of the African Diaspora", "Origins of the African Diaspora", "Africa had empires long before 1500",
+          "Aksum, Ghana, Mali, Songhai, Benin, Kongo and Great Zimbabwe, trade and learning, and the first Africans in Iberia and the Americas.",
+          "Strength and sovereignty of African empires, cultures and trade networks, the role of African states in the slave trade, and Africans in early Atlantic societies",
+          H("grade-7/medieval-africa", "world-history/exploration-and-empires") + K(6, "the-kingdom-of-benin") + K(8, "the-transatlantic-slave-trade-and-abolition"),
+          own=O(1, 600), text="aa1", short="Origins of the African Diaspora"),
+        U("freedom-enslavement-and-resistance", 2, "Freedom, Enslavement, and Resistance", "Freedom, Enslavement, and Resistance", "Resistance took many forms",
+          "The Middle Passage and chattel slavery, everyday resistance and revolts, free Black communities, abolition and emancipation.",
+          "The Middle Passage, slavery and the law, resistance and revolt, Black abolitionists, free Black communities and the end of slavery",
+          H("grade-8/sectionalism-and-slavery", "grade-8/the-civil-war", "us-history/civil-war-and-reconstruction") + K(8, "the-transatlantic-slave-trade-and-abolition"),
+          own=O(2), text="aa2", short="Freedom, Enslavement, and Resistance"),
+        U("the-practice-of-freedom", 3, "The Practice of Freedom", "The Practice of Freedom", "Freedom had to be defended",
+          "Reconstruction and its end, Jim Crow and disenfranchisement, Black institutions and leaders, the Great Migration and the Harlem Renaissance.",
+          "Reconstruction, Jim Crow, racial violence, Black institutions and debates over strategy, the Great Migration and the Harlem Renaissance",
+          H("grade-8/reconstruction", "us-history/civil-war-and-reconstruction", "us-history/world-war-i-and-the-1920s", "us-history/progressive-era-and-imperialism"),
+          own=O(3), text="aa3", short="The Practice of Freedom"),
+        U("movements-and-debates", 4, "Movements and Debates", "Movements and Debates", "Courts, boycotts and marches changed the law",
+          "World War II and the civil rights movement, Black Power, Black feminism and Black studies, and debates from the 1970s to the present.",
+          "The civil rights movement, Black Power and the Black Arts Movement, Black feminism, Black studies, and contemporary debates",
+          H("us-history/the-civil-rights-movement", "us-history/modern-america", "us-history/world-war-ii"), own=O(4), text="aa4", short="Movements and Debates"),
+    ]
+
+
+def arth():
+    def O(u, w=420, area=0):
+        sp = [(w, "ah_work%d" % u), (260, "ah_stmt%d" % u), (150, "ah_after%d" % u), (110, "ah_before%d" % u), (130, "ah_order%d" % u),
+              (140, "ah_terms%d" % u)]
+        return sp + ([(area, "ah_area%d" % u)] if area else [])
+    return [
+        U("global-prehistory-and-ancient-mediterranean", 1, "Global Prehistory and Ancient Mediterranean", "Prehistory and the Ancient Mediterranean",
+          "Hierarchy and order shape early art", "Cave paintings and early ceramics, Mesopotamia, Egypt, Greece, Etruria and Rome: makers, dates, materials and functions.",
+          "Content areas 1 and 2: global prehistory (c. 30,000–500 BCE) and the ancient Mediterranean (c. 3500 BCE–300 CE)",
+          [], own=O(1, 420, 45), text="ah1", short="Prehistory and Ancient Mediterranean"),
+        U("early-europe-and-colonial-americas", 2, "Early Europe and Colonial Americas", "Early Europe and Colonial Americas",
+          "From mosaic icons to Baroque drama", "Late Antique, Byzantine, Islamic Spain, Romanesque, Gothic, Renaissance, Baroque and colonial American works.",
+          "Content area 3: early Europe and colonial Americas (c. 200–1750 CE)", [], own=O(2, 440), text="ah2", short="Early Europe and Colonial Americas"),
+        U("later-europe-and-americas", 3, "Later Europe and Americas", "Later Europe and Americas",
+          "Each style answers the last one", "Rococo to Postmodernism: Neoclassicism, Romanticism, Realism, Impressionism, Cubism, photography and modern architecture.",
+          "Content area 4: later Europe and Americas (c. 1750–1980 CE)", [], own=O(3, 440), text="ah3", short="Later Europe and Americas"),
+        U("indigenous-americas-and-africa", 4, "Indigenous Americas and Africa", "Indigenous Americas and Africa",
+          "Art that is used, worn and danced", "Chavín, Maya, Mexica, Inka, Puebloan and Northwest Coast works, and African architecture, masks and figures.",
+          "Content areas 5 and 6: Indigenous Americas (c. 1000 BCE–1980 CE) and Africa (c. 1100–1980 CE)", [], own=O(4, 255, 28),
+          text="ah4", short="Indigenous Americas and Africa"),
+        U("west-central-south-east-and-southeast-asia", 5, "West and Central Asia; South, East, and Southeast Asia", "West, Central, South, East and Southeast Asia",
+          "Sacred space and the painted page", "Petra, Islamic shrines and books, Buddhist and Hindu monuments, Chinese and Japanese painting, porcelain and prints.",
+          "Content areas 7 and 8: West and Central Asia (c. 500 BCE–1980 CE) and South, East and Southeast Asia (c. 300 BCE–1980 CE)",
+          [], own=O(5, 297, 32), text="ah5", short="Asia"),
+        U("the-pacific-and-global-contemporary", 6, "The Pacific and Global Contemporary", "The Pacific and Global Contemporary",
+          "Mana, memory and the global present", "Pacific monuments, feathers and tapa, and global contemporary installation, video, photography and architecture since 1980.",
+          "Content areas 9 and 10: the Pacific (c. 700–1980 CE) and global contemporary (1980 CE to present)", [], own=O(6, 367, 38),
+          text="ah6", short="Pacific and Global Contemporary"),
+    ]
+
+
+def music():
+    def O(u, *spec):
+        return [(n, "%s@%d" % (m, u)) for n, m in spec]
+    return [
+        U("pitch-scales-and-meter", 1, "Music Fundamentals I", "Pitch, Major Scales, Keys and Meter", "Sharps go F C G D A E B",
+          "Pitch and note names, major scales and key signatures, the circle of fifths, note values, simple and compound meter, and tempo and dynamics.",
+          "Pitch and pitch notation, half steps and whole steps, major scales and key signatures, rhythm, meter and time signatures, tempo, dynamics and articulation",
+          [], own=O(1, (90, "mt_keysig"), (300, "mt_degree"), (30, "mt_meter"), (19, "mt_duration"), (430, "mt_measure"), (18, "mt_fifths"), (190, "mt_terms1"), (100, "mt_interval")),
+          text="mt1", short="Pitch, Scales, Keys and Meter"),
+        U("minor-scales-and-intervals", 2, "Music Fundamentals II", "Minor Scales, Intervals and Transposition", "Count letters, then half steps",
+          "Relative and parallel minor, natural, harmonic and melodic minor, interval size and quality, inversion, consonance and transposition.",
+          "Minor scales and key signatures, scale degrees, intervals and interval inversion, consonance and dissonance, transposing instruments and transposition",
+          [], own=O(2, (520, "mt_interval"), (168, "mt_build"), (22, "mt_invert"), (7, "mt_semis"), (52, "mt_relative"), (30, "mt_minorform"),
+                    (98, "mt_transpose"), (14, "mt_cons"), (200, "mt_degree"), (70, "mt_terms2")),
+          text="mt2", short="Minor Scales and Intervals"),
+        U("triads-and-seventh-chords", 3, "Music Fundamentals III", "Triads and Seventh Chords", "Stack thirds to find the root",
+          "Triad qualities, the five seventh-chord qualities, chord members, inversions and figured bass, and diatonic chords in major and minor keys.",
+          "Triads and seventh chords, chord quality, inversions and figured-bass symbols, diatonic chords and Roman numerals",
+          [], own=O(3, (90, "mt_triad"), (126, "mt_seventh"), (420, "mt_inversion"), (349, "mt_member"), (14, "mt_qinkey"), (160, "mt_roman")),
+          text="mt3", short="Triads and Seventh Chords"),
+        U("chord-function-and-cadences", 4, "Harmony and Voice Leading I", "Chord Function, Cadences and Voice Leading", "Tonic, predominant, dominant",
+          "Tonic, predominant and dominant function, the four cadence types, four-part voice leading, voice ranges and common errors.",
+          "Chord function, cadence types, four-part writing, voice ranges, doubling, parallel fifths and octaves, and melodic features",
+          [], own=O(4, (66, "mt_cadence"), (150, "mt_roman"), (106, "mt_terms4"), (128, "mt_terms3"), (84, "mt_figured"), (14, "mt_qinkey"),
+                    (220, "mt_inversion"), (150, "mt_degree"), (130, "mt_member"), (130, "mt_interval"), (14, "mt_cons")),
+          text="mt4", short="Chord Function and Cadences"),
+        U("chord-progressions-and-predominants", 5, "Harmony and Voice Leading II", "Chord Progressions and Predominant Function", "IV and ii lead to V",
+          "Progressions by falling fifths, predominant chords, inversions and figured bass, the cadential six-four and deceptive motion.",
+          "Chord progressions, predominant function, the cadential six-four, harmonic rhythm, and figured-bass realization",
+          [], own=O(5, (294, "mt_roman"), (84, "mt_figured"), (66, "mt_cadence"), (106, "mt_terms4"), (14, "mt_qinkey"), (220, "mt_inversion"),
+                    (200, "mt_member"), (100, "mt_degree"), (90, "mt_seventh")),
+          text="mt5", short="Chord Progressions and Predominants"),
+        U("embellishments-and-motives", 6, "Harmony and Voice Leading III", "Embellishments, Motives and Melodic Devices", "Steps decorate, leaps surprise",
+          "Passing and neighbor tones, suspensions and other nonchord tones, motivic transformation, rhythm and texture.",
+          "Embellishing tones, motive and motivic transformation, melodic and rhythmic devices, texture, and phrase structure",
+          [], own=O(6, (120, "mt_terms5"), (84, "mt_terms6"), (70, "mt_terms2"), (300, "mt_measure"), (30, "mt_meter"), (19, "mt_duration"),
+                    (260, "mt_interval"), (98, "mt_transpose"), (14, "mt_cons"), (120, "mt_build"), (66, "mt_degree")),
+          text="mt6", short="Embellishments and Motives"),
+        U("secondary-function", 7, "Harmony and Voice Leading IV", "Secondary Dominants and Modulation", "V/V borrows a new leading tone",
+          "Secondary dominants and leading-tone chords, tonicization, closely related keys, pivot chords and modulation.",
+          "Secondary dominant and secondary leading-tone chords, tonicization, modulation, and closely related keys",
+          [], own=O(7, (274, "mt_secondary"), (70, "mt_terms7"), (220, "mt_roman"), (84, "mt_figured"), (18, "mt_fifths"), (52, "mt_relative"),
+                    (76, "mt_keysig"), (150, "mt_member"), (126, "mt_seventh"), (40, "mt_cadence"), (100, "mt_inversion")),
+          text="mt7", short="Secondary Function"),
+        U("modes-and-form", 8, "Modes and Form", "Modes, Other Scales and Musical Form", "Rotate the major scale",
+          "The church modes, pentatonic, whole-tone, chromatic and blues scales, and binary, ternary, rondo, strophic and other forms.",
+          "Modes, other scale types, phrase relationships and common musical forms",
+          [], own=O(8, (59, "mt_mode"), (120, "mt_terms8"), (380, "mt_all"), (70, "mt_terms2"), (76, "mt_keysig"), (30, "mt_minorform"),
+                    (200, "mt_degree"), (52, "mt_relative"), (150, "mt_interval"), (84, "mt_terms6")),
+          text="mt8", short="Modes and Form"),
+    ]
+
+
+def euro():
+    def H(*sl):
+        return ["us/social-studies/world-history/%s@us_ss.py world-history" % x for x in sl]
+
+    def K(y, *sl):
+        return ["uk/history/year-%d/%s@uk_ss.py history year-%d" % (y, x, y) for x in sl]
+
+    def O(p, ev=380):
+        return [(260, "eu_terms%d" % p), (ev, "eu_events%d" % p), (40, "eu_cause%d" % p), (50, "eu_people%d" % p), (30, "eu_period%d" % p), (20, "eu_quotes%d" % p), (300, "eu_upto%d" % p)]
+    return [
+        U("renaissance-and-exploration", 1, "Renaissance and Exploration", "Renaissance and Exploration (c. 1450–1648)", "Humanism looked back to Greece and Rome",
+          "Italian and Northern Renaissance, humanism, the printing press, new monarchs, exploration, the Columbian Exchange and mercantilism.",
+          "Contextualizing Renaissance and discovery, Italian Renaissance, Northern Renaissance, printing, new monarchs, technological advances and the age of exploration, rivals on the world stage, colonial expansion and Columbian Exchange, the slave trade, the commercial revolution",
+          H("renaissance-and-reformation", "exploration-and-empires") + K(8, "elizabeth-i"), own=O(1), text="e1", short="Renaissance and Exploration"),
+        U("age-of-reformation", 2, "Age of Reformation", "Age of Reformation (c. 1450–1648)", "Faith alone, scripture alone",
+          "Luther, Calvin and the English Reformation, the Catholic Reformation, the wars of religion, the Thirty Years’ War and the Peace of Westphalia.",
+          "Luther and the Protestant Reformation, Protestant reform continues, wars of religion, the Catholic Reformation, 16th-century society and politics, art of the 16th century",
+          H("renaissance-and-reformation") + K(8, "the-tudors-and-the-reformation", "elizabeth-i"), own=O(2), text="e2", short="Age of Reformation"),
+        U("absolutism-and-constitutionalism", 3, "Absolutism and Constitutionalism", "Absolutism and Constitutionalism (c. 1648–1815)", "Parliament limited the English crown",
+          "Louis XIV and absolutism, Prussia, Austria and Russia, the English Civil War, the Glorious Revolution, the Dutch Republic and the balance of power.",
+          "Contextualizing state building, the English Civil War and the Glorious Revolution, continuities and changes to economic practice, the Dutch Golden Age, balance of power, absolutist approaches to power, comparison in the 17th-century state building",
+          K(8, "the-english-civil-war", "restoration-revolution-and-union") + H("enlightenment-and-revolutions"), own=O(3), text="e3", short="Absolutism and Constitutionalism"),
+        U("scientific-philosophical-and-political-developments", 4, "Scientific, Philosophical, and Political Developments",
+          "Science, Philosophy and Politics (c. 1648–1815)", "Reason applied to nature and society",
+          "The Scientific Revolution, the Enlightenment and its thinkers, salons and the public sphere, enlightened absolutism and new art styles.",
+          "Contextualizing the Scientific Revolution, the Scientific Revolution, the Enlightenment, 18th-century society and demographics, 18th-century culture and arts, enlightened and other approaches to power",
+          H("enlightenment-and-revolutions"), own=O(4), text="e4", short="Science, Philosophy and Politics"),
+        U("conflict-crisis-and-reaction-in-the-late-18th-century", 5, "Conflict, Crisis, and Reaction in the Late 18th Century",
+          "Conflict, Crisis, and Reaction (c. 1648–1815)", "From the Bastille to Waterloo",
+          "The French Revolution and the Terror, Napoleon and his empire, the Congress of Vienna, conservatism and Romanticism.",
+          "Contextualizing 18th-century states, rise of global markets, Britain’s ascendency, the French Revolution, the French Revolution’s effects, Napoleon’s rise, dominance and defeat, the Congress of Vienna, Romanticism",
+          H("enlightenment-and-revolutions"), own=O(5, 420), text="e5", short="Conflict, Crisis, and Reaction"),
+        U("industrialization-and-its-effects", 6, "Industrialization and Its Effects", "Industrialization and Its Effects (c. 1815–1914)", "Steam, cities and new classes",
+          "The spread of industry, social effects in cities and factories, reforms, and liberalism, socialism and Marxism.",
+          "Contextualizing industrialization, the spread of industry throughout Europe, second wave industrialization, social effects of industrialization, the concert of Europe and European conservatism, reactions and revolutions, ideologies of change and reform movements, 19th-century social reform, institutional responses and reform",
+          H("industrial-revolution-and-imperialism") + K(8, "the-industrial-revolution", "victorian-britain-and-reform"), own=O(6), text="e6", short="Industrialization and Its Effects"),
+        U("19th-century-perspectives-and-political-developments", 7, "19th-Century Perspectives and Political Developments",
+          "19th-Century Perspectives and Politics (c. 1815–1914)", "Nationalism remade the map",
+          "The Revolutions of 1848, Italian and German unification, reform in Russia, the New Imperialism, Darwin, Freud and modern art.",
+          "Contextualizing 19th-century perspectives, nationalism, national unification and diplomatic tensions, Darwinism, social Darwinism, the age of progress and modernity, New Imperialism, imperialism’s global effects, 19th-century culture and arts",
+          H("industrial-revolution-and-imperialism") + K(8, "the-british-empire") + K(9, "votes-for-women"), own=O(7), text="e7", short="19th-Century Perspectives"),
+        U("20th-century-global-conflicts", 8, "20th-Century Global Conflicts", "20th-Century Global Conflicts (c. 1914–present)", "Total war mobilized whole societies",
+          "World War I, the Russian Revolution, the interwar years and fascism, World War II and the Holocaust.",
+          "Contextualizing 20th-century global conflicts, World War I, the Russian Revolution and its effects, Versailles conference and peace settlement, global economic crisis, fascism and totalitarianism, Europe during the interwar period, World War II, the Holocaust, 20th-century cultural, intellectual and artistic developments",
+          H("the-world-wars") + K(9, "the-first-world-war", "the-rise-of-the-dictators", "the-second-world-war", "the-holocaust"), own=O(8), text="e8", short="20th-Century Global Conflicts"),
+        U("cold-war-and-contemporary-europe", 9, "Cold War and Contemporary Europe", "Cold War and Contemporary Europe (c. 1914–present)", "A divided continent drew together",
+          "The Cold War, decolonization, the welfare state, European integration, the Revolutions of 1989 and Europe since 1991.",
+          "Contextualizing Cold War and contemporary Europe, rebuilding Europe, the Cold War, two super powers emerge, postwar nationalism, ethnic conflict and atrocities, contemporary Western democracies, the fall of communism, 20th-century feminism, decolonization, European unification, migration and immigration, technology, globalization",
+          H("the-cold-war-and-the-modern-world") + K(9, "the-cold-war", "britain-since-1945", "the-end-of-empire"), own=O(9), text="e9", short="Cold War and Contemporary Europe"),
+    ]
+
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
             "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
-            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug, "us-history": ush, "world-history": wh, "computer-science-principles": csp, "computer-science-a": csa, "physics-c-mechanics": physc_mech, "physics-c-electricity-and-magnetism": physc_em, "english-language": eng_lang, "english-literature": eng_lit, "spanish-language": lambda: fl_lang("spanish-language"), "french-language": lambda: fl_lang("french-language"), "german-language": lambda: fl_lang("german-language")}[sect]()
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug, "us-history": ush, "world-history": wh, "computer-science-principles": csp, "computer-science-a": csa, "physics-c-mechanics": physc_mech, "physics-c-electricity-and-magnetism": physc_em, "english-language": eng_lang, "english-literature": eng_lit, "spanish-language": lambda: fl_lang("spanish-language"), "french-language": lambda: fl_lang("french-language"), "german-language": lambda: fl_lang("german-language"), "comparative-government-and-politics": cogo, "european-history": euro, "music-theory": music, "art-history": arth, "african-american-studies": aas}[sect]()
