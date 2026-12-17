@@ -619,7 +619,7 @@
     this.all = data.items || [];
     this.mix = data.mix || null;
     var sm = !this.mix && /^s(\d+)$/.exec(root.getAttribute("data-quiz") || "");
-    if (sm) this.all.forEach(function (it, i) { if (!it.id) it.id = sm[1] + "-" + i; });   // so missed questions in a set come back first in the round
+    if (sm) this.all.forEach(function (it, i) { if (!it.id) it.id = sm[1] + "-" + i; if (it.ii == null) it.ii = i; });   // so missed questions in a set come back first in the round
     this.cum = data.cum || (this.mix ? this.mix.key : "");     // unit key: every round adds to the correct answers on this skill                              // 10-question round (picked from every set)
     this.lockAll = data.lockAll || null;                      // measure these for the card height
     this.minH = 0;
@@ -927,6 +927,7 @@
     if (!d || !d.ids || !(d.i > 0) || d.i >= d.ids.length || Date.now() - (d.at || 0) > RESUME_MS) return false;
     var pool = {}, items = [];
     (this.lockAll || this.all).concat(this.all).forEach(function (it) { if (it.id) pool[it.id] = it; });
+    (this.mix ? [].concat.apply([], this.mix.sets) : MORE.sets[this.setNo()] || []).forEach(function (it) { if (it.id) pool[it.id] = it; });
     for (var k = 0; k < d.ids.length; k++) { if (!pool[d.ids[k]]) return false; items.push(pool[d.ids[k]]); }
     if (d.full) this.all = items;
     restoring = true;
@@ -1045,7 +1046,9 @@
     var cst = null;
     if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
       cst = mixGet(this.cum);
-      if (this.ms >= SOLO_FAST_MS * n) { addRound(cst, this.ok, n); mixPut(this.cum, cst); }
+      if (this.ms >= SOLO_FAST_MS * n) addRound(cst, this.ok, n);
+      this.items.forEach(function (it) { if (it.id && cst.s.indexOf(it.id) < 0) cst.s.push(it.id); });
+      mixPut(this.cum, cst);
     }
     this.eN.textContent = t("done");
     this.eBar.style.width = "100%";
@@ -1069,6 +1072,7 @@
         self.eQ = self.eStage.querySelector(".sn-q");
         self.eC = self.eStage.querySelector(".sn-choices");
         if (self.minH) self.eStage.style.minHeight = self.minH + "px";
+        if (btn.getAttribute("data-m") !== "1") self.all = self.fresh();
         self.begin(btn.getAttribute("data-m") === "1" ? self.miss : self.all);
       });
     });
@@ -1296,7 +1300,7 @@
     mix.sets.forEach(function (items, k) {
       var need = Math.floor((k + 1) * N / n) - Math.floor(k * N / n);     // N questions spread over the sets (easy to hard)
       var list = shuffle(items.slice()).map(function (it) {
-        var id = it.id, w = M[id] && (back || !L[id]) ? 0 : L[id] ? 3 : !S[id] ? 1 : 2;
+        var id = it.id, w = M[id] && (back || !L[id]) ? 0 : L[id] ? 3 : !S[id] ? (it.x ? 1.5 : 1) : 2;
         return [w, it];
       });
       list.sort(function (a, b) { return a[0] - b[0]; });
@@ -1333,6 +1337,22 @@
       var hk = "mq:h:" + location.pathname + ":all";
       if (!sessionStorage.getItem(hk)) sessionStorage.setItem(hk, JSON.stringify({ cnt: 10 }));
     } catch (e) { /* storage blocked */ }
+    var url = moreUrl(), st0 = mixGet(key), made = false;
+    function make() {
+      if (made) return;
+      made = true;
+      if (MORE.st === 2) addMore(mix);
+      startMix(root, key, mix, sets);
+    }
+    if (url) {
+      // someone who has done rounds here: wait a moment for the new questions (a first visit starts at once)
+      var got = function () { if (made) addMore(mix); else make(); };
+      if (st0.s.length || st0.r) { loadMore(url, got); setTimeout(make, 1500); return; }
+      setTimeout(function () { loadMore(url, got); }, 4000);   // a first visit: start at once, fetch them later
+    }
+    make();
+  }
+  function startMix(root, key, mix, sets) {
     var pick = mixPick(mix), st0 = mixGet(key), back = pick.filter(function (it) { return st0.m.indexOf(it.id) >= 0; }).length;
     if (back && root.parentNode && !rd("wsr:" + key + "-mix", null)) {                           // a returning student: last time's misses come first
       var note = document.createElement("p");
@@ -1344,6 +1364,51 @@
                      grade: root.getAttribute("data-grade") || "", items: pick,
                      lockAll: [].concat.apply([], sets), mix: mix });
   }
+  // ------------------------------------------------------------ extra questions (math: the same kinds with new numbers)
+  //  api/more.php gives [[set 1 items…], …] (sets of 20). Page set n of 10 gets every other one of its set of 20.
+  //  A second round (10-question round or a set again) brings questions not seen yet first.
+  var MORE = { sets: {}, st: 0, cb: [] };                   // st: 0 not asked, 1 loading, 2 done
+  function loadMore(url, cb) {
+    if (MORE.st === 2) return cb();
+    MORE.cb.push(cb);
+    if (MORE.st === 1) return;
+    MORE.st = 1;
+    function end() { MORE.st = 2; var c = MORE.cb; MORE.cb = []; c.forEach(function (f) { try { f(); } catch (e) {} }); }
+    if (!window.fetch) return end();
+    fetch(url).then(function (r) { return r.ok ? r.json() : []; }).then(function (ex) {
+      var npage = document.querySelectorAll('script[data-quiz-for^="s"]').length;
+      if (Array.isArray(ex) && ex.length) {
+        var two = npage === 2 * ex.length;
+        for (var n = 1; n <= npage; n++) {
+          var b = two ? Math.floor((n - 1) / 2) : n - 1, h = two ? (n - 1) % 2 : -1, out = [];
+          (ex[b] || []).forEach(function (it, j) {
+            if (h < 0 || j % 2 === h) out.push({ q: it.q, c: it.c, a: it.a, e: it.e, id: n + "-x" + j, ii: 10 + j, x: 1 });
+          });
+          MORE.sets[n] = out;
+        }
+      }
+      end();
+    }).catch(end);
+  }
+  function moreUrl() { var m = document.querySelector(".sn-quiz[data-more]"); return m ? m.getAttribute("data-more") : ""; }
+  function addMore(mix) {
+    mix.sets.forEach(function (items, k) {
+      var have = {};
+      items.forEach(function (it) { have[it.id] = 1; });
+      (MORE.sets[k + 1] || []).forEach(function (it) { if (!have[it.id]) items.push(it); });
+    });
+  }
+  Quiz.prototype.setNo = function () { var m = /^s(\d+)$/.exec(this.root.getAttribute("data-quiz") || ""); return m ? +m[1] : 0; };
+  // a set again: the questions not seen yet first (new numbers), the set's own questions when all are seen
+  Quiz.prototype.fresh = function () {
+    var n = this.setNo(), base = this.base || (this.base = this.all.slice()), ex = MORE.sets[n] || [];
+    if (!ex.length || !this.cum) return base;
+    var st = mixGet(this.cum), S = {};
+    st.s.forEach(function (x) { S[x] = 1; });
+    var list = shuffle(base.concat(ex)).map(function (it) { return [S[it.id] ? 1 : 0, it]; });
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    return list.slice(0, base.length).map(function (a) { return a[1]; }).sort(function (a, b) { return (a.ii || 0) - (b.ii || 0); });
+  };
   Quiz.prototype.mixDone = function () {
     var self = this, mix = this.mix, n = this.items.length, ok = this.ok, full = this.full, st = mixGet(mix.key), bad = {};
     this.ended = true;

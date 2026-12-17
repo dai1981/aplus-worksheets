@@ -3525,6 +3525,13 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 復習（2026-12-12）：セットや10問チャレンジでまちがえた問題は端末の wsm:<単元> の m に残る（セットの問題も「セット番号-番号」の id）。30分以上あけて来たら、10問チャレンジは m の問題から出す（上に .rv-note）。解き終わりは「まちがえた問題をもう一度」を緑のボタンに。学年ページの上の .rv-box に復習がある単元（古い順に5つ）。印刷ページの上に「画面で解く」（.pr-quiz）。文言は inc/review_text.php。GA4 に review_round・review_open・print_to_quiz
 - 続きから・残り（2026-12-12）：解いている途中の状態を端末の wsr:<key>（問題の id・何問目・点・答え）に1日残し、次に開くと続きから（上に .rs-note「はじめから」）。解いている途中は見出しの「3 / 10」の右に「はじめから」のボタン（.sn-re、restart()、GA4 に quiz_restart。340px 以下は矢印だけ）。進み具合のバーはなし。解いている間は見出しに正解数・まちがい数（.sn-tally、ベストの印の代わり）。1問目の正解は大きな花火と fsWord。解き終わりは星5つ（FX.stars：2割ごとに1つ、10問なら2問で1つ。点数が数え上がり、星が1つずつ金の火花で付く。5 は紙吹雪・花火・星が光る、4 は金の花火と少しの紙吹雪、3 は金の火花と nice6）。正解の印は日本語のページ（html lang ja）だけ〇、ほかの国は ✓（svgMark）。文言は inc/review_text.php（rsNote・rsReset）。GA4 に quiz_resume
 
+- 追加問題（2026-12-17、算数・数学）：単元JSONの "more"（gzip した [[セット1の問題…], …] の base64）に、同じ生成スクリプトを seed をずらして動かした「数字の違う問題」を各セット最大60問。
+  sync.php が sets_json の最後に {"more": …} として入れ、views は core.php の sets_of() で読む（more_of・has_more）。unit.php が10問チャレンジに data-more（api/more.php?p=…、読むだけ）を付け、
+  ws.js は解いたことのある人には最初に（1.5秒まで待つ）、初めての人には4秒後に読み込む。10問チャレンジはまだ出ていない元の問題 → 追加問題 → 見た問題の順、セットの「もう一度」（fresh()）はまだ見ていない問題を先に。印刷・アプリは元の100問だけ
+  作り方：`python3 tools/more_build.py run 1 2`（gen_*.py）・`run2 1 2 3`（国ごとの生成スクリプト RUNNERS。sitecustomize で子プロセスも seed をずらし、リポジトリには書かない）→ `merge` → `ports`（ie・nz・my）→ `nordic no`・`nordic dk`（Apertium）→ `python3 tools/enrich_types.py`。
+  **単元を作り直したら merge と enrich_types もやり直す**（作り直すと "more" は消える）。check.py が "more" の問題も検査する
+- 型を足す（2026-12-17）：`tools/enrich_types.py` が、数字を除いた問題文の種類が 15 未満の算数・数学の単元（5〜7歳の学年と jp は除く）の各セットで、多い型の問題を6問（追加問題は12問）置き換える。
+  E1 答え合わせ（元の問題＋「答えは X。正しい？」）、E2 逆に考える（答えが X になる問題はどれ）、E3 まちがい探し（式と答え4つ）、E4 □に入る数（式の問題）。文言は L（言語ごと）。新しい言語は L に足す
 - 暗記カード（2026-12-16）：ws.js が .mx-tabs（なければ .qz-hook の後）に「暗記カード」のボタン（.fc-open）を足し、押すか #flashcards で assets/fc.js を読む。カードはページの全セットの問題（表：問題、裏：正解と解説、「選択肢を見る」）。「わかった／まだ」で端末の wsf:<単元>（Leitner の箱）に記録、1ラウンド20枚（まだ・新しい順）。文言は inc/flash_text.php。GA4 に flashcards_open・flashcards_round
 
 ## みんなでクイズ ランキング（/worksheets/ranking/）

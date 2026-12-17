@@ -422,7 +422,7 @@ try {
         $u = q1('SELECT title, short_title, key_big, key_sub, sets_json, updated FROM ws_unit WHERE country=? AND subject=? AND grade=? AND slug=?',
                 array($m[1], $m[2], $m[3], $m[4]));
         if (!$u) app_fail('not found', 404);
-        $sets = json_decode($u['sets_json'], true);
+        $sets = sets_of($u['sets_json']);
         $items = array(); $titles = array(); $no = 0;
         foreach ((array)$sets as $st) {
             $titles[] = isset($st['title']) ? $st['title'] : '';

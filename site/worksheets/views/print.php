@@ -9,7 +9,7 @@ T(array($country['lang']));
 $gbase = $seg[0] . '/' . $seg[1] . '/' . $seg[2] . '/';
 $upath = $gbase . $u['slug'] . '/';
 $path = $upath . 'print/';
-$sets = json_decode($u['sets_json'], true);
+$sets = sets_of($u['sets_json']);
 $letter = ($country['paper'] === 'letter');
 $kind = gs($grade['name'], $subject['name']);
 

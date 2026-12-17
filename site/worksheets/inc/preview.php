@@ -406,7 +406,7 @@ function preview_route($seg, $kind = 'preview') {
     $u = get_unit($seg[0], $seg[1], $seg[2], $seg[3]);                // one skill
     if (!$u) { http_response_code(404); exit; }
     preview_cache_check($u['updated'] . $u['title'] . $u['short_title']);
-    $sets = json_decode($u['sets_json'], true);
+    $sets = sets_of($u['sets_json']);
     $lines = array();
     foreach (array_slice($sets, 1) as $set) {                          // practice sets, not the warm-up
         foreach ($set['items'] as $it) {

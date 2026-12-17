@@ -81,6 +81,18 @@ def main():
                 for rx, name in BAD:
                     if name and rx.search(allq[-1]):
                         warns.append("%s: %s" % (where, name))
+        if u.get("more"):                                # extra questions for the second time (tools/more_build.py)
+            try:
+                import more_build
+                ex = more_build.unpack(u["more"])
+                if len(ex) != len(sets):
+                    errs.append("%s: more needs %d sets" % (rel, len(sets)))
+                for si, s in enumerate(ex):
+                    for qi, it in enumerate(s):
+                        if not more_build.item_ok(it):
+                            errs.append("%s more set %d q%d: bad question" % (rel, si + 1, qi + 1))
+            except Exception as e:
+                errs.append("%s: more cannot be read (%s)" % (rel, e))
         if not rel.startswith("jp" + os.sep) and any(
                 AD.apply_item(copy.deepcopy(it), dmap) for s in sets for it in (s.get("items") or [])):
             nodist.append(rel)

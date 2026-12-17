@@ -2327,6 +2327,20 @@ function list_units($c, $s, $g, $full = false) {
     return qa("SELECT $cols FROM ws_unit WHERE country=? AND subject=? AND grade=? ORDER BY sort, slug",
               array($c, $s, $g));
 }
+/* sets_json = the sets of the unit; math units may end with {"more": base64 gzip JSON} =
+   extra questions with new numbers for the second time (tools/more_build.py, api/more.php). */
+function sets_of($json) {
+    $a = json_decode((string)$json, true);
+    $out = array();
+    if (is_array($a)) foreach ($a as $s) { if (is_array($s) && isset($s['items'])) $out[] = $s; }
+    return $out;
+}
+function more_of($json) {
+    $a = json_decode((string)$json, true);
+    if (is_array($a)) foreach ($a as $s) { if (is_array($s) && isset($s['more']) && is_string($s['more'])) return $s['more']; }
+    return '';
+}
+function has_more($json) { return strpos((string)$json, '{"more":"') !== false; }
 /* "Save to Pinterest" link for a page: the tall pin.png picture, the page URL and a short description.
    A plain link (no Pinterest script), so nothing is loaded until someone clicks it. */
 function pin_link($page_path, $desc, $class = 'ws-pin') {

@@ -76,7 +76,11 @@ try {
         if (empty($u['title']) || empty($u['sets']) || !is_array($u['sets'])) throw new Exception('unit incomplete: ' . $u['slug']);
         $row = $u;
         $row['faq_json']  = json_encode(isset($u['faq']) ? $u['faq'] : array(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        $row['sets_json'] = json_encode($u['sets'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $sets = $u['sets'];
+        if (isset($u['more']) && is_string($u['more']) && preg_match('#^[A-Za-z0-9+/=]+$#', $u['more'])) {
+            $sets[] = array('more' => $u['more']);           // extra questions (views read them with sets_of / more_of)
+        }
+        $row['sets_json'] = json_encode($sets, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         foreach (array('seo_title', 'short_title', 'domain', 'standard_code', 'standard_url', 'pdf_url') as $k) {
             if (!isset($row[$k])) $row[$k] = '';
         }

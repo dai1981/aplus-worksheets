@@ -37,7 +37,7 @@ foreach ($units as $u) {
     $r = get_unit($seg[0], $seg[1], $gk, $u['slug']);
     if (!$r) continue;
     $sample = null;
-    $sets = json_decode($r['sets_json'], true);
+    $sets = sets_of($r['sets_json']);
     if (is_array($sets)) {
         foreach (array(0, 1, 2) as $si) {
             if (!isset($sets[$si]['items'])) continue;

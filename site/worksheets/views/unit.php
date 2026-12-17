@@ -10,7 +10,7 @@ $std_name = ($country['code'] === 'it' && substr($grade['slug'], -6) === '-liceo
 $gbase = $seg[0] . '/' . $seg[1] . '/' . $seg[2] . '/';
 $path = $gbase . $u['slug'] . '/';
 $pkey = prog_key($seg[0], $seg[1], $seg[2], $u['slug']);
-$sets = json_decode($u['sets_json'], true);
+$sets = sets_of($u['sets_json']);
 $faq = json_decode($u['faq_json'], true);
 if (!$faq) $faq = array();
 $siblings = list_units($seg[0], $seg[1], $seg[2]);
@@ -61,7 +61,7 @@ site_header($crumbs);
 <?php if (!$MIX) echo $TITLE; ?>
 
 <?php if ($MIX): ?>
-  <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"></div>
+  <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"<?= has_more($u['sets_json']) ? ' data-more="' . h(url('api/more.php') . '?p=' . $path) . '"' : '' ?>></div>
   <nav class="mx-tabs" aria-label="<?= h(T('quiz100')) ?>">
 <?php if ($BIG): ?>    <details class="mx-big"><summary><?= h(rtrim(T('mix_sets'), ': ')) ?>: 1–<?= count($sets) ?></summary><p class="mx-sets"><?php foreach ($sets as $i => $s): ?><a href="#set<?= $i + 1 ?>" data-set-k="<?= h($pkey . '-' . ($i + 1)) ?>" title="<?= h($s['title']) ?>"><?= $i + 1 ?></a><?php endforeach; ?></p></details>
 <?php else: ?>
