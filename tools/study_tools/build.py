@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Study tools: text_a.txt, text_b.txt (words of every language) and grades.txt (grade calculator of every country)
+"""Study tools: text_a.txt, text_b.txt, text_c.txt (words of every language) and grades.txt (grade calculator of every country)
 -> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
 U='start pause reset lap full names spin take ngroups size make copy copied ndice total roll tables practice chart next check right upto count answers fresh print text words chars nosp sents paras read min sec p1 p2 p3 p4 result again know flip cards done timeup error winner name date add subject grade weight avg need goal nextw group'.split()
+V='num den exam rows cols shuffle board nocards free grid draw numbers from to erase focus brk longbrk rounds lined graph dots handw music spacing'.split()   # labels of text_c.txt
 L={};c=None
-for f in('text_a.txt','text_b.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
-    if l[0]=='@':c=L[l[1:]]={'tools':{}};continue
+    if l[0]=='@':c=L.setdefault(l[1:],{'tools':{}});continue
     k,*v=l.split('|')
     if k=='u':
       v=v[0].split(';');assert len(v)==len(U)==60,(c,len(v));c['u']=dict(zip(U,v))
       for p in('p1','p2','p3','p4'):assert '{a}' in c['u'][p] and '{b}' in c['u'][p]
+    elif k=='v':v=v[0].split(';');assert len(v)==len(V),c;c['u'].update(zip(V,v))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
 ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部'}   # button of the search bar that opens the whole list
+OWN={'zh-cn':'自己的词','zh-tw':'自己的單字','vi':'Từ của bạn','ko':'단어','tr':'Kelimeler'}   # bingo: own words (other languages use the label "words")
+for k in L:L[k]['u']['own']=OWN.get(k,L[k]['u']['words'])
 CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
 for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
 S=list(L['en']['tools'])
