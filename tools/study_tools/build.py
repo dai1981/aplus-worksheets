@@ -18,7 +18,8 @@ for f in('text_a.txt','text_b.txt'):
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
 ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部'}   # button of the search bar that opens the whole list
-for k in L:L[k]['all']=ALL[k]
+CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
+for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
 S=list(L['en']['tools'])
 for k,v in L.items():
   assert list(v['tools'])==S,k

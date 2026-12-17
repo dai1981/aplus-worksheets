@@ -3,7 +3,7 @@
    so it needs no change when a link is added. The skills of the country come from api/find.php when the box is first used. */
 (function () {
   var B = document.querySelector(".apf"); if (!B) return;
-  var I = B.querySelector("input"), L = B.querySelector(".apf-l"), X = B.querySelector(".apf-x"), AL = B.querySelector(".apf-a"), P = "/worksheets/", D = {}, at = -1, MAX = 40;
+  var I = B.querySelector("input"), L = B.querySelector(".apf-l"), Q = B.querySelector(".apf-p"), TA = "", X = B.querySelector(".apf-x"), AL = B.querySelector(".apf-a"), P = "/worksheets/", D = {}, at = -1, MAX = 40;
   function nz(s) { s = String(s).toLowerCase().replace(/đ/g, "d").replace(/ł/g, "l").replace(/ø/g, "o").replace(/ı/g, "i").replace(/ß/g, "ss").replace(/æ/g, "ae"); return /[\u0e00-\u0e7f\uac00-\ud7af]/.test(s) ? s.normalize("NFC") : s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘'`]/g, ""); }
   function tx(e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
   function first(e) {                                 // words of a heading without its <small>
@@ -45,7 +45,7 @@
         var m = j.g[x[1]] || "", s = j.g[x[1].split("/").slice(0, 2).join("/") + "/"] || "", e = " · " + s;
         o.push({ t: x[0], m: s && m.slice(-e.length) === e ? m.slice(0, -e.length) : m, c: s, h: P + x[1] + x[2] + "/", k: 2, n: nz(x[0]), a: nz(x[0] + " " + m) });
       });
-      D[cc] = o; if (!L.hidden && I.value.trim()) show();
+      D[cc] = o; if (!Q.hidden && I.value.trim()) show();
     }).catch(function () { delete D[cc]; });
   }
   function find(q) {
@@ -91,24 +91,36 @@
     });
     if (!L.firstChild) L.appendChild(el("p", "", B.getAttribute("data-none")));
   }
-  function close() { L.hidden = true; I.setAttribute("aria-expanded", "false"); I.removeAttribute("aria-activedescendant"); at = -1; }
+  /* the list never fills the screen: there is always room under it to tap, also above the keyboard of a phone */
+  function fit() {
+    if (Q.hidden) return; var v = window.visualViewport, H = v ? v.height : innerHeight, b = B.getBoundingClientRect().bottom - (v ? v.offsetTop : 0), ph = innerWidth < 700;
+    Q.style.maxHeight = Math.max(190, Math.min(H - Math.max(b, 60) - 8 - (ph ? 64 : 40), ph ? 400 : 480)) + "px";
+  }
+  function close() { Q.hidden = true; B.classList.remove("on"); AL.textContent = TA; AL.setAttribute("aria-expanded", "false"); I.setAttribute("aria-expanded", "false"); I.removeAttribute("aria-activedescendant"); at = -1; }
   function show() {
-    var q = I.value.trim(), was = L.hidden; at = -1; no = 0; L.textContent = ""; X.hidden = !I.value; I.removeAttribute("aria-activedescendant");
+    var q = I.value.trim(), was = Q.hidden; at = -1; no = 0; L.textContent = ""; X.hidden = !I.value; I.removeAttribute("aria-activedescendant");
     load(B.getAttribute("data-cc")); if (q) hits(q); else all();
-    L.hidden = false; I.setAttribute("aria-expanded", "true"); L.scrollTop = 0;
-    if (was && innerWidth < 700) { var y = B.getBoundingClientRect().top; if (y > 60) scrollTo({ top: scrollY + y - 10, behavior: "smooth" }); }      // phone: room for the list above the keyboard
+    Q.hidden = false; B.classList.add("on"); AL.textContent = AL.getAttribute("data-close"); AL.setAttribute("aria-expanded", "true"); I.setAttribute("aria-expanded", "true"); L.scrollTop = 0;
+    if (was && innerWidth < 700) { var y = B.getBoundingClientRect().top; if (y > 60) scrollTo({ top: scrollY + y - 10, behavior: "smooth" }); }
+    fit(); setTimeout(fit, 450);      // phone: room for the list above the keyboard
   }
   function mark(n) { var A = L.querySelectorAll("a"); if (!A.length) return; if (at >= 0) A[at].removeAttribute("aria-selected"); at = (n + A.length) % A.length; A[at].setAttribute("aria-selected", "true"); A[at].scrollIntoView({ block: "nearest", behavior: "instant" }); I.setAttribute("aria-activedescendant", A[at].id); }
-  I.addEventListener("focus", function () { if (L.hidden) show(); });
-  I.addEventListener("click", function () { if (L.hidden) show(); });
+  I.addEventListener("focus", function () { if (Q.hidden) show(); });
+  I.addEventListener("click", function () { if (Q.hidden) show(); });
   I.addEventListener("input", show);
-  AL.addEventListener("click", function () { if (!L.hidden && !I.value) { close(); return; } I.value = ""; show(); });      // no focus: the keyboard of a phone stays closed
+  TA = AL.textContent;
+  function shut() { close(); I.blur(); }
+  AL.addEventListener("click", function () { if (!Q.hidden) { shut(); return; } I.value = ""; X.hidden = true; show(); });      // no focus: the keyboard of a phone stays closed
+  B.querySelector(".apf-c").addEventListener("click", shut);
+  B.addEventListener("click", function (e) { if (e.target === B) shut(); });      // the dark area around the list
+  L.addEventListener("touchmove", function () { if (document.activeElement === I) I.blur(); }, { passive: true });      // scrolling the list puts the keyboard away
+  if (window.visualViewport) visualViewport.addEventListener("resize", fit); addEventListener("resize", fit); addEventListener("scroll", fit, { passive: true });
   X.addEventListener("click", function () { I.value = ""; show(); I.focus(); });
   B.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { close(); return; }
     if (e.target !== I || e.isComposing) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); if (L.hidden) show(); else mark(at + 1); } else if (e.key === "ArrowUp") { e.preventDefault(); mark(at < 0 ? -1 : at - 1); }
-    else if (e.key === "Enter") { e.preventDefault(); var A = L.querySelectorAll("a"), x = at >= 0 ? A[at] : I.value.trim() ? A[0] : null; if (x && !L.hidden) location.href = x.href; }
+    if (e.key === "ArrowDown") { e.preventDefault(); if (Q.hidden) show(); else mark(at + 1); } else if (e.key === "ArrowUp") { e.preventDefault(); mark(at < 0 ? -1 : at - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); var A = L.querySelectorAll("a"), x = at >= 0 ? A[at] : I.value.trim() ? A[0] : null; if (x && !Q.hidden) location.href = x.href; }
   });
   document.addEventListener("click", function (e) { if (!B.contains(e.target)) close(); });
   B.addEventListener("focusout", function (e) { if (e.relatedTarget && !B.contains(e.relatedTarget)) close(); });

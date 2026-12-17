@@ -29,7 +29,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     if d == 'company': continue
     code = LANG.get(d, d); s = open(p, encoding='utf8', newline='').read()
     s0 = s
-    for b in ('ap-css', 'ap-find', 'ap-tools'): s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (b, b), '', s, flags=re.S)
+    for b in ('ap-css', 'ap-find', 'ap-btn', 'ap-tools'): s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (b, b), '', s, flags=re.S)
     if LIVE and code not in LIVE:                         # not live here yet: leave the page without our blocks
         if s != s0: open(p, 'w', encoding='utf8', newline='').write(s)
         continue
@@ -37,20 +37,25 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     for c in re.findall(r'/worksheets/([a-z]{2}(?:-[a-z]{2})?)/', s):
         if c not in cc: cc.append(c)
     if d == '': cc = []                                   # the international page links to every country: search its links only
-    X = J(code) if code else {'ph': '教科をさがす（例：数学、英検）', 'none': '見つかりませんでした。短いことばで試してください。', 'all': '一覧', 'btn': '便利ツール'}
+    X = J(code) if code else {'ph': '教科をさがす（例：数学、英検）', 'none': '見つかりませんでした。短いことばで試してください。', 'all': '一覧', 'close': '閉じる', 'btn': '便利ツール'}
     find = ('<div class="apf" data-cc="%s" data-none="%s"><div class="apf-r"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
             '<input type="search" placeholder="%s" aria-label="%s" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label>'
-            '<button type="button" class="apf-x" aria-label="×" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button type="button" class="apf-a" aria-controls="apf-l">%s</button></div><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>'
-            % (h(','.join(cc[:4])), h(X['none']), h(X['ph']), h(X['ph']), h(X['all'])))
+            '<button type="button" class="apf-x" aria-label="×" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button type="button" class="apf-a" aria-controls="apf-l" data-close="%s">%s</button></div><div class="apf-p" hidden><div id="apf-l" class="apf-l" role="listbox"></div><button type="button" class="apf-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>%s</button></div></div>'
+            % (h(','.join(cc[:4])), h(X['none']), h(X['ph']), h(X['ph']), h(X['close']), h(X['all']), h(X['close'])))
     g0 = [g for g in (ALIAS.get(c, c) for c in cc[:1]) if g in G and (not LIVE_CC or g in LIVE_CC)]
     names = ([G[g]['n'] for g in g0] + [t['n'] for t in X['tools'].values()])[:3] if code else ['タイマー', '計算', 'プリント作成']
-    find += ('\n<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
+    btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
     s = re.sub(r'<!-- ap-find -->.*?<!-- /ap-find -->\n?', '', s, flags=re.S)
     hero = s.index('<div class="hero">'); pos = s.find('<div class="pick', hero)
     if pos < 0: pos = s.index('</h1>', hero) + 5
     s = s[:pos] + '<!-- ap-find -->' + find + '<!-- /ap-find -->\n' + s[pos:]
+    k = s.find('<div class="pick', hero)                # button to the tools: under the (first) group of subjects
+    if code and k > 0:
+        k2 = s.find('<p class="pk-h">', s.index('</a>', k)); end = s.index('<main', k)
+        if not 0 < k2 < end: k2 = s.index('</div>', k)
+        s = s[:k2] + '<!-- ap-btn -->' + btn + '<!-- /ap-btn -->' + s[k2:]
     js = '<script src="/worksheets/assets/find.js?v=%s" defer></script>' % VER
     if code:
         cards, seen = [], []
