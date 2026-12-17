@@ -26,7 +26,7 @@ def main():
     errs, warns = [], []
     sys.path.insert(0, HERE)
     import copy, apply_distractors as AD             # tools/distractors/*.json
-    dmap, nodist = AD.load(), []
+    dmap, nodist, nomore = AD.load(), [], []
     cat = json.load(open(os.path.join(CONTENT, "catalog.json"), encoding="utf-8"))
     grades = {(g["country"], g["subject"], g["slug"]) for g in cat["grades"]}
     seen = {}
@@ -93,6 +93,13 @@ def main():
                             errs.append("%s more set %d q%d: bad question" % (rel, si + 1, qi + 1))
             except Exception as e:
                 errs.append("%s: more cannot be read (%s)" % (rel, e))
+        else:
+            try:
+                import more_build
+                if more_build.needs_more(rel.replace(os.sep, "/"), u):
+                    nomore.append(rel)
+            except Exception:
+                pass
         if not rel.startswith("jp" + os.sep) and any(
                 AD.apply_item(copy.deepcopy(it), dmap) for s in sets for it in (s.get("items") or [])):
             nodist.append(rel)
@@ -100,6 +107,9 @@ def main():
         dup = len(qs) - len(set(qs))
         if dup:
             warns.append("%s: %d repeated question(s)" % (rel, dup))
+    if nomore:   # a maths unit made again (or a new one) has no extra questions for the second time
+        warns.append("%d maths unit(s) without extra questions (e.g. %s): run python3 tools/more_build.py unit"
+                     % (len(nomore), nomore[0]))
     if nodist:   # a regenerated unit lost its longer distractors
         errs.append("%d unit(s) without the longer distractors (e.g. %s): run python3 tools/apply_distractors.py"
                     % (len(nodist), nodist[0]))

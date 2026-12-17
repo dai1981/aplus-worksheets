@@ -451,7 +451,7 @@ def cmd_ports(only):
 
 
 # ------------------------------------------------------------------ Norway (from Sweden) and Denmark (from Norway): Apertium
-def cmd_nordic(cc):
+def cmd_nordic(cc, only=None):
     import importlib
     sys.path.insert(0, HERE)
     import nordic as T, nordic_fix, nordic_port
@@ -473,7 +473,7 @@ def cmd_nordic(cc):
         ng = cfg["GRADES"][src_subj][g][0]
         slug = lock.get("%s/%s/%s/%s" % (subj, ng, g, u["slug"]))
         p = os.path.join(ROOT, "content", cc, subj, ng, "%s.json" % slug)
-        if slug and os.path.exists(p):
+        if slug and os.path.exists(p) and (not only or re.search(only, os.path.relpath(p, os.path.join(ROOT, "content")))):
             jobs.append((p, {"sets": [{"title": "", "items": items} for items in unpack(u["more"])]}))
     strings = []
     for _p, pu in jobs:
@@ -505,6 +505,177 @@ def cmd_nordic(cc):
     print(cc, stat)
 
 
+# ------------------------------------------------------------------ one unit (after it was made again, or a new unit)
+# A generator writes the whole unit file, so "more" is gone after a unit is made again.
+# python3 tools/more_build.py unit [content/…json …]   (no paths: every maths unit without "more" that is not in more_none.json)
+NONE_FILE = os.path.join(HERE, "more_none.json")       # units for which no extra questions can be made
+
+
+def math_units():
+    for p in sorted(glob.glob(os.path.join(ROOT, "content", "*", "*", "*", "*.json"))):
+        rel = os.path.relpath(p, os.path.join(ROOT, "content")).replace(os.sep, "/")
+        cc, subj = rel.split("/")[:2]
+        if subj in MATH and cc != "jp":
+            yield rel, p
+
+
+_NONE = []
+
+def none_list():
+    if not _NONE:
+        try:
+            _NONE.append(set(json.load(open(NONE_FILE, encoding="utf-8"))))
+        except (OSError, ValueError):
+            _NONE.append(set())
+    return _NONE[0]
+
+
+def needs_more(rel, u):
+    """a maths unit that should have "more" but has none (check.py warns)"""
+    cc, subj = rel.split("/")[:2]
+    return (subj in MATH and cc != "jp" and len(u.get("sets") or []) == 5
+            and not u.get("more") and rel not in none_list())
+
+
+_GEN = {}
+
+def gen_texts():
+    if not _GEN:
+        for f in glob.glob(os.path.join(HERE, "gen_*.py")):
+            b = os.path.basename(f)
+            m = re.match(r"gen_([a-z]+)_([a-z]+)_", b)
+            if m and m.group(2) in MATH:
+                _GEN[b] = open(f, encoding="utf-8").read()
+    return _GEN
+
+
+def num(g):
+    m = re.search(r"(\d+)$", g)
+    return m.group(1) if m else ""
+
+
+def recipes_for(rel):
+    """(kind, args): "gen" runs with run_shift, "run" runs a runner script with sitecustomize,
+    "port"/"nordic" are made from the source country's units"""
+    cc, subj, g, f = rel.split("/")
+    slug = f[:-5]
+    out = []
+    pre = "gen_" + cc.replace("-", "") + "_"
+    suf = "_" + slug.replace("-", "_") + ".py"
+    for b, t in sorted(gen_texts().items()):
+        if b.startswith(pre) and (b.endswith(suf) or '"%s"' % slug in t or "'%s'" % slug in t):
+            out.append(("gen", [b]))
+    n = num(g)
+    R = []
+    if cc in ("ie", "nz", "my"):
+        return [("port", [])]
+    if cc in ("no", "dk"):
+        return [("nordic", [cc])]
+    if cc == "au" and g in ("year-9", "year-10"): R = [["au_y910.py", slug]]
+    if cc == "au" and g in ("year-11", "year-12"): R = [["au_senior.py", slug]]
+    if cc == "ca-on" and g in ("grade-9", "grade-10", "grade-11", "grade-12"): R = [["caon_hsm.py", slug], ["caon_calc.py", slug]]
+    if cc == "ca-bc" and not g.startswith("grade-") and g != "kindergarten": R = [["cabc_hsm.py", slug], ["cabc_calc.py", slug]]
+    if cc == "tw" and g in ("grade-10", "grade-11", "grade-12"): R = [["tw_hsm.py", slug]]
+    if cc == "sg" and g.startswith("jc-"): R = [["sg_jc.py", slug]]
+    if cc == "de" and g in ("klasse-11", "klasse-12", "klasse-13"): R = [["de_ober.py", slug]]
+    if cc == "at": R = [["at_math.py", g]]
+    if cc == "be-vl": R = [["be_run.py", "vl", g]]
+    if cc == "be-fr": R = [["be_run.py", "fr", g]]
+    if cc == "ar": R = [["ar_run.py", "mat", g]]
+    if cc == "ch": R = [["ch_run.py", "0" if g == "kindergarten" else str(9 + int(n)) if g.startswith("gymnasium") else n]]
+    if cc == "nl": R = [["nl_run.py", g]]
+    if cc == "pl": R = [["pl_run.py", g if g.startswith("liceum") else n]]
+    if cc == "vn": R = [["vn_run.py", n]]
+    if cc == "th": R = [["th_run.py", ("p" if g.startswith("prathom") else "m") + n]]
+    if cc == "tr": R = [["tr_s3.py"]] if n == "3" else [["tr_run.py", "0" if g == "okul-oncesi" else n]]
+    if cc == "se":
+        if g == "forskoleklass": R = [["se_f.py"]]
+        elif g.startswith("arskurs"):
+            k = int(n)
+            R = [["se_l12.py", n]] if k <= 2 else [["se_a3.py"]] if k == 3 else [["se_m46.py", n]] if k <= 6 else [["se_h79.py", n]]
+        else: R = [["se_gy.py", g.split("-")[-1]]]
+    if cc == "id":
+        if g == "tk": R = [["id_tk.py"]]
+        elif int(n or 0) <= 2: R = [["id_k12.py", n]]
+        elif int(n) <= 6: R = [["id_k%s.py" % n]]
+        else: R = [["id_smp.py", n]]
+    if cc == "cn":
+        if g == "kindergarten": R = [["cn_k.py"]]
+        elif g.startswith("grade-"): R = [["cn_g%s.py" % n]]
+        elif g == "required-1": R = [["cn_hsa.py", slug]]
+        elif g in ("required-2", "elective-1"): R = [["cn_hsb.py", g]]
+        else: R = [["cn_hsc.py", g]]
+    if cc == "ng":
+        if g == "kindergarten": R = [["ng_k.py"]]
+        else: R = [["ng_%s%s.py" % ({"primary": "p", "jss": "j", "sss": "s"}[g.split("-")[0]], n)]]
+    return out + [("run", r) for r in R if os.path.exists(os.path.join(HERE, r[0]))]
+
+
+def cmd_unit(paths, ks=(1, 2, 3, 4), jobs=3):
+    sys.path.insert(0, HERE)
+    import enrich_types as ET
+    for c in json.load(open(os.path.join(ROOT, "content", "catalog.json"), encoding="utf-8"))["countries"]:
+        ET.CAT[c["code"]] = c["lang"]
+    if paths:
+        rels = [os.path.relpath(os.path.abspath(p), os.path.join(ROOT, "content")).replace(os.sep, "/") for p in paths]
+    else:
+        rels = [rel for rel, p in math_units() if needs_more(rel, json.load(open(p, encoding="utf-8")))]
+    rels = [r for r in rels if r.split("/")[1] in MATH and not r.startswith("jp/")]
+    print(len(rels), "units", flush=True)
+    if not rels:
+        return
+    sandbox()
+    os.makedirs(os.path.join(SB, "site"), exist_ok=True)
+    open(os.path.join(SB, "site", "sitecustomize.py"), "w").write(SITE)
+    gens, runs, ports, nordic = set(), set(), [], set()
+    for rel in rels:
+        for k in os.listdir(VAR) if os.path.isdir(VAR) else []:    # old variants were made from the old unit
+            q = os.path.join(VAR, k, rel)
+            if os.path.exists(q):
+                os.remove(q)
+        for kind, a in recipes_for(rel):
+            if kind == "gen": gens.add(tuple(a))
+            elif kind == "run": runs.add(tuple(a))
+            elif kind == "port": ports.append(rel)
+            else: nordic.add(a[0])
+    for k in ks:                                                  # run again (the logs say "done" from the last time)
+        for r in list(gens) + list(runs):
+            for e in (".ok", ".err"):
+                q = os.path.join(SB, "log", str(k), "_".join(r).replace("/", "_") + e)
+                if os.path.exists(q):
+                    os.remove(q)
+    todo = [([*r], k) for k in ks for r in sorted(gens)]
+    with ThreadPoolExecutor(jobs) as ex:
+        res = list(ex.map(run_one, todo))
+    print("generators", len(todo), "errors", sum(r < 0 for r in res), flush=True)
+    todo = [([*r], k) for k in ks for r in sorted(runs)]
+    with ThreadPoolExecutor(jobs) as ex:
+        res = list(ex.map(run_two, todo))
+    print("runners", len(todo), "errors", sum(r < 0 for r in res), flush=True)
+    only = "^(" + "|".join(re.escape(r) for r in rels) + ")$"
+    if gens or runs:
+        cmd_merge(only)
+    if ports:
+        cmd_ports(only)
+    for cc in sorted(nordic):
+        cmd_nordic(cc, only)
+    none = set(none_list())
+    for rel in rels:
+        p = os.path.join(ROOT, "content", rel)
+        g = rel.split("/")[2]
+        if not ET.YOUNG.match(g):
+            if not json.load(open(p, encoding="utf-8")).get("more"):
+                ET.add_more_from_base(p)
+            ET.enrich_file(p)
+        if json.load(open(p, encoding="utf-8")).get("more"):
+            none.discard(rel)
+        else:
+            none.add(rel)
+            print("no extra questions:", rel)
+    json.dump(sorted(none), open(NONE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    _NONE.clear()
+
+
 def main():
     a = sys.argv[1:]
     only, jobs = None, 2
@@ -523,7 +694,14 @@ def main():
     elif a[0] == "ports":
         cmd_ports(only)
     elif a[0] == "nordic":
-        cmd_nordic(a[1])
+        cmd_nordic(a[1], only)
+    elif a[0] == "unit":
+        cmd_unit(a[1:])
+    elif a[0] == "none":                      # write more_none.json from the units that have no "more" now
+        json.dump(sorted(rel for rel, p in math_units()
+                         if len(json.load(open(p, encoding="utf-8")).get("sets") or []) == 5
+                         and not json.load(open(p, encoding="utf-8")).get("more")),
+                  open(NONE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
 
 if __name__ == "__main__":

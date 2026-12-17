@@ -23,7 +23,7 @@ FTP は上書きのみ（`--delete` を絶対に付けない）。DB は ws_ の
    - 出力: `content/{国}/{教科}/{学年}/{slug}.json`
    - `random.Random(固定の数)` を使い、何度実行しても同じ問題になるようにする
 3. `python3 tools/gen_....py` を実行
-4. `python3 tools/check.py` がエラー0・警告0になるまで直す
+4. 算数・数学なら `python3 tools/more_build.py unit content/…/{slug}.json`（2周目用の追加問題）。そのあと `python3 tools/check.py` がエラー0・警告0になるまで直す
 5. 生成スクリプトとJSONを **main に直接コミット**して push（ブランチ・PRは作らない）
    - メッセージ例: `Add us/math/grade-3/perimeter (3.MD.D.8)`
 6. ユーザーには短く日本語で、作った単元と確認URLを伝える
@@ -3529,7 +3529,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
   sync.php が sets_json の最後に {"more": …} として入れ、views は core.php の sets_of() で読む（more_of・has_more）。unit.php が10問チャレンジに data-more（api/more.php?p=…、読むだけ）を付け、
   ws.js は解いたことのある人には最初に（1.5秒まで待つ）、初めての人には4秒後に読み込む。10問チャレンジはまだ出ていない元の問題 → 追加問題 → 見た問題の順、セットの「もう一度」（fresh()）はまだ見ていない問題を先に。印刷・アプリは元の100問だけ
   作り方：`python3 tools/more_build.py run 1 2`（gen_*.py）・`run2 1 2 3`（国ごとの生成スクリプト RUNNERS。sitecustomize で子プロセスも seed をずらし、リポジトリには書かない）→ `merge` → `ports`（ie・nz・my）→ `nordic no`・`nordic dk`（Apertium）→ `python3 tools/enrich_types.py`。
-  **単元を作り直したら merge と enrich_types もやり直す**（作り直すと "more" は消える）。check.py が "more" の問題も検査する
+  **算数・数学の単元を作り直した・足した・問題を増やしたら `python3 tools/more_build.py unit`**（生成スクリプトはファイルをまるごと書き直すので "more" は消える。引数なしで "more" のない単元をすべて、パスを渡すとその単元だけ。元の生成スクリプトを新しい seed で動かし、merge・ports・nordic・enrich_types まで行う）。
+  追加問題を作れない単元は tools/more_none.json に入る。check.py は "more" の問題を検査し、"more" がなく more_none.json にもない算数の単元を警告する
 - 型を足す（2026-12-17）：`tools/enrich_types.py` が、数字を除いた問題文の種類が 15 未満の算数・数学の単元（5〜7歳の学年と jp は除く）の各セットで、多い型の問題を6問（追加問題は12問）置き換える。
   E1 答え合わせ（元の問題＋「答えは X。正しい？」）、E2 逆に考える（答えが X になる問題はどれ）、E3 まちがい探し（式と答え4つ）、E4 □に入る数（式の問題）。文言は L（言語ごと）。新しい言語は L に足す
 - 暗記カード（2026-12-16）：ws.js が .mx-tabs（なければ .qz-hook の後）に「暗記カード」のボタン（.fc-open）を足し、押すか #flashcards で assets/fc.js を読む。カードはページの全セットの問題（表：問題、裏：正解と解説、「選択肢を見る」）。「わかった／まだ」で端末の wsf:<単元>（Leitner の箱）に記録、1ラウンド20枚（まだ・新しい順）。文言は inc/flash_text.php。GA4 に flashcards_open・flashcards_round
