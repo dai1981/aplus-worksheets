@@ -23,12 +23,21 @@ def put(s, name, block, before):
     s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (name, name), '', s, flags=re.S)
     assert s.count(before) == 1, (name, before, s.count(before))
     return s.replace(before, '<!-- %s -->%s<!-- /%s -->\n%s' % (name, block, name, before))
+H1 = {'en': 'Free learning<br><em>for everyone.</em>', 'da': 'Gratis læring<br><em>for alle.</em>', 'de': 'Kostenlos lernen<br><em>für alle.</em>',
+      'es': 'Aprende gratis,<br><em>para todos.</em>', 'fr': 'Apprendre gratuitement,<br><em>pour tous.</em>', 'id': 'Belajar gratis<br><em>untuk semua.</em>',
+      'it': 'Imparare gratis,<br><em>per tutti.</em>', 'ja': '無料で学べる、<br><em>すべての人に。</em>', 'ko': '모두를 위한<br><em>무료 학습.</em>',
+      'nb': 'Gratis læring<br><em>for alle.</em>', 'nl': 'Gratis leren<br><em>voor iedereen.</em>', 'pl': 'Darmowa nauka<br><em>dla każdego.</em>',
+      'pt': 'Aprenda de graça,<br><em>para todos.</em>', 'sv': 'Gratis lärande<br><em>för alla.</em>', 'th': 'เรียนฟรี<br><em>สำหรับทุกคน</em>',
+      'tr': 'Ücretsiz öğrenme<br><em>herkes için.</em>', 'zh-tw': '免費學習，<br><em>人人都能學。</em>', 'zh-cn': '免费学习，<br><em>人人都能学。</em>',
+      'vi': 'Học miễn phí<br><em>cho mọi người.</em>'}   # headline of every top page (Free learning for everyone)
 n = 0
 for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, '*', 'index.html'))):
     d = os.path.relpath(os.path.dirname(p), TOP); d = '' if d == '.' else d
     if d == 'company': continue
     code = LANG.get(d, d); s = open(p, encoding='utf8', newline='').read()
     s0 = s
+    hk = code or 'ja'; hero0 = s.index('<div class="hero">')
+    s = s[:hero0] + re.sub(r'<h1>.*?</h1>', '<h1>%s</h1>' % H1[hk], s[hero0:], count=1, flags=re.S)
     for b in ('ap-css', 'ap-find', 'ap-btn', 'ap-tools'): s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (b, b), '', s, flags=re.S)
     if LIVE and code not in LIVE:                         # not live here yet: leave the page without our blocks
         if s != s0: open(p, 'w', encoding='utf8', newline='').write(s)
