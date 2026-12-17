@@ -5,6 +5,7 @@ require __DIR__ . '/config.php';
 require __DIR__ . '/mix_text.php';
 require __DIR__ . '/review_text.php';
 require __DIR__ . '/flash_text.php';
+require __DIR__ . '/me_text.php';
 
 /* ---------------------------------------------------------------- DB */
 function db() {
@@ -1890,6 +1891,9 @@ function js_text($lang) {
     foreach (flash_texts_js_extra() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);
     $r = isset($J[$lang]) ? $J[$lang] : $J['en'];
     $r['nq'] = str_replace('%d', '{n}', T('total_q'));          // "{n} questions": the number of questions in the round
+    $me = me_tx($lang);                                           // "my progress" (inc/me_text.php, api/me.php)
+    $r['meLink'] = $me['res'];
+    $r['meUrl'] = me_url($lang);
     return $r;
 }
 
@@ -2010,11 +2014,20 @@ function home_link() {        // the home page in this page's language (/workshe
     return url('') . ($l === 'en' ? '?lang=en' : '?lang=' . $l);
 }
 
+/* my progress page in this page's language (/worksheets/me/?lang=de) */
+function me_url($lang = null) {
+    if ($lang === null) $lang = isset($GLOBALS['UI_LANG']) ? $GLOBALS['UI_LANG'] : 'en';
+    return url('me/') . ($lang === 'en' ? '' : '?lang=' . rawurlencode($lang));
+}
 function site_header($crumbs) {
     // $crumbs: array of [label, path] ; the last one is the current page
+    $ul = isset($GLOBALS['UI_LANG']) ? $GLOBALS['UI_LANG'] : 'en';
+    $me = me_tx($ul);
     echo '<header class="ws-top"><div class="ws-top-in">';
     echo '<a class="ws-brand" href="' . h(SITE_HOME) . '">' . brand_svg() . '<span>' . h(SITE_NAME) . '</span></a>';
     echo '<a class="ws-top-link" href="' . h(home_link()) . '">' . h(T('worksheets')) . '</a>';
+    echo '<a class="ws-top-me" href="' . h(me_url($ul)) . '" title="' . h($me['link']) . '" aria-label="' . h($me['link']) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
+       . '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>' . h($me['link']) . '</span></a>';
     echo "</div></header>\n";
     if ($crumbs) {
         echo '<nav class="ws-crumb" aria-label="Breadcrumb"><ol>';

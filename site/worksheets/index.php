@@ -15,6 +15,7 @@
    /worksheets/join/                          -> Quiz together: enter a room code
    /worksheets/ranking/                       -> Quiz together: class accuracy by country and state
    /worksheets/class/                         -> Quiz together: class results for teachers (noindex)
+   /worksheets/me/                            -> my progress: scores saved with a transfer code (noindex)
 */
 require __DIR__ . '/inc/core.php';
 
@@ -58,6 +59,13 @@ if ($p === 'join') {
 // Quiz together: rankings by country and state (drawn by eigo-duke.com /common/js/mq-rank.js)
 if ($p === 'ranking') {
     try { require __DIR__ . '/views/ranking.php'; }
+    catch (PDOException $e) { http_response_code(503); }
+    exit;
+}
+
+// My progress: scores saved with a transfer code (api/me.php, assets/me.js)
+if ($p === 'me') {
+    try { require __DIR__ . '/views/me.php'; }
     catch (PDOException $e) { http_response_code(503); }
     exit;
 }

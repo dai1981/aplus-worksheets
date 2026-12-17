@@ -1042,6 +1042,8 @@
     this.mark();
     this.tally();
     record(this.key, this.grade, this.ok, n);                // every correct answer counts toward the rank
+    var skm = /^(.+)-(\d+)$/.exec(this.key);
+    if (skm) meSave(skm[1], +skm[2], this.ok, n, n === this.all.length);
     if (this.cum) keepMiss(this.cum, this.items, this.miss);
     var cst = null;
     if (this.cum && n === this.all.length) {                 // correct answers on this skill (the ranking compares this)
@@ -1062,7 +1064,7 @@
       + '<div class="sn-after">'
       + (prev || cst ? '<p class="sn-best">' + (prev ? t("best", { o: prev.o, t: prev.t }) : "") + (prev && cst ? "<br>" : "")
                        + (cst ? skLine(cst) : "") + "</p>" : "")
-      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + "</div></div>";
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + meLinkHtml() + "</div></div>";
     FX.finish(this.root, this.ok, n);
     redraw();
     if (n === this.all.length) { if (cst) this.mixStand(n); else this.stand(n); }
@@ -1263,6 +1265,74 @@
     return v < 0 ? "" : t("mixSk", { s: Math.round(v / 10), n: Math.min(a, SK_LAST) });
   }
   function mixPut(k, d) { wr("wsm:" + k, d); }
+  // ------------------------------------------------------------ my progress on the server (api/me.php, page /worksheets/me/)
+  //  No name, no email: a secret key on this device (ws:me = {k, c}) and a transfer code (c) for other devices.
+  //  Each finished quiz goes into a queue (ws:meq) and is sent when the network is there.
+  //  The first time, the scores already on this device are sent with it (wsq: sets, wsm: rounds, ws:day).
+  var ME_API = "/worksheets/api/me.php", meBusy = false, meRetry = 0;
+  function meKey() { var d = rd("ws:me", null); return d && d.k ? d : null; }
+  function mePost(body, cb) {
+    if (!window.fetch || !window.JSON) return cb(null);
+    fetch(ME_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(cb, function () { cb(null); });
+  }
+  function meImport() {
+    var s = [], d = [], day = rd("ws:day", {}), i, k, m, v;
+    try {
+      for (i = 0; i < localStorage.length; i++) {
+        k = localStorage.key(i);
+        if ((m = /^wsq:(.+)-(\d+)$/.exec(k)) && (v = rd(k, null)) && typeof v.o === "number" && v.t > 0 && v.t <= 10) s.push([m[1], +m[2], v.o, v.t, 1]);
+        else if ((m = /^wsm:(.+)$/.exec(k)) && (v = mixGet(m[1])).r > 0) s.push([m[1], 0, v.b, 10, v.r]);
+      }
+    } catch (e) { /* storage blocked */ }
+    Object.keys(day).forEach(function (dt) {
+      var n = 0;
+      Object.keys(day[dt] || {}).forEach(function (g) { n += +day[dt][g] || 0; });
+      if (n) d.push([dt, n]);
+    });
+    return { s: s.slice(0, 3000), d: d.slice(-120) };
+  }
+  function meHasLocal() { var x = meImport(); return x.s.length > 0 || x.d.length > 0; }
+  // the key of this device; a new learner is made when force is set or there are scores on the device
+  function meEnsure(force, cb) {
+    var me = meKey();
+    if (me) return cb(me);
+    if (!force && !meHasLocal()) return cb(null);
+    mePost({ a: "new", imp: meImport() }, function (r) {
+      if (r && r.k) { wr("ws:me", { k: r.k, c: r.c }); return cb(meKey()); }
+      cb(null);
+    });
+  }
+  function meFlush() {
+    var q = rd("ws:meq", []);
+    if (meBusy || !q.length) return;
+    meBusy = true;
+    meEnsure(true, function (me) {
+      if (!me) { meBusy = false; return; }
+      var send = q.slice(0, 200);
+      mePost({ a: "save", k: me.k, ev: send }, function (r) {
+        meBusy = false;
+        if (r && r.ok) {
+          wr("ws:meq", rd("ws:meq", []).slice(send.length));
+          if (rd("ws:meq", []).length) meFlush();
+        } else if (r && r.err === "key" && meRetry++ < 1) {         // this device is not known any more: start again
+          try { localStorage.removeItem("ws:me"); } catch (e) {}
+          meFlush();
+        }
+      });
+    });
+  }
+  // a finished quiz: unit key, set (0 = 10-question challenge), correct, questions, whole set (counts as the best)
+  function meLinkHtml() { return T.meLink ? '<p class="me-res"><a href="' + esc(T.meUrl || "/worksheets/me/") + '">' + esc(T.meLink) + "</a></p>" : ""; }
+  function meSave(pkey, set, ok, n, full) {
+    if (!pkey || !n) return;
+    var q = rd("ws:meq", []);
+    q.push([pkey, set, ok, n, full ? 1 : 0, today()]);
+    wr("ws:meq", q.slice(-500));
+    meFlush();
+  }
+  window.WSME = { key: meKey, ensure: meEnsure, flush: meFlush, local: meHasLocal,
+                  set: function (d) { wr("ws:me", d); }, url: function () { return T.meUrl || "/worksheets/me/"; } };
   // questions missed in a set of 10 come back first in the next round (and count on the review box of the grade page)
   function keepMiss(k, items, miss) {
     if (!items.length || !items[0].id) return;
@@ -1428,6 +1498,7 @@
     }
     mixPut(mix.key, st);
     record(mix.key + "-0", this.grade, ok, n);               // every correct answer counts toward the rank
+    meSave(mix.key, 0, ok, n, ten);
     this.mark();
     this.tally();
     this.eN.textContent = t("done");
@@ -1443,7 +1514,7 @@
       + (rk ? '<a class="mx-rk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + t("mixRank") + "</a>" : "")
       + '<div class="sn-after">'
       + (ten ? '<p class="sn-best">' + (st.r === 1 ? t("mixFirst") : t("mixBest", { b: st.b, r: st.r })) + "<br>" + skLine(st) + "</p>" : full && skLine(st) ? '<p class="sn-best">' + skLine(st) + "</p>" : "")
-      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + "</div></div>";
+      + (this.miss.length ? '<p class="rv-hint">' + t("rvHint") + "</p>" : "") + meLinkHtml() + "</div></div>";
     FX.finish(this.root, ok, n);
     redraw();
     var note = this.root.previousElementSibling;
@@ -1662,6 +1733,7 @@
     bindClear();
     redraw();
     reviewBox();
+    if (rd("ws:meq", []).length) setTimeout(meFlush, 1500);   // quizzes finished while offline
     // Quiz together is not needed to start: load it when the page is idle (at once when joining a room)
     if (/[?&]mq=/.test(location.search)) loadMQ();
     else {

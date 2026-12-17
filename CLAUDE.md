@@ -3535,6 +3535,15 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
   E1 答え合わせ（元の問題＋「答えは X。正しい？」）、E2 逆に考える（答えが X になる問題はどれ）、E3 まちがい探し（式と答え4つ）、E4 □に入る数（式の問題）。文言は L（言語ごと）。新しい言語は L に足す
 - 暗記カード（2026-12-16）：ws.js が .mx-tabs（なければ .qz-hook の後）に「暗記カード」のボタン（.fc-open）を足し、押すか #flashcards で assets/fc.js を読む。カードはページの全セットの問題（表：問題、裏：正解と解説、「選択肢を見る」）。「わかった／まだ」で端末の wsf:<単元>（Leitner の箱）に記録、1ラウンド20枚（まだ・新しい順）。文言は inc/flash_text.php。GA4 に flashcards_open・flashcards_round
 
+## 成績ページ（/worksheets/me/、2026-12-17）
+
+- ログインなし。端末に秘密の鍵（localStorage の ws:me = {k, c}）、サーバーは鍵の SHA-256 だけを持つ。名前・メールは受け取らない
+- 引き継ぎコード（12 文字、0 O 1 I なし、表示は K7QM-4XPA-9TRD）を別の端末の成績ページで入れると、その端末も同じ学習者になる（その端末の成績は足される）。QR コードは me/?code=… を開く（cdnjs の qrcode-generator）
+- 保存：ws.js の meSave がクイズを解き終わるたびに ws:meq に入れ、api/me.php の a=save で送る（セット番号、0 は10問チャレンジ。best は丸ごと解いたときだけ）。最初の1回で端末の記録（wsq:・wsm:・ws:day）も送る（a=new の imp）
+- 表は ws_user（id・code）・ws_device（dkey・user_id）・ws_score（user_id・unit（app-ids.json の番号）・setno・best・plays・ok_sum・n_sum…）・ws_day（user_id・day・ok・q）。api/me.php が初回に CREATE TABLE IF NOT EXISTS
+- あとでログインを足すときは ws_login（provider・sub・user_id）を新しく作り、ログインした端末の ws_device をその user_id に向ける（今の表は変えない）
+- ページは views/me.php（noindex、?lang= で言語）と assets/me.js、文言は inc/me_text.php（19 言語＋es-AR・es-MX・en-GB）。ヘッダーの「成績」ボタン（site_header）と、クイズの結果の下のリンク（WS_T.meLink）から開く
+
 ## みんなでクイズ ランキング（/worksheets/ranking/）
 
 - ページの形は英語漬け.com の /mq/ranking.html に合わせる（views/ranking.php：見出しを低く・操作をぎゅっと、まだ解いていない人への箱 rk-start（その言語の国の教科へのリンク）、下の説明 rk-about、「上位 ◯%」を大きく＋ゲージ、この問題をもう一度。文言は inc/rank_text.php の 15 言語）
@@ -3621,7 +3630,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）
-- DB は ws_ で始まる4テーブルと jd_word 以外を変更しない（`api/sync.php` は ws_ の4つ、`api/jd_sync.php` は jd_word だけを書く）
+- DB は ws_ で始まるテーブルと jd_word 以外を変更しない（`api/sync.php` は ws_country・ws_subject・ws_grade・ws_unit、`api/jd_sync.php` は jd_word、`api/me.php` は成績の ws_user・ws_device・ws_score・ws_day だけを書く。成績の表は INSERT と UPDATE だけで、DELETE・DROP・ALTER は書かない）
 - `/aplus/` の他のフォルダ（sitemap.php は site/top/ で管理する）
 
 ## 国語（英語圏の Language Arts）
