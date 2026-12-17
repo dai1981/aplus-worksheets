@@ -35,7 +35,7 @@ LEAK = re.compile(r"\b(Year (?:[1-9]|1[0-3])\b|KS[1-5]\b|[Kk]ey [Ss]tage|A[ -]le
                   r"pupils?|mol dm|dm³|dm⁻³|\bMr\b|\bAr\b|HSC|ATAR|VCE|WACE|QCE)")
 GPFX = {("us", "science"): {"biology": "bio", "chemistry": "chem", "physics": "phys", "earth-and-space-science": "ess"},
         ("us", "math"): {"algebra-1": "a1", "geometry": "ge", "algebra-2": "a2", "precalculus": "pc"}}
-CC = {"ca-on": "caon"}
+CC = {"ca-on": "caon", "ca-bc": "cabc"}
 
 
 def script(src):
@@ -141,8 +141,15 @@ def shape(it):
 DROP = None
 
 
+NEG = re.compile(r"(^|[\s(\[,=;:{]|<sub>|<sup>)-(?=\d)")
+
+
 def ok_item(it):
     us_item(it)
+    for kk in ("q", "e"):
+        if it.get(kk):
+            it[kk] = NEG.sub(r"\1−", it[kk])
+    it["c"] = [NEG.sub(r"\1−", c) for c in it["c"]]
     if DROP and DROP.search(plain(it["q"])):
         return False
     G.sing(it)
@@ -198,10 +205,10 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
 
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
-    import us_ap_own
+    import us_ap_own, us_ap_own2, us_ap_econ
     out = []
     for n, name in spec:
-        mk = us_ap_own.MAKERS[name]
+        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS[name]
         R = random.Random("ap-own:" + name)
         got = 0
         for t in range(tries):

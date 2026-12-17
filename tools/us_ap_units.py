@@ -11,16 +11,20 @@ SECT = {
                               "practice in the style of the AP Environmental Science exam, College Board Course and Exam Description"),
     "calculus-ab": ("Calculus AB", CB + "ap-calculus-ab", "practice in the style of the AP Calculus AB exam, College Board Course and Exam Description"),
     "precalculus": ("Precalculus", CB + "ap-precalculus", "practice in the style of the AP Precalculus exam, College Board Course and Exam Description"),
+    "physics-2": ("Physics 2", CB + "ap-physics-2", "practice in the style of the AP Physics 2 exam, College Board Course and Exam Description"),
+    "calculus-bc": ("Calculus BC", CB + "ap-calculus-bc", "practice in the style of the AP Calculus BC exam, College Board Course and Exam Description"),
+    "macroeconomics": ("Macroeconomics", CB + "ap-macroeconomics", "practice in the style of the AP Macroeconomics exam, College Board Course and Exam Description"),
+    "microeconomics": ("Microeconomics", CB + "ap-microeconomics", "practice in the style of the AP Microeconomics exam, College Board Course and Exam Description"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
     if text:
-        import us_ap_own
-        b, f = us_ap_own.TEXT[text]
+        import us_ap_own, us_ap_econ
+        b, f = us_ap_own.TEXT[text] if text in us_ap_own.TEXT else us_ap_econ.TEXT[text]
         return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
                     kb=kb, ks=ks, std=std, src=src, own=own, body=b, faq=f, drop=drop)
     return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
@@ -358,6 +362,152 @@ def statistics():
     ]
 
 
+BCS11, BCS12 = "ca-bc/science/grade-11", "ca-bc/science/grade-12"
+
+
+def physics2():
+    return [
+        U("thermodynamics", 9, "Thermodynamics", "Thermodynamics",
+          "Heat and work change internal energy", "Ideal gases, kinetic theory, heat transfer, the first law, PV diagrams, heat engines and entropy.",
+          "Kinetic theory of temperature and pressure, the ideal gas law, thermal energy transfer and equilibrium, internal energy, the first law of thermodynamics, PV diagrams, heat engines, entropy and the second law",
+          P(IN11S, "thermodynamics", "kinetic-theory", "thermal-properties-of-matter") + P(UK13S, "thermal-physics-and-ideal-gases")
+          + P(AU11, "heating-processes")),
+        U("electric-force-field-and-potential", 10, "Electric Force, Field, and Potential", "Electric Force, Field, and Potential",
+          "Field is force per charge", "Coulomb’s law, electric fields, electric potential energy, potential difference, equipotentials and capacitors.",
+          "Electric charge, Coulomb’s law, electric fields and field lines, electric potential energy, electric potential and equipotential lines, capacitors and dielectrics, conservation of charge",
+          P(IN12S, "electric-charges-and-fields", "electrostatic-potential-and-capacitance") + P(UK13S, "gravitational-and-electric-fields", "capacitors-and-magnetic-fields")
+          + P(USP, "electric-force-and-coulombs-law") + P(BCS12, "electric-forces-and-fields")),
+        U("electric-circuits", 11, "Electric Circuits", "Electric Circuits",
+          "Current, voltage and resistance", "Ohm’s law, resistivity, series and parallel circuits, Kirchhoff’s rules, power and RC circuits.",
+          "Electric current, simple circuits, resistance and resistivity, Ohm’s law, electric power, compound direct current circuits, Kirchhoff’s loop and junction rules, resistor-capacitor circuits",
+          P(IN12S, "current-electricity") + P(UK12S, "electricity") + P(AU11, "electrical-circuits") + P(BCS11, "dc-circuits"), own=[(450, "circuits2")]),
+        U("magnetism-and-electromagnetism", 12, "Magnetism and Electromagnetism", "Magnetism and Electromagnetism",
+          "Changing flux induces an emf", "Magnetic fields, forces on moving charges and currents, magnetic flux, Faraday’s and Lenz’s laws.",
+          "Magnetic systems and fields, magnetic force on moving charges and current-carrying wires, magnetic fields of currents, magnetic flux, electromagnetic induction (Faraday’s and Lenz’s laws)",
+          P(IN12S, "moving-charges-and-magnetism", "magnetism-and-matter", "electromagnetic-induction") + P(USP, "electromagnetism-and-induction", "electric-and-magnetic-fields")
+          + P(AU12, "electromagnetism") + P(BCS12, "magnetic-forces-and-induction")),
+        U("geometric-optics", 13, "Geometric Optics", "Geometric Optics",
+          "Light bends at a boundary", "Reflection, refraction and Snell’s law, total internal reflection, images in mirrors and thin lenses.",
+          "Reflection, images formed by mirrors, refraction and Snell’s law, total internal reflection, images formed by lenses, the thin lens and mirror equations, magnification",
+          P(IN12S, "ray-optics-and-optical-instruments") + P(UK12S, "waves-and-optics") + P("ca-on/science/grade-10", "light-and-reflection", "refraction-and-lenses"),
+          own=[(600, "optics2")], drop=r"New Cartesian|\bu = [−-]"),
+        U("waves-sound-and-physical-optics", 14, "Waves, Sound, and Physical Optics", "Waves, Sound, and Physical Optics",
+          "Waves interfere and diffract", "Wave properties, sound, standing waves, the Doppler effect, interference, double slits, diffraction and thin films.",
+          "Properties of waves, periodic waves, sound, the Doppler effect, wave interference and standing waves, refraction, reflection and absorption, double-slit interference and diffraction gratings, thin-film interference",
+          P(IN12S, "wave-optics") + P(IN11S, "waves") + P(ON12, "the-wave-nature-of-light") + P(USP, "wave-properties") + P(AU11, "waves")
+          + P(BCS11, "waves-and-sound")),
+        U("modern-physics", 15, "Modern Physics", "Modern Physics",
+          "Light comes in photons", "Photons and the photoelectric effect, energy levels and spectra, matter waves, nuclear decay, half-life and mass–energy.",
+          "Quantum theory and wave-particle duality, the photoelectric effect, energy levels and atomic spectra, blackbody radiation, de Broglie wavelength, mass-energy equivalence, properties of the nucleus, nuclear decay and half-life",
+          P(IN12S, "dual-nature-of-radiation-and-matter", "atoms", "nuclei") + P(UK12S, "particles-and-quantum-phenomena") + P(UK13S, "nuclear-physics")
+          + P(AU12, "quantum-theory") + P(ON12, "revolutions-in-modern-physics") + P(USP, "wave-particle-duality")),
+    ]
+
+
+SG1, SG2 = "sg/maths/jc-1", "sg/maths/jc-2"
+
+
+def SGJ(base, *slugs):
+    return ["%s/%s@sg_jc.py" % (base, x) for x in slugs]
+
+
+def calculus_bc():
+    return [
+        U("integration-by-parts-partial-fractions-and-improper-integrals", 6, "Integration and Accumulation of Change",
+          "Integration by Parts, Partial Fractions, and Improper Integrals", "Choose the technique by the integrand",
+          "Integration by parts, linear partial fractions and improper integrals with infinite limits or unbounded integrands.",
+          "Integrating using integration by parts, using linear partial fractions, evaluating improper integrals, selecting techniques for antidifferentiation (BC topics 6.11 to 6.14)",
+          P(UK13M, "integration-techniques", "partial-fractions") + BC("integration-techniques") + SGJ(SG2, "integration-techniques", "partial-fractions"),
+          short="Integration Techniques and Improper Integrals", own=[(350, "improper"), (40, "by_parts"), (250, "partial")]),
+        U("eulers-method-and-logistic-models", 7, "Differential Equations", "Euler’s Method and Logistic Models",
+          "Small steps along the slope field", "Approximating solutions with Euler’s method, and logistic growth, carrying capacity and the fastest growth rate.",
+          "Approximating solutions using Euler’s method, exponential models, logistic models with differential equations (BC topics 7.5 and 7.9)",
+          P(IN12M, "differential-equations"), short="Euler’s Method and Logistic Models", own=[(650, "euler"), (600, "logistic"), (120, "diffeq2")],
+          drop=r"Cartesian|[Pp]arametric|x = [^,]*t\b"),
+        U("parametric-equations-vectors-and-arc-length", 9, "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+          "Parametric Equations, Vectors, and Arc Length", "Divide dy/dt by dx/dt",
+          "Derivatives of parametric curves, second derivatives, arc length, and the velocity, speed and acceleration of particles moving in the plane.",
+          "Defining and differentiating parametric equations, second derivatives of parametric equations, arc lengths of curves given by parametric equations and y = f(x), defining and differentiating vector-valued functions, motion in the plane",
+          P(UK13M, "parametric-and-differential-equations") + SGJ(SG2, "parametric-and-differential-equations") + P(PC, "vectors"),
+          short="Parametric Equations and Vectors", own=[(850, "parametric")], drop=r"d[yP]/d[xt] = [^?]*[yP]\b|differential equation|separat"),
+        U("polar-coordinates-and-area", 9, "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+          "Polar Coordinates and Polar Area", "Polar area is ½∫r² dθ",
+          "Converting between polar and rectangular form, graphs of polar curves, slopes of polar curves and areas inside and between polar curves.",
+          "Defining polar coordinates and differentiating in polar form, finding the area of a polar region or the area bounded by a single polar curve, finding the area of the region bounded by two polar curves",
+          P(PC, "polar-coordinates", "complex-numbers-in-polar-form") + SGJ(SG2, "complex-numbers-in-polar-form"), short="Polar Coordinates", own=[(300, "polar")]),
+        U("convergence-tests-for-infinite-series", 10, "Infinite Sequences and Series", "Convergence Tests for Infinite Series",
+          "Pick the test that fits the terms", "Geometric and p-series, the nth-term, integral, comparison, ratio and alternating series tests, and error bounds.",
+          "Defining convergent and divergent series, geometric series, the nth term test, integral test, harmonic series and p-series, comparison tests, alternating series test, ratio test, absolute and conditional convergence, alternating series error bound",
+          P(UK13M, "sequences-and-series") + SGJ(SG1, "sequences-and-series") + P(A2, "sequences-and-series") + P(IN11M, "sequences-and-series"),
+          short="Convergence Tests", own=[(500, "series")]),
+        U("taylor-and-power-series", 10, "Infinite Sequences and Series", "Taylor and Power Series",
+          "A power series is an infinite polynomial", "Taylor and Maclaurin polynomials, the Lagrange error bound, radius and interval of convergence and standard series.",
+          "Finding Taylor polynomial approximations of functions, Lagrange error bound, radius and interval of convergence of power series, finding Taylor or Maclaurin series for a function, representing functions as power series",
+          SGJ(SG1, "maclaurin-series", "binomial-expansion") + P(UK12M, "binomial-expansion"), short="Taylor and Power Series", own=[(600, "taylor")]),
+    ]
+
+
+def macro():
+    return [
+        U("basic-economic-concepts", 1, "Basic Economic Concepts", "Basic Economic Concepts", "Every choice has an opportunity cost",
+          "Scarcity, opportunity cost, the production possibilities curve, comparative advantage and supply and demand.",
+          "Scarcity, opportunity cost and the production possibilities curve, comparative advantage and gains from trade, demand, supply, market equilibrium, disequilibrium and changes in equilibrium",
+          [], own=[(450, "opp_cost"), (18, "ppc"), (400, "sd_shift"), (300, "sd_price"), (20, "concepts")], text="e_basic"),
+        U("economic-indicators-and-the-business-cycle", 2, "Economic Indicators and the Business Cycle", "Economic Indicators and the Business Cycle",
+          "GDP measures final output", "GDP, real and nominal values, the CPI and inflation, unemployment and the business cycle.",
+          "The circular flow and GDP, limitations of GDP, unemployment, price indices and inflation, costs of inflation, real versus nominal GDP, the business cycle",
+          [], own=[(1250, "gdp")], text="e_indicators", short="Economic Indicators"),
+        U("national-income-and-price-determination", 3, "National Income and Price Determination", "National Income and Price Determination",
+          "AD and AS set output and prices", "Multipliers, aggregate demand, short- and long-run aggregate supply, equilibrium and fiscal policy.",
+          "Aggregate demand, multipliers, short-run and long-run aggregate supply, equilibrium in the AD-AS model, changes in the AD-AS model, recessionary and inflationary gaps, fiscal policy, automatic stabilizers",
+          [], own=[(850, "multiplier"), (367, "adas")], text="e_adas", short="National Income and Price Determination"),
+        U("financial-sector", 4, "Financial Sector", "Financial Sector", "Banks create money by lending",
+          "Money and its functions, banking and the money multiplier, the money market, monetary policy and the loanable funds market.",
+          "Financial assets, nominal versus real interest rates, definition, measurement and functions of money, banking and the expansion of the money supply, the money market, monetary policy, the loanable funds market",
+          [], own=[(800, "banking"), (450, "money2")], text="e_money"),
+        U("long-run-consequences-of-stabilization-policies", 5, "Long-Run Consequences of Stabilization Policies",
+          "Long-Run Consequences of Stabilization Policies", "No long-run trade-off",
+          "Fiscal and monetary policy together, the Phillips curve, money growth and inflation, deficits and debt, crowding out and economic growth.",
+          "Fiscal and monetary policy actions in the short run, the Phillips curve, money growth and inflation, government deficits and the national debt, crowding out, economic growth, public policy and economic growth",
+          [], own=[(900, "longrun"), (250, "adas")], text="e_long", short="Long-Run Consequences of Policy"),
+        U("open-economy-international-trade-and-finance", 6, "Open Economy—International Trade and Finance", "Open Economy: International Trade and Finance",
+          "Exchange rates link economies", "The balance of payments, exchange rates, the foreign exchange market and the effects of policy on net exports and capital flows.",
+          "Balance of payments accounts, exchange rates, the foreign exchange market, effect of changes in policies and economic conditions on the foreign exchange market, changes in the foreign exchange market and net exports, real interest rates and international capital flows",
+          [], own=[(600, "openecon"), (600, "open3")], text="e_open", short="Open Economy"),
+    ]
+
+
+def micro():
+    return [
+        U("basic-economic-concepts", 1, "Basic Economic Concepts", "Basic Economic Concepts", "Decide at the margin",
+          "Scarcity and opportunity cost, the production possibilities curve, comparative advantage, marginal analysis and consumer choice.",
+          "Scarcity, resource allocation and economic systems, the production possibilities curve, comparative advantage and trade, cost-benefit analysis, marginal analysis and consumer choice",
+          [], own=[(450, "opp_cost"), (550, "utility"), (20, "concepts"), (18, "ppc"), (150, "sd_shift")], text="u_basic"),
+        U("supply-and-demand", 2, "Supply and Demand", "Supply and Demand", "Elasticity decides who pays",
+          "Demand and supply, price elasticity, income and cross-price elasticity, consumer and producer surplus, taxes and price controls.",
+          "Demand, supply, price elasticity of demand and supply, other elasticities, market equilibrium and consumer and producer surplus, market disequilibrium and changes in equilibrium, the effects of government intervention in markets, international trade and public policy",
+          [], own=[(550, "elasticity"), (500, "surplus"), (8, "controls"), (150, "sd_price")], text="u_sd"),
+        U("production-cost-and-the-perfect-competition-model", 3, "Production, Cost, and the Perfect Competition Model",
+          "Production, Cost, and the Perfect Competition Model", "Produce where MR = MC",
+          "Production and diminishing returns, short- and long-run costs, profit maximization, shutdown and long-run equilibrium in perfect competition.",
+          "The production function, short-run production costs, long-run production costs, types of profit, profit maximization, firms’ short-run decisions to produce and long-run decisions to enter or exit a market, perfect competition",
+          [], own=[(700, "costs"), (500, "competition")], text="u_cost", short="Production, Cost, and Perfect Competition"),
+        U("imperfect-competition", 4, "Imperfect Competition", "Imperfect Competition", "Market power raises price",
+          "Monopoly pricing and output, price discrimination, monopolistic competition, oligopoly and game theory.",
+          "Introduction to imperfectly competitive markets, monopoly, price discrimination, monopolistic competition, oligopoly and game theory",
+          [], own=[(600, "game"), (600, "monopoly")], text="u_imp"),
+        U("factor-markets", 5, "Factor Markets", "Factor Markets", "Hire until MRP = MRC",
+          "Derived demand, marginal revenue product, hiring decisions, the least-cost rule and monopsony.",
+          "Introduction to factor markets, changes in factor demand and factor supply, profit-maximizing behavior in perfectly competitive factor markets, monopsonistic markets",
+          [], own=[(1250, "factors")], text="u_factor"),
+        U("market-failure-and-the-role-of-government", 6, "Market Failure and the Role of Government", "Market Failure and the Role of Government",
+          "Externalities make markets miss", "Externalities and Pigouvian taxes, public goods, the effects of taxes, and income inequality.",
+          "Socially efficient and inefficient market outcomes, externalities, public and private goods, the effects of government intervention in different market structures, inequality",
+          [], own=[(650, "failure"), (550, "failure3")], text="u_fail", short="Market Failure and Government"),
+    ]
+
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
-            "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics}[sect]()
+            "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro}[sect]()
