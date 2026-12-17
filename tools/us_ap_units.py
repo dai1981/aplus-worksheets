@@ -16,16 +16,19 @@ SECT = {
     "macroeconomics": ("Macroeconomics", CB + "ap-macroeconomics", "practice in the style of the AP Macroeconomics exam, College Board Course and Exam Description"),
     "microeconomics": ("Microeconomics", CB + "ap-microeconomics", "practice in the style of the AP Microeconomics exam, College Board Course and Exam Description"),
     "psychology": ("Psychology", CB + "ap-psychology", "practice in the style of the AP Psychology exam, College Board Course and Exam Description (2024)"),
+    "us-government-and-politics": ("U.S. Government and Politics", CB + "ap-united-states-government-and-politics",
+                                   "practice in the style of the AP U.S. Government and Politics exam, College Board Course and Exam Description (2023)"),
+    "human-geography": ("Human Geography", CB + "ap-human-geography", "practice in the style of the AP Human Geography exam, College Board Course and Exam Description"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
     if text:
         import us_ap_own, us_ap_econ, us_ap_psych
-        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT[text]
+        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT.get(text) or __import__("us_ap_gov").TEXT.get(text) or __import__("us_ap_hug").TEXT[text]
         return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
                     kb=kb, ks=ks, std=std, src=src, own=own, body=b, faq=f, drop=drop)
     return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
@@ -535,7 +538,83 @@ def psych():
           [], own=P(5), text="p5"),
     ]
 
+
+def gov():
+    def S(*sl):
+        return ["us/social-studies/us-government/%s@us_ss.py us-government" % x for x in sl]
+
+    def E(*sl):
+        return ["us/social-studies/economics/%s@us_ss.py economics" % x for x in sl]
+    return [
+        U("foundations-of-american-democracy", 1, "Foundations of American Democracy", "Foundations of American Democracy", "Power is divided and checked",
+          "Democratic ideals, the Articles and the Constitution, separation of powers, checks and balances and federalism.",
+          "Ideals of democracy, types of democracy, government power and individual rights, challenges of the Articles of Confederation, ratification of the U.S. Constitution, principles of American government, relationship between the states and the federal government, constitutional interpretations of federalism, federalism in action",
+          S("foundations-of-american-government", "principles-of-the-constitution", "federalism"),
+          own=[(900, "gov_terms1"), (36, "gov_docs1"), (20, "gov_scen1"), (30, "gov_quotes"), (44, "gov_powers"), (90, "ss_docs"), (90, "ss_powers")], text="g1"),
+        U("interactions-among-branches-of-government", 2, "Interactions Among Branches of Government", "Interactions Among Branches of Government",
+          "Each branch checks the others", "Congress, the presidency, the courts and the bureaucracy, and how each branch checks the others.",
+          "Congress: the Senate and the House, structures, powers and functions of Congress, congressional behavior, roles and powers of the president, checks on the presidency, expansion of presidential power, the judicial branch, legitimacy of the judicial branch, checks on the judicial branch, the bureaucracy, discretionary and rule-making authority, holding the bureaucracy accountable",
+          S("congress-and-the-legislative-branch", "the-presidency-and-the-executive-branch", "the-courts-and-the-judicial-branch"),
+          own=[(900, "gov_terms2"), (32, "gov_docs2"), (15, "gov_scen2"), (44, "gov_powers"), (56, "gov_budget")], text="g2", short="Interactions Among Branches"),
+        U("civil-liberties-and-civil-rights", 3, "Civil Liberties and Civil Rights", "Civil Liberties and Civil Rights", "Rights protect people from government",
+          "The Bill of Rights, the First Amendment, selective incorporation, the rights of the accused and equal protection.",
+          "The Bill of Rights, First Amendment freedom of religion, speech and press, Second Amendment, amendments balancing individual freedom with public order and safety, selective incorporation, due process and the rights of the accused, due process and the right to privacy, social movements and equal protection, government responses to social movements, balancing minority and majority rights, affirmative action",
+          S("civil-liberties-and-civil-rights", "the-bill-of-rights-and-amendments"),
+          own=[(900, "gov_terms3"), (52, "gov_docs3"), (40, "gov_scen3"), (150, "ss_amend"), (120, "ss_cases")], text="g3"),
+        U("american-political-ideologies-and-beliefs", 4, "American Political Ideologies and Beliefs", "American Political Ideologies and Beliefs",
+          "Polls measure public opinion", "Political socialization, public opinion polls, ideologies and their effect on economic and social policy.",
+          "American attitudes about government and politics, political socialization, changes in ideology, influence of political events on ideology, measuring public opinion, evaluating public opinion data, ideologies of political parties, ideology and policymaking, ideology and economic policy, ideology and social policy",
+          S("citizenship-and-civic-participation") + E("gdp-inflation-and-fiscal-policy", "money-banking-and-the-federal-reserve", "economic-systems"),
+          own=[(900, "gov_terms4"), (260, "gov_poll"), (56, "gov_budget")], text="g4", short="Political Ideologies and Beliefs"),
+        U("political-participation", 5, "Political Participation", "Political Participation", "Linkage institutions connect people",
+          "Voting and turnout, parties, interest groups, elections, campaign finance and the media.",
+          "Voting rights and models of voting behavior, voter turnout, political parties, how and why political parties change and adapt, third-party politics, interest groups influencing policymaking, groups influencing policy outcomes, electing a president, congressional elections, modern campaigns, campaign finance, the media, changing media",
+          S("elections-parties-and-voting", "citizenship-and-civic-participation"),
+          own=[(900, "gov_terms5"), (12, "gov_docs5"), (10, "gov_scen5"), (150, "gov_poll"), (200, "gov_turnout"), (120, "gov_ec")], text="g5"),
+    ]
+
+
+def hug():
+    def W(*sl):
+        return ["us/social-studies/world-geography/%s@us_ss.py world-geography" % x for x in sl]
+
+    def E(*sl):
+        return ["us/social-studies/economics/%s@us_ss.py economics" % x for x in sl]
+    T = lambda u: (900, "hug_terms%d" % u)
+    return [
+        U("thinking-geographically", 1, "Thinking Geographically", "Thinking Geographically", "Every map distorts something",
+          "Maps, scale, geographic data, spatial concepts and regions.",
+          "Introduction to maps, geographic data, the power of geographic data, spatial concepts, human–environmental interaction, scales of analysis, regional analysis",
+          W("maps-and-geographic-tools", "the-americas", "europe-and-russia"), own=[T(1), (420, "hug_scale")], text="h1"),
+        U("population-and-migration-patterns-and-processes", 2, "Population and Migration Patterns and Processes", "Population and Migration",
+          "Development changes birth and death rates", "Density, population composition and growth, the demographic transition, population policies and migration.",
+          "Population distribution, consequences of population distribution, population composition, population dynamics, the demographic transition model, Malthusian theory, population policies, women and demographic change, aging populations, causes of migration, forced and voluntary migration, effects of migration",
+          W("population-and-migration"), own=[T(2), (230, "hug_density"), (260, "hug_rates"), (150, "hug_dependency")], text="h2",
+          short="Population and Migration"),
+        U("cultural-patterns-and-processes", 3, "Cultural Patterns and Processes", "Cultural Patterns and Processes", "Culture spreads in different ways",
+          "Culture, cultural landscapes, diffusion, language, religion and globalization.",
+          "Introduction to culture, cultural landscapes, cultural patterns, types of diffusion, historical causes of diffusion, contemporary causes of diffusion, diffusion of religion and language, effects of diffusion",
+          W("culture-and-political-geography", "africa-and-southwest-asia", "asia-and-oceania"), own=[T(3)], text="h3"),
+        U("political-patterns-and-processes", 4, "Political Patterns and Processes", "Political Patterns and Processes", "States and nations do not always match",
+          "States and nations, sovereignty, colonialism, boundaries, forms of government, devolution and supranationalism.",
+          "Introduction to political geography, political processes, political power and territoriality, defining political boundaries, the function of political boundaries, internal boundaries, forms of governance, defining devolutionary factors, challenges to sovereignty, consequences of centrifugal and centripetal forces",
+          W("culture-and-political-geography", "europe-and-russia", "africa-and-southwest-asia", "asia-and-oceania"), own=[T(4)], text="h4", short="Political Patterns"),
+        U("agriculture-and-rural-land-use", 5, "Agriculture and Rural Land-Use Patterns and Processes", "Agriculture and Rural Land-Use",
+          "Distance to market shapes land use", "Agricultural hearths and revolutions, farming types, rural settlement, von Thünen, agribusiness and sustainability.",
+          "Introduction to agriculture, settlement patterns and survey methods, agricultural origins and diffusions, the Second Agricultural Revolution, the Green Revolution, agricultural production regions, spatial organization of agriculture, von Thünen model, the global system of agriculture, consequences of agricultural practices, challenges of contemporary agriculture, women in agriculture",
+          W("resources-and-economic-geography", "climate-and-biomes"), own=[T(5), (8, "hug_vonthunen"), (100, "hug_density"), (33, "hug_farmtype"), (22, "hug_hearth"), (200, "hug_yield")], text="h5", short="Agriculture and Rural Land-Use"),
+        U("cities-and-urban-land-use", 6, "Cities and Urban Land-Use Patterns and Processes", "Cities and Urban Land-Use",
+          "Cities grow from site and situation", "Urban growth, urban systems, rank-size and primate cities, urban models, housing and sustainability.",
+          "The origin and influences of urbanization, cities across the world, cities and globalization, the size and distribution of cities, the internal structure of cities, density and land use, infrastructure, urban sustainability, urban data, challenges of urban changes, challenges of urban sustainability",
+          W("the-americas", "asia-and-oceania", "population-and-migration"), own=[T(6), (230, "hug_ranksize"), (100, "hug_density")], text="h6", short="Cities and Urban Land-Use"),
+        U("industrial-and-economic-development", 7, "Industrial and Economic Development Patterns and Processes", "Industrial and Economic Development",
+          "Development is measured many ways", "Industrialization, economic sectors, Weber’s model, measures and theories of development, trade and sustainability.",
+          "The Industrial Revolution, economic sectors and patterns, measures of development, women and economic development, theories of development, trade and the world economy, changes as a result of the world economy, sustainable development",
+          W("resources-and-economic-geography") + E("business-and-labor", "economic-systems"),
+          own=[T(7), (20, "hug_weber"), (56, "hug_sectors"), (56, "hug_hdi"), (64, "hug_jobs"), (120, "opp_cost")], text="h7", short="Industrial and Economic Development"),
+    ]
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
             "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
-            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych}[sect]()
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug}[sect]()

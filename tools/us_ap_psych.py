@@ -45,8 +45,10 @@ def gname(u, g):
     return PERS if (u == 4 and g == "per") else GN[g]
 
 
-def term_maker(u):
-    rows = UNITS[u]
+def term_maker(u, rows=None, gn=None, rel=None):
+    rows = rows if rows is not None else UNITS[u]
+    GNF = gn or (lambda g: gname(u, g))
+    RELD = REL if rel is None else rel
 
     def mk(R, lv):
         i = R.randrange(len(rows))
@@ -58,24 +60,24 @@ def term_maker(u):
             if len(same) < 3:
                 return None
             w = ["%s → %s" % (same[0][3][0], same[1][1]), "%s → %s" % (same[1][3][0], same[2][1]), "%s → %s" % (same[2][3][0], same[0][1])]
-            return item("In %s, which example is correctly paired with the concept it illustrates?" % gname(u, g), "%s → %s" % (R.choice(ex), t), w,
+            return item("In %s, which example is correctly paired with the concept it illustrates?" % GNF(g), "%s → %s" % (R.choice(ex), t), w,
                         "This is an example of %s: %s." % (t, d))
         if k == 7:
-            out = [r for r in rows if r[0] != g and r[0] not in REL.get(g, ()) and g not in REL.get(r[0], ())]
+            out = [r for r in rows if r[0] != g and r[0] not in RELD.get(g, ()) and g not in RELD.get(r[0], ())]
             same = [r for j, r in enumerate(rows) if j != i and r[0] == g]
             if len(out) < 1 or len(same) < 2:
                 return None
             o = R.choice(out)
             R.shuffle(same)
-            return item("Three of these terms are concepts in %s. Which one is not?" % gname(u, g), o[1], [t, same[0][1], same[1][1]],
-                        "%s belongs to %s: %s." % (cap(o[1]), gname(u, o[0]), o[2]))
+            return item("Three of these terms are concepts in %s. Which one is not?" % GNF(g), o[1], [t, same[0][1], same[1][1]],
+                        "%s belongs to %s: %s." % (cap(o[1]), GNF(o[0]), o[2]))
         if k == 5:
             same = [r for j, r in enumerate(rows) if j != i and r[0] == g]
             R.shuffle(same)
             if len(same) < 3:
                 return None
             w = ["%s: %s" % (cap(same[0][1]), same[1][2]), "%s: %s" % (cap(same[1][1]), same[2][2]), "%s: %s" % (cap(same[2][1]), same[0][2])]
-            return item("In %s, which term is matched with its correct meaning?" % gname(u, g), "%s: %s" % (cap(t), d), w, "%s is %s." % (cap(t), d))
+            return item("In %s, which term is matched with its correct meaning?" % GNF(g), "%s: %s" % (cap(t), d), w, "%s is %s." % (cap(t), d))
         if k == 0:
             return item("Which term describes %s?" % d, t, _others(R, rows, i, 1), "%s is %s." % (cap(t), d))
         if k == 1:
@@ -87,20 +89,20 @@ def term_maker(u):
             return item("Which is the best example of %s?" % t, ex[0], _others(R, rows, i, 3), "%s is %s." % (cap(t), d))
         # accurate statement
         w = _others(R, rows, i, 2)[:3]
-        return item("Which statement about %s is accurate?" % gname(u, g), "%s is %s." % (cap(t), d), ["%s is %s." % (cap(t), x) for x in w],
+        return item("Which statement about %s is accurate?" % GNF(g), "%s is %s." % (cap(t), d), ["%s is %s." % (cap(t), x) for x in w],
                     "%s is %s." % (cap(t), d))
     return mk
 
 
-def researcher_maker(u):
-    rows = D.RESEARCHERS[u]
+def researcher_maker(u, rows=None, q1="Which psychologist is best known for %s?"):
+    rows = rows if rows is not None else D.RESEARCHERS[u]
 
     def mk(R, lv):
         i = R.randrange(len(rows))
         n, w = rows[i]
         others = shuf(R, [r for j, r in enumerate(rows) if j != i])
         if R.random() < .5:
-            return item("Which psychologist is best known for %s?" % w, n, [r[0] for r in others if r[0] != n], "%s is known for %s." % (n, w))
+            return item(q1 % w, n, [r[0] for r in others if r[0] != n], "%s is known for %s." % (n, w))
         return item("%s is best known for" % n, w, [r[1] for r in others if r[0] != n], "%s is known for %s." % (n, w))
     return mk
 
