@@ -56,8 +56,8 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
         for k, t in X['tools'].items(): cards.append(('/worksheets/tools/%s/%s/' % (code, k), k, t['n'], ''))
         block = '<section class="apt-s oth" id="tools"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (code, h(X['btn']))
         block += ''.join('<li><a href="%s">%s<b>%s</b>%s</a></li>' % (u, icon(i), h(t), '<i><img src="/worksheets/assets/flags/%s.svg" width="20" height="15" alt="" loading="lazy">%s</i>' % (f, h(NAME[f])) if f else '') for u, i, t, f in cards)
-        s = put(s, 'ap-tools', block + '</ul></section>' + js, '</main>')
+        s = put(s, 'ap-tools', block + '</ul></section>' + js, '<div class="feats">')
     else:
-        s = put(s, 'ap-tools', '<section class="apt-s oth" id="tools"><h2>便利ツール</h2><div class="sgrid"><a class="scard" href="https://www.eigo-duke.com/teach/toolindex.html"><b>便利ツール一覧</b><span>タイマー・計算・プリント作成など（英語漬け.com）</span></a></div></section>' + js, '</main>')
+        s = put(s, 'ap-tools', '<section class="apt-s oth" id="tools"><h2>便利ツール</h2><div class="sgrid"><a class="scard" href="https://www.eigo-duke.com/teach/toolindex.html"><b>便利ツール一覧</b><span>タイマー・計算・プリント作成など（英語漬け.com）</span></a></div></section>' + js, '<div class="feats">')
     open(p, 'w', encoding='utf8', newline='').write(s); n += 1
 print(n, 'pages')

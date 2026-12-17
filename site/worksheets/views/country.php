@@ -25,6 +25,7 @@ site_header($crumbs);
 <h1><?= h(sprintf(T('country_h1'), $country['name'])) ?></h1>
 <?= finder_box($country['lang'], array($country['code'])) ?>
 <?php home_country($country, $subjects, $gr, true); ?>
+<?= tools_section($country['lang'], array($country['code'])) ?>
 <section class="hm-about">
 <p><?= h($country['intro']) ?></p>
 <ul class="hm-stds">
@@ -32,7 +33,6 @@ site_header($crumbs);
 <?php } ?>
 </ul>
 </section>
-<?= tools_section($country['lang'], array($country['code'])) ?>
 </main>
 <?php
 echo breadcrumb_ld($crumbs), finder_js($country['lang']);

@@ -62,6 +62,8 @@ site_header(array());
 <?php } ?>
 <?php foreach ($feat as $n => $c) home_country($c, $by[$c['code']], $gr, $n === 0); ?>
 
+<?= tools_section($hl, $fcc) ?>
+
 <section class="hm-about">
 <h2><?= h($X['about_h']) ?></h2>
 <?php foreach ($X['about'] as $p) { ?><p><?= h($p) ?></p>
@@ -71,7 +73,6 @@ site_header(array());
 <details class="hm-faq"><summary><?= h($f[0]) ?></summary><p><?= h($f[1]) ?></p></details>
 <?php } ?>
 </section>
-<?= tools_section($hl, $fcc) ?>
 </main>
 <?= finder_js($hl) ?>
 <script>

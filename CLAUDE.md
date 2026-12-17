@@ -3919,18 +3919,18 @@ Egzamin ósmoklasisty: Język polski 7・Matematyka 10・Język angielski 7、Ma
 
 ## 学習ツールと検索バー（2026-12-17）
 
-国のトップ・言語のトップの **いちばん上に検索バー、いちばん下に学習ツール** を置いた（学習が先、ツールは後）。
+国のトップ・言語のトップの **いちばん上に検索バー、JLPT（無い国は単元一覧）のすぐ下・FAQ の上に学習ツール** を置いた（学習が先、ツールは後）。
 
 | 場所 | 中身 |
 |---|---|
 | `/worksheets/tools/{言語}/` `/worksheets/tools/{言語}/{ツール}/` | 18言語 × 10ツール。PHP の動的ページ（`views/tools.php` `views/tool.php`）。静的HTMLは増やさない |
 | `/worksheets/{国}/grade-calculator/` | 国別の成績計算 35か国（GPA・UCAS・CAO・PSLE・NCEA・Meritvärde・Notendurchschnitt など）。us-tx は us へ、ca-bc は ca-on へ 301 |
-| `inc/tools.php` | 言語の対応表・アイコン・`tools_section()`（下のボタン）・`finder_box()`（検索バー） |
+| `inc/tools.php` | 言語の対応表・アイコン・`tools_section()`（ツールのボタン）・`finder_box()`（検索バー） |
 | `inc/tools/*.json` | 文章と国別の計算ルール。**直接なおさず** `tools/study_tools/`（`text_a.txt` `text_b.txt` `grades.txt` `build.py`）を直して `python3 tools/study_tools/build.py` |
 | `assets/tools.js` `tools.css` | ツール本体（1ツール1関数）。入力はブラウザの中だけで使い、送信しない |
 | `assets/find.js` `find.css` `api/find.php` | 検索バー。ページ内のリンクはすぐ、単元名は使いはじめたときに `api/find.php?c=国` から読む（読むだけ） |
 
-- **公開の範囲は `inc/tools.php` の `TOOLS_LIVE_LANG` `TOOLS_LIVE_CC`**。いまはデンマーク（`da`・`dk`）だけの試し公開。ほかの国には何も出ず、URL も 404。広げるときはコードをカンマで足し（`''` で全部）、`patch_tools.py` を流す。
+- **公開の範囲は `inc/tools.php` の `TOOLS_LIVE_LANG` `TOOLS_LIVE_CC`**。いまは `''`＝全部の国（2026-12-17）。しぼるときはコードをカンマで書き（例 `da,de`）、`patch_tools.py` を流す。
 - **静的トップ（`site/top/**/index.html`）を作り直したら、必ず最後に `python3 tools/apu2_top/patch_tools.py`**。`<!-- ap-css -->` `<!-- ap-find -->` `<!-- ap-tools -->` の中だけを入れかえるので、何度流してもよい。流し忘れると検索バーとツールが消える。
 - find.css / find.js / tools.css / tools.js を変えたら `inc/tools.php` の `TOOLS_VER` を上げ、`patch_tools.py` も流す（静的トップの `?v=` がそろう）。
 - ツールを足す手順：`text_a.txt` `text_b.txt` の全18言語に1行ずつ → `build.py` → `inc/tools.php` の `tool_icon()` にアイコン → `assets/tools.js` に `G["slug"]` → `patch_tools.py` → `TOOLS_UPDATED` の日付。sitemap には自動で入る。

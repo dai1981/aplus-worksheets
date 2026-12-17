@@ -4,8 +4,8 @@
    tools_section() and finder_box() put the tool buttons and the search bar on the country and home pages. */
 
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
-define('TOOLS_LIVE_LANG', 'da');          // path codes of tool_langs()
-define('TOOLS_LIVE_CC', 'dk');            // countries with the grade calculator
+define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
+define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
 define('TOOLS_VER', '20261217a');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-17');   // lastmod in the sitemap: change it when the tools change
 
@@ -74,7 +74,7 @@ function tool_cards_html($cards, $flags = false) {
     foreach ($cards as $c) $h .= '<li><a href="' . h($c[0]) . '">' . tool_icon($c[1]) . '<b>' . h($c[2]) . '</b>' . ($flags && $c[3] !== '' ? '<i>' . flag_img($c[3]) . h(($k = get_country($c[3])) ? $k['name'] : '') . '</i>' : '') . '</a></li>';
     return $h . '</ul>';
 }
-/* tool buttons at the bottom of a country or home page (learning first, tools after) */
+/* tool buttons under the subjects and above the FAQ (learning first, tools after) */
 function tools_section($lang, $ccs = array()) {
     $code = tool_lang_of($lang);
     if (!tools_live($code)) return '';
