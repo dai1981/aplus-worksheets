@@ -79,7 +79,6 @@ site_header($crumbs);
 ?>
 <main class="sn-wrap">
 <h1><?= h($EN && $EXAM ? $gfull . ' Practice Questions' : gws($grade['name'], $subject['name'])) ?></h1>
-<?php if ($intro): ?><div class="sx-hero"><p><?= h($intro) ?></p></div><?php endif; ?>
 <?php if ($MIX): ?><div class="mx-sum" data-mx-sum="<?= h(json_encode($mxu, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"></div><div class="rv-box" hidden></div><?php endif; ?>
 
 <section class="lv" aria-label="Rank"<?= rank_attrs($seg[0], $seg[1], $seg[2], $units, gs($grade['name'], $subject['name']), 'card') ?>></section>
@@ -141,6 +140,7 @@ if (count($ograd) > 1): ?>
 <?php endforeach; ?>
 </section>
 <?php endif; ?>
+<?php if ($intro): ?><div class="sx-hero sx-about"><p><?= h($intro) ?></p></div><?php endif; ?>
 <?php if (trim($grade['intro']) !== ''): ?><div class="sx-hero sx-about"><p><?= h($grade['intro']) ?></p></div><?php endif; ?>
 </main>
 <?php

@@ -128,7 +128,7 @@ site_header($crumbs);
 <main class="sn-wrap">
 <span class="sn-grade"><?= h($gname . ' · ' . $country['standard']) ?></span>
 <h1><?= h($h1) ?></h1>
-<div class="sx-hero"><p><?= h(topic_blurb($defs[$tk], $seg[0])) ?> <?= h($intro) ?></p></div>
+<?php ob_start(); ?><div class="sx-hero"><p><?= h(topic_blurb($defs[$tk], $seg[0])) ?> <?= h($intro) ?></p></div><?php $HERO = ob_get_clean(); ?>
 
 <?php foreach ($full as $x): $u = $x['u']; $up = $gpath . $u['slug'] . '/'; ?>
 <section class="tg-skill">
@@ -158,6 +158,7 @@ site_header($crumbs);
 <?php endforeach; ?>
 </ul>
 <p class="tg-more"><a href="<?= url($tpath) ?>"><?= h($LB['all']) ?></a> · <a href="<?= url($gpath) ?>"><?= h(gws($gname, $sname)) ?></a></p>
+<?= str_replace('class="sx-hero"', 'class="sx-hero sx-about"', $HERO) ?>
 </main>
 <?php
 echo breadcrumb_ld($crumbs);

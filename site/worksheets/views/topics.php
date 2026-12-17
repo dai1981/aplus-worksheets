@@ -49,6 +49,7 @@ page_head(array(
 site_header($crumbs);
 ?>
 <main class="sn-wrap">
+<?php ob_start(); ?>
 <?php if ($pl): ?>
 <h1><?= h($subject['name']) ?> – karty pracy według działów</h1>
 <div class="sx-hero"><p>Każda strona działu zbiera wszystkie tematy z jednego działu, od pierwszej klasy, w której się pojawia, do ostatniej, zgodnie z dokumentem <?= h($country['standard']) ?>.</p></div>
@@ -95,6 +96,7 @@ site_header($crumbs);
 <h1><?= h($subject['name']) ?> Quizzes &amp; Worksheets by Topic</h1>
 <div class="sx-hero"><p>Each topic page collects every skill on that topic, from the first <?= h(strtolower(rtrim(T('grades'), 's'))) ?> it is taught to the last, aligned to the <?= h($country['standard']) ?>.</p></div>
 <?php endif; ?>
+<?php $TOP = ob_get_clean(); $HERO = preg_match('~<div class="sx-hero">.*?</div>~s', $TOP, $hm) ? $hm[0] : ''; echo str_replace($HERO, '', $TOP); ?>
 <ul class="sx-list">
 <?php foreach ($all as $tk => $units): $tp = $path . $tk . '/'; ?>
 <li><div class="m"><span class="t"><?= h(topic_name($defs[$tk], $seg[0])) ?></span>
@@ -103,6 +105,7 @@ site_header($crumbs);
   <p class="act"><a class="q" href="<?= url($tp) ?>"><?= h(topic_name($defs[$tk], $seg[0]) . ($pl ? ' – karty pracy' : ($nl ? ' – werkbladen' : ($vi ? ': phiếu bài tập' : ($th ? ': แบบฝึกหัด' : ($sv ? ' – arbetsblad' : ($trk ? ' çalışma kâğıtları' : ($idn ? '' : ($ko ? ' 학습지' : ($es ? ': fichas' : ($pt ? ': atividades' : ($it ? ': schede' : ($fr ? ' : fiches' : ($de ? ': Arbeitsblätter' : ($zh ? zt('學習單') : ' worksheets'))))))))))))))) ?></a></p></li>
 <?php endforeach; ?>
 </ul>
+<?= str_replace('class="sx-hero"', 'class="sx-hero sx-about"', $HERO) ?>
 </main>
 <?php
 echo breadcrumb_ld($crumbs);

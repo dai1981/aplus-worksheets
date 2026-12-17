@@ -58,6 +58,10 @@ def sandbox():
     if not os.path.isdir(os.path.join(SB, "tools")):
         os.makedirs(SB, exist_ok=True)
         subprocess.check_call(["cp", "-rs", HERE, os.path.join(SB, "tools")])
+    for f in os.listdir(HERE):
+        d = os.path.join(SB, "tools", f)
+        if not os.path.lexists(d):
+            os.symlink(os.path.join(HERE, f), d)
     os.makedirs(os.path.join(SB, "content"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "content", "catalog.json"), os.path.join(SB, "content"))
     open(os.path.join(SB, "run_shift.py"), "w").write(G.RUN_SHIFT)
@@ -110,6 +114,7 @@ def fx(s):
                  ("spanners", "wrenches"), ("spanner", "wrench"), (" Nm", " N·m"), ("the moment about", "the torque about"), ("The moment about", "The torque about")):
         s = s.replace(a, b)
     s = ph_sci.us(s)
+    s = re.sub(r"\b([12]),(\d{2}0)s\b", r"\1\2s", s)
     s = re.sub(r"(?<![\d.,])(\d{7,})(?![\d.,])", lambda m: "{:,}".format(int(m.group(1))), s)
     s = re.sub(r"\b([Aa]) (?=(?:8[\d.,]*|1[18](?:\.\d+)?)\b)", r"\1n ", s)
     return s
@@ -140,7 +145,7 @@ def shape(it):
 
 DROP = None
 HIST = False
-YRC = re.compile(r"(?<![\d,])([129]),(\d{3})(?![\d,])")
+YRC = re.compile(r"(?<![\d,$])([129]),(\d{3})(?!\d)")
 
 
 def _yr(m):
@@ -182,7 +187,7 @@ def ph_sci_bad(t):
     return bool(_BRIT.search(t))
 
 
-def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
+def pool(srcs, need, step=8, kmax=64, own=None, cap=None, k0=0):
     sandbox()
     got = {s: [] for s in srcs}
     seen = set()
@@ -191,7 +196,7 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
     k = 1
     while True:
         with ThreadPoolExecutor(max_workers=min(8, max(1, len(srcs)))) as ex:
-            res = list(ex.map(lambda s: [p for p in (variant(s, j) for j in range(k, k + step)) if p], srcs))
+            res = list(ex.map(lambda s: [p for p in (variant(s, j + k0) for j in range(k, k + step)) if p], srcs))
         for s, paths in zip(srcs, res):
             for p in paths:
                 u = json.load(open(p))
@@ -219,10 +224,10 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
 
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
-    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych, us_ap_gov, us_ap_hug, us_ap_ush, us_ap_wh, us_adult_own
+    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych, us_ap_gov, us_ap_hug, us_ap_ush, us_ap_wh, us_adult_own, us_ap_physc
     out = []
     for n, name in spec:
-        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS.get(name) or us_ap_gov.MAKERS.get(name) or us_ap_hug.MAKERS.get(name) or us_ap_ush.MAKERS.get(name) or us_ap_wh.MAKERS.get(name) or us_adult_own.MAKERS[name]
+        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS.get(name) or us_ap_gov.MAKERS.get(name) or us_ap_hug.MAKERS.get(name) or us_ap_ush.MAKERS.get(name) or us_ap_wh.MAKERS.get(name) or us_ap_physc.MAKERS.get(name) or us_adult_own.MAKERS[name]
         R = random.Random("ap-own:" + name)
         got = 0
         for t in range(tries):
@@ -278,7 +283,7 @@ def make(sect, u, sort, dry):
     R = random.Random(2100000 + 1000 * (UN.ORDER.index(sect) + 1) + sort)
     global DROP
     DROP = re.compile(u["drop"]) if u.get("drop") else None
-    got, tot = pool(u["src"], 1150, own=u.get("own"))
+    got, tot = pool(u["src"], 1150, own=u.get("own"), k0=u.get("k0", 0))
     sets, n = G.arrange(got, R)
     if not sets:
         BAD.append((u["slug"], "only %d sets (%d unique)" % (n, tot)))
