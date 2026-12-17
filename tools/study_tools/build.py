@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Study tools: text_a.txt, text_b.txt, text_c.txt (words of every language) and grades.txt (grade calculator of every country)
+"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt (words of every language) and grades.txt (grade calculator of every country)
 -> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
 U='start pause reset lap full names spin take ngroups size make copy copied ndice total roll tables practice chart next check right upto count answers fresh print text words chars nosp sents paras read min sec p1 p2 p3 p4 result again know flip cards done timeup error winner name date add subject grade weight avg need goal nextw group'.split()
 V='num den exam rows cols shuffle board nocards free grid draw numbers from to erase focus brk longbrk rounds lined graph dots handw music spacing'.split()   # labels of text_c.txt
+W='diag rev bpm beats tap length mass temp area volume speed time list mean median mode range howmany smallest largest sd limit sens loud quiet mic qrtext dl'.split()   # labels of text_d.txt
 L={};c=None
-for f in('text_a.txt','text_b.txt','text_c.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -16,6 +17,7 @@ for f in('text_a.txt','text_b.txt','text_c.txt'):
       v=v[0].split(';');assert len(v)==len(U)==60,(c,len(v));c['u']=dict(zip(U,v))
       for p in('p1','p2','p3','p4'):assert '{a}' in c['u'][p] and '{b}' in c['u'][p]
     elif k=='v':v=v[0].split(';');assert len(v)==len(V),c;c['u'].update(zip(V,v))
+    elif k=='w':v=v[0].split(';');assert len(v)==len(W),c;c['u'].update(zip(W,v))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])

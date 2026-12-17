@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218c');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218d');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -61,6 +61,12 @@ function tool_icon($slug) {
         'weekly-study-planner' => '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 9v12M8 2.500V6M16 2.500V6"/><path d="M11 12.500h3M16 12.500h2M11 16.500h2M15.500 16.500H18" stroke-width="2.400"/>',
         'study-timer' => '<circle cx="12" cy="13" r="8.500"/><path d="M12 13V8M12 13l3.500 2M9 2h6M4 20.500l1.500-1.500M20 20.500L18.500 19"/>',
         'printable-paper' => '<path d="M5 2.500h14v19H5z"/><path d="M8 7h8M8 10.500h8M8 14h8M8 17.500h8"/>',
+        'word-search-maker' => '<path d="M3 3.500h4M5 3.500V9M10 9l2-5.500L14 9M10.600 7.500h2.800M3.500 13v5.500M3.500 13H7M3.500 15.600h2.700"/><circle cx="14.500" cy="15" r="4.500"/><path d="M18 18.500l3 3" stroke-width="2.400"/>',
+        'metronome' => '<path d="M8.500 3h7L19 21H5zM6.200 15.500h11.600"/><path d="M12 15.500L18.500 5"/><circle cx="16.300" cy="8.600" r="1.300"/>',
+        'unit-converter' => '<path d="M2.500 4h19v6h-19zM6 4v2.500M9.500 4v3.500M13 4v2.500M16.500 4v3.500"/><path d="M4 16h15M16 13l3 3-3 3M20 20.500H7"/>',
+        'average-calculator' => '<path d="M3 21h18M5.500 21v-6M10 21V8M14.500 21v-9M19 21V5"/><path d="M2.500 11.500h19" stroke-dasharray="2.400 2.600"/>',
+        'noise-meter' => '<path d="M3.500 17a8.500 8.500 0 0 1 17 0"/><path d="M12 17l4-5.500M3.500 17h17M12 4.500v2M5 8l1.300 1.300M19 8l-1.300 1.300"/><path d="M8 20.500h8"/>',
+        'qr-code-generator' => '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M6.500 6.500h.01M17.500 6.500h.01M6.500 17.500h.01M14.500 14.500h.01M20.500 14.500h.01M17.500 17.500h.01M14.500 20.500h.01M20.500 20.500h.01" stroke-width="2.600"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . (isset($P[$slug]) ? preg_replace('/(\.\d*?[1-9])0+(?=\D)/', '$1', $P[$slug]) : '') . '</svg>';
