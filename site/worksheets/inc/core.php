@@ -1839,6 +1839,13 @@ function js_text($lang) {
                    'nb' => 'Nå kjører vi!', 'da' => 'Så kører vi!', 'id' => 'Ayo mulai!', 'fr' => 'C’est parti !', 'pt-BR' => 'Vamos lá!',
                    'es' => '¡Vamos!', 'it' => 'Si parte!', 'ja' => 'さあ、行こう！', 'ko' => '출발!') as $l => $v)
         if (isset($J[$l])) $J[$l]['letsGo'] = $v;
+    // the bubble on the progress bar: how many more correct answers until the next star
+    foreach (array('en' => '{n} more correct for ★', 'zh-TW' => '再答對 {n} 題得 ★', 'zh-CN' => '再答对 {n} 题得 ★', 'de' => 'Noch {n} richtige bis ★',
+                   'tr' => '★ için {n} doğru daha', 'vi' => 'Đúng thêm {n} câu để có ★', 'th' => 'ตอบถูกอีก {n} ข้อได้ ★', 'nl' => 'Nog {n} goed voor ★',
+                   'pl' => 'Jeszcze {n} dobrze do ★', 'sv' => '{n} rätt till ★', 'nb' => '{n} riktige til ★', 'da' => '{n} rigtige til ★',
+                   'id' => 'Benar {n} lagi dapat ★', 'fr' => 'Encore {n} bonnes réponses pour ★', 'pt-BR' => 'Mais {n} acertos para ★',
+                   'es' => '{n} aciertos más para ★', 'it' => 'Ancora {n} giuste per ★', 'ja' => 'あと{n}問正解で★', 'ko' => '{n}문제 더 맞히면 ★') as $l => $v)
+        foreach ($J as $jl => $_) if ($jl === $l || strpos($jl, $l . '-') === 0) $J[$jl]['toStar'] = $v;
     $J['en-GB'] = array_merge($J['en'], array(
         'confirm' => 'Clear all saved scores for this year?',
         'tier' => array('above' => 'Above Average', 'sight' => 'Top in Sight', 'class' => 'Top of the Class',

@@ -222,12 +222,15 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None, k0=0):
             return {s: v for s, v in got.items() if v}, tot
 
 
+OWN_MODS = ["us_ap_own", "us_ap_own2", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit"]
+
+
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
-    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych, us_ap_gov, us_ap_hug, us_ap_ush, us_ap_wh, us_adult_own, us_ap_physc
+    import us_ap_own, us_adult_own
     out = []
     for n, name in spec:
-        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS.get(name) or us_ap_gov.MAKERS.get(name) or us_ap_hug.MAKERS.get(name) or us_ap_ush.MAKERS.get(name) or us_ap_wh.MAKERS.get(name) or us_ap_physc.MAKERS.get(name) or us_adult_own.MAKERS[name]
+        mk = next((m.MAKERS[name] for m in map(__import__, OWN_MODS) if name in m.MAKERS), None) or us_adult_own.MAKERS[name]
         R = random.Random("ap-own:" + name)
         got = 0
         for t in range(tries):
@@ -253,7 +256,7 @@ def own_items(spec, seen, shp, cap, tries=60000):
 
 
 FAQ_BAD = re.compile(r"worksheet|Year \d|KS\d|[Kk]ey [Ss]tage|National Curriculum|programmes? of study|NCERT|CBSE|Class \d|"
-                     r"Grade \d|Ontario|Australia|India|A level|GCSE|NGSS|syllabus|curriculum|textbook|chapter", re.I)
+                     r"Grade \d|Ontario|Australia|India|A level|GCSE|NGSS|syllabus|curriculum|textbook|chapter|\bSAT\b|\bACT\b|PSAT", re.I)
 
 
 def texts(u):

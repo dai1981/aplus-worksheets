@@ -21,16 +21,34 @@ SECT = {
     "human-geography": ("Human Geography", CB + "ap-human-geography", "practice in the style of the AP Human Geography exam, College Board Course and Exam Description"),
     "world-history": ("World History: Modern", CB + "ap-world-history-modern", "practice in the style of the AP World History: Modern exam, College Board Course and Exam Description"),
     "us-history": ("U.S. History", CB + "ap-united-states-history", "practice in the style of the AP U.S. History exam, College Board Course and Exam Description"),
+    "computer-science-principles": ("Computer Science Principles", CB + "ap-computer-science-principles",
+                                    "practice in the style of the AP Computer Science Principles exam, College Board Course and Exam Description"),
+    "computer-science-a": ("Computer Science A", CB + "ap-computer-science-a", "practice in the style of the AP Computer Science A exam, College Board Course and Exam Description (2025)"),
+    "physics-c-mechanics": ("Physics C: Mechanics", CB + "ap-physics-c-mechanics", "practice in the style of the AP Physics C: Mechanics exam, College Board Course and Exam Description (2024)"),
+    "physics-c-electricity-and-magnetism": ("Physics C: E&M", CB + "ap-physics-c-electricity-and-magnetism",
+                                            "practice in the style of the AP Physics C: Electricity and Magnetism exam, College Board Course and Exam Description (2024)"),
+    "english-language": ("English Language and Composition", CB + "ap-english-language-and-composition",
+                         "practice in the style of the AP English Language and Composition exam, College Board Course and Exam Description"),
+    "english-literature": ("English Literature and Composition", CB + "ap-english-literature-and-composition",
+                           "practice in the style of the AP English Literature and Composition exam, College Board Course and Exam Description"),
+    "spanish-language": ("Spanish Language and Culture", CB + "ap-spanish-language-and-culture",
+                         "practice in the style of the AP Spanish Language and Culture exam, College Board Course and Exam Description"),
+    "french-language": ("French Language and Culture", CB + "ap-french-language-and-culture",
+                        "practice in the style of the AP French Language and Culture exam, College Board Course and Exam Description"),
+    "german-language": ("German Language and Culture", CB + "ap-german-language-and-culture",
+                        "practice in the style of the AP German Language and Culture exam, College Board Course and Exam Description"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography", "us-history", "world-history"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology", "us-government-and-politics", "human-geography", "us-history", "world-history", "computer-science-principles", "computer-science-a", "physics-c-mechanics", "physics-c-electricity-and-magnetism", "english-language", "english-literature", "spanish-language", "french-language", "german-language"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
+
+
+TEXT_MODS = ["us_ap_own", "us_ap_econ", "us_ap_psych", "us_ap_gov", "us_ap_hug", "us_ap_ush", "us_ap_wh", "us_ap_physc", "us_ap_lang", "us_ap_lit"]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
     if text:
-        import us_ap_own, us_ap_econ, us_ap_psych
-        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT.get(text) or __import__("us_ap_gov").TEXT.get(text) or __import__("us_ap_hug").TEXT.get(text) or __import__("us_ap_ush").TEXT.get(text) or __import__("us_ap_wh").TEXT[text]
+        b, f = next(m.TEXT[text] for m in map(__import__, TEXT_MODS) if text in getattr(m, "TEXT", {}))
         return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
                     kb=kb, ks=ks, std=std, src=src, own=own, body=b, faq=f, drop=drop)
     return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
@@ -627,39 +645,39 @@ def ush():
         U("period-1-1491-1607", 1, "Period 1: 1491–1607", "Period 1: 1491–1607", "Contact changed both hemispheres",
           "Native societies, European exploration, the Columbian Exchange and Spanish colonization.",
           "Native American societies before European contact, European exploration in the Americas, the Columbian Exchange, labor, slavery and caste in the Spanish colonial system, cultural interactions between Europeans, Native Americans and Africans",
-          [], own=O(1, 420), text="h1", short="Period 1: 1491–1607"),
+          [], own=O(1, 420), text="u1", short="Period 1: 1491–1607"),
         U("period-2-1607-1754", 2, "Period 2: 1607–1754", "Period 2: 1607–1754", "Colonies grew in different ways",
           "Colonial regions, labor and slavery, Native relations, religion and British imperial policy.",
           "European colonization, the regions of British colonies, transatlantic trade, interactions between American Indians and Europeans, slavery in the British colonies, colonial society and culture",
-          H("colonial-america-and-the-revolution"), own=O(2, 360), text="h2", short="Period 2: 1607–1754"),
+          H("colonial-america-and-the-revolution"), own=O(2, 360), text="u2", short="Period 2: 1607–1754"),
         U("period-3-1754-1800", 3, "Period 3: 1754–1800", "Period 3: 1754–1800", "Taxes led to independence",
           "The French and Indian War, the Revolution, the Articles, the Constitution and the early republic.",
           "The Seven Years’ War, taxation without representation, philosophical foundations of the American Revolution, the American Revolution, the influence of revolutionary ideals, the Articles of Confederation, the Constitutional Convention and debates over ratification, the Constitution, shaping a new republic, developing an American identity, movement in the early republic",
-          H("colonial-america-and-the-revolution", "the-constitution-and-the-early-republic"), own=O(3, 260), text="h3", short="Period 3: 1754–1800"),
+          H("colonial-america-and-the-revolution", "the-constitution-and-the-early-republic"), own=O(3, 260), text="u3", short="Period 3: 1754–1800"),
         U("period-4-1800-1848", 4, "Period 4: 1800–1848", "Period 4: 1800–1848", "Markets and democracy expanded",
           "Jeffersonian and Jacksonian politics, the market revolution, reform, westward expansion and slavery.",
           "The rise of political parties and the era of Jefferson, politics and regional interests, America on the world stage, market revolution, expanding democracy, Jackson and federal power, the development of an American culture, the Second Great Awakening, reform movements, African Americans in the early republic, the society of the South in the early republic",
-          H("the-constitution-and-the-early-republic", "westward-expansion-and-reform"), own=O(4, 260), text="h4", short="Period 4: 1800–1848"),
+          H("the-constitution-and-the-early-republic", "westward-expansion-and-reform"), own=O(4, 260), text="u4", short="Period 4: 1800–1848"),
         U("period-5-1844-1877", 5, "Period 5: 1844–1877", "Period 5: 1844–1877", "Expansion split the nation",
           "Manifest Destiny, the sectional crisis, the Civil War and Reconstruction.",
           "Manifest Destiny, the Mexican–American War, the Compromise of 1850, sectional conflict, failure of compromise, election of 1860 and secession, military conflict in the Civil War, government policies during the Civil War, Reconstruction, failure of Reconstruction",
-          H("westward-expansion-and-reform", "civil-war-and-reconstruction"), own=O(5, 260), text="h5", short="Period 5: 1844–1877"),
+          H("westward-expansion-and-reform", "civil-war-and-reconstruction"), own=O(5, 260), text="u5", short="Period 5: 1844–1877"),
         U("period-6-1865-1898", 6, "Period 6: 1865–1898", "Period 6: 1865–1898", "Industry remade the nation",
           "Industry and big business, labor, immigration and cities, the West and Native Americans, the Gilded Age and Populism.",
           "Westward expansion: economic development, social and cultural development, the New South, technological innovation, the rise of industrial capitalism, labor in the Gilded Age, immigration and migration, responses to immigration, development of the middle class, reform in the Gilded Age, controversies over the role of government, politics in the Gilded Age",
-          H("industrialization-and-immigration", "civil-war-and-reconstruction"), own=O(6, 260), text="h6", short="Period 6: 1865–1898"),
+          H("industrialization-and-immigration", "civil-war-and-reconstruction"), own=O(6, 260), text="u6", short="Period 6: 1865–1898"),
         U("period-7-1890-1945", 7, "Period 7: 1890–1945", "Period 7: 1890–1945", "Government grew to meet crises",
           "The Progressive Era, imperialism, World War I, the 1920s, the Depression, the New Deal and World War II.",
           "Imperialism, the Spanish–American War, the Progressives, World War I, the 1920s: innovations, cultures and migration, the Great Depression, the New Deal, interwar foreign policy, World War II: mobilization and military, postwar diplomacy",
-          H("progressive-era-and-imperialism", "world-war-i-and-the-1920s", "great-depression-and-the-new-deal", "world-war-ii"), own=O(7, 180), text="h7", short="Period 7: 1890–1945"),
+          H("progressive-era-and-imperialism", "world-war-i-and-the-1920s", "great-depression-and-the-new-deal", "world-war-ii"), own=O(7, 180), text="u7", short="Period 7: 1890–1945"),
         U("period-8-1945-1980", 8, "Period 8: 1945–1980", "Period 8: 1945–1980", "Containment and civil rights",
           "The Cold War, civil rights movements, postwar society, the Great Society, Vietnam and the 1970s.",
           "The Cold War from 1945 to 1980, the Red Scare, economy after 1945, culture after 1945, early steps in the civil rights movement, America as a world power, the Vietnam War, the Great Society, the African American civil rights movement, the civil rights movement expands, youth culture of the 1960s, the environment and natural resources, society in transition",
-          H("the-cold-war", "the-civil-rights-movement", "modern-america"), own=O(8, 220), text="h8", short="Period 8: 1945–1980"),
+          H("the-cold-war", "the-civil-rights-movement", "modern-america"), own=O(8, 220), text="u8", short="Period 8: 1945–1980"),
         U("period-9-1980-present", 9, "Period 9: 1980–Present", "Period 9: 1980–Present", "Conservatism and globalization",
           "The conservative resurgence, the end of the Cold War, the War on Terror, globalization and demographic change.",
           "Reagan and conservatism, the end of the Cold War, a changing economy, migration and immigration in the 1990s and 2000s, challenges of the twenty-first century",
-          H("modern-america", "the-cold-war"), own=O(9, 360), text="h9", short="Period 9: 1980–Present"),
+          H("modern-america", "the-cold-war"), own=O(9, 360), text="u9", short="Period 9: 1980–Present"),
     ]
 
 
@@ -710,7 +728,304 @@ def wh():
     ]
 
 
+def CSP(*sl):
+    return ["us/computer-science/ap-computer-science-principles/%s@us_cs.py ap-computer-science-principles" % x for x in sl]
+
+
+def CSA(*sl):
+    return ["us/computer-science/ap-computer-science-a/%s@us_cs.py ap-computer-science-a" % x for x in sl]
+
+
+def INTRO(*sl):
+    return ["us/computer-science/intro-to-computer-science/%s@us_cs.py intro-to-computer-science" % x for x in sl]
+
+
+def UB(slug, n, dom, title, kb, ks, std, src, short=None, own=None, drop=None):
+    u = U(slug, n, dom, title, kb, ks, std, src, short=short, own=own, drop=drop)
+    u["code"] = "Big Idea %d: %s" % (n, dom)
+    return u
+
+
+def csp():
+    return [
+        UB("creative-development", 1, "Creative Development", "Creative Development", "Programs are built, tested and fixed",
+           "Collaboration, program purpose and function, the design process, and finding and fixing errors.",
+           "Collaboration, program function and purpose, program design and development, identifying and correcting errors (syntax, logic, run-time and overflow errors, testing)",
+           CSP("collaboration-and-program-design", "identifying-and-correcting-errors")),
+        UB("data", 2, "Data", "Data", "Bits can represent anything",
+           "Binary numbers and overflow, lossless and lossy compression, and extracting information from data.",
+           "Binary numbers, data compression, extracting information from data, using programs with data",
+           CSP("binary-numbers-and-overflow", "data-compression", "extracting-information-from-data")),
+        UB("variables-conditionals-and-iteration", 3, "Algorithms and Programming", "Variables, Conditionals and Iteration", "Trace the code line by line",
+           "Variables and assignment, expressions, strings, Boolean expressions, conditionals, nested conditionals and loops.",
+           "Variables and assignments, data abstraction, mathematical expressions, strings, Boolean expressions, conditionals, nested conditionals, iteration, developing algorithms",
+           CSP("variables-and-expressions", "boolean-expressions-and-conditionals", "iteration", "developing-algorithms"),
+           short="Variables, Conditionals and Iteration"),
+        UB("lists-procedures-and-algorithms", 3, "Algorithms and Programming", "Lists, Procedures and Algorithms", "Lists start at index 1",
+           "Lists and list traversal, procedures and parameters, libraries, searching, efficiency, simulations and random values.",
+           "Lists, binary search, calling procedures, developing procedures, libraries, random values, simulations, algorithmic efficiency, undecidable problems",
+           CSP("lists", "procedures-and-libraries", "searching-and-algorithmic-efficiency", "simulations-and-random-values"),
+           short="Lists, Procedures and Algorithms"),
+        UB("computer-systems-and-networks", 4, "Computer Systems and Networks", "Computer Systems and Networks", "Redundancy keeps the Internet working",
+           "The Internet and its protocols, fault tolerance, and parallel and distributed computing with speedup.",
+           "The Internet, fault tolerance, parallel and distributed computing",
+           CSP("the-internet", "fault-tolerance", "parallel-and-distributed-computing") + INTRO("networks-and-topologies", "protocols-and-layers")),
+        UB("impact-of-computing", 5, "Impact of Computing", "Impact of Computing", "Every innovation has trade-offs",
+           "Beneficial and harmful effects, the digital divide, bias, crowdsourcing, legal and ethical concerns, and safe computing.",
+           "Beneficial and harmful effects, digital divide, computing bias, crowdsourcing, legal and ethical concerns, safe computing",
+           CSP("beneficial-and-harmful-effects", "computing-bias-and-crowdsourcing", "legal-and-ethical-concerns", "safe-computing") + INTRO("ethics-law-and-the-environment", "network-security")
+           + ["us/computer-science/grade-7/cyber-security@us_cs.py grade-7", "us/computer-science/grade-8/encryption@us_cs.py grade-8", "us/computer-science/grade-6/online-safety-and-digital-citizenship@us_cs.py grade-6"]),
+    ]
+
+
+def csa():
+    return [
+        U("using-objects-and-methods", 1, "Using Objects and Methods", "Using Objects and Methods", "Types decide what an expression does",
+          "Primitive types, casting, the Math class, objects and references, and String methods.",
+          "Algorithms and Java, variables and primitive data types, expressions and output, assignment and input, casting and range of variables, compound assignment operators, application program interface and libraries, documentation with comments, method signatures, calling class methods, Math class, objects: instances of classes, object creation and storage, calling instance methods, String manipulation, String methods",
+          CSA("variables-and-primitive-types", "casting-and-ranges", "the-math-class", "objects-and-references", "string-methods")),
+        U("selection-and-iteration", 2, "Selection and Iteration", "Selection and Iteration", "Trace the loop one pass at a time",
+          "Boolean expressions, if statements, comparing objects, while and for loops, String algorithms and nested loops.",
+          "Algorithms with selection and repetition, Boolean expressions, if statements, nested if statements, compound Boolean expressions, comparing Boolean expressions, while loops, for loops, implementing selection and iteration algorithms, implementing String algorithms, nested iteration, informal run-time analysis",
+          CSA("boolean-expressions-and-if-statements", "equivalent-boolean-expressions-and-comparing-objects", "while-and-for-loops", "string-algorithms-and-nested-loops")),
+        U("class-creation", 3, "Class Creation", "Class Creation", "A class bundles data with behavior",
+          "Writing classes with constructors and methods, encapsulation, scope, static variables and this.",
+          "Abstraction and program design, impact of program design, anatomy of a class, constructors, methods: how to write them, methods: passing and returning references of an object, class variables and methods, scope and access, this keyword",
+          CSA("writing-classes", "methods-scope-and-static", "objects-and-references")),
+        U("arrays-arraylists-and-text-files", 4, "Data Collections", "Arrays, ArrayLists and Text Files", "Indexes run from 0 to length − 1",
+          "Arrays and array algorithms, ArrayList methods and traversals, wrapper classes and reading text files.",
+          "Ethical and social issues around data collection, introduction to using data sets, array creation and access, array traversals, implementing array algorithms, using text files, wrapper classes, ArrayList methods, ArrayList traversals, implementing ArrayList algorithms",
+          CSA("arrays", "arraylist", "text-files-wrappers-and-data"), short="Arrays, ArrayLists and Text Files"),
+        U("2d-arrays-searching-sorting-and-recursion", 4, "Data Collections", "2D Arrays, Searching, Sorting and Recursion", "Row first, then column",
+          "2D array traversal, linear and binary search, selection and insertion sort, merge sort and recursion.",
+          "2D array creation and access, 2D array traversals, implementing 2D array algorithms, searching algorithms, sorting algorithms, recursion, recursive searching and sorting",
+          CSA("2d-arrays", "searching-and-sorting", "recursion"), short="2D Arrays, Searching, Sorting and Recursion"),
+    ]
+
+
+def physc_mech():
+    p1 = {u["slug"]: u for u in physics1()}
+
+    def C(slug, n, title, kb, ks, own, extra=()):
+        u = p1[slug]
+        v = U(slug, n, u["dom"], title, kb, ks, u["std"] + ", using calculus where needed", list(u["src"]) + list(extra), short=u["short"], own=own, text="c%d" % n)
+        v["k0"] = 100
+        return v
+    return [
+        C("kinematics", 1, "Kinematics", "Velocity is dx/dt, acceleration dv/dt", "Motion in one and two dimensions with derivatives and integrals, drag, projectiles and relative motion.",
+          [(650, "pc_kin")]),
+        C("force-and-translational-dynamics", 2, "Force and Translational Dynamics", "Net force equals ma", "Newton’s laws, friction, inclines, Atwood machines, circular motion, drag and time-varying forces.",
+          [(650, "pc_dyn")]),
+        C("work-energy-and-power", 3, "Work, Energy, and Power", "Work is the integral of F dx", "Work by variable forces, springs, potential energy curves and F = −dU/dx, conservation of energy and power.",
+          [(650, "pc_work")]),
+        C("linear-momentum", 4, "Linear Momentum", "Impulse is the area under F(t)", "Impulse integrals, center of mass of particles and rods, elastic and inelastic collisions and the ballistic pendulum.",
+          [(650, "pc_mom")]),
+        C("torque-and-rotational-dynamics", 5, "Torque and Rotational Dynamics", "Torque equals Iα", "Moment of inertia, the parallel-axis theorem, torque, rotational kinematics and massive pulleys.",
+          [(650, "pc_rot"), (150, "rot_kin"), (120, "torque")]),
+        C("energy-and-momentum-of-rotating-systems", 6, "Energy and Momentum of Rotating Systems", "Rolling adds rotational energy", "Rolling without slipping, rotational kinetic energy, angular momentum and its conservation.",
+          [(600, "pc_rot2"), (200, "rot_energy"), (150, "ang_mom")]),
+        C("oscillations", 7, "Oscillations", "x(t) = A cos(ωt + φ)", "Simple harmonic motion from x(t), springs, physical pendulums, maximum speed and acceleration, and energy.",
+          [(550, "pc_osc"), (200, "shm"), (300, "shm2")]),
+    ]
+
+
+def physc_em():
+    p2 = {u["slug"]: u for u in physics2()}
+
+    def C(n, slug, dom, kb, ks, std, src, own):
+        v = U(slug, n, dom, dom, kb, ks, std, src, own=own, text="c%d" % n)
+        v["k0"] = 100
+        return v
+    return [
+        C(8, "electric-charges-fields-and-gausss-law", "Electric Charges, Fields, and Gauss’s Law", "Flux equals enclosed charge over ε₀",
+          "Coulomb’s law, electric fields of point and continuous charges, flux and Gauss’s law for spheres, lines and planes.",
+          "Charge and electric force, electric fields, electric fields of continuous charge distributions, electric flux, Gauss’s law",
+          p2["electric-force-field-and-potential"]["src"], [(700, "pc_gauss")]),
+        C(9, "electric-potential", "Electric Potential", "E is −dV/dx", "Electric potential of point charges, potential difference, potential energy and finding E from V.",
+          "Electric potential energy, electric potential, electric potential from continuous charges, conservation of electric energy",
+          p2["electric-force-field-and-potential"]["src"], [(700, "pc_pot")]),
+        C(10, "conductors-and-capacitors", "Conductors and Capacitors", "C = ε₀A/d, U = ½CV²",
+          "Conductors in equilibrium, capacitance, series and parallel capacitors, energy storage and dielectrics.",
+          "Electrostatics with conductors, redistribution of charge between conductors, capacitors, dielectrics",
+          P(IN12S, "electrostatic-potential-and-capacitance") + P(UK13S, "capacitors-and-magnetic-fields"), [(680, "pc_cap")]),
+        C(11, "electric-circuits", "Electric Circuits", "τ = RC sets the timing",
+          "Current, resistance, Ohm’s law, Kirchhoff’s rules, power and RC circuits that charge and discharge.",
+          "Electric current, simple circuits, resistance and resistivity, electric power, compound direct current circuits, Kirchhoff’s loop rule, Kirchhoff’s junction rule, resistor-capacitor (RC) circuits",
+          p2["electric-circuits"]["src"], [(450, "pc_rc"), (300, "circuits2")]),
+        C(12, "magnetic-fields-and-electromagnetism", "Magnetic Fields and Electromagnetism", "Ampère’s law gives B = μ₀I/(2πr)",
+          "Forces on moving charges and wires, Biot–Savart and Ampère’s law for wires, loops and solenoids.",
+          "Magnetism and moving charges, magnetic fields of current-carrying wires and the Biot–Savart law, Ampère’s law",
+          P(IN12S, "moving-charges-and-magnetism", "magnetism-and-matter") + P(USP, "electric-and-magnetic-fields") + P(BCS12, "magnetic-forces-and-induction"), [(700, "pc_mag")]),
+        C(13, "electromagnetic-induction", "Electromagnetic Induction", "emf equals −dΦ/dt",
+          "Magnetic flux, Faraday’s and Lenz’s laws, motional emf, inductance, RL and LC circuits.",
+          "Magnetic flux, electromagnetic induction, induced currents and magnetic forces, inductance, magnetic energy, resistor-inductor (LR) circuits, LC circuits",
+          P(IN12S, "electromagnetic-induction", "alternating-current") + P(USP, "electromagnetism-and-induction") + P(AU12, "electromagnetism"), [(600, "pc_ind")]),
+    ]
+
+
+def ELA(g, *sl):
+    return ["us/ela/%s/%s@ela_run.py %s" % (g, x, g) for x in sl]
+
+
+def UKE(y, *sl):
+    return ["uk/english/year-%d/%s@uk_eng.py year-%d" % (y, x, y) for x in sl]
+
+
+def SAT(*sl):
+    return ["us/sat/reading-and-writing/%s@us_sat.py reading-and-writing" % x for x in sl]
+
+
+def ACT(*sl):
+    return ["us/act/english/%s@us_act.py english" % x for x in sl]
+
+
+def US(slug, n, dom, title, kb, ks, std, src, own, text):
+    u = U(slug, n, dom, title, kb, ks, std, src, own=own, text=text)
+    u["code"] = dom
+    return u
+
+
+def eng_lang():
+    return [
+        US("rhetorical-situation", 1, "Rhetorical Situation", "Rhetorical Situation", "Who speaks, to whom, why now?",
+           "Exigence, audience, purpose, context and the speaker’s choices, and the appeals to ethos, pathos and logos.",
+           "Explain how writers’ choices reflect the components of the rhetorical situation: exigence, audience, writer, purpose, context and message",
+           ELA("grade-7", "authors-point-of-view") + ELA("grades-9-10", "rhetorical-appeals") + SAT("text-structure-and-purpose") + UKE(7, "purpose-and-text-types", "formal-and-informal-language"),
+           [(450, "lang_situation"), (80, "lang_sit"), (100, "lang_excerpt")], "l1"),
+        US("claims-and-evidence", 2, "Claims and Evidence", "Claims and Evidence", "Evidence must fit the claim",
+           "Kinds of claims, kinds of evidence, commentary, qualifiers, counterarguments, concessions and rebuttals.",
+           "Identify and describe the claims and evidence of an argument; analyze how writers use evidence to support claims and address counterarguments",
+           ELA("grade-6", "claims-and-evidence") + ELA("grade-8", "relevant-and-irrelevant-evidence", "conflicting-information") + ELA("grades-11-12", "argument-structure", "evaluating-sources")
+           + SAT("command-of-evidence-textual"), [(26, "lang_claimtype"), (24, "lang_evidence"), (140, "lang_clm")], "l2"),
+        US("reasoning-and-organization", 3, "Reasoning and Organization", "Reasoning and Organization", "Transitions show the line of reasoning",
+           "The line of reasoning, methods of development, transitions, inductive and deductive reasoning, and logical fallacies.",
+           "Describe the line of reasoning and explain whether it supports the argument’s thesis; explain how the organization of a text creates unity and coherence",
+           ELA("grades-9-10", "logical-fallacies") + ELA("grade-7", "evaluating-arguments") + SAT("transitions", "rhetorical-synthesis") + ACT("organization-and-development")
+           + UKE(7, "discourse-markers"), [(27, "lang_fallacy"), (12, "lang_mode"), (48, "lang_transition"), (160, "lang_org")], "l3"),
+        US("style", 4, "Style", "Style: Diction, Syntax and Devices", "Every choice creates an effect",
+           "Diction, connotation, syntax, tone and rhetorical devices such as anaphora, antithesis and chiasmus, and their effects.",
+           "Explain how word choice, comparisons, syntax and other stylistic choices contribute to the writer’s purpose and tone",
+           ELA("grades-11-12", "advanced-rhetorical-devices", "sentence-variety-and-syntax", "hyperbole-paradox-and-understatement", "satire-and-irony")
+           + ELA("grades-9-10", "tone-and-word-choice", "nuances-in-word-meaning", "parallel-structure", "euphemism-and-oxymoron") + ELA("grade-8", "shades-of-connotation")
+           + UKE(9, "rhetorical-devices") + UKE(8, "persuasive-techniques"), [(200, "lang_dev"), (100, "lang_excerpt")], "l4"),
+        US("revision-and-conventions", 5, "Revision and Conventions", "Revision and Conventions", "Revise for the reader",
+           "Choosing revisions that keep the line of reasoning clear, concise wording, and punctuation of sentence boundaries.",
+           "Explain how the writer’s choices in organization, evidence and language affect a draft; apply the conventions of Standard English in revising writing",
+           SAT("boundaries", "form-structure-and-sense") + ACT("concision-and-word-choice", "punctuation", "usage", "sentence-structure")
+           + ELA("grades-11-12", "contested-usage", "commonly-confused-words") + ELA("grades-9-10", "semicolons-and-conjunctive-adverbs", "colons")
+           + ELA("grade-7", "concise-language"), [], "l5"),
+    ]
+
+
+def eng_lit():
+    return [
+        US("character-and-setting", 1, "Character and Setting", "Character and Setting", "Actions reveal character",
+           "Direct and indirect characterization, motivation, foils, round, flat, static and dynamic characters, and how setting shapes a story.",
+           "Identify and describe what specific textual details reveal about a character, that character’s perspective and motives, and the function of setting",
+           ELA("grade-8", "dialogue-and-character") + UKE(8, "characterisation") + ELA("grade-7", "theme") + ELA("grade-6", "narrators-point-of-view")
+           + UKE(9, "genre-conventions") + UKE(10, "sensory-description") + ELA("grade-3", "character-traits-and-feelings"),
+           [(100, "lit_char"), (60, "lit_excerpt"), (200, "lit_all")], "t1"),
+        US("poetry-structure-and-sound", 2, "Structure", "Poetry: Structure, Meter and Sound", "Name the foot, then count the feet",
+           "Lines and stanzas, meter, rhyme schemes, sound devices and forms such as the sonnet, villanelle, ode and blank verse.",
+           "Explain the function of structure in a text, including line, stanza, meter, rhyme and the forms of poetry",
+           ELA("grade-7", "sound-devices-in-poetry") + UKE(7, "poetic-forms") + UKE(9, "poetic-devices"),
+           [(58, "lit_meter"), (10, "lit_rhyme"), (140, "lit_poem")], "t2"),
+        US("figurative-language", 3, "Figurative Language", "Figurative Language", "Explain what the comparison suggests",
+           "Metaphor, simile, personification, symbol, imagery, conceit, apostrophe, paradox and allusion, and their effects.",
+           "Explain the function of specific words and phrases, comparisons, metaphors, symbols and imagery in a text",
+           ELA("grade-6", "personification-and-figurative-language") + ELA("grade-5", "figurative-language") + ELA("grade-7", "allusions") + UKE(7, "figurative-language")
+           + UKE(9, "advanced-literary-devices") + ELA("grades-11-12", "hyperbole-paradox-and-understatement"), [(90, "lit_fig"), (100, "lit_excerpt")], "t3"),
+        US("narration-and-point-of-view", 4, "Narration", "Narration and Point of View", "The narrator is not the author",
+           "First, second and third-person narration, limited and omniscient narrators, unreliable narrators and stream of consciousness.",
+           "Identify and describe the narrator or speaker of a text, explain how point of view and narrative distance shape the reader’s understanding",
+           ELA("grades-11-12", "narrative-point-of-view-and-unreliable-narrators") + ELA("grade-6", "narrators-point-of-view") + UKE(7, "narrative-perspective"),
+           [(13, "lit_narration"), (130, "lit_narr")], "t4"),
+        US("plot-structure-and-drama", 5, "Structure", "Plot, Structure and Drama", "Irony depends on who knows what",
+           "Exposition to resolution, foreshadowing, flashback, frame narratives, soliloquies, asides, tragic heroes and dramatic irony.",
+           "Explain the function of plot and structure, including contrasts, juxtapositions and shifts, and the conventions of drama",
+           ELA("grades-9-10", "story-structure") + ELA("grade-8", "dramatic-irony") + UKE(8, "drama-terms", "structural-devices", "shakespeares-language")
+           + UKE(10, "narrative-structure") + ELA("grades-11-12", "satire-and-irony"), [(130, "lit_plot")], "t5"),
+        US("theme-tone-and-interpretation", 6, "Literary Argumentation", "Theme, Tone and Interpretation", "A theme is a claim, not a topic",
+           "Stating themes, describing tone and shifts, and choosing interpretations that the details of a passage support.",
+           "Develop an interpretation of a literary text that is supported by textual evidence, explaining how details contribute to theme and tone",
+           ELA("grade-7", "theme") + ELA("grades-9-10", "tone-and-word-choice") + UKE(8, "tone-and-mood") + UKE(11, "writers-attitude-and-tone", "comparing-writers"),
+           [(100, "lit_excerpt"), (300, "lit_all")], "t6"),
+    ]
+
+
+FLC = {"spanish-language": ("es", "spanish"), "french-language": ("fr", "french"), "german-language": ("de", "german")}
+FL_UNITS = {
+    "es": [("verb-tenses-in-the-present-and-past", "Verb Tenses in the Present and Past", "Preterite for events, imperfect for background",
+            "Stem-changing and irregular verbs, the present progressive, the preterite and imperfect, the present perfect and the pluperfect.",
+            {2: ["stem-changing-verbs", "irregular-yo-verbs", "present-progressive", "preterite-regular-verbs", "preterite-irregular-verbs", "the-imperfect", "preterite-or-imperfect"],
+             3: ["the-present-perfect", "the-pluperfect"]}),
+           ("future-conditional-and-subjunctive", "The Future, the Conditional and the Subjunctive", "Wishes and doubts take the subjunctive",
+            "The future and conditional, present and imperfect subjunctive forms, triggers for the subjunctive and si clauses.",
+            {3: ["the-future-tense", "the-conditional", "present-subjunctive-forms", "subjunctive-wishes-and-emotions", "the-imperfect-subjunctive", "si-clauses"]}),
+           ("pronouns-commands-and-structure", "Pronouns, Commands and Sentence Structure", "Pronouns attach to commands",
+            "Direct, indirect and double object pronouns, reflexive verbs, commands, por and para, saber and conocer, and comparisons.",
+            {2: ["direct-object-pronouns", "indirect-object-pronouns", "reflexive-verbs-and-daily-routine", "affirmative-commands", "negative-commands", "por-and-para",
+                 "saber-and-conocer", "comparatives-and-superlatives"], 3: ["double-object-pronouns"]}),
+           ("vocabulary-for-the-ap-themes", "Vocabulary for the AP Themes", "Learn words in themes",
+            "Words for families and communities, personal identity, science and technology, contemporary life and global challenges.",
+            {2: ["house-and-home", "holidays-and-travel", "the-body-and-health", "clothes-and-shopping", "town-and-directions"],
+             3: ["jobs-and-future-plans", "technology-and-media", "the-environment", "false-friends"]}),
+           ("reading-and-translation", "Reading and Translation", "Read for the main idea first",
+            "Reading short texts for main ideas and details, translating sentences and avoiding false friends.",
+            {3: ["reading-comprehension", "translation-practice", "false-friends", "the-environment", "technology-and-media"]})],
+    "fr": [("verb-tenses-in-the-present-and-past", "Verb Tenses in the Present and Past", "Passé composé for events, imparfait for background",
+            "Present-tense verbs, the passé composé with avoir and être, the imperfect, the pluperfect, and venir de and depuis.",
+            {2: ["regular-ir-and-re-verbs-present", "spelling-change-er-verbs", "passe-compose-with-avoir", "passe-compose-with-etre", "the-imperfect", "passe-compose-or-imperfect",
+                 "venir-de-and-depuis"], 3: ["the-pluperfect"]}),
+           ("future-conditional-and-subjunctive", "The Future, the Conditional and the Subjunctive", "Il faut que takes the subjunctive",
+            "The future and conditional, present subjunctive forms, subjunctive triggers and si clauses.",
+            {3: ["the-future-tense", "the-conditional", "present-subjunctive-forms", "subjunctive-triggers", "si-clauses"]}),
+           ("pronouns-and-sentence-structure", "Pronouns and Sentence Structure", "Y replaces places, en replaces quantities",
+            "Direct and indirect object pronouns, y and en, pronouns in compound tenses, relative pronouns, the imperative and comparisons.",
+            {2: ["direct-object-pronouns", "indirect-object-pronouns", "the-imperative", "comparatives-and-superlatives", "modal-verbs", "partitive-articles"],
+             3: ["y-and-en", "object-pronouns-in-compound-tenses", "relative-pronouns", "savoir-and-connaitre"]}),
+           ("vocabulary-for-the-ap-themes", "Vocabulary for the AP Themes", "Learn words in themes",
+            "Words for families and communities, personal identity, science and technology, contemporary life and global challenges.",
+            {2: ["house-and-home", "holidays-and-travel", "the-body-and-health", "clothes-and-shopping", "town-and-directions"],
+             3: ["jobs-and-future-plans", "technology-and-media", "the-environment", "false-friends"]}),
+           ("reading-and-translation", "Reading and Translation", "Read for the main idea first",
+            "Reading short texts for main ideas and details, translating sentences and avoiding false friends.",
+            {3: ["reading-comprehension", "translation-practice", "false-friends", "the-environment", "technology-and-media"]})],
+    "de": [("verb-tenses-in-the-present-and-past", "Verb Tenses in the Present and Past", "Haben or sein in the perfect",
+            "Separable and modal verbs, the perfect with haben and sein, the simple past, the pluperfect and the future.",
+            {2: ["separable-verbs", "modal-verbs", "the-perfect-tense-with-haben", "the-perfect-tense-with-sein", "simple-past-of-sein-haben-and-modals"],
+             3: ["the-simple-past", "the-pluperfect", "the-future-tense"]}),
+           ("cases-and-adjective-endings", "Cases, Prepositions and Adjective Endings", "The case decides the ending",
+            "The accusative, dative and genitive, prepositions with each case, two-way prepositions and adjective endings.",
+            {2: ["dative-case", "accusative-prepositions", "dative-prepositions", "two-way-prepositions", "personal-pronouns-accusative-and-dative", "possessive-determiners"],
+             3: ["the-genitive-case", "adjective-endings"]}),
+           ("clauses-passive-and-konjunktiv-ii", "Clauses, the Passive and Konjunktiv II", "The verb goes to the end",
+            "Subordinate and relative clauses, wenn, als and wann, zu with the infinitive, verbs with prepositions, the passive and Konjunktiv II.",
+            {2: ["subordinate-clauses-weil-dass-wenn"], 3: ["relative-pronouns", "wenn-als-and-wann", "infinitive-with-zu", "verbs-with-prepositions-and-da-compounds",
+                                                          "the-passive-voice", "konjunktiv-ii-and-wenn-clauses"]}),
+           ("vocabulary-for-the-ap-themes", "Vocabulary for the AP Themes", "Learn words in themes",
+            "Words for families and communities, personal identity, science and technology, contemporary life and global challenges.",
+            {2: ["house-and-home", "holidays-and-travel", "the-body-and-health", "clothes-and-shopping", "town-and-directions"],
+             3: ["jobs-and-future-plans", "technology-and-media", "the-environment", "false-friends"]}),
+           ("reading-and-translation", "Reading and Translation", "Read for the main idea first",
+            "Reading short texts for main ideas and details, translating sentences and avoiding false friends.",
+            {3: ["reading-comprehension", "translation-practice", "false-friends", "the-environment", "technology-and-media"]})],
+}
+
+
+def fl_lang(sect):
+    lang, subj = FLC[sect]
+    out = []
+    for i, (slug, title, kb, ks, srcs) in enumerate(FL_UNITS[lang], 1):
+        src = ["us/%s/%s-%d/%s@fl_run.py %s us %s-%d" % (subj, subj, lv, x, lang, subj, lv) for lv, xs in sorted(srcs.items()) for x in xs]
+        dom = "Interpretive Communication" if slug == "reading-and-translation" else ("Vocabulary" if slug.startswith("vocabulary") else "Language Structures")
+        u = U(slug, i, dom, title, kb, ks, ks.rstrip("."), src)
+        u["code"] = dom
+        out.append(u)
+    return out
+
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
             "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
-            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug, "us-history": ush, "world-history": wh}[sect]()
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych, "us-government-and-politics": gov, "human-geography": hug, "us-history": ush, "world-history": wh, "computer-science-principles": csp, "computer-science-a": csa, "physics-c-mechanics": physc_mech, "physics-c-electricity-and-magnetism": physc_em, "english-language": eng_lang, "english-literature": eng_lit, "spanish-language": lambda: fl_lang("spanish-language"), "french-language": lambda: fl_lang("french-language"), "german-language": lambda: fl_lang("german-language")}[sect]()
