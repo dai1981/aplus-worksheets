@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218e');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218f');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -67,6 +67,12 @@ function tool_icon($slug) {
         'average-calculator' => '<path d="M3 21h18M5.500 21v-6M10 21V8M14.500 21v-9M19 21V5"/><path d="M2.500 11.500h19" stroke-dasharray="2.400 2.600"/>',
         'noise-meter' => '<path d="M3.500 17a8.500 8.500 0 0 1 17 0"/><path d="M12 17l4-5.500M3.500 17h17M12 4.500v2M5 8l1.300 1.300M19 8l-1.300 1.300"/><path d="M8 20.500h8"/>',
         'qr-code-generator' => '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M6.500 6.500h.01M17.500 6.500h.01M6.500 17.500h.01M14.500 14.500h.01M20.500 14.500h.01M17.500 17.500h.01M14.500 20.500h.01M20.500 20.500h.01" stroke-width="2.600"/>',
+        'stroop-test' => '<path d="M4 6.500h7M7.500 6.500V15"/><circle cx="17" cy="7" r="3.500"/><rect x="13.500" y="14" width="7" height="6.500" rx="1.500"/><path d="M3 19.500h7"/>',
+        'reaction-time-test' => '<path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/>',
+        'typing-test' => '<rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6 9.500h.01M9.500 9.500h.01M13 9.500h.01M16.500 9.500h.01M6 12.500h.01M9.500 12.500h.01M13 12.500h.01M16.500 12.500h.01" stroke-width="2.200"/><path d="M7.500 15.500h9"/>',
+        'clock-practice' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/><path d="M12 3.500v1M20.500 12h-1M12 20.500v-1M3.500 12h1"/>',
+        'flash-mental-math' => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 20.500h6M12 17v3.500"/><path d="M9.500 10.500h5M12 8v5" stroke-width="2.200"/>',
+        'whiteboard' => '<rect x="2.500" y="3.500" width="19" height="13" rx="1.500"/><path d="M8 21l2.500-4.500M16 21l-2.500-4.500"/><path d="M6.500 12.500c2-3 3.500-4 5-2.500s3 .5 5-2.500"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . (isset($P[$slug]) ? preg_replace('/(\.\d*?[1-9])0+(?=\D)/', '$1', $P[$slug]) : '') . '</svg>';

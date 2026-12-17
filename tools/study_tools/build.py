@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt (words of every language) and grades.txt (grade calculator of every country)
+"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt, text_e.txt (words of every language) and grades.txt (grade calculator of every country)
 -> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
 U='start pause reset lap full names spin take ngroups size make copy copied ndice total roll tables practice chart next check right upto count answers fresh print text words chars nosp sents paras read min sec p1 p2 p3 p4 result again know flip cards done timeup error winner name date add subject grade weight avg need goal nextw group'.split()
 V='num den exam rows cols shuffle board nocards free grid draw numbers from to erase focus brk longbrk rounds lined graph dots handw music spacing'.split()   # labels of text_c.txt
 W='diag rev bpm beats tap length mass temp area volume speed time list mean median mode range howmany smallest largest sd limit sens loud quiet mic qrtext dl'.split()   # labels of text_d.txt
+X='red blue green yellow inkhint score best wait tapnow toosoon avgt typehint cpm wpm accuracy mistakes whattime hours minutes level lv1 lv2 lv3 lv4 lv5 count2 digits speed answer pen eraser clear undo save'.split()   # labels of text_e.txt
 L={};c=None
-for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -18,12 +19,16 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt'):
       for p in('p1','p2','p3','p4'):assert '{a}' in c['u'][p] and '{b}' in c['u'][p]
     elif k=='v':v=v[0].split(';');assert len(v)==len(V),c;c['u'].update(zip(V,v))
     elif k=='w':v=v[0].split(';');assert len(v)==len(W),c;c['u'].update(zip(W,v))
+    elif k=='x':v=v[0].split(';');assert len(v)==len(X),c;c['u'].update(zip(X,v))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
 ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部'}   # button of the search bar that opens the whole list
 OWN={'zh-cn':'自己的词','zh-tw':'自己的單字','vi':'Từ của bạn','ko':'단어','tr':'Kelimeler'}   # bingo: own words (other languages use the label "words")
 for k in L:L[k]['u']['own']=OWN.get(k,L[k]['u']['words'])
+KEEP={'en':['Save','Saved'],'de':['Speichern','Gespeichert'],'fr':['Enregistrer','Enregistré'],'it':['Salva','Salvato'],'es':['Guardar','Guardado'],'pt':['Salvar','Salvo'],'nl':['Opslaan','Opgeslagen'],'pl':['Zapisz','Zapisano'],'sv':['Spara','Sparat'],'nb':['Lagre','Lagret'],'da':['Gem','Gemt'],'tr':['Kaydet','Kaydedildi'],'id':['Simpan','Tersimpan'],'vi':['Lưu','Đã lưu'],'th':['บันทึก','บันทึกแล้ว'],'ko':['저장','저장됨'],'zh-cn':['保存','已保存'],'zh-tw':['儲存','已儲存']}   # Save button under the lists (kept on this device)
+NEWT={'en':'New text','de':'Neuer Text','fr':'Nouveau texte','it':'Nuovo testo','es':'Nuevo texto','pt':'Novo texto','nl':'Nieuwe tekst','pl':'Nowy tekst','sv':'Ny text','nb':'Ny tekst','da':'Ny tekst','tr':'Yeni metin','id':'Teks baru','vi':'Đoạn mới','th':'ข้อความใหม่','ko':'새 글','zh-cn':'换一段','zh-tw':'換一段'}
+for k in L:L[k]['u']['keep'],L[k]['u']['kept']=KEEP[k];L[k]['u']['newtext']=NEWT[k]
 CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
 for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
 S=list(L['en']['tools'])
