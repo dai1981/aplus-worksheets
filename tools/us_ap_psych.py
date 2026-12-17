@@ -38,6 +38,7 @@ GN = {"gen": "heredity and environment", "neu": "neurons", "nt": "neurotransmitt
       "dev": "development", "cc": "classical conditioning", "op": "operant conditioning", "sl": "social learning", "att": "social psychology",
       "mot": "motivation and emotion", "hlth": "health and stress", "dx": "psychological disorders", "tx": "treatment"}
 PERS = "personality"
+REL = {"sen": ("per",), "neu": ("nt", "br", "sys"), "nt": ("neu",), "br": ("sys", "neu"), "sys": ("br", "neu"), "hlth": ("dx", "tx", "mot"), "dx": ("tx",), "mot": ("hlth",), "thk": ("int", "mem"), "mem": ("thk",), "int": ("thk",)}
 
 
 def gname(u, g):
@@ -50,7 +51,24 @@ def term_maker(u):
     def mk(R, lv):
         i = R.randrange(len(rows))
         g, t, d, ex = rows[i]
-        k = R.randrange(6)
+        k = R.randrange(8)
+        if k == 6:
+            same = [r for j, r in enumerate(rows) if j != i and r[0] == g]
+            R.shuffle(same)
+            if len(same) < 3:
+                return None
+            w = ["%s → %s" % (same[0][3][0], same[1][1]), "%s → %s" % (same[1][3][0], same[2][1]), "%s → %s" % (same[2][3][0], same[0][1])]
+            return item("In %s, which example is correctly paired with the concept it illustrates?" % gname(u, g), "%s → %s" % (R.choice(ex), t), w,
+                        "This is an example of %s: %s." % (t, d))
+        if k == 7:
+            out = [r for r in rows if r[0] != g and r[0] not in REL.get(g, ()) and g not in REL.get(r[0], ())]
+            same = [r for j, r in enumerate(rows) if j != i and r[0] == g]
+            if len(out) < 1 or len(same) < 2:
+                return None
+            o = R.choice(out)
+            R.shuffle(same)
+            return item("Three of these terms are concepts in %s. Which one is not?" % gname(u, g), o[1], [t, same[0][1], same[1][1]],
+                        "%s belongs to %s: %s." % (cap(o[1]), gname(u, o[0]), o[2]))
         if k == 5:
             same = [r for j, r in enumerate(rows) if j != i and r[0] == g]
             R.shuffle(same)
@@ -149,11 +167,11 @@ def methods_maker(u):
                         "The dependent variable is what is measured: %s." % dv)
         if k == 2:
             return item(study + " Why do the researchers use random assignment?", "To make the groups similar before the treatment, so differences can be linked to the independent variable",
-                        ["To make sure the sample represents the whole population", "To keep participants from knowing their group", "To make the dependent variable easier to measure"],
+                        ["To make sure the sample represents the whole population, so results can be generalized to everyone", "To keep participants from knowing which group they are in, so they cannot guess the hypothesis", "To make the dependent variable easier to measure, so the results contain less error"],
                         "Random assignment controls for participant differences; random sampling is about generalizing to a population.")
         if k == 3:
             return item(study + " Which conclusion is possible if the groups differ significantly?", "The difference in %s caused a difference in %s" % (iv.split(" (")[0], dv),
-                        ["The two variables are only correlated", "The results apply to every population", "The dependent variable caused the independent variable"],
+                        ["The two variables are only correlated, so no conclusion about cause can be drawn", "The results apply to every population, whoever was in the sample", "The difference in %s caused a difference in %s" % (dv, iv.split(" (")[0])],
                         "A true experiment with random assignment allows a cause-and-effect conclusion.")
         a, b = R.choice(corrs)
         r = R.choice([-0.82, -0.65, -0.41, -0.15, 0.12, 0.38, 0.57, 0.79, 0.91, -0.93])
@@ -167,7 +185,7 @@ def methods_maker(u):
         if k == 5:
             return item("A study finds a correlation of %s between %s and %s. What can the researchers conclude?" % (num(r), a, b),
                         "The two variables are related, but this alone does not show that one causes the other",
-                        ["%s causes changes in %s" % (cap(a), b), "%s causes changes in %s" % (cap(b), a), "There is no relationship at all between the variables"],
+                        ["%s causes changes in %s, because the correlation is statistically significant" % (cap(a), b), "%s causes changes in %s, so changing one will change the other" % (cap(b), a), "There is no relationship at all between the variables, because correlation is not causation"],
                         "Correlation does not prove causation; a third variable could explain the link.")
         if k == 6:
             opts = [("Researchers watch children on a playground without interfering.", "naturalistic observation"),
@@ -193,7 +211,7 @@ def methods_maker(u):
                 ("aggression", "the number of times a child hits a doll in 10 minutes"), ("memory", "the number of words recalled from a list of 20"),
                 ("happiness", "a self-rating on a 1–10 life satisfaction scale"), ("helping", "whether a participant picks up dropped papers within 30 seconds")]
         v, od = R.choice(rows)
-        return item("Which is the best operational definition of %s?" % v, cap(od), ["How %s feels to the participant" % v, "The general idea of %s" % v, "Whether %s matters to the researcher" % v],
+        return item("Which is the best operational definition of %s?" % v, cap(od), ["How much %s each participant feels, in the participant’s own words" % v, "The general idea of %s as described in a psychology textbook" % v, "Whether the researcher believes that %s is important in daily life" % v],
                     "An operational definition states exactly how a variable is measured.")
     return mk
 
@@ -252,3 +270,50 @@ for _u in range(1, 6):
     MAKERS["psy_res%d" % _u] = researcher_maker(_u)
     MAKERS["psy_meth%d" % _u] = methods_maker(_u)
     MAKERS["psy_stats%d" % _u] = stats_maker(_u)
+
+
+# ------------------------------------------------------------------ lesson text
+from us_ap_econ import _body, _f
+
+TEXT = {
+    "p1": (_body(["Behavior has <b>biological roots</b>: genes and environment interact, and twin and adoption studies help separate their effects.",
+                  "Neurons fire in an <b>all-or-none</b> action potential; neurotransmitters cross the synapse and are either excitatory or inhibitory. Drugs act as agonists or antagonists.",
+                  "Each brain region and lobe has typical jobs, but the brain is <b>plastic</b>. Sleep follows a circadian rhythm and NREM–REM cycles; sensation turns physical energy into neural signals."],
+                 [("A drug blocks the reuptake of serotonin. What is the effect?", ["Reuptake removes serotonin from the synapse", "Blocking it leaves more serotonin in the synapse"], "It acts as an agonist")],
+                 ["Mixing up sensation (detecting) and perception (interpreting).", "Thinking a stronger stimulus makes a stronger action potential; it makes neurons fire more often.",
+                  "Placing language production in Wernicke’s area; Broca’s area produces speech, Wernicke’s area understands it."]),
+           _f(("What topics are in Biological Bases of Behavior?", "It covers heredity and environment, the nervous and endocrine systems, neurons and neurotransmitters, psychoactive drugs, the brain, sleep and sensation."),
+              ("How do I remember agonists and antagonists?", "An agonist mimics or increases a neurotransmitter’s effect; an antagonist blocks it."))),
+    "p2": (_body(["Perception is shaped by <b>bottom-up</b> input and <b>top-down</b> expectations. Gestalt principles, depth cues and constancies organize what we see.",
+                  "Memory follows encode → store → retrieve. <b>Deep processing</b>, spacing and retrieval practice make memories last; forgetting comes from encoding failure, decay and interference.",
+                  "Thinking uses concepts, prototypes, algorithms and heuristics, which can lead to biases. Intelligence tests must be standardized, <b>reliable</b> and <b>valid</b>."],
+                 [("You can’t recall a new password because the old one keeps coming to mind. What is this?", ["The old memory blocks the new one", "Old interferes with new"], "Proactive interference")],
+                 ["Confusing proactive (old blocks new) and retroactive (new blocks old) interference.", "Treating reliability as validity: a test can be consistent and still measure the wrong thing.",
+                  "Calling every quick judgment the availability heuristic; representativeness compares to a prototype."]),
+           _f(("What topics are in Cognition?", "Perception, thinking and problem solving, memory and intelligence."),
+              ("How do I tell retroactive from proactive interference?", "Ask which memory is blocked. If the new learning blocks the old one, it is retroactive; if the old blocks the new, it is proactive."))),
+    "p3": (_body(["Development is studied across the lifespan with <b>cross-sectional</b> and <b>longitudinal</b> designs. Piaget’s stages, attachment, Erikson’s stages and Kohlberg’s moral levels describe change.",
+                  "In <b>classical conditioning</b> a neutral stimulus comes to trigger a response after pairing with an unconditioned stimulus.",
+                  "In <b>operant conditioning</b> consequences change behavior: reinforcement increases it, punishment decreases it. Schedules of reinforcement and observational learning complete the unit."],
+                 [("A teacher removes a quiz when the class finishes homework, and homework rates rise. Which consequence is this?", ["Something unpleasant is removed", "The behavior increases"], "Negative reinforcement")],
+                 ["Treating negative reinforcement as punishment; reinforcement always increases a behavior.", "Swapping the UCS and CS in a conditioning scenario.",
+                  "Placing object permanence in the preoperational stage; it develops in the sensorimotor stage."]),
+           _f(("What topics are in Development and Learning?", "Lifespan development (physical, cognitive, social and moral) and learning: classical conditioning, operant conditioning and social learning."),
+              ("Which reinforcement schedule is most resistant to extinction?", "Variable-ratio schedules, such as slot machines, produce high, steady responding that is hardest to extinguish."))),
+    "p4": (_body(["Social psychology studies how situations shape us: <b>attributions</b>, attitudes and persuasion, conformity, obedience and group behavior.",
+                  "We overuse dispositional explanations for others (fundamental attribution error) and situational ones for ourselves. Cognitive dissonance changes attitudes to fit actions.",
+                  "Personality is explained by psychodynamic, humanistic, social-cognitive and <b>trait</b> (Big Five) theories. Motivation and emotion theories explain why we act and feel."],
+                 [("Most participants in Asch’s study gave a wrong answer that matched the group. What explains this?", ["They wanted to fit in", "Pressure from a group"], "Normative social influence (conformity)")],
+                 ["Confusing conformity (going along with a group) and obedience (following a direct order).", "Calling any helping failure group polarization; the bystander effect is about the number of people present.",
+                  "Mixing up the James–Lange theory (body first) and the Cannon–Bard theory (body and emotion at the same time)."]),
+           _f(("What topics are in Social Psychology and Personality?", "Social psychology, personality, and motivation and emotion."),
+              ("What are the Big Five traits?", "Openness, conscientiousness, extraversion, agreeableness and neuroticism (OCEAN)."))),
+    "p5": (_body(["Health psychology looks at <b>stress</b> and coping, the general adaptation syndrome and positive psychology.",
+                  "Psychological disorders are diagnosed with the <b>DSM-5-TR</b> and explained by the biopsychosocial model: anxiety, mood, schizophrenia spectrum, trauma, dissociative, personality and other disorders.",
+                  "Treatment includes psychodynamic, humanistic, behavioral, cognitive and group therapies, and biomedical therapies such as medication and ECT. Research supports matching treatment to the disorder."],
+                 [("A therapist helps a client spot and challenge the thought ‘I always fail’. Which approach is this?", ["Focus is on thought patterns", "Changing thoughts changes feelings"], "Cognitive therapy")],
+                 ["Calling schizophrenia a ‘split personality’; that is dissociative identity disorder.", "Treating exposure therapy as cognitive therapy; it is a behavioral therapy based on conditioning.",
+                  "Confusing problem-focused coping (change the situation) with emotion-focused coping (change the reaction)."]),
+           _f(("What topics are in Mental and Physical Health?", "Mental and physical health: stress and health, positive psychology, psychological disorders and their treatment."),
+              ("What are the three stages of the general adaptation syndrome?", "Alarm reaction, resistance and exhaustion (Hans Selye)."))),
+}

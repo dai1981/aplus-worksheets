@@ -205,10 +205,10 @@ def pool(srcs, need, step=8, kmax=64, own=None, cap=None):
 
 def own_items(spec, seen, shp, cap, tries=60000):
     """spec: [(n, maker_name), …] from us_ap_own.MAKERS"""
-    import us_ap_own, us_ap_own2, us_ap_econ
+    import us_ap_own, us_ap_own2, us_ap_econ, us_ap_psych
     out = []
     for n, name in spec:
-        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS[name]
+        mk = us_ap_own.MAKERS.get(name) or us_ap_own2.MAKERS.get(name) or us_ap_econ.MAKERS.get(name) or us_ap_psych.MAKERS[name]
         R = random.Random("ap-own:" + name)
         got = 0
         for t in range(tries):

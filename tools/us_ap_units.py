@@ -15,16 +15,17 @@ SECT = {
     "calculus-bc": ("Calculus BC", CB + "ap-calculus-bc", "practice in the style of the AP Calculus BC exam, College Board Course and Exam Description"),
     "macroeconomics": ("Macroeconomics", CB + "ap-macroeconomics", "practice in the style of the AP Macroeconomics exam, College Board Course and Exam Description"),
     "microeconomics": ("Microeconomics", CB + "ap-microeconomics", "practice in the style of the AP Microeconomics exam, College Board Course and Exam Description"),
+    "psychology": ("Psychology", CB + "ap-psychology", "practice in the style of the AP Psychology exam, College Board Course and Exam Description (2024)"),
     "statistics": ("Statistics", CB + "ap-statistics", "practice in the style of the AP Statistics exam, College Board Course and Exam Description"),
 }
-ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics"]
+ORDER = ["biology", "chemistry", "physics-1", "environmental-science", "calculus-ab", "precalculus", "statistics", "physics-2", "calculus-bc", "macroeconomics", "microeconomics", "psychology"]
 BODY_FIX = [(r"\b(?:Grade (?:9|1[0-2])|high school) (?:biology|chemistry|physics)\b", "AP")]
 
 
 def U(slug, n, dom, title, kb, ks, std, src, short=None, own=None, text=None, drop=None):
     if text:
-        import us_ap_own, us_ap_econ
-        b, f = us_ap_own.TEXT[text] if text in us_ap_own.TEXT else us_ap_econ.TEXT[text]
+        import us_ap_own, us_ap_econ, us_ap_psych
+        b, f = us_ap_own.TEXT.get(text) or us_ap_econ.TEXT.get(text) or us_ap_psych.TEXT[text]
         return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
                     kb=kb, ks=ks, std=std, src=src, own=own, body=b, faq=f, drop=drop)
     return dict(slug=slug, code="Unit %d: %s" % (n, dom), dom=dom, title=title, short=short or title[:60],
@@ -507,7 +508,34 @@ def micro():
     ]
 
 
+
+def psych():
+    def P(u):
+        return [(900, "psy_terms%d" % u), (60, "psy_res%d" % u), (108, "psy_meth%d" % u), (340, "psy_stats%d" % u)]
+    return [
+        U("biological-bases-of-behavior", 1, "Biological Bases of Behavior", "Biological Bases of Behavior", "Behavior has biological roots",
+          "Heredity, the nervous and endocrine systems, neurons, drugs, the brain, sleep and sensation.",
+          "Interaction of heredity and environment, the nervous system and the endocrine system, the neuron and neural firing, the brain, sleep, sensation",
+          [], own=P(1), text="p1"),
+        U("cognition", 2, "Cognition", "Cognition", "Memory is rebuilt, not replayed",
+          "Perception, thinking, problem solving and decision making, memory and intelligence.",
+          "Perception, thinking, problem-solving, judgments and decision-making, introduction to memory, encoding, storing and retrieving memories, forgetting and other memory challenges, intelligence and achievement",
+          [], own=P(2), text="p2"),
+        U("development-and-learning", 3, "Development and Learning", "Development and Learning", "Consequences shape behavior",
+          "Lifespan development, classical conditioning, operant conditioning and social learning.",
+          "Themes and methods in developmental psychology, physical development across the lifespan, gender and sexual orientation, cognitive development, communication and language, social-emotional development, classical conditioning, operant conditioning, social, cognitive and neurological factors in learning",
+          [], own=P(3), text="p3"),
+        U("social-psychology-and-personality", 4, "Social Psychology and Personality", "Social Psychology and Personality", "Situations shape behavior",
+          "Attribution, attitudes, conformity and obedience, group behavior, personality theories, motivation and emotion.",
+          "Attribution theory and person perception, attitude formation and change, psychology of social situations, psychodynamic and humanistic theories of personality, social-cognitive and trait theories of personality, motivation, emotion",
+          [], own=P(4), text="p4", short="Social Psychology and Personality"),
+        U("mental-and-physical-health", 5, "Mental and Physical Health", "Mental and Physical Health", "Stress, disorders and treatment",
+          "Health psychology, positive psychology, psychological disorders and their treatment.",
+          "Introduction to health psychology, positive psychology, explaining and classifying psychological disorders, selection of categories of psychological disorders, treatment of psychological disorders",
+          [], own=P(5), text="p5"),
+    ]
+
 def units(sect):
     return {"biology": biology, "chemistry": chemistry, "physics-1": physics1, "environmental-science": envsci,
             "calculus-ab": calculus, "precalculus": precalc, "statistics": statistics,
-            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro}[sect]()
+            "physics-2": physics2, "calculus-bc": calculus_bc, "macroeconomics": macro, "microeconomics": micro, "psychology": psych}[sect]()
