@@ -546,3 +546,104 @@ def fw_journey(R, lv):
 
 
 MAKERS["fractions"] = [(2, fw_part), (3, fw_remainder), (3, fw_rest), (2, fw_compare), (2, fw_of_other), (2, fw_journey)]
+
+
+# ------------------------------------------------------------------ binomial expansions (O-Level Additional Mathematics)
+from math import comb
+
+
+def sn(x):
+    return ("−" if x < 0 else "") + num(abs(x))
+
+
+def mcn(R, q, ans, wrongs, e):
+    """mc that allows negative answers"""
+    ans = str(ans)
+    seen, w = {ans}, []
+    for x in wrongs:
+        x = str(x)
+        if x and x not in seen:
+            seen.add(x)
+            w.append(x)
+        if len(w) == 3:
+            break
+    if len(w) < 3:
+        return None
+    c = [ans] + w
+    R.shuffle(c)
+    return {"q": q, "c": c, "a": c.index(ans), "e": e}
+
+
+def _lin(a, b, v="x"):
+    bb = "" if abs(b) == 1 else num(abs(b))
+    return "%s %s %s%s" % (num(a), "−" if b < 0 else "+", bb, v)
+
+
+def bi_coef(R, lv):
+    n = R.randint(3, tier(lv, 5, 7, 9))
+    k = R.randint(2, n - 1)
+    a = R.randint(1, tier(lv, 2, 3, 4) if n < 8 else 2)
+    b = R.choice([1, 2, 3, -1, -2, -3] if n < 8 else [1, 2, -1, -2])
+    ans = comb(n, k) * a ** (n - k) * b ** k
+    q = "Find the coefficient of x<sup>%d</sup> in the expansion of (%s)<sup>%d</sup>." % (k, _lin(a, b), n)
+    w = [comb(n, k) * b ** k, comb(n, k) * a ** (n - k) * b, a ** (n - k) * b ** k, comb(n, k + 1) * a ** (n - k - 1) * b ** (k + 1),
+         comb(n, k - 1) * a ** (n - k + 1) * b ** (k - 1), -ans]
+    return mcn(R, q, sn(ans), [sn(x) for x in w],
+               "The term in x<sup>%d</sup> is <sup>%d</sup>C<sub>%d</sub>(%s)<sup>%d</sup>(%sx)<sup>%d</sup>, so the coefficient is %d × %s × %s = <b>%s</b>."
+               % (k, n, k, num(a), n - k, {1: "", -1: "−"}.get(b, sn(b)), k, comb(n, k), sn(a ** (n - k)), sn(b ** k), sn(ans)))
+
+
+def bi_indep(R, lv):
+    if R.random() < 0.5:
+        n = R.choice([4, 6, 8])
+        c = R.choice([1, 2, 3, -1, -2, -3])
+        r = n // 2
+        q = "Find the term independent of x in the expansion of (x %s %s/x)<sup>%d</sup>." % ("−" if c < 0 else "+", num(abs(c)), n)
+        how = "x<sup>%d − r</sup> × x<sup>−r</sup> = x<sup>0</sup> gives r = %d" % (n, r)
+    else:
+        n = R.choice([3, 6, 9])
+        c = R.choice([1, 2, 3, -1, -2])
+        r = 2 * n // 3
+        q = "Find the term independent of x in the expansion of (x<sup>2</sup> %s %s/x)<sup>%d</sup>." % ("−" if c < 0 else "+", num(abs(c)), n)
+        how = "x<sup>2(%d − r)</sup> × x<sup>−r</sup> = x<sup>0</sup> gives r = %d" % (n, r)
+    ans = comb(n, r) * c ** r
+    w = [comb(n, r) * abs(c) ** r if c < 0 else comb(n, r), comb(n, r - 1) * c ** (r - 1), comb(n, r + 1) * c ** (r + 1) if r < n else c ** r,
+         c ** r, -ans, comb(n, r) * c, comb(n, r) * c ** (r + 1)]
+    return mcn(R, q, sn(ans), [sn(x) for x in w], "%s, so the term is <sup>%d</sup>C<sub>%d</sub> × (%s)<sup>%d</sup> = <b>%s</b>." % (how, n, r, sn(c), r, sn(ans)))
+
+
+def bi_first3(R, lv):
+    n = R.randint(4, tier(lv, 6, 8, 10))
+    b = R.choice([2, 3, -2, -3, 4])
+    t1, t2 = n * b, comb(n, 2) * b * b
+
+    def f(x, y):
+        return "1 %s %sx %s %sx<sup>2</sup>" % ("−" if x < 0 else "+", num(abs(x)), "−" if y < 0 else "+", num(abs(y)))
+    q = "Find the first three terms in the expansion of (1 %s %dx)<sup>%d</sup> in ascending powers of x." % ("−" if b < 0 else "+", abs(b), n)
+    w = [f(t1, comb(n, 2) * b), f(t1, n * b * b), f(b, comb(n, 2) * b * b), f(t1, comb(n, 2) * abs(b) * b)]
+    return mcn(R, q, f(t1, t2), w, "1 + <sup>%d</sup>C<sub>1</sub>(%sx) + <sup>%d</sup>C<sub>2</sub>(%sx)<sup>2</sup> = <b>%s</b>. Square the whole term %sx, not just x." % (n, sn(b), n, sn(b), f(t1, t2), sn(b)))
+
+
+def bi_find_n(R, lv):
+    n = R.randint(5, 12)
+    k = 2 if lv < 0.5 or n < 6 else R.choice([2, 3])
+    v = comb(n, k)
+    q = "In the expansion of (1 + x)<sup>n</sup>, the coefficient of x<sup>%d</sup> is %s. Find the value of n." % (k, num(v))
+    w = [n - 1, n + 1, v // n if v // n != n else n + 2, 2 * n, v // k]
+    return mcn(R, q, str(n), [str(x) for x in w if x > 0], "<sup>n</sup>C<sub>%d</sub> = %s. Try n = %d: <sup>%d</sup>C<sub>%d</sub> = %s, so <b>n = %d</b>." % (k, num(v), n, n, k, num(v), n))
+
+
+def bi_product(R, lv):
+    n = R.randint(4, tier(lv, 6, 8))
+    b = R.choice([2, 3, -2, -1])
+    p = R.choice([1, 2, 3, -1, -2])
+    c1, c2 = n * b, comb(n, 2) * b * b
+    ans = c2 + p * c1
+    q = "Find the coefficient of x<sup>2</sup> in the expansion of (1 %s %sx)(1 %s %sx)<sup>%d</sup>." % (
+        "−" if p < 0 else "+", "" if abs(p) == 1 else num(abs(p)), "−" if b < 0 else "+", "" if abs(b) == 1 else num(abs(b)), n)
+    w = [c2, c2 + c1, c2 * p, ans + c1, c2 - p * c1]
+    return mcn(R, q, sn(ans), [sn(x) for x in w], "(1 + …)<sup>%d</sup> = 1 %s %sx %s %sx<sup>2</sup> + …. The x<sup>2</sup> terms: 1 × %s + (%s) × (%s) = <b>%s</b>."
+               % (n, "−" if c1 < 0 else "+", num(abs(c1)), "+", num(c2), sn(c2), sn(p), sn(c1), sn(ans)))
+
+
+MAKERS["binomial"] = [(3, bi_coef), (2, bi_indep), (2, bi_first3), (1, bi_find_n), (2, bi_product)]
