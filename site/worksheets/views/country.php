@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../inc/home_text.php';
+require_once __DIR__ . '/../inc/tools.php';
 $country = get_country($seg[0]);
 if (!$country) not_found();
 T(array($country['lang']));
@@ -16,12 +17,13 @@ page_head(array(
     'lang' => $country['lang'], 'hreflang' => $country['hreflang'],
     'title' => sprintf(T('country_title'), $country['name'], implode(', ', array_keys($stds))) . ' | ' . SITE_NAME,
     'desc' => $country['intro'],
-    'canonical' => $base,
+    'canonical' => $base, 'head' => tools_css($country['lang']),
 ));
 site_header($crumbs);
 ?>
 <main class="sn-wrap hm">
 <h1><?= h(sprintf(T('country_h1'), $country['name'])) ?></h1>
+<?= finder_box($country['lang'], array($country['code'])) ?>
 <?php home_country($country, $subjects, $gr, true); ?>
 <section class="hm-about">
 <p><?= h($country['intro']) ?></p>
@@ -30,9 +32,10 @@ site_header($crumbs);
 <?php } ?>
 </ul>
 </section>
+<?= tools_section($country['lang'], array($country['code'])) ?>
 </main>
 <?php
-echo breadcrumb_ld($crumbs);
+echo breadcrumb_ld($crumbs), finder_js($country['lang']);
 site_footer($country['lang'], false);
 ?>
 </body>

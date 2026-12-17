@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Study tools: text_a.txt, text_b.txt (words of every language) and grades.txt (grade calculator of every country)
+-> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
+import json,os,re
+H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
+U='start pause reset lap full names spin take ngroups size make copy copied ndice total roll tables practice chart next check right upto count answers fresh print text words chars nosp sents paras read min sec p1 p2 p3 p4 result again know flip cards done timeup error winner name date add subject grade weight avg need goal nextw group'.split()
+L={};c=None
+for f in('text_a.txt','text_b.txt'):
+  for l in open(os.path.join(H,f),encoding='utf8'):
+    l=l.rstrip('\n')
+    if not l:continue
+    if l[0]=='@':c=L[l[1:]]={'tools':{}};continue
+    k,*v=l.split('|')
+    if k=='u':
+      v=v[0].split(';');assert len(v)==len(U)==60,(c,len(v));c['u']=dict(zip(U,v))
+      for p in('p1','p2','p3','p4'):assert '{a}' in c['u'][p] and '{b}' in c['u'][p]
+    elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
+    else:
+      assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
+S=list(L['en']['tools'])
+for k,v in L.items():
+  assert list(v['tools'])==S,k
+  json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+av=lambda mn,mx,st,ps,low=0,w=1,**k:dict(type='avg',min=mn,max=mx,step=st,**({'pass':ps} if ps is not None else {}),low=low,w=w,**k)
+US=[['A+',4],['A',4],['A−',3.7],['B+',3.3],['B',3],['B−',2.7],['C+',2.3],['C',2],['C−',1.7],['D+',1.3],['D',1],['D−',.7],['F',0]]
+M={
+'us':[dict(type='letters',tab='GPA',map=US,max=4,w=1,wl='Credits',extra=[['Regular',0],['Honors',.5],['AP / IB',1]],el='Level',def_=[1,4,2,3,0],bands=[]),av(0,100,1,None,w=20,tab='Final grade',rows=['Homework','Quizzes','Tests'],def_=[92,85,81],gl='Grade (%)',goal=90,nw=25)],
+'uk':[dict(type='sum',tab='UCAS points',groups=[['A level',[['A*',56],['A',48],['B',40],['C',32],['D',24],['E',16]]],['AS level',[['A',20],['B',16],['C',12],['D',10],['E',6]]],['EPQ',[['A*',28],['A',24],['B',20],['C',16],['D',12],['E',8]]]],def_=['0.1','0.1','0.2'],unit='points'),av(0,100,1,None,w=1,tab='Weighted average',rows=['Coursework','Mock exam'],def_=[68,61],gl='Mark (%)',goal=70,nw=2)],
+'au':[av(0,100,1,50,w=20,def_=[74,68,81],gl='Mark (%)',goal=75,nw=40)],
+'ca-on':[av(0,100,1,50,w=35,def_=[78,72],gl='Mark (%)',goal=80,nw=30)],
+'sg':[dict(type='bands',n=4,fixed=1,low=1,bands=[[90,1],[85,2],[80,3],[75,4],[65,5],[45,6],[20,7],[0,8]],lab='AL',def_=[82,87,91,84],max=32,unit='',gl='Mark',tot='PSLE score')],
+'ph':[av(1,5,.25,3,low=1,w=3,def_=[1.75,2,1.5,1.25],wl='Units',goal=1.75,nw=3)],
+'za':[dict(type='bands',n=6,bands=[[80,7],[70,6],[60,5],[50,4],[40,3],[30,2],[0,1]],lab='Level',def_=[68,72,61,58,66,74],max=42,unit='',gl='Mark (%)',tot='APS')],
+'in':[dict(type='marks',def_=[[82,100],[91,100],[78,100],[74,100],[85,100]],best=5,gl='Marks',wl='Maximum',bl='Count only the best five subjects',tot='Percentage')],
+'ie':[dict(type='sum',best=6,groups=[['Higher',[['H1',100],['H2',88],['H3',77],['H4',66],['H5',56],['H6',46],['H7',37],['H8',0]]],['Ordinary',[['O1',56],['O2',46],['O3',37],['O4',28],['O5',20],['O6',12],['O7',0],['O8',0]]]],def_=['0.3','0.2','0.3','0.4','0.1','0.2','1.0'],bonus=[25,'Higher Maths bonus (H6 or above)',46],unit='points',tot='CAO points',max=625)],
+'nz':[dict(type='ncea',def_=[[4,8,6],[10,4,0],[8,4,0],[6,6,0]],cols=['Achieved','Merit','Excellence'])],
+'my':[av(0,100,1,None,def_=[70,78,64,72,81],gl='Mark',goal=75,nw=1)],
+'ng':[dict(type='letters',map=[['A',5],['B',4],['C',3],['D',2],['E',1],['F',0]],max=5,w=3,wl='Units',def_=[0,1,1,2],bands=[[4.5,'First Class'],[3.5,'Second Class Upper'],[2.4,'Second Class Lower'],[1.5,'Third Class']])],
+'de':[av(1,6,.1,4.4,low=1,def_=[2.3,3,2],w=1,ws=[2,2,1],goal=2.3,nw=2,bands=[[1.5,'sehr gut'],[2.5,'gut'],[3.5,'befriedigend'],[4.5,'ausreichend'],[5.5,'mangelhaft'],[6,'ungenügend']])],
+'at':[av(1,5,1,4,low=1,def_=[2,3,2],goal=2,nw=1)],
+'ch':[av(1,6,.1,4,def_=[4.5,5,5.5],ws=[1,1,.5],goal=5,nw=1)],
+'fr':[av(0,20,.5,10,def_=[12,15,11,14.5],ws=[4,4,3,3],goal=14,nw=3,bands=[[16,'mention très bien'],[14,'mention bien'],[12,'mention assez bien']])],
+'be-fr':[av(0,20,.5,10,def_=[12,14,11],goal=13,nw=1,mult=[5,'%'])],
+'be-vl':[av(0,100,1,50,def_=[68,74,80],gl='Punten (%)',goal=70,nw=2)],
+'nl':[av(1,10,.1,5.5,def_=[6.2,5.1,7],ws=[1,2,1],goal=6.5,nw=2)],
+'it':[av(1,10,.25,6,def_=[7,6.5,8],goal=7.5,nw=1)],
+'es':[av(0,10,.1,5,def_=[6.5,7.8,5.9],goal=7,nw=1,wl='Peso',bands=[[9,'sobresaliente'],[7,'notable'],[6,'bien'],[5,'suficiente'],[0,'insuficiente']])],
+'mx':[av(5,10,.1,6,def_=[8.5,9,7.2],ws=[30,30,40],gl='Calificación',goal=8.5,nw=40)],
+'ar':[av(1,10,.5,6,def_=[7,8,6],goal=7,nw=1)],
+'br':[av(0,10,.1,6,def_=[6.5,5,7],goal=6,nw=1)],
+'pl':[av(1,6,.25,2,def_=[4,5,3.5],ws=[3,2,1],goal=4.75,nw=3)],
+'se':[dict(type='merit',map=[['A',20],['B',17.5],['C',15],['D',12.5],['E',10],['F',0]],def_=[2,3,2,1,2,2,1,2,3,3,3,2,3,2,2,3],lang='Moderna språk (språkval)',no='Läser inte',best=16,max=340)],
+'no':[av(1,6,1,2,def_=[4,3,5,4,4],goal=4.2,nw=1,mult=[10,'grunnskolepoeng'])],
+'dk':[av(-3,12,1,2,def_=[7,10,4,7],vals=[12,10,7,4,2,0,-3],names=['12','10','7','4','02','00','−3'],goal=7,nw=1)],
+'tr':[av(0,100,1,50,def_=[78,71,82,88,74],ws=[6,6,4,3,4],wl='Ders saati',gl='Puan',goal=78,nw=2,bands=[[85,'Takdir aralığı'],[70,'Teşekkür aralığı']])],
+'kr':[av(1,5,1,None,low=1,w=4,tab='5등급제',def_=[2,2,1,3,2],goal=1.9,nw=4),av(1,9,1,None,low=1,w=4,tab='9등급제',def_=[3,2,2,4,3],goal=2.5,nw=4)],
+'cn':[av(0,100,.5,60,def_=[86,92,79],goal=88,nw=1)],
+'tw':[av(0,100,1,60,def_=[82,75,88,79,84],ws=[5,4,3,3,3],goal=82,nw=4)],
+'vn':[av(0,10,.1,5,def_=[8,7,7.5,8],ws=[1,1,2,3],goal=8,nw=3)],
+'th':[av(0,4,.5,1,def_=[3,2.5,3.5,3],ws=[1.5,1.5,1.5,1],goal=3.1,nw=1.5)],
+'id':[av(0,100,1,75,def_=[84,76,80,82,88],goal=83,nw=1)],
+}
+G={}
+for l in open(os.path.join(H,'grades.txt'),encoding='utf8'):
+  v=l.rstrip('\n').split('|')
+  m=json.loads(json.dumps(M[v[0]]).replace('"def_"','"def"'))
+  G[v[0]]=dict(n=v[1],t=v[2],d=v[3],p=v[4],q=[v[5:7],v[7:9]],rows=v[9].split(','),modes=m)
+assert set(G)==set(M),set(G)^set(M)
+for k,g in G.items():
+  for m in g['modes']:
+    n=len(m.get('rows',g['rows']));assert len(m['def'])==n,(k,n,len(m['def']))
+json.dump(G,open(os.path.join(O,'grades.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print(len(L),'languages',len(S),'tools',len(G),'grade calculators')

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Put the search bar and the study tools on the top pages (site/top/index.html, site/top/{us,de,es-mx,…}/index.html).
+Run it after build_top.py / build_cc.py / patch_en.py and the copy to site/top/. Safe to run again (it replaces its own blocks).
+Words: site/worksheets/inc/tools/*.json (made by tools/study_tools/build.py). Icons: site/worksheets/inc/tools.php."""
+import glob, html, json, os, re
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+W = os.path.join(R, 'site', 'worksheets'); TOP = os.path.join(R, 'site', 'top')
+LANG = {'': 'en', 'us': 'en', 'uk': 'en', 'au': 'en', 'ca': 'en', 'sg': 'en', 'es-es': 'es', 'es-mx': 'es', 'es-ar': 'es', 'zh': 'zh-cn', 'tw': 'zh-tw', 'ja': None}
+h = lambda s: html.escape(str(s), quote=True)
+src = open(os.path.join(W, 'inc', 'tools.php'), encoding='utf8').read()
+DEF = lambda k: re.search(r"define\('%s', '([^']*)'" % k, src)[1]
+VER = DEF('TOOLS_VER')
+LIVE = [x for x in DEF('TOOLS_LIVE_LANG').split(',') if x]      # empty = every page
+LIVE_CC = [x for x in DEF('TOOLS_LIVE_CC').split(',') if x]
+ICON = {k: re.sub(r'(\.\d*?[1-9])0+(?=\D)', r'\1', v) for k, v in re.findall(r"^        '([a-z-]+)' => '(<.*)',$", src, re.M)}
+ALIAS = {'us-tx': 'us', 'ca-bc': 'ca-on'}
+J = lambda n: json.load(open(os.path.join(W, 'inc', 'tools', n + '.json'), encoding='utf8'))
+G = J('grades')
+NAME = {c['code']: c['name'] for c in json.load(open(os.path.join(R, 'content', 'catalog.json'), encoding='utf8'))['countries']}
+def icon(s):
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[s] + '</svg>'
+def put(s, name, block, before):
+    s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (name, name), '', s, flags=re.S)
+    assert s.count(before) == 1, (name, before, s.count(before))
+    return s.replace(before, '<!-- %s -->%s<!-- /%s -->\n%s' % (name, block, name, before))
+n = 0
+for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, '*', 'index.html'))):
+    d = os.path.relpath(os.path.dirname(p), TOP); d = '' if d == '.' else d
+    if d == 'company': continue
+    code = LANG.get(d, d); s = open(p, encoding='utf8', newline='').read()
+    s0 = s
+    for b in ('ap-css', 'ap-find', 'ap-tools'): s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (b, b), '', s, flags=re.S)
+    if LIVE and code not in LIVE:                         # not live here yet: leave the page without our blocks
+        if s != s0: open(p, 'w', encoding='utf8', newline='').write(s)
+        continue
+    cc = []
+    for c in re.findall(r'/worksheets/([a-z]{2}(?:-[a-z]{2})?)/', s):
+        if c not in cc: cc.append(c)
+    if d == '': cc = []                                   # the international page links to every country: search its links only
+    X = J(code) if code else {'ph': '教科をさがす（例：数学、英検）', 'none': '見つかりませんでした。短いことばで試してください。'}
+    find = ('<div class="apf" data-cc="%s" data-none="%s"><label><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+            '<input type="search" placeholder="%s" aria-label="%s" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="apf-l" enterkeyhint="search"></label><div id="apf-l" class="apf-l" role="listbox" hidden></div></div>'
+            % (h(','.join(cc[:4])), h(X['none']), h(X['ph']), h(X['ph'])))
+    s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
+    s = re.sub(r'<!-- ap-find -->.*?<!-- /ap-find -->\n?', '', s, flags=re.S)
+    hero = s.index('<div class="hero">'); pos = s.find('<div class="pick', hero)
+    if pos < 0: pos = s.index('</h1>', hero) + 5
+    s = s[:pos] + '<!-- ap-find -->' + find + '<!-- /ap-find -->\n' + s[pos:]
+    js = '<script src="/worksheets/assets/find.js?v=%s" defer></script>' % VER
+    if code:
+        cards, seen = [], []
+        for c in cc:
+            g = ALIAS.get(c, c)
+            if g in G and g not in seen and (not LIVE_CC or g in LIVE_CC): seen.append(g)
+        for g in seen: cards.append(('/worksheets/%s/grade-calculator/' % g, 'grade-calculator', G[g]['n'], g if len(seen) > 1 else ''))
+        for k, t in X['tools'].items(): cards.append(('/worksheets/tools/%s/%s/' % (code, k), k, t['n'], ''))
+        block = '<section class="apt-s oth" id="tools"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (code, h(X['btn']))
+        block += ''.join('<li><a href="%s">%s<b>%s</b>%s</a></li>' % (u, icon(i), h(t), '<i><img src="/worksheets/assets/flags/%s.svg" width="20" height="15" alt="" loading="lazy">%s</i>' % (f, h(NAME[f])) if f else '') for u, i, t, f in cards)
+        s = put(s, 'ap-tools', block + '</ul></section>' + js, '</main>')
+    else:
+        s = put(s, 'ap-tools', '<section class="apt-s oth" id="tools"><h2>便利ツール</h2><div class="sgrid"><a class="scard" href="https://www.eigo-duke.com/teach/toolindex.html"><b>便利ツール一覧</b><span>タイマー・計算・プリント作成など（英語漬け.com）</span></a></div></section>' + js, '</main>')
+    open(p, 'w', encoding='utf8', newline='').write(s); n += 1
+print(n, 'pages')

@@ -16,6 +16,9 @@
    /worksheets/ranking/                       -> Quiz together: class accuracy by country and state
    /worksheets/class/                         -> Quiz together: class results for teachers (noindex)
    /worksheets/me/                            -> my progress: scores saved with a transfer code (noindex)
+   /worksheets/tools/en/                      -> study tools in one language (inc/tools.php)
+   /worksheets/tools/en/timer/                -> one study tool
+   /worksheets/us/grade-calculator/           -> grade calculator of one country
 */
 require __DIR__ . '/inc/core.php';
 
@@ -85,6 +88,27 @@ register_shutdown_function('etag_finish');
 $seg = $p === '' ? array() : explode('/', $p);
 foreach ($seg as $s) {
     if (!preg_match('/^[a-z0-9-]{1,80}$/', $s)) not_found();
+}
+
+// study tools (inc/tools.php)
+if ($seg && $seg[0] === 'tools') {
+    require_once __DIR__ . '/inc/tools.php';
+    $TL = tool_langs();
+    if (count($seg) === 1 && tools_live('en')) { header('Location: ' . url('tools/en/'), true, 302); exit; }
+    if (count($seg) === 1 || !isset($TL[$seg[1]]) || !tools_live($seg[1]) || count($seg) > 3) not_found();
+    if (count($seg) === 3) { $TX = tool_text($seg[1]); if (!isset($TX['tools'][$seg[2]])) not_found(); }
+    try { require __DIR__ . (count($seg) === 2 ? '/views/tools.php' : '/views/tool.php'); }
+    catch (PDOException $e) { http_response_code(503); header('Retry-After: 120'); echo 'Temporarily unavailable. Please try again in a moment.'; }
+    exit;
+}
+if (count($seg) === 2 && $seg[1] === 'grade-calculator') {
+    require_once __DIR__ . '/inc/tools.php';
+    $TOOL_CC = grade_tool_country($seg[0]);
+    if (!$TOOL_CC) not_found();
+    if ($TOOL_CC !== $seg[0]) { header('Location: ' . url($TOOL_CC . '/grade-calculator/'), true, 301); exit; }
+    try { require __DIR__ . '/views/tool.php'; }
+    catch (PDOException $e) { http_response_code(503); header('Retry-After: 120'); echo 'Temporarily unavailable. Please try again in a moment.'; }
+    exit;
 }
 
 try {

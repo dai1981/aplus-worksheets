@@ -3,6 +3,7 @@
    A visitor on /worksheets/ is sent to the version in their browser language (script at the end); the choice in the
    language menu is remembered. Words: inc/home_text.php */
 require_once __DIR__ . '/../inc/home_text.php';
+require_once __DIR__ . '/../inc/tools.php';
 
 $hl = isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : 'en';
 if (!in_array($hl, home_langs(), true)) $hl = 'en';
@@ -30,7 +31,7 @@ page_head(array(
     'title' => $X['title'],
     'desc' => $X['desc'],
     'canonical' => $hl === 'en' ? '' : '?lang=' . $hl,
-    'alternates' => home_alternates(),
+    'alternates' => home_alternates(), 'head' => tools_css($hl),
 ));
 site_header(array());
 
@@ -51,6 +52,9 @@ site_header(array());
   <li><?= subject_icon('print') ?><span><?= h($X['f'][2]) ?></span></li>
 </ul>
 
+<?php $fcc = array(); foreach ($feat as $c) $fcc[] = $c['code']; ?>
+<?= finder_box($hl, array_slice($fcc, 0, 1)) ?>
+
 <?php if (count($feat) > 1) { ?>
 <div class="hm-tabs" role="tablist">
 <?php foreach ($feat as $n => $c) { ?>  <button type="button" role="tab" data-cc="<?= h($c['code']) ?>" aria-selected="<?= $n ? 'false' : 'true' ?>"><?= flag_img($c['code']) ?><span><?= h($c['name']) ?></span></button>
@@ -67,7 +71,9 @@ site_header(array());
 <details class="hm-faq"><summary><?= h($f[0]) ?></summary><p><?= h($f[1]) ?></p></details>
 <?php } ?>
 </section>
+<?= tools_section($hl, $fcc) ?>
 </main>
+<?= finder_js($hl) ?>
 <script>
 (function () {
   var L = <?= json_encode(home_langs()) ?>, cur = <?= json_encode($hl) ?>, K = "ws:hl";
@@ -103,6 +109,9 @@ site_header(array());
     if (!ok) return;
     var cs = document.querySelectorAll(".hm-cty");
     for (var j = 0; j < cs.length; j++) cs[j].hidden = cs[j].getAttribute("data-cc") !== cc;
+<?php if (finder_box($hl, array()) !== '') { ?>
+    var fb = document.querySelector(".apf"); if (fb) fb.setAttribute("data-cc", cc);              // search the country that is open
+<?php } ?>
   }
   for (var t = 0; t < tabs.length; t++) tabs[t].addEventListener("click", function () { var cc = this.getAttribute("data-cc"); show(cc); try { localStorage.setItem(CK, cc); } catch (e) {} });
   if (tabs.length) {
