@@ -32,6 +32,8 @@ $RM = array(
     'fraction-compare' => array('/^0$/', 60, 200),
     'coordinate-game'  => array('/^[01]$/', 60, 200),
     'world-map-quiz'   => array('/^[qf]\.(world|af|am|as|eu|oc)$/', 60, 200),
+    'make-ten'         => array('/^(10|20|100)$/', 60, 300),
+    'equation-sprint'  => array('/^[0-2]$/', 60, 300),
 );
 const RM_MAX = 60;                                       // players in one room
 

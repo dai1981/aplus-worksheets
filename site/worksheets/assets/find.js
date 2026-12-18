@@ -125,3 +125,22 @@
   document.addEventListener("click", function (e) { if (!B.contains(e.target)) close(); });
   B.addEventListener("focusout", function (e) { if (e.relatedTarget && !B.contains(e.relatedTarget)) close(); });
 })();
+
+/* the game and tool lists (<section class="apt-s" data-more>): the most opened first (api/pop.php), the first 8 shown, the rest behind "More games ▼" */
+(function () {
+  var S = document.querySelectorAll(".apt-s[data-more]"); if (!S.length) return;
+  var src = (document.currentScript && document.currentScript.src) || "", api = src ? src.replace(/assets\/find\.js.*$/, "api/pop.php?a=p") : "/worksheets/api/pop.php?a=p", SHOW = 8;
+  function slug(li) { var a = li.querySelector("a"), m = a && /\/tools\/[^\/]+\/([^\/]+)\//.exec(a.getAttribute("href") || ""); return m ? m[1] : ""; }
+  function fold(sec) { var ul = sec.querySelector("ul.apt"); if (!ul) return; var li = ul.children, old = sec.querySelector(".apt-more"); if (old) old.remove();
+    var cols = (getComputedStyle(ul).gridTemplateColumns || "").split(" ").filter(Boolean).length || 3; SHOW = cols * (cols >= 5 ? 2 : 3);
+    if (li.length <= SHOW + 2) return; for (var i = 0; i < li.length; i++) li[i].hidden = i >= SHOW; if (li.length <= SHOW) return;
+    var b = document.createElement("button"), open = false; b.type = "button"; b.className = "apt-more"; b.setAttribute("aria-expanded", "false");
+    function lab() { b.innerHTML = ""; b.appendChild(document.createTextNode(open ? sec.getAttribute("data-less") : sec.getAttribute("data-more") + " (" + (li.length - SHOW) + ")")); var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; b.appendChild(s); }
+    b.onclick = function () { open = !open; for (var i = SHOW; i < li.length; i++) li[i].hidden = !open; b.classList.toggle("on", open); b.setAttribute("aria-expanded", open); lab(); if (!open) sec.scrollIntoView({ block: "nearest" }); };
+    lab(); ul.insertAdjacentElement("afterend", b); }
+  function sort(pop) { Array.prototype.forEach.call(S, function (sec) { var ul = sec.querySelector("ul.apt"); if (!ul) return; var li = Array.prototype.slice.call(ul.children), n = li.length;
+      li.map(function (x, i) { var k = slug(x), c = k && pop[k] || 0; return [x, c + (n - i) * 0.001 + (k ? 0 : 1e9)]; })          // the grade calculator (no slug) stays first, ties keep the old order
+        .sort(function (a, b) { return b[1] - a[1]; }).forEach(function (p) { ul.appendChild(p[0]); }); fold(sec); }); }
+  Array.prototype.forEach.call(S, fold);
+  try { fetch(api).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && typeof j === "object" && Object.keys(j).length) sort(j); }).catch(function () {}); } catch (e) {}
+})();

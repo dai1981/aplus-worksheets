@@ -27,7 +27,7 @@ function gm_out($a, $code = 200) { http_response_code($code); echo json_encode($
 require __DIR__ . '/../inc/games.php';
 $GM = gm_games();
 /* least possible score (a lower score cannot be true) */
-$MIN = array('memory-game' => 6, 'tower-of-hanoi' => 7, 'sliding-puzzle' => 1, 'code-breaker' => 1, 'number-guess' => 1);
+$MIN = array('nonogram' => 1, 'minesweeper' => 1, 'lights-out' => 1, 'memory-game' => 6, 'tower-of-hanoi' => 7, 'sliding-puzzle' => 1, 'code-breaker' => 1, 'number-guess' => 1);
 
 $in = $_SERVER['REQUEST_METHOD'] === 'POST' ? json_decode((string)file_get_contents('php://input', false, null, 0, 4000), true) : $_GET;
 if (!is_array($in) || !isset($in['a'], $in['g'], $in['m'], $in['s'])) gm_out(array('err' => 'request'), 400);

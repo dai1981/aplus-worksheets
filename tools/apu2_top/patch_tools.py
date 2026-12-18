@@ -80,9 +80,9 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
         for g in seen: cards.append(('/worksheets/%s/grade-calculator/' % g, 'grade-calculator', G[g]['n'], g if len(seen) > 1 else ''))
         for k, t in X['tools'].items():
             if k not in X['games']: cards.append(('/worksheets/tools/%s/%s/' % (code, k), k, t['n'], ''))
-        games = '<section class="apt-s oth" id="games"><h2><a href="/worksheets/tools/%s/#games">%s</a></h2><ul class="apt">' % (code, h(X['gbtn']))
+        games = '<section class="apt-s oth" id="games" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/#games">%s</a></h2><ul class="apt">' % (h(X['more_g']), h(X['less']), code, h(X['gbtn']))
         games += ''.join('<li><a href="/worksheets/tools/%s/%s/">%s<b>%s</b></a></li>' % (code, g, icon(g), h(X['tools'][g]['n'])) for g in X['games']) + '</ul></section>'
-        block = '<section class="apt-s oth" id="tools"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (code, h(X['btn']))
+        block = '<section class="apt-s oth" id="tools" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (h(X['more_t']), h(X['less']), code, h(X['btn']))
         block += ''.join('<li><a href="%s">%s<b>%s</b>%s</a></li>' % (u, icon(i), h(t), '<i><img src="/worksheets/assets/flags/%s.svg" width="20" height="15" alt="" loading="lazy">%s</i>' % (f, h(NAME[f])) if f else '') for u, i, t, f in cards)
         s = put(s, 'ap-tools', games + block + '</ul></section>' + js, '<div class="feats">')
     else:

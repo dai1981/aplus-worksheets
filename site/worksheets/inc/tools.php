@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218q');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218p');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -91,6 +91,12 @@ function tool_icon($slug) {
         'angle-estimate' => '<path d="M4 19h16M4 19L15 5"/><path d="M10 19a6 6 0 0 0-2.400-4.800"/>',
         'pattern-memory' => '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
         'code-breaker' => '<circle cx="5" cy="8" r="2.500"/><circle cx="12" cy="8" r="2.500" fill="currentColor"/><circle cx="19" cy="8" r="2.500"/><path d="M3 15h18"/><circle cx="8" cy="19" r="1.200" fill="currentColor"/><circle cx="12" cy="19" r="1.200"/>',
+        'nonogram' => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><rect x="3" y="3" width="6" height="6" fill="currentColor"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/><rect x="15" y="15" width="6" height="6" fill="currentColor"/>',
+        'minesweeper' => '<circle cx="12" cy="13" r="6"/><path d="M12 3v3M12 20v1M3 13h3M18 13h3M5.600 6.600l2 2M16.400 17.400l1.500 1.500M18.400 6.600l-2 2M7.600 17.400l-1.500 1.500"/><circle cx="10" cy="11" r="1.200" fill="currentColor"/>',
+        'lights-out' => '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.600.500 1 1.200 1 2.100h5c0-.900.400-1.600 1-2.100A6 6 0 0 0 12 3z"/>',
+        'make-ten' => '<rect x="2.500" y="6" width="8" height="12" rx="2"/><rect x="13.500" y="6" width="8" height="12" rx="2"/><path d="M6.500 9.500v5M15.500 12h4"/>',
+        'time-sense' => '<circle cx="12" cy="13" r="8"/><path d="M12 9v4M9.500 2.500h5"/><path d="M12 13l2.500 2.500"/>',
+        'equation-sprint' => '<path d="M4 8l5 8M9 8l-5 8M12.500 10h7M12.500 14h7"/>',
         'whiteboard' => '<rect x="2.500" y="3.500" width="19" height="13" rx="1.500"/><path d="M8 21l2.500-4.500M16 21l-2.500-4.500"/><path d="M6.500 12.500c2-3 3.500-4 5-2.500s3 .5 5-2.500"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
@@ -119,7 +125,7 @@ function games_section($lang) {
     $code = tool_lang_of($lang);
     if (!tools_live($code)) return '';
     $X = tool_text($code); if (empty($X['games'])) return '';
-    return '<section class="apt-s" id="games"><h2><a href="' . url('tools/' . $code . '/#games') . '">' . h($X['gbtn']) . '</a></h2>' . tool_cards_html(game_cards_of($code)) . "</section>\n";
+    return '<section class="apt-s" id="games" data-more="' . h($X['more_g']) . '" data-less="' . h($X['less']) . '"><h2><a href="' . url('tools/' . $code . '/#games') . '">' . h($X['gbtn']) . '</a></h2>' . tool_cards_html(game_cards_of($code)) . "</section>\n";
 }
 function tool_cards_html($cards, $flags = false) {
     $h = '<ul class="apt">';
@@ -132,7 +138,7 @@ function tools_section($lang, $ccs = array()) {
     if (!tools_live($code)) return '';
     $X = tool_text($code); $cards = tool_cards_of($code, $ccs); $n = 0;
     foreach ($cards as $c) if ($c[3] !== '') $n++;
-    return '<section class="apt-s" id="tools"><h2><a href="' . url('tools/' . $code . '/') . '">' . h($X['btn']) . '</a></h2>' . tool_cards_html($cards, $n > 1) . "</section>\n";
+    return '<section class="apt-s" id="tools" data-more="' . h($X['more_t']) . '" data-less="' . h($X['less']) . '"><h2><a href="' . url('tools/' . $code . '/') . '">' . h($X['btn']) . '</a></h2>' . tool_cards_html($cards, $n > 1) . "</section>\n";
 }
 /* search bar (a click opens the list of everything on the page, typing narrows it): subjects, grades, skills (api/find.php, loaded when the box is used) and tools */
 function finder_box($lang, $ccs) {

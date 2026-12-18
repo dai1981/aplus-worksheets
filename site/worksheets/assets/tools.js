@@ -721,7 +721,7 @@
   function loadQR(cb) { if (window.qrcode) return cb(); var s = document.createElement("script"); s.src = SRC.replace(/tools\.js/, "qr.js"); s.onload = cb; document.head.appendChild(s); }
   function qrSvg(url, box) { loadQR(function () { try { var c = qrcode(0, "M"); c.addData(url); c.make(); box.innerHTML = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {} }); }
   /* the header of every game: Ranking (gold, like the quizzes) and the QR code of the page; Play together goes on the left */
-  var RANKED = "math-sprint world-map-quiz fraction-compare coordinate-game number-line-game angle-estimate memory-game sliding-puzzle tower-of-hanoi pattern-memory code-breaker number-guess 2048-game".split(" ");
+  var RANKED = "math-sprint world-map-quiz fraction-compare coordinate-game number-line-game angle-estimate memory-game sliding-puzzle tower-of-hanoi pattern-memory code-breaker number-guess 2048-game nonogram minesweeper lights-out make-ten time-sense equation-sprint".split(" ");
   function gameHead() {
     var hd = E("div", { className: "gh np" }), l = E("div", { className: "gh-l" }), r = E("div", { className: "gh-r" }), pop = E("div", { className: "gh-p", hidden: true }), cur = "";
     function open(k, fill) { if (cur === k && !pop.hidden) { pop.hidden = true; cur = ""; return; } cur = k; pop.textContent = ""; pop.hidden = false; fill(); }
@@ -832,6 +832,122 @@
       else if (tries >= 10) { over = true; FX.end("retry", u.fx_retry, "", fresh); ms.className = "msg ng"; ms.textContent = u.over; ms.appendChild(E("span", { className: "cbk2" }, code.map(function (c) { return peg(c); }))); cb.textContent = u.again; } draw(); }
     put(mode2([[0, u.easy], [1, u.hard]], S.l, function (x) { S.l = x; set(S); fresh(); }), E("div", { className: "ask", x: u.secret, style: "font-size:17px" }), now, pal, E("div", { className: "bs" }, [btn("⌫", function () { for (var i = 3; i >= 0; i--) if (cur[i] !== undefined) { cur[i] = undefined; break; } draw(); }), cb]), ms, info, rkb, rows, E("div", { className: "cbl" }, [E("span", {}, [E("i", { className: "k" }), u.exact]), E("span", {}, [E("i", { className: "w" }), u.near])])); fresh();
   };
+  function clockTxt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + p2(s % 60); }
+
+  G.nonogram = function () {
+    var S = get() || { n: 5, b: {} }, n, sol, cur, tool = 1, t0 = 0, iv = 0, won = false, box = E("div", { className: "ng-g" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), cells = [], rcl = [], ccl = [];
+    function clues(a) { var r = [], k = 0; a.forEach(function (v) { if (v) k++; else if (k) { r.push(k); k = 0; } }); if (k) r.push(k); return r.length ? r : [0]; }
+    function row(g, i) { return g.slice(i * n, i * n + n).map(function (v) { return v === 1 ? 1 : 0; }); } function col(g, j) { var a = []; for (var i = 0; i < n; i++) a.push(g[i * n + j] === 1 ? 1 : 0); return a; }
+    function fresh() { n = S.n; do { sol = []; for (var i = 0; i < n * n; i++) sol.push(rnd(100) < 58 ? 1 : 0); } while (sol.indexOf(1) < 0); cur = sol.map(function () { return 0; }); won = false; t0 = 0; clearInterval(iv); ms.textContent = ""; ms.className = "msg"; build(); }
+    function build() { box.textContent = ""; cells = []; rcl = []; ccl = []; box.style.gridTemplateColumns = "auto repeat(" + n + ", minmax(0,1fr))"; box.className = "ng-g n" + n;
+      box.appendChild(E("span")); for (var j = 0; j < n; j++) { var c = E("span", { className: "ng-cc", h: clues(col(sol, j)).join("<br>") }); ccl.push(c); box.appendChild(c); }
+      for (var i = 0; i < n; i++) { var r = E("span", { className: "ng-rc", x: clues(row(sol, i)).join(" ") }); rcl.push(r); box.appendChild(r); for (var k = 0; k < n; k++) (function (ix) { var b = E("span", { className: "ng-c" + (ix % n === 4 && n > 5 ? " br" : "") + (Math.floor(ix / n) === 4 && n > 5 ? " bb" : "") }); b.dataset.i = ix; cells.push(b); box.appendChild(b); })(i * n + k); }
+      draw(); info.textContent = (S.b[n] ? u.best + ": " + clockTxt(S.b[n] * 1000) : "\u00a0"); }
+    function draw() { cells.forEach(function (b, i) { b.className = b.className.replace(/ (f|x)\b/g, "") + (cur[i] === 1 ? " f" : cur[i] === 2 ? " x" : ""); });
+      for (var i = 0; i < n; i++) { rcl[i].classList.toggle("ok", clues(row(cur, i)).join() === clues(row(sol, i)).join()); ccl[i].classList.toggle("ok", clues(col(cur, i)).join() === clues(col(sol, i)).join()); } }
+    function check() { for (var i = 0; i < n; i++) if (!rcl[i].classList.contains("ok") || !ccl[i].classList.contains("ok")) return; won = true; clearInterval(iv); var s = t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 1, pb = S.b[n]; if (!pb || s < pb) { S.b[n] = s; set(S); }
+      box.classList.add("won"); ms.className = "msg ok"; ms.textContent = u.done + " " + clockTxt(s * 1000); rkb.go(String(n), s); FX.judge(s, pb || null, -1, fresh, u.time || "⏱"); }
+    var paint = null;
+    function at(e) { var el = document.elementFromPoint(e.clientX, e.clientY); return el && el.dataset && el.dataset.i !== undefined && box.contains(el) ? +el.dataset.i : -1; }
+    function apply(i) { if (i < 0 || won) return; if (cur[i] === paint) return; cur[i] = paint; draw(); }
+    box.addEventListener("pointerdown", function (e) { var i = at(e); if (i < 0 || won) return; e.preventDefault(); used = true; if (!t0) { t0 = Date.now(); iv = setInterval(function () { info.textContent = clockTxt(Date.now() - t0); }, 500); } var t = e.button === 2 ? 2 : tool; paint = cur[i] === t ? 0 : t; apply(i); });
+    box.addEventListener("pointermove", function (e) { if (paint !== null) apply(at(e)); });
+    addEventListener("pointerup", function () { if (paint !== null) { paint = null; check(); } });
+    box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    var rkb = rkBox("nonogram");
+    put(mode2([[5, "5 × 5"], [10, "10 × 10"]], S.n, function (x) { S.n = x; set(S); fresh(); }), mode2([[1, "■"], [2, "×"]], 1, function (x) { tool = x; }), E("div", { className: "ng-w" }, [box]), ms, info, rkb, E("div", { className: "bs" }, [btn(u.newp || u.newgame, fresh, "p")])); fresh();
+    window.atNgm = { sol: function () { return sol; }, fill: function () { cur = sol.slice(); draw(); check(); } };
+  };
+
+  G.minesweeper = function () {
+    var LV = [[9, 9, 10], [12, 12, 22], [16, 12, 36]], S = get() || { l: 0, b: {} }, W, H, M, mine, open, flag, first, over, t0 = 0, iv = 0, fl = false, box = E("div", { className: "ms-g" }), ms = E("div", { className: "msg", "aria-live": "polite" }), cnt = E("div", { className: "ms-h" }), cells = [];
+    var FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="#d32f2f" stroke="#1d2b24" stroke-width="1.8" stroke-linejoin="round"/></svg>', MINE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#1d2b24"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke="#1d2b24" stroke-width="2"/><circle cx="10" cy="10" r="1.6" fill="#fff"/></svg>';
+    function nb(i) { var x = i % W, y = Math.floor(i / W), a = []; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) if ((dx || dy) && x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) a.push(i + dy * W + dx); return a; }
+    function fresh() { var l = LV[S.l]; W = l[0]; H = l[1]; M = l[2]; mine = []; open = []; flag = []; for (var i = 0; i < W * H; i++) { mine.push(0); open.push(0); flag.push(0); } first = true; over = false; t0 = 0; clearInterval(iv); ms.textContent = ""; ms.className = "msg"; box.textContent = ""; cells = []; box.style.gridTemplateColumns = "repeat(" + W + ",1fr)";
+      for (var k = 0; k < W * H; k++) (function (k) { var b = E("button", { type: "button", className: "ms-c", "aria-label": (k % W + 1) + "-" + (Math.floor(k / W) + 1) }); b.onclick = function () { hit(k, fl); }; b.oncontextmenu = function (e) { e.preventDefault(); hit(k, true); };
+        var lt = 0; b.addEventListener("touchstart", function () { lt = setTimeout(function () { lt = -1; hit(k, true); }, 450); }, { passive: true }); b.addEventListener("touchend", function (e) { if (lt === -1) e.preventDefault(); clearTimeout(lt); lt = 0; }); cells.push(b); box.appendChild(b); })(k); head(); }
+    function head() { var f = flag.filter(Boolean).length; cnt.innerHTML = ""; cnt.appendChild(E("span", { h: MINE + "<b>" + (M - f) + "</b>" })); cnt.appendChild(E("span", { x: t0 ? clockTxt(Date.now() - t0) : "0:00" })); }
+    function place(safe) { var no = nb(safe).concat([safe]), idx = []; for (var i = 0; i < W * H; i++) if (no.indexOf(i) < 0) idx.push(i); shuf(idx).slice(0, M).forEach(function (i) { mine[i] = 1; }); }
+    function num(i) { return nb(i).filter(function (j) { return mine[j]; }).length; }
+    function reveal(i) { var st = [i]; while (st.length) { var k = st.pop(); if (open[k] || flag[k]) continue; open[k] = 1; var c = cells[k], v = num(k); c.className = "ms-c o"; c.textContent = v || ""; if (v) c.classList.add("v" + v); else nb(k).forEach(function (j) { if (!open[j]) st.push(j); }); } }
+    function hit(i, asFlag) { if (over || open[i]) return; used = true;
+      if (asFlag) { flag[i] = !flag[i]; cells[i].innerHTML = flag[i] ? FLAG : ""; head(); return; } if (flag[i]) return;
+      if (first) { first = false; place(i); t0 = Date.now(); iv = setInterval(head, 500); }
+      if (mine[i]) { over = true; clearInterval(iv); cells[i].classList.add("boom"); mine.forEach(function (m, k) { if (m) { cells[k].innerHTML = MINE; cells[k].classList.add("o"); } }); ms.className = "msg ng"; ms.textContent = u.over; FX.end("retry", u.fx_retry, "", fresh); return; }
+      reveal(i); FX.at(cells[i], 6);
+      if (open.filter(Boolean).length === W * H - M) { over = true; clearInterval(iv); var s = Math.max(1, Math.round((Date.now() - t0) / 1000)), pb = S.b[S.l]; if (!pb || s < pb) { S.b[S.l] = s; set(S); } mine.forEach(function (m, k) { if (m) cells[k].innerHTML = FLAG; }); ms.className = "msg ok"; ms.textContent = u.done + " " + clockTxt(s * 1000); head(); rkb.go(String(S.l), s); FX.judge(s, pb || null, -1, fresh, "⏱"); } }
+    var rkb = rkBox("minesweeper"), fb = E("button", { type: "button", className: "ms-f", "aria-pressed": "false", h: FLAG, onclick: function () { fl = !fl; fb.setAttribute("aria-pressed", fl); } });
+    put(mode2([[0, u.easy], [1, u.medium], [2, u.hard]], S.l, function (x) { S.l = x; set(S); fresh(); }), E("div", { className: "ms-bar" }, [cnt, fb]), E("div", { className: "ms-w" }, [box]), ms, rkb, E("div", { className: "bs" }, [btn(u.newgame, fresh, "p")])); fresh();
+    window.atMsw = { mine: function () { return mine; }, hit: hit };
+  };
+
+  G["lights-out"] = function () {
+    var S = get() || { l: 0, b: {} }, N = 5, g, mv = 0, done = false, box = E("div", { className: "lo-g" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), cells = [];
+    function press(i, a) { [i, i - N, i + N].concat(i % N ? [i - 1] : [], i % N < N - 1 ? [i + 1] : []).forEach(function (k) { if (k >= 0 && k < N * N) a[k] ^= 1; }); }
+    function fresh() { g = []; for (var i = 0; i < N * N; i++) g.push(0); var k = [5, 9, 15][S.l]; do { var p = shuf(Array.apply(null, Array(N * N)).map(function (x, i) { return i; })).slice(0, k); p.forEach(function (i) { press(i, g); }); } while (g.indexOf(1) < 0); mv = 0; done = false; ms.textContent = ""; ms.className = "msg"; draw(); }
+    for (var i = 0; i < N * N; i++) (function (i) { var b = E("button", { type: "button", className: "lo-c", "aria-label": String(i + 1), onclick: function () { if (done) return; used = true; press(i, g); mv++; draw(); FX.at(b, 6, ["#ffe27a", "#f2c94c"], 24);
+      if (g.indexOf(1) < 0) { done = true; var pb = S.b[S.l]; if (!pb || mv < pb) { S.b[S.l] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv; rkb.go(String(S.l), mv); FX.judge(mv, pb || null, -1, fresh, u.moves); } } }); cells.push(b); box.appendChild(b); })(i);
+    function draw() { cells.forEach(function (b, i) { b.classList.toggle("on", !!g[i]); b.setAttribute("aria-pressed", !!g[i]); }); info.textContent = u.moves + ": " + mv + (S.b[S.l] ? " · " + u.best + ": " + S.b[S.l] : ""); }
+    var rkb = rkBox("lights-out");
+    put(mode2([[0, u.easy], [1, u.medium], [2, u.hard]], S.l, function (x) { S.l = x; set(S); fresh(); }), box, info, ms, rkb, E("div", { className: "bs" }, [btn(u.newgame, fresh, "p")])); fresh();
+    window.atLo = { g: function () { return g; }, press: function (i) { cells[i].click(); } };
+  };
+
+  G["make-ten"] = function () {
+    var S = get() || { t: 10, b: {} }, v = [], sel1 = -1, sc = 0, run = false, end = 0, iv = 0, btr = null, box = E("div", { className: "mt-g" }), tm = E("div", { className: "big-n ms-t", x: "60" }), ask = E("div", { className: "ask", style: "font-size:20px" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), go = btn(u.start, start, "p big"), cells = [];
+    function val() { var T = S.t; return T === 100 ? 5 * (1 + rnd(19)) : 1 + rnd(T - 1); }
+    function hasPair() { for (var i = 0; i < v.length; i++) for (var j = i + 1; j < v.length; j++) if (v[i] + v[j] === S.t) return true; return false; }
+    function fix() { if (!hasPair()) { var a = rnd(v.length), b; do b = rnd(v.length); while (b === a); v[b] = S.t - v[a]; } }
+    function fill() { v = []; for (var i = 0; i < 12; i++) v.push(val()); fix(); draw(); }
+    function draw() { cells.forEach(function (b, i) { b.textContent = run ? v[i] : "?"; b.classList.toggle("on", i === sel1); b.disabled = !run; }); ask.textContent = u.pairs_n.replace("%d", S.t); info.textContent = u.score + ": " + sc + " · " + u.best + ": " + (S.b[S.t] || 0); }
+    for (var i = 0; i < 12; i++) (function (i) { var b = E("button", { type: "button", className: "mt-c", onclick: function () { tap(i); } }); cells.push(b); box.appendChild(b); })(i);
+    function tap(i) { if (!run) return; if (sel1 < 0) { sel1 = i; draw(); return; } if (sel1 === i) { sel1 = -1; draw(); return; } var a = sel1; sel1 = -1;
+      if (v[a] + v[i] === S.t) { sc++; FX.at(cells[a], 8); FX.at(cells[i], 10); if (sc % 10 === 0) FX.word(pick(u.fx_ok.split("|")), true); v[a] = val(); v[i] = val(); fix(); draw(); [a, i].forEach(function (k) { cells[k].classList.remove("fx-pop"); void cells[k].offsetWidth; cells[k].classList.add("fx-pop"); }); if (btr) btr(sc); }
+      else { [a, i].forEach(function (k) { cells[k].classList.remove("bad"); void cells[k].offsetWidth; cells[k].classList.add("bad"); }); draw(); } }
+    function start(et) { if (run) return; run = true; used = true; sc = 0; sel1 = -1; go.disabled = true; ms.textContent = ""; ms.className = "msg"; end = typeof et === "number" ? et : Date.now() + 60000; fill();
+      iv = setInterval(function () { var l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); tm.textContent = l; tm.classList.toggle("lw", l <= 10); if (l <= 0) stop(); }, 200); }
+    function stop() { if (!run) return; var pb = S.b[S.t]; clearInterval(iv); run = false; go.disabled = false; go.textContent = u.again; if (!pb || sc > pb) { S.b[S.t] = sc; set(S); } draw(); ms.className = "msg ok"; ms.textContent = u.timeup + " " + u.score + ": " + sc; beep(2); if (sc > 0) rkb.go(String(S.t), sc); if (!btr) FX.judge(sc, pb || null, 1, function () { start(); }); }
+    var rkb = rkBox("make-ten");
+    put(mode2([[10, "10"], [20, "20"], [100, "100"]], S.t, function (x) { if (!run) { S.t = x; set(S); draw(); } }), tm, ask, box, E("div", { className: "bs" }, [go]), ms, info, rkb); v = Array.apply(null, Array(12)).map(function () { return 0; }); draw();
+    BTL("make-ten", { mode: function () { return String(S.t); }, setMode: function (m) { S.t = +m; draw(); }, begin: function (r, et) { btr = r; start(et); }, end: function () { if (run) stop(); btr = null; } });
+    window.atMt = { v: function () { return v; }, tap: tap, sc: function () { return sc; } };
+  };
+
+  G["time-sense"] = function () {
+    var S = get() || { b: 0 }, t0 = 0, raf = 0, run = false, big = E("div", { className: "big-n ts-n", x: nf(0, 2) }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), go = btn(u.start, toggle, "p big ts-b");
+    function f2(x) { return nf(x, 2); }
+    function show() { info.textContent = S.b ? u.best + ": ± " + f2(S.b / 1000) : "\u00a0"; }
+    function loop() { var t = (Date.now() - t0) / 1000; big.textContent = t < 3 ? f2(t) : "?.??"; big.classList.toggle("hid", t >= 3); raf = requestAnimationFrame(loop); }
+    function toggle() { if (!run) { run = true; used = true; t0 = Date.now(); ms.textContent = ""; ms.className = "msg"; go.textContent = u.stop; go.classList.add("on"); loop(); return; }
+      run = false; cancelAnimationFrame(raf); var t = Date.now() - t0, e = Math.abs(t - 10000), pb = S.b; big.textContent = f2(t / 1000); big.classList.remove("hid"); go.textContent = u.again; go.classList.remove("on");
+      ms.className = "msg " + (e <= 500 ? "ok" : "ng"); ms.textContent = u.off.replace("%s", f2(e / 1000) + " s"); if (!pb || e < pb) { S.b = e; set(S); } show(); rkb.go("10", Math.min(9999, e));
+      if (e <= 100) FX.end("best", u.fx_great, "± " + f2(e / 1000) + " s", toggle); else FX.judge(e, pb || null, -1, toggle, "±"); }
+    var rkb = rkBox("time-sense");
+    put(E("div", { className: "ask", x: u.stop_n.replace("%d", 10), style: "font-size:20px" }), big, E("div", { className: "bs" }, [go]), ms, info, rkb); show();
+    R.addEventListener("keydown", function (e) { if (e.key === " " && document.activeElement === document.body) { e.preventDefault(); toggle(); } });
+  };
+
+  G["equation-sprint"] = function () {
+    var S = get() || { l: 0, b: {} }, run = false, end = 0, iv = 0, q = null, sc = 0, prev = "", btr = null;
+    var tm = E("div", { className: "big-n ms-t", x: "60" }), ask = E("div", { className: "ask ms-q eq-q", x: "\u00a0" }), ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": "x", disabled: true }), info = E("div", { className: "wsc" }), ms = E("div", { className: "msg", "aria-live": "polite" }), go = btn(u.start, start, "p big");
+    function sg(n) { return n < 0 ? " − " + (-n) : " + " + n; } function cx(a) { return a === 1 ? "x" : a + "x"; }
+    function mk() { var x, t; do { x = 1 + rnd(S.l ? 12 : 10);
+        if (S.l === 0) { var k = rnd(3), a = 2 + rnd(9); t = k === 0 ? "x + " + a + " = " + (x + a) : k === 1 ? "x − " + a + " = " + (x - a) : a + "x = " + a * x; if (k === 1 && x - a < 0) t = "x − " + a + " = −" + (a - x); }
+        else if (S.l === 1) { var a2 = 2 + rnd(8), b = 1 + rnd(15) * (rnd(2) ? 1 : -1); t = cx(a2) + sg(b) + " = " + (a2 * x + b).toString().replace("-", "−"); }
+        else { var c = 1 + rnd(6), a3 = c + 1 + rnd(5), b3 = rnd(19) - 9, d = (a3 - c) * x + b3; t = cx(a3) + (b3 ? sg(b3) : "") + " = " + cx(c) + (d ? sg(d) : ""); }
+      } while (t === prev); prev = t; q = [t, x]; ask.textContent = t; ans.value = ""; }
+    function show() { info.textContent = u.score + ": " + sc + " · " + u.best + ": " + (S.b[S.l] || 0); }
+    function start(et) { if (run) return; run = true; used = true; sc = 0; ms.textContent = ""; ms.className = "msg"; go.disabled = true; ans.disabled = false; mk(); ans.focus(); end = typeof et === "number" ? et : Date.now() + 60000; show();
+      iv = setInterval(function () { var l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); tm.textContent = l; tm.classList.toggle("lw", l <= 10); if (l <= 0) stop(); }, 200); }
+    function stop() { if (!run) return; var pb = S.b[S.l]; clearInterval(iv); run = false; ans.disabled = true; go.disabled = false; go.textContent = u.again; ask.textContent = u.timeup; if (!pb || sc > pb) { S.b[S.l] = sc; set(S); } ms.className = "msg ok"; ms.textContent = u.score + ": " + sc; show(); beep(2); if (sc > 0) rkb.go(String(S.l), sc); if (!btr) FX.judge(sc, pb || null, 1, function () { start(); }); }
+    ans.oninput = function () { if (!run) return; if (num(ans.value.replace("−", "-")) === q[1]) { sc++; show(); mk(); FX.hit(ask, sc); if (btr) btr(sc); } };
+    var rkb = rkBox("equation-sprint");
+    put(mode2([[0, "x + 3 = 8"], [1, "2x + 1 = 9"], [2, "3x = x + 4"]], S.l, function (x) { if (!run) { S.l = x; set(S); show(); } }), tm, ask, E("div", { className: "agi" }, [E("b", { x: "x =" }), ans]), E("div", { className: "bs" }, [go]), ms, info, rkb); show();
+    BTL("equation-sprint", { mode: function () { return String(S.l); }, setMode: function (m) { S.l = +m; }, begin: function (r, et) { btr = r; start(et); }, end: function () { if (run) stop(); btr = null; } });
+    window.atEq = function () { return { q: q, sc: sc }; };
+  };
+
+  try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
   if (A.game) gameHead();
   if (G[A.slug]) G[A.slug]();
 })();
