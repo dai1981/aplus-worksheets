@@ -47,7 +47,7 @@ site_header($crumbs);
 <?= tool_cards_html($cards) ?>
 </section>
 </main>
-<script>window.AT=<?= json_encode(array('slug' => $slug, 'lang' => $hlang, 'u' => $X['u'], 'cfg' => $cfg, 'key' => isset($TOOL_CC) ? $TOOL_CC : ''), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
+<script>window.AT=<?= json_encode(array('slug' => $slug, 'lang' => $hlang, 'u' => $X['u'], 'cfg' => $cfg, 'key' => isset($TOOL_CC) ? $TOOL_CC : '', 'game' => isset($X['games']) && in_array($slug, $X['games'], true)), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
 <script src="<?= url('assets/tools.js') ?>?v=<?= TOOLS_VER ?>" defer></script>
 <?php
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'WebApplication', 'name' => $t['n'], 'url' => abs_url($path), 'description' => $t['d'], 'inLanguage' => $hlang,
