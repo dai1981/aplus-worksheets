@@ -37,7 +37,9 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     code = LANG.get(d, d); s = open(p, encoding='utf8', newline='').read()
     s0 = s
     hk = code or 'ja'; hero0 = s.index('<div class="hero">')
-    s = s[:hero0] + re.sub(r'<h1>.*?</h1>', '<h1>%s</h1>' % H1[hk], s[hero0:], count=1, flags=re.S)
+    t1 = re.sub(r'(?<=[、，])<br>', '', H1[hk]).replace('<br>', ' ')                      # one line on every screen: font size from the text length
+    w = sum(1.0 if ord(ch) > 0x2e80 else 0.27 if ch == ' ' else 0.55 for ch in re.sub(r'<[^>]+>', '', t1))
+    s = s[:hero0] + re.sub(r'<h1[^>]*>.*?</h1>', '<h1 class="h1-one" style="--hw:%.1f">%s</h1>' % (w, t1), s[hero0:], count=1, flags=re.S)
     for b in ('ap-css', 'ap-find', 'ap-btn', 'ap-tools'): s = re.sub(r'<!-- %s -->.*?<!-- /%s -->\n?' % (b, b), '', s, flags=re.S)
     if LIVE and code not in LIVE:                         # not live here yet: leave the page without our blocks
         if s != s0: open(p, 'w', encoding='utf8', newline='').write(s)
