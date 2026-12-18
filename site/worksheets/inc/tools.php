@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218u');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218v');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -127,6 +127,10 @@ function tool_icon($slug) {
         'help-repayment' => '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11M21.5 9v5"/>',
         'gst-calculator' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'gst-hst-calculator' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'brutto-netto-rechner' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'mehrwertsteuer-rechner' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'etf-sparplan-rechner' => '<path d="M3.5 20.5h17"/><path d="M6 17v-2.5M10 17v-4.5M14 17v-7M18 17V6.5"/><path d="M5 10l5-4 3.5 2.5L19 3.5M15.5 3.5H19V7"/>',
+        'money-eur' => '<circle cx="12" cy="12" r="9.5"/><path d="M15.5 8a4.5 4.5 0 1 0 0 8M7 10.5h6M7 13.5h6"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . (isset($P[$slug]) ? preg_replace('/(\.\d*?[1-9])0+(?=\D)/', '$1', $P[$slug]) : '') . '</svg>';

@@ -949,14 +949,14 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: "de-DE" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + " Mio." : a >= 1e3 ? nf(n / 1e3, 0) + " Tsd." : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
@@ -970,7 +970,7 @@
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : "$";
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
   function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
   G["compound-interest"] = function () {
@@ -1381,6 +1381,54 @@
       o.innerHTML = stat([[S.k ? "Price before tax" : "Total with tax", CAD(S.k ? pre : tot, 2), 1]].concat(rt.length > 1 ? [["GST (5%)", CAD(parts[0], 2)], [rt[1] === 9.975 ? "QST (9.975%)" : "Provincial sales tax (" + rt[1] + "%)", CAD(parts[1], 2)]] : [[rt[0] > 5 ? "HST (" + rt[0] + "%)" : "GST (5%)", CAD(tot - pre, 2)]]));
     }
     put(kd, E("div", { className: "mg" }, [a[0], fld("Province or territory", pv)]), o, note("Sales tax depends on the province where you buy. Basic groceries are zero-rated, and some items are exempt from the provincial part.")); go();
+  };
+
+  /* Deutschland 2026: Einkommensteuertarif § 32a EStG (Grundfreibetrag 12.348 €), Soli ab 20.350 € Steuer, Sozialversicherung (RV 9,3 %, AV 1,3 %, KV 7,3 % + Ø-Zusatzbeitrag 1,45 %, PV 1,8 % + 0,6 % kinderlos; BBG 8.450 € / 5.812,50 € im Monat). Schätzung. */
+  function EUR(n, d) { return MON("eur", n, d); }
+  function deESt(x) { x = Math.floor(x); var y; if (x <= 12348) return 0; if (x <= 17799) { y = (x - 12348) / 1e4; return Math.floor((914.51 * y + 1400) * y); } if (x <= 69878) { y = (x - 17799) / 1e4; return Math.floor((173.10 * y + 2397) * y + 1034.87); } if (x <= 277825) return Math.floor(.42 * x - 11135.63); return Math.floor(.45 * x - 19470.38); }
+  function DE(pay, o) {
+    var r = {}, rv = Math.min(pay, 8450 * 12), kv = Math.min(pay, 5812.5 * 12);
+    r.rv = rv * .093; r.av = rv * .013; r.kv = kv * (.073 + .0145); r.pv = kv * (.018 + (o.kl ? .006 : 0)); r.sv = r.rv + r.av + r.kv + r.pv;
+    var zve = Math.max(0, pay - 1230 - 36 - r.rv - r.kv * .96 - r.pv - (o.bav || 0)); r.zve = zve;
+    r.est = deESt(zve); r.soli = r.est > 20350 ? Math.min(r.est * .055, (r.est - 20350) * .119) : 0; r.kist = o.ki ? r.est * o.ki : 0;
+    r.rate = (deESt(zve + 100) - deESt(zve)) / 100; r.take = pay - r.sv - r.est - r.soli - r.kist; return r;
+  }
+  G["brutto-netto-rechner"] = function () {
+    var S = get() || { p: "4000", kl: 1, ki: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Bruttogehalt im Monat", S.p, "€", go), kl = E("input", { type: "checkbox", checked: !!S.kl, onchange: go }), ki = sel([[0, "keine Kirchensteuer"], [.09, "Kirchensteuer 9 %"], [.08, "Kirchensteuer 8 % (Bayern, Baden-Württemberg)"]], S.ki || 0, go);
+    function go() {
+      S = { p: p[1].value, kl: kl.checked, ki: +ki.value }; set(S); var M = mnum(p[1], 0, 1e7); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var P = M * 12, r = DE(P, { kl: S.kl, ki: S.ki }), f = function (x) { return EUR(x / 12, 2); };
+      o.innerHTML = stat([["Netto im Monat", EUR(r.take / 12, 2), 1], ["Netto im Jahr", EUR(Math.round(r.take))], ["Anteil netto", nf(r.take / P * 100, 1) + " %"]]);
+      br.innerHTML = mbar(P, [["Netto", r.take, MC[1]], ["Sozialversicherung", r.sv, MC[0]], ["Lohnsteuer", r.est, MC[2]], ["Soli und Kirchensteuer", r.soli + r.kist, MC[3]]].filter(function (x) { return x[1] > 0 || x[0] === "Netto"; }));
+      tb.innerHTML = "<table>" + [["Brutto", P], ["Rentenversicherung", r.rv], ["Arbeitslosenversicherung", r.av], ["Krankenversicherung", r.kv], ["Pflegeversicherung", r.pv], ["Lohnsteuer", r.est], ["Solidaritätszuschlag", r.soli], ["Kirchensteuer", r.kist], ["Netto", r.take]].filter(function (x, i) { return x[1] || i === 0 || x[0] === "Lohnsteuer"; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + f(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Grenzsteuersatz: " + nf(r.rate * 100, 1) + " %</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Kirchensteuer", ki), E("label", { className: "mck" }, [kl, document.createTextNode("Kinderlos und 23 Jahre oder älter")])]), o, br, tb, note("Schätzung für Steuerklasse I (ledig) im Jahr 2026, gesetzlich krankenversichert mit durchschnittlichem Zusatzbeitrag (2,9 %), ohne Freibeträge. Beträge pro Monat.")); go();
+  };
+  G["etf-sparplan-rechner"] = function () {
+    var S = get() || { m: "100", r: "6", y: "25", s: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var m = mf("Monatliche Sparrate", S.m, "€", go), r = mf("Rendite pro Jahr (erwartet)", S.r, "%", go), y = mf("Anlagedauer", S.y, "Jahre", go), s = mf("Startbetrag", S.s, "€", go);
+    function go() {
+      S = { m: m[1].value, r: r[1].value, y: y[1].value, s: s[1].value }; set(S);
+      var M = mnum(m[1], 0, 1e6), i = mnum(r[1], -50, 50) / 1200, Y = Math.round(mnum(y[1], 1, 60)), P0 = mnum(s[1], 0, 1e9);
+      if ([M, i, Y, P0].some(isNaN)) { o.innerHTML = ch.innerHTML = ""; return; }
+      var v = P0, pr = P0, rows = []; for (var t = 1; t <= Y * 12; t++) { v = (v + M) * (1 + i); pr += M; if (t % 12 === 0) rows.push([String(t / 12), pr, Math.max(0, v - pr)]); }
+      var g = Math.max(0, v - pr), tax = Math.max(0, g * .7 - 1000) * .26375;
+      o.innerHTML = stat([["Depot nach " + Y + " Jahren", EUR(Math.round(v)), 1], ["Eingezahlt", EUR(Math.round(pr))], ["Gewinn", EUR(Math.round(g))], ["Steuer beim Verkauf", EUR(Math.round(tax))], ["Nach Steuern", EUR(Math.round(v - tax)), 1]]);
+      ch.innerHTML = mbars(rows, MC, ["Eingezahlt", "Gewinn"]);
+    }
+    put(E("div", { className: "mg" }, [m[0], r[0], y[0], s[0]]), o, ch, note("Steuer bei Verkauf auf einmal: 30 % Teilfreistellung für Aktien-ETFs, Sparerpauschbetrag 1.000 €, Abgeltungsteuer 25 % plus Soli (26,375 %), ohne Kirchensteuer und Vorabpauschale. Kurse können auch fallen.")); go();
+  };
+  G["mehrwertsteuer-rechner"] = function () {
+    var S = get() || { a: "100", t: 19, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Betrag", S.a, "€", go), tr = mode2([[19, "19 %"], [7, "7 % (ermäßigt)"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Netto → Brutto"], [1, "Brutto → Netto"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Bruttobetrag", EUR(w, 2), 1], ["Mehrwertsteuer", EUR(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Nettobetrag", EUR(x, 2), 1], ["Mehrwertsteuer", EUR(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Der ermäßigte Satz von 7 % gilt zum Beispiel für die meisten Lebensmittel, Bücher und seit 2026 für Speisen im Restaurant (ohne Getränke).")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
