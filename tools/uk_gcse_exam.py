@@ -125,6 +125,7 @@ def ok_item(it):
 
 def pool(srcs, need, step=8, kmax=64, own=None):
     sandbox()
+    srcs = list(dict.fromkeys(srcs))   # a source listed twice would be generated twice at once
     got = {s: [] for s in srcs}
     seen = set()
     k = 1
@@ -133,7 +134,10 @@ def pool(srcs, need, step=8, kmax=64, own=None):
             res = list(ex.map(lambda s: harvest(s, range(k, k + step)), srcs))
         for s, paths in zip(srcs, res):
             for p in paths:
-                u = json.load(open(p))
+                try:
+                    u = json.load(open(p))
+                except ValueError:
+                    continue
                 for si, st in enumerate(u["sets"]):
                     for it in st["items"]:
                         if not ok_item(it):

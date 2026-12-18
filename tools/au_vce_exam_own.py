@@ -497,3 +497,84 @@ PROPORTION = [(1, prop)]
 
 MAKERS = {"recursion": RECURSION, "timeseries": TIMESERIES, "matrices": MATRICES, "regression": REGRESSION, "proportion": PROPORTION,
           "vfinance": FINANCE, "vnetworks": NETWORKS, "vtrigid": TRIGID}
+
+
+# ---------------------------------------------------------------- Earth geometry (QCE General Mathematics, WACE)
+CITIES = [("Brisbane", -27, 153), ("Perth", -32, 116), ("Darwin", -12, 131), ("Hobart", -43, 147), ("Tokyo", 36, 140), ("Jakarta", -6, 107),
+          ("Singapore", 1, 104), ("Lima", -12, -77), ("Cairo", 30, 31), ("Bangkok", 14, 100), ("Manila", 15, 121), ("Nairobi", -1, 37),
+          ("Lagos", 6, 3), ("Santiago", -33, -71), ("Madrid", 40, -4), ("Mexico City", 19, -99)]
+RE = 6400
+
+
+def deg(lat, lon):
+    return "%d°%s %d°%s" % (abs(lat), "S" if lat < 0 else "N", abs(lon), "W" if lon < 0 else "E")
+
+
+def eg(R, lv):
+    kind = R.choice(["meridian", "meridian", "equator", "time", "time", "parallel"]) if lv > 0.3 else R.choice(["meridian", "time"])
+    if kind == "meridian":
+        lon = R.choice(range(100, 160, 5))
+        a, b = R.sample(range(-60, 61, 5), 2)
+        d = abs(a - b)
+        dist = d / 360 * 2 * math.pi * RE
+        q = "Two places lie on the same meridian, %d°E, at latitudes %s and %s. Using a radius of %d km for the Earth, what is the distance between them along the meridian, to the nearest km?" % (
+            lon, deg(a, lon).split()[0], deg(b, lon).split()[0], RE)
+        ans = "%s km" % au_n(round(dist))
+        wd = abs(abs(a) - abs(b)) if a * b < 0 else abs(a + b)
+        wd = wd or 2 * d
+        ws = ["%s km" % au_n(round(wd / 360 * 2 * math.pi * RE)), "%s km" % au_n(round(d / 360 * math.pi * RE)), "%s km" % au_n(round(d * 111.2 * 2)),
+              "%s km" % au_n(round(d / 180 * 2 * math.pi * RE))]
+        e = "The angle between them is %d°. Distance = %d ÷ 360 × 2π × %d ≈ %s." % (d, d, RE, ans)
+    elif kind == "equator":
+        a, b = R.sample(range(-170, 181, 10), 2)
+        d = abs(a - b)
+        if d > 180:
+            d = 360 - d
+        q = "Two places on the equator are at longitudes %d°%s and %d°%s. What is the shortest distance between them along the equator, to the nearest km? (Radius %d km.)" % (
+            abs(a), "W" if a < 0 else "E", abs(b), "W" if b < 0 else "E", RE)
+        ans = "%s km" % au_n(round(d / 360 * 2 * math.pi * RE))
+        ws = ["%s km" % au_n(round((360 - d) / 360 * 2 * math.pi * RE)), "%s km" % au_n(round(abs(abs(a) - abs(b)) / 360 * 2 * math.pi * RE)) if abs(abs(a) - abs(b)) != d else "%s km" % au_n(round(d / 360 * math.pi * RE)),
+              "%s km" % au_n(round(d * 60)), "%s km" % au_n(round(d / 180 * 2 * math.pi * RE))]
+        e = "The difference in longitude is %d°. Distance = %d ÷ 360 × 2π × %d ≈ %s." % (d, d, RE, ans)
+    elif kind == "parallel":
+        lat = R.choice([20, 25, 30, 35, 40, 45, 50, 60])
+        a, b = R.sample(range(0, 181, 10), 2)
+        d = abs(a - b)
+        r = RE * math.cos(math.radians(lat))
+        q = "Two places are both at latitude %d°S, at longitudes %d°E and %d°E. What is the distance between them along the parallel of latitude, to the nearest km? (Radius %d km.)" % (lat, a, b, RE)
+        ans = "%s km" % au_n(round(d / 360 * 2 * math.pi * r))
+        ws = ["%s km" % au_n(round(d / 360 * 2 * math.pi * RE)), "%s km" % au_n(round(d / 360 * 2 * math.pi * RE * math.sin(math.radians(lat)))),
+              "%s km" % au_n(round(d / 360 * 2 * math.pi * r * 2)), "%s km" % au_n(round(d / 360 * math.pi * r))]
+        e = "The radius of the small circle is %d cos %d° ≈ %s km. Distance = %d ÷ 360 × 2π × %s ≈ %s." % (RE, lat, au_n(round(r)), d, au_n(round(r)), ans)
+    else:
+        (n1, la1, lo1), (n2, la2, lo2) = R.sample(CITIES, 2)
+        diff = (lo1 - lo2) / 15
+        h = R.randint(1, 22)
+        hh = h - diff
+        if abs(diff - round(diff)) > 1e-9:
+            return None
+        q = "Using 15° of longitude for each hour, and ignoring daylight saving, it is %d:00 in %s (%s). What is the time in %s (%s)?" % (h, n1, deg(la1, lo1), n2, deg(la2, lo2))
+
+        def clock(x):
+            x = int(round(x))
+            day = "" if 0 <= x < 24 else (" the previous day" if x < 0 else " the next day")
+            return "%d:00%s" % (x % 24, day)
+        ans = clock(hh)
+        ws = [clock(h + diff), clock(h - diff * 2), clock(hh + 1), clock(h)]
+        e = "The longitudes differ by %d°, which is %d ÷ 15 = %s hours. %s is %s, so the time there is %s." % (
+            abs(lo1 - lo2), abs(lo1 - lo2), num(abs(diff)), n2, "west (behind)" if lo2 < lo1 else "east (ahead)", ans)
+    return it(q, ans, ws, e, R)
+
+
+def au_n(n):
+    s = str(int(n))
+    if len(s) <= 4:
+        return s
+    out = ""
+    while len(s) > 3:
+        out = NB + s[-3:] + out
+        s = s[:-3]
+    return s + out
+
+
+MAKERS["earthgeo"] = [(1, eg)]
