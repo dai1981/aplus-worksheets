@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218x');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218y');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -136,6 +136,8 @@ function tool_icon($slug) {
         'impot-sur-le-revenu' => '<path d="M7 2.5h8l4 4v15H7z"/><path d="M15 2.5v4h4M10 11h6M10 14.5h6M10 18h3"/>',
         'stipendio-netto' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
         'calcolo-iva' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'sueldo-neto' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'calculadora-iva' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . (isset($P[$slug]) ? preg_replace('/(\.\d*?[1-9])0+(?=\D)/', '$1', $P[$slug]) : '') . '</svg>';

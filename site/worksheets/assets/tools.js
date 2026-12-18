@@ -949,14 +949,14 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
@@ -1508,6 +1508,36 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["Prezzo senza IVA (imponibile)", EUR(x, 2), 1], ["IVA", EUR(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("22 %: aliquota ordinaria. 10 %: ristoranti, alberghi, molti alimenti. 5 % e 4 %: alcuni beni di prima necessità come pane, latte, libri e giornali.")); go();
+  };
+
+  /* España 2026: Seguridad Social del trabajador 6,50 % (base máxima 5.101,20 €/mes), IRPF con la escala general estatal + autonómica tipo (19 / 24 / 30 / 37 / 45 / 47 %), mínimo personal 5.550 €, reducción por rendimientos del trabajo. Estimación. */
+  function esNet(b, o) {
+    var r = {}; r.ss = Math.min(b, 5101.2 * 12) * .065; var rn = b - r.ss - 2000, red = rn <= 14852 ? 7302 : rn <= 17673.52 ? 7302 - 1.75 * (rn - 14852) : rn <= 19747.5 ? 2364.34 - 1.14 * (rn - 17673.52) : 0;
+    var base = Math.max(0, rn - Math.max(0, red)), mp = 5550 + (o.k || 0 ? [0, 2400, 5100, 9100, 13600][Math.min(4, o.k)] : 0), B = [[12450, .19], [20200, .24], [35200, .3], [60000, .37], [300000, .45], [1 / 0, .47]];
+    r.irpf = Math.max(0, brk(base, B)[0] - brk(mp, B)[0]); r.rate = brk(base, B)[1]; r.net = b - r.ss - r.irpf; return r;
+  }
+  G["sueldo-neto"] = function () {
+    var S = get() || { p: "30000", n: 14, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Salario bruto anual", S.p, "€", go), n = sel([[12, "12 pagas"], [14, "14 pagas"]], S.n || 14, go), k = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4 o más"]], S.k || 0, go);
+    function go() {
+      S = { p: p[1].value, n: +n.value, k: +k.value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = esNet(P, { k: S.k });
+      o.innerHTML = stat([["Sueldo neto por paga", EUR(r.net / S.n, 2), 1], ["Neto al año", EUR(Math.round(r.net))], ["Retención de IRPF", nf(r.irpf / P * 100, 1) + " %"]]);
+      br.innerHTML = mbar(P, [["Neto", r.net, MC[1]], ["Seguridad Social", r.ss, MC[0]], ["IRPF", r.irpf, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Neto"; }));
+      tb.innerHTML = "<table>" + [["Salario bruto", P], ["Seguridad Social (6,50 %)", r.ss], ["IRPF", r.irpf], ["Neto al año", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + EUR(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Tipo marginal: " + nf(r.rate * 100) + " %</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Pagas", n), fld("Hijos menores de 25 años", k)]), o, br, tb, note("Estimación para un trabajador con contrato indefinido en 2026, con la escala de IRPF estatal y una escala autonómica media. Cada comunidad autónoma tiene su propia escala, y la retención real puede variar un poco.")); go();
+  };
+  G["calculadora-iva"] = function () {
+    var S = get() || { a: "100", t: 21, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Importe", S.a, "€", go), tr = mode2([[21, "21 %"], [10, "10 %"], [4, "4 %"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Añadir IVA"], [1, "Quitar IVA"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Precio con IVA", EUR(w, 2), 1], ["IVA", EUR(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Precio sin IVA (base imponible)", EUR(x, 2), 1], ["IVA", EUR(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("21 %: tipo general. 10 %: hostelería, transporte y muchos alimentos. 4 %: pan, leche, huevos, frutas, verduras, libros y medicamentos. En Canarias se aplica el IGIC en lugar del IVA.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
