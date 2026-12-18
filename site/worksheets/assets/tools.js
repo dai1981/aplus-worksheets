@@ -717,9 +717,10 @@
     if (RANKED.indexOf(A.slug) >= 0) { var rb = E("button", { type: "button", className: "gh-rk", h: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3v2a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V6h3Zm-1 5a3 3 0 0 0 1 2.2V8Zm12 0h-1v2.2A3 3 0 0 0 18 8Z" fill="#d4a017"/></svg>' });
       rb.appendChild(E("span", { x: u.hd_rk })); rb.onclick = function () { open("rk", function () { var last = null; try { last = JSON.parse(localStorage.getItem("gm:last:" + A.slug) || "null"); } catch (e) {}
         if (!last) { pop.appendChild(E("p", { className: "gh-m", x: u.rk_none })); return; } var bx = rkBox(A.slug); pop.appendChild(bx); bx.view(last.m, last.b); }); }; r.appendChild(rb); }
-    var qb = E("button", { type: "button", className: "gh-qr", h: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M17.5 14v3.5H14M21 21h-3.5v-3.5M14 21h.01M21 14h.01" stroke-linecap="round"/></svg>' });
-    qb.appendChild(E("span", { x: u.hd_qr })); qb.onclick = function () { open("qr", function () { var q = E("div", { className: "gh-qrb" }), url = location.origin + location.pathname; pop.appendChild(E("div", { className: "gh-qw" }, [q, E("div", {}, [E("b", { x: u.hd_share }), E("div", { className: "bt-url", x: url })])])); qrSvg(url, q); }); };
-    r.appendChild(qb); hd.appendChild(l); hd.appendChild(r); R.insertBefore(pop, R.firstChild); R.insertBefore(hd, R.firstChild);
+    var qi = E("span", { className: "gh-qi" }), qb = E("button", { type: "button", className: "gh-qr", "aria-label": u.hd_qr, title: u.hd_qr }, [qi]);
+    qrSvg(location.origin + location.pathname, qi);
+    qb.onclick = function () { open("qr", function () { var q = E("div", { className: "gh-qrb" }), url = location.origin + location.pathname; pop.appendChild(E("div", { className: "gh-qw" }, [q, E("div", {}, [E("b", { x: u.hd_share }), E("div", { className: "bt-url", x: url })])])); qrSvg(url, q); }); };
+    r.insertBefore(qb, r.firstChild); hd.appendChild(l); hd.appendChild(r); R.insertBefore(pop, R.firstChild); R.insertBefore(hd, R.firstChild);
     return hd;
   }
 
