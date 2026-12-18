@@ -25,6 +25,17 @@ def load():
     return m
 
 
+_SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "liter"), ("favourite", "favorite"), ("centre", "center"),
+       ("behaviour", "behavior"), ("neighbour", "neighbor")]
+
+
+def _norm(c):
+    c = c.lower().rstrip(".")
+    for a, b in _SP:
+        c = c.replace(a, b)
+    return c
+
+
 def apply_item(it, m):
     if len(it["c"]) < 4:
         return False
@@ -32,8 +43,8 @@ def apply_item(it, m):
     new = m.get(ans)
     if not new:
         return False
-    low = [c.lower().rstrip(".") for c in it["c"]]
-    if new.lower().rstrip(".") in low:
+    low = [_norm(c) for c in it["c"]]
+    if _norm(new) in low:   # also when spelled the US way
         return False
     others = [i for i in range(len(it["c"])) if i != a]
     q = re.sub(r"<[^>]+>", "", it.get("q", ""))
