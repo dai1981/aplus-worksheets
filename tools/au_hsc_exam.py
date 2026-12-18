@@ -65,6 +65,9 @@ from uk_sci import uk_text
 
 _PAIRS = au_port._names() + [(a, b) for a, b in zip(in_common.GIRLS + in_common.BOYS, au_hs.GIRLS + au_hs.BOYS)
                              if a not in au_hs.GIRLS + au_hs.BOYS]
+import za_common
+_AUN = au_hs.GIRLS + au_hs.BOYS
+_PAIRS += [(a, _AUN[i % len(_AUN)]) for i, a in enumerate(za_common.GIRLS + za_common.BOYS) if a not in _AUN]
 _NMAP = {}
 for a, b in _PAIRS:
     _NMAP.setdefault(a, b)
@@ -94,6 +97,7 @@ def _seg(t):
             p = _NRE.sub(lambda m: _NMAP[m.group(1)], p)
             p = au_port._group(p)
             p = re.sub(r"(?<![\d.,−-])\d{5,}(?![\d.,])", lambda m: au_hs.comma(int(m.group(0))), p)
+            p = re.sub(r"(?<![\d,.])(\d),(\d{3})(?!\d|,\d)", r"\1\2", p)
         out.append(p)
     return "".join(out)
 
@@ -117,16 +121,20 @@ def fix(t):
                 p = re.sub(r"(?<![\w-])%s" % a, b, p)
             parts[i] = p
     t = "".join(parts)
-    if SUBJ[0].startswith("mathematics"):
+    if "mathemat" in SUBJ[0]:
+        t = re.sub(r"\bQuadrants (IV|III|II|I) and (IV|III|II|I)\b", lambda m: "the %s and %s quadrants" % tuple({"I": "first", "II": "second", "III": "third", "IV": "fourth"}[g] for g in m.groups()), t)
         t = re.sub(r"\b(?:p|P)upils\b", lambda m: "Students" if m.group(0)[0] == "P" else "students", t)
         t = re.sub(r"\b(?:in )?Quadrant (IV|III|II|I)\b", lambda m: ("in " if m.group(0).startswith("in ") else "") + "the " + {"I": "first", "II": "second", "III": "third", "IV": "fourth"}[m.group(1)] + " quadrant", t)
         t = re.sub(r"(?<![A-Za-z])csc(?![a-z])", "cosec", t)
+        t = re.sub(r"(^|[.?!:]\s+|<p>|<li>)the (first|second|third|fourth)( and \w+)? quadrant", lambda m: m.group(1) + "The " + m.group(2) + (m.group(3) or "") + " quadrant", t)
     t = re.sub(r"\b(?:p|P)upils\b(?! (?:of|in) the eye)", lambda m: "Students" if m.group(0)[0] == "P" else "students", t) if not SUBJ[0] == "biology" else t
     return t
 
 
 def ok_item(it):
     txt = G.plain(" ".join([it["q"], it.get("e", "")] + list(it["c"])))
+    if not "mathemat" in SUBJ[0] and (re.search(r"\blearners?\b", txt) or re.search(r"(?<![\d,-])\d,\d(?![\d,-])", txt)):
+        return False
     if FOREIGN.search(txt) or NOT_HSC.search(txt) or HUGE.search(txt) or (SUBJ[0] == "physics" and re.search(r"[Cc]apacit|[Mm]etre bridge|Young modulus|stress|strain", txt)):
         return False
     it["q"], it["e"] = fix(it["q"]), fix(it.get("e", ""))
