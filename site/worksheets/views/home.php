@@ -64,7 +64,7 @@ site_header(array());
 
 <?= games_section($hl) ?>
 <?= tools_section($hl, $fcc) ?>
-<?= money_section($hl) ?>
+<?= money_section($hl, array_slice($fcc, 0, 1)) ?>
 
 <section class="hm-about">
 <h2><?= h($X['about_h']) ?></h2>

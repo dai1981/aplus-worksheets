@@ -59,8 +59,9 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
              % (icon('games'), h(X['gbtn']), h(' · '.join(X['tools'][g]['n'] for g in X['games'][:3])))) if code else ''
     names = [n for n in names if n not in [X['tools'][g]['n'] for g in X.get('games', [])]] or names
     if code: names = ([G[g]['n'] for g in g0] + [t['n'] for k, t in X['tools'].items() if k not in X['games'] and k not in X.get('money', [])])[:3]
+    mon = bool(code and X.get('money') and ({'ja': 'jp'}.get(d, d) in X.get('money_cc', [])))
     mbtn = ('<a class="apf-t apf-m" href="#money"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
-             % (icon('money'), h(X['mbtn']), h(X['msub']))) if code and X.get('money') else ''
+             % (icon('money' if code == 'ja' else 'money-usd'), h(X['mbtn']), h(X['msub']))) if mon else ''
     btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
@@ -90,7 +91,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
         block = '<section class="apt-s oth" id="tools" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (h(X['more_t']), h(X['less']), code, h(X['btn']))
         block += ''.join('<li><a href="%s">%s<b>%s</b>%s</a></li>' % (u, icon(i), h(t), '<i><img src="/worksheets/assets/flags/%s.svg" width="20" height="15" alt="" loading="lazy">%s</i>' % (f, h(NAME[f])) if f else '') for u, i, t, f in cards)
         money = ''
-        if X.get('money'):
+        if mon:
             money = '<section class="apt-s oth" id="money" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/#money">%s</a></h2><ul class="apt">' % (h(X['more_m']), h(X['less']), code, h(X['mbtn']))
             money += ''.join('<li><a href="/worksheets/tools/%s/%s/">%s<b>%s</b></a></li>' % (code, g, icon(g), h(X['tools'][g]['n'])) for g in X['money']) + '</ul></section>'
         s = put(s, 'ap-tools', games + block + '</ul></section>' + money + js, '<div class="feats">')

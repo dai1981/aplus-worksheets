@@ -27,7 +27,7 @@ site_header($crumbs);
 <?php home_country($country, $subjects, $gr, true); ?>
 <?= games_section($country['lang']) ?>
 <?= tools_section($country['lang'], array($country['code'])) ?>
-<?= money_section($country['lang']) ?>
+<?= money_section($country['lang'], array($country['code'])) ?>
 <section class="hm-about">
 <p><?= h($country['intro']) ?></p>
 <ul class="hm-stds">

@@ -28,11 +28,14 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_
     elif k=='y':v=v[0].split(';');assert len(v)==len(Y),c;c['u'].update(zip(Y,v))
     elif k=='p':assert len(v)==6,c;c['u'].update(zip(PL,v[:3]));c['more_g'],c['more_t'],c['less']=v[3:]
     elif k=='q':assert len(v)==len(Q),c;c['u'].update(zip(Q,v))
-    elif k=='m':assert len(v)==3,c;c['mbtn'],c['more_m'],c['msub']=v   # money section (text_money.txt: Japanese only)
+    elif k=='m':assert len(v)==4,c;c['mbtn'],c['more_m'],c['msub']=v[:3];c['money_cc']=v[3].split(',')   # money section (text_money.txt), countries where it is shown
+    elif k=='mu':c['u'].update(json.loads(v[0]))
     elif k=='z':assert len(v)==len(Z)+2,c;c['gbtn']=v[0];c['gsub']=v[-1];c['u'].update(zip(Z,v[1:-1]))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
-      assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
+      assert len(v)==10,(k,len(v))
+      if f=='text_money.txt':c.setdefault('mset',[]).append(k)
+      c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
 ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部','ja':'すべて'}   # button of the search bar that opens the whole list
 OWN={'zh-cn':'自己的词','zh-tw':'自己的單字','vi':'Từ của bạn','ko':'단어','tr':'Kelimeler'}   # bingo: own words (other languages use the label "words")
 for k in L:L[k]['u']['own']=OWN.get(k,L[k]['u']['words'])
@@ -103,12 +106,13 @@ FX={'en':['Nice!|Great!|Super!|Excellent!','%d in a row!','New best!','Great job
 'zh-tw':['不錯！|很棒！|太棒了！|優秀！','連對 %d 題！','新紀錄！','做得真好！','差一點！再來一次？','加油！你的紀錄是 %s。','你贏了！','你是第 %d 名！','排名','QR 碼','掃描打開這個頁面','完成一局就能看到排名。'],
 'ja':['いいね！|すごい！|その調子！|パーフェクト！','%d問連続正解！','自己ベスト更新！','よくできました！','おしい！もう一回やってみよう','その調子！自己ベストは %s。','クリア！','あなたは %d 位！','ランキング','QRコード','読み取るとこのページが開きます','1回プレイすると順位が出ます。']}   # celebration and header (fx_*, hd_*)
 for k in L:L[k]['u'].update(zip('fx_ok fx_streak fx_best fx_great fx_retry fx_keep fx_win fx_rank hd_rk hd_qr hd_share rk_none'.split(),FX[k]))
-S=list(L['en']['tools'])
+S=[t for t in L['en']['tools'] if t not in L['en'].get('mset',[])]
 assert set(GAMES)<=set(S)
 for k in L:L[k]['games']=GAMES
 for k,v in L.items():
-  MN=[t for t in v['tools'] if t not in S]   # money tools: only in some languages
+  MN=v.pop('mset',[])   # money tools (text_money.txt): country-specific, only in some languages
   if MN:v['money']=MN;assert 'mbtn' in v,k
+  if MN:assert not set(MN)&set(S),k
   assert set(v['tools'])-set(MN)==set(S),(k,set(v['tools'])^set(S));v['tools']={t:v['tools'][t] for t in S+MN}
   json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 av=lambda mn,mx,st,ps,low=0,w=1,**k:dict(type='avg',min=mn,max=mx,step=st,**({'pass':ps} if ps is not None else {}),low=low,w=w,**k)

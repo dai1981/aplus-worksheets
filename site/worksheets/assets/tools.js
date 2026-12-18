@@ -947,21 +947,112 @@
     window.atEq = function () { return { q: q, sc: sc }; };
   };
 
-  /* ---- money (Japanese only, slugs in ja.json "money"): savings, interest, loans, take-home pay and tax in Japan ---- */
+  /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
+  var JA = l2 === "ja", USD = function (n, d) { try { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return "$" + nf(n, d || 0); } };
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
-  function mf(lab, v, unit, f, w) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }); var d = fld(lab, i); d.className = "mi"; d.appendChild(E("span", { className: "mu", x: unit })); i.style.maxWidth = w || ""; return [d, i]; }
+  function cx(n) { return JA ? yen(n) : USD(n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
+  function cb(n) { return JA ? man(n) : USD(Math.round(n)); }                       /* big amounts */
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); return "$" + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+  function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
+  function abt(x) { return F(u.m_abt, { x: x }); }
+  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
   function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
   function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
   function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
     var W = 640, H = 280, L = 84, B = 34, n = rows.length, mx = 0; rows.forEach(function (r) { var s = 0; for (var k = 1; k < r.length; k++) s += r[k]; mx = Math.max(mx, s); }); if (!mx) mx = 1;
-    var st = Math.pow(10, Math.floor(Math.log10(mx))), q = [1, 2, 2.5, 5, 10].map(function (x) { return x * st; }).filter(function (x) { return mx / x <= 5; })[0] || st * 10, top = Math.ceil(mx / q) * q, bw = (W - L - 8) / n, h = '<svg viewBox="0 0 ' + W + " " + H + '" class="mch" role="img" aria-label="' + names.join("・") + '">';
-    for (var t = 0; t <= top + 1e-9; t += q) { var y = H - B - (H - B - 10) * t / top; h += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#e4ece7"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + man(t).replace("円", "") + "</text>"; }
+    var st = Math.pow(10, Math.floor(Math.log10(mx))), q = [1, 2, 2.5, 5, 10].map(function (x) { return x * st; }).filter(function (x) { return mx / x <= 5; })[0] || st * 10, top = Math.ceil(mx / q) * q, bw = (W - L - 8) / n, h = '<svg viewBox="0 0 ' + W + " " + H + '" class="mch" role="img" aria-label="' + names.join(" · ") + '">';
+    for (var t = 0; t <= top + 1e-9; t += q) { var y = H - B - (H - B - 10) * t / top; h += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#e4ece7"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + ca(t) + "</text>"; }
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"];
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
+  function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
+  G["compound-interest"] = function () {
+    var S = get() || (JA ? { p: "100000", m: "10000", r: "5", y: "20" } : { p: "1000", m: "100", r: "7", y: "30" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), ex = E("p", { className: "mex" });
+    var a = mf(u.m_cip, S.p, CUR, go), b = mf(u.m_cim, S.m, CUR, go), c = mf(u.m_cir, S.r, "%", go), d = mf(u.m_ciy, S.y, u.m_yr, go);
+    function go() {
+      S = { p: a[1].value, m: b[1].value, r: c[1].value, y: d[1].value }; set(S);
+      var P = mnum(a[1], 0, 1e12), M = mnum(b[1], 0, 1e10), R = mnum(c[1], -50, 100) / 100, Y = Math.round(mnum(d[1], 1, 80));
+      if ([P, M, R, Y].some(isNaN)) { o.innerHTML = ""; ch.innerHTML = ""; return; }
+      var i = R / 12, v = P, pr = P, rows = [];
+      for (var t = 1; t <= Y * 12; t++) { v = (v + M) * (1 + i); pr += M; if (t % 12 === 0) rows.push([F(u.m_yl, { n: t / 12 }), pr, Math.max(0, v - pr)]); }
+      var simple = P * (1 + R * Y) + M * (Y * 12) + M * R / 12 * (Y * 12) * (Y * 12 + 1) / 2;
+      o.innerHTML = stat([[F(u.m_ciafter, { y: Y }), cb(v), 1], [u.m_cipr, cb(pr)], [u.m_cigain, cb(v - pr)], [u.m_cisimple, cb(simple)]]);
+      ch.innerHTML = mbars(rows, MC, [u.m_cil1, u.m_cil2]);
+      ex.textContent = R > 0 ? F(u.m_r72, { r: nf(R * 100, 2), n: nf(72 / (R * 100), 1) }) : "";
+    }
+    put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note(u.m_cinote)); go();
+  };
+  G["savings-plan"] = function () {
+    var S = get() || (JA ? { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" } : { md: 0, g: "5000", h: "0", n: "24", m: "200", r: "4" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var g = mf(u.m_svg, S.g, CUR, go), h = mf(u.m_svh, S.h, CUR, go), n = mf(u.m_svn, S.n, u.m_mo, go), m = mf(u.m_svm, S.m, CUR, go), r = mf(u.m_svr, S.r, "%", go);
+    var tb = mode2([[0, u.m_svmd0], [1, u.m_svmd1]], S.md, function (x) { S.md = x; go(); });
+    function go() {
+      S = { md: S.md, g: g[1].value, h: h[1].value, n: n[1].value, m: m[1].value, r: r[1].value }; set(S); n[0].hidden = !!S.md; m[0].hidden = !S.md;
+      var G0 = mnum(g[1], 0, 1e12), H0 = mnum(h[1], 0, 1e12), N = Math.round(mnum(n[1], 1, 1200)), M = mnum(m[1], 0, 1e10), i = mnum(r[1], 0, 50) / 1200, rows = [], v = H0, t;
+      if ([G0, H0, i].some(isNaN) || (S.md ? isNaN(M) : isNaN(N))) { o.innerHTML = ch.innerHTML = ""; return; }
+      if (H0 >= G0) { o.innerHTML = stat([[u.m_svto, u.m_svdone, 1]]); ch.innerHTML = ""; return; }
+      if (!S.md) {
+        var f = Math.pow(1 + i, N), pay = i ? (G0 - H0 * f) * i / (f - 1) : (G0 - H0) / N; pay = Math.max(0, JA ? Math.ceil(pay) : Math.ceil(pay * 100) / 100);
+        for (t = 1; t <= N; t++) { v = v * (1 + i) + pay; if (t % 12 === 0 || t === N) rows.push([ym(t), H0 + pay * t, Math.max(0, v - H0 - pay * t)]); }
+        o.innerHTML = stat([[u.m_svpm, cx(pay), 1], [u.m_svday, abt(cx(pay * 12 / 365))], [u.m_svyr, cb(pay * 12)], [u.m_svint, cb(Math.max(0, v - H0 - pay * N))]]);
+      } else {
+        if (M <= 0 && i === 0) { o.innerHTML = stat([[u.m_svto, u.m_svnever, 1]]); ch.innerHTML = ""; return; }
+        for (t = 1; t <= 1200 && v < G0; t++) { v = v * (1 + i) + M; if (t % 12 === 0) rows.push([F(u.m_yl, { n: t / 12 }), H0 + M * t, Math.max(0, v - H0 - M * t)]); }
+        t--; if (v < G0) { o.innerHTML = stat([[u.m_svto, u.m_sv100, 1]]); ch.innerHTML = ""; return; }
+        if (t % 12) rows.push(["", H0 + M * t, Math.max(0, v - H0 - M * t)]);
+        o.innerHTML = stat([[u.m_svtime, ym(t), 1], [u.m_svmos, t], [u.m_svend, cb(v)]]);
+      }
+      ch.innerHTML = rows.length > 1 ? mbars(rows.map(function (x) { return [x[0], x[1] - H0, x[2]]; }), MC, [u.m_svl1, u.m_svl2]) : "";
+    }
+    put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note(u.m_svnote)); go();
+  };
+  G["loan-calculator"] = function () {
+    var S = get() || (JA ? { a: "3000000", r: "3", y: "5", k: 0 } : { a: "25000", r: "7", y: "5", k: 0 }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var a = mf(u.m_lna, S.a, CUR, go), r = mf(u.m_lnr, S.r, "%", go), y = mf(u.m_lny, S.y, u.m_yr, go);
+    var tb = mode2([[0, u.m_lnk0], [1, u.m_lnk1]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, r: r[1].value, y: y[1].value, k: S.k }; set(S);
+      var A = mnum(a[1], 0, 1e12), i = mnum(r[1], 0, 100) / 1200, n = Math.round(mnum(y[1], 1, 50) * 12), rows = [], bal = A, pi = 0, pp = 0, tot = 0, first = 0, last = 0;
+      if ([A, i, n].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; return; }
+      var pm = i ? A * i / (1 - Math.pow(1 + i, -n)) : A / n;
+      for (var t = 1; t <= n; t++) { var it = bal * i, pr = S.k ? A / n : pm - it, p = pr + it; bal -= pr; pi += it; pp += pr; tot += p; if (t === 1) first = p; last = p; if (t % 12 === 0 || t === n) { rows.push([F(u.m_yth, { n: Math.ceil(t / 12) }), pp, pi]); pi = pp = 0; } }
+      o.innerHTML = stat(S.k ? [[u.m_lnfirst, cx(first), 1], [u.m_lnlast, cx(last)], [u.m_lntot, cb(tot)], [u.m_lnint, cb(tot - A)]] : [[u.m_lnpm, cx(pm), 1], [u.m_lntot, cb(tot)], [u.m_lnint, cb(tot - A)]]);
+      ch.innerHTML = mbars(rows, [MC[1], MC[3]], [u.m_lnl1, u.m_lnl2]);
+    }
+    put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note(u.m_lnnote)); go();
+  };
+  G["revolving-payment"] = G["credit-card-payoff"] = function () {
+    var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : { a: "5000", r: "22", m: "150" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
+    var a = mf(u.m_rva, S.a, CUR, go), r = mf(u.m_rvr, S.r, "%", go), m = mf(u.m_rvm, S.m, CUR, go);
+    function go() {
+      S = { a: a[1].value, r: r[1].value, m: m[1].value }; set(S);
+      var A = mnum(a[1], 0, 1e10), i = mnum(r[1], 0, 40) / 1200, M = mnum(m[1], 0, 1e10), bal = A, ti = 0, t = 0, rows = [], yi = 0, yp = 0;
+      if ([A, i, M].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; w.hidden = true; return; }
+      w.hidden = M > A * i; w.innerHTML = "<b>" + u.m_rvnt + "</b><small>" + F(u.m_rvn, { x: cx(A * i) }) + "</small>";
+      if (!w.hidden) { o.innerHTML = ch.innerHTML = ""; return; }
+      while (bal > .005 && t < 600) { var it = bal * i, p = Math.min(M, bal + it); bal = bal + it - p; ti += it; yi += it; yp += p - it; t++; if (t % 12 === 0 || bal <= .005) { rows.push([F(u.m_yth, { n: Math.ceil(t / 12) }), yp, yi]); yi = yp = 0; } }
+      o.innerHTML = stat([[u.m_rvtime, ym(t), 1], [u.m_rvfee, cx(ti)], [u.m_rvtot, cx(A + ti)], [u.m_rvonce, cx(A)]]);
+      ch.innerHTML = mbars(rows, [MC[1], MC[3]], [u.m_rvl1, u.m_rvl2]);
+    }
+    put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note(u.m_rvnote)); go();
+  };
+  G["inflation-calculator"] = function () {
+    var S = get() || (JA ? { a: "1000000", r: "2", y: "20" } : { a: "100", r: "3", y: "20" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
+    var a = mf(u.m_ina, S.a, CUR, go), r = mf(u.m_inr, S.r, "%", go), y = mf(u.m_iny, S.y, u.m_yr, go);
+    function go() {
+      S = { a: a[1].value, r: r[1].value, y: y[1].value }; set(S);
+      var A = mnum(a[1], 0, 1e12), R = mnum(r[1], -20, 50) / 100, Y = Math.round(mnum(y[1], 1, 100));
+      if ([A, R, Y].some(isNaN)) { o.innerHTML = tb.innerHTML = ""; return; }
+      var f = Math.pow(1 + R, Y), Z = [1, 5, 10, 20, 30].filter(function (x) { return x <= Y; }); if (Z.indexOf(Y) < 0) Z.push(Y);
+      o.innerHTML = stat([[F(u.m_inbuy, { y: Y }), cb(A * f), 1], [F(u.m_inval, { a: cb(A), y: Y }), cb(A / f)], [u.m_inpx, F(u.m_inx, { n: nf(f, 2) })]]);
+      tb.innerHTML = "<table><tr><th>" + u.m_inth1 + "</th><th>" + u.m_inth2 + "</th><th>" + u.m_inth3 + "</th></tr>" + Z.map(function (x) { var g = Math.pow(1 + R, x); return "<tr><td>" + F(u.m_inrow, { n: x }) + "</td><td>" + cb(A * g) + "</td><td>" + cb(A / g) + "</td></tr>"; }).join("") + "</table>";
+    }
+    put(E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, tb, note(u.m_innote)); go();
+  };
   /* 会社員の税・社会保険（令和8年分の所得税、令和9年度分の住民税、令和8年度の保険料率。ボーナスなし・目安） */
   function JP(pay, o) {
     o = o || {}; var r = {}, s = Math.max(0, pay);
@@ -984,89 +1075,6 @@
     r.take = s - r.sha - r.it - r.rt;
     return r;
   }
-  G["compound-interest"] = function () {
-    var S = get() || { p: "100000", m: "10000", r: "5", y: "20" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), ex = E("p", { className: "mex" });
-    var a = mf("はじめに入れるお金", S.p, "円", go), b = mf("毎月の積立", S.m, "円", go), c = mf("年利（1年で増える割合）", S.r, "%", go), d = mf("期間", S.y, "年", go);
-    function go() {
-      S = { p: a[1].value, m: b[1].value, r: c[1].value, y: d[1].value }; set(S);
-      var P = mnum(a[1], 0, 1e12), M = mnum(b[1], 0, 1e10), R = mnum(c[1], -50, 100) / 100, Y = Math.round(mnum(d[1], 1, 80));
-      if ([P, M, R, Y].some(isNaN)) { o.innerHTML = ""; ch.innerHTML = ""; return; }
-      var i = R / 12, v = P, pr = P, rows = [];
-      for (var t = 1; t <= Y * 12; t++) { v = (v + M) * (1 + i); pr += M; if (t % 12 === 0) rows.push([t / 12 + "年", pr, Math.max(0, v - pr)]); }
-      var simple = P * (1 + R * Y) + M * (Y * 12) + M * R / 12 * (Y * 12) * (Y * 12 + 1) / 2;
-      o.innerHTML = stat([[Y + "年後のお金", man(v), 1], ["積み立てた元本", man(pr)], ["増えたお金（複利）", man(v - pr)], ["単利だと", man(simple)]]);
-      ch.innerHTML = mbars(rows, MC, ["元本", "増えたお金"]);
-      ex.textContent = R > 0 ? "72の法則：72 ÷ " + nf(R * 100, 2) + " ≈ " + nf(72 / (R * 100), 1) + "。年利" + nf(R * 100, 2) + "%なら、約" + nf(72 / (R * 100), 1) + "年でお金が2倍になります。" : "";
-    }
-    put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note("毎月の利息を元本に組み入れて計算しています（税金・手数料は考えません）。実際の運用では、増えたり減ったりします。")); go();
-  };
-  G["savings-plan"] = function () {
-    var S = get() || { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
-    var g = mf("目標の金額", S.g, "円", go), h = mf("今ある貯金", S.h, "円", go), n = mf("期間", S.n, "か月", go), m = mf("毎月の貯金", S.m, "円", go), r = mf("年利（なければ0）", S.r, "%", go);
-    var tb = mode2([[0, "毎月いくら？"], [1, "何か月で？"]], S.md, function (x) { S.md = x; go(); });
-    function go() {
-      S = { md: S.md, g: g[1].value, h: h[1].value, n: n[1].value, m: m[1].value, r: r[1].value }; set(S); n[0].hidden = !!S.md; m[0].hidden = !S.md;
-      var G0 = mnum(g[1], 0, 1e12), H0 = mnum(h[1], 0, 1e12), N = Math.round(mnum(n[1], 1, 1200)), M = mnum(m[1], 0, 1e10), i = mnum(r[1], 0, 50) / 1200, rows = [], v = H0, t;
-      if ([G0, H0, i].some(isNaN) || (S.md ? isNaN(M) : isNaN(N))) { o.innerHTML = ch.innerHTML = ""; return; }
-      if (H0 >= G0) { o.innerHTML = stat([["目標まで", "達成ずみ", 1]]); ch.innerHTML = ""; return; }
-      if (!S.md) {
-        var f = Math.pow(1 + i, N), pay = i ? (G0 - H0 * f) * i / (f - 1) : (G0 - H0) / N; pay = Math.max(0, Math.ceil(pay));
-        for (t = 1; t <= N; t++) { v = v * (1 + i) + pay; if (t % 12 === 0 || t === N) rows.push([(t % 12 ? Math.floor(t / 12) + "年" + (t % 12) + "か月" : t / 12 + "年"), H0 + pay * t, Math.max(0, v - H0 - pay * t)]); }
-        o.innerHTML = stat([["毎月の貯金", yen(pay), 1], ["1日あたり", "約" + yen(pay * 12 / 365)], ["1年で", man(pay * 12)], ["利息", man(Math.max(0, v - H0 - pay * N))]]);
-      } else {
-        if (M <= 0 && i === 0) { o.innerHTML = stat([["目標まで", "届きません", 1]]); ch.innerHTML = ""; return; }
-        for (t = 1; t <= 1200 && v < G0; t++) { v = v * (1 + i) + M; if (t % 12 === 0) rows.push([t / 12 + "年", H0 + M * t, Math.max(0, v - H0 - M * t)]); }
-        t--; if (v < G0) { o.innerHTML = stat([["目標まで", "100年以上", 1]]); ch.innerHTML = ""; return; }
-        if (t % 12) rows.push(["", H0 + M * t, Math.max(0, v - H0 - M * t)]);
-        o.innerHTML = stat([["目標までの期間", (t >= 12 ? Math.floor(t / 12) + "年" : "") + (t % 12 ? (t % 12) + "か月" : ""), 1], ["月数", t + "か月"], ["貯まる金額", man(v)]]);
-      }
-      ch.innerHTML = rows.length > 1 ? mbars(rows.map(function (x) { return [x[0], x[1] - H0, x[2]]; }), MC, ["自分で貯めたお金", "利息"]) : "";
-    }
-    put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note("利息に税金がかかる場合（普通預金・定期預金は20.315%）は、利息が少し減ります。")); go();
-  };
-  G["loan-calculator"] = function () {
-    var S = get() || { a: "3000000", r: "3", y: "5", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
-    var a = mf("借りる金額", S.a, "円", go), r = mf("年利（金利）", S.r, "%", go), y = mf("返す期間", S.y, "年", go);
-    var tb = mode2([[0, "元利均等（毎月同じ額）"], [1, "元金均等（だんだん減る）"]], S.k, function (x) { S.k = x; go(); });
-    function go() {
-      S = { a: a[1].value, r: r[1].value, y: y[1].value, k: S.k }; set(S);
-      var A = mnum(a[1], 0, 1e12), i = mnum(r[1], 0, 100) / 1200, n = Math.round(mnum(y[1], 1, 50) * 12), rows = [], bal = A, pi = 0, pp = 0, tot = 0, first = 0, last = 0;
-      if ([A, i, n].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; return; }
-      var pm = i ? A * i / (1 - Math.pow(1 + i, -n)) : A / n;
-      for (var t = 1; t <= n; t++) { var it = bal * i, pr = S.k ? A / n : pm - it, p = pr + it; bal -= pr; pi += it; pp += pr; tot += p; if (t === 1) first = p; last = p; if (t % 12 === 0 || t === n) { rows.push([Math.ceil(t / 12) + "年目", pp, pi]); pi = pp = 0; } }
-      o.innerHTML = stat(S.k ? [["1回目の返済", yen(first), 1], ["最後の返済", yen(last)], ["返す金額の合計", man(tot)], ["利息の合計", man(tot - A)]] : [["毎月の返済", yen(pm), 1], ["返す金額の合計", man(tot)], ["利息の合計", man(tot - A)]]);
-      ch.innerHTML = mbars(rows, [MC[1], MC[3]], ["元金（借りたお金）", "利息"]);
-    }
-    put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note("毎月返す計算です。ボーナス払い・手数料・保険料は入れていません。")); go();
-  };
-  G["revolving-payment"] = function () {
-    var S = get() || { a: "300000", r: "15", m: "10000" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
-    var a = mf("使った金額（残高）", S.a, "円", go), r = mf("年利（手数料率）", S.r, "%", go), m = mf("毎月の返済額", S.m, "円", go);
-    function go() {
-      S = { a: a[1].value, r: r[1].value, m: m[1].value }; set(S);
-      var A = mnum(a[1], 0, 1e10), i = mnum(r[1], 0, 30) / 1200, M = mnum(m[1], 0, 1e10), bal = A, ti = 0, t = 0, rows = [], yi = 0, yp = 0;
-      if ([A, i, M].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; w.hidden = true; return; }
-      w.hidden = M > A * i; w.innerHTML = "<b>終わりません</b><small>毎月の返済額が利息（" + yen(A * i) + "）以下なので、残高が減りません。</small>";
-      if (!w.hidden) { o.innerHTML = ch.innerHTML = ""; return; }
-      while (bal > .5 && t < 600) { var it = bal * i, p = Math.min(M, bal + it); bal = bal + it - p; ti += it; yi += it; yp += p - it; t++; if (t % 12 === 0 || bal <= .5) { rows.push([Math.ceil(t / 12) + "年目", yp, yi]); yi = yp = 0; } }
-      o.innerHTML = stat([["返し終わるまで", (t >= 12 ? Math.floor(t / 12) + "年" : "") + (t % 12 ? (t % 12) + "か月" : ""), 1], ["払う手数料（利息）", yen(ti)], ["払う金額の合計", yen(A + ti)], ["一括払いなら", yen(A)]]);
-      ch.innerHTML = mbars(rows, [MC[1], MC[3]], ["使ったお金", "手数料"]);
-    }
-    put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note("リボ払い（元利定額）の計算です。途中で新しく使うと、返し終わるのがさらに遅くなります。")); go();
-  };
-  G["inflation-calculator"] = function () {
-    var S = get() || { a: "1000000", r: "2", y: "20" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
-    var a = mf("今のお金・値段", S.a, "円", go), r = mf("物価が上がる割合（1年）", S.r, "%", go), y = mf("何年後", S.y, "年", go);
-    function go() {
-      S = { a: a[1].value, r: r[1].value, y: y[1].value }; set(S);
-      var A = mnum(a[1], 0, 1e12), R = mnum(r[1], -20, 50) / 100, Y = Math.round(mnum(y[1], 1, 100));
-      if ([A, R, Y].some(isNaN)) { o.innerHTML = tb.innerHTML = ""; return; }
-      var f = Math.pow(1 + R, Y);
-      o.innerHTML = stat([[Y + "年後に同じ物を買うには", man(A * f), 1], ["今の" + man(A) + "の" + Y + "年後の価値", man(A / f)], ["物価", nf(f, 2) + "倍"]]);
-      tb.innerHTML = "<table><tr><th>何年後</th><th>同じ物の値段</th><th>お金の価値</th></tr>" + [1, 5, 10, 20, 30].filter(function (x) { return x <= Math.max(Y, 1); }).concat(Y % 5 && Y > 1 ? [Y] : []).filter(function (x, k, s) { return s.indexOf(x) === k; }).sort(function (x, z) { return x - z; }).map(function (x) { var g = Math.pow(1 + R, x); return "<tr><td>" + x + "年後</td><td>" + man(A * g) + "</td><td>" + man(A / g) + "</td></tr>"; }).join("") + "</table>";
-    }
-    put(E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, tb, note("日本銀行は「物価が1年に2%ずつ上がる」ことを目標にしています。物価が上がると、同じお金で買える物が少なくなります。")); go();
-  };
   function famUI(S, go) {      /* 年収・年齢・家族の入力（手取り・ふるさと納税・NISA/iDeCo） */
     var p = mf("年収（額面）", S.p, "万円", go), a40 = E("input", { type: "checkbox", checked: !!S.a, onchange: go }), sp = E("input", { type: "checkbox", checked: !!S.s, onchange: go });
     var d1 = sel([[0, "0人"], [1, "1人"], [2, "2人"], [3, "3人"]], S.d1 || 0, go), d2 = sel([[0, "0人"], [1, "1人"], [2, "2人"], [3, "3人"]], S.d2 || 0, go);
@@ -1119,6 +1127,69 @@
       else { var x = Math.ceil(A / (1 + T) - 1e-6); o.innerHTML = stat([["税抜", "約" + yen(x), 1], ["消費税", "約" + yen(A - x)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("1円未満は切り捨てて計算しています（お店によって切り上げ・四捨五入の場合もあります）。")); go();
+  };
+
+
+  /* US paycheck and taxes (tax year 2026: IRS standard deduction and brackets, Social Security wage base $184,500, 401(k) limit $24,500). Estimates. */
+  var USB = { s: [[12400, .1], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [1 / 0, .37]], j: [[24800, .1], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [1 / 0, .37]] }, USD_STD = { s: 16100, j: 32200 };
+  function usFed(ti, st) { var t = 0, lo = 0, rate = 0; USB[st].forEach(function (b) { if (ti > lo) { t += (Math.min(ti, b[0]) - lo) * b[1]; rate = b[1]; } lo = b[0]; }); return [Math.max(0, t), ti > 0 ? rate : 0]; }
+  function US(pay, o) {
+    var r = {}, st = o.st || "s"; r.k401 = Math.min(pay * (o.k || 0) / 100 + (o.extra || 0), 24500);
+    r.ss = Math.min(pay, 184500) * .062; r.med = pay * .0145 + Math.max(0, pay - (st === "j" ? 250000 : 200000)) * .009;
+    var ti = Math.max(0, pay - r.k401 - USD_STD[st]), f = usFed(ti, st); r.fed = f[0]; r.rate = f[1];
+    r.state = Math.max(0, pay - r.k401) * (o.sr || 0) / 100; r.take = pay - r.k401 - r.ss - r.med - r.fed - r.state; return r;
+  }
+  function usUI(S, go) {
+    var p = mf("Yearly salary (before tax)", S.p, "$", go), fs = sel([["s", "Single"], ["j", "Married filing jointly"]], S.st || "s", go), sr = mf("State income tax (rough rate)", S.sr, "%", go);
+    return { els: [p[0], fld("Filing status", fs), sr[0]], val: function () { return { p: p[1].value, st: fs.value, sr: sr[1].value }; }, pay: function () { return mnum(p[1], 0, 1e8); }, st: function () { return fs.value; }, sr: function () { return mnum(sr[1], 0, 20) || 0; } };
+  }
+  G["paycheck-calculator"] = function () {
+    var S = get() || { p: "60000", st: "s", sr: "0", k: "5", f: 26 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" }), U = usUI(S, go);
+    var k = mf("401(k) contribution (% of pay)", S.k, "%", go), fq = sel([[12, "Monthly (12 a year)"], [24, "Twice a month (24)"], [26, "Every two weeks (26)"], [52, "Weekly (52)"]], S.f || 26, go);
+    function go() {
+      S = Object.assign(U.val(), { k: k[1].value, f: +fq.value }); set(S); var P = U.pay(); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = US(P, { st: U.st(), sr: U.sr(), k: mnum(k[1], 0, 100) || 0 }), n = S.f;
+      o.innerHTML = stat([["Take-home pay (year)", cb(r.take), 1], ["Each paycheck", cx(r.take / n)], ["Share you keep", nf(r.take / P * 100, 1) + "%"]]);
+      br.innerHTML = mbar(P, [["Take-home", r.take, MC[1]], ["401(k) savings", r.k401, "#5b8def"], ["Social Security + Medicare", r.ss + r.med, MC[0]], ["Federal tax", r.fed, MC[2]], ["State tax", r.state, MC[3]]]);
+      tb.innerHTML = "<table>" + [["Salary", P], ["401(k)", r.k401], ["Social Security (6.2%)", r.ss], ["Medicare (1.45%)", r.med], ["Federal income tax", r.fed], ["State income tax", r.state], ["Take-home pay", r.take]].filter(function (x) { return x[1] || x[0] === "Salary"; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + cb(x[1]) + "</td></tr>"; }).join("") + "<tr><td>Your top federal tax rate</td><td>" + nf(r.rate * 100) + "%</td></tr></table>";
+    }
+    put(E("div", { className: "mg" }, U.els.concat([k[0], fld("Paid", fq)])), o, br, tb, note("An estimate for an employee with only wages, using the 2026 federal standard deduction and tax brackets. It does not include health insurance, local taxes or credits such as the Child Tax Credit. Some states (for example Texas and Florida) have no income tax.")); go();
+  };
+  G["retirement-savings"] = function () {
+    var S = get() || { p: "60000", st: "s", sr: "0", m: "300", r: "7", y: "30" }, o1 = E("div", { className: "at-n mn", "aria-live": "polite" }), o2 = E("div", { className: "at-n mn", "aria-live": "polite" }), U = usUI(S, go);
+    var m = mf("Monthly contribution", S.m, "$", go), r = mf("Annual return (expected)", S.r, "%", go), y = mf("Years", S.y, "years", go);
+    function go() {
+      S = Object.assign(U.val(), { m: m[1].value, r: r[1].value, y: y[1].value }); set(S);
+      var M = mnum(m[1], 0, 1e6), i = mnum(r[1], -50, 50) / 1200, Y = Math.round(mnum(y[1], 1, 60)), P = U.pay();
+      if ([M, i, Y, P].some(isNaN)) { o1.innerHTML = o2.innerHTML = ""; return; }
+      var v = 0; for (var t = 0; t < Y * 12; t++) v = (v + M) * (1 + i); var gain = Math.max(0, v - M * Y * 12);
+      o1.innerHTML = stat([["After " + Y + " years", cb(v), 1], ["Growth", cb(gain)], ["Tax you skip (vs. 15% on gains)", cb(gain * .15), 1]]);
+      var a = US(P, { st: U.st(), sr: U.sr() }), b = US(P, { st: U.st(), sr: U.sr(), extra: M * 12 }), sv = (a.fed + a.state) - (b.fed + b.state);
+      o2.innerHTML = stat([["Less tax this year", cb(sv), 1], ["Over " + Y + " years", cb(sv * Y)], ["Your top federal rate", nf(a.rate * 100) + "%"]]);
+    }
+    put(E("div", { className: "mg" }, [m[0], r[0], y[0]]), E("h3", { className: "mh", x: "Roth IRA: no tax on the growth" }), o1, note("In a regular brokerage account, long-term gains are usually taxed at 15% (0% or 20% for some incomes). A Roth IRA is paid with after-tax money; qualified withdrawals after age 59½ are tax-free. The 2026 IRA limit is $7,500 a year."), E("h3", { className: "mh", x: "Traditional 401(k): less tax now" }), E("div", { className: "mg" }, U.els), o2, note("Money you put in a traditional 401(k) is taken out before income tax, so you pay less tax now and pay it when you take the money out in retirement. The 2026 employee limit is $24,500. Many employers add a match.")); go();
+  };
+  G["sales-tax"] = function () {
+    var S = get() || { a: "50", t: "8.25", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Price", S.a, "$", go), t = mf("Sales tax rate", S.t, "%", go), kd = mode2([[0, "Before tax → with tax"], [1, "With tax → before tax"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: t[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e10), T = mnum(t[1], 0, 30) / 100; if (isNaN(A) || isNaN(T)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Total with tax", USD(w, 2), 1], ["Sales tax", USD(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Price before tax", USD(x, 2), 1], ["Sales tax", USD(A - x, 2)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0], t[0]]), o, note("Sales tax is set by each state, county and city, so the rate depends on where you shop. A few states (such as Oregon and Delaware) have no sales tax.")); go();
+  };
+  G["tip-calculator"] = function () {
+    var S = get() || { a: "48.60", t: 18, p: "2" }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Bill", S.a, "$", go), p = mf("People", S.p, "", go), c = mf("Custom tip", "", "%", function () { S.t = 0; go(); }), tp = mode2([[15, "15%"], [18, "18%"], [20, "20%"], [25, "25%"]], S.t, function (x) { S.t = x; c[1].value = ""; go(); });
+    function go() {
+      var cu = mnum(c[1], 0, 100); if (!isNaN(cu) && c[1].value.trim()) S.t = 0; S = { a: a[1].value, t: S.t, p: p[1].value }; set(S);
+      var A = mnum(a[1], 0, 1e7), N = Math.max(1, Math.round(mnum(p[1], 1, 100))), T = (S.t || (isNaN(cu) ? 0 : cu)) / 100; if (isNaN(A) || isNaN(N)) { o.innerHTML = ""; return; }
+      var tip = Math.round(A * T * 100) / 100, tot = A + tip;
+      o.innerHTML = stat([["Each person pays", USD(Math.ceil(tot / N * 100) / 100, 2), 1], ["Tip (" + nf(T * 100, 1) + "%)", USD(tip, 2)], ["Total", USD(tot, 2)]]);
+    }
+    put(tp, E("div", { className: "mg" }, [a[0], c[0], p[0]]), o, note("In the US, people usually tip 15–20% at a restaurant with table service. Each share is rounded up to the next cent.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
