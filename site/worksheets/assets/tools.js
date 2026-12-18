@@ -949,14 +949,14 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: "de-DE" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + " Mio." : a >= 1e3 ? nf(n / 1e3, 0) + " Tsd." : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
@@ -1429,6 +1429,50 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["Nettobetrag", EUR(x, 2), 1], ["Mehrwertsteuer", EUR(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Der ermäßigte Satz von 7 % gilt zum Beispiel für die meisten Lebensmittel, Bücher und seit 2026 für Speisen im Restaurant (ohne Getränke).")); go();
+  };
+
+  /* France : barème 2026 de l'impôt sur le revenu (0 / 11 / 30 / 41 / 45 %, seuils 11 600 / 29 579 / 84 577 / 181 917 €), quotient familial plafonné, décote ; cotisations salariales estimées (environ 22 % non-cadre, 25 % cadre). Estimation. */
+  var FRB = [[11600, 0], [29579, .11], [84577, .3], [181917, .41], [1 / 0, .45]];
+  function frParts(c, k) { var p = c ? 2 : 1; for (var i = 1; i <= k; i++) p += i <= 2 ? .5 : 1; if (!c && k) p += .5; return p; }
+  function frIR(ri, c, k) {
+    var p = frParts(c, k), b = c ? 2 : 1, t = brk(ri / p, FRB)[0] * p, t0 = brk(ri / b, FRB)[0] * b, cap = (p - b) * 2 * 1807;
+    if (t0 - t > cap) t = t0 - cap;
+    var s = c ? 1496 : 905; if (t < s / .4525) t = Math.max(0, t - (s - .4525 * t));
+    return [Math.round(t), brk(ri / p, FRB)[1], p];
+  }
+  G["salaire-brut-net"] = function () {
+    var S = get() || { p: "2800", ca: 0, c: 0, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Salaire brut par mois", S.p, "€", go), ca = sel([[0, "Non-cadre (environ 22 %)"], [1, "Cadre (environ 25 %)"]], S.ca || 0, go), c = sel([[0, "Célibataire"], [1, "Marié(e) ou pacsé(e), un seul revenu"]], S.c || 0, go), k = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], S.k || 0, go);
+    function go() {
+      S = { p: p[1].value, ca: +ca.value, c: +c.value, k: +k.value }; set(S); var M = mnum(p[1], 0, 1e7); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var B = M * 12, cot = B * (S.ca ? .25 : .22), net = B - cot, imp = net + B * .9825 * .029, ab = Math.min(14426, Math.max(509, imp * .1)), ir = frIR(Math.max(0, imp - ab), S.c, S.k), take = net - ir[0];
+      o.innerHTML = stat([["Net après impôt par mois", EUR(take / 12, 2), 1], ["Net avant impôt par mois", EUR(net / 12, 2)], ["Impôt prélevé à la source", EUR(ir[0] / 12, 2) + " / mois"], ["Taux moyen", nf(ir[0] / imp * 100, 1) + " %"]]);
+      br.innerHTML = mbar(B, [["Net après impôt", take, MC[1]], ["Cotisations sociales", cot, MC[0]], ["Impôt sur le revenu", ir[0], MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Net après impôt"; }));
+      tb.innerHTML = "<table>" + [["Salaire brut", B], ["Cotisations sociales", cot], ["Salaire net", net], ["Impôt sur le revenu", ir[0]], ["Net après impôt", take]].map(function (x, i) { return "<tr" + (i === 0 || i === 4 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 3 ? "−" : "") + EUR(Math.round(x[1])) + "</td></tr>"; }).join("") + "<tr><td>Parts de quotient familial</td><td>" + nf(ir[2], 1) + "</td></tr><tr><td>Tranche marginale</td><td>" + nf(ir[1] * 100) + " %</td></tr></table>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Statut", ca), fld("Situation", c), fld("Enfants à charge", k)]), o, br, tb, note("Estimation sur un an avec le barème 2026, l'abattement de 10 % pour frais professionnels et le quotient familial. Les cotisations réelles dépendent de l'entreprise, de la mutuelle et du temps de travail.")); go();
+  };
+  G["impot-sur-le-revenu"] = function () {
+    var S = get() || { r: "30000", c: 0, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
+    var r = mf("Revenu net imposable du foyer (par an)", S.r, "€", go), c = sel([[0, "Célibataire, divorcé(e) ou veuf(ve)"], [1, "Marié(e) ou pacsé(e)"]], S.c || 0, go), k = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], S.k || 0, go);
+    function go() {
+      S = { r: r[1].value, c: +c.value, k: +k.value }; set(S); var R = mnum(r[1], 0, 1e9); if (isNaN(R)) { o.innerHTML = tb.innerHTML = ""; return; }
+      var ir = frIR(R, S.c, S.k), q = R / ir[2], lo = 0;
+      o.innerHTML = stat([["Impôt sur le revenu", EUR(ir[0]), 1], ["Par mois", EUR(ir[0] / 12, 2)], ["Taux moyen", nf(R ? ir[0] / R * 100 : 0, 1) + " %"], ["Tranche marginale", nf(ir[1] * 100) + " %"]]);
+      tb.innerHTML = "<table><tr><th>Tranche (par part)</th><th>Taux</th><th>Impôt</th></tr>" + FRB.map(function (b) { var part = Math.max(0, Math.min(q, b[0]) - lo), row = "<tr><td>" + EUR(lo) + (b[0] === 1 / 0 ? " et plus" : " – " + EUR(b[0])) + "</td><td>" + nf(b[1] * 100) + " %</td><td>" + EUR(Math.round(part * b[1] * ir[2])) + "</td></tr>"; lo = b[0]; return row; }).join("") + "</table><p class=\"mex\">" + nf(ir[2], 1) + " part(s) de quotient familial · revenu par part : " + EUR(Math.round(q)) + "</p>";
+    }
+    put(E("div", { className: "mg" }, [r[0], fld("Situation", c), fld("Enfants à charge", k)]), o, tb, note("Barème 2026 (revenus 2025) avec le plafonnement du quotient familial et la décote. Le tableau montre le calcul avant plafonnement et décote. Les réductions et crédits d'impôt ne sont pas comptés.")); go();
+  };
+  G["calcul-tva"] = function () {
+    var S = get() || { a: "100", t: 20, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Montant", S.a, "€", go), tr = mode2([[20, "20 %"], [10, "10 %"], [5.5, "5,5 %"], [2.1, "2,1 %"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "HT → TTC"], [1, "TTC → HT"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Prix TTC", EUR(w, 2), 1], ["TVA", EUR(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Prix HT", EUR(x, 2), 1], ["TVA", EUR(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("20 % : taux normal. 10 % : restauration, transports. 5,5 % : alimentation, livres. 2,1 % : médicaments remboursables, presse.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
