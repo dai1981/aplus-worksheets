@@ -5,7 +5,7 @@ Words: site/worksheets/inc/tools/*.json (made by tools/study_tools/build.py). Ic
 import glob, html, json, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 W = os.path.join(R, 'site', 'worksheets'); TOP = os.path.join(R, 'site', 'top')
-LANG = {'': 'en', 'us': 'en', 'uk': 'en', 'au': 'en', 'ca': 'en', 'sg': 'en', 'es-es': 'es', 'es-mx': 'es', 'es-ar': 'es', 'zh': 'zh-cn', 'tw': 'zh-tw', 'ja': None}
+LANG = {'': 'en', 'us': 'en', 'uk': 'en', 'au': 'en', 'ca': 'en', 'sg': 'en', 'es-es': 'es', 'es-mx': 'es', 'es-ar': 'es', 'zh': 'zh-cn', 'tw': 'zh-tw', 'ja': 'ja'}
 h = lambda s: html.escape(str(s), quote=True)
 src = open(os.path.join(W, 'inc', 'tools.php'), encoding='utf8').read()
 DEF = lambda k: re.search(r"define\('%s', '([^']*)'" % k, src)[1]
@@ -71,6 +71,9 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
         k2 = s.find('<p class="pk-h">', s.index('</a>', k)); end = s.index('<main', k)
         if not 0 < k2 < end: k2 = s.index('</div>', k)
         s = s[:k2] + '<!-- ap-btn -->' + gbtn + btn + '<!-- /ap-btn -->' + s[k2:]
+    elif code:                                            # no subject buttons in the hero (Japanese top): under the search bar
+        k2 = s.index('<!-- /ap-find -->\n') + len('<!-- /ap-find -->\n')
+        s = s[:k2] + '<!-- ap-btn --><div class="apf-bw">' + gbtn + btn + '</div><!-- /ap-btn -->' + s[k2:]
     js = '<script src="/worksheets/assets/find.js?v=%s" defer></script>' % VER
     if code:
         cards, seen = [], []

@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218p');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218q');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -16,10 +16,10 @@ function tool_langs() {
         'es' => array('es', 'es', 'es'), 'pt' => array('pt-BR', 'pt-BR', 'pt'), 'nl' => array('nl', 'nl', 'nl'), 'pl' => array('pl', 'pl', 'pl'),
         'sv' => array('sv', 'sv', 'sv'), 'nb' => array('nb', 'nb', 'nb'), 'da' => array('da', 'da', 'da'), 'tr' => array('tr', 'tr', 'tr'),
         'id' => array('id', 'id', 'id'), 'vi' => array('vi', 'vi', 'vi'), 'th' => array('th', 'th', 'th'), 'ko' => array('ko', 'ko', 'ko'),
-        'zh-cn' => array('zh-CN', 'zh-CN', 'zh-cn'), 'zh-tw' => array('zh-TW', 'zh-TW', 'zh-tw'),
+        'zh-cn' => array('zh-CN', 'zh-CN', 'zh-cn'), 'zh-tw' => array('zh-TW', 'zh-TW', 'zh-tw'), 'ja' => array('ja', 'ja', 'ja'),
     );
 }
-/* language of a country or page (en-GB, pt-BR, es-MX …) -> path code; null = no tools in this language (Japanese: eigo-duke.com has them) */
+/* language of a country or page (en-GB, pt-BR, es-MX …) -> path code; null = no tools in this language */
 function tool_lang_of($lang) {
     $l = strtolower((string)$lang); $L = tool_langs();
     if (isset($L[$l])) return $l;

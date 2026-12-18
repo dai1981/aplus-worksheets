@@ -13,7 +13,7 @@ PL='pairs_n stop_n stop'.split()   # labels of text_i.txt (more_g more_t less go
 Q='bigger anglehint off whereis tapp watch yourturn exact near secret'.split()   # labels of text_h.txt
 Z='moves disks pairs toobig toosmall guessn tries'.split()   # labels of text_g.txt (after the heading and the line under it)
 GAMES='world-map-quiz math-sprint sudoku memory-game 24-game 2048-game periodic-table times-tables-practice fraction-compare number-line-game coordinate-game angle-estimate make-ten equation-sprint flash-mental-math nonogram minesweeper lights-out tower-of-hanoi sliding-puzzle code-breaker pattern-memory time-sense number-guess clock-practice typing-test stroop-test reaction-time-test'.split()   # shown as Learning games, above the study tools
-for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt','text_g.txt','text_h.txt','text_i.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt','text_g.txt','text_h.txt','text_i.txt','text_ja.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -32,13 +32,13 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
-ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部'}   # button of the search bar that opens the whole list
+ALL={'en':'All','de':'Alle','fr':'Tout','it':'Tutto','es':'Todo','pt':'Tudo','nl':'Alles','pl':'Wszystko','sv':'Alla','nb':'Alle','da':'Alle','tr':'Tümü','id':'Semua','vi':'Tất cả','th':'ทั้งหมด','ko':'전체','zh-cn':'全部','zh-tw':'全部','ja':'すべて'}   # button of the search bar that opens the whole list
 OWN={'zh-cn':'自己的词','zh-tw':'自己的單字','vi':'Từ của bạn','ko':'단어','tr':'Kelimeler'}   # bingo: own words (other languages use the label "words")
 for k in L:L[k]['u']['own']=OWN.get(k,L[k]['u']['words'])
-KEEP={'en':['Save','Saved'],'de':['Speichern','Gespeichert'],'fr':['Enregistrer','Enregistré'],'it':['Salva','Salvato'],'es':['Guardar','Guardado'],'pt':['Salvar','Salvo'],'nl':['Opslaan','Opgeslagen'],'pl':['Zapisz','Zapisano'],'sv':['Spara','Sparat'],'nb':['Lagre','Lagret'],'da':['Gem','Gemt'],'tr':['Kaydet','Kaydedildi'],'id':['Simpan','Tersimpan'],'vi':['Lưu','Đã lưu'],'th':['บันทึก','บันทึกแล้ว'],'ko':['저장','저장됨'],'zh-cn':['保存','已保存'],'zh-tw':['儲存','已儲存']}   # Save button under the lists (kept on this device)
-NEWT={'en':'New text','de':'Neuer Text','fr':'Nouveau texte','it':'Nuovo testo','es':'Nuevo texto','pt':'Novo texto','nl':'Nieuwe tekst','pl':'Nowy tekst','sv':'Ny text','nb':'Ny tekst','da':'Ny tekst','tr':'Yeni metin','id':'Teks baru','vi':'Đoạn mới','th':'ข้อความใหม่','ko':'새 글','zh-cn':'换一段','zh-tw':'換一段'}
+KEEP={'en':['Save','Saved'],'de':['Speichern','Gespeichert'],'fr':['Enregistrer','Enregistré'],'it':['Salva','Salvato'],'es':['Guardar','Guardado'],'pt':['Salvar','Salvo'],'nl':['Opslaan','Opgeslagen'],'pl':['Zapisz','Zapisano'],'sv':['Spara','Sparat'],'nb':['Lagre','Lagret'],'da':['Gem','Gemt'],'tr':['Kaydet','Kaydedildi'],'id':['Simpan','Tersimpan'],'vi':['Lưu','Đã lưu'],'th':['บันทึก','บันทึกแล้ว'],'ko':['저장','저장됨'],'zh-cn':['保存','已保存'],'zh-tw':['儲存','已儲存'],'ja':['保存','保存しました']}   # Save button under the lists (kept on this device)
+NEWT={'en':'New text','de':'Neuer Text','fr':'Nouveau texte','it':'Nuovo testo','es':'Nuevo texto','pt':'Novo texto','nl':'Nieuwe tekst','pl':'Nowy tekst','sv':'Ny text','nb':'Ny tekst','da':'Ny tekst','tr':'Yeni metin','id':'Teks baru','vi':'Đoạn mới','th':'ข้อความใหม่','ko':'새 글','zh-cn':'换一段','zh-tw':'換一段','ja':'別の文'}
 for k in L:L[k]['u']['keep'],L[k]['u']['kept']=KEEP[k];L[k]['u']['newtext']=NEWT[k]
-CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
+CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉','ja':'閉じる'}
 for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
 RK={'en':['World','Top %s','No. %a of %b','Country','Ranking','Your best'],
 'de':['Welt','Top %s','Platz %a von %b','Land','Rangliste','Dein Bestwert'],
@@ -57,9 +57,10 @@ RK={'en':['World','Top %s','No. %a of %b','Country','Ranking','Your best'],
 'th':['ทั่วโลก','ท็อป %s','อันดับ %a จาก %b','ประเทศ','อันดับ','สถิติของคุณ'],
 'ko':['세계','상위 %s','%b명 중 %a위','국가','순위','내 최고 기록'],
 'zh-cn':['全世界','前 %s','%b 人中第 %a 名','国家/地区','排名','你的最佳成绩'],
-'zh-tw':['全世界','前 %s','%b 人中第 %a 名','國家/地區','排名','你的最佳成績']}   # ranking of the games (rk_world rk_top rk_no rk_cty rk_t rk_best)
+'zh-tw':['全世界','前 %s','%b 人中第 %a 名','國家/地區','排名','你的最佳成績'],
+'ja':['全世界','上位 %s','%b 人中 %a 位','国・地域','ランキング','自己ベスト']}   # ranking of the games (rk_world rk_top rk_no rk_cty rk_t rk_best)
 for k in L:L[k]['u'].update(zip(['rk_world','rk_top','rk_no','rk_cty','rk_t','rk_best'],RK[k]))
-SEE={'en':'See the ranking','zh-tw':'看排行榜','zh-cn':'看排行榜','ko':'랭킹 보기','de':'Zur Rangliste','fr':'Voir le classement','it':'Vedi la classifica','es':'Ver la clasificación','pt':'Ver o ranking','nl':'Bekijk de ranglijst','pl':'Zobacz ranking','sv':'Se topplistan','nb':'Se topplisten','da':'Se toplisten','vi':'Xem bảng xếp hạng','th':'ดูอันดับ','id':'Lihat peringkat','tr':'Sıralamayı gör'}   # link from the ranking box to the game's ranking page (rk_see; same words as mixRank in inc/mix_text.php)
+SEE={'en':'See the ranking','zh-tw':'看排行榜','zh-cn':'看排行榜','ko':'랭킹 보기','de':'Zur Rangliste','fr':'Voir le classement','it':'Vedi la classifica','es':'Ver la clasificación','pt':'Ver o ranking','nl':'Bekijk de ranglijst','pl':'Zobacz ranking','sv':'Se topplistan','nb':'Se topplisten','da':'Se toplisten','vi':'Xem bảng xếp hạng','th':'ดูอันดับ','id':'Lihat peringkat','tr':'Sıralamayı gör','ja':'ランキングを見る'}   # link from the ranking box to the game's ranking page (rk_see; same words as mixRank in inc/mix_text.php)
 for k in L:L[k]['u']['rk_see']=SEE[k]
 BT={'en':['Play together','Make a room','Join','Room code','Nickname','Start','Waiting for players…','Waiting for the teacher to start…','Players','Go!','Results','Play again','Open this page and type the code','No room with this code','Everyone gets the same questions for 60 seconds. The scores show live.'],
 'de':['Gemeinsam spielen','Raum erstellen','Beitreten','Raumcode','Spitzname','Start','Warte auf Mitspieler…','Warte, bis die Lehrkraft startet…','Mitspieler','Los!','Ergebnis','Nochmal spielen','Öffne diese Seite und gib den Code ein','Kein Raum mit diesem Code','Alle bekommen 60 Sekunden lang dieselben Aufgaben. Die Punkte erscheinen sofort.'],
@@ -78,7 +79,8 @@ BT={'en':['Play together','Make a room','Join','Room code','Nickname','Start','W
 'th':['เล่นด้วยกัน','สร้างห้อง','เข้าร่วม','รหัสห้อง','ชื่อเล่น','เริ่ม','กำลังรอผู้เล่น…','กำลังรอครูกดเริ่ม…','ผู้เล่น','เริ่ม!','ผลลัพธ์','เล่นอีกครั้ง','เปิดหน้านี้แล้วพิมพ์รหัส','ไม่พบห้องที่มีรหัสนี้','ทุกคนได้โจทย์เดียวกันใน 60 วินาที คะแนนแสดงทันที'],
 'ko':['함께 하기','방 만들기','참가하기','방 코드','닉네임','시작','참가자를 기다리는 중…','선생님이 시작하기를 기다리는 중…','참가자','시작!','결과','다시 하기','이 페이지를 열고 코드를 입력하세요','이 코드의 방이 없어요','모두 60초 동안 같은 문제를 풀고, 점수가 바로 보입니다.'],
 'zh-cn':['一起玩','创建房间','加入','房间号','昵称','开始','等待玩家加入…','等待老师开始…','玩家','开始！','结果','再玩一次','打开这个页面并输入房间号','没有这个房间号','大家在 60 秒内做同样的题，分数实时显示。'],
-'zh-tw':['一起玩','建立房間','加入','房間代碼','暱稱','開始','等待玩家加入…','等待老師開始…','玩家','開始！','結果','再玩一次','打開這個頁面並輸入代碼','沒有這個代碼的房間','大家在 60 秒內做同樣的題目，分數即時顯示。']}   # play together (bt_*)
+'zh-tw':['一起玩','建立房間','加入','房間代碼','暱稱','開始','等待玩家加入…','等待老師開始…','玩家','開始！','結果','再玩一次','打開這個頁面並輸入代碼','沒有這個代碼的房間','大家在 60 秒內做同樣的題目，分數即時顯示。'],
+'ja':['みんなで対戦','部屋を作る','参加する','部屋コード','ニックネーム','スタート','参加者を待っています…','先生のスタートを待っています…','参加者','スタート！','結果','もう一回','このページを開いてコードを入力','このコードの部屋はありません','全員が60秒間、同じ問題に挑戦。スコアはその場で表示されます。']}   # play together (bt_*)
 for k in L:L[k]['u'].update(zip('bt_play bt_new bt_join bt_code bt_name bt_start bt_wait bt_waith bt_players bt_go bt_res bt_again bt_link bt_nor bt_desc'.split(),BT[k]))
 FX={'en':['Nice!|Great!|Super!|Excellent!','%d in a row!','New best!','Great job!','So close! One more try?','Keep going! Your best is %s.','You won!','You are No. %d!','Ranking','QR code','Scan to open this page','Finish a game to get your rank.'],
 'de':['Super!|Klasse!|Toll!|Spitze!','%d richtig in Folge!','Neuer Rekord!','Sehr gut gemacht!','Knapp! Noch ein Versuch?','Weiter so! Dein Rekord ist %s.','Gewonnen!','Du bist auf Platz %d!','Rangliste','QR-Code','Scannen, um diese Seite zu öffnen','Spiele eine Runde, dann siehst du deinen Platz.'],
@@ -97,13 +99,14 @@ FX={'en':['Nice!|Great!|Super!|Excellent!','%d in a row!','New best!','Great job
 'th':['ดีมาก!|เยี่ยม!|สุดยอด!|ยอดเยี่ยม!','ถูกติดกัน %d ข้อ!','สถิติใหม่!','ทำได้ดีมาก!','เกือบแล้ว! ลองอีกครั้งไหม','สู้ต่อ! สถิติของคุณคือ %s','คุณชนะ!','คุณได้อันดับ %d!','อันดับ','คิวอาร์โค้ด','สแกนเพื่อเปิดหน้านี้','เล่นให้จบหนึ่งรอบเพื่อดูอันดับ'],
 'ko':['좋아요!|멋져요!|최고!|훌륭해요!','%d개 연속!','새 기록!','정말 잘했어요!','아깝다! 한 번 더?','계속 해 봐요! 최고 기록은 %s.','이겼어요!','%d위예요!','순위','QR 코드','스캔하면 이 페이지가 열려요','한 판을 끝내면 순위가 보여요.'],
 'zh-cn':['不错！|很棒！|太棒了！|优秀！','连对 %d 题！','新纪录！','做得真好！','差一点！再来一次？','加油！你的纪录是 %s。','你赢了！','你是第 %d 名！','排名','二维码','扫码打开这个页面','完成一局就能看到排名。'],
-'zh-tw':['不錯！|很棒！|太棒了！|優秀！','連對 %d 題！','新紀錄！','做得真好！','差一點！再來一次？','加油！你的紀錄是 %s。','你贏了！','你是第 %d 名！','排名','QR 碼','掃描打開這個頁面','完成一局就能看到排名。']}   # celebration and header (fx_*, hd_*)
+'zh-tw':['不錯！|很棒！|太棒了！|優秀！','連對 %d 題！','新紀錄！','做得真好！','差一點！再來一次？','加油！你的紀錄是 %s。','你贏了！','你是第 %d 名！','排名','QR 碼','掃描打開這個頁面','完成一局就能看到排名。'],
+'ja':['いいね！|すごい！|その調子！|パーフェクト！','%d問連続正解！','自己ベスト更新！','よくできました！','おしい！もう一回やってみよう','その調子！自己ベストは %s。','クリア！','あなたは %d 位！','ランキング','QRコード','読み取るとこのページが開きます','1回プレイすると順位が出ます。']}   # celebration and header (fx_*, hd_*)
 for k in L:L[k]['u'].update(zip('fx_ok fx_streak fx_best fx_great fx_retry fx_keep fx_win fx_rank hd_rk hd_qr hd_share rk_none'.split(),FX[k]))
 S=list(L['en']['tools'])
 assert set(GAMES)<=set(S)
 for k in L:L[k]['games']=GAMES
 for k,v in L.items():
-  assert list(v['tools'])==S,k
+  assert set(v['tools'])==set(S),(k,set(v['tools'])^set(S));v['tools']={t:v['tools'][t] for t in S}
   json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 av=lambda mn,mx,st,ps,low=0,w=1,**k:dict(type='avg',min=mn,max=mx,step=st,**({'pass':ps} if ps is not None else {}),low=low,w=w,**k)
 US=[['A+',4],['A',4],['A−',3.7],['B+',3.3],['B',3],['B−',2.7],['C+',2.3],['C',2],['C−',1.7],['D+',1.3],['D',1],['D−',.7],['F',0]]
