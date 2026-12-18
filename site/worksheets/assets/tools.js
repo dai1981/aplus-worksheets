@@ -949,18 +949,18 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG, brl: "pt-BR" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "brl") return "R$ " + (a >= 1e6 ? nf(n / 1e6, 1) + " mi" : a >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n, 0)); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
-  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
+  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£" || unit === "R$"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
   function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
   function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
   function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
@@ -970,7 +970,7 @@
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : "$";
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : CURC === "brl" ? "R$" : "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
   function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
   G["compound-interest"] = function () {
@@ -1029,11 +1029,11 @@
     put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note(UT("m_lnnote"))); go();
   };
   G["revolving-payment"] = G["credit-card-payoff"] = function () {
-    var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : { a: "5000", r: "22", m: "150" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
+    var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : CURC === "brl" ? { a: "3000", r: "150", m: "500" } : { a: "5000", r: "22", m: "150" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
     var a = mf(u.m_rva, S.a, CUR, go), r = mf(u.m_rvr, S.r, "%", go), m = mf(u.m_rvm, S.m, CUR, go);
     function go() {
       S = { a: a[1].value, r: r[1].value, m: m[1].value }; set(S);
-      var A = mnum(a[1], 0, 1e10), i = mnum(r[1], 0, 40) / 1200, M = mnum(m[1], 0, 1e10), bal = A, ti = 0, t = 0, rows = [], yi = 0, yp = 0;
+      var A = mnum(a[1], 0, 1e10), i = mnum(r[1], 0, 500) / 1200, M = mnum(m[1], 0, 1e10), bal = A, ti = 0, t = 0, rows = [], yi = 0, yp = 0;
       if ([A, i, M].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; w.hidden = true; return; }
       w.hidden = M > A * i; w.innerHTML = "<b>" + u.m_rvnt + "</b><small>" + F(u.m_rvn, { x: cx(A * i) }) + "</small>";
       if (!w.hidden) { o.innerHTML = ch.innerHTML = ""; return; }
@@ -1538,6 +1538,27 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["Precio sin IVA (base imponible)", EUR(x, 2), 1], ["IVA", EUR(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("21 %: tipo general. 10 %: hostelería, transporte y muchos alimentos. 4 %: pan, leche, huevos, frutas, verduras, libros y medicamentos. En Canarias se aplica el IGIC en lugar del IVA.")); go();
+  };
+
+  /* Brasil 2026: INSS progressivo (7,5 / 9 / 12 / 14 %, teto R$ 8.475,55), IRRF mensal (tabela de 7,5 % a 27,5 %), redução da Lei 15.270/2025 (isenção até R$ 5.000), dependentes R$ 189,59 ou desconto simplificado R$ 607,20. Estimativa. */
+  function BRL(n, d) { return MON("brl", n, d); }
+  function brNet(s, dep) {
+    var r = {}; r.inss = brk(Math.min(s, 8475.55), [[1621, .075], [2902.84, .09], [4354.27, .12], [8475.55, .14]])[0];
+    var ded = Math.max(r.inss + dep * 189.59, 607.20), b = Math.max(0, s - ded), T = [[2428.80, 0, 0], [2826.65, .075, 182.16], [3751.05, .15, 394.16], [4664.68, .225, 675.49], [1 / 0, .275, 908.73]], t = T.filter(function (x) { return b <= x[0]; })[0];
+    var ir = Math.max(0, b * t[1] - t[2]), red = s <= 5000 ? Math.min(312.89, ir) : s <= 7350 ? Math.max(0, 978.62 - .133145 * s) : 0;
+    r.ir = Math.max(0, ir - red); r.rate = t[1]; r.net = s - r.inss - r.ir; return r;
+  }
+  G["salario-liquido"] = function () {
+    var S = get() || { p: "5000", d: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Salário bruto mensal", S.p, "R$", go), d = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], S.d || 0, go);
+    function go() {
+      S = { p: p[1].value, d: +d.value }; set(S); var P = mnum(p[1], 0, 1e7); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = brNet(P, S.d);
+      o.innerHTML = stat([["Salário líquido", BRL(r.net, 2), 1], ["Desconto do INSS", BRL(r.inss, 2)], ["Imposto de Renda (IRRF)", BRL(r.ir, 2)], ["Você recebe", nf(r.net / P * 100, 1) + " %"]]);
+      br.innerHTML = mbar(P, [["Líquido", r.net, MC[1]], ["INSS", r.inss, MC[0]], ["IRRF", r.ir, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Líquido"; }));
+      tb.innerHTML = "<table>" + [["Salário bruto", P], ["INSS", r.inss], ["IRRF", r.ir], ["Salário líquido", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + BRL(x[1], 2) + "</td></tr>"; }).join("") + "</table>" + (P <= 5000 ? '<p class="mex">Até R$ 5.000 por mês, o Imposto de Renda fica zerado em 2026.</p>' : "");
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Dependentes", d)]), o, br, tb, note("Estimativa para um trabalhador CLT em 2026, sem outros descontos (vale-transporte, plano de saúde, pensão). O FGTS (8 %) é pago pela empresa e não sai do seu salário.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
