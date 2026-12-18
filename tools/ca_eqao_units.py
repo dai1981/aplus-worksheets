@@ -22,6 +22,14 @@ SECT = {
 ORDER = list(SECT)
 
 
+def label(sect):
+    return "OSSLT" if sect == "osslt" else "EQAO " + SECT[sect][0]
+
+
+def subject(sect):
+    return "eqao"
+
+
 def U(slug, dom, title, kb, ks, std, src, short=None):
     return dict(slug=slug, dom=dom, title=title, short=short or title, kb=kb, ks=ks, std=std, src=src)
 

@@ -84,6 +84,12 @@ def _cmd(src):
         return [os.path.join(T, caon_file(grade, slug))], os.path.join(C, "math", grade, slug + ".json")
     if subj == "caon-hsm":
         return [os.path.join(T, "caon_hsm.py"), slug], os.path.join(C, "math", grade, slug + ".json")
+    if subj == "cabc-lang":
+        n = int(grade.split("-")[1])
+        return ([os.path.join(T, "ca_ela.py"), "bc", grade, slug] if n <= 9 else [os.path.join(T, "cabc_ela_hs.py"), grade, slug],
+                os.path.join(G.SB, "content", "ca-bc", "english-language-arts", grade, slug + ".json"))
+    if subj == "cabc-hsm":
+        return [os.path.join(T, "cabc_hsm.py"), slug], os.path.join(G.SB, "content", "ca-bc", "math", grade, slug + ".json")
     if subj == "caon-lang":
         sub = "english" if int(grade.split("-")[1]) >= 9 else "language"
         return [os.path.join(T, "ca_ela.py"), "on", grade, slug], os.path.join(C, sub, grade, slug + ".json")
@@ -189,11 +195,16 @@ def texts(u):
     return body, faq[:5]
 
 
+CONF = {"units": "ca_eqao_units", "country": "ca-on", "seed": 3400000, "tag": "eqao"}
+
+
 def make(sect, u, sort, dry):
-    import ca_eqao_units as UN
-    sname, url, std0 = UN.SECT[sect]
-    MATH[0] = sect.endswith("mathematics")
-    R = random.Random(3400000 + 1000 * (UN.ORDER.index(sect) + 1) + sort)
+    import importlib
+    UN = importlib.import_module(CONF["units"])
+    sname, url, std0 = UN.SECT[sect][:3]
+    label = UN.label(sect)
+    MATH[0] = sect.endswith("mathematics") or "numeracy" in sect
+    R = random.Random(CONF["seed"] + 1000 * (UN.ORDER.index(sect) + 1) + sort)
     got, tot = G.pool(u["src"], 1150, kmax=u.get("kmax", 64))
     sets, n = G.arrange(got, R)
     if not sets:
@@ -201,32 +212,33 @@ def make(sect, u, sort, dry):
         print("SHORT", u["slug"], n, tot, flush=True)
         return
     body, faq = texts(u)
-    title = "EQAO %s: %s" % (sname, u["title"]) if sect != "osslt" else "OSSLT: %s" % u["title"]
+    title = "%s: %s" % (label, u["title"])
     seo = "%s – 1000 Practice Questions with Answers" % title
     meta = ("Free %s practice: 1000 assessment-style questions on %s with answers and explanations, from warm-up sets to test level."
-            % ("EQAO " + sname if sect != "osslt" else "OSSLT", u["short"].lower()))
+            % (label, u["short"].lower()))
     for t in (title, u["kb"], u["ks"], seo, meta):
         assert "<" not in t, t
     assert len(title) <= 90 and len(u["kb"]) <= 60 and len(u["ks"]) <= 150, (title, len(u["kb"]), len(u["ks"]))
     unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": u["short"], "domain": u["dom"],
-            "standard_code": "%s: %s" % ("EQAO " + sname if sect != "osslt" else "OSSLT", u["dom"]), "standard_url": url,
+            "standard_code": "%s: %s" % (label, u["dom"]), "standard_url": url,
             "standard_text": u["std"] + " (" + std0 + ")",
             "meta_desc": meta, "key_big": u["kb"], "key_sub": u["ks"], "body_html": body,
             "faq": faq, "sets": sets, "pdf_url": "", "sort": sort, "updated": UPDATED}
     lk = G.LEAK.findall(G.plain(body + " " + " ".join(f["q"] + " " + f["a"] for f in faq)))
     if lk:
         BAD.append((u["slug"], lk[:5]))
-    balance(unit["sets"], random.Random("pos:eqao" + sect + u["slug"]))
+    balance(unit["sets"], random.Random("pos:" + CONF["tag"] + sect + u["slug"]))
     print(u["slug"], "unique pool", tot, flush=True)
     if dry:
         if os.environ.get("EQDUMP"):
             json.dump(unit, open(os.path.join(os.environ["EQDUMP"], u["slug"] + ".json"), "w"), ensure_ascii=False, indent=0)
         return
-    write_unit("ca-on", "eqao", sect, unit)
+    write_unit(CONF["country"], UN.subject(sect), sect, unit)
 
 
-if __name__ == "__main__":
-    import ca_eqao_units as UN
+def main():
+    import importlib
+    UN = importlib.import_module(CONF["units"])
     dry = "--dry" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--dry"]
     sect, want = args[0], args[1:]
@@ -236,3 +248,7 @@ if __name__ == "__main__":
             print("ok", u["slug"], flush=True)
     for b in BAD:
         print("BAD", b)
+
+
+if __name__ == "__main__":
+    main()
