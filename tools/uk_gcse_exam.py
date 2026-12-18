@@ -24,6 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 SB = "/tmp/claude-0/uk_gcse_sb"
 VAR = os.path.join(SB, "var")
 UPDATED = "2026-12-16"
+TIMEOUT = 900            # seconds per generator run (some generators loop with an unlucky seed)
 sys.path.insert(0, HERE)
 from ws_common import write_unit, balance
 import uk_ks3
@@ -83,7 +84,7 @@ def variant(src, k):
         before = os.path.getmtime(out) if os.path.exists(out) else 0
         try:
             r = subprocess.run(["python3", os.path.join(SB, "run_shift.py"), "gc%d" % (k + 1000 * t)] + cmd,
-                               cwd=os.path.join(SB, "tools"), capture_output=True, text=True, timeout=900)
+                               cwd=os.path.join(SB, "tools"), capture_output=True, text=True, timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             continue
         if r.returncode == 0 and os.path.exists(out) and os.path.getmtime(out) != before:
