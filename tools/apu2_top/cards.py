@@ -87,7 +87,7 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
-    if _re.match(r"^(11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
+    if _re.match(r"^(11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
     if slug in ("social-studies", "history", "geography", "citizenship-test"): return "social"
     if slug in ("spanish", "french", "german"): return "english"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
