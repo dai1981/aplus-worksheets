@@ -131,8 +131,10 @@ def pool(srcs, need, step=8, kmax=64, own=None):
     seen = set()
     k = 1
     while True:
-        with ThreadPoolExecutor(max_workers=min(8, len(srcs))) as ex:
-            res = list(ex.map(lambda s: harvest(s, range(k, k + step)), srcs))
+        res = []
+        if srcs:
+            with ThreadPoolExecutor(max_workers=min(8, len(srcs))) as ex:
+                res = list(ex.map(lambda s: harvest(s, range(k, k + step)), srcs))
         for s, paths in zip(srcs, res):
             for p in paths:
                 try:

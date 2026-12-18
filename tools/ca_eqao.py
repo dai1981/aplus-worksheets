@@ -205,7 +205,7 @@ def make(sect, u, sort, dry):
     label = UN.label(sect)
     MATH[0] = sect.endswith("mathematics") or "numeracy" in sect
     R = random.Random(CONF["seed"] + 1000 * (UN.ORDER.index(sect) + 1) + sort)
-    got, tot = G.pool(u["src"], 1150, kmax=u.get("kmax", 64))
+    got, tot = G.pool(u["src"], 1150, kmax=u.get("kmax", 64), own=u.get("own"))
     sets, n = G.arrange(got, R)
     if not sets:
         BAD.append((u["slug"], "only %d sets (%d unique)" % (n, tot)))

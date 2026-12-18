@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CAT = os.path.join(ROOT, "content", "catalog.json")
 SUBJ = {
     "pat": (("PAT", 6, "Provincial Achievement Test practice for Alberta students in Grade 6 and Grade 9: 1000 test-style questions for each topic in "
-             "Mathematics, English Language Arts and Science, with every answer explained."), [
+             "Mathematics, English Language Arts, Science and Social Studies, with every answer explained."), [
         ("grade-6-mathematics", "Grade 6 Mathematics", "Grade 6 Mathematics PAT practice: whole numbers and decimals, factors, fractions and percents, "
                                                        "patterns, angles, area and volume, transformations, data and budgets. Each topic has 1000 questions."),
         ("grade-6-english-language-arts", "Grade 6 English Language Arts", "Grade 6 ELA PAT practice (reading): main idea, characters and theme, point of "
@@ -19,9 +19,13 @@ SUBJ = {
                                                                            "arguments, poetry, vocabulary and editing. Each skill has 1000 questions."),
         ("grade-9-science", "Grade 9 Science", "Grade 9 Science PAT practice for all five units: biological diversity, matter and chemical change, "
                                                "environmental chemistry, electrical principles and space exploration. Each topic has 1000 questions."),
+        ("grade-6-social-studies", "Grade 6 Social Studies", "Grade 6 Social Studies PAT practice: democracy, rights and the Charter, local and provincial "
+                                                             "government in Alberta, and ancient Athens and the Iroquois Confederacy. Each topic has 1000 questions."),
+        ("grade-9-social-studies", "Grade 9 Social Studies", "Grade 9 Social Studies PAT practice: Canada's federal political system, the Charter and the "
+                                                             "justice system, collective rights and immigration, and market and mixed economies."),
     ]),
     "diploma-exams": (("Diploma Exams", 7, "Alberta diploma exam practice: 1000 exam-style questions for each unit of Mathematics 30-1 and 30-2, "
-                       "English Language Arts 30-1 and 30-2, Biology 30, Chemistry 30, Physics 30 and Science 30, with every answer explained."), [
+                       "English Language Arts 30-1 and 30-2, Biology 30, Chemistry 30, Physics 30, Science 30 and Social Studies 30-1 and 30-2, with every answer explained."), [
         ("mathematics-30-1", "Mathematics 30-1", "Mathematics 30-1 diploma exam practice: transformations and inverses, exponential and logarithmic, "
                                                  "polynomial, radical and rational functions, trigonometry, and permutations, combinations and the binomial theorem."),
         ("mathematics-30-2", "Mathematics 30-2", "Mathematics 30-2 diploma exam practice: set theory and logic, probability, permutations and combinations, "
@@ -38,6 +42,10 @@ SUBJ = {
                                      "induction, electromagnetic radiation, and atomic and nuclear physics."),
         ("science-30", "Science 30", "Science 30 diploma exam practice: circulation and immunity, genetics, chemistry and the environment, "
                                      "electromagnetic energy, and energy and the environment."),
+        ("social-studies-30-1", "Social Studies 30-1", "Social Studies 30-1 diploma exam practice: identity, ideology and citizenship, classical liberalism "
+                                                       "and its challenges, the viability of liberalism, and the Cold War."),
+        ("social-studies-30-2", "Social Studies 30-2", "Social Studies 30-2 diploma exam practice: ideologies, identity and citizenship, liberalism and its "
+                                                       "alternatives, and liberalism in practice."),
     ]),
 }
 

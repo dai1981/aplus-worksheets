@@ -21,7 +21,7 @@ import ab_port as AB
 
 E.CONF.update(units="ca_ab_exam_units", country="ca-ab", seed=3600000, tag="ab")
 G.LEAK = re.compile(G.LEAK.pattern.replace(r"HST\b", r"HST\b|Ontario|EQAO|OSSLT|\bFSA\b|Australian?|Queensland|New South Wales|"
-                                           r"NCERT|CBSE|India|Indian|rupees?|Delhi|Mumbai|Singapore"))
+                                           r"NCERT|CBSE|\bIndia\b|(?<!Status )\bIndian\b(?! Act)|rupees?|Delhi|Mumbai|Singapore"))
 E.DROP = re.compile(E.DROP.pattern.replace("sales tax|GST|", "HST|PST|"), re.I)
 
 
@@ -34,8 +34,18 @@ E.MATH = _Flag([True])
 _make = E.make
 
 
+CUR = [None, None]
+SS_DROP = re.compile(r"Congress|Federal Reserve|\bthe Fed\b|Founding Fathers|Electoral College|Bill of Rights|Supreme Court(?! of Canada)|\bPresident\b|"
+                     r"state legislature|Declaration of Independence|Constitutional Convention|[Aa]mendment|Washington, D|\bdollar bills?\b")
+SS_DROP_LOW = re.compile(r"United States|\bAmerica|Native American")
+
+
 def make(sect, u, sort, dry):
     list.__setitem__(E.MATH, 0, "mathematics" in sect)
+    CUR[0], CUR[1] = sect, u
+    if u.get("data"):
+        import ab_ss
+        ab_ss.register(u["own"].split(":")[0], u["data"])
     return _make(sect, u, sort, dry)
 
 
@@ -82,7 +92,17 @@ def ca(t):
 
 
 
+def _ss_bad(it):
+    if not (CUR[0] or "").endswith("social-studies") and "social-studies-30" not in (CUR[0] or ""):
+        return False
+    t = G.plain(" ".join([it["q"], it.get("e", "")] + list(it["c"])))
+    u = CUR[1] or {}
+    return bool(SS_DROP.search(t) or (CUR[0].startswith("grade-6") and SS_DROP_LOW.search(t)) or (u.get("drop") and re.search(u["drop"], t)))
+
+
 def ok_item(it):
+    if not it.pop("_own", 0) and _ss_bad(it):
+        return False
     if E.MATH[0]:
         x = AB.conv_item(it)
         if x is None:
@@ -114,6 +134,8 @@ _texts = E.texts
 
 
 def texts(u):
+    if u.get("body"):
+        return u["body"], u["faq"]
     body, faq = _texts(u)
     body = AB.page_text(body)
     out = []

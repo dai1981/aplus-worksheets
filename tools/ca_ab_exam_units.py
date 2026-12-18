@@ -24,6 +24,10 @@ SECT = {
     "chemistry-30": ("Chemistry 30", DIP, DX % "Chemistry 30"),
     "physics-30": ("Physics 30", DIP, DX % "Physics 30"),
     "science-30": ("Science 30", DIP, DX % "Science 30"),
+    "grade-6-social-studies": ("Grade 6 Social Studies", PAT, P6 % "Social Studies"),
+    "grade-9-social-studies": ("Grade 9 Social Studies", PAT, P9 % "Social Studies"),
+    "social-studies-30-1": ("Social Studies 30-1", DIP, DX % "Social Studies 30-1"),
+    "social-studies-30-2": ("Social Studies 30-2", DIP, DX % "Social Studies 30-2"),
 }
 ORDER = list(SECT)
 
@@ -626,6 +630,64 @@ def science_30():
           "Energy and the environment: energy sources, efficiency, climate change and sustainability.",
           ON(11, "energy-and-society") + BC(11, "energy-budget-and-climate-change") + ON(10, "climate-change") + BC(10, "energy-transformations")),
     ]
+
+
+def USS(path, *s):                   # US social studies units (as they are; tables only, no new variants)
+    return [("content", "us/social-studies/" + path, x) for x in s]
+
+
+def SSU(key, row, src=(), drop=None, n=1200):
+    """a Social Studies unit from tools/ab_ss_*.py data (own questions) plus optional US social studies units"""
+    import ab_ss
+    slug, dom, title, short, kb, ks, std, D = row
+    u = U(slug, dom, title, kb, ks, std, list(src), short=short)
+    u.update(own="abss_%s:%d" % (key, n), data=D, body=ab_ss.lesson(D), faq=D["faq"], drop=drop, kmax=8)
+    return u
+
+
+def grade_6_social_studies():
+    import ab_ss_g6 as M
+    R = {r[0]: r for r in M.UNITS}
+    return [SSU("g6_rights", R["democracy-rights-and-the-charter"]),
+            SSU("g6_gov", R["government-in-alberta"]),
+            SSU("g6_hist", R["athens-and-the-iroquois-confederacy"], USS("grade-6", "ancient-greece"),
+                drop=r"\bRom(e|an|ans)\b|Caesar|Augustus|Julius|Republic|Senate|consul|patrician|plebeian|Colosseum|Carthage|Byzant")]
+
+
+def grade_9_social_studies():
+    import ab_ss_g9 as M
+    R = {r[0]: r for r in M.UNITS}
+    return [SSU("g9_fed", R["canadas-federal-political-system"]),
+            SSU("g9_just", R["the-charter-and-the-justice-system"]),
+            SSU("g9_coll", R["collective-rights-and-immigration"]),
+            SSU("g9_econ", R["market-and-mixed-economies"],
+                USS("economics", "economic-systems", "scarcity-and-economic-choices", "supply-and-demand", "market-structures"),
+                drop=r"AFL|CIO|NLRB|Wagner|Taft|Sherman|Clayton|antitrust|IRS|Social Security|Medicare|401|Roth|Federal|\bstates?\b")]
+
+
+WH_DROP = r"\bIndia\b|Napoleon's|Haiti|Bolívar|Latin America|Meiji|Opium|Boxer|Scramble for Africa|Berlin Conference|Sepoy|Raj\b"
+
+
+def _s30(which):
+    import ab_ss_30 as M
+    return {r[0]: r for r in (M.UNITS_301 if which == 1 else M.UNITS_302)}
+
+
+def social_studies_30_1():
+    R = _s30(1)
+    return [SSU("s301_id", R["identity-ideology-and-citizenship"], USS("us-history", "the-civil-rights-movement")),
+            SSU("s301_lib", R["classical-liberalism-and-its-challenges"],
+                USS("world-history", "enlightenment-and-revolutions", "industrial-revolution-and-imperialism", "the-world-wars"), drop=WH_DROP),
+            SSU("s301_via", R["the-viability-of-liberalism"], USS("us-history", "great-depression-and-the-new-deal") + USS("economics", "gdp-inflation-and-fiscal-policy")),
+            SSU("s301_cw", R["the-cold-war-and-international-relations"], USS("world-history", "the-cold-war-and-the-modern-world") + USS("us-history", "the-cold-war"))]
+
+
+def social_studies_30_2():
+    R = _s30(2)
+    return [SSU("s302_id", R["ideologies-and-identity"], USS("us-history", "the-civil-rights-movement")),
+            SSU("s302_lib", R["liberalism-and-its-alternatives"],
+                USS("world-history", "enlightenment-and-revolutions", "industrial-revolution-and-imperialism", "the-world-wars"), drop=WH_DROP),
+            SSU("s302_prac", R["liberalism-in-practice"], USS("world-history", "the-cold-war-and-the-modern-world") + USS("us-history", "the-cold-war", "great-depression-and-the-new-deal"))]
 
 
 def units(sect):
