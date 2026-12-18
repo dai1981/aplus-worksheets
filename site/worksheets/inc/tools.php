@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261219a');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261219b');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -148,6 +148,18 @@ function tool_icon($slug) {
         'btw-calculator' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'kalkulator-vat' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'kdv-hesaplama' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'salary-calculator-kr' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'salary-calculator-tw' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'salary-calculator-cn' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'kalkulator-gaji-bersih' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'tinh-luong-net' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'salary-calculator-th' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'vat-calculator-kr' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'vat-calculator-tw' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'vat-calculator-cn' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'kalkulator-ppn' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'tinh-thue-gtgt' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'vat-calculator-th' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'money-coin' => '<ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );

@@ -4018,3 +4018,12 @@ Egzamin ósmoklasisty: Język polski 7・Matematyka 10・Język angielski 7、Ma
 - お金の勉強（スペイン）：@es（mg es/eur。patch_tools はトップの es-es を es、es・es-mx・es-ar には出さない）。sueldo-neto（2026：SS 6,50 %（base máxima 5.101,20 €/mes）、IRPF 19/24/30/37/45/47 %（estatal + autonómica media）、mínimo personal 5.550 €、descendientes、reducción por rendimientos del trabajo、12/14 pagas）、calculadora-iva（21/10/4 %）。通貨の表示は useGrouping "always"（1.651,71 €）
 - お金の勉強（ブラジル）：@pt（mg br/brl。patch_tools はトップの pt を br）。salario-liquido（2026：INSS 7,5/9/12/14 %（1.621 / 2.902,84 / 4.354,27 / 8.475,55）、IRRF の表、dependente 189,59 か desconto simplificado 607,20 の大きい方、Lei 15.270/2025 の redução（5.000 まで 0、7.350 まで 978,62 − 0,133145 × renda））。共通ツール＋credit-card-payoff（brl の初期値は年 150 %）
 - お金の勉強（メキシコ・オランダ・ポーランド・トルコ）：@es に mg mx/mxn（?c=mxn、sueldo-neto-mx：ISR 月額表（Anexo 8 RMF 2026）・subsidio $536.22（$11,492.66 まで）・IMSS 約 2.375 %、calculadora-iva-mexico 16/8 %、credit-card-payoff）。@nl（netto-salaris：35,75/37,56/49,50 %、AHK 3.115、arbeidskorting 5.712（区切りは推定）、vakantiegeld 8 %；btw-calculator 21/9 %）。@pl（wynagrodzenie-netto：ZUS 13,71 %（emerytalna+rentowa は 282 600 zł まで）、zdrowotna 9 %、KUP 3 000 zł、PIT 12/32 %・kwota zmniejszająca 3 600、ulga dla młodych 85 528；kalkulator-vat 23/8/5 %）。@tr（net-maas-hesaplama：ücret tarifesi 190.000/400.000/1.500.000/5.300.000、SGK %15、damga %0,759、asgari ücret istisnası（brüt 33.030 TL）は年額で計算；kdv-hesaplama 20/10/1 %）。軸の金額は mxn・pln・try で Intl の compact
+
+### お金ツール：アジア6か国（2026-12）
+- 韓国 @ko（kr/krw）salary-calculator-kr・vat-calculator-kr：4大保険（年金4.75%上限月637万、健保3.595%、長期療養=健保×13.14%、雇用0.9%）、所得税6〜45%＋地方税10%、勤労所得控除・税額控除、人的控除150万、標準税額控除13万。
+- 台湾 @zh-tw（tw/twd）salary-calculator-tw・vat-calculator-tw：115年度 免稅額10.1萬・標準扣除13.6萬・薪資特別扣除22.7萬、5/12/20/30/40%、勞保就保2.5%（上限45,800）、健保1.551%。営業税5%。TWDは「NT$」に置換。
+- 中国 @zh-cn（cn/cny）salary-calculator-cn・vat-calculator-cn：年度税率表3〜45%、基本減除6万、社保公積金は入力（既定22.5%）、専項附加扣除入力。増値税13/9/6%。
+- インドネシア @id（id/idr）kalkulator-gaji-bersih・kalkulator-ppn：PTKP 54jt（+4.5jt）、biaya jabatan 5%（上限6jt）、PPh21 5/15/25/30/35%、BPJS JHT2%・JP1%・Kes1%。PPN実効11%。
+- ベトナム @vi（vn/vnd）tinh-luong-net・tinh-thue-gtgt：2026年5段階 5/10/20/30/35%（10/30/60/100百万）、控除15.5百万・扶養6.2百万、保険10.5%（上限46.8百万）。VAT 10/8/5%。
+- タイ @th（th/thb）salary-calculator-th・vat-calculator-th：0〜35%8段階、経費50%（上限10万）、本人控除6万、社会保険5%（賃金上限17,500）。VAT 7%。
+- 共通ツールの既定値は通貨ごとに KX 倍（krw1000, twd30, cny5, idr10000, vnd20000, thb30）。

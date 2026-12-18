@@ -949,18 +949,18 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG, brl: "pt-BR", mxn: "es-MX", pln: "pl-PL", try: "tr-TR" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG, brl: "pt-BR", mxn: "es-MX", pln: "pl-PL", try: "tr-TR", krw: "ko-KR", twd: "zh-TW", cny: "zh-CN", idr: "id-ID", vnd: "vi-VN", thb: "th-TH" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n).replace(c === "twd" ? /\$/ : /^\b$/, "NT$"); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
-  function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
+  function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 && !/^(krw|idr|vnd|twd)$/.test(CURC) ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (/^(pln|try|mxn)$/.test(CURC)) try { return new Intl.NumberFormat({ mxn: "es-MX", pln: "pl-PL", try: "tr-TR" }[CURC], { style: "currency", currency: CURC.toUpperCase(), notation: "compact", maximumFractionDigits: 1 }).format(n); } catch (e) {} if (CURC === "brl") return "R$ " + (a >= 1e6 ? nf(n / 1e6, 1) + " mi" : a >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n, 0)); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (/^(pln|try|mxn|krw|twd|cny|idr|vnd|thb)$/.test(CURC)) try { return new Intl.NumberFormat({ mxn: "es-MX", pln: "pl-PL", try: "tr-TR", krw: "ko-KR", twd: "zh-TW", cny: "zh-CN", idr: "id-ID", vnd: "vi-VN", thb: "th-TH" }[CURC], { style: "currency", currency: CURC.toUpperCase(), notation: "compact", maximumFractionDigits: 1 }).format(n).replace(CURC === "twd" ? /\$/ : /^\b$/, "NT$"); } catch (e) {} if (CURC === "brl") return "R$ " + (a >= 1e6 ? nf(n / 1e6, 1) + " mi" : a >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n, 0)); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
-  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£" || unit === "R$" || unit === "₺"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
+  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£" || unit === "R$" || unit === "₺" || unit === "Rp" || unit === "฿"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
   function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
   function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
   function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
@@ -970,11 +970,14 @@
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : CURC === "brl" ? "R$" : CURC === "pln" ? "zł" : CURC === "try" ? "₺" : "$";
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : CURC === "brl" ? "R$" : CURC === "pln" ? "zł" : CURC === "try" ? "₺" : { krw: "원", twd: "元", cny: "元", idr: "Rp", vnd: "₫", thb: "฿" }[CURC] || "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
   function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
+  /* 큰 단위 통화의 기본값 배율 */
+  var KX = { krw: 1000, twd: 30, cny: 5, idr: 10000, vnd: 20000, thb: 30 }[CURC] || 1;
+  function XS(o, ks) { if (KX > 1) ks.forEach(function (k) { o[k] = String(+o[k] * KX); }); return o; }
   G["compound-interest"] = function () {
-    var S = get() || (JA ? { p: "100000", m: "10000", r: "5", y: "20" } : { p: "1000", m: "100", r: "7", y: "30" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), ex = E("p", { className: "mex" });
+    var S = get() || (JA ? { p: "100000", m: "10000", r: "5", y: "20" } : XS({ p: "1000", m: "100", r: "7", y: "30" }, ["p", "m"])), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), ex = E("p", { className: "mex" });
     var a = mf(u.m_cip, S.p, CUR, go), b = mf(u.m_cim, S.m, CUR, go), c = mf(u.m_cir, S.r, "%", go), d = mf(u.m_ciy, S.y, u.m_yr, go);
     function go() {
       S = { p: a[1].value, m: b[1].value, r: c[1].value, y: d[1].value }; set(S);
@@ -990,7 +993,7 @@
     put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note(UT("m_cinote"))); go();
   };
   G["savings-plan"] = function () {
-    var S = get() || (JA ? { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" } : { md: 0, g: "5000", h: "0", n: "24", m: "200", r: "4" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var S = get() || (JA ? { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" } : XS({ md: 0, g: "5000", h: "0", n: "24", m: "200", r: "4" }, ["g", "m"])), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
     var g = mf(u.m_svg, S.g, CUR, go), h = mf(u.m_svh, S.h, CUR, go), n = mf(u.m_svn, S.n, u.m_mo, go), m = mf(u.m_svm, S.m, CUR, go), r = mf(u.m_svr, S.r, "%", go);
     var tb = mode2([[0, u.m_svmd0], [1, u.m_svmd1]], S.md, function (x) { S.md = x; go(); });
     function go() {
@@ -1014,7 +1017,7 @@
     put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note(UT("m_svnote"))); go();
   };
   G["loan-calculator"] = function () {
-    var S = get() || (JA ? { a: "3000000", r: "3", y: "5", k: 0 } : { a: "25000", r: "7", y: "5", k: 0 }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var S = get() || (JA ? { a: "3000000", r: "3", y: "5", k: 0 } : XS({ a: "25000", r: "7", y: "5", k: 0 }, ["a"])), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
     var a = mf(u.m_lna, S.a, CUR, go), r = mf(u.m_lnr, S.r, "%", go), y = mf(u.m_lny, S.y, u.m_yr, go);
     var tb = mode2([[0, u.m_lnk0], [1, u.m_lnk1]], S.k, function (x) { S.k = x; go(); });
     function go() {
@@ -1029,7 +1032,7 @@
     put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note(UT("m_lnnote"))); go();
   };
   G["revolving-payment"] = G["credit-card-payoff"] = function () {
-    var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : CURC === "brl" ? { a: "3000", r: "150", m: "500" } : { a: "5000", r: "22", m: "150" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
+    var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : CURC === "brl" ? { a: "3000", r: "150", m: "500" } : XS({ a: "5000", r: "22", m: "150" }, ["a", "m"])), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
     var a = mf(u.m_rva, S.a, CUR, go), r = mf(u.m_rvr, S.r, "%", go), m = mf(u.m_rvm, S.m, CUR, go);
     function go() {
       S = { a: a[1].value, r: r[1].value, m: m[1].value }; set(S);
@@ -1044,7 +1047,7 @@
     put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note(UT("m_rvnote"))); go();
   };
   G["inflation-calculator"] = function () {
-    var S = get() || (JA ? { a: "1000000", r: "2", y: "20" } : { a: "100", r: "3", y: "20" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
+    var S = get() || (JA ? { a: "1000000", r: "2", y: "20" } : XS({ a: "100", r: "3", y: "20" }, ["a"])), o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
     var a = mf(u.m_ina, S.a, CUR, go), r = mf(u.m_inr, S.r, "%", go), y = mf(u.m_iny, S.y, u.m_yr, go);
     function go() {
       S = { a: a[1].value, r: r[1].value, y: y[1].value }; set(S);
@@ -1681,6 +1684,183 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["KDV hariç", TRY(x, 2), 1], ["KDV", TRY(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Genel KDV oranı %20'dir. Bazı gıda ürünleri ve hizmetlerde %10, ekmek ve bazı temel gıdalarda %1 uygulanır.")); go();
+  };
+
+  /* 한국 2026: 소득세 6~45 %(8구간) + 지방소득세 10 %, 근로소득공제, 근로소득세액공제, 인적공제 1인 150만 원, 표준세액공제 13만 원, 4대보험 근로자 부담(국민연금 4.75 %(상한 월 637만 원), 건강보험 3.595 %, 장기요양 건보료의 13.14 %, 고용보험 0.9 %). 추정. */
+  function KRW(n) { return MON("krw", n, 0); }
+  function krNet(y, fam) {
+    var r = {}, m = y / 12; r.np = Math.min(m, 6370000) * .0475 * 12; r.hi = y * .03595; r.lt = r.hi * .1314; r.ei = y * .009; r.ins = r.np + r.hi + r.lt + r.ei;
+    var d = y <= 5e6 ? y * .7 : y <= 15e6 ? 3.5e6 + (y - 5e6) * .4 : y <= 45e6 ? 7.5e6 + (y - 15e6) * .15 : y <= 1e8 ? 12e6 + (y - 45e6) * .05 : Math.min(2e7, 14.75e6 + (y - 1e8) * .02);
+    var base = Math.max(0, y - d - 1.5e6 * (1 + (fam || 0)) - r.ins), b = brk(base, [[14e6, .06], [5e7, .15], [8.8e7, .24], [1.5e8, .35], [3e8, .38], [5e8, .4], [1e9, .42], [1 / 0, .45]]);
+    var c = b[0] <= 1.3e6 ? b[0] * .55 : 715000 + (b[0] - 1.3e6) * .3, lim = y <= 3.3e7 ? 740000 : y <= 7e7 ? Math.max(660000, 740000 - (y - 3.3e7) * .008) : y <= 1.2e8 ? Math.max(500000, 660000 - (y - 7e7) * .5) : Math.max(200000, 500000 - (y - 1.2e8) * .5);
+    r.it = Math.max(0, b[0] - Math.min(c, lim) - 130000); r.lit = r.it * .1; r.rate = b[1]; r.net = y - r.ins - r.it - r.lit; return r;
+  }
+  G["salary-calculator-kr"] = function () {
+    var S = get() || { p: "40000000", f: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("연봉 (세전)", S.p, "원", go), f = sel([[0, "0명"], [1, "1명"], [2, "2명"], [3, "3명"], [4, "4명"]], S.f || 0, go);
+    function go() {
+      S = { p: p[1].value, f: +f.value }; set(S); var Y = mnum(p[1], 0, 1e11); if (isNaN(Y) || !Y) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = krNet(Y, S.f);
+      o.innerHTML = stat([["월 실수령액", KRW(r.net / 12), 1], ["연 실수령액", KRW(r.net)], ["실수령 비율", nf(r.net / Y * 100, 1) + "%"]]);
+      br.innerHTML = mbar(Y, [["실수령액", r.net, MC[1]], ["4대보험", r.ins, MC[0]], ["소득세·지방소득세", r.it + r.lit, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "실수령액"; }));
+      tb.innerHTML = "<table>" + [["연봉", Y], ["국민연금", r.np], ["건강보험", r.hi], ["장기요양보험", r.lt], ["고용보험", r.ei], ["소득세", r.it], ["지방소득세", r.lit], ["실수령액", r.net]].map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + KRW(x[1] / 12) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">월 금액입니다. 한계세율: " + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("부양가족 (본인 제외)", f)]), o, br, tb, note("2026년 기준 근로소득자의 추정치입니다. 비과세 수당, 자녀세액공제, 연말정산 공제는 넣지 않았습니다.")); go();
+  };
+  G["vat-calculator-kr"] = function () {
+    var S = get() || { a: "100000", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("금액", S.a, "원", go), kd = mode2([[0, "부가세 더하기"], [1, "부가세 빼기"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e13); if (isNaN(A)) { o.innerHTML = ""; return; }
+      if (!S.k) { var w = Math.round(A * 1.1); o.innerHTML = stat([["합계 (부가세 포함)", KRW(w), 1], ["부가세 10%", KRW(w - A)]]); }
+      else { var x = Math.round(A / 1.1); o.innerHTML = stat([["공급가액", KRW(x), 1], ["부가세", KRW(A - x)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0]]), o, note("부가가치세는 10%입니다. 부가세 포함 금액을 1.1로 나누면 공급가액이 나옵니다.")); go();
+  };
+  /* 台灣 2026（115 年度）：綜合所得稅 5／12／20／30／40 %（61／138／277／519 萬），免稅額 10.1 萬、標準扣除額 13.6 萬、薪資特別扣除額 22.7 萬；勞保與就業保險自付 2.5 %（月投保上限 45,800）、健保自付 1.551 %（上限 313,000）。估算。 */
+  function TWD(n) { return MON("twd", n, 0); }
+  function twNet(m, fam, pen) {
+    var y = m * 12, r = {}; r.li = Math.min(m, 45800) * .025 * 12; r.nh = Math.min(m, 313000) * .01551 * (1 + Math.min(3, fam || 0)) * 12; r.pen = y * (pen || 0) / 100;
+    var base = Math.max(0, y - r.pen - 101000 * (1 + (fam || 0)) - 136000 - Math.min(y, 227000)), b = brk(base, [[610000, .05], [1380000, .12], [2770000, .2], [5190000, .3], [1 / 0, .4]]);
+    r.tax = b[0]; r.rate = b[1]; r.net = y - r.li - r.nh - r.pen - r.tax; return r;
+  }
+  G["salary-calculator-tw"] = function () {
+    var S = get() || { p: "45000", f: 0, pen: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("月薪（稅前）", S.p, "元", go), f = sel([[0, "0 人"], [1, "1 人"], [2, "2 人"], [3, "3 人"]], S.f || 0, go), pn = mf("勞退自提（0～6 %）", S.pen, "%", go);
+    function go() {
+      S = { p: p[1].value, f: +f.value, pen: pn[1].value }; set(S); var M = mnum(p[1], 0, 1e9); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = twNet(M, S.f, mnum(pn[1], 0, 6) || 0);
+      o.innerHTML = stat([["每月實領（平均）", TWD(r.net / 12), 1], ["全年實領", TWD(r.net)], ["全年所得稅", TWD(r.tax)]]);
+      br.innerHTML = mbar(M * 12, [["實領", r.net, MC[1]], ["勞健保", r.li + r.nh, MC[0]], ["勞退自提", r.pen, "#5b8def"], ["所得稅", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "實領"; }));
+      tb.innerHTML = "<table>" + [["年薪", M * 12], ["勞保與就業保險", r.li], ["健保", r.nh], ["勞退自提", r.pen], ["綜合所得稅", r.tax], ["全年實領", r.net]].filter(function (x, i) { return x[1] || i === 0 || i === 4; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + TWD(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">適用稅率：" + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("受扶養親屬", f), pn[0]]), o, br, tb, note("以 115 年度（2026 年所得）的免稅額、標準扣除額與課稅級距估算，單身、無其他所得。勞健保以月薪近似投保金額計算。")); go();
+  };
+  G["vat-calculator-tw"] = function () {
+    var S = get() || { a: "1000", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("金額", S.a, "元", go), kd = mode2([[0, "未稅 → 含稅"], [1, "含稅 → 未稅"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e13); if (isNaN(A)) { o.innerHTML = ""; return; }
+      if (!S.k) { var w = Math.round(A * 1.05); o.innerHTML = stat([["含稅金額", TWD(w), 1], ["營業稅 5%", TWD(w - A)]]); }
+      else { var x = Math.round(A / 1.05); o.innerHTML = stat([["未稅金額", TWD(x), 1], ["營業稅", TWD(A - x)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0]]), o, note("台灣的營業稅（加值型）一般為 5%。含稅金額除以 1.05 就是未稅金額。")); go();
+  };
+  /* 中国 2026：个人所得税综合所得 3～45 %（年度累计），基本减除费用每年 6 万元，社保公积金个人缴费（比例可调），专项附加扣除。估算。 */
+  function CNY(n, d) { return MON("cny", n, d); }
+  function cnNet(m, rate, sp) {
+    var y = m * 12, r = {}; r.si = y * rate / 100; var base = Math.max(0, y - r.si - 60000 - (sp || 0) * 12);
+    var b = brk(base, [[36000, .03], [144000, .1], [300000, .2], [420000, .25], [660000, .3], [960000, .35], [1 / 0, .45]]); r.tax = b[0]; r.rate = b[1]; r.net = y - r.si - r.tax; return r;
+  }
+  G["salary-calculator-cn"] = function () {
+    var S = get() || { p: "12000", s: "22.5", sp: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("税前月薪", S.p, "元", go), s = mf("社保公积金个人比例", S.s, "%", go), sp = mf("专项附加扣除（每月）", S.sp, "元", go);
+    function go() {
+      S = { p: p[1].value, s: s[1].value, sp: sp[1].value }; set(S); var M = mnum(p[1], 0, 1e9); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = cnNet(M, mnum(s[1], 0, 40) || 0, mnum(sp[1], 0, 1e6) || 0);
+      o.innerHTML = stat([["税后月薪（全年平均）", CNY(r.net / 12, 2), 1], ["全年税后", CNY(Math.round(r.net))], ["全年个人所得税", CNY(Math.round(r.tax))]]);
+      br.innerHTML = mbar(M * 12, [["到手", r.net, MC[1]], ["社保公积金", r.si, MC[0]], ["个人所得税", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "到手"; }));
+      tb.innerHTML = "<table>" + [["年薪", M * 12], ["社保公积金（个人）", r.si], ["个人所得税", r.tax], ["全年税后", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + CNY(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">适用税率：" + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], s[0], sp[0]]), o, br, tb, note("按综合所得年度税率表估算。社保公积金比例（养老 8 %、医疗 2 %、失业 0.5 %、公积金 5～12 %）和缴费基数上限因城市而异，请按自己的情况修改。")); go();
+  };
+  G["vat-calculator-cn"] = function () {
+    var S = get() || { a: "1000", t: 13, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("金额", S.a, "元", go), tr = mode2([[13, "13%"], [9, "9%"], [6, "6%"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "不含税 → 含税"], [1, "含税 → 不含税"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e13), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["含税金额", CNY(w, 2), 1], ["增值税", CNY(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["不含税金额", CNY(x, 2), 1], ["增值税", CNY(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("13 %：一般货物；9 %：农产品、交通运输、建筑等；6 %：现代服务业等。小规模纳税人另有征收率。")); go();
+  };
+  /* Indonesia 2026: PPh 21 tahunan 5/15/25/30/35 % (60 jt / 250 jt / 500 jt / 5 M), PTKP TK/0 Rp54 jt (+Rp4,5 jt kawin dan tiap tanggungan), biaya jabatan 5 % (maks. Rp6 jt), BPJS pekerja (JHT 2 %, JP 1 %, Kesehatan 1 %). Perkiraan. */
+  function IDR(n) { return MON("idr", n, 0); }
+  function idNet(m, k, t) {
+    var y = m * 12, r = {}; r.bp = (m * .02 + Math.min(m, 10547400) * .01 + Math.min(m, 12e6) * .01) * 12;
+    var neto = y - Math.min(y * .05, 6e6) - (m * .02 + Math.min(m, 10547400) * .01) * 12, ptkp = 54e6 + (k ? 4.5e6 : 0) + 4.5e6 * Math.min(3, t || 0);
+    var pkp = Math.max(0, Math.floor((neto - ptkp) / 1000) * 1000), b = brk(pkp, [[6e7, .05], [2.5e8, .15], [5e8, .25], [5e9, .3], [1 / 0, .35]]);
+    r.tax = b[0]; r.rate = b[1]; r.net = y - r.bp - r.tax; return r;
+  }
+  G["kalkulator-gaji-bersih"] = function () {
+    var S = get() || { p: "8000000", k: 0, t: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Gaji bruto per bulan", S.p, "Rp", go), k = sel([[0, "Tidak kawin"], [1, "Kawin"]], S.k || 0, go), t = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"]], S.t || 0, go);
+    function go() {
+      S = { p: p[1].value, k: +k.value, t: +t.value }; set(S); var M = mnum(p[1], 0, 1e11); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = idNet(M, S.k, S.t);
+      o.innerHTML = stat([["Gaji bersih per bulan (rata-rata)", IDR(r.net / 12), 1], ["Gaji bersih setahun", IDR(r.net)], ["PPh 21 setahun", IDR(r.tax)]]);
+      br.innerHTML = mbar(M * 12, [["Bersih", r.net, MC[1]], ["BPJS", r.bp, MC[0]], ["PPh 21", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Bersih"; }));
+      tb.innerHTML = "<table>" + [["Gaji bruto setahun", M * 12], ["Iuran BPJS (JHT, JP, Kesehatan)", r.bp], ["PPh 21", r.tax], ["Gaji bersih setahun", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + IDR(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Tarif tertinggi: " + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Status", k), fld("Tanggungan", t)]), o, br, tb, note("Perkiraan PPh 21 setahun dengan tarif Pasal 17 untuk karyawan tetap. Potongan bulanan dengan tarif efektif (TER) bisa berbeda, tetapi totalnya disesuaikan di bulan Desember.")); go();
+  };
+  G["kalkulator-ppn"] = function () {
+    var S = get() || { a: "100000", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Jumlah", S.a, "Rp", go), kd = mode2([[0, "Tambah PPN"], [1, "Keluarkan PPN"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e14); if (isNaN(A)) { o.innerHTML = ""; return; }
+      if (!S.k) { var w = Math.round(A * 1.11); o.innerHTML = stat([["Harga termasuk PPN", IDR(w), 1], ["PPN (11 % efektif)", IDR(w - A)]]); }
+      else { var x = Math.round(A / 1.11); o.innerHTML = stat([["Harga sebelum PPN", IDR(x), 1], ["PPN", IDR(A - x)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0]]), o, note("Tarif PPN 12 % dikenakan pada dasar pengenaan 11/12 dari harga, sehingga untuk barang dan jasa biasa hasilnya 11 %. Barang mewah dikenai 12 % penuh.")); go();
+  };
+  /* Việt Nam 2026: thuế TNCN 5 bậc 5/10/20/30/35 % (10 / 30 / 60 / 100 triệu/tháng), giảm trừ bản thân 15,5 triệu, người phụ thuộc 6,2 triệu, bảo hiểm bắt buộc 10,5 % (tối đa 20 lần lương cơ sở 2,34 triệu). Ước tính. */
+  function VND(n) { return MON("vnd", n, 0); }
+  function vnNet(m, dep) {
+    var r = {}; r.ins = Math.min(m, 46.8e6) * .095 + m * .01; var tn = Math.max(0, m - r.ins - 15.5e6 - 6.2e6 * (dep || 0)), b = brk(tn, [[1e7, .05], [3e7, .1], [6e7, .2], [1e8, .3], [1 / 0, .35]]);
+    r.tax = b[0]; r.rate = b[1]; r.net = m - r.ins - r.tax; return r;
+  }
+  G["tinh-luong-net"] = function () {
+    var S = get() || { p: "25000000", d: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Lương gross mỗi tháng", S.p, "₫", go), d = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"]], S.d || 0, go);
+    function go() {
+      S = { p: p[1].value, d: +d.value }; set(S); var M = mnum(p[1], 0, 1e12); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = vnNet(M, S.d);
+      o.innerHTML = stat([["Lương net mỗi tháng", VND(r.net), 1], ["Bảo hiểm bắt buộc", VND(r.ins)], ["Thuế TNCN", VND(r.tax)]]);
+      br.innerHTML = mbar(M, [["Lương net", r.net, MC[1]], ["Bảo hiểm", r.ins, MC[0]], ["Thuế TNCN", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Lương net"; }));
+      tb.innerHTML = "<table>" + [["Lương gross", M], ["BHXH, BHYT, BHTN (10,5 %)", r.ins], ["Thuế TNCN", r.tax], ["Lương net", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + VND(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Thuế suất cao nhất áp dụng: " + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Người phụ thuộc", d)]), o, br, tb, note("Ước tính theo biểu thuế 5 bậc và mức giảm trừ gia cảnh năm 2026, cho người lao động ký hợp đồng từ 3 tháng trở lên. Chưa tính phụ cấp miễn thuế và đoàn phí công đoàn.")); go();
+  };
+  G["tinh-thue-gtgt"] = function () {
+    var S = get() || { a: "1000000", t: 10, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Số tiền", S.a, "₫", go), tr = mode2([[10, "10%"], [8, "8%"], [5, "5%"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Cộng VAT"], [1, "Tách VAT"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e15), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      if (!S.k) { var w = Math.round(A * (1 + T)); o.innerHTML = stat([["Giá đã có VAT", VND(w), 1], ["Thuế GTGT", VND(w - A)]]); }
+      else { var x = Math.round(A / (1 + T)); o.innerHTML = stat([["Giá chưa có VAT", VND(x), 1], ["Thuế GTGT", VND(A - x)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Thuế suất GTGT phổ biến là 10 %. Nhiều hàng hóa, dịch vụ đang được giảm còn 8 %; một số mặt hàng thiết yếu chịu 5 %.")); go();
+  };
+  /* ประเทศไทย: ภาษีเงินได้บุคคลธรรมดา 0–35 % (8 ขั้น), หักค่าใช้จ่าย 50 % ไม่เกิน 100,000 บาท, ลดหย่อนส่วนตัว 60,000 บาท, ประกันสังคม 5 % (ค่าจ้างสูงสุด 17,500 บาท/เดือน). ประมาณการ. */
+  function THB(n, d) { return MON("thb", n, d); }
+  function thNet(m, sp, ch) {
+    var y = m * 12, r = {}; r.ss = Math.min(m, 17500) * .05 * 12; var base = Math.max(0, y - Math.min(y * .5, 1e5) - 6e4 - (sp ? 6e4 : 0) - 3e4 * (ch || 0) - r.ss);
+    var b = brk(base, [[15e4, 0], [3e5, .05], [5e5, .1], [75e4, .15], [1e6, .2], [2e6, .25], [5e6, .3], [1 / 0, .35]]); r.tax = b[0]; r.rate = b[1]; r.net = y - r.ss - r.tax; return r;
+  }
+  G["salary-calculator-th"] = function () {
+    var S = get() || { p: "30000", sp: 0, ch: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("เงินเดือน (ก่อนหักภาษี)", S.p, "฿", go), sp = sel([[0, "ไม่มี"], [1, "มี (ไม่มีรายได้)"]], S.sp || 0, go), ch = sel([[0, "0"], [1, "1"], [2, "2"], [3, "3"]], S.ch || 0, go);
+    function go() {
+      S = { p: p[1].value, sp: +sp.value, ch: +ch.value }; set(S); var M = mnum(p[1], 0, 1e9); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = thNet(M, S.sp, S.ch);
+      o.innerHTML = stat([["เงินเดือนสุทธิ (เฉลี่ยต่อเดือน)", THB(r.net / 12, 2), 1], ["สุทธิทั้งปี", THB(Math.round(r.net))], ["ภาษีทั้งปี", THB(Math.round(r.tax))]]);
+      br.innerHTML = mbar(M * 12, [["สุทธิ", r.net, MC[1]], ["ประกันสังคม", r.ss, MC[0]], ["ภาษีเงินได้", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "สุทธิ"; }));
+      tb.innerHTML = "<table>" + [["รายได้ทั้งปี", M * 12], ["ประกันสังคม", r.ss], ["ภาษีเงินได้", r.tax], ["สุทธิทั้งปี", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + THB(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">อัตราภาษีขั้นสูงสุดที่ใช้: " + nf(r.rate * 100) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("คู่สมรส", sp), fld("บุตร", ch)]), o, br, tb, note("ประมาณการสำหรับลูกจ้างที่มีเงินเดือนอย่างเดียว ใช้ค่าลดหย่อนพื้นฐาน ยังไม่รวมกองทุนสำรองเลี้ยงชีพ ประกันชีวิต และค่าลดหย่อนอื่น")); go();
+  };
+  G["vat-calculator-th"] = function () {
+    var S = get() || { a: "1000", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("จำนวนเงิน", S.a, "฿", go), kd = mode2([[0, "บวก VAT"], [1, "ถอด VAT"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e13); if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * 1.07); o.innerHTML = stat([["ราคารวม VAT", THB(w, 2), 1], ["VAT 7%", THB(w - A, 2)]]); }
+      else { var x = c(A / 1.07); o.innerHTML = stat([["ราคาก่อน VAT", THB(x, 2), 1], ["VAT", THB(A - x, 2)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0]]), o, note("ภาษีมูลค่าเพิ่มในไทยอยู่ที่ 7% ถอด VAT จากราคารวมโดยหารด้วย 1.07")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
