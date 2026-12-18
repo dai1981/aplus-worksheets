@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218f');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218g');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -72,6 +72,13 @@ function tool_icon($slug) {
         'typing-test' => '<rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6 9.500h.01M9.500 9.500h.01M13 9.500h.01M16.500 9.500h.01M6 12.500h.01M9.500 12.500h.01M13 12.500h.01M16.500 12.500h.01" stroke-width="2.200"/><path d="M7.500 15.500h9"/>',
         'clock-practice' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/><path d="M12 3.500v1M20.500 12h-1M12 20.500v-1M3.500 12h1"/>',
         'flash-mental-math' => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 20.500h6M12 17v3.500"/><path d="M9.500 10.500h5M12 8v5" stroke-width="2.200"/>',
+        'world-map-quiz' => '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c2.800 2.700 4 6 4 9.500s-1.200 6.800-4 9.500c-2.800-2.700-4-6-4-9.500s1.200-6.800 4-9.500z"/>',
+        'periodic-table' => '<rect x="2.500" y="3.500" width="5" height="5" rx="1"/><rect x="16.500" y="3.500" width="5" height="5" rx="1"/><rect x="2.500" y="10" width="5" height="5" rx="1"/><rect x="9.500" y="10" width="5" height="5" rx="1"/><rect x="16.500" y="10" width="5" height="5" rx="1"/><path d="M5 19.500h14"/>',
+        'sudoku' => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+        '24-game' => '<rect x="3" y="4" width="11" height="15" rx="2"/><path d="M10 4.500 17.500 3 20.500 18l-6.500 1.300"/><path d="M6 9h1.600a1.200 1.200 0 0 1 0 2.400H6.500a.900.900 0 0 0-.900.900V14H8.500"/>',
+        '2048-game' => '<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><path d="M16 7h2"/>',
+        'graphing-calculator' => '<path d="M3 3v18h18"/><path d="M5.500 17c3-9 5-11 7-6s4 3 7-7"/>',
+        'scientific-calculator' => '<rect x="4.500" y="2.500" width="15" height="19" rx="2"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 12.500h.01M12 12.500h.01M16 12.500h.01M8 16h.01M12 16h.01M16 16h.01M8 19h.01M12 19h8.01" stroke-width="2.200"/>',
         'whiteboard' => '<rect x="2.500" y="3.500" width="19" height="13" rx="1.500"/><path d="M8 21l2.500-4.500M16 21l-2.500-4.500"/><path d="M6.500 12.500c2-3 3.500-4 5-2.500s3 .5 5-2.500"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );

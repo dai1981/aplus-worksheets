@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt, text_e.txt (words of every language) and grades.txt (grade calculator of every country)
+"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt, text_e.txt, text_f.txt (words of every language) and grades.txt (grade calculator of every country)
 -> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
@@ -7,8 +7,9 @@ U='start pause reset lap full names spin take ngroups size make copy copied ndic
 V='num den exam rows cols shuffle board nocards free grid draw numbers from to erase focus brk longbrk rounds lined graph dots handw music spacing'.split()   # labels of text_c.txt
 W='diag rev bpm beats tap length mass temp area volume speed time list mean median mode range howmany smallest largest sd limit sens loud quiet mic qrtext dl'.split()   # labels of text_d.txt
 X='red blue green yellow inkhint score best wait tapnow toosoon avgt typehint cpm wpm accuracy mistakes whattime hours minutes level lv1 lv2 lv3 lv4 lv5 count2 digits speed answer pen eraser clear undo save'.split()   # labels of text_e.txt
+Y='wcountry wfind world af am as eu oc skip streak anum amass grp prd cat c_am c_ae c_tm c_pt c_md c_nm c_ha c_ng c_la c_ac findel explore easy medium hard newp hint notes make24 solution newgame won over funcs resetv deg rad'.split()   # labels of text_f.txt
 L={};c=None
-for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -20,6 +21,7 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt'):
     elif k=='v':v=v[0].split(';');assert len(v)==len(V),c;c['u'].update(zip(V,v))
     elif k=='w':v=v[0].split(';');assert len(v)==len(W),c;c['u'].update(zip(W,v))
     elif k=='x':v=v[0].split(';');assert len(v)==len(X),c;c['u'].update(zip(X,v))
+    elif k=='y':v=v[0].split(';');assert len(v)==len(Y),c;c['u'].update(zip(Y,v))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])

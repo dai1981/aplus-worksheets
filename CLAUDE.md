@@ -3969,3 +3969,5 @@ Egzamin ósmoklasisty: Język polski 7・Matematyka 10・Język angielski 7、Ma
 - **検索バーの動き**（英語漬け.com のトップと同じ）：タップすると教科ごとの一覧が開き、打つと絞りこむ。右の「All」で開き、開いている間は「Close」になる。下の Close・暗い所・Esc でも閉じる。高さは `fit()` がキーボードの上に収まるように決める。一覧はページ内のリンクから自動で作るので、教科や学年を足しても直す所は無い。学習ツールのボタン（`.apf-t`、静的トップだけ）は最初の教科グループの下に置き、`#tools` へ移動する。
 - 名前・単語などのリスト入力は、最初の例を3〜4個にし、下に Clear と Save（`ed()`／`fe()`、この端末に保存）を付ける。
 - **国をまたいで出さないもの**：英検・内申点・評定平均・原稿用紙・敬語・和暦・都道府県・漢字の筆順・はがきの宛名など、日本の制度や日本語だけのツール。海外版は「その国の制度」で作り直す（例：内申点 → Meritvärde・PSLE）。
+
+- Learning games (text_f.txt, label line `y|`): world-map-quiz (data assets/world.json, built from npm world-atlas 110m + world-countries with d3-geo NaturalEarth1, 1000x520, rows [cca2, region, area, path, bbox]; credit line on the page), periodic-table (data inside tools.js, English names only on en), sudoku (own generator, unique solution), 24-game, 2048-game, graphing-calculator and scientific-calculator (shared parser PX in tools.js). patch_tools.py icon regex allows digits in slugs.

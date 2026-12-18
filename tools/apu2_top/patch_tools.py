@@ -12,7 +12,7 @@ DEF = lambda k: re.search(r"define\('%s', '([^']*)'" % k, src)[1]
 VER = DEF('TOOLS_VER')
 LIVE = [x for x in DEF('TOOLS_LIVE_LANG').split(',') if x]      # empty = every page
 LIVE_CC = [x for x in DEF('TOOLS_LIVE_CC').split(',') if x]
-ICON = {k: re.sub(r'(\.\d*?[1-9])0+(?=\D)', r'\1', v) for k, v in re.findall(r"^        '([a-z-]+)' => '(<.*)',$", src, re.M)}
+ICON = {k: re.sub(r'(\.\d*?[1-9])0+(?=\D)', r'\1', v) for k, v in re.findall(r"^        '([a-z0-9-]+)' => '(<.*)',$", src, re.M)}
 ALIAS = {'us-tx': 'us', 'ca-bc': 'ca-on'}
 J = lambda n: json.load(open(os.path.join(W, 'inc', 'tools', n + '.json'), encoding='utf8'))
 G = J('grades')
