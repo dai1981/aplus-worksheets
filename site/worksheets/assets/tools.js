@@ -949,18 +949,18 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG, brl: "pt-BR" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA", eur: /^en/.test(LG) ? "de-DE" : LG, brl: "pt-BR", mxn: "es-MX", pln: "pl-PL", try: "tr-TR" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: "always" }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "brl") return "R$ " + (a >= 1e6 ? nf(n / 1e6, 1) + " mi" : a >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n, 0)); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (/^(pln|try|mxn)$/.test(CURC)) try { return new Intl.NumberFormat({ mxn: "es-MX", pln: "pl-PL", try: "tr-TR" }[CURC], { style: "currency", currency: CURC.toUpperCase(), notation: "compact", maximumFractionDigits: 1 }).format(n); } catch (e) {} if (CURC === "brl") return "R$ " + (a >= 1e6 ? nf(n / 1e6, 1) + " mi" : a >= 1e3 ? nf(n / 1e3, 0) + " mil" : nf(n, 0)); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : l2 === "es" ? " mil" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
-  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£" || unit === "R$"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
+  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£" || unit === "R$" || unit === "₺"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
   function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
   function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
   function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
@@ -970,7 +970,7 @@
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : CURC === "brl" ? "R$" : "$";
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : CURC === "eur" ? "€" : CURC === "brl" ? "R$" : CURC === "pln" ? "zł" : CURC === "try" ? "₺" : "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
   function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
   G["compound-interest"] = function () {
@@ -1559,6 +1559,128 @@
       tb.innerHTML = "<table>" + [["Salário bruto", P], ["INSS", r.inss], ["IRRF", r.ir], ["Salário líquido", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + BRL(x[1], 2) + "</td></tr>"; }).join("") + "</table>" + (P <= 5000 ? '<p class="mex">Até R$ 5.000 por mês, o Imposto de Renda fica zerado em 2026.</p>' : "");
     }
     put(E("div", { className: "mg" }, [p[0], fld("Dependentes", d)]), o, br, tb, note("Estimativa para um trabalhador CLT em 2026, sem outros descontos (vale-transporte, plano de saúde, pensão). O FGTS (8 %) é pago pela empresa e não sai do seu salário.")); go();
+  };
+
+  /* México 2026: tarifa mensual del ISR (artículo 96, Anexo 8 RMF 2026), subsidio para el empleo ($536.22 hasta $11,492.66 al mes), cuotas obreras del IMSS (aprox. 2.375 % + 0.40 % sobre el excedente de 3 UMA). Estimación. */
+  function MXN(n, d) { return MON("mxn", n, d); }
+  var MXT = [[0.01, 0, .0192], [844.60, 16.22, .064], [7168.52, 420.95, .1088], [12598.03, 1011.68, .16], [14644.65, 1339.14, .1792], [17533.65, 1856.84, .2136], [35362.84, 5665.16, .2352], [55736.69, 10457.09, .30], [106410.51, 25659.23, .32], [141880.67, 37009.69, .34], [425642, 133488.54, .35]];
+  function mxNet(s) {
+    var r = {}, uma = 117.31 * 30.4; r.imss = Math.min(s, 25 * uma) * .02375 + Math.max(0, Math.min(s, 25 * uma) - 3 * uma) * .004;
+    var row = MXT.filter(function (x) { return s >= x[0]; }).pop() || MXT[0], isr = row[1] + (s - row[0]) * row[2], sub = s <= 11492.66 ? 536.22 : 0;
+    r.isr = Math.max(0, isr - sub); r.rate = row[2]; r.net = s - r.imss - r.isr; return r;
+  }
+  G["sueldo-neto-mx"] = function () {
+    var S = get() || { p: "15000" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Sueldo bruto mensual", S.p, "$", go);
+    function go() {
+      S = { p: p[1].value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = mxNet(P);
+      o.innerHTML = stat([["Sueldo neto mensual", MXN(r.net, 2), 1], ["Por quincena", MXN(r.net / 2, 2)], ["ISR", MXN(r.isr, 2)], ["Cuotas del IMSS", MXN(r.imss, 2)]]);
+      br.innerHTML = mbar(P, [["Neto", r.net, MC[1]], ["IMSS", r.imss, MC[0]], ["ISR", r.isr, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Neto"; }));
+      tb.innerHTML = "<table>" + [["Sueldo bruto", P], ["ISR (después del subsidio)", r.isr], ["IMSS", r.imss], ["Sueldo neto", r.net]].map(function (x, i) { return "<tr" + (i === 0 || i === 3 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i === 1 || i === 2 ? "−" : "") + MXN(x[1], 2) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Tasa marginal del ISR: " + nf(r.rate * 100, 2) + " %</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0]]), o, br, tb, note("Estimación para un trabajador asalariado en 2026 con la tarifa mensual del ISR y el subsidio para el empleo. El IMSS se calcula de forma aproximada sobre el sueldo, sin INFONAVIT ni otros descuentos.")); go();
+  };
+  G["calculadora-iva-mexico"] = function () {
+    var S = get() || { a: "1000", t: 16, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Importe", S.a, "$", go), tr = mode2([[16, "16 %"], [8, "8 % (zona fronteriza)"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Agregar IVA"], [1, "Quitar IVA"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Precio con IVA", MXN(w, 2), 1], ["IVA", MXN(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Precio sin IVA", MXN(x, 2), 1], ["IVA", MXN(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("El IVA general es del 16 %. En la región fronteriza norte y sur se aplica el 8 % en muchos casos. Alimentos básicos y medicinas tienen tasa 0 %.")); go();
+  };
+  /* Nederland 2026: box 1 35,75 % / 37,56 % / 49,50 % (grenzen 38.883 en 78.426 €), algemene heffingskorting (max. 3.115 €), arbeidskorting (max. 5.712 €). Schatting. */
+  function nlNet(y, pen) {
+    var r = {}; r.pen = y * (pen || 0) / 100; var t = y - r.pen, b = brk(t, [[38883, .3575], [78426, .3756], [1 / 0, .495]]);
+    var ahk = t <= 29736 ? 3115 : Math.max(0, 3115 - .06398 * (t - 29736));
+    var ak = t <= 11965 ? t * .08324 : t <= 25845 ? 996 + (t - 11965) * .3119 : t <= 45593 ? 5325 + (t - 25845) * .0196 : Math.max(0, 5712 - (t - 45593) * .0651);
+    r.tax = Math.max(0, b[0] - ahk - ak); r.rate = b[1]; r.net = y - r.pen - r.tax; return r;
+  }
+  G["netto-salaris"] = function () {
+    var S = get() || { p: "3500", v: 1, pen: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Bruto maandsalaris", S.p, "€", go), pn = mf("Pensioenpremie (% van je salaris)", S.pen, "%", go), v = E("input", { type: "checkbox", checked: S.v !== false, onchange: go });
+    function go() {
+      S = { p: p[1].value, pen: pn[1].value, v: v.checked }; set(S); var M = mnum(p[1], 0, 1e7); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var Y = M * 12 * (S.v ? 1.08 : 1), r = nlNet(Y, mnum(pn[1], 0, 30) || 0), mn = (r.net / (S.v ? 1.08 : 1)) / 12;
+      o.innerHTML = stat([["Netto per maand", EUR(mn, 2), 1], ["Netto per jaar", EUR(Math.round(r.net))], ["Loonheffing per jaar", EUR(Math.round(r.tax))]]);
+      br.innerHTML = mbar(Y, [["Netto", r.net, MC[1]], ["Pensioen", r.pen, "#5b8def"], ["Loonheffing", r.tax, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Netto"; }));
+      tb.innerHTML = "<table>" + [["Bruto per jaar" + (S.v ? " (met vakantiegeld)" : ""), Y], ["Pensioenpremie", r.pen], ["Loonheffing (na heffingskortingen)", r.tax], ["Netto per jaar", r.net]].filter(function (x, i) { return x[1] || i !== 1; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + EUR(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Je hoogste tarief: " + nf(r.rate * 100, 2) + " %</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], pn[0], E("label", { className: "mck" }, [v, document.createTextNode("Met 8 % vakantiegeld")])]), o, br, tb, note("Schatting voor 2026 voor een werknemer onder de AOW-leeftijd, met algemene heffingskorting en arbeidskorting. Het netto per maand is zonder vakantiegeld; dat krijg je meestal in mei of juni.")); go();
+  };
+  G["btw-calculator"] = function () {
+    var S = get() || { a: "100", t: 21, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Bedrag", S.a, "€", go), tr = mode2([[21, "21 %"], [9, "9 %"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Btw erbij"], [1, "Btw eraf"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Inclusief btw", EUR(w, 2), 1], ["Btw", EUR(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Exclusief btw", EUR(x, 2), 1], ["Btw", EUR(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("21 % is het algemene tarief. 9 % geldt onder meer voor eten, drinken (zonder alcohol), boeken en geneesmiddelen.")); go();
+  };
+  /* Polska 2026: PIT 12 % / 32 % (próg 120 000 zł, kwota zmniejszająca podatek 3 600 zł), ZUS pracownika 13,71 %, składka zdrowotna 9 %, koszty uzyskania przychodu 250 zł/mies. Szacunek. */
+  function PLN(n, d) { return MON("pln", n, d); }
+  function plNet(m, mlody) {
+    var y = m * 12, r = {}; r.zus = Math.min(y, 282600) * .1126 + y * .0245; r.zdr = (y - r.zus) * .09;
+    var tx = mlody ? Math.max(0, y - 85528) : y, base = tx ? Math.max(0, Math.round(tx - r.zus * tx / y - 3000)) : 0;
+    var t = base <= 120000 ? base * .12 - 3600 : 10800 + (base - 120000) * .32; r.pit = Math.max(0, Math.round(t)); r.rate = base > 120000 ? .32 : .12; r.net = y - r.zus - r.zdr - r.pit; return r;
+  }
+  G["wynagrodzenie-netto"] = function () {
+    var S = get() || { p: "8000", m: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Wynagrodzenie brutto (miesięcznie)", S.p, "zł", go), ml = E("input", { type: "checkbox", checked: !!S.m, onchange: go });
+    function go() {
+      S = { p: p[1].value, m: ml.checked }; set(S); var M = mnum(p[1], 0, 1e7); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = plNet(M, S.m), f = function (x) { return PLN(x / 12, 2); };
+      o.innerHTML = stat([["Netto miesięcznie", f(r.net), 1], ["Netto rocznie", PLN(Math.round(r.net))], ["Udział netto", nf(r.net / M / 12 * 100, 1) + " %"]]);
+      br.innerHTML = mbar(M * 12, [["Netto", r.net, MC[1]], ["ZUS", r.zus, MC[0]], ["Składka zdrowotna", r.zdr, MC[3]], ["PIT", r.pit, MC[2]]].filter(function (x) { return x[1] > 0 || x[0] === "Netto"; }));
+      tb.innerHTML = "<table>" + [["Brutto", M * 12], ["Składki ZUS (emerytalna, rentowa, chorobowa)", r.zus], ["Składka zdrowotna", r.zdr], ["Zaliczka na PIT", r.pit], ["Netto", r.net]].filter(function (x, i) { return x[1] || i === 0 || i === 3; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + f(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Kwoty miesięczne (średnio w roku).</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], E("label", { className: "mck" }, [ml, document.createTextNode("Mam mniej niż 26 lat (ulga dla młodych)")])]), o, br, tb, note("Szacunek dla umowy o pracę w 2026 r., z podstawowymi kosztami uzyskania przychodu i kwotą wolną. Bez PPK. Ulga dla młodych zwalnia z PIT przychody do 85 528 zł rocznie.")); go();
+  };
+  G["kalkulator-vat"] = function () {
+    var S = get() || { a: "100", t: 23, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Kwota", S.a, "zł", go), tr = mode2([[23, "23 %"], [8, "8 %"], [5, "5 %"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Netto → brutto"], [1, "Brutto → netto"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Kwota brutto", PLN(w, 2), 1], ["VAT", PLN(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Kwota netto", PLN(x, 2), 1], ["VAT", PLN(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("23 % to stawka podstawowa. 8 % obejmuje m.in. usługi gastronomiczne i budowlane, 5 % – podstawową żywność i książki.")); go();
+  };
+  /* Türkiye 2026: ücret gelir vergisi %15 / %20 / %27 / %35 / %40 (190.000 / 400.000 / 1.500.000 / 5.300.000 TL), SGK işçi payı %14 + işsizlik %1, damga vergisi %0,759, asgari ücret istisnası (brüt 33.030 TL). Tahmin. */
+  function TRY(n, d) { return MON("try", n, d); }
+  var TRB = [[190000, .15], [400000, .2], [1500000, .27], [5300000, .35], [1 / 0, .4]];
+  function trNet(m) {
+    var y = m * 12, cap = 33030 * 7.5, r = {}; r.sgk = Math.min(m, cap) * .15 * 12; var mat = y - r.sgk, mw = 33030 * 12 * .85;
+    r.gv = Math.max(0, brk(mat, TRB)[0] - brk(Math.min(mat, mw), TRB)[0]); r.dv = Math.max(0, y - 33030 * 12) * .00759; r.rate = brk(mat, TRB)[1]; r.net = y - r.sgk - r.gv - r.dv; return r;
+  }
+  G["net-maas-hesaplama"] = function () {
+    var S = get() || { p: "60000" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Aylık brüt maaş", S.p, "₺", go);
+    function go() {
+      S = { p: p[1].value }; set(S); var M = mnum(p[1], 0, 1e8); if (isNaN(M) || !M) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = trNet(M), f = function (x) { return TRY(x / 12, 2); };
+      o.innerHTML = stat([["Aylık net maaş (yıl ortalaması)", f(r.net), 1], ["Yıllık net", TRY(Math.round(r.net))], ["Net oranı", nf(r.net / M / 12 * 100, 1) + " %"]]);
+      br.innerHTML = mbar(M * 12, [["Net", r.net, MC[1]], ["SGK ve işsizlik", r.sgk, MC[0]], ["Gelir vergisi", r.gv, MC[2]], ["Damga vergisi", r.dv, MC[3]]].filter(function (x) { return x[1] > 0 || x[0] === "Net"; }));
+      tb.innerHTML = "<table>" + [["Brüt", M * 12], ["SGK işçi payı ve işsizlik sigortası (%15)", r.sgk], ["Gelir vergisi (istisna sonrası)", r.gv], ["Damga vergisi", r.dv], ["Net", r.net]].filter(function (x, i) { return x[1] || i === 0 || i === 2; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + f(x[1]) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Aylık tutarlar yıl ortalamasıdır; vergi dilimi yıl içinde yükseldikçe net maaş azalır. En yüksek dilim: %" + nf(r.rate * 100) + "</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0]]), o, br, tb, note("2026 yılı ücret gelir vergisi tarifesi ve asgari ücret istisnası ile yapılan tahmindir. Engellilik indirimi, BES ve diğer kesintiler dahil değildir.")); go();
+  };
+  G["kdv-hesaplama"] = function () {
+    var S = get() || { a: "1000", t: 20, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Tutar", S.a, "₺", go), tr = mode2([[20, "%20"], [10, "%10"], [1, "%1"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "KDV ekle"], [1, "KDV çıkar"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["KDV dahil", TRY(w, 2), 1], ["KDV", TRY(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["KDV hariç", TRY(x, 2), 1], ["KDV", TRY(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Genel KDV oranı %20'dir. Bazı gıda ürünleri ve hizmetlerde %10, ekmek ve bazı temel gıdalarda %1 uygulanır.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}

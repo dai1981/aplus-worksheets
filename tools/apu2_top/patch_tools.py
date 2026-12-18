@@ -62,7 +62,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     MG = [g for g in (X.get('mgroups') or []) if {'ja': 'jp', 'ca': 'ca-on', 'es': '', 'es-es': 'es', 'es-mx': 'mx', 'es-ar': 'ar', 'pt': 'br'}.get(d, d) in g['cc']] if code else []
     mon = MG[0] if MG else None                            # money tools made for this country (text_money.txt mg lines)
     mbtn = ('<a class="apf-t apf-m" href="#money"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
-             % (icon({'jpy': 'money', 'gbp': 'money-gbp', 'eur': 'money-eur', 'brl': 'money-brl'}.get(mon['cur'], 'money-usd')), h(X['mbtn']), h(mon['sub']))) if mon else ''
+             % (icon({'jpy': 'money', 'gbp': 'money-gbp', 'eur': 'money-eur', 'brl': 'money-brl', 'pln': 'money-coin', 'try': 'money-coin'}.get(mon['cur'], 'money-usd')), h(X['mbtn']), h(mon['sub']))) if mon else ''
     btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
