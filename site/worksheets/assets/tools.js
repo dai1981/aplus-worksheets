@@ -385,6 +385,7 @@
   function mode2(a, cur, f) { var w = E("div", { className: "bs np seg" }); a.forEach(function (x) { var b = btn(x[1], function () { w.querySelectorAll("button").forEach(function (y) { y.setAttribute("aria-pressed", y === b); }); f(x[0]); }); b.setAttribute("aria-pressed", x[0] === cur); w.appendChild(b); }); return w; }
 
   G["world-map-quiz"] = function () {
+    var rkb = rkBox("world-map-quiz");
     var S = get() || { r: "world", m: "q", b: 0 }, D = null, NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"), P = [], pool = [], tg = -1, ok = 0, all = 0, st = 0, wait = false;
     var ask = E("div", { className: "ask wq", "aria-live": "polite", x: "…" }), ch = E("div", { className: "wch" }), ms = E("div", { className: "msg", "aria-live": "polite" }), sc = E("div", { className: "wsc" });
     var dn = null; try { dn = new Intl.DisplayNames([LG], { type: "region" }); } catch (e) {}
@@ -397,13 +398,13 @@
       var q = P[tg], b = q.b; if (S.m === "q" && Math.max(b[2] - b[0], b[3] - b[1]) < v[2] * .025) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", (b[0] + b[2]) / 2); c.setAttribute("cy", (b[1] + b[3]) / 2); c.setAttribute("r", v[2] * .022); c.setAttribute("class", "wmk"); sv.appendChild(c); }
       ch.textContent = ""; if (S.m === "q") { ask.textContent = u.wcountry; var opt = [tg], k = 0; while (opt.length < Math.min(4, pool.length) && k++ < 200) { var j = pool[rnd(pool.length)]; if (opt.indexOf(j) < 0 && nm(P[j].cc) !== nm(q.cc)) opt.push(j); } shuf(opt).forEach(function (j) { var b2 = btn(nm(P[j].cc), function () { if (!wait) res(j, b2); }); b2.dataset.i = j; ch.appendChild(b2); }); } else ask.innerHTML = "<small>" + u.wfind + "</small><b></b>", ask.querySelector("b").textContent = nm(q.cc);
       ch.appendChild(btn(u.skip, function () { if (!wait) { st = 0; score(); next(); } }, "sk")); }
-    function res(j, b) { wait = true; all++; var r = j === tg; if (r) { ok++; st++; if (st > S.b) { S.b = st; used = true; set(S); } } else st = 0; score(); ms.className = "msg " + (r ? "ok" : "ng"); ms.textContent = (r ? u.right + "! " : "") + nm(P[tg].cc);
+    function res(j, b) { wait = true; all++; var r = j === tg, ps = st; if (!r && ps > 0) rkb.go(S.m + "." + S.r, ps); if (r) { ok++; st++; if (st > S.b) { S.b = st; used = true; set(S); } } else st = 0; score(); ms.className = "msg " + (r ? "ok" : "ng"); ms.textContent = (r ? u.right + "! " : "") + nm(P[tg].cc);
       if (S.m === "q") { ch.querySelectorAll("button[data-i]").forEach(function (x) { if (+x.dataset.i === tg) x.className = "ok"; else if (x === b) x.className = "ng"; x.disabled = true; }); } else { P[tg].el.setAttribute("class", "wc in ok"); if (!r && P[j]) P[j].el.setAttribute("class", "wc in ng"); }
       setTimeout(next, r ? 900 : 1900); }
     sv.addEventListener("click", function (e) { if (S.m !== "f" || wait) return; var i = e.target.dataset && e.target.dataset.i; if (i === undefined) return; i = +i; if (!P[i].cc || (S.r !== "world" && P[i].rg !== S.r)) return; res(i); });
     var rg = mode2([["world", u.world], ["af", u.af], ["am", u.am], ["as", u.as], ["eu", u.eu], ["oc", u.oc]], S.r, function (x) { S.r = x; set(S); st = 0; score(); next(); });
     var md = mode2([["q", u.wcountry], ["f", u.wfind]], S.m, function (x) { S.m = x; set(S); next(); });
-    put(md, rg, E("div", { className: "wbox" }, [sv]), ask, ch, ms, sc, E("p", { className: "wsrc", h: 'Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> · <a href="https://github.com/mledoze/countries" rel="noopener">mledoze/countries</a> (ODbL)' })); score();
+    put(md, rg, E("div", { className: "wbox" }, [sv]), ask, ch, ms, sc, rkb, E("p", { className: "wsrc", h: 'Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> · <a href="https://github.com/mledoze/countries" rel="noopener">mledoze/countries</a> (ODbL)' })); score();
     fetch(SRC.replace(/tools\.js.*$/, "world.json")).then(function (r) { return r.json(); }).then(function (d) { D = d; var bg = document.createElementNS(NS, "path"); bg.setAttribute("d", d.s); bg.setAttribute("class", "wsea"); sv.appendChild(bg); d.c.slice().reverse().forEach(function (c) { var e = document.createElementNS(NS, "path"); e.setAttribute("d", c[3]); e.dataset.i = P.length; sv.appendChild(e); P.push({ cc: c[0], rg: c[1], a: c[2], b: c[4], el: e }); }); next(); window.atMap = function () { return { tg: P[tg].cc, mode: S.m, r: S.r, n: P.length }; }; });
   };
 
@@ -460,17 +461,18 @@
   };
 
   G["2048-game"] = function () {
+    var rkb = rkBox("2048-game");
     var S = get() || {}, g, sc = 0, best = S.b || 0, won = false, over = false, bd = E("div", { className: "g48", tabIndex: 0, role: "application", "aria-label": document.title }), hd = E("div", { className: "h48" }), ms = E("div", { className: "msg", "aria-live": "polite" });
     function add() { var e = []; g.forEach(function (v, i) { if (!v) e.push(i); }); if (e.length) { var i = e[rnd(e.length)]; g[i] = rnd(10) ? 2 : 4; return i; } return -1; }
     function start() { g = []; for (var i = 0; i < 16; i++) g.push(0); sc = 0; won = over = false; add(); add(); ms.textContent = ""; draw(-1); keep(); }
     function keep() { set({ b: best, g: g, s: sc, w: won }); }
     function draw(nw) { bd.textContent = ""; g.forEach(function (v, i) { bd.appendChild(E("div", { className: "t v" + Math.min(v, 4096) + (i === nw ? " nw" : ""), x: v || "" })); }); hd.innerHTML = ""; [[u.score, sc], [u.best, best]].forEach(function (x) { hd.appendChild(E("div", {}, [E("small", { x: x[0] }), E("b", { x: nf(x[1], 0) })])); }); }
     function mv(d) { if (over) return; var ch = false; for (var a = 0; a < 4; a++) { var idx = []; for (var b = 0; b < 4; b++) idx.push(d === 0 ? a * 4 + b : d === 1 ? a * 4 + 3 - b : d === 2 ? b * 4 + a : (3 - b) * 4 + a); var row = idx.map(function (i) { return g[i]; }).filter(Boolean), out = []; for (var k = 0; k < row.length; k++) { if (row[k] === row[k + 1]) { out.push(row[k] * 2); sc += row[k] * 2; if (row[k] * 2 === 2048 && !won) { won = true; ms.className = "msg ok"; ms.textContent = u.won; } k++; } else out.push(row[k]); } while (out.length < 4) out.push(0); idx.forEach(function (i, k) { if (g[i] !== out[k]) ch = true; g[i] = out[k]; }); }
-      if (!ch) return; used = true; if (sc > best) best = sc; var nw = add(); if (!can()) { over = true; ms.className = "msg ng"; ms.textContent = u.over; } draw(nw); keep(); }
+      if (!ch) return; used = true; if (sc > best) best = sc; var nw = add(); if (!can()) { over = true; ms.className = "msg ng"; ms.textContent = u.over; if (sc > 0) rkb.go("0", sc); } draw(nw); keep(); }
     function can() { for (var i = 0; i < 16; i++) { if (!g[i]) return true; if (i % 4 < 3 && g[i] === g[i + 1]) return true; if (i < 12 && g[i] === g[i + 4]) return true; } return false; }
     bd.addEventListener("keydown", function (e) { var d = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3 }[e.key]; if (d !== undefined) { e.preventDefault(); mv(d); } });
     var x0 = null; bd.addEventListener("pointerdown", function (e) { x0 = [e.clientX, e.clientY]; bd.focus(); }); bd.addEventListener("pointerup", function (e) { if (!x0) return; var dx = e.clientX - x0[0], dy = e.clientY - x0[1]; x0 = null; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; mv(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 1) : (dy < 0 ? 2 : 3)); });
-    put(hd, bd, ms, E("div", { className: "bs" }, [btn(u.newgame, start, "p")])); if (S.g && S.g.length === 16) { g = S.g; sc = S.s || 0; won = !!S.w; over = !can(); if (over) { ms.className = "msg ng"; ms.textContent = u.over; } draw(-1); } else start();
+    put(hd, bd, ms, rkb, E("div", { className: "bs" }, [btn(u.newgame, start, "p")])); if (S.g && S.g.length === 16) { g = S.g; sc = S.s || 0; won = !!S.w; over = !can(); if (over) { ms.className = "msg ng"; ms.textContent = u.over; } draw(-1); } else start();
     window.at48 = { mv: mv, g: function () { return g; }, set: function (a) { g = a; over = false; draw(-1); } };
   };
 
@@ -505,6 +507,7 @@
     window.atSc = { key: key, out: function () { return out.textContent; } };
   };
   G["math-sprint"] = function () {
+    var rkb = rkBox("math-sprint");
     var S = get() || { o: 0, l: 0, b: {} }, run = false, end = 0, iv = 0, q = null, sc = 0, prev = "";
     var tm = E("div", { className: "big-n ms-t", role: "timer", x: "60" }), ask = E("div", { className: "ask ms-q", x: "\u00a0" }), ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": u.answer, disabled: true }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" }), go = btn(u.start, start, "p big");
     var OPS = [["+", "+"], ["−", "−"], [OP.mul, OP.mul], [OP.div, OP.div], ["+ − " + OP.mul + " " + OP.div, "mix"]];
@@ -515,13 +518,14 @@
       prev = t; q = [t, r]; ask.textContent = t + " ="; ans.value = ""; }
     function start() { if (run) return; run = true; used = true; sc = 0; ms.textContent = ""; ms.className = "msg"; go.disabled = true; ans.disabled = false; mk(); ans.focus(); end = Date.now() + 60000; show();
       iv = setInterval(function () { var l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); tm.textContent = l; tm.classList.toggle("lw", l <= 10); if (l <= 0) stop(); }, 200); }
-    function stop() { clearInterval(iv); run = false; ans.disabled = true; go.disabled = false; go.textContent = u.again; ask.textContent = u.timeup; var nb = sc > best(); if (nb) { S.b[key()] = sc; set(S); } ms.className = "msg ok"; ms.textContent = u.score + ": " + sc + (nb ? " ★ " + u.best : ""); show(); beep(2); }
+    function stop() { clearInterval(iv); run = false; ans.disabled = true; go.disabled = false; go.textContent = u.again; ask.textContent = u.timeup; var nb = sc > best(); if (nb) { S.b[key()] = sc; set(S); } ms.className = "msg ok"; ms.textContent = u.score + ": " + sc + (nb ? " ★ " + u.best : ""); show(); beep(2); if (sc > 0) rkb.go(key(), sc); }
     ans.oninput = function () { if (!run) return; if (num(ans.value) === q[1]) { sc++; show(); mk(); } };
-    put(mode2(OPS.map(function (x, i) { return [i, x[0]]; }), S.o, function (x) { if (!run) { S.o = x; set(S); show(); } }), mode2([[0, u.easy], [1, u.medium], [2, u.hard]], S.l, function (x) { if (!run) { S.l = x; set(S); show(); } }), tm, ask, ans, E("div", { className: "bs" }, [go]), ms, info); show();
+    put(mode2(OPS.map(function (x, i) { return [i, x[0]]; }), S.o, function (x) { if (!run) { S.o = x; set(S); show(); } }), mode2([[0, u.easy], [1, u.medium], [2, u.hard]], S.l, function (x) { if (!run) { S.l = x; set(S); show(); } }), tm, ask, ans, E("div", { className: "bs" }, [go]), ms, info, rkb); show();
     window.atMs = function () { return { q: q, sc: sc, run: run }; };
   };
 
   G["memory-game"] = function () {
+    var rkb = rkBox("memory-game");
     var S = get() || { m: 0, n: 16, b: {} }, deck = [], open = [], done = 0, mv = 0, lock = false, t0 = 0, box = E("div", { className: "mg" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" });
     var SH = ['<circle cx="12" cy="12" r="8"/>', '<rect x="4" y="4" width="16" height="16" rx="2"/>', '<path d="M12 3l9 17H3z"/>', '<path d="M12 2l3 7 7 .6-5.4 4.6 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.6 9 9z"/>', '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>', '<path d="M12 2l8 10-8 10-8-10z"/>', '<path d="M3 12h18M12 3v18" stroke-width="5" fill="none"/>', '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-9-9z"/>', '<path d="M5 3h14l-3 9 3 9H5l3-9z"/>', '<path d="M12 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 15.3 6.8 18l1-5.8-4.2-4.1 5.8-.8z" transform="rotate(36 12 12)"/>'];
     var CO = ["#d32f2f", "#1565c0", "#2e7d32", "#e6a800", "#7b3fa0", "#c2410c", "#0f766e", "#b83a5e", "#5b6b1f", "#1d2b24"];
@@ -532,71 +536,95 @@
       deck = shuf(a); open = []; done = 0; mv = 0; lock = false; t0 = 0; ms.textContent = ""; ms.className = "msg"; box.textContent = ""; box.style.gridTemplateColumns = "repeat(" + (S.n === 12 ? 4 : S.n === 16 ? 4 : 5) + ",1fr)";
       deck.forEach(function (c, i) { var b = E("button", { type: "button", className: "mc", "aria-label": String(i + 1), onclick: function () { flip(i); } }, [E("span", { className: "mb" }), E("span", { className: "mf", h: c.h || "" })]); if (c.t) b.lastChild.textContent = c.t; c.el = b; box.appendChild(b); }); show(); }
     function flip(i) { var c = deck[i]; if (lock || c.ok || open.indexOf(c) >= 0) return; used = true; if (!t0) t0 = Date.now(); c.el.classList.add("up"); c.el.setAttribute("aria-label", c.t || (i + 1) + ""); open.push(c); if (open.length < 2) return; mv++; var a = open[0], b = open[1];
-      if (a.p === b.p) { a.ok = b.ok = true; a.el.classList.add("ok"); b.el.classList.add("ok"); open = []; done++; show(); if (done === deck.length / 2) { var s = Math.round((Date.now() - t0) / 1000), nb = !S.b[key()] || mv < S.b[key()]; if (nb) { S.b[key()] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (nb ? " ★" : ""); show(); } }
+      if (a.p === b.p) { a.ok = b.ok = true; a.el.classList.add("ok"); b.el.classList.add("ok"); open = []; done++; show(); if (done === deck.length / 2) { var s = Math.round((Date.now() - t0) / 1000), nb = !S.b[key()] || mv < S.b[key()]; if (nb) { S.b[key()] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (nb ? " ★" : ""); show(); rkb.go(S.m + "." + S.n, mv); } }
       else { lock = true; show(); setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); open = []; lock = false; }, 900); } }
     var shp = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="7" cy="8" r="4" fill="#d32f2f"/><rect x="13" y="4" width="8" height="8" rx="1" fill="#1565c0"/><path d="M12 13l5 9H7z" fill="#2e7d32"/></svg>';
     var m = mode2([[0, ""], [1, "2 " + OP.mul + " 3 = 6"]], S.m, function (x) { S.m = x; set(S); deal(); }); m.firstChild.innerHTML = shp; m.firstChild.setAttribute("aria-label", "◯ △ □");
-    put(m, mode2([[12, u.easy], [16, u.medium], [20, u.hard]], S.n, function (x) { S.n = x; set(S); deal(); }), box, info, ms, E("div", { className: "bs" }, [btn(u.newgame, deal, "p")])); deal();
+    put(m, mode2([[12, u.easy], [16, u.medium], [20, u.hard]], S.n, function (x) { S.n = x; set(S); deal(); }), box, info, ms, rkb, E("div", { className: "bs" }, [btn(u.newgame, deal, "p")])); deal();
     window.atMg = { d: function () { return deck; }, flip: flip };
   };
 
   G["tower-of-hanoi"] = function () {
+    var rkb = rkBox("tower-of-hanoi");
     var S = get() || { n: 4, b: {} }, P, hold = -1, mv = 0, box = E("div", { className: "th" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" }), pegs = [];
     var CO = ["#d32f2f", "#e6a800", "#2e7d32", "#1565c0", "#7b3fa0", "#c2410c", "#0f766e", "#b83a5e"];
     function reset() { P = [[], [], []]; for (var i = S.n; i >= 1; i--) P[0].push(i); hold = -1; mv = 0; ms.textContent = ""; ms.className = "msg"; draw(); }
     function draw() { pegs.forEach(function (pg, k) { var st = pg.querySelector(".ths"); st.textContent = ""; P[k].forEach(function (d, j) { var e = E("i", { className: "thd" + (hold === k && j === P[k].length - 1 ? " up" : "") }); e.style.width = (28 + d * (72 / S.n)) + "%"; e.style.background = CO[(d - 1) % 8]; st.appendChild(e); }); pg.classList.toggle("sel", hold === k); });
       var min = Math.pow(2, S.n) - 1; info.textContent = u.moves + ": " + mv + " · min " + min + (S.b[S.n] ? " · " + u.best + ": " + S.b[S.n] : ""); }
     function tap(k) { if (ms.className === "msg ok") return; used = true; if (hold < 0) { if (P[k].length) hold = k; } else if (hold === k) hold = -1; else { var d = P[hold][P[hold].length - 1], t = P[k][P[k].length - 1]; if (t && t < d) { ms.className = "msg ng"; ms.textContent = "✕"; hold = -1; draw(); setTimeout(function () { if (ms.className === "msg ng") { ms.textContent = ""; ms.className = "msg"; } }, 900); return; } P[k].push(P[hold].pop()); hold = -1; mv++; ms.textContent = ""; ms.className = "msg";
-        if (P[1].length === S.n || P[2].length === S.n) { var nb = !S.b[S.n] || mv < S.b[S.n]; if (nb) { S.b[S.n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + (mv === Math.pow(2, S.n) - 1 ? " ★" : ""); } }
+        if (P[1].length === S.n || P[2].length === S.n) { var nb = !S.b[S.n] || mv < S.b[S.n]; if (nb) { S.b[S.n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + (mv === Math.pow(2, S.n) - 1 ? " ★" : ""); rkb.go(String(S.n), mv); } }
       draw(); }
     for (var k = 0; k < 3; k++) (function (k) { var pg = E("button", { type: "button", className: "thp", "aria-label": String(k + 1), onclick: function () { tap(k); } }, [E("span", { className: "thr" }), E("span", { className: "ths" })]); pegs.push(pg); box.appendChild(pg); })(k);
     R.addEventListener("keydown", function (e) { if (/^[123]$/.test(e.key)) tap(+e.key - 1); });
-    put(E("div", { className: "r np", style: "max-width:260px;margin:0 auto 8px" }, [fld(u.disks, sel([3, 4, 5, 6, 7, 8].map(function (x) { return [x, String(x)]; }), S.n, function () { S.n = +this.value; set(S); reset(); }))]), box, info, ms, E("div", { className: "bs" }, [btn(u.reset, reset, "p")])); reset();
+    put(E("div", { className: "r np", style: "max-width:260px;margin:0 auto 8px" }, [fld(u.disks, sel([3, 4, 5, 6, 7, 8].map(function (x) { return [x, String(x)]; }), S.n, function () { S.n = +this.value; set(S); reset(); }))]), box, info, ms, rkb, E("div", { className: "bs" }, [btn(u.reset, reset, "p")])); reset();
     window.atTh = { tap: tap, P: function () { return P; } };
   };
 
   G["sliding-puzzle"] = function () {
+    var rkb = rkBox("sliding-puzzle");
     var S = get() || { n: 4, b: {} }, n, g, mv = 0, t0 = 0, box = E("div", { className: "sp" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" });
     function nb4(i) { var r = Math.floor(i / n), c = i % n, a = []; if (r) a.push(i - n); if (r < n - 1) a.push(i + n); if (c) a.push(i - 1); if (c < n - 1) a.push(i + 1); return a; }
     function shuffle() { n = S.n; g = []; for (var i = 1; i < n * n; i++) g.push(i); g.push(0); var e = n * n - 1, last = -1; for (var k = 0; k < n * n * 40 || solved(); k++) { var a = nb4(e).filter(function (x) { return x !== last; }), j = a[rnd(a.length)]; g[e] = g[j]; g[j] = 0; last = e; e = j; } mv = 0; t0 = 0; ms.textContent = ""; ms.className = "msg"; draw(); }
     function solved() { for (var i = 0; i < n * n - 1; i++) if (g[i] !== i + 1) return false; return true; }
     function draw() { box.textContent = ""; box.style.gridTemplateColumns = "repeat(" + n + ",1fr)"; box.style.fontSize = n === 3 ? "min(11vw,48px)" : "min(8vw,36px)"; g.forEach(function (v, i) { box.appendChild(v ? E("button", { type: "button", className: "spt" + (v === i + 1 ? " in" : ""), x: v, onclick: function () { tap(i); } }) : E("span", { className: "spe" })); }); info.textContent = u.moves + ": " + mv + (S.b[n] ? " · " + u.best + ": " + S.b[n] : ""); }
     function tap(i) { if (solved() && mv) return; var e = g.indexOf(0); if (nb4(e).indexOf(i) < 0) { var r = Math.floor(i / n), c = i % n, er = Math.floor(e / n), ec = e % n; if (r !== er && c !== ec) return; var st = r === er ? (c > ec ? 1 : -1) : (r > er ? n : -n); while (e !== i) { g[e] = g[e + st]; g[e + st] = 0; e += st; } } else { g[e] = g[i]; g[i] = 0; }
-      used = true; if (!t0) t0 = Date.now(); mv++; if (solved()) { var s = Math.round((Date.now() - t0) / 1000), b = !S.b[n] || mv < S.b[n]; if (b) { S.b[n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (b ? " ★" : ""); } draw(); }
+      used = true; if (!t0) t0 = Date.now(); mv++; if (solved()) { var s = Math.round((Date.now() - t0) / 1000), b = !S.b[n] || mv < S.b[n]; if (b) { S.b[n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (b ? " ★" : ""); rkb.go(String(n), mv); } draw(); }
     R.addEventListener("keydown", function (e) { var d = { ArrowLeft: 1, ArrowRight: -1, ArrowUp: n, ArrowDown: -n }[e.key]; if (d === undefined) return; var t = g.indexOf(0) + d, ei = g.indexOf(0); if (t < 0 || t >= n * n || (Math.abs(d) === 1 && Math.floor(t / n) !== Math.floor(ei / n))) return; e.preventDefault(); tap(t); });
-    put(mode2([[3, "3 × 3"], [4, "4 × 4"]], S.n, function (x) { S.n = x; set(S); shuffle(); }), box, info, ms, E("div", { className: "bs" }, [btn(u.newgame, shuffle, "p")])); shuffle();
+    put(mode2([[3, "3 × 3"], [4, "4 × 4"]], S.n, function (x) { S.n = x; set(S); shuffle(); }), box, info, ms, rkb, E("div", { className: "bs" }, [btn(u.newgame, shuffle, "p")])); shuffle();
     window.atSp = { g: function () { return g; }, tap: tap, set: function (a) { g = a; mv = 1; draw(); } };
   };
 
   G["number-guess"] = function () {
+    var rkb = rkBox("number-guess");
     var S = get() || { m: 100, b: {} }, sec = 0, tr = 0, lo = 1, hi = 100, over = false, hist = E("ol", { className: "ng-h" }), ask = E("div", { className: "lb", style: "text-align:center;font-size:18px" }), ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": u.answer }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), bar = E("div", { className: "ng-b" }, [E("i")]);
     function fresh() { sec = 1 + rnd(S.m); tr = 0; lo = 1; hi = S.m; over = false; hist.textContent = ""; ms.textContent = ""; ms.className = "msg"; ans.value = ""; ask.textContent = u.guessn.replace("%d", nf(S.m, 0)); cb.textContent = u.check; draw(); }
     function draw() { var i = bar.firstChild; i.style.left = (lo - 1) / S.m * 100 + "%"; i.style.width = (hi - lo + 1) / S.m * 100 + "%"; bar.setAttribute("data-r", nf(lo, 0) + " – " + nf(hi, 0)); info.textContent = u.tries + ": " + tr + (S.b[S.m] ? " · " + u.best + ": " + S.b[S.m] : "") + " · " + nf(lo, 0) + " – " + nf(hi, 0); }
     function go() { if (over) { fresh(); ans.focus(); return; } var v = num(ans.value); if (isNaN(v) || v < 1 || v > S.m || v !== Math.floor(v)) { ans.focus(); return; } used = true; tr++; var r = v === sec, t = r ? u.right + "!" : v > sec ? u.toobig : u.toosmall;
       if (!r) { if (v > sec) hi = Math.min(hi, v - 1); else lo = Math.max(lo, v + 1); }
       hist.insertBefore(E("li", { className: r ? "ok" : v > sec ? "up" : "dn" }, [E("b", { x: nf(v, 0) }), " " + t]), hist.firstChild); ms.className = "msg " + (r ? "ok" : "ng"); ms.textContent = r ? u.right + "! " + u.tries + ": " + tr : nf(v, 0) + ": " + t; ans.value = "";
-      if (r) { over = true; lo = hi = sec; var nb = !S.b[S.m] || tr < S.b[S.m]; if (nb) { S.b[S.m] = tr; set(S); } cb.textContent = u.again; } draw(); ans.focus(); }
+      if (r) { over = true; lo = hi = sec; var nb = !S.b[S.m] || tr < S.b[S.m]; if (nb) { S.b[S.m] = tr; set(S); } cb.textContent = u.again; rkb.go(String(S.m), tr); } draw(); ans.focus(); }
     var cb = btn(u.check, go, "p big"); ans.onkeydown = function (e) { if (e.key === "Enter") go(); };
-    put(mode2([[100, "1 – 100"], [1000, "1 – 1000"]], S.m, function (x) { S.m = x; set(S); fresh(); }), ask, bar, ans, E("div", { className: "bs" }, [cb]), ms, info, hist); fresh();
+    put(mode2([[100, "1 – 100"], [1000, "1 – 1000"]], S.m, function (x) { S.m = x; set(S); fresh(); }), ask, bar, ans, E("div", { className: "bs" }, [cb]), ms, info, rkb, hist); fresh();
     window.atNg = { s: function () { return sec; } };
   };
+  /* ---------- ranking of the games (api/game.php): no name, one best per device; "top %" in the world and the country ---------- */
+  var RKC = "us gb au ca sg tw ph za de in fr it br es mx kr cn id tr ch se ng vn nl pl be ar th jp at ie nz no dk my".split(" ");
+  function rkKey() { var k = null; try { k = localStorage.getItem("gm:k"); if (!k) { var a = new Uint8Array(18); crypto.getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"[x & 63]; }).join(""); localStorage.setItem("gm:k", k); } } catch (e) { k = "tmp" + Date.now() + "abcdefghijk"; } return k; }
+  function rkCC() { var c = ""; try { c = localStorage.getItem("gm:cc") || ""; if (!c) { var a = JSON.parse(localStorage.getItem("mq:area") || "null"); if (a && a.cc) c = String(a.cc).split("-")[0]; } } catch (e) {} if (c === "uk") c = "gb";
+    if (!c) (navigator.languages || [navigator.language || ""]).some(function (l) { var m = /-([A-Za-z]{2})$/.exec(l || ""); if (m) { c = m[1].toLowerCase(); return true; } }); return /^[a-z]{2}$/.test(c) ? c : ""; }
+  function rkBox(game) {
+    var box = E("div", { className: "grk", hidden: true, "aria-live": "polite" }), dn = null, last = null; try { dn = new Intl.DisplayNames([LG], { type: "region" }); } catch (e) {}
+    function cn(c) { try { return dn ? dn.of(c.toUpperCase()) : c.toUpperCase(); } catch (e) { return c.toUpperCase(); } }
+    function line(l, r) { var t = r[1], pct = Math.max(1, Math.ceil(r[0] / t * 100)); return E("div", { className: "grk-r" }, [E("span", { x: l }), E("b", { x: t >= 10 ? u.rk_top.replace("%s", pct + "%") : "" }), E("small", { x: u.rk_no.replace("%a", nf(r[0], 0)).replace("%b", nf(t, 0)) })]); }
+    function send(m, s, cc) { if (!/^[a-z]{2}$/.test(cc)) cc = ""; fetch(SRC.replace(/assets\/tools\.js.*$/, "api/game.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "s", g: game, m: String(m), s: s, cc: cc, k: rkKey() }) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.w) show(j, cc); }).catch(function () {}); }
+    function show(j, cc) { box.textContent = ""; box.hidden = false; box.appendChild(E("div", { className: "grk-h" }, [E("b", { x: u.rk_t }), E("span", { x: u.rk_best + ": " + nf(j.b, 0) })]));
+      box.appendChild(line(u.rk_world, j.w)); if (j.c) box.appendChild(line(cn(cc), j.c));
+      var list = RKC.slice(); if (cc && list.indexOf(cc) < 0) list.push(cc); list.sort(function (a, b) { return cn(a).localeCompare(cn(b), LG); });
+      var s = sel([["", "—"]].concat(list.map(function (c) { return [c, cn(c)]; })), cc, function () { try { localStorage.setItem("gm:cc", this.value); } catch (e) {} if (last) send(last[0], last[1], this.value); }); s.setAttribute("aria-label", u.rk_cty);
+      box.appendChild(E("label", { className: "grk-c" }, [u.rk_cty + " ", s])); window.atRk = j; }
+    box.go = function (m, s) { if (!used) return; last = [m, s]; send(m, s, rkCC()); };
+    return box;
+  }
+
   function tone(f, d) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); var t = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = "triangle"; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
   function frac(a, b) { return E("span", { className: "frc" }, [E("b", { x: String(a) }), E("i", { x: String(b) })]); }
   function pie(a, b, c) { var s = '<svg viewBox="-52 -52 104 104" class="pie" aria-hidden="true"><circle r="50" fill="#fff" stroke="#1d2b24" stroke-width="2"/>'; for (var i = 0; i < b; i++) { var t0 = i / b * 2 * Math.PI - Math.PI / 2, t1 = (i + 1) / b * 2 * Math.PI - Math.PI / 2; s += '<path d="M0 0L' + (50 * Math.cos(t0)).toFixed(2) + " " + (50 * Math.sin(t0)).toFixed(2) + "A50 50 0 0 1 " + (50 * Math.cos(t1)).toFixed(2) + " " + (50 * Math.sin(t1)).toFixed(2) + 'Z" fill="' + (i < a ? c : "#fff") + '" stroke="#1d2b24" stroke-width="1.5"/>'; } return s + "</svg>"; }
   function streak(S, ok, info) { if (ok) { S.st = (S.st || 0) + 1; S.ok = (S.ok || 0) + 1; if (S.st > (S.b || 0)) { S.b = S.st; } } else S.st = 0; S.all = (S.all || 0) + 1; info.textContent = u.score + ": " + S.ok + "/" + S.all + " · " + u.streak + ": " + S.st + " · " + u.best + ": " + (S.b || 0); }
 
   G["fraction-compare"] = function () {
+    var rkb = rkBox("fraction-compare");
     var S = get() || {}, P = null, wait = false, row = E("div", { className: "fc" }), pies = E("div", { className: "fcp" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), q = E("div", { className: "ask", x: u.bigger, style: "font-size:20px" });
     S.ok = S.st = S.all = 0; info.textContent = u.best + ": " + (S.b || 0);
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
     function mk() { var a, b, c, d; if (rnd(6) === 0) { b = 2 + rnd(5); a = 1 + rnd(b - 1); var k = 2 + rnd(3); c = a * k; d = b * k; } else do { b = 2 + rnd(11); d = 2 + rnd(11); a = 1 + rnd(b - 1); c = 1 + rnd(d - 1); } while (a * d === c * b || (a === c && b === d)); if (rnd(2)) { var t = [a, b]; a = c; b = d; c = t[0]; d = t[1]; } P = [a, b, c, d]; wait = false; ms.textContent = ""; ms.className = "msg"; pies.innerHTML = ""; row.textContent = "";
       row.appendChild(btn("", function () { ans(0); }, "fcb")); row.appendChild(btn("=", function () { ans(1); }, "fce")); row.appendChild(btn("", function () { ans(2); }, "fcb")); row.firstChild.appendChild(frac(a, b)); row.lastChild.appendChild(frac(c, d)); window.atFc = P; }
-    function ans(k) { if (wait) return; wait = true; used = true; var l = P[0] * P[3], r = P[2] * P[1], w = l > r ? 0 : l === r ? 1 : 2, ok = k === w; row.children[w].classList.add("ok"); if (!ok) row.children[k].classList.add("ng"); streak(S, ok, info); set({ b: S.b });
+    function ans(k) { if (wait) return; wait = true; used = true; var l = P[0] * P[3], r = P[2] * P[1], w = l > r ? 0 : l === r ? 1 : 2, ok = k === w; row.children[w].classList.add("ok"); if (!ok) row.children[k].classList.add("ng"); if (!ok && S.st > 0) rkb.go("0", S.st); streak(S, ok, info); set({ b: S.b });
       ms.className = "msg " + (ok ? "ok" : "ng"); ms.textContent = (ok ? u.right + "! " : "") + P[0] + "/" + P[1] + (w === 0 ? " > " : w === 1 ? " = " : " < ") + P[2] + "/" + P[3]; pies.innerHTML = pie(P[0], P[1], "#e0a82e") + pie(P[2], P[3], "#4f9d69"); setTimeout(mk, ok ? 1400 : 2600); }
-    put(q, row, pies, ms, info); mk();
+    put(q, row, pies, ms, info, rkb); mk();
   };
 
   G["number-line-game"] = function () {
+    var rkb = rkBox("number-line-game");
     var S = get() || { l: 0, b: {} }, NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"), v = 0, lab = "", n = 0, tot = 0, wait = false, ask = E("div", { className: "ask nlq" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), nx = btn(u.next, next, "p"), LV = [[0, 10], [0, 100], [0, 1], [0, 1]];
     sv.setAttribute("viewBox", "0 0 1000 150"); sv.setAttribute("class", "nl");
     function fm(x) { return S.l === 3 ? null : nf(x, S.l === 2 ? 2 : 0); }
@@ -608,12 +636,13 @@
     function show() { info.textContent = (n ? n + "/10 · " : "") + u.score + ": " + tot + (S.b[S.l] ? " · " + u.best + ": " + S.b[S.l] : ""); }
     function mark(x, c, t) { var g = document.createElementNS(NS, "g"); g.innerHTML = '<line x1="' + x + '" y1="40" x2="' + x + '" y2="100" stroke="' + c + '" stroke-width="5"/><circle cx="' + x + '" cy="80" r="9" fill="' + c + '"/>' + (t ? '<text x="' + x + '" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="' + c + '">' + t + "</text>" : ""); sv.appendChild(g); }
     sv.addEventListener("click", function (e) { if (wait) return; var p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(sv.getScreenCTM().inverse()), r = LV[S.l], x = Math.max(40, Math.min(960, q.x)), g = r[0] + (x - 40) / 920 * (r[1] - r[0]), err = Math.abs(g - v) / (r[1] - r[0]), pt = Math.max(0, Math.round(100 - err * 400)); wait = true; used = true; n++; tot += pt;
-      mark(40 + (v - r[0]) / (r[1] - r[0]) * 920, "#2e7d32", S.l === 3 ? "" : fm(v)); mark(x, pt >= 80 ? "#1565c0" : "#d32f2f", ""); ms.className = "msg " + (pt >= 80 ? "ok" : "ng"); ms.textContent = "+" + pt + (pt >= 95 ? " ★" : ""); if (n >= 10) { if (!S.b[S.l] || tot > S.b[S.l]) { S.b[S.l] = tot; set(S); } ms.textContent += " · " + u.score + ": " + tot + "/1000"; nx.textContent = u.again; } else nx.textContent = u.next; nx.hidden = false; show(); window.atNl = { v: v, g: g, pt: pt }; });
-    put(mode2([[0, "0 – 10"], [1, "0 – 100"], [2, "0 – 1 (" + nf(.25, 2) + ")"], [3, "0 – 1 (½)"]], S.l, function (x) { S.l = x; set(S); n = 0; tot = 0; next(); }), ask, E("div", { className: "nlw" }, [sv]), ms, E("div", { className: "bs" }, [nx]), info); next();
+      mark(40 + (v - r[0]) / (r[1] - r[0]) * 920, "#2e7d32", S.l === 3 ? "" : fm(v)); mark(x, pt >= 80 ? "#1565c0" : "#d32f2f", ""); ms.className = "msg " + (pt >= 80 ? "ok" : "ng"); ms.textContent = "+" + pt + (pt >= 95 ? " ★" : ""); if (n >= 10) { if (!S.b[S.l] || tot > S.b[S.l]) { S.b[S.l] = tot; set(S); } ms.textContent += " · " + u.score + ": " + tot + "/1000"; nx.textContent = u.again; rkb.go(String(S.l), tot); } else nx.textContent = u.next; nx.hidden = false; show(); window.atNl = { v: v, g: g, pt: pt }; });
+    put(mode2([[0, "0 – 10"], [1, "0 – 100"], [2, "0 – 1 (" + nf(.25, 2) + ")"], [3, "0 – 1 (½)"]], S.l, function (x) { S.l = x; set(S); n = 0; tot = 0; next(); }), ask, E("div", { className: "nlw" }, [sv]), ms, E("div", { className: "bs" }, [nx]), info, rkb); next();
     window.atNlV = function () { return v; };
   };
 
   G["coordinate-game"] = function () {
+    var rkb = rkBox("coordinate-game");
     var S = get() || { m: 0 }, NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"), P = [0, 0], wait = false, ask = E("div", { className: "ask", style: "font-size:22px" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), SEP = { de: " | ", fr: " ; ", it: "; ", vi: "; " }[l2] || ", ";
     S.ok = S.st = S.all = 0; sv.setAttribute("class", "cg");
     function lo() { return S.m ? -10 : 0; } function W() { return 10 - lo(); }
@@ -623,11 +652,12 @@
     function next() { var o = P; do P = [lo() + rnd(W() + 1), lo() + rnd(W() + 1)]; while ((P[0] === o[0] && P[1] === o[1]) || (S.m && rnd(3) === 0 && P[0] > 0 && P[1] > 0)); grid(); ask.textContent = u.tapp.replace("%s", nm(P)); ms.textContent = ""; ms.className = "msg"; wait = false; window.atCg = P; }
     function dot(p, c) { var e = document.createElementNS(NS, "circle"); e.setAttribute("cx", px(p[0])); e.setAttribute("cy", py(p[1])); e.setAttribute("r", 9); e.setAttribute("fill", c); sv.appendChild(e); }
     sv.addEventListener("click", function (e) { if (wait) return; var pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(sv.getScreenCTM().inverse()), g = [Math.round(lo() + (q.x - 30) / 440 * W()), Math.round(lo() + (470 - q.y) / 440 * W())]; if (g[0] < lo() || g[0] > 10 || g[1] < lo() || g[1] > 10) return; wait = true; used = true; var ok = g[0] === P[0] && g[1] === P[1];
-      dot(P, "#2e7d32"); if (!ok) dot(g, "#d32f2f"); streak(S, ok, info); set({ m: S.m, b: S.b }); ms.className = "msg " + (ok ? "ok" : "ng"); ms.textContent = ok ? u.right + "! " + nm(P) : "✕ " + nm(g) + " → " + nm(P); setTimeout(next, ok ? 900 : 2200); });
-    put(mode2([[0, "0 – 10"], [1, "−10 – 10"]], S.m, function (x) { S.m = x; set({ m: S.m, b: S.b }); next(); }), ask, E("div", { className: "cgw" }, [sv]), ms, info); info.textContent = u.best + ": " + (S.b || 0); next();
+      dot(P, "#2e7d32"); if (!ok) dot(g, "#d32f2f"); if (!ok && S.st > 0) rkb.go(String(S.m), S.st); streak(S, ok, info); set({ m: S.m, b: S.b }); ms.className = "msg " + (ok ? "ok" : "ng"); ms.textContent = ok ? u.right + "! " + nm(P) : "✕ " + nm(g) + " → " + nm(P); setTimeout(next, ok ? 900 : 2200); });
+    put(mode2([[0, "0 – 10"], [1, "−10 – 10"]], S.m, function (x) { S.m = x; set({ m: S.m, b: S.b }); next(); }), ask, E("div", { className: "cgw" }, [sv]), ms, info, rkb); info.textContent = u.best + ": " + (S.b || 0); next();
   };
 
   G["angle-estimate"] = function () {
+    var rkb = rkBox("angle-estimate");
     var S = get() || { l: 0, b: {} }, NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"), A = 0, R0 = 0, n = 0, tot = 0, wait = false, ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": u.answer }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), cb = btn(u.check, chk, "p big");
     sv.setAttribute("viewBox", "0 0 400 300"); sv.setAttribute("class", "ag");
     function ray(a, c, w, d) { var r = (R0 + a) * Math.PI / 180; return '<line x1="200" y1="150" x2="' + (200 + 130 * Math.cos(r)).toFixed(1) + '" y2="' + (150 - 130 * Math.sin(r)).toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"' + (d ? ' stroke-dasharray="8 7"' : "") + "/>"; }
@@ -637,24 +667,26 @@
     function chk() { if (wait) { next(); ans.focus(); return; } var g = num(ans.value); if (isNaN(g) || g < 0 || g > 360) { ans.focus(); return; } used = true; wait = true; n++; var e = Math.abs(g - A), pt = Math.max(0, Math.round(100 - e * 4)); tot += pt;
       var p = ""; for (var i = 0; i <= (A > 180 ? 360 : 180); i += 10) { var r = (R0 + i) * Math.PI / 180, L = i % 30 ? 8 : 15; p += '<line x1="' + (200 + 95 * Math.cos(r)).toFixed(1) + '" y1="' + (150 - 95 * Math.sin(r)).toFixed(1) + '" x2="' + (200 + (95 - L) * Math.cos(r)).toFixed(1) + '" y2="' + (150 - (95 - L) * Math.sin(r)).toFixed(1) + '" stroke="#1565c0" stroke-width="1.5"/>'; }
       sv.innerHTML = p + sv.innerHTML + (g <= 360 ? ray(g, e <= 5 ? "#2e7d32" : "#d32f2f", 3, 1) : "") + '<text x="200" y="290" text-anchor="middle" font-size="26" font-weight="800" fill="#1565c0">' + A + "°</text>";
-      ms.className = "msg " + (e <= 10 ? "ok" : "ng"); ms.textContent = A + "° · " + u.off.replace("%s", nf(e, 0) + "°") + " · +" + pt; if (n >= 10) { if (!S.b[S.l] || tot > S.b[S.l]) { S.b[S.l] = tot; set(S); } ms.textContent += " · " + u.score + ": " + tot + "/1000"; cb.textContent = u.again; } else cb.textContent = u.next; show(); }
+      ms.className = "msg " + (e <= 10 ? "ok" : "ng"); ms.textContent = A + "° · " + u.off.replace("%s", nf(e, 0) + "°") + " · +" + pt; if (n >= 10) { if (!S.b[S.l] || tot > S.b[S.l]) { S.b[S.l] = tot; set(S); } ms.textContent += " · " + u.score + ": " + tot + "/1000"; cb.textContent = u.again; rkb.go(String(S.l), tot); } else cb.textContent = u.next; show(); }
     ans.onkeydown = function (e) { if (e.key === "Enter") chk(); };
-    put(mode2([[0, "0° – 180°"], [1, "0° – 360°"]], S.l, function (x) { S.l = x; set(S); n = 0; tot = 0; next(); }), E("div", { className: "ask", x: u.anglehint, style: "font-size:18px" }), E("div", { className: "agw" }, [sv]), E("div", { className: "agi" }, [ans, E("b", { x: "°" })]), E("div", { className: "bs" }, [cb]), ms, info); next();
+    put(mode2([[0, "0° – 180°"], [1, "0° – 360°"]], S.l, function (x) { S.l = x; set(S); n = 0; tot = 0; next(); }), E("div", { className: "ask", x: u.anglehint, style: "font-size:18px" }), E("div", { className: "agw" }, [sv]), E("div", { className: "agi" }, [ans, E("b", { x: "°" })]), E("div", { className: "bs" }, [cb]), ms, info, rkb); next();
   };
 
   G["pattern-memory"] = function () {
+    var rkb = rkBox("pattern-memory");
     var S = get() || { b: 0 }, C = [["#2e7d32", 330], ["#d32f2f", 262], ["#e6a800", 392], ["#1565c0", 523]], seq = [], pos = 0, mode = 0, pads = [], box = E("div", { className: "pm" }), st = E("div", { className: "ask pms", x: "\u00a0" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), go = btn(u.start, start, "p big"), snd = E("input", { type: "checkbox", checked: true });
     C.forEach(function (c, i) { var b = E("button", { type: "button", className: "pmp", "aria-label": String(i + 1), onclick: function () { hit(i); } }); b.style.background = c[0]; pads.push(b); box.appendChild(b); });
     function lit(i, d) { pads[i].classList.add("on"); if (snd.checked) tone(C[i][1], d / 1000); setTimeout(function () { pads[i].classList.remove("on"); }, d); }
     function show() { info.textContent = u.score + ": " + Math.max(0, seq.length - (mode === 2 ? 1 : 0)) + " · " + u.best + ": " + S.b; }
     function start() { used = true; seq = []; go.hidden = true; ms.textContent = ""; ms.className = "msg"; round(); }
     function round() { seq.push(rnd(4)); mode = 0; pos = 0; st.textContent = u.watch; show(); var sp = Math.max(260, 620 - seq.length * 25); seq.forEach(function (k, i) { setTimeout(function () { lit(k, sp * .75); }, 600 + i * sp); }); setTimeout(function () { mode = 1; st.textContent = u.yourturn; }, 600 + seq.length * sp); window.atPm = seq; }
-    function hit(i) { if (mode !== 1) return; lit(i, 220); if (i !== seq[pos]) { mode = 2; var sc = seq.length - 1; if (sc > S.b) { S.b = sc; set(S); } st.textContent = u.over; ms.className = "msg ng"; ms.textContent = u.score + ": " + sc; go.hidden = false; go.textContent = u.again; show(); return; } pos++; if (pos === seq.length) { mode = 0; if (seq.length > S.b) { S.b = seq.length; set(S); } st.textContent = u.right + "!"; setTimeout(round, 800); } }
+    function hit(i) { if (mode !== 1) return; lit(i, 220); if (i !== seq[pos]) { mode = 2; var sc = seq.length - 1; if (sc > S.b) { S.b = sc; set(S); } st.textContent = u.over; ms.className = "msg ng"; ms.textContent = u.score + ": " + sc; go.hidden = false; go.textContent = u.again; show(); if (sc > 0) rkb.go("0", sc); return; } pos++; if (pos === seq.length) { mode = 0; if (seq.length > S.b) { S.b = seq.length; set(S); } st.textContent = u.right + "!"; setTimeout(round, 800); } }
     R.addEventListener("keydown", function (e) { if (/^[1-4]$/.test(e.key)) hit(+e.key - 1); });
-    put(st, box, E("div", { className: "bs" }, [go]), ms, info, E("label", { className: "ck", style: "justify-content:center" }, [snd, "♪"])); show();
+    put(st, box, E("div", { className: "bs" }, [go]), ms, info, rkb, E("label", { className: "ck", style: "justify-content:center" }, [snd, "♪"])); show();
   };
 
   G["code-breaker"] = function () {
+    var rkb = rkBox("code-breaker");
     var S = get() || { l: 0, b: {} }, C = ["#d32f2f", "#1565c0", "#2e7d32", "#e6a800", "#7b3fa0", "#f57c00"], code = [], cur = [], tries = 0, over = false, rows = E("div", { className: "cbr" }), now = E("div", { className: "cbn" }), pal = E("div", { className: "cbp" }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), cb = btn(u.check, chk, "p big");
     function peg(c, cls) { var e = E("span", { className: cls || "cbs" }); if (c !== undefined && c !== null) e.style.background = C[c]; return e; }
     function fresh() { code = []; while (code.length < 4) { var k = rnd(6); if (S.l || code.indexOf(k) < 0) code.push(k); } cur = []; tries = 0; over = false; rows.textContent = ""; ms.textContent = ""; ms.className = "msg"; cb.textContent = u.check; draw(); window.atCb = code; }
@@ -663,9 +695,9 @@
     function score(g) { var bl = 0, wh = 0, a = [], b = []; for (var i = 0; i < 4; i++) { if (g[i] === code[i]) bl++; else { a.push(code[i]); b.push(g[i]); } } b.forEach(function (x) { var j = a.indexOf(x); if (j >= 0) { wh++; a.splice(j, 1); } }); return [bl, wh]; }
     window.atCbScore = score;
     function chk() { if (over) { fresh(); return; } for (var i = 0; i < 4; i++) if (cur[i] === undefined) return; used = true; tries++; var r = score(cur), row = E("div", { className: "cbh" }, [E("small", { x: String(tries) })].concat(cur.map(function (c) { return peg(c); })).concat([E("span", { className: "cbk" }, [].concat(Array.apply(null, Array(r[0])).map(function () { return E("i", { className: "k" }); }), Array.apply(null, Array(r[1])).map(function () { return E("i", { className: "w" }); })))])); rows.insertBefore(row, rows.firstChild); cur = [];
-      if (r[0] === 4) { over = true; if (!S.b[S.l] || tries < S.b[S.l]) { S.b[S.l] = tries; set(S); } ms.className = "msg ok"; ms.textContent = u.right + "! " + u.tries + ": " + tries; cb.textContent = u.again; }
+      if (r[0] === 4) { over = true; if (!S.b[S.l] || tries < S.b[S.l]) { S.b[S.l] = tries; set(S); } ms.className = "msg ok"; ms.textContent = u.right + "! " + u.tries + ": " + tries; cb.textContent = u.again; rkb.go(String(S.l), tries); }
       else if (tries >= 10) { over = true; ms.className = "msg ng"; ms.textContent = u.over; ms.appendChild(E("span", { className: "cbk2" }, code.map(function (c) { return peg(c); }))); cb.textContent = u.again; } draw(); }
-    put(mode2([[0, u.easy], [1, u.hard]], S.l, function (x) { S.l = x; set(S); fresh(); }), E("div", { className: "ask", x: u.secret, style: "font-size:17px" }), now, pal, E("div", { className: "bs" }, [btn("⌫", function () { for (var i = 3; i >= 0; i--) if (cur[i] !== undefined) { cur[i] = undefined; break; } draw(); }), cb]), ms, info, rows, E("div", { className: "cbl" }, [E("span", {}, [E("i", { className: "k" }), u.exact]), E("span", {}, [E("i", { className: "w" }), u.near])])); fresh();
+    put(mode2([[0, u.easy], [1, u.hard]], S.l, function (x) { S.l = x; set(S); fresh(); }), E("div", { className: "ask", x: u.secret, style: "font-size:17px" }), now, pal, E("div", { className: "bs" }, [btn("⌫", function () { for (var i = 3; i >= 0; i--) if (cur[i] !== undefined) { cur[i] = undefined; break; } draw(); }), cb]), ms, info, rkb, rows, E("div", { className: "cbl" }, [E("span", {}, [E("i", { className: "k" }), u.exact]), E("span", {}, [E("i", { className: "w" }), u.near])])); fresh();
   };
   if (G[A.slug]) G[A.slug]();
 })();

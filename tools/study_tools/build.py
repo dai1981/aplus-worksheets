@@ -38,6 +38,25 @@ NEWT={'en':'New text','de':'Neuer Text','fr':'Nouveau texte','it':'Nuovo testo',
 for k in L:L[k]['u']['keep'],L[k]['u']['kept']=KEEP[k];L[k]['u']['newtext']=NEWT[k]
 CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
 for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
+RK={'en':['World','Top %s','No. %a of %b','Country','Ranking','Your best'],
+'de':['Welt','Top %s','Platz %a von %b','Land','Rangliste','Dein Bestwert'],
+'fr':['Monde','Top %s','%ae sur %b','Pays','Classement','Ton record'],
+'it':['Mondo','Top %s','%a° su %b','Paese','Classifica','Il tuo record'],
+'es':['Mundo','Top %s','Puesto %a de %b','País','Clasificación','Tu récord'],
+'pt':['Mundo','Top %s','%aº de %b','País','Ranking','Seu recorde'],
+'nl':['Wereld','Top %s','Plaats %a van %b','Land','Ranglijst','Jouw record'],
+'pl':['Świat','Top %s','Miejsce %a z %b','Kraj','Ranking','Twój rekord'],
+'sv':['Världen','Topp %s','Plats %a av %b','Land','Topplista','Ditt rekord'],
+'nb':['Verden','Topp %s','Plass %a av %b','Land','Rangering','Din rekord'],
+'da':['Verden','Top %s','Plads %a af %b','Land','Rangliste','Din rekord'],
+'tr':['Dünya','İlk %s','%b kişi içinde %a.','Ülke','Sıralama','En iyi skorun'],
+'id':['Dunia','%s teratas','Peringkat %a dari %b','Negara','Peringkat','Rekormu'],
+'vi':['Thế giới','Top %s','Hạng %a / %b','Quốc gia','Bảng xếp hạng','Kỷ lục của bạn'],
+'th':['ทั่วโลก','ท็อป %s','อันดับ %a จาก %b','ประเทศ','อันดับ','สถิติของคุณ'],
+'ko':['세계','상위 %s','%b명 중 %a위','국가','순위','내 최고 기록'],
+'zh-cn':['全世界','前 %s','%b 人中第 %a 名','国家/地区','排名','你的最佳成绩'],
+'zh-tw':['全世界','前 %s','%b 人中第 %a 名','國家/地區','排名','你的最佳成績']}   # ranking of the games (rk_world rk_top rk_no rk_cty rk_t rk_best)
+for k in L:L[k]['u'].update(zip(['rk_world','rk_top','rk_no','rk_cty','rk_t','rk_best'],RK[k]))
 S=list(L['en']['tools'])
 assert set(GAMES)<=set(S)
 for k in L:L[k]['games']=GAMES
