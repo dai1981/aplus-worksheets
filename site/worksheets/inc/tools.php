@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218h');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218i');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -85,6 +85,12 @@ function tool_icon($slug) {
         'sliding-puzzle' => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v12M3 9h18M3 15h12"/>',
         'number-guess' => '<circle cx="12" cy="12" r="9.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500v.700M12 17h.01"/>',
         'games' => '<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7.500 10.500v4M5.500 12.500h4"/><path d="M15.500 11.500h.01M18 13.500h.01" stroke-width="2.600"/>',
+        'fraction-compare' => '<circle cx="7.500" cy="12" r="5"/><path d="M7.500 7v5h5"/><circle cx="17.500" cy="12" r="4"/><path d="M17.500 8v8"/>',
+        'number-line-game' => '<path d="M2 14h20M4 11v6M12 11v6M20 11v6"/><path d="M9 4l3 4 3-4"/>',
+        'coordinate-game' => '<path d="M4 3v17h17"/><path d="M4 9h17M4 14.500h17M9.500 3v17M15 3v17" stroke-width="1" opacity=".55"/><circle cx="15" cy="9" r="2.200" fill="currentColor"/>',
+        'angle-estimate' => '<path d="M4 19h16M4 19L15 5"/><path d="M10 19a6 6 0 0 0-2.400-4.800"/>',
+        'pattern-memory' => '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+        'code-breaker' => '<circle cx="5" cy="8" r="2.500"/><circle cx="12" cy="8" r="2.500" fill="currentColor"/><circle cx="19" cy="8" r="2.500"/><path d="M3 15h18"/><circle cx="8" cy="19" r="1.200" fill="currentColor"/><circle cx="12" cy="19" r="1.200"/>',
         'whiteboard' => '<rect x="2.500" y="3.500" width="19" height="13" rx="1.500"/><path d="M8 21l2.500-4.500M16 21l-2.500-4.500"/><path d="M6.500 12.500c2-3 3.500-4 5-2.500s3 .5 5-2.500"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
