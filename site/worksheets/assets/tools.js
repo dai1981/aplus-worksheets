@@ -949,7 +949,7 @@
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
   var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
-  function MON(c, n, d) { try { return new Intl.NumberFormat(c === "gbp" ? "en-GB" : "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function MON(c, n, d) { try { return new Intl.NumberFormat({ gbp: "en-GB", aud: "en-AU", cad: "en-CA" }[c] || "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
   function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
   function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
@@ -1266,6 +1266,121 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["Price without VAT", GBP(x, 2), 1], ["VAT", GBP(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Rounded to the nearest penny. Many everyday items, such as most food and children's clothes, have 0% VAT.")); go();
+  };
+
+  function AUD(n, d) { return MON("aud", n, d); } function CAD(n, d) { return MON("cad", n, d); }
+  function brk(ti, B) { var t = 0, lo = 0, rate = 0; B.forEach(function (b) { if (ti > lo) { t += (Math.min(ti, b[0]) - lo) * b[1]; rate = b[1]; } lo = b[0]; }); return [Math.max(0, t), ti > 0 ? rate : 0]; }
+  function rowsT(P, L, f) { return "<table>" + L.filter(function (x, i) { return x[1] || i === 0 || x[2]; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + f(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table>"; }
+  /* Australia, 2026-27: resident rates 0 / 15% / 30% / 37% / 45%, Medicare levy 2% (low-income threshold $28,011), low income tax offset, HELP marginal repayments, super guarantee 12%. Estimates. */
+  var AUB = [[18200, 0], [45000, .15], [135000, .3], [190000, .37], [1 / 0, .45]];
+  function auHelp(p) { return p <= 69528 ? 0 : p <= 129717 ? (p - 69528) * .15 : p <= 186050 ? 9028.35 + (p - 129717) * .17 : p * .1; }
+  function AU(pay, o) {
+    var r = {}; r.ss = o.ss || 0; var ti = Math.max(0, pay - r.ss), t = brk(ti, AUB); r.rate = t[1];
+    var lito = ti <= 37500 ? 700 : ti <= 45000 ? 700 - (ti - 37500) * .05 : ti <= 66667 ? 325 - (ti - 45000) * .015 : 0;
+    r.tax = Math.max(0, t[0] - Math.max(0, lito)); r.med = ti <= 28011 ? 0 : ti <= 35014 ? (ti - 28011) * .1 : ti * .02;
+    r.help = o.help ? auHelp(pay) : 0; r.take = pay - r.ss - r.tax - r.med - r.help; r.sup = pay * .12; return r;
+  }
+  G["au-take-home-pay"] = function () {
+    var S = get() || { p: "75000", h: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Yearly salary (before tax, not counting super)", S.p, "$", go), h = E("input", { type: "checkbox", checked: !!S.h, onchange: go });
+    function go() {
+      S = { p: p[1].value, h: h.checked }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = AU(P, { help: S.h });
+      o.innerHTML = stat([["Take-home pay (year)", AUD(Math.round(r.take)), 1], ["Per fortnight", AUD(r.take / 26, 2)], ["Per month", AUD(r.take / 12, 2)], ["Your employer adds to super (12%)", AUD(Math.round(r.sup))]]);
+      br.innerHTML = mbar(P, [["Take-home", r.take, MC[1]], ["Income tax", r.tax, MC[2]], ["Medicare levy", r.med, MC[0]], ["HELP repayment", r.help, MC[3]]].filter(function (x) { return x[1] > 0 || x[0] === "Take-home"; }));
+      tb.innerHTML = rowsT(P, [["Salary", P], ["Income tax (after the low income tax offset)", r.tax, 1], ["Medicare levy", r.med], ["HELP repayment", r.help], ["Take-home pay", r.take, 1]], AUD) + '<p class="mex">Your top tax rate: ' + nf(r.rate * 100) + "% (plus the 2% Medicare levy)</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], E("label", { className: "mck" }, [h, document.createTextNode("I have a HELP (HECS) debt")])]), o, br, tb, note("An estimate for an Australian resident employee in 2026-27 who claims the tax-free threshold. It does not include the Medicare levy surcharge, deductions or other offsets.")); go();
+  };
+  G["super-calculator"] = function () {
+    var S = get() || { p: "75000", b: "20000", x: "0", r: "7", y: "30" }, o1 = E("div", { className: "at-n mn", "aria-live": "polite" }), o2 = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var p = mf("Yearly salary", S.p, "$", go), b = mf("Super balance now", S.b, "$", go), x = mf("Extra salary sacrifice (per year)", S.x, "$", go), r = mf("Annual return after fees", S.r, "%", go), y = mf("Years", S.y, "years", go);
+    function go() {
+      S = { p: p[1].value, b: b[1].value, x: x[1].value, r: r[1].value, y: y[1].value }; set(S);
+      var P = mnum(p[1], 0, 1e8), B0 = mnum(b[1], 0, 1e9), X = mnum(x[1], 0, 1e6), i = mnum(r[1], -20, 30) / 1200, Y = Math.round(mnum(y[1], 1, 60));
+      if ([P, B0, X, i, Y].some(isNaN)) { o1.innerHTML = o2.innerHTML = ""; return; }
+      var inm = (P * .12 + X) * .85 / 12, v = B0, put0 = 0; for (var t = 0; t < Y * 12; t++) { v = (v + inm) * (1 + i); put0 += inm; }
+      o1.innerHTML = stat([["Super after " + Y + " years", AUD(Math.round(v)), 1], ["Contributions (after 15% tax)", AUD(Math.round(put0 + B0))], ["Growth", AUD(Math.round(v - put0 - B0))]]);
+      var a = AU(P, {}), c = AU(P, { ss: X }), sv = (a.tax + a.med) - (c.tax + c.med) - X * .15;
+      o2.innerHTML = X > 0 ? stat([["Tax you save each year", AUD(Math.round(sv)), 1], ["Your take-home goes down by", AUD(Math.round(a.take - c.take))], ["Goes into your super", AUD(Math.round(X * .85))]]) : "";
+    }
+    put(E("div", { className: "mg" }, [p[0], b[0], x[0], r[0], y[0]]), o1, o2, note("Your employer pays 12% of your salary into super. Contributions from before-tax pay are taxed at 15% in the fund instead of your income tax rate, up to a yearly cap. You can usually take your super from age 60 when you retire.")); go();
+  };
+  G["help-repayment"] = function () {
+    var S = get() || { p: "85000" }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var p = mf("Repayment income (per year)", S.p, "$", go);
+    function go() {
+      S = { p: p[1].value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P)) { o.innerHTML = ""; return; }
+      var y = auHelp(P); o.innerHTML = stat([["Compulsory repayment (year)", AUD(Math.round(y)), 1], ["Per fortnight", AUD(y / 26, 2)], ["Per month", AUD(y / 12, 2)]]);
+    }
+    put(E("div", { className: "mg" }, [p[0]]), o, note("2026-27 marginal rates: nothing up to $69,528, then 15c for each dollar above it, 17c above $129,717, and 10% of all your income from $186,051. Your employer takes it from your pay with your tax.")); go();
+  };
+  G["gst-calculator"] = function () {
+    var S = get() || { a: "100", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Amount", S.a, "$", go), kd = mode2([[0, "Add GST"], [1, "Remove GST"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12); if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * 1.1); o.innerHTML = stat([["Price with GST", AUD(w, 2), 1], ["GST (10%)", AUD(w - A, 2)]]); }
+      else { var x = c(A / 1.1); o.innerHTML = stat([["Price without GST", AUD(x, 2), 1], ["GST (1/11 of the price)", AUD(A - x, 2)]]); }
+    }
+    put(kd, E("div", { className: "mg" }, [a[0]]), o, note("GST is 10%. Basic food, most health and education services are GST-free. To find the GST in a price that includes it, divide by 11.")); go();
+  };
+  /* Canada, 2026: federal 14% / 20.5% / 26% / 29% / 33%, CPP 5.95% (YMPE $74,600) and CPP2 4% (to $85,000), EI 1.63% (to $68,900); Ontario, British Columbia and Alberta. Estimates. */
+  var CAP = {
+    on: { n: "Ontario", b: [[53891, .0505], [107785, .0915], [150000, .1116], [220000, .1216], [1 / 0, .1316]], bpa: 12989, cr: .0505 },
+    bc: { n: "British Columbia", b: [[50363, .056], [100728, .077], [115648, .105], [140430, .1229], [190405, .147], [265545, .168], [1 / 0, .205]], bpa: 13216, cr: .056 },
+    ab: { n: "Alberta", b: [[61200, .08], [154259, .1], [185111, .12], [246813, .13], [370220, .14], [1 / 0, .15]], bpa: 22769, cr: .08 }
+  };
+  function onHP(x) { return x <= 2e4 ? 0 : x <= 25e3 ? Math.min(300, (x - 2e4) * .06) : x <= 36e3 ? 300 : x <= 38500 ? Math.min(450, 300 + (x - 36e3) * .06) : x <= 48e3 ? 450 : x <= 48600 ? Math.min(600, 450 + (x - 48e3) * .25) : x <= 72e3 ? 600 : x <= 72600 ? Math.min(750, 600 + (x - 72e3) * .25) : x <= 2e5 ? 750 : x <= 200600 ? Math.min(900, 750 + (x - 2e5) * .25) : 900; }
+  function CA(pay, o) {
+    var r = {}, pv = CAP[o.pv || "on"]; r.rrsp = o.rrsp || 0;
+    var cpp = Math.max(0, Math.min(pay, 74600) - 3500) * .0595, cpp2 = Math.max(0, Math.min(pay, 85000) - 74600) * .04; r.cpp = cpp + cpp2; r.ei = Math.min(pay, 68900) * .0163;
+    var base = cpp * 4.95 / 5.95, ti = Math.max(0, pay - r.rrsp - (cpp - base) - cpp2);
+    var fb = ti <= 181440 ? 16452 : ti >= 258482 ? 14829 : 16452 - (ti - 181440) / (258482 - 181440) * 1623;
+    var f = brk(ti, [[58523, .14], [117045, .205], [181440, .26], [258482, .29], [1 / 0, .33]]); r.fed = Math.max(0, f[0] - .14 * (fb + base + r.ei + Math.min(1501, pay)));
+    var p = brk(ti, pv.b), pt = Math.max(0, p[0] - pv.cr * (pv.bpa + base + r.ei));
+    if (o.pv === "on" || !o.pv) pt += Math.max(0, pt - 5818) * .2 + Math.max(0, pt - 7446) * .36 + onHP(ti);
+    r.prov = pt; r.rate = f[1] + p[1]; r.take = pay - r.rrsp - r.cpp - r.ei - r.fed - r.prov; return r;
+  }
+  function pvSel(v, f) { return sel([["on", "Ontario"], ["bc", "British Columbia"], ["ab", "Alberta"]], v || "on", f); }
+  G["ca-take-home-pay"] = function () {
+    var S = get() || { p: "70000", pv: "on" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Yearly salary (before tax)", S.p, "$", go), pv = pvSel(S.pv, go);
+    function go() {
+      S = { p: p[1].value, pv: pv.value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = CA(P, { pv: S.pv });
+      o.innerHTML = stat([["Take-home pay (year)", CAD(Math.round(r.take)), 1], ["Every two weeks", CAD(r.take / 26, 2)], ["Per month", CAD(r.take / 12, 2)]]);
+      br.innerHTML = mbar(P, [["Take-home", r.take, MC[1]], ["Federal tax", r.fed, MC[2]], ["Provincial tax", r.prov, MC[3]], ["CPP + EI", r.cpp + r.ei, MC[0]]]);
+      tb.innerHTML = rowsT(P, [["Salary", P], ["CPP", r.cpp], ["EI", r.ei], ["Federal income tax", r.fed, 1], [CAP[S.pv].n + " income tax" + (S.pv === "on" ? " (with surtax and health premium)" : ""), r.prov, 1], ["Take-home pay", r.take, 1]], CAD) + '<p class="mex">Your combined top tax rate: ' + nf(r.rate * 100, 2) + "%</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Province", pv)]), o, br, tb, note("An estimate for an employee in 2026 with only the basic personal amount and the Canada employment amount. It does not include other credits, Ontario's low-income tax reduction or B.C.'s tax reduction credit.")); go();
+  };
+  G["tfsa-rrsp-calculator"] = function () {
+    var S = get() || { p: "70000", pv: "on", m: "300", r: "6", y: "25" }, o1 = E("div", { className: "at-n mn", "aria-live": "polite" }), o2 = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var m = mf("Monthly amount", S.m, "$", go), r = mf("Annual return (expected)", S.r, "%", go), y = mf("Years", S.y, "years", go), p = mf("Yearly salary (for the RRSP refund)", S.p, "$", go), pv = pvSel(S.pv, go);
+    function go() {
+      S = { m: m[1].value, r: r[1].value, y: y[1].value, p: p[1].value, pv: pv.value }; set(S);
+      var M = mnum(m[1], 0, 1e6), i = mnum(r[1], -50, 50) / 1200, Y = Math.round(mnum(y[1], 1, 60)), P = mnum(p[1], 0, 1e8);
+      if ([M, i, Y, P].some(isNaN)) { o1.innerHTML = o2.innerHTML = ""; return; }
+      var v = 0; for (var t = 0; t < Y * 12; t++) v = (v + M) * (1 + i); var gain = Math.max(0, v - M * Y * 12), a = CA(P, { pv: S.pv }), cg = a.rate / 2;
+      o1.innerHTML = stat([["After " + Y + " years", CAD(Math.round(v)), 1], ["Growth", CAD(Math.round(gain))], ["Tax a TFSA saves (gains taxed at " + nf(cg * 100, 1) + "%)", CAD(Math.round(gain * cg)), 1]]);
+      var b = CA(P, { pv: S.pv, rrsp: M * 12 }), sv = (a.fed + a.prov) - (b.fed + b.prov);
+      o2.innerHTML = stat([["RRSP tax refund each year", CAD(Math.round(sv)), 1], ["Over " + Y + " years", CAD(Math.round(sv * Y))]]);
+    }
+    put(E("div", { className: "mg" }, [m[0], r[0], y[0]]), E("h3", { className: "mh", x: "TFSA: no tax on growth" }), o1, note("Outside a TFSA, half of a capital gain is taxed at your income tax rate. The 2026 TFSA limit is $7,000 a year, and unused room carries forward."), E("h3", { className: "mh", x: "RRSP: a tax refund now" }), E("div", { className: "mg" }, [p[0], fld("Province", pv)]), o2, note("RRSP contributions are deducted from your income, so you pay less tax now; withdrawals are taxed later. You can contribute 18% of last year's earned income, up to $33,810 for 2026. Investments can go down as well as up.")); go();
+  };
+  G["gst-hst-calculator"] = function () {
+    var R = [["on", "Ontario (HST 13%)", [13]], ["bc", "British Columbia (GST 5% + PST 7%)", [5, 7]], ["ab", "Alberta (GST 5%)", [5]], ["qc", "Quebec (GST 5% + QST 9.975%)", [5, 9.975]], ["ns", "Nova Scotia (HST 14%)", [14]], ["nb", "New Brunswick, Newfoundland and Labrador, P.E.I. (HST 15%)", [15]], ["mb", "Manitoba (GST 5% + RST 7%)", [5, 7]], ["sk", "Saskatchewan (GST 5% + PST 6%)", [5, 6]], ["t", "Yukon, N.W.T., Nunavut (GST 5%)", [5]]];
+    var S = get() || { a: "100", pv: "on", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Amount", S.a, "$", go), pv = sel(R.map(function (x) { return [x[0], x[1]]; }), S.pv || "on", go), kd = mode2([[0, "Add tax"], [1, "Remove tax"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, pv: pv.value, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12); if (isNaN(A)) { o.innerHTML = ""; return; }
+      var rt = R.filter(function (x) { return x[0] === S.pv; })[0][2], T = rt.reduce(function (s, x) { return s + x; }, 0) / 100, c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      var pre = S.k ? c(A / (1 + T)) : A, parts = rt.map(function (x) { return c(pre * x / 100); }), tot = S.k ? A : c(pre + parts.reduce(function (s, x) { return s + x; }, 0));
+      o.innerHTML = stat([[S.k ? "Price before tax" : "Total with tax", CAD(S.k ? pre : tot, 2), 1]].concat(rt.length > 1 ? [["GST (5%)", CAD(parts[0], 2)], [rt[1] === 9.975 ? "QST (9.975%)" : "Provincial sales tax (" + rt[1] + "%)", CAD(parts[1], 2)]] : [[rt[0] > 5 ? "HST (" + rt[0] + "%)" : "GST (5%)", CAD(tot - pre, 2)]]));
+    }
+    put(kd, E("div", { className: "mg" }, [a[0], fld("Province or territory", pv)]), o, note("Sales tax depends on the province where you buy. Basic groceries are zero-rated, and some items are exempt from the provincial part.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
