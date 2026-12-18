@@ -632,7 +632,7 @@ def u_sequence(U, P):
 
 # ------------------------------------------------------------ point of view
 POV = ["{S} grabbed {P} backpack and ran to the bus.", "{S} found a tiny frog under the porch steps.", "{S} could not stop laughing at the clown's big shoes.",
-       "When the lights went out, {S} reached for the flashlight.", "{S} wrote a letter to {P} grandma in Texas.", "The puppy licked {O} face and wagged its tail.",
+       "When the lights went out, {S} reached for the flashlight.", "{S} wrote a letter to {P} grandma in Texas.", "The puppy licked {P} face and wagged its tail.",
        "{S} spilled paint all over {P} new shirt.", "Mom gave {O} a hug before the race.", "{S} climbed to the top of the hill and looked at the town below.",
        "{S} practiced {P} lines for the play every night.", "The wind blew {P} hat right off {P} head.", "{S} heard a strange noise coming from the attic.",
        "The coach told {O} to keep {P} eyes on the ball.", "{S} picked the biggest pumpkin in the patch.", "{S} forgot {P} lunch box on the kitchen table.",
