@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt, text_e.txt, text_f.txt (words of every language) and grades.txt (grade calculator of every country)
+"""Study tools: text_a.txt, text_b.txt, text_c.txt, text_d.txt, text_e.txt, text_f.txt, text_g.txt (words of every language) and grades.txt (grade calculator of every country)
 -> site/worksheets/inc/tools/{lang}.json and grades.json.  Run again after editing the .txt files."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','..','site','worksheets','inc','tools');os.makedirs(O,exist_ok=True)
@@ -9,7 +9,9 @@ W='diag rev bpm beats tap length mass temp area volume speed time list mean medi
 X='red blue green yellow inkhint score best wait tapnow toosoon avgt typehint cpm wpm accuracy mistakes whattime hours minutes level lv1 lv2 lv3 lv4 lv5 count2 digits speed answer pen eraser clear undo save'.split()   # labels of text_e.txt
 Y='wcountry wfind world af am as eu oc skip streak anum amass grp prd cat c_am c_ae c_tm c_pt c_md c_nm c_ha c_ng c_la c_ac findel explore easy medium hard newp hint notes make24 solution newgame won over funcs resetv deg rad'.split()   # labels of text_f.txt
 L={};c=None
-for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt'):
+Z='moves disks pairs toobig toosmall guessn tries'.split()   # labels of text_g.txt (after the heading and the line under it)
+GAMES='world-map-quiz math-sprint sudoku memory-game 24-game 2048-game periodic-table times-tables-practice flash-mental-math tower-of-hanoi sliding-puzzle number-guess clock-practice typing-test stroop-test reaction-time-test'.split()   # shown as Learning games, above the study tools
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt','text_g.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -22,6 +24,7 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_
     elif k=='w':v=v[0].split(';');assert len(v)==len(W),c;c['u'].update(zip(W,v))
     elif k=='x':v=v[0].split(';');assert len(v)==len(X),c;c['u'].update(zip(X,v))
     elif k=='y':v=v[0].split(';');assert len(v)==len(Y),c;c['u'].update(zip(Y,v))
+    elif k=='z':assert len(v)==len(Z)+2,c;c['gbtn']=v[0];c['gsub']=v[-1];c['u'].update(zip(Z,v[1:-1]))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
       assert len(v)==10,(k,len(v));c['tools'][k]=dict(n=v[0],t=v[1],d=v[2],s=v[3:6],q=[v[6:8],v[8:10]])
@@ -34,6 +37,8 @@ for k in L:L[k]['u']['keep'],L[k]['u']['kept']=KEEP[k];L[k]['u']['newtext']=NEWT
 CLOSE={'en':'Close','de':'Schließen','fr':'Fermer','it':'Chiudi','es':'Cerrar','pt':'Fechar','nl':'Sluiten','pl':'Zamknij','sv':'Stäng','nb':'Lukk','da':'Luk','tr':'Kapat','id':'Tutup','vi':'Đóng','th':'ปิด','ko':'닫기','zh-cn':'关闭','zh-tw':'關閉'}
 for k in L:L[k]['all']=ALL[k];L[k]['close']=CLOSE[k]
 S=list(L['en']['tools'])
+assert set(GAMES)<=set(S)
+for k in L:L[k]['games']=GAMES
 for k,v in L.items():
   assert list(v['tools'])==S,k
   json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))

@@ -432,7 +432,7 @@
     function fresh(l) { lv = l; var r = gen(l); pz = r[0]; sol = r[1]; cur = pz.slice(); nt = pz.map(function () { return 0; }); sel1 = -1; ms.textContent = ""; ms.className = "msg"; save(); draw(); }
     function save() { set({ l: lv, p: pz, s: sol, c: cur, n: nt }); }
     for (var i = 0; i < 81; i++) (function (i) { var b = E("button", { type: "button", className: "c", onclick: function () { sel1 = i; draw(); } }); if (i % 9 === 2 || i % 9 === 5) b.classList.add("br"); if (Math.floor(i / 9) === 2 || Math.floor(i / 9) === 5) b.classList.add("bb"); cells.push(b); box.appendChild(b); })(i);
-    function draw() { var sv = sel1 >= 0 ? cur[sel1] : 0; cells.forEach(function (b, i) { var r = Math.floor(i / 9), c = i % 9, sr = Math.floor(sel1 / 9), sc = sel1 % 9, same = sel1 >= 0 && (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3))); b.classList.toggle("gv", !!pz[i]); b.classList.toggle("hl", same); b.classList.toggle("sm", !!sv && cur[i] === sv); b.classList.toggle("on", i === sel1); b.classList.remove("bad"); if (cur[i]) { b.textContent = cur[i]; b.classList.remove("nt"); } else if (nt[i]) { b.classList.add("nt"); b.innerHTML = ""; for (var d = 1; d <= 9; d++) b.appendChild(E("i", { x: nt[i] >> d & 1 ? d : "" })); } else { b.textContent = ""; b.classList.remove("nt"); } b.setAttribute("aria-label", (r + 1) + "-" + (c + 1) + (cur[i] ? ": " + cur[i] : "")); }); if (cur.join() === sol.join()) { ms.className = "msg ok"; ms.textContent = u.done + "!"; } }
+    function draw() { var sv = sel1 >= 0 ? cur[sel1] : 0; cells.forEach(function (b, i) { var r = Math.floor(i / 9), c = i % 9, sr = Math.floor(sel1 / 9), sc = sel1 % 9, same = sel1 >= 0 && (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3))); b.classList.toggle("gv", !!pz[i]); b.classList.toggle("hl", same); b.classList.toggle("sm", !!sv && cur[i] === sv); b.classList.toggle("on", i === sel1); b.classList.remove("bad"); if (cur[i]) { b.textContent = cur[i]; b.classList.remove("nt"); } else if (nt[i]) { b.classList.add("nt"); b.innerHTML = ""; for (var d = 1; d <= 9; d++) b.appendChild(E("i", { x: nt[i] >> d & 1 ? d : "" })); } else { b.textContent = ""; b.classList.remove("nt"); } b.setAttribute("aria-label", (r + 1) + "-" + (c + 1) + (cur[i] ? ": " + cur[i] : "")); }); if (cur.join() === sol.join()) { ms.className = "msg ok"; ms.textContent = u.done; } }
     function put1(d) { if (sel1 < 0 || pz[sel1]) return; if (notes && d) { cur[sel1] = 0; nt[sel1] ^= 1 << d; } else { cur[sel1] = cur[sel1] === d ? 0 : d; nt[sel1] = 0; } save(); draw(); }
     var pad = E("div", { className: "sdp" }); for (var d = 1; d <= 9; d++) (function (d) { pad.appendChild(btn(String(d), function () { put1(d); })); })(d);
     pad.appendChild(btn("⌫", function () { put1(0); })); var nb = btn(u.notes, function () { notes = !notes; nb.setAttribute("aria-pressed", notes); }); nb.setAttribute("aria-pressed", false);
@@ -503,6 +503,82 @@
     R.addEventListener("keydown", function (e) { var k = e.key; if (e.ctrlKey || e.metaKey) return; var m = { Enter: "=", "=": "=", Backspace: "⌫", Escape: "AC", "*": "*", x: "*", "/": "/", ":": "/", ",": ".", "^": "^" }[k] || (/^[\d.+\-()!]$/.test(k) ? k : null); if (m) { e.preventDefault(); key(m); } });
     put(E("div", { className: "scd", tabIndex: 0 }, [mode2([[1, u.deg], [0, u.rad]], S.d, function (x) { S.d = x; set(S); ev(); }), top, out]), pad); shw();
     window.atSc = { key: key, out: function () { return out.textContent; } };
+  };
+  G["math-sprint"] = function () {
+    var S = get() || { o: 0, l: 0, b: {} }, run = false, end = 0, iv = 0, q = null, sc = 0, prev = "";
+    var tm = E("div", { className: "big-n ms-t", role: "timer", x: "60" }), ask = E("div", { className: "ask ms-q", x: "\u00a0" }), ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": u.answer, disabled: true }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" }), go = btn(u.start, start, "p big");
+    var OPS = [["+", "+"], ["−", "−"], [OP.mul, OP.mul], [OP.div, OP.div], ["+ − " + OP.mul + " " + OP.div, "mix"]];
+    function key() { return S.o + "." + S.l; } function best() { return S.b[key()] || 0; }
+    function show() { info.textContent = u.score + ": " + sc + " · " + u.best + ": " + best(); }
+    function mk() { var o = S.o === 4 ? rnd(4) : S.o, M = [10, 20, 100][S.l], T = [5, 10, 12][S.l], a, b, r, t;
+      do { if (o === 0) { a = 1 + rnd(M); b = 1 + rnd(M); r = a + b; t = a + " + " + b; } else if (o === 1) { a = 2 + rnd(M); b = 1 + rnd(a - 1); r = a - b; t = a + " − " + b; } else if (o === 2) { a = 2 + rnd(T - 1); b = 2 + rnd(T - 1); r = a * b; t = a + " " + OP.mul + " " + b; } else { b = 2 + rnd(T - 1); r = 1 + rnd(T); a = b * r; t = a + " " + OP.div + " " + b; } } while (t === prev);
+      prev = t; q = [t, r]; ask.textContent = t + " ="; ans.value = ""; }
+    function start() { if (run) return; run = true; used = true; sc = 0; ms.textContent = ""; ms.className = "msg"; go.disabled = true; ans.disabled = false; mk(); ans.focus(); end = Date.now() + 60000; show();
+      iv = setInterval(function () { var l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); tm.textContent = l; tm.classList.toggle("lw", l <= 10); if (l <= 0) stop(); }, 200); }
+    function stop() { clearInterval(iv); run = false; ans.disabled = true; go.disabled = false; go.textContent = u.again; ask.textContent = u.timeup; var nb = sc > best(); if (nb) { S.b[key()] = sc; set(S); } ms.className = "msg ok"; ms.textContent = u.score + ": " + sc + (nb ? " ★ " + u.best : ""); show(); beep(2); }
+    ans.oninput = function () { if (!run) return; if (num(ans.value) === q[1]) { sc++; show(); mk(); } };
+    put(mode2(OPS.map(function (x, i) { return [i, x[0]]; }), S.o, function (x) { if (!run) { S.o = x; set(S); show(); } }), mode2([[0, u.easy], [1, u.medium], [2, u.hard]], S.l, function (x) { if (!run) { S.l = x; set(S); show(); } }), tm, ask, ans, E("div", { className: "bs" }, [go]), ms, info); show();
+    window.atMs = function () { return { q: q, sc: sc, run: run }; };
+  };
+
+  G["memory-game"] = function () {
+    var S = get() || { m: 0, n: 16, b: {} }, deck = [], open = [], done = 0, mv = 0, lock = false, t0 = 0, box = E("div", { className: "mg" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" });
+    var SH = ['<circle cx="12" cy="12" r="8"/>', '<rect x="4" y="4" width="16" height="16" rx="2"/>', '<path d="M12 3l9 17H3z"/>', '<path d="M12 2l3 7 7 .6-5.4 4.6 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.6 9 9z"/>', '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>', '<path d="M12 2l8 10-8 10-8-10z"/>', '<path d="M3 12h18M12 3v18" stroke-width="5" fill="none"/>', '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-9-9z"/>', '<path d="M5 3h14l-3 9 3 9H5l3-9z"/>', '<path d="M12 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 15.3 6.8 18l1-5.8-4.2-4.1 5.8-.8z" transform="rotate(36 12 12)"/>'];
+    var CO = ["#d32f2f", "#1565c0", "#2e7d32", "#e6a800", "#7b3fa0", "#c2410c", "#0f766e", "#b83a5e", "#5b6b1f", "#1d2b24"];
+    function key() { return S.m + "." + S.n; }
+    function show() { info.textContent = u.pairs + ": " + done + "/" + deck.length / 2 + " · " + u.moves + ": " + mv + (S.b[key()] ? " · " + u.best + ": " + S.b[key()] : ""); }
+    function deal() { var n = S.n / 2, a = [], i; if (S.m === 0) { var ix = shuf([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, n); ix.forEach(function (k) { var f = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="' + CO[k] + '" stroke="' + CO[k] + '">' + SH[k] + "</g></svg>"; a.push({ p: k, h: f }, { p: k, h: f }); }); }
+      else { var seen = {}; while (a.length < S.n) { var x = 2 + rnd(8), y = 2 + rnd(8), r = x * y; if (seen[r]) continue; seen[r] = 1; a.push({ p: r, t: x + " " + OP.mul + " " + y }, { p: r, t: String(r) }); } }
+      deck = shuf(a); open = []; done = 0; mv = 0; lock = false; t0 = 0; ms.textContent = ""; ms.className = "msg"; box.textContent = ""; box.style.gridTemplateColumns = "repeat(" + (S.n === 12 ? 4 : S.n === 16 ? 4 : 5) + ",1fr)";
+      deck.forEach(function (c, i) { var b = E("button", { type: "button", className: "mc", "aria-label": String(i + 1), onclick: function () { flip(i); } }, [E("span", { className: "mb" }), E("span", { className: "mf", h: c.h || "" })]); if (c.t) b.lastChild.textContent = c.t; c.el = b; box.appendChild(b); }); show(); }
+    function flip(i) { var c = deck[i]; if (lock || c.ok || open.indexOf(c) >= 0) return; used = true; if (!t0) t0 = Date.now(); c.el.classList.add("up"); c.el.setAttribute("aria-label", c.t || (i + 1) + ""); open.push(c); if (open.length < 2) return; mv++; var a = open[0], b = open[1];
+      if (a.p === b.p) { a.ok = b.ok = true; a.el.classList.add("ok"); b.el.classList.add("ok"); open = []; done++; show(); if (done === deck.length / 2) { var s = Math.round((Date.now() - t0) / 1000), nb = !S.b[key()] || mv < S.b[key()]; if (nb) { S.b[key()] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (nb ? " ★" : ""); show(); } }
+      else { lock = true; show(); setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); open = []; lock = false; }, 900); } }
+    var shp = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="7" cy="8" r="4" fill="#d32f2f"/><rect x="13" y="4" width="8" height="8" rx="1" fill="#1565c0"/><path d="M12 13l5 9H7z" fill="#2e7d32"/></svg>';
+    var m = mode2([[0, ""], [1, "2 " + OP.mul + " 3 = 6"]], S.m, function (x) { S.m = x; set(S); deal(); }); m.firstChild.innerHTML = shp; m.firstChild.setAttribute("aria-label", "◯ △ □");
+    put(m, mode2([[12, u.easy], [16, u.medium], [20, u.hard]], S.n, function (x) { S.n = x; set(S); deal(); }), box, info, ms, E("div", { className: "bs" }, [btn(u.newgame, deal, "p")])); deal();
+    window.atMg = { d: function () { return deck; }, flip: flip };
+  };
+
+  G["tower-of-hanoi"] = function () {
+    var S = get() || { n: 4, b: {} }, P, hold = -1, mv = 0, box = E("div", { className: "th" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" }), pegs = [];
+    var CO = ["#d32f2f", "#e6a800", "#2e7d32", "#1565c0", "#7b3fa0", "#c2410c", "#0f766e", "#b83a5e"];
+    function reset() { P = [[], [], []]; for (var i = S.n; i >= 1; i--) P[0].push(i); hold = -1; mv = 0; ms.textContent = ""; ms.className = "msg"; draw(); }
+    function draw() { pegs.forEach(function (pg, k) { var st = pg.querySelector(".ths"); st.textContent = ""; P[k].forEach(function (d, j) { var e = E("i", { className: "thd" + (hold === k && j === P[k].length - 1 ? " up" : "") }); e.style.width = (28 + d * (72 / S.n)) + "%"; e.style.background = CO[(d - 1) % 8]; st.appendChild(e); }); pg.classList.toggle("sel", hold === k); });
+      var min = Math.pow(2, S.n) - 1; info.textContent = u.moves + ": " + mv + " · min " + min + (S.b[S.n] ? " · " + u.best + ": " + S.b[S.n] : ""); }
+    function tap(k) { if (ms.className === "msg ok") return; used = true; if (hold < 0) { if (P[k].length) hold = k; } else if (hold === k) hold = -1; else { var d = P[hold][P[hold].length - 1], t = P[k][P[k].length - 1]; if (t && t < d) { ms.className = "msg ng"; ms.textContent = "✕"; hold = -1; draw(); setTimeout(function () { if (ms.className === "msg ng") { ms.textContent = ""; ms.className = "msg"; } }, 900); return; } P[k].push(P[hold].pop()); hold = -1; mv++; ms.textContent = ""; ms.className = "msg";
+        if (P[1].length === S.n || P[2].length === S.n) { var nb = !S.b[S.n] || mv < S.b[S.n]; if (nb) { S.b[S.n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + (mv === Math.pow(2, S.n) - 1 ? " ★" : ""); } }
+      draw(); }
+    for (var k = 0; k < 3; k++) (function (k) { var pg = E("button", { type: "button", className: "thp", "aria-label": String(k + 1), onclick: function () { tap(k); } }, [E("span", { className: "thr" }), E("span", { className: "ths" })]); pegs.push(pg); box.appendChild(pg); })(k);
+    R.addEventListener("keydown", function (e) { if (/^[123]$/.test(e.key)) tap(+e.key - 1); });
+    put(E("div", { className: "r np", style: "max-width:260px;margin:0 auto 8px" }, [fld(u.disks, sel([3, 4, 5, 6, 7, 8].map(function (x) { return [x, String(x)]; }), S.n, function () { S.n = +this.value; set(S); reset(); }))]), box, info, ms, E("div", { className: "bs" }, [btn(u.reset, reset, "p")])); reset();
+    window.atTh = { tap: tap, P: function () { return P; } };
+  };
+
+  G["sliding-puzzle"] = function () {
+    var S = get() || { n: 4, b: {} }, n, g, mv = 0, t0 = 0, box = E("div", { className: "sp" }), info = E("div", { className: "wsc", "aria-live": "polite" }), ms = E("div", { className: "msg", "aria-live": "polite" });
+    function nb4(i) { var r = Math.floor(i / n), c = i % n, a = []; if (r) a.push(i - n); if (r < n - 1) a.push(i + n); if (c) a.push(i - 1); if (c < n - 1) a.push(i + 1); return a; }
+    function shuffle() { n = S.n; g = []; for (var i = 1; i < n * n; i++) g.push(i); g.push(0); var e = n * n - 1, last = -1; for (var k = 0; k < n * n * 40 || solved(); k++) { var a = nb4(e).filter(function (x) { return x !== last; }), j = a[rnd(a.length)]; g[e] = g[j]; g[j] = 0; last = e; e = j; } mv = 0; t0 = 0; ms.textContent = ""; ms.className = "msg"; draw(); }
+    function solved() { for (var i = 0; i < n * n - 1; i++) if (g[i] !== i + 1) return false; return true; }
+    function draw() { box.textContent = ""; box.style.gridTemplateColumns = "repeat(" + n + ",1fr)"; box.style.fontSize = n === 3 ? "min(11vw,48px)" : "min(8vw,36px)"; g.forEach(function (v, i) { box.appendChild(v ? E("button", { type: "button", className: "spt" + (v === i + 1 ? " in" : ""), x: v, onclick: function () { tap(i); } }) : E("span", { className: "spe" })); }); info.textContent = u.moves + ": " + mv + (S.b[n] ? " · " + u.best + ": " + S.b[n] : ""); }
+    function tap(i) { if (solved() && mv) return; var e = g.indexOf(0); if (nb4(e).indexOf(i) < 0) { var r = Math.floor(i / n), c = i % n, er = Math.floor(e / n), ec = e % n; if (r !== er && c !== ec) return; var st = r === er ? (c > ec ? 1 : -1) : (r > er ? n : -n); while (e !== i) { g[e] = g[e + st]; g[e + st] = 0; e += st; } } else { g[e] = g[i]; g[i] = 0; }
+      used = true; if (!t0) t0 = Date.now(); mv++; if (solved()) { var s = Math.round((Date.now() - t0) / 1000), b = !S.b[n] || mv < S.b[n]; if (b) { S.b[n] = mv; set(S); } ms.className = "msg ok"; ms.textContent = u.done + " " + u.moves + ": " + mv + " · " + Math.floor(s / 60) + ":" + p2(s % 60) + (b ? " ★" : ""); } draw(); }
+    R.addEventListener("keydown", function (e) { var d = { ArrowLeft: 1, ArrowRight: -1, ArrowUp: n, ArrowDown: -n }[e.key]; if (d === undefined) return; var t = g.indexOf(0) + d, ei = g.indexOf(0); if (t < 0 || t >= n * n || (Math.abs(d) === 1 && Math.floor(t / n) !== Math.floor(ei / n))) return; e.preventDefault(); tap(t); });
+    put(mode2([[3, "3 × 3"], [4, "4 × 4"]], S.n, function (x) { S.n = x; set(S); shuffle(); }), box, info, ms, E("div", { className: "bs" }, [btn(u.newgame, shuffle, "p")])); shuffle();
+    window.atSp = { g: function () { return g; }, tap: tap, set: function (a) { g = a; mv = 1; draw(); } };
+  };
+
+  G["number-guess"] = function () {
+    var S = get() || { m: 100, b: {} }, sec = 0, tr = 0, lo = 1, hi = 100, over = false, hist = E("ol", { className: "ng-h" }), ask = E("div", { className: "lb", style: "text-align:center;font-size:18px" }), ans = E("input", { type: "text", inputMode: "numeric", className: "ans", autocomplete: "off", "aria-label": u.answer }), ms = E("div", { className: "msg", "aria-live": "polite" }), info = E("div", { className: "wsc" }), bar = E("div", { className: "ng-b" }, [E("i")]);
+    function fresh() { sec = 1 + rnd(S.m); tr = 0; lo = 1; hi = S.m; over = false; hist.textContent = ""; ms.textContent = ""; ms.className = "msg"; ans.value = ""; ask.textContent = u.guessn.replace("%d", nf(S.m, 0)); cb.textContent = u.check; draw(); }
+    function draw() { var i = bar.firstChild; i.style.left = (lo - 1) / S.m * 100 + "%"; i.style.width = (hi - lo + 1) / S.m * 100 + "%"; bar.setAttribute("data-r", nf(lo, 0) + " – " + nf(hi, 0)); info.textContent = u.tries + ": " + tr + (S.b[S.m] ? " · " + u.best + ": " + S.b[S.m] : "") + " · " + nf(lo, 0) + " – " + nf(hi, 0); }
+    function go() { if (over) { fresh(); ans.focus(); return; } var v = num(ans.value); if (isNaN(v) || v < 1 || v > S.m || v !== Math.floor(v)) { ans.focus(); return; } used = true; tr++; var r = v === sec, t = r ? u.right + "!" : v > sec ? u.toobig : u.toosmall;
+      if (!r) { if (v > sec) hi = Math.min(hi, v - 1); else lo = Math.max(lo, v + 1); }
+      hist.insertBefore(E("li", { className: r ? "ok" : v > sec ? "up" : "dn" }, [E("b", { x: nf(v, 0) }), " " + t]), hist.firstChild); ms.className = "msg " + (r ? "ok" : "ng"); ms.textContent = r ? u.right + "! " + u.tries + ": " + tr : nf(v, 0) + ": " + t; ans.value = "";
+      if (r) { over = true; lo = hi = sec; var nb = !S.b[S.m] || tr < S.b[S.m]; if (nb) { S.b[S.m] = tr; set(S); } cb.textContent = u.again; } draw(); ans.focus(); }
+    var cb = btn(u.check, go, "p big"); ans.onkeydown = function (e) { if (e.key === "Enter") go(); };
+    put(mode2([[100, "1 – 100"], [1000, "1 – 1000"]], S.m, function (x) { S.m = x; set(S); fresh(); }), ask, bar, ans, E("div", { className: "bs" }, [cb]), ms, info, hist); fresh();
+    window.atNg = { s: function () { return sec; } };
   };
   if (G[A.slug]) G[A.slug]();
 })();

@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218g');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218h');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -79,6 +79,12 @@ function tool_icon($slug) {
         '2048-game' => '<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><path d="M16 7h2"/>',
         'graphing-calculator' => '<path d="M3 3v18h18"/><path d="M5.500 17c3-9 5-11 7-6s4 3 7-7"/>',
         'scientific-calculator' => '<rect x="4.500" y="2.500" width="15" height="19" rx="2"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 12.500h.01M12 12.500h.01M16 12.500h.01M8 16h.01M12 16h.01M16 16h.01M8 19h.01M12 19h8.01" stroke-width="2.200"/>',
+        'math-sprint' => '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2.500M10 2.500h4M19 6l1.500-1.500"/>',
+        'memory-game' => '<rect x="3" y="5" width="8" height="12" rx="1.500" transform="rotate(-8 7 11)"/><rect x="13" y="6" width="8" height="12" rx="1.500" transform="rotate(8 17 12)"/><path d="M16.500 10.500l1 1.500-1 1.500-1-1.500z"/>',
+        'tower-of-hanoi' => '<path d="M2.500 20.500h19M6 20V8M12 20V8M18 20V8"/><rect x="2.500" y="16" width="7" height="2.500" rx="1"/><rect x="3.500" y="12.500" width="5" height="2.500" rx="1"/><rect x="15" y="16" width="6" height="2.500" rx="1"/>',
+        'sliding-puzzle' => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v12M3 9h18M3 15h12"/>',
+        'number-guess' => '<circle cx="12" cy="12" r="9.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500v.700M12 17h.01"/>',
+        'games' => '<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7.500 10.500v4M5.500 12.500h4"/><path d="M15.500 11.500h.01M18 13.500h.01" stroke-width="2.600"/>',
         'whiteboard' => '<rect x="2.500" y="3.500" width="19" height="13" rx="1.500"/><path d="M8 21l2.500-4.500M16 21l-2.500-4.500"/><path d="M6.500 12.500c2-3 3.500-4 5-2.500s3 .5 5-2.500"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
@@ -93,8 +99,21 @@ function tool_cards_of($code, $ccs = array(), $skip = '') {
         $seen[$g] = 1;
         $o[] = array(url($g . '/grade-calculator/'), 'grade-calculator', $G[$g]['n'], $g);
     }
-    foreach ($X['tools'] as $s => $t) if ($s !== $skip) $o[] = array(url('tools/' . $code . '/' . $s . '/'), $s, $t['n'], '');
+    $GM = isset($X['games']) ? array_flip($X['games']) : array();
+    foreach ($X['tools'] as $s => $t) if ($s !== $skip && !isset($GM[$s])) $o[] = array(url('tools/' . $code . '/' . $s . '/'), $s, $t['n'], '');
     return $o;
+}
+/* learning games (inc/tools/{lang}.json games): shown above the study tools */
+function game_cards_of($code) {
+    $X = tool_text($code); $o = array();
+    foreach (isset($X['games']) ? $X['games'] : array() as $s) $o[] = array(url('tools/' . $code . '/' . $s . '/'), $s, $X['tools'][$s]['n'], '');
+    return $o;
+}
+function games_section($lang) {
+    $code = tool_lang_of($lang);
+    if (!tools_live($code)) return '';
+    $X = tool_text($code); if (empty($X['games'])) return '';
+    return '<section class="apt-s" id="games"><h2><a href="' . url('tools/' . $code . '/#games') . '">' . h($X['gbtn']) . '</a></h2>' . tool_cards_html(game_cards_of($code)) . "</section>\n";
 }
 function tool_cards_html($cards, $flags = false) {
     $h = '<ul class="apt">';

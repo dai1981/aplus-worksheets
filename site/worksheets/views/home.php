@@ -62,6 +62,7 @@ site_header(array());
 <?php } ?>
 <?php foreach ($feat as $n => $c) home_country($c, $by[$c['code']], $gr, $n === 0); ?>
 
+<?= games_section($hl) ?>
 <?= tools_section($hl, $fcc) ?>
 
 <section class="hm-about">
