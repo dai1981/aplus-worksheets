@@ -58,7 +58,9 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     gbtn = ('<a class="apf-t" href="#games"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('games'), h(X['gbtn']), h(' · '.join(X['tools'][g]['n'] for g in X['games'][:3])))) if code else ''
     names = [n for n in names if n not in [X['tools'][g]['n'] for g in X.get('games', [])]] or names
-    if code: names = ([G[g]['n'] for g in g0] + [t['n'] for k, t in X['tools'].items() if k not in X['games']])[:3]
+    if code: names = ([G[g]['n'] for g in g0] + [t['n'] for k, t in X['tools'].items() if k not in X['games'] and k not in X.get('money', [])])[:3]
+    mbtn = ('<a class="apf-t apf-m" href="#money"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
+             % (icon('money'), h(X['mbtn']), h(X['msub']))) if code and X.get('money') else ''
     btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
@@ -70,10 +72,10 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     if code and k > 0:
         k2 = s.find('<p class="pk-h">', s.index('</a>', k)); end = s.index('<main', k)
         if not 0 < k2 < end: k2 = s.index('</div>', k)
-        s = s[:k2] + '<!-- ap-btn -->' + gbtn + btn + '<!-- /ap-btn -->' + s[k2:]
+        s = s[:k2] + '<!-- ap-btn -->' + gbtn + btn + mbtn + '<!-- /ap-btn -->' + s[k2:]
     elif code:                                            # no subject buttons in the hero (Japanese top): under the search bar
         k2 = s.index('<!-- /ap-find -->\n') + len('<!-- /ap-find -->\n')
-        s = s[:k2] + '<!-- ap-btn --><div class="apf-bw">' + gbtn + btn + '</div><!-- /ap-btn -->' + s[k2:]
+        s = s[:k2] + '<!-- ap-btn --><div class="apf-bw">' + gbtn + btn + mbtn + '</div><!-- /ap-btn -->' + s[k2:]
     js = '<script src="/worksheets/assets/find.js?v=%s" defer></script>' % VER
     if code:
         cards, seen = [], []
@@ -82,12 +84,16 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
             if g in G and g not in seen and (not LIVE_CC or g in LIVE_CC): seen.append(g)
         for g in seen: cards.append(('/worksheets/%s/grade-calculator/' % g, 'grade-calculator', G[g]['n'], g if len(seen) > 1 else ''))
         for k, t in X['tools'].items():
-            if k not in X['games']: cards.append(('/worksheets/tools/%s/%s/' % (code, k), k, t['n'], ''))
+            if k not in X['games'] and k not in X.get('money', []): cards.append(('/worksheets/tools/%s/%s/' % (code, k), k, t['n'], ''))
         games = '<section class="apt-s oth" id="games" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/#games">%s</a></h2><ul class="apt">' % (h(X['more_g']), h(X['less']), code, h(X['gbtn']))
         games += ''.join('<li><a href="/worksheets/tools/%s/%s/">%s<b>%s</b></a></li>' % (code, g, icon(g), h(X['tools'][g]['n'])) for g in X['games']) + '</ul></section>'
         block = '<section class="apt-s oth" id="tools" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/">%s</a></h2><ul class="apt">' % (h(X['more_t']), h(X['less']), code, h(X['btn']))
         block += ''.join('<li><a href="%s">%s<b>%s</b>%s</a></li>' % (u, icon(i), h(t), '<i><img src="/worksheets/assets/flags/%s.svg" width="20" height="15" alt="" loading="lazy">%s</i>' % (f, h(NAME[f])) if f else '') for u, i, t, f in cards)
-        s = put(s, 'ap-tools', games + block + '</ul></section>' + js, '<div class="feats">')
+        money = ''
+        if X.get('money'):
+            money = '<section class="apt-s oth" id="money" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/#money">%s</a></h2><ul class="apt">' % (h(X['more_m']), h(X['less']), code, h(X['mbtn']))
+            money += ''.join('<li><a href="/worksheets/tools/%s/%s/">%s<b>%s</b></a></li>' % (code, g, icon(g), h(X['tools'][g]['n'])) for g in X['money']) + '</ul></section>'
+        s = put(s, 'ap-tools', games + block + '</ul></section>' + money + js, '<div class="feats">')
     else:
         s = put(s, 'ap-tools', '<section class="apt-s oth" id="tools"><h2>便利ツール</h2><div class="sgrid"><a class="scard" href="https://www.eigo-duke.com/teach/toolindex.html"><b>便利ツール一覧</b><span>タイマー・計算・プリント作成など（英語漬け.com）</span></a></div></section>' + js, '<div class="feats">')
     open(p, 'w', encoding='utf8', newline='').write(s); n += 1

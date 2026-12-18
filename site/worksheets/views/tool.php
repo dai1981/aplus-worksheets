@@ -20,8 +20,10 @@ if (isset($TOOL_CC)) {
     $uil = $TL[$code][0]; $hlang = $TL[$code][1];
     T(array($uil));
     $isg = !empty($X['games']) && in_array($slug, $X['games'], true);     // a learning game: the game list below and in the path, a tool: the tools
-    $crumbs = array(array(T('worksheets'), ''), $isg ? array($X['gbtn'], 'tools/' . $code . '/#games') : array($X['btn'], 'tools/' . $code . '/'), array($t['n'], $path));
-    $cards = $isg ? array_values(array_filter(game_cards_of($code), function ($c) use ($slug) { return $c[1] !== $slug; })) : tool_cards_of($code, array(), $slug);
+    $ism = !empty($X['money']) && in_array($slug, $X['money'], true);     // a money simulator: the money list
+    $crumbs = array(array(T('worksheets'), ''), $isg ? array($X['gbtn'], 'tools/' . $code . '/#games') : ($ism ? array($X['mbtn'], 'tools/' . $code . '/#money') : array($X['btn'], 'tools/' . $code . '/')), array($t['n'], $path));
+    $nos = function ($c) use ($slug) { return $c[1] !== $slug; };
+    $cards = $isg ? array_values(array_filter(game_cards_of($code), $nos)) : ($ism ? array_values(array_filter(money_cards_of($code), $nos)) : tool_cards_of($code, array(), $slug));
     $cfg = null; $alt = tool_alternates($slug); $hl = '';
 }
 page_head(array('lang' => $hlang, 'title' => $t['t'] . ' | ' . SITE_NAME, 'desc' => $t['d'], 'canonical' => $path, 'sheet' => true, 'hreflang' => $hl,
@@ -44,7 +46,7 @@ site_header($crumbs);
 <h2><?= h(T('faq')) ?></h2>
 <?php foreach ($t['q'] as $f) { ?><details class="hm-faq" open><summary><?= h($f[0]) ?></summary><p><?= h($f[1]) ?></p></details>
 <?php } ?>
-<h2><a href="<?= url('tools/' . $code . '/' . (!empty($isg) ? '#games' : '')) ?>"><?= h(!empty($isg) ? $X['more_g'] : $X['other']) ?></a></h2>
+<h2><a href="<?= url('tools/' . $code . '/' . (!empty($isg) ? '#games' : (!empty($ism) ? '#money' : ''))) ?>"><?= h(!empty($isg) ? $X['more_g'] : (!empty($ism) ? $X['more_m'] : $X['other'])) ?></a></h2>
 <?= tool_cards_html($cards) ?>
 </section>
 </main>

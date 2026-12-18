@@ -29,7 +29,7 @@ if ($a === 'o') {
     $g = isset($_GET['g']) ? (string)$_GET['g'] : '';
     if (!preg_match('/^[a-z0-9-]{2,40}$/', $g)) pp_out(array('err' => 'game'), 400);
     $X = tool_text('en');                                 // only real tool pages are counted
-    if (!isset($X['tools'][$g])) pp_out(array('err' => 'game'), 400);
+    if (!isset($X['tools'][$g]) && !isset(tool_text('ja')['tools'][$g])) pp_out(array('err' => 'game'), 400);
     pp_run(function () use ($g) {
         $d = gmdate('Y-m-d');
         $st = db()->prepare('UPDATE gm_pop SET n = n + 1 WHERE game = ? AND day = ?'); $st->execute(array($g, $d));

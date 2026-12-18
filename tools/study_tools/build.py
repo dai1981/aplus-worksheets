@@ -13,7 +13,7 @@ PL='pairs_n stop_n stop'.split()   # labels of text_i.txt (more_g more_t less go
 Q='bigger anglehint off whereis tapp watch yourturn exact near secret'.split()   # labels of text_h.txt
 Z='moves disks pairs toobig toosmall guessn tries'.split()   # labels of text_g.txt (after the heading and the line under it)
 GAMES='world-map-quiz math-sprint sudoku memory-game 24-game 2048-game periodic-table times-tables-practice fraction-compare number-line-game coordinate-game angle-estimate make-ten equation-sprint flash-mental-math nonogram minesweeper lights-out tower-of-hanoi sliding-puzzle code-breaker pattern-memory time-sense number-guess clock-practice typing-test stroop-test reaction-time-test'.split()   # shown as Learning games, above the study tools
-for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt','text_g.txt','text_h.txt','text_i.txt','text_ja.txt'):
+for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_f.txt','text_g.txt','text_h.txt','text_i.txt','text_ja.txt','text_money.txt'):
   for l in open(os.path.join(H,f),encoding='utf8'):
     l=l.rstrip('\n')
     if not l:continue
@@ -28,6 +28,7 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_
     elif k=='y':v=v[0].split(';');assert len(v)==len(Y),c;c['u'].update(zip(Y,v))
     elif k=='p':assert len(v)==6,c;c['u'].update(zip(PL,v[:3]));c['more_g'],c['more_t'],c['less']=v[3:]
     elif k=='q':assert len(v)==len(Q),c;c['u'].update(zip(Q,v))
+    elif k=='m':assert len(v)==3,c;c['mbtn'],c['more_m'],c['msub']=v   # money section (text_money.txt: Japanese only)
     elif k=='z':assert len(v)==len(Z)+2,c;c['gbtn']=v[0];c['gsub']=v[-1];c['u'].update(zip(Z,v[1:-1]))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
     else:
@@ -106,7 +107,9 @@ S=list(L['en']['tools'])
 assert set(GAMES)<=set(S)
 for k in L:L[k]['games']=GAMES
 for k,v in L.items():
-  assert set(v['tools'])==set(S),(k,set(v['tools'])^set(S));v['tools']={t:v['tools'][t] for t in S}
+  MN=[t for t in v['tools'] if t not in S]   # money tools: only in some languages
+  if MN:v['money']=MN;assert 'mbtn' in v,k
+  assert set(v['tools'])-set(MN)==set(S),(k,set(v['tools'])^set(S));v['tools']={t:v['tools'][t] for t in S+MN}
   json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 av=lambda mn,mx,st,ps,low=0,w=1,**k:dict(type='avg',min=mn,max=mx,step=st,**({'pass':ps} if ps is not None else {}),low=low,w=w,**k)
 US=[['A+',4],['A',4],['A−',3.7],['B+',3.3],['B',3],['B−',2.7],['C+',2.3],['C',2],['C−',1.7],['D+',1.3],['D',1],['D−',.7],['F',0]]

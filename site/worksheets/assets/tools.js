@@ -947,6 +947,180 @@
     window.atEq = function () { return { q: q, sc: sc }; };
   };
 
+  /* ---- money (Japanese only, slugs in ja.json "money"): savings, interest, loans, take-home pay and tax in Japan ---- */
+  function yen(n) { return nf(Math.round(n), 0) + "円"; }
+  function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
+  function mf(lab, v, unit, f, w) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }); var d = fld(lab, i); d.className = "mi"; d.appendChild(E("span", { className: "mu", x: unit })); i.style.maxWidth = w || ""; return [d, i]; }
+  function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
+  function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
+  function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
+    var W = 640, H = 280, L = 84, B = 34, n = rows.length, mx = 0; rows.forEach(function (r) { var s = 0; for (var k = 1; k < r.length; k++) s += r[k]; mx = Math.max(mx, s); }); if (!mx) mx = 1;
+    var st = Math.pow(10, Math.floor(Math.log10(mx))), q = [1, 2, 2.5, 5, 10].map(function (x) { return x * st; }).filter(function (x) { return mx / x <= 5; })[0] || st * 10, top = Math.ceil(mx / q) * q, bw = (W - L - 8) / n, h = '<svg viewBox="0 0 ' + W + " " + H + '" class="mch" role="img" aria-label="' + names.join("・") + '">';
+    for (var t = 0; t <= top + 1e-9; t += q) { var y = H - B - (H - B - 10) * t / top; h += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#e4ece7"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + man(t).replace("円", "") + "</text>"; }
+    rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
+    return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
+  }
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"];
+  function note(t) { return E("p", { className: "mnote", x: t }); }
+  /* 会社員の税・社会保険（令和8年分の所得税、令和9年度分の住民税、令和8年度の保険料率。ボーナスなし・目安） */
+  function JP(pay, o) {
+    o = o || {}; var r = {}, s = Math.max(0, pay);
+    var k = s <= 1800000 ? s * .4 - 100000 : s <= 3600000 ? s * .3 + 80000 : s <= 6600000 ? s * .2 + 440000 : s <= 8500000 ? s * .1 + 1100000 : 1950000;
+    k = Math.min(s, Math.max(740000, k)); r.kyu = k; var sh = s - k; r.inc = sh;
+    var mo = s / 12, hb = Math.min(mo, 1390000) * 12, pb = Math.min(mo, 650000) * 12;
+    r.ken = hb * .0495; r.kai = o.a40 ? hb * .0081 : 0; r.shi = hb * .00115; r.nen = pb * .0915; r.koy = s * .005;
+    if (s < 1060000 && !o.ins) r.ken = r.kai = r.shi = r.nen = 0;
+    r.sha = r.ken + r.kai + r.shi + r.nen + r.koy;
+    var id = (o.ideco || 0) * 12, bi = sh <= 4890000 ? 1040000 : sh <= 6550000 ? 670000 : sh <= 23500000 ? 620000 : sh <= 24000000 ? 480000 : sh <= 24500000 ? 320000 : sh <= 25000000 ? 160000 : 0;
+    var sp = o.sp ? (sh <= 9000000 ? [380000, 330000] : sh <= 9500000 ? [260000, 220000] : sh <= 10000000 ? [130000, 110000] : [0, 0]) : [0, 0];
+    var dep = [(o.d1 || 0) * 380000 + (o.d2 || 0) * 630000, (o.d1 || 0) * 330000 + (o.d2 || 0) * 450000];
+    var ti = Math.max(0, Math.floor((sh - r.sha - id - bi - sp[0] - dep[0]) / 1000) * 1000);
+    var B = [[1950000, .05, 0], [3300000, .1, 97500], [6950000, .2, 427500], [9000000, .23, 636000], [18000000, .33, 1536000], [40000000, .4, 2796000], [1 / 0, .45, 4796000]], b = B.filter(function (x) { return ti <= x[0]; })[0];
+    r.rate = ti > 0 ? b[1] : 0; r.it = Math.floor((ti * b[1] - b[2]) * 1.021 / 100) * 100; r.ti = ti;
+    var ri = Math.max(0, Math.floor((sh - r.sha - id - 430000 - sp[1] - dep[1]) / 1000) * 1000), nd = (o.sp ? 1 : 0) + (o.d1 || 0) + (o.d2 || 0);
+    var free = nd ? sh <= 350000 * (1 + nd) + 100000 + 320000 : sh <= 450000, fl = nd ? sh <= 350000 * (1 + nd) + 100000 : sh <= 450000;
+    var df = 50000 + (o.sp && sh <= 9000000 ? 50000 : 0) + (o.d1 || 0) * 50000 + (o.d2 || 0) * 180000, ch = ri <= 2000000 ? Math.min(df, ri) * .05 : Math.max(df - (ri - 2000000), 50000) * .05;
+    r.rs = free ? 0 : Math.max(0, Math.floor((ri * .1 - (sh <= 25000000 ? ch : 0)) / 100) * 100); r.kin = fl ? 0 : 5000; r.rt = r.rs + r.kin;
+    r.take = s - r.sha - r.it - r.rt;
+    return r;
+  }
+  G["compound-interest"] = function () {
+    var S = get() || { p: "100000", m: "10000", r: "5", y: "20" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), ex = E("p", { className: "mex" });
+    var a = mf("はじめに入れるお金", S.p, "円", go), b = mf("毎月の積立", S.m, "円", go), c = mf("年利（1年で増える割合）", S.r, "%", go), d = mf("期間", S.y, "年", go);
+    function go() {
+      S = { p: a[1].value, m: b[1].value, r: c[1].value, y: d[1].value }; set(S);
+      var P = mnum(a[1], 0, 1e12), M = mnum(b[1], 0, 1e10), R = mnum(c[1], -50, 100) / 100, Y = Math.round(mnum(d[1], 1, 80));
+      if ([P, M, R, Y].some(isNaN)) { o.innerHTML = ""; ch.innerHTML = ""; return; }
+      var i = R / 12, v = P, pr = P, rows = [];
+      for (var t = 1; t <= Y * 12; t++) { v = (v + M) * (1 + i); pr += M; if (t % 12 === 0) rows.push([t / 12 + "年", pr, Math.max(0, v - pr)]); }
+      var simple = P * (1 + R * Y) + M * (Y * 12) + M * R / 12 * (Y * 12) * (Y * 12 + 1) / 2;
+      o.innerHTML = stat([[Y + "年後のお金", man(v), 1], ["積み立てた元本", man(pr)], ["増えたお金（複利）", man(v - pr)], ["単利だと", man(simple)]]);
+      ch.innerHTML = mbars(rows, MC, ["元本", "増えたお金"]);
+      ex.textContent = R > 0 ? "72の法則：72 ÷ " + nf(R * 100, 2) + " ≈ " + nf(72 / (R * 100), 1) + "。年利" + nf(R * 100, 2) + "%なら、約" + nf(72 / (R * 100), 1) + "年でお金が2倍になります。" : "";
+    }
+    put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note("毎月の利息を元本に組み入れて計算しています（税金・手数料は考えません）。実際の運用では、増えたり減ったりします。")); go();
+  };
+  G["savings-plan"] = function () {
+    var S = get() || { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var g = mf("目標の金額", S.g, "円", go), h = mf("今ある貯金", S.h, "円", go), n = mf("期間", S.n, "か月", go), m = mf("毎月の貯金", S.m, "円", go), r = mf("年利（なければ0）", S.r, "%", go);
+    var tb = mode2([[0, "毎月いくら？"], [1, "何か月で？"]], S.md, function (x) { S.md = x; go(); });
+    function go() {
+      S = { md: S.md, g: g[1].value, h: h[1].value, n: n[1].value, m: m[1].value, r: r[1].value }; set(S); n[0].hidden = !!S.md; m[0].hidden = !S.md;
+      var G0 = mnum(g[1], 0, 1e12), H0 = mnum(h[1], 0, 1e12), N = Math.round(mnum(n[1], 1, 1200)), M = mnum(m[1], 0, 1e10), i = mnum(r[1], 0, 50) / 1200, rows = [], v = H0, t;
+      if ([G0, H0, i].some(isNaN) || (S.md ? isNaN(M) : isNaN(N))) { o.innerHTML = ch.innerHTML = ""; return; }
+      if (H0 >= G0) { o.innerHTML = stat([["目標まで", "達成ずみ", 1]]); ch.innerHTML = ""; return; }
+      if (!S.md) {
+        var f = Math.pow(1 + i, N), pay = i ? (G0 - H0 * f) * i / (f - 1) : (G0 - H0) / N; pay = Math.max(0, Math.ceil(pay));
+        for (t = 1; t <= N; t++) { v = v * (1 + i) + pay; if (t % 12 === 0 || t === N) rows.push([(t % 12 ? Math.floor(t / 12) + "年" + (t % 12) + "か月" : t / 12 + "年"), H0 + pay * t, Math.max(0, v - H0 - pay * t)]); }
+        o.innerHTML = stat([["毎月の貯金", yen(pay), 1], ["1日あたり", "約" + yen(pay * 12 / 365)], ["1年で", man(pay * 12)], ["利息", man(Math.max(0, v - H0 - pay * N))]]);
+      } else {
+        if (M <= 0 && i === 0) { o.innerHTML = stat([["目標まで", "届きません", 1]]); ch.innerHTML = ""; return; }
+        for (t = 1; t <= 1200 && v < G0; t++) { v = v * (1 + i) + M; if (t % 12 === 0) rows.push([t / 12 + "年", H0 + M * t, Math.max(0, v - H0 - M * t)]); }
+        t--; if (v < G0) { o.innerHTML = stat([["目標まで", "100年以上", 1]]); ch.innerHTML = ""; return; }
+        if (t % 12) rows.push(["", H0 + M * t, Math.max(0, v - H0 - M * t)]);
+        o.innerHTML = stat([["目標までの期間", (t >= 12 ? Math.floor(t / 12) + "年" : "") + (t % 12 ? (t % 12) + "か月" : ""), 1], ["月数", t + "か月"], ["貯まる金額", man(v)]]);
+      }
+      ch.innerHTML = rows.length > 1 ? mbars(rows.map(function (x) { return [x[0], x[1] - H0, x[2]]; }), MC, ["自分で貯めたお金", "利息"]) : "";
+    }
+    put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note("利息に税金がかかる場合（普通預金・定期預金は20.315%）は、利息が少し減ります。")); go();
+  };
+  G["loan-calculator"] = function () {
+    var S = get() || { a: "3000000", r: "3", y: "5", k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
+    var a = mf("借りる金額", S.a, "円", go), r = mf("年利（金利）", S.r, "%", go), y = mf("返す期間", S.y, "年", go);
+    var tb = mode2([[0, "元利均等（毎月同じ額）"], [1, "元金均等（だんだん減る）"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, r: r[1].value, y: y[1].value, k: S.k }; set(S);
+      var A = mnum(a[1], 0, 1e12), i = mnum(r[1], 0, 100) / 1200, n = Math.round(mnum(y[1], 1, 50) * 12), rows = [], bal = A, pi = 0, pp = 0, tot = 0, first = 0, last = 0;
+      if ([A, i, n].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; return; }
+      var pm = i ? A * i / (1 - Math.pow(1 + i, -n)) : A / n;
+      for (var t = 1; t <= n; t++) { var it = bal * i, pr = S.k ? A / n : pm - it, p = pr + it; bal -= pr; pi += it; pp += pr; tot += p; if (t === 1) first = p; last = p; if (t % 12 === 0 || t === n) { rows.push([Math.ceil(t / 12) + "年目", pp, pi]); pi = pp = 0; } }
+      o.innerHTML = stat(S.k ? [["1回目の返済", yen(first), 1], ["最後の返済", yen(last)], ["返す金額の合計", man(tot)], ["利息の合計", man(tot - A)]] : [["毎月の返済", yen(pm), 1], ["返す金額の合計", man(tot)], ["利息の合計", man(tot - A)]]);
+      ch.innerHTML = mbars(rows, [MC[1], MC[3]], ["元金（借りたお金）", "利息"]);
+    }
+    put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note("毎月返す計算です。ボーナス払い・手数料・保険料は入れていません。")); go();
+  };
+  G["revolving-payment"] = function () {
+    var S = get() || { a: "300000", r: "15", m: "10000" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
+    var a = mf("使った金額（残高）", S.a, "円", go), r = mf("年利（手数料率）", S.r, "%", go), m = mf("毎月の返済額", S.m, "円", go);
+    function go() {
+      S = { a: a[1].value, r: r[1].value, m: m[1].value }; set(S);
+      var A = mnum(a[1], 0, 1e10), i = mnum(r[1], 0, 30) / 1200, M = mnum(m[1], 0, 1e10), bal = A, ti = 0, t = 0, rows = [], yi = 0, yp = 0;
+      if ([A, i, M].some(isNaN) || !A) { o.innerHTML = ch.innerHTML = ""; w.hidden = true; return; }
+      w.hidden = M > A * i; w.innerHTML = "<b>終わりません</b><small>毎月の返済額が利息（" + yen(A * i) + "）以下なので、残高が減りません。</small>";
+      if (!w.hidden) { o.innerHTML = ch.innerHTML = ""; return; }
+      while (bal > .5 && t < 600) { var it = bal * i, p = Math.min(M, bal + it); bal = bal + it - p; ti += it; yi += it; yp += p - it; t++; if (t % 12 === 0 || bal <= .5) { rows.push([Math.ceil(t / 12) + "年目", yp, yi]); yi = yp = 0; } }
+      o.innerHTML = stat([["返し終わるまで", (t >= 12 ? Math.floor(t / 12) + "年" : "") + (t % 12 ? (t % 12) + "か月" : ""), 1], ["払う手数料（利息）", yen(ti)], ["払う金額の合計", yen(A + ti)], ["一括払いなら", yen(A)]]);
+      ch.innerHTML = mbars(rows, [MC[1], MC[3]], ["使ったお金", "手数料"]);
+    }
+    put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note("リボ払い（元利定額）の計算です。途中で新しく使うと、返し終わるのがさらに遅くなります。")); go();
+  };
+  G["inflation-calculator"] = function () {
+    var S = get() || { a: "1000000", r: "2", y: "20" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
+    var a = mf("今のお金・値段", S.a, "円", go), r = mf("物価が上がる割合（1年）", S.r, "%", go), y = mf("何年後", S.y, "年", go);
+    function go() {
+      S = { a: a[1].value, r: r[1].value, y: y[1].value }; set(S);
+      var A = mnum(a[1], 0, 1e12), R = mnum(r[1], -20, 50) / 100, Y = Math.round(mnum(y[1], 1, 100));
+      if ([A, R, Y].some(isNaN)) { o.innerHTML = tb.innerHTML = ""; return; }
+      var f = Math.pow(1 + R, Y);
+      o.innerHTML = stat([[Y + "年後に同じ物を買うには", man(A * f), 1], ["今の" + man(A) + "の" + Y + "年後の価値", man(A / f)], ["物価", nf(f, 2) + "倍"]]);
+      tb.innerHTML = "<table><tr><th>何年後</th><th>同じ物の値段</th><th>お金の価値</th></tr>" + [1, 5, 10, 20, 30].filter(function (x) { return x <= Math.max(Y, 1); }).concat(Y % 5 && Y > 1 ? [Y] : []).filter(function (x, k, s) { return s.indexOf(x) === k; }).sort(function (x, z) { return x - z; }).map(function (x) { var g = Math.pow(1 + R, x); return "<tr><td>" + x + "年後</td><td>" + man(A * g) + "</td><td>" + man(A / g) + "</td></tr>"; }).join("") + "</table>";
+    }
+    put(E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, tb, note("日本銀行は「物価が1年に2%ずつ上がる」ことを目標にしています。物価が上がると、同じお金で買える物が少なくなります。")); go();
+  };
+  function famUI(S, go) {      /* 年収・年齢・家族の入力（手取り・ふるさと納税・NISA/iDeCo） */
+    var p = mf("年収（額面）", S.p, "万円", go), a40 = E("input", { type: "checkbox", checked: !!S.a, onchange: go }), sp = E("input", { type: "checkbox", checked: !!S.s, onchange: go });
+    var d1 = sel([[0, "0人"], [1, "1人"], [2, "2人"], [3, "3人"]], S.d1 || 0, go), d2 = sel([[0, "0人"], [1, "1人"], [2, "2人"], [3, "3人"]], S.d2 || 0, go);
+    var box = E("div", { className: "mg" }, [p[0], E("label", { className: "mck" }, [a40, document.createTextNode("40〜64歳（介護保険料がかかる）")])]);
+    var fam = E("details", { className: "mfam" }, [E("summary", { x: "家族（配偶者・扶養している子）" }), E("label", { className: "mck" }, [sp, document.createTextNode("収入のない配偶者がいる")]), fld("16〜18歳の子", d1), fld("19〜22歳の子", d2)]);
+    return { box: box, fam: fam, val: function () { return { p: p[1].value, a: a40.checked, s: sp.checked, d1: +d1.value, d2: +d2.value }; }, pay: function () { return mnum(p[1], 0, 1e6) * 1e4; }, o: function (x) { return Object.assign({ a40: a40.checked, sp: sp.checked, d1: +d1.value, d2: +d2.value }, x || {}); } };
+  }
+  G["take-home-pay"] = function () {
+    var S = get() || { p: "400" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" }), F = famUI(S, go);
+    function go() {
+      S = F.val(); set(S); var P = F.pay(); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = JP(P, F.o()), parts = [["手取り", r.take, MC[1]], ["社会保険料", r.sha, MC[0]], ["所得税", r.it, MC[2]], ["住民税", r.rt, MC[3]]];
+      o.innerHTML = stat([["手取り（1年）", man(r.take), 1], ["1か月あたり", "約" + man(r.take / 12)], ["手取りの割合", nf(r.take / P * 100, 1) + "%"]]);
+      br.innerHTML = '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>";
+      tb.innerHTML = "<table>" + [["年収（額面）", P], ["健康保険", r.ken], ["介護保険", r.kai], ["子ども・子育て支援金", r.shi], ["厚生年金", r.nen], ["雇用保険", r.koy], ["所得税（復興特別所得税を含む）", r.it], ["住民税", r.rt], ["手取り", r.take]].filter(function (x) { return x[0] !== "介護保険" || x[1]; }).map(function (x, k, s) { return "<tr" + (k === 0 || k === s.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (k && k < s.length - 1 ? "−" : "") + yen(x[1]) + "</td></tr>"; }).join("") + "</table>";
+    }
+    put(F.box, F.fam, o, br, tb, note("会社員・ボーナスなしの目安です。令和8年（2026年）分の所得税、令和9年度分の住民税、協会けんぽの全国平均の保険料率（令和8年度）で計算しています。住んでいる市区町村や会社の健康保険によって変わります。")); go();
+  };
+  G["furusato-nozei"] = function () {
+    var S = get() || { p: "500" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" }), F = famUI(S, go);
+    F.fam.open = true;
+    function go() {
+      S = F.val(); set(S); var P = F.pay(); if (isNaN(P) || !P) { o.innerHTML = tb.innerHTML = ""; return; }
+      var r = JP(P, F.o()), lim = r.rs > 0 ? Math.floor(r.rs * .2 / (.9 - r.rate * 1.021) + 2000) : 0;
+      o.innerHTML = stat([["寄付の上限の目安", lim > 2000 ? man(lim) : "ほぼ0円", 1], ["自分で払う金額", "2,000円"], ["戻ってくる税金", lim > 2000 ? "約" + man(lim - 2000) : "−"]]);
+      tb.innerHTML = "<table><tr><td>所得税の税率</td><td>" + nf(r.rate * 100) + "%</td></tr><tr><td>住民税（所得割）</td><td>" + yen(r.rs) + "</td></tr></table><p class=\"mex\">上限 ＝ 住民税の所得割 × 20% ÷（90% − 所得税率 × 1.021）＋ 2,000円</p>";
+    }
+    put(F.box, F.fam, o, tb, note("会社員で、ほかに控除（医療費控除・住宅ローン控除・iDeCoなど）がない場合の目安です。上限を少し下回る金額で寄付すると安心です。")); go();
+  };
+  G["nisa-ideco"] = function () {
+    var S = get() || { p: "500", m: "20000", r: "4", y: "20" }, o1 = E("div", { className: "at-n mn", "aria-live": "polite" }), o2 = E("div", { className: "at-n mn", "aria-live": "polite" }), F = famUI(S, go);
+    var m = mf("毎月の積立", S.m, "円", go), r = mf("年利（想定）", S.r, "%", go), y = mf("期間", S.y, "年", go);
+    function go() {
+      var v0 = F.val(); S = Object.assign(v0, { m: m[1].value, r: r[1].value, y: y[1].value }); set(S);
+      var M = mnum(m[1], 0, 1e7), i = mnum(r[1], -50, 50) / 1200, Y = Math.round(mnum(y[1], 1, 60)), P = F.pay();
+      if ([M, i, Y, P].some(isNaN)) { o1.innerHTML = o2.innerHTML = ""; return; }
+      var v = 0; for (var t = 0; t < Y * 12; t++) v = (v + M) * (1 + i); var gain = Math.max(0, v - M * Y * 12), tax = gain * .20315;
+      o1.innerHTML = stat([[Y + "年後のお金", man(v), 1], ["増えたお金", man(gain)], ["NISAで払わずにすむ税金", man(tax), 1]]);
+      var a = JP(P, F.o()), b = JP(P, F.o({ ideco: M })), sv = (a.it + a.rt) - (b.it + b.rt);
+      o2.innerHTML = stat([["1年で減る税金", man(sv), 1], [Y + "年で", man(sv * Y)], ["所得税の税率", nf(a.rate * 100) + "%"]]);
+    }
+    put(E("div", { className: "mg" }, [m[0], r[0], y[0]]), E("h3", { className: "mh", x: "NISA：増えたお金に税金がかからない" }), o1, note("普通の口座では、増えたお金に20.315%の税金がかかります。NISAは年間360万円、生涯1,800万円まで非課税です。"), E("h3", { className: "mh", x: "iDeCo：積み立てたお金の分、税金が減る" }), F.box, F.fam, o2, note("iDeCoの掛金は全額が所得から引かれ、所得税と住民税が減ります。原則60歳まで引き出せず、掛金の上限は働き方で変わります。受け取るときに税金がかかる場合があります。")); go();
+  };
+  G["consumption-tax"] = function () {
+    var S = get() || { a: "1000", t: 10, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("金額", S.a, "円", go), tr = mode2([[10, "10%"], [8, "8%（食品など）"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "税抜 → 税込"], [1, "税込 → 税抜"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      if (!S.k) { var w = Math.floor(A * (1 + T) + 1e-6); o.innerHTML = stat([["税込", yen(w), 1], ["消費税", yen(w - A)]]); }
+      else { var x = Math.ceil(A / (1 + T) - 1e-6); o.innerHTML = stat([["税抜", "約" + yen(x), 1], ["消費税", "約" + yen(A - x)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("1円未満は切り捨てて計算しています（お店によって切り上げ・四捨五入の場合もあります）。")); go();
+  };
+
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
   if (A.game) gameHead();
   if (G[A.slug]) G[A.slug]();

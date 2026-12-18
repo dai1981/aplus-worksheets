@@ -47,7 +47,7 @@ if ($SM === 'pages') {                              // home and the ranking in e
     $alt = rank_alternates();
     foreach ($alt as $hl => $ap) if ($hl !== 'x-default') $urls[] = array($ap, null, null, $alt);
     require_once __DIR__ . '/../inc/tools.php';          // study tools in every language, and the grade calculator of each country
-    $tslugs = array_merge(array(''), array_keys(tool_text('en')['tools']));
+    $tslugs = array_merge(array(''), array_keys(tool_text('en')['tools']), isset(tool_text('ja')['money']) ? tool_text('ja')['money'] : array());
     foreach ($tslugs as $s) { $ta = tool_alternates($s); foreach ($ta as $hl => $ap) if ($hl !== 'x-default') $urls[] = array($ap, TOOLS_UPDATED, null, $ta); }
     foreach (array_keys(grade_tools()) as $c) if (tools_live_cc($c) && in_array($c, $countries, true)) $urls[] = array($c . '/grade-calculator/', TOOLS_UPDATED);
     sm_urlset($urls);

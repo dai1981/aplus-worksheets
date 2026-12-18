@@ -20,6 +20,9 @@ site_header($crumbs);
 <?= tool_cards_html(game_cards_of($code)) ?>
 <h2 id="tools"><?= h($X['btn']) ?></h2>
 <?php } ?><?= tool_cards_html(tool_cards_of($code)) ?>
+<?php if (!empty($X['money'])) { ?><h2 id="money"><?= h($X['mbtn']) ?></h2>
+<?= tool_cards_html(money_cards_of($code)) ?>
+<?php } ?>
 <?php if ($ccs) { $G = grade_tools(); ?>
 <?php if (count($ccs) > 1) { ?><h2><?= h($G[$ccs[0]]['n'] === 'GPA and grade calculator' ? 'Grade calculators by country' : $G[$ccs[0]]['n']) ?></h2><?php } ?>
 <ul class="apt<?= count($ccs) > 1 ? ' apt-c' : '' ?>">
