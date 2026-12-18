@@ -956,7 +956,7 @@
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
   function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
   function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); if (CURC === "eur") return (a >= 1e6 ? nf(n / 1e6, 1) + (l2 === "de" ? " Mio." : " M") : a >= 1e3 ? nf(n / 1e3, 0) + (l2 === "de" ? " Tsd." : l2 === "it" ? " mila" : " k") : nf(n, 0)) + " €"; return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
@@ -1473,6 +1473,41 @@
       else { var x = c(A / (1 + T)); o.innerHTML = stat([["Prix HT", EUR(x, 2), 1], ["TVA", EUR(A - x, 2)]]); }
     }
     put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("20 % : taux normal. 10 % : restauration, transports. 5,5 % : alimentation, livres. 2,1 % : médicaments remboursables, presse.")); go();
+  };
+
+  /* Italia 2026: IRPEF 23 % / 33 % / 43 % (28.000 / 50.000 €), detrazioni lavoro dipendente, taglio del cuneo fiscale, trattamento integrativo, contributi INPS 9,19 %, addizionali regionali e comunali (aliquota indicativa). Stima. */
+  function itNet(ral, ad) {
+    var r = {}; r.inps = Math.min(ral, 56224) * .0919 + Math.max(0, ral - 56224) * .0949; var R = ral - r.inps; r.imp = R;
+    var lorda = brk(R, [[28000, .23], [50000, .33], [1 / 0, .43]]); r.rate = lorda[1];
+    var d = R <= 15000 ? 1955 : R <= 28000 ? 1910 + 1190 * (28000 - R) / 13000 : R <= 50000 ? 1910 * (50000 - R) / 22000 : 0; if (R > 25000 && R <= 35000) d += 65;
+    var cu = R <= 20000 ? 0 : R <= 32000 ? 1000 : R <= 40000 ? 1000 * (40000 - R) / 8000 : 0;
+    var bonus = ral <= 8500 ? ral * .071 : ral <= 15000 ? ral * .053 : ral <= 20000 ? ral * .048 : 0;
+    var irpef = Math.max(0, lorda[0] - d - cu);
+    var ti = R <= 15000 && lorda[0] > d - 75 ? 1200 : 0;
+    r.irpef = irpef; r.add = R * (ad || 0) / 100; r.bonus = bonus + ti; r.net = ral - r.inps - r.irpef - r.add + r.bonus; return r;
+  }
+  G["stipendio-netto"] = function () {
+    var S = get() || { p: "30000", m: 13, ad: "2" }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("RAL (retribuzione annua lorda)", S.p, "€", go), ad = mf("Addizionali regionale e comunale (circa)", S.ad, "%", go), m = sel([[12, "12 mensilità"], [13, "13 mensilità"], [14, "14 mensilità"]], S.m || 13, go);
+    function go() {
+      S = { p: p[1].value, ad: ad[1].value, m: +m.value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = itNet(P, mnum(ad[1], 0, 5) || 0);
+      o.innerHTML = stat([["Netto al mese", EUR(r.net / S.m, 2), 1], ["Netto all'anno", EUR(Math.round(r.net))], ["Quota netta", nf(r.net / P * 100, 1) + " %"]]);
+      br.innerHTML = mbar(P, [["Netto", r.net - r.bonus, MC[1]], ["Contributi INPS", r.inps, MC[0]], ["IRPEF", r.irpef, MC[2]], ["Addizionali", r.add, MC[3]]].filter(function (x) { return x[1] > 0 || x[0] === "Netto"; }));
+      tb.innerHTML = "<table>" + [["RAL", P, 0], ["Contributi INPS", r.inps, -1], ["IRPEF netta", r.irpef, -1], ["Addizionali", r.add, -1], ["Bonus e trattamento integrativo", r.bonus, 1], ["Netto all'anno", r.net, 0]].filter(function (x, i) { return x[1] || i === 0 || x[0] === "IRPEF netta"; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (x[2] < 0 ? "−" : x[2] > 0 ? "+" : "") + EUR(Math.round(x[1])) + "</td></tr>"; }).join("") + "</table><p class=\"mex\">Aliquota marginale IRPEF: " + nf(r.rate * 100) + " %</p>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Mensilità", m), ad[0]]), o, br, tb, note("Stima per un lavoratore dipendente nel 2026, senza familiari a carico, con le detrazioni per lavoro dipendente e il taglio del cuneo fiscale. Le addizionali cambiano da regione a regione e da comune a comune.")); go();
+  };
+  G["calcolo-iva"] = function () {
+    var S = get() || { a: "100", t: 22, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Importo", S.a, "€", go), tr = mode2([[22, "22 %"], [10, "10 %"], [5, "5 %"], [4, "4 %"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Aggiungi IVA"], [1, "Scorpora IVA"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Prezzo con IVA", EUR(w, 2), 1], ["IVA", EUR(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Prezzo senza IVA (imponibile)", EUR(x, 2), 1], ["IVA", EUR(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("22 %: aliquota ordinaria. 10 %: ristoranti, alberghi, molti alimenti. 5 % e 4 %: alcuni beni di prima necessità come pane, latte, libri e giornali.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}
