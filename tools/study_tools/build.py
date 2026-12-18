@@ -28,7 +28,8 @@ for f in('text_a.txt','text_b.txt','text_c.txt','text_d.txt','text_e.txt','text_
     elif k=='y':v=v[0].split(';');assert len(v)==len(Y),c;c['u'].update(zip(Y,v))
     elif k=='p':assert len(v)==6,c;c['u'].update(zip(PL,v[:3]));c['more_g'],c['more_t'],c['less']=v[3:]
     elif k=='q':assert len(v)==len(Q),c;c['u'].update(zip(Q,v))
-    elif k=='m':assert len(v)==4,c;c['mbtn'],c['more_m'],c['msub']=v[:3];c['money_cc']=v[3].split(',')   # money section (text_money.txt), countries where it is shown
+    elif k=='m':assert len(v)==2,c;c['mbtn'],c['more_m']=v   # money section (text_money.txt)
+    elif k=='mg':assert len(v)==4,c;c.setdefault('mgroups',[]).append(dict(cc=v[0].split(','),cur=v[1],sub=v[2],tools=v[3].split(',')))   # money tools of some countries: currency, button line, slugs
     elif k=='mu':c['u'].update(json.loads(v[0]))
     elif k=='z':assert len(v)==len(Z)+2,c;c['gbtn']=v[0];c['gsub']=v[-1];c['u'].update(zip(Z,v[1:-1]))
     elif k=='i':c.update(zip(('title','h1','desc','btn','ph','none','other','how'),v))
@@ -112,6 +113,7 @@ for k in L:L[k]['games']=GAMES
 for k,v in L.items():
   MN=v.pop('mset',[])   # money tools (text_money.txt): country-specific, only in some languages
   if MN:v['money']=MN;assert 'mbtn' in v,k
+  if MN:assert all(t in MN for g in v['mgroups'] for t in g['tools']) and set(MN)=={t for g in v['mgroups'] for t in g['tools']},k
   if MN:assert not set(MN)&set(S),k
   assert set(v['tools'])-set(MN)==set(S),(k,set(v['tools'])^set(S));v['tools']={t:v['tools'][t] for t in S+MN}
   json.dump(v,open(os.path.join(O,k+'.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))

@@ -948,16 +948,19 @@
   };
 
   /* ---- money (slugs in {lang}.json "money"; words in u.m_*: tools/study_tools/text_money.txt): savings, interest, loans and tax ---- */
-  var JA = l2 === "ja", USD = function (n, d) { try { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return "$" + nf(n, d || 0); } };
+  var CURC = A.cur || (l2 === "ja" ? "jpy" : "usd"), JA = CURC === "jpy";
+  function MON(c, n, d) { try { return new Intl.NumberFormat(c === "gbp" ? "en-GB" : "en-US", { style: "currency", currency: c.toUpperCase(), minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); } catch (e) { return (c === "gbp" ? "£" : "$") + nf(n, d || 0); } }
+  function USD(n, d) { return MON("usd", n, d); } function GBP(n, d) { return MON("gbp", n, d); }
+  function UT(k) { return u[k + "_" + CURC] || u[k]; }
   function yen(n) { return nf(Math.round(n), 0) + "円"; }
   function man(n) { var a = Math.abs(n); return a >= 1e8 ? nf(n / 1e8, 2) + "億円" : a >= 1e4 ? nf(n / 1e4, a >= 1e6 ? 0 : 1) + "万円" : yen(n); }
-  function cx(n) { return JA ? yen(n) : USD(n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
-  function cb(n) { return JA ? man(n) : USD(Math.round(n)); }                       /* big amounts */
-  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); return "$" + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
+  function cx(n) { return JA ? yen(n) : MON(CURC, n, Math.abs(n) < 1e4 ? 2 : 0); }      /* exact (payments) */
+  function cb(n) { return JA ? man(n) : MON(CURC, Math.round(n)); }                       /* big amounts */
+  function ca(n) { if (JA) return man(n).replace("円", ""); var a = Math.abs(n); return (CURC === "gbp" ? "£" : "$") + (a >= 1e6 ? nf(n / 1e6, 1) + "M" : a >= 1e3 ? nf(n / 1e3, 0) + "K" : nf(n, 0)); }
   function F(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
   function ym(t) { var y = Math.floor(t / 12), m = t % 12; return ((y ? F(u.m_ymy, { n: y }) : "") + (m ? F(u.m_ymm, { n: m }) : "")).trim(); }
   function abt(x) { return F(u.m_abt, { x: x }); }
-  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
+  function mf(lab, v, unit, f) { var i = E("input", { type: "text", inputMode: "decimal", value: v, oninput: f }), d = fld(lab, i), pre = unit === "$" || unit === "£"; d.className = "mi" + (pre ? " pre" : ""); d.appendChild(E("span", { className: "mu", x: unit })); return [d, i]; }
   function mnum(i, lo, hi) { var v = num(i.value); return isNaN(v) ? NaN : Math.min(hi, Math.max(lo, v)); }
   function stat(a) { return a.map(function (x) { return '<div class="' + (x[2] ? "m" : "") + '"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join(""); }
   function mbars(rows, cols, names) {      /* stacked bars: rows = [[label, v1, v2 …]], cols = colours */
@@ -967,7 +970,7 @@
     rows.forEach(function (r, i) { var y = H - B, x = L + 4 + i * bw; for (var k = 1; k < r.length; k++) { var hh = (H - B - 10) * r[k] / top; y -= hh; if (hh > 0) h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - (n > 30 ? 1 : 3)).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[k - 1] + '"/>'; } if (r[0] !== "" && (n <= 12 || i % Math.ceil(n / 10) === Math.ceil(n / 10) - 1 || i === n - 1)) h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r[0] + "</text>"; });
     return h + "</svg>" + '<div class="mlg">' + names.map(function (s, k) { return '<span><i style="background:' + cols[k] + '"></i>' + s + "</span>"; }).join("") + "</div>";
   }
-  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : "$";
+  var MC = ["#9cc9ae", "#006633", "#f0a500", "#c2410c"], CUR = JA ? "円" : CURC === "gbp" ? "£" : "$";
   function note(t) { return E("p", { className: "mnote", x: t }); }
   function mbar(P, parts) { return '<div class="mbar">' + parts.map(function (x) { return '<i style="width:' + Math.max(0, x[1] / P * 100).toFixed(2) + "%;background:" + x[2] + '"></i>'; }).join("") + '</div><div class="mlg">' + parts.map(function (x) { return '<span><i style="background:' + x[2] + '"></i>' + x[0] + "</span>"; }).join("") + "</div>"; }
   G["compound-interest"] = function () {
@@ -984,7 +987,7 @@
       ch.innerHTML = mbars(rows, MC, [u.m_cil1, u.m_cil2]);
       ex.textContent = R > 0 ? F(u.m_r72, { r: nf(R * 100, 2), n: nf(72 / (R * 100), 1) }) : "";
     }
-    put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note(u.m_cinote)); go();
+    put(E("div", { className: "mg" }, [a[0], b[0], c[0], d[0]]), o, ch, ex, note(UT("m_cinote"))); go();
   };
   G["savings-plan"] = function () {
     var S = get() || (JA ? { md: 0, g: "1000000", h: "0", n: "36", m: "30000", r: "0" } : { md: 0, g: "5000", h: "0", n: "24", m: "200", r: "4" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
@@ -1008,7 +1011,7 @@
       }
       ch.innerHTML = rows.length > 1 ? mbars(rows.map(function (x) { return [x[0], x[1] - H0, x[2]]; }), MC, [u.m_svl1, u.m_svl2]) : "";
     }
-    put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note(u.m_svnote)); go();
+    put(tb, E("div", { className: "mg" }, [g[0], h[0], n[0], m[0], r[0]]), o, ch, note(UT("m_svnote"))); go();
   };
   G["loan-calculator"] = function () {
     var S = get() || (JA ? { a: "3000000", r: "3", y: "5", k: 0 } : { a: "25000", r: "7", y: "5", k: 0 }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" });
@@ -1023,7 +1026,7 @@
       o.innerHTML = stat(S.k ? [[u.m_lnfirst, cx(first), 1], [u.m_lnlast, cx(last)], [u.m_lntot, cb(tot)], [u.m_lnint, cb(tot - A)]] : [[u.m_lnpm, cx(pm), 1], [u.m_lntot, cb(tot)], [u.m_lnint, cb(tot - A)]]);
       ch.innerHTML = mbars(rows, [MC[1], MC[3]], [u.m_lnl1, u.m_lnl2]);
     }
-    put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note(u.m_lnnote)); go();
+    put(tb, E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, ch, note(UT("m_lnnote"))); go();
   };
   G["revolving-payment"] = G["credit-card-payoff"] = function () {
     var S = get() || (JA ? { a: "300000", r: "15", m: "10000" } : { a: "5000", r: "22", m: "150" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), ch = E("div", { className: "mcw" }), w = E("div", { className: "at-res no", hidden: true });
@@ -1038,7 +1041,7 @@
       o.innerHTML = stat([[u.m_rvtime, ym(t), 1], [u.m_rvfee, cx(ti)], [u.m_rvtot, cx(A + ti)], [u.m_rvonce, cx(A)]]);
       ch.innerHTML = mbars(rows, [MC[1], MC[3]], [u.m_rvl1, u.m_rvl2]);
     }
-    put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note(u.m_rvnote)); go();
+    put(E("div", { className: "mg" }, [a[0], r[0], m[0]]), w, o, ch, note(UT("m_rvnote"))); go();
   };
   G["inflation-calculator"] = function () {
     var S = get() || (JA ? { a: "1000000", r: "2", y: "20" } : { a: "100", r: "3", y: "20" }), o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
@@ -1051,7 +1054,7 @@
       o.innerHTML = stat([[F(u.m_inbuy, { y: Y }), cb(A * f), 1], [F(u.m_inval, { a: cb(A), y: Y }), cb(A / f)], [u.m_inpx, F(u.m_inx, { n: nf(f, 2) })]]);
       tb.innerHTML = "<table><tr><th>" + u.m_inth1 + "</th><th>" + u.m_inth2 + "</th><th>" + u.m_inth3 + "</th></tr>" + Z.map(function (x) { var g = Math.pow(1 + R, x); return "<tr><td>" + F(u.m_inrow, { n: x }) + "</td><td>" + cb(A * g) + "</td><td>" + cb(A / g) + "</td></tr>"; }).join("") + "</table>";
     }
-    put(E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, tb, note(u.m_innote)); go();
+    put(E("div", { className: "mg" }, [a[0], r[0], y[0]]), o, tb, note(UT("m_innote"))); go();
   };
   /* 会社員の税・社会保険（令和8年分の所得税、令和9年度分の住民税、令和8年度の保険料率。ボーナスなし・目安） */
   function JP(pay, o) {
@@ -1190,6 +1193,79 @@
       o.innerHTML = stat([["Each person pays", USD(Math.ceil(tot / N * 100) / 100, 2), 1], ["Tip (" + nf(T * 100, 1) + "%)", USD(tip, 2)], ["Total", USD(tot, 2)]]);
     }
     put(tp, E("div", { className: "mg" }, [a[0], c[0], p[0]]), o, note("In the US, people usually tip 15–20% at a restaurant with table service. Each share is rounded up to the next cent.")); go();
+  };
+
+  /* UK (England, Wales and Northern Ireland), tax year 2026/27: Personal Allowance £12,570 (tapered above £100,000), bands 20% / 40% / 45%, employee NI 8% / 2%, student loans. Estimates. */
+  var SL = { 0: null, 1: [26900, .09, "Plan 1"], 2: [29385, .09, "Plan 2"], 5: [25000, .09, "Plan 5"], 9: [21000, .06, "Postgraduate"] };
+  function ukTax(adj) { var pa = Math.max(0, 12570 - Math.max(0, adj - 100000) / 2), t = Math.max(0, adj - pa); return [.2 * Math.min(t, 37700) + .4 * Math.max(0, Math.min(t, 125140) - 37700) + .45 * Math.max(0, t - 125140), t <= 0 ? 0 : t <= 37700 ? .2 : t <= 125140 ? (adj > 100000 && adj < 125140 ? .6 : .4) : .45, pa]; }
+  function UKT(pay, o) {
+    var r = {}; r.pen = pay * (o.pen || 0) / 100; var t = ukTax(pay - r.pen); r.tax = t[0]; r.rate = t[1]; r.pa = t[2];
+    r.ni = .08 * Math.max(0, Math.min(pay, 50270) - 12570) + .02 * Math.max(0, pay - 50270);
+    r.sl = 0; (o.sl || []).forEach(function (k) { var p = SL[k]; if (p) r.sl += Math.floor(Math.max(0, pay - p[0]) * p[1]); });
+    r.take = pay - r.pen - r.tax - r.ni - r.sl; return r;
+  }
+  function slSel(v, f) { return sel([[0, "No student loan"], [1, "Plan 1"], [2, "Plan 2"], [5, "Plan 5"], [9, "Postgraduate loan"]], v || 0, f); }
+  G["uk-take-home-pay"] = function () {
+    var S = get() || { p: "35000", pen: "5", sl: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), br = E("div", { className: "mbr" }), tb = E("div", { className: "mtb" });
+    var p = mf("Yearly salary (before tax)", S.p, "£", go), pn = mf("Workplace pension (% of salary)", S.pen, "%", go), sl = slSel(S.sl, go);
+    function go() {
+      S = { p: p[1].value, pen: pn[1].value, sl: +sl.value }; set(S); var P = mnum(p[1], 0, 1e8); if (isNaN(P) || !P) { o.innerHTML = br.innerHTML = tb.innerHTML = ""; return; }
+      var r = UKT(P, { pen: mnum(pn[1], 0, 100) || 0, sl: S.sl ? [S.sl] : [] });
+      o.innerHTML = stat([["Take-home pay (year)", GBP(Math.round(r.take)), 1], ["Per month", GBP(r.take / 12, 2)], ["Per week", GBP(r.take / 52, 2)]]);
+      br.innerHTML = mbar(P, [["Take-home", r.take, MC[1]], ["Pension", r.pen, "#5b8def"], ["Income Tax", r.tax, MC[2]], ["National Insurance", r.ni, MC[0]], ["Student loan", r.sl, MC[3]]].filter(function (x) { return x[1] > 0 || x[0] === "Take-home"; }));
+      tb.innerHTML = "<table>" + [["Salary", P], ["Pension", r.pen], ["Income Tax", r.tax], ["National Insurance", r.ni], ["Student loan", r.sl], ["Take-home pay", r.take]].filter(function (x) { return x[1] || x[0] === "Salary" || x[0] === "Income Tax"; }).map(function (x, i, a) { return "<tr" + (i === 0 || i === a.length - 1 ? ' class="mt"' : "") + "><td>" + x[0] + "</td><td>" + (i && i < a.length - 1 ? "−" : "") + GBP(Math.round(x[1])) + "</td></tr>"; }).join("") + "<tr><td>Personal Allowance</td><td>" + GBP(r.pa) + "</td></tr><tr><td>Your top tax rate</td><td>" + nf(r.rate * 100) + "%</td></tr></table>";
+    }
+    put(E("div", { className: "mg" }, [p[0], pn[0], fld("Student loan", sl)]), o, br, tb, note("An estimate for an employee on a standard tax code (1257L) in England, Wales or Northern Ireland, 2026/27. The pension is taken before Income Tax (net pay arrangement). Scotland has its own Income Tax rates.")); go();
+  };
+  G["isa-pension-calculator"] = function () {
+    var S = get() || { p: "35000", m: "200", r: "6", y: "25" }, o1 = E("div", { className: "at-n mn", "aria-live": "polite" }), o2 = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var m = mf("Monthly amount", S.m, "£", go), r = mf("Annual return (expected)", S.r, "%", go), y = mf("Years", S.y, "years", go), p = mf("Yearly salary (for tax relief)", S.p, "£", go);
+    function go() {
+      S = { m: m[1].value, r: r[1].value, y: y[1].value, p: p[1].value }; set(S);
+      var M = mnum(m[1], 0, 1e6), i = mnum(r[1], -50, 50) / 1200, Y = Math.round(mnum(y[1], 1, 60)), P = mnum(p[1], 0, 1e8);
+      if ([M, i, Y, P].some(isNaN)) { o1.innerHTML = o2.innerHTML = ""; return; }
+      var v = 0; for (var t = 0; t < Y * 12; t++) v = (v + M) * (1 + i); var gain = Math.max(0, v - M * Y * 12), cg = P > 50270 ? .24 : .18;
+      o1.innerHTML = stat([["After " + Y + " years", GBP(Math.round(v)), 1], ["Growth", GBP(Math.round(gain))], ["Tax an ISA saves (vs. " + nf(cg * 100) + "% CGT)", GBP(Math.round(gain * cg)), 1]]);
+      var rel = M * 12 * ukTax(P)[1];
+      o2.innerHTML = stat([["Tax relief each year", GBP(Math.round(rel)), 1], ["Over " + Y + " years", GBP(Math.round(rel * Y))], ["£100 into your pension costs you", GBP(100 - 100 * ukTax(P)[1])]]);
+    }
+    put(E("div", { className: "mg" }, [m[0], r[0], y[0]]), E("h3", { className: "mh", x: "Stocks and Shares ISA: no tax on growth" }), o1, note("Compared with paying Capital Gains Tax on all the growth outside an ISA (18% or 24%; the first £3,000 of gains a year is tax-free). You can put up to £20,000 a year into ISAs."), E("h3", { className: "mh", x: "Pension: tax relief on what you pay in" }), E("div", { className: "mg" }, [p[0]]), o2, note("Relief at your top Income Tax rate (England, Wales and Northern Ireland). You can usually take 25% tax-free from age 57 (from 2028); the rest is taxed as income. Investments can go down as well as up.")); go();
+  };
+  G["student-loan-repayment"] = function () {
+    var S = get() || { p: "35000", sl: 2 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var p = mf("Yearly salary (before tax)", S.p, "£", go), sl = slSel(S.sl || 2, go);
+    function go() {
+      S = { p: p[1].value, sl: +sl.value }; set(S); var P = mnum(p[1], 0, 1e8), pl = SL[S.sl]; if (isNaN(P)) { o.innerHTML = ""; return; }
+      if (!pl) { o.innerHTML = stat([["Repayment", GBP(0), 1]]); return; }
+      var y = Math.max(0, P - pl[0]) * pl[1];
+      o.innerHTML = stat([["Per month", GBP(y / 12, 2), 1], ["Per year", GBP(Math.round(y))], ["Per week", GBP(y / 52, 2)], [pl[2] + " threshold", GBP(pl[0])]]);
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Loan plan", sl)]), o, note("2026/27 thresholds. You repay " + "9% (6% for a Postgraduate loan) of what you earn above the threshold, taken from your pay. Interest and the amount you owe do not change the monthly repayment.")); go();
+  };
+  G["stamp-duty-calculator"] = function () {
+    var S = get() || { p: "300000", b: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" }), tb = E("div", { className: "mtb" });
+    var p = mf("Property price", S.p, "£", go), b = sel([[0, "Home mover (main home)"], [1, "First-time buyer"], [2, "Additional property (second home, buy-to-let)"]], S.b || 0, go);
+    function go() {
+      S = { p: p[1].value, b: +b.value }; set(S); var P = mnum(p[1], 0, 1e10); if (isNaN(P)) { o.innerHTML = tb.innerHTML = ""; return; }
+      var B = [[125000, 0], [250000, .02], [925000, .05], [1500000, .1], [1 / 0, .12]], ftb = S.b === 1 && P <= 500000;
+      if (ftb) B = [[300000, 0], [500000, .05]];
+      var lo = 0, tot = 0, rows = [];
+      B.forEach(function (x) { if (P > lo) { var part = Math.min(P, x[0]) - lo, rt = x[1] + (S.b === 2 ? .05 : 0), t = Math.floor(part * rt); tot += t; rows.push([GBP(lo) + " – " + (x[0] === 1 / 0 ? "" : GBP(x[0])), nf(rt * 100) + "%", GBP(t)]); } lo = x[0]; });
+      o.innerHTML = stat([["Stamp Duty to pay", GBP(tot), 1], ["Effective rate", P ? nf(tot / P * 100, 2) + "%" : "0%"]].concat(S.b === 1 && !ftb ? [["First-time buyer relief", "Not available over £500,000"]] : []));
+      tb.innerHTML = "<table><tr><th>Part of the price</th><th>Rate</th><th>Tax</th></tr>" + rows.map(function (x) { return "<tr><td>" + x.join("</td><td>") + "</td></tr>"; }).join("") + "</table>";
+    }
+    put(E("div", { className: "mg" }, [p[0], fld("Buyer", b)]), o, tb, note("Stamp Duty Land Tax rates from 1 April 2025, for homes in England and Northern Ireland. Additional properties pay 5% more on every band. Non-UK residents pay a further 2%.")); go();
+  };
+  G["vat-calculator"] = function () {
+    var S = get() || { a: "100", t: 20, k: 0 }, o = E("div", { className: "at-n mn", "aria-live": "polite" });
+    var a = mf("Amount", S.a, "£", go), tr = mode2([[20, "20% standard"], [5, "5% reduced"]], S.t, function (x) { S.t = x; go(); }), kd = mode2([[0, "Add VAT"], [1, "Remove VAT"]], S.k, function (x) { S.k = x; go(); });
+    function go() {
+      S = { a: a[1].value, t: S.t, k: S.k }; set(S); var A = mnum(a[1], 0, 1e12), T = S.t / 100; if (isNaN(A)) { o.innerHTML = ""; return; }
+      var c = function (x) { return Math.round(x * 100 + 1e-6) / 100; };
+      if (!S.k) { var w = c(A * (1 + T)); o.innerHTML = stat([["Price with VAT", GBP(w, 2), 1], ["VAT", GBP(w - A, 2)]]); }
+      else { var x = c(A / (1 + T)); o.innerHTML = stat([["Price without VAT", GBP(x, 2), 1], ["VAT", GBP(A - x, 2)]]); }
+    }
+    put(kd, tr, E("div", { className: "mg" }, [a[0]]), o, note("Rounded to the nearest penny. Many everyday items, such as most food and children's clothes, have 0% VAT.")); go();
   };
 
   try { if (!sessionStorage.getItem("gm:o:" + A.slug)) { sessionStorage.setItem("gm:o:" + A.slug, "1"); fetch(SRC.replace(/assets\/tools\.js.*$/, "api/pop.php") + "?a=o&g=" + encodeURIComponent(A.slug)).catch(function () {}); } } catch (e) {}

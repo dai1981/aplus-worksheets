@@ -3,7 +3,7 @@
    The tool itself is drawn by assets/tools.js; the words below it are in the HTML. */
 require_once __DIR__ . '/../inc/tools.php';
 require_once __DIR__ . '/../inc/home_text.php';
-$TL = tool_langs();
+$TL = tool_langs(); $mg = null;
 if (isset($TOOL_CC)) {
     $country = get_country($TOOL_CC);
     if (!$country) not_found();
@@ -20,10 +20,11 @@ if (isset($TOOL_CC)) {
     $uil = $TL[$code][0]; $hlang = $TL[$code][1];
     T(array($uil));
     $isg = !empty($X['games']) && in_array($slug, $X['games'], true);     // a learning game: the game list below and in the path, a tool: the tools
-    $ism = !empty($X['money']) && in_array($slug, $X['money'], true);     // a money simulator: the money list
+    $ism = !empty($X['money']) && in_array($slug, $X['money'], true);     // a money simulator: the money list of its country (?c=gbp picks the group)
+    $mg = $ism ? money_group($code, array(), isset($_GET['c']) && is_string($_GET['c']) ? $_GET['c'] : '', $slug) : null;
     $crumbs = array(array(T('worksheets'), ''), $isg ? array($X['gbtn'], 'tools/' . $code . '/#games') : ($ism ? array($X['mbtn'], 'tools/' . $code . '/#money') : array($X['btn'], 'tools/' . $code . '/')), array($t['n'], $path));
     $nos = function ($c) use ($slug) { return $c[1] !== $slug; };
-    $cards = $isg ? array_values(array_filter(game_cards_of($code), $nos)) : ($ism ? array_values(array_filter(money_cards_of($code), $nos)) : tool_cards_of($code, array(), $slug));
+    $cards = $isg ? array_values(array_filter(game_cards_of($code), $nos)) : ($ism ? array_values(array_filter(money_cards_of($code, $mg), $nos)) : tool_cards_of($code, array(), $slug));
     $cfg = null; $alt = tool_alternates($slug); $hl = '';
 }
 page_head(array('lang' => $hlang, 'title' => $t['t'] . ' | ' . SITE_NAME, 'desc' => $t['d'], 'canonical' => $path, 'sheet' => true, 'hreflang' => $hl,
@@ -50,7 +51,7 @@ site_header($crumbs);
 <?= tool_cards_html($cards) ?>
 </section>
 </main>
-<script>window.AT=<?= json_encode(array('slug' => $slug, 'lang' => $hlang, 'u' => $X['u'], 'cfg' => $cfg, 'key' => isset($TOOL_CC) ? $TOOL_CC : '', 'game' => isset($X['games']) && in_array($slug, $X['games'], true)), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
+<script>window.AT=<?= json_encode(array('slug' => $slug, 'lang' => $hlang, 'u' => $X['u'], 'cfg' => $cfg, 'key' => isset($TOOL_CC) ? $TOOL_CC : '', 'game' => isset($X['games']) && in_array($slug, $X['games'], true), 'cur' => $mg ? $mg['cur'] : ''), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
 <script src="<?= url('assets/tools.js') ?>?v=<?= TOOLS_VER ?>" defer></script>
 <?php
 echo jsonld(array('@context' => 'https://schema.org', '@type' => 'WebApplication', 'name' => $t['n'], 'url' => abs_url($path), 'description' => $t['d'], 'inLanguage' => $hlang,

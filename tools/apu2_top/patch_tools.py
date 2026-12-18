@@ -59,9 +59,10 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
              % (icon('games'), h(X['gbtn']), h(' · '.join(X['tools'][g]['n'] for g in X['games'][:3])))) if code else ''
     names = [n for n in names if n not in [X['tools'][g]['n'] for g in X.get('games', [])]] or names
     if code: names = ([G[g]['n'] for g in g0] + [t['n'] for k, t in X['tools'].items() if k not in X['games'] and k not in X.get('money', [])])[:3]
-    mon = bool(code and X.get('money') and ({'ja': 'jp'}.get(d, d) in X.get('money_cc', [])))
+    MG = [g for g in (X.get('mgroups') or []) if {'ja': 'jp'}.get(d, d) in g['cc']] if code else []
+    mon = MG[0] if MG else None                            # money tools made for this country (text_money.txt mg lines)
     mbtn = ('<a class="apf-t apf-m" href="#money"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
-             % (icon('money' if code == 'ja' else 'money-usd'), h(X['mbtn']), h(X['msub']))) if mon else ''
+             % (icon({'jpy': 'money', 'gbp': 'money-gbp'}.get(mon['cur'], 'money-usd')), h(X['mbtn']), h(mon['sub']))) if mon else ''
     btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
@@ -93,7 +94,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
         money = ''
         if mon:
             money = '<section class="apt-s oth" id="money" data-more="%s" data-less="%s"><h2><a href="/worksheets/tools/%s/#money">%s</a></h2><ul class="apt">' % (h(X['more_m']), h(X['less']), code, h(X['mbtn']))
-            money += ''.join('<li><a href="/worksheets/tools/%s/%s/">%s<b>%s</b></a></li>' % (code, g, icon(g), h(X['tools'][g]['n'])) for g in X['money']) + '</ul></section>'
+            money += ''.join('<li><a href="/worksheets/tools/%s/%s/%s">%s<b>%s</b></a></li>' % (code, g, '?c=' + mon['cur'] if mon['cur'] != X['mgroups'][0]['cur'] else '', icon(g), h(X['tools'][g]['n'])) for g in mon['tools']) + '</ul></section>'
         s = put(s, 'ap-tools', games + block + '</ul></section>' + money + js, '<div class="feats">')
     else:
         s = put(s, 'ap-tools', '<section class="apt-s oth" id="tools"><h2>便利ツール</h2><div class="sgrid"><a class="scard" href="https://www.eigo-duke.com/teach/toolindex.html"><b>便利ツール一覧</b><span>タイマー・計算・プリント作成など（英語漬け.com）</span></a></div></section>' + js, '<div class="feats">')

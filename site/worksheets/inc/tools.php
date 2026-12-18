@@ -6,7 +6,7 @@
 // Where the tools and the search bar are live. '' = everywhere. Add codes with commas, then run tools/apu2_top/patch_tools.py.
 define('TOOLS_LIVE_LANG', '');            // path codes of tool_langs()
 define('TOOLS_LIVE_CC', '');              // countries with the grade calculator
-define('TOOLS_VER', '20261218s');         // ?v= of find.css/js and tools.css/js: change it when they change
+define('TOOLS_VER', '20261218t');         // ?v= of find.css/js and tools.css/js: change it when they change
 define('TOOLS_UPDATED', '2026-12-18');   // lastmod in the sitemap: change it when the tools change
 
 /* path code => array(language of T(), html lang, hreflang) */
@@ -114,6 +114,12 @@ function tool_icon($slug) {
         'sales-tax' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
         'tip-calculator' => '<path d="M4 3.5h16v17H4z"/><path d="M8 8h8M8 12h3"/><path d="M15.5 11c-.4-.6-1-.9-1.7-.9-1 0-1.8.6-1.8 1.4 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.4-1.8 1.4-.8 0-1.5-.4-1.9-1M13.8 9.2v.9M13.8 15.8v.9"/>',
         'money-usd' => '<circle cx="12" cy="12" r="9.5"/><path d="M15 8.6c-.6-.9-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3.1 6 1.7 6 4.8 0 1.3-1.3 2.3-3 2.3-1.3 0-2.5-.6-3.1-1.6M12 5.5v1.7M12 16.5v2"/>',
+        'uk-take-home-pay' => '<rect x="3" y="6.5" width="18" height="14" rx="2.5"/><path d="M3 10.5h18M16 15.5h2"/><path d="M6 6.5l9-3 1.5 3"/>',
+        'isa-pension-calculator' => '<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M14.5 8.5c-.4-.8-1.2-1.3-2.2-1.3-1.4 0-2.3 1-2.3 2.3v4.5c0 .8-.4 1.5-1 2h6M9 12h4"/>',
+        'student-loan-repayment' => '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11M21.5 9v5"/>',
+        'stamp-duty-calculator' => '<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+        'vat-calculator' => '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/><circle cx="9.5" cy="8.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+        'money-gbp' => '<circle cx="12" cy="12" r="9.5"/><path d="M14.8 8.2c-.4-.9-1.3-1.5-2.4-1.5-1.5 0-2.6 1.1-2.6 2.6v4.8c0 .9-.4 1.7-1.1 2.2h6.8M8.3 12.2h4.6"/>',
         'grade-calculator' => '<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 6.500h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18.500h.01M12 18.500h.01" stroke-width="2.200"/><path d="M16 14.500v4"/>',
     );
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . (isset($P[$slug]) ? preg_replace('/(\.\d*?[1-9])0+(?=\D)/', '$1', $P[$slug]) : '') . '</svg>';
@@ -137,17 +143,25 @@ function game_cards_of($code) {
     foreach (isset($X['games']) ? $X['games'] : array() as $s) $o[] = array(url('tools/' . $code . '/' . $s . '/'), $s, $X['tools'][$s]['n'], '');
     return $o;
 }
-/* money simulators (inc/tools/{lang}.json money; Japanese only): shown under the study tools */
-function money_cards_of($code) {
-    $X = tool_text($code); $o = array();
-    foreach (isset($X['money']) ? $X['money'] : array() as $s) $o[] = array(url('tools/' . $code . '/' . $s . '/'), $s, $X['tools'][$s]['n'], '');
+/* money simulators (inc/tools/{lang}.json mgroups: the tools of some countries, each with its currency). The first group's currency is the default; links to the others carry ?c=gbp */
+function money_group($code, $ccs = array(), $cur = '', $slug = '') {
+    $X = tool_text($code); $gs = isset($X['mgroups']) ? $X['mgroups'] : array();
+    foreach ($gs as $g) if (array_intersect($ccs, $g['cc'])) return $g;
+    if ($cur !== '') foreach ($gs as $g) if ($g['cur'] === $cur && ($slug === '' || in_array($slug, $g['tools'], true))) return $g;
+    if ($slug !== '') foreach ($gs as $g) if (in_array($slug, $g['tools'], true)) return $g;
+    return $ccs ? null : ($gs ? $gs[0] : null);
+}
+function money_cards_of($code, $g) {
+    $X = tool_text($code); $o = array(); if (!$g) return $o;
+    $q = $g['cur'] !== $X['mgroups'][0]['cur'] ? '?c=' . $g['cur'] : '';
+    foreach ($g['tools'] as $s) $o[] = array(url('tools/' . $code . '/' . $s . '/') . $q, $s, $X['tools'][$s]['n'], '');
     return $o;
 }
-function money_section($lang, $ccs = array()) {          // only on the pages of the countries the simulators are made for (money_cc)
+function money_section($lang, $ccs = array()) {          // only on the pages of the countries the simulators are made for
     $code = tool_lang_of($lang);
-    if (!tools_live($code)) return '';
-    $X = tool_text($code); if (empty($X['money']) || !array_intersect($ccs, isset($X['money_cc']) ? $X['money_cc'] : array())) return '';
-    return '<section class="apt-s" id="money" data-more="' . h($X['more_m']) . '" data-less="' . h($X['less']) . '"><h2><a href="' . url('tools/' . $code . '/#money') . '">' . h($X['mbtn']) . '</a></h2>' . tool_cards_html(money_cards_of($code)) . "</section>\n";
+    if (!tools_live($code) || !$ccs) return '';
+    $X = tool_text($code); $g = money_group($code, $ccs); if (!$g) return '';
+    return '<section class="apt-s" id="money" data-more="' . h($X['more_m']) . '" data-less="' . h($X['less']) . '"><h2><a href="' . url('tools/' . $code . '/#money') . '">' . h($X['mbtn']) . '</a></h2>' . tool_cards_html(money_cards_of($code, $g)) . "</section>\n";
 }
 function games_section($lang) {
     $code = tool_lang_of($lang);
