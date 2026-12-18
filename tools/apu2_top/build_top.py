@@ -120,7 +120,7 @@ def math_href(L, c):
     """国ページ（その国の全教科）へ。英語圏は /us/ などのまとめページ"""
     if L == "en" and c in ("us", "uk", "au", "sg"):
         return "/%s/" % c
-    if L == "en" and c in ("ca-on", "ca-bc"):
+    if L == "en" and c in ("ca-on", "ca-bc", "ca-ab"):
         return "/ca/"
     return "/worksheets/%s/" % c
 

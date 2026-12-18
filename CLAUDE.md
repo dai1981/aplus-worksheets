@@ -809,6 +809,12 @@ CA-BC / Math / Grade 9（Mathematics 9）
 8. statistics-in-society ✓
 9. budgets-and-transactions ✓
 
+CA-AB / Math（Alberta：K–6 は Alberta Mathematics Kindergarten to Grade 6 Curriculum（2022）、7–9 は Program of Studies（2016）、高校は Mathematics 10C・20-1・30-1・31・20-2・30-2）— country `ca-ab`（name「Alberta, Canada」）、subject `math`、grade `kindergarten`・`grade-1`〜`grade-9`・`mathematics-10c`・`mathematics-20-1`・`mathematics-30-1`・`mathematics-31`・`mathematics-20-2`・`mathematics-30-2`（sort 10〜15）、Letter。
+`python3 tools/ab_port.py [grade …] [--check]`：BC の単元（ab_port.GRADES：BC Grade N → Grade N、FPC10 → 10C、PC11 → 20-1（＋FPC10 の arithmetic-sequences）、PC12 → 30-1、Calculus 12 → 31、FM11 → 20-2、FM12 → 30-2。SKIP で 10C の数列・20-2 の不等式と複利・30-2 の複利と円錐曲線・Grade 9 の家計を外す）を移す。問題は BC の "more"（seed をずらした追加問題）を先に使うので、BC のページと同じ問題は約 27%。
+直し方：BC の地名 → Alberta の地名（CITY）、Stanley Park → Fish Creek Park、SkyTrain → CTrain、salmon → trout、orca → bison、cedar → spruce、ITEM_FIX で個別の文。PST・フェリー・海・島・2 つの都市の距離・都市の人口の問題は落とす。本文の PST の節は GST_SECTION（Alberta は 5% GST だけ）に替える。BC の課程名（Pre-calculus 11 など）は Alberta の科目名に、FAQ のカリキュラムの話は落とす。
+domain は K–6 が Number／Algebra／Geometry／Measurement／Patterns／Time／Statistics／Probability／Financial Literacy、7–9 が Number／Patterns and Relations／Shape and Space／Statistics and Probability、高校は BC と同じ。catalog は `python3 tools/ab_catalog.py`、追加問題は `python3 tools/more_build.py ports --only '^ca-ab/'`（port_units が BC の単元と "more" から作る）。BC の単元を直したら ab_port.py → ab_catalog.py → more_build ports も実行する。core.php の grade_standard・country_tag、unit.php の年齢、ws.js の pageCC（AB）、topics.php（Mathematics 31 は ca-bc の calculus と同じ）、apu2 のトップ（top_data の末尾、build_cc の /ca/）に ca-ab。mq-geo.js と MQ_GEO（リポジトリの外）は ca の AB を使う
+Alberta は基礎問題（算数）から。次は Alberta の PAT（Grade 6・9）と Diploma Exams（30-1・30-2）
+
 SG / Maths（MOE 2021 Primary Mathematics Syllabus, Standard）— country `sg`（name「Singapore」）、subject `maths`、grade `primary-N`（表示は「Primary N」/「PN」）、A4。生成スクリプトは `gen_sg_maths_pN_*`。
 イギリス英語（colour, metre, maths, cuboid, trapezium, renaming, picture graph, multiplication tables）。単位は ℓ と ml、時刻は「7.30 am」（ドット・ピリオドなし）、24時間制は「1930」。お金は $ と ¢（5¢・10¢・20¢・50¢・$1 硬貨、1¢ は使わない）。GST 9% は P5 のみ。
 数は 4 桁はそのまま、5 桁以上はノーブレークスペース区切り（MOE シラバスと同じ）。文章題は bar model（units）を使う。standard_code は「Primary 4: Fractions」形式、standard_url は https://www.moe.gov.sg/primary/curriculum/syllabus

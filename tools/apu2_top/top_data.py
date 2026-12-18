@@ -1516,3 +1516,16 @@ for _v, (_b, _c, _hl, _loc, _lab) in VAR.items():
     if _b in DICT_E: DICT_E.add(_v)
 _i = [k for k, _ in SEL].index("es") + 1
 SEL[_i:_i] = [(_v, VAR[_v][4]) for _v in VAR]
+
+# ------------------------------------------------------------------ Alberta (2026-12-18)
+_ins("ca-bc", ("ca-ab", "/worksheets/ca-ab/math/", "en", "Kindergarten – Mathematics 31 · Alberta curriculum"))
+OWN["en"].insert(OWN["en"].index("ca-bc") + 1, "ca-ab")
+SHORT["ca-ab"] = "K – Math 31"
+for _L, _v in {"ja": "カナダ・アルバータ州", "zh": "加拿大·艾伯塔省", "tw": "加拿大・亞伯達省", "ko": "캐나다 · 앨버타주",
+               "th": "แคนาดา · แอลเบอร์ตา"}.items():
+    CC[_L]["ca-ab"] = _v
+for _L in LANGS:
+    CC[_L].setdefault("ca-ab", CC[_L]["ca-bc"].split("·")[0].rstrip() + " · Alberta")
+assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS)
+NK = len(MATH)
+NC = len({m[0].split("-")[0] for m in MATH})

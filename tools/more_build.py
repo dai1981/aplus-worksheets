@@ -384,6 +384,11 @@ def collect(rel_srcs, base, conv):
         vs = v.get("sets") or []
         if len(vs) != len(sets):
             continue
+        if v.get("more"):                 # the source unit's own extra questions too
+            try:
+                vs = [dict(st, items=list(st.get("items") or []) + list(m)) for st, m in zip(vs, unpack(v["more"]))]
+            except Exception:
+                pass
         for i, s in enumerate(vs):
             for it in s.get("items") or []:
                 if len(extra[i]) >= MAX:
@@ -419,6 +424,13 @@ def port_units():
     for sg, mg in my_port.CONF["maths"]["gmap"].items():
         for p in glob.glob(os.path.join(ROOT, "content", "my", "maths", mg, "*.json")):
             out.append((p, ["sg/maths/%s/%s" % (sg, os.path.basename(p))], my_port.conv_item))
+    import ab_port
+    for g in ab_port.GRADES:
+        src = {r.split("/")[1]: r for r in ab_port.units(g)}
+        for p in glob.glob(os.path.join(ROOT, "content", "ca-ab", "math", g, "*.json")):
+            slug = os.path.basename(p)[:-5]
+            if slug in src:
+                out.append((p, ["ca-bc/math/%s.json" % src[slug]], ab_port.conv_item))
     return out
 
 
@@ -567,7 +579,7 @@ def recipes_for(rel):
             out.append(("gen", [b]))
     n = num(g)
     R = []
-    if cc in ("ie", "nz", "my"):
+    if cc in ("ie", "nz", "my", "ca-ab"):
         return [("port", [])]
     if cc in ("no", "dk"):
         return [("nordic", [cc])]

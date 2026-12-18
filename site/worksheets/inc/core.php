@@ -2124,7 +2124,7 @@ function subject_standard($country, $subject) {
    (e.g. Year 5 exists for both the UK and Australia). Returns '' when the title is already unique. */
 function country_tag($cc, $sub = '') {
     if ($cc === 'us') return $sub === 'science' ? 'NGSS' : ($sub === 'english' ? 'US' : ($sub === 'computer-science' ? 'CSTA' : 'Common Core'));
-    static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'ie' => 'Ireland', 'au' => 'Australia', 'nz' => 'New Zealand', 'my' => 'Malaysia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC',
+    static $m = array('us-tx' => 'Texas TEKS', 'uk' => 'UK', 'ie' => 'Ireland', 'au' => 'Australia', 'nz' => 'New Zealand', 'my' => 'Malaysia', 'ca-on' => 'Ontario', 'ca-bc' => 'BC', 'ca-ab' => 'Alberta',
         'sg' => 'Singapore', 'in' => 'CBSE', 'ng' => 'Nigeria', 'ph' => 'Philippines', 'za' => 'South Africa',
         'de' => 'Deutschland', 'ch' => 'Schweiz', 'at' => 'Österreich', 'es' => 'España', 'ar' => 'Argentina', 'mx' => 'México',
         'fr' => 'France', 'be-fr' => 'Belgique', 'nl' => 'Nederland', 'be-vl' => 'Vlaanderen');
@@ -2139,6 +2139,7 @@ function grade_standard($country, $grade) {
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'a-level') return 'GCE AS and A level subject content (DfE, England)';
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'hsc') return 'NESA Stage 6 syllabuses (Higher School Certificate, New South Wales)';
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'vce') return 'VCAA VCE study designs (Victorian Certificate of Education)';
+    if ($grade && $country['code'] === 'ca-ab' && isset($grade['subject']) && $grade['subject'] === 'math') { if (strpos($grade['slug'], 'mathematics-') === 0) return 'Alberta Program of Studies: ' . $grade['name']; if (in_array($grade['slug'], array('grade-7', 'grade-8', 'grade-9'), true)) return 'Alberta Program of Studies: Mathematics Kindergarten to Grade 9 (2016)'; return 'Alberta Mathematics Kindergarten to Grade 6 Curriculum (2022)'; }
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'fsa') return 'BC Foundation Skills Assessment (FSA)';
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'graduation-assessments') return 'BC Graduation Numeracy and Literacy Assessments';
     if ($grade && isset($grade['subject']) && $grade['subject'] === 'eqao') return ($grade['slug'] === 'osslt' ? 'Ontario Secondary School Literacy Test (OSSLT, EQAO)' : ($grade['slug'] === 'grade-9-mathematics' ? 'EQAO Grade 9 Assessment of Mathematics' : 'EQAO Assessment of Reading, Writing and Mathematics'));

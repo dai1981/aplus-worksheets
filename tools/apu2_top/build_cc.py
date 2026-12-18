@@ -63,18 +63,18 @@ C = {
        ("Which year should my child start with?", "Start with your child's current year. If it feels hard, go back one year for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
  "ca": dict(
-  title="Free Math, Language, Science and Computer Science Quizzes & Worksheets for Canada: Ontario and BC | aplus",
-  desc="Free math, language and English, science and computer science worksheets matched to the Ontario and British Columbia curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
+  title="Free Math, Language, Science and Computer Science Quizzes & Worksheets for Canada: Ontario, BC and Alberta | aplus",
+  desc="Free math, language and English, science and computer science worksheets matched to the Ontario, British Columbia and Alberta curricula, from Kindergarten to Grade 12. Each topic has a short lesson, 100 questions with answers and a printable PDF. No sign-up.",
   h1="Free worksheets<br><em>for your province and grade.</em>",
-  hp="Matched to the Ontario and BC curricula. A short lesson, 100 practice questions and a printable PDF for every topic.",
+  hp="Matched to the Ontario, BC and Alberta curricula. A short lesson, 100 practice questions and a printable PDF for every topic.",
   locale="en-CA", subj=[
    ("math", "Math worksheets by grade", "Pick your province and grade, then a topic. Read the lesson, practise online and print the worksheet.",
-    [("Ontario", "ca-on", "math", "Ontario Curriculum"), ("British Columbia", "ca-bc", "math", "BC Curriculum")]),
+    [("Ontario", "ca-on", "math", "Ontario Curriculum"), ("British Columbia", "ca-bc", "math", "BC Curriculum"), ("Alberta", "ca-ab", "math", "Alberta Curriculum")]),
    ("science", "Science worksheets by grade", "Short lessons with diagrams, 100 practice questions and a printable worksheet for every topic.",
     [("Ontario", "ca-on", "science", "Ontario Curriculum"), ("British Columbia", "ca-bc", "science", "BC Curriculum")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
-       ("Do they match the Ontario and BC curricula?", "Yes. Ontario topics follow the Ontario Curriculum, and BC topics follow BC's Curriculum. The expectation or learning standard is shown on each page."),
-       ("My province is not Ontario or BC. Can I still use them?", "Yes. Most topics are taught in the same grade across Canada. Pick the grade your child is in, or the topic name you need."),
+       ("Do they match the Ontario, BC and Alberta curricula?", "Yes. Ontario topics follow the Ontario Curriculum, BC topics follow BC's Curriculum, and Alberta math topics follow the Alberta math curriculum. The expectation or learning standard is shown on each page."),
+       ("My province is not Ontario, BC or Alberta. Can I still use them?", "Yes. Most topics are taught in the same grade across Canada. Pick the grade your child is in, or the topic name you need."),
        ("What does each topic include?", FREE),
        ("Which grade should my child start with?", "Start with your child's current grade. If it feels hard, go back one grade for a quick review."),
        ("Can teachers use them in class?", "Yes. You can print and copy the worksheets for home and classroom use.")]),
@@ -128,7 +128,7 @@ def build(c):
         for sub, cc, subj, std in parts:
             if cc not in ccs:
                 ccs.append(cc)
-    LBL = {"us": "Common Core · NGSS · CSTA", "us-tx": "Texas (TEKS)", "ca-on": "Ontario", "ca-bc": "British Columbia"}
+    LBL = {"us": "Common Core · NGSS · CSTA", "us-tx": "Texas (TEKS)", "ca-on": "Ontario", "ca-bc": "British Columbia", "ca-ab": "Alberta"}
     items, tot, body = [], 0, ""
     for cc in ccs:
         crow = [x for x in cards.CAT["countries"] if x["code"] == cc][0]
@@ -146,7 +146,7 @@ def build(c):
                 tot += len(us)
                 sl = sb["name"] if (sb["slug"] in ("spanish", "french", "german") or any(ch.isupper() for ch in sb["name"][1:])) else sb["name"].lower()
                 label = name if sb["name"].lower() in name.lower() else "%s %s" % (name, sl)
-                items.append(("%s%s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc") else "", label),
+                items.append(("%s%s worksheets" % (LBL[cc] + " " if cc in ("us-tx", "ca-on", "ca-bc", "ca-ab") else "", label),
                               "%s/worksheets/%s/%s/%s/" % (SITE, cc, sb["slug"], slug)))
     h2w = "Quizzes & worksheets by subject and %s" % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
     lead = "Pick a subject, then a %s. Each topic has a short lesson, 100 practice questions and a printable worksheet." % ("year" if c in ("uk", "au") else "level" if c == "sg" else "grade")
@@ -235,7 +235,7 @@ def build_about(c):
         for _, cc, _, _ in parts:
             if cc not in ccs:
                 ccs.append(cc)
-    PROV = {"us": "", "us-tx": "Texas", "ca-on": "Ontario", "ca-bc": "British Columbia"}
+    PROV = {"us": "", "us-tx": "Texas", "ca-on": "Ontario", "ca-bc": "British Columbia", "ca-ab": "Alberta"}
     tot = sum(cards.count(cc, sb["slug"]) for cc in ccs for sb in cards.subjects(cc))
     body = re.sub(r'<div class="s3"><b>[^<]*</b><span>(Maths?) topics', lambda m: '<div class="s3"><b>%s</b><span>Topics in %s, %s' % ("{:,}".format(tot), m.group(1).lower(), SUBJ_EN[c]), body, count=1)
     lists = ""

@@ -370,6 +370,11 @@ if (preg_match('/^grade-(\d+)$/', $grade['slug'], $gm) && ($country['code'] === 
 } elseif ($country['code'] === 'ca-bc' && preg_match('/^(?:computer-(?:studies|science|programming)|foundations-and-pre-calculus|foundations-of-mathematics|pre-calculus|calculus)-(\d+)$/', $grade['slug'], $gm)) {
     $lr['typicalAgeRange'] = ((int)$gm[1] + 5) . '-' . ((int)$gm[1] + 6);   // B.C.: Computer Science 11 = Grade 11, age 16-17
     $lr['educationalLevel'] = array($grade['name'], 'Grade ' . $gm[1], 'Secondary school');
+} elseif ($country['code'] === 'ca-ab' && preg_match('/^mathematics-(\d)0?/', $grade['slug'], $gm)) {
+    $ag = array('mathematics-10c' => 15, 'mathematics-20-1' => 16, 'mathematics-20-2' => 16, 'mathematics-30-1' => 17, 'mathematics-30-2' => 17, 'mathematics-31' => 17);   // Alberta: Mathematics 10C = Grade 10
+    $a0 = isset($ag[$grade['slug']]) ? $ag[$grade['slug']] : 15;
+    $lr['typicalAgeRange'] = $a0 . '-' . ($a0 + 1);
+    $lr['educationalLevel'] = array($grade['name'], 'Grade ' . ($a0 - 5), 'High school');
 } elseif ($country['code'] === 'ie' && isset(array('senior-infants' => 1, 'first-class' => 1, 'second-class' => 1, 'third-class' => 1, 'fourth-class' => 1, 'fifth-class' => 1, 'sixth-class' => 1, 'first-year' => 1, 'second-year' => 1, 'third-year' => 1, 'fifth-year' => 1, 'sixth-year' => 1)[$grade['slug']])) {
     $iy = array('senior-infants' => 5, 'first-class' => 6, 'second-class' => 7, 'third-class' => 8, 'fourth-class' => 9, 'fifth-class' => 10, 'sixth-class' => 11, 'first-year' => 12, 'second-year' => 13, 'third-year' => 14, 'fifth-year' => 16, 'sixth-year' => 17);   // Ireland: 1st Class = age 6-7, 1st Year = age 12-13
     $lr['typicalAgeRange'] = $iy[$grade['slug']] . '-' . ($iy[$grade['slug']] + 1);
@@ -420,7 +425,7 @@ if ($faq) {
     echo jsonld(array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $qs));
 }
 // country name for "where do I stand" (the server counts Texas with the US and Ontario / BC with Canada)
-$__cc = array('us-tx' => 'us', 'ca-on' => 'ca', 'ca-bc' => 'ca');
+$__cc = array('us-tx' => 'us', 'ca-on' => 'ca', 'ca-bc' => 'ca', 'ca-ab' => 'ca');
 $__cn = isset($__cc[$country['code']]) ? ($__cc[$country['code']] === 'ca' ? 'Canada' : get_country('us')['name']) : $country['name'];
 $__rcc = isset($__cc[$country['code']]) ? $__cc[$country['code']] : ($country['code'] === 'uk' ? 'gb' : $country['code']);
 // ranking button: countries compared in this unit's field (fractions, ratios, …; inc/fields.php), or this unit when it is in no field

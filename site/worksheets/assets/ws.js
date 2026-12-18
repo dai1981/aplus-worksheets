@@ -1102,11 +1102,11 @@
   // Country of the page, as the server counts it (Texas with the US, Ontario / BC with Canada, England as gb)
   function pageCC() {
     var m = /^\/worksheets\/([a-z-]+)\//.exec(location.pathname), c = m ? m[1] : "";
-    return { "us-tx": "us", "ca-on": "ca", "ca-bc": "ca", uk: "gb" }[c] || c;
+    return { "us-tx": "us", "ca-on": "ca", "ca-bc": "ca", "ca-ab": "ca", uk: "gb" }[c] || c;
   }
   function pageRg() {
     var m = /^\/worksheets\/([a-z-]+)\//.exec(location.pathname);
-    return m ? ({ "us-tx": "TX", "ca-on": "ON", "ca-bc": "BC" }[m[1]] || "") : "";
+    return m ? ({ "us-tx": "TX", "ca-on": "ON", "ca-bc": "BC", "ca-ab": "AB" }[m[1]] || "") : "";
   }
   // the area chosen on this device (shared with Quiz together's waiting screen)
   function myRg(cc) { var a = rd("mq:area", null); return a && a.cc === cc && a.rg ? a.rg : ""; }

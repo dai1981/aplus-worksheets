@@ -37,7 +37,7 @@ function tool_text($code) { return tool_json($code); }
 function grade_tools() { return tool_json('grades'); }
 /* Texas uses the page of the United States, British Columbia the page of Canada */
 function grade_tool_country($cc) {
-    static $A = array('us-tx' => 'us', 'ca-bc' => 'ca-on');
+    static $A = array('us-tx' => 'us', 'ca-bc' => 'ca-on', 'ca-ab' => 'ca-on');
     $cc = isset($A[$cc]) ? $A[$cc] : $cc; $G = grade_tools();
     return isset($G[$cc]) && tools_live_cc($cc) ? $cc : null;
 }

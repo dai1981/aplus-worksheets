@@ -2085,8 +2085,8 @@ function topic_defs($country = null, $subject = null) {
         $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^rates-of-change-and-limits$|^the-derivative-and-the-power-rule$|^product-quotient-and-chain-rules$|^derivatives-of-exponential-and-trigonometric-functions$|^curve-sketching-and-optimization$/';
         foreach ($d as $k => $v) if ($k !== 'calculus') $d[$k]['out'] = substr($d[$k]['out'], 0, -1) . '|^rates-of-change-and-limits$|^the-derivative-and-the-power-rule$|^product-quotient-and-chain-rules$|^derivatives-of-exponential-and-trigonometric-functions$|^curve-sketching-and-optimization$/';
     }
-    if ($country === 'ca-bc') {
-        // B.C. Calculus 12
+    if ($country === 'ca-bc' || $country === 'ca-ab') {
+        // B.C. Calculus 12 and Alberta Mathematics 31 (same units)
         $d['calculus']['name'] = 'Calculus';
         $d['calculus']['blurb'] = 'Limits and continuity, the definition of the derivative, the rules of differentiation, related rates and optimization, antiderivatives, definite integrals, areas between curves and differential equations.';
         $d['calculus']['in'] = substr($d['calculus']['in'], 0, -1) . '|^limits-and-the-derivative$|^continuity-and-differentiability$|^derivatives-tangents|^product-and-quotient-rules$|^applications-of-derivatives$|^antiderivatives|^integration-techniques$|^areas-between-curves$|^differential-equations$/';
