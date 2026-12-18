@@ -596,17 +596,28 @@
   function rkKey() { var k = null; try { k = localStorage.getItem("gm:k"); if (!k) { var a = new Uint8Array(18); crypto.getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"[x & 63]; }).join(""); localStorage.setItem("gm:k", k); } } catch (e) { k = "tmp" + Date.now() + "abcdefghijk"; } return k; }
   function rkCC() { var c = ""; try { c = localStorage.getItem("gm:cc") || ""; if (!c) { var a = JSON.parse(localStorage.getItem("mq:area") || "null"); if (a && a.cc) c = String(a.cc).split("-")[0]; } } catch (e) {} if (c === "uk") c = "gb";
     if (!c) (navigator.languages || [navigator.language || ""]).some(function (l) { var m = /-([A-Za-z]{2})$/.exec(l || ""); if (m) { c = m[1].toLowerCase(); return true; } }); return /^[a-z]{2}$/.test(c) ? c : ""; }
+  /* the area inside the country (prefecture, state, région …): the one chosen for the quizzes (mq:area), names from the shared list on eigo-duke.com */
+  function rkRG(cc) { try { var a = JSON.parse(localStorage.getItem("mq:area") || "null"), c = a && a.cc ? String(a.cc).split("-")[0] : ""; if (c === "uk") c = "gb"; return cc && c === cc && /^[A-Z0-9]{1,3}$/.test(a.rg || "") ? a.rg : ""; } catch (e) { return ""; } }
+  var rkGW = null;
+  function rkGeo(cb) { if (window.MQ_GEO) return cb(window.MQ_GEO); if (rkGW) return rkGW.push(cb); rkGW = [cb]; var sc = document.createElement("script"); sc.src = "https://www.eigo-duke.com/common/js/mq-geo.js?v=20261129a"; sc.async = true;
+    sc.onload = sc.onerror = function () { var l = rkGW; rkGW = null; l.forEach(function (f) { f(window.MQ_GEO || null); }); }; document.head.appendChild(sc); }
+  function rkLi() { var l = String(LG || "en").toLowerCase(); return /^zh-(cn|hans)/.test(l) ? 9 : /^zh/.test(l) ? 2 : /^ko/.test(l) ? 8 : /^id/.test(l) ? 10 : /^tr/.test(l) ? 11 : /^sv/.test(l) ? 12 : /^vi/.test(l) ? 13 : /^de/.test(l) ? 3 : /^fr/.test(l) ? 4 : /^it/.test(l) ? 5 : /^es/.test(l) ? 6 : /^pt/.test(l) ? 7 : 1; }
+  function rkRgName(G, cc, rg) { var c = G && G.c[cc], n = ""; if (c) c.r.forEach(function (r) { if (r[0] === rg) { var p = String(r[1]).split("|"); n = p.length < 2 ? p[0] : ((c.nl || [0]).indexOf(rkLi()) >= 0 ? p[0] : p[1]); } }); return n || rg; }
   function rkBox(game) {
     var box = E("div", { className: "grk", hidden: true, "aria-live": "polite" }), dn = null, last = null, vw = false; try { dn = new Intl.DisplayNames([LG], { type: "region" }); } catch (e) {}
     function cn(c) { try { return dn ? dn.of(c.toUpperCase()) : c.toUpperCase(); } catch (e) { return c.toUpperCase(); } }
     function line(l, r) { var t = r[1], pct = Math.max(1, Math.ceil(r[0] / t * 100)); return E("div", { className: "grk-r" }, [E("span", { x: l }), E("b", { x: t >= 10 ? u.rk_top.replace("%s", pct + "%") : "" }), E("small", { x: u.rk_no.replace("%a", nf(r[0], 0)).replace("%b", nf(t, 0)) })]); }
-    function send(m, s, cc) { if (!/^[a-z]{2}$/.test(cc)) cc = ""; fetch(SRC.replace(/assets\/tools\.js.*$/, "api/game.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "s", g: game, m: String(m), s: s, cc: cc, k: rkKey() }) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.w) { show(j, cc); try { localStorage.setItem("gm:last:" + game, JSON.stringify({ m: String(m), b: j.b })); } catch (e) {} } }).catch(function () {}); }
-    function view(m, s, cc) { if (!/^[a-z]{2}$/.test(cc)) cc = ""; vw = true; last = [m, s]; fetch(SRC.replace(/assets\/tools\.js.*$/, "api/game.php") + "?a=b&g=" + game + "&m=" + encodeURIComponent(m) + "&s=" + s + "&cc=" + cc).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.w) show(j, cc); }).catch(function () {}); }
-    function show(j, cc) { box.textContent = ""; box.hidden = false; box.appendChild(E("div", { className: "grk-h" }, [E("b", { x: u.rk_t }), E("span", { x: u.rk_best + ": " + nf(j.b, 0) })]));
-      box.appendChild(line(u.rk_world, j.w)); if (j.c) box.appendChild(line(cn(cc), j.c));
+    function send(m, s, cc) { if (!/^[a-z]{2}$/.test(cc)) cc = ""; fetch(SRC.replace(/assets\/tools\.js.*$/, "api/game.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "s", g: game, m: String(m), s: s, cc: cc, rg: rkRG(cc), k: rkKey() }) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.w) { show(j, cc); try { localStorage.setItem("gm:last:" + game, JSON.stringify({ m: String(m), b: j.b })); } catch (e) {} } }).catch(function () {}); }
+    function view(m, s, cc) { if (!/^[a-z]{2}$/.test(cc)) cc = ""; vw = true; last = [m, s]; fetch(SRC.replace(/assets\/tools\.js.*$/, "api/game.php") + "?a=b&g=" + game + "&m=" + encodeURIComponent(m) + "&s=" + s + "&cc=" + cc + "&rg=" + rkRG(cc)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.w) show(j, cc); }).catch(function () {}); }
+    function show(j, cc) { if (j.r && !window.MQ_GEO) return rkGeo(function () { show1(j, cc); }); show1(j, cc); }
+    function show1(j, cc) { box.textContent = ""; box.hidden = false; box.appendChild(E("div", { className: "grk-h" }, [E("b", { x: u.rk_t }), E("span", { x: u.rk_best + ": " + nf(j.b, 0) })]));
+      if (j.r) box.appendChild(line(rkRgName(window.MQ_GEO, cc, rkRG(cc)), j.r));          // your place first: your area, your country, then the world
+      if (j.c) box.appendChild(line(cn(cc), j.c)); box.appendChild(line(u.rk_world, j.w));
       var list = RKC.slice(); if (cc && list.indexOf(cc) < 0) list.push(cc); list.sort(function (a, b) { return cn(a).localeCompare(cn(b), LG); });
       var s = sel([["", "—"]].concat(list.map(function (c) { return [c, cn(c)]; })), cc, function () { try { localStorage.setItem("gm:cc", this.value); } catch (e) {} if (last) (vw ? view : send)(last[0], last[1], this.value); }); s.setAttribute("aria-label", u.rk_cty);
-      box.appendChild(E("label", { className: "grk-c" }, [u.rk_cty + " ", s])); window.atRk = j; }
+      box.appendChild(E("label", { className: "grk-c" }, [u.rk_cty + " ", s]));
+      if (last && u.rk_see) box.appendChild(E("a", { className: "grk-a", href: location.pathname.replace(/\/?$/, "/") + "ranking/?m=" + encodeURIComponent(last[0]), x: u.rk_see }));   // countries compared: the game's ranking page (views/game_rank.php)
+      window.atRk = j; }
     box.go = function (m, s) { if (!used) return; last = [m, s]; vw = false; send(m, s, rkCC()); };
     box.view = function (m, s) { view(m, s, rkCC()); };
     return box;

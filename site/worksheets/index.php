@@ -18,6 +18,7 @@
    /worksheets/me/                            -> my progress: scores saved with a transfer code (noindex)
    /worksheets/tools/en/                      -> study tools in one language (inc/tools.php)
    /worksheets/tools/en/timer/                -> one study tool
+   /worksheets/tools/en/math-sprint/ranking/  -> ranking of one learning game (countries, your place)
    /worksheets/us/grade-calculator/           -> grade calculator of one country
 */
 require __DIR__ . '/inc/core.php';
@@ -95,9 +96,14 @@ if ($seg && $seg[0] === 'tools') {
     require_once __DIR__ . '/inc/tools.php';
     $TL = tool_langs();
     if (count($seg) === 1 && tools_live('en')) { header('Location: ' . url('tools/en/'), true, 302); exit; }
-    if (count($seg) === 1 || !isset($TL[$seg[1]]) || !tools_live($seg[1]) || count($seg) > 3) not_found();
-    if (count($seg) === 3) { $TX = tool_text($seg[1]); if (!isset($TX['tools'][$seg[2]])) not_found(); }
-    try { require __DIR__ . (count($seg) === 2 ? '/views/tools.php' : '/views/tool.php'); }
+    if (count($seg) === 1 || !isset($TL[$seg[1]]) || !tools_live($seg[1]) || count($seg) > 4) not_found();
+    if (count($seg) >= 3) { $TX = tool_text($seg[1]); if (!isset($TX['tools'][$seg[2]])) not_found(); }
+    if (count($seg) === 4) {                               // ranking of one learning game: tools/en/math-sprint/ranking/
+        require_once __DIR__ . '/inc/games.php';
+        $GMS = gm_games();
+        if ($seg[3] !== 'ranking' || !isset($GMS[$seg[2]])) not_found();
+    }
+    try { require __DIR__ . (count($seg) === 2 ? '/views/tools.php' : (count($seg) === 4 ? '/views/game_rank.php' : '/views/tool.php')); }
     catch (PDOException $e) { http_response_code(503); header('Retry-After: 120'); echo 'Temporarily unavailable. Please try again in a moment.'; }
     exit;
 }
