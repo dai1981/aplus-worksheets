@@ -3823,7 +3823,11 @@ UK / Driving Theory Test（Great Britain の車の theory test の練習。The H
 CA / G1 Knowledge Test・ICBC Knowledge Test（Ontario の G1 筆記試験（Official MTO Driver’s Handbook）と B.C. の ICBC knowledge test（Learn to Drive Smart）の練習。1 単元 1000 問）— country `ca-on` の subject `g1-test`（name「G1 Knowledge Test」、sort 7）、`ca-bc` の `knowledge-test`（name「ICBC Knowledge Test」、sort 8）、grade は両方 `road-signs`・`rules-of-the-road`・`safe-driving`（各 4 単元）。
 生成は `python3 tools/drv.py ca-on|ca-bc <grade> [slug|番号] [--dry]`（drv.CONF の ca-on・ca-bc、seed は 9600000・9700000 + 10000 × grade + sort。CA_WORDS で米国・英国の綴りと語を止める：colour・metre・kilometre・licence（名詞）・tire・curb・railway）。
 単元は `tools/ca_drv_d1.py`（標識・信号・路面表示）・`ca_drv_d2.py`（優先・速度と車間・追い越しと高速とスクールバス・右左折と駐車）・`ca_drv_d3.py`（段階免許と点数・飲酒と注意散漫・冬と夜・共有と緊急）の units(cc)（州で文と答えが違う：rows(cc, ("both", …), ("on", …), ("bc", …))）。州の数値は `tools/ca_drv_p.py` の P（消火栓 3 m／5 m、ヘッドライトの時間、flashing green、自転車との間隔、段階免許）。標識の絵は `tools/ca_drv_signs.py`（71 枚、prov で州だけの標識）、絵と場面の問題は `ca_drv_q.py`。
-長い正解の誤答は tools/distractors/ca_drv.json。catalog は `python3 tools/ca_drv_catalog.py`。州の規則が変わったら ca_drv_p.py と d3 の LIC・IMP の文を直す次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
+長い正解の誤答は tools/distractors/ca_drv.json。catalog は `python3 tools/ca_drv_catalog.py`。州の規則が変わったら ca_drv_p.py と d3 の LIC・IMP の文を直す
+AU / Driver Knowledge Test（NSW の DKT（learner licence）の練習。NSW Road User Handbook と Australian Road Rules。州で違う細かい点は「in NSW」と書く。1 単元 1000 問）— country `au`、subject `dkt`（name「Driver Knowledge Test」、sort 10）、grade `road-signs`・`road-rules`・`safe-driving`（各 4 単元）。is_exam_subject・grade_standard・subject_standard、home_text・cards の car、build_cc の ADULT に dkt。
+生成は `python3 tools/drv.py au <grade> [slug|番号] [--dry]`（drv.CONF["au"]、seed は 9800000 + 10000 × grade + sort。AU_WORDS で米国・カナダの語（color・meter・license・curb・tire・yield・sidewalk・province など）を止める）。
+単元は `tools/au_drv_d1.py`（標識・信号・路面表示、school zone の時刻）・`au_drv_d2.py`（優先とラウンドアバウト・速度と車間・追い越しと共有・駐車）・`au_drv_d3.py`（L/P1/P2 と点数・log book・アルコールと疲労とスマホ・危険と天候・シートベルトと子ども・事故）。標識の絵は `tools/au_drv_signs.py`（77 枚、カンガルー・ウォンバットなど）、絵と場面の問題は `au_drv_q.py`（左折は赤で不可（標識があるときだけ）、信号が消えていたら右優先）。
+長い正解の誤答は tools/distractors/au_dkt.json。catalog は `python3 tools/au_dkt_catalog.py`次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
 

@@ -27,6 +27,11 @@ CA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 CA_GRADES = {"road-signs": (1, "Road Signs", "ca_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ca_drv_d2"),
              "safe-driving": (3, "Safe Driving", "ca_drv_d3")}
 
+AU_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|province|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|yield|yields|yielding|"
+                      r"parking lot|hood|trunk|windshield|turn signals?|lorry|recognize|recognized|counterclockwise|traffic control person)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -55,6 +60,16 @@ CONF = {
         note=("Questions follow B.C.’s Motor Vehicle Act and ICBC’s Learn to Drive Smart guide. "
               "Laws, fines and fees change from time to time, so check the current guide before your test."),
         grades=CA_GRADES),
+    "au": dict(
+        country="au", subject="dkt", seed=9800000, bad=AU_WORDS,
+        seo="DKT Practice Test: %s – 1000 Questions with Answers",
+        code="Driver Knowledge Test: %s",
+        tail=" (practice for the NSW Driver Knowledge Test (DKT) for a learner licence, based on the NSW Road User Handbook and the Australian Road Rules)",
+        note=("Questions follow the Australian Road Rules and the NSW Road User Handbook. Most road rules are the same in every state and territory, "
+              "but some limits and licence conditions differ (for example school zone times, P-plate rules and demerit points). "
+              "Check the current handbook for your state before your test."),
+        grades={"road-signs": (1, "Road Signs", "au_drv_d1"), "road-rules": (2, "Road Rules", "au_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "au_drv_d3")}),
 }
 
 
