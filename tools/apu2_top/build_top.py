@@ -256,7 +256,7 @@ for _v in VAR:
 
 CSS_TS = ("<style>.card .ts{margin:4px 0 18px;max-width:none}.card .ts-tabs button{color:var(--green-d);background:#eef3ef;border-color:var(--line)}"
           ".card .ts-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}.card .ts-tabs button.on small{color:#fff;opacity:.85}"
-          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}.mlead{margin:18px 0 0}.choice b .fl{margin-right:9px}.choice span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;vertical-align:-3px}#maths .head+.mh{margin-top:16px}</style>")
+          ".card .ts-box{border:1.5px solid var(--green);box-shadow:none}.card .ts-all{color:var(--green)}.mlead{margin:18px 0 0}.choice b .fl{margin-right:9px}.choice div>span{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fl{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);object-fit:cover;vertical-align:-3px}#maths .head+.mh{margin-top:16px}</style>")
 
 
 def build_index(L):
