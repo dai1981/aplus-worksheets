@@ -21,6 +21,12 @@ US_WORDS = re.compile(r"\b(color|colors|colored|center|centered|favorite|behavio
                       r"crosswalk|crosswalks|license|licenses|labeled|traveling|traveled|meters|kilometers|liter|liters|defense|gray|"
                       r"trunk|hood|windshield|parking lot|turn signal|turn signals|stick shift)\b", re.I)
 
+CA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|your state|"
+                      r"lorry|motorway|kerb|tyre|tyres|petrol|carriageway|give way)\b", re.I)
+CA_GRADES = {"road-signs": (1, "Road Signs", "ca_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ca_drv_d2"),
+             "safe-driving": (3, "Safe Driving", "ca_drv_d3")}
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -33,6 +39,22 @@ CONF = {
         grades={"road-and-traffic-signs": (1, "Road and Traffic Signs", "uk_drv_d1"),
                 "rules-of-the-road": (2, "Rules of the Road", "uk_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "uk_drv_d3")}),
+    "ca-on": dict(
+        country="ca-on", subject="g1-test", seed=9600000, bad=CA_WORDS,
+        seo="G1 Practice Test: %s – 1000 Questions with Answers",
+        code="G1 knowledge test: %s",
+        tail=" (practice for the Ontario G1 knowledge test, based on the Official MTO Driver’s Handbook)",
+        note=("Questions follow the rules in Ontario’s Highway Traffic Act and the Official MTO Driver’s Handbook. "
+              "Laws, fines and fees change from time to time, so check the current handbook before your test."),
+        grades=CA_GRADES),
+    "ca-bc": dict(
+        country="ca-bc", subject="knowledge-test", seed=9700000, bad=CA_WORDS,
+        seo="ICBC Practice Test: %s – 1000 Questions with Answers",
+        code="ICBC knowledge test: %s",
+        tail=" (practice for the ICBC Class 7L knowledge test in British Columbia, based on Learn to Drive Smart)",
+        note=("Questions follow B.C.’s Motor Vehicle Act and ICBC’s Learn to Drive Smart guide. "
+              "Laws, fines and fees change from time to time, so check the current guide before your test."),
+        grades=CA_GRADES),
 }
 
 
@@ -96,7 +118,8 @@ def build(cc, grade, u, dry=False):
 
 
 def units(cc, grade):
-    return importlib.import_module(CONF[cc]["grades"][grade][2]).UNITS
+    m = importlib.import_module(CONF[cc]["grades"][grade][2])
+    return m.units(cc) if hasattr(m, "units") else m.UNITS
 
 
 def report(u, unit):

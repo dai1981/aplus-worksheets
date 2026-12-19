@@ -332,7 +332,7 @@ function subject_look($slug) {
         'hspt' => array('hourglass', '#9b2c2c', '#fdf0ec'),
         'citizenship-test' => array('capitol', '#2c7a7b', '#e8f7f7'),
         'comptia' => array('chip', '#6b46c1', '#f3efff'),
-        'dmv' => array('car', '#2b6cb0', '#ebf4ff'), 'theory-test' => array('car', '#2b6cb0', '#ebf4ff')
+        'dmv' => array('car', '#2b6cb0', '#ebf4ff'), 'theory-test' => array('car', '#2b6cb0', '#ebf4ff'), 'g1-test' => array('car', '#2b6cb0', '#ebf4ff'), 'knowledge-test' => array('car', '#2b6cb0', '#ebf4ff')
     );
     return isset($L[$slug]) ? $L[$slug] : null;
 }

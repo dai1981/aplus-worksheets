@@ -3819,7 +3819,11 @@ us_dmv.py の汎用の maker：Q&A の行（m_qa）、事実の文 "a stop sign 
 UK / Driving Theory Test（Great Britain の車の theory test の練習。The Highway Code に沿った選択式。hazard perception はなし。1 単元 1000 問）— country `uk`、subject `theory-test`（name「Driving Theory Test」、sort 12）、grade `road-and-traffic-signs`・`rules-of-the-road`・`safe-driving`（各 4 単元）。is_exam_subject・gs()・grade_standard・subject_standard、home_text・cards の car、build_cc の ADULT に theory-test。
 生成は `python3 tools/drv.py uk <grade> [slug|番号] [--dry]`（drv.py が米国以外の運転試験の共通エンジン：CONF[国]（country・subject・seed・bad（その国で使わない綴り・語）・seo・code・tail・grades）、U(...) と makers は us_dmv.makers_for の qa・tf を使い、自前の場面の問題は own。seed は 9500000 + 10000 × grade + sort。report が問題の型と「Read these…／How many…」の割合（combos、36% 以下を目安）を出す）。
 単元は `tools/uk_drv_d1.py`（標識・路面表示・信号）・`uk_drv_d2.py`（交差点とラウンドアバウト（first exit は左、時計の位置で出口）・速度と停止距離（Highway Code の表）・motorway・追い越しと駐車）・`uk_drv_d3.py`（アルコール（England/Wales 80 mg・35 µg、Scotland 50・22）・危険の予測・車両・書類と事故（DR ABC、CPR 100–120 回）)。標識の絵は `tools/uk_drv_signs.py`（左側通行、信号の順は red, red and amber, green, amber）、標識の問題は `uk_drv_q.py`。町の名前は架空（Millbrook など）。
-長い正解の誤答は tools/distractors/uk_theory.json。catalog は `python3 tools/uk_theory_catalog.py`。次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
+長い正解の誤答は tools/distractors/uk_theory.json。catalog は `python3 tools/uk_theory_catalog.py`。
+CA / G1 Knowledge Test・ICBC Knowledge Test（Ontario の G1 筆記試験（Official MTO Driver’s Handbook）と B.C. の ICBC knowledge test（Learn to Drive Smart）の練習。1 単元 1000 問）— country `ca-on` の subject `g1-test`（name「G1 Knowledge Test」、sort 7）、`ca-bc` の `knowledge-test`（name「ICBC Knowledge Test」、sort 8）、grade は両方 `road-signs`・`rules-of-the-road`・`safe-driving`（各 4 単元）。
+生成は `python3 tools/drv.py ca-on|ca-bc <grade> [slug|番号] [--dry]`（drv.CONF の ca-on・ca-bc、seed は 9600000・9700000 + 10000 × grade + sort。CA_WORDS で米国・英国の綴りと語を止める：colour・metre・kilometre・licence（名詞）・tire・curb・railway）。
+単元は `tools/ca_drv_d1.py`（標識・信号・路面表示）・`ca_drv_d2.py`（優先・速度と車間・追い越しと高速とスクールバス・右左折と駐車）・`ca_drv_d3.py`（段階免許と点数・飲酒と注意散漫・冬と夜・共有と緊急）の units(cc)（州で文と答えが違う：rows(cc, ("both", …), ("on", …), ("bc", …))）。州の数値は `tools/ca_drv_p.py` の P（消火栓 3 m／5 m、ヘッドライトの時間、flashing green、自転車との間隔、段階免許）。標識の絵は `tools/ca_drv_signs.py`（71 枚、prov で州だけの標識）、絵と場面の問題は `ca_drv_q.py`。
+長い正解の誤答は tools/distractors/ca_drv.json。catalog は `python3 tools/ca_drv_catalog.py`。州の規則が変わったら ca_drv_p.py と d3 の LIC・IMP の文を直す次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
 
