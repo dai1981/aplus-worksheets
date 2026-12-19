@@ -326,6 +326,10 @@ function subject_look($slug) {
         'diploma-exams' => array('scroll', '#805ad5', '#f3efff'),
         'map-growth' => array('target', '#2b6cb0', '#ebf4ff'),
         'i-ready' => array('star', '#c05621', '#fff3e8'),
+        'psat' => array('cap', '#2b6cb0', '#ebf4ff'),
+        'isee' => array('shield', '#2f855a', '#e9f7ef'),
+        'ssat' => array('flag', '#b7791f', '#fdf6e3'),
+        'hspt' => array('hourglass', '#9b2c2c', '#fdf0ec'),
         'citizenship-test' => array('capitol', '#2c7a7b', '#e8f7f7'),
         'comptia' => array('chip', '#6b46c1', '#f3efff')
     );
