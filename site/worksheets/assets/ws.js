@@ -1762,3 +1762,52 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+/* Back-to-top button: appears softly after scrolling down, scrolls up with a slow start */
+(function () {
+  if (window.__apTop) return; window.__apTop = 1;
+  var d = document, w = window;
+  function init() {
+    if (d.getElementById("ap-top")) return;
+    var st = d.createElement("style");
+    st.textContent = "#ap-top{position:fixed;right:18px;bottom:22px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;background:#006633;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,60,30,.32);opacity:0;transform:translateY(18px) scale(.8);pointer-events:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),background .2s}"
+      + "#ap-top.on{opacity:.94;transform:none;pointer-events:auto}#ap-top:hover{background:#004d26;opacity:1}#ap-top:focus-visible{outline:3px solid #f0a500;outline-offset:2px}"
+      + "#ap-top svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#ap-top:hover svg{transform:translateY(-2px)}"
+      + "@media(max-width:600px){#ap-top{right:14px;bottom:16px;width:48px;height:48px}}@media print{#ap-top{display:none}}"
+      + "@media(prefers-reduced-motion:reduce){#ap-top{transition:opacity .2s}}";
+    d.head.appendChild(st);
+    var b = d.createElement("button");
+    b.id = "ap-top"; b.type = "button";
+    var lab = ({ja: "トップへ戻る", de: "Nach oben", fr: "Haut de page", es: "Volver arriba", it: "Torna su", pt: "Voltar ao topo", nl: "Naar boven", pl: "Do góry", sv: "Till toppen", nb: "Til toppen", da: "Til toppen", tr: "Başa dön", id: "Kembali ke atas", vi: "Lên đầu trang", th: "กลับขึ้นด้านบน", ko: "맨 위로", zh: "回到顶部"})[(d.documentElement.lang || "en").slice(0, 2)] || "Back to top";
+    b.setAttribute("aria-label", lab); b.title = lab;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+    d.body.appendChild(b);
+    var shown = false, tick = false;
+    function check() {
+      tick = false;
+      var on = (w.pageYOffset || d.documentElement.scrollTop) > Math.max(600, w.innerHeight * 1.2);
+      if (on !== shown) { shown = on; b.classList.toggle("on", on); }
+    }
+    w.addEventListener("scroll", function () { if (!tick) { tick = true; w.requestAnimationFrame(check); } }, {passive: true});
+    check();
+    var anim = 0;
+    function stop() { if (anim) { w.cancelAnimationFrame(anim); anim = 0; d.documentElement.style.scrollBehavior = ""; } }
+    ["wheel", "touchstart", "keydown"].forEach(function (e) { w.addEventListener(e, stop, {passive: true}); });
+    b.addEventListener("click", function () {
+      stop();
+      var y0 = w.pageYOffset || d.documentElement.scrollTop;
+      if (y0 <= 0) return;
+      if (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) { w.scrollTo(0, 0); return; }
+      var dur = Math.min(1300, 650 + y0 * 0.06), t0 = null;
+      d.documentElement.style.scrollBehavior = "auto";
+      function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var t = Math.min(1, (now - t0) / dur);
+        w.scrollTo(0, Math.round(y0 * (1 - ease(t))));
+        if (t < 1) anim = w.requestAnimationFrame(step); else { anim = 0; d.documentElement.style.scrollBehavior = ""; b.blur(); }
+      }
+      anim = w.requestAnimationFrame(step);
+    });
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+})();
