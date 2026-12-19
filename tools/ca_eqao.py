@@ -157,7 +157,7 @@ def gen_file(path, slug):
     pre = PREFIX.get((cc, subj))
     if not pre:
         return None
-    code = {"algebra-1": "a1", "geometry": "ge", "algebra-2": "a2", "precalculus": "pc"}.get(grade) or (("y" if cc == "au" else "g") + grade.split("-")[1])
+    code = {"algebra-1": "a1", "geometry": "ge", "algebra-2": "a2", "precalculus": "pc", "kindergarten": "k" if cc == "ca-bc" else "gk", "foundation": "f"}.get(grade) or (("y" if cc == "au" else "g") + grade.split("-")[1])
     for f in sorted(glob.glob(os.path.join(HERE, "%s%s_*.py" % (pre, code)))):
         if re.search(r"[\"']%s[\"']" % re.escape(slug), open(f).read()):
             return os.path.basename(f)

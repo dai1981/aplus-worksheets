@@ -87,7 +87,7 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
-    if _re.match(r"^(11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|ndsa|sd-saa|wy-topp|ak-star|dc-cape|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
+    if _re.match(r"^(map-growth|i-ready|11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|ndsa|sd-saa|wy-topp|ak-star|dc-cape|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
     if slug in ("social-studies", "history", "geography", "citizenship-test"): return "social"
     if slug in ("spanish", "french", "german"): return "english"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
@@ -247,6 +247,7 @@ LOOK = {"spanish": ("les", "#c53030", "#fdecec"), "french": ("lfr", "#3c5ab8", "
         "psle": ("pencil", "#9b2c2c", "#fdf0ec"), "o-level": ("cap", "#2c5282", "#ebf1fa"),
         "eqao": ("pencil", "#9b2c2c", "#fdf0ec"), "fsa": ("pencil", "#9b2c2c", "#fdf0ec"), "graduation-assessments": ("cap", "#2c5282", "#ebf1fa"),
         "pat": ("pencil", "#9b2c2c", "#fdf0ec"), "diploma-exams": ("scroll", "#805ad5", "#f3efff"),
+        "map-growth": ("target", "#2b6cb0", "#ebf4ff"), "i-ready": ("star", "#c05621", "#fff3e8"),
         "citizenship-test": ("capitol", "#2c7a7b", "#e8f7f7"), "comptia": ("chip", "#6b46c1", "#f3efff")}
 
 
