@@ -37,6 +37,10 @@ IN_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|yield|yields|yielding|freeway|"
                       r"parking lot|hood|trunk|windshield|turn signals?|recognize|recognized|counterclockwise|kangaroos?|P-plates?|demerit)\b", re.I)
 
+PH_WORDS = re.compile(r"\b(colour|colours|coloured|centre|centred|favourite|behaviour|metre|metres|kilometre|kilometres|litre|litres|tyre|tyres|kerb|kerbs|"
+                      r"licence|licences|recognise|recognised|travelling|travelled|neighbour|defence|grey|petrol|lorry|motorway|carriageway|"
+                      r"mph|miles?|feet|foot|inches|DMV|anticlockwise|signalling|signalled|kangaroos?|demerit|province of Ontario|L-plates?)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -84,6 +88,15 @@ CONF = {
               "Speed limits, fines and some rules are set or changed by each state, so check your state transport department before your test."),
         grades={"road-signs": (1, "Road Signs", "in_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "in_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "in_drv_d3")}),
+    "ph": dict(
+        country="ph", subject="lto-exam", seed=9950000, bad=PH_WORDS,
+        seo="LTO Exam Reviewer: %s – 1000 Questions with Answers",
+        code="LTO written exam: %s",
+        tail=" (practice for the LTO written (theoretical) exam for a driver's license in the Philippines, based on RA 4136, the Land Transportation and Traffic Code, and the road signs in the DPWH manual)",
+        note=("Questions follow RA 4136 (the Land Transportation and Traffic Code), the road safety laws on seat belts, helmets, child safety, drunk and distracted driving, "
+              "and the DPWH road signs manual. Fines, fees and LTO procedures change from time to time, and cities may add their own traffic rules, so check the latest LTO guidelines before your exam."),
+        grades={"road-signs": (1, "Road Signs", "ph_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ph_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "ph_drv_d3")}),
 }
 
 
