@@ -3827,7 +3827,11 @@ CA / G1 Knowledge Test・ICBC Knowledge Test（Ontario の G1 筆記試験（Off
 AU / Driver Knowledge Test（NSW の DKT（learner licence）の練習。NSW Road User Handbook と Australian Road Rules。州で違う細かい点は「in NSW」と書く。1 単元 1000 問）— country `au`、subject `dkt`（name「Driver Knowledge Test」、sort 10）、grade `road-signs`・`road-rules`・`safe-driving`（各 4 単元）。is_exam_subject・grade_standard・subject_standard、home_text・cards の car、build_cc の ADULT に dkt。
 生成は `python3 tools/drv.py au <grade> [slug|番号] [--dry]`（drv.CONF["au"]、seed は 9800000 + 10000 × grade + sort。AU_WORDS で米国・カナダの語（color・meter・license・curb・tire・yield・sidewalk・province など）を止める）。
 単元は `tools/au_drv_d1.py`（標識・信号・路面表示、school zone の時刻）・`au_drv_d2.py`（優先とラウンドアバウト・速度と車間・追い越しと共有・駐車）・`au_drv_d3.py`（L/P1/P2 と点数・log book・アルコールと疲労とスマホ・危険と天候・シートベルトと子ども・事故）。標識の絵は `tools/au_drv_signs.py`（77 枚、カンガルー・ウォンバットなど）、絵と場面の問題は `au_drv_q.py`（左折は赤で不可（標識があるときだけ）、信号が消えていたら右優先）。
-長い正解の誤答は tools/distractors/au_dkt.json。catalog は `python3 tools/au_dkt_catalog.py`次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
+長い正解の誤答は tools/distractors/au_dkt.json。catalog は `python3 tools/au_dkt_catalog.py`
+IN / LL Test（India の learner’s licence の筆記試験の練習。Motor Vehicles Act, 1988（2019 改正）の First Schedule の標識と Motor Vehicles (Driving) Regulations, 2017。州で違う速度・罰金は「in most states」と書く。1 単元 1000 問）— country `in`、subject `ll-test`（name「LL Test」、sort 9）、grade `road-signs`・`rules-of-the-road`・`safe-driving`（各 4 単元）。is_exam_subject・grade_standard・subject_standard、home_text・cards の car、build_cc の ADULT に ll-test。
+生成は `python3 tools/drv.py in <grade> [slug|番号] [--dry]`（drv.CONF["in"]、seed は 9900000 + 10000 × grade + sort。IN_WORDS で米国式の綴りと語（color・meter・license・curb・tire・yield・sidewalk・mph・mile）と豪州の語を止める。drv.make が in のとき a auto-rickshaw → an を直す）。
+単元は `tools/in_drv_d1.py`（mandatory・cautionary・informatory 標識と番号札・マイルストーン、信号・路面表示・手信号）・`in_drv_d2.py`（左側通行と追い越し、交差点と優先（下り坂は上りに譲る、無人踏切は止まって確かめる Section 131）、速度と車間、駐車・クラクション・ライト）・`in_drv_d3.py`（LL は 6 か月有効・30 日後に試験、16 歳で 50 cc 以下のギアなし、2019 年の罰金、血中 30 mg/100 ml（Section 185）、二輪のヘルメットと 4 歳未満の子ども（40 km/h）、事故の報告は 24 時間以内、112・108・101・100・1033）。標識の絵は `tools/in_drv_signs.py`（mand・comp・caut・info の 4 グループ、番号札 PLATES、マイルストーン STONES、中央線 CENTRE）、絵と場面の問題は `in_drv_q.py`（FREE LEFT だけが赤で左折可、黄色の点滅は注意して進む、赤の点滅は止まってから進む）。
+長い正解の誤答は tools/distractors/in_ll.json。catalog は `python3 tools/in_ll_catalog.py`次はカナダ（Ontario G1・BC）、オーストラリア（DKT）、インド（LL test）、フィリピン（LTO）を drv.py の CONF に足す
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
 

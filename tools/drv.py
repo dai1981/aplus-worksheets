@@ -32,6 +32,11 @@ AU_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|yield|yields|yielding|"
                       r"parking lot|hood|trunk|windshield|turn signals?|lorry|recognize|recognized|counterclockwise|traffic control person)\b", re.I)
 
+IN_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|yield|yields|yielding|freeway|"
+                      r"parking lot|hood|trunk|windshield|turn signals?|recognize|recognized|counterclockwise|kangaroos?|P-plates?|demerit)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -70,6 +75,15 @@ CONF = {
               "Check the current handbook for your state before your test."),
         grades={"road-signs": (1, "Road Signs", "au_drv_d1"), "road-rules": (2, "Road Rules", "au_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "au_drv_d3")}),
+    "in": dict(
+        country="in", subject="ll-test", seed=9900000, bad=IN_WORDS,
+        seo="LL Test Practice: %s – 1000 Questions with Answers",
+        code="Learner’s licence test: %s",
+        tail=" (practice for the learner’s licence (LL) test in India, based on the Motor Vehicles Act, 1988, the road signs in its First Schedule and the Motor Vehicles (Driving) Regulations, 2017)",
+        note=("Questions follow the Motor Vehicles Act, 1988 (as amended in 2019), the Central Motor Vehicles Rules and the Motor Vehicles (Driving) Regulations, 2017. "
+              "Speed limits, fines and some rules are set or changed by each state, so check your state transport department before your test."),
+        grades={"road-signs": (1, "Road Signs", "in_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "in_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "in_drv_d3")}),
 }
 
 
@@ -93,8 +107,17 @@ def plain(t):
     return re.sub(r"<[^>]+>", " ", t)
 
 
+AN = re.compile(r"\b([Aa]) (auto-rickshaw|SUV|ambulance|electric|old|oncoming|empty|amber|orange|ISI|LMV|MCWG|MCWOG|RC|L plate)\b")
+
+
 def make(cc, grade, u, sets):
     C = CONF[cc]
+    if cc == "in":
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["q"])
+                it["e"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["e"])
+                it["c"] = [AN.sub(lambda m: m.group(1) + "n " + m.group(2), c) if isinstance(c, str) else c for c in it["c"]]
     n, gname, _ = C["grades"][grade]
     short = u["short"]
     seo = C["seo"] % short
