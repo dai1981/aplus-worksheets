@@ -126,8 +126,9 @@ ARR_T = '<svg class="wt-ar" viewBox="0 0 24 24" aria-hidden="true" fill="none" s
 def tile(cc, s, L, ic=None, sub=None, cls=""):
     gs = grades(cc, s["slug"])
     k, n = kind(s["slug"]), sum(len(g[2]) for g in gs)
-    return ('<div class="wt wt-%s%s" id="s-%s-%s"><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i%s">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
-            % (k, cls, cc, s["slug"], cc, s["slug"], " wt-fl" if ic else "", ic or icon(k), html.escape(s["name"]),
+    li, _, tst = look(s["slug"], k) if not ic else (k, "", "")
+    return ('<div class="wt wt-%s%s" id="s-%s-%s"%s><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i%s">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
+            % (k, cls, cc, s["slug"], tst, cc, s["slug"], " wt-fl" if ic else "", ic or icon(li), html.escape(s["name"]),
                (html.escape(sub) + " · " if sub else "") + tl(L, n), ARR_T,
                "".join('<li><a href="/worksheets/%s/%s/%s/">%s</a></li>' % (cc, s["slug"], g[0], html.escape(g[1])) for g in gs)))
 
@@ -213,6 +214,45 @@ def chips(words):
     return '<ul class="hchips">%s</ul>' % "".join('<li>%s%s</li>' % (icon(k), html.escape(w)) for k, w in zip(("free", "quiz", "print", "lesson"), words))
 
 
-def pbtn(href, k, cls, name, sub, extra=""):
-    return '<a href="%s"%s>%s<span class="pk-t"><b>%s</b><span>%s</span></span></a>' % (href, extra, pk(k, cls), name, sub)
+def pbtn(href, k, cls, name, sub, extra="", slug=None):
+    if slug in LOOK:
+        i, st, _ = look(slug, k)
+        ic = '<span class="pk-i %s" aria-hidden="true"%s>%s</span>' % (cls, st, icon(i, "pk-ic"))
+    else:
+        ic = pk(k, cls)
+    return '<a href="%s"%s>%s<span class="pk-t"><b>%s</b><span>%s</span></span></a>' % (href, extra, ic, name, sub)
 
+
+# Subjects that share a kind (exams, languages) get their own icon and colour
+_P["cap"] = '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>'
+_P["pencil"] = '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4M4 20l5-1"/>'
+_P["target"] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+_P["flag"] = '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'
+_P["scroll"] = '<path d="M7 3h11a2 2 0 0 1 2 2v2h-4"/><path d="M16 7v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2h10"/><path d="M7 3a2 2 0 0 0-2 2v12M9 8h4M9 12h4"/>'
+_P["shield"] = '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9L12 14.5 9.4 15.9l.5-2.9-2.1-2 2.9-.4z"/>'
+_P["capitol"] = '<path d="M3 21h18M5 21v-7M9 21v-7M15 21v-7M19 21v-7M3 14h18"/><path d="M6 14a6 6 0 0 1 12 0M12 5v3M12 3v2"/>'
+_P["star"] = '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+_P["hourglass"] = '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>'
+_P["chip"] = '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'
+for _k, _t in (("es", "ES"), ("fr", "FR"), ("de", "DE")):
+    _P["l" + _k] = ('<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3.5V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>'
+                    '<text x="12" y="13.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">%s</text>' % _t)
+LOOK = {"spanish": ("les", "#c53030", "#fdecec"), "french": ("lfr", "#3c5ab8", "#edf0fb"), "german": ("lde", "#b7791f", "#fdf5e6"),
+        "sat": ("pencil", "#9b2c2c", "#fdf0ec"), "act": ("target", "#dd6b20", "#fff3e8"), "ap": ("cap", "#2c5282", "#ebf1fa"),
+        "state": ("flag", "#2f855a", "#ecf8f0"), "ged": ("scroll", "#805ad5", "#f3efff"), "asvab": ("shield", "#4a5568", "#eef0f3"),
+        "gcse": ("pencil", "#9b2c2c", "#fdf0ec"), "11-plus": ("target", "#dd6b20", "#fff3e8"), "a-level": ("cap", "#2c5282", "#ebf1fa"),
+        "ks2-sats": ("star", "#2f855a", "#ecf8f0"), "history": ("hourglass", "#975a16", "#fbf3e6"),
+        "naplan": ("pencil", "#9b2c2c", "#fdf0ec"), "hsc": ("cap", "#2c5282", "#ebf1fa"), "vce": ("scroll", "#805ad5", "#f3efff"),
+        "qce": ("target", "#dd6b20", "#fff3e8"), "wace": ("flag", "#2f855a", "#ecf8f0"),
+        "psle": ("pencil", "#9b2c2c", "#fdf0ec"), "o-level": ("cap", "#2c5282", "#ebf1fa"),
+        "eqao": ("pencil", "#9b2c2c", "#fdf0ec"), "fsa": ("pencil", "#9b2c2c", "#fdf0ec"), "graduation-assessments": ("cap", "#2c5282", "#ebf1fa"),
+        "pat": ("pencil", "#9b2c2c", "#fdf0ec"), "diploma-exams": ("scroll", "#805ad5", "#f3efff"),
+        "citizenship-test": ("capitol", "#2c7a7b", "#e8f7f7"), "comptia": ("chip", "#6b46c1", "#f3efff")}
+
+
+def look(slug, k):
+    """(icon key, inline style for the coloured box, style for a tile) of a subject"""
+    if slug in LOOK:
+        i, c, b = LOOK[slug]
+        return i, ' style="background:%s"' % c, ' style="--c:%s;--bg:%s"' % (c, b)
+    return k, "", ""

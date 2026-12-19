@@ -164,14 +164,14 @@ def build(c):
         if len(gl) > 1 and gk != "state":
             picks += '<p class="pk-h">%s</p>' % gname
         if gk == "state":
-            picks += cards.pbtn("#state-tests", "exam", "pk-exam", "State tests", "%d states and D.C." % (len(set(r["st"] for r in cards.STATES)) - 1))
+            picks += cards.pbtn("#state-tests", "exam", "pk-exam", "State tests", "%d states and D.C." % (len(set(r["st"] for r in cards.STATES)) - 1), slug="state")
             continue
         for sb in subs:
             if genre(sb["slug"]) != gk:
                 continue
             gs = cards.grades(ccs[0], sb["slug"])
             k = cards.kind(sb["slug"])
-            picks += cards.pbtn("#s-%s-%s" % (ccs[0], sb["slug"]), k, "pk-" + k, html.escape(sb["name"]), "%d topics" % sum(len(g[2]) for g in gs))
+            picks += cards.pbtn("#s-%s-%s" % (ccs[0], sb["slug"]), k, "pk-" + k, html.escape(sb["name"]), "%d topics" % sum(len(g[2]) for g in gs), slug=sb["slug"])
     hero = ('<div class="hero"><div class="wrap">\n  <h1>%s</h1>\n  %s\n  <div class="pick">%s</div>\n</div></div>\n'
             % (d["h1"], cards.chips(("All free", "Quizzes", "Printable")), picks))
     s = re.sub(r'<div class="hero">.*?</div></div>\n', lambda m: hero, s, count=1, flags=re.S)

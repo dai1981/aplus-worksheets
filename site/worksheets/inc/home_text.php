@@ -295,10 +295,64 @@ function us_state_tests() {
     return $r;
 }
 
+// Subjects that share a kind (exams, languages) get their own icon and colour (same table as tools/apu2_top/cards.py LOOK)
+function subject_look($slug) {
+    static $L = array(
+        'spanish' => array('les', '#c53030', '#fdecec'),
+        'french' => array('lfr', '#3c5ab8', '#edf0fb'),
+        'german' => array('lde', '#b7791f', '#fdf5e6'),
+        'sat' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'act' => array('target', '#dd6b20', '#fff3e8'),
+        'ap' => array('cap', '#2c5282', '#ebf1fa'),
+        'state' => array('flag', '#2f855a', '#ecf8f0'),
+        'ged' => array('scroll', '#805ad5', '#f3efff'),
+        'asvab' => array('shield', '#4a5568', '#eef0f3'),
+        'gcse' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        '11-plus' => array('target', '#dd6b20', '#fff3e8'),
+        'a-level' => array('cap', '#2c5282', '#ebf1fa'),
+        'ks2-sats' => array('star', '#2f855a', '#ecf8f0'),
+        'history' => array('hourglass', '#975a16', '#fbf3e6'),
+        'naplan' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'hsc' => array('cap', '#2c5282', '#ebf1fa'),
+        'vce' => array('scroll', '#805ad5', '#f3efff'),
+        'qce' => array('target', '#dd6b20', '#fff3e8'),
+        'wace' => array('flag', '#2f855a', '#ecf8f0'),
+        'psle' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'o-level' => array('cap', '#2c5282', '#ebf1fa'),
+        'eqao' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'fsa' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'graduation-assessments' => array('cap', '#2c5282', '#ebf1fa'),
+        'pat' => array('pencil', '#9b2c2c', '#fdf0ec'),
+        'diploma-exams' => array('scroll', '#805ad5', '#f3efff'),
+        'citizenship-test' => array('capitol', '#2c7a7b', '#e8f7f7'),
+        'comptia' => array('chip', '#6b46c1', '#f3efff')
+    );
+    return isset($L[$slug]) ? $L[$slug] : null;
+}
+function look_icon($k) {
+    static $P = array(
+        'cap' => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+        'capitol' => '<path d="M3 21h18M5 21v-7M9 21v-7M15 21v-7M19 21v-7M3 14h18"/><path d="M6 14a6 6 0 0 1 12 0M12 5v3M12 3v2"/>',
+        'chip' => '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+        'flag' => '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+        'hourglass' => '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
+        'lde' => '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3.5V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><text x="12" y="13.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">DE</text>',
+        'les' => '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3.5V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><text x="12" y="13.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">ES</text>',
+        'lfr' => '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3.5V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><text x="12" y="13.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">FR</text>',
+        'pencil' => '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4M4 20l5-1"/>',
+        'scroll' => '<path d="M7 3h11a2 2 0 0 1 2 2v2h-4"/><path d="M16 7v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2h10"/><path d="M7 3a2 2 0 0 0-2 2v12M9 8h4M9 12h4"/>',
+        'shield' => '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9L12 14.5 9.4 15.9l.5-2.9-2.1-2 2.9-.4z"/>',
+        'star' => '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+        'target' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+    );
+    return '<svg class="hm-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $P[$k] . '</svg>';
+}
+
 function home_tile($cc, $s, $gl, $ic = '', $sub = '', $cls = '') {
     $k = subject_kind($s['slug']);
-    $o = '<div class="hm-t hm-' . $k . $cls . '">';
-    $o .= '<a class="hm-th" href="' . url($cc . '/' . $s['slug'] . '/') . '"><span class="hm-bi' . ($ic ? ' hm-fl' : '') . '">' . ($ic ?: subject_icon($k)) . '</span>'
+    $lk = $ic ? null : subject_look($s['slug']);
+    $o = '<div class="hm-t hm-' . $k . $cls . '"' . ($lk ? ' style="--c:' . $lk[1] . ';--bg:' . $lk[2] . '"' : '') . '>';
+    $o .= '<a class="hm-th" href="' . url($cc . '/' . $s['slug'] . '/') . '"><span class="hm-bi' . ($ic ? ' hm-fl' : '') . '">' . ($ic ?: ($lk ? look_icon($lk[0]) : subject_icon($k))) . '</span>'
         . '<span class="hm-tn">' . h($s['name']) . ($sub ? '<small>' . h($sub) . '</small>' : '') . '</span>' . arrow_svg() . '</a>';
     if ($gl) {
         $o .= '<ul class="hm-gr">';
