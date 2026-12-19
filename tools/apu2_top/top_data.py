@@ -1529,3 +1529,7 @@ for _L in LANGS:
 assert all(set(CC[L]) == {m[0] for m in MATH} for L in LANGS)
 NK = len(MATH)
 NC = len({m[0].split("-")[0] for m in MATH})
+
+# ---- Top and About without 英語漬け.com (except Japanese), what you can learn (2026-12-19)
+import top_data_about as _tda
+_tda.apply(T, A)
