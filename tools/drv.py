@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+"""
+Driving theory (knowledge) test practice outside the US: one engine, one config per country.
+Questions come from the makers in us_dmv.py (facts, cloze, fix the mistake, I/II/III, how many) plus each unit's own makers.
+One unit = 1000 questions (50 sets x 20, easy -> hard).
+  python3 tools/drv.py uk road-and-traffic-signs [slug|n ...] [--dry]
+"""
+import importlib
+import random as _rnd
+import re
+import sys
+
+import us_dmv as D
+from uk_11p import Gen
+from ws_common import write_unit, balance, example
+
+UPDATED = "2026-12-19"
+TIERS = ["Starter", "Core", "Stretch", "Challenge", "Exam level"]
+
+US_WORDS = re.compile(r"\b(color|colors|colored|center|centered|favorite|behavior|tire|tires|curb|curbs|sidewalk|sidewalks|freeway|gasoline|"
+                      r"crosswalk|crosswalks|license|licenses|labeled|traveling|traveled|meters|kilometers|liter|liters|defense|gray|"
+                      r"trunk|hood|windshield|parking lot|turn signal|turn signals|stick shift)\b", re.I)
+
+CONF = {
+    "uk": dict(
+        country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
+        seo="Driving Theory Test Practice: %s – 1000 Questions with Answers",
+        code="Theory test: %s",
+        tail=" (practice for the car driving theory test in Great Britain, based on The Highway Code)",
+        note=("Questions follow The Highway Code for England, Scotland and Wales. Some limits differ in places "
+              "(for example many 20 mph roads in Wales and Scotland, and the lower drink-drive limit in Scotland). "
+              "Northern Ireland has its own theory test and some different rules."),
+        grades={"road-and-traffic-signs": (1, "Road and Traffic Signs", "uk_drv_d1"),
+                "rules-of-the-road": (2, "Rules of the Road", "uk_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "uk_drv_d3")}),
+}
+
+
+def body(cc, think, ex, mist):
+    h = "<h2>How to think about it</h2>" + "".join("<p>%s</p>" % t for t in think)
+    for q, steps, a in ex:
+        h += example(q, steps, a)
+    h += "<h2>Common mistakes</h2><ul>" + "".join("<li>%s</li>" % m for m in mist) + "</ul>"
+    h += "<p class='sn-note'>%s</p>" % CONF[cc]["note"]
+    return h
+
+
+def U(cc, slug, sort, title, short, meta, kb, ks, std, think, ex, mist, faq, data, own, cap=None):
+    data = dict(data)
+    data["own"] = own
+    return dict(slug=slug, sort=sort, title=title, short=short, meta=meta, kb=kb, ks=ks, std=std,
+                body=body(cc, think, ex, mist), faq=faq, makers=D.makers_for(data), cap=cap)
+
+
+def plain(t):
+    return re.sub(r"<[^>]+>", " ", t)
+
+
+def make(cc, grade, u, sets):
+    C = CONF[cc]
+    n, gname, _ = C["grades"][grade]
+    short = u["short"]
+    seo = C["seo"] % short
+    title = u["title"]
+    for k in (title, seo, short, u["meta"], u["kb"], u["ks"]):
+        assert "<" not in k, k
+    assert len(title) <= 70 and len(u["kb"]) <= 60 and len(u["ks"]) <= 150, (title, u["kb"], u["ks"])
+    texts = [title, u["meta"], u["kb"], u["ks"], u["body"], u["std"]] + [x for f in u["faq"] for x in f]
+    for s in sets:
+        for it in s["items"]:
+            texts += [it["q"], it["e"]] + [str(c) for c in it["c"]]
+    for t in texts:
+        m = C["bad"].search(plain(t))
+        assert not m, (u["slug"], m.group(0), plain(t)[:140])
+        assert "\\" not in t, t[:80]
+    unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": gname,
+            "standard_code": C["code"] % short, "standard_url": "",
+            "standard_text": u["std"] + C["tail"],
+            "meta_desc": u["meta"], "key_big": u["kb"], "key_sub": u["ks"], "body_html": u["body"],
+            "faq": [{"q": a, "a": b} for a, b in u["faq"]], "sets": sets, "pdf_url": "", "sort": u["sort"], "updated": UPDATED}
+    balance(unit["sets"], _rnd.Random("pos:%s:%s" % (cc, u["slug"])))
+    return unit
+
+
+def build(cc, grade, u, dry=False):
+    C = CONF[cc]
+    G = Gen(C["seed"] + 10000 * C["grades"][grade][0] + u["sort"])
+    G.cap = u.get("cap")
+    sets = G.sets(u["makers"])
+    for si, s in enumerate(sets):
+        s["title"] = "%s %d" % (TIERS[si // 10], si % 10 + 1)
+    unit = make(cc, grade, u, sets)
+    if not dry:
+        write_unit(C["country"], C["subject"], grade, unit)
+    return unit
+
+
+def units(cc, grade):
+    return importlib.import_module(CONF[cc]["grades"][grade][2]).UNITS
+
+
+def report(u, unit):
+    kinds = {}
+    for s in unit["sets"]:
+        for it in s["items"]:
+            k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
+            kinds[k] = kinds.get(k, 0) + 1
+    tot = sum(kinds.values())
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these")))
+    fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about")))
+    print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
+          sorted(kinds.items(), key=lambda x: -x[1])[:6])
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if x != "--dry"]
+    dry = "--dry" in sys.argv
+    cc, grade, want = a[0], a[1], a[2:]
+    for u in units(cc, grade):
+        if not want or u["slug"] in want or str(u["sort"]) in want:
+            report(u, build(cc, grade, u, dry))
