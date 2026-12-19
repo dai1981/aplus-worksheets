@@ -3812,6 +3812,10 @@ GED（subject `ged`、sort 8、grade math・reasoning-through-language-arts・sc
 us_ap の pool（sandbox /tmp/claude-0/us_ap_sb で US の生成スクリプトを seed をずらして集める、cap= で同じ形の上限）を使う。単元は `tools/us_ged_units.py`・`us_asvab_units.py`、自前の問題は `tools/us_adult_own.py`（修正条項・最高裁判例・年表・文書・権限・データ）、`us_civics.py`（市民権テストの事実 FACTS と原則の場面）、`us_asvab_own.py`（AR の文章題、電子（オームの法則・色の帯）、自動車・工具、てこ・流体と本文 TEXT）。
 Citizenship Test（`citizenship-test`、grade civics、7 単元）は `python3 tools/us_citizen.py`（seed 2400000 + sort、FACTS を先に、残りは pool）。
 CompTIA（`comptia`、sort 11、grade a-plus-core-1・a-plus-core-2・network-plus・security-plus、18 単元）は `python3 tools/us_comptia.py [grade [slug|n]] [--dry]`（seed 2500000 + 1000 × grade + sort）。問題は `tools/us_comptia_own.py`（ポート・サブネット計算・アドレス・RAID・chmod・リスク計算・トラブルの症状と原因・攻撃）と `us_comptia_terms.py`（用語の表、両方向）と us_comptia.py の backup（復元に要るバックアップ）。足りないセットは単元の全部の問題関数で埋める
+US / DMV Permit Test（州の運転免許の筆記試験（knowledge test）の練習。どの州の driver handbook にも共通の内容。1 単元 1000 問）— country `us`、subject `dmv`（name「DMV Permit Test」、sort 12）、grade `road-signs`・`rules-of-the-road`・`safe-driving`（各 4 単元）。is_exam_subject・gs()（DMV Permit Test: Road Signs）・grade_standard・subject_standard、home_text・cards の LOOK（car）、build_cc の ADULT に dmv。
+生成は `python3 tools/us_dmv.py road-signs [slug|番号] [--dry]`（seed は 9400000 + 10000 × grade + sort、uk_11p.Gen）。単元は `tools/us_dmv_d1.py`（標識・信号・路面表示）・`us_dmv_d2.py`（優先・右左折・速度と車間・追い越しと駐車）・`us_dmv_d3.py`（共有・飲酒と注意散漫・夜と天候と緊急・免許と保険と事故）の U(...)。
+us_dmv.py の汎用の maker：Q&A の行（m_qa）、事実の文 "a stop sign has [eight|six|five|four] sides"（最初が正解）から穴うめ（m_cloze）・下線の誤り直し（m_fix）・正しい／誤りの文（m_true・m_false）・I/II/III（m_roman）・いくつ正しい（m_count）。単元ごとの自前の問題（場面・計算）は own。標識の絵は `tools/us_dmv_signs.py`（100×100 の SVG、board で A〜D）、標識の問題は `us_dmv_signs_q.py`。
+長い正解の誤答は tools/distractors/us_dmv.json。Q&A・事実を足したら long_answers.py us/dmv で確かめて足す。州によって違う数（駐車の距離・BAC・学校区域の速度など）は「in most states」「in many states」と書く。catalog は `python3 tools/us_dmv_catalog.py`
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
 

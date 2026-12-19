@@ -87,7 +87,7 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
-    if _re.match(r"^(psat|isee|ssat|hspt|map-growth|i-ready|11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|ndsa|sd-saa|wy-topp|ak-star|dc-cape|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
+    if _re.match(r"^(dmv|psat|isee|ssat|hspt|map-growth|i-ready|11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|ndsa|sd-saa|wy-topp|ak-star|dc-cape|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
     if slug in ("social-studies", "history", "geography", "citizenship-test"): return "social"
     if slug in ("spanish", "french", "german"): return "english"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
@@ -233,6 +233,7 @@ _P["shield"] = '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path 
 _P["capitol"] = '<path d="M3 21h18M5 21v-7M9 21v-7M15 21v-7M19 21v-7M3 14h18"/><path d="M6 14a6 6 0 0 1 12 0M12 5v3M12 3v2"/>'
 _P["star"] = '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
 _P["hourglass"] = '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>'
+_P["car"] = '<path d="M5 17h14M3 17v-4l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>'
 _P["chip"] = '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'
 for _k, _t in (("es", "ES"), ("fr", "FR"), ("de", "DE")):
     _P["l" + _k] = ('<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3.5V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>'
@@ -248,7 +249,7 @@ LOOK = {"spanish": ("les", "#c53030", "#fdecec"), "french": ("lfr", "#3c5ab8", "
         "eqao": ("pencil", "#9b2c2c", "#fdf0ec"), "fsa": ("pencil", "#9b2c2c", "#fdf0ec"), "graduation-assessments": ("cap", "#2c5282", "#ebf1fa"),
         "pat": ("pencil", "#9b2c2c", "#fdf0ec"), "diploma-exams": ("scroll", "#805ad5", "#f3efff"),
         "map-growth": ("target", "#2b6cb0", "#ebf4ff"), "i-ready": ("star", "#c05621", "#fff3e8"), "psat": ("cap", "#2b6cb0", "#ebf4ff"), "isee": ("shield", "#2f855a", "#e9f7ef"), "ssat": ("flag", "#b7791f", "#fdf6e3"), "hspt": ("hourglass", "#9b2c2c", "#fdf0ec"),
-        "citizenship-test": ("capitol", "#2c7a7b", "#e8f7f7"), "comptia": ("chip", "#6b46c1", "#f3efff")}
+        "citizenship-test": ("capitol", "#2c7a7b", "#e8f7f7"), "comptia": ("chip", "#6b46c1", "#f3efff"), "dmv": ("car", "#2b6cb0", "#ebf4ff")}
 
 
 def look(slug, k):

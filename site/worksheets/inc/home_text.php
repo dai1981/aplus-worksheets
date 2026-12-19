@@ -331,7 +331,8 @@ function subject_look($slug) {
         'ssat' => array('flag', '#b7791f', '#fdf6e3'),
         'hspt' => array('hourglass', '#9b2c2c', '#fdf0ec'),
         'citizenship-test' => array('capitol', '#2c7a7b', '#e8f7f7'),
-        'comptia' => array('chip', '#6b46c1', '#f3efff')
+        'comptia' => array('chip', '#6b46c1', '#f3efff'),
+        'dmv' => array('car', '#2b6cb0', '#ebf4ff')
     );
     return isset($L[$slug]) ? $L[$slug] : null;
 }
@@ -339,6 +340,7 @@ function look_icon($k) {
     static $P = array(
         'cap' => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
         'capitol' => '<path d="M3 21h18M5 21v-7M9 21v-7M15 21v-7M19 21v-7M3 14h18"/><path d="M6 14a6 6 0 0 1 12 0M12 5v3M12 3v2"/>',
+        'car' => '<path d="M5 17h14M3 17v-4l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
         'chip' => '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
         'flag' => '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
         'hourglass' => '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
