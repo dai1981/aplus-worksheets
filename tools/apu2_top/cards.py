@@ -87,7 +87,7 @@ import re as _re
 
 def kind(slug):
     if _re.match(r"^(math|maths|mathe|mathematik|matematica|matematicas|matematika|matematik|matematyka|toan|rekenen|wiskunde)$", slug): return "math"
-    if _re.match(r"^(11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
+    if _re.match(r"^(11-plus|eqao|fsa|pat|staar|regents|fast|florida-eoc|caaspp|pssa|keystone-exams|georgia-milestones|nc-eog-eoc|ohio-state-tests|virginia-sol|m-step|njsla|iar-isa|mcas|tcap|ilearn|aasa-azsci|cmas|sba-wcas|mcap|missouri-map|wisconsin-forward|mca|sc-ready|acap|leap|ksa|ostp|osas|rise|isasp|kap|nevada-sbac|atlas|maap|connecticut-sbac|nscas|nm-mssa|isat|dessa|hsa|wvgsa|nh-sas|mea|vtcap|ricas|montana-mast|ndsa|sd-saa|wy-topp|ak-star|dc-cape|diploma-exams|graduation-assessments|ks2-sats|sat|act|naplan|jee-main|neet|enem|suneung|lgs|yks|utbk|tka|abitur|brevet|bac|invalsi|maturita|pau|exani-ii|eindexamen|egzamin-osmoklasisty|matura|cbse-class-10|cbse-class-12|waec|jamb|thpt|vao-lop-10|gcse|ap|ged|asvab|psle|o-level|a-level|hsc|vce|qce|wace)$", slug): return "exam"
     if slug in ("social-studies", "history", "geography", "citizenship-test"): return "social"
     if slug in ("spanish", "french", "german"): return "english"
     if slug in ("science", "english", "japanese", "social", "health", "home"): return slug
@@ -123,18 +123,53 @@ CSS_T = ("<style>.wtiles{display:grid;grid-template-columns:repeat(auto-fill,min
 ARR_T = '<svg class="wt-ar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
 
 
-def tiles(cc, L, only=None):
+def tile(cc, s, L, ic=None, sub=None, cls=""):
+    gs = grades(cc, s["slug"])
+    k, n = kind(s["slug"]), sum(len(g[2]) for g in gs)
+    return ('<div class="wt wt-%s%s" id="s-%s-%s"><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i%s">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
+            % (k, cls, cc, s["slug"], cc, s["slug"], " wt-fl" if ic else "", ic or icon(k), html.escape(s["name"]),
+               (html.escape(sub) + " · " if sub else "") + tl(L, n), ARR_T,
+               "".join('<li><a href="/worksheets/%s/%s/%s/">%s</a></li>' % (cc, s["slug"], g[0], html.escape(g[1])) for g in gs)))
+
+
+def tiles(cc, L, only=None, skip=()):
     """その国の全教科：大きなアイコン＋教科名＋単元数、下に学年ボタン"""
     r = ""
     for s in subjects(cc):
-        gs = grades(cc, s["slug"])
-        if not gs or (only is not None and s["slug"] not in only):
+        if not grades(cc, s["slug"]) or (only is not None and s["slug"] not in only) or s["slug"] in skip:
             continue
-        k, n = kind(s["slug"]), sum(len(g[2]) for g in gs)
-        r += ('<div class="wt wt-%s" id="s-%s-%s"><a class="wt-h" href="/worksheets/%s/%s/"><span class="wt-i">%s</span><span class="wt-n">%s<small>%s</small></span>%s</a><ul class="wt-g">%s</ul></div>'
-              % (k, cc, s["slug"], cc, s["slug"], icon(k), html.escape(s["name"]), tl(L, n), ARR_T,
-                 "".join('<li><a href="/worksheets/%s/%s/%s/">%s</a></li>' % (cc, s["slug"], g[0], html.escape(g[1])) for g in gs)))
+        r += tile(cc, s, L)
     return '<div class="wtiles">%s</div>' % r
+
+
+# アメリカの州テスト：人口の多い州から。最初の1行だけ見せて、残りは More で
+import json as _json
+STATES = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "site", "worksheets", "inc", "us_states.json")))
+STATE_SLUGS = set(r["slug"] for r in STATES if r["cc"] == "us")
+SHOW = 3
+CSS_ST = ("<style>.wt-fl{background:#fff!important;box-shadow:inset 0 0 0 1.5px #e2dbcc}.wt-fl img{width:44px;height:30px;object-fit:contain;display:block}"
+          ".wst .wt-x{display:none}.wst.open .wt-x{display:block}"
+          "@media (max-width:900px){.wst:not(.open) .wt-m{display:none}}"
+          ".wst-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:12px 0 0;padding:12px;border:2px solid #9b2c2c;border-radius:14px;background:#fff;color:#9b2c2c;font:inherit;font-weight:800;font-size:15px;cursor:pointer}"
+          ".wst-more:hover{background:#fdf0ec}.wst-more svg{width:18px;height:18px;transition:transform .2s}.wst.open+.wst-more svg{transform:rotate(180deg)}</style>")
+JS_ST = ("<script>document.querySelectorAll('.wst-more').forEach(function(b){b.addEventListener('click',function(){var w=b.previousElementSibling,o=w.classList.toggle('open');"
+         "b.querySelector('span').textContent=o?b.dataset.less:b.dataset.more;b.setAttribute('aria-expanded',o)})});</script>")
+
+
+def state_tiles(L="en"):
+    r, i = "", 0
+    for st in STATES:
+        s = [x for x in subjects(st["cc"]) if x["slug"] == st["slug"]]
+        if not s or not grades(st["cc"], st["slug"]):
+            continue
+        ic = '<img src="/worksheets/assets/states/%s.svg" width="44" height="30" alt="%s flag" loading="lazy">' % (st["st"], html.escape(st["state"]))
+        cls = " wt-x" if i >= SHOW else (" wt-m" if i >= 2 else "")
+        r += tile(st["cc"], s[0], L, ic, st["state"], cls)
+        i += 1
+    more, less = "Show all %d state tests" % i, "Show fewer"
+    return ('<div class="wtiles wst" id="state-tests">%s</div><button type="button" class="wst-more" aria-expanded="false" data-more="%s" data-less="%s"><span>%s</span>'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+            % (r, more, less, more)), i
 
 
 def flag(c):

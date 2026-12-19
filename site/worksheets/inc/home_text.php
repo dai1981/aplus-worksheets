@@ -289,23 +289,62 @@ function flag_img($cc) {
     return '<img class="fl" src="' . url('assets/flags/' . $cc . '.svg') . '" width="24" height="18" alt="" loading="lazy">';
 }
 
+function us_state_tests() {
+    static $r = null;
+    if ($r === null) $r = json_decode(file_get_contents(__DIR__ . '/us_states.json'), true) ?: array();
+    return $r;
+}
+
+function home_tile($cc, $s, $gl, $ic = '', $sub = '', $cls = '') {
+    $k = subject_kind($s['slug']);
+    $o = '<div class="hm-t hm-' . $k . $cls . '">';
+    $o .= '<a class="hm-th" href="' . url($cc . '/' . $s['slug'] . '/') . '"><span class="hm-bi' . ($ic ? ' hm-fl' : '') . '">' . ($ic ?: subject_icon($k)) . '</span>'
+        . '<span class="hm-tn">' . h($s['name']) . ($sub ? '<small>' . h($sub) . '</small>' : '') . '</span>' . arrow_svg() . '</a>';
+    if ($gl) {
+        $o .= '<ul class="hm-gr">';
+        foreach ($gl as $g) $o .= '<li><a href="' . url($cc . '/' . $s['slug'] . '/' . $g['slug'] . '/') . '">' . h($g['name']) . '</a></li>';
+        $o .= '</ul>';
+    }
+    return $o . '</div>';
+}
+
+// アメリカの州テスト：人口の多い州から。最初の1行だけ見せて、残りは More で
+function home_states($lang) {
+    $o = '';
+    $i = 0;
+    $more = $lang === 'en' ? 'Show all %d state tests' : 'Show all (%d)';
+    $less = $lang === 'en' ? 'Show fewer' : 'Show fewer';
+    foreach (us_state_tests() as $st) {
+        $s = q1('SELECT * FROM ws_subject WHERE country=? AND slug=?', array($st['cc'], $st['slug']));
+        if (!$s) continue;
+        $gl = qa('SELECT slug, name FROM ws_grade WHERE country=? AND subject=? ORDER BY sort', array($st['cc'], $st['slug']));
+        if (!$gl) continue;
+        $ic = '<img src="' . url('assets/states/' . $st['st'] . '.svg') . '" width="44" height="30" alt="' . h($st['state']) . ' flag" loading="lazy">';
+        $o .= home_tile($st['cc'], $s, $gl, $ic, $st['state'], $i >= 3 ? ' hm-x' : ($i >= 2 ? ' hm-m' : ''));
+        $i++;
+    }
+    if (!$i) return '';
+    $m = sprintf($more, $i);
+    return '<h2 class="hm-gh" id="state-tests">State tests</h2><div class="hm-subj hm-st">' . $o . '</div>'
+        . '<button type="button" class="hm-more" aria-expanded="false" data-more="' . h($m) . '" data-less="' . h($less) . '"><span>' . h($m) . '</span>'
+        . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+        . '<script>document.querySelectorAll(".hm-more").forEach(function(b){if(b.dataset.on)return;b.dataset.on=1;b.addEventListener("click",function(){var w=b.previousElementSibling,o=w.classList.toggle("open");'
+        . 'b.querySelector("span").textContent=o?b.dataset.less:b.dataset.more;b.setAttribute("aria-expanded",o)})});</script>';
+}
+
 function home_country($c, $subs, $gr, $on) {
     echo '<section class="hm-cty" id="c-' . h($c['code']) . '" data-cc="' . h($c['code']) . '"' . ($on ? '' : ' hidden') . '>';
     echo '<p class="hm-std">' . flag_img($c['code']) . '<b>' . h($c['name']) . '</b><span>' . h($c['standard']) . '</span></p>';
+    $skip = array();
+    if ($c['code'] === 'us') foreach (us_state_tests() as $st) if ($st['cc'] === 'us') $skip[$st['slug']] = 1;
     echo '<div class="hm-subj">';
     foreach ($subs as $s) {
-        $k = subject_kind($s['slug']);
+        if (isset($skip[$s['slug']])) continue;
         $gl = isset($gr[$c['code'] . '/' . $s['slug']]) ? $gr[$c['code'] . '/' . $s['slug']] : array();
-        echo '<div class="hm-t hm-' . $k . '">';
-        echo '<a class="hm-th" href="' . url($c['code'] . '/' . $s['slug'] . '/') . '"><span class="hm-bi">' . subject_icon($k) . '</span>'
-           . '<span class="hm-tn">' . h($s['name']) . '</span>' . arrow_svg() . '</a>';
-        if ($gl) {
-            echo '<ul class="hm-gr">';
-            foreach ($gl as $g) echo '<li><a href="' . url($c['code'] . '/' . $s['slug'] . '/' . $g['slug'] . '/') . '">' . h($g['name']) . '</a></li>';
-            echo '</ul>';
-        }
-        echo '</div>';
+        echo home_tile($c['code'], $s, $gl);
     }
-    echo "</div></section>\n";
+    echo '</div>';
+    if ($skip) echo home_states($c['lang']);
+    echo "</section>\n";
 }
 
