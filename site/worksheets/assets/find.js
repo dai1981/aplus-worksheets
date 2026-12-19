@@ -166,7 +166,7 @@
     var shown = false, tick = false;
     function check() {
       tick = false;
-      var on = (w.pageYOffset || d.documentElement.scrollTop) > Math.max(600, w.innerHeight * 1.2);
+      var on = (w.pageYOffset || d.documentElement.scrollTop) > 800;
       if (on !== shown) { shown = on; b.classList.toggle("on", on); }
     }
     w.addEventListener("scroll", function () { if (!tick) { tick = true; w.requestAnimationFrame(check); } }, {passive: true});
