@@ -59,6 +59,12 @@ ZA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|L-plates?|state highway|"
                       r"roadwork|ute|911|999|lorry|lorries|Garda|Gardaí|footpath|turn signal|zip merge|demerit)\b", re.I)
 
+SG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|NSW|Australian?|province|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|crosswalk|crosswalks|yield|yields|yielding|freeway|motorway|motorways|"
+                      r"hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|state highway|"
+                      r"roadwork|ute|bakkie|robots?|Garda|Gardaí|turn signal|national speed limit)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -133,6 +139,15 @@ CONF = {
               "Fees, fines and some procedures change from time to time and can differ between provinces and municipalities, so check with your driving licence testing centre before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "za_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "za_drv_d2"),
                 "vehicle-controls-and-safe-driving": (3, "Vehicle Controls and Safe Driving", "za_drv_d3")}),
+    "sg": dict(
+        country="sg", subject="btt", seed=9990000, bad=SG_WORDS,
+        seo="BTT Practice Test Singapore: %s – 1000 Questions with Answers",
+        code="Basic Theory Test (BTT): %s",
+        tail=" (practice for the Basic Theory Test (BTT) for a Class 3 or 3A driving licence in Singapore, based on The Highway Code and the official BTT handbook of the Singapore Traffic Police)",
+        note=("Questions follow The Highway Code and the Basic Theory Test handbook of the Singapore Traffic Police. Fines, demerit points and licence rules change from time to time "
+              "(for example the stricter demerit point thresholds from 1 January 2027), so check the latest handbook before your test."),
+        grades={"road-signs": (1, "Road Signs, Signals and Markings", "sg_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "sg_drv_d2"),
+                "safe-driving": (3, "Safe Driving and Licences", "sg_drv_d3")}),
     "ie": dict(
         country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
         seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
