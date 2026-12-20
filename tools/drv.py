@@ -98,7 +98,20 @@ SE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|panneau|voiture|señal|coche|kierowca|vägmärke)\b|[ぁ-んァ-ヶ]|[一-龥]")
 
+ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+
 CONF = {
+    "id": dict(
+        country="id", subject="ujian-sim", seed=10600000, bad=ID_WORDS, lang="id",
+        seo="Latihan Ujian Teori SIM A – %s: 1000 Soal dan Pembahasan",
+        code="Ujian teori SIM A: %s",
+        tail=" (latihan ujian teori SIM A berdasarkan UU No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan serta PM 13 Tahun 2014 tentang Rambu Lalu Lintas)",
+        note=("Soal ini adalah latihan buatan situs ini berdasarkan UU No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan, peraturan pelaksanaannya, "
+              "dan PM 13 Tahun 2014 tentang Rambu Lalu Lintas; bukan soal resmi Korlantas Polri. Ujian teori SIM dikerjakan di komputer. "
+              "Aturan, denda, dan batas kecepatan bisa berubah, jadi periksa ketentuan terbaru di Satpas atau situs resmi Korlantas Polri sebelum ujian."),
+        grades={"rambu-dan-marka": (1, "Rambu, Marka, dan Lampu Lalu Lintas", "id_drv_d1"), "aturan-berlalu-lintas": (2, "Aturan Berlalu Lintas", "id_drv_d2"),
+                "keselamatan-dan-pengemudi": (3, "Keselamatan dan Pengemudi", "id_drv_d3")}),
     "kr": dict(
         country="kr", subject="driving-test", seed=10500000, bad=KO_WORDS, lang="ko",
         seo="운전면허 학과시험 – %s: 1000문제와 정답·해설",
@@ -292,7 +305,7 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
-        "ko": ("생각하는 방법", "자주 하는 실수")}
+        "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi")}
 
 
 def body(cc, think, ex, mist):
@@ -316,6 +329,8 @@ def body(cc, think, ex, mist):
         from se_common import example as ex_f
     if lang == "ko":
         from kr_common import example as ex_f
+    if lang == "id":
+        from id_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -466,7 +481,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -475,7 +490,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
