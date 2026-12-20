@@ -65,6 +65,9 @@ SG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|state highway|"
                       r"roadwork|ute|bakkie|robots?|Garda|Gardaí|turn signal|national speed limit)\b", re.I)
 
+DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
+                      r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -148,6 +151,16 @@ CONF = {
               "(for example the stricter demerit point thresholds from 1 January 2027), so check the latest handbook before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "sg_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "sg_drv_d2"),
                 "safe-driving": (3, "Safe Driving and Licences", "sg_drv_d3")}),
+    "de": dict(
+        country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
+        seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
+        code="Theoretische Fahrerlaubnisprüfung Klasse B: %s",
+        tail=" (Übung für die theoretische Führerscheinprüfung Klasse B in Deutschland, nach der Straßenverkehrs-Ordnung (StVO) und der Fahrerlaubnis-Verordnung (FeV))",
+        note=("Die Fragen folgen der Straßenverkehrs-Ordnung (StVO), der Fahrerlaubnis-Verordnung (FeV) und dem Bußgeldkatalog. "
+              "Es sind eigene Übungsfragen, nicht die amtlichen Prüfungsfragen. Regeln, Bußgelder und Punkte ändern sich von Zeit zu Zeit; "
+              "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
+        grades={"verkehrszeichen": (1, "Verkehrszeichen", "de_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "de_drv_d2"),
+                "sicheres-fahren": (3, "Sicheres Fahren", "de_drv_d3")}),
     "ie": dict(
         country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
         seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
@@ -161,11 +174,18 @@ CONF = {
 }
 
 
+HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler")}
+
+
 def body(cc, think, ex, mist):
-    h = "<h2>How to think about it</h2>" + "".join("<p>%s</p>" % t for t in think)
+    lang = CONF[cc].get("lang", "en")
+    ex_f = example
+    if lang == "de":
+        from de_common import example as ex_f
+    h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
-        h += example(q, steps, a)
-    h += "<h2>Common mistakes</h2><ul>" + "".join("<li>%s</li>" % m for m in mist) + "</ul>"
+        h += ex_f(q, steps, a)
+    h += "<h2>%s</h2><ul>" % HEAD[lang][1] + "".join("<li>%s</li>" % m for m in mist) + "</ul>"
     h += "<p class='sn-note'>%s</p>" % CONF[cc]["note"]
     return h
 
@@ -173,6 +193,7 @@ def body(cc, think, ex, mist):
 def U(cc, slug, sort, title, short, meta, kb, ks, std, think, ex, mist, faq, data, own, cap=None):
     data = dict(data)
     data["own"] = own
+    data.setdefault("lang", CONF[cc].get("lang", "en"))
     return dict(slug=slug, sort=sort, title=title, short=short, meta=meta, kb=kb, ks=ks, std=std,
                 body=body(cc, think, ex, mist), faq=faq, makers=D.makers_for(data), cap=cap)
 
@@ -241,8 +262,9 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these")))
-    fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser")))
+    fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
+                                                          "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 

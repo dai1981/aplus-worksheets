@@ -76,7 +76,31 @@ def prep(tf):
     return [parse(f) for f in tf]
 
 
-def m_cloze(tf, topic):
+TPL = {
+    "en": dict(cloze="Which choice correctly completes the sentence?<br><i>%s</i>",
+               fix="This sentence has a mistake in the underlined part. What should the underlined part say?<br><i>%s</i>",
+               fix_none="Nothing; the sentence is correct", fix_e="Correct: %s",
+               true="Which statement about %s is true?", true_e=" The other statements are false.",
+               false="Which statement about %s is NOT true?", false_e="It is false. Correct: %s",
+               roman="Read these statements about %s.<br>I. %s<br>II. %s<br>III. %s<br>Which of them are true?", roman_opts=ROMAN,
+               r_true="%s is true.", r_false="%s is false: %s",
+               count="How many of these statements about %s are true?<ol type='A'>%s</ol>",
+               c_true="%s: true.", c_false="%s: false. %s", c_end=lambda k: " So %d %s true." % (k, "is" if k == 1 else "are")),
+    "de": dict(cloze="Welche Antwort ergänzt den Satz richtig?<br><i>%s</i>",
+               fix="Der unterstrichene Teil dieses Satzes ist falsch. Was muss dort stehen?<br><i>%s</i>",
+               fix_none="Nichts, der Satz ist richtig", fix_e="Richtig: %s",
+               true="Welche Aussage über %s ist richtig?", true_e=" Die anderen Aussagen sind falsch.",
+               false="Welche Aussage über %s ist NICHT richtig?", false_e="Sie ist falsch. Richtig: %s",
+               roman="Lies diese Aussagen über %s.<br>I. %s<br>II. %s<br>III. %s<br>Welche davon sind richtig?",
+               roman_opts=["Keine davon", "Nur I", "Nur II", "Nur III", "Nur I und II", "Nur I und III", "Nur II und III", "I, II und III"],
+               r_true="%s ist richtig.", r_false="%s ist falsch: %s",
+               count="Wie viele dieser Aussagen über %s sind richtig?<ol type='A'>%s</ol>",
+               c_true="%s: richtig.", c_false="%s: falsch. %s", c_end=lambda k: " Also %s %d richtig." % ("ist" if k == 1 else "sind", k)),
+}
+EN = TPL["en"]
+
+
+def m_cloze(tf, topic, L=EN):
     def f(R, lv):
         cand = [x for x in tf if x[2]]
         t, fs, (q, a, w) = R.choice(cand)
@@ -84,11 +108,11 @@ def m_cloze(tf, topic):
             return None
         w = list(w)
         R.shuffle(w)
-        return item("Which choice correctly completes the sentence?<br><i>%s</i>" % dot(q), a, w[:3], dot(t))
+        return item(L["cloze"] % dot(q), a, w[:3], dot(t))
     return f
 
 
-def m_fix(tf, topic):
+def m_fix(tf, topic, L=EN):
     """a sentence with a wrong underlined part: choose the correction"""
     def f(R, lv):
         cand = [x for x in tf if x[2]]
@@ -99,12 +123,11 @@ def m_fix(tf, topic):
         rest = [x for x in w if x != bad]
         R.shuffle(rest)
         sent = dot(q.replace("____", "<u>%s</u>" % bad))
-        return item("This sentence has a mistake in the underlined part. What should the underlined part say?<br><i>%s</i>" % sent, a,
-                    rest[:2] + ["Nothing; the sentence is correct"], "Correct: %s" % dot(t))
+        return item(L["fix"] % sent, a, rest[:2] + [L["fix_none"]], L["fix_e"] % dot(t))
     return f
 
 
-def m_true(tf, topic):
+def m_true(tf, topic, L=EN):
     def f(R, lv):
         i = R.randrange(len(tf))
         t, fs = tf[i][0], tf[i][1]
@@ -112,11 +135,11 @@ def m_true(tf, topic):
         w = [R.choice(fs)] + (near(R, others, t, 2) or [])
         if len(w) < 3:
             return None
-        return item("Which statement about %s is true?" % topic, dot(t), [dot(x) for x in w], dot(t) + " The other statements are false.")
+        return item(L["true"] % topic, dot(t), [dot(x) for x in w], dot(t) + L["true_e"])
     return f
 
 
-def m_false(tf, topic):
+def m_false(tf, topic, L=EN):
     def f(R, lv):
         i = R.randrange(len(tf))
         t, fs = tf[i][0], tf[i][1]
@@ -125,7 +148,7 @@ def m_false(tf, topic):
         w = near(R, others, fa, 3)
         if not w:
             return None
-        return item("Which statement about %s is NOT true?" % topic, dot(fa), [dot(x) for x in w], "It is false. Correct: %s" % dot(t))
+        return item(L["false"] % topic, dot(fa), [dot(x) for x in w], L["false_e"] % dot(t))
     return f
 
 
@@ -138,31 +161,31 @@ def _stmts(R, tf, k):
     return out
 
 
-def m_roman(tf, topic):
+def m_roman(tf, topic, L=EN):
     def f(R, lv):
         if R.random() > 0.15 + 0.85 * lv:
             return None
         st = _stmts(R, tf, 3)
         trues = [i for i in range(3) if st[i][0]]
-        names = ["I", "II", "III"]
+        O = L["roman_opts"]
         if not trues:
-            ans = "None of them"
+            ans = O[0]
         elif len(trues) == 3:
-            ans = "I, II and III"
+            ans = O[7]
         elif len(trues) == 1:
-            ans = names[trues[0]] + " only"
+            ans = O[1 + trues[0]]
         else:
-            ans = "%s and %s only" % (names[trues[0]], names[trues[1]])
-        w = [x for x in ROMAN if x != ans]
+            ans = O[{(0, 1): 4, (0, 2): 5, (1, 2): 6}[tuple(trues)]]
+        names = ["I", "II", "III"]
+        w = [x for x in O if x != ans]
         R.shuffle(w)
-        q = ("Read these statements about %s.<br>I. %s<br>II. %s<br>III. %s<br>Which of them are true?"
-             % (topic, dot(st[0][1]), dot(st[1][1]), dot(st[2][1])))
-        e = " ".join("%s is %s%s" % (names[i], "true." if st[i][0] else "false: ", "" if st[i][0] else dot(st[i][2])) for i in range(3))
+        q = L["roman"] % (topic, dot(st[0][1]), dot(st[1][1]), dot(st[2][1]))
+        e = " ".join((L["r_true"] % names[i]) if st[i][0] else (L["r_false"] % (names[i], dot(st[i][2]))) for i in range(3))
         return item(q, ans, w[:3], e)
     return f
 
 
-def m_count(tf, topic):
+def m_count(tf, topic, L=EN):
     def f(R, lv):
         if R.random() > 0.1 + 0.9 * lv:
             return None
@@ -171,10 +194,9 @@ def m_count(tf, topic):
         ans = str(k)
         w = [str(x) for x in range(5) if x != k]
         R.shuffle(w)
-        q = ("How many of these statements about %s are true?<ol type='A'>%s</ol>"
-             % (topic, "".join("<li>%s</li>" % dot(s[1]) for s in st)))
-        e = " ".join("%s: %s" % ("ABCD"[i], "true." if s[0] else "false. " + dot(s[2])) for i, s in enumerate(st))
-        return item(q, ans, w[:3], e + " So %d %s true." % (k, "is" if k == 1 else "are"))
+        q = L["count"] % (topic, "".join("<li>%s</li>" % dot(s[1]) for s in st))
+        e = " ".join((L["c_true"] % "ABCD"[i]) if s[0] else (L["c_false"] % ("ABCD"[i], dot(s[2]))) for i, s in enumerate(st))
+        return item(q, ans, w[:3], e + L["c_end"](k))
     return f
 
 
@@ -193,12 +215,13 @@ def makers_for(D):
     if D.get("qa"):
         out.append((D.get("w_qa", 30), m_qa(D["qa"])))
     tf, tp = D.get("tf"), D.get("topic", "driving")
+    L = TPL[D.get("lang", "en")]
     if tf:
         tf = prep(tf)
-        out += [(D.get("w_true", 8), m_true(tf, tp)), (D.get("w_false", 12), m_false(tf, tp)),
-                (D.get("w_roman", 7), m_roman(tf, tp)), (D.get("w_count", 4), m_count(tf, tp))]
+        out += [(D.get("w_true", 8), m_true(tf, tp, L)), (D.get("w_false", 12), m_false(tf, tp, L)),
+                (D.get("w_roman", 7), m_roman(tf, tp, L)), (D.get("w_count", 4), m_count(tf, tp, L))]
         if any(x[2] for x in tf):
-            out += [(D.get("w_cloze", 10), m_cloze(tf, tp)), (D.get("w_fix", 12), m_fix(tf, tp))]
+            out += [(D.get("w_cloze", 10), m_cloze(tf, tp, L)), (D.get("w_fix", 12), m_fix(tf, tp, L))]
     out += D.get("own", [])
     return out
 
