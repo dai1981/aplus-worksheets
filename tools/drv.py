@@ -47,6 +47,12 @@ NZ_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"parking lot|hood|trunk|windshield|turn signals?|recognize|recognized|counterclockwise|kangaroos?|wombats?|P-plates?|"
                       r"traffic controller|roadwork|bat|000|lorry)\b", re.I)
 
+IE_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|province|NSW|Australian?|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|freeway|give way|giving way|"
+                      r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|state highway|"
+                      r"roadwork|ute|911|lorry|zip merge|police officer)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -112,6 +118,16 @@ CONF = {
               "(for example the graduated licence changes from 25 January 2027), so check the current Road Code before your test."),
         grades={"road-signs": (1, "Road Signs", "nz_drv_d1"), "road-rules": (2, "Road Rules", "nz_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "nz_drv_d3")}),
+    "ie": dict(
+        country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
+        seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
+        code="Driver Theory Test (car): %s",
+        tail=" (practice for the car (BW) Driver Theory Test in Ireland, based on the Rules of the Road from the Road Safety Authority)",
+        note=("Questions follow the Rules of the Road from the Road Safety Authority (RSA) for car drivers. Speed limits, penalty points and learner permit rules change "
+              "from time to time (for example the new default speed limits from February 2025 and the learner permit changes from 1 November 2026), "
+              "so check the current Rules of the Road before your test."),
+        grades={"road-signs": (1, "Road Signs", "ie_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ie_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "ie_drv_d3")}),
 }
 
 
