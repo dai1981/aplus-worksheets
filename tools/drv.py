@@ -87,7 +87,22 @@ PL_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|Straße|panneau|voiture|patente|strada|señal|coche|conductor|"
                       r"semafor)\b")
 
+NL_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|"
+                      r"Führerschein|Fahrer|gsm|kasticket|stilstaan verboden 1 minuut)\b")
+
 CONF = {
+    "nl": dict(
+        country="nl", subject="theorie-examen", seed=10300000, bad=NL_WORDS, lang="nl",
+        seo="Theorie-examen auto oefenen – %s: 1000 vragen met antwoorden",
+        code="CBR theorie-examen auto (rijbewijs B): %s",
+        tail=" (oefenvragen voor het CBR theorie-examen auto, gebaseerd op het RVV 1990 en het BABW)",
+        note=("De vragen volgen het Reglement verkeersregels en verkeerstekens 1990 (RVV 1990), het Besluit administratieve bepalingen inzake het wegverkeer (BABW) "
+              "en de regels voor het rijbewijs B. Het zijn oefenvragen die voor deze site zijn geschreven, geen officiële CBR-vragen. Het echte theorie-examen auto "
+              "heeft 65 vragen in drie delen: gevaarherkenning (25 vragen, 13 goed nodig), verkeerskennis (12 vragen, 10 goed) en verkeersinzicht (28 vragen, 25 goed). "
+              "Regels, boetes en maximumsnelheden veranderen soms. Controleer daarom voor je examen de actuele regels, bijvoorbeeld bij je rijschool of op cbr.nl."),
+        grades={"verkeersborden": (1, "Verkeersborden en verkeerstekens", "nl_drv_d1"), "verkeersregels": (2, "Verkeersregels", "nl_drv_d2"),
+                "bestuurder-en-veiligheid": (3, "Bestuurder en veiligheid", "nl_drv_d3")}),
     "pl": dict(
         country="pl", subject="prawo-jazdy", seed=10200000, bad=PL_WORDS, lang="pl",
         seo="Testy na prawo jazdy – %s: 1000 pytań z odpowiedziami",
@@ -247,7 +262,8 @@ CONF = {
 
 HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes"),
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
-        "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy")}
+        "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
+        "nl": ("Zo pak je het aan", "Veelgemaakte fouten")}
 
 
 def body(cc, think, ex, mist):
@@ -265,6 +281,8 @@ def body(cc, think, ex, mist):
         from br_common import example as ex_f
     if lang == "pl":
         from pl_common import example as ex_f
+    if lang == "nl":
+        from nl_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -367,7 +385,7 @@ def make(cc, grade, u, sets):
         m = C["bad"].search(plain(t))
         assert not m, (u["slug"], m.group(0), plain(t)[:140])
         assert "\\" not in t, t[:80]
-        if C.get("lang") in ("fr", "it", "es", "pt", "pl"):
+        if C.get("lang") in ("fr", "it", "es", "pt", "pl", "nl"):
             assert not re.search(r"\w'\w", plain(t)), (u["slug"], plain(t)[:140])
     unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": gname,
             "standard_code": C["code"] % short, "standard_url": "",
@@ -403,14 +421,15 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Ile z tych")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
                                                           "La parte sottolineata", "Quale risposta completa", "Quale affermazione su",
                                                           "La parte subrayada", "¿Qué respuesta completa", "¿Qué afirmación sobre",
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
-                                                          "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o")))
+                                                          "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
+                                                          "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
