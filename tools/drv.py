@@ -95,7 +95,20 @@ SE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|verkeer|rijbewijs|"
                       r"Führerschein|Fahrer|kørekort|bilist|førerkort|vegen|kjøre|ikkje)\b")
 
+KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|panneau|voiture|señal|coche|kierowca|vägmärke)\b|[ぁ-んァ-ヶ]|[一-龥]")
+
 CONF = {
+    "kr": dict(
+        country="kr", subject="driving-test", seed=10500000, bad=KO_WORDS, lang="ko",
+        seo="운전면허 학과시험 – %s: 1000문제와 정답·해설",
+        code="운전면허 학과시험(필기): %s",
+        tail=" (도로교통법·도로교통법 시행령·시행규칙에 따른 운전면허 학과시험 연습문제)",
+        note=("이 문제는 도로교통법과 도로교통법 시행령·시행규칙을 바탕으로 이 사이트에서 직접 만든 연습문제이며, 도로교통공단이 공개한 문제은행의 문항이 아닙니다. "
+              "실제 학과시험은 40문항이며, 1종 면허는 70점 이상, 2종 면허는 60점 이상이면 합격입니다. "
+              "법령·범칙금·벌점은 바뀔 수 있으므로 시험 전에 도로교통공단(안전운전 통합민원) 등에서 최신 내용을 확인하세요."),
+        grades={"road-signs": (1, "안전표지와 신호", "kr_drv_d1"), "traffic-laws": (2, "교통법규", "kr_drv_d2"),
+                "safe-driving": (3, "안전운전과 운전자", "kr_drv_d3")}),
     "se": dict(
         country="se", subject="korkortsteori", seed=10400000, bad=SE_WORDS, lang="sv",
         seo="Körkortsteori B – %s: 1000 frågor med svar",
@@ -278,7 +291,8 @@ CONF = {
 HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes"),
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
-        "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel")}
+        "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
+        "ko": ("생각하는 방법", "자주 하는 실수")}
 
 
 def body(cc, think, ex, mist):
@@ -300,6 +314,8 @@ def body(cc, think, ex, mist):
         from nl_common import example as ex_f
     if lang == "sv":
         from se_common import example as ex_f
+    if lang == "ko":
+        from kr_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -348,6 +364,12 @@ def ptfix(t):
                                     "dias": "dia", "metros": "metro", "infrações": "infração", "copos": "copo"}[m.group(1)], t)
 
 
+def kofix(t):
+    import kr_common
+    import kr_sci
+    return kr_common.tidy(kr_sci.fix_josa(t))
+
+
 def plain(t):
     return re.sub(r"<[^>]+>", " ", t)
 
@@ -387,6 +409,12 @@ def make(cc, grade, u, sets):
                 it["q"], it["e"] = fp(it["q"]), fp(it["e"])
                 it["c"] = [fp(c) if isinstance(c, str) else c for c in it["c"]]
         u = dict(u, faq=[(fp(a), fp(b)) for a, b in u["faq"]])
+    if C.get("lang") == "ko":
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = kofix(it["q"]), kofix(it["e"])
+                it["c"] = [kofix(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(kofix(a), kofix(b)) for a, b in u["faq"]], body=kofix(u["body"]))
     n, gname, _ = C["grades"][grade]
     short = u["short"]
     seo = C["seo"] % short
@@ -438,7 +466,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -447,7 +475,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 

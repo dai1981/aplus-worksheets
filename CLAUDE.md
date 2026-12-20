@@ -3884,6 +3884,11 @@ SE / Körkortsteori（Sverige の kunskapsprov för körkort B の練習。trafi
 生成は `python3 tools/drv.py se <grade> [slug|nummer] [--dry]`（drv.CONF["se"]、lang "sv"、seed は 10400000 + 10000 × grade + sort。SE_WORDS で他言語を止める）。us_dmv.TPL と drv.HEAD に "sv"。
 単元は `tools/se_drv_d1.py`（varningsmärken（黄色の三角）・förbuds- och påbudsmärken（黄色の地に赤い輪）・väjningsplikt, huvudled och områden・trafiksignaler（rött och gult は青になる前）・polisen・vägmarkeringar（spärrlinje、gul kantlinje））・`se_drv_d2.py`（högerregeln・cirkulationsplats・50/70/120 km/h と 3 秒・omkörning och motorväg・stanna och parkera（10 m、24 時間、tilläggstavlan の時刻の色））・`se_drv_d3.py`（handledare 24 歳・5/10 年、övningskörning 16 歳、prövotid 2 年、0,2 ‰／1,0 ‰、mobil 1 500 kr、vinterdäck 1 dec–31 mars・3 mm、dubbdäck、besiktning 36/24/14 か月、barn 135/140 cm、L-ABC と 30:2、112）。標識の絵は `tools/se_drv_signs.py`、絵の問題は `se_drv_q.py`。
 長い正解の誤答は tools/distractors/se_korkort.json。catalog は `python3 tools/se_korkortsteori_catalog.py`
+KR / 운전면허 학과시험（대한민국의 운전면허 학과시험（필기）제1종·제2종 보통의 연습. 도로교통법・시행령・시행규칙과 안전표지에 沿った自前の問題（도로교통공단의 문제은행ではない。実際は 40 問、1種 70 点・2種 60 点で合格）。1 単元 1000 問）— country `kr`、subject `driving-test`（name「운전면허 학과시험」、sort 9）、grade `road-signs`（안전표지와 신호）・`traffic-laws`（교통법규）・`safe-driving`（안전운전과 운전자）（各 4 単元）。is_exam_subject・gs()・grade_standard・subject_standard、home_text・cards の car。
+生成は `python3 tools/drv.py kr <grade> [slug|番号] [--dry]`（drv.CONF["kr"]、lang "ko"、seed は 10500000 + 10000 × grade + sort。KO_WORDS で英語・他言語・かな・漢字を止める。make は ko のとき kofix（kr_sci.fix_josa → kr_common.tidy）を問題・選択肢・解説・本文にかける）。us_dmv.TPL と drv.HEAD に "ko"。
+**TF の文の「[正解|誤答…]」の直後に助詞を書くときは、全部の選択肢の받침がそろっているか確かめる**（そろわないときは助詞を各選択肢の中に入れる）。
+単元は `tools/kr_drv_d1.py`（주의표지・규제표지・지시표지・신호와 노면표시。速度超過の範칙금と벌점、ctx・pick3・won・GEN・WX）・`kr_drv_d2.py`（속도와 안전거리（20%/50% 감속、정지거리）・교차로와 양보・앞지르기와 고속도로（갓길、고장 때 안전삼각대・500m 섬광신호）・정차와 주차（5m/10m））・`kr_drv_d3.py`（면허 종류와 연습면허 1 年・초보운전자 2 年・벌점 40 点 정지・121/201/271 点 취소・갱신 10/5/3 年、혈중알코올농도 0.03%/0.08%・측정 거부・휴대전화 6 万원 15 点、수막현상・베이퍼 록・페이드・스탠딩 웨이브・타이어 1.6mm・정기검사 4 年＋2 年、전 좌석 안전띠・6 세 미만 카시트・어린이통학버스・사고 조치・CPR 30:2 と 100〜120 회 5cm・12 대 중과실）。標識の絵は `tools/kr_drv_signs.py`（62 枚、横型 4 灯の信号 LIGHTS、黄色の中央線 CENTRE）、絵の問題は `kr_drv_q.py`。
+長い正解の誤答は tools/distractors/kr_driving.json。catalog は `python3 tools/kr_driving_test_catalog.py`。法令・범칙금が変わったら d1 の SPEED_FINE と d3 の文を直す
 次は英語圏以外の運転免許（drv.py の CONF に足す）
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
