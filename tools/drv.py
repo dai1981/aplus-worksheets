@@ -53,6 +53,12 @@ IE_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|state highway|"
                       r"roadwork|ute|911|lorry|zip merge|police officer)\b", re.I)
 
+ZA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|NSW|Australian?|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|crosswalk|crosswalks|give way|giving way|motorway|motorways|hard shoulder|"
+                      r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|L-plates?|state highway|"
+                      r"roadwork|ute|911|999|lorry|lorries|Garda|Gardaí|footpath|turn signal|zip merge|demerit)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -118,6 +124,15 @@ CONF = {
               "(for example the graduated licence changes from 25 January 2027), so check the current Road Code before your test."),
         grades={"road-signs": (1, "Road Signs", "nz_drv_d1"), "road-rules": (2, "Road Rules", "nz_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "nz_drv_d3")}),
+    "za": dict(
+        country="za", subject="learners-licence-test", seed=9980000, bad=ZA_WORDS,
+        seo="K53 Learner’s Licence Test Practice: %s – 1000 Questions with Answers",
+        code="K53 learner’s licence test: %s",
+        tail=" (practice for the K53 learner’s licence test for a light motor vehicle (Code B, often called Code 8) in South Africa, based on the National Road Traffic Act and Regulations)",
+        note=("Questions follow the National Road Traffic Act, 1996, the National Road Traffic Regulations and the road traffic signs used in South Africa (SADC Road Traffic Signs Manual). "
+              "Fees, fines and some procedures change from time to time and can differ between provinces and municipalities, so check with your driving licence testing centre before your test."),
+        grades={"road-signs": (1, "Road Signs, Signals and Markings", "za_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "za_drv_d2"),
+                "vehicle-controls-and-safe-driving": (3, "Vehicle Controls and Safe Driving", "za_drv_d3")}),
     "ie": dict(
         country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
         seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
