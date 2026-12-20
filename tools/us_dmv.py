@@ -106,6 +106,16 @@ TPL = {
                r_true="%s est vraie.", r_false="%s est fausse : %s",
                count="Combien de ces affirmations sur %s sont vraies ?<ol type='A'>%s</ol>",
                c_true="%s : vraie.", c_false="%s : fausse. %s", c_end=lambda k: " Donc %d %s." % (k, "est vraie" if k <= 1 else "sont vraies")),
+    "it": dict(cloze="Quale risposta completa correttamente la frase?<br><i>%s</i>",
+               fix="La parte sottolineata di questa frase è sbagliata. Che cosa bisogna scrivere al suo posto?<br><i>%s</i>",
+               fix_none="Niente, la frase è corretta", fix_e="Corretto: %s",
+               true="Quale affermazione su %s è vera?", true_e=" Le altre affermazioni sono false.",
+               false="Quale affermazione su %s è falsa?", false_e="È falsa. Corretto: %s",
+               roman="Leggi queste affermazioni su %s.<br>I. %s<br>II. %s<br>III. %s<br>Quali sono vere?",
+               roman_opts=["Nessuna", "Solo I", "Solo II", "Solo III", "Solo I e II", "Solo I e III", "Solo II e III", "I, II e III"],
+               r_true="%s è vera.", r_false="%s è falsa: %s",
+               count="Quante di queste affermazioni su %s sono vere?<ol type='A'>%s</ol>",
+               c_true="%s: vera.", c_false="%s: falsa. %s", c_end=lambda k: " Quindi %d %s." % (k, "è vera" if k == 1 else "sono vere")),
 }
 EN = TPL["en"]
 

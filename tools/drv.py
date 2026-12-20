@@ -71,6 +71,9 @@ DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 FR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein)\b")
 
+IT_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein|panneau|chaussée|voiture|conducteur|permis)\b")
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -174,6 +177,16 @@ CONF = {
               "vérifie les règles en vigueur avant ton examen, par exemple auprès de ton auto-école."),
         grades={"signalisation": (1, "Signalisation", "fr_drv_d1"), "regles-de-circulation": (2, "Règles de circulation", "fr_drv_d2"),
                 "conducteur-et-securite": (3, "Conducteur et sécurité", "fr_drv_d3")}),
+    "it": dict(
+        country="it", subject="quiz-patente", seed=9920000, bad=IT_WORDS, lang="it",
+        seo="Quiz patente B – %s: 1000 domande con risposte",
+        code="Esame di teoria per la patente B: %s",
+        tail=" (esercitazione per l’esame di teoria della patente B in Italia, secondo il Codice della strada e il suo Regolamento di esecuzione)",
+        note=("Le domande seguono il Codice della strada (D.Lgs. 285/1992, con le modifiche della legge 177/2024) e il suo Regolamento di esecuzione. "
+              "Sono domande di esercitazione scritte per questo sito, non i quiz ministeriali ufficiali, che all’esame sono nella forma vero o falso. "
+              "Regole, sanzioni e punti cambiano di tanto in tanto: controlla le norme in vigore prima dell’esame, per esempio con la tua autoscuola."),
+        grades={"segnaletica": (1, "Segnaletica", "it_drv_d1"), "norme-di-comportamento": (2, "Norme di comportamento", "it_drv_d2"),
+                "conducente-e-sicurezza": (3, "Conducente e sicurezza", "it_drv_d3")}),
     "ie": dict(
         country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
         seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
@@ -187,7 +200,8 @@ CONF = {
 }
 
 
-HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes")}
+HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes"),
+        "it": ("Come si fa", "Errori frequenti")}
 
 
 def body(cc, think, ex, mist):
@@ -197,6 +211,8 @@ def body(cc, think, ex, mist):
         from de_common import example as ex_f
     if lang == "fr":
         from fr_common import example as ex_f
+    if lang == "it":
+        from it_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -221,6 +237,14 @@ def fp(t):
     return f(t)
 
 
+def itfix(t):
+    for a, b in (("su i ", "sui "), ("su il ", "sul "), ("su la ", "sulla "), ("su l’", "sull’"), ("su gli ", "sugli "), ("su le ", "sulle "), ("su lo ", "sullo ")):
+        t = t.replace(a, b)
+    return re.sub(r"(?<![\d,])1 (punti|secondi|minuti|ore|anni|bicchieri|giorni|metri)\b",
+                  lambda m: "1 " + {"punti": "punto", "secondi": "secondo", "minuti": "minuto", "ore": "ora", "anni": "anno",
+                                    "bicchieri": "bicchiere", "giorni": "giorno", "metri": "metro"}[m.group(1)], t)
+
+
 def plain(t):
     return re.sub(r"<[^>]+>", " ", t)
 
@@ -236,6 +260,12 @@ def make(cc, grade, u, sets):
                 it["q"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["q"])
                 it["e"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["e"])
                 it["c"] = [AN.sub(lambda m: m.group(1) + "n " + m.group(2), c) if isinstance(c, str) else c for c in it["c"]]
+    if C.get("lang") == "it":
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = itfix(it["q"]), itfix(it["e"])
+                it["c"] = [itfix(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(itfix(a), itfix(b)) for a, b in u["faq"]])
     if C.get("lang") == "fr":
         for s_ in sets:
             for it in s_["items"]:
@@ -257,7 +287,7 @@ def make(cc, grade, u, sets):
         m = C["bad"].search(plain(t))
         assert not m, (u["slug"], m.group(0), plain(t)[:140])
         assert "\\" not in t, t[:80]
-        if C.get("lang") == "fr":
+        if C.get("lang") in ("fr", "it"):
             assert not re.search(r"\w'\w", plain(t)), (u["slug"], plain(t)[:140])
     unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": gname,
             "standard_code": C["code"] % short, "standard_url": "",
@@ -293,10 +323,11 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
-                                                          "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur")))
+                                                          "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
+                                                          "La parte sottolineata", "Quale risposta completa", "Quale affermazione su")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
