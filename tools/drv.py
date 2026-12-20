@@ -41,6 +41,12 @@ PH_WORDS = re.compile(r"\b(colour|colours|coloured|centre|centred|favourite|beha
                       r"licence|licences|recognise|recognised|travelling|travelled|neighbour|defence|grey|petrol|lorry|motorway|carriageway|"
                       r"mph|miles?|feet|foot|inches|DMV|anticlockwise|signalling|signalled|kangaroos?|demerit|province of Ontario|L-plates?)\b", re.I)
 
+NZ_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|province|NSW|Australian?|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|sidewalk|sidewalks|crosswalk|crosswalks|yield|yields|yielding|freeway|"
+                      r"parking lot|hood|trunk|windshield|turn signals?|recognize|recognized|counterclockwise|kangaroos?|wombats?|P-plates?|"
+                      r"traffic controller|roadwork|bat|000|lorry)\b", re.I)
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -97,6 +103,15 @@ CONF = {
               "and the DPWH road signs manual. Fines, fees and LTO procedures change from time to time, and cities may add their own traffic rules, so check the latest LTO guidelines before your exam."),
         grades={"road-signs": (1, "Road Signs", "ph_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ph_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "ph_drv_d3")}),
+    "nz": dict(
+        country="nz", subject="road-code-test", seed=9960000, bad=NZ_WORDS,
+        seo="NZ Road Code Test Practice: %s – 1000 Questions with Answers",
+        code="Learner licence theory test: %s",
+        tail=" (practice for the car learner licence theory test in New Zealand, based on the official New Zealand Road Code)",
+        note=("Questions follow the official New Zealand Road Code for car drivers. Rules, fines and licence conditions change from time to time "
+              "(for example the graduated licence changes from 25 January 2027), so check the current Road Code before your test."),
+        grades={"road-signs": (1, "Road Signs", "nz_drv_d1"), "road-rules": (2, "Road Rules", "nz_drv_d2"),
+                "safe-driving": (3, "Safe Driving", "nz_drv_d3")}),
 }
 
 
