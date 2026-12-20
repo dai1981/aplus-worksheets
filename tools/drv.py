@@ -68,6 +68,9 @@ SG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
+FR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
+                      r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein)\b")
+
 CONF = {
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
@@ -161,6 +164,16 @@ CONF = {
               "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
         grades={"verkehrszeichen": (1, "Verkehrszeichen", "de_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "de_drv_d2"),
                 "sicheres-fahren": (3, "Sicheres Fahren", "de_drv_d3")}),
+    "fr": dict(
+        country="fr", subject="code-de-la-route", seed=9940000, bad=FR_WORDS, lang="fr",
+        seo="Code de la route – %s : 1000 questions corrigées",
+        code="Code de la route (ETG, permis B) : %s",
+        tail=" (entraînement à l’épreuve théorique générale du permis B en France, d’après le Code de la route et l’instruction interministérielle sur la signalisation routière)",
+        note=("Les questions suivent le Code de la route, l’instruction interministérielle sur la signalisation routière et le barème des amendes et des retraits de points. "
+              "Ce sont des questions d’entraînement rédigées pour ce site, pas les questions officielles de l’examen. Les règles, les amendes et les points changent de temps en temps : "
+              "vérifie les règles en vigueur avant ton examen, par exemple auprès de ton auto-école."),
+        grades={"signalisation": (1, "Signalisation", "fr_drv_d1"), "regles-de-circulation": (2, "Règles de circulation", "fr_drv_d2"),
+                "conducteur-et-securite": (3, "Conducteur et sécurité", "fr_drv_d3")}),
     "ie": dict(
         country="ie", subject="driver-theory-test", seed=9970000, bad=IE_WORDS,
         seo="Irish Driver Theory Test Practice: %s – 1000 Questions with Answers",
@@ -174,7 +187,7 @@ CONF = {
 }
 
 
-HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler")}
+HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes")}
 
 
 def body(cc, think, ex, mist):
@@ -182,11 +195,15 @@ def body(cc, think, ex, mist):
     ex_f = example
     if lang == "de":
         from de_common import example as ex_f
+    if lang == "fr":
+        from fr_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
     h += "<h2>%s</h2><ul>" % HEAD[lang][1] + "".join("<li>%s</li>" % m for m in mist) + "</ul>"
     h += "<p class='sn-note'>%s</p>" % CONF[cc]["note"]
+    if lang == "fr":
+        h = fp(h)
     return h
 
 
@@ -196,6 +213,12 @@ def U(cc, slug, sort, title, short, meta, kb, ks, std, think, ex, mist, faq, dat
     data.setdefault("lang", CONF[cc].get("lang", "en"))
     return dict(slug=slug, sort=sort, title=title, short=short, meta=meta, kb=kb, ks=ks, std=std,
                 body=body(cc, think, ex, mist), faq=faq, makers=D.makers_for(data), cap=cap)
+
+
+def fp(t):
+    from fr_common import fp as f
+    t = re.sub(r"(?<![\d,])1 (point|seconde|minute|heure|an|verre|jour|trait)s\b", r"1 \1", t)
+    return f(t)
 
 
 def plain(t):
@@ -213,6 +236,12 @@ def make(cc, grade, u, sets):
                 it["q"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["q"])
                 it["e"] = AN.sub(lambda m: m.group(1) + "n " + m.group(2), it["e"])
                 it["c"] = [AN.sub(lambda m: m.group(1) + "n " + m.group(2), c) if isinstance(c, str) else c for c in it["c"]]
+    if C.get("lang") == "fr":
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = fp(it["q"]), fp(it["e"])
+                it["c"] = [fp(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(fp(a), fp(b)) for a, b in u["faq"]])
     n, gname, _ = C["grades"][grade]
     short = u["short"]
     seo = C["seo"] % short
@@ -228,6 +257,8 @@ def make(cc, grade, u, sets):
         m = C["bad"].search(plain(t))
         assert not m, (u["slug"], m.group(0), plain(t)[:140])
         assert "\\" not in t, t[:80]
+        if C.get("lang") == "fr":
+            assert not re.search(r"\w'\w", plain(t)), (u["slug"], plain(t)[:140])
     unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": gname,
             "standard_code": C["code"] % short, "standard_url": "",
             "standard_text": u["std"] + C["tail"],
@@ -262,9 +293,10 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
-                                                          "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über")))
+                                                          "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
+                                                          "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 

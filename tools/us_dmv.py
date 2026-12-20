@@ -96,6 +96,16 @@ TPL = {
                r_true="%s ist richtig.", r_false="%s ist falsch: %s",
                count="Wie viele dieser Aussagen über %s sind richtig?<ol type='A'>%s</ol>",
                c_true="%s: richtig.", c_false="%s: falsch. %s", c_end=lambda k: " Also %s %d richtig." % ("ist" if k == 1 else "sind", k)),
+    "fr": dict(cloze="Quelle réponse complète correctement la phrase ?<br><i>%s</i>",
+               fix="La partie soulignée de cette phrase est fausse. Que faut-il écrire à la place ?<br><i>%s</i>",
+               fix_none="Rien, la phrase est correcte", fix_e="Correct : %s",
+               true="Quelle affirmation sur %s est vraie ?", true_e=" Les autres affirmations sont fausses.",
+               false="Quelle affirmation sur %s est fausse ?", false_e="Elle est fausse. Correct : %s",
+               roman="Lis ces affirmations sur %s.<br>I. %s<br>II. %s<br>III. %s<br>Lesquelles sont vraies ?",
+               roman_opts=["Aucune", "Seulement I", "Seulement II", "Seulement III", "Seulement I et II", "Seulement I et III", "Seulement II et III", "I, II et III"],
+               r_true="%s est vraie.", r_false="%s est fausse : %s",
+               count="Combien de ces affirmations sur %s sont vraies ?<ol type='A'>%s</ol>",
+               c_true="%s : vraie.", c_false="%s : fausse. %s", c_end=lambda k: " Donc %d %s." % (k, "est vraie" if k <= 1 else "sont vraies")),
 }
 EN = TPL["en"]
 
