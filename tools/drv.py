@@ -122,6 +122,11 @@ NO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|verkeer|rijbewijs|"
                       r"Führerschein|Fahrer|kørekort|bilist|körkort|vägen|köra|inte|och|väjningsplikt|Sverige|km/h|Trafikverket)\b|[äöÄÖ]")
 
+DK_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|verkeer|rijbewijs|"
+                      r"Führerschein|Fahrer|körkort|vägen|köra|inte|och|förare|førerkort|vegen|kjøre|ikke å|ikkje|skilt|trafikkskilt|"
+                      r"fartsgrense|forkjørsvei|vikeplikt for|Norge|norsk|tettbygd|bilen din|hjort|elg|veg|Statens vegvesen)\b|[äöÄÖ]")
+
 KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|panneau|voiture|señal|coche|kierowca|vägmärke)\b|[ぁ-んァ-ヶ]|[一-龥]")
 
@@ -274,6 +279,17 @@ CONF = {
               "så sjekk reglene som gjelder før prøven, for eksempel hos trafikkskolen din eller på Statens vegvesens nettsider."),
         grades={"trafikkskilt-og-oppmerking": (1, "Trafikkskilt og oppmerking", "no_drv_d1"), "trafikkregler": (2, "Trafikkregler", "no_drv_d2"),
                 "foreren-og-sikkerhet": (3, "Føreren og sikkerheten", "no_drv_d3")}),
+    "dk": dict(
+        country="dk", subject="teoriproeve", seed=11900000, bad=DK_WORDS, lang="da",
+        seo="Teoriprøve kategori B – %s: 1000 spørgsmål med svar",
+        code="Teoriprøven til kørekort kategori B: %s",
+        tail=" (øvespørgsmål til teoriprøven til kørekort kategori B efter færdselsloven og bekendtgørelsen om vejafmærkning)",
+        note=("Spørgsmålene bygger på færdselsloven, bekendtgørelsen om vejafmærkning og reglerne for kørekort til kategori B. "
+              "Det er øvespørgsmål, som er skrevet til dette websted, ikke Færdselsstyrelsens egne prøvespørgsmål. Teoriprøven har 25 billeder, "
+              "og du må højst have 5 fejl. Regler, bøder og hastighedsgrænser ændres af og til, "
+              "så tjek de regler, der gælder før prøven, for eksempel hos din køreskole eller på Færdselsstyrelsens og Rådet for Sikker Trafiks hjemmesider."),
+        grades={"faerdselstavler-og-afmaerkning": (1, "Færdselstavler og afmærkning", "dk_drv_d1"), "faerdselsregler": (2, "Færdselsregler", "dk_drv_d2"),
+                "foereren-og-sikkerhed": (3, "Føreren og sikkerheden", "dk_drv_d3")}),
     "nl": dict(
         country="nl", subject="theorie-examen", seed=10300000, bad=NL_WORDS, lang="nl",
         seo="Theorie-examen auto oefenen – %s: 1000 vragen met antwoorden",
@@ -496,7 +512,7 @@ CONF = {
 HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes"),
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
-        "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"), "nb": ("Slik tenker du", "Vanlige feil"),
+        "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"), "nb": ("Slik tenker du", "Vanlige feil"), "da": ("Sådan tænker du", "Typiske fejl"),
         "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
         "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp"),
         "zh": ("怎麼想", "常見錯誤"), "th": ("วิธีคิด", "ข้อผิดพลาดที่พบบ่อย")}
@@ -519,7 +535,7 @@ def body(cc, think, ex, mist):
         from pl_common import example as ex_f
     if lang == "nl":
         from nl_common import example as ex_f
-    if lang in ("sv", "nb"):
+    if lang in ("sv", "nb", "da"):
         from se_common import example as ex_f
     if lang == "ko":
         from kr_common import example as ex_f
@@ -658,7 +674,7 @@ def make(cc, grade, u, sets):
         m = C["bad"].search(plain(t))
         assert not m, (u["slug"], m.group(0), plain(t)[:140])
         assert "\\" not in t, t[:80]
-        if C.get("lang") in ("fr", "it", "es", "pt", "pl", "nl", "sv", "nb"):
+        if C.get("lang") in ("fr", "it", "es", "pt", "pl", "nl", "sv", "nb", "da"):
             assert not re.search(r"\w'\w", plain(t)), (u["slug"], plain(t)[:140])
     unit = {"slug": u["slug"], "title": title, "seo_title": seo, "short_title": short, "domain": gname,
             "standard_code": C["code"] % short, "standard_url": "",
