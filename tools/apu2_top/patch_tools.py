@@ -30,6 +30,10 @@ H1 = {'en': 'Free learning<br><em>for everyone.</em>', 'da': 'Gratis læring<br>
       'pt': 'Aprenda de graça,<br><em>para todos.</em>', 'sv': 'Gratis lärande<br><em>för alla.</em>', 'th': 'เรียนฟรี<br><em>สำหรับทุกคน</em>',
       'tr': 'Ücretsiz öğrenme<br><em>herkes için.</em>', 'zh-tw': '免費學習，<br><em>人人都能學。</em>', 'zh-cn': '免费学习，<br><em>人人都能学。</em>',
       'vi': 'Học miễn phí<br><em>cho mọi người.</em>'}   # headline of every top page (Free learning for everyone)
+STUDY = {'en': ('Online study room', 'Study together with people around the world · Free'), 'ja': ('オンライン自習室', '世界中の仲間といっしょに勉強 · 無料'),
+         'zh': ('在线自习室', '和世界各地的伙伴一起学习 · 免费'), 'tw': ('線上自習室', '和世界各地的夥伴一起讀書 · 免費'),
+         'ko': ('온라인 스터디룸', '전 세계 친구들과 함께 공부 · 무료'), 'vi': ('Phòng tự học online', 'Học cùng bạn bè khắp thế giới · Miễn phí'),
+         'id': ('Ruang belajar online', 'Belajar bareng teman dari seluruh dunia · Gratis')}   # button to /studyroom/ (study room for apu2.com)
 n = 0
 for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, '*', 'index.html'))):
     d = os.path.relpath(os.path.dirname(p), TOP); d = '' if d == '.' else d
@@ -65,6 +69,10 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
              % (icon({'jpy': 'money', 'gbp': 'money-gbp', 'eur': 'money-eur', 'brl': 'money-brl', 'pln': 'money-coin', 'try': 'money-coin', 'krw': 'money-coin', 'twd': 'money-coin', 'cny': 'money-coin', 'idr': 'money-coin', 'vnd': 'money-coin', 'thb': 'money-coin'}.get(mon['cur'], 'money-usd')), h(X['mbtn']), h(mon['sub']))) if mon else ''
     btn = ('<a class="apf-t" href="#tools"><span class="apf-ti">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>'
              % (icon('tools'), h(X['btn']), h(' · '.join(names))))
+    # 自習室（apu2.com/studyroom/。対応している言語のトップだけ）
+    sl = {'': 'en', 'us': 'en', 'uk': 'en', 'au': 'en', 'ca': 'en', 'sg': 'en', 'ja': 'ja', 'zh': 'zh', 'tw': 'tw', 'ko': 'ko', 'vi': 'vi', 'id': 'id'}.get(d)
+    sbtn = ('<a class="apf-t" href="/studyroom/?hl=%s"><span class="apf-ti" style="background:#f08c00">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'
+            % ((sl,) + ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-5h6v5"/><path d="M2 19h20"/></svg>',) + STUDY[sl])) if sl else ''
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
     s = re.sub(r'<!-- ap-find -->.*?<!-- /ap-find -->\n?', '', s, flags=re.S)
     hero = s.index('<div class="hero">'); pos = s.find('<div class="pick', hero)
@@ -74,10 +82,10 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     if code and k > 0:
         k2 = s.find('<p class="pk-h">', s.index('</a>', k)); end = s.index('<main', k)
         if not 0 < k2 < end: k2 = s.index('</div>', k)
-        s = s[:k2] + '<!-- ap-btn -->' + gbtn + btn + mbtn + '<!-- /ap-btn -->' + s[k2:]
+        s = s[:k2] + '<!-- ap-btn -->' + gbtn + btn + mbtn + sbtn + '<!-- /ap-btn -->' + s[k2:]
     elif code:                                            # no subject buttons in the hero (Japanese top): under the search bar
         k2 = s.index('<!-- /ap-find -->\n') + len('<!-- /ap-find -->\n')
-        s = s[:k2] + '<!-- ap-btn --><div class="apf-bw">' + gbtn + btn + mbtn + '</div><!-- /ap-btn -->' + s[k2:]
+        s = s[:k2] + '<!-- ap-btn --><div class="apf-bw">' + gbtn + btn + mbtn + sbtn + '</div><!-- /ap-btn -->' + s[k2:]
     js = '<script src="/worksheets/assets/find.js?v=%s" defer></script>' % VER
     if code:
         cards, seen = [], []
