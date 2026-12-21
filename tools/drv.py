@@ -695,6 +695,26 @@ CONF = {
                 "safe-driving": (3, "Safe Driving", "ie_drv_d3")}),
 }
 
+# The English DTZ and Goethe B1 practice in every English-speaking country site (same units, own seed and spelling).
+EN_B1_CC = ["us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my"]
+EN_SPELL = {"us": "us", "ph": "us", "ca-on": "ca"}
+_GB_US = [(r"\bfavour", "favor"), (r"\bFavour", "Favor"), (r"\bapologis", "apologiz"), (r"\brecognis", "recogniz"),
+          (r"\bneighbour", "neighbor"), (r"\bpractised\b", "practiced"), (r"\bpractise\b", "practice"), (r"\bcolour", "color"),
+          (r"\bcentre", "center"), (r"\bprogramme", "program"), (r"\bbehaviour", "behavior"), (r"\borganis", "organiz")]
+_GB_CA = [(r"\bapologis", "apologiz"), (r"\brecognis", "recogniz"), (r"\borganis", "organiz")]
+GB_WORDS = re.compile(r"\b(favour\w*|apologis\w*|recognis\w*|neighbour\w*|practised|colour\w*|centre|behaviour|organis\w*)\b", re.I)
+for _i, _cc in enumerate(EN_B1_CC):
+    _sp = EN_SPELL.get(_cc, "gb")
+    for _k in ("en-dtz", "en-b1"):
+        CONF[_k + "-" + _cc] = dict(CONF[_k], country=_cc, seed=CONF[_k]["seed"] + 200000 * (_i + 1), spell=_sp,
+                                    bad=GB_WORDS if _sp == "us" else US_WORDS)
+
+
+def respell(t, sp):
+    for a, b in (_GB_US if sp == "us" else _GB_CA if sp == "ca" else []):
+        t = re.sub(a, b, t)
+    return t
+
 
 HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du vor", "Typische Fehler"), "fr": ("Comment faire", "Erreurs fréquentes"),
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
@@ -848,6 +868,15 @@ def make(cc, grade, u, sets):
                 it["q"], it["e"] = kofix(it["q"]), kofix(it["e"])
                 it["c"] = [kofix(c) if isinstance(c, str) else c for c in it["c"]]
         u = dict(u, faq=[(kofix(a), kofix(b)) for a, b in u["faq"]], body=kofix(u["body"]))
+    sp = C.get("spell")
+    if sp in ("us", "ca"):
+        f_ = lambda t: respell(t, sp)
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = f_(it["q"]), f_(it["e"])
+                it["c"] = [f_(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(f_(a), f_(b)) for a, b in u["faq"]], body=f_(u["body"]), std=f_(u["std"]),
+                 meta=f_(u["meta"]), kb=f_(u["kb"]), ks=f_(u["ks"]), title=f_(u["title"]), short=f_(u["short"]))
     n, gname, _ = C["grades"][grade]
     short = u["short"]
     seo = C["seo"] % short

@@ -4,7 +4,7 @@ import json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CAT = os.path.join(ROOT, "content", "catalog.json")
-CC = "uk"
+CCS = ["uk", "us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my"]
 SUBJ = [
     ("dtz", "DTZ German Test (Deutsch-Test für Zuwanderer)", 14,
      "Practice for the German test for immigrants (DTZ, A2–B1) with instructions and explanations in English: reading with signs, adverts, notices and letters, "
@@ -25,7 +25,17 @@ SUBJ = [
 
 def main():
     c = json.load(open(CAT))
-    for slug, name, sort, intro, grades in SUBJ:
+    for CC in CCS:
+        top = max([s["sort"] for s in c["subjects"] if s["country"] == CC and s["slug"] not in ("dtz", "goethe-zertifikat-b1")] or [0])
+        add(c, CC, top)
+    open(CAT, "w").write(json.dumps(c, ensure_ascii=False, indent=1))
+
+
+def add(c, CC, top):
+    for i, (slug, name, sort, intro, grades) in enumerate(SUBJ):
+        sort = sort if CC == "uk" else top + 1 + i
+        if CC in ("us", "ph"):
+            intro = intro.replace("favour", "favor")
         c["subjects"] = [s for s in c["subjects"] if not (s["country"] == CC and s["slug"] == slug)]
         c["grades"] = [g for g in c["grades"] if not (g["country"] == CC and g.get("subject") == slug)]
         c["subjects"].append({"country": CC, "slug": slug, "name": name, "intro": intro, "sort": sort})
@@ -35,7 +45,6 @@ def main():
                 c["grades"].append({"country": CC, "subject": slug, "slug": g, "name": gn, "intro": gi, "sort": i})
                 n += 1
         print("catalog:", CC, slug, n)
-    open(CAT, "w").write(json.dumps(c, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
