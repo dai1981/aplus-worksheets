@@ -361,6 +361,17 @@ CONF = {
               "confira as regras em vigor antes da prova, por exemplo com a sua autoescola ou no site do Detran do seu estado."),
         grades={"sinalizacao": (1, "Sinalização", "br_drv_d1"), "legislacao-de-transito": (2, "Legislação de trânsito", "br_drv_d2"),
                 "direcao-defensiva-e-cidadania": (3, "Direção defensiva e cidadania", "br_drv_d3")}),
+    "uk-life": dict(
+        country="uk", subject="life-in-the-uk-test", seed=12200000, bad=US_WORDS,
+        seo="Life in the UK Test Practice: %s – 1000 Questions with Answers",
+        code="Life in the UK test: %s",
+        tail=" (practice for the Life in the UK test, based on the topics of the official handbook Life in the United Kingdom: A Guide for New Residents)",
+        note=("These practice questions are written by this site from the topics in the official handbook <i>Life in the United Kingdom: A Guide for New Residents</i>. "
+              "They are not the real test questions. The real test has 24 questions in 45 minutes, and you need at least 18 correct (75%) to pass. "
+              "Where a fact has changed since the handbook was printed (for example, the monarch is now King Charles III), the questions use the current fact."),
+        grades={"british-history": (1, "British History", "uk_life_d1"),
+                "society-and-culture": (2, "Society and Culture", "uk_life_d2"),
+                "government-and-law": (3, "Government and Law", "uk_life_d3")}),
     "uk": dict(
         country="uk", subject="theory-test", seed=9500000, bad=US_WORDS,
         seo="Driving Theory Test Practice: %s – 1000 Questions with Answers",
