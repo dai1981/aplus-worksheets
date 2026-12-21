@@ -82,6 +82,8 @@ MY_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
+DE_CIT_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|Strasse\w*|ausser\w*|Massnahme\w*|gross|grösser\w*)\b")
+
 CH_WORDS = re.compile(r"(ß|\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Vorfahrt\w*|Bußgeld\w*|Bussgeld\w*|Flensburg|Euro|Pkw|Lkw|StVO|Gehweg\w*|Bürgersteig\w*|Zebrastreifen|Ampel\w*|"
                       r"Probezeit von zwei|Richtgeschwindigkeit von 130|Fahrerlaubnis\w*|Führerschein\w*|Deutschland)\b)|€")
@@ -495,6 +497,19 @@ CONF = {
               "They are our own practice questions, not the official test questions. Fines, KEJARA points and licence rules change from time to time, so check with your driving institute before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "my_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "my_drv_d2"),
                 "safe-driving": (3, "Safe Driving and Licences", "my_drv_d3")}),
+    "de-cit": dict(
+        country="de", subject="einbuergerungstest", seed=12500000, bad=DE_CIT_WORDS, lang="de",
+        seo="Einbürgerungstest „Leben in Deutschland“ – %s: 1000 Übungsfragen mit Lösungen",
+        code="Einbürgerungstest (Leben in Deutschland): %s",
+        tail=" (Übung für den Einbürgerungstest und den Test „Leben in Deutschland“, nach den Themen des Rahmencurriculums für den Orientierungskurs)",
+        note=("Die Fragen behandeln die Themen des Einbürgerungstests: Leben in der Demokratie, Geschichte und Verantwortung, Mensch und Gesellschaft und das eigene Bundesland. "
+              "Es sind eigene Übungsfragen dieser Seite, nicht die amtlichen Fragen aus dem Fragenkatalog des BAMF. "
+              "Im echten Test gibt es 33 Fragen in 60 Minuten: 30 allgemeine Fragen und 3 Fragen zum Bundesland. Bestanden hat man mit mindestens 17 richtigen Antworten. "
+              "Gesetze und Zahlen ändern sich manchmal; die Fragen nutzen den aktuellen Stand (zum Beispiel höchstens 630 Sitze im Bundestag)."),
+        grades={"leben-in-der-demokratie": (1, "Leben in der Demokratie", "de_cit_d1"),
+                "geschichte-und-verantwortung": (2, "Geschichte und Verantwortung", "de_cit_d2"),
+                "mensch-und-gesellschaft": (3, "Mensch und Gesellschaft", "de_cit_d3"),
+                "bundeslaender": (4, "Die Bundesländer", "de_cit_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
