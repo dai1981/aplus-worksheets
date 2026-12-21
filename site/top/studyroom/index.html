@@ -225,9 +225,13 @@ details.js-qa[open] summary .js-qa-q{display:block;}
 .js-room .hit{fill:transparent;}
 .js-room .seat.other .hit{cursor:pointer;}
 .js-room .seat.other:hover .desk{stroke:#1f9d55;}
-.js-room .seat.other:hover .cheer rect{fill:#ffdbe6;stroke:#e23a6a;}
-.js-room .cheer{transform-box:fill-box;transform-origin:center;transition:transform .15s;}
-.js-room .seat.other:hover .cheer{transform:scale(1.08);}
+.js-room .seat.other:hover .cheer rect{fill:#e23a6a;}
+.js-room .cheer{transform-box:fill-box;transform-origin:center;transition:transform .15s;filter:drop-shadow(0 1px 1.5px rgba(226,58,106,.45));}
+.js-room .seat.other:hover .cheer{transform:scale(1.1);}
+.js-room .cheer .hb,.js-room .mych .hb{transform-box:fill-box;transform-origin:center;animation:jsBeat 2.4s ease-in-out infinite;}
+.js-room .cheer.pop{animation:jsPop .5s ease-out;}
+@keyframes jsBeat{0%,70%,100%{transform:scale(1);}78%{transform:scale(1.25);}86%{transform:scale(1);}92%{transform:scale(1.15);}}
+@keyframes jsPop{0%{transform:scale(1);}40%{transform:scale(1.45);}100%{transform:scale(1);}}
 .js-room .hd{transform-box:fill-box;transform-origin:50% 100%;}
 .js-room .pg{transform-box:fill-box;transform-origin:0 50%;}
 .js-room .pen{transform-box:fill-box;transform-origin:50% 100%;}
@@ -522,6 +526,7 @@ close:['閉じる','Close','收起','收起','닫기','Đóng','Tutup'],
 more_n:['ほか {n}人が勉強中　すべて見る','{n} more studying · See all','还有 {n} 人在学习 · 查看全部','還有 {n} 人在讀書 · 查看全部','{n}명 더 공부 중 · 모두 보기','Còn {n} người đang học · Xem tất cả','{n} orang lagi belajar · Lihat semua'],
 ev_in:['{n}さんが来ました','{n} joined','{n} 来了','{n} 來了','{n}님이 왔어요','{n} đã vào phòng','{n} masuk'],
 ev_out:['{n}さん おつかれさま','Good work, {n}!','{n}，辛苦了','{n}，辛苦了','{n}님 수고했어요','{n} vất vả rồi!','Kerja bagus, {n}!'],
+ev_auto:['がんばっているあなたに、ハートが届きました！','A heart for your hard work!','努力的你收到了一颗爱心！','努力的你收到了一顆愛心！','열심히 하는 당신에게 하트가 도착했어요!','Một trái tim cho sự chăm chỉ của bạn!','Hati untuk kerja kerasmu!'],
 ev_cheer:['{n}さんから応援のハートが届きました！','{n} sent you a cheer!','{n} 给你送来了加油爱心！','{n} 送你加油愛心！','{n}님이 응원 하트를 보냈어요!','{n} đã gửi bạn trái tim cổ vũ!','{n} mengirimimu semangat!'],
 hr_me:['あなた 今日{h}時間達成！おめでとう','You hit {h} h today! Congrats!','你今天达成{h}小时！恭喜','你今天達成{h}小時！恭喜','오늘 {h}시간 달성! 축하해요','Hôm nay bạn đạt {h} giờ! Chúc mừng!','Hari ini kamu capai {h} jam! Selamat!'],
 hr_o:['{n}さん 今日{h}時間達成！','{n} hit {h} h today!','{n} 今天达成{h}小时！','{n} 今天達成{h}小時！','{n}님 오늘 {h}시간 달성!','{n} đạt {h} giờ hôm nay!','{n} capai {h} jam hari ini!'],
@@ -909,9 +914,14 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       for(var b = 0; b < books; b++) s += '<rect x="' + (x+7 + (b % 2)) + '" y="' + (y+16 - b*4) + '" width="16" height="4" rx="1" fill="' + bc[b] + '"/>';
     }
     // ノート（ページがめくれる）とえんぴつ
-    s += '<rect x="' + (x+28) + '" y="' + (y+5) + '" width="28" height="13" rx="1.5" fill="#f3f6f4" stroke="#dbe3df"/>';
-    s += '<rect class="pg" x="' + (x+42) + '" y="' + (y+5) + '" width="14" height="13" fill="#fff" stroke="#dbe3df"/>';
-    s += '<path class="pen" d="M' + (x+47) + ' ' + (y+16) + 'l5-9" stroke="#5b6b66" stroke-width="2" stroke-linecap="round"/>';
+    s += '<rect x="' + (x+28) + '" y="' + (y+4) + '" width="28" height="15" rx="1.5" fill="#fff" stroke="#b9c7c1"/>';
+    s += '<path d="M' + (x+31) + ' ' + (y+8.5) + 'h8M' + (x+31) + ' ' + (y+11.5) + 'h8M' + (x+31) + ' ' + (y+14.5) + 'h6" stroke="#9fc4e8" stroke-width="1"/>';
+    s += '<rect class="pg" x="' + (x+42) + '" y="' + (y+4) + '" width="14" height="15" fill="#fff" stroke="#b9c7c1"/>';
+    s += '<path d="M' + (x+42) + ' ' + (y+4) + 'v15" stroke="#9aa8a2" stroke-width="1"/>';
+    // えんぴつ（黄色の軸・ピンクの消しゴム・とがった芯）
+    s += '<g class="pen"><path d="M' + (x+45) + ' ' + (y+17) + 'l2.2-1.2 7-9.6-2-1.5-7 9.6z" fill="#ffc533" stroke="#c98f00" stroke-width=".6" stroke-linejoin="round"/>'
+      + '<path d="M' + (x+52.2) + ' ' + (y+4.7) + 'l2 1.5 1-1.4-2-1.5z" fill="#ff8fab"/>'
+      + '<path d="M' + (x+45) + ' ' + (y+17) + 'l.6-2.2 1.6 1z" fill="#333"/></g>';
     s += subjItem(p.sub, x, y);
     // 人
     s += '<g class="hd"><circle cx="' + (x+42) + '" cy="' + (y+40) + '" r="9" fill="' + col + '"/>';
@@ -923,12 +933,14 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     // 応援の数
     // 応援ボタン（ハート）：ほかの人の席は「応援」ボタン、自分の席はもらった数
     if(!p.brk && !p.me){
-      var cw = (p.ch > 0 || CJK()) ? 36 : 44;
-      s += '<g class="cheer"><rect x="' + (x+48) + '" y="' + (y+27) + '" width="' + cw + '" height="17" rx="8.5" fill="#fff0f4" stroke="#ff7aa0" stroke-width="1.2"/>'
-        + '<path d="' + heartPath(x+57, y+35.5, 4.6) + '" fill="#ff4d7d"/>'
-        + '<text x="' + (x+55+cw/2) + '" y="' + (y+39.5) + '" text-anchor="middle" font-size="' + (p.ch > 0 ? 10.5 : CJK() ? 9.5 : 9) + '" font-weight="800" fill="#e23a6a">' + (p.ch > 0 ? (p.ch > 99 ? '99+' : p.ch) : esc(T('cheer_s'))) + '</text></g>';
+      var cw = (p.ch > 0 || CJK()) ? 38 : 46, cx = x + 88 - cw + (cw > 38 ? 4 : 0);
+      s += '<g class="cheer"><rect x="' + cx + '" y="' + (y+25) + '" width="' + cw + '" height="21" rx="10.5" fill="#ff4d7d" stroke="#fff" stroke-width="1.5"/>'
+        + '<path class="hb" d="' + heartPath(cx+10, y+35.5, 6) + '" fill="#fff"/>'
+        + '<text x="' + (cx+17+(cw-17)/2) + '" y="' + (y+39.8) + '" text-anchor="middle" font-size="' + (p.ch > 0 ? 11.5 : CJK() ? 10 : 8.5) + '" font-weight="800" fill="#fff">' + (p.ch > 0 ? (p.ch > 99 ? '99+' : p.ch) : esc(T('cheer_s'))) + '</text></g>';
     } else if(p.me && p.ch > 0){
-      s += '<path d="' + heartPath(x+62, y+36, 5) + '" fill="#ff4d7d"/><text x="' + (x+70) + '" y="' + (y+40) + '" font-size="11" font-weight="800" fill="#e23a6a">' + (p.ch > 99 ? '99+' : p.ch) + '</text>';
+      s += '<g class="mych"><rect x="' + (x+52) + '" y="' + (y+26) + '" width="34" height="19" rx="9.5" fill="#fff0f4" stroke="#ff7aa0" stroke-width="1.2"/>'
+        + '<path class="hb" d="' + heartPath(x+61, y+35.5, 5.6) + '" fill="#ff4d7d"/>'
+        + '<text x="' + (x+76) + '" y="' + (y+39.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e23a6a">' + (p.ch > 99 ? '99+' : p.ch) + '</text></g>';
     }
     // 名前
     s += '<text x="' + (x+42) + '" y="' + (y+80) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (p.brk ? '#9aa7a2' : p.me ? '#c76f00' : '#233') + '">' + esc(cutName(p.n)) + '</text>';
@@ -1061,6 +1073,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       if(e.i <= lastEv) return; lastEv = e.i;
       if(e.k === 'in' && e.s !== d.mySeat) toast(T('ev_in', {n: e.n}));
       else if(e.k === 'out') toast(T('ev_out', {n: e.n}));
+      else if(e.k === 'cheer' && e.au){ stars(e.to); if(e.tme) toast(T('ev_auto'), true); }
       else if(e.k === 'cheer' && !e.fme){ stars(e.to); if(e.tme) toast(T('ev_cheer', {n: e.n}), true); }
     });
     d.room.forEach(function(p){
@@ -1109,6 +1122,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       if(!d.ok) return;
       if(d.err){ toast(d.err === 'cheer_wait' ? T('cheer_wait') : T('cheer_ng')); render(d, true); return; }
       stars(seat); render(d, true);
+      var cg = $('js-seats').querySelector('.seat[data-seat="' + seat + '"] .cheer'); if(cg) cg.classList.add('pop');
       var tp = (d.room || []).filter(function(x){ return x.seat === seat; })[0];
       if(tp) toast(T('cheer_sent', {n: tp.n}));
     });
